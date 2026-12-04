@@ -28,9 +28,9 @@ EVENTS = [
     {"id": "ev_jeju_seolmundae", "name": "설문대할망의 치마폭", "lore": "설화", "type": "event", "tier": 1,
      "trigger": {"region": "MAP_17", "rank_min": 1},
      "stages": [
-         {"node": "ND_17_SCENIC_SEONGSANILCHULBONG", "action": "talk",
+         {"node": "ND_17_SCENIC_SEONGSANILCHULBONG", "action": "talk", "who": "npc:haenyeo:해녀 할망",
           "text": "해녀 할망이 들려준다. '옛날 설문대할망이 치마폭에 흙을 담아 날라 한라산을 쌓았지. 치마 터진 구멍으로 흘린 흙이 오름이 되었고.'"},
-         {"node": "ND_17_TOWN_SEOGWIPO", "action": "choice",
+         {"node": "ND_17_TOWN_SEOGWIPO", "action": "choice", "who": "npc:seodang_kid:포구 아이",
           "text": "포구 아이들이 할망이 명주 속옷 한 벌만 지어 주면 육지까지 다리를 놓아 주겠다 했다는 대목을 묻는다. 어떻게 답할까?",
           "choices": [{"id": "island", "text": "'명주가 모자라 다리가 끊겼으니, 섬사람은 배와 바람을 믿어야지.'", "effects": {"knowledge_xp": {"sang": 30}}},
                       {"id": "legend", "text": "'오름 하나하나가 할망의 발자국이란다.' 전설을 끝까지 들려준다", "effects": {"knowledge_xp": {"seon": 30}}}]}],
@@ -48,10 +48,10 @@ EVENTS = [
     {"id": "ev_jeju_hwangdang", "name": "차귀 앞바다의 황당선", "lore": "역사", "type": "event", "tier": 2,
      "trigger": {"region": "MAP_17", "rank_min": 2},
      "stages": [
-         {"node": "ND_17_FORT_CHAGWIJIN", "action": "battle",
+         {"node": "ND_17_FORT_CHAGWIJIN", "action": "battle", "who": "npc:juksun_soldier:차귀진 수군",
           "text": "정체 모를 이양선(황당선)이 차귀도에 닻을 내리고 포구 물자를 약탈한다. 진졸과 함께 막아선다.",
           "waves": [["en_hwangdangseon", "en_hwangdangseon"], ["en_hwangdangseon", "en_pirate"]]},
-         {"node": "ND_17_TOWN_DAEJEONGHYEON", "action": "choice",
+         {"node": "ND_17_TOWN_DAEJEONGHYEON", "action": "choice", "who": "npc:hyeongam:대정현감",
           "text": "붙잡은 선원들은 말이 통하지 않는다. 대정현감이 처리를 묻는다.",
           "choices": [{"id": "report", "text": "문정(問情)하여 장계를 올린다", "effects": {"knowledge_xp": {"yu": 40}}},
                       {"id": "trade", "text": "싣고 온 물건을 몰래 사들인다", "effects": {"money_mult": 1.3}}]}],
@@ -60,7 +60,7 @@ EVENTS = [
     {"id": "ev_geumgang_seonnyeo", "name": "상팔담의 선녀", "lore": "설화", "type": "event", "tier": 2,
      "trigger": {"region": "MAP_03", "rank_min": 1},
      "stages": [
-         {"node": "ND_03_TOWN_HOEYANG", "action": "talk",
+         {"node": "ND_03_TOWN_HOEYANG", "action": "talk", "who": "npc:gangwon_hwajeon:회양 나무꾼",
           "text": "회양 나무꾼이 속삭인다. '금강산 상팔담에 보름마다 선녀가 멱을 감으러 내려온다오. 날개옷을 숨긴 사내 이야기, 들어 보셨소?'"},
          {"node": "ND_03_SCENIC_GEUMGANGSANGURYONGPOK", "action": "minigame",
           "text": "구룡폭 위 여덟 못에 비친 달빛을 따라 선녀의 길을 잇는다.", "minigame": "mg_chilseong"}],
@@ -84,7 +84,7 @@ EVENTS = [
      "stages": [
          {"node": "ND_02_CITY_HANYANGGYEONGJO", "action": "talk",
           "text": "만리재 아래 초가에서 김정호가 스물두 첩 판목을 새기고 있다. '산줄기는 끊기지 않고, 물길은 서로 만나오. 그것만은 틀릴 수 없소.'"},
-         {"node": "ND_02_STATION_YANGJAEYEOK", "action": "deliver",
+         {"node": "ND_02_STATION_YANGJAEYEOK", "action": "deliver", "who": "npc:porter:역 짐꾼",
           "text": "판목에 쓸 단단한 나무를 역참 수레로 받아 온다(느티나무 판재 4).", "item": "mat_wood", "qty": 4},
          {"node": "ND_01_CITY_GAESEONGBU", "action": "minigame",
           "text": "개성의 지물포에서 첫 인출본을 찍어 본다(목판 탁본).", "minigame": "mg_takbon"}],
@@ -93,7 +93,7 @@ EVENTS = [
     {"id": "ev_baekdu_jangsu", "name": "백두산 아기장수", "lore": "설화", "type": "event", "tier": 3,
      "trigger": {"region": "MAP_16", "rank_min": 3},
      "stages": [
-         {"node": "ND_16_STATION_MUSANCHAM", "action": "talk",
+         {"node": "ND_16_STATION_MUSANCHAM", "action": "talk", "who": "npc:hamgyeong_hunter:무산 포수",
           "text": "무산 노인이 말한다. '겨드랑이에 날개 돋은 아기장수가 태어나면, 용마가 백두산에서 내려온다 했지.'"},
          {"node": "ND_16_SCENIC_BAEKDUSANCHEONJI", "action": "battle",
           "text": "천지 기슭에서 용마를 지키던 반달곰이 길을 막는다.", "waves": [["en_bear"], ["en_bear", "en_bear"]]},
@@ -106,7 +106,7 @@ EVENTS = [
     {"id": "ev_sherman_1866", "name": "대동강의 제너럴셔먼호", "lore": "역사", "type": "event", "tier": 4,
      "trigger": {"region": "MAP_13", "rank_min": 3},
      "stages": [
-         {"node": "ND_13_TOWN_JINNAMPO", "action": "talk",
+         {"node": "ND_13_TOWN_JINNAMPO", "action": "talk", "who": "npc:juksun_soldier:진남포 수군",
           "text": "검은 연기를 뿜는 이양선이 대동강을 거슬러 오른다. 통상을 요구하며 물러가지 않는다(1866)."},
          {"node": "ND_13_CITY_PYEONGYANGBU", "action": "battle",
           "text": "배가 양각도에 걸리자 선원들이 총을 쏘며 뭍에 오른다. 평양 군민과 함께 막아선다.",
@@ -120,7 +120,7 @@ EVENTS = [
     {"id": "ev_oppert_1868", "name": "가야산 남연군묘 도굴", "lore": "역사", "type": "event", "tier": 4,
      "trigger": {"region": "MAP_06", "rank_min": 3},
      "stages": [
-         {"node": "ND_06_TOWN_HAEMI", "action": "talk",
+         {"node": "ND_06_TOWN_HAEMI", "action": "talk", "who": "npc:farmer:해미 농부",
           "text": "덕산 가야산 기슭에 밤마다 낯선 무리가 곡괭이를 들고 오간다. 흥선대원군 부친 남연군의 묘다(1868)."},
          {"node": "ND_06_CITY_HONGJUMOK", "action": "battle",
           "text": "도굴꾼 무리가 관군을 피해 포구로 달아난다.",
@@ -132,7 +132,7 @@ EVENTS = [
     {"id": "ev_sinmi_1871", "name": "광성보의 신미양요", "lore": "역사", "type": "event", "tier": 5,
      "trigger": {"region": "MAP_01", "rank_min": 4},
      "stages": [
-         {"node": "ND_12_CITY_YEONANDOHOBU", "action": "talk",
+         {"node": "ND_12_CITY_YEONANDOHOBU", "action": "talk", "who": "npc:pojol:연안 포졸",
           "text": "연안 앞바다에 미국 함대가 나타났다는 봉수가 오른다(1871)."},
          {"node": "ND_01_FORT_DEOKJINJIN", "action": "battle",
           "text": "덕진진 포대가 함포에 무너진다. 어재연 장군의 수자기(帥字旗) 아래로 모인다.",
@@ -155,7 +155,7 @@ HELP = [
     {"id": "help_survival", "title": "피로·포만·신선도", "text": "걷거나 싸우면 피로가 쌓이고, 70을 넘기면 휴식(야영·주막)이 필요합니다. 포만감은 시간에 따라 줄고, 30 아래로 떨어지면 자동 섭취가 켜져 있을 때 배낭 음식을 먹습니다. 신선 식품은 노드를 지날 때마다 신선도가 5%씩 떨어지고, 0%가 되면 버려집니다."},
     {"id": "help_trade", "title": "장터·무역", "text": "특산물은 원산지에서 기준가 ×0.72에 사서 권역 거리에 따라 0.60/0.95/1.15/1.35배에 팝니다. 5일장마다 원산지 권역 전체가 물량(기본 20·상품 8·진상품 3)을 나눠 씁니다. 같은 장터에 연달아 팔면 개당 2%씩(최저 60%) 값이 떨어지니 여러 장터에 나눠 파세요. 무역 퀘스트는 대금 1.8배와 명성을, 보부상 위탁은 밑천 없이 운임 30%를 줍니다."},
     {"id": "help_craft", "title": "제작·요리·재료 대체", "text": "비전서가 있어야 레시피가 열립니다. 곡물은 '한 말' 단위로 쓰고, 섬은 [제작 → 섬 풀기]로 10말로 나눕니다. '곡물'·'수렵육'처럼 군으로 적힌 재료는 그 군의 아무 품목이나 씁니다. 상위 등급 재료는 하위 재료를 1:1로 대신합니다(설정: 확인/자동/끔). 2등급 이상 높은 재료가 쓰일 때는 확인창이 뜹니다."},
-    {"id": "help_heritage", "title": "유산 답사·보상 3택", "text": "유산에 가서 답사(필요하면 미니게임)하면 답사 명성과 보상을 얻습니다. 보상은 [쓰기] 장착·소지, [기증] 관아·향교에 바쳐 명성, [매각] 골동상·암시장에 팔아 엽전 중 하나를 고릅니다. 권역 유산을 모두 답사하면 수집 보너스를 받습니다. 숨은 유산은 [탐색]이나 봉수 점화로 찾습니다."},
+    {"id": "help_heritage", "title": "유산 답사·보상 3택", "text": "유산에 가서 답사(필요하면 미니게임)하면 답사 명성과 보상을 얻습니다. 보상은 [쓰기] 장착·소지, [기증] 관아·향교에 바쳐 명성, [매각] 골동상·암시장에 팔아 엽전 중 하나를 고릅니다. 권역 유산을 모두 답사하면 수집 보너스를 받습니다. 숨은 유산은 지도에 '?' 로 먼저 보이고, 소문·지식·선행 이야기 조건을 채운 뒤 가서 살피면 찾습니다."},
     {"id": "help_battle", "title": "전투(CTB)", "text": "속도가 빠를수록 행동 차례가 자주 돌아옵니다. 행동마다 AP를 쓰고, 유>불>선>유 상성과 지식 랭크가 대미지에 더해집니다. 동료는 스킬·지식·운반량만 보태고 능력치를 더하지는 않습니다. 짐승·요괴는 포획 도구로 잡아 동료로 삼을 수 있습니다."},
     {"id": "help_rank", "title": "신분·도 명성·엔딩", "text": "명성이 쌓이면 관아 승급 심사로 신분 Rank가 오릅니다(1~5). 콘텐츠의 약 1/3을 찾으면 Rank 5에 닿아 엔딩(메인 시나리오 5장)이 가능합니다. 도(道) 명성은 그 도 감영의 발전 단계 조건이고, 2/3 정도 둘러보면 5단계까지 올릴 수 있습니다."},
     {"id": "help_companion", "title": "동료·승급", "text": "동료는 1~3등급으로 합류하고, 서사 승급 퀘스트로 5등급까지 오릅니다. 파티는 3명이고 나머지는 막사에서 기다립니다. 동행 중에는 일급이 나갑니다."},

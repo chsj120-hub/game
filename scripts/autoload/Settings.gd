@@ -8,10 +8,11 @@ const DEFAULTS := {
 	"bgm_volume": 0.7,        ## 0~1 (BGM 버스가 있을 때)
 	"sfx_volume": 0.8,        ## 0~1 (SFX 버스가 있을 때)
 	"fullscreen": false,
-	"ui_scale": 1.0,          ## 0.9 / 1.0 / 1.15 / 1.3 — 전체 화면 배율(content_scale_factor)
+	"ui_scale": 1.0,          ## 0.9 / 1.0 / 1.1 — 기본 글자 크기 배율만(화면 배치는 1920×1080 고정 — [H2] 배율로 UI가 화면 밖에 잘리던 문제)
 	"march_speed": 1.0,       ## 필드 행군 화면 속도 배율 0.75~1.5 (게임 시간·피로는 거리 기준이라 불변)
 	"fast_forward": 3.0,      ## [빨리] 버튼 배속 2 / 3 / 4
 	"tutorial": true,         ## 튜토리얼 안내 창 표시
+	"tutorial_seen": {},      ## 읽고 닫은 안내 단계 id -> true (단계마다 처음 한 번만 표시)
 	"auto_eat": true,         ## 새 게임 기본값(배낭에서 언제든 전환)
 	"confirm_substitute": "confirm",  ## 새 게임 기본 상위 재료 대체: off | confirm | auto
 	"log_lines": 200,         ## 기록창 보관 줄 수
@@ -23,10 +24,10 @@ const OPTIONS := [
 	["bgm_volume", "배경 음악", [0.0, 0.25, 0.5, 0.7, 1.0], "BGM 버스 음량(음원을 넣으면 적용)"],
 	["sfx_volume", "효과음", [0.0, 0.25, 0.5, 0.8, 1.0], "SFX 버스 음량(음원을 넣으면 적용)"],
 	["fullscreen", "전체 화면", [false, true], "창 모드 / 전체 화면"],
-	["ui_scale", "화면 배율(글자 크기)", [0.9, 1.0, 1.15, 1.3], "UI 전체를 키우거나 줄입니다"],
+	["ui_scale", "글자 크기", [0.9, 1.0, 1.1], "기본 글자 크기만 바꿉니다(창 배치는 그대로)"],
 	["march_speed", "행군 화면 속도", [0.75, 1.0, 1.25, 1.5], "걷는 화면 속도만 바뀝니다(게임 시간·피로는 거리 기준)"],
 	["fast_forward", "[빨리] 배속", [2.0, 3.0, 4.0], "대시보드 [빨리] 버튼의 배속"],
-	["tutorial", "튜토리얼 안내", [true, false], "화면 오른쪽 위 안내 창"],
+	["tutorial", "튜토리얼 안내", [true, false], "화면 위쪽 안내 창(단계마다 처음 한 번)"],
 	["auto_eat", "자동 섭취(새 게임)", [true, false], "포만 30 아래에서 배낭 음식 자동 섭취"],
 	["confirm_substitute", "상위 재료 대체(새 게임)", ["confirm", "auto", "off"], "확인 = 2등급 이상 높은 재료가 쓰일 때 묻기"],
 	["log_lines", "기록창 보관 줄 수", [100, 200, 500], "오래된 기록부터 지웁니다"],
@@ -78,20 +79,29 @@ func label(key: String) -> String:
 
 
 func reset() -> void:
-	data = DEFAULTS.duplicate()
+	data = DEFAULTS.duplicate(true)
 	save_settings()
 	apply_all()
 
 
 func load_settings() -> void:
-	data = DEFAULTS.duplicate()
+	data = DEFAULTS.duplicate(true)  # [M3] tutorial_seen 같은 중첩 사전이 DEFAULTS 와 공유되지 않게
 	if not FileAccess.file_exists(PATH):
 		return
 	var d = JSON.parse_string(FileAccess.get_file_as_string(PATH))
 	if typeof(d) == TYPE_DICTIONARY:
 		for k in d.keys():
-			if DEFAULTS.has(k):
-				data[k] = d[k]
+			if not DEFAULTS.has(k):
+				continue
+			match typeof(DEFAULTS[k]):  # [M3] JSON 은 숫자를 float 로 돌려줌 → 기본값 타입으로 되돌림
+				TYPE_INT:
+					data[k] = int(d[k])
+				TYPE_FLOAT:
+					data[k] = float(d[k])
+				TYPE_BOOL:
+					data[k] = bool(d[k])
+				_:
+					data[k] = d[k]
 
 
 func save_settings() -> void:
@@ -117,6 +127,12 @@ func apply(key: String) -> void:
 		"fullscreen":
 			if DisplayServer.get_name() != "headless":
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if get_value(key) else DisplayServer.WINDOW_MODE_WINDOWED)
-		"ui_scale":
+		"ui_scale":  # [H2] content_scale_factor 는 쓰지 않음(절대 좌표 UI가 화면 밖으로 잘려 설정 창에 못 돌아오던 소프트락)
+			var sc := clampf(float(get_value(key)), 0.9, 1.1)
+			if sc != float(get_value(key)):
+				data[key] = sc  # 옛 설정(1.15·1.3)은 1.1 로
 			if get_tree() and get_tree().root:
-				get_tree().root.content_scale_factor = float(get_value(key))
+				get_tree().root.content_scale_factor = 1.0
+			for th in [ThemeDB.get_default_theme(), get_tree().root.theme if get_tree() else null]:
+				if th:
+					th.default_font_size = int(round(16 * sc))

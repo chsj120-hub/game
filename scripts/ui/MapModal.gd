@@ -9,6 +9,7 @@ extends Control
 
 signal travel_requested(dest: String)
 signal fast_travel_requested(dest: String)
+signal free_travel_requested(pts: PackedVector2Array, dest_node: String)  ## 자유 이동(오른쪽 클릭)
 
 var traveler: TravelController
 var font: Font
@@ -19,6 +20,8 @@ var drag_moved := 0.0
 var snap_node := ""
 var dest := ""
 var path: Array = []
+var free_pts: PackedVector2Array = PackedVector2Array()  ## 자유 이동 경로 미리보기
+var free_target: Vector2 = Vector2.INF
 var overworld := false
 var t := 0.0
 var region_view := ""
@@ -37,6 +40,7 @@ func _ready() -> void:
 	info = Label.new()
 	info.position = Vector2(20, 975)
 	info.add_theme_font_size_override("font_size", 22)
+	info.add_theme_color_override("font_color", Color(1, 0.9, 0.65))  # 어두운 아래 띠 위 밝은 글씨
 	add_child(info)
 	_btn("행군 시작 ▶", _go)
 	_btn("역참 쾌속 이동", _fast)
@@ -56,6 +60,7 @@ func _btn(text: String, cb: Callable) -> void:
 
 
 func open() -> void:
+	_vis_key = ""
 	visible = true
 	process_mode = Node.PROCESS_MODE_INHERIT
 	region_view = GameState.current_region
@@ -95,7 +100,7 @@ func _ow_screen(region_id: String) -> Vector2:
 func _center_here() -> void:
 	zoom = 1.0
 	region_view = GameState.current_region
-	var here := traveler.pos if traveler and traveler.moving else DataDB.node_pos(GameState.current_node)
+	var here := traveler.pos if traveler and traveler.moving else GameState.here_pos()
 	pan = size / 2.0 - here * _base_scale() * zoom
 	pan.y = minf(pan.y, 20)
 
@@ -104,8 +109,16 @@ func _toggle_ow() -> void:
 	overworld = not overworld
 
 
-func _visible_nodes() -> Array:
-	return DataDB.nodes_in(region_view).filter(func(n): return GameState.node_visible(n["id"]))
+var _vis_cache: Array = []
+var _vis_key := ""
+
+
+func _visible_nodes() -> Array:  # [P4] 매 프레임 필터링 대신 키(권역·발견·'?' 수)가 바뀔 때만
+	var key := "%s|%d|%d" % [region_view, GameState.discovered.size(), GameState.sighted.size()]
+	if key != _vis_key:
+		_vis_key = key
+		_vis_cache = DataDB.nodes_in(region_view).filter(func(n): return GameState.node_visible(n["id"]) or HiddenSystem.is_sighted(n["id"]))
+	return _vis_cache
 
 
 func _process(delta: float) -> void:
@@ -120,6 +133,9 @@ func _gui_input(ev: InputEvent) -> void:
 			var before := _to_map(ev.position)
 			zoom = clampf(zoom * (1.1 if ev.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.1), float(z[0]), float(z[1]))
 			pan = ev.position - before * _base_scale() * zoom
+			accept_event()
+		elif ev.button_index == MOUSE_BUTTON_RIGHT and ev.pressed and not overworld:
+			_right_click(ev.position)  # 오른쪽 클릭 = 그 자리로 바로 이동
 			accept_event()
 		elif ev.button_index == MOUSE_BUTTON_LEFT:
 			if ev.pressed:
@@ -164,12 +180,68 @@ func _click(mp: Vector2) -> void:
 		_select(snap_node)
 
 
+## 오른쪽 클릭: 노드 가까이면 그 노드로, 아니면 클릭한 땅으로 지형 길찾기 후 곧바로 행군
+func _right_click(mp: Vector2) -> void:
+	if region_view != GameState.current_region:
+		if snap_node != "":  # 다른 권역은 길(간선)로
+			_select(snap_node)
+			_go()
+		return
+	var target := DataDB.node_pos(snap_node) if snap_node != "" else _to_map(mp)
+	var go_node := snap_node
+	if snap_node != "" and HiddenSystem.is_sighted(snap_node):
+		go_node = ""  # '?' 는 그 자리(들판)까지 걸어가 도착 시 발견 판정
+	if snap_node == "" and not FreePath.walkable(region_view, target):
+		info.text = "그곳은 바다·강·절벽이라 디딜 수 없습니다 (강은 다리·나루·여울목에서만 건넙니다)"
+		return
+	var start := traveler.pos if traveler and traveler.moving else GameState.here_pos()
+	var pts := FreePath.find(region_view, start, target)
+	if pts.size() < 2:
+		if snap_node != "":  # 지형 길이 없으면(섬 건너기 등) 기존 길·뱃길로
+			_select(snap_node)
+			_go()
+		else:
+			info.text = "강·바다에 막혀 걸어갈 길이 없습니다 — 지도의 다리·나루·여울목 표시를 찾으세요"
+		return
+	free_pts = pts
+	free_target = target
+	dest = go_node
+	path = []
+	free_travel_requested.emit(pts, go_node)
+	close()
+
+
+## 왼쪽 클릭 미리보기(자유 이동 경로 계산만, 행군은 [행군 시작])
+func _preview_free(target: Vector2, nid: String) -> void:
+	free_pts = FreePath.find(region_view, GameState.here_pos(), target)
+	free_target = target
+	if free_pts.size() < 2:
+		free_pts = PackedVector2Array()
+		return
+	var li := FreePath.length_li(free_pts)
+	var per_sec := float(DataDB.overview.get("movement", {}).get("game_minutes_per_walk_second", 24))
+	var eta := int(li * float(DataDB.docs.get("regions.json", {}).get("px_per_li", 20.0)) / maxf(SurvivalSystem.speed_now("road"), 1.0) * per_sec)
+	var nm := "들판" if nid == "" else ("미발견 은닉지 (근처 탐색 필요)" if HiddenSystem.is_sighted(nid) or not GameState.node_visible(nid) else DataDB.display_name(nid))  # [M6]
+	info.text = "목적지 %s │ 걸어서 약 %.0f리 │ 소요 약 %d시간 %d분 │ 오른쪽 클릭 = 바로 출발" % [nm, li, eta / 60, eta % 60]
+
+
 func _center_on(nid: String) -> void:
 	pan = size / 2.0 - DataDB.node_pos(nid) * _base_scale() * zoom
 
 
 func _select(nid: String) -> void:
 	dest = nid
+	if HiddenSystem.is_sighted(nid):  # '?' 는 이름 대신 조건
+		_preview_free(DataDB.node_pos(nid), "")
+		info.text = "「?」 %s │ 오른쪽 클릭 = 그곳으로 가기" % HiddenSystem.status_text(nid)
+		dest = ""
+		return
+	free_pts = PackedVector2Array()
+	if region_view == GameState.current_region and DataDB.region_of_node(nid) == GameState.current_region:
+		_preview_free(DataDB.node_pos(nid), nid)  # 같은 권역은 지형을 따라 자유 이동
+		if free_pts.size() >= 2:
+			path = []
+			return
 	path = TravelSystem.find_path(GameState.current_node, dest)
 	if path.is_empty() and dest != GameState.current_node:
 		info.text = "%s — 경로 없음 (미발견 노드·수로(선박 필요)·봉쇄·검문 확인)" % DataDB.display_name(dest)
@@ -181,6 +253,10 @@ func _select(nid: String) -> void:
 
 
 func _go() -> void:
+	if free_pts.size() >= 2:
+		free_travel_requested.emit(free_pts, dest)
+		close()
+		return
 	if dest == "" or path.is_empty():
 		return
 	travel_requested.emit(dest)
@@ -247,8 +323,26 @@ func _draw_region() -> void:
 		vis[n["id"]] = n
 	for e in DataDB.edges_in(region_view):  # 권역 색인(전체 900여 간선을 매 프레임 훑지 않음)
 		if vis.has(e["a"]) and vis.has(e["b"]):
-			var col := {"road": Color(0.15, 0.1, 0.05), "mountain": Color(0.35, 0.25, 0.1), "water": Color(0.2, 0.35, 0.7), "trail": Color(0.4, 0.3, 0.2)}.get(String(e["terrain"]), Color.BLACK)
-			draw_line(_to_screen(DataDB.node_pos(e["a"])), _to_screen(DataDB.node_pos(e["b"])), col, 3.0 if e["terrain"] == "road" else 2.0)
+			var col: Color = {"road": Color(0.15, 0.1, 0.05), "mountain": Color(0.35, 0.25, 0.1), "water": Color(0.2, 0.35, 0.7), "trail": Color(0.4, 0.3, 0.2)}.get(String(e["terrain"]), Color.BLACK)
+			col.a = 0.22  # v2 자유 이동: 옛 길(간선)은 참고용으로 희미하게
+			draw_line(_to_screen(DataDB.node_pos(e["a"])), _to_screen(DataDB.node_pos(e["b"])), col, 2.0)
+	# 강 건널 곳(다리·나루·여울목) — 강은 여기서만 건넘
+	for cr in FreePath.crossings(region_view):
+		var cp := _to_screen(cr["pos"])
+		var ckind := String(cr["kind"])
+		var nm := String(cr.get("name", ""))
+		var bev := _bridge_event(String(cr.get("node", "")))  # 이벤트 동안 놓인 배다리
+		if not bev.is_empty():
+			ckind = "다리"
+			nm = String(bev.get("label", "배다리"))
+		var kc: Color = {"다리": Color(0.55, 0.35, 0.15), "나루": Color(0.15, 0.4, 0.75), "여울": Color(0.3, 0.65, 0.7)}.get(ckind, Color.WHITE)
+		draw_rect(Rect2(cp - Vector2(13, 6), Vector2(26, 12)), kc)
+		draw_rect(Rect2(cp - Vector2(13, 6), Vector2(26, 12)), Color(0.15, 0.08, 0.02), false, 2.0)
+		if nm != "":
+			draw_string_outline(font, cp + Vector2(-30, -12), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 4, Color(0.1, 0.06, 0.02))
+			draw_string(font, cp + Vector2(-30, -12), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 0.95, 0.8))
+		elif zoom >= 1.4:
+			draw_string(font, cp + Vector2(-14, -10), String(cr["kind"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 0.95, 0.8))
 	# 경로 미리보기: 주황 펄스 점선
 	var pulse := 0.6 + 0.4 * sin(t * 5.0)
 	for leg in path:
@@ -259,6 +353,13 @@ func _draw_region() -> void:
 		if DataDB.region_of_node(String(leg["from"])) != DataDB.region_of_node(String(leg["to"])):
 			b = a + (b - a).normalized() * 60.0
 		_dashed(a, b, Color(1.0, 0.55, 0.1, pulse), 6.0, fmod(t * 60.0, 24.0))
+	if free_pts.size() >= 2 and region_view == GameState.current_region:
+		for i in range(1, free_pts.size()):
+			_dashed(_to_screen(free_pts[i - 1]), _to_screen(free_pts[i]), Color(1.0, 0.55, 0.1, pulse), 6.0, fmod(t * 60.0, 24.0))
+		if free_target != Vector2.INF:
+			var ft := _to_screen(free_target)
+			draw_line(ft, ft + Vector2(0, -34), Color(0.3, 0.15, 0.05), 3)
+			draw_colored_polygon(PackedVector2Array([ft + Vector2(0, -34), ft + Vector2(22, -27), ft + Vector2(0, -20)]), Color(0.95, 0.4, 0.1))
 	var targets := []
 	for qid in GameState.active_quests.keys():
 		targets.append(DataDB.node_of(RouteQueue.current_target(qid)))
@@ -267,10 +368,18 @@ func _draw_region() -> void:
 			targets.append(String(EventSystem.current_stage(eid).get("node", "")))
 	for n in vis.values():
 		var p := _to_screen(DataDB.node_pos(n["id"]))
+		if HiddenSystem.is_sighted(n["id"]):  # 위치만 아는 은닉지: 물음표 핀
+			var qp := _to_screen(DataDB.node_pos(n["id"]))
+			var ok := HiddenSystem.missing(n["id"]).is_empty()
+			draw_circle(qp + Vector2(0, -22), 18, Color(0.95, 0.75, 0.2) if ok else Color(0.55, 0.5, 0.45))
+			draw_arc(qp + Vector2(0, -22), 18, 0, TAU, 24, Color(0.25, 0.15, 0.05), 3)
+			draw_string(font, qp + Vector2(-7, -13), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color(0.2, 0.1, 0.02))
+			continue
 		var mk := Assets.node_marker(String(n["type"]))
 		var col := _type_color(String(n["type"]))
-		if mk:
-			draw_texture_rect(mk, Rect2(p - Vector2(16, 16), Vector2(32, 32)), false)
+		if mk:  # v2 핀 마커: 핀 끝이 노드 위치에 오도록, 크게
+			var pin := 52.0 * clampf(zoom, 0.8, 1.4)
+			draw_texture_rect(mk, Rect2(p - Vector2(pin / 2.0, pin * 0.92), Vector2(pin, pin)), false)
 		else:
 			draw_circle(p, 9 * clampf(zoom, 1, 1.6), col)
 		if n.get("hidden", false):
@@ -279,11 +388,23 @@ func _draw_region() -> void:
 			draw_arc(p, 16 + sin(t * 4.0) * 2.0, 0, TAU, 24, Color(1, 0.8, 0.1), 3)
 		if n["id"] == dest:
 			draw_arc(p, 20, 0, TAU, 24, Color(1, 0.5, 0.1), 3)
-		if zoom >= 1.4 or String(n["type"]) == "city" or n["id"] == snap_node:
-			draw_string(font, p + Vector2(12, 6), n["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.12, 0.08, 0.04))
+		if zoom >= 0.9 or String(n["type"]) == "city" or n["id"] == snap_node:  # v2: 이름은 늘 보이게, 흰 테두리 글씨
+			var nm := String(n["name"])
+			var lp := p + Vector2(-nm.length() * 8.0, 26)
+			draw_string_outline(font, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, 6, Color(1, 1, 1, 0.95))
+			draw_string(font, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(0.15, 0.1, 0.05))
+		if n.has("crossing"):  # v3 실제 나루·다리: 이름 아래 작은 표찰(강은 여기서만 건넘)
+			var ck := String(n["crossing"].get("kind", ""))
+			if not _bridge_event(String(n["id"])).is_empty():
+				ck = "배다리"
+			var tag := "%s · %s" % [ck, String(n["crossing"].get("river", ""))]
+			var tp := p + Vector2(-tag.length() * 6.5, 46)
+			var tc: Color = Color(0.15, 0.4, 0.75) if ck == "나루" else Color(0.55, 0.35, 0.15)
+			draw_rect(Rect2(tp + Vector2(-6, -15), Vector2(tag.length() * 13.0 + 12, 20)), tc)
+			draw_string(font, tp, tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 0.97, 0.9))
 		if n.has("border_to"):
 			draw_string(font, p + Vector2(12, 24), "→ " + ", ".join(PackedStringArray(n["border_to"].map(func(r): return DataDB.display_name(String(r))))), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.5, 0.1, 0.1))
-	var here := traveler.pos if traveler and traveler.moving else DataDB.node_pos(GameState.current_node)
+	var here := traveler.pos if traveler and traveler.moving else GameState.here_pos()
 	if region_view == GameState.current_region:
 		var hp := _to_screen(here)
 		draw_circle(hp, 12, Color(0.9, 0.1, 0.1))
@@ -294,7 +415,7 @@ func _draw_region() -> void:
 		draw_colored_polygon(PackedVector2Array([sp + Vector2(0, -42), sp + Vector2(26, -34), sp + Vector2(0, -26)]), Color(0.85, 0.15, 0.1))
 		var n2 := DataDB.get_row(snap_node)
 		draw_string(font, sp + Vector2(30, -30), "%s [%s]" % [n2["name"], n2.get("type_label", "")], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0.1, 0.05, 0.0))
-	draw_string(font, Vector2(20, 36), "%s — 줌 %d%% (휠) · 드래그 이동 · 노드 클릭으로 목적지" % [DataDB.display_name(region_view), int(zoom * 100)], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 0.9, 0.7))
+	draw_string(font, Vector2(20, 36), "%s — 줌 %d%% (휠) · 드래그 이동 · 오른쪽 클릭 = 그곳으로 이동 · 왼쪽 클릭 = 경로 보기" % [DataDB.display_name(region_view), int(zoom * 100)], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 0.9, 0.7))
 
 
 func _dashed(a: Vector2, b: Vector2, col: Color, w: float, phase: float) -> void:
@@ -314,3 +435,13 @@ func _dashed(a: Vector2, b: Vector2, col: Color, w: float, phase: float) -> void
 func _type_color(t_: String) -> Color:
 	return {"city": Color(0.7, 0.1, 0.1), "town": Color(0.2, 0.3, 0.7), "station": Color(0.5, 0.3, 0.1), "temple": Color(0.8, 0.55, 0.1),
 		"spring": Color(0.2, 0.6, 0.8), "fort": Color(0.3, 0.3, 0.3), "beacon": Color(0.95, 0.35, 0.05), "hazard": Color(0.5, 0.0, 0.3)}.get(t_, Color(0.55, 0.2, 0.6))
+
+
+## 나루 노드에 이벤트 배다리가 놓여 있으면 그 정보({id, kind, label, note}), 아니면 {}
+func _bridge_event(nid: String) -> Dictionary:
+	if nid == "":
+		return {}
+	var ev: Dictionary = DataDB.get_row(nid).get("crossing", {}).get("event", {})
+	if ev.is_empty() or not EventSystem.is_active(String(ev.get("id", ""))):
+		return {}
+	return ev

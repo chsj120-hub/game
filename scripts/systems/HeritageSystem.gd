@@ -66,7 +66,7 @@ static func can_visit(her_id: String) -> String:
 	var ll := lore_lock(her_id)
 	if ll != "":
 		return ll
-	if int(gs.investigate_retry.get(gs.current_node, 0)) > gs.minutes:
+	if int(gs.investigate_retry.get(her_id, 0)) > gs.minutes:  # [M8] 같은 거점의 다른 유산은 막지 않음
 		return "조사 흔적이 흐트러졌습니다 — 반나절 뒤 다시 시도하세요."
 	var mg := required_minigame(her)
 	if mg != "" and bool(DataDB.minigame(mg).get("params", {}).get("requires_water_mount", false)) and not gs.has_water_mount():
@@ -83,7 +83,7 @@ static func visit(her_id: String, ok: bool) -> String:
 	var her := DataDB.get_row(her_id)
 	var xs: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {})
 	if not ok:
-		gs.investigate_retry[gs.current_node] = gs.minutes + 720
+		gs.investigate_retry[her_id] = gs.minutes + 720
 		gs.note("조사 실패… 반나절 뒤 다시 도전할 수 있습니다(영구 손실 없음).")
 		return ""
 	gs.heritage_state[her_id] = "pending"
@@ -91,7 +91,7 @@ static func visit(her_id: String, ok: bool) -> String:
 	var disc := Balance.heritage_reward(her, "discover", "", gs.rank, gs.party_knowledge(), gs.rng)
 	var dg := gs.add_reputation(disc, String(her["region"]))
 	gs.note("답사 명성 +%d (보상 선택과 무관)" % dg)
-	var aff := {"temple": "bul", "stupa": "bul", "seowon": "yu", "shrine": "seon", "tomb": "yu"}.get(String(her.get("node_type", "")), "sa")
+	var aff: String = {"temple": "bul", "stupa": "bul", "seowon": "yu", "shrine": "seon", "tomb": "yu"}.get(String(her.get("node_type", "")), "sa")
 	if String(her.get("faction", "")) in ["yu", "bul", "seon"]:  # 국가유산 448: 유·불·선 계열
 		aff = String(her["faction"])
 	gs.add_knowledge_xp(aff, int(xs.get("heritage_visit_affinity", 40)))

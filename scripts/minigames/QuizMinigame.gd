@@ -62,12 +62,14 @@ func _pick(opt: int) -> void:
 	_show()
 
 
-func _gui_input(ev: InputEvent) -> void:
+func _input(ev: InputEvent) -> void:  # [M9] 보기 버튼에 포커스가 있어도 숫자키가 먹게
+	if not is_visible_in_tree():
+		return
 	if ev is InputEventKey and ev.pressed and not ev.echo:
 		var k: int = ev.keycode - KEY_1
 		if k >= 0 and k < order.size():
 			_pick(order[k])
-			accept_event()
+			get_viewport().set_input_as_handled()
 
 
 func _draw_game() -> void:

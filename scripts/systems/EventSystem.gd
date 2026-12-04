@@ -53,6 +53,8 @@ static func check_triggers() -> void:
 		var t: Dictionary = e.get("trigger", {})
 		if t.has("region") and gs.current_region != String(t["region"]):
 			continue
+		if t.has("scenario") and gs.scenario_id != String(t["scenario"]):
+			continue  # 시나리오 전용(예: 김만덕 편 = 정조 시대)
 		if gs.rank < int(t.get("rank_min", 1)):
 			continue
 		if t.has("solar_terms") and not (gs.solar_term() in t["solar_terms"]):
@@ -194,3 +196,14 @@ static func daily(d: int) -> void:
 				gs.codex_add(eid, String(dd.get("lore", "역사")))
 			if String(eid) == "ev_yagwanggwi":  # 해마다 반복되는 세시 설화
 				gs.events_state.erase(eid)
+
+
+## [H7] 진행 중인 봉쇄 이벤트의 우회로를 다시 놓는다(불러오기 직후). 메시지 없이
+static func rebuild_runtime_links() -> void:
+	for eid in GameState.events_state.keys():
+		if not is_active(String(eid)):
+			continue
+		var b: Dictionary = DataDB.get_row(String(eid)).get("blockade", {})
+		if b.has("detour"):
+			var dt: Dictionary = b["detour"]
+			DataDB.add_runtime_link(String(dt["a"]), String(dt["b"]), {"li": 0.0, "terrain": "water", "kind": "ferry", "fare": int(dt.get("fare", 0)), "days": int(dt.get("days", 1)), "wind": false})

@@ -6,9 +6,12 @@ extends Control
 
 signal command(cmd: String)
 
-const LIFE := [["camp", "야 영"], ["search", "탐 색"], ["gather", "채 집"], ["hunt", "사 냥"]]
-const DOCK := [["map", "지도 (대동여지도)"], ["bag", "배낭 (인벤토리)"], ["equip", "장착 (5슬롯+동료)"], ["codex", "도감 (3중 분류)"]]
-const SYS := [["here", "거점 시설"], ["event", "이벤트"], ["quest", "퀘스트"], ["craft", "제작"], ["party", "동료·막사"], ["knowledge", "지식"], ["stop", "정지(Space)"], ["ff", "빨리 ×N"], ["help", "도움말"], ["settings", "설정"]]
+## v2 3구역: ① 인물 정보 ② 생활·이동(맵 상호작용) ③ 시스템 메뉴 — 각 구역은 한지 창(나무 틀)으로 묶음
+const LIFE := [["camp", "야영"], ["search", "탐색"], ["gather", "채집"], ["hunt", "사냥"]]
+const MOVE := [["map", "지도"], ["here", "거점"], ["event", "이벤트"], ["stop", "정지"], ["ff", "빨리"]]
+const SYSM := [["bag", "배낭"], ["equip", "장착"], ["codex", "도감"], ["quest", "퀘스트"], ["craft", "제작"], ["party", "동료·막사"], ["knowledge", "지식"], ["help", "도움말"], ["settings", "설정"]]
+const SEC_W := 628.0
+const SEC_H := 348.0
 
 var status_box: RichTextLabel
 var title_label: RichTextLabel
@@ -19,102 +22,113 @@ var buttons: Array = []
 
 
 func _ready() -> void:
-	var bg := ColorRect.new()
+	var bg := ColorRect.new()  # 구역 사이 짙은 나무 바탕
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var tex := Assets.tex("res://assets/ui/panels/dashboard_frame.png")
-	if tex:
-		var tr := TextureRect.new()
-		tr.texture = tex
-		tr.set_anchors_preset(Control.PRESET_FULL_RECT)
-		tr.stretch_mode = TextureRect.STRETCH_SCALE
-		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(tr)
-	else:
-		var mat := ShaderMaterial.new()
-		mat.shader = load("res://shaders/hanji.gdshader")
-		bg.material = mat
-		add_child(bg)
-	# ① 아바타
+	bg.color = Color(0.33, 0.21, 0.12)
+	add_child(bg)
+	var s1 := _section(0, "인물")
+	var s2 := _section(1, "생활 · 이동")
+	var s3 := _section(2, "시스템")
+	# ① 인물 정보: 초상 · 칭호 · 상태 막대 · 상태 글
 	portrait = Control.new()
-	portrait.position = Vector2(16, 16)
-	portrait.size = Vector2(230, 328)
+	portrait.position = Vector2(26, 26)
+	portrait.size = Vector2(176, 296)
 	portrait.draw.connect(_draw_portrait)
-	add_child(portrait)
+	s1.add_child(portrait)
 	title_label = RichTextLabel.new()
 	title_label.bbcode_enabled = true
-	title_label.position = Vector2(20, 262)
-	title_label.size = Vector2(222, 80)
+	title_label.position = Vector2(30, 262)
+	title_label.size = Vector2(172, 60)
 	title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_font(title_label, 16)
-	Assets.title(title_label, 22)  # 칭호·신분
-	add_child(title_label)
-	# ② 상태창
-	var y := 20.0
-	for k in [["hp", "체력(HP)", Color(0.75, 0.15, 0.1)], ["fatigue", "피로도", Color(0.55, 0.35, 0.1)], ["satiety", "포만감", Color(0.35, 0.55, 0.2)], ["weight", "배낭 무게", Color(0.35, 0.35, 0.5)]]:
+	_font(title_label, 14)
+	s1.add_child(title_label)
+	var y := 40.0
+	for k in [["hp", "체력", Color(0.75, 0.15, 0.1)], ["fatigue", "피로", Color(0.55, 0.35, 0.1)], ["satiety", "포만", Color(0.35, 0.55, 0.2)], ["weight", "짐 무게", Color(0.35, 0.35, 0.5)]]:
 		var l := Label.new()
-		l.position = Vector2(265, y)
-		l.add_theme_color_override("font_color", Color(0.15, 0.08, 0.03))
+		l.position = Vector2(216, y)
 		l.add_theme_font_size_override("font_size", 16)
 		l.text = k[1]
-		add_child(l)
+		s1.add_child(l)
 		var pb := ProgressBar.new()
-		pb.position = Vector2(360, y + 2)
-		pb.size = Vector2(280, 22)
+		pb.position = Vector2(288, y + 2)
+		pb.size = Vector2(300, 22)
 		pb.show_percentage = false
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = k[2]
+		sb.set_corner_radius_all(6)
 		pb.add_theme_stylebox_override("fill", sb)
-		add_child(pb)
+		var sbg := StyleBoxFlat.new()
+		sbg.bg_color = Color(0.4, 0.32, 0.24, 0.35)
+		sbg.set_corner_radius_all(6)
+		pb.add_theme_stylebox_override("background", sbg)
+		s1.add_child(pb)
 		var v := Label.new()
-		v.position = Vector2(360, y)
-		v.size = Vector2(280, 24)
+		v.position = Vector2(288, y)
+		v.size = Vector2(300, 24)
 		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_theme_color_override("font_color", Color.WHITE)
-		v.add_theme_font_size_override("font_size", 15)
-		add_child(v)
+		v.add_theme_font_size_override("font_size", 14)
+		s1.add_child(v)
 		bars[k[0]] = [pb, v]
-		y += 32
+		y += 30
 	status_box = RichTextLabel.new()
 	status_box.bbcode_enabled = true
-	status_box.position = Vector2(265, y + 4)
-	status_box.size = Vector2(380, 340 - y)
+	status_box.position = Vector2(216, y + 4)
+	status_box.size = Vector2(380, SEC_H - y - 30)
 	status_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_font(status_box, 16)
-	add_child(status_box)
-	# ③ 생활 스킬
-	var lg := VBoxContainer.new()
-	lg.position = Vector2(665, 18)
-	lg.add_theme_constant_override("separation", 8)
-	add_child(lg)
+	_font(status_box, 15)
+	s1.add_child(status_box)
+	# ② 생활·이동: 생활 스킬 4(크게) + 이동 5 + 기록창
+	var life := HBoxContainer.new()
+	life.position = Vector2(28, 40)
+	life.add_theme_constant_override("separation", 8)
+	s2.add_child(life)
 	for c in LIFE:
-		lg.add_child(_btn("[ %s ]" % c[1], c[0], Vector2(170, 72), 22))
-	# ④ 서브 메뉴 독
-	var dock := GridContainer.new()
-	dock.columns = 2
-	dock.position = Vector2(855, 18)
-	dock.add_theme_constant_override("h_separation", 8)
-	dock.add_theme_constant_override("v_separation", 8)
-	add_child(dock)
-	for c in DOCK:
-		dock.add_child(_btn("[%s]" % c[1], c[0], Vector2(250, 70), 18))
-	var sys := GridContainer.new()
-	sys.columns = 4
-	sys.position = Vector2(855, 170)
-	sys.add_theme_constant_override("h_separation", 6)
-	sys.add_theme_constant_override("v_separation", 6)
-	add_child(sys)
-	for c in SYS:
-		sys.add_child(_btn(c[1], c[0], Vector2(123, 44), 15))
+		life.add_child(_btn(c[1], c[0], Vector2(136, 64), 22))
+	var mv := HBoxContainer.new()
+	mv.position = Vector2(28, 112)
+	mv.add_theme_constant_override("separation", 6)
+	s2.add_child(mv)
+	for c in MOVE:
+		mv.add_child(_btn(c[1], c[0], Vector2(108, 44), 16))
 	log_box = RichTextLabel.new()
-	log_box.position = Vector2(1380, 16)
-	log_box.size = Vector2(525, 328)
+	log_box.position = Vector2(30, 166)
+	log_box.size = Vector2(SEC_W - 60, SEC_H - 192)
 	log_box.scroll_following = true
-	_font(log_box, 15)
-	add_child(log_box)
+	_font(log_box, 14)
+	s2.add_child(log_box)
+	# ③ 시스템 메뉴: 3×3
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.position = Vector2(34, 44)
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 10)
+	s3.add_child(grid)
+	for c in SYSM:
+		grid.add_child(_btn(c[1], c[0], Vector2(178, 78), 20))
 	GameState.stats_changed.connect(_queue_refresh)
 	GameState.log_message.connect(_on_log)
 	refresh()
+
+
+## 구역 하나: 한지 창(나무 틀) + 위쪽 가운데 작은 제목
+func _section(i: int, title: String) -> Panel:
+	var p := Panel.new()
+	p.position = Vector2(6 + i * (SEC_W + 8), 6)
+	p.size = Vector2(SEC_W, SEC_H)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_theme_stylebox_override("panel", Assets.panel_style("hud", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
+	add_child(p)
+	var t := Label.new()
+	t.text = title
+	t.position = Vector2(0, 2)
+	t.size = Vector2(SEC_W, 24)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.add_theme_font_size_override("font_size", 15)
+	t.add_theme_color_override("font_color", Color(1, 0.88, 0.55))  # 나무 틀 위 금빛 제목
+	p.add_child(t)
+	return p
 
 
 ## 기록창: 설정의 보관 줄 수를 넘으면 오래된 줄부터 지운다
@@ -135,6 +149,7 @@ func _btn(text: String, cmd: String, sz: Vector2, fs: int) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = sz
+	b.clip_text = true  # v2: 나무판 여백 때문에 칸을 넘지 않게
 	b.add_theme_font_size_override("font_size", fs)
 	b.pressed.connect(func(): command.emit(cmd))
 	buttons.append(b)
@@ -197,14 +212,20 @@ func refresh() -> void:
 func _draw_portrait() -> void:
 	var p := portrait
 	var gs := GameState
-	p.draw_rect(Rect2(Vector2.ZERO, p.size), Color(0.3, 0.2, 0.12))
-	p.draw_rect(Rect2(Vector2(6, 6), p.size - Vector2(12, 12)), Color(0.88, 0.82, 0.68))
+	p.draw_rect(Rect2(Vector2(0, 0), Vector2(p.size.x, p.size.y - 62)), Color(0.45, 0.3, 0.16))
+	p.draw_rect(Rect2(Vector2(4, 4), Vector2(p.size.x - 8, p.size.y - 70)), Color(0.36, 0.66, 0.66))
 	var sc: Dictionary = DataDB.get_row(gs.scenario_id) if gs.scenario_id != "" else {}
-	var tex: Texture2D = Assets.tex(String(sc["portrait"])) if sc.has("portrait") else null
+	var path := String(sc.get("portrait", "res://assets/portraits/hero_%s.png" % gs.class_id))
+	# HUD 는 도트 반신(portraits/hud/), 없으면 대화용 일러스트
+	var tex: Texture2D = Assets.tex(path.replace("/portraits/", "/portraits/hud/"))
 	if tex == null:
-		tex = Assets.portrait("hero_" + gs.class_id)
+		tex = Assets.tex(path)
 	if tex:
-		p.draw_texture_rect(tex, Rect2(Vector2(10, 10), Vector2(210, 240)), false)
+		var box := Rect2(Vector2(4, 4), Vector2(p.size.x - 8, p.size.y - 70))
+		var ts := tex.get_size()
+		var sc2 := maxf(box.size.x / ts.x, box.size.y / ts.y)  # 칸을 꽉 채우고 위쪽(얼굴) 기준으로 자름
+		var src := Rect2(Vector2((ts.x - box.size.x / sc2) / 2.0, 0), box.size / sc2)
+		p.draw_texture_rect_region(tex, box, src)
 	else:
 		var cx := p.size.x / 2.0
 		p.draw_colored_polygon(PackedVector2Array([Vector2(cx - 70, 250), Vector2(cx - 50, 150), Vector2(cx + 50, 150), Vector2(cx + 70, 250)]), Color(0.93, 0.92, 0.88))

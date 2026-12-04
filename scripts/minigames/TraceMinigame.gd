@@ -86,6 +86,8 @@ func _gui_input(ev: InputEvent) -> void:
 		for i in _count():
 			if ev.position.distance_to(_pt(i)) <= radius:
 				_visit(i)
+				if not drawing or done:  # [M9] 실패 리셋·완료 직후 남은 점을 더 방문하지 않음
+					break
 		accept_event()
 
 

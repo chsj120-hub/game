@@ -2,7 +2,13 @@
 
 모든 prompt = 본문 + 복식 고증(인물) + 공통 스타일 + 규격 꼬리. negative 열은 생성기의 negative prompt 칸에 넣는다.
 
-공통 스타일: `Joseon-era Korean ink-and-wash painting (sumukchaesaek) on aged hanji mulberry paper, muted mineral pigments (malachite green, azurite blue, ochre, cinnabar red, ink black), confident brush strokes with dry-brush texture, soft paper grain, restrained palette, in the manner of Kim Hong-do and Jeong Seon`
+화풍(v2, 2026-12-01): 수묵·동양화는 참고만. 종류별 3트랙 — tools/prompt_lib.py style(kind)
+
+- 도트(icon·sprite·marker·battle_bg·parallax): `cute high-resolution pixel art game sprite, crisp clean pixels like an upscaled 64x64 sprite, bold dark outline, bright saturated colors with soft two-step shading, light from the upper left, friendly cozy RPG look, Korean Joseon-era subject drawn accurately`
+- 일러스트(portrait·scene·minigame): `high-quality mobile game character illustration, clean line art and vivid cel shading, semi-realistic anime style, bright saturated palette of clear sky blue, fresh green, indigo navy and tangerine orange accents, matches a cute pixel-art game, historically accurate Joseon costume`
+- 지도(region_map·overworld): `bright cute game world map, top-down view, soft painted terrain with clear readable shapes, green plains, darker green mountains with simple ridges, blue rivers and sea with a light shoreline band, same palette as a cute pixel-art RPG`
+
+기준 이미지 assets/concept/anchors/ 를 참조 이미지로 함께 넣는다(Gemini → ComfyUI FLUX.2 Klein). 애매한 아이콘은 v2/*.csv 의 tool=gemini.
 
 | 배치 | 건수 |
 |---|---|
@@ -16,7 +22,7 @@
 | icons_material.csv | 28 |
 | icons_mount.csv | 10 |
 | icons_recipe.csv | 88 |
-| icons_record.csv | 425 |
+| icons_record.csv | 433 |
 | icons_shoes.csv | 15 |
 | icons_specialty.csv | 193 |
 | icons_weapon.csv | 90 |
@@ -31,3 +37,4 @@
 | portraits_npc.csv | 10 |
 | scenes.csv | 15 |
 | sprites.csv | 73 |
+| sprites_enemy.csv | 27 |

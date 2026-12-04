@@ -1,31 +1,58 @@
 """이미지 생성 프롬프트 공통 문구 · 복식 고증 사전 (gen_asset_manifest.py 가 사용).
 
-프롬프트 = [종류별 본문] + [복식 고증(인물만)] + STYLE_COMMON + [종류별 규격 꼬리]   /   negative = NEG_COMMON + 종류별 추가
+프롬프트 = [종류별 본문] + [복식 고증(인물만)] + style(kind) + [종류별 규격 꼬리]   /   negative = neg(kind) + 종류별 추가
+화풍 3트랙(도트/일러스트/지도)은 kind 로 고른다.
 배경 연도: 1861년(철종 12, 대동여지도 간행). 1861년 이전 시대 인물은 그 시대 복식을 쓴다.
 """
 
-STYLE_COMMON = ("Joseon-era Korean ink-and-wash painting (sumukchaesaek) on aged hanji mulberry paper, "
-                "muted mineral pigments (malachite green, azurite blue, ochre, cinnabar red, ink black), "
-                "confident brush strokes with dry-brush texture, soft paper grain, restrained palette, "
-                "in the manner of Kim Hong-do and Jeong Seon")
+# ── v2 화풍(2026-12-01 확정) ─────────────────────────────────
+# 수묵·동양화·한지 질감은 '참고'만. 실제 그림은 아이들이 자주 하는 게임 느낌(어른도 함께 즐기는 수준).
+#  · 도트 트랙: 길 이동·전투·거점 아이콘·아이템·도감 — 귀여운 고해상 픽셀 아트
+#  · 일러스트 트랙: 대화·거점 진입 화면 — 대항해시대/세일링 에라식 고화질 캐릭터, 밝은 셀 채색(도트와 어울리게)
+#  · 지도 트랙: 지형 마스크로 그린 밝은 게임 월드맵(산·강·바다가 한눈에)
+# 기준 이미지: assets/concept/anchors/ (docs/아트_컨셉_v2.md · docs/Gemini_기준이미지_프롬프트.md)
+STYLE_PIXEL = ("cute high-resolution pixel art game sprite, crisp clean pixels like an upscaled 64x64 sprite, bold dark outline, "
+               "bright saturated colors with soft two-step shading, light from the upper left, friendly cozy RPG look, "
+               "Korean Joseon-era subject drawn accurately")
+STYLE_ILLUST = ("high-quality mobile game character illustration, clean line art and vivid cel shading, semi-realistic anime style, "
+                "bright saturated palette of clear sky blue, fresh green, indigo navy and tangerine orange accents, "
+                "matches a cute pixel-art game, historically accurate Joseon costume")
+STYLE_MAP = ("bright cute game world map, top-down view, soft painted terrain with clear readable shapes, "
+             "green plains, darker green mountains with simple ridges, blue rivers and sea with a light shoreline band, "
+             "same palette as a cute pixel-art RPG")
+KIND_STYLE = {"icon": STYLE_PIXEL, "sprite": STYLE_PIXEL, "marker": STYLE_PIXEL, "battle_bg": STYLE_PIXEL, "parallax": STYLE_PIXEL,
+              "portrait": STYLE_ILLUST, "scene": STYLE_ILLUST, "minigame": STYLE_ILLUST, "region_map": STYLE_MAP, "overworld": STYLE_MAP}
+STYLE_COMMON = STYLE_PIXEL  # 옛 호출 호환
 
-NEG_COMMON = ("photorealistic, 3d render, anime, chibi, western fantasy, neon, glossy plastic, text, watermark, signature, "
+NEG_COMMON = ("ink wash painting, sumi-e, oriental brush painting, hanji paper texture, aged paper, muted desaturated colors, sepia, "
+              "photorealistic, 3d render, western fantasy, neon, text, watermark, signature, "
               "modern clothing, Chinese Qing costume, Manchu queue hairstyle, Japanese kimono, samurai armor, hakama, "
-              "hanfu with crossed wide sleeves of Ming court, Japanese katana")
+              "hanfu with crossed wide sleeves of Ming court, Japanese katana, Japanese torii gate, Japanese castle")
+NEG_TRACK = {STYLE_PIXEL: "blurry, painterly brush strokes, gradient noise, realistic proportions",
+             STYLE_ILLUST: "pixel art, chibi, flat lifeless colors, extra fingers, deformed hands",
+             STYLE_MAP: "labels, grid lines, perspective"}
+
+
+def style(kind: str) -> str:
+    return KIND_STYLE.get(kind, STYLE_PIXEL)
+
+
+def neg(kind: str) -> str:
+    return NEG_COMMON + ", " + NEG_TRACK[style(kind)]
+
 
 # 종류별 규격 꼬리(구도·비율) 와 negative 추가분
 KIND_TAIL = {
-    "icon":       ("single object centered, plain warm hanji background, soft ambient occlusion, clean silhouette, game item icon, 1:1 --ar 1:1 --style raw", "multiple objects, hands, cluttered background"),
-    "portrait":   ("half-length portrait, three-quarter view, calm dignified expression, plain hanji background with faint ink wash, 4:5 --ar 4:5 --style raw", "extra fingers, deformed hands, multiple people"),
-    "region_map": ("top-down cartographic view in the style of the 1861 Daedongyeojido woodblock map, mountain ranges as sawtooth ridges, rivers as double lines, "
-                   "follow the provided relief guide exactly for coastline and ridges, no labels, 16:9 --ar 16:9 --style raw", "perspective view, labels, grid lines, compass rose, modern roads"),
-    "parallax":   ("horizontal seamless side-scrolling layer, left and right edges tile, transparent sky above the layer, 8:3 --ar 8:3 --style raw", "characters, buildings in the foreground unless stated, vignette"),
-    "battle_bg":  ("wide side-view battle stage, clear flat ground band in the lower third for characters, 8:3 --ar 8:3 --style raw", "characters, text"),
-    "sprite":     ("full body side view facing right, walking cycle reference sheet, 8 frames in one row, consistent proportions, transparent background --ar 8:1 --style raw", "background scenery, cropped feet"),
-    "marker":     ("small emblem icon, bold readable silhouette at 64px, thick ink outline, transparent background, 1:1 --ar 1:1 --style raw", "fine detail, text"),
-    "overworld":  ("whole Korean peninsula in the style of the Daedongyeojido, vertical composition, eight provinces subtly tinted, 7:10 --ar 7:10 --style raw", "labels, modern borders"),
-    "minigame":   ("flat frontal composition filling the frame, even lighting, 1:1 --ar 1:1 --style raw", "text, frame border"),
-    "scene":      ("visual-novel background, eye-level wide establishing shot, empty of people, lower quarter kept calm for a dialogue box, 16:9 --ar 16:9 --style raw", "people, characters, text, UI"),
+    "icon":       ("single object centered, no base or floor, plain flat single-color background for easy cutout, clean silhouette, game item icon, 1:1", "multiple objects, hands, cluttered background"),
+    "portrait":   ("half-length bust for a dialogue screen, three-quarter view, expressive friendly face, plain white background for cutout, 4:5", "multiple people, cropped head"),
+    "region_map": ("follow the provided terrain mask exactly for coastline, mountains and rivers, no labels, no roads, 16:9", "compass rose, modern roads"),
+    "parallax":   ("horizontal seamless side-scrolling background panorama, left and right edges tile, clear sky, 8:3", "characters, vignette"),
+    "battle_bg":  ("wide side-view battle stage background, clear flat ground band in the lower third for characters, 8:3", "characters, text"),
+    "sprite":     ("full body side view, 4-frame animation in one row, 128x128 per frame, consistent proportions, plain flat background for cutout, 4:1", "background scenery, cropped feet"),
+    "marker":     ("small map emblem, bold readable silhouette at 64px, thick outline, plain flat background for cutout, 1:1", "fine detail, text"),
+    "overworld":  ("whole Korean peninsula, vertical composition, eight provinces subtly tinted, 7:10", "modern borders"),
+    "minigame":   ("flat frontal composition filling the frame, even lighting, 1:1", "text, frame border"),
+    "scene":      ("game base-entry background, eye-level wide establishing shot, empty of people, space left and right for standing characters, lower quarter kept calm for a dialogue box, 16:9", "people, characters, text, UI"),
 }
 
 # ── 복식 고증 ────────────────────────────────────────────────
@@ -95,7 +122,7 @@ ENEMY_DESC = {
     "en_jirisan_sanshin": "corrupted mountain god of Jirisan, old man with white beard, tiger companion, darkened aura",
     "en_gumiho": "Korean nine-tailed fox (gumiho) half transformed from a woman in hanbok",
     "en_cheolgwi": "iron-eating demon made of rusted iron plates", "en_bulgasari": "Bulgasari, iron-eating chimera with bear body, elephant nose, rhinoceros eyes",
-    "en_yeokcheon": "the heaven-defying demon lord, colossal shadow in ink with inverted taeguk",
+    "en_yeokcheon": "the heaven-defying demon lord, colossal dark shadow figure with an inverted taeguk emblem",
     "en_lava_serpent": "young imugi serpent of volcanic rock and lava", "en_imugi": "imugi, a great serpent that has not yet become a dragon, holding no pearl",
     "en_jeju_dochaebi": "Jeju island dochaebi goblin, small fiery sprite from Jeju folklore, black basalt stones around, playful and mischievous, not Japanese oni",
     "en_jeju_yeonggam": "Yeonggam, the Jeju dokkaebi deity of fishermen from the Yeonggam-nori shaman play, wearing a paper mask and ragged robe, torch-lit night beach",

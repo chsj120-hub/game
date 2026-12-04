@@ -71,6 +71,7 @@ static func tick(terrain: String) -> Dictionary:
 		f *= float(sv.get("hunger_fatigue_mult", 1.3))
 	f *= float(b.get("fatigue_gain_mult", 1.0)) * maxf(0.2, 1.0 + float(b.get("fatigue_gain", 0.0)))
 	f *= float(b.get("region_fatigue_gain_mult", 1.0))
+	f *= SideSystems.takbon_region_bonus()  # [M4] 권역 첩을 다 인출했으면 피로 누적 −5%
 	gs.fatigue = minf(100.0, gs.fatigue + f)
 	# 포만
 	var s := float(sv.get("satiety_per_tick", 2.5))
@@ -124,9 +125,9 @@ static func auto_eat() -> bool:
 static func eat(id: String) -> bool:
 	var r := DataDB.get_row(id)
 	var sat := float(r.get("satiety", r.get("effect", {}).get("satiety", 0)))
+	var fresh := float(GameState.freshness.get(id, 100.0)) / 100.0  # [M1] 마지막 1개는 remove_item 이 신선도 키를 지우므로 먼저 읽음
 	if sat <= 0 or not GameState.remove_item(id):
 		return false
-	var fresh := float(GameState.freshness.get(id, 100.0)) / 100.0
 	GameState.satiety = minf(100.0, GameState.satiety + sat * maxf(0.5, fresh))
 	GameState.note("%s 섭취 — 포만 %.0f" % [r.get("name", id), GameState.satiety])
 	var eff: Dictionary = r.get("effect", {})
@@ -227,6 +228,7 @@ static func rescue_to_inn() -> void:
 	if best != "":
 		gs.current_node = best
 		gs.inside_node = true
+		gs.field_pos = Vector2.INF  # [M2] 들판 상태 해제(INF = 거점 안)
 	gs.advance_minutes(720)
 	gs.note("쓰러져 %s 주막으로 후송되었습니다 (엽전 %d냥 분실)" % [DataDB.display_name(best), lost])
 	gs.node_changed.emit(gs.current_node)

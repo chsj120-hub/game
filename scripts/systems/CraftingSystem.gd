@@ -116,6 +116,17 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 		gs.note("제작 불가 (%s): %s" % [card["name"], err])
 		return err
 	var mult := 1.0 if card["kind"] == "unpack" else material_mult()
+	if card["kind"] == "repair":  # [H4] 엽전이 모자라면 재료를 쓰기 전에 멈춤
+		var rcost := int(float(DataDB.life_gear_repair.get("money", 20)) * (1.0 + gs.life_effect("gong", "repair_cost")))
+		if gs.money < rcost:
+			gs.note("행장 수선 불가: 엽전 부족 (%d냥 필요)" % rcost)
+			return "엽전 부족"
+		gs.spend_money(rcost)
+		gs.consume_materials(card.get("materials", []), mult)
+		for id in gs.life_gear.values():
+			gs.gear_durability[id] = int(DataDB.get_row(id).get("durability", 100))
+		gs.note("행장 수선 완료 (−%d냥)" % rcost)
+		return ""
 	gs.consume_materials(card.get("materials", []), mult)
 	if card["kind"] == "unpack":
 		gs.add_item(String(card["output"]), int(card["out_qty"]))

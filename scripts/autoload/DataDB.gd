@@ -28,6 +28,7 @@ const SHEETS := {
 	"21_minigames.json": ["minigames"],
 	"23_tutorial.json": ["scenarios", "steps", "help"],
 	"24_story.json": ["quests", "minigames"],
+	"25_townsfolk.json": ["roles"],
 }
 
 var overview: Dictionary = {}
@@ -78,7 +79,10 @@ func reload() -> void:
 	battle_minigames = docs.get("17_instances.json", {}).get("minigames", {})
 	classes_doc = docs.get("19_classes_knowledge.json", {})
 	category_reward_map = docs.get("01_heritage.json", {}).get("category_reward_map", {})
-	life_gear_repair = _read_json(DATA_DIR + "06_life_gear.json").get("repair", {})
+	life_gear_repair = docs.get("06_life_gear.json", {}).get("repair", {})  # [M10] 이미 읽은 문서 재사용
+	status_battle.clear()  # [M10] 재로드 시 지워진 상태이상이 남지 않게
+	status_field.clear()
+	field_buffs.clear()
 	var st := _read_json(DATA_DIR + "18_status_effects.json")
 	docs["18_status_effects.json"] = st
 	for s in st.get("battle", []):
@@ -151,9 +155,31 @@ func _link(a: String, b: String, attr: Dictionary) -> void:
 	graph[b].append(ba)
 
 
-## 이벤트 우회로 등 런타임 임시 간선
+## 이벤트 우회로 등 런타임 임시 간선(세이브 없음 → 불러오기 때 EventSystem.rebuild_runtime_links 로 다시 놓음)
+var _runtime_links: Array = []  ## [a, b] 쌍
+
+
 func add_runtime_link(a: String, b: String, attr: Dictionary) -> void:
-	_link(a, b, attr)
+	for l in _runtime_links:
+		if (l[0] == a and l[1] == b) or (l[0] == b and l[1] == a):
+			return  # 같은 우회로 두 번 놓지 않음
+	_link(a, b, dict_merge(attr, {"runtime": true}))
+	_runtime_links.append([a, b])
+
+
+## [H7] 런타임 우회로 전부 걷기(새 게임·불러오기)
+func clear_runtime_links() -> void:
+	for l in _runtime_links:
+		for k in [l[0], l[1]]:
+			if graph.has(k):
+				graph[k] = graph[k].filter(func(e): return not e.get("runtime", false))
+	_runtime_links.clear()
+
+
+static func dict_merge(a: Dictionary, b: Dictionary) -> Dictionary:
+	var o := a.duplicate()
+	o.merge(b, true)
+	return o
 
 
 # ---------------------------------------------------------------- 조회 API

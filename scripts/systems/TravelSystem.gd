@@ -187,6 +187,7 @@ static func arrive(node_id: String, enter: bool) -> void:
 	var gs := GameState
 	var prev_region := gs.current_region
 	gs.current_node = node_id
+	gs.field_pos = Vector2.INF
 	gs.current_region = DataDB.region_of_node(node_id)
 	gs.inside_node = enter
 	gs.decay_freshness()

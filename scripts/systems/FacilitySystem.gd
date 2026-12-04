@@ -29,6 +29,7 @@ static func actions(fac: String) -> Array:
 			out.append({"id": "takbon", "text": "대동여지도 판목 탁본 인출", "hint": SideSystems.takbon_can()})
 			out.append({"id": "seasonal", "text": "세시풍속 참여 (%s)" % gs.solar_term(), "hint": SideSystems.seasonal_available()})
 		"jumak":
+			out.append({"id": "rumor", "text": "주막 손님에게 소문 듣기", "hint": "1시간 · 숨은 곳의 '?' 와 소문"})
 			out.append({"id": "inn", "text": "온돌방 숙박(피로 완전 회복)", "hint": "여정 자동 기록" if gs.can_save_here() == "" else ""})
 			var se := gs.can_save_here()
 			out.append({"id": "save", "text": "여정 기록(저장)", "disabled": se != "", "hint": se})
@@ -82,7 +83,7 @@ static func actions(fac: String) -> Array:
 		"bounty":
 			out.append({"id": "bounty_board", "text": "토벌 현상수배", "hint": "%d건" % gs.bounties.size()})
 		"beacon":
-			out.append({"id": "beacon", "text": "봉화 점화(권역 은닉 노드 해금)", "hint": "완료" if gs.lit_beacons.has(gs.current_region) else ""})
+			# v3: 봉화 점화(권역 은닉지 일괄 해금) 삭제 — 봉수대는 일반 유적·풍경 노드로만 남김
 			out.append({"id": "takbon", "text": "판목 탁본 인출", "hint": SideSystems.takbon_can()})
 		"scenic":
 			out.append({"id": "hwacheop", "text": "화첩 기록(진경)", "hint": "%d건 가능" % SideSystems.hwacheop_available().size()})

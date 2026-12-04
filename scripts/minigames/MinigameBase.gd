@@ -108,7 +108,8 @@ func _draw() -> void:
 	draw_string(font, Vector2(40, 100), instruction, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(0.9, 0.9, 0.85))
 	var bar_w := size.x - 80.0
 	draw_rect(Rect2(40, 118, bar_w, 10), Color(0.2, 0.2, 0.2))
-	draw_rect(Rect2(40, 118, bar_w * clampf(time_left / time_limit, 0, 1), 10), Color(0.85, 0.3, 0.2))
+	if time_limit > 0.0:  # [M9] 0 나누기 방지
+		draw_rect(Rect2(40, 118, bar_w * clampf(time_left / time_limit, 0, 1), 10), Color(0.85, 0.3, 0.2))
 	draw_string(font, Vector2(size.x - 160, 60), "%.1f초" % maxf(time_left, 0), HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color.WHITE)
 	_draw_game()
 	if done:

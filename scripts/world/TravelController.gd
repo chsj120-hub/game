@@ -8,6 +8,7 @@ signal arrived(node_id: String, is_final: bool)
 signal encounter(waves: Array, near_node: String)
 signal stopped(reason: String)
 signal progress_changed
+signal arrived_field(pos: Vector2)  ## 자유 이동으로 들판의 한 지점에 도착
 
 const SETTLEMENT_TYPES := ["city", "town", "station", "temple", "spring", "fort"]
 
@@ -22,8 +23,16 @@ var walked_total: float = 0.0    ## 패럴랙스 스크롤용 누적 px
 var speed_now: float = 0.0
 var terrain_now: String = "road"
 var danger_now: float = 0.0
-var _mask_cache: Dictionary = {} ## region -> Image | null
+var _mask_cache: Dictionary = {} ## region -> Image | null  ([P2] 최근 MASK_CACHE_MAX 권역만 — 4K Image 하나가 ~33MB)
+const MASK_CACHE_MAX := 3
 var _minute_acc: float = 0.0
+# ---- 자유 이동(지도 오른쪽 클릭): 지형 마스크 A* 경로를 따라 걷는다
+var free_mode: bool = false
+var free_pts: PackedVector2Array = PackedVector2Array()
+var free_i: int = 0              ## 다음에 향할 점
+var free_dest: String = ""       ## 도착점이 거점이면 그 id
+var _reveal_acc: float = 0.0
+var _hinted: Dictionary = {}     ## 발견 조건이 안 맞는 은닉지 힌트를 한 번만
 
 
 ## 필드 행군 배율 (전투와 분리): 처음 길 ×field_pace_mult, 지나 본 간선 ×known_road_pace_mult
@@ -46,6 +55,7 @@ func px_per_li() -> float:
 
 
 func start(path: Array) -> void:
+	free_mode = false
 	legs = path
 	leg_i = 0
 	leg_px = 0.0
@@ -62,17 +72,34 @@ func stop(reason: String = "user") -> void:
 	if not moving:
 		return
 	moving = false
+	if free_mode:
+		GameState.field_pos = pos
+		if reason == "user":
+			GameState.note("긴급 정지 — 들판(%s 부근)에서 멈췄습니다." % DataDB.display_name(nearest_node()))
+		stopped.emit(reason)
+		return
 	if reason == "user":
 		GameState.note("긴급 정지 — 현 위치(%s 부근)에서 멈췄습니다." % DataDB.display_name(String(legs[leg_i]["from"]) if leg_i < legs.size() else GameState.current_node))
 	stopped.emit(reason)
 
 
 func resume() -> void:
+	if free_mode:
+		if free_i < free_pts.size():
+			moving = true
+		return
 	if leg_i < legs.size():
 		moving = true
 
 
 func remaining_li() -> float:
+	if free_mode:
+		var d := 0.0
+		var p := pos
+		for i in range(free_i, free_pts.size()):
+			d += p.distance_to(free_pts[i])
+			p = free_pts[i]
+		return d / px_per_li()
 	var t := 0.0
 	for i in range(leg_i, legs.size()):
 		t += float(legs[i].get("li", 0.0))
@@ -102,6 +129,10 @@ func _begin_leg() -> void:
 
 
 func _process(delta: float) -> void:
+	if free_mode:
+		if moving:
+			_process_free(delta)
+		return
 	if not moving or leg_i >= legs.size():
 		return
 	var leg := _leg()
@@ -168,6 +199,172 @@ func _reach_node(node_id: String) -> void:
 	_begin_leg()
 
 
+# ------------------------------------------------------------ 자유 이동
+## pts: 지도 좌표 경로(FreePath.find), dest_node: 도착점이 거점이면 그 id("" = 들판)
+func start_free(pts: PackedVector2Array, dest_node: String = "") -> void:
+	_ferried.clear()
+	_last_land = pts[0] if pts.size() > 0 else pos
+	if pts.size() < 2:
+		return
+	free_mode = true
+	legs = []
+	free_pts = pts
+	free_i = 1
+	free_dest = dest_node
+	pos = pts[0]
+	tick_acc = 0.0
+	moving = true
+	GameState.inside_node = false
+	GameState.field_pos = pos
+	var where := DataDB.display_name(dest_node) if dest_node != "" else "들판 (%s 부근)" % DataDB.display_name(nearest_node(pts[pts.size() - 1]))
+	GameState.note("행군 시작 — %s (%.0f리)" % [where, FreePath.length_li(pts)])
+
+
+## 가장 가까운 (보이는) 거점
+func nearest_node(p: Vector2 = Vector2.INF) -> String:
+	if p == Vector2.INF:
+		p = pos
+	var best := GameState.current_node
+	var bd := INF
+	for n in DataDB.nodes_in(GameState.current_region):
+		if not GameState.node_visible(n["id"]):
+			continue
+		var d := p.distance_to(DataDB.node_pos(n["id"]))
+		if d < bd:
+			bd = d
+			best = String(n["id"])
+	return best
+
+
+func _process_free(delta: float) -> void:
+	_sample_mask("free")
+	if terrain_now == "":
+		terrain_now = "road"
+	speed_now = SurvivalSystem.speed_now(terrain_now)
+	if speed_now <= 0.0:
+		stop("exhausted")
+		return
+	var mv: Dictionary = DataDB.overview.get("movement", {})
+	var step := speed_now * delta * fast_forward * float(mv.get("field_pace_mult", 1.0)) * float(Settings.get_value("march_speed"))
+	var left := step
+	var trail := PackedVector2Array([pos])  # 이번 프레임에 실제로 지나간 꺾은선(모퉁이 포함)
+	while left > 0.0 and free_i < free_pts.size():
+		var tgt := free_pts[free_i]
+		var d := pos.distance_to(tgt)
+		if d <= left:
+			pos = tgt
+			left -= d
+			free_i += 1
+		else:
+			pos = pos.move_toward(tgt, left)
+			left = 0.0
+		trail.append(pos)
+	_check_ferry(trail)
+	if not moving:
+		return
+	walked_total += step
+	tick_acc += step
+	_reveal_acc += step
+	_minute_acc += step / speed_now * float(mv.get("game_minutes_per_walk_second", 24))
+	if _minute_acc >= 1.0:
+		GameState.advance_minutes(int(_minute_acc))
+		_minute_acc -= float(int(_minute_acc))
+	if _reveal_acc >= px_per_li():  # 1리마다 근처 은닉지 확인
+		_reveal_acc = 0.0
+		_reveal_nearby()
+	var tick_px := float(DataDB.overview.get("survival", {}).get("tick_li", 10)) * px_per_li()
+	while tick_acc >= tick_px and moving:
+		tick_acc -= tick_px
+		_on_tick(nearest_node())
+	progress_changed.emit()
+	if not moving:
+		GameState.field_pos = pos
+		return
+	if free_i >= free_pts.size():
+		moving = false
+		if free_dest != "":
+			TravelSystem.arrive(free_dest, false)
+			arrived.emit(free_dest, true)
+		else:
+			GameState.field_pos = pos
+			_hinted.clear()
+			_reveal_nearby()
+			for n in DataDB.nodes_in(GameState.current_region):  # 도착한 자리가 막 발견한 은닉지면 그곳으로 진입
+				if n.get("hidden", false) and GameState.discovered.has(n["id"]) and pos.distance_to(DataDB.node_pos(n["id"])) <= 1.5 * px_per_li():
+					TravelSystem.arrive(String(n["id"]), false)
+					arrived.emit(String(n["id"]), true)
+					return
+			GameState.note("들판에 멈춰 섰습니다 — 가까운 거점: %s" % DataDB.display_name(nearest_node()))
+			arrived_field.emit(pos)
+
+
+var _ferried := {}  ## 이번 걸음에 이미 건넌 나루
+var _last_land := Vector2.INF  ## 나루 물 위가 아닌 마지막 위치
+
+
+## 걸어서 실제 나루(물 위)에 들어서면 뱃삯을 내고 배를 기다린다. 이벤트로 배다리가 놓였으면 무료·바로 건넘
+func _check_ferry(trail: PackedVector2Array) -> void:
+	var fid := ""
+	var from_pos := trail[0]
+	var hit := false
+	for si in range(1, trail.size()):  # 빨리 감기·프레임 끊김으로 한 번에 여러 칸·모퉁이를 지나도 놓치지 않게 꺾은선을 따라 8px 간격 검사
+		var a := trail[si - 1]
+		var b := trail[si]
+		var n := int(a.distance_to(b) / 8.0) + 1
+		for k in n + 1:
+			var sp := a.lerp(b, float(k) / n)
+			fid = FreePath.ferry_at(GameState.current_region, sp)
+			if fid != "" and not _ferried.has(fid):
+				hit = true
+				break
+			if fid == "":
+				_last_land = sp  # 나루 물 위에 들어서기 직전의 땅
+		if hit:
+			break
+	if not hit:
+		fid = ""
+	if fid == "" or _ferried.has(fid):
+		if FreePath.ferry_at(GameState.current_region, pos) == "":
+			_last_land = pos  # 나루 물 위가 아닌 마지막 자리(뱃삯이 없을 때 돌아올 곳)
+		return
+	_ferried[fid] = true
+	var c: Dictionary = DataDB.get_row(fid).get("crossing", {})
+	var ev: Dictionary = c.get("event", {})
+	if not ev.is_empty() and EventSystem.is_active(String(ev.get("id", ""))):
+		GameState.note("%s — %s" % [String(ev.get("label", "배다리")), String(ev.get("note", "뱃삯 없이 건넌다"))])
+		return
+	var cfg: Dictionary = DataDB.overview.get("movement", {}).get("ferry_fare", {})  # [H9] 00_overview 는 DataDB.overview
+	var fare := int(c.get("fare", cfg.get("default_fare", 5)))
+	if not GameState.spend_money(fare):
+		_ferried.erase(fid)  # 다음에 돈을 들고 오면 다시 탈 수 있게
+		pos = _last_land if _last_land != Vector2.INF else from_pos  # [H9] 강물 위에 서지 않고 물가로 돌아옴
+		moving = false
+		free_mode = false
+		GameState.field_pos = pos
+		GameState.note("%s 뱃삯 %d냥이 없어 건너지 못했습니다." % [String(c.get("label", "나루")), fare])
+		stopped.emit("ferry")
+		return
+	GameState.advance_minutes(int(cfg.get("wait_minutes", 40)))
+	GameState.note("%s에서 뱃삯 %d냥을 내고 배로 건넜다 (배 기다림 %d분)." % [String(c.get("label", "나루")), fare, int(cfg.get("wait_minutes", 40))])
+
+
+## 걸어가다 가까이 가면 은닉지를 발견: 반경 = 기본 + 사(士) 지식. 발견 방법이 [채집]·[야영] 등이면 힌트만
+func _reveal_nearby() -> void:
+	var cfg: Dictionary = DataDB.overview.get("movement", {}).get("free_reveal", {})
+	var sa := int(GameState.party_knowledge().get("sa", 0))
+	var rad := (float(cfg.get("radius_li", 4)) + float(cfg.get("radius_li_per_sa", 1)) * sa) * px_per_li()
+	for n in DataDB.nodes_in(GameState.current_region):
+		if not n.get("hidden", false) or GameState.discovered.has(n["id"]):
+			continue
+		if pos.distance_to(DataDB.node_pos(n["id"])) > rad:
+			continue
+		var nid := String(n["id"])
+		HiddenSystem.sight(nid, "걷다가 눈에 띈 곳: ")
+		if pos.distance_to(DataDB.node_pos(nid)) <= 1.5 * px_per_li() and not _hinted.has(nid):
+			_hinted[nid] = true  # 한 번 다가갈 때 한 번만 판정
+			HiddenSystem.try_discover(nid, "search")
+
+
 ## 행군 중 소문: 주변 은닉지를 탐색 없이 가끔 발견
 func _rumor() -> void:
 	var r: Dictionary = DataDB.overview.get("facilities", {}).get("rumor", {})
@@ -177,8 +374,7 @@ func _rumor() -> void:
 	for n in DataDB.nodes_in(GameState.current_region):
 		if n.get("hidden", false) and not GameState.discovered.has(n["id"]) and pos.distance_to(DataDB.node_pos(n["id"])) <= rad:
 			if GameState.rng.randf() < ch:
-				GameState.note("길손들의 소문 — 근처에 「%s」 이(가) 있다고 한다." % n["name"])
-				GameState.discover(n["id"])
+				HiddenSystem.add_rumor(String(n["id"]), "길손들의 소문:")
 			return
 
 
@@ -204,6 +400,12 @@ func _sample_mask(kind: String) -> void:
 			var tex: Texture2D = load(path)
 			img = tex.get_image()
 		_mask_cache[reg] = img
+		while _mask_cache.size() > MASK_CACHE_MAX:  # 가장 오래 전에 넣은 권역부터 해제
+			_mask_cache.erase(_mask_cache.keys()[0])
+	else:  # 최근 사용 순서로 맨 뒤에
+		var keep = _mask_cache[reg]
+		_mask_cache.erase(reg)
+		_mask_cache[reg] = keep
 	var im = _mask_cache[reg]
 	if im == null:
 		return

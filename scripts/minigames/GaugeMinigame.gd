@@ -38,7 +38,7 @@ func _tick(delta: float) -> void:
 	var d := sin(noise_t * 1.7) * 0.6 + sin(noise_t * 3.1 + 1.0) * 0.4
 	if balance_mode:  # 줄타기: 중심에서 멀어질수록 가속 (역진자)
 		vel += ((value - 50.0) * 0.06 + d * drift * 0.1 + push * control * 0.1) * delta * 10.0
-		vel *= 0.96
+		vel *= pow(0.96, delta * 60.0)  # [M9] 주사율과 무관한 감쇠
 		value += vel * delta
 	else:
 		value += (d * drift + push * control) * delta

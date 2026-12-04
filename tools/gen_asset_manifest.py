@@ -20,12 +20,12 @@ ASSETS = ROOT / "assets"
 SPEC = {
     "region_map":  {"size": "3840x2160", "format": "PNG 8-bit(팔레트) 무손실", "import": "Lossless, Filter Linear, Mipmaps off"},
     "region_mask": {"size": "3840x2160 (지도와 1:1)", "format": "PNG 24-bit RGB", "import": "Lossless, Filter Nearest, Mipmaps off, sRGB off",
-                    "channels": "R: 0–31 통행불가 · 32–95 수계 · 96–191 산악/고개 · 192–255 관로/평지 | G: 위험도 0–255 | B: ≥128 나루·도하 지점"},
+                    "channels": "R: 0–31 통행불가(바다·절벽) · 32–95 강·수계(못 건넘) · 96–191 산악/고개 · 192–255 관로/평지 | G: 위험도 0–255 | B: ≥128 여울목(강을 걸어 건너는 곳). 다리·나루는 길(간선)·나루터 시설에서 자동"},
     "overworld":   {"size": "1400x2000 권장(세로형 한반도)", "format": "PNG", "import": "Lossless"},
     "parallax":    {"size": "1920x720 가로 심리스(좌우 끝 연결)", "format": "PNG 32-bit(투명 상단)", "import": "Lossless, Repeat Enabled"},
-    "sprite":      {"size": "프레임 128x128, 가로 배열 8프레임(1024x128)", "format": "PNG 32-bit 투명", "import": "Lossless, Filter Nearest(도트) 또는 Linear(수묵)"},
-    "portrait":    {"size": "512x640 (HUD 210x240 · 전투 84x84 로 축소)", "format": "PNG 32-bit", "import": "Lossless"},
-    "icon":        {"size": "256x256 정사각, 단색 한지 배경", "format": "PNG 32-bit", "import": "Lossless, Mipmaps on"},
+    "sprite":      {"size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임", "format": "PNG 32-bit 투명", "import": "Lossless, Filter Nearest(도트)"},
+    "portrait":    {"size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/", "format": "PNG 32-bit 투명", "import": "Lossless"},
+    "icon":        {"size": "128x128 정사각, 투명 배경 도트", "format": "PNG 32-bit 투명", "import": "Lossless, Filter Nearest"},
     "marker":      {"size": "64x64", "format": "PNG 32-bit 투명", "import": "Lossless"},
     "ui_9patch":   {"size": "64x64 ~ 512x512 9-패치(여백 24px)", "format": "PNG 32-bit", "import": "Lossless"},
     "battle_bg":   {"size": "1920x720", "format": "PNG/WebP", "import": "Lossless"},
@@ -42,8 +42,7 @@ NPC_BUST = {"official": ("아전", "civil_official"), "monk": ("노승", "monk")
             "merchant": ("객주·장인", "merchant"), "shaman": ("무녀", "shaman"), "scholar": ("유생", "scholar"), "fisher": ("어부·뱃사람", "boatman"),
             "innkeeper": ("주모", "innkeeper"), "traveler": ("유람객", "scholar")}
 
-PROMPT = ("A museum-quality historical artifact illustration of {name_kr} ({category_sub}), crafted from {material}, dating back to {era} "
-          "Joseon Dynasty. " + PL.STYLE_COMMON + ", " + PL.KIND_TAIL["icon"][0])
+PROMPT = ("Game item icon of {name_kr} ({category_sub}), made of {material}, {era} Joseon Dynasty. " + PL.style("icon") + ", " + PL.KIND_TAIL["icon"][0])
 BATCH = {}   # batch 이름 → 행 목록
 
 
@@ -51,9 +50,9 @@ def bp(batch, kind, id_, path, name, body, costume_key=None, **extra):
     """배치 프롬프트 1행: 본문 + 복식 고증 + 공통 스타일 + 규격 꼬리 / negative."""
     tail, neg = PL.KIND_TAIL[kind]
     cos = PL.COSTUME.get(costume_key, "") if costume_key else ""
-    prompt = ", ".join(x for x in (body, cos, PL.STYLE_COMMON, tail) if x)
+    prompt = ", ".join(x for x in (body, cos, PL.style(kind), tail) if x)
     BATCH.setdefault(batch, []).append({"id": id_, "path": path, "kind": kind, "name_kr": name, "costume": costume_key or "",
-                                        "prompt": prompt, "negative": PL.NEG_COMMON + ", " + neg, **extra})
+                                        "prompt": prompt, "negative": PL.neg(kind) + ", " + neg, **extra})
 CAT_SUB = {"weapon": ("Ceremonial Sword", "Forged Steel with Gold Inlay"), "armor": ("Lamellar Armor", "Iron Scales and Leather"),
            "shoes": ("Traditional Boots", "Leather and Silk"), "accessory": ("Talisman Ornament", "Gilt Bronze and Silk Tassel"),
            "book": ("Ancient Historical Manuscript", "Mulberry Hanji Paper & Ink"), "record": ("Hanging Scroll Travelogue", "Hanji Scroll with Wooden Rollers"),
@@ -105,7 +104,7 @@ def main():
             bp("minigames_heritage", "minigame", hid, img, h.get("name", hid), f"frontal illustration of the Korean heritage artifact {h.get('name', hid)}")
     for c in load("19_classes_knowledge.json")["classes"]:
         cid = c["id"]
-        out.append(entry(f"res://assets/portraits/hero_{cid}.png", "portrait", f"주인공 {c['name']} 수묵 초상", cid))
+        out.append(entry(f"res://assets/portraits/hero_{cid}.png", "portrait", f"주인공 {c['name']} 대화 일러스트", cid))
         out.append(entry(f"res://assets/ui/class/{cid}.png", "icon", f"{c['name']} 직업 아이콘(48px 표시)", cid))
         ck = PL.HERO_COSTUME.get(cid)
         bp("portraits_hero", "portrait", f"hero_{cid}", f"res://assets/portraits/hero_{cid}.png", c["name"], f"protagonist, a young Joseon {c['name']} traveller of 1861", ck)
@@ -114,7 +113,7 @@ def main():
             bp("sprites", "sprite", f"hero_{cid}_{anim}", f"res://assets/characters/hero_{cid}/{anim}.png", f"{c['name']} {anim}",
                f"young Joseon {c['name']} traveller, {'walking' if anim == 'walk' else 'idle breathing'} animation", ck)
     for sc in load("23_tutorial.json")["scenarios"]:
-        out.append(entry(sc["portrait"], "portrait", f"시나리오 주인공 {sc['hero_name']} 수묵 초상", sc["id"]))
+        out.append(entry(sc["portrait"], "portrait", f"시나리오 주인공 {sc['hero_name']} 대화 일러스트", sc["id"]))
         bp("portraits_hero", "portrait", sc["id"], sc["portrait"], sc["hero_name"],
            f"portrait of {sc.get('prompt_who', sc['hero_name'])}", sc.get("costume"))
     for c in load("13_companions.json")["companions"]:
@@ -130,25 +129,29 @@ def main():
     for e in load("12_enemies.json")["enemies"]:
         out.append(entry(f"res://assets/portraits/{e['id']}.png", "portrait", f"적 {e['name']} (전투 슬롯)", e["id"]))
         bp("portraits_enemy", "portrait", e["id"], f"res://assets/portraits/{e['id']}.png", e["name"],
-           PL.ENEMY_DESC.get(e["id"], e["name"]) + ", menacing, battle portrait", None, enemy_kind=e["kind"])
+           PL.ENEMY_DESC.get(e["id"], e["name"]) + ", menacing, boss cut-in illustration", None, enemy_kind=e["kind"])
+        # 적은 도트 + 일러스트 세트(같은 색·복장·소품) — 전투 화면 도트
+        out.append(entry(f"res://assets/characters/{e['id']}/idle.png", "sprite", f"적 {e['name']} 전투 도트", e["id"]))
+        bp("sprites_enemy", "sprite", f"{e['id']}_idle", f"res://assets/characters/{e['id']}/idle.png", e["name"],
+           PL.ENEMY_DESC.get(e["id"], e["name"]) + ", battle idle pose facing left, same colors and props as its illustration", None, enemy_kind=e["kind"])
     for s in load("18_status_effects.json")["battle"]:
         out.append(entry(f"res://assets/ui/status/{s['id']}.png", "marker", f"상태이상 {s['name']}", s["id"]))
         bp("markers", "marker", f"status_{s['id']}", f"res://assets/ui/status/{s['id']}.png", s["name"], f"status effect symbol meaning '{s['name']}'")
     for r in range(1, 6):
         out.append(entry(f"res://assets/ui/seals/rank_{r}.png", "marker", f"신분 {r}등급 인장", str(r)))
         bp("markers", "marker", f"rank_{r}", f"res://assets/ui/seals/rank_{r}.png", f"{r}등급 인장", f"red cinnabar square seal impression, rank {r} of 5, {r} ornamental borders")
-    for name, use in (("modal", "모달 패널(한지+놋쇠)"), ("dashboard_frame", "하단 대시보드 프레임 1920x360"), ("dialogue", "대화창 패널 1840x290(9-패치)")):
+    for name, use in (("modal", "모달 패널(한지 창 + 나무 틀)"), ("dashboard_frame", "하단 대시보드 프레임 1920x360"), ("dialogue", "대화창 패널 1840x290(9-패치)")):
         out.append(entry(f"res://assets/ui/panels/{name}.png", "ui_9patch", use, name))
     out.append(entry("res://assets/icons/common/icon_scroll_jokja.png", "icon", "두루마기 족자 답사록 공통 아이콘", "record"))
     for m in load("21_minigames.json")["minigames"]:
         img = m.get("params", {}).get("image")
         if img:
             out.append(entry(img, "minigame", f"{m['name']} 원본 그림", m["id"]))
-            bp("minigames", "minigame", m["id"], img, m["name"], "Goryeo celadon maebyeong vase with inlaid cranes" if "celadon" in img else "ink landscape of Inwang mountain after rain")
+            bp("minigames", "minigame", m["id"], img, m["name"], "Goryeo celadon maebyeong vase with inlaid cranes" if "celadon" in img else "bright landscape of Inwang mountain after rain, granite peaks and pine trees")
     for n in range(1, 23):
         out.append(entry(f"res://assets/minigames/takbon/sheet_{n:02d}.png", "minigame", f"대동여지도 제{n}첩 판목(탁본)", str(n)))
         bp("minigames", "minigame", f"takbon_{n:02d}", f"res://assets/minigames/takbon/sheet_{n:02d}.png", f"제{n}첩 판목",
-           f"carved pear-wood printing block of Daedongyeojido sheet {n}, relief carved mountains and rivers, ink residue, seen from above")
+           f"carved pear-wood printing block of Daedongyeojido sheet {n}, relief carved mountains and rivers, warm wood color, seen from above")
 
     prompts = []
     def icon(id_, name, cat, tier, path):
@@ -194,7 +197,8 @@ def main():
     pd = ASSETS / "prompts"
     pd.mkdir(exist_ok=True)
     for old in pd.glob("*.csv"):
-        old.unlink()
+        if not old.name.startswith("_"):  # _generated_log.csv 등 기록은 보존
+            old.unlink()
     for name, rows in sorted(BATCH.items()):
         keys = list(dict.fromkeys(k for r in rows for k in r))
         with open(pd / f"{name}.csv", "w", encoding="utf-8-sig", newline="") as f:
@@ -203,7 +207,12 @@ def main():
             w.writerows(rows)
     (pd / "README.md").write_text("# 배치 프롬프트 (자동 생성: tools/gen_asset_manifest.py · 문구 사전: tools/prompt_lib.py)\n\n"
         "모든 prompt = 본문 + 복식 고증(인물) + 공통 스타일 + 규격 꼬리. negative 열은 생성기의 negative prompt 칸에 넣는다.\n\n"
-        f"공통 스타일: `{PL.STYLE_COMMON}`\n\n| 배치 | 건수 |\n|---|---|\n"
+        "화풍(v2, 2026-12-01): 수묵·동양화는 참고만. 종류별 3트랙 — tools/prompt_lib.py style(kind)\n\n"
+        f"- 도트(icon·sprite·marker·battle_bg·parallax): `{PL.STYLE_PIXEL}`\n"
+        f"- 일러스트(portrait·scene·minigame): `{PL.STYLE_ILLUST}`\n"
+        f"- 지도(region_map·overworld): `{PL.STYLE_MAP}`\n\n"
+        "기준 이미지 assets/concept/anchors/ 를 참조 이미지로 함께 넣는다(Gemini → ComfyUI FLUX.2 Klein). 애매한 아이콘은 v2/*.csv 의 tool=gemini.\n\n"
+        "| 배치 | 건수 |\n|---|---|\n"
         + "".join(f"| {n}.csv | {len(r)} |\n" for n, r in sorted(BATCH.items())), encoding="utf-8")
     print(f"배치 프롬프트 {sum(len(r) for r in BATCH.values())}건 · {len(BATCH)}개 파일")
     print(f"매니페스트 {len(out)}건 (보유 {have}) · 프롬프트 {len(prompts)}건 · 종류 {kinds}")

@@ -23,6 +23,13 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+
+# Windows 콘솔(cp949)에서 ✓·한글 출력이 깨지거나 멈추지 않게
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,7 +45,7 @@ DEFAULTS = {
     "ckpt": "sd_xl_base_1.0.safetensors",
     "controlnet": "controlnet-union-sdxl-promax.safetensors",
     "upscaler": "RealESRGAN_x4plus.pth",   # 없으면 "" → 단순 확대(lanczos)
-    "lora": "", "lora_strength": 0.8,
+    "lora": "", "lora_strength": 0.8, "lora2": "", "lora2_strength": 1.0,
     "steps": 30, "cfg": 6.0, "sampler": "dpmpp_2m", "scheduler": "karras", "seed": 1861,
     "style_weight": 1.15,             # 공통 화풍 문구 가중치(1.0 = 그대로)
     "map_edge_strength": 0.8,         # 지도: 음영 밑그림 윤곽(canny) 고정 강도
@@ -56,6 +63,15 @@ PRESETS = {
                  "sampler": "dpmpp_2m", "scheduler": "karras", "cfg": 7.0},
     "rtx4060":  {"low_memory": False, "steps": 30, "map_depth_strength": 0.6,  # RTX 4060 8GB VRAM CUDA
                  "sampler": "dpmpp_2m", "scheduler": "karras", "cfg": 7.0},
+    "rtx5070":  {"low_memory": False, "steps": 28, "map_depth_strength": 0.6,  # RTX 5070 Laptop 8GB VRAM (Windows 포터블)
+                 "sampler": "dpmpp_2m", "scheduler": "karras", "cfg": 6.5,
+                 "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors"},
+    # 아트 컨셉 v2 (docs/아트_컨셉_v2.md) — Lightning 8스텝으로 빠르게
+    "pixel":    {"lora": "pixel-art-xl.safetensors", "lora_strength": 1.0,
+                 "lora2": "sdxl_lightning_8step_lora.safetensors", "lora2_strength": 1.0,
+                 "steps": 8, "cfg": 1.5, "sampler": "euler", "scheduler": "sgm_uniform"},
+    "illust":   {"lora": "", "lora2": "sdxl_lightning_8step_lora.safetensors", "lora2_strength": 1.0,
+                 "steps": 8, "cfg": 1.5, "sampler": "euler", "scheduler": "sgm_uniform"},
 }
 
 # kind → (생성 폭, 높이), (저메모리 폭, 높이), (최종 폭, 높이)  — 모두 최종 비율과 정확히 같음
@@ -64,6 +80,7 @@ SIZES = {
     "overworld":  ((840, 1200), (560, 800), (1400, 2000)),
     "parallax":   ((1536, 576), (1024, 384), (1920, 720)),
     "battle_bg":  ((1536, 576), (1024, 384), (1920, 720)),
+    "scene":      ((1536, 864), (1024, 576), (1920, 1080)),
     "portrait":   ((896, 1120), (768, 960), (512, 640)),
     "icon":       ((1024, 1024), (768, 768), (256, 256)),
     "marker":     ((1024, 1024), (768, 768), (64, 64)),
@@ -72,7 +89,7 @@ SIZES = {
 }
 SKIP_KINDS = {"sprite": "8프레임 보행 시트는 AI 한 번으로 일관되게 나오지 않아 제외합니다(가이드 7단계 참고)."}
 STYLE_KEY = "Joseon-era Korean ink-and-wash painting (sumukchaesaek) on aged hanji mulberry paper"
-EXTRA_NEG = "hangul text, chinese characters, letters, calligraphy text, frame, border"
+EXTRA_NEG = "hangul text, chinese characters, letters, calligraphy text, frame, border, red seal stamp, inscription, colophon"
 
 
 # ---------------------------------------------------------------- 설정
@@ -216,10 +233,11 @@ def build_graph(cfg, pos, neg, gen, out, seed, guide=None, prefix="daedong"):
 
     ck = node("CheckpointLoaderSimple", ckpt_name=cfg["ckpt"])
     model, clip, vae = ck, [ck[0], 1], [ck[0], 2]
-    if cfg.get("lora"):
-        lo = node("LoraLoader", model=model, clip=clip, lora_name=cfg["lora"],
-                  strength_model=float(cfg["lora_strength"]), strength_clip=float(cfg["lora_strength"]))
-        model, clip = lo, [lo[0], 1]
+    for lk, sk in (("lora", "lora_strength"), ("lora2", "lora2_strength")):   # lora2 = 속도용(Lightning) 등 겹쳐 쓰기
+        if cfg.get(lk):
+            lo = node("LoraLoader", model=model, clip=clip, lora_name=cfg[lk],
+                      strength_model=float(cfg.get(sk, 1.0)), strength_clip=float(cfg.get(sk, 1.0)))
+            model, clip = lo, [lo[0], 1]
     p = node("CLIPTextEncode", text=pos, clip=clip)
     n = node("CLIPTextEncode", text=neg, clip=clip)
     if guide:
@@ -287,7 +305,8 @@ def check(cfg):
         mem = max(mem, d.get("vram_total", 0) / 2**30)
         print(f"  장치: {d.get('name')} · 메모리 {d.get('vram_total', 0) / 2**30:.1f} GB")
     if mem:
-        rec = "mini8" if mem < 12 else ("gtx3060" if cfg.get("server","").startswith("http://127.0.0.1") and mem < 14 else "mini16" if mem < 28 else "standard")
+        is_cuda = any("cuda" in str(d.get("type", "")) + str(d.get("name", "")) for d in stats.get("devices", []))
+        rec = ("rtx5070" if mem < 10 else "gtx3060") if is_cuda else "mini8" if mem < 12 else ("gtx3060" if cfg.get("server","").startswith("http://127.0.0.1") and mem < 14 else "mini16" if mem < 28 else "standard")
         cur = next((k for k, v in PRESETS.items() if all(cfg.get(x) == y for x, y in v.items())), None)
         print(f"  추천 설정: {rec}" + ("  (적용됨)" if cur == rec else f"  → python3 tools/comfy_batch.py --preset {rec}"))
     ok = True

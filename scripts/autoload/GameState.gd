@@ -30,6 +30,7 @@ var permanent_hp: int = 0
 var current_region: String = "MAP_02"
 var current_node: String = ""
 var inside_node: bool = true        ## 거점 진입 상태(외곽 통과 시 false)
+var field_pos: Vector2 = Vector2.INF ## 자유 이동으로 들판에 서 있을 때의 지도 좌표(거점에 있으면 INF)
 var minutes: int = 0                ## 누적 게임 시간(분)
 var weather: String = "clear"
 var inventory: Dictionary = {}      ## id -> qty
@@ -46,10 +47,12 @@ var barracks: Array = []            ## 막사 대기 동료 id
 var dispatch: Dictionary = {}       ## id -> {type, node, since}
 var field_statuses: Dictionary = {} ## field status/buff id -> 만료 분
 var discovered: Dictionary = {}     ## 은닉 노드 id -> true
+var sighted: Dictionary = {}        ## 위치만 아는 은닉지(지도 '?') id -> true
+var rumors: Dictionary = {}         ## 은닉지 id -> 모은 소문 수
 var visited_nodes: Dictionary = {}
 var lit_beacons: Dictionary = {}    ## region -> true
 var heritage_state: Dictionary = {} ## her id -> pending|use|donate|sell
-var investigate_retry: Dictionary = {} ## node -> 재시도 가능 분
+var investigate_retry: Dictionary = {} ## heritage id -> 재시도 가능 분
 var town_dev: Dictionary = {}
 var active_quests: Dictionary = {}
 var completed_quests: Array = []
@@ -145,6 +148,8 @@ func new_game(cls: String, scenario := "") -> void:
 	dispatch = {}
 	field_statuses = {}
 	discovered = {}
+	sighted = {}
+	rumors = {}
 	visited_nodes = {}
 	lit_beacons = {}
 	heritage_state = {}
@@ -170,6 +175,7 @@ func new_game(cls: String, scenario := "") -> void:
 	ending_seen = false
 	flags = {}
 	dialogue_queue = []
+	_reset_transient()
 	current_region = "MAP_02"
 	current_node = String(DataDB.get_row("MAP_02").get("hub", ""))
 	if not sc.is_empty():  # 시나리오 시작 노드·엽전·추가 아이템
@@ -223,8 +229,31 @@ func remove_item(id: String, qty: int = 1) -> bool:
 	if inventory[id] <= 0:
 		inventory.erase(id)
 		freshness.erase(id)
+		unequip_if_depleted(id)
 	stats_changed.emit()
 	return true
+
+
+## [H3] 매각·기증 등으로 한 개도 남지 않은 아이템이 장착(장비·행장) 칸에 남아 스탯·버프가 유지되지 않게 해제
+## [H6/H7] 새 게임·불러오기 때 이전 판의 휘발성 상태가 남지 않게(들판 좌표·대화 대기열·계산 캐시·런타임 우회로·세시풍속 버프)
+func _reset_transient() -> void:
+	field_pos = Vector2.INF
+	dialogue_queue = []
+	_memo = {}
+	DataDB.clear_runtime_links()
+	DataDB.field_buffs.erase("BUFF_SEASONAL")
+
+
+func unequip_if_depleted(id: String) -> void:
+	if count(id) > 0:
+		return
+	for slot in equipped.keys():
+		if String(equipped[slot]) == id:
+			equipped.erase(slot)
+	for slot in life_gear.keys():
+		if String(life_gear[slot]) == id:
+			life_gear.erase(slot)
+	hp = minf(hp, hp_max())
 
 
 # ---------------------------------------------------------------- 재료 계획(공용 재료군 · 상위 재료 대체)
@@ -903,7 +932,17 @@ func diseases() -> Array:
 # ================================================================ 발견 · 도감
 func node_visible(node_id: String) -> bool:
 	var n := DataDB.get_row(node_id)
-	return not n.get("hidden", false) or discovered.has(node_id) or lit_beacons.has(String(n.get("region", "")))
+	# v3: 지도 안개 없음(산·강·길은 처음부터 다 보임). 거점은 공개 거점만 바로 보이고 은닉지는 '?' → 발견(HiddenSystem)
+	return not n.get("hidden", false) or discovered.has(node_id)
+
+
+## 지금 서 있는 지도 좌표: 들판이면 field_pos, 아니면 현재 거점 위치
+func here_pos() -> Vector2:
+	return field_pos if field_pos != Vector2.INF else DataDB.node_pos(current_node)
+
+
+func in_field() -> bool:
+	return field_pos != Vector2.INF
 
 
 func discover(node_id: String) -> void:
@@ -946,7 +985,7 @@ func can_save_here() -> String:
 
 const SAVE_FIELDS := ["class_id", "reputation", "money", "rank", "hp", "fatigue", "satiety", "permanent_hp", "current_region",
 	"current_node", "inside_node", "minutes", "weather", "inventory", "freshness", "equipped", "life_gear", "gear_durability",
-	"mount_stamina", "knowledge", "knowledge_xp", "companions", "party", "barracks", "dispatch", "field_statuses", "discovered",
+	"mount_stamina", "knowledge", "knowledge_xp", "companions", "party", "barracks", "dispatch", "field_statuses", "discovered", "sighted", "rumors",
 	"visited_nodes", "lit_beacons", "heritage_state", "investigate_retry", "town_dev", "active_quests", "completed_quests",
 	"mojak_unlocked", "trade_cargo", "events_state", "bounties", "bounty_refresh_day", "hwacheop", "takbon", "seasonal_done",
 	"codex", "market_cycle", "food_buff", "auto_eat", "substitute_mode", "scenario_id", "hero_name", "tutorial_id", "tutorial_step", "counters", "last_checkpoint", "province_rep", "ending_seen", "walked_edges", "flags"]
@@ -968,7 +1007,12 @@ func save_game(checkpoint := false) -> bool:
 	d["save_version"] = SAVE_VERSION
 	counters["save"] = int(counters.get("save", 0)) + 1
 	d["counters"] = counters
+	d["seasonal_buff"] = DataDB.field_buffs.get("BUFF_SEASONAL", {})  # [H7] 세시풍속 버프 정의도 저장
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if f == null:  # [H6] 쓰기 실패(권한·디스크) 시 크래시 대신 안내
+		push_error("save_game failed: %s" % error_string(FileAccess.get_open_error()))
+		note("저장에 실패했습니다.")
+		return false
 	f.store_string(JSON.stringify(d, "\t"))
 	note("여정 기록 완료%s" % (" (자동 체크포인트)" if checkpoint else ""))
 	return true
@@ -984,6 +1028,9 @@ func load_game() -> bool:
 	var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
 	if typeof(d) != TYPE_DICTIONARY:
 		return false
+	_reset_transient()
+	sighted = {}
+	rumors = {}
 	for k in d.keys():
 		if k in INT_FIELDS:
 			set(k, int(d[k]))
@@ -1005,6 +1052,11 @@ func load_game() -> bool:
 	current_node = last_checkpoint if last_checkpoint != "" else current_node
 	current_region = DataDB.region_of_node(current_node)
 	inside_node = true
+	field_pos = Vector2.INF
+	var sb: Dictionary = d.get("seasonal_buff", {})  # [H7] 세시풍속 버프 정의 복원(만료는 field_statuses 가 들고 있음)
+	if not sb.is_empty() and field_statuses.has("BUFF_SEASONAL"):
+		DataDB.field_buffs["BUFF_SEASONAL"] = sb
+	EventSystem.rebuild_runtime_links()  # [H7] 진행 중 봉쇄 이벤트의 우회로 다시 놓기
 	stats_changed.emit()
 	node_changed.emit(current_node)
 	note("여정을 불러왔습니다 — %s 주막" % DataDB.display_name(current_node))

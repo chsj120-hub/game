@@ -69,8 +69,14 @@ func _night_factor() -> float:
 	return 1.0
 
 
+var covers: Array = []  ## [P4] 이 화면을 덮는 창(거점 화면·지도). 하나라도 보이면 다시 그리지 않음
+
+
 func _process(delta: float) -> void:
 	t += delta
+	for c in covers:
+		if is_instance_valid(c) and c.visible:
+			return
 	if traveler and traveler.moving:
 		_refresh()
 	queue_redraw()
@@ -84,13 +90,15 @@ func _draw() -> void:
 	var gs := GameState
 	var sky: Color = [Color(0.62, 0.74, 0.86), Color(0.5, 0.7, 0.85), Color(0.78, 0.66, 0.5), Color(0.7, 0.75, 0.82)][gs.season()]
 	draw_rect(Rect2(Vector2.ZERO, size), sky.darkened(0.1))
+	# v2 도트 배경: far 한 장만 있어도 됨(한 장짜리 파노라마). far 가 있으면 빈 층에 절차적 수묵 산세를 그리지 않음
+	var has_far := Assets.parallax(gs.current_region, "far") != null
 	for L in LAYERS:
 		var tex := Assets.parallax(gs.current_region, String(L["name"]))
 		var off := fmod(_scroll() * float(L["par"]), size.x)
 		if tex:
 			draw_texture_rect(tex, Rect2(-off, 0, size.x, size.y), false)
 			draw_texture_rect(tex, Rect2(size.x - off, 0, size.x, size.y), false)
-		else:
+		elif not has_far:
 			_procedural_ridge(L, _scroll() * float(L["par"]))
 	_draw_walker()
 	_draw_strip()
@@ -148,7 +156,11 @@ func _draw_strip() -> void:
 	var gs := GameState
 	draw_rect(Rect2(0, 0, size.x, 44), Color(0.05, 0.04, 0.03, 0.6))
 	var where := DataDB.display_name(gs.current_node)
-	if traveler and traveler.moving and traveler.leg_i < traveler.legs.size():
+	if traveler and traveler.moving and traveler.free_mode:
+		where = "%s 쪽으로 (남은 %.0f리 · %.0fpx/s · %s)" % [DataDB.display_name(traveler.free_dest) if traveler.free_dest != "" else "들판", traveler.remaining_li(), traveler.speed_now, {"road": "평지", "mountain": "산길", "water": "강 건너기"}.get(traveler.terrain_now, "")]
+	elif gs.in_field() and traveler:
+		where = "들판 (%s 부근)" % DataDB.display_name(traveler.nearest_node(gs.field_pos))
+	elif traveler and traveler.moving and traveler.leg_i < traveler.legs.size():
 		where = "%s → %s (남은 %.0f리 · %.0fpx/s · %s)" % [DataDB.display_name(String(traveler.legs[traveler.leg_i]["from"])),
 			DataDB.display_name(String(traveler.legs[-1]["to"])), traveler.remaining_li(), traveler.speed_now, {"road": "관로", "mountain": "산길", "water": "수로", "trail": "오솔길"}.get(traveler.terrain_now, "")]
 	elif not gs.inside_node:

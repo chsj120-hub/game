@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""나노 바나나(Google AI Studio) 일괄 입력용 텍스트 묶음 생성기.
+"""Gemini(나노 바나나) 일괄 입력용 텍스트 묶음 생성기 — v2 화풍(도트/일러스트 2트랙, 2026-12-01).
+기준 이미지(assets/concept/anchors/)를 함께 첨부하고 붙여 넣는다. 수묵·한지 질감 금지.
 
 API 없이 나노 바나나 채팅창에 직접 붙여 넣을 프롬프트 블록을 만든다.
 배치가 크면 N개씩 나눠서 파일로 저장한다.
@@ -32,40 +33,39 @@ PREAMBLE = {
         "For each image, the filename to save it as is shown in brackets."
     ),
     "scenes": (
-        "Please generate {n} background images for a visual novel game set in Joseon Dynasty Korea (1861). "
+        "Please generate {n} base-entry background illustrations for a Joseon Dynasty Korea (1861) adventure game, like the town screens of Uncharted Waters. "
         "Each image should be in 16:9 landscape orientation. "
-        "Keep the lower quarter of the image calm and uncluttered — it will be covered by a dialogue box. "
+        "Keep the lower quarter calm (dialogue box) and leave space left and right for standing characters. "
         "Do NOT include any people, characters, or text in these backgrounds."
     ),
     "portraits_npc": (
-        "Please generate {n} half-body portrait illustrations of Joseon Dynasty characters for a visual novel game. "
-        "All portraits: 4:5 ratio, plain aged hanji paper background, half-length (waist up), "
-        "three-quarter view, calm expression. No text, no frame."
+        "Please generate {n} character illustrations of Joseon Dynasty people for the dialogue screen of an adventure game. "
+        "All: 4:5 ratio, plain white background for cutout, half-length (waist up), three-quarter view, friendly expressive face. No text, no frame."
     ),
     "portraits_hero": (
         "Please generate {n} protagonist portrait illustrations for a Joseon Dynasty RPG game. "
-        "4:5 ratio. Half-length portrait, three-quarter view, hanji paper background."
+        "4:5 ratio. Half-length, three-quarter view, plain white background for cutout."
     ),
     "portraits_companion": (
         "Please generate {n} companion character portrait illustrations for a Joseon Dynasty RPG. "
-        "4:5 ratio. Half-length, three-quarter view, plain hanji background, dignified expression."
+        "4:5 ratio. Half-length, three-quarter view, plain white background for cutout, confident friendly expression."
     ),
     "portraits_enemy": (
-        "Please generate {n} enemy character portrait illustrations for a Joseon Dynasty RPG battle screen. "
-        "4:5 ratio. Half-length, slightly menacing expression, hanji background."
+        "Please generate {n} enemy and boss cut-in illustrations for a Joseon Dynasty RPG. Each must match the colors and props of its pixel sprite. "
+        "4:5 ratio. Half-length, menacing but not gory, plain white background for cutout."
     ),
     "battle_bg": (
         "Please generate {n} battle stage background images for a Joseon Dynasty RPG. "
-        "16:9 landscape. Clear flat ground in the lower third for character sprites. No characters shown."
+        "8:3 wide, cute high-resolution pixel art. Clear flat ground in the lower third for character sprites. No characters shown."
     ),
     "parallax": (
         "Please generate {n} seamless side-scrolling parallax layer images for a Joseon Dynasty game. "
-        "8:3 ratio (wide horizontal strip). The left and right edges must tile seamlessly. "
-        "Upper portion transparent-ready (sky above). No characters."
+        "8:3 ratio, cute high-resolution pixel art panorama. The left and right edges must tile seamlessly. "
+        "Clear sky above. No characters."
     ),
     "markers": (
         "Please generate {n} small icon/emblem images for map markers in a Joseon Dynasty game. "
-        "Square 1:1 ratio. Bold readable silhouette at small size. Transparent or plain background."
+        "Square 1:1, cute pixel art, bold readable silhouette at 64px, plain flat background for cutout."
     ),
     "minigames": (
         "Please generate {n} illustration images for minigame screens in a Joseon Dynasty game. "
@@ -77,15 +77,23 @@ PREAMBLE = {
     ),
 }
 
+ILLUST = {"scenes", "portraits_npc", "portraits_hero", "portraits_companion", "portraits_enemy", "minigames", "minigames_heritage"}
 SUFFIX = {
-    "default": (
-        "\n\nFor ALL images above:\n"
-        "- Style: Joseon-era Korean ink-and-wash painting (sumukchaesaek) on aged hanji mulberry paper\n"
-        "- Colors: muted mineral pigments — malachite green, azurite blue, ochre, cinnabar red, ink black\n"
-        "- Technique: confident brush strokes with dry-brush texture, soft paper grain\n"
+    "illust": (
+        "\n\nFor ALL images above (illustration track — match the attached anchor images):\n"
+        "- Style: high-quality mobile game illustration, clean line art, vivid cel shading, semi-realistic anime look\n"
+        "- Colors: bright and saturated — clear sky blue, fresh green, indigo navy, tangerine orange accents — so it sits well next to cute pixel art\n"
+        "- Do NOT use ink-wash painting, hanji paper texture, faded or sepia colors\n"
         "- Do NOT include any text, signatures, watermarks, or modern elements\n"
-        "- Strictly traditional Joseon period (1392–1897), no anachronisms"
-    )
+        "- Historically accurate Joseon costume and architecture (no Chinese Qing or Japanese elements)"
+    ),
+    "pixel": (
+        "\n\nFor ALL images above (pixel track — match the attached anchor images):\n"
+        "- Style: cute high-resolution pixel art, crisp pixels, bold dark outline, bright colors with soft two-step shading\n"
+        "- Do NOT use ink-wash painting, hanji paper texture, faded or sepia colors\n"
+        "- Do NOT include any text, signatures, watermarks, or modern elements\n"
+        "- Historically accurate Joseon subjects (no Chinese Qing or Japanese elements)"
+    ),
 }
 
 NANO_ICONS_NOTE = (
@@ -112,7 +120,7 @@ def format_block(rows, batch, chunk_idx, total_chunks):
         lines.append(f"{i}. [{save_as}]  {r['name_kr']}")
         # prompt에서 공통 스타일 꼬리 제거 (공통으로 suffix에 적으므로)
         p = r["prompt"]
-        for cut in ["Joseon-era Korean ink-and-wash painting", "sumukchaesaek"]:
+        for cut in ["high-quality mobile game character illustration", "cute high-resolution pixel art", "bright cute game world map"]:
             idx = p.find(cut)
             if idx > 10:
                 p = p[:idx].rstrip(", ")
@@ -123,7 +131,7 @@ def format_block(rows, batch, chunk_idx, total_chunks):
             lines.append(f"   ✕ avoid: {neg}")
         lines.append("")
 
-    lines.append(SUFFIX["default"])
+    lines.append(SUFFIX["illust" if batch in ILLUST else "pixel"])
     lines.append("")
     lines.append(f"Save each image with the filename shown in brackets [ ] above.")
     return "\n".join(lines)
@@ -176,7 +184,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     NANO_BATCHES = ["scenes", "portraits_npc", "portraits_hero", "portraits_companion",
                     "portraits_enemy", "battle_bg", "parallax", "markers",
-                    "minigames", "minigames_heritage", "sprites"]
+                    "minigames", "minigames_heritage", "sprites", "sprites_enemy"]
 
     batches_to_run = []
     if "all" in a.batches:
@@ -207,3 +215,7 @@ def main():
         print(f"\n저장 위치: docs/nano_prompts/ ({total_files}개 파일)")
         print("사용법: 파일을 열어 내용을 나노 바나나 채팅창에 붙여 넣습니다.")
         print("생성된 이미지는 assets/ 아래 path 열의 경로에 파일명을 맞춰 저장하세요.")
+
+
+if __name__ == "__main__":
+    main()

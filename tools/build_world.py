@@ -90,6 +90,10 @@ def build_nodes():
                 n[k] = x[k]
         if x.get("source_heritage"):
             n["_imported_site"] = True
+    # v3 이후 추가 노드(강 건널 곳 등): 맨 마지막에 만들어 기존 노드·유산 id 번호를 밀지 않는다
+    for x in W.get("added_nodes", []):
+        if "name" in x:
+            make(x["region"], x["name"], x["type"], note=x.get("note", ""), source="added_v3")
     for n in nodes:
         if n["id"] in IMP["official_links"]:
             n["official"] = IMP["official_links"][n["id"]]
@@ -97,6 +101,11 @@ def build_nodes():
 
 
 GEO = json.loads((SRC / "node_geo.json").read_text(encoding="utf-8")) if (SRC / "node_geo.json").exists() else {}
+# 기존 노드 위치 고정(v3 12-02): 노드를 새로 넣어도 최소 간격 밀어내기가 기존 노드를 옮기지 않게, 직전 빌드 위치를 그대로 쓴다.
+# 새 노드만 실제 좌표에 두고 고정 노드와 겹치면 새 노드만 비켜 선다. 전체를 다시 배치하려면 --repin.
+_PREV = SRC.parent / "data" / "regions.json"
+PINS = {} if "--repin" in sys.argv or not _PREV.exists() else {
+    n["id"]: n["pos"] for n in json.loads(_PREV.read_text(encoding="utf-8")).get("nodes", [])}
 GEO_MARGIN = (260, 220)      # 지도 가장자리 여백(px) — 국경 통로·UI 공간
 GEO_MIN_GAP = 150            # 가시 노드 최소 간격(px) = 7.5리. 실제 위치가 더 가까우면 밀어냄(한양 도성 안 여러 노드 등)
 GEO_HIDDEN_RANGE = (150, 420)
@@ -207,6 +216,22 @@ def place_geo(nodes, r):
             a["pos"] = [par["pos"][0] + dx * k, par["pos"][1] + dy * k]
         if not moved:
             break
+    if PINS:  # 기존 노드는 직전 위치로, 새 노드만 비켜 서기
+        fresh = [n for n in mine if n["id"] not in PINS]
+        for n in mine:
+            if n["id"] in PINS:
+                n["pos"] = list(PINS[n["id"]])
+        for n in fresh:
+            n["pos"] = list(n["_true"])
+            for _ in range(60):
+                hit = [m for m in mine if m is not n and not m["hidden"] and math.dist(m["pos"], n["pos"]) < GEO_MIN_GAP * 0.6]
+                if not hit:
+                    break
+                m = hit[0]
+                dx, dy = n["pos"][0] - m["pos"][0], n["pos"][1] - m["pos"][1]
+                d = math.hypot(dx, dy) or 1.0
+                n["pos"][0] += dx / d * 8
+                n["pos"][1] += dy / d * 8
     for n in mine:
         n["pos"] = [round(min(MAP_W - 60, max(60, n["pos"][0]))), round(min(MAP_H - 60, max(60, n["pos"][1])))]
         n["geo_shift_km"] = round(math.dist(n["pos"], n["_true"]) * pr["km_per_px"], 2)
@@ -345,6 +370,24 @@ def build_edges(nodes, regions):
     for n in nodes:
         if n["hidden"]:
             add(n, by[(n["region"], n["_parent"])], "trail")
+    # v3 강 건널 곳: 나루·다리에서 강 건너 거점으로 가는 길(같은 권역). FreePath 가 이 길에서만 강·바다를 건너게 한다
+    for name, c in W.get("crossings", {}).items():
+        if name.startswith("_"):
+            continue
+        n = next((x for x in nodes if x["name"] == name), None)
+        if n is None:
+            continue
+        n["crossing"] = {k: v for k, v in c.items() if k != "links"}
+        for other in c.get("links", []):
+            m = by.get((n["region"], other))
+            if m is None:
+                continue
+            key = tuple(sorted((n["id"], m["id"])))
+            seen.discard(key)  # 이미 도로로 이어져 있어도 건너는 길로 표시
+            edges[:] = [e for e in edges if tuple(sorted((e["a"], e["b"]))) != key]
+            add(n, m, "crossing")
+            edges[-1]["terrain"] = "water" if c["kind"] == "나루" else "road"
+            edges[-1]["crossing"] = c["kind"]
     return edges
 
 
@@ -418,9 +461,10 @@ def build_heritage(nodes):
         imp_nodes.add(by_rn[(x["region"], x["node_name"])]["id"])
     # 고을(town) 1등급 유산은 기존 유산 id(her_001~144)를 바꾸지 않도록 맨 뒤에 번호를 매긴다.
     # 국가유산 448 반영 노드는 그 뒤(기존 id 불변). 국가유산이 놓인 새 노드는 자동 유산을 만들지 않는다
-    basen = [n for n in nodes if n.get("source") != "heritage450"]
+    basen = [n for n in nodes if n.get("source") not in ("heritage450", "added_v3")]
     newn = [n for n in nodes if n.get("source") == "heritage450" and n["id"] not in imp_nodes]
-    order = [n for n in basen if n["type"] != "town"] + [n for n in basen if n["type"] == "town"] + newn
+    addn = [n for n in nodes if n.get("source") == "added_v3"]  # v3 이후 추가 노드는 맨 뒤 번호(기존 유산 id 유지)
+    order = [n for n in basen if n["type"] != "town"] + [n for n in basen if n["type"] == "town"] + newn + addn
     for n in order:
         if n["id"] in used_nodes or n["type"] not in H["type_category"]:
             continue
@@ -519,7 +563,8 @@ def imported_tiers(imported, others):
 
 def build_imported(nodes, others, gen, by_rn):
     out = []
-    tiers = imported_tiers(IMP["heritage"], others)
+    added_ids = {n["id"] for n in by_rn.values() if n.get("source") == "added_v3"}
+    tiers = imported_tiers(IMP["heritage"], [o for o in others if o.get("node") not in added_ids])  # v3 추가 노드는 등급 분포 계산에서 빼서 기존 등급 유지
     for x in IMP["heritage"]:
         n = by_rn[(x["region"], x["node_name"])]
         hid, tier, cat, name = x["id"], tiers[x["id"]], x["category"], x["name"]

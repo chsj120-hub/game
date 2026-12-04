@@ -113,7 +113,25 @@ static func stock_left(id: String) -> int:
 	return base - int(GameState.market_cycle.get(_stock_key(id), 0))
 
 
+static var _pruned_cycle := -1
+
+
+## [P4] 장 주기가 바뀌면 지난 주기(현재−1 보다 오래된) 물량·포화 키를 지움
+static func prune_market_cycles() -> void:
+	var cur := market_cycle_id()
+	if cur == _pruned_cycle:
+		return
+	_pruned_cycle = cur
+	var mc: Dictionary = GameState.market_cycle
+	for k in mc.keys():
+		var parts := String(k).split(":")
+		var ci := 2 if parts.size() >= 4 and parts[0] == "sold" else 1
+		if parts.size() > ci and parts[ci].is_valid_int() and int(parts[ci]) < cur - 1:
+			mc.erase(k)
+
+
 static func _take_stock(id: String, qty: int) -> void:
+	prune_market_cycles()
 	var key := _stock_key(id)
 	GameState.market_cycle[key] = int(GameState.market_cycle.get(key, 0)) + qty
 
@@ -221,11 +239,15 @@ static func buy(entry: Dictionary, qty: int = 1) -> bool:
 	if String(entry.get("lock", "")) != "":
 		gs.note("구매 불가: " + String(entry["lock"]))
 		return false
-	qty = mini(qty, int(entry.get("stock", 99)))
+	var id := String(entry["id"])
+	var left := stock_left(id)  # [H1] 목록을 연 때의 스냅샷이 아니라 지금 남은 물량
+	if left <= 0:
+		gs.note("구매 불가: 이번 장(5일) 물량 소진")
+		return false
+	qty = mini(qty, left)
 	var total := int(entry["price"]) * qty
 	if not gs.spend_money(total):
 		return false
-	var id := String(entry["id"])
 	gs.add_item(id, qty)
 	_take_stock(id, qty)
 	if DataDB.sheet_of(id) == "07_mounts.json:mounts":
@@ -252,6 +274,7 @@ static func sell(id: String, qty: int = 1) -> bool:
 	for k in qty:  # 포화: 한 개 팔 때마다 다음 값이 내려감
 		total += sell_price(id)
 		if DataDB.sheet_of(id) == "03_specialties.json:specialties":
+			prune_market_cycles()
 			var sk := _sold_key(id)
 			gs.market_cycle[sk] = int(gs.market_cycle.get(sk, 0)) + 1
 	gs.remove_item(id, qty)

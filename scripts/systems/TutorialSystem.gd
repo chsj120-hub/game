@@ -43,8 +43,26 @@ static func met(cond: Dictionary) -> bool:
 
 
 ## 현재 단계 조건을 확인해 넘길 수 있는 만큼 넘긴다. 넘겼으면 true
+## 단계 안내를 이미 본 적 있는가(설정에 저장 — 새 게임에서도 처음 한 번만)
+static func seen(st: Dictionary) -> bool:
+	return Dictionary(Settings.get_value("tutorial_seen")).has(String(st.get("id", "")))
+
+
+static func mark_seen() -> void:
+	var st := current()
+	if st.is_empty():
+		return
+	var d: Dictionary = Dictionary(Settings.get_value("tutorial_seen")).duplicate()
+	d[String(st.get("id", ""))] = true
+	Settings.set_value("tutorial_seen", d)
+
+
 static func check() -> bool:
 	var moved := false
+	# 이미 읽은 [다음] 안내 단계는 다시 멈추지 않고 넘어감
+	while active() and String(current().get("cond", {}).get("type", "")) == "ack" and seen(current()):
+		advance()
+		moved = true
 	while active() and met(current().get("cond", {})):
 		advance()
 		moved = true
@@ -71,6 +89,7 @@ static func restart() -> void:
 	if GameState.tutorial_id == "":
 		GameState.tutorial_id = "tut_jeju"
 	GameState.tutorial_step = 0
+	Settings.set_value("tutorial_seen", {})  # 처음부터 다시 보기 = 읽음 표시도 초기화
 
 
 static func progress_text() -> String:

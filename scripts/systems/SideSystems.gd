@@ -29,15 +29,21 @@ static func _search_params() -> Dictionary:
 ## 현재 노드 주변 은닉지 중 skill 로 찾을 수 있는 것을 확률 판정해 발견
 static func _reveal(skill: String, sp: Dictionary) -> Array:
 	var gs := GameState
-	var here := DataDB.node_pos(gs.current_node)
+	var here := gs.here_pos()  # 들판(자유 이동)에서도 서 있는 자리 기준
 	var reach := float(sp["radius_li"]) * float(sp["ppl"])
 	var found := []
 	for n in DataDB.nodes_in(gs.current_region):
-		if not n.get("hidden", false) or gs.discovered.has(n["id"]) or not _discover_ok(n, skill):
+		if not n.get("hidden", false) or gs.discovered.has(n["id"]):
 			continue
-		if here.distance_to(DataDB.node_pos(n["id"])) <= reach and gs.rng.randf() < float(sp["chance"]):
-			gs.discover(n["id"])
-			found.append(n["id"])
+		var nid := String(n["id"])
+		if here.distance_to(DataDB.node_pos(nid)) > reach or gs.rng.randf() >= float(sp["chance"]):
+			continue
+		# v2 은닉지 3단계: 반경 안이면 '?' + 소문, 조건·방법이 맞으면 발견 (HiddenSystem)
+		if not HiddenSystem.try_discover(nid, skill, true):
+			if skill == "search" or String(HiddenSystem.reqs(nid)["skill"]) == skill:
+				HiddenSystem.add_rumor(nid, "살펴보다 알게 된 곳:")
+			continue
+		found.append(nid)
 	return found
 
 
@@ -46,7 +52,7 @@ static func search() -> Array:
 	var sp := _search_params()
 	var radius_li := float(sp["radius_li"])
 	var ppl := float(sp["ppl"])
-	var here := DataDB.node_pos(gs.current_node)
+	var here := gs.here_pos()  # 들판(자유 이동)에서도 서 있는 자리 기준
 	var found := _reveal("search", sp)
 	gs.add_knowledge_xp("sa", int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("search_sa", 5)))
 	gs.advance_minutes(int(float(sp["hours"]) * 60))
@@ -166,21 +172,7 @@ static func _hunt_game() -> String:
 
 
 ## [봉수] 점화 → 권역 은닉 노드 영구 해금 (완전판 3.1)
-static func light_beacon() -> String:
-	var gs := GameState
-	if not DataDB.node_has(gs.current_node, "beacon"):
-		return "봉수대가 아닙니다"
-	if gs.lit_beacons.has(gs.current_region):
-		return "이미 점화한 봉수입니다"
-	if not gs.spend_money(int(_fac().get("beacon", {}).get("light_cost_money", 30))):
-		return "봉화 재료값 부족"
-	gs.lit_beacons[gs.current_region] = true
-	for n in DataDB.nodes_in(gs.current_region):
-		if n.get("hidden", false):
-			gs.discovered[n["id"]] = true
-	gs.note("봉수 점화! %s 권역의 숨은 장소가 모두 지도에 드러났습니다." % DataDB.display_name(gs.current_region))
-	gs.stats_changed.emit()
-	return ""
+## v3: 봉화 점화 기능 삭제(은닉지 일괄 해금이 '?' 조건 규칙을 우회했음). lit_beacons 는 옛 저장 호환용으로만 남김
 
 
 # ================================================================ 화첩
@@ -369,14 +361,24 @@ static func takbon_done(ok: bool) -> void:
 		for n in DataDB.nodes_in(gs.current_region):
 			if n.get("hidden", false):
 				gs.discovered[n["id"]] = true
-	gs.note("대동여지도 제%d첩 인출 (%d/22)" % [sheet, gs.takbon.size()])
-	if gs.takbon.size() >= int(t.get("sheets", 22)) and not gs.takbon.has("_complete"):
+	gs.note("대동여지도 제%d첩 인출 (%d/22)" % [sheet, takbon_count()])
+	if takbon_count() >= int(t.get("sheets", 22)) and not gs.takbon.has("_complete"):
 		gs.takbon["_complete"] = gs.day()
 		var cb: Dictionary = t.get("complete_bonus", {})
 		gs.add_reputation(int(cb.get("reputation", 0)), gs.current_region)
 		if cb.has("item"):
 			gs.add_item(String(cb["item"]))
 		gs.note("22첩 완성! 칭호 「%s」" % cb.get("title", ""))
+
+
+## [M4] 인출한 첩 수("_complete" 기록 키 제외)
+static func takbon_count() -> int:
+	return GameState.takbon.keys().filter(func(k): return String(k) != "_complete").size()
+
+
+## 기록한 화첩 장면 수("_complete"·노드별 반복 "@" 키 제외)
+static func hwacheop_count() -> int:
+	return GameState.hwacheop.keys().filter(func(k): return String(k) != "_complete" and not ("@" in String(k))).size()
 
 
 static func takbon_region_bonus() -> float:

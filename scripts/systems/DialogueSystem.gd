@@ -66,7 +66,7 @@ static func speaker(who: String) -> Dictionary:
 		"yu": col = Color(0.3, 0.45, 0.62)
 		"bul": col = Color(0.62, 0.45, 0.25)
 		"seon": col = Color(0.4, 0.6, 0.45)
-	return {"name": String(row.get("name", who)), "portrait": Assets.portrait(who), "color": col, "role": "companion"}
+	return {"name": String(row.get("name", who)), "portrait": Assets.boss_art(who), "color": col, "role": "companion"}
 
 
 # ---------------------------------------------------------------- 조건

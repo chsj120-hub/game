@@ -353,7 +353,7 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 				parts.append("%s 도술 면역" % t.name)
 			else:
 				var dmg := _hit(actor, t, sk, power)
-				var warded := t.has_death_ward() and dmg >= t.hp
+				var warded: bool = t.has_death_ward() and dmg >= t.hp
 				t.take_damage(dmg)
 				t.min_ratio = minf(t.min_ratio, t.hp_ratio())
 				parts.append("%s −%d%s" % [t.name, dmg, " (불사: HP 1 로 버팀)" if warded else ""])
@@ -442,6 +442,21 @@ func try_flee(actor: Combatant) -> bool:
 	actor.spent += 1
 	_finish(actor)
 	return false
+
+
+## [H5] 포획 사전 검증: 도구·AP를 쓰기 전에 불가 사유("" = 가능)
+func can_capture(actor: Combatant, tool_row: Dictionary, target: Combatant) -> String:
+	if target.is_boss():
+		return "보스는 포획할 수 없음"
+	if not target.row.get("capturable", false):
+		return "포획할 수 없는 대상"
+	if target.hp_ratio() > Balance.dying_ratio():
+		return "빈사(HP %d%% 이하) 상태가 아님" % int(Balance.dying_ratio() * 100)
+	if actor.ap < 2:
+		return "AP 부족(2 필요)"
+	if Balance.capture_chance(tool_row, target.row, target.hp_ratio(), 0.0) <= 0.0:
+		return "이 도구로는 잡을 수 없는 대상"
+	return ""
 
 
 func try_capture(actor: Combatant, tool_row: Dictionary, target: Combatant, bonus: float) -> bool:

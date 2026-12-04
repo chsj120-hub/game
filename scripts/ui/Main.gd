@@ -28,7 +28,10 @@ var tut_panel: PanelContainer
 var tut_title: Label
 var tut_body: Label
 var tut_next: Button
+var tut_close: Button
 var dlg: DialogueView = null   ## 재생 중인 대화(없으면 null)
+var title_active := false     ## [H8] 시작 화면이 떠 있는 동안 HUD·단축키 막음
+var city: CityView             ## 거점 화면(세일링 에라식 — 왼쪽 시설 메뉴, 시설마다 배경·사람이 바뀜)
 
 
 func _ready() -> void:
@@ -63,6 +66,9 @@ func _ready() -> void:
 	mg_host.size = TOP
 	mg_host.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.add_child(mg_host)
+	city = CityView.new()
+	city.main = self
+	overlay.add_child(city)  # 메뉴·지도·대화보다 아래
 	_build_menu()
 	map_modal = MapModal.new()
 	map_modal.size = Vector2(1920, 1080)
@@ -70,12 +76,15 @@ func _ready() -> void:
 	traveler = TravelController.new()
 	add_child(traveler)
 	field.traveler = traveler
+	field.covers = [city, map_modal]  # [P4] 거점 화면·지도가 덮으면 들판 리드로우 멈춤
 	map_modal.traveler = traveler
 	traveler.arrived.connect(_on_arrived)
 	traveler.encounter.connect(_on_encounter)
 	traveler.stopped.connect(_on_stopped)
 	map_modal.travel_requested.connect(_start_travel)
 	map_modal.fast_travel_requested.connect(_fast_travel)
+	map_modal.free_travel_requested.connect(_start_free_travel)
+	traveler.arrived_field.connect(func(_p): _pump_dialogue())
 	dash.command.connect(_on_command)
 	battle.battle_finished.connect(_on_battle_finished)
 	GameState.rank_up.connect(func(_r): field.queue_redraw())
@@ -110,7 +119,7 @@ func _build_menu() -> void:
 	close.pressed.connect(_close_menu)
 	head.add_child(close)
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(960, 590)
+	scroll.custom_minimum_size = Vector2(960, 560)
 	v.add_child(scroll)
 	menu_list = VBoxContainer.new()
 	menu_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -119,29 +128,52 @@ func _build_menu() -> void:
 	menu.hide()
 
 
-## entries: [{text, cb?, disabled?, hint?}]
+const MENU_ICON := 44  ## 메뉴 아이콘 크기(px). 아이콘 원본은 128x128 투명 PNG
+
+
+## entries: [{text, cb?, disabled?, hint?, icon?}]  icon = Texture2D(없거나 null 이면 글자만)
 func open_menu(title: String, entries: Array) -> void:
+	menu.position = Vector2(350, 30) if city != null and city.visible else Vector2(460, 40)
 	menu_title.text = title
 	for c in menu_list.get_children():
 		c.queue_free()
 	if entries.is_empty():
 		entries = [{"text": "(항목 없음)"}]
 	for e in entries:
+		var icon: Texture2D = e.get("icon")
 		if not e.has("cb"):
 			var l := Label.new()
 			l.text = String(e["text"])
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			l.custom_minimum_size = Vector2(940, 0)
 			l.add_theme_font_size_override("font_size", 17)
-			l.add_theme_color_override("font_color", Color(1, 0.88, 0.6))
-			menu_list.add_child(l)
+			l.add_theme_color_override("font_color", Color(0.45, 0.22, 0.05))
+			if icon == null:
+				l.custom_minimum_size = Vector2(940, 0)
+				menu_list.add_child(l)
+				continue
+			var row := HBoxContainer.new()
+			var tr := TextureRect.new()
+			tr.texture = icon
+			tr.custom_minimum_size = Vector2(MENU_ICON, MENU_ICON)
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			row.add_child(tr)
+			l.custom_minimum_size = Vector2(940 - MENU_ICON - 8, 0)
+			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			row.add_child(l)
+			menu_list.add_child(row)
 			continue
 		var b := Button.new()
 		var hint := String(e.get("hint", ""))
 		b.text = String(e["text"]) + ("" if hint == "" else "   — " + hint)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.theme_type_variation = "ListButton"  # v2: 목록 행은 한지 위 줄 모양
 		b.disabled = e.get("disabled", false)
-		b.custom_minimum_size = Vector2(940, 40)
+		b.custom_minimum_size = Vector2(940, MENU_ICON + 6 if icon else 40)
+		if icon:
+			b.icon = icon
+			b.expand_icon = true
+			b.add_theme_constant_override("icon_max_width", MENU_ICON)
 		b.add_theme_font_size_override("font_size", 17)
 		b.pressed.connect(_menu_pick.bind(e["cb"], e.get("keep", false)))
 		menu_list.add_child(b)
@@ -160,6 +192,8 @@ func _menu_pick(cb: Callable, keep: bool) -> void:
 func _close_menu() -> void:
 	menu.hide()
 	fac_state = FacState.CLOSED
+	if city != null and city.visible:
+		city.select("")  # 거점 전경으로
 
 
 func _menu_back() -> void:
@@ -167,13 +201,17 @@ func _menu_back() -> void:
 		FacState.ACTION:
 			_open_facility(fac_current)
 		FacState.FACILITY:
-			_open_facilities()
+			if city.visible:
+				_close_menu()
+			else:
+				_open_facilities()
 		_:
 			_close_menu()
 
 
 # ================================================================ 시작 화면
 func _title_screen() -> void:
+	title_active = true
 	var entries := [{"text": "《대동여지도 어드벤처: 삼한팔도 유람기》 — 시나리오 또는 직업을 선택하세요"}]
 	if GameState.has_save():
 		entries.append({"text": "▶ 이어하기 (마지막 주막)", "cb": _continue_game})
@@ -199,6 +237,7 @@ func _new_game(cls: String, scenario := "") -> void:
 
 
 func _after_start() -> void:
+	title_active = false
 	var gs := GameState
 	if gs.scenario_id != "":
 		var sc := DataDB.get_row(gs.scenario_id)
@@ -221,9 +260,11 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if ev.keycode == KEY_SPACE and traveler.moving:
 		traveler.stop("user")
 		get_viewport().set_input_as_handled()
-	elif ev.keycode == KEY_M and not in_battle:
-		if map_modal.visible:
+	elif ev.keycode == KEY_M:
+		if map_modal.visible:  # 열린 지도 닫기는 언제나 허용
 			map_modal.close()
+		elif _is_modal_blocked():
+			return
 		else:
 			map_modal.open()
 			GameState.bump("open_map")
@@ -231,7 +272,31 @@ func _unhandled_input(ev: InputEvent) -> void:
 
 
 # ================================================================ 커맨드
+## [H8] 시작 화면·전투·필드 미니게임·대화 중에는 하단 HUD와 전역 단축키를 막는다
+func _mg_active() -> bool:
+	for c in mg_host.get_children():
+		if not c.is_queued_for_deletion():
+			return true
+	return false
+
+
+func _is_modal_blocked() -> bool:
+	return title_active or in_battle or _mg_active() or dlg != null
+
+
+var _hud_locked := false
+
+
+func _process(_d: float) -> void:
+	var lock := _is_modal_blocked()
+	if lock != _hud_locked:
+		_hud_locked = lock
+		dash.set_enabled(not lock)
+
+
 func _on_command(cmd: String) -> void:
+	if (title_active or _mg_active() or dlg != null) and not (cmd in ["help", "settings"]):
+		return
 	if in_battle and not (cmd in ["codex", "knowledge", "help", "settings"]):
 		return
 	if traveler.moving and not (cmd in ["stop", "ff", "map", "codex", "knowledge", "bag", "help", "settings"]):
@@ -283,6 +348,20 @@ func _start_travel(dest: String) -> void:
 	traveler.start(legs)
 
 
+## 자유 이동(지도 오른쪽 클릭)
+func _start_free_travel(pts: PackedVector2Array, dest_node: String) -> void:
+	_close_menu()
+	traveler.start_free(pts, dest_node)
+
+
+func _go_nearest_from_field() -> void:
+	var gs := GameState
+	var near := traveler.nearest_node(gs.field_pos)
+	var pts := FreePath.find(gs.current_region, gs.field_pos, DataDB.node_pos(near))
+	if pts.size() >= 2:
+		traveler.start_free(pts, near)
+
+
 func _fast_travel(dest: String) -> void:
 	var err := TravelSystem.station_fast_travel(dest)
 	if err != "":
@@ -329,6 +408,34 @@ func _open_facilities() -> void:
 	var gs := GameState
 	gs.counters["open_facilities"] = int(gs.counters.get("open_facilities", 0)) + 1
 	_refresh_tutorial()
+	if gs.in_field():  # 들판: 거점 시설 대신 가까운 거점 안내
+		var near := traveler.nearest_node(gs.field_pos)
+		var li := gs.field_pos.distance_to(DataDB.node_pos(near)) / traveler.px_per_li()
+		open_menu("들판", [{"text": "지금은 거점 밖 들판입니다. [탐색]·[채집]·[야영]·[사냥]은 여기서도 할 수 있습니다."},
+			{"text": "가까운 거점 %s 로 가기 (%.0f리)" % [DataDB.display_name(near), li], "cb": _go_nearest_from_field}])
+		return
+	if gs.inside_node and not in_battle:
+		_close_menu()
+		city.open_city()
+		return
+	_open_node_list()
+
+
+## 사람들과 이야기: 오늘 이 거점에 있는 엑스트라(초상 아이콘) → 고르면 대화(인사 + 귀띔)
+func _open_townsfolk() -> void:
+	var e := [{"text": "오늘 %s에서 만난 사람들 — 말을 걸면 소문·시세·길을 귀띔해 줍니다(한 번에 20분, 귀띔은 하루 한 번)." % DataDB.display_name(GameState.current_node)}]
+	for r in TownsfolkSystem.people_here():
+		var role: Dictionary = r
+		var done := int(GameState.flags.get("talk:%s:%s" % [GameState.current_node, role["id"]], -1)) == GameState.day()
+		e.append({"text": String(role["name"]), "hint": "오늘 이야기 들음" if done else "", "icon": Assets.portrait("npc_" + String(role["id"])),
+			"cb": func(): TownsfolkSystem.talk(role)})
+	open_menu("사람들과 이야기", e)
+
+
+## 거점 정보·유산·이벤트·화첩 목록(성 밖이면 [거점 진입하기] 포함). 거점 화면의 [유산·이야기] 버튼도 여기로
+func _open_node_list() -> void:
+	fac_state = FacState.FACILITY_LIST
+	var gs := GameState
 	var n := DataDB.get_row(gs.current_node)
 	var entries := [{"text": "%s [%s] — %s" % [n["name"], n.get("type_label", ""), n.get("note", "")]}]
 	if n.has("anachronism"):
@@ -336,8 +443,9 @@ func _open_facilities() -> void:
 	if not gs.inside_node:
 		entries.append({"text": "거점 진입하기", "cb": _enter_node})
 	else:
-		for f in FacilitySystem.facilities_here():
-			entries.append({"text": FacilitySystem.NAMES.get(f, f), "cb": _open_facility.bind(String(f)), "keep": true})
+		if not city.visible:
+			for f in FacilitySystem.facilities_here():
+				entries.append({"text": FacilitySystem.NAMES.get(f, f), "cb": _open_facility.bind(String(f)), "keep": true})
 	for her in DataDB.heritages_at(gs.current_node):
 		var st := String(gs.heritage_state.get(her["id"], ""))
 		var desig := (" · " + String(her["designation"])) if her.has("designation") else ""
@@ -349,12 +457,15 @@ func _open_facilities() -> void:
 			"disabled": a["block"] != "", "cb": _event_stage.bind(String(a["eid"]))})
 	for hw in SideSystems.hwacheop_available():
 		entries.append({"text": "【화첩】 「%s」 스냅샷 (%s)" % [hw["scene"]["title"], hw["scene"]["painter"]], "cb": func(): SideSystems.take_snapshot(hw)})
+	if not city.visible and TownsfolkSystem.people_here().size() > 0:
+		entries.append({"text": "사람들과 이야기", "cb": _open_townsfolk, "keep": true})
 	open_menu("거점 — %s" % n["name"], entries)
 
 
 func _open_facility(fac: String) -> void:
 	fac_state = FacState.FACILITY
 	fac_current = fac
+	city.select(fac)  # 배경·사람을 시설 것으로
 	var entries := []
 	for a in FacilitySystem.actions(fac):
 		entries.append({"text": a["text"], "hint": a.get("hint", ""), "disabled": a.get("disabled", false), "cb": _facility_action.bind(fac, String(a["id"]))})
@@ -379,6 +490,7 @@ func _facility_action(fac: String, aid: String) -> void:
 			"takbon": _do_takbon()
 			"seasonal": err = SideSystems.do_seasonal()
 			"inn": err = SurvivalSystem.inn_rest()
+			"rumor": err = HiddenSystem.hear_rumor()
 			"save": gs.save_game()
 			"load":
 				gs.load_game()
@@ -397,7 +509,6 @@ func _facility_action(fac: String, aid: String) -> void:
 			"bath": err = SurvivalSystem.spring_bath()
 			"checkpoint_info": pass
 			"drill": err = FacilitySystem.drill()
-			"beacon": err = SideSystems.light_beacon()
 			"hwacheop":
 				var av := SideSystems.hwacheop_available()
 				if av.is_empty():
@@ -474,7 +585,7 @@ func _heritage_choice(her_id: String) -> void:
 	var pv := HeritageSystem.preview(her_id)
 	var e := [
 		{"text": "획득: %s %s   출처: %s %s" % [HeritageSystem.reward_type_label(HeritageSystem.reward_type(h)), DataDB.display_name(String(h["reward"])),
-			h.get("public_data", {}).get("provider", ""), h.get("public_data", {}).get("license", "")]},
+			h.get("public_data", {}).get("provider", ""), h.get("public_data", {}).get("license", "")], "icon": Assets.any_icon(String(h["reward"]))},
 		{"text": "[선택 1] 실사용 — 장착 / 비전서 등록", "cb": _resolve_her.bind(her_id, "use")},
 		{"text": "답사 명성은 이미 받았습니다(약 %d). 신분 격차 배율 ×%.2f %s" % [int(pv["discovery"]), float(pv["rank_gap"]),
 			"— 윗등급 선행 발견 보너스!" if float(pv["rank_gap"]) > 1.0 else ("— 신분보다 낮은 유산이라 감쇠" if float(pv["rank_gap"]) < 1.0 else "")]},
@@ -496,7 +607,7 @@ func _resolve_her(her_id: String, choice: String) -> void:
 func _open_pending() -> void:
 	var e := []
 	for id in HeritageSystem.pending():
-		e.append({"text": DataDB.display_name(String(id)), "cb": _heritage_choice.bind(String(id))})
+		e.append({"text": DataDB.display_name(String(id)), "icon": Assets.any_icon(String(id)), "cb": _heritage_choice.bind(String(id))})
 	open_menu("보상 선택 대기 유산", e)
 
 
@@ -538,9 +649,15 @@ func _do_takbon() -> void:
 func _open_shop() -> void:
 	var e := []
 	for s in TradeSystem.shop_list():
-		e.append({"text": "%s — %d냥 (재고 %d)" % [s["name"], int(s["price"]), int(s["stock"])], "hint": String(s["lock"]),
-			"disabled": s["lock"] != "" or GameState.money < int(s["price"]), "cb": func(): TradeSystem.buy(s), "keep": true})
+		e.append({"text": "%s — %d냥 (재고 %d)" % [s["name"], int(s["price"]), int(s["stock"])], "hint": String(s["lock"]), "icon": Assets.any_icon(String(s["id"])),
+			"disabled": s["lock"] != "" or GameState.money < int(s["price"]), "cb": func(): _shop_buy(s), "keep": true})
 	open_menu("%s 상점 (보유 %d냥)" % [DataDB.display_name(GameState.current_node), GameState.money], e)
+
+
+## [H1] 사고 나면 남은 물량·엽전이 바로 보이게 상점 목록을 다시 그림
+func _shop_buy(s: Dictionary) -> void:
+	TradeSystem.buy(s)
+	_open_shop()
 
 
 func _open_sell() -> void:
@@ -551,7 +668,7 @@ func _open_sell() -> void:
 			continue
 		var sid := String(id)
 		var fresh := " · 신선도 %d%%" % int(GameState.freshness[sid]) if GameState.freshness.has(sid) else ""
-		e.append({"text": "%s ×%d%s" % [DataDB.display_name(sid), GameState.count(sid), fresh], "hint": _sell_hint(sid), "cb": _sell_one.bind(sid), "keep": true})
+		e.append({"text": "%s ×%d%s" % [DataDB.display_name(sid), GameState.count(sid), fresh], "hint": _sell_hint(sid), "icon": Assets.any_icon(sid), "cb": _sell_one.bind(sid), "keep": true})
 	var sat: Dictionary = DataDB.overview.get("trade", {}).get("sell_saturation", {})
 	var head := "매각 (%s 시세)" % DataDB.display_name(GameState.current_region)
 	if not sat.is_empty():
@@ -630,7 +747,7 @@ func _open_bag() -> void:
 		if gs.freshness.has(sid):
 			tail += " · 신선도 %d%%" % int(gs.freshness[sid])
 		var usable := r.has("effect") or r.has("satiety")
-		e.append({"text": "[%d등급] %s ×%d%s" % [int(r.get("tier", 1)), r.get("name", sid), gs.count(sid), tail], "hint": "사용" if usable else "무게 %.1f" % gs.item_weight(sid),
+		e.append({"text": "[%d등급] %s ×%d%s" % [int(r.get("tier", 1)), r.get("name", sid), gs.count(sid), tail], "hint": "사용" if usable else "무게 %.1f" % gs.item_weight(sid), "icon": Assets.any_icon(sid),
 			"disabled": not usable, "cb": func(): CraftingSystem.use_consumable(sid)})
 	open_menu("배낭", e)
 
@@ -685,17 +802,17 @@ func _open_codex() -> void:
 		for id in ids:
 			var r := DataDB.get_row(String(id))
 			if cat == "물산":  # 상품/진상품 등 — 실제 명칭과 설명
-				e.append({"text": "   %s (%d등급) — %s: %s" % [r.get("name", id), int(r.get("tier", 1)), r.get("real_name", ""), r.get("desc", "")]})
+				e.append({"text": "%s (%d등급) — %s: %s" % [r.get("name", id), int(r.get("tier", 1)), r.get("real_name", ""), r.get("desc", "")], "icon": Assets.any_icon(String(id))})
 				continue
 			var pd: Dictionary = r.get("public_data", {})
 			var src := ""
 			if not pd.is_empty():
 				src = " — 출처: %s (%s) %s" % [pd.get("provider", ""), pd.get("license", ""), pd.get("source_url", "")]
-			e.append({"text": "   %s%s" % [r.get("name", id), src]})
+			e.append({"text": "%s%s" % [r.get("name", id), src], "icon": Assets.any_icon(String(id))})
 	for p in DataDB.overview.get("provinces", []):
 		var lv := int(gs.town_dev.get(String(p["capital"]), 0))
 		e.append({"text": "【%s】 도 명성 %d · 감영 발전 %d/5 (다음 요건 %d)" % [p["name"], int(gs.province_rep.get(p["id"], 0)), lv, Balance.standing_required(p, mini(lv + 1, 5))]})
-	e.append({"text": "화첩 %d장 · 탁본 %d/22첩 · 발견 은닉지 %d곳" % [gs.hwacheop.size(), gs.takbon.keys().filter(func(k): return k != "_complete").size(), gs.discovered.size()]})
+	e.append({"text": "화첩 %d장 · 탁본 %d/22첩 · 발견 은닉지 %d곳" % [SideSystems.hwacheop_count(), SideSystems.takbon_count(), gs.discovered.size()]})
 	open_menu("도감 (역사·설화·창작 / 국가유산청 공공누리 제1유형)", e)
 
 
@@ -709,7 +826,7 @@ func _open_knowledge() -> void:
 		e.append({"text": "%s: %d / %d  (XP %d/%d)" % [names.get(k, k), r, int(pk.get(k, 0)), int(gs.knowledge_xp.get(k, 0)), Balance.knowledge_xp_to_next(maxi(1, r))]})
 	for p in DataDB.classes_doc.get("four_passives", []):
 		e.append({"text": "사농공상 패시브 「%s」 %s" % [p["name"], "✔ 활성" if gs.has_life_passive(String(p["id"])) else "(조건 %s)" % JSON.stringify(p["req"])]})
-	var cp := DataDB.class_row(gs.class_id).get("passive", {})
+	var cp: Dictionary = DataDB.class_row(gs.class_id).get("passive", {})
 	e.append({"text": "클래스 패시브 「%s」" % cp.get("name", "")})
 	open_menu("지식", e)
 
@@ -872,7 +989,7 @@ func _open_party() -> void:
 		{"text": "동료 기여: 스킬을 주인공에게 합산(동료당 AP 상한·충전 +1) · 지식 합산 · 짐 무게 +%d (스탯 합산 없음)" % int(gs.companion_carry())}]
 	for cid in gs.party:
 		var c := String(cid)
-		var cb_ := DataDB.get_row(c).get("carry_bonus", DataDB.get_row(c).get("capture_profile", {}).get("companion_bonuses", {}).get("carry", 0))
+		var cb_: Variant = DataDB.get_row(c).get("carry_bonus", DataDB.get_row(c).get("capture_profile", {}).get("companion_bonuses", {}).get("carry", 0))
 		var ct := CompanionSystem.tier_of(c)
 		var nq := CompanionSystem.next_promotion(c)
 		var nxt := "최고 등급" if nq.is_empty() else "다음 승급: %s (%s)" % [String(nq["name"]), CompanionSystem.promotion_lock(c, nq) if CompanionSystem.promotion_lock(c, nq) != "" else "수락 가능 — 퀘스트 메뉴"]
@@ -976,21 +1093,21 @@ func _on_dialogue_done(choice: String, entry: Dictionary) -> void:
 # ================================================================ 튜토리얼 안내 창 (23 시트 · TutorialSystem)
 func _build_tutorial_panel() -> void:
 	tut_panel = PanelContainer.new()
-	tut_panel.position = Vector2(1480, 24)
-	tut_panel.custom_minimum_size = Vector2(420, 0)
+	tut_panel.position = Vector2(1030, 10)  ## 위쪽(오른쪽 위). 전투 메뉴는 그 아래 오른쪽
+	tut_panel.custom_minimum_size = Vector2(860, 0)
 	tut_panel.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.14, 0.1, 0.06, 0.94), Color(0.85, 0.68, 0.35)))
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	tut_panel.add_child(v)
 	tut_title = Label.new()
-	tut_title.add_theme_color_override("font_color", Color(1, 0.85, 0.5))
+	tut_title.add_theme_color_override("font_color", Color(0.5, 0.24, 0.04))
 	Assets.title(tut_title, 24)
 	v.add_child(tut_title)
 	tut_body = Label.new()
 	tut_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	tut_body.custom_minimum_size = Vector2(400, 0)
+	tut_body.custom_minimum_size = Vector2(800, 0)
 	tut_body.add_theme_font_size_override("font_size", 16)
-	tut_body.add_theme_color_override("font_color", Color(0.98, 0.94, 0.85))
+	tut_body.add_theme_color_override("font_color", Color(0.22, 0.14, 0.06))
 	v.add_child(tut_body)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 6)
@@ -1003,8 +1120,12 @@ func _build_tutorial_panel() -> void:
 	hb.text = "도움말"
 	hb.pressed.connect(_open_help)
 	h.add_child(hb)
+	tut_close = Button.new()
+	tut_close.text = "확인 · 닫기"
+	tut_close.pressed.connect(_tut_close_pressed)
+	h.add_child(tut_close)
 	var sk := Button.new()
-	sk.text = "건너뛰기"
+	sk.text = "튜토리얼 끄기"
 	sk.pressed.connect(_tut_skip_pressed)
 	h.add_child(sk)
 	overlay.add_child(tut_panel)
@@ -1012,7 +1133,14 @@ func _build_tutorial_panel() -> void:
 
 
 func _tut_next_pressed() -> void:
+	TutorialSystem.mark_seen()
 	TutorialSystem.advance()
+	_refresh_tutorial()
+
+
+## 읽었으면 닫기: 이 단계 안내는 다시 뜨지 않는다(조건을 채우면 다음 단계 안내가 한 번 뜸)
+func _tut_close_pressed() -> void:
+	TutorialSystem.mark_seen()
 	_refresh_tutorial()
 
 
@@ -1040,14 +1168,17 @@ func _refresh_tutorial() -> void:
 		return
 	TutorialSystem.check()
 	var st := TutorialSystem.current()
-	if st.is_empty() or not bool(Settings.get_value("tutorial")):
+	if st.is_empty() or not bool(Settings.get_value("tutorial")) or TutorialSystem.seen(st):
 		tut_panel.hide()
 		return
 	tut_title.text = "안내 %s · %s" % [TutorialSystem.progress_text(), st.get("title", "")]
 	tut_body.text = "%s\n\n▶ %s" % [st.get("text", ""), st.get("hint", "")]
-	tut_next.visible = String(st.get("cond", {}).get("type", "")) == "ack"
+	var ack := String(st.get("cond", {}).get("type", "")) == "ack"
+	tut_next.visible = ack
+	tut_close.visible = not ack
 	tut_panel.show()
-	tut_panel.move_to_front()
+	if dlg == null and not map_modal.visible and not in_battle and not _mg_active():  # [H10] 대화·지도·전투·미니게임 위로 올라오지 않게
+		tut_panel.move_to_front()
 
 
 # ================================================================ 도움말 (23 시트 help)

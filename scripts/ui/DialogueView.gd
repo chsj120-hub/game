@@ -36,6 +36,7 @@ var title_lbl: Label
 var text_lbl: Label
 var next_mark: Label
 var choice_box: VBoxContainer
+var choice_scroll: ScrollContainer
 var choice_buttons: Array = []
 
 
@@ -90,19 +91,19 @@ func _ready() -> void:
 	box.add_child(v)
 	title_lbl = Label.new()
 	title_lbl.add_theme_font_size_override("font_size", 18)
-	title_lbl.add_theme_color_override("font_color", Color(0.85, 0.75, 0.5, 0.8))
+	title_lbl.add_theme_color_override("font_color", Color(0.5, 0.3, 0.12))
 	v.add_child(title_lbl)
 	text_lbl = Label.new()
 	text_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text_lbl.custom_minimum_size = Vector2(W - 140, 190)
 	text_lbl.add_theme_font_size_override("font_size", 30)
-	text_lbl.add_theme_color_override("font_color", Color(1, 0.96, 0.88))
+	text_lbl.add_theme_color_override("font_color", Color(0.2, 0.12, 0.05))  # v2: 한지 대화창 위 짙은 글씨
 	v.add_child(text_lbl)
 	next_mark = Label.new()
 	next_mark.text = "▼ 클릭 · Space"
 	next_mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	next_mark.add_theme_font_size_override("font_size", 18)
-	next_mark.add_theme_color_override("font_color", Color(0.9, 0.8, 0.5, 0.7))
+	next_mark.add_theme_color_override("font_color", Color(0.5, 0.3, 0.12, 0.8))
 	v.add_child(next_mark)
 	name_plate = PanelContainer.new()
 	name_plate.position = Vector2(80, BOX_Y - 52)
@@ -128,7 +129,12 @@ func _ready() -> void:
 	add_child(box)
 	add_child(name_plate)
 	add_child(skip)
-	add_child(choice_box)
+	# [H10] 선택지가 많아도 화면 밖으로 넘치지 않게 스크롤 상자 안에
+	choice_scroll = ScrollContainer.new()
+	choice_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	choice_scroll.hide()
+	add_child(choice_scroll)
+	choice_scroll.add_child(choice_box)
 	grab_focus()
 
 
@@ -197,6 +203,18 @@ func _show_line() -> void:
 func _set_name(nm: String, col: Color) -> void:
 	name_lbl.text = nm
 	name_plate.visible = nm != ""
+	var plaque := Assets.tex("res://assets/ui/panels/plaque.png")  # v2: 이름은 검은 나무 현판(금테)
+	if plaque:
+		var tb := StyleBoxTexture.new()
+		tb.texture = plaque
+		tb.set_texture_margin_all(24)
+		tb.content_margin_left = 34
+		tb.content_margin_right = 34
+		tb.content_margin_top = 12
+		tb.content_margin_bottom = 12
+		name_plate.add_theme_stylebox_override("panel", tb)
+		name_lbl.add_theme_color_override("font_color", Color(1, 0.88, 0.5))
+		return
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = col.darkened(0.2)
 	sb.border_color = Color(0.9, 0.75, 0.4)
@@ -272,7 +290,10 @@ func _show_choices() -> void:
 		b.queue_free()
 	choice_buttons.clear()
 	var n := 0
-	for c in d.get("choices", []):
+	var choices: Array = d.get("choices", [])
+	if choices.is_empty():  # [H10] 선택지가 비어 있으면 닫기 하나
+		choices = [{"id": "", "text": "닫기"}]
+	for c in choices:
 		var reason := DialogueSystem.check_req(c.get("req", {}))
 		var b := Button.new()
 		n += 1
@@ -288,8 +309,10 @@ func _show_choices() -> void:
 	dim.show()
 	choice_box.show()
 	choice_box.size = Vector2(760, 0)
-	var hgt := n * 72.0
-	choice_box.position = Vector2((W - 760) / 2.0, maxf(60.0, (BOX_Y - hgt) / 2.0))
+	var hgt := minf(n * 72.0, BOX_Y - 130.0)
+	choice_scroll.size = Vector2(780, hgt)
+	choice_scroll.position = Vector2(60.0, maxf(60.0, BOX_Y - hgt - 70.0))  # v2: 선택지는 왼쪽 정렬, 많으면 스크롤
+	choice_scroll.show()
 	for b in choice_buttons:
 		if not b.disabled:
 			b.grab_focus()
@@ -301,6 +324,7 @@ func _pick(cid: String, result: String) -> void:
 	in_choice = false
 	dim.hide()
 	choice_box.hide()
+	choice_scroll.hide()
 	if result == "":
 		_finish()
 		return

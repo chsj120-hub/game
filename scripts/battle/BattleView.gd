@@ -7,6 +7,11 @@ signal battle_finished(result: String, summary: Dictionary)
 const SLOT_W := 300.0
 const SLOT_H := 92.0
 const TIMELINE_TURNS := 7
+## v2 배치: 왼쪽 한지 창 = 명령(행동 버튼·동료 카드), 오른쪽 한지 창 = 적 정보·전투 기록
+## v3(12-02): 전투 메뉴는 오른쪽 아래로 정렬 — 위쪽은 튜토리얼 안내창·행동 순서 자리
+const LEFT_PANEL := Rect2(1030, 250, 500, 462)   ## 명령·동료 카드
+const RIGHT_PANEL := Rect2(1540, 250, 370, 462)  ## 적 정보·전투 기록
+const ENEMY_SLOTS := 3
 
 var engine: CTBEngine
 var instance: Dictionary = {}
@@ -21,6 +26,7 @@ var log_label: RichTextLabel
 var intermission_left := 0
 var used_gimmicks: Dictionary = {}
 var _busy := false
+var bar_scroll: ScrollContainer
 
 
 func _ready() -> void:
@@ -28,18 +34,26 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	info_label = Label.new()
-	info_label.position = Vector2(20, 560)
-	info_label.add_theme_font_size_override("font_size", 20)
+	info_label.position = LEFT_PANEL.position + Vector2(30, 26)
+	info_label.size = Vector2(LEFT_PANEL.size.x - 60, 60)
+	info_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info_label.add_theme_font_size_override("font_size", 16)
 	add_child(info_label)
+	# [H10] 명령 버튼은 스크롤 상자 안에 — 동료 카드(아래)와 겹치지 않게 높이를 동료 수에 맞춤(_fit_bar)
+	bar_scroll = ScrollContainer.new()
+	bar_scroll.position = LEFT_PANEL.position + Vector2(28, 96)
+	bar_scroll.size = Vector2(LEFT_PANEL.size.x - 56, 250)
+	bar_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(bar_scroll)
 	bar = HFlowContainer.new()
-	bar.position = Vector2(20, 592)
-	bar.size = Vector2(1880, 120)
+	bar.custom_minimum_size = Vector2(LEFT_PANEL.size.x - 70, 0)
 	bar.add_theme_constant_override("h_separation", 8)
 	bar.add_theme_constant_override("v_separation", 6)
-	add_child(bar)
+	bar_scroll.add_child(bar)
 	log_label = RichTextLabel.new()
-	log_label.position = Vector2(700, 110)
-	log_label.size = Vector2(500, 430)
+	log_label.position = RIGHT_PANEL.position + Vector2(28, 30 + ENEMY_SLOTS * 80)
+	log_label.size = Vector2(RIGHT_PANEL.size.x - 56, RIGHT_PANEL.size.y - 60 - ENEMY_SLOTS * 80)
+	log_label.add_theme_color_override("default_color", Color(0.22, 0.14, 0.06))
 	log_label.scroll_following = true
 	log_label.add_theme_font_size_override("normal_font_size", 15)
 	add_child(log_label)
@@ -69,6 +83,9 @@ func _ask_minigame(kind: String) -> void:
 func _play_minigame(kind: String, cfg: Dictionary) -> void:
 	_clear_bar()
 	var mg := MinigameBase.create(kind, cfg, String(instance.get("minigame_variant", "")))
+	if mg == null:  # [M7] 알 수 없는 미니게임 종류 → 효과 없이 전투 시작
+		_begin({}, float(cfg.get("boss_scale", 1.0)))
+		return
 	add_child(mg)
 	mg.finished.connect(_on_minigame_done.bind(cfg))
 
@@ -104,19 +121,25 @@ func _advance() -> void:
 		current = engine.begin_next_turn()
 		if current == null or engine.state != CTBEngine.State.RUNNING:
 			continue
-		queue_redraw()
+		_refresh_state()
 		if current.side == "enemy":
 			await get_tree().create_timer(0.4).timeout
+			if not is_inside_tree() or not visible or engine == null:  # [M7] 기다리는 사이 전투 창이 닫힘
+				_busy = false
+				return
 			engine.enemy_act(current)
 			continue
 		if auto_mode:
 			await get_tree().create_timer(0.25).timeout
+			if not is_inside_tree() or not visible or engine == null:
+				_busy = false
+				return
 			engine.auto_ally_turn(current)
 			continue
 		_show_commands()
 		break
 	_busy = false
-	queue_redraw()
+	_refresh_state()
 
 
 func _after_action() -> void:
@@ -139,10 +162,19 @@ func _continue_turn() -> void:
 		_after_action()
 		return
 	_show_commands()
-	queue_redraw()
+	_refresh_state()
+
+
+## 동료 카드 윗변(_draw_companion_cards 와 같은 계산) 바로 위까지만 명령 버튼
+func _fit_bar() -> void:
+	var top := LEFT_PANEL.end.y - 30.0
+	if not GameState.party.is_empty():
+		top = LEFT_PANEL.end.y - 40.0 - GameState.party.size() * 50.0 - 30.0
+	bar_scroll.size.y = maxf(120.0, top - bar_scroll.position.y)
 
 
 func _show_commands() -> void:
+	_fit_bar()
 	_clear_bar()
 	info_label.text = "▶ %s 차례 — AP %d/%d (이번 턴 %d 사용 → 다음 턴 지연 %d) · HP %d/%d · 대상: %s   AP가 남는 동안 연속 행동" % [current.name, current.ap,
 		current.ap_max, current.spent, int(-Balance.restart_gauge(current.spent)), int(current.hp), int(current.max_hp), selected_target.name if selected_target else "자동"]
@@ -257,10 +289,15 @@ func _open_capture() -> void:
 
 func _capture(id: String, t: Combatant) -> void:
 	var r := DataDB.get_row(id)
+	var why: String = engine.can_capture(current, r, t)  # [H5] 도구·AP 쓰기 전에 검사
+	if why != "":
+		log_label.append_text("포획 불가 — %s\n" % why)
+		_show_commands()
+		return
 	GameState.remove_item(id)
 	engine.items[id] = GameState.count(id)
-	engine.try_capture(current, r, t, CompanionSystem.capture_bonus(r))
-	if not engine.captured.is_empty() and engine.captured[-1] == t.id:
+	var ok: bool = engine.try_capture(current, r, t, CompanionSystem.capture_bonus(r))
+	if ok:  # 반환값으로만 판정(같은 종을 이미 잡았어도 실패면 동료 중복 획득 없음)
 		CompanionSystem.on_captured(t.id, r)
 	_continue_turn()
 
@@ -361,10 +398,10 @@ func _show_result() -> void:
 	elif engine.state == CTBEngine.State.DEFEAT:
 		result = "defeat"
 	GameState.sync_after_battle(engine)
-	info_label.text = {"victory": "승리! 명성 +%d · 엽전 +%d냥 · 전리품 %d · 포획 %d (주인공 %d턴)" % [summary["reputation"], summary["money"], summary["drops"].size(), summary["captured"].size(), engine.hero_turns],
+	info_label.text = {"victory": "승리! 명성 +%d · 엽전 +%d냥 · 전리품 %d · 포획 %d (주인공 %d턴)" % [int(summary["reputation"]) + int(summary.get("rep_boss", 0)), summary["money"], summary["drops"].size(), summary["captured"].size(), engine.hero_turns],
 		"defeat": "패배… 가까운 주막으로 후송됩니다", "fled": "무사히 빠져나왔습니다."}[result]
 	_add_btn("필드로 돌아가기", func(): battle_finished.emit(result, summary))
-	queue_redraw()
+	_refresh_state()
 
 
 # ------------------------------------------------------------ 입력·그리기
@@ -376,15 +413,16 @@ func _gui_input(ev: InputEvent) -> void:
 			selected_target = c
 			if current and current.side == "ally" and engine.state == CTBEngine.State.RUNNING and not _busy:
 				_show_commands()
-			queue_redraw()
+			_refresh_state()
 			return
 
 
 func _slot_rect(c: Combatant) -> Rect2:
 	var list := engine.allies if c.side == "ally" else engine.enemies
 	var i := list.find(c)
-	var x := 250.0 if c.side == "ally" else 1360.0
-	return Rect2(x - SLOT_W / 2.0 + (i % 2) * 50.0, 110 + i * (SLOT_H + 10), SLOT_W, SLOT_H)
+	if c.side == "ally":
+		return Rect2(14 + i * 330, 8, 320, 84)
+	return Rect2(RIGHT_PANEL.position.x + 26, RIGHT_PANEL.position.y + 26 + i * 80, RIGHT_PANEL.size.x - 52, 76)
 
 
 func _draw() -> void:
@@ -396,21 +434,97 @@ func _draw() -> void:
 		draw_rect(Rect2(0, 430, size.x, 120), Color(0.16, 0.13, 0.1))
 	if engine == null:
 		return
-	# 우측 상단: 향후 7턴 깃발 예측 타임라인
-	var x := size.x - 20 - TIMELINE_TURNS * 104
+	if _panel_style == null:  # [P1] 창 스타일은 한 번만 만듦(매 프레임 StyleBox 할당 제거)
+		_panel_style = Assets.panel_style("battle", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18))
+	draw_style_box(_panel_style, LEFT_PANEL)
+	draw_style_box(_panel_style, RIGHT_PANEL)
+	# 위쪽 가운데~왼쪽: 향후 7턴 깃발 예측 타임라인(오른쪽 위는 튜토리얼 안내창 자리)
+	var x := 400.0
 	draw_string(font, Vector2(x, 26), "향후 %d턴 행동 순서" % TIMELINE_TURNS, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 0.9, 0.6))
 	var idx := 0
-	for c in engine.preview(TIMELINE_TURNS):
+	if _timeline_dirty:  # [P1] 행동 순서 시뮬레이션은 턴 상태가 바뀔 때만
+		_timeline = engine.preview(TIMELINE_TURNS)
+		_timeline_dirty = false
+	for c in _timeline:
 		var col := Color(0.25, 0.45, 0.85) if c.side == "ally" else Color(0.8, 0.25, 0.2)
-		var fx := x + idx * 104
+		var fx := x + idx * 88
 		draw_line(Vector2(fx + 6, 36), Vector2(fx + 6, 92), Color(0.3, 0.2, 0.1), 3)
 		draw_colored_polygon(PackedVector2Array([Vector2(fx + 8, 38), Vector2(fx + 98, 46), Vector2(fx + 8, 76)]), col)
 		draw_string(font, Vector2(fx + 12, 64), c.name.left(5), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color.WHITE)
 		idx += 1
-	draw_string(font, Vector2(20, 40), "웨이브 %d/%d · 주인공 턴 %d" % [engine.wave_index + 1, engine.waves.size(), engine.hero_turns], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color.WHITE)
+	draw_string(font, Vector2(x, 120), "웨이브 %d/%d · 주인공 턴 %d" % [engine.wave_index + 1, engine.waves.size(), engine.hero_turns], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color.WHITE)
+	for c in engine.allies + engine.enemies:
+		_draw_fighter(c)  # v2: 땅 위에 크게 선 캐릭터(정보 칸 아래)
 	for c in engine.allies + engine.enemies:
 		_draw_slot(c)
 	_draw_companion_cards()
+
+
+var _panel_style: StyleBox
+var _timeline: Array = []
+var _timeline_dirty := true
+
+
+## 턴 상태가 바뀜 → 타임라인 다시 계산 + 다시 그리기
+func _refresh_state() -> void:
+	_timeline_dirty = true
+	queue_redraw()
+
+
+func _process(_d: float) -> void:
+	if visible and engine != null:
+		queue_redraw()  # 캐릭터 숨쉬기(살짝 흔들림) 애니메이션
+
+
+const GROUND_Y := 600.0  ## 캐릭터 발 위치(전투 배경 흙길 높이)
+const FIGHTER_H := 230.0
+
+
+## 전투 캐릭터 그림: 주인공 = 필드 걷기 도트 첫 프레임(오른쪽을 봄), 적 = 초상 그림(왼쪽을 보게 좌우 반전 없음)
+func _fighter_tex(c: Combatant) -> Texture2D:
+	if c.side == "ally" and engine.allies.find(c) == 0:
+		var sheet := Assets.sprite_sheet("hero_" + GameState.class_id, "idle")
+		if sheet:
+			return sheet
+	# 적·보스 세트: 전투 = 도트(characters/<id>/idle.png), 보스전 대화 = 일러스트(portraits/boss/<id>.png)
+	var px := Assets.sprite_sheet(c.id, "idle")
+	if px:
+		return px
+	return Assets.boss_art(c.id)
+
+
+func _draw_fighter(c: Combatant) -> void:
+	var tex := _fighter_tex(c)
+	if tex == null:
+		return
+	var list := engine.allies if c.side == "ally" else engine.enemies
+	var i := list.find(c)
+	var cx := (330.0 - i * 140.0) if c.side == "ally" else (640.0 + i * 150.0)
+	var ts := tex.get_size()
+	var h := FIGHTER_H * (1.25 if c.is_boss() else 1.0)
+	var w := h * ts.x / ts.y
+	var bob := sin(Time.get_ticks_msec() / 300.0 + i) * 3.0 if c.is_alive() else 0.0
+	var rect := Rect2(Vector2(cx - w / 2.0, GROUND_Y - h + bob), Vector2(w, h))
+	draw_ellipse_shadow(Vector2(cx, GROUND_Y), w * 0.4)
+	var mod := Color(1, 1, 1, 1) if c.is_alive() else Color(0.4, 0.4, 0.4, 0.5)
+	if c == current:
+		mod = Color(1.1, 1.1, 1.0)
+	draw_texture_rect(tex, rect, false, mod)
+
+
+static var _unit_shadow := PackedVector2Array()  ## [P1] 24점 단위 타원(한 번만 계산)
+var _shadow_pts := PackedVector2Array()
+
+
+func draw_ellipse_shadow(center: Vector2, rx: float) -> void:
+	if _unit_shadow.is_empty():
+		for k in 24:
+			var a := TAU * k / 24.0
+			_unit_shadow.append(Vector2(cos(a), sin(a) * 0.22))
+	_shadow_pts.resize(24)
+	for k in 24:
+		_shadow_pts[k] = center + _unit_shadow[k] * rx
+	draw_colored_polygon(_shadow_pts, Color(0, 0, 0, 0.25))
 
 
 ## 동행 동료 카드(전장에 서지 않음): 스킬 제공·이번 턴 행동 여부
@@ -418,11 +532,11 @@ func _draw_companion_cards() -> void:
 	if engine.allies.is_empty():
 		return
 	var hero: Combatant = engine.allies[0]
-	var y := 230.0
-	draw_string(font, Vector2(100, y - 8), "동행 동료 (스킬·지식 합산 · AP +%d/턴)" % (hero.ap_regen - int(DataDB.overview.get("battle", {}).get("ap", {}).get("per_turn", 2))), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(1, 0.9, 0.6))
+	var y := LEFT_PANEL.end.y - 40 - GameState.party.size() * 50.0
+	draw_string(font, Vector2(LEFT_PANEL.position.x + 36, y - 8), "동행 동료 (스킬·지식 합산 · AP +%d/턴)" % (hero.ap_regen - int(DataDB.overview.get("battle", {}).get("ap", {}).get("per_turn", 2))), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.45, 0.25, 0.08))
 	for cid in GameState.party:
 		var c := String(cid)
-		var r := Rect2(100, y, 300, 44)
+		var r := Rect2(LEFT_PANEL.position.x + 36, y, LEFT_PANEL.size.x - 72, 44)
 		var acted := hero.used_comp.has(c)
 		draw_rect(r, Color(0.18, 0.2, 0.28) if not acted else Color(0.12, 0.12, 0.14))
 		var pt := Assets.portrait(c)
@@ -438,10 +552,7 @@ func _draw_slot(c: Combatant) -> void:
 	var base := Color(0.2, 0.25, 0.35) if c.side == "ally" else Color(0.35, 0.18, 0.16)
 	if not c.is_alive():
 		base = Color(0.15, 0.15, 0.15)
-	draw_rect(r, base)
-	var pt := Assets.portrait(c.id)
-	if pt:
-		draw_texture_rect(pt, Rect2(r.position + Vector2(4, 4), Vector2(r.size.y - 8, r.size.y - 8)), false)
+	draw_rect(r, Color(base.r, base.g, base.b, 0.82))  # v2: 큰 캐릭터 그림이 아래에 있으므로 정보 칸만 반투명으로
 	if c == current:
 		draw_rect(r, Color(1, 0.9, 0.3), false, 4)
 	elif c == selected_target:
@@ -451,7 +562,7 @@ func _draw_slot(c: Combatant) -> void:
 	draw_rect(Rect2(r.position + Vector2(10, 34), Vector2(w, 12)), Color(0.1, 0.1, 0.1))
 	draw_rect(Rect2(r.position + Vector2(10, 34), Vector2(w * c.hp_ratio(), 12)), Color(0.3, 0.85, 0.35) if c.side == "ally" else Color(0.9, 0.35, 0.3))
 	draw_rect(Rect2(r.position + Vector2(10, 49), Vector2(w * clampf(c.gauge / Balance.gauge_max(), 0, 1), 4)), Color(0.9, 0.8, 0.3))
-	draw_string(font, r.position + Vector2(10, 70), "HP %d/%d  AP %d  ATK %d DEF %d" % [int(c.hp), int(c.max_hp), c.ap, int(c.atk()), int(c.defense())], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.9, 0.9, 0.9))
+	draw_string(font, r.position + Vector2(10, 68), "HP %d/%d  AP %d  ATK %d DEF %d" % [int(c.hp), int(c.max_hp), c.ap, int(c.atk()), int(c.defense())], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.9, 0.9, 0.9))
 	var flags := PackedStringArray()
 	for sid in c.statuses.keys():
 		flags.append(String(DataDB.status_battle.get(sid, {}).get("name", sid)))
@@ -459,7 +570,7 @@ func _draw_slot(c: Combatant) -> void:
 	if c.enraged: flags.append("격노")
 	if c.atk_mult < 1.0: flags.append("약화")
 	if flags.size() > 0:
-		draw_string(font, r.position + Vector2(10, 87), " ".join(flags), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 0.8, 0.4))
+		draw_string(font, r.position + Vector2(r.size.x - 120, 24), " ".join(flags), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 0.8, 0.4))
 
 
 func _clear_bar() -> void:
@@ -470,8 +581,8 @@ func _clear_bar() -> void:
 func _add_btn(text: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(0, 42)
-	b.add_theme_font_size_override("font_size", 17)
+	b.custom_minimum_size = Vector2(0, 36)
+	b.add_theme_font_size_override("font_size", 14)
 	b.pressed.connect(cb)
 	bar.add_child(b)
 	return b
