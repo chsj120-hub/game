@@ -44,7 +44,7 @@ ORDER = list(KIND)
 EXTRA = {   # 종류별 덧붙임(앵커와 맞추기·잘라내기 쉽게)
     "portrait": " Single character only, full upper body, plain flat white background.",
     "parallax": " Foreground layer only: the top 40 percent is empty plain white sky, scenery fills the bottom.",
-    "icon": " Single object centered, plain flat white background, no ground shadow.",
+    "icon": " Single object centered, plain flat white background, no ground shadow, no text, no letters.",
 }
 
 
@@ -80,7 +80,12 @@ STYLE = {   # 덮어쓴 주제에 붙이는 화풍(앵커: 밝은 셀 채색 일
                 "flat frontal composition filling the whole square frame, even lighting, no people, no text, no letters.",
     "portrait": "High-quality mobile game boss illustration, clean line art and vivid cel shading, bright saturated colors, "
                 "single creature, plain flat white background.",
+    "icon": "Cute high-resolution pixel art game item icon, crisp clean pixels like an upscaled 64x64 sprite, bold dark outline, "
+            "bright saturated colors with soft two-step shading, single object centered, plain flat white background, no text, no letters, no face.",
+    "illust": "High-quality mobile game story event illustration, clean line art and vivid cel shading, bright saturated palette, "
+              "cinematic wide composition, no text, no letters, no speech bubbles, no frames, no UI.",
 }
+OVERRIDDEN = set()   # 영어 주제로 덮어쓴 path — --redo-override 대상
 
 
 def prompts():
@@ -94,6 +99,7 @@ def prompts():
                     sub = (ov.get(r.get("kind", "")) or {}).get(r.get("id", ""))
                     if sub:
                         out[r["path"]] = f"{sub}. {STYLE.get(r['kind'], '')}"
+                        OVERRIDDEN.add(r["path"])
     return out
 
 
@@ -102,7 +108,7 @@ def icon_rank(path):
     return 1 if "/heritage/" in path else 0
 
 
-def todo(kinds):
+def todo(kinds, redo=False):
     m = json.loads(MANIFEST.read_text(encoding="utf-8"))
     pr = prompts()
     rows, noprompt = [], []
@@ -111,7 +117,7 @@ def todo(kinds):
         if k not in kinds:
             continue
         p = ROOT / a["path"].replace("res://", "")
-        if p.exists():
+        if p.exists() and not (redo and a["path"] in OVERRIDDEN):
             continue
         if a["path"] not in pr:
             noprompt.append(a["path"])
@@ -169,8 +175,9 @@ def main():
     ap.add_argument("--test", type=int, default=0, help="종류마다 N장 시험 → assets/_drafts/klein/")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--after-ollama", action="store_true")
+    ap.add_argument("--redo-override", action="store_true", help="영어 주제(klein_subject_override.json)가 있는 항목은 파일이 있어도 다시 만듦")
     a = ap.parse_args()
-    rows, noprompt = todo(set(a.kinds))
+    rows, noprompt = todo(set(a.kinds), a.redo_override)
     if a.status or not rows:
         from collections import Counter
         print("빈 에셋(프롬프트 있음):", dict(Counter(k for _, k, _ in rows)), "· 프롬프트 없음", len(noprompt))
@@ -192,7 +199,7 @@ def main():
     for i, (path, kind, prompt) in enumerate(rows, 1):
         rel = path.replace("res://", "")
         out = (DRAFT / rel.replace("assets/", "")) if a.test else ROOT / rel
-        if out.exists():
+        if out.exists() and not (a.redo_override and path in OVERRIDDEN):
             continue
         (w, h), _, rmbg = KIND[kind]
         seed = int(hashlib.md5(rel.encode()).hexdigest()[:8], 16)
