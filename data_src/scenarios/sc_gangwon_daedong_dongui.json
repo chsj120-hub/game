@@ -1,0 +1,136 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_gangwon_daedong_dongui",
+  "name": "대동여지도와 동의보감 — 김정호·허준의 태백산맥 답사기",
+  "hero_name": "김정호",
+  "class": "cls_eosa",
+  "start_node": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+  "money": 450,
+  "items": {
+   "lg_yundo": 1,
+   "food_rice_mal": 2
+  },
+  "desc": "조선의 산천 지도를 그린 김정호와 백성의 의서를 쓴 허준이 강원도 험준한 산맥을 누비는 탐사기입니다.",
+  "portrait": "res://assets/portraits/hero_gangwon_daedong_dongui.png",
+  "prompt_who": "Kim Jeong-ho (1804-1866), Joseon cartographer of the Daedongyeojido",
+  "costume": "scholar"
+ },
+ "main": {
+  "id": "ev_main_gangwon_daedong_dongui",
+  "name": "대동여지도와 동의보감 — 김정호·허준의 태백산맥 답사기",
+  "lore": "역사",
+  "era_note": "조선의 산천 지도를 그린 김정호와 백성의 의서를 쓴 허준이 강원도 험준한 산맥을 누비는 탐사기입니다.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 1,
+    "title": "백두대간 물길 측량",
+    "stages": [
+     {
+      "node": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+      "action": "talk",
+      "text": "원주 강원감영에서 남한강과 태백산맥의 물길을 측량한다."
+     },
+     {
+      "node": "ND_04_TOWN_PYEONGCHANG",
+      "action": "battle",
+      "text": "평창 오대산 산길에서 조난자를 노리는 산짐승·도적을 제압한다.",
+      "waves": [
+       [
+        "en_wolf",
+        "en_bandit"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 2,
+    "title": "대관령과 동해안 해안선",
+    "stages": [
+     {
+      "node": "ND_04_STATION_DAEGWANRYEONGCHAM",
+      "action": "talk",
+      "text": "대관령 고개의 거리와 경사를 윤도로 잰다."
+     },
+     {
+      "node": "ND_04_TOWN_SAMCHEOK",
+      "action": "minigame",
+      "text": "삼척 죽서루와 동해안 지리 기록을 고증한다.",
+      "minigame": "mg_history_timeline"
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 3,
+    "title": "설악산 향약 채집",
+    "stages": [
+     {
+      "node": "ND_03_TOWN_INJE",
+      "action": "deliver",
+      "text": "인제 산골에서 채집한 약초(당귀)를 모아 의술 보급에 쓴다.",
+      "item": "herb_danggwi",
+      "qty": 3
+     },
+     {
+      "node": "ND_03_CITY_CHUNCHEONBU",
+      "action": "talk",
+      "text": "춘천부에서 소양강 수계를 지도에 기록한다."
+     },
+     {
+      "node": "ND_03_CITY_CHEOLWONDOHOBUCHISO",
+      "action": "talk",
+      "text": "철원도호부에서 허준과 함께 향약 처방을 정리한다."
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 4,
+    "title": "임진강을 따라 개성·파주로",
+    "stages": [
+     {
+      "node": "ND_01_CITY_GAESEONGBU",
+      "action": "talk",
+      "text": "개성부에서 북부 산줄기 연결을 확인한다."
+     },
+     {
+      "node": "ND_01_TOWN_PAJUMOK",
+      "action": "minigame",
+      "text": "파주목에서 각 도의 거리와 역참 장부를 주판으로 검산한다.",
+      "minigame": "mg_abacus"
+     },
+     {
+      "node": "ND_02_STATION_YEONGHWAYEOK",
+      "action": "talk",
+      "text": "영화역에서 한양 진입로를 정리한다."
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "팔도 지도와 의서의 완성",
+    "stages": [
+     {
+      "node": "ND_04_TEMPLE_PYEONGCHANGSANGWONSA",
+      "action": "talk",
+      "text": "평창 상원사 동종 앞에서 산천과 생명의 조화를 되새긴다."
+     },
+     {
+      "node": "ND_02_CITY_HANYANGGYEONGJO",
+      "action": "talk",
+      "text": "한양 경조에서 대동여지도와 동의보감의 뜻을 백성에게 전하며 엔딩을 맞는다."
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

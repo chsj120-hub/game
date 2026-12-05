@@ -1,0 +1,160 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_jeolla_myeongryang_12ships",
+  "name": "열두 척의 배와 백성의 노 — 이순신과 이름 없는 사공들",
+  "hero_name": "이순신 전령",
+  "class": "cls_eosa",
+  "start_node": "ND_08_CITY_SUNCHEONDOHOBU",
+  "money": 400,
+  "items": {
+   "food_rice_mal": 3,
+   "item_torch": 2,
+   "mat_fish_glue": 1
+  },
+  "desc": "1597년 정유재란, 칠천량 패전 직후 회령포에서 울돌목까지 이순신 장군과 전라도 백성들이 함께 일군 기적의 기록입니다.",
+  "portrait": "res://assets/portraits/hero_jeolla_myeongryang_12ships.png",
+  "prompt_who": "a young Joseon naval messenger serving admiral Yi Sun-sin in 1597",
+  "costume": "military"
+ },
+ "main": {
+  "id": "ev_main_jeolla_myeongryang_12ships",
+  "name": "열두 척의 배와 백성의 노 — 이순신과 이름 없는 사공들",
+  "lore": "역사",
+  "era_note": "1597년 정유재란, 칠천량 패전 직후 회령포에서 울돌목까지 이순신 장군과 전라도 백성들이 함께 일군 기적의 기록입니다.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 1,
+    "title": "백의종군과 수군 재건",
+    "stages": [
+     {
+      "node": "ND_08_CITY_SUNCHEONDOHOBU",
+      "action": "talk",
+      "text": "순천도호부에서 무너진 조선 수군을 다시 일으키기 위한 발걸음을 뗀다."
+     },
+     {
+      "node": "ND_08_TOWN_JANGHEUNGDOHOBUCHISO",
+      "action": "deliver",
+      "text": "장흥 회령포에 남은 열두 척의 전선을 수리할 무쇠를 조달한다.",
+      "item": "mat_iron",
+      "qty": 2
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 2,
+    "title": "신에게는 아직 열두 척의 배가 있사옵니다",
+    "stages": [
+     {
+      "node": "ND_08_TOWN_GANGJINHYEONCHISO",
+      "action": "talk",
+      "text": "강진현에서 피난민 어선들이 자발적으로 판옥선 뒤를 따르겠다는 뜻을 전한다."
+     },
+     {
+      "node": "ND_08_TOWN_HAENAM",
+      "action": "choice",
+      "text": "해남 땅끝 포구에서 백성들의 피난선을 어떻게 배치할까?",
+      "choices": [
+       {
+        "id": "decoy",
+        "text": "안전한 후방 바다에 배치해 위장 함대로 기세를 돋운다.",
+        "effects": {
+         "knowledge_xp": {
+          "sa": 45
+         }
+        }
+       },
+       {
+        "id": "supply",
+        "text": "군량과 식수 보급을 맡겨 수군 병사들을 든든히 지원한다.",
+        "effects": {
+         "money_mult": 1.3
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 3,
+    "title": "울돌목의 물때와 강강술래",
+    "stages": [
+     {
+      "node": "ND_08_TOWN_JINDO",
+      "action": "talk",
+      "text": "진도 벽파진에서 울돌목의 회오리 조류가 바뀌는 시간을 계산한다."
+     },
+     {
+      "node": "ND_08_SHRINE_JINDOSSITGIMGUTDANGGOLPAN",
+      "action": "minigame",
+      "text": "진도와 우수영 부녀자들의 강강술래 가락으로 사기를 북돋운다.",
+      "minigame": "mg_jeonggan"
+     },
+     {
+      "node": "ND_08_WRECK_MYEONGRYANGULDOLMOK",
+      "action": "battle",
+      "text": "명량 울돌목 해전에서 압도적 적선 함대를 격퇴한다!",
+      "waves": [
+       [
+        "en_pirate",
+        "en_pirate"
+       ],
+       [
+        "en_pirate",
+        "en_pirate",
+        "en_galjae_bandit"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 4,
+    "title": "곡창 호남을 지킨 보급로",
+    "stages": [
+     {
+      "node": "ND_08_RUIN_WANDOMYODANGDOICHUNGMUGONGYUJEOK",
+      "action": "talk",
+      "text": "완도 묘당도에서 수군 진영을 재정비한다."
+     },
+     {
+      "node": "ND_08_STATION_YEONGSANPOJOCHANGYEOKCHAM",
+      "action": "talk",
+      "text": "나주 영산포 조창의 곡식이 무사히 보존되었음을 확인한다."
+     },
+     {
+      "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "action": "minigame",
+      "text": "전주 전라감영에서 전주사고 실록 수호와 호남 방어 기록을 고증한다.",
+      "minigame": "mg_history_timeline"
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "난중일기에 새긴 백성의 이름",
+    "stages": [
+     {
+      "node": "ND_08_SCENIC_YEOSUJINNAMGWAN",
+      "action": "talk",
+      "text": "여수 진남관에서 함께 싸운 의병과 사공들의 이름을 일기에 적는다."
+     },
+     {
+      "node": "ND_02_CITY_HANYANGGYEONGJO",
+      "action": "talk",
+      "text": "한양 경조에서 장군 혼자 이긴 것이 아니라 백성이 함께 지킨 나라임을 아뢴다."
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

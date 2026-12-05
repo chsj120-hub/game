@@ -89,7 +89,10 @@ static func visit(her_id: String, ok: bool) -> String:
 	gs.heritage_state[her_id] = "pending"
 	gs.add_item(String(her["reward"]))
 	var disc := Balance.heritage_reward(her, "discover", "", gs.rank, gs.party_knowledge(), gs.rng)
+	disc = int(round(float(disc) * (1.0 + CompanionSystem.post_bonus("heritage_rep"))))
 	var dg := gs.add_reputation(disc, String(her["region"]))
+	for cid in gs.party:
+		CompanionSystem.add_bond(String(cid), 4, "유산 답사")
 	gs.note("답사 명성 +%d (보상 선택과 무관)" % dg)
 	var aff: String = {"temple": "bul", "stupa": "bul", "seowon": "yu", "shrine": "seon", "tomb": "yu"}.get(String(her.get("node_type", "")), "sa")
 	if String(her.get("faction", "")) in ["yu", "bul", "seon"]:  # 국가유산 448: 유·불·선 계열
@@ -102,6 +105,7 @@ static func visit(her_id: String, ok: bool) -> String:
 		gs.permanent_hp += perm
 		gs.note("팔도 절경의 기운 — 최대 체력 영구 +%d" % perm)
 	gs.codex_add(her_id, String(her.get("lore", "역사")))
+	AudioManager.play_sfx("discover_gong")
 	gs.note("답사 완료: %s → %s %s 획득" % [her["name"], reward_type_label(reward_type(her)), DataDB.display_name(String(her["reward"]))])
 	RouteQueue.on_node_visited(her_id)
 	_check_region_collection(String(her["region"]))

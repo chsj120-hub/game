@@ -31,7 +31,39 @@ SPEC = {
     "battle_bg":   {"size": "1920x720", "format": "PNG/WebP", "import": "Lossless"},
     "minigame":    {"size": "1024x1024(슬라이딩 원본) / 1600x1000(탁본 판목)", "format": "PNG", "import": "Lossless"},
     "scene":       {"size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)", "format": "PNG/WebP", "import": "Lossless"},
+    "illust":      {"size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)", "format": "PNG/WebP", "import": "Lossless"},
 }
+
+
+def dialogue_illusts():
+    """대사 줄의 illust.needed → {illust_id: (prompt, scene_desc, 출처)} (validate_data 와 같은 위치를 훑음)"""
+    out = {}
+
+    def lines_of(sc):
+        for ln in (sc or {}).get("lines", []):
+            yield ln
+        for kind in ("minigame_dialogue", "battle_dialogue", "deliver_dialogue"):
+            for ls in ((sc or {}).get(kind) or {}).values():
+                yield from ls
+
+    def take(sc, where):
+        for ln in lines_of(sc):
+            il = ln.get("illust") if isinstance(ln, dict) else None
+            if isinstance(il, dict) and il.get("needed") and il.get("illust_id"):
+                out.setdefault(il["illust_id"], (il.get("illust_prompt", ""), ln.get("scene_desc", ""), where))
+    story = load("24_story.json") if (DATA / "24_story.json").exists() else {}
+    for key, nv in story.get("narratives", {}).items():
+        for part in ("intro", "outro"):
+            take(nv.get(part), key)
+        for st in nv.get("steps", []):
+            take(st, key)
+        take(nv, key)
+    ev = load("20_events.json")
+    for e in ev.get("events", []) + [dict(st, _id=m["id"]) for m in ev.get("main_scenarios", []) for ch in m.get("chapters", []) for st in ch.get("stages", [])]:
+        for st in e.get("stages", [e]):
+            take(st, e.get("id", e.get("_id")))
+            take(st.get("dialogue"), e.get("id", e.get("_id")))
+    return out
 SCENE_DESC = {"city": "a walled Joseon provincial town with a government office gate and market street", "town": "a small Joseon village with thatched houses and a big zelkova tree",
               "station": "a Joseon post-horse relay station with stables", "temple": "a Korean Buddhist mountain temple courtyard with a stone pagoda",
               "spring": "a Joseon hot-spring inn with steam rising", "fort": "a Joseon mountain fortress wall and gate tower", "beacon": "a stone beacon-fire mound on a ridge",
@@ -126,6 +158,10 @@ def main():
         who = f"{c['name']}, {c.get('category', '')} ({era})"
         bp("portraits_companion", "portrait", c["id"], f"res://assets/portraits/{c['id']}.png", c["name"], f"portrait of {who}", ck, era=era)
         bp("sprites", "sprite", f"{c['id']}_walk", f"res://assets/characters/{c['id']}/walk.png", f"{c['name']} walk", f"{who}, walking animation", ck, era=era)
+    for iid, (prompt, desc, where) in sorted(dialogue_illusts().items()):   # 대사 하이라이트 일러스트(docs/대사_작성_지침.md)
+        path = f"res://assets/illust/{iid}.png"
+        out.append(entry(path, "illust", f"하이라이트 일러스트 ({where})", iid))
+        bp("illust", "illust", iid, path, iid, ", ".join(x for x in (prompt, desc) if x))
     for e in load("12_enemies.json")["enemies"]:
         out.append(entry(f"res://assets/portraits/{e['id']}.png", "portrait", f"적 {e['name']} (전투 슬롯)", e["id"]))
         bp("portraits_enemy", "portrait", e["id"], f"res://assets/portraits/{e['id']}.png", e["name"],

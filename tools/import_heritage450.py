@@ -176,18 +176,28 @@ def main():
 
     # ---- 기준 월드(이전 반영분 제외)
     reg = json.loads((DATA / "regions.json").read_text(encoding="utf-8"))
-    base = [n for n in reg["nodes"] if n.get("source") != "heritage450"]
+    wt = json.loads((SRC / "world_table.json").read_text(encoding="utf-8"))
+    added = {a["name"] for a in wt.get("added_nodes", []) if isinstance(a, dict) and "name" in a}
+    # 나중에 손으로 더한 다리·나루 노드(world_table.added_nodes)는 권역 판정·유산 배치 기준에서 뺀다(기존 배치가 흔들리지 않게)
+    base = [n for n in reg["nodes"] if n.get("source") != "heritage450" and n["name"] not in added]
     snap = SRC450 / "node_geo_before_import.json"   # 최초 실행 시 원본 보관 → 재실행해도 같은 결과(충돌 기록 유지)
     if not snap.exists():
         snap.write_text(GEO_PATH.read_text(encoding="utf-8"), encoding="utf-8")
     geo = json.loads(snap.read_text(encoding="utf-8"))
+    live = json.loads(GEO_PATH.read_text(encoding="utf-8"))  # 스냅샷 이후 추가된 노드(다리·나루 등)는 현재 좌표로
     for n in base:
-        n["geo"] = geo[n["region"]][n["name"]][:2]
+        g = geo.get(n["region"], {}).get(n["name"]) or live[n["region"]][n["name"]]
+        n["geo"] = g[:2]
     rname = {r["id"]: r["name"] for r in reg["regions"]}
     land = Land()
     report["요약"].append(["지형 검사", "SRTM 30m(남)·GTOPO30(북)" if land.ok else "원자료 없음 — 생략(tools/fetch_geo.sh)"])
 
-    def region_of(p):
+    _rf = json.loads((SRC450 / "region_fix.json").read_text(encoding="utf-8")) if (SRC450 / "region_fix.json").exists() else {}
+    rfix, rgeo = _rf.get("fix", {}), {k: tuple(v) for k, v in _rf.get("geo", {}).items()}
+
+    def region_of(p, name=None):
+        if name and name in rfix:   # 사람이 확인한 권역 교정(정제본) — 최근접 투표보다 우선
+            return rfix[name], 0.0
         if p[0] < 33.7 and p[1] > 125.9:
             return "MAP_17", 0.0
         near = sorted(base, key=lambda n: km(p, n["geo"]))[:5]
@@ -215,8 +225,8 @@ def main():
     new_nodes, taken, links = [], {}, {}
     all_nodes = list(base)
     for m in NM:
-        p = fix_land((m["latitude"], m["longitude"]), "공식 노드", m["name_kr"])
-        r, dnear = region_of(p)
+        p = rgeo.get(m["name_kr"]) or fix_land((m["latitude"], m["longitude"]), "공식 노드", m["name_kr"])
+        r, dnear = region_of(p, m["name_kr"])
         t = MASTER_TYPE[m["node_type"]]
         cands = []
         for n in base:
@@ -368,8 +378,8 @@ def main():
     for i, h in enumerate(H, 1):
         p0 = (h["latitude"], h["longitude"])
         underwater = bool(re.search(r"해저|침몰|인양", h["name_kr"]))
-        p = fix_land(p0, "국가유산", h["name_kr"], allow_sea=underwater)
-        r, _ = region_of(p)
+        p = rgeo.get(h["name_kr"]) or fix_land(p0, "국가유산", h["name_kr"], allow_sea=underwater)
+        r, _ = region_of(p, h["name_kr"])
         key = re.sub(r"\s", "", h["name_kr"])
         if key in old_names:
             dup_game.append([h["name_kr"], old_names[key]["name"], old_names[key]["id"], 0, "같은 유산 → 게임 행 유지(가져오지 않음)"])
@@ -484,7 +494,18 @@ def main():
         ["새 노드 유형", ", ".join(f"{k} {v}" for k, v in counts.most_common())],
         ["권역별 새 노드", ", ".join(f"{rname[k]} {v}" for k, v in sorted(by_reg.items()))],
         ["등급·보상", "원본 고정 명성/엽전은 사용 안 함 → build_world 가 분포 배정, economy 공식 산출, economy_sim 재보정"]]
-    GEO_PATH.write_text(json.dumps(geo, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 스냅샷 기준 계산값 중 이번 반영이 바꾼 칸만 현재 파일에 덮는다 — 스냅샷 이후 손으로 고친 좌표·추가 노드는 보존
+    base0 = json.loads(snap.read_text(encoding="utf-8"))
+    out = json.loads(GEO_PATH.read_text(encoding="utf-8"))
+    for rg, names in geo.items():
+        if not isinstance(names, dict):
+            continue
+        for nm, v in names.items():
+            before = base0.get(rg, {}).get(nm) if isinstance(base0.get(rg), dict) else None
+            cur = out.setdefault(rg, {}).get(nm)
+            if v != before and (cur is None or cur == before):
+                out[rg][nm] = v
+    GEO_PATH.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     OUT.write_text(json.dumps({"_about": "tools/import_heritage450.py 생성 — build_world.py 가 병합", "nodes": new_nodes,
                                "heritage": imported, "official_links": links},
                               ensure_ascii=False, indent=1), encoding="utf-8")

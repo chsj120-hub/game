@@ -1,0 +1,125 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_hamgyeong_kimjongseo_6jin",
+  "name": "두만강에 울려 퍼진 개척의 북소리 — 김종서와 북관의 길",
+  "hero_name": "김종서",
+  "class": "cls_eosa",
+  "start_node": "ND_15_CITY_HAMHEUNGBU",
+  "money": 450,
+  "items": {
+   "food_rice_mal": 3,
+   "item_torch": 2
+  },
+  "desc": "함흥에서 회령 6진·백두산 천지까지 이어지는 북방 개척과 수호의 여정을 담은 시나리오입니다.",
+  "portrait": "res://assets/portraits/hero_hamgyeong_kimjongseo_6jin.png",
+  "prompt_who": "General Kim Jong-seo (1383-1453), pioneer of the six northern garrisons",
+  "costume": "military"
+ },
+ "main": {
+  "id": "ev_main_hamgyeong_kimjongseo_6jin",
+  "name": "두만강에 울려 퍼진 개척의 북소리 — 김종서와 북관의 길",
+  "lore": "역사",
+  "era_note": "함흥에서 회령 6진·백두산 천지까지 이어지는 북방 개척과 수호의 여정을 담은 시나리오입니다.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 1,
+    "title": "함흥에서 출발한 북진",
+    "stages": [
+     {
+      "node": "ND_15_CITY_HAMHEUNGBU",
+      "action": "talk",
+      "text": "함흥부에서 북방 개척과 백성 정착 계획을 점검한다."
+     },
+     {
+      "node": "ND_16_CITY_GYEONGSEONGDOHOBU",
+      "action": "talk",
+      "text": "경성도호부에서 북관 방어 진영을 정비한다."
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 2,
+    "title": "6진 성곽과 둔전 개간",
+    "stages": [
+     {
+      "node": "ND_16_FORT_HOERYEONG6JIN",
+      "action": "deliver",
+      "text": "회령 6진 둔전 개척민들에게 종자 곡식(백미 한 말)을 보급한다.",
+      "item": "food_rice_mal",
+      "qty": 2
+     },
+     {
+      "node": "ND_16_FORT_HOERYEONG6JIN",
+      "action": "battle",
+      "text": "개척지를 위협하는 약탈 부대를 격퇴한다.",
+      "waves": [
+       [
+        "en_bandit",
+        "en_bandit"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 3,
+    "title": "백두대간 산맥을 넘어",
+    "stages": [
+     {
+      "node": "ND_16_SCENIC_BAEKDUSANCHEONJI",
+      "action": "talk",
+      "text": "백두산 천지 자락에서 국토 수호의 맹세를 다진다."
+     },
+     {
+      "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+      "action": "talk",
+      "text": "강릉대도호부까지 이어지는 동해·북관 연계를 살핀다."
+     },
+     {
+      "node": "ND_02_CITY_HANYANGGYEONGJO",
+      "action": "talk",
+      "text": "한양 경조에서 북방 개척과 민생 안정의 성과를 아뢴다."
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 4,
+    "title": "지략과 성실로 다진 터전",
+    "stages": [
+     {
+      "node": "ND_16_FORT_HOERYEONG6JIN",
+      "action": "minigame",
+      "text": "6진 방어 지형과 기록을 고증한다.",
+      "minigame": "mg_history_timeline"
+     },
+     {
+      "node": "ND_15_CITY_HAMHEUNGBU",
+      "action": "talk",
+      "text": "함흥에서 백성들의 평화로운 일상을 확인한다."
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "북방의 별이 된 개척 정신",
+    "stages": [
+     {
+      "node": "ND_16_SCENIC_BAEKDUSANCHEONJI",
+      "action": "talk",
+      "text": "백두산 천지 앞에서 백성을 위한 개척의 뜻을 길이 남기며 엔딩을 맞는다."
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

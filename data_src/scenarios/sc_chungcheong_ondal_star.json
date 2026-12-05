@@ -1,0 +1,166 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_chungcheong_ondal_star",
+  "name": "단양 온달산성의 별 — 바보 온달과 평강공주의 약속",
+  "hero_name": "온달",
+  "class": "cls_eosa",
+  "start_node": "ND_05_TOWN_DANYANG",
+  "money": 300,
+  "items": {
+   "food_rice_mal": 2,
+   "eq_s1_jipsin": 1
+  },
+  "desc": "초·중등 교과서 속 '바보 온달과 평강공주' 설화를 바탕으로 노력과 믿음, 나라 사랑을 배울 수 있도록 각색한 시나리오입니다.",
+  "portrait": "res://assets/portraits/hero_chungcheong_ondal_star.png",
+  "prompt_who": "General Ondal of Goguryeo, the 'fool' who became a great general with Princess Pyeonggang",
+  "costume": "goguryeo"
+ },
+ "main": {
+  "id": "ev_main_chungcheong_ondal_star",
+  "name": "단양 온달산성의 별 — 바보 온달과 평강공주의 약속",
+  "lore": "설화",
+  "era_note": "초·중등 교과서 속 '바보 온달과 평강공주' 설화를 바탕으로 노력과 믿음, 나라 사랑을 배울 수 있도록 각색한 시나리오입니다.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 1,
+    "title": "나무꾼과 공주의 약속",
+    "stages": [
+     {
+      "node": "ND_05_TOWN_DANYANG",
+      "action": "choice",
+      "text": "평강공주와 함께 글공부와 말 타기 수련을 시작한다.",
+      "choices": [
+       {
+        "id": "study",
+        "text": "병법서와 예법을 밤새 익힌다.",
+        "effects": {
+         "knowledge_xp": {
+          "yu": 35
+         }
+        }
+       },
+       {
+        "id": "ride",
+        "text": "남한강 강변을 달리며 무예를 닦는다.",
+        "effects": {
+         "knowledge_xp": {
+          "sa": 35
+         }
+        }
+       }
+      ]
+     },
+     {
+      "node": "ND_05_SCENIC_JECHEONUIRIMJI",
+      "action": "minigame",
+      "text": "제천 의림지 제방 위에서 우륵의 가야금 장단에 맞춰 마음을 가다듬는다.",
+      "minigame": "mg_jeonggan"
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 2,
+    "title": "남한강의 첫 승전보",
+    "stages": [
+     {
+      "node": "ND_05_CITY_CHUNGJUMOK",
+      "action": "talk",
+      "text": "충주목에서 중원 방어선의 전황을 점검한다."
+     },
+     {
+      "node": "ND_05_STUPA_DANYANGSINRAJEOKSEONGBI",
+      "action": "minigame",
+      "text": "단양 신라 적성비의 비문을 탁본해 국경 지형을 파악한다.",
+      "minigame": "mg_takbon"
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 3,
+    "title": "사냥 대회와 백성의 영웅",
+    "stages": [
+     {
+      "node": "ND_05_STUPA_CHUNGJUGOGURYEOBI",
+      "action": "talk",
+      "text": "충주 고구려비 앞에서 선조들의 기상을 되새긴다."
+     },
+     {
+      "node": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+      "action": "talk",
+      "text": "원주 강원감영 일대의 산골 백성들을 살핀다."
+     },
+     {
+      "node": "ND_04_TOWN_PYEONGCHANG",
+      "action": "battle",
+      "text": "평창 산골 마을을 위협하는 맹수와 화적패를 물리친다.",
+      "waves": [
+       [
+        "en_tiger",
+        "en_bandit"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 4,
+    "title": "평양성 귀환과 어머니의 눈물",
+    "stages": [
+     {
+      "node": "ND_05_CITY_CHEONGJUMOK",
+      "action": "talk",
+      "text": "청주목을 거쳐 왕도로 향하는 길목에서 백성들의 환호를 받는다."
+     },
+     {
+      "node": "ND_02_CITY_HANYANGGYEONGJO",
+      "action": "talk",
+      "text": "도성에서 어머니와 평강공주에게 효도와 신의를 다짐한다."
+     },
+     {
+      "node": "ND_01_CITY_GAESEONGBU",
+      "action": "deliver",
+      "text": "개성부 경로를 통해 어머니 봉양용 쌀을 전달한다.",
+      "item": "food_rice_mal",
+      "qty": 3
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "온달산성의 별이 되다",
+    "stages": [
+     {
+      "node": "ND_05_FORT_MUNGYEONGSAEJAEJORYEONGGWAN",
+      "action": "talk",
+      "text": "조령 관문을 넘어 다시 남한강 전선으로 향한다."
+     },
+     {
+      "node": "ND_05_FORT_DANYANGONDALSANSEONG",
+      "action": "battle",
+      "text": "단양 온달산성(아단성) 최후의 방어전에서 적 선봉장을 격퇴한다!",
+      "waves": [
+       [
+        "en_galjae_bandit",
+        "en_bandit",
+        "en_bandit"
+       ],
+       [
+        "en_yeokcheon_disciple"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

@@ -1,0 +1,130 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_gyeonggi_sejong_hunmin",
+  "name": "백성을 위한 새 글자 — 세종대왕과 훈민정음의 길",
+  "hero_name": "세종대왕",
+  "class": "cls_eosa",
+  "start_node": "ND_02_CITY_HANYANGGYEONGJO",
+  "money": 500,
+  "items": {
+   "food_rice_mal": 3,
+   "item_torch": 2
+  },
+  "desc": "훈민정음 창제와 과학·예악·민생 안정을 이룬 세종대왕의 치세와 여정을 담은 감동 시나리오입니다.",
+  "portrait": "res://assets/portraits/hero_gyeonggi_sejong_hunmin.png",
+  "prompt_who": "King Sejong the Great (1397-1450) of Joseon, creator of Hangul",
+  "costume": "king"
+ },
+ "main": {
+  "id": "ev_main_gyeonggi_sejong_hunmin",
+  "name": "백성을 위한 새 글자 — 세종대왕과 훈민정음의 길",
+  "lore": "역사",
+  "era_note": "훈민정음 창제와 과학·예악·민생 안정을 이룬 세종대왕의 치세와 여정을 담은 감동 시나리오입니다.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 1,
+    "title": "집현전의 등불과 백성의 마음",
+    "stages": [
+     {
+      "node": "ND_02_CITY_HANYANGGYEONGJO",
+      "action": "talk",
+      "text": "한양 경조에서 글을 몰라 억울함을 하소연하지 못하는 백성들의 사연을 살핀다."
+     },
+     {
+      "node": "ND_02_SEOWON_HUNMINJEONGEUMHAERYEBONGANSONGBON",
+      "action": "minigame",
+      "text": "천지인 원리와 자모 체계를 다듬는 퍼즐을 수행한다.",
+      "minigame": "mg_hanji_sliding"
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 2,
+    "title": "수원·광주와 과학·도자 진흥",
+    "stages": [
+     {
+      "node": "ND_02_CITY_SUWONHWASEONG",
+      "action": "talk",
+      "text": "경기 남부의 농업과 축성·관개 현장을 점검한다."
+     },
+     {
+      "node": "ND_02_RUIN_GWANGJUBUNWONBAEKJAGAMATEO",
+      "action": "talk",
+      "text": "광주 분원 가마터에서 조선 백자의 맑은 빛깔을 살핀다."
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 3,
+    "title": "강화 해협과 삼남 민생 순찰",
+    "stages": [
+     {
+      "node": "ND_01_CITY_GANGHWAYUSUBU",
+      "action": "talk",
+      "text": "강화유수부에서 서해 방어와 교역로를 점검한다."
+     },
+     {
+      "node": "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
+      "action": "talk",
+      "text": "공주 충청감영에서 삼남의 농사와 세제를 살핀다."
+     },
+     {
+      "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "action": "deliver",
+      "text": "전주 감영에 구휼미와 서책 보급을 지시한다.",
+      "item": "food_rice_mal",
+      "qty": 3
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 4,
+    "title": "4군 6진 개척과 북방 평안",
+    "stages": [
+     {
+      "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+      "action": "talk",
+      "text": "강릉대도호부를 거쳐 동해안·북방 방어 기록을 살핀다."
+     },
+     {
+      "node": "ND_16_CITY_GYEONGSEONGDOHOBU",
+      "action": "talk",
+      "text": "경성도호부에서 북방 국경 수비와 백성 안정을 확인한다."
+     },
+     {
+      "node": "ND_02_SEOWON_HUNMINJEONGEUMHAERYEBONGANSONGBON",
+      "action": "minigame",
+      "text": "훈민정음 언해본 보급과 예악 정비를 고증한다.",
+      "minigame": "mg_history_timeline"
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "여주 영릉에 잠든 애민의 꿈",
+    "stages": [
+     {
+      "node": "ND_02_CITY_HANYANGGYEONGJO",
+      "action": "talk",
+      "text": "한양에서 백성들과 함께 훈민정음의 새 시대를 연다."
+     },
+     {
+      "node": "ND_02_TOMB_YEOJUSEJONGDAEWANGYEONGREUNG",
+      "action": "talk",
+      "text": "여주 세종대왕 영릉 앞에서 백성을 사랑한 성군의 발자취를 기리며 엔딩을 맞는다."
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

@@ -34,8 +34,8 @@ static func _grid(region: String) -> Dictionary:
 		return hit
 	var path := String(DataDB.get_row(region).get("mask_texture", ""))
 	var g := {}
-	if path != "" and ResourceLoader.exists(path):
-		var img: Image = (load(path) as Texture2D).get_image()
+	var pre := _load_prebuilt(region)  # data/grids/<region>.bin (tools/gen_grids.py — 셀 16×16 전체로 강 판정)
+	if not pre.is_empty() or (path != "" and ResourceLoader.exists(path)):
 		var ms := _map_size()
 		var w := int(ms.x) / CELL
 		var h := int(ms.y) / CELL
@@ -44,24 +44,39 @@ static func _grid(region: String) -> Dictionary:
 		var water := {}  ## 아직 못 건너는 강 칸
 		var ferry_cells := {}  ## 실제 나루로 건너는 칸 -> 나루 노드 id(뱃삯)
 		var fords := {}
-		var sx := float(img.get_width()) / ms.x
-		var sy := float(img.get_height()) / ms.y
-		for y in h:
-			for x in w:
-				var c := img.get_pixel(clampi(int((x + 0.5) * CELL * sx), 0, img.get_width() - 1), clampi(int((y + 0.5) * CELL * sy), 0, img.get_height() - 1))
-				var r := c.r8
-				var v := 0.0
-				if r >= 192:
-					v = COST_PLAIN
-				elif r >= 96:
-					v = COST_MOUNTAIN
-				elif r >= 32:
-					if c.b8 >= 128:
-						v = COST_FORD
-						fords[y * w + x] = true
-					else:
-						water[y * w + x] = true
-				cost[y * w + x] = v
+		if not pre.is_empty() and int(pre["w"]) == w and int(pre["h"]) == h:
+			var cls: PackedByteArray = pre["cls"]
+			for i in w * h:
+				match cls[i]:
+					4:
+						cost[i] = COST_PLAIN
+					3:
+						cost[i] = COST_MOUNTAIN
+					2:
+						cost[i] = COST_FORD
+						fords[i] = true
+					1:
+						water[i] = true
+		else:  # 사전 격자가 없으면 셀 중심 1픽셀(가는 강을 놓칠 수 있음)
+			var img: Image = (load(path) as Texture2D).get_image()
+			var sx := float(img.get_width()) / ms.x
+			var sy := float(img.get_height()) / ms.y
+			for y in h:
+				for x in w:
+					var c := img.get_pixel(clampi(int((x + 0.5) * CELL * sx), 0, img.get_width() - 1), clampi(int((y + 0.5) * CELL * sy), 0, img.get_height() - 1))
+					var r := c.r8
+					var v := 0.0
+					if r >= 192:
+						v = COST_PLAIN
+					elif r >= 96:
+						v = COST_MOUNTAIN
+					elif r >= 32:
+						if c.b8 >= 128:
+							v = COST_FORD
+							fords[y * w + x] = true
+						else:
+							water[y * w + x] = true
+					cost[y * w + x] = v
 		var crossings := []
 		# ② 다리 / ③ 나루: 길이 강 칸을 지나면 그 칸은 건널 수 있음
 		for e in DataDB.edges_in(region):
@@ -140,6 +155,21 @@ static func _grid(region: String) -> Dictionary:
 	while _grids.size() > GRID_CACHE_MAX:
 		_grids.erase(_grids.keys()[0])
 	return g
+
+
+## tools/gen_grids.py 가 만든 사전 격자: b"KMG1" + uint16 w + uint16 h + w*h 바이트(0 불가·1 강·2 여울·3 산·4 평지)
+static func _load_prebuilt(region: String) -> Dictionary:
+	var p := "res://data/grids/%s.bin" % region
+	if not FileAccess.file_exists(p):
+		return {}
+	var buf := FileAccess.get_file_as_bytes(p)
+	if buf.size() < 8 or buf.slice(0, 4).get_string_from_ascii() != "KMG1":
+		return {}
+	var w := buf.decode_u16(4)
+	var h := buf.decode_u16(6)
+	if buf.size() < 8 + w * h:
+		return {}
+	return {"w": w, "h": h, "cls": buf.slice(8, 8 + w * h)}
 
 
 static func _crossing_node(e: Dictionary) -> String:

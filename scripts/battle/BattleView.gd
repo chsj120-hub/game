@@ -27,6 +27,9 @@ var intermission_left := 0
 var used_gimmicks: Dictionary = {}
 var _busy := false
 var bar_scroll: ScrollContainer
+var last_boss_cutin: String = ""
+var last_skill_cutin: String = ""
+var _cutin_skip := false
 
 
 func _ready() -> void:
@@ -102,6 +105,7 @@ func _begin(mg_effects: Dictionary, boss_scale: float) -> void:
 	if not mg_effects.is_empty():
 		engine.set_minigame(mg_effects, String(instance.get("minigame_applies_to", "final_wave")), boss_scale)
 	engine.setup(GameState.party_combat_stats(), instance.get("waves", []), GameState.inventory)
+	await _maybe_boss_cutin()
 	_advance()
 
 
@@ -219,6 +223,7 @@ func _cmd(kind: String) -> void:
 			engine.remove_meta("im")
 			intermission_left = 0
 			engine.next_wave()
+			await _maybe_boss_cutin()
 		"retreat":
 			engine.state = CTBEngine.State.FLED
 			_show_result()
@@ -227,9 +232,120 @@ func _cmd(kind: String) -> void:
 
 
 func _do_skill(sid: String) -> void:
+	if current and current.comp_skills.has(sid):
+		_play_skill_cutin(String(current.comp_skills[sid].get("cid", "")))
+	var sk := engine.skill_row(sid)
+	var sname := String(sk.get("name", ""))
+	if float(sk.get("heal", 0.0)) > 0.0 or "회복" in sname or "치유" in sname or "탕" in sname:
+		AudioManager.play_sfx("heal")
+	elif int(sk.get("ap_cost", 1)) >= 2:
+		AudioManager.play_sfx("crit")
+	else:
+		AudioManager.play_sfx("hit")
 	engine.use_skill(current, sid, selected_target)
 	selected_target = null
 	_continue_turn()
+
+
+func _maybe_boss_cutin() -> void:
+	if engine == null:
+		return
+	for c in engine.living(engine.enemies):
+		if c.is_boss():
+			var tex := Assets.boss_cutin(c.id)
+			if tex == null:
+				continue
+			last_boss_cutin = c.id
+			if DisplayServer.get_name() == "headless" or not is_inside_tree():
+				return
+			_cutin_skip = false
+			var overlay := Control.new()
+			overlay.position = Vector2.ZERO
+			overlay.size = Vector2(1920, 720)
+			overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+			overlay.gui_input.connect(func(ev):
+				if ev is InputEventMouseButton and ev.pressed:
+					_cutin_skip = true)
+			var dim := ColorRect.new()
+			dim.size = overlay.size
+			dim.color = Color(0.05, 0.03, 0.02, 0.72)
+			dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			overlay.add_child(dim)
+			var frame := PanelContainer.new()
+			frame.position = Vector2(260, 48)
+			frame.size = Vector2(1400, 624)
+			frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var fs := StyleBoxFlat.new()
+			fs.bg_color = Color(0.1, 0.07, 0.05, 0.95)
+			fs.border_color = Color(0.92, 0.72, 0.3)
+			fs.set_border_width_all(4)
+			frame.add_theme_stylebox_override("panel", fs)
+			var pic := TextureRect.new()
+			pic.texture = tex
+			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			frame.add_child(pic)
+			overlay.add_child(frame)
+			var plate := PanelContainer.new()
+			plate.position = Vector2(560, 592)
+			plate.size = Vector2(800, 64)
+			plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var ps := StyleBoxFlat.new()
+			ps.bg_color = Color(0.1, 0.06, 0.04, 0.92)
+			ps.border_color = Color(0.92, 0.72, 0.3)
+			ps.set_border_width_all(2)
+			plate.add_theme_stylebox_override("panel", ps)
+			var lbl := Label.new()
+			lbl.text = "【강적 출현】 " + c.name
+			lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			Assets.title(lbl, 34)
+			lbl.add_theme_color_override("font_color", Color(1.0, 0.88, 0.45))
+			plate.add_child(lbl)
+			overlay.add_child(plate)
+			add_child(overlay)
+			var t := 0.0
+			while t < 1.4 and not _cutin_skip and is_inside_tree() and visible:
+				await get_tree().process_frame
+				t += get_process_delta_time()
+				if Input.is_key_pressed(KEY_SPACE) or Input.is_key_pressed(KEY_ENTER):
+					_cutin_skip = true
+			if is_instance_valid(overlay):
+				overlay.queue_free()
+			return
+
+
+func _play_skill_cutin(cid: String) -> void:
+	if cid == "":
+		return
+	var tex := Assets.battle_portrait(cid)
+	if tex == null:
+		return
+	last_skill_cutin = cid
+	if DisplayServer.get_name() == "headless" or not is_inside_tree():
+		return
+	var card := PanelContainer.new()
+	card.position = Vector2(-260, 140)
+	card.size = Vector2(300, 360)
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ps := StyleBoxFlat.new()
+	ps.bg_color = Color(0.12, 0.09, 0.06, 0.9)
+	ps.border_color = Color(0.95, 0.78, 0.35)
+	ps.set_border_width_all(3)
+	card.add_theme_stylebox_override("panel", ps)
+	var pic := TextureRect.new()
+	pic.texture = tex
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(pic)
+	add_child(card)
+	var tw := create_tween()
+	tw.tween_property(card, "position:x", 24.0, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.5)
+	tw.tween_property(card, "modulate:a", 0.0, 0.17)
+	tw.tween_callback(card.queue_free)
 
 
 func _battle_items() -> Array:

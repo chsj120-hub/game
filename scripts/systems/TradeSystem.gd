@@ -29,11 +29,11 @@ static func region_hops(a: String, b: String) -> int:
 
 
 static func _sang_buy() -> float:
-	return maxf(0.5, 1.0 + GameState.life_effect("sang", "buy_price") - Balance.dev_benefit("buy_discount", GameState.current_node))
+	return maxf(0.45, 1.0 + GameState.life_effect("sang", "buy_price") - Balance.dev_benefit("buy_discount", GameState.current_node) - CompanionSystem.post_bonus("buy_discount"))
 
 
 static func _sang_sell() -> float:
-	var m := 1.0 + GameState.life_effect("sang", "sell_price") + float(GameState.buff_totals().get("trade_price", 0.0)) + Balance.dev_benefit("sell_bonus", GameState.current_node)
+	var m := 1.0 + GameState.life_effect("sang", "sell_price") + float(GameState.buff_totals().get("trade_price", 0.0)) + Balance.dev_benefit("sell_bonus", GameState.current_node) + CompanionSystem.post_bonus("sell_bonus")
 	if GameState.has_life_passive("pas_sang"):
 		m += 0.10
 	return m * float(GameState.class_passive().get("sell_mult", 1.0))
@@ -48,6 +48,7 @@ static func buy_price(id: String) -> int:
 		return maxi(1, int(round(buy_price(String(r["unit_of"])) * float(r.get("unit_ratio", 0.1)) * 1.1)))
 	if DataDB.sheet_of(id) == "03_specialties.json:specialties":
 		var m := float(_t().get("buy_at_origin", 0.72)) if String(r.get("region", "")) == reg else float(_t().get("buy_elsewhere", 1.1))
+		m *= MarketEventSystem.price_mult(id, reg, true)
 		return maxi(1, int(round(float(r["base_price"]) * m * _sang_buy())))
 	var p := 0
 	if r.has("price") and typeof(r["price"]) != TYPE_STRING:
@@ -76,7 +77,7 @@ static func sell_price(id: String) -> int:
 	if DataDB.sheet_of(id) == "03_specialties.json:specialties":
 		var hops := region_hops(String(r.get("region", reg)), reg)
 		var fresh := float(GameState.freshness.get(id, 100.0)) / 100.0 if r.get("perishable", false) else 1.0
-		return maxi(1, int(round(float(r["base_price"]) * Balance.trade_sell_mult(hops) * fresh * _sang_sell() * seasonal_mult(id) * saturation_mult(id))))
+		return maxi(1, int(round(float(r["base_price"]) * Balance.trade_sell_mult(hops) * fresh * _sang_sell() * seasonal_mult(id) * saturation_mult(id) * MarketEventSystem.price_mult(id, reg, false))))
 	var base := 0
 	if r.has("price") and typeof(r["price"]) != TYPE_STRING:
 		base = int(r["price"])
@@ -164,6 +165,7 @@ static func seasonal_mult(id: String) -> float:
 
 ## 현재 노드 상점 [{id, name, price, facility, lock, stock}]
 static func shop_list() -> Array:
+	MarketEventSystem.record_ledger()
 	var gs := GameState
 	var fac := _fac()
 	var reg := gs.current_region
@@ -254,6 +256,7 @@ static func buy(entry: Dictionary, qty: int = 1) -> bool:
 		gs.equip(id, "mount")
 		gs.mount_stamina = 100.0
 	gs.note("구매: %s ×%d (−%d냥)" % [entry["name"], qty, total])
+	AudioManager.play_sfx("coin")
 	gs.bump("buy")
 	return true
 
@@ -280,6 +283,7 @@ static func sell(id: String, qty: int = 1) -> bool:
 	gs.remove_item(id, qty)
 	gs.add_money(total)
 	gs.note("매각: %s ×%d (+%d냥)" % [DataDB.display_name(id), qty, total])
+	AudioManager.play_sfx("coin")
 	gs.bump("sell")
 	var mj := String(DataDB.get_row(id).get("mojak_recipe", ""))
 	if mj != "" and not (mj in gs.mojak_unlocked):

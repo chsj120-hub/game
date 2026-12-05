@@ -32,6 +32,13 @@ var tut_close: Button
 var dlg: DialogueView = null   ## 재생 중인 대화(없으면 null)
 var title_active := false     ## [H8] 시작 화면이 떠 있는 동안 HUD·단축키 막음
 var city: CityView             ## 거점 화면(세일링 에라식 — 왼쪽 시설 메뉴, 시설마다 배경·사람이 바뀜)
+var toast_overlay: ToastOverlay
+var discovery_modal: DiscoveryCardModal
+var grid_modal: GridInventoryModal
+var ledger_modal: TradeLedgerModal
+var expedition_modal: ExpeditionModal
+var codex_quest_modal: CodexQuestModal
+var title_view: TitleView
 
 
 func _ready() -> void:
@@ -70,9 +77,30 @@ func _ready() -> void:
 	city.main = self
 	overlay.add_child(city)  # 메뉴·지도·대화보다 아래
 	_build_menu()
+	discovery_modal = DiscoveryCardModal.new()
+	overlay.add_child(discovery_modal)
+	discovery_modal.resolved.connect(_resolve_her)
+	grid_modal = GridInventoryModal.new()
+	overlay.add_child(grid_modal)
+	ledger_modal = TradeLedgerModal.new()
+	overlay.add_child(ledger_modal)
+	expedition_modal = ExpeditionModal.new()
+	overlay.add_child(expedition_modal)
+	codex_quest_modal = CodexQuestModal.new()
+	overlay.add_child(codex_quest_modal)
+	codex_quest_modal.track_on_map.connect(func(nid): map_modal.focus_node(nid))
+	codex_quest_modal.start_instance_requested.connect(_start_instance)
+	title_view = TitleView.new()
+	overlay.add_child(title_view)
+	title_view.continue_pressed.connect(_continue_game)
+	title_view.new_game_pressed.connect(_new_game)
+	title_view.settings_pressed.connect(_open_settings.bind(true))
+	title_view.help_pressed.connect(_open_help.bind(true))
 	map_modal = MapModal.new()
 	map_modal.size = Vector2(1920, 1080)
 	overlay.add_child(map_modal)
+	toast_overlay = ToastOverlay.new()
+	overlay.add_child(toast_overlay)
 	traveler = TravelController.new()
 	add_child(traveler)
 	field.traveler = traveler
@@ -88,6 +116,7 @@ func _ready() -> void:
 	dash.command.connect(_on_command)
 	battle.battle_finished.connect(_on_battle_finished)
 	GameState.rank_up.connect(func(_r): field.queue_redraw())
+	GameState.log_message.connect(_on_toast_log)
 	_build_tutorial_panel()
 	GameState.stats_changed.connect(_queue_tutorial)
 	GameState.dialogue_requested.connect(_pump_dialogue)
@@ -133,6 +162,7 @@ const MENU_ICON := 44  ## 메뉴 아이콘 크기(px). 아이콘 원본은 128x1
 
 ## entries: [{text, cb?, disabled?, hint?, icon?}]  icon = Texture2D(없거나 null 이면 글자만)
 func open_menu(title: String, entries: Array) -> void:
+	var was_open := menu.visible
 	menu.position = Vector2(350, 30) if city != null and city.visible else Vector2(460, 40)
 	menu_title.text = title
 	for c in menu_list.get_children():
@@ -179,18 +209,33 @@ func open_menu(title: String, entries: Array) -> void:
 		menu_list.add_child(b)
 	menu.show()
 	menu.move_to_front()
+	if not was_open and not title_active:
+		AudioManager.play_sfx("ui_open")
 	if dlg != null:
 		dlg.move_to_front()  # 대화가 끝날 때까지 대화 화면이 위
 
 
 func _menu_pick(cb: Callable, keep: bool) -> void:
+	AudioManager.play_sfx("ui_click")
 	if not keep:
 		menu.hide()
 	cb.call()
 
 
-func _close_menu() -> void:
+func _close_all_modals() -> void:
 	menu.hide()
+	if discovery_modal: discovery_modal.close()
+	if grid_modal: grid_modal.close()
+	if ledger_modal: ledger_modal.close()
+	if expedition_modal: expedition_modal.close()
+	if codex_quest_modal: codex_quest_modal.close()
+
+
+func _close_menu() -> void:
+	var any_open := menu.visible or (discovery_modal and discovery_modal.visible) or (grid_modal and grid_modal.visible) or (ledger_modal and ledger_modal.visible) or (expedition_modal and expedition_modal.visible) or (codex_quest_modal and codex_quest_modal.visible)
+	_close_all_modals()
+	if any_open and not title_active:
+		AudioManager.play_sfx("ui_close")
 	fac_state = FacState.CLOSED
 	if city != null and city.visible:
 		city.select("")  # 거점 전경으로
@@ -211,18 +256,10 @@ func _menu_back() -> void:
 
 # ================================================================ 시작 화면
 func _title_screen() -> void:
+	_close_all_modals()
 	title_active = true
-	var entries := [{"text": "《대동여지도 어드벤처: 삼한팔도 유람기》 — 시나리오 또는 직업을 선택하세요"}]
-	if GameState.has_save():
-		entries.append({"text": "▶ 이어하기 (마지막 주막)", "cb": _continue_game})
-	for sc in DataDB.table("23_tutorial.json", "scenarios"):
-		entries.append({"text": "★ %s" % sc["name"], "hint": String(sc.get("desc", "")), "cb": _new_game.bind(String(sc["class"]), String(sc["id"]))})
-	entries.append({"text": "── 본편: 한양에서 시작 (직업 선택)"})
-	for c in DataDB.table("19_classes_knowledge.json", "classes"):
-		entries.append({"text": "[%s] %s" % [c["name"], c.get("desc", "")], "hint": "시작 엽전 %d냥" % int(c.get("start", {}).get("money", 0)), "cb": _new_game.bind(String(c["id"]))})
-	entries.append({"text": "⚙ 설정", "cb": _open_settings.bind(true), "keep": true})
-	entries.append({"text": "? 도움말", "cb": _open_help.bind(true), "keep": true})
-	open_menu("새 여정", entries)
+	AudioManager.play_bgm("title")
+	title_view.open()
 
 
 func _continue_game() -> void:
@@ -238,6 +275,8 @@ func _new_game(cls: String, scenario := "") -> void:
 
 func _after_start() -> void:
 	title_active = false
+	if title_view:
+		title_view.hide()
 	var gs := GameState
 	if gs.scenario_id != "":
 		var sc := DataDB.get_row(gs.scenario_id)
@@ -247,10 +286,11 @@ func _after_start() -> void:
 			gs.note("※ " + String(m["era_note"]))
 	else:
 		gs.note("한양 경조에서 여정을 시작합니다. [지도]로 목적지를 정하고, [거점 시설]에서 주막·관아·장터를 이용하세요.")
-	gs.note("저장은 대도시 주막에서만 가능합니다. 이동 중 Space = 긴급 정지, M = 지도. 막히면 [도움말].")
+	gs.note("저장은 주막(온돌방)에서만 가능합니다. 이동 중 Space = 긴급 정지, M = 지도. 막히면 [도움말].")
 	EventSystem.check_triggers()
 	field.queue_redraw()
 	_refresh_tutorial()
+	AudioManager.play_bgm("city") if gs.inside_node else AudioManager.play_field_bgm()
 
 
 # ================================================================ 입력
@@ -260,6 +300,13 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if ev.keycode == KEY_SPACE and traveler.moving:
 		traveler.stop("user")
 		get_viewport().set_input_as_handled()
+	elif ev.keycode == KEY_ESCAPE:
+		if map_modal.visible:
+			map_modal.close()
+			get_viewport().set_input_as_handled()
+		elif not title_active and dlg == null and not in_battle:
+			_close_menu()
+			get_viewport().set_input_as_handled()
 	elif ev.keycode == KEY_M:
 		if map_modal.visible:  # 열린 지도 닫기는 언제나 허용
 			map_modal.close()
@@ -313,6 +360,7 @@ func _on_command(cmd: String) -> void:
 		"codex": _open_codex()
 		"camp":
 			SurvivalSystem.camp()
+			AudioManager.play_sfx("camp_fire")
 			GameState.bump("camp")
 			SideSystems.reveal_by_skill("camp")
 		"search":
@@ -327,6 +375,7 @@ func _on_command(cmd: String) -> void:
 			if not w.is_empty():
 				_begin_battle({"id": "hunt", "name": "사냥", "waves": w}, "")
 		"here": _open_facilities()
+		"ledger": _open_ledger()
 		"event": _open_events()
 		"quest": _open_quests()
 		"craft": _open_craft()
@@ -489,7 +538,10 @@ func _facility_action(fac: String, aid: String) -> void:
 			"bounty_board": _open_bounties()
 			"takbon": _do_takbon()
 			"seasonal": err = SideSystems.do_seasonal()
-			"inn": err = SurvivalSystem.inn_rest()
+			"inn":
+				err = SurvivalSystem.inn_rest()
+				if err == "":
+					AudioManager.play_sfx("camp_fire")
 			"rumor": err = HiddenSystem.hear_rumor()
 			"save": gs.save_game()
 			"load":
@@ -503,7 +555,10 @@ func _facility_action(fac: String, aid: String) -> void:
 			"cure_all": gs.cure_field(gs.diseases())
 			"swap_horse": err = FacilitySystem.swap_horse()
 			"fast_travel": _open_fast_travel()
-			"temple_rest": err = SurvivalSystem.temple_rest()
+			"temple_rest":
+				err = SurvivalSystem.temple_rest()
+				if err == "":
+					AudioManager.play_sfx("camp_fire")
 			"blessing": err = FacilitySystem.blessing()
 			"haewon": _play_field_mg("mg_bell", func(ok): FacilitySystem.haewon_done(ok))
 			"bath": err = SurvivalSystem.spring_bath()
@@ -581,21 +636,8 @@ func _on_investigate_done(ok: bool, her_id: String) -> void:
 
 
 func _heritage_choice(her_id: String) -> void:
-	var h := DataDB.get_row(her_id)
-	var pv := HeritageSystem.preview(her_id)
-	var e := [
-		{"text": "획득: %s %s   출처: %s %s" % [HeritageSystem.reward_type_label(HeritageSystem.reward_type(h)), DataDB.display_name(String(h["reward"])),
-			h.get("public_data", {}).get("provider", ""), h.get("public_data", {}).get("license", "")], "icon": Assets.any_icon(String(h["reward"]))},
-		{"text": "[선택 1] 실사용 — 장착 / 비전서 등록", "cb": _resolve_her.bind(her_id, "use")},
-		{"text": "답사 명성은 이미 받았습니다(약 %d). 신분 격차 배율 ×%.2f %s" % [int(pv["discovery"]), float(pv["rank_gap"]),
-			"— 윗등급 선행 발견 보너스!" if float(pv["rank_gap"]) > 1.0 else ("— 신분보다 낮은 유산이라 감쇠" if float(pv["rank_gap"]) < 1.0 else "")]},
-		{"text": "[선택 2] 관아·향교 기증 — 명성 약 %d" % int(pv["reputation"]), "disabled": pv["donate"] != "", "hint": pv["donate"], "cb": _resolve_her.bind(her_id, "donate")},
-		{"text": "[선택 3] 골동상 매각 — 엽전 약 %d냥" % int(pv["money"]), "disabled": pv["sell"] != "" or not DataDB.node_has(GameState.current_node, "antique"), "hint": pv["sell"], "cb": _resolve_her.bind(her_id, "sell")},
-	]
-	if pv["black_market"]:
-		e.append({"text": "[선택 3′] 암시장 매각 — 엽전 약 %d냥 (×1.25, 적발 10%% 시 명성 감소)" % int(pv["money"] * 1.25), "cb": _resolve_her.bind(her_id, "sell_black")})
-	e.append({"text": "나중에 결정 (보관)", "cb": func(): pass})
-	open_menu("%s — 3가지 선택형 보상" % h["name"], e)
+	_close_all_modals()
+	discovery_modal.open_heritage(her_id)
 
 
 func _resolve_her(her_id: String, choice: String) -> void:
@@ -620,11 +662,17 @@ func _play_field_mg(mg_id: String, cb: Callable, overrides: Dictionary = {}) -> 
 	menu.hide()
 	mg_host.mouse_filter = Control.MOUSE_FILTER_STOP
 	mg_host.add_child(mg)
+	AudioManager.play_bgm("minigame")
 	mg.finished.connect(_on_field_mg_done.bind(cb))
 
 
 func _on_field_mg_done(ok: bool, cb: Callable) -> void:
 	mg_host.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	AudioManager.play_sfx("mg_ok" if ok else "mg_fail")
+	if city != null and city.visible:
+		AudioManager.play_city_bgm()
+	else:
+		AudioManager.play_field_bgm()
 	cb.call(ok)
 	_pump_dialogue.call_deferred()
 
@@ -642,64 +690,28 @@ func _do_takbon() -> void:
 	menu.hide()
 	mg_host.mouse_filter = Control.MOUSE_FILTER_STOP
 	mg_host.add_child(mg)
+	AudioManager.play_bgm("minigame")
 	mg.finished.connect(_on_field_mg_done.bind(func(ok): SideSystems.takbon_done(ok)))
 
 
 # ================================================================ 상점·무역·뱃길·쾌속
 func _open_shop() -> void:
-	var e := []
-	for s in TradeSystem.shop_list():
-		e.append({"text": "%s — %d냥 (재고 %d)" % [s["name"], int(s["price"]), int(s["stock"])], "hint": String(s["lock"]), "icon": Assets.any_icon(String(s["id"])),
-			"disabled": s["lock"] != "" or GameState.money < int(s["price"]), "cb": func(): _shop_buy(s), "keep": true})
-	open_menu("%s 상점 (보유 %d냥)" % [DataDB.display_name(GameState.current_node), GameState.money], e)
-
-
-## [H1] 사고 나면 남은 물량·엽전이 바로 보이게 상점 목록을 다시 그림
-func _shop_buy(s: Dictionary) -> void:
-	TradeSystem.buy(s)
-	_open_shop()
+	_close_all_modals()
+	grid_modal.open_shop()
 
 
 func _open_sell() -> void:
-	var e := []
-	var worn := GameState.equipped.values() + GameState.life_gear.values()
-	for id in GameState.inventory.keys():
-		if id in worn:
-			continue
-		var sid := String(id)
-		var fresh := " · 신선도 %d%%" % int(GameState.freshness[sid]) if GameState.freshness.has(sid) else ""
-		e.append({"text": "%s ×%d%s" % [DataDB.display_name(sid), GameState.count(sid), fresh], "hint": _sell_hint(sid), "icon": Assets.any_icon(sid), "cb": _sell_one.bind(sid), "keep": true})
-	var sat: Dictionary = DataDB.overview.get("trade", {}).get("sell_saturation", {})
-	var head := "매각 (%s 시세)" % DataDB.display_name(GameState.current_region)
-	if not sat.is_empty():
-		e.push_front({"text": "장터 포화: 같은 특산물을 이 장터에서 이번 장(5일)에 팔수록 개당 −%d%% (최저 %d%%). 포화가 크면 다른 장터에 나눠 파세요." % [int(float(sat.get("per_unit", 0.02)) * 100), int(float(sat.get("floor", 0.6)) * 100)]})
-	open_menu(head, e)
+	_close_all_modals()
+	grid_modal.open_sell()
 
 
-## "개당 120냥 · 포화 −8% (4개 판매) · 10개 더 팔면 −28%" / 계절 교역 표시
-func _sell_hint(sid: String) -> String:
-	var h := "개당 %d냥" % TradeSystem.sell_price(sid)
-	if DataDB.sheet_of(sid) != "03_specialties.json:specialties":
-		return h
-	var sm := TradeSystem.saturation_mult(sid)
-	if sm < 0.999:
-		h += " · 이 장터 포화 −%d%%" % int(round((1.0 - sm) * 100))
-	var more := mini(GameState.count(sid), 10)
-	if more > 1:
-		h += " · %d개 더 팔면 −%d%%" % [more, int(round((1.0 - TradeSystem.saturation_mult(sid, more)) * 100))]
-	var season := TradeSystem.seasonal_mult(sid)
-	if season > 1.001:
-		h += " · 계절 교역 ×%.2f" % season
-	return h
-
-
-func _sell_one(sid: String) -> void:
-	TradeSystem.sell(sid)
-	_open_sell()
+func _open_ledger() -> void:
+	_close_all_modals()
+	ledger_modal.open()
 
 
 func _open_trade() -> void:
-	var e := []
+	var e := [{"text": "📒 팔도 무역 장부 · 시세 변동 · 라이벌 상단 보기", "icon": Assets.ui_icon("ledger"), "cb": _open_ledger}]
 	for q in TradeSystem.trade_quests_here():
 		var st := TradeSystem.quest_state(q)
 		var terms := "위탁 운임 %d%% · 짐은 화주 제공(매 장 반복)" % int(float(q.get("margin", 0.3)) * 100) if q.get("consign", false) else "대금 %.1f배 + 명성" % float(q.get("margin", 1.8))
@@ -735,26 +747,8 @@ func _open_fast_travel() -> void:
 
 # ================================================================ 배낭·장착·도감·지식
 func _open_bag() -> void:
-	var gs := GameState
-	var e := [{"text": "무게 %.1f / %.0f · 엽전 %d냥 · 포만 %d · 자동 섭취 %s" % [gs.carry_weight(), gs.carry_capacity(), gs.money, int(gs.satiety), "켜짐" if gs.auto_eat else "꺼짐"]},
-		{"text": "자동 섭취 전환", "cb": _toggle_auto_eat}]
-	var ids := gs.inventory.keys()
-	ids.sort_custom(func(a, b): return int(DataDB.get_row(a).get("tier", 1)) > int(DataDB.get_row(b).get("tier", 1)))
-	for id in ids:
-		var r := DataDB.get_row(id)
-		var sid := String(id)
-		var tail := ""
-		if gs.freshness.has(sid):
-			tail += " · 신선도 %d%%" % int(gs.freshness[sid])
-		var usable := r.has("effect") or r.has("satiety")
-		e.append({"text": "[%d등급] %s ×%d%s" % [int(r.get("tier", 1)), r.get("name", sid), gs.count(sid), tail], "hint": "사용" if usable else "무게 %.1f" % gs.item_weight(sid), "icon": Assets.any_icon(sid),
-			"disabled": not usable, "cb": func(): CraftingSystem.use_consumable(sid)})
-	open_menu("배낭", e)
-
-
-func _toggle_auto_eat() -> void:
-	GameState.auto_eat = not GameState.auto_eat
-	_open_bag()
+	_close_all_modals()
+	grid_modal.open_bag()
 
 
 func _open_equip() -> void:
@@ -794,26 +788,8 @@ func _do_equip(id: String, slot: String) -> void:
 
 
 func _open_codex() -> void:
-	var gs := GameState
-	var e := []
-	for cat in ["역사", "설화", "창작", "물산"]:
-		var ids := gs.codex.keys().filter(func(k): return gs.codex[k]["cat"] == cat)
-		e.append({"text": "▣ [%s] %d건" % [cat, ids.size()]})
-		for id in ids:
-			var r := DataDB.get_row(String(id))
-			if cat == "물산":  # 상품/진상품 등 — 실제 명칭과 설명
-				e.append({"text": "%s (%d등급) — %s: %s" % [r.get("name", id), int(r.get("tier", 1)), r.get("real_name", ""), r.get("desc", "")], "icon": Assets.any_icon(String(id))})
-				continue
-			var pd: Dictionary = r.get("public_data", {})
-			var src := ""
-			if not pd.is_empty():
-				src = " — 출처: %s (%s) %s" % [pd.get("provider", ""), pd.get("license", ""), pd.get("source_url", "")]
-			e.append({"text": "%s%s" % [r.get("name", id), src], "icon": Assets.any_icon(String(id))})
-	for p in DataDB.overview.get("provinces", []):
-		var lv := int(gs.town_dev.get(String(p["capital"]), 0))
-		e.append({"text": "【%s】 도 명성 %d · 감영 발전 %d/5 (다음 요건 %d)" % [p["name"], int(gs.province_rep.get(p["id"], 0)), lv, Balance.standing_required(p, mini(lv + 1, 5))]})
-	e.append({"text": "화첩 %d장 · 탁본 %d/22첩 · 발견 은닉지 %d곳" % [SideSystems.hwacheop_count(), SideSystems.takbon_count(), gs.discovered.size()]})
-	open_menu("도감 (역사·설화·창작 / 국가유산청 공공누리 제1유형)", e)
+	_close_all_modals()
+	codex_quest_modal.open_codex()
 
 
 func _open_knowledge() -> void:
@@ -833,23 +809,8 @@ func _open_knowledge() -> void:
 
 # ================================================================ 퀘스트·이벤트·수배·제작·동료
 func _open_quests() -> void:
-	var gs := GameState
-	var e := [{"text": "▣ 진행 중"}]
-	for qid in gs.active_quests.keys():
-		var q: Dictionary = gs.active_quests[qid]
-		if q.get("ready", false):
-			var here := DataDB.node_of(RouteQueue.current_target(qid)) == gs.current_node
-			e.append({"text": "⚔ 결전: %s" % q["name"], "disabled": not here, "hint": "" if here else "결전지로 이동", "cb": _start_instance.bind(String(q["reward"]["instance"]), String(qid))})
-		else:
-			e.append({"text": "%s — 다음: %s" % [q["name"], DataDB.display_name(RouteQueue.current_target(qid))], "hint": "포기(패자부활)", "cb": _abandon_quest.bind(String(qid))})
-	e.append({"text": "▣ 수락 가능 (동선 큐 2~5노드 규칙 검증)"})
-	for q2 in RouteQueue.available_quests():
-		if gs.active_quests.has(q2["id"]) or q2["id"] in gs.completed_quests:
-			continue
-		var lock := RouteQueue.lock_reason(q2)
-		e.append({"text": "[%d등급] %s" % [int(q2["tier"]), q2["name"]], "hint": lock if lock != "" else RouteQueue.describe(q2["route"]),
-			"disabled": lock != "", "cb": func(): RouteQueue.start_quest(q2)})
-	open_menu("퀘스트", e)
+	_close_all_modals()
+	codex_quest_modal.open_quests()
 
 
 func _abandon_quest(qid: String) -> void:
@@ -886,6 +847,8 @@ func _event_stage(eid: String) -> void:
 
 func _event_after_dialogue(choice: String, eid: String) -> void:
 	var s := EventSystem.current_stage(eid)
+	var bg := String(s.get("node", GameState.current_node))
+	var ttl := String(EventSystem.definition(eid).get("name", ""))
 	match String(s.get("action", "talk")):
 		"talk":
 			EventSystem.resolve_stage(eid, {"ok": true})
@@ -895,18 +858,27 @@ func _event_after_dialogue(choice: String, eid: String) -> void:
 			else:
 				_event_choice(eid, choice)
 		"minigame":
-			_play_field_mg(String(s["minigame"]), func(ok): EventSystem.resolve_stage(eid, {"ok": ok}))
+			_play_field_mg(String(s["minigame"]), func(ok):
+				DialogueSystem.play_situational(s, "minigame_dialogue", "on_success" if ok else "on_fail", bg, ttl)
+				EventSystem.resolve_stage(eid, {"ok": ok}))
 		"deliver":
 			var ok := GameState.remove_item(String(s["item"]), int(s.get("qty", 1)))
 			if not ok:
 				GameState.note("필요 물품: %s ×%d" % [DataDB.display_name(String(s["item"])), int(s.get("qty", 1))])
+			else:
+				DialogueSystem.play_situational(s, "deliver_dialogue", "on_hand_over", bg, ttl)
 			EventSystem.resolve_stage(eid, {"ok": ok})
+			if ok:
+				DialogueSystem.play_situational(s, "deliver_dialogue", "on_complete", bg, ttl)
 		"battle":
-			_begin_battle({"id": "ev_" + eid, "name": EventSystem.definition(eid)["name"], "waves": s["waves"], "event": eid}, "")
+			_begin_battle({"id": "ev_" + eid, "name": EventSystem.definition(eid)["name"], "waves": s["waves"], "event": eid,
+				"battle_dialogue": s.get("battle_dialogue", {}), "dlg_bg": bg}, "")
 		"instance":
 			var inst := DataDB.get_row(String(s["instance"]))
 			var row := inst.duplicate()
 			row["event"] = eid
+			row["battle_dialogue"] = s.get("battle_dialogue", {})
+			row["dlg_bg"] = bg
 			_begin_battle(row, "")
 
 
@@ -962,6 +934,7 @@ func _craft_go(card: Dictionary) -> void:
 			menu.hide()
 			mg_host.mouse_filter = Control.MOUSE_FILTER_STOP
 			mg_host.add_child(mg)
+			AudioManager.play_bgm("minigame")
 			mg.finished.connect(_on_field_mg_done.bind(_craft_done.bind(card)))
 			return
 	CraftingSystem.craft(card)
@@ -983,45 +956,52 @@ func _party_cmd(kind: String, cid: String, arg: String) -> void:
 
 
 func _open_party() -> void:
-	var gs := GameState
-	var here := CompanionSystem.can_use_barracks()
-	var e := [{"text": "파티 %d/3 · 막사 %d/%d슬롯 %s" % [gs.party.size(), gs.barracks.size(), CompanionSystem.barracks_slots(), "" if here else "(막사 조작은 객주·주막에서)"]},
-		{"text": "동료 기여: 스킬을 주인공에게 합산(동료당 AP 상한·충전 +1) · 지식 합산 · 짐 무게 +%d (스탯 합산 없음)" % int(gs.companion_carry())}]
-	for cid in gs.party:
-		var c := String(cid)
-		var cb_: Variant = DataDB.get_row(c).get("carry_bonus", DataDB.get_row(c).get("capture_profile", {}).get("companion_bonuses", {}).get("carry", 0))
-		var ct := CompanionSystem.tier_of(c)
-		var nq := CompanionSystem.next_promotion(c)
-		var nxt := "최고 등급" if nq.is_empty() else "다음 승급: %s (%s)" % [String(nq["name"]), CompanionSystem.promotion_lock(c, nq) if CompanionSystem.promotion_lock(c, nq) != "" else "수락 가능 — 퀘스트 메뉴"]
-		e.append({"text": "%d등급 ★%d %s — 동행 (숙련 ×%.2f · 일급 %d냥 · 짐 +%d)" % [ct, int(gs.companions.get(c, {}).get("star", 1)), DataDB.display_name(c),
-			Balance.companion_skill_mult(ct, int(gs.companions.get(c, {}).get("star", 1))), Balance.wage_per_day(ct), int(cb_)],
-			"hint": "막사로", "disabled": not here, "cb": _party_cmd.bind("barracks", c, "")})
-		e.append({"text": "      └ 지식 %s · %s" % [str(CompanionSystem.knowledge_of(c)), nxt], "disabled": true})
-	for cid in gs.barracks:
-		var c2 := String(cid)
-		var dp: Dictionary = gs.dispatch.get(c2, {})
-		e.append({"text": "%d등급 ★%d %s — 막사 대기%s (비용 0)" % [CompanionSystem.tier_of(c2), int(gs.companions.get(c2, {}).get("star", 1)), DataDB.display_name(c2), " · 파견: " + String(DataDB.overview.get("barracks", {}).get("dispatch", {}).get(String(dp.get("type", "")), {}).get("name", "")) if not dp.is_empty() else ""],
-			"hint": "동행", "disabled": not here, "cb": _party_cmd.bind("party", c2, "")})
-		for dt in DataDB.overview.get("barracks", {}).get("dispatch", {}).keys():
-			e.append({"text": "      └ %s 파견" % DataDB.overview["barracks"]["dispatch"][dt]["name"], "disabled": not here, "cb": _party_cmd.bind("dispatch", c2, String(dt))})
-	open_menu("동료·객주 막사", e)
+	_close_all_modals()
+	expedition_modal.open()
+
+
+func _on_toast_log(t: String) -> void:
+	if toast_overlay == null or title_active:
+		return
+	for kw in ["답사 완료", "신분 승급", "행단 배치", "동료 인연", "납품 경쟁", "숨은 장소 발견", "구매:", "매각:", "여정 기록 완료"]:
+		if kw in t:
+			var tone := "gold" if ("답사" in t or "승급" in t or "인연" in t or "납품" in t) else "info"
+			toast_overlay.show_toast(t, tone)
+			return
 
 
 # ================================================================ 전투
 func _start_instance(inst_id: String, qid: String) -> void:
-	var inst := DataDB.get_row(inst_id)
-	if not inst.is_empty():
+	var inst := DataDB.get_row(inst_id).duplicate()
+	if inst.is_empty():
+		return
+	# 퀘스트 결전: 서사(24 narratives)의 battle_dialogue — intro_banter 를 본 뒤 전투, 승패 뒤 victory/defeat
+	var nv := DialogueSystem.narrative(qid)
+	inst["battle_dialogue"] = nv.get("battle_dialogue", {})
+	inst["dlg_bg"] = GameState.current_node
+	if DialogueSystem.play_situational(inst, "battle_dialogue", "intro_banter", GameState.current_node, String(nv.get("title", "")),
+			func(_c): _begin_battle(inst, qid)):
+		_pump_dialogue.call_deferred()
+	else:
 		_begin_battle(inst, qid)
 
 
 func _begin_battle(inst: Dictionary, qid: String) -> void:
-	menu.hide()
+	_close_all_modals()
 	map_modal.close()
 	in_battle = true
 	field.hide()
 	battle.show()
 	dash.set_enabled(false)
 	GameState.note("전투 개시: %s" % inst.get("name", ""))
+	AudioManager.play_sfx("battle_start")
+	var has_boss := false
+	for wv in inst.get("waves", []):
+		for eid in wv:
+			if int(DataDB.get_row(String(eid)).get("boss_tier", 0)) > 0:
+				has_boss = true
+				break
+	AudioManager.play_bgm("boss" if has_boss else "battle")
 	battle.start(inst, qid)
 
 
@@ -1031,10 +1011,14 @@ func _on_battle_finished(result: String, summary: Dictionary) -> void:
 	battle.hide()
 	field.show()
 	dash.set_enabled(true)
+	AudioManager.play_field_bgm()
 	gs.tick_battle_buffs()
 	var inst := battle.instance
+	if result in ["victory", "defeat"]:   # 전투 상황별 대사(승리·패배) — 전투 화면이 닫힌 뒤 재생
+		DialogueSystem.play_situational(inst, "battle_dialogue", result, String(inst.get("dlg_bg", gs.current_node)), String(inst.get("name", "")))
 	match result:
 		"victory":
+			AudioManager.play_sfx("quest_done")
 			gs.add_money(int(summary["money"]))
 			var rep := gs.add_reputation(int(summary["reputation"]), gs.current_region, true)  # 일반 처치 = 반복 원천
 			rep += gs.add_reputation(int(summary.get("rep_boss", 0)), gs.current_region)     # 보스 = 1회성, 도 명성 적립
@@ -1052,6 +1036,7 @@ func _on_battle_finished(result: String, summary: Dictionary) -> void:
 			if inst.get("resume_travel", false):
 				traveler.resume()
 		"defeat":
+			AudioManager.play_sfx("defeat")
 			SurvivalSystem.rescue_to_inn()
 			if inst.has("event"):
 				EventSystem.resolve_stage(String(inst["event"]), {"ok": false})
@@ -1087,6 +1072,8 @@ func _on_dialogue_done(choice: String, entry: Dictionary) -> void:
 		cb.call(choice)
 	elif choice != "":
 		DialogueSystem.apply_choice(entry["dialogue"], choice)
+	if entry.get("dialogue", {}).get("resume_travel", false) and not in_battle:
+		traveler.resume()
 	_pump_dialogue.call_deferred()
 
 

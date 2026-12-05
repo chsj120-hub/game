@@ -224,10 +224,15 @@ static func available_quests() -> Array:
 
 
 ## 24 시트 퀘스트 노출 조건 avail: region(현재 권역) · not_has(보유 시 숨김) · heritage_unvisited(답사 전) · heritage_resolved(잠금 사유로 표시)
+## · scenario(그 시나리오로 시작했을 때만 — 영웅 필수 퀘스트) · ending_done(메인 엔딩을 본 뒤에만 — 엔딩 후 퀘스트)
 static func story_available(q: Dictionary) -> bool:
 	var gs := GameState
 	var av: Dictionary = q.get("avail", {})
 	if av.has("region") and String(av["region"]) != gs.current_region:
+		return false
+	if av.has("scenario") and String(av["scenario"]) != gs.scenario_id:
+		return false
+	if bool(av.get("ending_done", false)) and not gs.ending_seen:
 		return false
 	if av.has("not_has") and gs.has_item(String(av["not_has"])):
 		return false

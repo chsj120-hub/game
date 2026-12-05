@@ -970,7 +970,7 @@ def fix_10(skill_ids):
     for r in t.rows:
         name = t.g(r, "name_kr")
         ent.append((t.g(r, "companion_id"), CP.score(name, t.g(r, "tier"), t.g(r, "category_type"))))
-    extra = [g for gid, g in G.COMPANIONS.items() if gid not in COMP_GAME.values() and not g.get("db15_id")]   # 게임에만 있는 동료(남사고·신윤복)
+    extra = [g for gid, g in G.COMPANIONS.items() if gid not in COMP_GAME.values() and not g.get("db15_id") and g.get("generated") != "override"]   # 퀘스트팩 동료(overrides add)는 시작 등급 3등분에서 제외   # 게임에만 있는 동료(남사고·신윤복)
     for g in extra:
         ent.append((g["id"], CP.score(g["name"], g["tier"], "역사 인물")))
     st_t = CP.start_tiers(ent)

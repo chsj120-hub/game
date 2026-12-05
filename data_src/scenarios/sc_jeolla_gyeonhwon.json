@@ -1,0 +1,166 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_jeolla_gyeonhwon",
+  "name": "후백제 견훤 — 완산주의 미륵불",
+  "hero_name": "견훤",
+  "class": "cls_eosa",
+  "start_node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+  "money": 400,
+  "items": {
+   "food_rice_mal": 2,
+   "item_torch": 2
+  },
+  "desc": "본편(1861)보다 약 960년 앞선 후삼국 격동기의 설화적 재구성입니다.",
+  "portrait": "res://assets/portraits/hero_jeolla_gyeonhwon.png",
+  "prompt_who": "Gyeon Hwon (867-936), founder king of Later Baekje",
+  "costume": "silla"
+ },
+ "main": {
+  "id": "ev_main_jeolla_gyeonhwon",
+  "name": "후백제 견훤 — 완산주의 미륵불",
+  "lore": "설화",
+  "era_note": "본편(1861)보다 약 960년 앞선 후삼국 격동기의 설화적 재구성입니다.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 1,
+    "title": "지렁이의 아들과 완산주",
+    "stages": [
+     {
+      "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "action": "talk",
+      "text": "후백제의 도읍 완산주(전주)에서 백성들의 고충을 살핀다."
+     },
+     {
+      "node": "ND_07_TOWN_GIMJEGUNBYEOKGOLJECHISO",
+      "action": "battle",
+      "text": "김제 벽골제 수문을 위협하는 수적과 요기를 물리친다.",
+      "waves": [
+       [
+        "en_bandit",
+        "en_bandit"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 2,
+    "title": "미륵불의 계시",
+    "stages": [
+     {
+      "node": "ND_07_STUPA_IKSANMIREUKSAJISEOKTAP",
+      "action": "minigame",
+      "text": "익산 미륵사지 석탑의 옛 비문을 탁본으로 새긴다.",
+      "minigame": "mg_takbon"
+     },
+     {
+      "node": "ND_07_TEMPLE_MOAKSANGEUMSANSA",
+      "action": "talk",
+      "text": "모악산 금산사 미륵전 앞에서 백성을 위한 새 나라의 뜻을 세운다."
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 3,
+    "title": "영산강과 월출산 비보",
+    "stages": [
+     {
+      "node": "ND_08_CITY_NAJUMOK",
+      "action": "talk",
+      "text": "영산강 물길을 따라 나주목의 해로를 점검한다."
+     },
+     {
+      "node": "ND_08_STATION_YEONGSANPOJOCHANGYEOKCHAM",
+      "action": "deliver",
+      "text": "영산포 조창에 군량미를 비축한다.",
+      "item": "food_rice",
+      "qty": 2
+     },
+     {
+      "node": "ND_08_RUIN_YEONGAMDOGAPSAHAETALMUN",
+      "action": "choice",
+      "text": "영암 월출산 도갑사에서 도선국사의 비보풍수 계책을 마주한다.",
+      "choices": [
+       {
+        "id": "bul",
+        "text": "사찰과 탑의 조화로 백성을 안정시킨다.",
+        "effects": {
+         "knowledge_xp": {
+          "bul": 50
+         }
+        }
+       },
+       {
+        "id": "seon",
+        "text": "패왕의 기세로 남해 해상로를 제압한다.",
+        "effects": {
+         "money_mult": 1.3
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 4,
+    "title": "대야성의 혈전",
+    "stages": [
+     {
+      "node": "ND_07_CITY_NAMWONDOHOBU",
+      "action": "talk",
+      "text": "남원도호부에서 동진 출정 준비를 마친다."
+     },
+     {
+      "node": "ND_10_TOWN_HAPCHEON",
+      "action": "talk",
+      "text": "합천 대야성 방면의 험준한 산길을 돌파한다."
+     },
+     {
+      "node": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+      "action": "battle",
+      "text": "영남의 정예 수비대와 일전을 겨룬다.",
+      "waves": [
+       [
+        "en_galjae_bandit",
+        "en_bandit",
+        "en_bandit"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "금산사의 눈물과 미륵의 꿈",
+    "stages": [
+     {
+      "node": "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
+      "action": "talk",
+      "text": "웅진(공주)을 지나 옛 백제 땅의 한을 되새긴다."
+     },
+     {
+      "node": "ND_01_CITY_GAESEONGBU",
+      "action": "talk",
+      "text": "송악(개성)에서 후삼국 통일의 대의를 논한다."
+     },
+     {
+      "node": "ND_07_TEMPLE_MOAKSANGEUMSANSA",
+      "action": "minigame",
+      "text": "김제 금산사 미륵전에서 한을 풀고 미륵세계의 평화를 발원한다.",
+      "minigame": "mg_history_timeline"
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

@@ -1,0 +1,159 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_chungcheong_gyebaek",
+  "name": "황산벌의 맹세 — 계백과 사비성의 마지막 불꽃",
+  "hero_name": "계백",
+  "class": "cls_eosa",
+  "start_node": "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
+  "money": 400,
+  "items": {
+   "food_rice_mal": 3,
+   "item_torch": 2
+  },
+  "desc": "660년 백제 의자왕 말기, 웅진과 사비를 지키려 황산벌로 출정한 계백 장군의 서사입니다.",
+  "portrait": "res://assets/portraits/hero_chungcheong_gyebaek.png",
+  "prompt_who": "General Gyebaek (?-660) of Baekje at the battle of Hwangsanbeol",
+  "costume": "baekje"
+ },
+ "main": {
+  "id": "ev_main_chungcheong_gyebaek",
+  "name": "황산벌의 맹세 — 계백과 사비성의 마지막 불꽃",
+  "lore": "역사",
+  "era_note": "660년 백제 의자왕 말기, 웅진과 사비를 지키려 황산벌로 출정한 계백 장군의 서사입니다.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 1,
+    "title": "웅진의 위기와 부소산의 결의",
+    "stages": [
+     {
+      "node": "ND_06_TOMB_GONGJUSONGSANRIGOBUNGUN",
+      "action": "talk",
+      "text": "공주 송산리 고분군에서 무령왕의 중흥 정신을 기린다."
+     },
+     {
+      "node": "ND_06_STUPA_BUYEOJEONGRIMSAJIOCHEUNGSEOKTAP",
+      "action": "minigame",
+      "text": "부여 정림사지 오층석탑의 비문을 탁본으로 새긴다.",
+      "minigame": "mg_takbon"
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 2,
+    "title": "오천 결사대 출정",
+    "stages": [
+     {
+      "node": "ND_06_RUIN_BUYEONEUNGSANRIBAEKJEGEUMDONGDAEHYANGRO",
+      "action": "talk",
+      "text": "능산리 백제 금동대향로 앞에서 백제 평화를 기원한다."
+     },
+     {
+      "node": "ND_06_TOWN_EUNJINHYEONGWANCHOKSANONSAN",
+      "action": "battle",
+      "text": "논산 은진현 황산벌 길목에서 침공군 선봉대와 격돌한다!",
+      "waves": [
+       [
+        "en_bandit",
+        "en_bandit"
+       ],
+       [
+        "en_galjae_bandit"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 3,
+    "title": "백제 부흥군의 불씨",
+    "stages": [
+     {
+      "node": "ND_07_STUPA_IKSANMIREUKSAJISEOKTAP",
+      "action": "talk",
+      "text": "익산 미륵사지 석탑에서 백제 왕실의 유업을 확인한다."
+     },
+     {
+      "node": "ND_07_CITY_NAMWONDOHOBU",
+      "action": "talk",
+      "text": "남원도호부에서 부흥군 연락병과 접선한다."
+     },
+     {
+      "node": "ND_06_SCENIC_BUYEONAKHWAAM",
+      "action": "choice",
+      "text": "부여 낙화암과 고란사에서 백제 백성들을 어떻게 보호할까?",
+      "choices": [
+       {
+        "id": "save",
+        "text": "백마강 나루터 피난선을 열어 백성들을 먼저 대피시킨다.",
+        "effects": {
+         "knowledge_xp": {
+          "yu": 50
+         }
+        }
+       },
+       {
+        "id": "rally",
+        "text": "부흥군 거점으로 집결해 끝까지 항전한다.",
+        "effects": {
+         "knowledge_xp": {
+          "sa": 50
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 4,
+    "title": "서해 뱃길과 원군 요청",
+    "stages": [
+     {
+      "node": "ND_06_TOWN_TAEAN",
+      "action": "deliver",
+      "text": "태안 포구에서 서해 뱃길 사신선에 군량을 싣는다.",
+      "item": "food_rice",
+      "qty": 2
+     },
+     {
+      "node": "ND_01_CITY_GANGHWAYUSUBU",
+      "action": "talk",
+      "text": "강화유수부에서 북방 동맹군과 서신을 교환한다."
+     },
+     {
+      "node": "ND_01_CITY_GAESEONGBU",
+      "action": "talk",
+      "text": "개성부 방면으로 향하는 삼국 정세를 살핀다."
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "천년을 이어진 백제의 예술과 충절",
+    "stages": [
+     {
+      "node": "ND_08_SHRINE_NAJUSINCHONRIGEUMDONGGWAN",
+      "action": "talk",
+      "text": "나주 신촌리 금동관에서 마한·백제 문화의 숨결을 확인한다."
+     },
+     {
+      "node": "ND_02_CITY_HANYANGGYEONGJO",
+      "action": "minigame",
+      "text": "한양 경조에서 백제 역사와 예술의 가치를 고증한다.",
+      "minigame": "mg_history_timeline"
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

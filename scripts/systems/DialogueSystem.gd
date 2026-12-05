@@ -1,8 +1,12 @@
 class_name DialogueSystem
 extends RefCounted
 ## 대화 장면 데이터(24_story) 해석: 조건(req) 판정 · 효과(effects) 적용 · 화자(who) 해석 · 퀘스트 서사 조회.
-## 장면 = {bg, cast[], lines[{who, text}], choices[{id, text, req, effects, result}]}
-## who = "hero" | 동료 id | "npc:<역할>:<이름>"
+## 장면 = {bg, cast[], lines[줄], choices[{id, text, req, effects, result}]}
+## 줄 = {who, text} 또는 확장 줄(docs/대사_작성_지침.md):
+##   {line_id, who, role_type, text, emotion, reaction{sfx, anim, follow_up}, illust{needed, illust_id, illust_prompt}, scene_desc}
+## who = "hero" | 동료 id | "npc:<역할>:<이름>" | "enemy:<적 id>" (+ "@표정")
+## 상황별 대사(이벤트·시나리오 단계, 퀘스트 서사): minigame_dialogue{before,on_success,on_fail} ·
+##   battle_dialogue{intro_banter,victory,defeat} · deliver_dialogue{on_hand_over,on_complete}
 ## 화면 표시는 DialogueView, 재생 순서는 GameState.dialogue_queue(요청 → Main 이 전투·미니게임이 아닐 때 재생).
 
 const NPC_COLOR := {
@@ -10,6 +14,81 @@ const NPC_COLOR := {
 	"merchant": Color(0.42, 0.52, 0.35), "shaman": Color(0.65, 0.3, 0.45), "scholar": Color(0.3, 0.45, 0.5), "fisher": Color(0.28, 0.45, 0.58),
 	"innkeeper": Color(0.62, 0.48, 0.3), "traveler": Color(0.45, 0.5, 0.45),
 }
+
+
+## emotion → 초상 표정 파일 접미사(portraits/expr/<id>_<표정>.png). who 에 @표정이 있으면 그것이 우선
+const EMOTION_EXPR := {"neutral": "", "warm": "joy", "serious": "think", "determined": "resolve", "surprised": "surprise",
+	"humorous": "cheer", "sad": "sad", "angry": "angry"}
+## 대사 효과음 이름 → 28_audio 효과음(전용 음원이 생기면 28_audio 에 같은 이름을 넣으면 그것을 씀)
+const SFX_ALIAS := {"se_paper_rustle": "page_turn", "se_sword_draw": "hit", "se_drum_hit": "battle_start", "se_chime": "discover_gong"}
+const ANIMS := ["nod", "shake_head", "gasp", "strike_pose", "sigh"]
+
+
+## 확장 줄의 화면용 화자(emotion 을 @표정으로)
+static func line_who(ln: Dictionary) -> String:
+	var who := String(ln.get("who", ""))
+	if who.find("@") > 0:
+		return who
+	var ex := String(EMOTION_EXPR.get(String(ln.get("emotion", "")), ""))
+	return who + ("@" + ex if ex != "" else "")
+
+
+static func reaction(ln: Dictionary) -> Dictionary:
+	var r = ln.get("reaction", {})
+	return r if typeof(r) == TYPE_DICTIONARY else {}
+
+
+## 음원이 아직 없는 se_* 는 이름 속 낱말로 비슷한 기존 효과음을 고른다(없으면 소리 없음)
+const SFX_WORDS := [["chime", "discover_gong"], ["bell", "discover_gong"], ["gong", "discover_gong"], ["drum", "battle_start"],
+	["foot", "step"], ["step", "step"], ["paper", "page_turn"], ["page", "page_turn"], ["scroll", "page_turn"], ["sword", "hit"],
+	["blade", "hit"], ["hit", "hit"], ["coin", "coin"], ["water", "ferry_water"], ["wave", "ferry_water"], ["fire", "camp_fire"], ["horse", "horse"]]
+
+
+static func sfx_key(s: String) -> String:
+	if s == "" or AudioManager.catalog().get("sfx", {}).has(s):
+		return s
+	if SFX_ALIAS.has(s):
+		return String(SFX_ALIAS[s])
+	for pair in SFX_WORDS:
+		if s.contains(String(pair[0])):
+			return String(pair[1])
+	return s
+
+
+## 쉬운 말 풀이(glossary_refs) — 대화창 아래 "※ 말: 풀이"
+static func glossary_note(ln: Dictionary) -> String:
+	var g: Dictionary = doc().get("glossary", {})
+	var out := PackedStringArray()
+	for k in ln.get("glossary_refs", []):
+		if g.has(String(k)):
+			out.append("※ %s: %s" % [String(k), String(g[String(k)])])
+	return "  ".join(out)
+
+
+## 하이라이트 일러스트(illust.needed) — 파일이 아직 없으면 null(평소 배경·초상으로 진행)
+static func illust_tex(ln: Dictionary) -> Texture2D:
+	var il = ln.get("illust", {})
+	if typeof(il) != TYPE_DICTIONARY or not bool(il.get("needed", false)) or il.get("illust_id") == null:
+		return null
+	return Assets.tex(Assets.ROOT + "illust/%s.png" % String(il["illust_id"]))
+
+
+## 상황별 대사 줄 목록(kind = minigame_dialogue | battle_dialogue | deliver_dialogue)
+static func situational(src: Dictionary, kind: String, part: String) -> Array:
+	var k = src.get(kind, {})
+	if typeof(k) != TYPE_DICTIONARY:
+		return []
+	var ls = k.get(part, [])
+	return ls.duplicate(true) if typeof(ls) == TYPE_ARRAY else []
+
+
+## 상황별 대사를 대화 대기열에 올린다. 없으면 false
+static func play_situational(src: Dictionary, kind: String, part: String, bg: String, title := "", cb := Callable()) -> bool:
+	var ls := situational(src, kind, part)
+	if ls.is_empty():
+		return false
+	GameState.request_dialogue({"bg": bg, "lines": ls, "title": title, "key": "%s:%s:%s" % [title, kind, part]}, cb)
+	return true
 
 
 static func doc() -> Dictionary:
@@ -43,30 +122,50 @@ static func play_quest(qid: String, part: String, i: int = -1) -> void:
 
 
 # ---------------------------------------------------------------- 화자
+static func split_who(who: String) -> Dictionary:
+	var idx := who.rfind("@")
+	if idx > 0:
+		return {"base": who.substr(0, idx), "expr": who.substr(idx + 1)}
+	return {"base": who, "expr": ""}
+
+
 static func speaker(who: String) -> Dictionary:
 	var gs := GameState
-	if who == "" or who == "narration":
-		return {"name": "", "portrait": null, "color": Color(0.3, 0.3, 0.3), "role": "narration"}
-	if who == "hero":
+	var sp := split_who(who)
+	var base := String(sp["base"])
+	var expr := String(sp["expr"])
+	if base == "" or base == "narration":
+		return {"name": "", "portrait": null, "color": Color(0.3, 0.3, 0.3), "role": "narration", "base": base, "expr": expr}
+	if base == "hero":
 		var nm := gs.hero_name if gs.hero_name != "" else String(DataDB.class_row(gs.class_id).get("name", "나그네"))
 		var p: Texture2D = null
-		if gs.scenario_id != "":  # 시나리오 주인공 초상(23 시트 portrait) → 직업 초상
-			p = Assets.tex(String(DataDB.get_row(gs.scenario_id).get("portrait", "")))
+		var sc_path := String(DataDB.get_row(gs.scenario_id).get("portrait", "")) if gs.scenario_id != "" else ""
+		var stem := sc_path.get_file().get_basename() if sc_path != "" else ("hero_" + gs.class_id)
+		if expr != "":
+			p = Assets.tex(Assets.ROOT + "portraits/expr/%s_%s.png" % [stem, expr])
+		if p == null and sc_path != "":  # 시나리오 주인공 초상(23 시트 portrait) → 직업 초상
+			p = Assets.tex(sc_path)
 		if p == null:
 			p = Assets.portrait("hero_" + gs.class_id)
-		return {"name": nm, "portrait": p, "color": Color(0.72, 0.55, 0.28), "role": "hero"}
-	if who.begins_with("npc:"):
-		var parts := who.split(":", false, 2)
+		return {"name": nm, "portrait": p, "color": Color(0.72, 0.55, 0.28), "role": "hero", "base": base, "expr": expr}
+	if base.begins_with("npc:"):
+		var parts := base.split(":", false, 2)
 		var role := parts[1] if parts.size() > 1 else "elder"
 		var nm2 := parts[2] if parts.size() > 2 else role
-		return {"name": nm2, "portrait": Assets.portrait("npc_" + role), "color": NPC_COLOR.get(role, Color(0.45, 0.45, 0.45)), "role": role}
-	var row := DataDB.get_row(who)
+		return {"name": nm2, "portrait": Assets.portrait_expr("npc_" + role, expr), "color": NPC_COLOR.get(role, Color(0.45, 0.45, 0.45)), "role": role, "base": base, "expr": expr}
+	if base.begins_with("enemy:"):
+		base = base.substr(6)
+	var row := DataDB.get_row(base)
 	var col := Color(0.4, 0.5, 0.6)
 	match String(row.get("family", row.get("yu_bul_seon_type", ""))):
 		"yu": col = Color(0.3, 0.45, 0.62)
 		"bul": col = Color(0.62, 0.45, 0.25)
 		"seon": col = Color(0.4, 0.6, 0.45)
-	return {"name": String(row.get("name", who)), "portrait": Assets.boss_art(who), "color": col, "role": "companion"}
+	var ep: Texture2D = Assets.tex(Assets.ROOT + "portraits/expr/%s_%s.png" % [base, expr]) if expr != "" else null
+	if ep == null:
+		ep = Assets.boss_art(base)
+	return {"name": String(row.get("name", base)), "portrait": ep, "color": col, "role": "enemy" if row.has("boss_tier") or row.has("enemy_tier") else "companion",
+		"base": String(sp["base"]), "expr": expr}
 
 
 # ---------------------------------------------------------------- 조건
@@ -117,7 +216,7 @@ static func _as_list(v) -> Array:
 
 
 # ---------------------------------------------------------------- 효과
-## effects 키: knowledge_xp{} · money(±) · money_mult · give{} · take{} · flag(이름|!이름|[]) · reputation
+## effects 키: knowledge_xp{} · money(±) · money_mult · give{} · take{} · flag(이름|!이름|[]) · reputation · recruit · rumor
 ## 반환: {"money_mult": x} (이벤트 보상 배율처럼 호출한 쪽이 쓰는 값)
 static func apply_effects(fx: Dictionary) -> Dictionary:
 	var gs := GameState
@@ -146,6 +245,10 @@ static func apply_effects(fx: Dictionary) -> Dictionary:
 			gs.flags[fs] = true
 	if fx.has("reputation"):
 		gs.note("명성 +%d" % gs.add_reputation(int(fx["reputation"]), gs.current_region))
+	for cid in _as_list(fx.get("recruit", [])):
+		CompanionSystem.add_companion(String(cid), false)
+	for nid in _as_list(fx.get("rumor", [])):
+		HiddenSystem.add_rumor(String(nid), "이야기 속 소문:")
 	if fx.has("money_mult"):
 		out["money_mult"] = float(fx["money_mult"])
 	gs.stats_changed.emit()
@@ -178,6 +281,11 @@ static func from_stage(eid: String, s: Dictionary) -> Dictionary:
 		d["bg"] = node
 	if not d.has("choices") and s.has("choices"):
 		d["choices"] = s["choices"]
+	match String(s.get("action", "talk")):   # 행동 직전 대사(미니게임 before · 전투 intro_banter)를 장면 끝에 잇는다
+		"minigame":
+			d["lines"] = Array(d.get("lines", [])) + situational(s, "minigame_dialogue", "before")
+		"battle", "instance":
+			d["lines"] = Array(d.get("lines", [])) + situational(s, "battle_dialogue", "intro_banter")
 	d["title"] = String(EventSystem.definition(eid).get("name", ""))
 	d["key"] = "event:%s:%d" % [eid, int(EventSystem.state(eid).get("stage", 0))]
 	return d

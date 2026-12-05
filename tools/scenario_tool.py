@@ -124,6 +124,12 @@ def check(args):
     bad = 0
     for f in files:
         sc, main, steps, events, errs = SL.load_file(f, w)
+        if sc is None:
+            print(f"■ {f.name} — 이벤트 묶음 {len(events)}건")
+            for e in errs:
+                print(f"   ✗ {e}")
+            bad += len(errs)
+            continue
         print(f"■ {f.name} — {sc.get('name')} ({sc.get('hero_name')}, {sc.get('class')})")
         if errs:
             bad += len(errs)

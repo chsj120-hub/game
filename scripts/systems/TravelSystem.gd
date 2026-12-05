@@ -4,6 +4,20 @@ extends RefCounted
 ## 제약: 미발견 은닉 노드 통과 불가, 수계(water) 구간은 수상·비행 탈것 필요, 이벤트 봉쇄 노드 우회, 군사관문 검문.
 
 const FERRY_COST_PER_DAY := 120.0  ## 경로 비용 환산(리)
+const FLOOD_TERMS := ["망종", "하지", "소서", "대서", "입추"]
+
+
+static func is_flood_active() -> bool:
+	return GameState.weather == "storm" or (GameState.weather == "rain" and GameState.solar_term() in FLOOD_TERMS)
+
+
+static func flood_block_reason(node_id: String) -> String:
+	if not is_flood_active():
+		return ""
+	var ev: Dictionary = DataDB.get_row(node_id).get("crossing", {}).get("event", {})
+	if not ev.is_empty() and EventSystem.is_active(String(ev.get("id", ""))):
+		return ""
+	return "장마·큰비로 강물이 불어 %s 나루·여울 통행이 일시 중단되었습니다." % DataDB.display_name(node_id)
 
 
 static func leg_passable(leg: Dictionary, dest: String) -> String:
@@ -133,7 +147,8 @@ static func eta_minutes(legs: Array) -> int:
 	var ppl := float(DataDB.docs.get("regions.json", {}).get("px_per_li", 20.0))
 	for l in legs:
 		if String(l["kind"]) == "ferry":
-			m += float(l.get("days", 1)) * 1440.0
+			var days := maxi(1, int(l.get("days", 1)) - CompanionSystem.ferry_days_reduction())
+			m += float(days) * 1440.0
 		else:
 			var v := SurvivalSystem.speed_now(String(l["terrain"]))
 			m += (float(l["li"]) * ppl / maxf(v, 1.0)) * per_sec
@@ -170,15 +185,19 @@ static func ferry(leg: Dictionary) -> String:
 	if leg.get("wind", false) and gs.weather in f.get("wind_cancel_weather", ["storm"]):
 		return "풍랑으로 결항 — 날씨가 개면 다시 오세요"
 	var fare := int(leg.get("fare", 0))
-	if gs.weather == "rain":
+	if gs.weather == "rain" and not CompanionSystem.has_boatman():
 		fare = int(fare * float(f.get("fare_mult_rain", 1.5)))
 	var per_sang := float(f.get("sang_discount_per_rank", 0.0))  # 상(商) 지식 랭크당 뱃삯 할인(제주 등 원거리 해로)
 	if per_sang > 0.0:
 		fare = int(fare * maxf(0.5, 1.0 - per_sang * float(gs.knowledge.get("sang", 0))))
+	var boat_disc := CompanionSystem.ferry_discount()
+	if boat_disc > 0.0:
+		fare = maxi(0, int(round(float(fare) * (1.0 - boat_disc))))
 	if not gs.spend_money(fare):
 		return "뱃삯 부족"
-	gs.advance_minutes(int(leg.get("days", 1)) * 1440)
-	gs.note("뱃길 %d일 (−%d냥)" % [int(leg.get("days", 1)), fare])
+	var days := maxi(1, int(leg.get("days", 1)) - CompanionSystem.ferry_days_reduction())
+	gs.advance_minutes(days * 1440)
+	gs.note("뱃길 %d일 (−%d냥%s)" % [days, fare, " · 사공 동행" if boat_disc > 0.0 else ""])
 	return ""
 
 
@@ -197,6 +216,8 @@ static func arrive(node_id: String, enter: bool) -> void:
 		gs.note("%s 권역에 들어섰습니다." % DataDB.display_name(gs.current_region))
 	RouteQueue.on_node_visited(node_id)
 	EventSystem.on_node(node_id)
+	MarketEventSystem.record_ledger(node_id)
+	RoadEventSystem.check_banter("arrive", node_id)
 	gs.node_changed.emit(node_id)
 	gs.stats_changed.emit()
 
@@ -212,6 +233,7 @@ static func encounter_chance(terrain: String, danger_mask: float, at_hazard: boo
 	c += danger_mask * float(e.get("mask_danger_max_add", 0.1))
 	if at_hazard:
 		c += float(e.get("hazard_node_add", 0.25))
+	c *= maxf(0.25, 1.0 - CompanionSystem.post_bonus("encounter_reduce"))
 	return clampf(c, 0.0, 0.8)
 
 

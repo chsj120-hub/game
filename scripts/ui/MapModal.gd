@@ -25,6 +25,8 @@ var free_target: Vector2 = Vector2.INF
 var overworld := false
 var t := 0.0
 var region_view := ""
+var filter_mode := "all"   ## all | heritage | quest | market
+var filter_btn: Button
 var buttons: HBoxContainer
 var info: Label
 
@@ -45,18 +47,42 @@ func _ready() -> void:
 	_btn("행군 시작 ▶", _go)
 	_btn("역참 쾌속 이동", _fast)
 	_btn("전국 지도 ↔ 권역 지도", _toggle_ow)
+	filter_btn = _btn("필터: 전체", _cycle_filter)
 	_btn("현 위치로", _center_here)
 	_btn("닫기 (M)", close)
 	close()
 
 
-func _btn(text: String, cb: Callable) -> void:
+func _btn(text: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(200, 44)
 	b.add_theme_font_size_override("font_size", 18)
 	b.pressed.connect(cb)
 	buttons.add_child(b)
+	return b
+
+
+func _cycle_filter() -> void:
+	var order := ["all", "heritage", "quest", "market"]
+	filter_mode = order[(order.find(filter_mode) + 1) % order.size()]
+	var labels := {"all": "필터: 전체", "heritage": "필터: 미답사 유산", "quest": "필터: 퀘스트", "market": "필터: 장터·장시"}
+	if filter_btn:
+		filter_btn.text = String(labels.get(filter_mode, "필터: 전체"))
+
+
+func focus_node(nid: String) -> void:
+	if nid == "" or not DataDB.has(nid):
+		open()
+		return
+	var reg := DataDB.region_of_node(nid)
+	open()
+	overworld = false
+	if reg != "":
+		region_view = reg
+	_vis_key = ""
+	_select(nid)
+	_center_on(nid)
 
 
 func open() -> void:
@@ -298,8 +324,19 @@ func _draw_overworld() -> void:
 	for r in DataDB.regions():
 		var p := _ow_screen(r["id"])
 		var cur: bool = r["id"] == GameState.current_region
+		var boom := false
+		for b in GameState.market_booms:
+			if String(b.get("region", "")) == String(r["id"]):
+				boom = true
+				break
+		for f in MarketEventSystem.active_fairs(""):
+			if String(f.get("region", "")) == String(r["id"]):
+				boom = true
+				break
 		draw_circle(p, 16, Color(0.85, 0.2, 0.15) if cur else Color(0.3, 0.22, 0.15))
-		draw_string(font, p + Vector2(20, 7), "%s (쌀 %d냥)" % [r["name"], int(r["rice_price"])], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 0.9, 0.7))
+		if boom:
+			draw_arc(p, 21, 0, TAU, 24, Color(1.0, 0.82, 0.2), 3)
+		draw_string(font, p + Vector2(20, 7), "%s (쌀 %d냥)%s" % [r["name"], int(r["rice_price"]), " ★장시/시세" if boom else ""], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 0.9, 0.7))
 	draw_string(font, Vector2(30, 40), "전국 지도 — 권역을 클릭하면 그 권역 대표 거점으로 경로를 잡습니다", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color.WHITE)
 
 
@@ -386,6 +423,20 @@ func _draw_region() -> void:
 			draw_string(font, p + Vector2(-5, -12), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 1, 0.5))
 		if n["id"] in targets:
 			draw_arc(p, 16 + sin(t * 4.0) * 2.0, 0, TAU, 24, Color(1, 0.8, 0.1), 3)
+		if filter_mode == "heritage":
+			var has_unvis := false
+			for h in DataDB.heritages_at(String(n["id"])):
+				if not GameState.heritage_state.has(h["id"]):
+					has_unvis = true
+					break
+			if has_unvis:
+				draw_arc(p, 22, 0, TAU, 24, Color(0.3, 0.9, 0.45), 3)
+		elif filter_mode == "quest" and n["id"] in targets:
+			draw_arc(p, 24, 0, TAU, 24, Color(1.0, 0.35, 0.25), 4)
+		elif filter_mode == "market":
+			var fac: Array = n.get("facilities", [])
+			if "market" in fac or "market5" in fac or not MarketEventSystem.active_fairs(String(n["id"])).is_empty():
+				draw_arc(p, 22, 0, TAU, 24, Color(0.95, 0.78, 0.2), 3)
 		if n["id"] == dest:
 			draw_arc(p, 20, 0, TAU, 24, Color(1, 0.5, 0.1), 3)
 		if zoom >= 0.9 or String(n["type"]) == "city" or n["id"] == snap_node:  # v2: 이름은 늘 보이게, 흰 테두리 글씨

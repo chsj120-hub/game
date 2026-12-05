@@ -102,9 +102,14 @@ func _run() -> void:
 	gs.field_pos = Vector2.INF
 	gs.inside_node = false
 	gs.money = 0
-	# 지형 경로(FP.find)는 마스크의 가는 한강을 셀 중심 샘플링으로 놓칠 수 있어(별도 보고), 실제 나루 칸(97,35)을 지나는 길을 직접 줌
-	var pts := PackedVector2Array([gs.here_pos(), Vector2(1560, 520), Vector2(1560, 600), db.node_pos("ND_02_TOWN_NORYANGJIN")])
-	check(FP.ferry_at("MAP_02", Vector2(1560, 568)) == "ND_02_TOWN_NORYANGJIN", "H9 노량나루 물 위 칸 = 나루(뱃삯 대상)")
+	var pts: PackedVector2Array = FP.find("MAP_02", gs.here_pos(), db.node_pos("ND_02_TOWN_NORYANGJIN"))  # 실제 지형 경로(사전 격자 — 가는 한강도 막힘)
+	var crosses := ""
+	for i in range(1, pts.size()):
+		for k in 41:
+			var f: String = FP.ferry_at("MAP_02", pts[i - 1].lerp(pts[i], k / 40.0))
+			if f != "":
+				crosses = f
+	check(crosses == "ND_02_TOWN_NORYANGJIN", "H9 한양→노량진 지형 경로가 노량나루 물 위를 지남 (%s)" % crosses)
 	print("[FIX1] H9 경로 점 ", pts.size())
 	main._start_free_travel(pts, "ND_02_TOWN_NORYANGJIN")
 	print("[FIX1] H9 moving=", main.traveler.moving, " pos=", main.traveler.pos)

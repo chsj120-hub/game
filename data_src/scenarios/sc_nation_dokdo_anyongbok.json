@@ -1,0 +1,134 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_nation_dokdo_anyongbok",
+  "name": "동해의 푸른 섬을 지킨 어부 — 안용복과 울릉도·독도의 약속",
+  "hero_name": "안용복",
+  "class": "cls_eosa",
+  "start_node": "ND_10_CITY_DONGRAEHYEON",
+  "money": 600,
+  "items": {
+   "food_rice_mal": 3,
+   "lg_yundo": 1
+  },
+  "desc": "울릉도와 독도(우산도)가 우리 영토임을 당당히 밝히고 지킨 안용복의 감동적인 역사 이야기입니다.",
+  "portrait": "res://assets/portraits/hero_nation_dokdo_anyongbok.png",
+  "prompt_who": "An Yong-bok, 17th-century Joseon fisherman who defended Ulleungdo and Dokdo",
+  "costume": "boatman"
+ },
+ "main": {
+  "id": "ev_main_nation_dokdo_anyongbok",
+  "name": "동해의 푸른 섬을 지킨 어부 — 안용복과 울릉도·독도의 약속",
+  "lore": "역사",
+  "era_note": "울릉도와 독도(우산도)가 우리 영토임을 당당히 밝히고 지킨 안용복의 감동적인 역사 이야기입니다.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 1,
+    "title": "동래 포구의 바다 사람들",
+    "stages": [
+     {
+      "node": "ND_10_CITY_DONGRAEHYEON",
+      "action": "talk",
+      "text": "동래현에서 동해 어민들의 삶과 바닷길 이야기를 듣는다."
+     },
+     {
+      "node": "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
+      "action": "talk",
+      "text": "영일 장기진에서 동해 출항 물자를 챙긴다."
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 2,
+    "title": "울릉도와 독도 항해",
+    "stages": [
+     {
+      "node": "ND_04_TOWN_SAMCHEOK",
+      "action": "talk",
+      "text": "삼척 연안에서 동해 조류를 살핀다."
+     },
+     {
+      "node": "ND_04_ISLAND_ULLEUNGDOKDO",
+      "action": "talk",
+      "text": "울릉도와 독도에 닿아 우리 땅의 푸른 바다와 바위섬을 지킨다!"
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 3,
+    "title": "영토 수호의 담판",
+    "stages": [
+     {
+      "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+      "action": "talk",
+      "text": "강릉대도호부에서 울릉·독도 순력 기록을 정리한다."
+     },
+     {
+      "node": "ND_02_CITY_HANYANGGYEONGJO",
+      "action": "choice",
+      "text": "조정과 관아에 동해 영토 수호의 뜻을 어떻게 전할까?",
+      "choices": [
+       {
+        "id": "record",
+        "text": "울릉도·독도의 지리와 어업 기록을 상세히 올린다.",
+        "effects": {
+         "knowledge_xp": {
+          "sa": 55
+         }
+        }
+       },
+       {
+        "id": "guard",
+        "text": "동해 연안 순찰과 어민 보호 대책을 건의한다.",
+        "effects": {
+         "knowledge_xp": {
+          "yu": 55
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 4,
+    "title": "동해안 순례와 기록",
+    "stages": [
+     {
+      "node": "ND_04_TOWN_SAMCHEOK",
+      "action": "minigame",
+      "text": "동해 해로와 지리 기록을 고증한다.",
+      "minigame": "mg_history_timeline"
+     },
+     {
+      "node": "ND_04_ISLAND_ULLEUNGDOKDO",
+      "action": "deliver",
+      "text": "동해 수호 어민과 초소에 보급 곡식을 전한다.",
+      "item": "food_rice_mal",
+      "qty": 2
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "푸른 바다에 남은 약속",
+    "stages": [
+     {
+      "node": "ND_04_ISLAND_ULLEUNGDOKDO",
+      "action": "talk",
+      "text": "울릉도와 독도 앞에서 동해 수호의 약속을 길이 남기며 엔딩을 맞는다."
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

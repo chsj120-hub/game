@@ -8,7 +8,7 @@ signal command(cmd: String)
 
 ## v2 3구역: ① 인물 정보 ② 생활·이동(맵 상호작용) ③ 시스템 메뉴 — 각 구역은 한지 창(나무 틀)으로 묶음
 const LIFE := [["camp", "야영"], ["search", "탐색"], ["gather", "채집"], ["hunt", "사냥"]]
-const MOVE := [["map", "지도"], ["here", "거점"], ["event", "이벤트"], ["stop", "정지"], ["ff", "빨리"]]
+const MOVE := [["map", "지도"], ["here", "거점"], ["ledger", "무역장부"], ["event", "이벤트"], ["stop", "정지"], ["ff", "빨리"]]
 const SYSM := [["bag", "배낭"], ["equip", "장착"], ["codex", "도감"], ["quest", "퀘스트"], ["craft", "제작"], ["party", "동료·막사"], ["knowledge", "지식"], ["help", "도움말"], ["settings", "설정"]]
 const SEC_W := 628.0
 const SEC_H := 348.0
@@ -91,7 +91,7 @@ func _ready() -> void:
 	mv.add_theme_constant_override("separation", 6)
 	s2.add_child(mv)
 	for c in MOVE:
-		mv.add_child(_btn(c[1], c[0], Vector2(108, 44), 16))
+		mv.add_child(_btn(c[1], c[0], Vector2(90, 44), 15))
 	log_box = RichTextLabel.new()
 	log_box.position = Vector2(30, 166)
 	log_box.size = Vector2(SEC_W - 60, SEC_H - 192)

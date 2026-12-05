@@ -1,0 +1,141 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_gyeongsang_manpasik",
+  "name": "만파식적의 울림 — 문무대왕의 호국룡과 화랑의 맹세",
+  "hero_name": "김유신",
+  "class": "cls_eosa",
+  "start_node": "ND_09_CITY_GYEONGJUBU",
+  "money": 400,
+  "items": {
+   "food_rice_mal": 3,
+   "item_torch": 2
+  },
+  "desc": "삼국통일 직후 신라 경주와 동해안을 무대로 한 호국 설화 시나리오입니다.",
+  "portrait": "res://assets/portraits/hero_gyeongsang_manpasik.png",
+  "prompt_who": "General Kim Yu-sin (595-673) of Silla, hwarang leader",
+  "costume": "silla"
+ },
+ "main": {
+  "id": "ev_main_gyeongsang_manpasik",
+  "name": "만파식적의 울림 — 문무대왕의 호국룡과 화랑의 맹세",
+  "lore": "설화",
+  "era_note": "삼국통일 직후 신라 경주와 동해안을 무대로 한 호국 설화 시나리오입니다.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 1,
+    "title": "화랑의 수련과 영일만",
+    "stages": [
+     {
+      "node": "ND_09_CITY_GYEONGJUBU",
+      "action": "talk",
+      "text": "경주부에서 화랑의 신의와 무예를 다짐한다."
+     },
+     {
+      "node": "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
+      "action": "deliver",
+      "text": "영일 장기진에서 하늘과 바다에 올릴 비단 제물을 전한다.",
+      "item": "mat_silk_thread",
+      "qty": 2
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 2,
+    "title": "대왕암의 피리 만파식적",
+    "stages": [
+     {
+      "node": "ND_09_TEMPLE_BULGUKSA",
+      "action": "talk",
+      "text": "불국사에서 호국 발원을 올린다."
+     },
+     {
+      "node": "ND_09_SCENIC_GYEONGJUMUNMUWANGREUNG",
+      "action": "minigame",
+      "text": "동해 대왕암에서 만파식적의 피리 장단을 울린다.",
+      "minigame": "mg_jeonggan"
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 3,
+    "title": "가야의 철기와 반구대",
+    "stages": [
+     {
+      "node": "ND_10_TOMB_GIMHAESUROWANGREUNG",
+      "action": "talk",
+      "text": "김해 수로왕릉에서 가야의 철기 문화를 살핀다."
+     },
+     {
+      "node": "ND_10_TOMB_ULSANDAEGOKRIBANGUDAEAMGAKHWA",
+      "action": "minigame",
+      "text": "울산 반구대 암각화의 고래·사냥 그림을 탁본으로 새긴다.",
+      "minigame": "mg_takbon"
+     },
+     {
+      "node": "ND_10_TOMB_GORYEONGJISANDONGGOBUNGUN",
+      "action": "battle",
+      "text": "고령 지산동 고분군 인근의 도굴·약탈 무리를 격퇴한다.",
+      "waves": [
+       [
+        "en_bandit",
+        "en_bandit"
+       ],
+       [
+        "en_galjae_bandit"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 4,
+    "title": "영남 북부와 동해안 순찰",
+    "stages": [
+     {
+      "node": "ND_09_TEMPLE_BUSEOKSA",
+      "action": "talk",
+      "text": "영주 부석사에서 소백산 지맥을 살핀다."
+     },
+     {
+      "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+      "action": "talk",
+      "text": "강릉대도호부까지 동해안 방어선을 점검한다."
+     },
+     {
+      "node": "ND_09_SEOWON_ANDONGDOSANSEOWON",
+      "action": "minigame",
+      "text": "안동 도산서원에서 신라·조선의 학문과 문물 기록을 고증한다.",
+      "minigame": "mg_history_timeline"
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "천년의 빛을 밝히다",
+    "stages": [
+     {
+      "node": "ND_09_TOMB_GYEONGJUDAEREUNGWON",
+      "action": "talk",
+      "text": "경주 대릉원에서 신라 천년의 왕릉 유산을 참배한다."
+     },
+     {
+      "node": "ND_09_STUPA_GYEONGJUSEOKGULAM",
+      "action": "minigame",
+      "text": "석굴암 앞에서 삼한일통과 평화의 피리 소리를 기원한다.",
+      "minigame": "mg_history_timeline"
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

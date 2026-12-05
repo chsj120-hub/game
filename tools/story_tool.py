@@ -23,7 +23,36 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "db15"))
 from common import DATA, ROOT  # noqa: E402
 from gen_story import EDITS, deep_merge  # noqa: E402
 
-HEAD = ["key", "part", "idx", "row", "who/choice_id", "text", "req(JSON)", "effects(JSON)", "result", "status", "title"]
+HEAD = ["key", "part", "idx", "row", "who/choice_id", "text", "req(JSON)", "effects(JSON)", "result", "status", "title",
+        # 확장 대사 줄(docs/대사_작성_지침.md) — 비우면 기본 줄
+        "line_id", "role_type", "emotion", "sfx", "anim", "follow_up", "illust_id", "illust_prompt", "scene_desc"]
+EXT = HEAD[11:]
+
+
+def line_ext(ln):
+    rc, il = ln.get("reaction") or {}, ln.get("illust") or {}
+    return [ln.get("line_id", ""), ln.get("role_type", ""), ln.get("emotion", ""), rc.get("sfx", ""), rc.get("anim", ""), rc.get("follow_up", ""),
+            il.get("illust_id") or "" if il.get("needed") else "", il.get("illust_prompt", ""), ln.get("scene_desc", "")]
+
+
+def line_from_row(who, text, ext):
+    """엑셀 한 줄 → 대사 줄(빈 칸은 넣지 않음)"""
+    lid, rt, emo, sfx, anim, fu, iid, ipr, sd = [str(x or "").strip() for x in (list(ext) + [""] * 9)[:9]]
+    ln = {"who": str(who), "text": str(text)}
+    if lid:
+        ln = {"line_id": lid, **ln}
+    if rt:
+        ln["role_type"] = rt
+    if emo:
+        ln["emotion"] = emo
+    rc = {k: v for k, v in (("sfx", sfx), ("anim", anim), ("follow_up", fu)) if v}
+    if rc:
+        ln["reaction"] = rc
+    if iid or ipr:
+        ln["illust"] = {"needed": bool(iid), "illust_id": iid or None, "illust_prompt": ipr}
+    if sd:
+        ln["scene_desc"] = sd
+    return ln
 
 
 def story():
@@ -116,10 +145,10 @@ def export_rows(d):
     for key, nv in d["narratives"].items():
         for part, i, sc in parts(nv):
             for li, ln in enumerate(sc.get("lines", [])):
-                rows.append([key, part, i, f"line{li}", ln["who"], ln["text"], "", "", "", nv.get("status", ""), nv.get("title", "")])
+                rows.append([key, part, i, f"line{li}", ln["who"], ln["text"], "", "", "", nv.get("status", ""), nv.get("title", "")] + line_ext(ln))
             for ci, c in enumerate(sc.get("choices", [])):
                 rows.append([key, part, i, f"choice{ci}", c["id"], c["text"], json.dumps(c.get("req", {}), ensure_ascii=False),
-                             json.dumps(c.get("effects", {}), ensure_ascii=False), c.get("result", ""), nv.get("status", ""), nv.get("title", "")])
+                             json.dumps(c.get("effects", {}), ensure_ascii=False), c.get("result", ""), nv.get("status", ""), nv.get("title", "")] + [""] * len(EXT))
     return rows
 
 
@@ -127,7 +156,7 @@ def cmd_export(a):
     import xlsx_io
     out = ROOT / (a.out or "docs/대화_서사.xlsx")
     rows = export_rows(story())
-    xlsx_io.write(str(out), [("서사", rows)], widths={"서사": [30, 7, 5, 8, 26, 80, 30, 40, 40, 8, 30]})
+    xlsx_io.write(str(out), [("서사", rows)], widths={"서사": [30, 7, 5, 8, 26, 80, 30, 40, 40, 8, 30, 10, 10, 10, 16, 12, 40, 18, 50, 50]})
     print(f"내보냄: {out} ({len(rows) - 1}줄)")
 
 
@@ -155,6 +184,7 @@ def cmd_import(a):
     for r in rows[1:]:
         r = (list(r) + [""] * len(HEAD))[:len(HEAD)]
         key, part, idx, kind, who, text, req, fx, res = r[:9]
+        ext = r[11:]
         if not key or key not in d["narratives"]:
             continue
         idx = int(idx) if str(idx) not in ("", "-1") else -1
@@ -164,7 +194,7 @@ def cmd_import(a):
         if str(kind).startswith("line"):
             li = int(str(kind)[4:])
             old = sc.get("lines", [])[li] if li < len(sc.get("lines", [])) else {}
-            new = {"who": str(who), "text": str(text)}
+            new = line_from_row(who, text, ext)
             if old != new:
                 tgt.setdefault("lines", {})[str(li)] = new
                 n += 1

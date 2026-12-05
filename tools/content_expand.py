@@ -57,6 +57,193 @@ EVENTS = [
                       {"id": "trade", "text": "싣고 온 물건을 몰래 사들인다", "effects": {"money_mult": 1.3}}]}],
      "deadline_days": 30, "fail_safe": {"mode": "time_decay", "text": "제주목 군관이 출동해 황당선을 쫓아냈다."},
      "codex": "19세기 조선 연해에 출몰한 이양선(異樣船)·황당선(荒唐船). 해안 방어의 골칫거리였다."},
+    {"id": "ev_jeju_folklore_side", "name": "탐라의 숨결 — 용두암과 용연 기우제", "lore": "설화", "type": "event", "tier": 1,
+     "trigger": {"region": "MAP_17", "rank_min": 1},
+     "stages": [
+         {"node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG", "action": "talk", "who": "npc:shaman:제주 심방",
+          "text": "한라산 산신령의 옥구슬을 훔쳐 달아나다 화살을 맞고 바닷가에 굳어 버린 용두암의 용, 그리고 칠년 가뭄에 심방 고대정이 짚용으로 기우제를 올려 비를 부른 용연 전설이 구전으로 이어진다(삼성혈·칠머리당 소문 획득).",
+          "effects": {"rumor": ["ND_17_SHRINE_SAMSEONGHYEOL", "ND_17_SHRINE_JEJUCHILMEORIDANG"]},
+          "dialogue": {
+              "bg": "res://assets/scenes/facility/inn.png",
+              "cast": ["hero", "npc:shaman:제주 심방", "npc:granny:성안 할망"],
+              "lines": [
+                  {"who": "npc:granny:성안 할망", "text": "가뭄 기운이 감도는 포구엔 늘 옛 용의 이야기가 떠돌지. 바닷길 나서기 전에 심방의 말 한 자락 듣고 가구려."},
+                  {"who": "npc:shaman:제주 심방", "text": "옛날 한라산 산신령의 옥구슬을 훔쳐 승천하려던 용이 산신령의 화살을 맞고 바닷가에 떨어져 몸은 잠기고 머리만 굳었다네. 그것이 바로 용두암이지."},
+                  {"who": "hero@surprise", "text": "그럼 그 옆 깊은 연못 용연에도 얽힌 내력이 있겠군요?"},
+                  {"who": "npc:shaman:제주 심방", "text": "칠년 대가뭄이 들었을 적에 심방 고대정이 짚으로 용을 엮어 용연에서 기우제를 올리니 비로소 단비가 쏟아졌다오. 지금도 삼성혈과 칠머리당 쪽에 그때 기운이 남아 있지."},
+                  {"who": "hero@resolve", "text": "소문으로 전해진 삼성혈과 칠머리당, 그리고 한라산 너머 옥구슬 자취까지 꼭 내 발로 짚어 보겠소!"}
+              ]
+          }},
+         {"node": "ND_17_TOWN_JOCHEON", "action": "choice", "who": "npc:haenyeo:조천 잠녀",
+          "text": "조천 포구 바위 곁에서 잠녀가 용두암 옥구슬의 신비와 칠년 기우제 기록을 함께 들려준다. 어떤 눈으로 풀이할까?",
+          "choices": [
+              {"id": "seon_way", "text": "용두암 옥구슬의 신령한 기운을 선도(仙)의 눈으로 풀이한다",
+               "effects": {"knowledge_xp": {"seon": 40}, "reputation": 10}},
+              {"id": "sa_way", "text": "칠년 가뭄 기우제와 탐라 옛 기록을 사관(史)의 붓으로 적는다",
+               "effects": {"knowledge_xp": {"sa": 40}, "reputation": 10}}
+          ],
+          "dialogue": {
+              "bg": "res://assets/scenes/nodes/ND_17_TOWN_JOCHEON.png",
+              "cast": ["hero", "npc:haenyeo:조천 잠녀"],
+              "lines": [
+                  {"who": "npc:haenyeo:조천 잠녀", "text": "성안 심방이 보냈수과? 우리 잠녀들한텐 용왕님 옥구슬 이야기도, 가뭄에 비 부른 기우제 이야기도 다 바다를 살리는 숨결이라우."},
+                  {"who": "hero@resolve", "text": "이 전설의 본뜻을 어떤 시각으로 수첩에 정리해 둘까?"}
+              ]
+          }}],
+     "deadline_days": 30,
+     "fail_safe": {"mode": "time_decay", "text": "용두암과 용연 기우제 설화는 제주 포구 백성들의 입을 통해 오래 전해졌다."},
+     "codex": "한라산 산신령의 옥구슬을 훔친 용두암 전설과 칠년 가뭄을 푼 용연 짚용 기우제 설화. 삼성혈·칠머리당 소문으로 이어진다."},
+    {"id": "ev_jeju_gwana_commission", "name": "관아 의뢰 — 삼양 고개 산적과 탐라 유물", "lore": "역사", "type": "event", "tier": 1,
+     "trigger": {"region": "MAP_17", "rank_min": 1},
+     "stages": [
+         {"node": "ND_17_STATION_SAMYANGCHAM", "action": "battle", "who": "npc:pojol:제주 포교",
+          "text": "마을과 마을을 잇는 삼양 고개 길목에 화적패가 진을 치고 오가는 행인을 노린다. 화적패를 쫓아내고 도둑맞은 탐라 옛 유물을 되찾자!",
+          "waves": [["en_bandit", "en_bandit"]],
+          "effects": {"money": 120, "flag": ["jeju_bandit_cleared", "jeju_relic_found"]},
+          "dialogue": {
+              "bg": "res://assets/scenes/nodes/ND_17_STATION_SAMYANGCHAM.png",
+              "cast": ["hero", "npc:pojol:제주 포교"],
+              "lines": [
+                  {"who": "npc:pojol:제주 포교", "text": "마침 잘 오셨소! 삼양참 고갯길에서 화적패가 마을 간 짐바리를 가로채고 관아 창고의 탐라 청동방울 유물까지 빼돌렸소!"},
+                  {"who": "hero@angry", "text": "섬 교역로를 막고 귀한 유물까지 훔치다니, 관아 의뢰를 맡은 이상 여기서 물리치겠소!"}
+              ]
+          }},
+         {"node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG", "action": "talk", "who": "npc:official:제주 목사",
+          "text": "삼양 고개 산적을 소탕하고 되찾은 탐라 옛 유물을 제주목 관아에 바친다. 목사는 포상 250냥과 함께 바다 건널 항해 허가증을 내려 준다.",
+          "effects": {"money": 250, "reputation": 15, "flag": ["jeju_sail_permit"]},
+          "dialogue": {
+              "bg": "res://assets/scenes/facility/gwana.png",
+              "cast": ["hero", "npc:official:제주 목사"],
+              "lines": [
+                  {"who": "hero@resolve", "text": "사또, 삼양참 길목의 화적패를 쫓아내고 궤짝에 숨겨져 있던 탐라 옛 방울 유물을 온전히 거두어 바칩니다."},
+                  {"who": "npc:official:제주 목사", "text": "훌륭하구나! 고갯길이 열리고 유물도 제자리를 찾았다. 약조대로 포상 이백오십 냥과 뭍으로 오갈 항해 허가증을 내리노라!"}
+              ]
+          }}],
+     "deadline_days": 30,
+     "fail_safe": {"mode": "time_decay", "text": "제주목 관군이 삼양 고개 산적을 토벌하고 유물을 거두었다."},
+     "codex": "제주목 관아의 의뢰로 마을 간 길목의 산적을 소탕하고 탐라 옛 유물을 되찾아 포상과 항해 허가증을 얻은 일화."},
+    {"id": "ev_jeju_boatman_recruit", "name": "화북포의 사공 — 배 수리와 뱃사공 합류", "lore": "창작", "type": "event", "tier": 1,
+     "trigger": {"region": "MAP_17", "rank_min": 1},
+     "stages": [
+         {"node": "ND_17_TOWN_AEWOL", "action": "talk", "who": "npc:teuri:애월 테우리",
+          "text": "흉년 조짐이 도는 가운데 뭍에 내다 팔 제주 특산물(말총·미역)을 마을에서 챙겨 두고, 배 고칠 뱃사공을 찾아 화북진으로 향한다.",
+          "effects": {"give": {"sp_jeju_malchong": 3, "sp_jeju_miyeok": 2}},
+          "dialogue": {
+              "bg": "res://assets/scenes/facility/market.png",
+              "cast": ["hero", "npc:teuri:애월 테우리"],
+              "lines": [
+                  {"who": "npc:teuri:애월 테우리", "text": "올해 가뭄 들어 뭍과 오갈 배편이 귀한데 이렇게 마을 말총이랑 미역을 제값 쳐서 거두어 주니 살 것 같수다."},
+                  {"who": "hero@resolve", "text": "부족한 곡식을 해남에서 바꿔 와야 합니다. 화북포에 물길 밝은 사공이 있다던데 맞나요?"},
+                  {"who": "npc:teuri:애월 테우리", "text": "맞소! 배가 낡아 쉬고 있는 베테랑 뱃사공이 있수다. 이 말총과 미역부터 배에 싣고 가시게."}
+              ]
+          }},
+         {"node": "ND_17_FORT_HWABUKJIN", "action": "talk", "who": "cp_c28",
+          "text": "화북진 포구. 간절한 설득에 현지 뱃사공이 마음을 열고 낡은 배를 고쳐 함께 해남으로 건너가기로 한다(뱃사공 동료 합류 · 뱃삯 할인 · 물길 속도 상승).",
+          "effects": {"recruit": "cp_c28", "flag": ["boat_repaired"]},
+          "dialogue": {
+              "bg": "res://assets/scenes/nodes/ND_17_FORT_HWABUKJIN.png",
+              "cast": ["hero", "cp_c28"],
+              "lines": [
+                  {"who": "cp_c28", "text": "이 거친 제주 앞바다를 건너 해남까지 가겠다고요? 뱃판도 성치 않고 뭍 관문도 까다롭소."},
+                  {"who": "hero@resolve", "text": "사공 어르신, 섬에 식량이 모자라기 전에 바다를 건너 곡식을 구해 와야 합니다. 배 수리비도 대고 특산물도 준비했으니 힘을 보태 주시오!"},
+                  {"who": "cp_c28", "text": "허허… 그 뜻이 참으로 귀하구려! 오늘부터 내 배와 뱃길을 내어 드리리다. 뱃삯 걱정도 덜고 물살도 빠르게 가르리다!"}
+              ]
+          }}],
+     "deadline_days": 30,
+     "fail_safe": {"mode": "time_decay", "text": "화북포 뱃사공이 배 수리를 마치고 출항 채비를 갖추었다."},
+     "codex": "화북포 현지 사공을 설득하고 배를 고쳐 동료로 맞은 일화. 사공이 동행하면 뱃삯이 할인되고 물길 이동이 빨라진다."},
+    {"id": "ev_jeju_500_pot", "name": "오백장군과 설문대할망의 솥단지", "lore": "설화", "type": "event", "tier": 1,
+     "trigger": {"region": "MAP_17", "rank_min": 1},
+     "stages": [
+         {"node": "ND_17_TEMPLE_GWANEUMSA", "action": "talk", "who": "npc:elder:한라산 약초 노인",
+          "text": "한라산 기슭 관음사 곶자왈 길목에서 약초 노인이 설문대할망과 오백 아들(영실기암 오백장군)의 애절한 솥단지 설화를 들려준다.",
+          "dialogue": {
+              "bg": "res://assets/scenes/temple.png",
+              "cast": ["hero", "npc:elder:한라산 약초 노인"],
+              "lines": [
+                  {"who": "npc:elder:한라산 약초 노인", "text": "저 위 영실기암 바위들이 어째서 다섯 백 장군이 울부짖는 모습인 줄 아시오?"},
+                  {"who": "hero@sad", "text": "어머니 설문대할망의 솥단지 전설 말씀이시지요?"},
+                  {"who": "npc:elder:한라산 약초 노인", "text": "그렇소. 흉년에 오백 아들을 먹이려 커다란 솥에 죽을 젓다 발을 헛디딘 어미와, 그 죽을 먹고 바위로 굳어 버린 아들들의 한이지. 저 너머 존자암 쪽 기슭에 아직 그 비전 구황식 손맛이 남아 있다더군."}
+              ]
+          }},
+         {"node": "ND_17_TEMPLE_JONJAAM", "action": "talk", "who": "npc:seolmundae:설문대할망 환영",
+          "text": "영실기암이 바라보이는 존자암 산길. 안개 사이로 스친 설문대할망의 자애로운 환영이 제주 구황 죽 비법(설문대 메밀죽 ×2)과 농(農) 지식을 남긴다.",
+          "effects": {"give": {"fr_jeju_seolmundae_juk": 2}, "knowledge_xp": {"nong": 35}, "flag": ["jeju_500_pot_done"]},
+          "dialogue": {
+              "bg": "res://assets/scenes/nodes/ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN.png",
+              "cast": ["hero", "npc:seolmundae:설문대할망 환영"],
+              "lines": [
+                  {"who": "npc:seolmundae:설문대할망 환영", "text": "길손아… 험한 산길을 걸으며 굶주린 백성을 살피려는 그 마음, 옛 어미의 큰 솥과 닮았구나."},
+                  {"who": "hero@resolve", "text": "할망… 섬사람들이 흉년에도 쓰러지지 않도록 따스한 구황식 조리법을 전수해 주십시오."},
+                  {"who": "npc:seolmundae:설문대할망 환영", "text": "메밀과 바다 미역을 함께 끓여 배를 채우고 기운을 살리거라. 솥의 온기가 너의 길을 지킬 것이다."}
+              ]
+          }}],
+     "deadline_days": 30,
+     "fail_safe": {"mode": "time_decay", "text": "한라산 기슭 절집 스님들이 설문대 메밀죽 조리법을 적어 전하였다."},
+     "codex": "아들 오백 명을 위해 죽을 끓이다 솥에 빠진 설문대할망과 영실기암 오백장군 신화. 제주 향토 구황식 '설문대 메밀죽'의 비전을 얻는다."},
+    {"id": "ev_jeju_eosa_tamna_map", "name": "탐라순력도의 비밀을 쫓는 기록관", "lore": "역사", "type": "event", "tier": 2,
+     "trigger": {"region": "MAP_17", "class": "cls_eosa", "rank_min": 2},
+     "stages": [
+         {"node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG", "action": "talk", "who": "cp_c58",
+          "text": "[어사 전용] 제주목 관아와 관덕정 서고에서 '이익태 지영록'과 '동여비고'의 누락된 방어 지도를 살피던 중, 제주 사정을 꿰고 있는 배비장을 만난다(추사 유배지 소문 획득).",
+          "effects": {"rumor": ["ND_17_SEOWON_CHUSAYUBAEJI"], "knowledge_xp": {"yu": 35, "sa": 35}},
+          "dialogue": {
+              "bg": "res://assets/scenes/facility/gwana.png",
+              "cast": ["hero", "cp_c58"],
+              "lines": [
+                  {"who": "cp_c58", "text": "어이쿠, 암행어사 나리! 체면 차리느라 겉으론 점잖은 척했지만 사실 관아 서고의 《지영록》과 《동여비고》 지도 몇 장이 몰래 찢겨 나갔소이다."},
+                  {"who": "hero@resolve", "text": "변방 방어 지도가 유출되었다면 큰일이오. 비장이 알고 있는 행방을 모두 대시오."},
+                  {"who": "cp_c58", "text": "수상한 자들이 화북 불탑사 오층석탑 쪽으로 숨어드는 걸 보았소! 이 참에 추사 유배지 서고 소문도 귀띔해 드릴 테니 함께 쫓아갑시다."}
+              ]
+          }},
+         {"node": "ND_17_TEMPLE_JEJUWONDANGBONGBULTAPSA", "action": "battle", "who": "cp_c58",
+          "text": "화북 불탑사 현무암 오층석탑 뒤편에서 고지도를 빼돌리려던 밀수꾼 무리를 제압하고, 기지를 발휘해 도운 배비장(cp_c58)을 동료로 맞는다.",
+          "waves": [["en_bandit", "en_pirate"]],
+          "effects": {"recruit": "cp_c58", "flag": ["jeju_tamna_map_solved"]},
+          "dialogue": {
+              "bg": "res://assets/scenes/nodes/ND_17_TEMPLE_JEJUWONDANGBONGBULTAPSA.png",
+              "cast": ["hero", "cp_c58"],
+              "lines": [
+                  {"who": "cp_c58", "text": "저 현무암 석탑 뒤에 숨은 자들이오! 헛기침으로 시선을 끌 테니 어사 나리께서 앞을 끊어 주시오!"}
+              ]
+          }}],
+     "deadline_days": 30,
+     "fail_safe": {"mode": "time_decay", "text": "제주목 관아가 유출되었던 동여비고 사본을 회수해 규장각으로 보냈다."},
+     "codex": "[어사 전용] 제주 관덕정과 불탑사 오층석탑에 얽힌 탐라순력도·동여비고 누락 기록을 되찾고 배비장과 동행한 기록."},
+    {"id": "ev_jeju_dosa_jacheongbi", "name": "세경본풀이 — 오곡 여신 자청비의 자취", "lore": "설화", "type": "event", "tier": 2,
+     "trigger": {"region": "MAP_17", "class": "cls_dosa", "rank_min": 2},
+     "stages": [
+         {"node": "ND_17_TOWN_JEONGUIHYEON", "action": "talk", "who": "cp_jeju_simbang",
+          "text": "[도사 전용] 정의현 성읍과 혼인지 곁에서 자청비의 세경본풀이를 잇는 탐라 심방을 만난다. 천상에서 내려온 오곡 종자의 맥이 흔들리고 있다.",
+          "effects": {"knowledge_xp": {"seon": 35, "nong": 35}},
+          "dialogue": {
+              "bg": "res://assets/scenes/nodes/ND_17_SCENIC_SEONGSANILCHULBONG.png",
+              "cast": ["hero", "cp_jeju_simbang"],
+              "lines": [
+                  {"who": "cp_jeju_simbang", "text": "뭍에서 오신 도사님, 혹시 하늘의 문도령을 찾아 시련을 넘고 세상에 오곡 씨앗을 내려 준 농경신 자청비의 본풀이를 아시나요?"},
+                  {"who": "hero@resolve", "text": "세경신의 전승이군요. 지금 이 동쪽 포구 일대에 오곡의 기운이 흐트러진 까닭이 무엇입니까?"},
+                  {"who": "cp_jeju_simbang", "text": "음력 이월 영등바람이 성산일출봉 해안에서 거칠어져 종자 단지가 식어 가고 있습니다. 함께 성산으로 가 제의를 올려 주세요."}
+              ]
+          }},
+         {"node": "ND_17_SCENIC_SEONGSANILCHULBONG", "action": "choice", "who": "npc:yeongdeung:영등할망",
+          "text": "성산일출봉 벼랑 끝, 거센 바닷바람 속에 나타난 영등할망 앞에서 자청비의 오곡 제의를 마친다(탐라 심방 cp_jeju_simbang 합류).",
+          "choices": [
+              {"id": "pray_harvest", "text": "오곡 씨앗을 올리고 제주 백성의 풍년을 빈다(농 +40)",
+               "effects": {"knowledge_xp": {"nong": 40}, "recruit": "cp_jeju_simbang", "give": {"sp_jeju_gamgyul": 2}, "flag": ["jeju_jacheongbi_blessed"]}},
+              {"id": "calm_wind", "text": "선도 부적으로 거친 영등 해풍을 잠재운다(선 +40)",
+               "effects": {"knowledge_xp": {"seon": 40}, "recruit": "cp_jeju_simbang", "give": {"sp_jeju_gamgyul": 2}, "flag": ["jeju_jacheongbi_blessed"]}}
+          ],
+          "dialogue": {
+              "bg": "res://assets/scenes/nodes/ND_17_SCENIC_SEONGSANILCHULBONG.png",
+              "cast": ["hero", "cp_jeju_simbang", "npc:yeongdeung:영등할망"],
+              "lines": [
+                  {"who": "npc:yeongdeung:영등할망", "text": "바람 길을 건너는 도사여, 자청비의 오곡 씨앗을 품고 무엇으로 이 거친 봄바람을 맞이하겠느냐?"},
+                  {"who": "cp_jeju_simbang", "text": "도사님! 제가 평생 닦아 온 세경의 힘도 함께 보탤 테니 뜻을 정해 주세요!"}
+              ]
+          }}],
+     "deadline_days": 30,
+     "fail_safe": {"mode": "time_decay", "text": "성산일출봉의 영등바람이 잦아들고 정의현 농사밭에 단비가 내렸다."},
+     "codex": "[도사 전용] 세경본풀이의 오곡 여신 자청비를 모시는 탐라 심방과 함께 성산일출봉 영등바람을 다스리고 동료로 맞은 이야기."},
     {"id": "ev_geumgang_seonnyeo", "name": "상팔담의 선녀", "lore": "설화", "type": "event", "tier": 2,
      "trigger": {"region": "MAP_03", "rank_min": 1},
      "stages": [
@@ -235,11 +422,279 @@ JAKSEOL = {"id": "hr_jakseol", "name": "작설차", "form": "탕약", "tier": 2,
            "ingredients": [{"id": "sp_hadong_jakseol", "qty": 1}, {"id": "herb_gamcho", "qty": 1}],
            "effect": {"heal_pct": 0.05, "cure": ["stun", "fear"]}, "battle_usable": True}
 
+JEJU_FOOD = {
+    "id": "fr_jeju_seolmundae_juk",
+    "name": "설문대 메밀죽",
+    "class": "seomin",
+    "tier": 2,
+    "book": "bk_food_jumak",
+    "cook_at": ["jumak_gamasot", "campfire"],
+    "ingredients": [{"group": "grain", "qty": 1}, {"id": "sp_jeju_miyeok", "qty": 1}],
+    "effect": {"satiety": 65, "heal_pct": 0.18},
+    "weight": 0.5,
+    "perishable": True,
+}
+
+SIMBANG_SKILL = {
+    "id": "sk_cp_jeju_simbang",
+    "name": "세경 오곡축원",
+    "owner": "companion",
+    "target": "allies",
+    "ap_cost": 2,
+    "power": 0.0,
+    "element": "holy",
+    "affinity": "seon",
+    "cooldown": 3,
+    "effects": {"heal_pct": 0.18, "buff": {"def_pct": 0.12, "turns": 2}},
+}
+
+SIMBANG_COMPANION = {
+    "id": "cp_jeju_simbang",
+    "name": "탐라 심방",
+    "family": "seon",
+    "role": "healer",
+    "tier": 2,
+    "start_tier": 2,
+    "max_tier": 5,
+    "yu_bul_seon_type": "seon",
+    "element": "holy",
+    "hp": 108,
+    "atk": 15,
+    "def": 10,
+    "speed": 88,
+    "res": 0.08,
+    "skills": ["sk_cp_jeju_simbang"],
+    "knowledge": {"seon": 1, "nong": 1},
+    "knowledge_add": {"seon": 1, "nong": 1},
+    "knowledge_per_promotion": {"seon": 1},
+    "primary_knowledge": "seon",
+    "recruit": {
+        "min_rank": 2,
+        "route": ["ND_17_TOWN_JEONGUIHYEON", "ND_17_SCENIC_SEONGSANILCHULBONG"],
+        "condition": "성산일출봉 영등바람을 가라앉히고 자청비 오곡 제의 완수",
+    },
+    "lore_tag": "설화",
+    "carry_bonus": 10,
+    "signature_item": "자청비의 오곡 주머니와 요령",
+    "category": "신화/설화",
+    "era": "시대 무관",
+    "desc": "오곡의 여신 자청비(세경신)의 본풀이를 잇는 제주의 젊은 심방. 바다와 뭍의 바람을 읽고 오곡 축원으로 동료들을 지킨다.",
+    "promotion": [
+        {
+            "id": "promo_cp_jeju_simbang_3",
+            "tier": 3,
+            "name": "[탐라 심방] 3등급 승급 — 해남으로 건넌 오곡의 씨앗",
+            "lore": "탐라 심방이 제주 바닷길을 건너 해남과 진도 바닷가 백성들에게 자청비의 오곡 재배법과 축원을 전한다.",
+            "min_rank": 3,
+            "trigger_node": "ND_17_SCENIC_SEONGSANILCHULBONG",
+            "requires": {"in_party": True, "knowledge": {"seon": 3}},
+            "route": ["ND_17_SCENIC_SEONGSANILCHULBONG", "ND_08_TOWN_HAENAM", "ND_08_TOWN_JINDO"],
+            "steps": [
+                "1) 성산일출봉: 오곡 씨앗 주머니에 바닷바람을 담는다",
+                "2) 해남: 포구 백성에게 제주 보리·메밀 파종법을 나눈다",
+                "3) 진도: 바닷가 굿판에서 세경본풀이 장단을 올린다",
+            ],
+        },
+        {
+            "id": "promo_cp_jeju_simbang_4",
+            "tier": 4,
+            "name": "[탐라 심방] 4등급 승급 — 영산창 풍년 축원",
+            "lore": "남도의 곡창 나주 영산창에 이르러 가뭄과 수해를 막는 오곡 본풀이를 온전히 펼쳐 보인다.",
+            "min_rank": 4,
+            "trigger_node": "ND_17_SCENIC_SEONGSANILCHULBONG",
+            "requires": {"in_party": True, "knowledge": {"seon": 4}},
+            "route": ["ND_17_SCENIC_SEONGSANILCHULBONG", "ND_08_TOWN_HAENAM", "ND_08_CITY_NAJUMOK"],
+            "steps": [
+                "1) 성산일출봉: 요령을 정비하고 길을 나선다",
+                "2) 해남: 남해 바닷바람의 맥을 짚는다",
+                "3) 나주목: 영산강 백성들과 풍년 기원제를 올린다",
+            ],
+        },
+        {
+            "id": "promo_cp_jeju_simbang_5",
+            "tier": 5,
+            "name": "[탐라 심방] 5등급 승급 — 지상의 세경신 좌정",
+            "lore": "제주와 남도를 거쳐 전라감영까지 농사의 도리를 편 탐라 심방이 비로소 대심방의 경지에 오른다.",
+            "min_rank": 5,
+            "trigger_node": "ND_17_SCENIC_SEONGSANILCHULBONG",
+            "requires": {"in_party": True, "knowledge": {"seon": 5}},
+            "route": ["ND_17_SCENIC_SEONGSANILCHULBONG", "ND_08_CITY_NAJUMOK", "ND_07_TEMPLE_GEUMSANSA", "ND_07_CITY_JEONJUJEONRAGAMYEONG"],
+            "steps": [
+                "1) 성산일출봉: 마지막 순례 채비를 마친다",
+                "2) 나주목: 남도 곡식 장터에 축복을 남긴다",
+                "3) 금산사: 산사의 선도 기운과 어우러져 심신을 가다듬는다",
+                "4) 전주 전라감영: 만백성의 풍년과 무사를 비는 대굿을 마친다",
+            ],
+        },
+    ],
+}
+
+JEJU_LORE_QUESTS = [
+    {
+        "id": "q_lore_sanbang_vein",
+        "name": "【전설】 산방산의 끊어진 용맥과 호종단의 비기",
+        "tier": 4,
+        "type": "lore",
+        "min_rank": 2,
+        "route": ["ND_17_TOWN_DAEJEONGHYEON", "ND_17_FORT_CHAGWIJIN", "her_n016"],
+        "rules": "lore_quest_rules",
+        "reward": {"heritage_unlock": "her_n016"},
+        "avail": {"region": "MAP_17", "heritage_unvisited": "her_n016"},
+        "legend": {"key": "산방산 호종단", "figure": "호종단·산방산신", "source": "제주 구전 설화 각색"},
+    },
+    {
+        "id": "q_lore_jeju_dragon",
+        "name": "【전설】 용두암과 한라산 산신령의 옥구슬",
+        "tier": 4,
+        "type": "lore",
+        "min_rank": 3,
+        "route": ["ND_17_CITY_JEJUMOKJEJUEUPSEONG", "ND_17_TEMPLE_GWANEUMSA", "her_n011"],
+        "rules": "lore_quest_rules",
+        "reward": {"heritage_unlock": "her_n011"},
+        "avail": {"region": "MAP_17", "heritage_unvisited": "her_n011"},
+        "legend": {"key": "용두암 옥구슬", "figure": "한라산 산신령·심방 고대정", "source": "용두암·용연 전설 각색"},
+    },
+]
+
+JEJU_LORE_GATES = {
+    "her_n016": "q_lore_sanbang_vein",
+    "her_n011": "q_lore_jeju_dragon",
+}
+
+JEJU_LORE_NARRATIVES = {
+    "quest:q_lore_sanbang_vein": {
+        "status": "final",
+        "title": "【전설】 산방산의 끊어진 용맥과 호종단의 비기",
+        "intro": {
+            "bg": "ND_17_TOWN_DAEJEONGHYEON",
+            "lines": [
+                {"who": "npc:elder:대정 어르신", "text": "예전 진시황의 명을 받은 풍수 호종단이 산방산 용맥을 베었다 하나, 굴 안쪽 석간수에는 아직 진짜 기운이 남아 있소."}
+            ],
+        },
+        "steps": [
+            {
+                "bg": "ND_17_TOWN_DAEJEONGHYEON",
+                "cast": ["hero", "npc:elder:대정 어르신"],
+                "lines": [
+                    {"who": "npc:elder:대정 어르신", "text": "제주에서 큰 인물이 날 것을 두려워한 호종단이 산방산에서 바다로 뻗은 용의 등을 칼로 베자 산 일대가 붉게 물들고, 산방굴의 여인이 산방산신이 되었다오."},
+                    {"who": "hero@resolve", "text": "산방굴의 진짜 맥이 끊기지 않았다는 뜻이군요. 서쪽 차귀 해안 지맥부터 살펴보겠습니다."},
+                ],
+            },
+            {
+                "bg": "ND_17_FORT_CHAGWIJIN",
+                "cast": ["hero", "npc:fisher:차귀포 사공"],
+                "lines": [
+                    {"who": "npc:fisher:차귀포 사공", "text": "호종단이 비기를 품고 돌아가다 차귀도 앞에서 한라산 산신령이 보낸 매에게 당해 가라앉았다는 말이 있지요. 지금 산방산 굴 쪽 물줄기가 세게 울고 있소."}
+                ],
+            },
+            {
+                "bg": "her_n016",
+                "cast": ["hero", "npc:monk:산방굴사 스님"],
+                "lines": [
+                    {"who": "npc:monk:산방굴사 스님", "text": "천연 암굴 천장에서 떨어지는 석간수는 산방덕의 눈물이라 불리오. 어떤 마음으로 이 산방굴의 맥을 기리겠소?"}
+                ],
+                "choices": [
+                    {
+                        "id": "seon_vein",
+                        "text": "선도(仙)의 눈으로 끊어진 용맥과 호종단의 비기를 짚어 낸다",
+                        "effects": {"knowledge_xp": {"seon": 40}},
+                        "result": "산방굴 석벽 사이로 은은한 영기가 솟아올랐다.",
+                    },
+                    {
+                        "id": "sa_vein",
+                        "text": "사관(史)의 붓으로 백성들이 지켜 온 구전 설화를 기록한다",
+                        "effects": {"knowledge_xp": {"sa": 40}},
+                        "result": "스님: 살아 숨 쉬는 전설을 바르게 적으셨구려.",
+                    },
+                    {
+                        "id": "plain_vein",
+                        "text": "합장하고 석간수 한 모금으로 길의 안녕을 빈다",
+                        "effects": {},
+                        "result": "맑은 물방울이 석조를 채우며 길이 열렸다.",
+                    },
+                ],
+            },
+        ],
+        "outro": {
+            "bg": "her_n016",
+            "cast": ["hero"],
+            "lines": [
+                {"who": "hero", "text": "산방산의 끊어진 줄 알았던 맥은 섬사람의 마음속에 여전히 흐르고 있었다. 이제 산방산 산방굴사 석간수 석조를 답사할 수 있다."}
+            ],
+        },
+        "legend": "호종단이 칼로 베었다는 산방산 용맥과 산방덕의 눈물이 스민 산방굴사 석간수 전설.",
+    },
+    "quest:q_lore_jeju_dragon": {
+        "status": "final",
+        "title": "【전설】 용두암과 한라산 산신령의 옥구슬",
+        "intro": {
+            "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+            "lines": [
+                {"who": "npc:shaman:제주 심방", "text": "지난번 들은 용두암 옥구슬의 끝자락이 한라산 백록담 마애명문에 닿아 있소. 이제 산정으로 오를 때가 되었구려."}
+            ],
+        },
+        "steps": [
+            {
+                "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+                "cast": ["hero", "npc:shaman:제주 심방"],
+                "lines": [
+                    {"who": "npc:shaman:제주 심방", "text": "용두암 바위가 품었던 산신령의 옥구슬 파편이 용연의 비구름을 타고 한라산 계곡으로 스며들었다고 전해지오."},
+                    {"who": "hero@resolve", "text": "초반에 들었던 기우제 설화의 뒷이야기군요. 관음사 길목을 거쳐 산정까지 따라가 보겠습니다."},
+                ],
+            },
+            {
+                "bg": "ND_17_TEMPLE_GWANEUMSA",
+                "cast": ["hero", "npc:monk:관음사 노승"],
+                "lines": [
+                    {"who": "npc:monk:관음사 노승", "text": "백록담으로 오르는 선비와 도인들이 예부터 저 바위에 글을 남겼지. 용의 한이 서린 옥구슬 기운을 거둘 준비가 되었는가?"}
+                ],
+            },
+            {
+                "bg": "her_n011",
+                "cast": ["hero", "npc:elder:한라산 산지기"],
+                "lines": [
+                    {"who": "npc:elder:한라산 산지기", "text": "백록담 구름 너머로 옥구슬 파편의 마지막 빛이 감돌고 있소. 무엇으로 그 기운을 갈무리하겠소?"}
+                ],
+                "choices": [
+                    {
+                        "id": "seon_jade",
+                        "text": "선(仙)의 호흡으로 옥구슬의 남은 영기를 다스린다",
+                        "effects": {"knowledge_xp": {"seon": 40}},
+                        "result": "구름이 걷히며 백록담 바위 글귀가 또렷이 드러났다.",
+                    },
+                    {
+                        "id": "sa_jade",
+                        "text": "사(史)의 기록으로 용연 기우제와 백록담 명문을 아울러 적는다",
+                        "effects": {"knowledge_xp": {"sa": 40}},
+                        "result": "산지기: 옛 전설과 명문이 한 줄기로 이어졌구려.",
+                    },
+                    {
+                        "id": "plain_jade",
+                        "text": "산 바람 앞에 조용히 머리를 숙이고 명문을 살핀다",
+                        "effects": {},
+                        "result": "안개가 물러나며 한라산 정상의 비경이 열렸다.",
+                    },
+                ],
+            },
+        ],
+        "outro": {
+            "bg": "her_n011",
+            "cast": ["hero"],
+            "lines": [
+                {"who": "hero", "text": "용두암에서 시작된 전설이 한라산 백록담 마애명문에서 하나로 이어졌다."}
+            ],
+        },
+        "legend": "한라산 산신령의 옥구슬을 훔친 용두암 용과 칠년 가뭄을 푼 용연 짚용 기우제 전설.",
+    },
+}
+
 
 def main():
     SC = scenario_lib.load_all()
     if SC["errors"]:
         raise SystemExit("✗ 시나리오 파일 오류 — python3 tools/scenario_tool.py check\n  " + "\n  ".join(SC["errors"]))
+    if SC.get("autofix"):   # route_autofix 로 끼워 넣은 '지나가는 길' 단계 — 대사 다듬기 목록
+        (scenario_lib.SC_DIR.parent.parent / "docs" / "시나리오_동선보정.txt").write_text("\n".join(SC["autofix"]) + "\n", encoding="utf-8")
     doc = load("20_events.json")
     doc["events"] = keep(doc["events"]) + tag(EVENTS) + tag(SC["events"])
     doc["main_scenarios"] = keep(doc["main_scenarios"]) + tag(SC["mains"])
@@ -254,6 +709,11 @@ def main():
     doc = load("02_equipment.json")
     doc["items"] = keep(doc["items"]) + tag(MARTIAL)
     save("02_equipment.json", doc)
+
+    doc = load("11_food_recipes.json")
+    doc["recipes"] = keep(doc["recipes"]) + tag([JEJU_FOOD])
+    save("11_food_recipes.json", doc)
+
     doc = load("15_recipe_books.json")
     for b in doc["books"]:
         for m in MARTIAL:
@@ -261,18 +721,30 @@ def main():
                 b["unlocks"].append(m["id"])
         if b["id"] == "bk_med_daegu" and JAKSEOL["id"] not in b["unlocks"]:
             b["unlocks"].append(JAKSEOL["id"])
+        if b["id"] == "bk_food_jumak" and JEJU_FOOD["id"] not in b["unlocks"]:
+            b["unlocks"].append(JEJU_FOOD["id"])
     save("15_recipe_books.json", doc)
 
     doc = load("07_mounts.json")
     doc["mounts"] = keep(doc["mounts"]) + tag(MOUNTS)
     save("07_mounts.json", doc)
     doc = load("14_skills.json")
-    doc["skills"] = keep(doc["skills"]) + tag(MOUNT_SKILLS)
+    doc["skills"] = keep(doc["skills"]) + tag(MOUNT_SKILLS + [SIMBANG_SKILL])
     save("14_skills.json", doc)
+
+    doc = load("13_companions.json")
+    doc["companions"] = keep(doc["companions"]) + tag([SIMBANG_COMPANION])
+    save("13_companions.json", doc)
 
     doc = load("09_herbal_recipes.json")
     doc["recipes"] = keep(doc["recipes"]) + tag([JAKSEOL])
     save("09_herbal_recipes.json", doc)
+
+    doc = load("24_story.json")
+    doc["quests"] = keep(doc.get("quests", [])) + tag(JEJU_LORE_QUESTS)
+    doc.setdefault("lore_gate", {}).update(JEJU_LORE_GATES)
+    doc.setdefault("narratives", {}).update(JEJU_LORE_NARRATIVES)
+    save("24_story.json", doc)
 
     save("23_tutorial.json", {
         "_schema": "23_튜토리얼·시나리오·도움말. scenarios=새 게임 시작 설정(클래스·시작 노드·엽전·아이템·튜토리얼·메인 시나리오). "
@@ -281,7 +753,7 @@ def main():
                    "trade_accept·trade_done·save·event_stage·gather·camp. help=도움말 항목(대시보드 [도움말]).",
         "scenarios": SC["scenarios"], "steps": SC["steps"], "help": HELP})
     print(f"이벤트 +{len(EVENTS) + len(SC['events'])} · 시나리오 {len(SC['scenarios'])}편({', '.join(s['hero_name'] for s in SC['scenarios'])}) · "
-          f"적 +{len(ENEMIES)} · 무예 장비 +{len(MARTIAL)} · 탈것 +{len(MOUNTS)} · 작설차 · 튜토리얼 {len(SC['steps'])}단계 · 도움말 {len(HELP)}")
+          f"동선 보정 {len(SC.get('autofix', []))} · 적 +{len(ENEMIES)} · 무예 장비 +{len(MARTIAL)} · 탈것 +{len(MOUNTS)} · 작설차 · 튜토리얼 {len(SC['steps'])}단계 · 도움말 {len(HELP)}")
 
 
 if __name__ == "__main__":

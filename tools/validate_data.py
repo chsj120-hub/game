@@ -6,10 +6,12 @@
       · 스킬 상태이상 · 미니게임 구현/문항 · 세시 24절기 · 신분 임계 단조성
       · 24 대화·서사: 퀘스트 동선·보상 · 서사 키/동선 길이 · 화자(who) · 선택지 조건(req)/효과(effects) 키 · 전설 잠금 · 유산별 미니게임 변형
 """
+import json
+import re
 import sys
 from collections import Counter, deque, defaultdict
 
-from common import load
+from common import ROOT, load
 
 errors, warnings = [], []
 E = errors.append
@@ -237,6 +239,9 @@ for it in S["items"]:
     t = a.get("type")
     if t == "quest":
         route(a["route"], it["tier"], w)
+    elif t == "story":   # 24 서사 퀘스트 보상(퀘스트팩 등) — 그 퀘스트가 있어야 함
+        if a.get("quest") not in {q["id"] for q in load("24_story.json")["quests"]}:
+            E(f"{w}: 보상 퀘스트 {a.get('quest')} 없음")
     elif it["tier"] >= 4 and t not in ("quest", "heritage"):
         E(f"{w}: 4~5등급은 전용 퀘스트/유산 획득")
     if t == "forge":
@@ -475,8 +480,10 @@ for t, mg in MG_DOC["node_type_default"].items():
     ref(mg, f"21 node_type_default.{t}", {"minigames"})
 
 
-def check_stages(stages, tier, w):
-    route([s["node"] for s in stages], tier, w)
+def check_stages(stages, tier, w, free=False):
+    _ids = [s["node"] for s in stages]
+    if not free:   # route_free = 퀘스트팩 장/이벤트 중 자동 보정으로도 규칙에 못 맞춘 것(런타임 미검사, docs/시나리오_동선보정.txt 에 경고)
+        route([x for i, x in enumerate(_ids) if i == 0 or _ids[i - 1] != x], tier, w)   # 같은 노드에서 잇달아 하는 행동 = 노드 1곳
     for s in stages:
         ref(s["node"], w, {"nodes"})
         if s["action"] == "minigame":
@@ -491,11 +498,15 @@ def check_stages(stages, tier, w):
             ref(s["instance"], w, {"instances"})
 
 
+class_ids_ev = {c["id"] for c in S["classes"]}
 for ev in S["events"]:
     w = f"20 {ev['id']}"
-    check_stages(ev["stages"], ev["tier"], w)
-    if "region" in ev.get("trigger", {}) and ev["trigger"]["region"] not in adj:
+    check_stages(ev["stages"], ev["tier"], w, ev.get("route_free", False))
+    tr = ev.get("trigger", {})
+    if "region" in tr and tr["region"] not in adj:
         E(f"{w}: 트리거 권역")
+    if "class" in tr and tr["class"] not in class_ids_ev:
+        E(f"{w}: 트리거 직업 {tr['class']} 없음")
     b = ev.get("blockade")
     if b:
         ref(b["node"], w, {"nodes"})
@@ -506,7 +517,7 @@ for ev in S["events"]:
 for mn in S["mains"]:
     ref(mn["class"], f"20 {mn['id']}", {"classes"})
     for ch in mn["chapters"]:
-        check_stages(ch["stages"], ch["tier"], f"20 {mn['id']} ch{ch['chapter']}")
+        check_stages(ch["stages"], ch["tier"], f"20 {mn['id']} ch{ch['chapter']}", ch.get("route_free", False))
 # ================================================================ 23 튜토리얼·시나리오·도움말
 TUT = load("23_tutorial.json")
 tut_ids = {st["tutorial"] for st in TUT["steps"]}
@@ -594,9 +605,15 @@ if OV["rank"]["formula"].get("a", 0) <= 0:
 
 # ================================================================ 24 대화·서사 (tools/gen_story.py + data_src/story/edits)
 STORY = load("24_story.json")
+TOWNSFOLK = load("25_townsfolk.json")
+ECON = load("26_world_economy.json")
+ROAD = load("27_road_events.json")
+AUDIO_DOC = load("28_audio.json")
 REQ_KEYS = {"rank", "money", "items", "knowledge", "party", "class", "flag", "visited"}
-FX_KEYS = {"knowledge_xp", "money", "money_mult", "give", "take", "flag", "reputation"}
+FX_KEYS = {"knowledge_xp", "money", "money_mult", "give", "take", "flag", "reputation", "recruit", "rumor"}
 NPC_ROLES = {"official", "monk", "elder", "soldier", "merchant", "shaman", "scholar", "fisher", "innkeeper", "traveler"}
+NPC_ROLES |= {r["id"] for r in TOWNSFOLK.get("roles", []) if "id" in r}
+NPC_ROLES |= {p.stem[4:] for p in (ROOT / "assets" / "portraits").glob("npc_*.png")}
 for m in STORY.get("minigames", []):
     if m["id"] in by:
         E(f"24 minigames: id 중복 {m['id']}")
@@ -651,6 +668,10 @@ for q in STORY.get("quests", []):
     for k in ("heritage_resolved", "heritage_unvisited"):
         if k in av:
             ref(av[k], w, {"heritage"})
+    if "scenario" in av and av["scenario"] not in {s["id"] for s in TUT.get("scenarios", [])}:
+        E(f"{w}: avail.scenario {av['scenario']} 없음")
+    for k in set(av) - {"region", "not_has", "heritage_resolved", "heritage_unvisited", "scenario", "ending_done"}:
+        E(f"{w}: avail 키 {k} — RouteQueue.story_available 이 모름")
 for hid, qid in STORY.get("lore_gate", {}).items():
     ref(hid, f"24 lore_gate {hid}", {"heritage"})
     if qid not in qids:
@@ -658,6 +679,146 @@ for hid, qid in STORY.get("lore_gate", {}).items():
 comp_ids = {c["id"] for c in S["companions"]}
 class_ids = {c["id"] for c in S["classes"]}
 n_scene = n_choice = 0
+
+
+def check_fx(fx, wc):
+    for k in set(fx) - FX_KEYS:
+        E(f"{wc}: 알 수 없는 효과 키 {k}")
+    for k in fx.get("knowledge_xp", {}):
+        if k not in KNOW:
+            E(f"{wc}: 지식 키 {k}")
+    for d_ in (fx.get("give", {}), fx.get("take", {})):
+        for iid in d_:
+            ref(iid, wc)
+    for cid in ([fx["recruit"]] if isinstance(fx.get("recruit"), str) else fx.get("recruit", [])):
+        if cid not in comp_ids:
+            E(f"{wc}: 동료 {cid} 없음")
+    for nid in ([fx["rumor"]] if isinstance(fx.get("rumor"), str) else fx.get("rumor", [])):
+        ref(nid, wc, {"nodes"})
+
+
+# ---- 확장 대사 줄(docs/대사_작성_지침.md) — tools/scenario_lib.py LINE_* 와 같은 값
+LINE_KEYS = {"line_id", "who", "role_type", "text", "emotion", "reaction", "illust", "scene_desc", "glossary_refs"}
+GLOSSARY = STORY.get("glossary", {})   # data_src/story/dialogue_rules.json 쉬운 말 사전
+SFX_TODO = set()   # 아직 음원이 없는 대사 효과음 se_* (런타임은 이름의 낱말로 비슷한 기존 음원을 씀)
+EMOTIONS = {"neutral", "warm", "serious", "determined", "surprised", "humorous", "sad", "angry"}
+ROLE_TYPES = {"npc", "companion", "boss", "hero", "narration"}
+ANIMS = {"nod", "shake_head", "gasp", "strike_pose", "sigh"}
+SFX_ALIAS = {"se_paper_rustle", "se_sword_draw", "se_drum_hit", "se_chime"}   # DialogueSystem.SFX_ALIAS
+SITUATIONAL = {"minigame_dialogue": {"before", "on_success", "on_fail"}, "battle_dialogue": {"intro_banter", "victory", "defeat"},
+               "deliver_dialogue": {"on_hand_over", "on_complete"}}
+enemy_ids = {e["id"] for e in S["enemies"]}
+_exc = ROOT / "data_src" / "story" / "illust_exceptions.json"
+ILLUST_EXC = json.loads(_exc.read_text(encoding="utf-8")).get("quests", {}) if _exc.exists() else {}   # 사람이 허용한 선별 기준 밖 퀘스트
+ILLUSTS = {}   # illust_id → (프롬프트, 장면 설명, 위치) — gen_asset_manifest 가 같은 규칙으로 모음
+n_line_ext = 0
+
+
+def check_who(who, w):
+    base = who
+    if "@" in who:
+        base, expr = who.rsplit("@", 1)
+        if not re.match(r"^[A-Za-z0-9_]+$", expr):
+            E(f"{w}: 잘못된 표정 태그 {who}")
+    if base in ("hero", "narration", "") or base in comp_ids:
+        return base
+    if base.startswith("npc:"):
+        parts = base.split(":", 2)
+        if len(parts) < 3 or parts[1] not in NPC_ROLES:
+            E(f"{w}: NPC 화자 형식 npc:<역할>:<이름> — {who}")
+        return base
+    if base.startswith("enemy:"):
+        if base[6:] not in enemy_ids:
+            E(f"{w}: 적 화자 {base[6:]} 없음")
+        return base
+    if base in enemy_ids:
+        return base
+    E(f"{w}: 알 수 없는 화자 {who}")
+    return base
+
+
+def check_line(ln, w):
+    """확장 줄 필드 검사(기본 {who, text} 줄은 그대로 통과)"""
+    global n_line_ext
+    if not isinstance(ln, dict):
+        E(f"{w}: 대사 줄은 객체")
+        return
+    extra = set(ln) - LINE_KEYS
+    if extra:
+        E(f"{w}: 대사 줄 키 {sorted(extra)} (가능: {', '.join(sorted(LINE_KEYS))})")
+    if set(ln) - {"who", "text"}:
+        n_line_ext += 1
+    base = check_who(str(ln.get("who", "")), w)
+    if not str(ln.get("text", "")).strip():
+        E(f"{w}: 빈 대사")
+    if "emotion" in ln and ln["emotion"] not in EMOTIONS:
+        E(f"{w}: emotion {ln['emotion']} (가능: {', '.join(sorted(EMOTIONS))})")
+    rt = ln.get("role_type")
+    if rt is not None:
+        want = ("hero" if base == "hero" else "narration" if base in ("", "narration") else "npc" if base.startswith("npc:")
+                else "companion" if base in comp_ids else "boss")
+        if rt not in ROLE_TYPES:
+            E(f"{w}: role_type {rt} (가능: {', '.join(sorted(ROLE_TYPES))})")
+        elif rt != want:
+            E(f"{w}: role_type {rt} ≠ 화자 {ln.get('who')} ({want})")
+    rc = ln.get("reaction")
+    if rc is not None:
+        if not isinstance(rc, dict) or set(rc) - {"sfx", "anim", "follow_up"}:
+            E(f"{w}: reaction 은 {{sfx, anim, follow_up}}")
+        else:
+            sfx = rc.get("sfx")
+            if sfx and sfx not in AUDIO_DOC.get("sfx", {}) and sfx not in SFX_ALIAS:
+                if re.match(r"^se_[a-z0-9_]+$", str(sfx)):
+                    SFX_TODO.add(sfx)
+                else:
+                    E(f"{w}: reaction.sfx {sfx} — 28_audio 효과음 이름 또는 se_<영문 소문자>")
+            if rc.get("anim") and rc["anim"] not in ANIMS:
+                E(f"{w}: reaction.anim {rc['anim']} (가능: {', '.join(sorted(ANIMS))})")
+    il = ln.get("illust")
+    if il is not None:
+        if not isinstance(il, dict) or set(il) - {"needed", "illust_id", "illust_prompt"}:
+            E(f"{w}: illust 는 {{needed, illust_id, illust_prompt}}")
+        elif il.get("needed"):
+            iid = il.get("illust_id")
+            if not iid or not re.match(r"^ill_[a-z0-9_]+$", str(iid)):
+                E(f"{w}: illust.needed 면 illust_id 필요(ill_로 시작, 영문 소문자·숫자·_)")
+            elif not str(il.get("illust_prompt") or "").strip():
+                E(f"{w}: illust {iid}: illust_prompt 비어 있음")
+            else:
+                ILLUSTS.setdefault(iid, (il["illust_prompt"], ln.get("scene_desc", ""), w))
+
+
+    # 쉬운 말: glossary_refs 는 사전에 있어야 하고 본문에 '말(풀이)' 로 나와야 함. 사전 낱말을 풀이 없이 쓰면 경고
+    text = str(ln.get("text", ""))
+    refs = ln.get("glossary_refs", [])
+    if not isinstance(refs, list):
+        E(f"{w}: glossary_refs 는 목록")
+        refs = []
+    for g in refs:
+        if g not in GLOSSARY:
+            E(f"{w}: glossary_refs '{g}' 가 쉬운 말 사전(data_src/story/dialogue_rules.json)에 없음")
+        elif f"{g}(" not in text:
+            W(f"{w}: '{g}' 첫 등장은 '{g}(풀이)' 형식으로")
+    if set(ln) - {"who", "text"}:
+        for g, easy in GLOSSARY.items():
+            if g in text and g not in refs and f"{g}(" not in text:
+                W(f"{w}: 어려운 말 '{g}' → '{easy}' 로 바꾸거나 '{g}({easy})' + glossary_refs")
+
+
+def check_situational(src, w):
+    for kind, parts in SITUATIONAL.items():
+        blk = src.get(kind)
+        if blk is None:
+            continue
+        if not isinstance(blk, dict) or set(blk) - parts:
+            E(f"{w}: {kind} 칸은 {', '.join(sorted(parts))}")
+            continue
+        for part, ls in blk.items():
+            if not isinstance(ls, list) or not ls:
+                E(f"{w}: {kind}.{part} 는 대사 줄 목록")
+                continue
+            for j, ln in enumerate(ls):
+                check_line(ln, f"{w} {kind}.{part}[{j}]")
 
 
 def check_scene(sc, w):
@@ -669,18 +830,14 @@ def check_scene(sc, w):
     lines_ = sc.get("lines", [])
     if not lines_ and not sc.get("choices"):
         E(f"{w}: 대사 없음")
-    for who in [ln.get("who", "") for ln in lines_] + list(sc.get("cast", [])):
-        if who in ("hero", "narration", "") or who in comp_ids:
-            continue
-        if who.startswith("npc:"):
-            parts = who.split(":", 2)
-            if len(parts) < 3 or parts[1] not in NPC_ROLES:
-                E(f"{w}: NPC 화자 형식 npc:<역할>:<이름> — {who}")
-            continue
-        E(f"{w}: 알 수 없는 화자 {who}")
-    for ln in lines_:
-        if not str(ln.get("text", "")).strip():
-            E(f"{w}: 빈 대사")
+    for who in sc.get("cast", []):
+        check_who(who, w)
+    lids = [ln.get("line_id") for ln in lines_ if isinstance(ln, dict) and ln.get("line_id")]
+    if len(set(lids)) != len(lids):
+        E(f"{w}: line_id 중복")
+    for j, ln in enumerate(lines_):
+        check_line(ln, f"{w} 줄{j}")
+    check_situational(sc, w)
     chs = sc.get("choices", [])
     ids_ = [c.get("id") for c in chs]
     if len(set(ids_)) != len(ids_):
@@ -693,14 +850,12 @@ def check_scene(sc, w):
         req, fx = c.get("req", {}), c.get("effects", {})
         for k in set(req) - REQ_KEYS:
             E(f"{wc}: 알 수 없는 조건 키 {k}")
-        for k in set(fx) - FX_KEYS:
-            E(f"{wc}: 알 수 없는 효과 키 {k}")
-        for k in list(req.get("knowledge", {})) + list(fx.get("knowledge_xp", {})):
+        check_fx(fx, wc)
+        for k in req.get("knowledge", {}):
             if k not in KNOW:
                 E(f"{wc}: 지식 키 {k}")
-        for d_ in (req.get("items", {}), fx.get("give", {}), fx.get("take", {})):
-            for iid in d_:
-                ref(iid, wc)
+        for iid in req.get("items", {}):
+            ref(iid, wc)
         for cid in ([req["party"]] if isinstance(req.get("party"), str) else req.get("party", [])):
             if cid not in comp_ids:
                 E(f"{wc}: 동료 {cid} 없음")
@@ -726,16 +881,34 @@ for key, nv in STORY.get("narratives", {}).items():
             check_scene(nv[part], f"{w}.{part}")
     for i, st in enumerate(nv.get("steps", [])):
         check_scene(st, f"{w}.steps[{i}]")
+    check_situational(nv, w)
+    # 하이라이트 일러스트 선별: 퀘스트 서사는 5등급 전설 · 동료 영입(q_cp_*)만
+    qrow = next((q for q in STORY.get("quests", []) if q["id"] == key[6:]), {})
+    ok_il = key[6:].startswith("q_cp_") or (qrow.get("type") == "lore" and int(qrow.get("tier", 0)) >= 5)         or key[6:] in ILLUST_EXC
+    if not ok_il:
+        for part, sc_ in [("intro", nv.get("intro")), ("outro", nv.get("outro"))] + [(f"steps[{i}]", s_) for i, s_ in enumerate(nv.get("steps", []))]:
+            for ln in (sc_ or {}).get("lines", []):
+                if isinstance(ln, dict) and (ln.get("illust") or {}).get("needed"):
+                    W(f"{w}.{part}: 하이라이트 일러스트 {ln['illust'].get('illust_id')} — 선별 기준 밖(5등급 전설·동료 영입·시나리오 도입/결말만)")
 for e in S["events"]:
     for i, st in enumerate(e.get("stages", [])):
+        check_situational(st, f"20 {e['id']} 단계 {i}")
         if "dialogue" in st:
             check_scene(st["dialogue"], f"20 {e['id']} 단계 {i} dialogue")
+        if "effects" in st:
+            check_fx(st["effects"], f"20 {e['id']} 단계 {i} effects")
+        for c in st.get("choices", []):
+            check_fx(c.get("effects", {}), f"20 {e['id']} 단계 {i} 선택지 {c.get('id')}")
 for m in S["mains"]:
     for ch in m.get("chapters", []):
         for i, st in enumerate(ch.get("stages", [])):
+            check_situational(st, f"20 {m['id']} {ch.get('chapter')}장 {i}")
             if "dialogue" in st:
                 check_scene(st["dialogue"], f"20 {m['id']} {ch.get('chapter')}장 {i} dialogue")
+            if "effects" in st:
+                check_fx(st["effects"], f"20 {m['id']} {ch.get('chapter')}장 {i} effects")
             for c in st.get("choices", []):
+                check_fx(c.get("effects", {}), f"20 {m['id']} {ch.get('chapter')}장 {i} 선택지 {c.get('id')}")
                 for k in set(c.get("req", {})) - REQ_KEYS:
                     E(f"20 {m['id']} {ch.get('chapter')}장 {i}: 알 수 없는 조건 키 {k}")
 MG_ALL = {m["id"]: m for m in S["minigames"] + STORY.get("minigames", [])}
@@ -765,6 +938,105 @@ for hid, v in STORY.get("mg_variants", {}).items():
         if not 0 <= b[0] < b[1] <= 100:
             E(f"{w}: band {b}")
 
+# ================================================================ 25 거점 엑스트라 NPC
+tf_seen = set()
+for role in TOWNSFOLK.get("roles", []):
+    rid = role.get("id", "")
+    w = f"25 {rid}"
+    if not rid or rid in tf_seen:
+        E(f"{w}: id 누락/중복")
+    tf_seen.add(rid)
+    wh = role.get("where", {})
+    for nid in wh.get("nodes", []):
+        ref(nid, w, {"nodes"})
+    for rg in wh.get("regions", []):
+        if rg not in adj:
+            E(f"{w}: 권역 {rg} 없음")
+    for fc in wh.get("facilities", []):
+        if fc not in FACILITIES:
+            E(f"{w}: 시설 {fc} 없음")
+    if not role.get("lines"):
+        E(f"{w}: 대사(lines) 비어 있음")
+
+# ================================================================ 26 팔도 교역 세계
+SOLAR_24 = {"입춘", "우수", "경칩", "춘분", "청명", "곡우", "입하", "소만", "망종", "하지", "소서", "대서",
+            "입추", "처서", "백로", "추분", "한로", "상강", "입동", "소설", "대설", "동지", "소한", "대한"}
+boom_ids = set()
+for b in ECON.get("boom_templates", []):
+    bid = b.get("id", "")
+    w = f"26 boom {bid}"
+    if not bid or bid in boom_ids:
+        E(f"{w}: id 누락/중복")
+    boom_ids.add(bid)
+    for rg in b.get("target_regions", []):
+        if rg != "*" and rg not in adj:
+            E(f"{w}: 권역 {rg} 없음")
+    if not 0.3 <= float(b.get("sell_mult", 1.0)) <= 3.0 or not 0.3 <= float(b.get("buy_mult", 1.0)) <= 3.0:
+        E(f"{w}: 배율 범위 오류")
+fair_ids = set()
+for f in ECON.get("seasonal_fairs", []):
+    fid = f.get("id", "")
+    w = f"26 fair {fid}"
+    if not fid or fid in fair_ids:
+        E(f"{w}: id 누락/중복")
+    fair_ids.add(fid)
+    ref(f.get("node", ""), w, {"nodes"})
+    if f.get("region") not in adj:
+        E(f"{w}: 권역 {f.get('region')} 없음")
+    for tm in f.get("solar_terms", []):
+        if tm not in SOLAR_24:
+            E(f"{w}: 절기 {tm} 오류")
+rival_ids = set()
+for rv in ECON.get("rivals", []):
+    rid = rv.get("id", "")
+    w = f"26 rival {rid}"
+    if not rid or rid in rival_ids:
+        E(f"{w}: id 누락/중복")
+    rival_ids.add(rid)
+    ref(rv.get("home_node", ""), w, {"nodes"})
+    for rg in rv.get("regions", []):
+        if rg not in adj:
+            E(f"{w}: 권역 {rg} 없음")
+
+# ================================================================ 27 노상 돌발 이벤트 · 동료 한마디
+re_ids = set()
+for ev in ROAD.get("road_events", []):
+    eid = ev.get("id", "")
+    w = f"27 road_event {eid}"
+    if not eid or eid in re_ids:
+        E(f"{w}: id 누락/중복")
+    re_ids.add(eid)
+    for rg in ev.get("regions", []):
+        if rg != "*" and rg not in adj:
+            E(f"{w}: 권역 {rg} 없음")
+    check_scene(ev.get("dialogue", {}), w)
+bn_ids = set()
+for bn in ROAD.get("banter", []):
+    bid = bn.get("id", "")
+    w = f"27 banter {bid}"
+    if not bid or bid in bn_ids:
+        E(f"{w}: id 누락/중복")
+    bn_ids.add(bid)
+    if bn.get("companion") not in comp_ids:
+        E(f"{w}: 동료 {bn.get('companion')} 없음")
+    if bn.get("trigger") not in ("arrive", "camp"):
+        E(f"{w}: trigger {bn.get('trigger')}")
+    for rg in bn.get("regions", []):
+        if rg != "*" and rg not in adj:
+            E(f"{w}: 권역 {rg} 없음")
+    for nd in bn.get("nodes", []):
+        ref(nd, w, {"nodes"})
+
+# ================================================================ 28 오디오 카탈로그
+for sec in ("bgm", "sfx"):
+    for akey, entry in AUDIO_DOC.get(sec, {}).items():
+        w = f"28 {sec}.{akey}"
+        p = str(entry.get("path", ""))
+        if not p.startswith("res://assets/audio/"):
+            E(f"{w}: 잘못된 경로 {p}")
+        if not isinstance(entry.get("volume_db"), (int, float)):
+            E(f"{w}: volume_db 숫자 필요")
+
 # ================================================================ 보고
 cnt = {"01": "heritage", "02": "items", "03": "specialties", "04": "foods", "05": "materials", "06": "life_gear", "07": "mounts",
        "08": "capture", "09": "herbal", "10": "herbs", "11": "food_recipes", "12": "enemies", "13": "companions", "14": "skills",
@@ -781,6 +1053,8 @@ print(f"  월드: 권역 {len(S['regions'])} · 노드 {len(S['nodes'])} · 간�
 print(f"  이벤트 {len(S['events'])} + 메인 {len(S['mains'])}×{len(S['mains'][0]['chapters'])}장 · 동선 큐 검증 {routes_checked}건")
 print(f"  24 대화·서사: 퀘스트 {len(STORY.get('quests', []))} · 서사 {len(STORY.get('narratives', {}))} · 장면 {n_scene} · 선택지 {n_choice}"
       f" · 전설 잠금 {len(STORY.get('lore_gate', {}))} · 미니게임 변형 {len(STORY.get('mg_variants', {}))}")
+print(f"  확장 대사 줄 {n_line_ext} · 하이라이트 일러스트 {len(ILLUSTS)} · 쉬운 말 사전 {len(GLOSSARY)}"
+      + (f" · 음원 제작 필요 효과음 {len(SFX_TODO)}: {', '.join(sorted(SFX_TODO))}" if SFX_TODO else ""))
 print("  신분 임계:", th, f"≈ {OV['rank']['formula']['a']:,.0f}·(L−1)^{OV['rank']['formula']['k']}",
       f"· 명성 예산 최대 {rb.get('max', 0):,} / 기준 {rb.get('reference', 0):,} / 최소 {rb.get('min', 0):,}")
 print("  도 5단계 요건:", {p["name"]: p["standing_req"][-1] for p in OV["provinces"]})

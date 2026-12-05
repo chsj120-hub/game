@@ -1,5 +1,5 @@
 extends SceneTree
-## 제주 김만덕 튜토리얼 자동 플레이 봇 — 실제 화면의 버튼을 글자로 찾아 눌러 12단계를 진행한다.
+## 제주 김만덕 튜토리얼 자동 플레이 봇 — 실제 화면의 버튼을 글자로 찾아 눌러 13단계를 진행한다.
 ## 실행: godot --path . -s tests/tutorial_bot.gd            (창 있음, 화면 확인)
 ##       godot --headless --path . -s tests/tutorial_bot.gd (빠른 검사)
 ## 결과: 단계별 로그를 출력하고, 막힌 단계에서 멈추면 exit 1
@@ -292,9 +292,17 @@ func _run() -> void:
 	await press("여정 기록") or await press("저장")
 	if not await expect_step(11, "여정 기록"): return _end()
 
-	# 12. 완료
+	# 12. 설화 사이드 퀘스트 (탐라의 숨결)
+	here_list()
+	await frames(3)
+	say("  메뉴: " + menu_dump())
+	await press("탐라의 숨결")
+	await clear_dialogue()
+	if not await expect_step(12, "설화 사이드 퀘스트"): return _end()
+
+	# 13. 완료
 	await press("다음")
-	await expect_step(12, "완료")
+	await expect_step(13, "완료")
 	_end()
 
 
@@ -306,9 +314,9 @@ func here_list() -> void:
 
 
 func _end() -> void:
-	if step_no() <= 12 and int(gs.tutorial_step) < 12:
+	if step_no() <= 13 and int(gs.tutorial_step) < 13:
 		failed = true
-	say("결과: " + ("실패" if failed else "튜토리얼 12단계 모두 통과"))
+	say("결과: " + ("실패" if failed else "튜토리얼 13단계 모두 통과"))
 	root.get_node("/root/Settings").set_value("tutorial_seen", seen_before)  # 사용자의 읽음 기록 되돌림
 	var f := FileAccess.open("user://tutorial_bot.log", FileAccess.WRITE)
 	if f:

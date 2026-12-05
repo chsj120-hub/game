@@ -1,0 +1,126 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_nation_jangbogo_empire",
+  "name": "청해진의 푸른 돛 — 장보고와 동아시아 해상 교역",
+  "hero_name": "장보고",
+  "class": "cls_merchant",
+  "start_node": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
+  "money": 1000,
+  "items": {
+   "food_rice_mal": 4,
+   "lg_yundo": 1
+  },
+  "desc": "완도 청해진을 중심으로 한·중·일 해상 교역과 해적 소탕을 개척한 장보고의 서사입니다.",
+  "portrait": "res://assets/portraits/hero_nation_jangbogo_empire.png",
+  "prompt_who": "Jang Bo-go (?-846), Silla maritime trade king of Cheonghaejin",
+  "costume": "silla_sea"
+ },
+ "main": {
+  "id": "ev_main_nation_jangbogo_empire",
+  "name": "청해진의 푸른 돛 — 장보고와 동아시아 해상 교역",
+  "lore": "역사",
+  "era_note": "완도 청해진을 중심으로 한·중·일 해상 교역과 해적 소탕을 개척한 장보고의 서사입니다.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 2,
+    "title": "완도 청해진 설치",
+    "stages": [
+     {
+      "node": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
+      "action": "talk",
+      "text": "완도 청해진에서 해상 교역 거점과 수군 기지를 세운다."
+     },
+     {
+      "node": "ND_08_SCENIC_YEOSUJINNAMGWAN",
+      "action": "battle",
+      "text": "남해 뱃길을 위협하는 해적 무리를 물리친다.",
+      "waves": [
+       [
+        "en_pirate",
+        "en_pirate"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 3,
+    "title": "서해·남해 교역로 개척",
+    "stages": [
+     {
+      "node": "ND_06_TOWN_TAEAN",
+      "action": "talk",
+      "text": "태안 연안을 거쳐 서해 교역로를 점검한다."
+     },
+     {
+      "node": "ND_01_CITY_GANGHWAYUSUBU",
+      "action": "deliver",
+      "text": "교역 물품과 군량을 전달한다.",
+      "item": "food_rice_mal",
+      "qty": 2
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 4,
+    "title": "동해안 순항",
+    "stages": [
+     {
+      "node": "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
+      "action": "talk",
+      "text": "영일 장기진에서 동해 연안 항로를 확인한다."
+     },
+     {
+      "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+      "action": "talk",
+      "text": "강릉대도호부까지 이어지는 해상 안전을 다진다."
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 4,
+    "title": "해상 질서 확립",
+    "stages": [
+     {
+      "node": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+      "action": "battle",
+      "text": "남해 수적 잔당을 소탕한다.",
+      "waves": [
+       [
+        "en_pirate",
+        "en_galjae_bandit"
+       ]
+      ]
+     },
+     {
+      "node": "ND_08_CITY_NAJUMOK",
+      "action": "minigame",
+      "text": "교역 장부와 물류 수치를 주판으로 검산한다.",
+      "minigame": "mg_abacus"
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "바다를 연 해상왕",
+    "stages": [
+     {
+      "node": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
+      "action": "talk",
+      "text": "청해진으로 돌아와 평화로운 해상 교역로의 번영을 맞으며 엔딩을 맞는다."
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

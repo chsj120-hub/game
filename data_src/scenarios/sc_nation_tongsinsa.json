@@ -1,0 +1,135 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_nation_tongsinsa",
+  "name": "한양에서 동래 왜관까지 — 조선통신사 평화 사절단 길 (박문수 6장 진엔딩 필수 매칭 · 타 캐릭터 선택)",
+  "hero_name": "박문수",
+  "class": "cls_eosa",
+  "start_node": "ND_02_CITY_HANYANGGYEONGJO",
+  "money": 1200,
+  "items": {
+   "food_rice_mal": 4,
+   "lg_yundo": 1
+  },
+  "desc": "어사 박문수 6장 진엔딩 핵심 매칭 시나리오(유산 45종 기증 + 4개 도 명성 5단계 연동). 김만덕·전우치도 선택 수행 가능.",
+  "portrait": "res://assets/portraits/hero_nation_tongsinsa.png",
+  "prompt_who": "Bak Mun-su (1691-1756), legendary Joseon royal secret inspector",
+  "costume": "eosa"
+ },
+ "main": {
+  "id": "ev_main_nation_tongsinsa",
+  "name": "한양에서 동래 왜관까지 — 조선통신사 평화 사절단 길 (박문수 6장 진엔딩 필수 매칭 · 타 캐릭터 선택)",
+  "lore": "역사",
+  "era_note": "어사 박문수 6장 진엔딩 핵심 매칭 시나리오(유산 45종 기증 + 4개 도 명성 5단계 연동). 김만덕·전우치도 선택 수행 가능.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 3,
+    "title": "국서 봉정과 출발",
+    "stages": [
+     {
+      "node": "ND_02_CITY_HANYANGGYEONGJO",
+      "action": "talk",
+      "text": "한양 경조에서 국왕의 외교 국서와 사절단 명부를 수령한다."
+     },
+     {
+      "node": "ND_02_CITY_SUWONHWASEONG",
+      "action": "talk",
+      "text": "수원화성을 지나 남하 사절단 행렬을 정비한다."
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 4,
+    "title": "중원·문경새재·도산서원 순례",
+    "stages": [
+     {
+      "node": "ND_05_CITY_CHUNGJUMOK",
+      "action": "talk",
+      "text": "충주목을 거쳐 문경새재 관문으로 향한다."
+     },
+     {
+      "node": "ND_09_SEOWON_ANDONGDOSANSEOWON",
+      "action": "minigame",
+      "text": "도산서원에서 유교 예법과 외교 문답을 고증한다.",
+      "minigame": "mg_history_timeline"
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 4,
+    "title": "신라 고도와 영남대로",
+    "stages": [
+     {
+      "node": "ND_09_CITY_GYEONGJUBU",
+      "action": "talk",
+      "text": "경주부에서 동아시아 문화 교류의 역사를 되새긴다."
+     },
+     {
+      "node": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+      "action": "deliver",
+      "text": "사절단 호위 및 예물 보급용 식량을 점검한다.",
+      "item": "food_rice_mal",
+      "qty": 2
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 5,
+    "title": "동래 왜관 평화 담판",
+    "stages": [
+     {
+      "node": "ND_10_CITY_DONGRAEHYEON",
+      "action": "choice",
+      "text": "동래현 외교 담판에서 조선의 문화적 품격과 평화 의지를 어떻게 전할까?",
+      "choices": [
+       {
+        "id": "culture",
+        "text": "서예·시문·예악을 통해 대등한 문화 교류와 평화를 이끌어 낸다.",
+        "effects": {
+         "knowledge_xp": {
+          "yu": 70,
+          "sa": 40
+         }
+        }
+       },
+       {
+        "id": "law",
+        "text": "명확한 문서와 원칙으로 해상 교역 질서를 확립한다.",
+        "effects": {
+         "knowledge_xp": {
+          "sa": 70
+         }
+        }
+       }
+      ]
+     },
+     {
+      "node": "ND_10_CITY_JINJUMOK",
+      "action": "talk",
+      "text": "영남 남부 방어와 사절단 귀환로를 안전하게 확보한다."
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "어사대부 제수와 왕의 신임",
+    "stages": [
+     {
+      "node": "ND_02_CITY_HANYANGGYEONGJO",
+      "action": "talk",
+      "text": "한양 경조에서 국왕에게 외교 성과와 팔도 유산록을 보고하며 진엔딩을 맞는다!"
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

@@ -1,0 +1,336 @@
+class_name ExpeditionModal
+extends Control
+## 동료 · 행단 5직책 · 친밀도(bond) · 객주 막사 통합 모달.
+
+const POST_ORDER := ["guide", "steward", "medic", "guard", "chronicler"]
+
+var info_lbl: Label
+var posts_row: HBoxContainer
+var party_box: VBoxContainer
+var barracks_box: VBoxContainer
+var pick_layer: PanelContainer
+var pick_title: Label
+var pick_list: VBoxContainer
+var _picking_post: String = ""
+
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	var dim := ColorRect.new()
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.color = Color(0.05, 0.03, 0.02, 0.55)
+	add_child(dim)
+	var panel := PanelContainer.new()
+	panel.position = Vector2(210, 20)
+	panel.size = Vector2(1500, 684)
+	panel.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
+	add_child(panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	panel.add_child(v)
+
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 10)
+	v.add_child(head)
+	var icon := TextureRect.new()
+	icon.texture = Assets.ui_icon("expedition")
+	icon.custom_minimum_size = Vector2(44, 44)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	head.add_child(icon)
+	var tl := Label.new()
+	tl.text = "행단 편성 · 동료 · 객주 막사"
+	Assets.title(tl, 32)
+	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tl.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
+	head.add_child(tl)
+	var close_b := Button.new()
+	close_b.text = "닫기 ✕"
+	close_b.custom_minimum_size = Vector2(110, 40)
+	close_b.pressed.connect(close)
+	head.add_child(close_b)
+
+	info_lbl = Label.new()
+	info_lbl.add_theme_font_size_override("font_size", 16)
+	v.add_child(info_lbl)
+
+	var plbl := Label.new()
+	plbl.text = "▣ 행단 5직책 (적합 동료 배치 시 효과 ×1.5 · 친밀도에 따라 최대 ×1.15)"
+	Assets.title(plbl, 20)
+	plbl.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
+	v.add_child(plbl)
+
+	posts_row = HBoxContainer.new()
+	posts_row.add_theme_constant_override("separation", 10)
+	v.add_child(posts_row)
+
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(1400, 360)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(scroll)
+	var body := VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 10)
+	scroll.add_child(body)
+	var h1 := Label.new()
+	h1.text = "▣ 동행 파티 (최대 3인)"
+	Assets.title(h1, 20)
+	h1.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
+	body.add_child(h1)
+	party_box = VBoxContainer.new()
+	party_box.add_theme_constant_override("separation", 8)
+	body.add_child(party_box)
+	var h2 := Label.new()
+	h2.text = "▣ 객주 막사 대기 동료"
+	Assets.title(h2, 20)
+	h2.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
+	body.add_child(h2)
+	barracks_box = VBoxContainer.new()
+	barracks_box.add_theme_constant_override("separation", 8)
+	body.add_child(barracks_box)
+
+	_build_picker()
+	hide()
+
+
+func _build_picker() -> void:
+	pick_layer = PanelContainer.new()
+	pick_layer.position = Vector2(560, 120)
+	pick_layer.size = Vector2(800, 460)
+	pick_layer.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
+	pick_layer.hide()
+	add_child(pick_layer)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	pick_layer.add_child(v)
+	var hd := HBoxContainer.new()
+	v.add_child(hd)
+	pick_title = Label.new()
+	Assets.title(pick_title, 26)
+	pick_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hd.add_child(pick_title)
+	var cb := Button.new()
+	cb.text = "닫기"
+	cb.pressed.connect(func(): pick_layer.hide())
+	hd.add_child(cb)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(sc)
+	pick_list = VBoxContainer.new()
+	pick_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(pick_list)
+
+
+func open() -> void:
+	pick_layer.hide()
+	refresh()
+	show()
+	move_to_front()
+
+
+func close() -> void:
+	pick_layer.hide()
+	hide()
+
+
+func refresh() -> void:
+	var gs := GameState
+	var here := CompanionSystem.can_use_barracks()
+	info_lbl.text = "파티 %d/3 · 막사 %d/%d슬롯 %s · 동료 짐 무게 +%d" % [
+		gs.party.size(), gs.barracks.size(), CompanionSystem.barracks_slots(),
+		"(막사 조작 가능)" if here else "(막사 이동·파견은 객주·주막에서)", int(gs.companion_carry())
+	]
+	for c in posts_row.get_children():
+		c.queue_free()
+	for p in POST_ORDER:
+		_add_post_card(p)
+	for c in party_box.get_children():
+		c.queue_free()
+	if gs.party.is_empty():
+		var el := Label.new()
+		el.text = "동행 중인 동료가 없습니다."
+		party_box.add_child(el)
+	for cid in gs.party:
+		_add_party_row(String(cid), here)
+	for c in barracks_box.get_children():
+		c.queue_free()
+	if gs.barracks.is_empty():
+		var el2 := Label.new()
+		el2.text = "막사에 대기 중인 동료가 없습니다."
+		barracks_box.add_child(el2)
+	for cid in gs.barracks:
+		_add_barracks_row(String(cid), here)
+
+
+func _add_post_card(post: String) -> void:
+	var meta: Dictionary = CompanionSystem.POSTS[post]
+	var cid := String(GameState.expedition_posts.get(post, ""))
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(272, 134)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.99, 0.96, 0.89, 0.96)
+	sb.border_color = Color(0.82, 0.62, 0.2) if cid != "" else Color(0.55, 0.4, 0.22, 0.5)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(8)
+	sb.set_content_margin_all(10)
+	card.add_theme_stylebox_override("panel", sb)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	card.add_child(v)
+	var t := Label.new()
+	t.text = String(meta["name"])
+	Assets.title(t, 20)
+	t.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
+	v.add_child(t)
+	var d := Label.new()
+	d.text = String(meta["desc"])
+	d.add_theme_font_size_override("font_size", 13)
+	v.add_child(d)
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 6)
+	v.add_child(hb)
+	if cid != "":
+		var pt := Assets.portrait(cid)
+		if pt:
+			var tr := TextureRect.new()
+			tr.texture = pt
+			tr.custom_minimum_size = Vector2(40, 40)
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			hb.add_child(tr)
+		var fit := " ★적합" if CompanionSystem.post_match(cid, post) else ""
+		var nm := Label.new()
+		nm.text = "%s%s\n친밀 ×%.2f" % [DataDB.display_name(cid), fit, CompanionSystem.bond_mult(cid)]
+		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		nm.add_theme_font_size_override("font_size", 13)
+		hb.add_child(nm)
+		var clr := Button.new()
+		clr.text = "해제"
+		clr.pressed.connect(func():
+			CompanionSystem.clear_post(post)
+			refresh())
+		hb.add_child(clr)
+	else:
+		var b := Button.new()
+		b.text = "동료 배치 +"
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(_open_picker.bind(post))
+		hb.add_child(b)
+	posts_row.add_child(card)
+
+
+func _open_picker(post: String) -> void:
+	_picking_post = post
+	pick_title.text = "%s 직책 배치 — 동료 선택" % String(CompanionSystem.POSTS[post]["name"])
+	for c in pick_list.get_children():
+		c.queue_free()
+	for cid in GameState.companions.keys():
+		var c := String(cid)
+		if GameState.dispatch.has(c):
+			continue
+		var fit := " ★적합(×1.5)" if CompanionSystem.post_match(c, post) else ""
+		var b := Button.new()
+		b.text = "%s%s — 친밀도 %d/100" % [DataDB.display_name(c), fit, CompanionSystem.bond_of(c)]
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size = Vector2(720, 42)
+		b.pressed.connect(func():
+			var err := CompanionSystem.assign_post(_picking_post, c)
+			if err != "":
+				GameState.note(err)
+			pick_layer.hide()
+			refresh())
+		pick_list.add_child(b)
+	if pick_list.get_child_count() == 0:
+		var l := Label.new()
+		l.text = "배치 가능한 동료가 없습니다."
+		pick_list.add_child(l)
+	pick_layer.show()
+	pick_layer.move_to_front()
+
+
+func _add_party_row(cid: String, here: bool) -> void:
+	var row := DataDB.get_row(cid)
+	var ct := CompanionSystem.tier_of(cid)
+	var star := int(GameState.companions.get(cid, {}).get("star", 1))
+	var bond := CompanionSystem.bond_of(cid)
+	var cb_: Variant = row.get("carry_bonus", row.get("capture_profile", {}).get("companion_bonuses", {}).get("carry", 0))
+	var nq := CompanionSystem.next_promotion(cid)
+	var nxt := "최고 등급" if nq.is_empty() else "승급: %s (%s)" % [String(nq["name"]), CompanionSystem.promotion_lock(cid, nq) if CompanionSystem.promotion_lock(cid, nq) != "" else "퀘스트 수락 가능"]
+	var box := _card_row(cid, "%d등급 ★%d %s (숙련 ×%.2f · 일급 %d냥 · 짐 +%d)\n지식 %s · 친밀도 %d/100 · %s" % [
+		ct, star, DataDB.display_name(cid), Balance.companion_skill_mult(ct, star), Balance.wage_per_day(ct), int(cb_),
+		str(CompanionSystem.knowledge_of(cid)), bond, nxt
+	])
+	var btn := Button.new()
+	btn.text = "막사로"
+	btn.disabled = not here
+	btn.custom_minimum_size = Vector2(110, 40)
+	btn.pressed.connect(func():
+		var err := CompanionSystem.to_barracks(cid)
+		if err != "":
+			GameState.note(err)
+		refresh())
+	box.add_child(btn)
+
+
+func _add_barracks_row(cid: String, here: bool) -> void:
+	var dp: Dictionary = GameState.dispatch.get(cid, {})
+	var dp_txt := " · 파견: " + String(DataDB.overview.get("barracks", {}).get("dispatch", {}).get(String(dp.get("type", "")), {}).get("name", "")) if not dp.is_empty() else ""
+	var box := _card_row(cid, "%d등급 ★%d %s — 막사 대기%s (친밀도 %d/100)" % [
+		CompanionSystem.tier_of(cid), int(GameState.companions.get(cid, {}).get("star", 1)), DataDB.display_name(cid), dp_txt, CompanionSystem.bond_of(cid)
+	])
+	var to_p := Button.new()
+	to_p.text = "동행"
+	to_p.disabled = not here
+	to_p.pressed.connect(func():
+		var err := CompanionSystem.to_party(cid)
+		if err != "":
+			GameState.note(err)
+		refresh())
+	box.add_child(to_p)
+	for dt in DataDB.overview.get("barracks", {}).get("dispatch", {}).keys():
+		var db_btn := Button.new()
+		db_btn.text = "%s 파견" % DataDB.overview["barracks"]["dispatch"][dt]["name"]
+		db_btn.disabled = not here
+		db_btn.pressed.connect(func():
+			var err := CompanionSystem.send_dispatch(cid, String(dt))
+			if err != "":
+				GameState.note(err)
+			refresh())
+		box.add_child(db_btn)
+
+
+func _card_row(cid: String, text: String) -> HBoxContainer:
+	var p := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.99, 0.96, 0.89, 0.92)
+	sb.border_color = Color(0.55, 0.4, 0.22, 0.5)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(8)
+	sb.set_content_margin_all(8)
+	p.add_theme_stylebox_override("panel", sb)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	p.add_child(h)
+	var pt := Assets.portrait(cid)
+	if pt:
+		var tr := TextureRect.new()
+		tr.texture = pt
+		tr.custom_minimum_size = Vector2(56, 56)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		h.add_child(tr)
+	var l := Label.new()
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.add_theme_font_size_override("font_size", 15)
+	h.add_child(l)
+	if DataDB.node_has(GameState.current_node, "gaekju") or true:
+		pass
+	if cid in GameState.party:
+		party_box.add_child(p)
+	else:
+		barracks_box.add_child(p)
+	return h

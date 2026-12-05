@@ -218,7 +218,7 @@ def adj_regions(r):
 
 
 def region_nodes(r, exclude=(), types=None, visible=True):
-    xs = [n for n in REG["nodes"] if n["region"] == r and n["id"] not in exclude and (not visible or not n.get("hidden"))]
+    xs = [n for n in REG["nodes"] if n["region"] == r and n["id"] not in exclude and (not visible or not n.get("hidden")) and n.get("source") != "added_v3"]  # 손으로 더한 나루·다리는 자동 동선에서 제외(기존 퀘스트 동선 고정)
     if types:
         pref = [n for n in xs if n["type"] in types]
         if pref:
@@ -803,6 +803,9 @@ def main():
         "mg_policy": policy,
         "mg_variants": merged["mg_variants"],
         "minigames": [HQ],
+        # 대사 쉬운 말 사전(docs/대사_작성_지침.md · data_src/story/dialogue_rules.json) — 대사 줄 glossary_refs 가 가리킴, 대화창 아래 풀이로 표시
+        "glossary": json.loads((STORY / "dialogue_rules.json").read_text(encoding="utf-8"))["language_rules"]["hanja_to_easy_korean"]
+        if (STORY / "dialogue_rules.json").exists() else {},
     }
     save("24_story.json", out)
     cnt = {k: len(v) for k, v in narr.items()}

@@ -50,7 +50,7 @@ var discovered: Dictionary = {}     ## 은닉 노드 id -> true
 var sighted: Dictionary = {}        ## 위치만 아는 은닉지(지도 '?') id -> true
 var rumors: Dictionary = {}         ## 은닉지 id -> 모은 소문 수
 var visited_nodes: Dictionary = {}
-var lit_beacons: Dictionary = {}    ## region -> true
+var lit_beacons: Dictionary = {}    ## deprecated (구 세이브 호환용, v3에서 삭제)
 var heritage_state: Dictionary = {} ## her id -> pending|use|donate|sell
 var investigate_retry: Dictionary = {} ## heritage id -> 재시도 가능 분
 var town_dev: Dictionary = {}
@@ -79,6 +79,12 @@ var counters: Dictionary = {}           ## 행동 횟수(튜토리얼 조건·�
 var substitute_mode: String = "confirm"  ## 상위 재료 대체: off | confirm | auto (00_overview.crafting.substitute_default)
 var last_checkpoint: String = ""
 var flags: Dictionary = {}              ## 대화 선택·서사 분기 플래그(24_story req.flag / effects.flag)
+var price_ledger: Dictionary = {}       ## v3 무역 장부(방문 거점 특산물 시세 기록)
+var market_booms: Array = []            ## v3 시세 변동 이벤트 목록
+var rival_state: Dictionary = {}        ## v3 라이벌 상단 상태
+var expedition_posts: Dictionary = {}   ## v3 행단 5직책 배치
+var banter_seen: Dictionary = {}        ## v3 동료 명소/야영 한마디 기록
+var road_event_cd: int = 0              ## v3 노상 돌발 이벤트 쿨다운(분)
 var dialogue_queue: Array = []          ## 재생 대기 대화 [{dialogue, cb}] (저장하지 않음)
 var rng := RandomNumberGenerator.new()
 
@@ -174,6 +180,12 @@ func new_game(cls: String, scenario := "") -> void:
 	walked_edges = {}
 	ending_seen = false
 	flags = {}
+	price_ledger = {}
+	market_booms = []
+	rival_state = {}
+	expedition_posts = {}
+	banter_seen = {}
+	road_event_cd = 0
 	dialogue_queue = []
 	_reset_transient()
 	current_region = "MAP_02"
@@ -387,6 +399,7 @@ func carry_capacity() -> float:
 	var cap := float(DataDB.overview.get("movement", {}).get("carry_base", 30.0))
 	cap += float(buff_totals().get("carry_capacity", 0.0))
 	cap += companion_carry()
+	cap += CompanionSystem.post_bonus("carry_bonus")
 	var m := String(equipped.get("mount", ""))
 	if m != "" and mount_stamina > 0:
 		cap += float(DataDB.get_row(m).get("carry_capacity", 0))
@@ -464,7 +477,13 @@ func promote() -> bool:
 	money += gift
 	hp = minf(hp + float(DataDB.classes_doc.get("rank_growth", {}).get("hp", 15)), hp_max())
 	note("신분 승급! Rank %d — %s (하사품 %d냥)" % [rank, Balance.rank_title(rank, class_id), gift])
+	AudioManager.play_sfx("rank_up")
 	rank_up.emit(rank)
+	EventSystem.check_triggers()
+	if rank == 2:
+		note("【팔도 풍문】 제주 서남부 대정현·산방산 일대에 호종단 용맥과 황당선 소문이 돕니다. 다시 제주를 찾아볼 때입니다.")
+	elif rank == 3:
+		note("【팔도 풍문】 제주 한라산 백록담과 차귀도 해역에 용두암 옥구슬·침몰선 유물 소문이 퍼지고 있습니다.")
 	stats_changed.emit()
 	return true
 
@@ -480,7 +499,8 @@ func add_knowledge_xp(k: String, xp: int) -> void:
 	if not (k in KNOWLEDGE_KEYS) or xp <= 0:
 		return
 	var mx := int(DataDB.classes_doc.get("knowledge", {}).get("max", 10))
-	knowledge_xp[k] = int(knowledge_xp.get(k, 0)) + xp
+	var xp_mult := 1.0 + CompanionSystem.post_bonus("knowledge_xp")
+	knowledge_xp[k] = int(knowledge_xp.get(k, 0)) + int(round(float(xp) * xp_mult))
 	while int(knowledge.get(k, 0)) < mx and int(knowledge_xp[k]) >= Balance.knowledge_xp_to_next(maxi(1, int(knowledge.get(k, 0)))):
 		knowledge_xp[k] = int(knowledge_xp[k]) - Balance.knowledge_xp_to_next(maxi(1, int(knowledge.get(k, 0))))
 		knowledge[k] = int(knowledge.get(k, 0)) + 1
@@ -890,6 +910,7 @@ func _on_new_day(d: int) -> void:
 	CompanionSystem.daily(d)
 	EventSystem.daily(d)
 	SideSystems.daily(d)
+	MarketEventSystem.daily(d)
 	day_passed.emit(d)
 
 
@@ -973,12 +994,13 @@ func recruit(cid: String, captured := false) -> void:
 	CompanionSystem.add_companion(cid, captured)
 
 
-# ================================================================ 저장/불러오기 (도시 주막 전용)
+# ================================================================ 저장/불러오기 (주막 전용)
 func can_save_here() -> String:
-	if not DataDB.overview.get("save", {}).get("city_inn_only", true):
-		return ""
 	var n := DataDB.get_row(current_node)
-	if String(n.get("type", "")) != "city" or not ("jumak" in n.get("facilities", [])) or not inside_node:
+	var city_only: bool = bool(DataDB.overview.get("save", {}).get("city_inn_only", false))
+	if not inside_node or not ("jumak" in n.get("facilities", [])):
+		return "여정 기록은 주막(온돌방)에서만 가능합니다."
+	if city_only and String(n.get("type", "")) != "city":
 		return "여정 기록은 대도시 주막(온돌방)에서만 가능합니다."
 	return ""
 
@@ -986,20 +1008,17 @@ func can_save_here() -> String:
 const SAVE_FIELDS := ["class_id", "reputation", "money", "rank", "hp", "fatigue", "satiety", "permanent_hp", "current_region",
 	"current_node", "inside_node", "minutes", "weather", "inventory", "freshness", "equipped", "life_gear", "gear_durability",
 	"mount_stamina", "knowledge", "knowledge_xp", "companions", "party", "barracks", "dispatch", "field_statuses", "discovered", "sighted", "rumors",
-	"visited_nodes", "lit_beacons", "heritage_state", "investigate_retry", "town_dev", "active_quests", "completed_quests",
+	"visited_nodes", "heritage_state", "investigate_retry", "town_dev", "active_quests", "completed_quests",
 	"mojak_unlocked", "trade_cargo", "events_state", "bounties", "bounty_refresh_day", "hwacheop", "takbon", "seasonal_done",
-	"codex", "market_cycle", "food_buff", "auto_eat", "substitute_mode", "scenario_id", "hero_name", "tutorial_id", "tutorial_step", "counters", "last_checkpoint", "province_rep", "ending_seen", "walked_edges", "flags"]
-const INT_FIELDS := ["reputation", "money", "rank", "permanent_hp", "minutes", "bounty_refresh_day", "tutorial_step"]
-const SAVE_VERSION := 2
+	"codex", "market_cycle", "food_buff", "auto_eat", "substitute_mode", "scenario_id", "hero_name", "tutorial_id", "tutorial_step", "counters", "last_checkpoint", "province_rep", "ending_seen", "walked_edges", "flags",
+	"price_ledger", "market_booms", "rival_state", "expedition_posts", "banter_seen", "road_event_cd"]
+const INT_FIELDS := ["reputation", "money", "rank", "permanent_hp", "minutes", "bounty_refresh_day", "tutorial_step", "road_event_cd"]
+const SAVE_VERSION := 3
 ## 세이브 호환: 데이터 개편으로 바뀐 id (옛 세이브 → 새 id)
 const ID_MIGRATION := {"sp_inje_hwangtae": "sp_chuncheon_jat"}
 
 
-func save_game(checkpoint := false) -> bool:
-	var err := can_save_here()
-	if err != "":
-		note(err)
-		return false
+func serialize_state(checkpoint := false) -> Dictionary:
 	last_checkpoint = current_node
 	var d := {}
 	for k in SAVE_FIELDS:
@@ -1008,34 +1027,27 @@ func save_game(checkpoint := false) -> bool:
 	counters["save"] = int(counters.get("save", 0)) + 1
 	d["counters"] = counters
 	d["seasonal_buff"] = DataDB.field_buffs.get("BUFF_SEASONAL", {})  # [H7] 세시풍속 버프 정의도 저장
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f == null:  # [H6] 쓰기 실패(권한·디스크) 시 크래시 대신 안내
-		push_error("save_game failed: %s" % error_string(FileAccess.get_open_error()))
-		note("저장에 실패했습니다.")
-		return false
-	f.store_string(JSON.stringify(d, "\t"))
-	note("여정 기록 완료%s" % (" (자동 체크포인트)" if checkpoint else ""))
-	return true
+	return d
 
 
-func has_save() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
-
-
-func load_game() -> bool:
-	if not has_save():
-		return false
-	var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
-	if typeof(d) != TYPE_DICTIONARY:
-		return false
+func deserialize_state(d: Dictionary) -> bool:
 	_reset_transient()
 	sighted = {}
 	rumors = {}
+	price_ledger = {}
+	market_booms = []
+	rival_state = {}
+	expedition_posts = {}
+	banter_seen = {}
+	road_event_cd = 0
 	for k in d.keys():
 		if k in INT_FIELDS:
 			set(k, int(d[k]))
 		elif k in SAVE_FIELDS:
 			set(k, d[k])
+	for cid in companions.keys():
+		if typeof(companions[cid]) == TYPE_DICTIONARY and not companions[cid].has("bond"):
+			companions[cid]["bond"] = 0
 	# JSON 은 정수를 float 로 복원하므로 수량 정규화 + 옛 세이브 id 이전
 	var inv := {}
 	for id in inventory.keys():
@@ -1061,3 +1073,32 @@ func load_game() -> bool:
 	node_changed.emit(current_node)
 	note("여정을 불러왔습니다 — %s 주막" % DataDB.display_name(current_node))
 	return true
+
+
+func save_game(checkpoint := false) -> bool:
+	var err := can_save_here()
+	if err != "":
+		note(err)
+		return false
+	var d := serialize_state(checkpoint)
+	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if f == null:  # [H6] 쓰기 실패(권한·디스크) 시 크래시 대신 안내
+		push_error("save_game failed: %s" % error_string(FileAccess.get_open_error()))
+		note("저장에 실패했습니다.")
+		return false
+	f.store_string(JSON.stringify(d, "\t"))
+	note("여정 기록 완료%s" % (" (자동 체크포인트)" if checkpoint else ""))
+	return true
+
+
+func has_save() -> bool:
+	return FileAccess.file_exists(SAVE_PATH)
+
+
+func load_game() -> bool:
+	if not has_save():
+		return false
+	var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	if typeof(d) != TYPE_DICTIONARY:
+		return false
+	return deserialize_state(d)

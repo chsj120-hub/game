@@ -5,6 +5,8 @@ extends Control
 ##   인물: 상반신 초상(res://assets/portraits/<id>.png · npc_<역할>.png) 최대 3명, 말하는 사람만 밝게. 초상이 없으면 실루엣+이름
 ##   하단 대화창: 이름표 + 타자기 효과 본문. 클릭·Space·Enter 로 넘김
 ##   선택지: 화면 가운데. 조건(req) 미충족 선택지는 비활성 + 사유 표시. 숫자키 1~9 로도 선택
+##   확장 줄(docs/대사_작성_지침.md): emotion → 표정 초상 · reaction.sfx 효과음 · reaction.anim 초상 동작 ·
+##   reaction.follow_up 본문 아래 작은 글씨 · illust.needed 하이라이트 일러스트(assets/illust/<id>.png, 없으면 평소 화면)
 ## 끝나면 finished(choice_id) — 선택지가 없던 대화는 "".
 
 signal finished(choice_id: String)
@@ -38,6 +40,9 @@ var next_mark: Label
 var choice_box: VBoxContainer
 var choice_scroll: ScrollContainer
 var choice_buttons: Array = []
+var cg: TextureRect          ## 하이라이트 일러스트(줄 단위)
+var follow_lbl: Label        ## reaction.follow_up
+var last_line: Dictionary = {}
 
 
 class Bust extends Control:
@@ -81,6 +86,12 @@ func _ready() -> void:
 	bg_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg_tex)
+	cg = TextureRect.new()
+	cg.size = Vector2(W, H)
+	cg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	cg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	cg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cg.hide()
 	box = PanelContainer.new()
 	box.position = Vector2(40, BOX_Y)
 	box.size = Vector2(W - 80, BOX_H)
@@ -99,6 +110,12 @@ func _ready() -> void:
 	text_lbl.add_theme_font_size_override("font_size", 30)
 	text_lbl.add_theme_color_override("font_color", Color(0.2, 0.12, 0.05))  # v2: 한지 대화창 위 짙은 글씨
 	v.add_child(text_lbl)
+	follow_lbl = Label.new()
+	follow_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	follow_lbl.add_theme_font_size_override("font_size", 20)
+	follow_lbl.add_theme_color_override("font_color", Color(0.42, 0.28, 0.12, 0.9))
+	follow_lbl.hide()
+	v.add_child(follow_lbl)
 	next_mark = Label.new()
 	next_mark.text = "▼ 클릭 · Space"
 	next_mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -124,7 +141,8 @@ func _ready() -> void:
 	choice_box = VBoxContainer.new()
 	choice_box.add_theme_constant_override("separation", 14)
 	choice_box.hide()
-	# 층 순서: 배경 → 인물 → (dim) → 대화창 → 이름표 → 선택지
+	# 층 순서: 배경 → 인물 → 일러스트 → (dim) → 대화창 → 이름표 → 선택지
+	add_child(cg)
 	add_child(dim)
 	add_child(box)
 	add_child(name_plate)
@@ -148,10 +166,11 @@ func start(scene: Dictionary) -> void:
 	title_lbl.text = String(d.get("title", ""))
 	cast = []
 	for w in d.get("cast", []):
-		if not (String(w) in cast):
-			cast.append(String(w))
+		var wb := String(DialogueSystem.split_who(String(w))["base"])
+		if wb != "" and wb != "narration" and not (wb in cast):
+			cast.append(wb)
 	for ln in lines:
-		var w2 := String(ln.get("who", ""))
+		var w2 := String(DialogueSystem.split_who(DialogueSystem.line_who(ln))["base"])
 		if w2 != "" and w2 != "narration" and not (w2 in cast):
 			cast.append(w2)
 	if cast.has("hero"):
@@ -193,11 +212,58 @@ func _focus(who: String) -> void:
 
 func _show_line() -> void:
 	var ln: Dictionary = lines[li]
-	var who := String(ln.get("who", ""))
+	last_line = ln
+	var who := DialogueSystem.line_who(ln)
 	var sp := DialogueSystem.speaker(who)
+	var base := String(sp.get("base", who))
+	if busts.has(base):
+		busts[base].tex = sp.get("portrait")
+		busts[base].queue_redraw()
 	_set_name(String(sp.get("name", "")), sp.get("color", Color(0.3, 0.3, 0.3)))
-	_focus(who)
+	_focus(base)
+	var ill := DialogueSystem.illust_tex(ln)
+	cg.texture = ill
+	cg.visible = ill != null
+	for b in busts.values():
+		b.visible = ill == null
+	var rc := DialogueSystem.reaction(ln)
+	var sfx := DialogueSystem.sfx_key(String(rc.get("sfx", "")))
+	if sfx != "":
+		AudioManager.play_sfx(sfx)
+	if busts.has(base) and String(rc.get("anim", "")) != "":
+		_anim(busts[base], String(rc["anim"]))
+	follow_lbl.hide()
 	_type(String(ln.get("text", "")))
+
+
+## reaction.anim — 말하는 초상의 짧은 동작(nod 끄덕 · shake_head 도리도리 · gasp 움찔 · strike_pose 앞으로 · sigh 가라앉음)
+func _anim(b: Control, anim: String) -> void:
+	var p0 := b.position
+	var tw := create_tween()
+	match anim:
+		"nod":
+			tw.tween_property(b, "position:y", p0.y + 14, 0.12)
+			tw.tween_property(b, "position:y", p0.y, 0.12)
+			tw.tween_property(b, "position:y", p0.y + 10, 0.1)
+			tw.tween_property(b, "position:y", p0.y, 0.1)
+		"shake_head":
+			for dx in [-14.0, 14.0, -10.0, 10.0, 0.0]:
+				tw.tween_property(b, "position:x", p0.x + dx, 0.06)
+		"gasp":
+			tw.tween_property(b, "position:y", p0.y - 26, 0.08)
+			tw.tween_property(b, "position:y", p0.y, 0.2)
+		"strike_pose":
+			var dir := 1.0 if p0.x + BUST.x / 2.0 < W / 2.0 else -1.0
+			tw.tween_property(b, "position:x", p0.x + 60.0 * dir, 0.1)
+			tw.tween_interval(0.25)
+			tw.tween_property(b, "position:x", p0.x, 0.2)
+		"sigh":
+			tw.tween_property(b, "position:y", p0.y + 18, 0.5)
+			tw.parallel().tween_property(b, "modulate", Color(0.8, 0.8, 0.85), 0.5)
+			tw.tween_property(b, "position:y", p0.y, 0.4)
+			tw.parallel().tween_property(b, "modulate", Color(1, 1, 1), 0.4)
+		_:
+			tw.kill()
 
 
 func _set_name(nm: String, col: Color) -> void:
@@ -246,6 +312,11 @@ func _process(delta: float) -> void:
 func _finish_typing() -> void:
 	typing = false
 	text_lbl.visible_characters = -1
+	var fu := String(DialogueSystem.reaction(last_line).get("follow_up", "")) if not showing_result else ""
+	var gl := DialogueSystem.glossary_note(last_line) if not showing_result else ""
+	follow_lbl.text = "
+".join(PackedStringArray(["↳ " + fu] if fu != "" else []) + PackedStringArray([gl] if gl != "" else []))
+	follow_lbl.visible = follow_lbl.text != ""
 
 
 func _advance() -> void:

@@ -1,0 +1,1226 @@
+{
+ "_pack": "quest_pack",
+ "route_autofix": true,
+ "_about": "tools/import_quest_pack.py 생성 — 권역 설화·역사 이벤트(누구에게나 열림)",
+ "events": [
+  {
+   "id": "ev_jeolla_byeokgolje",
+   "type": "event",
+   "name": "벽골제의 쌍룡과 단야 낭자",
+   "lore": "설화",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_07",
+    "rank_min": 1,
+    "solar_terms": [
+     "망종",
+     "하지",
+     "소서"
+    ]
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "마을 장정들이 힘을 합쳐 간신히 벽골제 제방 유실을 막아냈다."
+   },
+   "codex": "우리나라 최고(最古)의 저수지 김제 벽골제 축조와 청룡·백룡의 싸움 속에서 제방을 지킨 단야 낭자의 설화.",
+   "stages": [
+    {
+     "node": "ND_07_TOWN_GIMJEGUNBYEOKGOLJECHISO",
+     "action": "talk",
+     "text": "김제 벽골제 치소. 장마철 큰물이 불어나 제방이 무너질 위기다. 청룡과 백룡의 싸움 전설이 전해진다.",
+     "dialogue": {
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:official:벽골제 관리인",
+        "role_type": "npc",
+        "text": "이곳 벽골제는 청룡과 백룡의 싸움 전설이 서린 저수지요. 장마철 큰물이 불어 제방이 무너질 지경이오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_water_drop",
+         "anim": "gasp",
+         "follow_up": "관리인이 제방을 바라보며 걱정하는 표정을 짓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "강물이 흐르는 벽골제 치소, 제방 위에 걱정하는 관리인의 모습."
+        },
+        "scene_desc": "벽골제 치소에서 강물이 멋지게 쏟아지고, 제방이 흔들리는 모습."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:official:벽골제 관리인",
+        "role_type": "npc",
+        "text": "옛날 전설에 따르면, 청룡과 백룡이 싸우던 중 단야 낭자가 제방을 지켜내셨소. 그 유적을 찾아가서 도움을 받으실 수 있을 것이오.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_drum_hit",
+         "anim": "nod",
+         "follow_up": "관리인이 제방을 가리키며 주인공에게 조언한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "강물이 흐르는 벽골제 치소, 제방 위에 걱정하는 관리인의 모습."
+        },
+        "scene_desc": "벽골제 치소에서 강물이 멋지게 쏟아지고, 제방이 흔들리는 모습."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "전설의 단야 낭자가 실제로 존재했을까요? 그 유적을 찾아볼게요.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "주인공이 관리인을 바라보며 의지를 다잡는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "강물이 흐르는 벽골제 치소, 제방 위에 걱정하는 관리인의 모습."
+        },
+        "scene_desc": "벽골제 치소에서 강물이 멋지게 쏟아지고, 제방이 흔들리는 모습."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_TOWN_GIMJEGUNBYEOKGOLJECHISO",
+     "action": "choice",
+     "text": "수문을 열어 물길을 다스릴 방도를 정한다.",
+     "choices": [
+      {
+       "id": "nong",
+       "text": "〔농(農) 2〕 수리 원리에 따라 수문 수위를 단계적으로 조절한다.",
+       "req": {
+        "knowledge": {
+         "nong": 2
+        }
+       },
+       "effects": {
+        "knowledge_xp": {
+         "nong": 40
+        }
+       }
+      },
+      {
+       "id": "pay",
+       "text": "〔엽전 80냥〕 석공과 인부를 고용해 제방 둑을 보강한다.",
+       "req": {
+        "money": 80
+       },
+       "effects": {
+        "money": -80,
+        "knowledge_xp": {
+         "gong": 25
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "lines": [
+       {
+        "line_id": "ln_04",
+        "who": "npc:official:벽골제 관리인",
+        "role_type": "npc",
+        "text": "이제 물길을 다스리는 수문을 열어야 하오. 수리 원리에 따라 단계적으로 조절하면 안전할 것이오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_hit",
+         "anim": "nod",
+         "follow_up": "관리인이 수문을 가리키며 말을 이어간다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "관리인이 수문을 가리키며, 주변에 물이 흐르고 있는 저수지가 보인다."
+        },
+        "scene_desc": "벽골제 치소의 중앙에 수문이 위치해 있으며, 물이 흐르는 소리가 들린다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:official:벽골제 관리인",
+        "role_type": "npc",
+        "text": "또한 제방을 더 튼튼하게 만들려면 석공과 인부를 고용해 둑을 보강해야 하오. 80냥이 필요하니, 준비해 주소서.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "shake_head",
+         "follow_up": "관리인이 손을 흔들며 경계감을 드러낸다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "관리인이 제방을 바라보며, 물이 흐르는 저수지와 둑의 위태로운 모습이 보인다."
+        },
+        "scene_desc": "벽골제의 제방이 물에 닿아 위태로워 보이며, 관리인이 걱정스러운 표정으로 있다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "수문을 열고 제방을 튼튼하게 할 수 있는 방법을 알아볼게요. 전설의 단야 낭자의 유적을 찾아가야겠어요.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "주인공이 관리인에게 고개를 끄덕이며 전설을 향한 의지를 드러낸다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 관리인과 대화하며, 전설을 향한 의지를 드러내고 있다."
+        },
+        "scene_desc": "주인공이 관리인의 말을 듣고, 전설을 향한 결심을 한다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_TOWN_GIMJEGUNBYEOKGOLJECHISO",
+     "action": "minigame",
+     "text": "물길을 잠재우는 수호 부적을 획순대로 그린다.",
+     "minigame": "mg_talisman_stroke",
+     "dialogue": {
+      "lines": [
+       {
+        "line_id": "ln_07",
+        "who": "npc:official:벽골제 관리인",
+        "role_type": "npc",
+        "text": "물길을 잠재우는 부적을 그려야 하오. 단야 낭자가 쌍룡을 막은 그 그림을 따라 그리시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_hit",
+         "anim": "nod",
+         "follow_up": "관리인이 부적 그림을 보여주며 설명한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "벽골제 치소의 마을에서 관리인이 부적 그림을 보여주며 설명하는 장면."
+        },
+        "scene_desc": "벽골제 치소의 마을에서 관리인이 부적 그림을 보여주며 설명하고 있다."
+       },
+       {
+        "line_id": "ln_08",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "단야 낭자의 전설을 따라 부적을 그려야겠어요. 제방을 지키는 방법을 배우고 싶어요.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "주인공이 관리인 앞에서 고개를 끄덕이며 부적 그림을 보고 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "벽골제 치소의 마을에서 관리인과 주인공이 부적 그림을 보며 대화하는 장면."
+        },
+        "scene_desc": "벽골제 치소의 마을에서 관리인과 주인공이 부적 그림을 보며 대화하고 있다."
+       },
+       {
+        "line_id": "ln_09",
+        "who": "npc:official:벽골제 관리인",
+        "role_type": "npc",
+        "text": "정확한 그림을 그려야 제방이 튼튼해지오. 한 번 더 신중하게 그려 보시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "shake_head",
+         "follow_up": "관리인이 부적 그림을 다시 보여주며 주의를 당부한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "벽골제 치소의 마을에서 관리인이 부적 그림을 보여주며 주의를 당부하는 장면."
+        },
+        "scene_desc": "벽골제 치소의 마을에서 관리인이 부적 그림을 보여주며 주의를 당부하고 있다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_10",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "부적을 그릴 준비가 되었어요. 단야 낭자의 전설을 따라 그려야 할 거예요.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "주인공이 부적 그림을 준비하면서 자세를 갖춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "벽골제 치소의 마을에서 주인공이 부적 그림을 준비하고 있는 장면."
+        },
+        "scene_desc": "벽골제 치소의 마을에서 주인공이 부적 그림을 준비하고 있다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_11",
+        "who": "npc:official:벽골제 관리인",
+        "role_type": "npc",
+        "text": "아주 잘 그렸구려! 이 부적을 이용하여 제방을 지키겠소. 물길이 잠재울 것이오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_drum_hit",
+         "anim": "nod",
+         "follow_up": "관리인이 주인공의 그림을 감상하며 환한 미소를 짓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "벽골제 치소의 마을에서 관리인이 주인공의 부적 그림을 감상하고 있는 장면."
+        },
+        "scene_desc": "벽골제 치소의 마을에서 관리인이 주인공의 부적 그림을 감상하고 있다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_12",
+        "who": "npc:official:벽골제 관리인",
+        "role_type": "npc",
+        "text": "다시 해보시오. 단야 낭자의 전설을 따라 그려야 제방이 튼튼해진다는 말이오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "shake_head",
+         "follow_up": "관리인이 부적 그림을 다시 보여주며 주의를 당부한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "벽골제 치소의 마을에서 관리인이 주인공에게 부적 그림을 다시 보여주고 있는 장면."
+        },
+        "scene_desc": "벽골제 치소의 마을에서 관리인이 주인공에게 부적 그림을 다시 보여주고 있다."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ev_jeolla_osu_dog",
+   "type": "event",
+   "name": "오수역의 불길을 막은 의로운 개",
+   "lore": "설화",
+   "tier": 1,
+   "trigger": {
+    "region": "MAP_07",
+    "rank_min": 1
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "역졸들이 불을 끄고 오수역 마구간을 복구했다."
+   },
+   "codex": "술에 취해 들판에 잠든 주인을 구하려 온몸에 물을 적셔 산불을 끈 의견(義犬) 설화. 지명 '오수(獒樹)'의 유래.",
+   "stages": [
+    {
+     "node": "ND_07_STATION_OSUYEOK",
+     "action": "talk",
+     "text": "오수역 주막에서 주인을 위해 목숨을 바친 의로운 개와 지팡이가 나무가 된 의견비 이야기를 듣는다."
+    },
+    {
+     "node": "ND_07_STATION_OSUYEOK",
+     "action": "battle",
+     "text": "들불 소동을 틈타 역마를 노리는 화적패 졸개들을 물리친다.",
+     "waves": [
+      [
+       "en_bandit",
+       "en_bandit"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ev_jeolla_kongjwi_patjwi",
+   "type": "event",
+   "name": "전주 서문 밖 30리, 콩쥐와 착한 두꺼비",
+   "lore": "설화",
+   "tier": 1,
+   "trigger": {
+    "region": "MAP_07",
+    "rank_min": 1
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "마을 동물들과 선녀의 도움으로 콩쥐가 무사히 잔치에 다녀왔다."
+   },
+   "codex": "전북 완주·전주 일대에 전승되는 한국 대표 전래동화 《콩쥐팥쥐전》 설화. 권선징악과 협동의 가치를 전한다.",
+   "stages": [
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "talk",
+     "text": "전주 감영 서문 밖 들판에서 밑 빠진 독과 거친 돌밭 때문에 울고 있는 착한 콩쥐를 만난다."
+    },
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "choice",
+     "text": "두꺼비와 검은 소를 도와 콩쥐의 일손을 거든다.",
+     "choices": [
+      {
+       "id": "gong",
+       "text": "〔공(工) 1〕 찰흙으로 깨진 독의 틈을 단단히 메워 두꺼비를 돕는다.",
+       "req": {
+        "knowledge": {
+         "gong": 1
+        }
+       },
+       "effects": {
+        "knowledge_xp": {
+         "gong": 30
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농(農) 1〕 검은 소와 함께 돌밭을 고르고 씨앗을 뿌린다.",
+       "req": {
+        "knowledge": {
+         "nong": 1
+        }
+       },
+       "effects": {
+        "knowledge_xp": {
+         "nong": 30
+        }
+       }
+      }
+     ]
+    },
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "deliver",
+     "text": "잔치에 갈 수 있도록 고운 신발(짚신 또는 비단 짚신)을 전해 준다.",
+     "item": "eq_s1_jipsin",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "ev_jeolla_jeonjusago_silrok",
+   "type": "event",
+   "name": "목숨 걸고 지킨 조선왕조실록 (안의·손홍록)",
+   "lore": "역사",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_07",
+    "rank_min": 2
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "전주 선비 안의와 손홍록이 내장산 은적암으로 실록을 옮겨 무사히 지켜냈다."
+   },
+   "codex": "1592년 임진왜란 속에서도 전주 선비 안의·손홍록이 목숨을 바쳐 유일하게 남은 《조선왕조실록》 전주사고본을 지켜낸 감동 실화.",
+   "stages": [
+    {
+     "node": "ND_07_SEOWON_JEONJUGYEONGGIJEON",
+     "action": "talk",
+     "text": "전주 경기전. 한양·충주·성주 사고가 모두 불타고 오직 전주사고본만이 남은 절체절명의 위기다."
+    },
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "deliver",
+     "text": "실록과 태조 어진을 안전하게 싸기 위해 전주 한지를 조달한다.",
+     "item": "sp_jeonju_hanji",
+     "qty": 3
+    },
+    {
+     "node": "ND_07_TOWN_JEONGEUP",
+     "action": "battle",
+     "text": "내장산 암자로 실록을 옮기는 길목을 가로막는 약탈대를 격퇴한다.",
+     "waves": [
+      [
+       "en_bandit",
+       "en_bandit"
+      ],
+      [
+       "en_galjae_bandit"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ev_jeolla_yeongsan_skates",
+   "type": "event",
+   "name": "영산포 홍어장수 문순득의 표류기",
+   "lore": "역사",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 1
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "문순득이 고향 우이도로 돌아가 정약전에게 표류기를 구술했다."
+   },
+   "codex": "우이도 홍어장수 문순득이 유구국·필리핀·마카오를 표류하고 3년 만에 살아서 돌아온 실화. 정약전의 《표해시말》의 모델.",
+   "stages": [
+    {
+     "node": "ND_08_STATION_YEONGSANPOJOCHANGYEOKCHAM",
+     "action": "talk",
+     "text": "영산포 조창 역참에서 먼 남쪽 나라들을 표류하고 살아 돌아온 상인 문순득의 기적 같은 항해담을 듣는다."
+    },
+    {
+     "node": "ND_08_CITY_NAJUMOK",
+     "action": "choice",
+     "text": "문순득의 낯선 화폐와 항해 지식을 어떻게 활용할까?",
+     "choices": [
+      {
+       "id": "sang",
+       "text": "〔상(商) 2〕 유구국·여송의 무역 시세와 항해술을 기록해 상업에 응용한다.",
+       "req": {
+        "knowledge": {
+         "sang": 2
+        }
+       },
+       "effects": {
+        "knowledge_xp": {
+         "sang": 45
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사(史) 2〕 강진의 정약용 형제에게 전해 《표해시말》 편찬을 돕는다.",
+       "req": {
+        "knowledge": {
+         "sa": 2
+        }
+       },
+       "effects": {
+        "knowledge_xp": {
+         "sa": 45
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ev_jeolla_jindo_ssitgim",
+   "type": "event",
+   "name": "진도 씻김굿과 울돌목의 진혼곡",
+   "lore": "설화",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 2,
+    "time": "NIGHT_ONLY"
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "진도 당골들이 합동 씻김굿을 올려 울돌목 바다의 원혼을 달랬다."
+   },
+   "codex": "망자의 한을 씻어 극락왕생을 비는 국가무형유산 진도 씻김굿과 명량 울돌목의 진혼 설화.",
+   "stages": [
+    {
+     "node": "ND_08_SHRINE_JINDOSSITGIMGUTDANGGOLPAN",
+     "action": "minigame",
+     "text": "진도 씻김굿 당골판에서 무가 장단에 맞춰 넋건지기 제의를 올린다.",
+     "minigame": "mg_jeonggan"
+    },
+    {
+     "node": "ND_08_WRECK_MYEONGRYANGULDOLMOK",
+     "action": "talk",
+     "text": "명량 울돌목의 거친 물살이 잠잠해지며 바다 위 뱃길의 가호를 얻는다."
+    }
+   ]
+  },
+  {
+   "id": "ev_jeolla_gurye_unjoru",
+   "type": "event",
+   "name": "구례 운조루의 쌀뒤주 '타인능해'",
+   "lore": "역사",
+   "tier": 1,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 1
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "구례현 아전이 흉년 구휼미를 풀어 마을의 굶주림을 달랬다."
+   },
+   "codex": "노블레스 오블리주의 상징 구례 운조루 '타인능해(他人能解)' 쌀뒤주 실화.",
+   "stages": [
+    {
+     "node": "ND_08_TOWN_GURYEHYEONCHISO",
+     "action": "talk",
+     "text": "구례현 치소. 흉년마다 가난한 이웃이 누구든 쌀을 퍼 갈 수 있도록 아래에 구멍을 뚫어 둔 운조루 쌀뒤주 이야기를 듣는다."
+    },
+    {
+     "node": "ND_08_TOWN_GURYEHYEONCHISO",
+     "action": "deliver",
+     "text": "쌀뒤주에 백미 한 말을 보태어 어려운 이웃들과 나눈다.",
+     "item": "food_rice_mal",
+     "qty": 2
+    }
+   ]
+  },
+  {
+   "id": "ev_chungcheong_ondal",
+   "type": "event",
+   "name": "단양 온달산성의 별 — 바보 온달과 평강공주",
+   "lore": "설화",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_05",
+    "rank_min": 1
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "단양 고을 사람들이 온달 장군과 평강공주의 충정을 기려 사당을 지었다."
+   },
+   "codex": "편견을 딛고 사랑과 노력으로 나라의 영웅이 된 온달 장군과 평강공주의 감동 설화.",
+   "stages": [
+    {
+     "node": "ND_05_TOWN_DANYANG",
+     "action": "talk",
+     "text": "단양 치소 주막. 평강공주가 가난한 나무꾼 온달을 지극한 믿음으로 가르쳐 명장으로 키운 이야기를 듣는다."
+    },
+    {
+     "node": "ND_05_FORT_DANYANGONDALSANSEONG",
+     "action": "battle",
+     "text": "남한강 아단성(온달산성)을 침범한 적병들을 온달 장군과 함께 격퇴한다!",
+     "waves": [
+      [
+       "en_bandit",
+       "en_bandit"
+      ],
+      [
+       "en_galjae_bandit"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ev_chungcheong_domi_wife",
+   "type": "event",
+   "name": "백제 도미 부부의 지조와 천성포의 배",
+   "lore": "설화",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_06",
+    "rank_min": 1
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "보령 어민들이 도미 부부에게 배와 양식을 내어 주어 무사히 건너가게 도왔다."
+   },
+   "codex": "권력의 협박 앞에서도 지혜와 사랑으로 부부의 신의를 지켜낸 《삼국사기》 열전 설화.",
+   "stages": [
+    {
+     "node": "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
+     "action": "talk",
+     "text": "공주 감영에서 왕의 시험을 지혜롭게 넘겼으나 눈을 잃고 조각배에 실려 떠내려간 도미의 사연을 듣는다."
+    },
+    {
+     "node": "ND_06_TOWN_BORYEONGHYEONCHUNGCHEONGSUYEONGSEONG",
+     "action": "deliver",
+     "text": "갯벌에서 남편을 찾아 헤매는 도미 부인에게 백미 한 말을 건넨다.",
+     "item": "food_rice_mal",
+     "qty": 2
+    },
+    {
+     "node": "ND_06_TOWN_TAEAN",
+     "action": "talk",
+     "text": "태안 천성포 갈대숲에서 도미 부부가 기적처럼 재회하여 새 삶을 찾아 떠난다."
+    }
+   ]
+  },
+  {
+   "id": "ev_chungcheong_seodong",
+   "type": "event",
+   "name": "마를 캐던 소년 서동, 백제 무왕이 되다",
+   "lore": "설화",
+   "tier": 1,
+   "trigger": {
+    "region": "MAP_06",
+    "rank_min": 1
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "부여 장터 아이들의 서동요 노랫소리가 서라벌까지 퍼져 나갔다."
+   },
+   "codex": "지혜와 용기로 신분의 벽을 넘어 백제 제30대 무왕이 된 서동(맛동)의 입지전적 설화.",
+   "stages": [
+    {
+     "node": "ND_06_TOWN_BUYEO",
+     "action": "talk",
+     "text": "부여 남쪽 못가에서 홀어머니를 모시며 마를 캐던 소년 서동이 아이들에게 '서동요'를 가르치는 모습을 본다."
+    },
+    {
+     "node": "ND_06_TOWN_BUYEO",
+     "action": "choice",
+     "text": "서동의 밭에서 나온 황금 덩어리와 마 수확을 어떻게 도울까?",
+     "choices": [
+      {
+       "id": "nong",
+       "text": "〔농(農) 1〕 마 밭 개간을 거들어 수확을 돕는다.",
+       "req": {
+        "knowledge": {
+         "nong": 1
+        }
+       },
+       "effects": {
+        "knowledge_xp": {
+         "nong": 30
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사(士) 1〕 황금 덩어리를 용화산 지명법사에게 보낼 계책을 일러준다.",
+       "req": {
+        "knowledge": {
+         "sa": 1
+        }
+       },
+       "effects": {
+        "knowledge_xp": {
+         "sa": 30
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ev_chungcheong_yisunsin_baekui",
+   "type": "event",
+   "name": "아산 현충사의 맹세와 백의종군 길",
+   "lore": "역사",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_06",
+    "rank_min": 2
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "아산 고을 백성들이 눈물로 이순신 장군의 백의종군 행렬을 배웅했다."
+   },
+   "codex": "모진 고문과 어머니의 별세 속에서도 오직 나라와 백성을 위해 다시 칼을 쥔 이순신의 충효 실화.",
+   "stages": [
+    {
+     "node": "ND_06_SHRINE_ASANHYEONCHUNGSA",
+     "action": "talk",
+     "text": "아산 현충사와 이충무공 고택에서 청년 시절 무과를 준비하던 장군의 기개를 되새긴다."
+    },
+    {
+     "node": "ND_06_SPRING_ONYANGONCHEON",
+     "action": "deliver",
+     "text": "백의종군 길에 오른 장군의 행렬에 짚신과 건량을 보급한다.",
+     "item": "eq_s1_jipsin",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "ev_chungcheong_jikji",
+   "type": "event",
+   "name": "청주 흥덕사의 불꽃, 세계 최초 금속활자 직지",
+   "lore": "역사",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_05",
+    "rank_min": 2
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "흥덕사 승려들이 금속활자 경전 인출 작업을 무사히 마쳤다."
+   },
+   "codex": "구텐베르크보다 78년 앞서 1377년 청주 흥덕사에서 금속활자로 간행된 《직지심체요절》의 탄생 이야기.",
+   "stages": [
+    {
+     "node": "ND_05_CITY_CHEONGJUMOK",
+     "action": "talk",
+     "text": "청주목 서점에서 고려 우왕 때 흥덕사에서 쇠활자를 부어 경전을 찍어낸 비화를 듣는다."
+    },
+    {
+     "node": "ND_05_STUPA_CHEONGJUHEUNGDEOKSAJIJIKJISIMCHEYOJEOLINPAN",
+     "action": "minigame",
+     "text": "밀랍 활자 거푸집과 인판을 조판하는 슬라이딩 퍼즐을 맞춘다.",
+     "minigame": "mg_hanji_sliding"
+    }
+   ]
+  },
+  {
+   "id": "ev_gyeongsang_yeonorang",
+   "type": "event",
+   "name": "영일만의 해와 달 — 연오랑과 세오녀",
+   "lore": "설화",
+   "tier": 1,
+   "trigger": {
+    "region": "MAP_09",
+    "rank_min": 1
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "영일만 하늘에 다시 붉은 해와 은빛 달이 떠올랐다."
+   },
+   "codex": "고대 영일만(포항)의 태양·달 숭배 신화인 《삼국유사》 연오랑 세오녀 설화.",
+   "stages": [
+    {
+     "node": "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
+     "action": "talk",
+     "text": "영일 장기진 바닷가에서 연오랑과 세오녀가 바위를 타고 건너간 뒤 해와 달이 빛을 잃었다는 신화를 듣는다."
+    },
+    {
+     "node": "ND_09_CITY_GYEONGJUBU",
+     "action": "deliver",
+     "text": "세오녀가 짠 고운 비단(명주실)을 바쳐 하늘에 제사를 지낸다.",
+     "item": "mat_silk_thread",
+     "qty": 2
+    }
+   ]
+  },
+  {
+   "id": "ev_gyeongsang_manpasikjeok",
+   "type": "event",
+   "name": "동해의 피리 소리 — 만파식적과 문무대왕",
+   "lore": "설화",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_09",
+    "rank_min": 2
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "동해의 거센 파도가 잔잔해지며 뱃길이 열렸다."
+   },
+   "codex": "모든 근심과 파도를 잠재우는 신라의 보물 피리 만파식적과 문무대왕의 호국 정신.",
+   "stages": [
+    {
+     "node": "ND_09_SCENIC_GYEONGJUMUNMUWANGREUNG",
+     "action": "minigame",
+     "text": "동해 대왕암 앞에서 만파식적의 맑은 피리 소리를 울린다.",
+     "minigame": "mg_jeonggan"
+    },
+    {
+     "node": "ND_09_TEMPLE_BULGUKSA",
+     "action": "talk",
+     "text": "파도와 역병이 가라앉고 신라 동해안의 평화가 이어진다."
+    }
+   ]
+  },
+  {
+   "id": "ev_gyeongsang_suro_heo",
+   "type": "event",
+   "name": "구지가의 노래 — 김수로왕과 허황옥의 만남",
+   "lore": "설화",
+   "tier": 1,
+   "trigger": {
+    "region": "MAP_10",
+    "rank_min": 1
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "김해 나루터에 왕비의 배가 무사히 닿아 혼례 잔치가 열렸다."
+   },
+   "codex": "가야 건국 신화와 김수로왕·허황옥의 국제 혼인 설화를 다룬 역사 이벤트.",
+   "stages": [
+    {
+     "node": "ND_10_SCENIC_GIMHAEGUJIBONGSUROWANGREUNGBI",
+     "action": "talk",
+     "text": "김해 구지봉에서 여섯 황금알이 내려온 가락국 건국 신화를 듣는다."
+    },
+    {
+     "node": "ND_10_TOMB_GIMHAESUROWANGREUNG",
+     "action": "deliver",
+     "text": "허황옥 공주 일행을 맞이할 작설차와 예물을 준비한다.",
+     "item": "sp_hadong_jakseol",
+     "qty": 2
+    }
+   ]
+  },
+  {
+   "id": "ev_gyeongsang_jinju_nongae",
+   "type": "event",
+   "name": "진주성의 붉은 가락지 — 논개와 영남 의병의 약속",
+   "lore": "역사",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_10",
+    "rank_min": 2
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "진주성 의병들의 분전으로 남강 일대의 평화가 지켜졌다."
+   },
+   "codex": "1592~1593년 임진왜란 진주성 혈전과 남강 의암에서 순국한 논개의 감동 실화.",
+   "stages": [
+    {
+     "node": "ND_10_SCENIC_JINJUCHOKSEOKRU",
+     "action": "talk",
+     "text": "진주성 촉석루 아래 남강 의암에서 백성을 위해 몸을 던진 의기 논개의 충절을 기린다."
+    },
+    {
+     "node": "ND_10_CITY_JINJUMOK",
+     "action": "battle",
+     "text": "진주성 외곽을 위협하는 왜구·약탈 잔당을 격퇴한다.",
+     "waves": [
+      [
+       "en_pirate",
+       "en_bandit"
+      ],
+      [
+       "en_galjae_bandit"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ev_gangwon_pheasant_bell",
+   "type": "event",
+   "name": "치악산 상원사의 은혜 갚은 꿩과 종소리",
+   "lore": "설화",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_04",
+    "rank_min": 1
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "새벽녘 맑은 종소리가 치악산을 울리며 구렁이 요괴가 물러갔다."
+   },
+   "codex": "목숨을 구해준 선비의 은혜를 갚기 위해 제 머리로 종을 울린 치악산 꿩의 감동 설화.",
+   "stages": [
+    {
+     "node": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+     "action": "talk",
+     "text": "원주에서 구렁이에게 잡히려던 꿩을 구해 준 선비가 밤중에 보복을 당할 위기에 처했다는 이야기를 듣는다."
+    },
+    {
+     "node": "ND_04_TEMPLE_WONJUCHIAKSANSANGWONSA",
+     "action": "battle",
+     "text": "치악산 상원사에서 구렁이 요괴 무리를 물리치고 선비를 구한다!",
+     "waves": [
+      [
+       "en_dokkaebi",
+       "en_dokkaebi_small"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ev_gangwon_danjong_yeongwol",
+   "type": "event",
+   "name": "영월 청령포의 어린 임금 단종과 호장 엄흥도",
+   "lore": "역사",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_04",
+    "rank_min": 2
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "영월 고을 백성들이 장릉의 소나무 숲을 지키며 어린 임금의 넋을 기렸다."
+   },
+   "codex": "권력의 위협 앞에서도 인간의 도리와 충절을 지킨 영월 호장 엄흥도와 단종의 감동 실화.",
+   "stages": [
+    {
+     "node": "ND_04_TOWN_YEONGWOL",
+     "action": "talk",
+     "text": "영월 청령포 유배지와 호장 엄흥도가 목숨을 걸고 단종을 장릉에 모신 충절의 이야기를 듣는다."
+    },
+    {
+     "node": "ND_04_TOMB_YEONGWOLJANGREUNG",
+     "action": "deliver",
+     "text": "영월 장릉에 올릴 정성스러운 곡식과 제물을 준비한다.",
+     "item": "food_rice_mal",
+     "qty": 2
+    }
+   ]
+  },
+  {
+   "id": "ev_gangwon_jeongseon_arirang",
+   "type": "event",
+   "name": "정선 아우라지의 애달픈 뱃사공과 아라리",
+   "lore": "설화",
+   "tier": 1,
+   "trigger": {
+    "region": "MAP_04",
+    "rank_min": 1
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "아우라지 강물 위로 구성진 아라리 노랫가락이 울려 퍼졌다."
+   },
+   "codex": "한국 민요의 뿌리 정선아리랑의 탄생 배경이 된 아우라지 나루터 설화.",
+   "stages": [
+    {
+     "node": "ND_04_TOWN_JEONGSEON",
+     "action": "minigame",
+     "text": "정선 아우라지 뗏목 장단에 맞춰 정선아리랑 리듬을 맞춘다.",
+     "minigame": "mg_jeonggan"
+    },
+    {
+     "node": "ND_04_TOWN_JEONGSEON",
+     "action": "talk",
+     "text": "강 건너 님을 그리워하던 마음과 뗏목사공들의 삶의 노래를 되새긴다."
+    }
+   ]
+  },
+  {
+   "id": "ev_gyeonggi_namhansanseong",
+   "type": "event",
+   "name": "남한산성 수어장대의 겨울 밤과 백성의 항전",
+   "lore": "역사",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_02",
+    "rank_min": 2
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "성벽 위의 수군과 백성들이 굳건히 남한산성을 지켜냈다."
+   },
+   "codex": "혹한의 겨울 속에서도 나라의 자존과 백성의 삶을 지키려 했던 남한산성 항전의 역사.",
+   "stages": [
+    {
+     "node": "ND_02_FORT_NAMHANSANSEONG",
+     "action": "talk",
+     "text": "남한산성 수어장대에 올라 한겨울 성곽과 산하를 굽어보며 항전의 뜻을 새긴다."
+    },
+    {
+     "node": "ND_02_FORT_NAMHANSANSEONG",
+     "action": "battle",
+     "text": "산성 보급로를 노리는 약탈 무리를 격퇴한다.",
+     "waves": [
+      [
+       "en_bandit",
+       "en_bandit"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ev_gyeonggi_haengju_apron",
+   "type": "event",
+   "name": "행주산성의 돌비와 치마폭의 용기",
+   "lore": "역사",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_01",
+    "rank_min": 1
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "권율 장군과 행주산성 군민들이 힘을 모아 대첩의 승리를 거두었다."
+   },
+   "codex": "1593년 임진왜란 3대 대첩 중 하나인 행주대첩과 아녀자·백성들의 헌신이 깃든 감동 실화.",
+   "stages": [
+    {
+     "node": "ND_01_FORT_GOYANGHAENGJUSANSEONG",
+     "action": "talk",
+     "text": "고양 행주산성에서 권율 장군의 지휘와 치마폭에 돌을 날라 성벽을 지킨 백성들의 이야기를 듣는다."
+    },
+    {
+     "node": "ND_01_FORT_GOYANGHAENGJUSANSEONG",
+     "action": "deliver",
+     "text": "성벽 수비군에게 화살·돌 보급용 곡식(건량)을 전한다.",
+     "item": "food_geonryang",
+     "qty": 3
+    }
+   ]
+  },
+  {
+   "id": "ev_gyeonggi_hunmin_day",
+   "type": "event",
+   "name": "집현전 학자들과 훈민정음 창제의 비밀",
+   "lore": "역사",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_02",
+    "rank_min": 2
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "훈민정음 창제 원리가 정리되어 백성들에게 널리 전해졌다."
+   },
+   "codex": "모든 백성이 쉽게 글을 익혀 자신의 뜻을 펼치도록 훈민정음을 창제한 세종대왕과 집현전 학자들의 이야기.",
+   "stages": [
+    {
+     "node": "ND_02_SEOWON_HUNMINJEONGEUMHAERYEBONGANSONGBON",
+     "action": "minigame",
+     "text": "초성·중성·종성 자모 원리를 맞추는 퍼즐을 푼다.",
+     "minigame": "mg_hanji_sliding"
+    },
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "talk",
+     "text": "백성을 아끼는 애민 정신이 담긴 한글 창제의 의미를 되새긴다."
+    }
+   ]
+  },
+  {
+   "id": "ev_hwanghae_simcheong",
+   "type": "event",
+   "name": "인당수의 연꽃과 효녀 심청의 귀환",
+   "lore": "설화",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_12",
+    "rank_min": 1
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "용왕의 은혜와 마을 사람들의 도움으로 심학규가 광명의 기쁨을 되찾았다."
+   },
+   "codex": "지극한 효심으로 바다에 몸을 던진 심청이 용궁의 도움으로 돌아와 눈먼 아버지의 눈을 뜨게 한 감동 설화.",
+   "stages": [
+    {
+     "node": "ND_12_CITY_HAEJUMOK",
+     "action": "talk",
+     "text": "해주목 포구에서 공양미 삼백 석을 마련하려던 효녀 심청의 사연과 바닷길 전설을 듣는다."
+    },
+    {
+     "node": "ND_12_SCENIC_HAEJUGUWOLSANSAMSEONGSA",
+     "action": "deliver",
+     "text": "구월산 성소에서 심학규 어르신을 위한 구황 양식(백미 한 말)을 전한다.",
+     "item": "food_rice_mal",
+     "qty": 2
+    }
+   ]
+  },
+  {
+   "id": "ev_hwanghae_bongsantalk",
+   "type": "event",
+   "name": "봉산탈춤 마당의 풍자와 해학",
+   "lore": "설화",
+   "tier": 1,
+   "trigger": {
+    "region": "MAP_11",
+    "rank_min": 1
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "탈춤판의 신명 나는 가락 속에 고을 백성들이 한바탕 웃음을 나누었다."
+   },
+   "codex": "양반과 취발이·사당의 해학을 통해 고단한 삶을 위로하던 황해도 봉산탈춤 전통.",
+   "stages": [
+    {
+     "node": "ND_11_SHRINE_BONGSANTALCHUMSEONGHWANGDANG",
+     "action": "minigame",
+     "text": "봉산탈춤 장단에 맞춰 춤과 가락을 맞춘다.",
+     "minigame": "mg_jeonggan"
+    },
+    {
+     "node": "ND_11_CITY_HWANGJUMOK",
+     "action": "talk",
+     "text": "황주 장터에서 백성들의 웃음과 활기를 되살린다."
+    }
+   ]
+  },
+  {
+   "id": "ev_pyeongan_salsu_strategy",
+   "type": "event",
+   "name": "살수의 물길을 연 을지문덕의 지략",
+   "lore": "역사",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_13",
+    "rank_min": 2
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "고구려 수비군이 치밀한 기동 방어로 서북의 평화를 지켜냈다."
+   },
+   "codex": "수십만 대군을 맞아 지형과 물길을 활용한 고구려 살수대첩의 명승부 이야기.",
+   "stages": [
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "talk",
+     "text": "평양부에서 살수대첩의 유인 전술과 수공 계책에 담긴 지략을 되새긴다."
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "battle",
+     "text": "성곽 인근 약탈 부대를 기습으로 물리친다.",
+     "waves": [
+      [
+       "en_bandit",
+       "en_galjae_bandit"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ev_hamgyeong_six_forts",
+   "type": "event",
+   "name": "백두산에 돌을 갈아 다놓았느냐 — 6진 개척과 북방 수호",
+   "lore": "역사",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 2
+   },
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "6진 성곽과 둔전이 굳건히 자리 잡아 북방 백성들의 삶이 안정되었다."
+   },
+   "codex": "두만강 유역 6진 개척과 백성의 삶을 지키려 했던 북방 개척의 역사.",
+   "stages": [
+    {
+     "node": "ND_16_FORT_HOERYEONG6JIN",
+     "action": "talk",
+     "text": "회령 6진 개척지에서 두만강 물줄기와 성곽 방어선을 살펴보며 개척의 뜻을 기린다."
+    },
+    {
+     "node": "ND_16_FORT_HOERYEONG6JIN",
+     "action": "battle",
+     "text": "둔전 곡식과 초소를 노리는 약탈 무리를 물리친다.",
+     "waves": [
+      [
+       "en_bandit",
+       "en_galjae_bandit"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

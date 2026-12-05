@@ -1,6 +1,1340 @@
 {
  "_about": "overrides.py 자동 기록(되돌리기용). 직접 고치지 마세요.",
  "values": {
+  "row:cp_c63|tier": {
+   "orig": 2,
+   "set": 1
+  },
+  "row:cp_c63|start_tier": {
+   "orig": 2,
+   "set": 1
+  },
+  "row:cp_c63|hp": {
+   "orig": 110,
+   "set": 82
+  },
+  "row:cp_c63|atk": {
+   "orig": 16,
+   "set": 12
+  },
+  "row:cp_c63|def": {
+   "orig": 10,
+   "set": 7
+  },
+  "row:cp_c63|speed": {
+   "orig": 85,
+   "set": 84
+  },
+  "row:cp_c63|knowledge/seon": {
+   "orig": 1,
+   "set": 1
+  },
+  "row:cp_c63|knowledge/sa": {
+   "orig": 1,
+   "set": 0
+  },
+  "row:cp_c63|knowledge_add/seon": {
+   "orig": 1,
+   "set": 1
+  },
+  "row:cp_c63|knowledge_add/sa": {
+   "orig": 1,
+   "set": 0
+  },
+  "row:cp_c63|knowledge_per_promotion/seon": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": 1
+  },
+  "row:cp_c63|knowledge_per_promotion/sa": {
+   "orig": 1,
+   "set": 0
+  },
+  "row:cp_c63|primary_knowledge": {
+   "orig": "sa",
+   "set": "seon"
+  },
+  "row:cp_c63|recruit/min_rank": {
+   "orig": 2,
+   "set": 1
+  },
+  "row:cp_c63|recruit/route": {
+   "orig": [
+    "ND_15_CITY_BUKCHEONGDOHOBU",
+    "ND_15_TOWN_ANBYEONDOHOBUCHISO"
+   ],
+   "set": [
+    "ND_15_CITY_BUKCHEONGDOHOBU",
+    "ND_15_TOWN_ANBYEONDOHOBUCHISO"
+   ]
+  },
+  "row:cp_c63|recruit/condition": {
+   "orig": "선녀 환생 굴레와 화재 조난 극복 및 파랑새 인연 맺기",
+   "set": "선녀 환생 굴레와 화재 조난 극복 및 파랑새 인연 맺기"
+  },
+  "row:cp_c63|carry_bonus": {
+   "orig": 12,
+   "set": 10
+  },
+  "row:cp_c63|promotion": {
+   "orig": [
+    {
+     "id": "promo_cp_c63_3",
+     "tier": 3,
+     "name": "[숙향] 3등급 승급 — 강계 인풍루에서 만난 운명",
+     "lore": "숙향의 사연이 강계 인풍루로 이어진다. 숙향 파랑새 깃털에 얽힌 옛 인연을 찾아 이웃 고을까지 발걸음을 옮긴다.",
+     "min_rank": 3,
+     "trigger_node": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+     "requires": {
+      "in_party": true,
+      "knowledge": {
+       "sa": 3
+      }
+     },
+     "route": [
+      "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+      "ND_14_SHRINE_GANGGYEINPUNGRU",
+      "ND_15_SCENIC_GAEMAGOWONSAMSUGAPSAN"
+     ],
+     "steps": [
+      "1) 안변도호부 치소: 마을 사람들의 일을 거들며 솜씨를 보인다",
+      "2) 강계 인풍루: 제를 올려 신령의 뜻을 묻는다",
+      "3) 개마고원 삼수갑산: 절경 앞에서 마음을 비우고 수련한다"
+     ]
+    },
+    {
+     "id": "promo_cp_c63_4",
+     "tier": 4,
+     "name": "[숙향] 4등급 승급 — 위기와 반전",
+     "lore": "이름이 알려진 숙향에게 「선녀의 요지연(瑤池宴) 하례」를 온전히 펼칠 시험이 찾아온다. 묘향산 단군굴·온성 어사 순력기 고문서를 거치며 스스로를 증명해야 한다.",
+     "min_rank": 4,
+     "trigger_node": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+     "requires": {
+      "in_party": true,
+      "knowledge": {
+       "sa": 4
+      }
+     },
+     "route": [
+      "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+      "ND_13_SHRINE_MYOHYANGSANDANGUNGUL",
+      "ND_16_SCENIC_ONSEONGEOSASUNRYEOKGIGOMUNSEO"
+     ],
+     "steps": [
+      "1) 안변도호부 치소: 마을 사람들의 일을 거들며 솜씨를 보인다",
+      "2) 묘향산 단군굴: 제를 올려 신령의 뜻을 묻는다",
+      "3) 온성 어사 순력기 고문서: 절경 앞에서 마음을 비우고 수련한다"
+     ]
+    },
+    {
+     "id": "promo_cp_c63_5",
+     "tier": 5,
+     "name": "[숙향] 5등급 승급 — 대단원 — 경주 금관총 금관 및 금제관식",
+     "lore": "팔도를 두루 거쳐 경주 금관총 금관 및 금제관식에 이르러야 숙향의 서사가 완성된다. 《숙향전》의 주인공.",
+     "min_rank": 5,
+     "trigger_node": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+     "requires": {
+      "in_party": true,
+      "knowledge": {
+       "sa": 5
+      }
+     },
+     "route": [
+      "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+      "ND_16_SHRINE_ONSEONGYUWONBYEONBANGDOKKAEBIBANGMANGIMINGANSINANGPAE",
+      "ND_05_SCENIC_JECHEONJEOMMALDONGGULGUSEOKGISEOKGI",
+      "ND_09_SHRINE_GYEONGJUGEUMGWANCHONGGEUMGWANMITGEUMJEGWANSIK"
+     ],
+     "steps": [
+      "1) 안변도호부 치소: 마을 사람들의 일을 거들며 솜씨를 보인다",
+      "2) 온성 유원변방 도깨비 방망이 민간신앙패: 제를 올려 신령의 뜻을 묻는다",
+      "3) 제천 점말동굴 구석기 석기: 절경 앞에서 마음을 비우고 수련한다",
+      "4) 경주 금관총 금관 및 금제관식: 제를 올려 신령의 뜻을 묻는다"
+     ]
+    }
+   ],
+   "set": [
+    {
+     "id": "promo_cp_c63_2",
+     "tier": 2,
+     "name": "[숙향] 2등급 승급 — 이야기의 첫 대목",
+     "lore": "숙향은 안변도호부 치소에서 숙향 파랑새 깃털을 다시 꺼내 든다. 동행하며 쌓은 신뢰가 첫 시험으로 이어진다.",
+     "min_rank": 2,
+     "trigger_node": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+     "requires": {
+      "in_party": true,
+      "knowledge": {
+       "seon": 2
+      }
+     },
+     "route": [
+      "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+      "ND_15_STUPA_ANBYEONSEOKWANGSAHOJIMUNMITEUNGJINJEON"
+     ],
+     "steps": [
+      "1) 안변도호부 치소: 마을 사람들의 일을 거들며 솜씨를 보인다",
+      "2) 안변 고목 당산 신목 신위: 제를 올려 신령의 뜻을 묻는다"
+     ]
+    },
+    {
+     "id": "promo_cp_c63_3",
+     "tier": 3,
+     "name": "[숙향] 3등급 승급 — 강계 인풍루에서 만난 운명",
+     "lore": "숙향의 사연이 강계 인풍루로 이어진다. 숙향 파랑새 깃털에 얽힌 옛 인연을 찾아 이웃 고을까지 발걸음을 옮긴다.",
+     "min_rank": 3,
+     "trigger_node": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+     "requires": {
+      "in_party": true,
+      "knowledge": {
+       "seon": 3
+      }
+     },
+     "route": [
+      "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+      "ND_14_SHRINE_GANGGYEINPUNGRU",
+      "ND_15_SCENIC_GAEMAGOWONSAMSUGAPSAN"
+     ],
+     "steps": [
+      "1) 안변도호부 치소: 마을 사람들의 일을 거들며 솜씨를 보인다",
+      "2) 강계 인풍루: 제를 올려 신령의 뜻을 묻는다",
+      "3) 개마고원 삼수갑산: 절경 앞에서 마음을 비우고 수련한다"
+     ]
+    },
+    {
+     "id": "promo_cp_c63_4",
+     "tier": 4,
+     "name": "[숙향] 4등급 승급 — 위기와 반전",
+     "lore": "이름이 알려진 숙향에게 「선녀의 요지연(瑤池宴) 하례」를 온전히 펼칠 시험이 찾아온다. 묘향산 단군굴·온성 어사 순력기 고문서를 거치며 스스로를 증명해야 한다.",
+     "min_rank": 4,
+     "trigger_node": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+     "requires": {
+      "in_party": true,
+      "knowledge": {
+       "seon": 4
+      }
+     },
+     "route": [
+      "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+      "ND_13_SHRINE_MYOHYANGSANDANGUNGUL",
+      "ND_16_SCENIC_ONSEONGEOSASUNRYEOKGIGOMUNSEO"
+     ],
+     "steps": [
+      "1) 안변도호부 치소: 마을 사람들의 일을 거들며 솜씨를 보인다",
+      "2) 묘향산 단군굴: 제를 올려 신령의 뜻을 묻는다",
+      "3) 온성 어사 순력기 고문서: 절경 앞에서 마음을 비우고 수련한다"
+     ]
+    },
+    {
+     "id": "promo_cp_c63_5",
+     "tier": 5,
+     "name": "[숙향] 5등급 승급 — 대단원 — 경주 금관총 금관 및 금제관식",
+     "lore": "팔도를 두루 거쳐 경주 금관총 금관 및 금제관식에 이르러야 숙향의 서사가 완성된다. 《숙향전》의 주인공.",
+     "min_rank": 5,
+     "trigger_node": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+     "requires": {
+      "in_party": true,
+      "knowledge": {
+       "seon": 5
+      }
+     },
+     "route": [
+      "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+      "ND_16_SHRINE_ONSEONGYUWONBYEONBANGDOKKAEBIBANGMANGIMINGANSINANGPAE",
+      "ND_05_SCENIC_JECHEONJEOMMALDONGGULGUSEOKGISEOKGI",
+      "ND_09_SHRINE_GYEONGJUGEUMGWANCHONGGEUMGWANMITGEUMJEGWANSIK"
+     ],
+     "steps": [
+      "1) 안변도호부 치소: 마을 사람들의 일을 거들며 솜씨를 보인다",
+      "2) 온성 유원변방 도깨비 방망이 민간신앙패: 제를 올려 신령의 뜻을 묻는다",
+      "3) 제천 점말동굴 구석기 석기: 절경 앞에서 마음을 비우고 수련한다",
+      "4) 경주 금관총 금관 및 금제관식: 제를 올려 신령의 뜻을 묻는다"
+     ]
+    }
+   ]
+  },
+  "row:cp_jeju_simbang|tier": {
+   "orig": 1,
+   "set": 2
+  },
+  "row:cp_jeju_simbang|start_tier": {
+   "orig": 1,
+   "set": 2
+  },
+  "row:cp_jeju_simbang|knowledge/seon": {
+   "orig": 1,
+   "set": 1
+  },
+  "row:cp_jeju_simbang|knowledge/nong": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": 1
+  },
+  "row:cp_jeju_simbang|knowledge_add/seon": {
+   "orig": 1,
+   "set": 1
+  },
+  "row:cp_jeju_simbang|knowledge_add/nong": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": 1
+  },
+  "row:cp_jeju_simbang|recruit/min_rank": {
+   "orig": 1,
+   "set": 2
+  },
+  "row:cp_jeju_simbang|recruit/route": {
+   "orig": [
+    "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+    "ND_17_SCENIC_SEONGSANILCHULBONG"
+   ],
+   "set": [
+    "ND_17_TOWN_JEONGUIHYEON",
+    "ND_17_SCENIC_SEONGSANILCHULBONG"
+   ]
+  },
+  "row:cp_jeju_simbang|recruit/condition": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": "성산일출봉 영등바람을 가라앉히고 자청비 오곡 제의 완수"
+  },
+  "row:cp_jeju_simbang|promotion": {
+   "orig": [
+    {
+     "id": "promo_cp_jeju_simbang_2",
+     "tier": 2,
+     "name": "[탐라 심방] 2등급 승급 — 행장(行狀)의 첫 장",
+     "lore": "탐라 심방은 성산일출봉에서 손때 묻은 물건을 다시 꺼내 든다. 동행하며 쌓은 신뢰가 첫 시험으로 이어진다.",
+     "min_rank": 2,
+     "trigger_node": "ND_17_SCENIC_SEONGSANILCHULBONG",
+     "requires": {
+      "in_party": true,
+      "knowledge": {
+       "seon": 2
+      }
+     },
+     "route": [
+      "ND_17_SCENIC_SEONGSANILCHULBONG",
+      "ND_17_SHRINE_GUEOMRIDOLYEOMJEONBYEOTJIPSOGEUMSOT"
+     ],
+     "steps": [
+      "1) 성산일출봉: 절경 앞에서 마음을 비우고 수련한다",
+      "2) 구엄리 돌염전 볏짚 소금솥: 제를 올려 신령의 뜻을 묻는다"
+     ]
+    },
+    {
+     "id": "promo_cp_jeju_simbang_3",
+     "tier": 3,
+     "name": "[탐라 심방] 3등급 승급 — 나주 신촌리 금동관에 남은 자취",
+     "lore": "탐라 심방의 사연이 나주 신촌리 금동관으로 이어진다. 손때 묻은 물건에 얽힌 옛 인연을 찾아 이웃 고을까지 발걸음을 옮긴다.",
+     "min_rank": 3,
+     "trigger_node": "ND_17_SCENIC_SEONGSANILCHULBONG",
+     "requires": {
+      "in_party": true,
+      "knowledge": {
+       "seon": 3
+      }
+     },
+     "route": [
+      "ND_17_SCENIC_SEONGSANILCHULBONG",
+      "ND_08_SHRINE_NAJUSINCHONRIGEUMDONGGWAN",
+      "ND_17_SPRING_SANBANGSANTANSANONCHEON"
+     ],
+     "steps": [
+      "1) 성산일출봉: 절경 앞에서 마음을 비우고 수련한다",
+      "2) 나주 신촌리 금동관: 제를 올려 신령의 뜻을 묻는다",
+      "3) 산방산 탄산온천: 온천에서 몸과 기운을 다스린다"
+     ]
+    },
+    {
+     "id": "promo_cp_jeju_simbang_4",
+     "tier": 4,
+     "name": "[탐라 심방] 4등급 승급 — 「세경 오곡축원」 재현",
+     "lore": "이름이 알려진 탐라 심방에게 「세경 오곡축원」을 온전히 펼칠 시험이 찾아온다. 완도 보길도 세연정 윤선도 원림·산방산 탄산온천을 거치며 스스로를 증명해야 한다.",
+     "min_rank": 4,
+     "trigger_node": "ND_17_SCENIC_SEONGSANILCHULBONG",
+     "requires": {
+      "in_party": true,
+      "knowledge": {
+       "seon": 4
+      }
+     },
+     "route": [
+      "ND_17_SCENIC_SEONGSANILCHULBONG",
+      "ND_08_SHRINE_WANDOBOGILDOSEYEONJEONGYUNSEONDOWONRIM",
+      "ND_17_SPRING_SANBANGSANTANSANONCHEON"
+     ],
+     "steps": [
+      "1) 성산일출봉: 절경 앞에서 마음을 비우고 수련한다",
+      "2) 완도 보길도 세연정 윤선도 원림: 제를 올려 신령의 뜻을 묻는다",
+      "3) 산방산 탄산온천: 온천에서 몸과 기운을 다스린다"
+     ]
+    },
+    {
+     "id": "promo_cp_jeju_simbang_5",
+     "tier": 5,
+     "name": "[탐라 심방] 5등급 승급 — 안동 하회탈 및 병산탈에 새긴 이름",
+     "lore": "팔도를 두루 거쳐 안동 하회탈 및 병산탈에 이르러야 탐라 심방의 서사가 완성된다. ",
+     "min_rank": 5,
+     "trigger_node": "ND_17_SCENIC_SEONGSANILCHULBONG",
+     "requires": {
+      "in_party": true,
+      "knowledge": {
+       "seon": 5
+      }
+     },
+     "route": [
+      "ND_17_SCENIC_SEONGSANILCHULBONG",
+      "ND_08_SHRINE_JINDOSSITGIMGUTDANGGOLPAN",
+      "ND_10_SCENIC_MILYANGYEONGNAMRU",
+      "ND_09_SHRINE_ANDONGHAHOETALMITBYEONGSANTAL"
+     ],
+     "steps": [
+      "1) 성산일출봉: 절경 앞에서 마음을 비우고 수련한다",
+      "2) 진도 씻김굿 당골판: 제를 올려 신령의 뜻을 묻는다",
+      "3) 밀양 영남루: 절경 앞에서 마음을 비우고 수련한다",
+      "4) 안동 하회탈 및 병산탈: 제를 올려 신령의 뜻을 묻는다"
+     ]
+    }
+   ],
+   "set": [
+    {
+     "id": "promo_cp_jeju_simbang_3",
+     "tier": 3,
+     "name": "[탐라 심방] 3등급 승급 — 해남으로 건넌 오곡의 씨앗",
+     "lore": "탐라 심방이 제주 바닷길을 건너 해남과 진도 바닷가 백성들에게 자청비의 오곡 재배법과 축원을 전한다.",
+     "min_rank": 3,
+     "trigger_node": "ND_17_SCENIC_SEONGSANILCHULBONG",
+     "requires": {
+      "in_party": true,
+      "knowledge": {
+       "seon": 3
+      }
+     },
+     "route": [
+      "ND_17_SCENIC_SEONGSANILCHULBONG",
+      "ND_08_TOWN_HAENAM",
+      "ND_08_TOWN_JINDO"
+     ],
+     "steps": [
+      "1) 성산일출봉: 오곡 씨앗 주머니에 바닷바람을 담는다",
+      "2) 해남: 포구 백성에게 제주 보리·메밀 파종법을 나눈다",
+      "3) 진도: 바닷가 굿판에서 세경본풀이 장단을 올린다"
+     ]
+    },
+    {
+     "id": "promo_cp_jeju_simbang_4",
+     "tier": 4,
+     "name": "[탐라 심방] 4등급 승급 — 영산창 풍년 축원",
+     "lore": "남도의 곡창 나주 영산창에 이르러 가뭄과 수해를 막는 오곡 본풀이를 온전히 펼쳐 보인다.",
+     "min_rank": 4,
+     "trigger_node": "ND_17_SCENIC_SEONGSANILCHULBONG",
+     "requires": {
+      "in_party": true,
+      "knowledge": {
+       "seon": 4
+      }
+     },
+     "route": [
+      "ND_17_SCENIC_SEONGSANILCHULBONG",
+      "ND_08_TOWN_HAENAM",
+      "ND_08_CITY_NAJUMOK"
+     ],
+     "steps": [
+      "1) 성산일출봉: 요령을 정비하고 길을 나선다",
+      "2) 해남: 남해 바닷바람의 맥을 짚는다",
+      "3) 나주목: 영산강 백성들과 풍년 기원제를 올린다"
+     ]
+    },
+    {
+     "id": "promo_cp_jeju_simbang_5",
+     "tier": 5,
+     "name": "[탐라 심방] 5등급 승급 — 지상의 세경신 좌정",
+     "lore": "제주와 남도를 거쳐 전라감영까지 농사의 도리를 편 탐라 심방이 비로소 대심방의 경지에 오른다.",
+     "min_rank": 5,
+     "trigger_node": "ND_17_SCENIC_SEONGSANILCHULBONG",
+     "requires": {
+      "in_party": true,
+      "knowledge": {
+       "seon": 5
+      }
+     },
+     "route": [
+      "ND_17_SCENIC_SEONGSANILCHULBONG",
+      "ND_08_CITY_NAJUMOK",
+      "ND_07_TEMPLE_GEUMSANSA",
+      "ND_07_CITY_JEONJUJEONRAGAMYEONG"
+     ],
+     "steps": [
+      "1) 성산일출봉: 마지막 순례 채비를 마친다",
+      "2) 나주목: 남도 곡식 장터에 축복을 남긴다",
+      "3) 금산사: 산사의 선도 기운과 어우러져 심신을 가다듬는다",
+      "4) 전주 전라감영: 만백성의 풍년과 무사를 비는 대굿을 마친다"
+     ]
+    }
+   ]
+  },
+  "row:cp_c51|recruit/route": {
+   "orig": [
+    "ND_07_CITY_NAMWONDOHOBU",
+    "ND_07_CITY_JEONJUJEONRAGAMYEONG"
+   ],
+   "set": [
+    "ND_07_CITY_NAMWONDOHOBU",
+    "ND_07_CITY_JEONJUJEONRAGAMYEONG"
+   ]
+  },
+  "row:cp_c51|recruit/condition": {
+   "orig": "닥나무 찌기와 닥풀 쑤기 퀘스트",
+   "set": "닥나무 껍질(mat_mulberry) 채집 및 한지 발 뜨기 완료"
+  },
+  "row:cp_bobusang|recruit/route": {
+   "orig": [
+    "ND_07_CITY_NAMWONDOHOBU",
+    "ND_07_CITY_JEONJUJEONRAGAMYEONG"
+   ],
+   "set": [
+    "ND_07_CITY_NAMWONDOHOBU",
+    "ND_07_CITY_JEONJUJEONRAGAMYEONG"
+   ]
+  },
+  "row:cp_bobusang|recruit/condition": {
+   "orig": "세 도시에 걸친 특산물 무역 3회 완수",
+   "set": "세 도시에 걸친 특산물 무역 3회 완수"
+  },
+  "row:cp_c22|recruit/route": {
+   "orig": [
+    "ND_07_CITY_NAMWONDOHOBU",
+    "ND_07_CITY_JEONJUJEONRAGAMYEONG"
+   ],
+   "set": [
+    "ND_07_CITY_NAMWONDOHOBU",
+    "ND_07_CITY_JEONJUJEONRAGAMYEONG"
+   ]
+  },
+  "row:cp_c22|recruit/condition": {
+   "orig": "흉년 구휼미 100석 확보 및 빈민 구제 퀘스트 완수",
+   "set": "흉년 구휼미 확보 및 빈민 구제 완수"
+  },
+  "row:cp_c55|recruit/route": {
+   "orig": [
+    "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+    "ND_07_CITY_NAMWONDOHOBU"
+   ],
+   "set": [
+    "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+    "ND_07_CITY_NAMWONDOHOBU"
+   ]
+  },
+  "row:cp_c55|recruit/condition": {
+   "orig": "변학도의 수청 강요 거부 및 옥중 절개 지키기",
+   "set": "변학도 비리 장부 확보 및 암행어사 재판 통과 (cp_c55·cp_c56 연동)"
+  },
+  "row:cp_c57|recruit/route": {
+   "orig": [
+    "ND_08_CITY_GWANGJUMOK",
+    "ND_08_TOWN_GURYEHYEONCHISO"
+   ],
+   "set": [
+    "ND_08_CITY_GWANGJUMOK",
+    "ND_08_TOWN_GURYEHYEONCHISO"
+   ]
+  },
+  "row:cp_c57|recruit/condition": {
+   "orig": "다리 부러진 제비 치료 및 은혜 갚은 박씨 심기",
+   "set": "다리 부러진 제비 치료 및 구례 이웃 나눔 완수"
+  },
+  "row:cp_honggildong|recruit/route": {
+   "orig": [
+    "ND_07_CITY_NAMWONDOHOBU",
+    "ND_08_CITY_NAJUMOK",
+    "ND_08_TEMPLE_JANGSEONGBAEKYANGSA"
+   ],
+   "set": [
+    "ND_07_CITY_NAMWONDOHOBU",
+    "ND_08_CITY_NAJUMOK",
+    "ND_08_TEMPLE_JANGSEONGBAEKYANGSA"
+   ]
+  },
+  "row:cp_honggildong|recruit/condition": {
+   "orig": "탐관오리 율도미 압류 퀘스트 및 둔갑 분신술 8체 구별 시험 통과",
+   "set": "탐관오리 율도미 압류 및 둔갑 분신술 시험 통과"
+  },
+  "row:cp_jeongyakyong|recruit/route": {
+   "orig": [
+    "ND_07_CITY_NAMWONDOHOBU",
+    "ND_08_CITY_NAJUMOK",
+    "ND_08_TOWN_GANGJINHYEONCHISO"
+   ],
+   "set": [
+    "ND_07_CITY_NAMWONDOHOBU",
+    "ND_08_CITY_NAJUMOK",
+    "ND_08_TOWN_GANGJINHYEONCHISO"
+   ]
+  },
+  "row:cp_jeongyakyong|recruit/condition": {
+   "orig": "《목민심서》 초고 회수 퀘스트 완수 및 호남 도(道) 명성 5단계",
+   "set": "《목민심서》 초고 회수 및 강진 다산초당 교유 완수"
+  },
+  "row:cp_c08|recruit/route": {
+   "orig": [
+    "ND_08_CITY_SUNCHEONDOHOBU",
+    "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+    "ND_17_TOWN_DAEJEONGHYEON"
+   ],
+   "set": [
+    "ND_08_CITY_SUNCHEONDOHOBU",
+    "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+    "ND_17_TOWN_DAEJEONGHYEON"
+   ]
+  },
+  "row:cp_c08|recruit/condition": {
+   "orig": "가시 울타리(위리안치) 유배지에서 《세한도》 창작 도구 전달",
+   "set": "전주 한지와 먹을 갖추어 제주 대정현 유배지에서 《세한도》 교유"
+  },
+  "row:cp_c33|recruit/route": {
+   "orig": [
+    "ND_10_CITY_DONGRAEHYEON",
+    "ND_08_CITY_NAJUMOK",
+    "ND_08_TEMPLE_SONGGWANGSA"
+   ],
+   "set": [
+    "ND_10_CITY_DONGRAEHYEON",
+    "ND_08_CITY_NAJUMOK",
+    "ND_08_TEMPLE_SONGGWANGSA"
+   ]
+  },
+  "row:cp_c33|recruit/condition": {
+   "orig": "송광사 수선사 결사문 서명 및 조계산 16국사 사리친견 퀘스트",
+   "set": "순천 송광사 수선사 결사문 서명 및 조계산 법담 완료"
+  },
+  "row:cp_yisunsin|recruit/route": {
+   "orig": [
+    "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+    "ND_08_CITY_NAJUMOK",
+    "ND_08_SCENIC_YEOSUJINNAMGWAN"
+   ],
+   "set": [
+    "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+    "ND_08_CITY_NAJUMOK",
+    "ND_08_SCENIC_YEOSUJINNAMGWAN"
+   ]
+  },
+  "row:cp_yisunsin|recruit/condition": {
+   "orig": "난중일기 친필 수첩 전달 및 남해안 왜구 잔당 5함대 격퇴",
+   "set": "난중일기 수첩 전달 및 남해안 해적 함대 격퇴"
+  },
+  "row:cp_bari|recruit/route": {
+   "orig": [
+    "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+    "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+    "ND_07_CITY_NAMWONDOHOBU"
+   ],
+   "set": [
+    "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+    "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+    "ND_07_CITY_NAMWONDOHOBU"
+   ]
+  },
+  "row:cp_bari|recruit/condition": {
+   "orig": "서천서역국 삼신산 생명수 항아리 회수 및 부모 구원 무속 제의 완수",
+   "set": "서천 생명수 회수 및 부모 구원·씻김굿 제의 완수"
+  },
+  "row:cp_c38|recruit/route": {
+   "orig": [
+    "ND_05_CITY_CHEONGJUMOK",
+    "ND_05_CITY_CHUNGJUMOK"
+   ],
+   "set": [
+    "ND_05_CITY_CHEONGJUMOK",
+    "ND_05_CITY_CHUNGJUMOK"
+   ]
+  },
+  "row:cp_c38|recruit/condition": {
+   "orig": "무쇠괴 5개 납품 및 단조 시험",
+   "set": "무쇠괴(mat_iron) 5개 납품 및 달천 단조 시험 통과"
+  },
+  "row:cp_c49|recruit/route": {
+   "orig": [
+    "ND_05_CITY_CHUNGJUMOK",
+    "ND_05_TOWN_DANYANG"
+   ],
+   "set": [
+    "ND_05_CITY_CHUNGJUMOK",
+    "ND_05_TOWN_DANYANG"
+   ]
+  },
+  "row:cp_c49|recruit/condition": {
+   "orig": "단양석 10덩이 채굴 및 동굴 붕괴 방지",
+   "set": "단양석 및 도자 원료 채굴과 동굴 붕괴 방지"
+  },
+  "row:cp_c45|recruit/route": {
+   "orig": [
+    "ND_06_CITY_HONGJUMOK",
+    "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG"
+   ],
+   "set": [
+    "ND_06_CITY_HONGJUMOK",
+    "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG"
+   ]
+  },
+  "row:cp_c45|recruit/condition": {
+   "orig": "볏짚과 왕골 20단으로 삼신 엮기",
+   "set": "볏짚과 삼베·모시 올로 천리길 삼신 엮기"
+  },
+  "row:cp_c17|recruit/route": {
+   "orig": [
+    "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
+    "ND_06_SCENIC_SEOSANYONGHYEONRIMAAEYEORAESAMJONSANG"
+   ],
+   "set": [
+    "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
+    "ND_06_SCENIC_SEOSANYONGHYEONRIMAAEYEORAESAMJONSANG"
+   ]
+  },
+  "row:cp_c17|recruit/condition": {
+   "orig": "안평대군의 꿈을 기록한 도원경 수묵 스케치 복원",
+   "set": "서산 백제의 미소 사생 및 도원경 화첩 조각 복원"
+  },
+  "row:cp_c61|recruit/route": {
+   "orig": [
+    "ND_06_CITY_HONGJUMOK",
+    "ND_06_TOWN_CHEONAN"
+   ],
+   "set": [
+    "ND_06_CITY_HONGJUMOK",
+    "ND_06_TOWN_CHEONAN"
+   ]
+  },
+  "row:cp_c61|recruit/condition": {
+   "orig": "백용선생에게 일월보검을 전수받고 부모 구출 서약",
+   "set": "천안 삼거리 백용선생 비급 시험 및 자객단 격퇴"
+  },
+  "row:cp_c62|recruit/route": {
+   "orig": [
+    "ND_05_CITY_CHUNGJUMOK",
+    "ND_05_TOWN_BOEUN"
+   ],
+   "set": [
+    "ND_05_CITY_CHUNGJUMOK",
+    "ND_05_TEMPLE_SOKRISANBEOPJUSA"
+   ]
+  },
+  "row:cp_c62|recruit/condition": {
+   "orig": "성진의 환생 굴레 깨닫기 및 팔선녀 결속 퀘스트",
+   "set": "속리산 법주사 팔상전 성진 화두 문답 통과"
+  },
+  "row:cp_c10|recruit/route": {
+   "orig": [
+    "ND_05_CITY_CHEONGJUMOK",
+    "ND_02_STATION_NOWONYEOKUIJEONGBUPOCHEONYEOKCHAM",
+    "ND_02_CITY_HANYANGGYEONGJO"
+   ],
+   "set": [
+    "ND_05_CITY_CHEONGJUMOK",
+    "ND_05_STUPA_CHEONGJUHEUNGDEOKSAJIJIKJISIMCHEYOJEOLINPAN",
+    "ND_02_CITY_HANYANGGYEONGJO"
+   ]
+  },
+  "row:cp_c10|recruit/condition": {
+   "orig": "자격루 톱니바퀴 부품 4종 수리 및 세종대왕 천거 퀘스트",
+   "set": "청주 직지 주조법 응용 및 자격루 톱니바퀴 복원"
+  },
+  "row:cp_c26|recruit/route": {
+   "orig": [
+    "ND_07_CITY_NAMWONDOHOBU",
+    "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
+    "ND_06_TOWN_BUYEO"
+   ],
+   "set": [
+    "ND_07_CITY_NAMWONDOHOBU",
+    "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
+    "ND_06_TOWN_BUYEO"
+   ]
+  },
+  "row:cp_c26|recruit/condition": {
+   "orig": "오천 결사대 위령비에서 백제 충절의 곡도 의식 완수",
+   "set": "부여 사비성 위령 의식 및 황산벌 충절 서약 완수"
+  },
+  "row:cp_c43|recruit/route": {
+   "orig": [
+    "ND_09_CITY_ANDONGDAEDOHOBU",
+    "ND_09_TOWN_MUNGYEONG"
+   ],
+   "set": [
+    "ND_02_CITY_HANYANGGYEONGJO",
+    "ND_02_STATION_YANGJAEYEOK"
+   ]
+  },
+  "row:cp_c43|recruit/condition": {
+   "orig": "지친 역마 3필 치료 및 편자 갈기",
+   "set": "역마 상태 회복 및 역참 전달"
+  },
+  "row:cp_c47|recruit/route": {
+   "orig": [
+    "ND_09_CITY_GYEONGJUBU",
+    "ND_09_CITY_ANDONGDAEDOHOBU"
+   ],
+   "set": [
+    "ND_09_CITY_GYEONGJUBU",
+    "ND_09_CITY_ANDONGDAEDOHOBU"
+   ]
+  },
+  "row:cp_c47|recruit/condition": {
+   "orig": "천자문 훈장 퀴즈 10문 정답",
+   "set": "천자문·예법 문답 통과"
+  },
+  "row:cp_c37|recruit/route": {
+   "orig": [
+    "ND_10_CITY_JINJUMOK",
+    "ND_10_TOMB_ULSANDAEGOKRIBANGUDAEAMGAKHWA"
+   ],
+   "set": [
+    "ND_10_CITY_JINJUMOK",
+    "ND_10_TOMB_ULSANDAEGOKRIBANGUDAEAMGAKHWA"
+   ]
+  },
+  "row:cp_c37|recruit/condition": {
+   "orig": "동해 용왕의 아들 맞이 굿 및 역병신을 쫓는 처용가무 헌무 완수",
+   "set": "처용가무 헌무 및 역신 진정 의식"
+  },
+  "row:cp_namsago|recruit/route": {
+   "orig": [
+    "ND_09_CITY_ANDONGDAEDOHOBU",
+    "ND_09_CITY_GYEONGJUBU"
+   ],
+   "set": [
+    "ND_09_CITY_ANDONGDAEDOHOBU",
+    "ND_09_CITY_GYEONGJUBU"
+   ]
+  },
+  "row:cp_namsago|recruit/condition": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": "영남 명당 지맥 해독 및 천문 문답"
+  },
+  "row:cp_c03|recruit/route": {
+   "orig": [
+    "ND_04_CITY_GANGREUNGDAEDOHOBU",
+    "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+    "ND_10_CITY_JINJUMOK"
+   ],
+   "set": [
+    "ND_04_CITY_GANGREUNGDAEDOHOBU",
+    "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+    "ND_10_CITY_JINJUMOK"
+   ]
+  },
+  "row:cp_c03|recruit/condition": {
+   "orig": "붓두껍 속에 숨겨온 목화씨 발아 퀘스트 완수",
+   "set": "붓두껍 목화씨 발아 및 무명 직조 성공"
+  },
+  "row:cp_c31|recruit/route": {
+   "orig": [
+    "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+    "ND_09_CITY_SANGJUMOK",
+    "ND_09_TEMPLE_BUSEOKSA"
+   ],
+   "set": [
+    "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+    "ND_09_CITY_SANGJUMOK",
+    "ND_09_TEMPLE_BUSEOKSA"
+   ]
+  },
+  "row:cp_c31|recruit/condition": {
+   "orig": "선묘낭자의 뜬바위(부석) 전설 퀘스트 완수 및 화엄일승법계도 복원",
+   "set": "선묘낭자 부석 설화 및 화엄법계도 복원"
+  },
+  "row:cp_samyeong|recruit/route": {
+   "orig": [
+    "ND_08_CITY_SUNCHEONDOHOBU",
+    "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+    "ND_10_TEMPLE_HAEINSA"
+   ],
+   "set": [
+    "ND_08_CITY_SUNCHEONDOHOBU",
+    "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+    "ND_10_TEMPLE_HAEINSA"
+   ]
+  },
+  "row:cp_samyeong|recruit/condition": {
+   "orig": "금강계단 진신사리 친견 및 일본 도쿠가와 이에야스 담판 역사 퀘스트 완수",
+   "set": "팔만대장경 수호 및 포로 쇄환 담판"
+  },
+  "row:cp_c05|recruit/route": {
+   "orig": [
+    "ND_04_CITY_WONJUGANGWONGAMYEONG",
+    "ND_04_TOWN_PYEONGCHANG"
+   ],
+   "set": [
+    "ND_04_CITY_WONJUGANGWONGAMYEONG",
+    "ND_04_TOWN_PYEONGCHANG"
+   ]
+  },
+  "row:cp_c05|recruit/condition": {
+   "orig": "오대산 산삼 서식지에서 조난당한 심마니 구출",
+   "set": "오대산 산삼 서식지 조난 심마니 구출"
+  },
+  "row:cp_c40|recruit/route": {
+   "orig": [
+    "ND_03_CITY_CHEOLWONDOHOBUCHISO",
+    "ND_03_TOWN_INJE"
+   ],
+   "set": [
+    "ND_03_CITY_CHEOLWONDOHOBUCHISO",
+    "ND_03_TOWN_INJE"
+   ]
+  },
+  "row:cp_c40|recruit/condition": {
+   "orig": "야생 더덕과 당귀 10뿌리 채취 납품",
+   "set": "야생 더덕·당귀 채취 납품"
+  },
+  "row:cp_c48|recruit/route": {
+   "orig": [
+    "ND_04_CITY_WONJUGANGWONGAMYEONG",
+    "ND_04_TOWN_JEONGSEON"
+   ],
+   "set": [
+    "ND_04_CITY_WONJUGANGWONGAMYEONG",
+    "ND_04_TOWN_JEONGSEON"
+   ]
+  },
+  "row:cp_c48|recruit/condition": {
+   "orig": "남한강 상류 뗏목 엮기 목재 운반",
+   "set": "남한강 상류 뗏목 엮기 및 목재 운반"
+  },
+  "row:cp_c50|recruit/route": {
+   "orig": [
+    "ND_04_CITY_GANGREUNGDAEDOHOBU",
+    "ND_04_CITY_WONJUGANGWONGAMYEONG"
+   ],
+   "set": [
+    "ND_04_CITY_GANGREUNGDAEDOHOBU",
+    "ND_04_CITY_WONJUGANGWONGAMYEONG"
+   ]
+  },
+  "row:cp_c50|recruit/condition": {
+   "orig": "야생 옻나무 원액 5통 채취 및 알레르기 극복",
+   "set": "야생 옻나무 원액 채취 및 알레르기 극복"
+  },
+  "row:cp_c60|recruit/route": {
+   "orig": [
+    "ND_03_CITY_CHEOLWONDOHOBUCHISO",
+    "ND_03_CITY_CHEOLWONDOHOBU"
+   ],
+   "set": [
+    "ND_03_CITY_CHEOLWONDOHOBUCHISO",
+    "ND_03_SCENIC_CHEOLWONSAMBUYEON"
+   ]
+  },
+  "row:cp_c60|recruit/condition": {
+   "orig": "월경대사에게 병법과 무예를 익히고 명검 획득",
+   "set": "철원 삼부연 병법·무예 수련 및 명검 획득"
+  },
+  "row:cp_c19|recruit/route": {
+   "orig": [
+    "ND_03_CITY_CHEOLWONDOHOBUCHISO",
+    "ND_04_CITY_WONJUGANGWONGAMYEONG",
+    "ND_04_SEOWON_GANGREUNGOJUKHEON"
+   ],
+   "set": [
+    "ND_03_CITY_CHEOLWONDOHOBUCHISO",
+    "ND_04_CITY_WONJUGANGWONGAMYEONG",
+    "ND_04_SEOWON_GANGREUNGOJUKHEON"
+   ]
+  },
+  "row:cp_c19|recruit/condition": {
+   "orig": "오죽헌 앞마당 초충도 풀벌레 관찰 스케치 완료",
+   "set": "오죽헌 초충도 관찰 스케치 완수"
+  },
+  "row:cp_c12|recruit/route": {
+   "orig": [
+    "ND_03_CITY_CHUNCHEONBU",
+    "ND_02_STATION_YEONGHWAYEOK",
+    "ND_02_CITY_HANYANGGYEONGJO"
+   ],
+   "set": [
+    "ND_03_CITY_CHUNCHEONBU",
+    "ND_02_STATION_YEONGHWAYEOK",
+    "ND_02_CITY_HANYANGGYEONGJO"
+   ]
+  },
+  "row:cp_c12|recruit/condition": {
+   "orig": "대동여지도 22첩 목판 인출본 5첩 수합 납품",
+   "set": "대동여지도 목판 인출본 수합 납품"
+  },
+  "row:cp_heojun|recruit/route": {
+   "orig": [
+    "ND_03_CITY_CHEOLWONDOHOBU",
+    "ND_01_CITY_GAESEONGBU",
+    "ND_01_TOWN_PAJUMOK"
+   ],
+   "set": [
+    "ND_03_CITY_CHEOLWONDOHOBU",
+    "ND_01_CITY_GAESEONGBU",
+    "ND_01_TOWN_PAJUMOK"
+   ]
+  },
+  "row:cp_heojun|recruit/condition": {
+   "orig": "《동의보감》 탕액편 초고 복원 및 역병에 걸린 마을 치료",
+   "set": "《동의보감》 탕액편 복원 및 병자 치료"
+  },
+  "row:cp_c44|recruit/route": {
+   "orig": [
+    "ND_15_CITY_BUKCHEONGDOHOBU",
+    "ND_15_CITY_HAMHEUNGBU"
+   ],
+   "set": [
+    "ND_01_CITY_GAESEONGBU",
+    "ND_01_CITY_GANGHWAYUSUBU"
+   ]
+  },
+  "row:cp_c44|recruit/condition": {
+   "orig": "날아가는 꿩 5마리 조총 저격",
+   "set": "전통 목조 가옥·관아 건축 수리"
+  },
+  "row:cp_c59|recruit/route": {
+   "orig": [
+    "ND_02_CITY_GWANGJUYUSUBU",
+    "ND_02_CITY_HANYANGGYEONGJO"
+   ],
+   "set": [
+    "ND_01_TOWN_INCHEONDOHOBUGWANA",
+    "ND_01_CITY_GANGHWAYUSUBU"
+   ]
+  },
+  "row:cp_c59|recruit/condition": {
+   "orig": "변승업에게 1만 냥을 빌려 과일/말총 매점매석 무역 완수",
+   "set": "화덕도술·축지법으로 병자호란 위기 방어"
+  },
+  "row:cp_c07|recruit/route": {
+   "orig": [
+    "ND_02_CITY_HANYANGGYEONGJO",
+    "ND_02_CITY_SUWONHWASEONG"
+   ],
+   "set": [
+    "ND_02_CITY_HANYANGGYEONGJO",
+    "ND_02_CITY_SUWONHWASEONG"
+   ]
+  },
+  "row:cp_c07|recruit/condition": {
+   "orig": "통공정책(신해통공) 반대 시전상인 설득 퀘스트 완수",
+   "set": "신해통공 시전 철폐 및 수원화성 건설 지원"
+  },
+  "row:cp_c09|recruit/route": {
+   "orig": [
+    "ND_01_CITY_GAESEONGBU",
+    "ND_01_CITY_GANGHWAYUSUBU"
+   ],
+   "set": [
+    "ND_02_CITY_HANYANGGYEONGJO",
+    "ND_02_SEOWON_HUNMINJEONGEUMHAERYEBONGANSONGBON"
+   ]
+  },
+  "row:cp_c09|recruit/condition": {
+   "orig": "《해동제국기》 지도 조각 수집 퀘스트 완수",
+   "set": "언어학 음운 정리 및 《해동제국기》 편찬"
+  },
+  "row:cp_c52|recruit/route": {
+   "orig": [
+    "ND_01_CITY_GAESEONGBU",
+    "ND_01_CITY_GANGHWAYUSUBU"
+   ],
+   "set": [
+    "ND_12_CITY_HAEJUMOK",
+    "ND_12_TOWN_SINCHEONGUNGUWOLSANCHISO"
+   ]
+  },
+  "row:cp_c52|recruit/condition": {
+   "orig": "무너진 산성 성벽 축조 보수",
+   "set": "해주·신천 백자 가마 복원 및 유약 배합"
+  },
+  "row:cp_c53|recruit/route": {
+   "orig": [
+    "ND_02_CITY_GWANGJUYUSUBU",
+    "ND_02_CITY_SUWONHWASEONG"
+   ],
+   "set": [
+    "ND_12_TOWN_SINCHEONGUNGUWOLSANCHISO",
+    "ND_12_CITY_HAEJUMOK"
+   ]
+  },
+  "row:cp_c53|recruit/condition": {
+   "orig": "시집살이 허물 벗기 퀘스트 및 호황(胡皇)의 암살자 격퇴",
+   "set": "소나무 그을음 채집 및 교반·굳히기"
+  },
+  "row:cp_c54|recruit/route": {
+   "orig": [
+    "ND_12_CITY_YEONANDOHOBU",
+    "ND_12_FORT_JANGSANGOTJINBO"
+   ],
+   "set": [
+    "ND_12_CITY_HAEJUMOK",
+    "ND_12_SCENIC_HAEJUGUWOLSANSAMSEONGSA"
+   ]
+  },
+  "row:cp_c54|recruit/condition": {
+   "orig": "공양미 삼백석 조달 및 심봉사 눈뜨기 맹세",
+   "set": "공양미·연꽃 설화 이벤트 완료"
+  },
+  "row:cp_c14|recruit/route": {
+   "orig": [
+    "ND_01_CITY_GAESEONGBU",
+    "ND_01_TOWN_YEONCHEON"
+   ],
+   "set": [
+    "ND_13_CITY_PYEONGYANGBU",
+    "ND_13_SCENIC_PYEONGYANGEULMILDAE"
+   ]
+  },
+  "row:cp_c14|recruit/condition": {
+   "orig": "백두산 바위에 칼을 갈아 여진족 잔당을 격퇴하는 무예 시험 통과",
+   "set": "을밀대 시회 및 대동강 풍류 문답"
+  },
+  "row:cp_c24|recruit/route": {
+   "orig": [
+    "ND_15_CITY_BUKCHEONGDOHOBU",
+    "ND_13_CITY_PYEONGYANGBU",
+    "ND_13_CITY_ANJUMOK"
+   ],
+   "set": [
+    "ND_13_CITY_PYEONGYANGBU",
+    "ND_14_CITY_UIJUMOK",
+    "ND_14_SCENIC_UIJUBAEKMASANSEONGSEONGBYEOKMITMUGIGO"
+   ]
+  },
+  "row:cp_c24|recruit/condition": {
+   "orig": "수나라 우중문에게 보낸 《여수장우중문시》 현판 완성 및 살수 수공 진법 재현",
+   "set": "살수대첩 지략 문답 및 서북 방어 완수"
+  },
+  "row:cp_c41|recruit/route": {
+   "orig": [
+    "ND_02_CITY_SUWONHWASEONG",
+    "ND_02_CITY_GWANGJUYUSUBU"
+   ],
+   "set": [
+    "ND_16_STATION_PUNGSANCHAM",
+    "ND_16_CITY_GYEONGSEONGDOHOBU"
+   ]
+  },
+  "row:cp_c41|recruit/condition": {
+   "orig": "고령토 10자루 채취 및 옹기 굽기",
+   "set": "회령·경성 오지·도자 가마 복원"
+  },
+  "row:ND_03_SCENIC_TONGCHEONCHONGSEOKJEONGSASEONBONGJUSANGJEOLRIGAKSEOK|pos": {
+   "orig": [
+    2401,
+    349
+   ],
+   "set": [
+    2360,
+    392
+   ]
+  },
+  "row:ND_04_WRECK_SAMCHEOKANTAEKSEONCHIMMOLJI|pos": {
+   "orig": [
+    2593,
+    908
+   ],
+   "set": [
+    2504,
+    952
+   ]
+  },
+  "row:ND_06_WRECK_TAEANMADOCHIMMOLSEON|pos": {
+   "orig": [
+    893,
+    935
+   ],
+   "set": [
+    952,
+    808
+   ]
+  },
+  "row:ND_08_SHRINE_WANDOBOGILDOSEYEONJEONGYUNSEONDOWONRIM|pos": {
+   "orig": [
+    1472,
+    2000
+   ],
+   "set": [
+    1592,
+    1784
+   ]
+  },
+  "row:ND_08_SCENIC_YEOSUJINNAMGWAN|pos": {
+   "orig": [
+    3012,
+    1262
+   ],
+   "set": [
+    3016,
+    1176
+   ]
+  },
+  "row:ND_15_SHRINE_HAMHEUNGBONGUNG|pos": {
+   "orig": [
+    1962,
+    1282
+   ],
+   "set": [
+    1912,
+    1192
+   ]
+  },
+  "row:ND_15_SCENIC_HAMHEUNGMANSEGYOMOKJOGYOGAKBI|pos": {
+   "orig": [
+    1901,
+    1444
+   ],
+   "set": [
+    1784,
+    1368
+   ]
+  },
+  "row:ND_16_SCENIC_GYEONGSEONGEUPSEONGNAMMUNHAECHEONGMUN|pos": {
+   "orig": [
+    2641,
+    1541
+   ],
+   "set": [
+    2632,
+    1544
+   ]
+  },
+  "row:ND_16_SCENIC_CHEONGJINMANDEOKSANBONGSUDAE|pos": {
+   "orig": [
+    2819,
+    1156
+   ],
+   "set": [
+    2728,
+    1096
+   ]
+  },
+  "row:ND_16_SCENIC_BURYEONGGORYEOCHEONGJAGAMATEOCHULTOMYEONGPUMWAN|pos": {
+   "orig": [
+    2770,
+    1232
+   ],
+   "set": [
+    2664,
+    1208
+   ]
+  },
+  "row:ND_16_TOMB_BURYEONGGOBUNGUNGEUMDONGGWANSIKMITGOKOK|pos": {
+   "orig": [
+    2752,
+    1095
+   ],
+   "set": [
+    2728,
+    1096
+   ]
+  },
+  "row:ND_17_SHRINE_SAMSEONGHYEOL|unlock/sa": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": 0
+  },
+  "row:ND_17_SHRINE_SAMSEONGHYEOL|unlock/rumors": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": 1
+  },
+  "row:ND_17_SHRINE_SAMSEONGHYEOL|unlock/skill": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": "search"
+  },
+  "row:ND_17_SHRINE_JEJUCHILMEORIDANG|unlock/sa": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": 0
+  },
+  "row:ND_17_SHRINE_JEJUCHILMEORIDANG|unlock/rumors": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": 1
+  },
+  "row:ND_17_SHRINE_JEJUCHILMEORIDANG|unlock/skill": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": "search"
+  },
+  "row:ND_17_SEOWON_CHUSAYUBAEJI|unlock/sa": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": 2
+  },
+  "row:ND_17_SEOWON_CHUSAYUBAEJI|unlock/rumors": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": 1
+  },
+  "row:ND_17_SEOWON_CHUSAYUBAEJI|unlock/skill": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": "search"
+  },
+  "row:ND_17_SHRINE_GUEOMRIDOLYEOMJEONBYEOTJIPSOGEUMSOT|unlock/sa": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": 0
+  },
+  "row:ND_17_SHRINE_GUEOMRIDOLYEOMJEONBYEOTJIPSOGEUMSOT|unlock/rumors": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": 1
+  },
+  "row:ND_17_SHRINE_GUEOMRIDOLYEOMJEONBYEOTJIPSOGEUMSOT|unlock/skill": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": "camp"
+  },
+  "row:ND_17_WRECK_CHAGWIDOHAEYEOKCHIMMOLSEONHAEJEOCHEONGJA|pos": {
+   "orig": [
+    187,
+    1473
+   ],
+   "set": [
+    184,
+    1464
+   ]
+  },
+  "row:ND_17_WRECK_CHAGWIDOHAEYEOKCHIMMOLSEONHAEJEOCHEONGJA|unlock/sa": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": 2
+  },
+  "row:ND_17_WRECK_CHAGWIDOHAEYEOKCHIMMOLSEONHAEJEOCHEONGJA|unlock/rumors": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": 2
+  },
+  "row:ND_17_WRECK_CHAGWIDOHAEYEOKCHIMMOLSEONHAEJEOCHEONGJA|unlock/skill": {
+   "orig": {
+    "__missing__": true
+   },
+   "set": "hunt"
+  },
   "doc:00_overview.json|movement/free_reveal/radius_li": {
    "orig": 4,
    "set": 4
@@ -36,6 +1370,14 @@
     "__missing__": true
    },
    "set": 40
+  },
+  "doc:00_overview.json|save/city_inn_only": {
+   "orig": false,
+   "set": false
+  },
+  "doc:00_overview.json|save/any_inn": {
+   "orig": true,
+   "set": true
   }
  }
 }

@@ -168,12 +168,18 @@ static func _crossing() -> String:
 	var c: Dictionary = best["crossing"]
 	var fare := int(DataDB.overview.get("movement", {}).get("ferry_fare", {}).get("default_fare", 5))
 	var how := "뱃삯 %d냥이면 건너 주오" % fare if String(c.get("kind", "")) == "나루" else "다리라 그냥 건너면 되오"
-	return "%s 건너려면 %s(%s)로 가시오. %s 있고, %s." % [_j(String(c.get("river", "강")), "을", "를"), String(c.get("label", best["name"])),
+	var msg := "%s 건너려면 %s(%s)로 가시오. %s 있고, %s." % [_j(String(c.get("river", "강")), "을", "를"), String(c.get("label", best["name"])),
 		String(c.get("kind", "")), _dir_li(here, String(best["id"])), how]
+	if TravelSystem.is_flood_active():
+		msg += " 허나 큰비로 물이 불었으니 나루 사정을 살피시오."
+	return msg
 
 
 ## 이 권역 특산물 + 비싸게 팔리는 먼 고을
 static func _trade() -> String:
+	var news := MarketEventSystem.rumor_line()
+	if news != "" and abs(hash("%d%s" % [GameState.day(), GameState.current_node])) % 2 == 0:
+		return news
 	var gs := GameState
 	var mine := []
 	for s in DataDB.table("03_specialties.json", "specialties"):

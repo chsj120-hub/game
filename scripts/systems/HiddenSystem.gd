@@ -117,3 +117,37 @@ static func hear_rumor() -> String:
 		return "이 고을에서 더 들을 만한 소문은 없다."
 	add_rumor(best, "주막 손님의 이야기:")
 	return ""
+
+
+## 서점 강독서/고문서 → 현재 권역(없으면 인접 권역) 미발견 은닉지 소문 +1
+static func rumor_from_book(_knowledge_key: String = "") -> String:
+	var gs := GameState
+	var here := gs.here_pos()
+	var best := ""
+	var bd := INF
+	for n in DataDB.nodes_in(gs.current_region):
+		var id := String(n["id"])
+		if not n.get("hidden", false) or gs.discovered.has(id):
+			continue
+		if rumor_count(id) >= int(reqs(id)["rumors"]) + 1:
+			continue
+		var d := here.distance_to(DataDB.node_pos(id)) + rumor_count(id) * 2000.0
+		if d < bd:
+			bd = d
+			best = id
+	if best == "":
+		for adj_reg in DataDB.adjacent(gs.current_region):
+			for n in DataDB.nodes_in(String(adj_reg)):
+				var id2 := String(n["id"])
+				if not n.get("hidden", false) or gs.discovered.has(id2):
+					continue
+				if rumor_count(id2) >= int(reqs(id2)["rumors"]) + 1:
+					continue
+				best = id2
+				break
+			if best != "":
+				break
+	if best == "":
+		return ""
+	add_rumor(best, "서책에서 읽은 기록:")
+	return best

@@ -31,11 +31,7 @@ func check(ok: bool, what: String) -> void:
 
 func _walk_to(nid: String) -> void:
 	var FP = load("res://scripts/world/FreePath.gd")
-	# 지형 경로는 마스크의 가는 한강을 셀 중심 샘플링으로 놓칠 수 있어, 노량나루 물 위 칸(1560,568)을 지나는 길을 직접 줌
-	var mid := [Vector2(1560, 520), Vector2(1560, 600)]
-	if db.node_pos(nid).y < 560:
-		mid.reverse()
-	var pts := PackedVector2Array([gs.here_pos(), mid[0], mid[1], db.node_pos(nid)])
+	var pts: PackedVector2Array = FP.find(gs.current_region, gs.here_pos(), db.node_pos(nid))
 	main._start_free_travel(pts, nid)
 	main.traveler.fast_forward = 20.0
 	for i in 20000:

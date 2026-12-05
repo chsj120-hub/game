@@ -21,7 +21,7 @@ STYLE_MAP = ("bright cute game world map, top-down view, soft painted terrain wi
              "green plains, darker green mountains with simple ridges, blue rivers and sea with a light shoreline band, "
              "same palette as a cute pixel-art RPG")
 KIND_STYLE = {"icon": STYLE_PIXEL, "sprite": STYLE_PIXEL, "marker": STYLE_PIXEL, "battle_bg": STYLE_PIXEL, "parallax": STYLE_PIXEL,
-              "portrait": STYLE_ILLUST, "scene": STYLE_ILLUST, "minigame": STYLE_ILLUST, "region_map": STYLE_MAP, "overworld": STYLE_MAP}
+              "portrait": STYLE_ILLUST, "scene": STYLE_ILLUST, "illust": STYLE_ILLUST, "minigame": STYLE_ILLUST, "region_map": STYLE_MAP, "overworld": STYLE_MAP}
 STYLE_COMMON = STYLE_PIXEL  # 옛 호출 호환
 
 NEG_COMMON = ("ink wash painting, sumi-e, oriental brush painting, hanji paper texture, aged paper, muted desaturated colors, sepia, "
@@ -52,6 +52,7 @@ KIND_TAIL = {
     "marker":     ("small map emblem, bold readable silhouette at 64px, thick outline, plain flat background for cutout, 1:1", "fine detail, text"),
     "overworld":  ("whole Korean peninsula, vertical composition, eight provinces subtly tinted, 7:10", "modern borders"),
     "minigame":   ("flat frontal composition filling the frame, even lighting, 1:1", "text, frame border"),
+    "illust":     ("story highlight event CG, cinematic wide composition with the characters acting out the moment, dramatic but warm lighting, lower quarter kept calm for a dialogue box, 16:9", "text, UI, speech bubbles"),
     "scene":      ("game base-entry background, eye-level wide establishing shot, empty of people, space left and right for standing characters, lower quarter kept calm for a dialogue box, 16:9", "people, characters, text, UI"),
 }
 
@@ -87,6 +88,8 @@ COSTUME = {
     "yangban_poor":   "impoverished Joseon scholar in patched worn dopo robe, battered gat hat",
     "celestial":      "Joseon novel protagonist of celestial origin, white robe with cloud patterns, jade hairpin, faint aura",
     "jeju_merchant_woman": "late 18th-century Jeju island merchant woman in her fifties, white cotton jeogori and dark chima with a Jeju galot (persimmon-dyed) apron, hair in a low jjok bun with a plain wooden binyeo, calm resolute face, holding an abacus and a ledger",
+    "king":           "early Joseon king in red gonryongpo robe with gold five-clawed dragon roundels on chest and shoulders, black ikseongwan hat, jade belt",
+    "silla_sea":      "Unified Silla maritime commander of the 9th century, Silla-style robe with leather lamellar vest, topknot under a cloth headband, harbor and trade ships behind",
     "eosa":           "Joseon royal secret inspector (amhaeng eosa) in shabby dopo robe hiding a horse tablet (mapae), torn gat hat",
 }
 
@@ -104,6 +107,10 @@ COMPANION_COSTUME = {
     "박씨부인": "noblewoman", "심청": "maiden", "성춘향": "maiden", "이몽룡": "eosa", "흥부": "yangban_poor", "배비장": "civil_official",
     "허생": "yangban_poor", "조웅": "military", "유충렬": "celestial", "양소유": "scholar", "숙향": "celestial", "장화": "maiden",
     "홍계월": "male_disguise", "남사고": "dosa", "혜원 신윤복": "scholar",
+    "탐라 심방": "shaman",
+    # 퀘스트팩(2026-12-05)
+    "견훤": "silla", "도선국사": "silla_monk", "온달 & 평강공주": "goguryeo", "중봉 조헌": "scholar", "퇴계 이황": "scholar",
+    "김유신": "silla", "율곡 이이": "scholar", "세종대왕": "king", "북방 개척 명장 김종서": "military",
 }
 HERO_COSTUME = {"cls_eosa": "eosa", "cls_merchant": "merchant", "cls_dosa": "dosa"}
 

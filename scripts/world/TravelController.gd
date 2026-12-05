@@ -64,6 +64,7 @@ func start(path: Array) -> void:
 	pos = DataDB.node_pos(GameState.current_node)
 	GameState.inside_node = false
 	if moving:
+		AudioManager.play_sfx("horse" if GameState.mounted() else "step")
 		GameState.note("행군 시작 — %s (%.0f리)" % [DataDB.display_name(String(legs[-1]["to"])), TravelSystem.path_li(legs)])
 		_begin_leg()
 
@@ -118,6 +119,7 @@ func _begin_leg() -> void:
 			GameState.note(err)
 			stop("ferry")
 			return
+		AudioManager.play_sfx("ferry_water")
 		var to := String(_leg()["to"])
 		leg_i += 1
 		TravelSystem.arrive(to, false)
@@ -182,6 +184,10 @@ func _on_tick(near: String) -> void:
 		if not waves.is_empty():
 			moving = false
 			encounter.emit(waves, near)
+			return
+	var rev := RoadEventSystem.try_road_event(terrain_now, near)
+	if not rev.is_empty():
+		stop("road_event")
 
 
 func _reach_node(node_id: String) -> void:
@@ -216,6 +222,7 @@ func start_free(pts: PackedVector2Array, dest_node: String = "") -> void:
 	moving = true
 	GameState.inside_node = false
 	GameState.field_pos = pos
+	AudioManager.play_sfx("horse" if GameState.mounted() else "step")
 	var where := DataDB.display_name(dest_node) if dest_node != "" else "들판 (%s 부근)" % DataDB.display_name(nearest_node(pts[pts.size() - 1]))
 	GameState.note("행군 시작 — %s (%.0f리)" % [where, FreePath.length_li(pts)])
 
@@ -331,10 +338,24 @@ func _check_ferry(trail: PackedVector2Array) -> void:
 	var c: Dictionary = DataDB.get_row(fid).get("crossing", {})
 	var ev: Dictionary = c.get("event", {})
 	if not ev.is_empty() and EventSystem.is_active(String(ev.get("id", ""))):
+		AudioManager.play_sfx("ferry_water")
 		GameState.note("%s — %s" % [String(ev.get("label", "배다리")), String(ev.get("note", "뱃삯 없이 건넌다"))])
+		return
+	var flood_err := TravelSystem.flood_block_reason(fid)
+	if flood_err != "":
+		_ferried.erase(fid)
+		pos = _last_land if _last_land != Vector2.INF else from_pos
+		moving = false
+		free_mode = false
+		GameState.field_pos = pos
+		GameState.note(flood_err)
+		stopped.emit("flood")
 		return
 	var cfg: Dictionary = DataDB.overview.get("movement", {}).get("ferry_fare", {})  # [H9] 00_overview 는 DataDB.overview
 	var fare := int(c.get("fare", cfg.get("default_fare", 5)))
+	var boat_disc := CompanionSystem.ferry_discount()
+	if boat_disc > 0.0:
+		fare = maxi(0, int(round(float(fare) * (1.0 - boat_disc))))
 	if not GameState.spend_money(fare):
 		_ferried.erase(fid)  # 다음에 돈을 들고 오면 다시 탈 수 있게
 		pos = _last_land if _last_land != Vector2.INF else from_pos  # [H9] 강물 위에 서지 않고 물가로 돌아옴
@@ -344,6 +365,7 @@ func _check_ferry(trail: PackedVector2Array) -> void:
 		GameState.note("%s 뱃삯 %d냥이 없어 건너지 못했습니다." % [String(c.get("label", "나루")), fare])
 		stopped.emit("ferry")
 		return
+	AudioManager.play_sfx("ferry_water")
 	GameState.advance_minutes(int(cfg.get("wait_minutes", 40)))
 	GameState.note("%s에서 뱃삯 %d냥을 내고 배로 건넜다 (배 기다림 %d분)." % [String(c.get("label", "나루")), fare, int(cfg.get("wait_minutes", 40))])
 

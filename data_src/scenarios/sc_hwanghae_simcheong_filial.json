@@ -1,0 +1,119 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_hwanghae_simcheong_filial",
+  "name": "인당수에 피어난 효심 — 심청과 구월산의 축복",
+  "hero_name": "심청",
+  "class": "cls_eosa",
+  "start_node": "ND_12_CITY_HAEJUMOK",
+  "money": 300,
+  "items": {
+   "food_rice_mal": 2,
+   "eq_s1_jipsin": 1
+  },
+  "desc": "효도와 자비, 가족의 사랑을 따뜻하게 그린 《심청전》 설화 기반 시나리오입니다.",
+  "portrait": "res://assets/portraits/hero_hwanghae_simcheong_filial.png",
+  "prompt_who": "Sim Cheong, the filial daughter of the Korean folktale",
+  "costume": "maiden"
+ },
+ "main": {
+  "id": "ev_main_hwanghae_simcheong_filial",
+  "name": "인당수에 피어난 효심 — 심청과 구월산의 축복",
+  "lore": "설화",
+  "era_note": "효도와 자비, 가족의 사랑을 따뜻하게 그린 《심청전》 설화 기반 시나리오입니다.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 1,
+    "title": "아버지를 위한 마음",
+    "stages": [
+     {
+      "node": "ND_12_CITY_HAEJUMOK",
+      "action": "talk",
+      "text": "해주목에서 눈먼 아버지를 모시며 정성껏 살아가는 효심의 길을 시작한다."
+     },
+     {
+      "node": "ND_12_TOWN_SINCHEONGUNGUWOLSANCHISO",
+      "action": "deliver",
+      "text": "신천에서 아버지께 올릴 따뜻한 식량(백미 한 말)을 마련한다.",
+      "item": "food_rice_mal",
+      "qty": 2
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 2,
+    "title": "황해 바닷길과 구월산",
+    "stages": [
+     {
+      "node": "ND_12_SCENIC_HAEJUGUWOLSANSAMSEONGSA",
+      "action": "talk",
+      "text": "구월산 삼성사에서 가족의 무사와 평안을 기원한다."
+     },
+     {
+      "node": "ND_11_SHRINE_BONGSANTALCHUMSEONGHWANGDANG",
+      "action": "minigame",
+      "text": "봉산탈춤 마당에서 뱃사람들과 흥겨운 가락을 나눈다.",
+      "minigame": "mg_jeonggan"
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 3,
+    "title": "용궁의 연꽃과 뱃길",
+    "stages": [
+     {
+      "node": "ND_11_CITY_HWANGJUMOK",
+      "action": "talk",
+      "text": "황주목을 거쳐 서해 연안 뱃길로 나아간다."
+     },
+     {
+      "node": "ND_01_CITY_GANGHWAYUSUBU",
+      "action": "talk",
+      "text": "강화유수부 해협을 지나 남쪽 물길로 향한다."
+     },
+     {
+      "node": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
+      "action": "talk",
+      "text": "남해 완도 청해진 바다에서 용궁 설화의 신비를 마주한다."
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 4,
+    "title": "도성 잔치와 기적의 재회",
+    "stages": [
+     {
+      "node": "ND_02_CITY_HANYANGGYEONGJO",
+      "action": "talk",
+      "text": "한양 경조에서 베풀어진 잔치와 백성들의 축복 속에 아버지와 만난다."
+     },
+     {
+      "node": "ND_02_CITY_SUWONHWASEONG",
+      "action": "talk",
+      "text": "수원화성을 지나 효행의 미담이 팔도에 퍼진다."
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "광명의 빛과 영원한 효도",
+    "stages": [
+     {
+      "node": "ND_12_CITY_HAEJUMOK",
+      "action": "talk",
+      "text": "다시 돌아온 해주에서 아버지의 눈이 뜨이는 기적과 함께 따뜻한 엔딩을 맞는다."
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

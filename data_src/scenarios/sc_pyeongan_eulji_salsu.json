@@ -1,0 +1,152 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_pyeongan_eulji_salsu",
+  "name": "살수의 물결을 다스리다 — 을지문덕과 서북 수호의 길",
+  "hero_name": "을지문덕",
+  "class": "cls_eosa",
+  "start_node": "ND_13_CITY_PYEONGYANGBU",
+  "money": 450,
+  "items": {
+   "food_rice_mal": 3,
+   "item_torch": 2
+  },
+  "desc": "고구려 살수대첩의 지략과 평양·의주·묘향산 일대의 역사를 담은 서사 시나리오입니다.",
+  "portrait": "res://assets/portraits/hero_pyeongan_eulji_salsu.png",
+  "prompt_who": "General Eulji Mundeok of Goguryeo, victor of the Salsu river battle in 612",
+  "costume": "goguryeo"
+ },
+ "main": {
+  "id": "ev_main_pyeongan_eulji_salsu",
+  "name": "살수의 물결을 다스리다 — 을지문덕과 서북 수호의 길",
+  "lore": "역사",
+  "era_note": "고구려 살수대첩의 지략과 평양·의주·묘향산 일대의 역사를 담은 서사 시나리오입니다.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 1,
+    "title": "평양성과 대동강의 수비",
+    "stages": [
+     {
+      "node": "ND_13_CITY_PYEONGYANGBU",
+      "action": "talk",
+      "text": "평양부에서 서북 방어 전략을 세우고 병사들의 사기를 북돋운다."
+     },
+     {
+      "node": "ND_13_SCENIC_PYEONGYANGEULMILDAE",
+      "action": "talk",
+      "text": "을밀대에 올라 대동강과 평양 일대의 지세를 살핀다."
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 2,
+    "title": "묘향산의 기운과 단련",
+    "stages": [
+     {
+      "node": "ND_13_TEMPLE_MYOHYANGSANBOHYEONSA",
+      "action": "talk",
+      "text": "묘향산 보현사에서 마음을 가다듬고 전술을 가다듬는다."
+     },
+     {
+      "node": "ND_13_CITY_PYEONGYANGBU",
+      "action": "battle",
+      "text": "평양 외곽 습격 무리를 격퇴한다.",
+      "waves": [
+       [
+        "en_bandit",
+        "en_bandit"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 3,
+    "title": "청천강·살수와 압록강 국경",
+    "stages": [
+     {
+      "node": "ND_14_CITY_UIJUMOK",
+      "action": "talk",
+      "text": "의주목에서 압록강 국경 수비 태세를 점검한다."
+     },
+     {
+      "node": "ND_14_SCENIC_UIJUBAEKMASANSEONGSEONGBYEOKMITMUGIGO",
+      "action": "choice",
+      "text": "살수(청천강) 방어선에서 어떤 전술을 펼칠까?",
+      "choices": [
+       {
+        "id": "water",
+        "text": "제방을 막아 물길을 한꺼번에 터뜨려 적진을 궤멸시킨다.",
+        "effects": {
+         "knowledge_xp": {
+          "sa": 50
+         }
+        }
+       },
+       {
+        "id": "feint",
+        "text": "거짓 퇴각으로 적을 깊은 수렁으로 유인한다.",
+        "effects": {
+         "knowledge_xp": {
+          "yu": 50
+         }
+        }
+       }
+      ]
+     },
+     {
+      "node": "ND_13_CITY_PYEONGYANGBU",
+      "action": "deliver",
+      "text": "평양 수비군과 백성을 위한 구휼 곡식을 전달한다.",
+      "item": "food_rice_mal",
+      "qty": 3
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 4,
+    "title": "대승의 깃발과 백성의 환호",
+    "stages": [
+     {
+      "node": "ND_14_SCENIC_UIJUBAEKMASANSEONGSEONGBYEOKMITMUGIGO",
+      "action": "battle",
+      "text": "국경 요충지에서 적 선봉 부대를 격파한다.",
+      "waves": [
+       [
+        "en_galjae_bandit",
+        "en_bandit",
+        "en_bandit"
+       ]
+      ]
+     },
+     {
+      "node": "ND_13_CITY_PYEONGYANGBU",
+      "action": "minigame",
+      "text": "전승 기록과 병법서를 정리한다.",
+      "minigame": "mg_history_timeline"
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "지략으로 지킨 평화",
+    "stages": [
+     {
+      "node": "ND_13_SCENIC_PYEONGYANGEULMILDAE",
+      "action": "talk",
+      "text": "을밀대에서 대동강 위로 떠오르는 평화의 아침을 맞으며 엔딩을 맞는다."
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

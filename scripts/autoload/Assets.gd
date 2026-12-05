@@ -231,6 +231,23 @@ func portrait(id: String) -> Texture2D:
 	return tex(ROOT + "portraits/%s.png" % id)
 
 
+func portrait_expr(base_id: String, expr: String) -> Texture2D:
+	if expr != "":
+		var t := tex(ROOT + "portraits/expr/%s_%s.png" % [base_id, expr])
+		if t:
+			return t
+	return portrait(base_id)
+
+
+func battle_portrait(id: String) -> Texture2D:
+	var t := tex(ROOT + "portraits/battle/%s.png" % id)
+	return t if t else portrait(id)
+
+
+func boss_cutin(id: String) -> Texture2D:
+	return tex(ROOT + "scenes/boss/%s.png" % id)
+
+
 ## 보스·적 고화질 일러스트(portraits/boss/<id>.png) — 보스전 대화·큰 전투 그림. 없으면 일반 초상
 func boss_art(id: String) -> Texture2D:
 	var t := tex(ROOT + "portraits/boss/%s.png" % id)
@@ -239,6 +256,10 @@ func boss_art(id: String) -> Texture2D:
 
 func class_icon(class_id: String) -> Texture2D:
 	return tex(ROOT + "ui/class/%s.png" % class_id)
+
+
+func ui_icon(id: String) -> Texture2D:
+	return tex(ROOT + "ui/icons/%s.png" % id)
 
 
 func status_icon(sid: String) -> Texture2D:

@@ -54,7 +54,7 @@ static func actions(fac: String) -> Array:
 			for k in GameState.KNOWLEDGE_KEYS:
 				var r := int(gs.knowledge.get(k, 0))
 				out.append({"id": "read:" + k, "text": "%s 강독서 정독" % DataDB.classes_doc.get("knowledge", {}).get("names", {}).get(k, k),
-					"hint": "%d냥 · 현재 %d랭크" % [read_price(k), r], "disabled": r >= 10})
+					"hint": "%d냥 · 현재 %d랭크 · 소문 +1" % [read_price(k), r], "disabled": r >= 10})
 			out.append({"id": "shop", "text": "서책·비전서 구매", "hint": ""})
 			out.append({"id": "takbon", "text": "판목 탁본 인출", "hint": SideSystems.takbon_can()})
 		"yakbang", "hyeminseo", "yakryeongsi", "restaurant":
@@ -107,6 +107,7 @@ static func read_book(k: String) -> String:
 		return "엽전 부족"
 	gs.add_knowledge_xp(k, int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("bookstore_read", 150)))
 	gs.advance_minutes(240)
+	HiddenSystem.rumor_from_book(k)
 	return ""
 
 

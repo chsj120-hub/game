@@ -103,4 +103,4 @@ A1 김만덕과 같은 의상의 필드용 도트 캐릭터: 오른쪽으로 걷
 ## B6. ComfyUI로 애매했던 아이콘 10개 → Gemini로 따로 제작 (✅ 2026-11-30)
 `assets/prompts/v2/icons_jeju.csv`의 `tool=gemini` 행. 시트 `anchors/icon_gemini_1.png`·`icon_gemini_2.png`를 잘라 게임 경로에 넣음.
 eq_her_143 · eq_her_n015 · her_143 · her_226 · her_n001 · her_n010 · her_n011 · her_n012 · her_n015 · sp_jeju_malchong
-ComfyUI 일괄 생성(`tools/comfy_v2_icons.py`)은 이 행들을 건너뜀(덮어쓰지 않음).
+ComfyUI 일괄 생성(`tools/art/comfy_v2_icons.py`)은 이 행들을 건너뜀(덮어쓰지 않음).

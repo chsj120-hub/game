@@ -6,8 +6,17 @@ extends Control
 ##  · 모달을 닫으면 거점 전경으로 돌아온다. [성 밖으로]를 누르면 필드로 나간다.
 ## 그림: 거점 = assets/scenes/nodes/<노드>.png(없으면 유형 배경), 시설 = assets/scenes/facility/<종류>.png(없으면 거점 그림)
 
-const FAC_BG := {"jumak": "inn", "gaekju": "inn", "restaurant": "inn", "market": "market", "market5": "market", "antique": "market",
-	"black_market": "market", "ferry": "ferry"}
+const FAC_BG := {
+	"jumak": "inn", "gaekju": "inn", "restaurant": "inn",
+	"market": "market", "market5": "market", "antique": "market", "black_market": "market",
+	"ferry": "ferry",
+	"gwana": "gwana", "bounty": "gwana", "checkpoint": "gwana", "drill": "gwana",
+	"bookstore": "bookstore", "hyanggyo": "bookstore",
+	"forge": "forge", "forge_basic": "forge", "gongbang": "forge", "carpenter": "forge",
+	"yakbang": "yakbang", "hyeminseo": "yakbang", "yakryeongsi": "yakbang",
+	"temple": "temple",
+	"yeokcham": "yeokcham",
+}
 const FAC_NPC := {"gwana": "npc_official", "jumak": "npc_innkeeper", "gaekju": "npc_merchant", "restaurant": "npc_innkeeper",
 	"market": "npc_merchant", "market5": "npc_merchant", "antique": "npc_merchant", "black_market": "npc_traveler",
 	"ferry": "npc_fisher", "yakbang": "npc_uinyeo", "hyeminseo": "npc_uinyeo", "yakryeongsi": "npc_uinyeo",
@@ -103,11 +112,16 @@ func _process(_d: float) -> void:
 		and not (main.traveler != null and main.traveler.moving)
 	# [H10] 역참 쾌속 이동·불러오기로 거점이 바뀌어도 바로 갱신
 	if want != _want or (want and _last_node != GameState.current_node):
+		var was := _want
 		_want = want
 		visible = want
 		if want:
 			cur_fac = ""
 			refresh()
+			if not main.title_active:
+				AudioManager.play_city_bgm()
+		elif was and not main.title_active and not main.in_battle:
+			AudioManager.play_field_bgm()
 		_last_node = GameState.current_node
 
 
@@ -115,6 +129,7 @@ func open_city() -> void:
 	cur_fac = ""
 	_want = true
 	show()
+	AudioManager.play_city_bgm()
 	refresh()
 
 

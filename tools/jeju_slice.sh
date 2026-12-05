@@ -4,7 +4,7 @@
 set -u
 cd "$(dirname "$0")/.."
 PY="${PY:-/c/AI/ComfyUI_windows_portable/python_embeded/python.exe}"
-B="$PY tools/comfy_batch.py"
+B="$PY tools/art/comfy_batch.py"
 
 IDS="MAP_17_far MAP_17_mid MAP_17_near MAP_17 en_jeju_dochaebi en_jeju_yeonggam sc_jeju_mandeok hero_cls_merchant \
 fr_gukbap fr_kongnamul food_rice food_rice_mal food_kongnamul mt_jeju_pony mt_jeju_heonma \

@@ -100,18 +100,18 @@ tests/smoke.gd              ← 헤드리스: 로드→새 게임→이동→구
 | 업스케일 | ✅ `RealESRGAN_x4plus` |
 | 배경 제거 | ✅ `comfyui-rmbg` 설치됨 → 스프라이트·마커 투명 배경 후처리에 사용 |
 | LoRA | ❌ 없음 → 수묵화 LoRA를 넣으면 일관성↑(선택) |
-| 배치 도구 | ✅ `tools/comfy_batch.py` — **rtx5070 프리셋 추가 · Windows 한글 출력 수정 · ControlNet 파일명 맞춤** 완료 |
+| 배치 도구 | ✅ `tools/art/comfy_batch.py` — **rtx5070 프리셋 추가 · Windows 한글 출력 수정 · ControlNet 파일명 맞춤** 완료 |
 | 시험 생성 | ✅ 착호갑사 초상 2장, 장당 16~22초 (`assets/_drafts/portraits_companion/`) |
 
 ### 5-2. 실행 명령 (PowerShell, 프로젝트 폴더에서)
 시스템 `python`은 MS Store 대리 실행기라 동작하지 않습니다. ComfyUI 내장 파이썬을 씁니다(배치 도구는 표준 라이브러리만 사용).
 ```powershell
 $PY = "C:\AI\ComfyUI_windows_portable\python_embeded\python.exe"
-& $PY tools/comfy_batch.py --check                               # 연결·모델 점검
-& $PY tools/comfy_batch.py scenes --limit 2 --test 4             # 스타일 시험(시드 4개 → assets/_drafts)
-& $PY tools/comfy_batch.py --set seed=25431103                   # 마음에 드는 시드 고정
-& $PY tools/comfy_batch.py portraits_companion                   # 본 생성(이미 있으면 건너뜀)
-& $PY tools/comfy_batch.py maps --ids MAP_17 --use-lineart       # 지도(ControlNet)
+& $PY tools/art/comfy_batch.py --check                               # 연결·모델 점검
+& $PY tools/art/comfy_batch.py scenes --limit 2 --test 4             # 스타일 시험(시드 4개 → assets/_drafts)
+& $PY tools/art/comfy_batch.py --set seed=25431103                   # 마음에 드는 시드 고정
+& $PY tools/art/comfy_batch.py portraits_companion                   # 본 생성(이미 있으면 건너뜀)
+& $PY tools/art/comfy_batch.py maps --ids MAP_17 --use-lineart       # 지도(ControlNet)
 ```
 
 ### 5-3. 제작 우선순위 (Tier)

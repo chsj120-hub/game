@@ -1,0 +1,119 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_nation_baekdu_halla",
+  "name": "백두산에서 한라산까지 — 한반도 오악 지맥 종주 (전우치 6장 진엔딩 필수 매칭 · 타 캐릭터 선택)",
+  "hero_name": "전우치",
+  "class": "cls_dosa",
+  "start_node": "ND_16_SCENIC_BAEKDUSANCHEONJI",
+  "money": 1200,
+  "items": {
+   "food_rice_mal": 4,
+   "item_torch": 3
+  },
+  "desc": "도사 전우치 6장 진엔딩 핵심 매칭 시나리오(보스 6종 토벌 + 오악·한라 지맥 100% 활성화 + 전설 무구 4종 수집). 김만덕·박문수도 선택 수행 가능.",
+  "portrait": "res://assets/portraits/hero_nation_baekdu_halla.png",
+  "prompt_who": "Jeon U-chi, Joseon Taoist wizard of legend",
+  "costume": "dosa"
+ },
+ "main": {
+  "id": "ev_main_nation_baekdu_halla",
+  "name": "백두산에서 한라산까지 — 한반도 오악 지맥 종주 (전우치 6장 진엔딩 필수 매칭 · 타 캐릭터 선택)",
+  "lore": "설화",
+  "era_note": "도사 전우치 6장 진엔딩 핵심 매칭 시나리오(보스 6종 토벌 + 오악·한라 지맥 100% 활성화 + 전설 무구 4종 수집). 김만덕·박문수도 선택 수행 가능.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 3,
+    "title": "백두산 천지의 첫 기운",
+    "stages": [
+     {
+      "node": "ND_16_SCENIC_BAEKDUSANCHEONJI",
+      "action": "minigame",
+      "text": "백두산 천지에서 오악 지맥의 첫 결계를 짚어낸다.",
+      "minigame": "mg_talisman_stroke"
+     },
+     {
+      "node": "ND_13_TEMPLE_MYOHYANGSANBOHYEONSA",
+      "action": "talk",
+      "text": "묘향산 지맥을 따라 남하 축지 여정을 시작한다."
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 4,
+    "title": "금강산과 계룡산 지맥 봉인",
+    "stages": [
+     {
+      "node": "ND_03_SCENIC_GEUMGANGSANGURYONGPOK",
+      "action": "talk",
+      "text": "금강산 구룡폭에서 산천의 영기를 정화한다."
+     },
+     {
+      "node": "ND_06_SHRINE_GYERYONGSANSINDOAN",
+      "action": "battle",
+      "text": "계룡산 신도안 인근의 요괴 잔당을 봉인한다.",
+      "waves": [
+       [
+        "en_dokkaebi",
+        "en_galjae_bandit"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 4,
+    "title": "지리산 천왕봉과 남해",
+    "stages": [
+     {
+      "node": "ND_10_SCENIC_JIRISANCHEONWANGBONG",
+      "action": "talk",
+      "text": "지리산 천왕봉에서 남부 산줄기의 지맥 결계를 완성한다."
+     },
+     {
+      "node": "ND_08_TOWN_HAENAM",
+      "action": "talk",
+      "text": "해남 땅끝에서 제주 한라산으로 향할 물길을 살핀다."
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 5,
+    "title": "한라산 백록담 천지인 합일",
+    "stages": [
+     {
+      "node": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
+      "action": "minigame",
+      "text": "한라산 백록담에서 천지인 지맥 합일 의식을 수행한다.",
+      "minigame": "mg_talisman_stroke"
+     },
+     {
+      "node": "ND_09_CITY_GYEONGJUBU",
+      "action": "talk",
+      "text": "경주부에서 지맥 안정화 기록을 정리한다."
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "팔도 진인의 봉인 완성",
+    "stages": [
+     {
+      "node": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
+      "action": "talk",
+      "text": "백두에서 한라까지 이어진 지맥과 요괴 봉인을 완성하며 전우치 진엔딩을 맞는다!"
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

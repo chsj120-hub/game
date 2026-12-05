@@ -31,6 +31,25 @@ W = json.loads((SRC / "world_table.json").read_text(encoding="utf-8"))
 IMP_PATH = SRC / "heritage450" / "import.json"   # tools/import_heritage450.py 생성(국가유산 448 · 공식/이벤트 노드)
 IMP = json.loads(IMP_PATH.read_text(encoding="utf-8")) if IMP_PATH.exists() else {"nodes": [], "heritage": [], "official_links": {}}
 H = json.loads((SRC / "heritage_curated.json").read_text(encoding="utf-8"))
+_DROP_PATH = SRC / "heritage_drop.json"   # 정제본 점검으로 뺀 유산 id(템플릿 창작·고을 자동 장승) — id 번호는 그대로 두고 마지막에 뺀다
+DROP = set(json.loads(_DROP_PATH.read_text(encoding="utf-8")).get("heritage", [])) if _DROP_PATH.exists() else set()
+
+
+def _drop_site_nodes():
+    """뺀 유산만 놓여 있던 '유산 자리' 노드(이름이 곧 유산명인 가짜 지점) — 고을·도시와 은닉지의 부모는 남긴다"""
+    keep_her = {}
+    for x in IMP["heritage"]:
+        keep_her.setdefault((x["region"], x["node_name"]), []).append(x["id"] not in DROP)
+    parents = {(x["region"], x.get("parent")) for x in IMP["nodes"] if x.get("parent")}
+    out = set()
+    for x in IMP["nodes"]:
+        k = (x["region"], x["name"])
+        if x.get("source_heritage") and k in keep_her and not any(keep_her[k]) and x["type"] not in ("town", "city") and k not in parents:
+            out.add(k)
+    return out
+
+
+DROP_SITES = _drop_site_nodes()
 
 
 def short(name):
@@ -82,6 +101,8 @@ def build_nodes():
         make(h["region"], h["name"], h["type"], hidden=True, source="added", parent=h["parent"], lore=h.get("lore", "역사"))
     # 국가유산 448 반영분: 공식 노드(중복 제외) + 유산 자리 노드(가시·은닉). 기존 노드 id·순서는 그대로
     for x in IMP["nodes"]:
+        if (x["region"], x["name"]) in DROP_SITES:
+            continue
         n = make(x["region"], x["name"], x["type"], hidden=x["hidden"], source="heritage450", note=x.get("note", ""),
                  parent=x.get("parent"))
         n["facilities"] = sorted(set(n["facilities"]) | set(x.get("facilities_extra", [])))
@@ -93,7 +114,21 @@ def build_nodes():
     # v3 이후 추가 노드(강 건널 곳 등): 맨 마지막에 만들어 기존 노드·유산 id 번호를 밀지 않는다
     for x in W.get("added_nodes", []):
         if "name" in x:
-            make(x["region"], x["name"], x["type"], note=x.get("note", ""), source="added_v3")
+            n = make(x["region"], x["name"], x["type"], hidden=x.get("hidden", False), note=x.get("note", ""), source="added_v3",
+                     parent=x.get("parent"), lore=x.get("lore", "역사"))
+            if x.get("id") and x["id"] != n["id"]:   # 퀘스트팩처럼 밖에서 정한 id 는 그대로 쓴다(서사·시나리오가 그 id 를 가리킴)
+                used_ids.discard(n["id"])
+                assert x["id"] not in used_ids, f"added_nodes id 중복: {x['id']}"
+                n["id"] = x["id"]
+                used_ids.add(n["id"])
+            if x.get("facilities"):
+                n["facilities"] = sorted(set(n["facilities"]) | set(x["facilities"]))
+            if x.get("discover"):
+                n["discover"] = x["discover"]
+            if x.get("heritage_id"):
+                n["_her_id"] = x["heritage_id"]
+            if x.get("pack"):
+                n["pack"] = x["pack"]
     for n in nodes:
         if n["id"] in IMP["official_links"]:
             n["official"] = IMP["official_links"][n["id"]]
@@ -104,8 +139,9 @@ GEO = json.loads((SRC / "node_geo.json").read_text(encoding="utf-8")) if (SRC / 
 # 기존 노드 위치 고정(v3 12-02): 노드를 새로 넣어도 최소 간격 밀어내기가 기존 노드를 옮기지 않게, 직전 빌드 위치를 그대로 쓴다.
 # 새 노드만 실제 좌표에 두고 고정 노드와 겹치면 새 노드만 비켜 선다. 전체를 다시 배치하려면 --repin.
 _PREV = SRC.parent / "data" / "regions.json"
-PINS = {} if "--repin" in sys.argv or not _PREV.exists() else {
-    n["id"]: n["pos"] for n in json.loads(_PREV.read_text(encoding="utf-8")).get("nodes", [])}
+_PREV_NODES = [] if "--repin" in sys.argv or not _PREV.exists() else json.loads(_PREV.read_text(encoding="utf-8")).get("nodes", [])
+PINS = {n["id"]: n["pos"] for n in _PREV_NODES}
+PIN_GEO = {n["id"]: n.get("geo") for n in _PREV_NODES}   # 원천 좌표(node_geo)가 바뀐 노드는 고정을 풀고 새 좌표로 다시 둔다
 GEO_MARGIN = (260, 220)      # 지도 가장자리 여백(px) — 국경 통로·UI 공간
 GEO_MIN_GAP = 150            # 가시 노드 최소 간격(px) = 7.5리. 실제 위치가 더 가까우면 밀어냄(한양 도성 안 여러 노드 등)
 GEO_HIDDEN_RANGE = (150, 420)
@@ -146,6 +182,8 @@ def place_geo(nodes, r):
         n["geo_conf"] = conf
         n["_true"] = geo_to_px(pr, lat, lon)
         n["pos"] = list(n["_true"])
+        if n["id"] in PINS and PIN_GEO.get(n["id"]) and [round(v, 4) for v in PIN_GEO[n["id"]]] != [round(lat, 4), round(lon, 4)]:
+            del PINS[n["id"]]
     vis = [n for n in mine if not n["hidden"]]
     mx, my = GEO_MARGIN
     for _ in range(300):  # 최소 간격 확보(겹친 쌍을 서로 반씩 밀어냄) + 원위치로 약하게 복원
@@ -221,8 +259,14 @@ def place_geo(nodes, r):
         for n in mine:
             if n["id"] in PINS:
                 n["pos"] = list(PINS[n["id"]])
+        anchors = [m for m in mine if m["id"] in PINS]
         for n in fresh:
-            n["pos"] = list(n["_true"])
+            # 투영(권역 노드 범위로 계산)은 노드가 늘면 바뀌지만 고정 노드·지형은 예전 투영 그대로 → 가장 가까운 고정 노드 기준 상대 위치로 둔다
+            if anchors:
+                a = min(anchors, key=lambda m: (m["geo"][0] - n["geo"][0]) ** 2 + (m["geo"][1] - n["geo"][1]) ** 2)
+                n["pos"] = [a["pos"][0] + n["_true"][0] - a["_true"][0], a["pos"][1] + n["_true"][1] - a["_true"][1]]
+            else:
+                n["pos"] = list(n["_true"])
             for _ in range(60):
                 hit = [m for m in mine if m is not n and not m["hidden"] and math.dist(m["pos"], n["pos"]) < GEO_MIN_GAP * 0.6]
                 if not hit:
@@ -458,7 +502,8 @@ def build_heritage(nodes):
     by_rn = {(n["region"], n["name"]): n for n in nodes}
     imp_nodes = set()
     for x in IMP["heritage"]:
-        imp_nodes.add(by_rn[(x["region"], x["node_name"])]["id"])
+        if (x["region"], x["node_name"]) in by_rn:
+            imp_nodes.add(by_rn[(x["region"], x["node_name"])]["id"])
     # 고을(town) 1등급 유산은 기존 유산 id(her_001~144)를 바꾸지 않도록 맨 뒤에 번호를 매긴다.
     # 국가유산 448 반영 노드는 그 뒤(기존 id 불변). 국가유산이 놓인 새 노드는 자동 유산을 만들지 않는다
     basen = [n for n in nodes if n.get("source") not in ("heritage450", "added_v3")]
@@ -472,8 +517,11 @@ def build_heritage(nodes):
         if n["type"] == "ruin" and H["ruin_kiln_keyword"] in n["name"]:
             cat = "ceramic_specialty"
         tier = H["tier_overrides"].get(n["name"], H["type_tier"][n["type"]])
-        hid = f"her_{idx:03d}"
-        idx += 1
+        if n.get("_her_id"):   # 밖에서 정한 유산 id(퀘스트팩 새 노드) — 자동 번호를 쓰지 않음
+            hid = n["_her_id"]
+        else:
+            hid = f"her_{idx:03d}"
+            idx += 1
         s = short(n["name"])
         hname = town_landmark(n) if n["type"] == "town" else n["name"]
         if cat in ("architecture", "scenic"):
@@ -523,6 +571,13 @@ def build_heritage(nodes):
                          "reward": reward, "hidden": n["hidden"], "node_type": n["type"], "lore": n.get("lore", "역사")})
         n["heritage"] = hid
     heritage += build_imported(nodes, heritage, gen, by_rn)
+    if DROP:   # 등급 분포·id 번호를 계산한 뒤에 뺀다 → 남은 유산의 id·등급은 그대로
+        heritage = [h for h in heritage if h["id"] not in DROP]
+        for k in gen:
+            gen[k] = [g for g in gen[k] if not any(g["id"].endswith("_" + d) for d in DROP)]
+        for n in nodes:
+            n.pop("heritage", None)
+            n.pop("heritage_ids", None)
     per_node = {}
     for h in heritage:
         per_node.setdefault(h["node"], []).append(h["id"])
@@ -566,6 +621,8 @@ def build_imported(nodes, others, gen, by_rn):
     added_ids = {n["id"] for n in by_rn.values() if n.get("source") == "added_v3"}
     tiers = imported_tiers(IMP["heritage"], [o for o in others if o.get("node") not in added_ids])  # v3 추가 노드는 등급 분포 계산에서 빼서 기존 등급 유지
     for x in IMP["heritage"]:
+        if x["id"] in DROP:
+            continue
         n = by_rn[(x["region"], x["node_name"])]
         hid, tier, cat, name = x["id"], tiers[x["id"]], x["category"], x["name"]
         fam = IMP_FAMILY.get(x.get("faction", ""), "none")
@@ -626,6 +683,7 @@ def main():
     heritage, gen = build_heritage(nodes)
     for n in nodes:
         n.pop("_parent", None)
+        n.pop("_her_id", None)
     hub = {}
     for n in nodes:
         if n["type"] == "city" and n["region"] not in hub:

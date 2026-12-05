@@ -35,7 +35,9 @@ static func speed_now(terrain: String) -> float:
 		v_mount = float(DataDB.get_row(String(gs.equipped.get("shoes", ""))).get("stats", {}).get("spd", 0))
 	var mult := float(fs.get("speed", 1.0))
 	var b := gs.buff_totals()
-	mult *= float(b.get("speed_mult", 1.0))
+	mult *= float(b.get("speed_mult", 1.0)) * (1.0 + CompanionSystem.post_bonus("speed_mult"))
+	if terrain in ["water", "coast"]:
+		mult *= 1.0 + CompanionSystem.sea_speed_bonus()
 	return Balance.move_speed(v_mount, terrain, gs.weather, gs.is_night(), has_torch(), gs.weight_ratio(), mult)
 
 
@@ -72,7 +74,10 @@ static func tick(terrain: String) -> Dictionary:
 	f *= float(b.get("fatigue_gain_mult", 1.0)) * maxf(0.2, 1.0 + float(b.get("fatigue_gain", 0.0)))
 	f *= float(b.get("region_fatigue_gain_mult", 1.0))
 	f *= SideSystems.takbon_region_bonus()  # [M4] 권역 첩을 다 인출했으면 피로 누적 −5%
+	f *= maxf(0.5, 1.0 - CompanionSystem.post_bonus("fatigue_reduce"))
 	gs.fatigue = minf(100.0, gs.fatigue + f)
+	for cid in gs.party:
+		CompanionSystem.add_bond(String(cid), 1, "행군 동행")
 	# 포만
 	var s := float(sv.get("satiety_per_tick", 2.5))
 	if gs.season() == 3:
@@ -150,7 +155,7 @@ static func camp() -> String:
 				gs.note("먹을 것이 없어 굶주린 채 노숙합니다.")
 	var r: Array = c.get("fatigue_recover", [30, 50])
 	var rec := float(gs.rng.randi_range(int(r[0]), int(r[1])))
-	rec += gs.life_effect("gong", "camp_fatigue")
+	rec += gs.life_effect("gong", "camp_fatigue") + CompanionSystem.post_bonus("camp_recover")
 	if gs.has_item("item_tent"):
 		rec += 10
 	gs.fatigue = maxf(0.0, gs.fatigue - rec)
@@ -158,6 +163,9 @@ static func camp() -> String:
 		gs.add_field_status("BUFF_CAMP_PERFORMANCE", 1)
 	gs.advance_minutes(int(c.get("hours", 8)) * 60)
 	gs.note("야영 — 피로 −%d" % int(rec))
+	for cid in gs.party:
+		CompanionSystem.add_bond(String(cid), 3, "야영")
+	RoadEventSystem.check_banter("camp", gs.current_node)
 	return ""
 
 

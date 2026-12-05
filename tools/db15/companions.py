@@ -150,7 +150,7 @@ def _themes(fam, role_text, desc, name=""):
 
 
 def _pick(region, types, exclude, key, prefer_heritage=False, coastal=False):
-    pool = [n for n in G.NODES if n["region"] == region and n["id"] not in exclude]
+    pool = [n for n in G.NODES if n["region"] == region and n["id"] not in exclude and n.get("source") != "added_v3"]
     for ty in types:
         c = [n for n in pool if n["type"] == ty]
         if coastal and ty in ("town", "city", "fort"):
@@ -212,7 +212,7 @@ def promotions(c):
             n2 = _pick(B, types, used, key + "b", coastal=sea)
             used.add(n2["id"])
             regs = [r for r in G.MAP_IDS if r not in (R, A, B)]
-            fin_pool = [n for n in G.NODES if n["region"] in regs and n.get("heritage") and n["type"] in types]
+            fin_pool = [n for n in G.NODES if n["region"] in regs and n.get("heritage") and n["type"] in types and n.get("source") != "added_v3"]
             fin_pool = sorted(fin_pool, key=lambda n: (-next((h["tier"] for h in G.HERITAGE if h["id"] == n["heritage"]), 0), _h(key, n["id"])))
             fin = fin_pool[0] if fin_pool else _pick(sorted(regs, key=lambda r: _h(key, r))[0], types, used, key + "f")
             sig = next((n for n in G.NODES if n["name"] == FINALE.get(c["name"])), None)

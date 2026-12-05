@@ -1,0 +1,120 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_nation_joun_sea_loop",
+  "name": "삼남 조운선과 칠산바다의 물길 (김만덕 6장 진엔딩 필수 매칭 · 타 캐릭터 선택)",
+  "hero_name": "김만덕",
+  "class": "cls_merchant",
+  "start_node": "ND_08_STATION_YEONGSANPOJOCHANGYEOKCHAM",
+  "money": 1500,
+  "items": {
+   "food_rice_mal": 5,
+   "lg_yundo": 1
+  },
+  "desc": "상인 김만덕 6장 진엔딩 핵심 매칭 시나리오(15,000냥 축적 + 제주목 3단계 도시 발전 연동). 박문수·전우치도 선택 수행 가능.",
+  "portrait": "res://assets/portraits/hero_nation_joun_sea_loop.png",
+  "prompt_who": "Kim Man-deok (1739-1812), Jeju island merchant and philanthropist",
+  "costume": "jeju_merchant_woman"
+ },
+ "main": {
+  "id": "ev_main_nation_joun_sea_loop",
+  "name": "삼남 조운선과 칠산바다의 물길 (김만덕 6장 진엔딩 필수 매칭 · 타 캐릭터 선택)",
+  "lore": "역사",
+  "era_note": "상인 김만덕 6장 진엔딩 핵심 매칭 시나리오(15,000냥 축적 + 제주목 3단계 도시 발전 연동). 박문수·전우치도 선택 수행 가능.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 3,
+    "title": "영산포 조창과 칠산바다",
+    "stages": [
+     {
+      "node": "ND_08_STATION_YEONGSANPOJOCHANGYEOKCHAM",
+      "action": "talk",
+      "text": "영산포 조창에서 삼남 세곡 조운의 출발을 점검한다."
+     },
+     {
+      "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "action": "deliver",
+      "text": "제주목에 구휼 및 교역 물자를 전달한다.",
+      "item": "food_rice_mal",
+      "qty": 3
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 4,
+    "title": "남해·서해 연안 순환 무역",
+    "stages": [
+     {
+      "node": "ND_08_SCENIC_YEOSUJINNAMGWAN",
+      "action": "talk",
+      "text": "여수·통영 해로를 거치며 수산물·공예품 시세를 살핀다."
+     },
+     {
+      "node": "ND_06_TOWN_TAEAN",
+      "action": "battle",
+      "text": "태안 마도 해역의 해적·밀수 무리를 격퇴한다.",
+      "waves": [
+       [
+        "en_pirate",
+        "en_pirate"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 4,
+    "title": "한강 마포나루 경창 입항",
+    "stages": [
+     {
+      "node": "ND_01_CITY_GANGHWAYUSUBU",
+      "action": "talk",
+      "text": "강화 해협을 지나 한강 물길로 진입한다."
+     },
+     {
+      "node": "ND_02_CITY_HANYANGGYEONGJO",
+      "action": "minigame",
+      "text": "조운선 세곡과 교역 장부를 주판으로 검산한다.",
+      "minigame": "mg_abacus"
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 5,
+    "title": "팔도 상권 통합과 자본 축적",
+    "stages": [
+     {
+      "node": "ND_08_CITY_NAJUMOK",
+      "action": "talk",
+      "text": "나주와 남해·경상 상단을 연결해 교역망을 넓힌다."
+     },
+     {
+      "node": "ND_17_FORT_HWABUKJIN",
+      "action": "talk",
+      "text": "화북진 부두 확장과 뱃길 안전을 확보한다."
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "탐라 도회지 대번영 완공",
+    "stages": [
+     {
+      "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "action": "talk",
+      "text": "축적한 자본을 투입해 제주목 객주·항구·의창 3단계 도시 발전을 완공하며 진엔딩을 맞는다!"
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

@@ -1,0 +1,156 @@
+{
+ "_pack": "quest_pack",
+ "_about": "tools/import_quest_pack.py 생성 — 고칠 때는 _pack 줄을 지우면 다음 가져오기에서 덮어쓰지 않음",
+ "route_autofix": true,
+ "scenario": {
+  "id": "sc_gangwon_saimdang_yulgok",
+  "name": "오죽헌의 묵포도와 검은 꿩 — 신사임당과 율곡 이이의 가르침",
+  "hero_name": "율곡 이이",
+  "class": "cls_eosa",
+  "start_node": "ND_04_SEOWON_GANGREUNGOJUKHEON",
+  "money": 350,
+  "items": {
+   "food_rice_mal": 2,
+   "eq_s1_jipsin": 1
+  },
+  "desc": "강릉 오죽헌에서 자란 율곡 이이와 어머니 신사임당의 따뜻한 교육과 예술혼을 담은 감동 시나리오입니다.",
+  "portrait": "res://assets/portraits/hero_gangwon_saimdang_yulgok.png",
+  "prompt_who": "Yulgok Yi I (1536-1584), Joseon Confucian scholar",
+  "costume": "scholar"
+ },
+ "main": {
+  "id": "ev_main_gangwon_saimdang_yulgok",
+  "name": "오죽헌의 묵포도와 검은 꿩 — 신사임당과 율곡 이이의 가르침",
+  "lore": "역사",
+  "era_note": "강릉 오죽헌에서 자란 율곡 이이와 어머니 신사임당의 따뜻한 교육과 예술혼을 담은 감동 시나리오입니다.",
+  "chapters": [
+   {
+    "chapter": 1,
+    "tier": 1,
+    "title": "오죽헌 몽룡실의 아침",
+    "stages": [
+     {
+      "node": "ND_04_SEOWON_GANGREUNGOJUKHEON",
+      "action": "choice",
+      "text": "어머니 신사임당의 가르침 속에서 학문과 예술의 첫걸음을 뗀다.",
+      "choices": [
+       {
+        "id": "study",
+        "text": "《격몽요결》의 입지(立志) 정신으로 학문을 닦는다.",
+        "effects": {
+         "knowledge_xp": {
+          "yu": 35
+         }
+        }
+       },
+       {
+        "id": "art",
+        "text": "초충도와 묵포도의 섬세한 필치를 익힌다.",
+        "effects": {
+         "knowledge_xp": {
+          "gong": 35
+         }
+        }
+       }
+      ]
+     },
+     {
+      "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+      "action": "talk",
+      "text": "강릉대도호부에서 영동 고을의 민생을 살핀다."
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 2,
+    "title": "대관령을 넘어 치악산으로",
+    "stages": [
+     {
+      "node": "ND_04_STATION_DAEGWANRYEONGCHAM",
+      "action": "talk",
+      "text": "대관령 고갯길을 넘어 원주 방향으로 향한다."
+     },
+     {
+      "node": "ND_04_TEMPLE_WONJUCHIAKSANSANGWONSA",
+      "action": "battle",
+      "text": "치악산 상원사에서 은혜 갚은 꿩 설화의 요괴 무리를 물리친다.",
+      "waves": [
+       [
+        "en_dokkaebi",
+        "en_dokkaebi_small"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 3,
+    "title": "금강산 일만이천 봉 유람",
+    "stages": [
+     {
+      "node": "ND_03_TOWN_GOSEONGGUNSAMILPO",
+      "action": "talk",
+      "text": "고성 삼일포의 맑은 호수를 바라보며 시상을 떠올린다."
+     },
+     {
+      "node": "ND_03_SCENIC_GEUMGANGSANGURYONGPOK",
+      "action": "minigame",
+      "text": "금강산 구룡폭 앞에서 시문과 풍류 수수께끼를 푼다.",
+      "minigame": "mg_dokkaebi_riddle"
+     },
+     {
+      "node": "ND_03_CITY_CHUNCHEONBU",
+      "action": "talk",
+      "text": "춘천부를 거쳐 내륙 길로 내려온다."
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 4,
+    "title": "한양과 여주 신륵사",
+    "stages": [
+     {
+      "node": "ND_02_CITY_HANYANGGYEONGJO",
+      "action": "talk",
+      "text": "한양 경조에서 나라의 개혁과 구휼 방안을 논한다."
+     },
+     {
+      "node": "ND_02_TEMPLE_SINREUKSA",
+      "action": "talk",
+      "text": "여주 신륵사 강변에서 학문의 뜻을 가다듬는다."
+     },
+     {
+      "node": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+      "action": "minigame",
+      "text": "강원감영에서 향약과 구휼 기록을 고증한다.",
+      "minigame": "mg_history_timeline"
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "뜻을 세워 백성을 이롭게 하라",
+    "stages": [
+     {
+      "node": "ND_01_TOWN_PAJUMOK",
+      "action": "deliver",
+      "text": "파주 자운서원 경로에 학문 서적과 구휼 곡식을 전달한다.",
+      "item": "food_rice_mal",
+      "qty": 3
+     },
+     {
+      "node": "ND_04_SEOWON_GANGREUNGOJUKHEON",
+      "action": "talk",
+      "text": "다시 돌아온 강릉 오죽헌에서 어머니의 사랑과 입지의 뜻을 완성하며 엔딩을 맞는다."
+     }
+    ]
+   }
+  ]
+ },
+ "tutorial": [],
+ "events": []
+}

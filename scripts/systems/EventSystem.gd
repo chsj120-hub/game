@@ -55,6 +55,10 @@ static func check_triggers() -> void:
 			continue
 		if t.has("scenario") and gs.scenario_id != String(t["scenario"]):
 			continue  # 시나리오 전용(예: 김만덕 편 = 정조 시대)
+		if t.has("class") and gs.class_id != String(t["class"]):
+			continue  # 직업 전용(예: 어사 탐라순력도 · 도사 자청비)
+		if t.has("req_flag") and not bool(gs.flags.get(String(t["req_flag"]), false)):
+			continue
 		if gs.rank < int(t.get("rank_min", 1)):
 			continue
 		if t.has("solar_terms") and not (gs.solar_term() in t["solar_terms"]):
@@ -140,6 +144,10 @@ static func resolve_stage(eid: String, result: Dictionary) -> void:
 				gs.flags["choice:%s:%d" % [eid, int(gs.events_state[eid].get("stage", 0))]] = String(c["id"])
 				var got := DialogueSystem.apply_effects(c.get("effects", {}))  # 지식·엽전·물품·플래그·명성 (24_story 와 같은 효과 키)
 				gs.events_state[eid]["money_mult"] = float(got.get("money_mult", 1.0))
+	if s.has("effects"):
+		var sgot := DialogueSystem.apply_effects(s.get("effects", {}))
+		if sgot.has("money_mult"):
+			gs.events_state[eid]["money_mult"] = float(sgot["money_mult"])
 	gs.events_state[eid]["stage"] = int(gs.events_state[eid]["stage"]) + 1
 	gs.bump("event_stage")
 	if current_stage(eid).is_empty():

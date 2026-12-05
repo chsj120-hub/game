@@ -92,6 +92,9 @@ func reload() -> void:
 	for s in st.get("field_buffs", []):
 		field_buffs[s["id"]] = s
 	side_doc = _read_json(DATA_DIR + "22_side_systems.json")
+	docs["26_world_economy.json"] = _read_json(DATA_DIR + "26_world_economy.json")
+	docs["27_road_events.json"] = _read_json(DATA_DIR + "27_road_events.json")
+	docs["28_audio.json"] = _read_json(DATA_DIR + "28_audio.json")
 	_build_graph()
 	_build_indexes()
 	for e in load_errors:

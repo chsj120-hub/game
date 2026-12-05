@@ -5,6 +5,8 @@
   python3 tools/run_pipeline.py --fast     시뮬레이션(전투·DB-15 밸런스) 생략 — 시나리오·데이터 문구만 고쳤을 때
   python3 tools/run_pipeline.py --terrain  노드 좌표가 바뀌었을 때 지형 마스크·밑그림도 재생성(약 3분)
   python3 tools/run_pipeline.py --from build_world   특정 단계부터
+  python3 tools/run_pipeline.py --force    data/ 직접 수정 감지(data_guard)를 무시하고 덮어씀
+시작 전에 data/*.json 이 지난 실행 결과와 다르면(사람이 직접 고침) 멈추고 overrides 초안을 만든다 — tools/data_guard.py.
 실패하면 그 단계에서 멈추고 마지막 출력 20줄을 보여 준다. 병렬 시뮬 코어 수: 환경 변수 SIM_JOBS (기본 = CPU 수).
 """
 import argparse
@@ -25,6 +27,7 @@ STEPS = [
     ("db15/audit_fix", [], "build"),           # DB-15 원본 점검(동료 병합 전제)
     ("db15/merge_companions", [], "build"),    # 동료·스킬 병합
     ("overrides", ["apply"], "build"),         # data_src/overrides/*.json 사람이 고친 값 덮어쓰기(생성기 결과 위에)
+    ("import_dialogue", [], "build"),          # data_src/story/build_out 대사 원고 → edits/80_build_out.json
     ("gen_story", [], "build"),                # 대화·서사 초안 + data_src/story/edits 병합 → 24_story (레시피·전설 퀘스트, 미니게임 변형)
     ("economy_sim", ["--write", "--players", "300"], "build"),   # 신분 임계·도 명성 요건 재보정(데이터에 기록)
     ("validate_data", [], "check"),
@@ -46,7 +49,14 @@ def main():
     ap.add_argument("--fast", action="store_true", help="전투·DB-15 밸런스 시뮬 생략")
     ap.add_argument("--terrain", action="store_true", help="지형 마스크·밑그림 재생성 포함")
     ap.add_argument("--from", dest="start", help="이 단계부터 실행")
+    ap.add_argument("--force", action="store_true", help="data/ 직접 수정 감지 무시")
     a = ap.parse_args()
+    guard = [sys.executable, str(ROOT / "tools" / "data_guard.py")]
+    if not a.force:
+        g = subprocess.run(guard + ["check"], cwd=ROOT, capture_output=True, text=True)
+        print((g.stdout + g.stderr).strip(), flush=True)
+        if g.returncode != 0:
+            sys.exit("\n✗ data/ 직접 수정이 있어 멈춤 — 위 초안을 overrides 로 옮긴 뒤 다시 실행하세요.")
     steps = STEPS + ([TERRAIN] if a.terrain else [])
     if a.start:
         names = [s[0] for s in steps]
@@ -68,6 +78,7 @@ def main():
         if r.returncode != 0:
             print("\n".join(out[-20:]))
             sys.exit(f"\n✗ {name} 에서 멈춤 — 위 메시지를 확인하세요.")
+    subprocess.run(guard + ["snapshot"], cwd=ROOT)   # 다음 실행의 직접 수정 감지 기준
     print(f"\n전체 {time.time() - total:.1f}s · {sum(1 for r in rows if r[1] == 'OK')}단계 OK" + (" · 시뮬 생략(--fast)" if a.fast else ""))
 
 

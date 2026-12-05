@@ -1,0 +1,411 @@
+{
+ "_schema": "27_노상 돌발 이벤트 · 동료 명소/야영 한마디. 수동 관리 시트. dialogue는 DialogueSystem 규격(who/req/effects)을 따른다.",
+ "chance_per_tick": 0.14,
+ "cooldown_minutes": 360,
+ "road_events": [
+  {
+   "id": "re_bobusang_cart",
+   "title": "길 위의 일 · 바퀴 빠진 보부상 수레",
+   "regions": ["*"],
+   "terrains": ["road", "trail"],
+   "weathers": [],
+   "dialogue": {
+    "bg": "",
+    "cast": ["hero", "npc:merchant:보부상"],
+    "lines": [
+     {"who": "npc:merchant:보부상", "text": "아이고 나그네님, 수레 바퀴가 흙탕에 박혀 꼼짝을 않소! 잠깐만 거들어 주실 수 있소?"}
+    ],
+    "choices": [
+     {
+      "id": "help_gong",
+      "text": "〔공(工) 2〕 지렛대로 바퀴를 받쳐 단단히 고쳐 준다",
+      "req": {"knowledge": {"gong": 2}},
+      "effects": {"knowledge_xp": {"gong": 18, "sang": 12}, "money": 35, "reputation": 10},
+      "result": "보부상: 솜씨가 대단하시오! 사례로 엽전 35냥 받으시오."
+     },
+     {
+      "id": "help_plain",
+      "text": "함께 힘을 합쳐 수레를 밀어 올린다",
+      "effects": {"money": 15, "knowledge_xp": {"sang": 8}},
+      "result": "보부상: 고맙소! 땀 식히시라고 작은 사례나마 드리리다."
+     },
+     {
+      "id": "pass_by",
+      "text": "갈 길이 바빠 인사를 건네고 지나간다",
+      "effects": {},
+      "result": "보부상: 아쉽구려. 부디 길조심하시오."
+     }
+    ]
+   }
+  },
+  {
+   "id": "re_lost_scholar",
+   "title": "길 위의 일 · 길 잃은 과거 선비",
+   "regions": ["*"],
+   "terrains": ["road", "trail", "mountain"],
+   "weathers": [],
+   "dialogue": {
+    "bg": "",
+    "cast": ["hero", "npc:scholar:과거 선비"],
+    "lines": [
+     {"who": "npc:scholar:과거 선비", "text": "한양 과거길에 올랐다가 갈림길에서 헤매고 있소. 혹시 식량이나 길 안내를 좀 해 주시겠소?"}
+    ],
+    "choices": [
+     {
+      "id": "share_food",
+      "text": "건량 한 봉을 나누어 주며 길을 일러 준다",
+      "req": {"items": {"food_geonryang": 1}},
+      "effects": {"take": {"food_geonryang": 1}, "knowledge_xp": {"yu": 20, "sa": 10}, "reputation": 15},
+      "result": "과거 선비: 이 은혜 잊지 않겠소! 급제하면 꼭 보답하리다."
+     },
+     {
+      "id": "guide_map",
+      "text": "지도를 펼쳐 큰길 방향을 차근차근 설명한다",
+      "effects": {"knowledge_xp": {"sa": 10, "yu": 6}},
+      "result": "과거 선비: 과연 명산대천을 밟으신 분이시구려. 고맙소!"
+     }
+    ]
+   }
+  },
+  {
+   "id": "re_herb_peddler",
+   "title": "길 위의 일 · 떠돌이 약장수",
+   "regions": ["*"],
+   "terrains": ["road", "trail", "mountain"],
+   "weathers": [],
+   "dialogue": {
+    "bg": "",
+    "cast": ["hero", "npc:uiwon:떠돌이 약장수"],
+    "lines": [
+     {"who": "npc:uiwon:떠돌이 약장수", "text": "산중에서 막 캔 좋은 약재가 있소. 길손끼리 싼값에 나누어 볼까?"}
+    ],
+    "choices": [
+     {
+      "id": "buy_herbs",
+      "text": "20냥을 내고 감초와 생강을 산다",
+      "req": {"money": 20},
+      "effects": {"money": -20, "give": {"herb_gamcho": 1, "herb_saenggang": 1}, "knowledge_xp": {"nong": 8}},
+      "result": "떠돌이 약장수: 아주 실한 놈들로 골랐소. 요긴하게 쓰시오!"
+     },
+     {
+      "id": "ask_herb_tip",
+      "text": "이 근방 약초 자라는 법만 묻고 헤어진다",
+      "effects": {"knowledge_xp": {"nong": 10}},
+      "result": "떠돌이 약장수: 응달보다 양지 바른 물가 옆을 잘 보시오."
+     }
+    ]
+   }
+  },
+  {
+   "id": "re_rain_eaves",
+   "title": "길 위의 일 · 처마 밑 비 피하기",
+   "regions": ["*"],
+   "terrains": [],
+   "weathers": ["rain", "storm"],
+   "dialogue": {
+    "bg": "",
+    "cast": ["hero", "npc:traveler:늙은 나그네"],
+    "lines": [
+     {"who": "npc:traveler:늙은 나그네", "text": "갑작스레 비가 쏟아지는구려. 잠시 처마 밑에서 비 그치기를 기다리며 이야기나 나눕시다."}
+    ],
+    "choices": [
+     {
+      "id": "share_tea",
+      "text": "따뜻한 이야기를 나누며 장터 물정을 묻는다",
+      "effects": {"knowledge_xp": {"sang": 12, "sa": 8}},
+      "result": "늙은 나그네: 장마철엔 소금과 건어물이 귀해지니 염두에 두시오."
+     },
+     {
+      "id": "rest_quiet",
+      "text": "조용히 눈을 감고 숨을 고른다",
+      "effects": {"knowledge_xp": {"seon": 10}},
+      "result": "빗소리에 지친 마음이 한결 가라앉았다."
+     }
+    ]
+   }
+  },
+  {
+   "id": "re_monk_tea",
+   "title": "길 위의 일 · 산길 스님의 차 공양",
+   "regions": ["*"],
+   "terrains": ["mountain", "trail"],
+   "weathers": [],
+   "dialogue": {
+    "bg": "",
+    "cast": ["hero", "npc:monk:행각승"],
+    "lines": [
+     {"who": "npc:monk:행각승", "text": "나무아미타불. 먼 길 걷느라 입이 마르셨겠소. 맑은 샘물 한 잔 드시고 가시오."}
+    ],
+    "choices": [
+     {
+      "id": "talk_bul",
+      "text": "〔불(佛) 2〕 인연과 공덕에 대해 선문답을 나눈다",
+      "req": {"knowledge": {"bul": 2}},
+      "effects": {"knowledge_xp": {"bul": 24}, "give": {"food_nurungji": 1}},
+      "result": "행각승: 법연이 깊구려. 길 양식으로 누룽지라도 받아 가시오."
+     },
+     {
+      "id": "drink_water",
+      "text": "합장하고 물 한 잔을 감사히 마신다",
+      "effects": {"knowledge_xp": {"bul": 10}},
+      "result": "시원한 산샘물이 갈증을 말끔히 씻어 주었다."
+     }
+    ]
+   }
+  },
+  {
+   "id": "re_hwajeon_charcoal",
+   "title": "길 위의 일 · 산골 화전민의 숯가마",
+   "regions": ["MAP_03", "MAP_04", "MAP_09", "MAP_15", "MAP_16"],
+   "terrains": ["mountain", "trail"],
+   "weathers": [],
+   "dialogue": {
+    "bg": "",
+    "cast": ["hero", "npc:gangwon_hwajeon:화전민"],
+    "lines": [
+     {"who": "npc:gangwon_hwajeon:화전민", "text": "갓 구워 낸 참숯이 한 짐 남았소. 값싸게 넘길 터인데 가져가시려우?"}
+    ],
+    "choices": [
+     {
+      "id": "buy_charcoal",
+      "text": "10냥을 주고 참숯 3개를 산다",
+      "req": {"money": 10},
+      "effects": {"money": -10, "give": {"mat_charcoal": 3}, "knowledge_xp": {"gong": 8}},
+      "result": "화전민: 불 잘 붙는 참나무 숯이오. 대장간에서도 탐낼 거요."
+     },
+     {
+      "id": "ask_mountain",
+      "text": "산길의 안전한 고개를 묻고 지나간다",
+      "effects": {"knowledge_xp": {"sa": 10}},
+      "result": "화전민: 이 너머 골짜기는 해 지기 전에 넘으시오."
+     }
+    ]
+   }
+  },
+  {
+   "id": "re_fisher_catch",
+   "title": "길 위의 일 · 바닷가 어부의 인심",
+   "regions": ["MAP_04", "MAP_06", "MAP_08", "MAP_10", "MAP_17"],
+   "terrains": ["road", "trail"],
+   "weathers": [],
+   "dialogue": {
+    "bg": "",
+    "cast": ["hero", "npc:fisher:포구 어부"],
+    "lines": [
+     {"who": "npc:fisher:포구 어부", "text": "오늘 그물에 고기가 제법 들었소! 말려 둔 육포며 소금도 넉넉한데 필요한 게 있소?"}
+    ],
+    "choices": [
+     {
+      "id": "trade_salt",
+      "text": "10냥을 내고 천일 소금 2개를 구한다",
+      "req": {"money": 10},
+      "effects": {"money": -10, "give": {"mat_salt": 2}, "knowledge_xp": {"sang": 8}},
+      "result": "포구 어부: 햇볕에 잘 말린 소금이오!"
+     },
+     {
+      "id": "chat_tide",
+      "text": "바다 물때와 뱃길 사정을 듣고 간다",
+      "effects": {"knowledge_xp": {"sa": 8, "sang": 6}},
+      "result": "포구 어부: 나루 배는 바람 세기부터 꼭 살피시오."
+     }
+    ]
+   }
+  },
+  {
+   "id": "re_shrine_cairn",
+   "title": "길 위의 일 · 고갯길 서낭당 돌무더기",
+   "regions": ["*"],
+   "terrains": ["mountain", "trail"],
+   "weathers": [],
+   "dialogue": {
+    "bg": "",
+    "cast": ["hero", "narration"],
+    "lines": [
+     {"who": "narration", "text": "고갯마루 서낭당 아래 길손들이 쌓아 올린 돌무더기와 오래된 오색 천이 바람에 흔들린다."}
+    ],
+    "choices": [
+     {
+      "id": "pray_stone",
+      "text": "작은 돌 하나를 얹고 무사 행군을 빈다",
+      "effects": {"knowledge_xp": {"seon": 14}},
+      "result": "서늘한 산바람 속에 마음까지 고요해졌다."
+     },
+     {
+      "id": "inspect_tree",
+      "text": "고목과 주변 흔적을 살펴 지리를 익힌다",
+      "effects": {"knowledge_xp": {"sa": 12}},
+      "result": "오래된 고개의 이정표와 옛길 자취를 눈여겨보았다."
+     }
+    ]
+   }
+  },
+  {
+   "id": "re_mossy_stele",
+   "title": "길 위의 일 · 길가 이끼 낀 옛 비석",
+   "regions": ["*"],
+   "terrains": ["road", "trail", "mountain"],
+   "weathers": [],
+   "dialogue": {
+    "bg": "",
+    "cast": ["hero", "narration"],
+    "lines": [
+     {"who": "narration", "text": "풀숲에 반쯤 묻힌 옛 선정비의 글자가 이끼에 덮여 흐릿하다."}
+    ],
+    "choices": [
+     {
+      "id": "read_stele",
+      "text": "〔사(士) 2〕 이끼를 걷어내고 비문의 연대와 내력을 판독한다",
+      "req": {"knowledge": {"sa": 2}},
+      "effects": {"knowledge_xp": {"sa": 22, "yu": 12}, "reputation": 12},
+      "result": "옛 고을 수령과 백성의 사연이 또렷이 읽혔다."
+     },
+     {
+      "id": "wipe_stele",
+      "text": "손으로 흙만 털어내고 지나간다",
+      "effects": {"knowledge_xp": {"sa": 8}},
+      "result": "비석에 가볍게 묵념을 하고 길을 재촉했다."
+     }
+    ]
+   }
+  },
+  {
+   "id": "re_jeju_tangerine",
+   "title": "길 위의 일 · 돌담 너머 제주 인심",
+   "regions": ["MAP_17"],
+   "terrains": [],
+   "weathers": [],
+   "dialogue": {
+    "bg": "",
+    "cast": ["hero", "npc:granny:제주 할망"],
+    "lines": [
+     {"who": "npc:granny:제주 할망", "text": "아이고, 먼 육지에서 온 나그네양? 한라산 바람 쐬면 목 마르주, 이거라도 들고 가우다!"}
+    ],
+    "choices": [
+     {
+      "id": "accept_warmly",
+      "text": "두 손으로 공손히 받으며 안부를 묻는다",
+      "effects": {"give": {"food_nurungji": 1}, "knowledge_xp": {"yu": 8, "nong": 8}, "reputation": 8},
+      "result": "제주 할망: 고맙긴 뭘, 조심해서 다닙써!"
+     },
+     {
+      "id": "give_coin",
+      "text": "사양하며 작은 엽전 5냥을 마루에 올려둔다",
+      "req": {"money": 5},
+      "effects": {"money": -5, "give": {"food_nurungji": 2}, "reputation": 15},
+      "result": "제주 할망: 허허, 마음씨가 참 곱구만. 하나 더 챙겨 가우다!"
+     }
+    ]
+   }
+  }
+ ],
+ "banter": [
+  {
+   "id": "bn_chusa_daejeong",
+   "companion": "cp_c08",
+   "trigger": "arrive",
+   "regions": ["MAP_17"],
+   "nodes": ["ND_17_TOWN_DAEJEONGHYEON"],
+   "text": "대정 돌담길에 서니 붓을 들어 세한도를 그리던 겨울 바람이 다시 떠오르는구려.",
+   "bond": 6
+  },
+  {
+   "id": "bn_gangnim_jeju",
+   "companion": "cp_c27",
+   "trigger": "arrive",
+   "regions": ["MAP_17"],
+   "nodes": [],
+   "text": "이 섬 오름과 곶자왈마다 저승과 이승을 잇는 이야기가 서려 있소.",
+   "bond": 5
+  },
+  {
+   "id": "bn_baebijang_jeju",
+   "companion": "cp_c58",
+   "trigger": "arrive",
+   "regions": ["MAP_17"],
+   "nodes": ["ND_17_CITY_JEJUMOKJEJUEUPSEONG"],
+   "text": "엣헴! 제주목 관아 앞에서는 체통을 지켜야 하오… 절대 궤짝 이야기는 꺼내지 마시오!",
+   "bond": 5
+  },
+  {
+   "id": "bn_yisunsin_south",
+   "companion": "cp_yisunsin",
+   "trigger": "arrive",
+   "regions": ["MAP_08", "MAP_10"],
+   "nodes": ["ND_08_FORT_YEOSUJWASUYEONG", "ND_10_FORT_TONGYEONGTONGJEYEONG"],
+   "text": "남해 물길을 바라보면 늘 백성과 군졸의 안위부터 살피게 되는구려.",
+   "bond": 6
+  },
+  {
+   "id": "bn_dasan_suwon",
+   "companion": "cp_jeongyakyong",
+   "trigger": "arrive",
+   "regions": ["MAP_02"],
+   "nodes": ["ND_02_CITY_SUWONHWASEONG", "ND_02_CITY_HANYANGGYEONGJO"],
+   "text": "거중기와 배다리를 설계하던 시절이 엊그제 같소. 백성을 이롭게 하는 기술이 곧 도라오.",
+   "bond": 6
+  },
+  {
+   "id": "bn_heojun_daegu",
+   "companion": "cp_heojun",
+   "trigger": "arrive",
+   "regions": ["MAP_10", "MAP_02"],
+   "nodes": ["ND_10_CITY_DAEGUGYEONGSANGGAMYEONG", "ND_02_CITY_HANYANGGYEONGJO"],
+   "text": "고을 약방의 약초 향만 맡아도 이 고장의 풍토와 병세가 짐작된다오.",
+   "bond": 5
+  },
+  {
+   "id": "bn_danwon_gyeongju",
+   "companion": "cp_kimhongdo",
+   "trigger": "arrive",
+   "regions": ["MAP_09", "MAP_02"],
+   "nodes": ["ND_09_CITY_GYEONGJUBU", "ND_02_CITY_HANYANGGYEONGJO"],
+   "text": "사람들의 표정과 저잣거리의 몸짓을 화첩에 다 담으려면 손이 열 개라도 모자라겠구려!",
+   "bond": 5
+  },
+  {
+   "id": "bn_hwangjini_gaeseong",
+   "companion": "cp_hwangjini",
+   "trigger": "arrive",
+   "regions": ["MAP_01"],
+   "nodes": ["ND_01_CITY_GAESEONGBU"],
+   "text": "송도의 달빛은 언제 보아도 시 한 수 읊고 싶게 만드는구나.",
+   "bond": 5
+  },
+  {
+   "id": "bn_gildong_jeonju",
+   "companion": "cp_honggildong",
+   "trigger": "arrive",
+   "regions": ["MAP_07"],
+   "nodes": [],
+   "text": "백성들 살림이 넉넉해져야 나라의 기틀도 바로 서는 법이지.",
+   "bond": 5
+  },
+  {
+   "id": "bn_jeonuchi_camp",
+   "companion": "cp_jeonuchi",
+   "trigger": "camp",
+   "regions": ["*"],
+   "nodes": [],
+   "text": "모닥불 불꽃을 보고 있자니 도술 부리던 밤들이 생각나는군. 푹 쉬어 두세.",
+   "bond": 4
+  },
+  {
+   "id": "bn_bobusang_camp",
+   "companion": "cp_bobusang",
+   "trigger": "camp",
+   "regions": ["*"],
+   "nodes": [],
+   "text": "노숙할 땐 짐 보따리를 베개 삼고 짚신 끈부터 점검하는 게 팔도 행상의 철칙이지요!",
+   "bond": 4
+  },
+  {
+   "id": "bn_chakho_camp",
+   "companion": "cp_chakho",
+   "trigger": "camp",
+   "regions": ["*"],
+   "nodes": [],
+   "text": "불침번은 내가 설 테니 대장은 눈을 붙이시오. 산짐승 기척은 놓치지 않소.",
+   "bond": 4
+  }
+ ]
+}
