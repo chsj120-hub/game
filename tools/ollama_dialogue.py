@@ -53,8 +53,24 @@ NODES = {n["id"]: n for n in load("regions.json")["nodes"]}
 STORY = load("24_story.json")
 
 
+BY_NAME = {}
+for _n in NODES.values():
+    BY_NAME.setdefault(_n["name"], []).append(_n["id"])
+
+
+def node_id(ref):
+    """ND_… 또는 '@이름' · '@권역:이름' → 노드 id (없으면 '')"""
+    ref = str(ref)
+    if ref in NODES:
+        return ref
+    if ref.startswith("@"):
+        hit = BY_NAME.get(ref[1:].split(":")[-1], [])
+        return hit[0] if hit else ""
+    return ""
+
+
 def node_name(nid):
-    n = NODES.get(str(nid).lstrip("@"))
+    n = NODES.get(node_id(nid))
     return f"{n['name']}({n.get('type_label', '')})" if n else str(nid)
 
 
@@ -515,11 +531,11 @@ def jeju_like(region):
     for f in sorted(SCEN.glob("*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         sc = d.get("scenario") or {}
-        if sc.get("id") and str(sc.get("start_node", "")).startswith(f"ND_{num}_"):
+        if sc.get("id") and node_id(sc.get("start_node", "")).startswith(f"ND_{num}_"):
             out.append(sc["id"])
         for ev in d.get("events") or []:
-            nodes = [str(st.get("node", "")) for st in ev.get("stages", [])]
-            if (ev.get("trigger") or {}).get("region") == region or any(n.startswith(f"ND_{num}_") for n in nodes):
+            nodes = [node_id(st.get("node", "")) for st in ev.get("stages", [])]
+            if (ev.get("trigger") or {}).get("region") == region or (ev.get("trigger") or {}).get("scenario") in out or (nodes and sum(n.startswith(f"ND_{num}_") for n in nodes) * 2 >= len(nodes)):
                 out.append(ev["id"])
     return out
 
@@ -528,8 +544,11 @@ def cmd_batch(a):
     """권역 하나의 빈 곳 채우기: 확장 대사 없는 퀘스트 장면 + 대사 없는 시나리오·이벤트 단계(+상황별 대사) → 초안 + 자동 fix 1회"""
     region = a.region or sys.exit("--region MAP_17 처럼 권역을 주세요")
     num = region.split("_")[1]
-    qs = [q["id"] for q in STORY["quests"] if (q.get("avail") or {}).get("region") == region
-          or any(str(n).startswith(f"ND_{num}_") for n in q.get("route", []))]
+    def in_region(q):   # 권역 조건이 있으면 그것, 없으면 동선 절반 이상이 그 권역
+        r = (q.get("avail") or {}).get("region")
+        rt = [node_id(n) for n in q.get("route", [])]
+        return r == region if r else bool(rt) and sum(n.startswith(f"ND_{num}_") for n in rt) * 2 >= len(rt)
+    qs = [q["id"] for q in STORY["quests"] if in_region(q)]
     qs = [q for q in qs if f"quest:{q}" in STORY["narratives"]]
     targets = [("quest", q) for q in qs] + [("scenario", t) for t in jeju_like(region)]
     print(f"[batch {region}] 퀘스트 {len(qs)} · 시나리오/이벤트 {len(targets) - len(qs)} — 모델 {a.model}", flush=True)
