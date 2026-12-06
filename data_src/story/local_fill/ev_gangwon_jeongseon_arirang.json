@@ -1,0 +1,68 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "event:ev_gangwon_jeongseon_arirang:0": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "뱃사공님의 말씀을 기억하며, 아우라지 뗏목 장단에 맞춰 정선아리랑의 리듬을 완벽히 따라 해 보겠습니다.",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "nod",
+       "follow_up": "주인공이 숨을 고르고 뱃사공을 향해 고개를 끄덕인다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "아우라지 뗏목 위에서 뱃사공을 바라보는 주인공의 모습. 정선아리랑의 리듬을 따라하는 듯한 표정."
+      },
+      "scene_desc": "잔잔한 아우라지 물 위, 뗏목이 흔들리는 소리가 들린다. 따스한 햇살이 주인공을 비춘다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:이야기 전승자",
+      "role_type": "npc",
+      "text": "잘 하오! 뱃사공의 마음과 아라리의 흥을 제대로 살렸구려. 정선아리랑의 혼이 느껴지는구나!",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "이야기 전승자가 빙긋 웃으며 주인공의 어깨를 토닥인다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "성공한 주인공과 미소를 짓는 이야기 전승자의 모습. 배경에는 아우라지 풍경이 펼쳐진다."
+      },
+      "scene_desc": "아우라지 물길을 따라 뗏목이 나아간다. 뱃사공의 노랫소리가 들려온다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:이야기 전승자",
+      "role_type": "npc",
+      "text": "괜찮소. 뱃사공의 애달픈 마음을 담아내기 위해서는 연습이 더 필요할 것이오. 다시 한번 정선아리랑을 들어보시오.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_wind_chime",
+       "anim": "shake_head",
+       "follow_up": "이야기 전승자가 부드럽게 웃으며 주인공을 격려한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "실패한 주인공과 이야기 전승자의 모습. 배경에는 아우라지 풍경이 흐릿하게 보인다."
+      },
+      "scene_desc": "아우라지 물결이 잔잔하게 일렁인다. 뗏목은 잠시 멈춰 선다."
+     }
+    ]
+   }
+  }
+ }
+}

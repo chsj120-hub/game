@@ -32,14 +32,52 @@
      {
       "node": "ND_02_CITY_HANYANGGYEONGJO",
       "action": "talk",
-      "text": "한양 경조에서 국왕의 외교 국서와 사절단 명부를 수령한다."
+      "text": "한양 경조에서 국왕의 외교 국서와 사절단 명부를 수령한다.",
+      "scene_desc": "한양 경조에서 수원화성으로 이어지는 길목, 국서를 품에 안고 백성의 평안을 기원하는 사절단 행렬",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:official:사절단 서기관",
+         "text": "먼 길을 떠나며 외교 국서와 명부를 챙겼소. 힘과 무력이 아니라 서로를 존중하는 마음으로 길을 열어야 하오.",
+         "role_type": "npc",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "서기관이 두루마리를 조심스레 여민다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_nat_tongsinsa_ch1",
+          "illust_prompt": "한양에서 수원화성으로 향하는 조선통신사 사절단과 서기관·주인공, 단정하고 감동적인 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_02_CITY_SUWONHWASEONG",
       "action": "talk",
-      "text": "수원화성을 지나 남하 사절단 행렬을 정비한다."
+      "text": "수원화성을 지나 남하 사절단 행렬을 정비한다.",
+      "scene_desc": "한양 경조에서 수원화성으로 이어지는 길목, 국서를 품에 안고 백성의 평안을 기원하는 사절단 행렬",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "나라의 품격은 큰소리에서 나오는 게 아니라, 약한 이를 돌보고 평화를 아끼는 마음에서 나온다고 믿어요. 수원화성을 지나 남쪽으로 향해 봅시다!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 고개를 끄덕이며 사절단 행렬과 함께 걷는다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "한양 경조에서 수원화성으로 이어지는 길목, 국서를 품에 안고 백성의 평안을 기원하는 사절단 행렬"
    },
    {
     "chapter": 2,
@@ -49,15 +87,109 @@
      {
       "node": "ND_05_CITY_CHUNGJUMOK",
       "action": "talk",
-      "text": "충주목을 거쳐 문경새재 관문으로 향한다."
+      "text": "충주목을 거쳐 문경새재 관문으로 향한다.",
+      "scene_desc": "충주목을 지나 문경새재 고개와 안동 도산서원, 맑은 바람과 책장 넘기는 소리가 어우러진 학문의 자리",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:scholar:도산서원 선비",
+         "text": "예의와 배움은 남을 뽐내려 있는 것이 아니라, 서로의 다름을 이해하고 다투지 않기 위해 있는 것이오.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "선비가 서원 뜰의 소나무를 바라본다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_09_SEOWON_ANDONGDOSANSEOWON",
       "action": "minigame",
       "text": "도산서원에서 유교 예법과 외교 문답을 고증한다.",
-      "minigame": "mg_history_timeline"
+      "minigame": "mg_history_timeline",
+      "scene_desc": "충주목을 지나 문경새재 고개와 안동 도산서원, 맑은 바람과 책장 넘기는 소리가 어우러진 학문의 자리",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "서로의 이야기를 귀 기울여 듣는 것만으로도 큰 오해가 풀릴 수 있겠네요. 차근차근 뜻을 살펴보겠습니다!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 수첩에 배운 구절을 정성스럽게 적는다."
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "서원의 가르침을 되새기며, 예법과 외교의 요체를 깨닫도록 노력하겠습니다! 차근차근, 정성을 다해 답하겠습니다.",
+         "emotion": "determined",
+         "reaction": {
+          "anim": "nod",
+          "follow_up": "박문수가 심호흡을 하며 미니게임을 시작할 준비를 한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "박문수가 서원의 정적을 깨며 미니게임에 집중하는 모습."
+         },
+         "scene_desc": "도산서원의 고즈넉한 분위기 속에서 미니게임이 시작된다. 따스한 햇살이 서원의 기와를 비춘다."
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:scholar:도산서원 선비",
+         "role_type": "npc",
+         "text": "훌륭하오! 선비의 자세와 외교적 판단력이 돋보이는 답이오. 평화로운 사절단이 되기 위한 지혜를 얻었구려.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "선비가 박문수에게 칭찬하며 격려한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "선비가 박문수의 어깨를 두드리며 미소 짓는 모습."
+         },
+         "scene_desc": "미니게임 성공 후, 선비의 미소가 따스하게 박문수를 감싼다."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:scholar:도산서원 선비",
+         "role_type": "npc",
+         "text": "괜찮소. 실수는 누구에게나 있을 수 있소. 다시 한번, 마음을 다잡고 차분히 답하시오. 끈기를 가지는 것이 중요하오.",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "shake_head",
+          "follow_up": "선비가 박문수에게 부드럽게 격려하며 다시 시도할 기회를 준다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "선비가 박문수의 어깨에 손을 얹고 조언하는 모습."
+         },
+         "scene_desc": "미니게임 실패 후, 선비의 위로가 박문수의 마음을 다독인다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "충주목을 지나 문경새재 고개와 안동 도산서원, 맑은 바람과 책장 넘기는 소리가 어우러진 학문의 자리"
    },
    {
     "chapter": 3,
@@ -67,16 +199,91 @@
      {
       "node": "ND_09_CITY_GYEONGJUBU",
       "action": "talk",
-      "text": "경주부에서 동아시아 문화 교류의 역사를 되새긴다."
+      "text": "경주부에서 동아시아 문화 교류의 역사를 되새긴다.",
+      "scene_desc": "천년 고도 경주부와 대구 감영을 지나는 길, 옛 문화유산과 백성들의 소박한 일상이 어우러진 풍경",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:farmer:경주 마을 주민",
+         "text": "전쟁과 고난을 겪은 뒤라 평화로운 하루가 얼마나 귀한지 알겠소. 사절단이 무사히 평화의 뜻을 전해 주시구려.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주민이 따뜻한 떡 보자기를 내밀며 인사를 건넨다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
       "action": "deliver",
       "text": "사절단 호위 및 예물 보급용 식량을 점검한다.",
       "item": "food_rice_mal",
-      "qty": 2
+      "qty": 2,
+      "scene_desc": "천년 고도 경주부와 대구 감영을 지나는 길, 옛 문화유산과 백성들의 소박한 일상이 어우러진 풍경",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "평범한 오늘을 지키려는 여러분의 마음이 곧 평화의 뿌리예요. 그 마음을 꼭 품고 동래까지 가겠습니다!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 감사의 인사를 전하며 대구 감영 쪽으로 나아간다."
+         }
+        }
+       ]
+      },
+      "deliver_dialogue": {
+       "on_hand_over": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "예물 보급에 필요한 식량이니, 꼼꼼히 점검하시고 부족한 부분은 바로 보고해 주십시오. 백성들의 기대가 무거울 것입니다.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "박문수가 식량 목록을 담은 서찰을 관아 관계자에게 건넨다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "박문수가 서찰을 건네는 장면. 배경은 쌀이 가득 쌓인 창고."
+         },
+         "scene_desc": "경상감영의 쌀 창고, 짐승 쇳소리가 웅성거린다. 늦가을 햇살이 창틈으로 스며든다."
+        }
+       ],
+       "on_complete": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:대구 관아 낭관",
+         "role_type": "npc",
+         "text": "사절단의 배려에 깊이 감사드립니다. 보내주신 식량은 백성들에게 큰 힘이 되고, 평화의 뜻을 전하는 데도 보탬이 되겠습니다.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "낭관이 공손하게 허리를 숙여 인사한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "낭관이 박문수에게 감사하는 표정을 짓는 모습."
+         },
+         "scene_desc": "낭관의 얼굴에 미소가 번진다. 창고 안 가득 쌀 냄새가 퍼진다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "천년 고도 경주부와 대구 감영을 지나는 길, 옛 문화유산과 백성들의 소박한 일상이 어우러진 풍경"
    },
    {
     "chapter": 4,
@@ -107,14 +314,47 @@
          }
         }
        }
-      ]
+      ],
+      "scene_desc": "동래현과 진주목을 잇는 남쪽 길목, 평화와 상생의 길을 두고 진지하게 마음을 모으는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:official:동래 관아 관리",
+         "text": "바닷가 고을에서는 서로의 물산과 마음을 주고받으며 평화를 이어 가는 것이 무엇보다 중요하오.",
+         "role_type": "npc",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "관리가 남쪽 바다 쪽을 바라보며 말을 잇는다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_10_CITY_JINJUMOK",
       "action": "talk",
-      "text": "영남 남부 방어와 사절단 귀환로를 안전하게 확보한다."
+      "text": "영남 남부 방어와 사절단 귀환로를 안전하게 확보한다.",
+      "scene_desc": "동래현과 진주목을 잇는 남쪽 길목, 평화와 상생의 길을 두고 진지하게 마음을 모으는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "서로를 존중하며 함께 살아가는 길이라면, 어떤 어려움 앞에서도 흔들리지 않고 평화를 지켜 낼 수 있을 거예요!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "nod",
+          "follow_up": "주인공이 담판 자리에 서며 단단한 목소리로 뜻을 전한다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "동래현과 진주목을 잇는 남쪽 길목, 평화와 상생의 길을 두고 진지하게 마음을 모으는 장면"
    },
    {
     "chapter": 5,
@@ -124,11 +364,68 @@
      {
       "node": "ND_02_CITY_HANYANGGYEONGJO",
       "action": "talk",
-      "text": "한양 경조에서 국왕에게 외교 성과와 팔도 유산록을 보고하며 진엔딩을 맞는다!"
+      "text": "한양 경조에서 국왕에게 외교 성과와 팔도 유산록을 보고하며 진엔딩을 맞는다!",
+      "scene_desc": "다시 돌아온 한양 경조, 평화의 약속이 맺어지며 맑은 하늘 아래 백성들이 미소 짓는 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:official:사절단 서기관",
+         "text": "무사히 사명을 마치고 돌아왔소. 칼 대신 진심과 예의로 평화를 지킨 이 걸음이 오래 기억될 것이오.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "서기관이 밝은 표정으로 고개를 끄덕인다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_nat_tongsinsa_ending",
+          "illust_prompt": "평화의 사명을 마치고 한양 경조로 돌아온 사절단과 웃는 사람들, 감동적인 진엔딩 일러스트"
+         }
+        },
+        {
+         "who": "hero",
+         "text": "서로를 미워하기보다 이해하려는 작은 용기가 모일 때, 비로소 진짜 평화가 피어난다는 걸 배웠습니다.",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 도성 하늘을 바라보며 조용히 미소 짓는다."
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "쉼터 정자 나무 벤치 위에, 맑은 먹선으로 들꽃 한 송이가 그려진 종이부채가 조용히 놓여 있다.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "follow_up": "말없이 남은 감사 — 먹으로 작은 들꽃이 그려진 접은 부채"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "(말없이 놓인 소품) 다툼 대신 대화와 예의로 평화를 지켜 준 이들에게 마을 사람이 남긴 고운 마음.",
+         "emotion": "warm"
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "다시 돌아온 한양 경조, 평화의 약속이 맺어지며 맑은 하늘 아래 백성들이 미소 짓는 결말"
    }
-  ]
+  ],
+  "emotional_theme": "조선통신사(이웃 나라와 평화와 문화를 나누기 위해 파견했던 외교 사절단) 길에서 만나는 서민의 삶과 평화의 뜻",
+  "unspoken_thanks_prop": {
+   "prop_id": "prop_nat_tongsinsa_fan",
+   "trigger": "동래 평화 여정 후 길가 쉼터 정자에서 발견",
+   "item_name": "먹으로 작은 들꽃이 그려진 접은 부채",
+   "scene_desc": "쉼터 정자 나무 벤치 위에, 맑은 먹선으로 들꽃 한 송이가 그려진 종이부채가 조용히 놓여 있다.",
+   "content": "(말없이 놓인 소품) 다툼 대신 대화와 예의로 평화를 지켜 준 이들에게 마을 사람이 남긴 고운 마음."
+  }
  },
  "tutorial": [],
  "events": []

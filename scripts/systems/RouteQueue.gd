@@ -56,6 +56,77 @@ static func describe(route: Array) -> String:
 	return " → ".join(names)
 
 
+const SAMGUK_TREASURES := {
+	"goguryeo_gangseo_crown": {"items": ["eq_her_136"], "hers": ["her_136", "her_n288"], "label": "고구려 강서 금동관·사신도"},
+	"baekje_muryeong_crown": {"items": ["eq_her_n123", "eq_her_n125"], "hers": ["her_n123", "her_n125"], "label": "백제 무령왕릉 금제관식·금동대향로"},
+	"silla_geumgwanchong_crown": {"items": ["eq_her_n084", "eq_her_127"], "hers": ["her_n084", "her_127"], "label": "신라 금관총 금관"},
+}
+
+
+static func unlock_req_reason(q: Dictionary) -> String:
+	var ur: Dictionary = q.get("unlock_requirements", {}) if typeof(q.get("unlock_requirements")) == TYPE_DICTIONARY else {}
+	if ur.is_empty():
+		return ""
+	var gs := GameState
+	if ur.has("rank") and gs.rank < int(ur["rank"]):
+		return "신분 Rank %d 필요" % int(ur["rank"])
+	if bool(ur.get("main_ending_completed", false)) and not gs.ending_seen:
+		return "메인 시나리오 엔딩 완료 필요"
+	if ur.has("all_17_regions_city_dev_tier_min"):
+		var need_lv := int(ur["all_17_regions_city_dev_tier_min"])
+		var regs := DataDB.regions()
+		var ok_cnt := 0
+		for r in regs:
+			var rid := String(r["id"])
+			var mx := 0
+			for n in DataDB.nodes_in(rid):
+				mx = maxi(mx, int(gs.town_dev.get(String(n["id"]), 0)))
+			if mx >= need_lv:
+				ok_cnt += 1
+		if ok_cnt < regs.size():
+			return "전 17권역 도시 발전 %d단계 이상 필요 (%d/%d)" % [need_lv, ok_cnt, regs.size()]
+	if ur.has("unexplored_hidden_nodes_per_region_max"):
+		var mx_unexp := int(ur["unexplored_hidden_nodes_per_region_max"])
+		for r in DataDB.regions():
+			var rid := String(r["id"])
+			var unexp := 0
+			for n in DataDB.nodes_in(rid):
+				if bool(n.get("hidden", false)) and not gs.discovered.has(String(n["id"])):
+					unexp += 1
+			if unexp > mx_unexp:
+				return "%s 미발견 은닉지 %d곳 이하 필요 (남은 %d곳)" % [String(r.get("name", rid)), mx_unexp, unexp]
+	if ur.has("map_unlock_rate_min"):
+		var all_nodes := DataDB.nodes()
+		var explored := 0
+		for n in all_nodes:
+			var nid := String(n["id"])
+			if gs.visited_nodes.has(nid) or gs.discovered.has(nid):
+				explored += 1
+		var rate := float(explored) / float(maxi(1, all_nodes.size()))
+		var req_rate := float(ur["map_unlock_rate_min"])
+		if rate < req_rate:
+			return "전국 답사율 %d%% 이상 필요 (현재 %d%%)" % [int(round(req_rate * 100.0)), int(round(rate * 100.0))]
+	if ur.has("samguk_treasures"):
+		var missing := PackedStringArray()
+		for tk in ur["samguk_treasures"]:
+			var spec: Dictionary = SAMGUK_TREASURES.get(String(tk), {})
+			var ok := false
+			for iid in spec.get("items", []):
+				if gs.has_item(String(iid)):
+					ok = true
+					break
+			if not ok:
+				for hid in spec.get("hers", []):
+					if gs.heritage_state.get(String(hid), "") != "":
+						ok = true
+						break
+			if not ok:
+				missing.append(String(spec.get("label", tk)))
+		if not missing.is_empty():
+			return "삼국 보물 필요: %s" % ", ".join(missing)
+	return ""
+
+
 ## 수락 잠금 사유(빈 문자열 = 수락 가능). 승급 퀘스트는 신분·동행·지식·시작 장소까지 검사
 static func lock_reason(q: Dictionary) -> String:
 	if q.has("companion"):
@@ -63,6 +134,9 @@ static func lock_reason(q: Dictionary) -> String:
 	var av: Dictionary = q.get("avail", {})
 	if av.has("heritage_resolved") and not (String(GameState.heritage_state.get(String(av["heritage_resolved"]), "")) in ["donate", "sell", "sell_black"]):
 		return "%s 답사 후 비전서를 기증·매각했을 때만" % DataDB.display_name(String(av["heritage_resolved"]))
+	var ur_lock := unlock_req_reason(q)
+	if ur_lock != "":
+		return ur_lock
 	if GameState.rank < int(q.get("min_rank", 1)):
 		return "Rank %d 필요" % int(q.get("min_rank", 1))
 	return ""
@@ -81,7 +155,10 @@ static func start_quest(q: Dictionary) -> bool:
 	if gs.active_quests.has(q["id"]) or q["id"] in gs.completed_quests:
 		gs.note("이미 진행 중이거나 완료한 퀘스트입니다.")
 		return false
-	gs.active_quests[q["id"]] = {"name": q["name"], "tier": int(q["tier"]), "type": q["type"], "route": q["route"].duplicate(), "index": 0, "reward": q["reward"]}
+	var entry := {"name": q["name"], "tier": int(q["tier"]), "type": q["type"], "route": q["route"].duplicate(), "index": 0, "reward": q["reward"]}
+	if q.has("hidden_boss") and typeof(q["hidden_boss"]) == TYPE_DICTIONARY and not Dictionary(q["hidden_boss"]).is_empty():
+		entry["hidden_boss"] = Dictionary(q["hidden_boss"]).duplicate(true)
+	gs.active_quests[q["id"]] = entry
 	gs.note("퀘스트 수락: %s — 동선 %s" % [q["name"], describe(q["route"])])
 	DialogueSystem.play_quest(String(q["id"]), "intro")
 	_reveal_target(String(q["id"]))
@@ -138,6 +215,11 @@ static func _complete(qid: String) -> void:
 		q["ready"] = true
 		gs.note("[%s] 결전지 도착! 연속전투를 시작하세요." % q["name"])
 		return
+	if q.has("hidden_boss") and typeof(q["hidden_boss"]) == TYPE_DICTIONARY and not Dictionary(q["hidden_boss"]).is_empty():
+		q["index"] = q["route"].size() - 1
+		q["ready"] = true
+		gs.note("【%s】 결전지 도착! [퀘스트 장부]에서 숨은 보스 결전을 시작하세요." % q["name"])
+		return
 	complete_external(qid)
 
 
@@ -151,6 +233,7 @@ static func complete_external(qid: String) -> void:
 	DialogueSystem.play_quest(String(qid), "outro")
 	grant(q["reward"], int(q["tier"]), String(q["type"]), DataDB.region_of_node(String(q["route"][-1])))
 	gs.note("퀘스트 완료: %s" % q["name"])
+	EventSystem.check_true_ending()
 
 
 static func fail_quest(qid: String) -> void:
@@ -180,8 +263,16 @@ static func grant(reward: Dictionary, tier: int, qtype: String, region: String =
 		CompanionSystem.promote(String(reward["companion_tier"]["id"]), int(reward["companion_tier"]["tier"]))
 	if reward.has("heritage_unlock"):
 		gs.note("【전설 해금】 %s — 이제 답사할 수 있습니다." % DataDB.display_name(String(reward["heritage_unlock"])))
+	if reward.has("knowledge_xp") and typeof(reward["knowledge_xp"]) == TYPE_DICTIONARY:
+		for k in reward["knowledge_xp"].keys():
+			gs.add_knowledge_xp(String(k), int(reward["knowledge_xp"][k]))
+	if reward.has("title") and String(reward["title"]) != "":
+		var tt := String(reward["title"])
+		gs.flags["title:" + tt] = true
+		gs.flags["hero_title"] = tt
+		gs.note("칭호 획득: 【%s】" % tt)
 	var rep := Balance.quest_reward(tier, qtype, "rep")
-	var mon := Balance.quest_reward(tier, qtype, "money")
+	var mon := Balance.quest_reward(tier, qtype, "money") + int(reward.get("money", 0))
 	if rep > 0:
 		gs.note("명성 +%d" % gs.add_reputation(rep, region, qtype in ["gwana_doc", "bounty"]))
 	if mon > 0:

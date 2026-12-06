@@ -32,7 +32,28 @@
      {
       "node": "ND_04_CITY_WONJUGANGWONGAMYEONG",
       "action": "talk",
-      "text": "원주 강원감영에서 남한강과 태백산맥의 물길을 측량한다."
+      "text": "원주 강원감영에서 남한강과 태백산맥의 물길을 측량한다.",
+      "scene_desc": "원주 강원감영과 평창 오대산 산길, 산천의 물길을 측량하며 산골 백성의 안부를 살피는 아침",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:elder:평창 산골 주민",
+         "text": "산길이 험해 약초를 구하기 어렵고 길 찾기도 쉽지 않소. 멀리서 찾아와 살펴 주니 고맙구려.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "nod",
+          "follow_up": "주민이 산길을 가리키며 고마움을 전한다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_daedong_ch1",
+          "illust_prompt": "태백산맥 산길에서 지도 측량과 약초 채집을 함께하는 김정호·허준 일행, 따뜻한 탐사 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_04_TOWN_PYEONGCHANG",
@@ -43,9 +64,88 @@
         "en_wolf",
         "en_bandit"
        ]
-      ]
+      ],
+      "scene_desc": "원주 강원감영과 평창 오대산 산길, 산천의 물길을 측량하며 산골 백성의 안부를 살피는 아침",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "지도는 길 잃은 사람을 안내하기 위해 그리고, 의서는 아픈 사람을 살리기 위해 만드는 것이지요. 함께 길을 찾아 봅시다!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "김정호가 윤도를 살피며 단단히 말한다."
+         }
+        }
+       ]
+      },
+      "battle_dialogue": {
+       "intro_banter": [
+        {
+         "line_id": "ln_01",
+         "who": "enemy:en_bandit",
+         "role_type": "boss",
+         "text": "흥, 웬 낯선 놈들이 나타났을까? 약탈할 몫이 더 많아지겠구려!",
+         "emotion": "angry",
+         "reaction": {
+          "sfx": "se_bandit_laugh",
+          "anim": "strike_pose",
+          "follow_up": "도적이 흉악한 웃음을 지으며 굳게 서서 주인공과 동료들을 노려본다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "어둠침침한 숲길, 험악한 표정의 도적이 칼을 들이민다."
+         },
+         "scene_desc": "울창한 숲 속, 낡은 짚시계 조각이 흩어져 있다."
+        }
+       ],
+       "victory": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "힘든 싸움이었소. 백성을 괴롭히는 무리는 어딘가 잘못된 것이오.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 숨을 고르며 쓰러진 도적들을 바라본다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공이 굳은 표정으로 쓰러진 도적들을 내려다본다."
+         },
+         "scene_desc": "싸움이 끝난 자리에는 쓰러진 도적들과 부러진 나뭇가지들이 널브러져 있다."
+        }
+       ],
+       "defeat": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "아직 힘이 부족하오. 서둘러 재정비하고 다음 싸움에 대비해야겠소.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "shake_head",
+          "follow_up": "주인공이 어깨를 으쓱이며 동료들에게 재정비를 지시한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공이 좌절한 표정으로 어둠 속을 응시한다."
+         },
+         "scene_desc": "어둠 속에서 늑대의 울음소리가 들려온다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "원주 강원감영과 평창 오대산 산길, 산천의 물길을 측량하며 산골 백성의 안부를 살피는 아침"
    },
    {
     "chapter": 2,
@@ -55,15 +155,110 @@
      {
       "node": "ND_04_STATION_DAEGWANRYEONGCHAM",
       "action": "talk",
-      "text": "대관령 고개의 거리와 경사를 윤도로 잰다."
+      "text": "대관령 고개의 거리와 경사를 윤도로 잰다.",
+      "scene_desc": "대관령과 삼척, 인제 산골에서 당귀 약초를 모으고 춘천·철원을 지나며 병든 이웃을 돌보는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:elder:인제 약초꾼",
+         "text": "산골 약초가 아픈 몸을 달래는 데 쓰인다니, 땀 흘려 캔 보람이 있소.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "약초꾼이 환하게 웃는다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_04_TOWN_SAMCHEOK",
       "action": "minigame",
       "text": "삼척 죽서루와 동해안 지리 기록을 고증한다.",
-      "minigame": "mg_history_timeline"
+      "minigame": "mg_history_timeline",
+      "scene_desc": "대관령과 삼척, 인제 산골에서 당귀 약초를 모으고 춘천·철원을 지나며 병든 이웃을 돌보는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "한 사람의 병이 나을 때마다 그 집 식구 전체가 웃음을 되찾는군요!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "김정호가 약초 꾸러미를 소중히 챙긴다."
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "죽서루의 기록과 동해안의 지형을 꼼꼼히 살펴 정확한 지도를 그려야겠소. 백성들의 안전을 위해서요.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "김정호가 붓을 들고 고쳐 쓸 부분을 표시한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "죽서루에서 책상에 앉아 고서를 읽는 김정호의 모습. 창밖으로는 동해안의 풍경이 보인다."
+         },
+         "scene_desc": "삼척 죽서루, 맑은 하늘 아래 고즈넉한 풍경. 김정호는 책상에 앉아 고서를 탐구하고 있다."
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:elder:삼척 김씨",
+         "role_type": "npc",
+         "text": "귀한 산골 약초를 정성껏 모아 왔구려! 이 약초가 아픈 이웃들을 살리는 데 큰 힘이 될 것이오.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "김씨 어른이 김정호에게 읍승하며 감사를 표한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "미니게임 성공 후 김정호에게 축하를 건네는 삼척 김씨 어른의 모습."
+         },
+         "scene_desc": "죽서루, 미니게임 성공 후 김정호에게 삼척 김씨 어른이 다가와 축하한다."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "아쉬운 점이 남아 있지만, 괜찮소. 다시 한번 꼼꼼히 살펴 정확한 지도를 만들겠소.",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_sigh",
+          "anim": "shake_head",
+          "follow_up": "김정호가 잠시 생각에 잠긴 후, 다시 붓을 든다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "실패 후 다시 고서를 살펴보는 김정호의 뒷모습."
+         },
+         "scene_desc": "죽서루, 미니게임 실패 후 김정호는 다시 책상에 앉아 고서를 살펴본다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "대관령과 삼척, 인제 산골에서 당귀 약초를 모으고 춘천·철원을 지나며 병든 이웃을 돌보는 장면"
    },
    {
     "chapter": 3,
@@ -75,19 +270,232 @@
       "action": "deliver",
       "text": "인제 산골에서 채집한 약초(당귀)를 모아 의술 보급에 쓴다.",
       "item": "herb_danggwi",
-      "qty": 3
+      "qty": 3,
+      "scene_desc": "개성과 파주, 평창 상원사를 거쳐 한양 경조에 닿는 결말, 백성을 위한 지도와 의서의 뜻을 완성하는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "이 땅의 산천과 사람들의 건강을 기록하는 일은 결국 모두가 무사히 살아가기를 바라는 사랑의 길이오!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "김정호가 한양 경조에서 지도를 펼치며 미소 짓는다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_daedong_ending",
+          "illust_prompt": "한양 경조에서 대동여지도와 동의보감의 뜻을 나누며 미소 짓는 김정호와 동료들, 감동 일러스트"
+         }
+        }
+       ]
+      },
+      "deliver_dialogue": {
+       "on_hand_over": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:elder:백이",
+         "role_type": "npc",
+         "text": "귀한 산골 약초를 정성껏 모아 왔구려! 이 약초가 아픈 이웃들을 살리는 데 큰 힘이 될 것이오.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "백이가 정중하게 허리를 숙여 인사한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "백이가 김정호에게 감사하는 표정을 짓고 있다."
+         },
+         "scene_desc": "인제 마을의 작은 초소. 백이가 약초를 받으며 기뻐한다."
+        }
+       ],
+       "on_complete": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "백이 어른, 이 약초가 백성들의 고통을 덜어주는 작은 보탬이 되기를 바랍니다. 앞으로도 계속 힘쓰겠습니다.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "김정호가 정중하게 고개를 숙인다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "김정호가 백이에게 약초를 건네는 모습이 따뜻하게 그려진다."
+         },
+         "scene_desc": "인제 마을의 작은 초소. 김정호는 백이에게 약초를 건네고 미소를 짓는다."
+        }
+       ]
+      }
      },
      {
       "node": "ND_03_CITY_CHUNCHEONBU",
       "action": "talk",
-      "text": "춘천부에서 소양강 수계를 지도에 기록한다."
+      "text": "춘천부에서 소양강 수계를 지도에 기록한다.",
+      "scene_desc": "개성과 파주, 평창 상원사를 거쳐 한양 경조에 닿는 결말, 백성을 위한 지도와 의서의 뜻을 완성하는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:춘천 현령",
+         "role_type": "npc",
+         "text": "김정호 선생, 춘천부에 오신 걸 환영하오! 소양강 물길과 산줄기를 꼼꼼히 살펴 지도에 담아 주시오.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "춘천부 관아 전경과 김정호가 말을 타고 들어오는 모습."
+         },
+         "scene_desc": "춘천부 관아 앞, 맑은 가을 하늘 아래 깃발이 펄럭인다. illust_prompt: 춘천부 관아 전경과 김정호가 말을 타고 들어오는 모습."
+        },
+        {
+         "who": "npc:official:춘천 현령",
+         "role_type": "npc",
+         "emotion": "warm",
+         "text": "부디 험한 산길 조심하시고, 필요한 물품은 춘천부에서 지원하겠소.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "현령이 정중하게 허리를 굽혀 인사한다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "감사합니다, 춘천 현령. 소양강 수계의 지도를 꼼꼼히 그려 어명에 따르겠습니다.",
+         "emotion": "neutral",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "춘천부 관아 전경과 김정호가 말을 타고 들어오는 모습."
+         },
+         "scene_desc": "춘천부 관아 앞, 맑은 가을 하늘 아래 깃발이 펄럭인다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "neutral",
+         "text": "험준한 산길은 익숙하니 염려 마십시오. 필요한 물품 지원에 깊이 감사드립니다.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "주인공이 정중하게 고개를 숙여 인사한다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:official:춘천 현령",
+         "role_type": "npc",
+         "text": "선생께서 춘천에 머무시는 동안, 험준한 산길을 안내할 길잡이와 행상도 마련했소. 지도를 그리는 데 큰 도움이 될 것이오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "춘천부 관아 전경과 김정호가 말을 타고 들어오는 모습."
+         },
+         "scene_desc": "춘천부 관아 앞, 맑은 가을 하늘 아래 깃발이 펄럭인다."
+        },
+        {
+         "line_id": "ln_07",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "길잡이와 행상의 도움은 참으로 큰 힘이 됩니다. 현령의 세심한 배려에 깊이 감사드립니다.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "춘천부 관아 전경과 김정호가 말을 타고 들어오는 모습."
+         },
+         "scene_desc": "춘천부 관아 앞, 맑은 가을 하늘 아래 깃발이 펄럭인다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "warm",
+         "text": "춘천부의 후원을 잊지 않고, 정성을 다해 지도를 그려보겠습니다.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 옅은 미소를 지으며 고개를 끄덕인다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_03_CITY_CHEOLWONDOHOBUCHISO",
       "action": "talk",
-      "text": "철원도호부에서 허준과 함께 향약 처방을 정리한다."
+      "text": "철원도호부에서 허준과 함께 향약 처방을 정리한다.",
+      "scene_desc": "개성과 파주, 평창 상원사를 거쳐 한양 경조에 닿는 결말, 백성을 위한 지도와 의서의 뜻을 완성하는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:철원도호부 윤직관",
+         "role_type": "npc",
+         "text": "김정호 선생, 춘천에서 무사히 오셨구려. 허준 의원과 함께 철원 고을의 향약과 약초 기록을 정리해 주시오.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "윤직관이 서류를 정리하며 김정호와 허준을 맞이한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "촛불 아래 김정호와 허준이 서류를 검토하는 모습."
+         },
+         "scene_desc": "철원도호부의 좁은 방. 책상 위에는 향약 처방 관련 서류가 널려 있고, 묵향이 코를 찌른다. illust_prompt: 촛불 아래 김정호와 허준이 서류를 검토하는 모습."
+        },
+        {
+         "line_id": "ln_02",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "윤직관 관원님, 춘천에서 오느라 고생 많으셨소. 허준 의원님과 함께 향약 처방을 정리하는 일에 성심껏 협조하겠습니다.",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "nod",
+          "follow_up": "김정호가 허리를 숙여 인사한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "촛불 아래 김정호와 허준이 서류를 검토하는 모습."
+         },
+         "scene_desc": "철원도호부의 좁은 방. 책상 위에는 향약 처방 관련 서류가 널려 있고, 묵향이 코를 찌른다. illust_prompt: 촛불 아래 김정호와 허준이 서류를 검토하는 모습."
+        },
+        {
+         "line_id": "ln_03",
+         "who": "npc:official:철원도호부 윤직관",
+         "role_type": "npc",
+         "text": "선생께서 지도를 그려 주시는 것만으로도 큰 도움이 되는데, 약초 처방까지 함께 정리해 주시니 백성들에게 큰 복이 될 것이오.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "윤직관이 김정호를 격려하며 미소를 짓는다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "촛불 아래 김정호와 허준이 서류를 검토하는 모습."
+         },
+         "scene_desc": "철원도호부의 좁은 방. 책상 위에는 향약 처방 관련 서류가 널려 있고, 묵향이 코를 찌른다. illust_prompt: 촛불 아래 김정호와 허준이 서류를 검토하는 모습."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "개성과 파주, 평창 상원사를 거쳐 한양 경조에 닿는 결말, 백성을 위한 지도와 의서의 뜻을 완성하는 장면"
    },
    {
     "chapter": 4,
@@ -97,20 +505,185 @@
      {
       "node": "ND_01_CITY_GAESEONGBU",
       "action": "talk",
-      "text": "개성부에서 북부 산줄기 연결을 확인한다."
+      "text": "개성부에서 북부 산줄기 연결을 확인한다.",
+      "scene_desc": "개성과 파주, 영화역을 지나며 전국의 길과 역참·약초 기록을 꼼꼼히 정리하는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:elder:파주 길손",
+         "text": "정확한 길과 약초 기록 덕분에 먼 길을 떠나는 사람들과 아픈 이웃들이 큰 도움을 받소.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "길손이 감사의 인사를 전한다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_01_TOWN_PAJUMOK",
       "action": "minigame",
       "text": "파주목에서 각 도의 거리와 역참 장부를 주판으로 검산한다.",
-      "minigame": "mg_abacus"
+      "minigame": "mg_abacus",
+      "scene_desc": "개성과 파주, 영화역을 지나며 전국의 길과 역참·약초 기록을 꼼꼼히 정리하는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "한 걸음씩 걸으며 남긴 이 기록들이 누군가의 안전과 건강을 지켜 주는 든든한 길잡이가 되겠지요!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "김정호가 지도를 접으며 미소 짓는다."
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "주판을 돌려 각 도의 거리와 역참 장부를 꼼꼼히 검산해야겠소. 실수가 없도록 집중해야 하오.",
+         "emotion": "determined",
+         "reaction": {
+          "anim": "nod",
+          "follow_up": "주인공이 주판을 짚으며 결의에 찬 눈빛을 보인다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주판을 든 김정호의 얼굴 클로즈업. 그의 눈빛은 집중과 긴장으로 가득 차 있다."
+         },
+         "scene_desc": "파주목 역참, 늦여름의 햇볕이 쏟아지는 가운데 낡은 나무 주판과 장부들이 놓여 있다."
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:elder:파주 길손",
+         "role_type": "npc",
+         "text": "오, 솜씨가 아주 훌륭하오! 덕분에 역참 장부의 오류를 바로잡을 수 있게 되었구려.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "파주 길손이 껄껄 웃으며 주인공의 어깨를 토닥인다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공과 파주 길손이 서로 마주보며 환하게 웃는 모습"
+         },
+         "scene_desc": "주인공의 성공에 파주 길손이 칭찬하며 미소를 짓는다."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:elder:파주 길손",
+         "role_type": "npc",
+         "text": "괜찮소, 누구나 처음은 있소. 다시 한번 신중하게 검산해 보시오. 포기하지 않으면 분명 잘 할 수 있을 것이오.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "nod",
+          "follow_up": "파주 길손이 격려하며 주인공의 어깨에 손을 올린다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "실패한 주인공의 어깨를 토닥이며 격려하는 파주 길손의 모습"
+         },
+         "scene_desc": "주인공의 실패에 파주 길손이 위로하며 다시 도전할 수 있도록 격려한다."
+        }
+       ]
+      }
      },
      {
       "node": "ND_02_STATION_YEONGHWAYEOK",
       "action": "talk",
-      "text": "영화역에서 한양 진입로를 정리한다."
+      "text": "영화역에서 한양 진입로를 정리한다.",
+      "scene_desc": "개성과 파주, 영화역을 지나며 전국의 길과 역참·약초 기록을 꼼꼼히 정리하는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:innkeeper:박득손",
+         "role_type": "npc",
+         "text": "아, 김정호 도선생이시구려! 멀리서 오셨소? 임진강 건너 파주, 개성 쪽 길은 험해서 역마가 잘 안 다녀올 텐데, 고생 많으셨소.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "박득손이 쾌활하게 웃으며 주인공을 맞이한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "낡은 역참 마루에 선 김정호와 환한 미소를 짓는 역 마부의 모습이 보인다."
+         },
+         "scene_desc": "영화역의 낡은 역참. 늦가을 햇살이 옅게 비추고, 마방의 말 냄새가 코를 간지럽힌다."
+        },
+        {
+         "line_id": "ln_02",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "덕분에 잘 왔소. 한양으로 돌아가는 길을 다시 한번 점검해야겠소.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "역참 마루에 앉아 지도책을 펼쳐 꼼꼼히 살펴보는 김정호의 모습."
+         },
+         "scene_desc": "영화역 마루에 앉아 지도책을 펼친 김정호의 모습. 늦가을 햇살이 옅게 비추고, 마방의 말 냄새가 코를 간지럽힌다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "serious",
+         "text": "현재까지 파악한 임진강변의 지형 정보와 더불어, 한양 진입로의 상황을 꼼꼼히 정리해야 할 게구려.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "주인공이 지도책을 펼쳐 들고 주변을 둘러본다."
+         }
+        },
+        {
+         "line_id": "ln_04",
+         "who": "npc:innkeeper:박득손",
+         "role_type": "npc",
+         "text": "도선생께선 워낙 꼼꼼하시다니, 안심이구려. 요즘 냇물 범람 소식도 좀 있어서, 길 안내하는 이들이 어려움을 겪는단 말이오.",
+         "emotion": "humorous",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "역참 마루에 앉아 웃으며 김정호에게 말을 거는 박득손의 모습."
+         },
+         "scene_desc": "영화역의 낡은 역참. 늦가을 햇살이 옅게 비추고, 마방의 말 냄새가 코를 간지럽힌다."
+        },
+        {
+         "who": "npc:innkeeper:박득손",
+         "role_type": "npc",
+         "emotion": "humorous",
+         "text": "도선생의 지도가 큰 도움이 될 게구려!",
+         "reaction": {
+          "sfx": "se_drum_hit",
+          "anim": "shake_head",
+          "follow_up": "박득손이 껄껄 웃으며 주인공에게 다가온다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "개성과 파주, 영화역을 지나며 전국의 길과 역참·약초 기록을 꼼꼼히 정리하는 장면"
    },
    {
     "chapter": 5,
@@ -120,16 +693,67 @@
      {
       "node": "ND_04_TEMPLE_PYEONGCHANGSANGWONSA",
       "action": "talk",
-      "text": "평창 상원사 동종 앞에서 산천과 생명의 조화를 되새긴다."
+      "text": "평창 상원사 동종 앞에서 산천과 생명의 조화를 되새긴다.",
+      "scene_desc": "평창 상원사 동종과 한양 경조, 대동여지도와 동의보감의 마음이 백성에게 닿는 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "산천과 생명을 아끼는 마음으로 엮은 이 지도와 의서가, 이 땅의 모든 이웃에게 따뜻한 길과 위로가 되길 바라오!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "김정호가 한양 경조에서 밝게 미소 짓는다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_daedong_ch5_hl",
+          "illust_prompt": "한양 경조에서 대동여지도와 동의보감의 뜻을 나누며 따뜻하게 미소 짓는 김정호와 동료들, 감동 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_02_CITY_HANYANGGYEONGJO",
       "action": "talk",
-      "text": "한양 경조에서 대동여지도와 동의보감의 뜻을 백성에게 전하며 엔딩을 맞는다."
+      "text": "한양 경조에서 대동여지도와 동의보감의 뜻을 백성에게 전하며 엔딩을 맞는다.",
+      "scene_desc": "평창 상원사 동종과 한양 경조, 대동여지도와 동의보감의 마음이 백성에게 닿는 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "산길 쉼터 바위 위에, 산골 주민들이 고마운 마음을 담아 남긴 향긋한 마른 약초 묶음이 놓여 있다.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "follow_up": "말없이 남은 감사 — 삼베로 싼 마른 당귀 묶음"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "(말없이 놓인 소품) 험한 산길을 걸어와 아픈 이들을 돌봐 준 고마움의 표시.",
+         "emotion": "warm"
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "평창 상원사 동종과 한양 경조, 대동여지도와 동의보감의 마음이 백성에게 닿는 결말"
    }
-  ]
+  ],
+  "emotional_theme": "대동여지도(전국 산천과 길을 담은 지도)와 동의보감(백성을 위한 의서)의 마음으로 험한 산길 위 아픈 이웃을 돌보는 여정",
+  "unspoken_thanks_prop": {
+   "prop_id": "prop_reg_daedong_herb",
+   "trigger": "인제·평창 산길 쉼터 바위 위에서 발견",
+   "item_name": "삼베로 싼 마른 당귀 묶음",
+   "scene_desc": "산길 쉼터 바위 위에, 산골 주민들이 고마운 마음을 담아 남긴 향긋한 마른 약초 묶음이 놓여 있다.",
+   "content": "(말없이 놓인 소품) 험한 산길을 걸어와 아픈 이들을 돌봐 준 고마움의 표시."
+  }
  },
  "tutorial": [],
  "events": []

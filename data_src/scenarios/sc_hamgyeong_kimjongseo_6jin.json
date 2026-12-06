@@ -32,14 +32,52 @@
      {
       "node": "ND_15_CITY_HAMHEUNGBU",
       "action": "talk",
-      "text": "함흥부에서 북방 개척과 백성 정착 계획을 점검한다."
+      "text": "함흥부에서 북방 개척과 백성 정착 계획을 점검한다.",
+      "scene_desc": "함흥부와 경성도호부, 북방 개척과 백성 정착 계획을 세우며 출발하는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:elder:북관 개척민",
+         "text": "추운 북쪽 땅에서 농사를 짓고 집을 세우는 일이 쉽지 않지만, 함께 의지하면 해낼 수 있소.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "nod",
+          "follow_up": "개척민이 종자 자루를 어루만진다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_kimjongseo_ch1",
+          "illust_prompt": "함흥에서 회령 6진으로 향하는 북방 개척길과 개척민들, 웅장하고 따뜻한 역사 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_16_CITY_GYEONGSEONGDOHOBU",
       "action": "talk",
-      "text": "경성도호부에서 북관 방어 진영을 정비한다."
+      "text": "경성도호부에서 북관 방어 진영을 정비한다.",
+      "scene_desc": "함흥부와 경성도호부, 북방 개척과 백성 정착 계획을 세우며 출발하는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "백성이 편히 살아갈 터전을 단단히 세우는 것이 진정한 개척이오. 회령 6진으로 향해 봅시다!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "nod",
+          "follow_up": "김종서가 단단한 걸음으로 북쪽 길을 나선다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "함흥부와 경성도호부, 북방 개척과 백성 정착 계획을 세우며 출발하는 장면"
    },
    {
     "chapter": 2,
@@ -51,7 +89,65 @@
       "action": "deliver",
       "text": "회령 6진 둔전 개척민들에게 종자 곡식(백미 한 말)을 보급한다.",
       "item": "food_rice_mal",
-      "qty": 2
+      "qty": 2,
+      "scene_desc": "회령 6진 성곽과 둔전, 종자 곡식을 나누고 약탈 위협을 막아내며 터전을 다지는 여정",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:farmer:회령 둔전 농민",
+         "text": "씨앗과 방어 덕분에 올겨울도 버티고 봄을 맞을 수 있게 되었소.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "농민이 환하게 웃는다."
+         }
+        }
+       ]
+      },
+      "deliver_dialogue": {
+       "on_hand_over": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "농민을 위한 백미 한 말을 건네드리겠습니다. 척박한 땅에서 희망을 잃지 않도록 힘을 보태는 것, 그것이 제 할 일입니다.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "주인공이 농민에게 곡식을 조심스럽게 건넨다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공이 둔전 농민에게 백미를 전달하는 모습. 배경은 척박한 둔전과 6진 성곽."
+         },
+         "scene_desc": "회령 6진 둔전, 늦겨울의 찬 바람이 불어오는 가운데 흙먼지가 날린다."
+        }
+       ],
+       "on_complete": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:farmer:회령 둔전 농민",
+         "role_type": "npc",
+         "text": "감사합니다! 씨앗과 방어 덕분에 올겨울도 버티고 봄을 맞을 수 있게 되었소. 덕분에 굶주림 걱정 없이 밭에 힘을 쓸 수 있겠구려!",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "shake_head",
+          "follow_up": "농민이 두 손 모아 감사의 인사를 전하며 고개를 숙인다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "농민이 주인공에게 감사의 인사를 전하는 모습. 배경은 척박한 둔전과 6진 성곽."
+         },
+         "scene_desc": "회령 6진 둔전, 늦겨울의 찬 바람이 불어오는 가운데 흙먼지가 날린다."
+        }
+       ]
+      }
      },
      {
       "node": "ND_16_FORT_HOERYEONG6JIN",
@@ -62,9 +158,88 @@
         "en_bandit",
         "en_bandit"
        ]
-      ]
+      ],
+      "scene_desc": "회령 6진 성곽과 둔전, 종자 곡식을 나누고 약탈 위협을 막아내며 터전을 다지는 여정",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "한 톨의 씨앗이 모여 들판을 이루듯, 여러분의 땀이 이 땅의 내일을 세우고 있소!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "김종서가 농민들과 미소를 나눈다."
+         }
+        }
+       ]
+      },
+      "battle_dialogue": {
+       "intro_banter": [
+        {
+         "line_id": "ln_01",
+         "who": "enemy:en_bandit",
+         "role_type": "boss",
+         "text": "흥, 김종서인가? 풋, 쥐새끼 몇 마리 데려와서 뭘 하겠단 말이오! 이 땅은 우리 차지요!",
+         "emotion": "angry",
+         "reaction": {
+          "sfx": "se_sword_draw",
+          "anim": "strike_pose",
+          "follow_up": "bandit가 콧방귀를 뀌며 칼을 뽑아 든다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "김종서와 bandit의 눈빛이 부딪히는 긴장감 넘치는 장면."
+         },
+         "scene_desc": "두만강 변방의 둔전 개간지, 늦가을의 황량한 풍경. 붉은 노을이 핏빛으로 번진다."
+        }
+       ],
+       "victory": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "무모한 짓을 했소. 백성을 괴롭히는 자에게는 가차 없단 법이오!",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_sword_sheathe",
+          "anim": "strike_pose",
+          "follow_up": "주인공이 칼을 넣으며 bandit들을 노려본다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "승리의 기쁨을 나누는 김종서와 농민들의 모습."
+         },
+         "scene_desc": "bandit들이 쓰러진 가운데, 둔전 농민들의 환호성이 울려 퍼진다."
+        }
+       ],
+       "defeat": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "아쉽구려. 아직 힘이 부족했소. 다음 기회를 노리겠소.",
+         "emotion": "sad",
+         "reaction": {
+          "sfx": "se_wind_blow",
+          "anim": "shake_head",
+          "follow_up": "주인공이 깊은 숨을 쉬며 재정비한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "패배의 아픔을 삼키는 김종서의 뒷모습."
+         },
+         "scene_desc": "전투의 흔적이 남아있는 둔전 개간지, 어둠이 짙게 깔린다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "회령 6진 성곽과 둔전, 종자 곡식을 나누고 약탈 위협을 막아내며 터전을 다지는 여정"
    },
    {
     "chapter": 3,
@@ -74,19 +249,196 @@
      {
       "node": "ND_16_SCENIC_BAEKDUSANCHEONJI",
       "action": "talk",
-      "text": "백두산 천지 자락에서 국토 수호의 맹세를 다진다."
+      "text": "백두산 천지 자락에서 국토 수호의 맹세를 다진다.",
+      "scene_desc": "백두산 천지와 강릉·한양을 거쳐 다시 백두산 천지에 서는 결말, 개척의 뜻을 남기는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "백두산 천지 앞에 서니, 백성을 위하던 땀과 약속이 이 땅의 큰 기둥이 되었음을 느끼오!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "김종서가 천지 물가를 바라보며 조용히 미소 짓는다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_kimjongseo_ending",
+          "illust_prompt": "백두산 천지와 북방 산하를 배경으로 백성을 위한 개척의 뜻을 남기는 김종서, 감동 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
       "action": "talk",
-      "text": "강릉대도호부까지 이어지는 동해·북관 연계를 살핀다."
+      "text": "강릉대도호부까지 이어지는 동해·북관 연계를 살핀다.",
+      "scene_desc": "백두산 천지와 강릉·한양을 거쳐 다시 백두산 천지에 서는 결말, 개척의 뜻을 남기는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이직",
+         "role_type": "npc",
+         "text": "김종서 종사관, 먼 길을 오시느라 고생이 많으셨소. 북방 개척의 길이 참으로 험난하구려.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "강릉대도호부의 붐비는 거리를 배경으로, 김종서가 이직과 함께 서서 북쪽을 응시하는 모습."
+         },
+         "scene_desc": "강릉대도호부의 번화한 거리. 늦여름 햇살이 뜨겁게 내리쬔다. 상점과 객주가 즐비하고, 백성들의 웃음소리가 들려온다."
+        },
+        {
+         "who": "npc:official:이직",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "백성을 위한 일, 결코 쉽지 않소.",
+         "reaction": {
+          "sfx": "se_wind_soft",
+          "anim": "nod",
+          "follow_up": "이직이 허허한 표정으로 김종서를 맞이한다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "이직 낭중.",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "강릉대도호부의 붐비는 거리를 배경으로, 김종서가 이직을 향해 질문하는 모습."
+         },
+         "scene_desc": "강릉대도호부의 번화한 거리. 늦여름 햇살이 뜨겁게 내리쬔다. 상점과 객주가 즐비하고, 백성들의 웃음소리가 들려온다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "determined",
+         "text": "험난한 길이지만, 백성들의 삶을 구휼(굶주린 백성을 돕기)하기 위해서는 반드시 헤쳐나가야 할 터이니, 북관의 상황을 자세히 말씀해 주십시오.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "주인공이 이직을 향해 정중하게 고개를 끄덕인다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:official:이직",
+         "role_type": "npc",
+         "text": "강릉대도호부에서 회령 6진에 이르는 길은 험하고, 백성들의 생활은 더욱 어려우니, 먼저 강릉의 객주(물건을 사고팔고 머물던 옛 상점·여관)들을 통해 북관의 증거(확실한 자취나 단서)를 살펴보시는 것이 좋겠소.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "shake_head",
+          "follow_up": "이직이 안타까운 표정으로 고개를 흔들며 설명한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "강릉대도호부의 붐비는 거리를 배경으로, 이직이 김종서에게 북관 상황을 설명하는 모습."
+         },
+         "scene_desc": "강릉대도호부의 번화한 거리. 늦여름 햇살이 뜨겁게 내리쬔다. 상점과 객주가 즐비하고, 백성들의 웃음소리가 들려온다."
+        },
+        {
+         "line_id": "ln_06",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "북관 고을의 사정과 방어·농사 기록을 꼼꼼히 살펴서, 백성들이 편히 살아갈 터전을 다질 방안을 찾겠소.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "nod",
+          "follow_up": "주인공이 결의에 찬 눈빛으로 고개를 끄덕인다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "강릉대도호부의 붐비는 거리를 배경으로, 김종서가 이직에게 감사하며 고개를 끄덕이는 모습."
+         },
+         "scene_desc": "강릉대도호부의 번화한 거리. 늦여름 햇살이 뜨겁게 내리쬔다. 상점과 객주가 즐비하고, 백성들의 웃음소리가 들려온다."
+        }
+       ]
+      }
      },
      {
       "node": "ND_02_CITY_HANYANGGYEONGJO",
       "action": "talk",
-      "text": "한양 경조에서 북방 개척과 민생 안정의 성과를 아뢴다."
+      "text": "한양 경조에서 북방 개척과 민생 안정의 성과를 아뢴다.",
+      "scene_desc": "백두산 천지와 강릉·한양을 거쳐 다시 백두산 천지에 서는 결말, 개척의 뜻을 남기는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이직",
+         "role_type": "npc",
+         "text": "김종서 종사관, 북관의 상황을 직접 살피고 돌아왔구려. 험한 북방 길에서 백성을 위해 애쓴 노고가 참 크오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "김종서가 이직에게 정중하게 보고하는 모습. 배경은 화려한 궁궐."
+         },
+         "scene_desc": "한양 경조의 웅장한 궐 hall. 햇빛이 쏟아져 들어와 먼지가 춤춘다. 따뜻한 기운이 감도는 분위기."
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "신은 백성들의 고통을 직접 목격하며 돌아왔습니다. 험난한 여정이었으나, 그들의 어려움을 덜어드리고자 최선을 다했습니다.",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "김종서가 이직에게 정중하게 보고하는 모습. 배경은 화려한 궁궐."
+         },
+         "scene_desc": "한양 경조의 웅장한 궐 hall. 햇빛이 쏟아져 들어와 먼지가 춤춘다. 따뜻한 기운이 감도는 분위기."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "determined",
+         "text": "부디 긍정적인 결과를 말씀드리도록 노력하겠습니다.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "주인공이 허리를 숙여 예를 갖춘다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:official:이직",
+         "role_type": "npc",
+         "text": "김종서 종사관, 백성들 사이에서 확실한 단서를 모아 왔다면 그 내용을 자세히 알려 주시오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "김종서가 이직에게 정중하게 보고하는 모습. 배경은 화려한 궁궐."
+         },
+         "scene_desc": "한양 경조의 웅장한 궐 hall. 햇빛이 쏟아져 들어와 먼지가 춤춘다. 따뜻한 기운이 감도는 분위기."
+        },
+        {
+         "who": "npc:official:이직",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "내가 직접 살펴보고 북관의 형편에 맞는 대책을 마련하겠소.",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "shake_head",
+          "follow_up": "이직이 심각한 표정으로 김종서를 바라본다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "백두산 천지와 강릉·한양을 거쳐 다시 백두산 천지에 서는 결말, 개척의 뜻을 남기는 장면"
    },
    {
     "chapter": 4,
@@ -97,14 +449,115 @@
       "node": "ND_16_FORT_HOERYEONG6JIN",
       "action": "minigame",
       "text": "6진 방어 지형과 기록을 고증한다.",
-      "minigame": "mg_history_timeline"
+      "minigame": "mg_history_timeline",
+      "scene_desc": "회령 6진과 함흥부, 북방 개척민들이 터전을 다지며 서로 의지해 살아가는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:farmer:함흥 개척 농민",
+         "text": "추운 바람 속에서도 함께 땀을 흘리니, 이제는 이 땅에 뿌리를 내릴 수 있게 되었소.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "농민이 환하게 웃는다."
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "백성들의 고통을 덜어드리고자, 6진 방어 지형과 기록을 정확히 파악해야겠소.",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공이 고지도로 방어 지형을 분석하며 결의에 찬 표정을 짓고 있다."
+         },
+         "scene_desc": "회령 6진 개척지의 낡은 군사관문. 늦가을의 찬바람이 불어 백성들의 땀방울을 흩날린다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "determined",
+         "text": "최선을 다해 척박한 땅을 가꾸는 백성들의 노고를 담아내도록 노력하겠소.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 깊게 숨을 쉬고 미니게임에 집중하려는 표정을 짓는다."
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이직",
+         "role_type": "npc",
+         "text": "낭중의 해박한 지혜에 감탄했소! 6진 방어 지형과 기록을 정확히 파악하여, 북관의 미래를 밝혀주다니, 정말 대견하오.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "이직이 칭찬하며 주인공의 어깨를 두드린다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "이직이 주인공을 칭찬하며 미소를 짓고 있다."
+         },
+         "scene_desc": "군사관문 안, 이직은 만족스러운 표정으로 주인공을 바라본다."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이직",
+         "role_type": "npc",
+         "text": "괜찮소. 처음부터 잘하는 이는 없소. 백성들의 어려움을 덜어주겠다는 마음만 있다면, 다시 도전하면 될 것이오. 끈기를 가지시오.",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "shake_head",
+          "follow_up": "이직이 격려하며 주인공의 어깨를 다독인다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "이직이 주인공에게 용기를 북돋아주는 듯한 표정을 짓고 있다."
+         },
+         "scene_desc": "군사관문 안, 이직은 안타까운 표정으로 주인공을 바라본다."
+        }
+       ]
+      }
      },
      {
       "node": "ND_15_CITY_HAMHEUNGBU",
       "action": "talk",
-      "text": "함흥에서 백성들의 평화로운 일상을 확인한다."
+      "text": "함흥에서 백성들의 평화로운 일상을 확인한다.",
+      "scene_desc": "회령 6진과 함흥부, 북방 개척민들이 터전을 다지며 서로 의지해 살아가는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "백성이 편히 살아갈 터전을 세우는 것이 진정한 개척이오. 여러분의 땀이 이 땅의 내일을 세웠소!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "김종서가 농민들과 미소를 나눈다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "회령 6진과 함흥부, 북방 개척민들이 터전을 다지며 서로 의지해 살아가는 장면"
    },
    {
     "chapter": 5,
@@ -114,11 +567,57 @@
      {
       "node": "ND_16_SCENIC_BAEKDUSANCHEONJI",
       "action": "talk",
-      "text": "백두산 천지 앞에서 백성을 위한 개척의 뜻을 길이 남기며 엔딩을 맞는다."
+      "text": "백두산 천지 앞에서 백성을 위한 개척의 뜻을 길이 남기며 엔딩을 맞는다.",
+      "scene_desc": "백두산 천지 자락, 북방 개척과 백성 사랑의 뜻을 길이 남기는 감동의 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "백두산 천지 앞에 서니, 백성을 위하던 땀과 약속이 이 땅의 큰 기둥이 되었음을 느끼오!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "김종서가 천지 물가를 바라보며 조용히 미소 짓는다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_kimjongseo_ch5_hl",
+          "illust_prompt": "백두산 천지와 북방 산하를 배경으로 백성을 위한 개척의 뜻을 남기는 김종서, 감동 일러스트"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "둔전 울타리 돌 위에, 개척민들이 다음 봄을 기약하며 남긴 작은 종자 주머니가 놓여 있다.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "follow_up": "말없이 남은 감사 — 천에 싼 좁쌀·보리 종자 주머니"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "(말없이 놓인 소품) 거친 북방 땅에서도 싹을 틔우려는 개척민들의 희망과 감사.",
+         "emotion": "warm"
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "백두산 천지 자락, 북방 개척과 백성 사랑의 뜻을 길이 남기는 감동의 결말"
    }
-  ]
+  ],
+  "emotional_theme": "함흥에서 회령 6진과 백두산 천지까지, 추운 북방 땅에서 백성이 뿌리내리고 살아갈 터전을 일군 김종서의 이야기",
+  "unspoken_thanks_prop": {
+   "prop_id": "prop_reg_kimjongseo_seed",
+   "trigger": "회령 6진 둔전 울타리 돌 위에 발견",
+   "item_name": "천에 싼 좁쌀·보리 종자 주머니",
+   "scene_desc": "둔전 울타리 돌 위에, 개척민들이 다음 봄을 기약하며 남긴 작은 종자 주머니가 놓여 있다.",
+   "content": "(말없이 놓인 소품) 거친 북방 땅에서도 싹을 틔우려는 개척민들의 희망과 감사."
+  }
  },
  "tutorial": [],
  "events": []

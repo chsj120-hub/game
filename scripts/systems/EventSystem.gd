@@ -179,11 +179,157 @@ static func complete(eid: String) -> void:
 			gs.events_state[eid]["status"] = "done"
 			gs.ending_seen = true
 			gs.note("【엔딩】 %s 완결 — 삼한팔도 유람기의 한 장이 닫혔습니다. 남은 유산과 도시 발전은 계속 이어서 즐길 수 있습니다." % DataDB.display_name(eid))
+			var hcfg := hero_6ch_config()
+			if not hcfg.is_empty():
+				if not bool(gs.flags.get("ch6_unlocked", false)):
+					gs.flags["ch6_unlocked"] = true
+					gs.note("【제6장 진엔딩 해금】 %s — 퀘스트 장부에서 6장 목표를 확인하세요!" % String(hcfg["title"]))
+				var lnk := String(hcfg.get("linked_scenario", ""))
+				if lnk != "" and lnk != eid and not gs.events_state.has(lnk):
+					start(lnk)
+			check_true_ending()
 		else:
 			gs.events_state[eid]["started"] = gs.day()
 			gs.note("다음 장: %s — %s" % [definition(eid)["name"], stage_text(eid)])
 	else:
 		gs.events_state[eid]["status"] = "done"
+
+
+const HERO_6CH := {
+	"sc_jeju_mandeok": {
+		"title": "탐라 거상 김만덕 6장 — 삼남 조운선과 제주 대번영",
+		"money": 15000,
+		"regions": 5,
+		"jeju_dev": 3,
+		"quests": ["q_nat_jangbogo_cheonghaejin", "q_nat_silk_cotton_road"],
+		"linked_scenario": "ev_main_nation_joun_sea_loop",
+	},
+	"sc_nation_tongsinsa": {
+		"title": "어사 박문수 6장 — 팔도 유산 복원과 평화 사절단",
+		"donations": 45,
+		"provinces_lv5": 4,
+		"knowledge": {"yu": 5, "sa": 5},
+		"quests": ["q_nat_1861_peasant_voices", "q_nat_gyujanggak_books"],
+		"linked_scenario": "ev_main_nation_tongsinsa",
+	},
+	"sc_nation_baekdu_halla": {
+		"title": "도사 전우치 6장 — 백두·한라 지맥과 6대 보스 토벌",
+		"boss_wins": 6,
+		"discovered_hidden": 15,
+		"t5_gear": 4,
+		"quests": ["q_nat_three_battles", "q_nat_five_peaks_shrine"],
+		"linked_scenario": "ev_main_nation_baekdu_halla",
+	},
+}
+
+
+static func hero_6ch_config() -> Dictionary:
+	return HERO_6CH.get(GameState.scenario_id, {})
+
+
+static func hero_6ch_status() -> Dictionary:
+	var cfg := hero_6ch_config()
+	if cfg.is_empty():
+		return {}
+	var gs := GameState
+	var items := []
+	var all_ok := gs.ending_seen
+	items.append({"label": "5장 본편 완결", "done": gs.ending_seen})
+	if cfg.has("money"):
+		var ok := gs.money >= int(cfg["money"])
+		all_ok = all_ok and ok
+		items.append({"label": "자금 %d / %d냥" % [gs.money, int(cfg["money"])], "done": ok})
+	if cfg.has("regions"):
+		var regs := {}
+		for nid in gs.visited_nodes.keys():
+			var r := DataDB.region_of_node(String(nid))
+			if r != "":
+				regs[r] = true
+		for nid in gs.price_ledger.keys():
+			var r2 := DataDB.region_of_node(String(nid))
+			if r2 != "":
+				regs[r2] = true
+		var ok := regs.size() >= int(cfg["regions"])
+		all_ok = all_ok and ok
+		items.append({"label": "팔도 권역 교역·답사 %d / %d권역" % [regs.size(), int(cfg["regions"])], "done": ok})
+	if cfg.has("jeju_dev"):
+		var lv := int(gs.town_dev.get("ND_17_CITY_JEJUMOKJEJUEUPSEONG", 0))
+		var ok := lv >= int(cfg["jeju_dev"])
+		all_ok = all_ok and ok
+		items.append({"label": "제주목 발전 %d / %d단계" % [lv, int(cfg["jeju_dev"])], "done": ok})
+	if cfg.has("donations"):
+		var don := 0
+		for v in gs.heritage_state.values():
+			if String(v) == "donate":
+				don += 1
+		var ok := don >= int(cfg["donations"])
+		all_ok = all_ok and ok
+		items.append({"label": "국가유산 기증 %d / %d종" % [don, int(cfg["donations"])], "done": ok})
+	if cfg.has("provinces_lv5"):
+		var cnt := 0
+		for p in DataDB.overview.get("provinces", []):
+			var pid := String(p.get("id", ""))
+			var cap := String(p.get("capital", ""))
+			if int(gs.town_dev.get(cap, 0)) >= 5 or int(gs.province_rep.get(pid, 0)) >= Balance.standing_required(p, 5):
+				cnt += 1
+		var ok := cnt >= int(cfg["provinces_lv5"])
+		all_ok = all_ok and ok
+		items.append({"label": "도 명성 5단계 달성 %d / %d개 도" % [cnt, int(cfg["provinces_lv5"])], "done": ok})
+	if cfg.has("knowledge"):
+		var kn: Dictionary = cfg["knowledge"]
+		for k in kn.keys():
+			var cur := int(gs.knowledge.get(String(k), 0))
+			var need := int(kn[k])
+			var ok := cur >= need
+			all_ok = all_ok and ok
+			items.append({"label": "%s 지식 %d / %d" % [DataDB.display_name(String(k)), cur, need], "done": ok})
+	if cfg.has("boss_wins"):
+		var bw := int(gs.counters.get("boss_win", 0))
+		var ok := bw >= int(cfg["boss_wins"])
+		all_ok = all_ok and ok
+		items.append({"label": "보스 토벌 %d / %d회" % [bw, int(cfg["boss_wins"])], "done": ok})
+	if cfg.has("discovered_hidden"):
+		var dh := gs.discovered.size()
+		var ok := dh >= int(cfg["discovered_hidden"])
+		all_ok = all_ok and ok
+		items.append({"label": "지맥·은닉지 개방 %d / %d곳" % [dh, int(cfg["discovered_hidden"])], "done": ok})
+	if cfg.has("t5_gear"):
+		var gears := {}
+		for gid in gs.inventory.keys():
+			if int(gs.inventory[gid]) > 0 and int(DataDB.get_row(String(gid)).get("tier", 0)) >= 5:
+				gears[String(gid)] = true
+		for gid in gs.equipped.values():
+			if String(gid) != "" and int(DataDB.get_row(String(gid)).get("tier", 0)) >= 5:
+				gears[String(gid)] = true
+		var ok := gears.size() >= int(cfg["t5_gear"])
+		all_ok = all_ok and ok
+		items.append({"label": "5등급 전설 장비 %d / %d종" % [gears.size(), int(cfg["t5_gear"])], "done": ok})
+	for qid in cfg.get("quests", []):
+		var ok := String(qid) in gs.completed_quests
+		all_ok = all_ok and ok
+		items.append({"label": "필수 전국 퀘스트: %s" % DataDB.display_name(String(qid)), "done": ok})
+	var lnk := String(cfg.get("linked_scenario", ""))
+	if lnk != "":
+		var ok := String(gs.events_state.get(lnk, {}).get("status", "")) == "done"
+		all_ok = all_ok and ok
+		items.append({"label": "연결 대장정 완주: %s" % DataDB.display_name(lnk), "done": ok})
+	return {"title": String(cfg["title"]), "items": items, "completed": all_ok}
+
+
+static func check_true_ending() -> bool:
+	var gs := GameState
+	if bool(gs.flags.get("ch6_completed", false)):
+		return true
+	var st := hero_6ch_status()
+	if st.is_empty() or not bool(st.get("completed", false)):
+		return false
+	gs.flags["ch6_unlocked"] = true
+	gs.flags["ch6_completed"] = true
+	var t := String(st["title"])
+	gs.flags["title:진엔딩 달성"] = true
+	gs.note("【제6장 진엔딩 완결】 %s — 모든 영웅 목표를 완수했습니다!" % t)
+	gs.stats_changed.emit()
+	return true
 
 
 ## 일일: 기한 경과 이벤트 자동 정상화 (Time Decay Fail-safe)

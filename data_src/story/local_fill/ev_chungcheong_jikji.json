@@ -1,0 +1,69 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "event:ev_chungcheong_jikji:1": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "이 슬라이딩 퍼즐은 직지 인판을 조판하는 과정과 같다고 하오. 조심스럽게 퍼즐을 맞춰 직지의 탄생을 재현해 보겠소.",
+      "emotion": "determined",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "nod",
+       "follow_up": "주인공이 퍼즐을 풀 준비를 하며 마음을 다잡는다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "석탑 유적의 낡은 작업대 위에서 퍼즐 조각을 맞추는 주인공의 뒷모습. 햇빛에 반사되는 금속 활자의 윤기가 보인다."
+      },
+      "scene_desc": "흥덕사지 석탑 유적, 늦여름 오후의 햇살이 쏟아진다. 인판 조각들이 놓인 조판 작업대가 눈 앞에 놓여있다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:학자",
+      "role_type": "npc",
+      "text": "훌륭하오! 퍼즐 조각들이 제자리에 놓였구려. 옛 선조들의 지혜가 담긴 직지의 정신을 이어받는 마음이 느껴지는구려.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "학자가 주인공에게 미소를 지으며 칭찬한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "완성된 퍼즐을 보며 미소를 짓는 학자와 주인공의 모습. 퍼즐 조각에 반사된 빛이 희망을 상징한다."
+      },
+      "scene_desc": "퍼즐이 완성된 조판 작업대 위로 따뜻한 햇살이 쏟아진다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:학자",
+      "role_type": "npc",
+      "text": "괜찮소. 퍼즐은 여러 번 맞춰야 익숙해지는 법이오. 다시 한번 집중하여 퍼즐을 맞춰 보시오. 포기하지 않는 마음이 중요하오.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_wind_chime",
+       "anim": "shake_head",
+       "follow_up": "학자가 주인공의 어깨를 토닥이며 격려한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "실패한 퍼즐을 다시 맞추는 주인공의 모습. 땀방울이 맺힌 얼굴에서 의지가 느껴진다."
+      },
+      "scene_desc": "퍼즐 조각들이 흩어진 작업대 위로 약간의 그림자가 드리워진다."
+     }
+    ]
+   }
+  }
+ }
+}

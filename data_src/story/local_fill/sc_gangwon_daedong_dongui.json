@@ -1,0 +1,468 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "main:0:1": {
+   "battle_dialogue": {
+    "intro_banter": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_bandit",
+      "role_type": "boss",
+      "text": "흥, 웬 낯선 놈들이 나타났을까? 약탈할 몫이 더 많아지겠구려!",
+      "emotion": "angry",
+      "reaction": {
+       "sfx": "se_bandit_laugh",
+       "anim": "strike_pose",
+       "follow_up": "도적이 흉악한 웃음을 지으며 굳게 서서 주인공과 동료들을 노려본다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "어둠침침한 숲길, 험악한 표정의 도적이 칼을 들이민다."
+      },
+      "scene_desc": "울창한 숲 속, 낡은 짚시계 조각이 흩어져 있다."
+     }
+    ],
+    "victory": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "힘든 싸움이었소. 백성을 괴롭히는 무리는 어딘가 잘못된 것이오.",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "주인공이 숨을 고르며 쓰러진 도적들을 바라본다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공이 굳은 표정으로 쓰러진 도적들을 내려다본다."
+      },
+      "scene_desc": "싸움이 끝난 자리에는 쓰러진 도적들과 부러진 나뭇가지들이 널브러져 있다."
+     }
+    ],
+    "defeat": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "아직 힘이 부족하오. 서둘러 재정비하고 다음 싸움에 대비해야겠소.",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_wind_chime",
+       "anim": "shake_head",
+       "follow_up": "주인공이 어깨를 으쓱이며 동료들에게 재정비를 지시한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공이 좌절한 표정으로 어둠 속을 응시한다."
+      },
+      "scene_desc": "어둠 속에서 늑대의 울음소리가 들려온다."
+     }
+    ]
+   }
+  },
+  "main:1:1": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "죽서루의 기록과 동해안의 지형을 꼼꼼히 살펴 정확한 지도를 그려야겠소. 백성들의 안전을 위해서요.",
+      "emotion": "determined",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "nod",
+       "follow_up": "김정호가 붓을 들고 고쳐 쓸 부분을 표시한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "죽서루에서 책상에 앉아 고서를 읽는 김정호의 모습. 창밖으로는 동해안의 풍경이 보인다."
+      },
+      "scene_desc": "삼척 죽서루, 맑은 하늘 아래 고즈넉한 풍경. 김정호는 책상에 앉아 고서를 탐구하고 있다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:삼척 김씨",
+      "role_type": "npc",
+      "text": "아니, 김정호 도선생! 죽서루의 기록과 지형을 완벽하게 재현했구려! 삼척의 자부심을 드높였소!",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "김씨 어른이 김정호에게 읍승하며 감사를 표한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "미니게임 성공 후 김정호에게 축하를 건네는 삼척 김씨 어른의 모습."
+      },
+      "scene_desc": "죽서루, 미니게임 성공 후 김정호에게 삼척 김씨 어른이 다가와 축하한다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "아쉬운 점이 남아 있지만, 괜찮소. 다시 한번 꼼꼼히 살펴 정확한 지도를 만들겠소.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_sigh",
+       "anim": "shake_head",
+       "follow_up": "김정호가 잠시 생각에 잠긴 후, 다시 붓을 든다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "실패 후 다시 고서를 살펴보는 김정호의 뒷모습."
+      },
+      "scene_desc": "죽서루, 미니게임 실패 후 김정호는 다시 책상에 앉아 고서를 살펴본다."
+     }
+    ]
+   }
+  },
+  "main:2:0": {
+   "deliver_dialogue": {
+    "on_hand_over": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:백이",
+      "role_type": "npc",
+      "text": "아니, 김정호 도선생! 죽서루의 기록과 지형을 완벽하게 재현했구려! 삼척의 자부심을 드높였소!",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "백이가 정중하게 허리를 숙여 인사한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "백이가 김정호에게 감사하는 표정을 짓고 있다."
+      },
+      "scene_desc": "인제 마을의 작은 초소. 백이가 약초를 받으며 기뻐한다."
+     }
+    ],
+    "on_complete": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "백이 어른, 이 약초가 백성들의 고통을 덜어주는 작은 보탬이 되기를 바랍니다. 앞으로도 계속 힘쓰겠습니다.",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "nod",
+       "follow_up": "김정호가 정중하게 고개를 숙인다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "김정호가 백이에게 약초를 건네는 모습이 따뜻하게 그려진다."
+      },
+      "scene_desc": "인제 마을의 작은 초소. 김정호는 백이에게 약초를 건네고 미소를 짓는다."
+     }
+    ]
+   }
+  },
+  "main:2:1": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:official:춘천 현령",
+     "role_type": "npc",
+     "text": "김정호 대장군, 춘천부에 오신 걸 환영하오! 소양강 수계의 지도를 그려달라는 어명이 내려왔소.",
+     "emotion": "warm",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "춘천부 관아 전경과 김정호가 말을 타고 들어오는 모습."
+     },
+     "scene_desc": "춘천부 관아 앞, 맑은 가을 하늘 아래 깃발이 펄럭인다. illust_prompt: 춘천부 관아 전경과 김정호가 말을 타고 들어오는 모습."
+    },
+    {
+     "who": "npc:official:춘천 현령",
+     "role_type": "npc",
+     "emotion": "warm",
+     "text": "부디 험한 산길 조심하시고, 필요한 물품은 춘천부에서 지원하겠소.",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "nod",
+      "follow_up": "현령이 정중하게 허리를 굽혀 인사한다."
+     }
+    },
+    {
+     "line_id": "ln_03",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "감사합니다, 춘천 현령. 소양강 수계의 지도를 꼼꼼히 그려 어명에 따르겠습니다.",
+     "emotion": "neutral",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "춘천부 관아 전경과 김정호가 말을 타고 들어오는 모습."
+     },
+     "scene_desc": "춘천부 관아 앞, 맑은 가을 하늘 아래 깃발이 펄럭인다."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "neutral",
+     "text": "험준한 산길은 익숙하니 염려 마십시오. 필요한 물품 지원에 깊이 감사드립니다.",
+     "reaction": {
+      "sfx": "se_paper_rustle",
+      "anim": "nod",
+      "follow_up": "주인공이 정중하게 고개를 숙여 인사한다."
+     }
+    },
+    {
+     "line_id": "ln_05",
+     "who": "npc:official:춘청 현령",
+     "role_type": "npc",
+     "text": "대장군께서 춘천에 머무시는 동안, 소양강 주변의 험준한 산길을 안내할 가이드와 방랑 상인도 마련했소.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "춘천부 관아 전경과 김정호가 말을 타고 들어오는 모습."
+     },
+     "scene_desc": "춘천부 관아 앞, 맑은 가을 하늘 아래 깃발이 펄럭인다."
+    },
+    {
+     "who": "npc:official:춘청 현령",
+     "role_type": "npc",
+     "emotion": "serious",
+     "text": "꼼꼼하게 지도를 그리는 데 도움이 될 것이오.",
+     "reaction": {
+      "sfx": "se_footstep_light",
+      "anim": "nod",
+      "follow_up": "현령이 엄한 표정으로 주변 관리에게 지시를 내린다."
+     }
+    },
+    {
+     "line_id": "ln_07",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "가이드와 방랑 상인의 도움은 매우 뜻깊습니다. 현령의 배려에 진심으로 감사드립니다.",
+     "emotion": "warm",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "춘천부 관아 전경과 김정호가 말을 타고 들어오는 모습."
+     },
+     "scene_desc": "춘천부 관아 앞, 맑은 가을 하늘 아래 깃발이 펄럭인다."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "warm",
+     "text": "춘천부의 후원을 잊지 않고, 정성을 다해 지도를 그려보겠습니다.",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "nod",
+      "follow_up": "주인공이 옅은 미소를 지으며 고개를 끄덕인다."
+     }
+    }
+   ]
+  },
+  "main:2:2": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:official:철원도호부 윤직관",
+     "role_type": "npc",
+     "text": "김정호 도여사, 춘천에서 무사히 도착했소이. 허준 의원과 함께 철원도호부로 와주셔서 감사하오. 향약 처방 정리, 부디 허락해주시오.",
+     "emotion": "serious",
+     "reaction": {
+      "sfx": "se_paper_rustle",
+      "anim": "nod",
+      "follow_up": "윤직관이 서류를 정리하며 김정호와 허준을 맞이한다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "촛불 아래 김정호와 허준이 서류를 검토하는 모습."
+     },
+     "scene_desc": "철원도호부의 좁은 방. 책상 위에는 향약 처방 관련 서류가 널려 있고, 묵향이 코를 찌른다. illust_prompt: 촛불 아래 김정호와 허준이 서류를 검토하는 모습."
+    },
+    {
+     "line_id": "ln_02",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "윤직관 관원님, 춘천에서 오느라 고생 많으셨소. 허준 의원님과 함께 향약 처방을 정리하는 일에 성심껏 협조하겠습니다.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "se_footstep_light",
+      "anim": "nod",
+      "follow_up": "김정호가 허리를 숙여 인사한다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "촛불 아래 김정호와 허준이 서류를 검토하는 모습."
+     },
+     "scene_desc": "철원도호부의 좁은 방. 책상 위에는 향약 처방 관련 서류가 널려 있고, 묵향이 코를 찌른다. illust_prompt: 촛불 아래 김정호와 허준이 서류를 검토하는 모습."
+    },
+    {
+     "line_id": "ln_03",
+     "who": "npc:official:철원도호부 윤직관",
+     "role_type": "npc",
+     "text": "도여사께서 직접 지도를 그려주시는 것만으로도 큰 도움인즉, 향약 처방 정리야말로 백성을 위한 일이니, 더욱 정성을 다해주길 바라오.",
+     "emotion": "serious",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "nod",
+      "follow_up": "윤직관이 김정호를 격려하며 미소를 짓는다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "촛불 아래 김정호와 허준이 서류를 검토하는 모습."
+     },
+     "scene_desc": "철원도호부의 좁은 방. 책상 위에는 향약 처방 관련 서류가 널려 있고, 묵향이 코를 찌른다. illust_prompt: 촛불 아래 김정호와 허준이 서류를 검토하는 모습."
+    }
+   ]
+  },
+  "main:3:1": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "주판을 돌려 각 도의 거리와 역참 장부를 꼼꼼히 검산해야겠소. 실수가 없도록 집중해야 하오.",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "nod",
+       "follow_up": "주인공이 주판을 짚으며 결의에 찬 눈빛을 보인다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주판을 든 김정호의 얼굴 클로즈업. 그의 눈빛은 집중과 긴장으로 가득 차 있다."
+      },
+      "scene_desc": "파주목 역참, 늦여름의 햇볕이 쏟아지는 가운데 낡은 나무 주판과 장부들이 놓여 있다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:파주 길손",
+      "role_type": "npc",
+      "text": "오, 솜씨가 아주 훌륭하오! 덕분에 역참 장부의 오류를 바로잡을 수 있게 되었구려.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "파주 길손이 껄껄 웃으며 주인공의 어깨를 토닥인다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공과 파주 길손이 서로 마주보며 환하게 웃는 모습"
+      },
+      "scene_desc": "주인공의 성공에 파주 길손이 칭찬하며 미소를 짓는다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:파주 길손",
+      "role_type": "npc",
+      "text": "괜찮소, 누구나 처음은 있소. 다시 한번 신중하게 검산해 보시오. 포기하지 않으면 분명 잘 할 수 있을 것이오.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_wind_chime",
+       "anim": "nod",
+       "follow_up": "파주 길손이 격려하며 주인공의 어깨에 손을 올린다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "실패한 주인공의 어깨를 토닥이며 격려하는 파주 길손의 모습"
+      },
+      "scene_desc": "주인공의 실패에 파주 길손이 위로하며 다시 도전할 수 있도록 격려한다."
+     }
+    ]
+   }
+  },
+  "main:3:2": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:innkeeper:박득손",
+     "role_type": "npc",
+     "text": "아, 김정호 도선생이시구려! 멀리서 오셨소? 임진강 건너 파주, 개성 쪽 길은 험해서 역마가 잘 안 다녀올 텐데, 고생 많으셨소.",
+     "emotion": "warm",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "nod",
+      "follow_up": "박득손이 쾌활하게 웃으며 주인공을 맞이한다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "낡은 역참 마루에 선 김정호와 환한 미소를 짓는 역 마부의 모습이 보인다."
+     },
+     "scene_desc": "영화역의 낡은 역참. 늦가을 햇살이 옅게 비추고, 마방의 말 냄새가 코를 간지럽힌다."
+    },
+    {
+     "line_id": "ln_02",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "덕분에 잘 왔소. 한양으로 돌아가는 길을 다시 한번 점검해야겠소.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "역참 마루에 앉아 지도책을 펼쳐 꼼꼼히 살펴보는 김정호의 모습."
+     },
+     "scene_desc": "영화역 마루에 앉아 지도책을 펼친 김정호의 모습. 늦가을 햇살이 옅게 비추고, 마방의 말 냄새가 코를 간지럽힌다."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "serious",
+     "text": "현재까지 파악한 임진강변의 지형 정보와 더불어, 한양 진입로의 상황을 꼼꼼히 정리해야 할 게구려.",
+     "reaction": {
+      "sfx": "se_paper_rustle",
+      "anim": "nod",
+      "follow_up": "주인공이 지도책을 펼쳐 들고 주변을 둘러본다."
+     }
+    },
+    {
+     "line_id": "ln_04",
+     "who": "npc:innkeeper:박득손",
+     "role_type": "npc",
+     "text": "도선생께선 워낙 꼼꼼하시다니, 안심이구려. 요즘 냇물 범람 소식도 좀 있어서, 길 안내하는 이들이 어려움을 겪는단 말이오.",
+     "emotion": "humorous",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "역참 마루에 앉아 웃으며 김정호에게 말을 거는 박득손의 모습."
+     },
+     "scene_desc": "영화역의 낡은 역참. 늦가을 햇살이 옅게 비추고, 마방의 말 냄새가 코를 간지럽힌다."
+    },
+    {
+     "who": "npc:innkeeper:박득손",
+     "role_type": "npc",
+     "emotion": "humorous",
+     "text": "도선생의 지도가 큰 도움이 될 게구려!",
+     "reaction": {
+      "sfx": "se_drum_hit",
+      "anim": "shake_head",
+      "follow_up": "박득손이 껄껄 웃으며 주인공에게 다가온다."
+     }
+    }
+   ]
+  }
+ }
+}

@@ -69,7 +69,10 @@ def main():
             rows.append((name, "생략", 0.0))
             continue
         t0 = time.time()
-        r = subprocess.run([sys.executable, str(ROOT / "tools" / f"{name}.py"), *args], cwd=ROOT, capture_output=True, text=True)
+        script = str(ROOT / "tools" / f"{name}.py")
+        cmd = [sys.executable, "-c",
+               f"import sys, runpy; sys.path.insert(0, {str(ROOT / 'tools')!r}); sys.argv = {[script, *args]!r}; runpy.run_path({script!r}, run_name='__main__')"]
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         dt = time.time() - t0
         out = (r.stdout + r.stderr).strip().splitlines()
         tail = next((x for x in reversed(out) if x.strip()), "")

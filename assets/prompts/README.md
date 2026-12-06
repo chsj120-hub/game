@@ -26,7 +26,7 @@
 | icons_shoes.csv | 15 |
 | icons_specialty.csv | 121 |
 | icons_weapon.csv | 72 |
-| illust.csv | 1 |
+| illust.csv | 112 |
 | maps.csv | 18 |
 | markers.csv | 30 |
 | minigames.csv | 24 |

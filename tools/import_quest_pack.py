@@ -25,6 +25,7 @@ from common import DATA, ROOT, SRC
 
 sys.path.insert(0, str(ROOT / "tools" / "db15"))
 import scenario_lib as SL  # noqa: E402
+import gemini_master as GM  # noqa: E402
 
 PACK = ROOT / "quest" / "ALL_QUESTS_SCENARIOS_MASTER.jsonl"
 TAG = "quest_pack"
@@ -180,9 +181,23 @@ def make_promotions(c, W):
     return [{k: q[k] for k in keep if k in q} for q in CP.promotions(src)]
 
 
+GEM = GM.load()   # Gemini 통합 마스터가 있으면 그 레코드(같은 형식 + 대사·소품·승급 서사)를 원본으로
+
+
 def load_pack():
+    if GEM:
+        return GM.records(GEM)
     recs = [json.loads(line) for line in PACK.read_text(encoding="utf-8").splitlines() if line.strip()]
     return recs
+
+
+def npc_roles():
+    roles = {"official", "monk", "elder", "soldier", "merchant", "shaman", "scholar", "fisher", "innkeeper", "traveler"}
+    tf = DATA / "25_townsfolk.json"
+    if tf.exists():
+        roles |= {r["id"] for r in json.loads(tf.read_text(encoding="utf-8")).get("roles", []) if "id" in r}
+    roles |= {p.stem[4:] for p in (ROOT / "assets" / "portraits").glob("npc_*.png")}
+    return roles
 
 
 def main(check=False):
@@ -213,6 +228,8 @@ def main(check=False):
     for r in recs:
         by_type[r["record_type"]].append(r)
     rep["매핑"] = [f"{a} → {b}" for a, b in table.items()]
+    roles = npc_roles()
+    chains = {c["companion_id"]: c for c in remap(GEM["companion_chains"]["items"], table)} if GEM else {}
 
     # ================================================================ 1) 새 노드 → world_table.added_nodes + node_geo
     wt = json.loads((SRC / "world_table.json").read_text(encoding="utf-8"))
@@ -281,7 +298,7 @@ def main(check=False):
     qtype = Counter()
     for r in by_type["quest_edit"]:
         qid = r["quest_id"]
-        q = {k: v for k, v in r.items() if k not in ("record_type", "region", "quest_id", "story")}
+        q = GM.strip_record({k: v for k, v in r.items() if k not in ("record_type", "region", "quest_id", "story")})
         q["id"] = qid
         q.setdefault("reward", {})
         if not q.get("avail"):
@@ -321,6 +338,8 @@ def main(check=False):
         q["route"] = route
         story["quests"][qid] = q
         qtype[q["type"]] += 1
+        if GEM:
+            st = GM.apply_story(st, r, route, roles)
         if st:
             story["narratives"][f"quest:{qid}"] = st
         if q["reward"].get("item") in STORY_ITEMS:
@@ -340,6 +359,8 @@ def main(check=False):
         if route != r["route"]:
             rep["영입 동선 보정"].append(f"{qid}: {len(r['route'])}→{len(route)}곳")
         r = dict(r, route=route)
+        if GEM:
+            st = GM.apply_story(st, r, route, roles, (chains.get(cid, {}).get("recruit_quest") or {}).get("dialogues"))
         if st:
             story["narratives"][f"quest:{qid}"] = st
         if cid in new_cp:
@@ -352,6 +373,22 @@ def main(check=False):
 
     for c in new_cp.values():
         c["promotion"] = make_promotions(c, W)
+    if GEM:   # 동료 승급: Gemini 사슬(서사 길이 2~4단계)이 우선 — 동선·조건은 같은 등급의 기존 승급을 이어 씀
+        for cid, ch in chains.items():
+            comp = new_cp.get(cid) or comps.get(cid)
+            if not comp or cid in COMP_SKIP:
+                continue
+            got = GM.promotions(comp, ch, roles, rep["승급(Gemini 서사 길이)"])
+            if not got:
+                continue
+            prom, mx, narr = got
+            if cid in new_cp:
+                comp["promotion"], comp["max_tier"] = prom, mx
+            else:
+                rows.setdefault(cid, {}).update(promotion=prom, max_tier=mx)
+            story["narratives"].update(narr)
+    if GEM:
+        GM.apply_review_fixes(story["narratives"], "50_quest_pack")
     used_types = set(qtype)
     ov["overview"] = {"economy": {"quest_type_mult": {k: v for k, v in QTYPE_MULT.items() if k in used_types
                                                        and k not in OVV["economy"]["quest_type_mult"]}}}
@@ -391,12 +428,16 @@ def main(check=False):
                "main": {"id": "ev_main_" + sid[3:], "name": r["name"], "lore": r.get("lore", "창작"), "era_note": r.get("era_note", ""),
                         "chapters": chapters},
                "tutorial": [], "events": []}
+        if GEM:
+            GM.apply_scenario(doc, r, roles)
         sc_files[path] = doc
         rep["시나리오"].append(f"{sid} {r['name']} ({r['hero_name']}, {r['class']}, {len(chapters)}장)")
     events = []
     for r in by_type["event"]:
         e = {k: v for k, v in r.items() if k not in ("record_type", "region", "event_id")}
         e = {"id": r["event_id"], "type": "event", **e}
+        if GEM:
+            GM.apply_event(e, r, roles)
         events.append(e)
     rep["이벤트"] = [f"{e['id']} {e['name']} (등급 {e.get('tier')}, {len(e.get('stages', []))}단계)" for e in events]
 
@@ -415,6 +456,11 @@ def main(check=False):
         return
     (SRC / "world_table.json").write_text(json.dumps(wt, ensure_ascii=False, indent=1), encoding="utf-8")
     (SRC / "node_geo.json").write_text(json.dumps(geo, ensure_ascii=False, indent=1), encoding="utf-8")
+    if GEM:
+        GM.chain_glossary(GEM)
+        GM.write_glossary()
+        rep["Gemini 반영"] = [f"{k} {v}" for k, v in GM.STAT.items()]
+        rep["검토 수정 — 원문 못 찾음"] = GM.review_report()
     STORY_OUT.write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
     OVR_OUT.write_text(json.dumps(ov, ensure_ascii=False, indent=1), encoding="utf-8")
     for p in (SRC / "scenarios").glob("*.json"):   # 퀘스트팩이 만든 시나리오 중 팩에서 빠진 것 정리

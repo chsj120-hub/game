@@ -1,0 +1,371 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "main:1:1": {
+   "battle_dialogue": {
+    "intro_banter": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_bandit",
+      "role_type": "boss",
+      "text": "고구려 놈들, 굳게 닫힌 평양부를 함부로 들이댈 염치는 없겠지만, 썩어 문드러진 살덩이처럼 굴복하게 만들어주겠소!",
+      "emotion": "angry",
+      "reaction": {
+       "sfx": "se_sword_draw",
+       "anim": "strike_pose",
+       "follow_up": "bandit이 흉악한 미소를 지으며 칼을 세운다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "어둠 속에서 칼날을 번뜩이는 bandit의 모습"
+      },
+      "scene_desc": "평양부 외곽, 칠흑 같은 어둠 속에서 붉은 눈빛을 번뜩이는 bandit 무리."
+     }
+    ],
+    "victory": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "군사의 힘은 서로를 믿고 백성을 아끼는 마음에서 나오는 것이오. 끝까지 방심하지 맙시다!",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "을지문덕이 병사들을 둘러보며 격려의 말을 전한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "승리의 미소를 짓는 을지문덕과 병사들의 모습"
+      },
+      "scene_desc": "bandit 무리를 물리친 후, 평양부 외곽은 다시 고요를 되찾았다."
+     }
+    ],
+    "defeat": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_bandit",
+      "role_type": "boss",
+      "text": "고구려의 영웅이라 칭하는 녀석이, 이 정도 실력인가? 다음엔 네 목을 벤다!",
+      "emotion": "humorous",
+      "reaction": {
+       "sfx": "se_mocking_laugh",
+       "anim": "shake_head",
+       "follow_up": "bandit이 비웃으며 도망간다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "패배의 아쉬움과 재정비의 의지를 다지는 을지문덕의 모습"
+      },
+      "scene_desc": "패배 후, 을지문덕은 철군을 독려하며 다음 전투를 준비한다."
+     }
+    ]
+   }
+  },
+  "main:2:1": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:traveler:원담",
+     "role_type": "npc",
+     "text": "영웅이시여, 살수(청천강) 방어선 구축을 시작하신다니 기쁘소. 백성들의 안전과 고구려의 운명이 걸린 일이니, 신중하게 검토하시구려.",
+     "emotion": "serious",
+     "reaction": {
+      "sfx": "se_paper_rustle",
+      "anim": "nod",
+      "follow_up": "원담이 두루마리를 펼쳐 지도를 가리킨다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "고구려 군사들이 살수 방어를 위해 둑을 쌓는 모습이 웅장하게 그려진다. 을지문덕이 지켜보고 있다."
+     },
+     "scene_desc": "의주 백마산성 성벽 위, 맑은 날씨에 청천강이 시원하게 펼쳐져 보인다. 멀리 압록강 국경이 아른거린다."
+    },
+    {
+     "line_id": "ln_02",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "원담 장인, 말씀 감사합니다. 살수는 단순한 강이 아니오. 고구려의 운명을 좌우할 수 있는 전략적 요충지이니, 신중하게 대처해야겠소.",
+     "emotion": "determined",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "nod",
+      "follow_up": "을지문덕이 살수 강을 바라보며 결의에 찬 눈빛을 보인다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "을지문덕이 살수 강을 응시하며 전략을 구상하는 모습이 담긴다."
+     },
+     "scene_desc": "의주 백마산성 성벽 위, 맑은 날씨에 청천강이 시원하게 펼쳐져 보인다. 멀리 압록강 국경이 아른거린다."
+    },
+    {
+     "line_id": "ln_03",
+     "who": "npc:traveler:원담",
+     "role_type": "npc",
+     "text": "영웅의 지휘 아래 제방을 굳게 막거나, 거짓 퇴각으로 적을 깊은 수렁에 빠뜨리는 전법도 있겠소. 어떤 방법을 택하시겠소?",
+     "emotion": "serious",
+     "reaction": {
+      "sfx": "se_wind_chime",
+      "anim": "shake_head",
+      "follow_up": "원담이 고개를 끄덕이며 영웅의 결정을 기다린다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "을지문덕과 원담이 전략을 논하는 모습이 그려진다."
+     },
+     "scene_desc": "의주 백마산성 성벽 위, 맑은 날씨에 청천강이 시원하게 펼쳐져 보인다. 멀리 압록강 국경이 아른거린다."
+    }
+   ]
+  },
+  "main:2:2": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:traveler:원담",
+     "role_type": "npc",
+     "text": "영웅께서 평양부 백성들을 위한 곡식을 전달하시는 모습을 보니, 진정 백성을 위하는 마음을 갖추셨음을 알 수 있소.",
+     "emotion": "warm",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "주인공이 백성들에게 곡식을 나누어주는 따뜻한 장면. 배경에는 평양부의 번성한 모습이 보인다."
+     },
+     "scene_desc": "평양부 관아 앞, 넉넉한 곡식이 가득 실린 수레가 줄지어 늘어서 있다. 백성들의 얼굴에는 기대와 안도감이 어려 있다."
+    },
+    {
+     "who": "npc:traveler:원담",
+     "role_type": "npc",
+     "emotion": "warm",
+     "text": "고구려의 미래가 기대되는군요.",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "nod",
+      "follow_up": "원담이 고개를 끄덕이며 주인공을 존경스러운 눈빛으로 바라본다."
+     }
+    },
+    {
+     "line_id": "ln_03",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "원담 장인, 과찬이십니다. 백성들의 고통을 덜어드리는 것이 영웅의 당연한 책무이니, 헛된 칭찬은 불필요하오.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "주인공이 백성들에게 곡식을 나누어주는 따뜻한 장면. 배경에는 평양부의 번성한 모습이 보인다."
+     },
+     "scene_desc": "평양부 관아 앞, 넉넉한 곡식이 가득 실린 수레가 줄지어 늘어서 있다. 백성들의 얼굴에는 기대와 안도감이 어려 있다."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "serious",
+     "text": "이 곡식이 백성들의 배를 채우고, 살수(청천강) 방어선 구축에 힘을 보태기를 바라오.",
+     "reaction": {
+      "sfx": "se_footstep_light",
+      "anim": "shake_head",
+      "follow_up": "주인공이 겸손한 표정으로 고개를 가로 흔이며 백성들에게 곡식을 나눠주도록 신호를 보낸다."
+     }
+    },
+    {
+     "line_id": "ln_05",
+     "who": "npc:traveler:원담",
+     "role_type": "npc",
+     "text": "영웅의 말씀은 늘 백성을 먼저 생각하시는 고구려의 큰 뜻을 보여 주오.",
+     "emotion": "determined",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "주인공이 백성들에게 곡식을 나누어주는 따뜻한 장면. 배경에는 평양부의 번성한 모습이 보인다."
+     },
+     "scene_desc": "평양부 관아 앞, 넉넉한 곡식이 가득 실린 수레가 줄지어 늘어서 있다. 백성들의 얼굴에는 기대와 안도감이 어려 있다."
+    },
+    {
+     "who": "npc:traveler:원담",
+     "role_type": "npc",
+     "emotion": "determined",
+     "text": "이제 곡식 전달을 마쳤으니, 살수 방어선 구축을 위한 다음 단계를 신속히 준비해야 할 것이오.",
+     "reaction": {
+      "sfx": "se_paper_rustle",
+      "anim": "nod",
+      "follow_up": "원담이 서류를 정리하며 주인공에게 다음 계획을 상의하자는 제안을 한다."
+     }
+    }
+   ],
+   "deliver_dialogue": {
+    "on_hand_over": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "이 곡식이 백성들의 고통을 조금이나마 덜어주기를 바라오. 원담 장인, 부디 백성들을 잘 돌보아 주시오.",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "nod",
+       "follow_up": "주인공이 곡식을 전달하며 원담에게 부탁의 말을 건넨다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공과 원담이 서로 마주보며 곡식 전달을 준비하는 모습."
+      },
+      "scene_desc": "평양부 관아 안, 주인공이 원담에게 곡식 목록을 전달한다."
+     }
+    ],
+    "on_complete": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:traveler:원담",
+      "role_type": "npc",
+      "text": "영웅의 염려 덕분에 백성들이 큰 힘을 얻었소. 살수 방어선 구축에 모든 역량을 쏟아부어, 고구려의 굳건함을 보여 주겠소.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "원담이 감사의 인사를 전하며 백성들을 위한 노력을 다하겠다고 다짐한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "원담이 백성들에게 곡식을 나누어주는 모습을 흐뭇하게 바라보는 모습."
+      },
+      "scene_desc": "평양부 관아 안, 원담이 백성들에게 곡식을 나누어주는 모습을 감독한다."
+     }
+    ]
+   }
+  },
+  "main:3:0": {
+   "battle_dialogue": {
+    "intro_banter": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_bandit",
+      "role_type": "boss",
+      "text": "고구려 놈! 감히 이 살수 땅에 발을 들여놓다니, 네놈의 목은 걷어차주고 싶구려!",
+      "emotion": "angry",
+      "reaction": {
+       "sfx": "se_sword_clash",
+       "anim": "strike_pose",
+       "follow_up": "적 대장이 흉악한 표정으로 검을 휘두른다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "적 대장이 굳게 닫힌 성벽을 노려보는 모습"
+      },
+      "scene_desc": "적의 깃발이 펄럭이는 가운데, 굳게 닫힌 의주 백마산성 성벽이 위태롭다."
+     }
+    ],
+    "victory": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "고구려의 기상 앞에 무릎 꿇으시오! 살수(청천강)는 고구려의 영토, 영원히 지켜낼 것이오!",
+      "emotion": "determined",
+      "reaction": {
+       "sfx": "se_victory_fanfare",
+       "anim": "strike_pose",
+       "follow_up": "주인공이 검을 높이 치켜들고 승리의 함성을 외친다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공이 검을 높이 들고 환호하는 고구려 병사들의 모습"
+      },
+      "scene_desc": "성벽 위로 붉은 해가 떠오르고, 고구려 병사들의 환호성이 울려 퍼진다."
+     }
+    ],
+    "defeat": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_galjae_bandit",
+      "role_type": "boss",
+      "text": "풋, 고구려 놈! 아직 멀었구려. 다음엔 네놈의 머리를 가져가리라!",
+      "emotion": "humorous",
+      "reaction": {
+       "sfx": "se_sword_sheathe",
+       "anim": "shake_head",
+       "follow_up": "적 대장이 비웃으며 도망친다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "쓰러진 병사들 사이로 비웃는 듯한 적 대장의 모습"
+      },
+      "scene_desc": "어둠이 짙게 깔린 밤, 부서진 무기와 쓰러진 병사들이 뒹굴고 있다."
+     }
+    ]
+   }
+  },
+  "main:3:1": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "전승 기록과 병법서를 바탕으로 살수대첩의 지혜를 되새기겠소. 백성을 위한 장수의 길을 걷는다면 반드시 승리할 것이오.",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "nod",
+       "follow_up": "을지문덕이 병법서를 정독하며 눈을 감는다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "을지문덕이 촛불 아래 병법서를 읽고 있는 모습. 그의 얼굴에는 결의가 서려 있다."
+      },
+      "scene_desc": "평양부 장군 막사, 책상 위에는 흩어진 전승 기록과 병법서가 놓여 있다. 촛불이 희미하게 타오르고 있다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:이궁",
+      "role_type": "npc",
+      "text": "장군! 훌륭하게 해내셨소! 전승 기록과 병법서가 완벽하게 정리되었소. 이제 살수대첩의 지혜가 고구려의 방패가 되리.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "이궁이 감탄하며 을지문덕의 어깨를 툭 친다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "을지문덕과 이궁이 병법서를 보며 미소짓고 있다."
+      },
+      "scene_desc": "장군 막사, 정리된 병법서가 책상 위에 놓여 있고, 이궁이 흐뭇한 표정으로 바라보고 있다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:이궁",
+      "role_type": "npc",
+      "text": "괜찮소, 장군. 병법은 끊임없이 연구하고 적용하는 법. 다시 한번 신중하게 접근해 보시오. 백성을 위한 지혜는 포기하지 않으리다.",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_wind_chime",
+       "anim": "nod",
+       "follow_up": "이궁이 격려하는 듯 을지문덕을 바라본다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "을지문덕이 실패에 좌절하지 않고 다시 병법서를 펼쳐보는 모습."
+      },
+      "scene_desc": "장군 막사, 책상 위에 흩어진 병법서가 놓여 있고, 이궁이 걱정스러운 표정으로 을지문덕을 바라보고 있다."
+     }
+    ]
+   }
+  }
+ }
+}

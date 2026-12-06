@@ -81,7 +81,7 @@ BATCH = {}   # batch 이름 → 행 목록
 def bp(batch, kind, id_, path, name, body, costume_key=None, **extra):
     """배치 프롬프트 1행: 본문 + 복식 고증 + 공통 스타일 + 규격 꼬리 / negative."""
     tail, neg = PL.KIND_TAIL[kind]
-    cos = PL.COSTUME.get(costume_key, "") if costume_key else ""
+    cos = PL.costume_full(costume_key) if costume_key else ""
     prompt = ", ".join(x for x in (body, cos, PL.style(kind), tail) if x)
     BATCH.setdefault(batch, []).append({"id": id_, "path": path, "kind": kind, "name_kr": name, "costume": costume_key or "",
                                         "prompt": prompt, "negative": PL.neg(kind) + ", " + neg, **extra})

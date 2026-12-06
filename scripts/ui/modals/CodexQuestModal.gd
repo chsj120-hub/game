@@ -4,6 +4,7 @@ extends Control
 
 signal track_on_map(node_id: String)
 signal start_instance_requested(inst_id: String, qid: String)
+signal start_hidden_boss_requested(boss: Dictionary, qid: String)
 
 var mode: String = "codex"   ## codex | quest
 var sub_tab: String = "역사"
@@ -96,10 +97,10 @@ func refresh() -> void:
 		c.queue_free()
 	if mode == "codex":
 		title_lbl.text = "팔도 도감 · 유산 앨범"
-		for t in ["역사", "설화", "창작", "물산", "도별 현황"]:
+		for t in ["역사", "설화", "창작", "물산", "도별 현황", "용어 사전"]:
 			var b := Button.new()
 			b.text = t
-			b.custom_minimum_size = Vector2(140, 38)
+			b.custom_minimum_size = Vector2(125, 38)
 			if t == sub_tab:
 				b.modulate = Color(1.2, 1.05, 0.7)
 			b.pressed.connect(_set_tab.bind(t))
@@ -124,6 +125,15 @@ func _build_codex() -> void:
 	info_lbl.text = "도감 등록 %d건 · 유산 답사 %d/%d · 화첩 %d장 · 탁본 %d/22첩 · 은닉지 %d곳" % [
 		gs.codex.size(), gs.heritage_state.size(), total_h, SideSystems.hwacheop_count(), SideSystems.takbon_count(), gs.discovered.size()
 	]
+	if sub_tab == "용어 사전":
+		var gl: Dictionary = DataDB.docs.get("24_story.json", {}).get("glossary", {})
+		info_lbl.text = "쉬운 말 · 조선 용어 사전 %d어 — 대화 중 어려운 말이 나오면 대화창 아래에도 풀이가 표시됩니다." % gl.size()
+		var gkeys := gl.keys()
+		gkeys.sort()
+		var j_icon := Assets.tex("res://assets/icons/common/icon_scroll_jokja.png")
+		for k in gkeys:
+			_add_card("【%s】 %s" % [String(k), String(gl[k])], j_icon)
+		return
 	if sub_tab == "도별 현황":
 		for p in DataDB.overview.get("provinces", []):
 			var lv := int(gs.town_dev.get(String(p["capital"]), 0))
@@ -149,6 +159,15 @@ func _build_quests() -> void:
 	var gs := GameState
 	info_lbl.text = "진행 중 %d건 · 완료 %d건 — 목적지를 눌러 지도에 바로 표시할 수 있습니다." % [gs.active_quests.size(), gs.completed_quests.size()]
 	if sub_tab == "active":
+		if bool(gs.flags.get("ch6_unlocked", false)):
+			var st6 := EventSystem.hero_6ch_status()
+			if not st6.is_empty():
+				var lines6 := PackedStringArray(["【%s】" % String(st6["title"])])
+				for it in st6.get("items", []):
+					lines6.append("%s %s" % ["✔" if bool(it["done"]) else "☐", String(it["label"])])
+				if bool(st6.get("completed", false)):
+					lines6.append("★ 제6장 진엔딩 모든 목표를 달성했습니다!")
+				_add_card("\n".join(lines6), Assets.ui_icon("quest"))
 		if gs.active_quests.is_empty():
 			_add_card("현재 진행 중인 퀘스트가 없습니다. [수락 가능] 탭에서 새 의뢰를 살펴보세요.")
 			return
@@ -163,7 +182,17 @@ func _build_quests() -> void:
 				close()
 				track_on_map.emit(tgt_node))
 			p.add_child(map_b)
-			if q.get("ready", false):
+			if q.get("ready", false) and q.has("hidden_boss") and not Dictionary(q["hidden_boss"]).is_empty():
+				var here_hb := tgt_node == gs.current_node
+				var hb_b := Button.new()
+				hb_b.text = "🐉 숨은 보스 결전"
+				hb_b.disabled = not here_hb
+				hb_b.tooltip_text = "" if here_hb else "%s 도착 후 시작 가능" % DataDB.display_name(tgt_node)
+				hb_b.pressed.connect(func():
+					close()
+					start_hidden_boss_requested.emit(q["hidden_boss"], String(qid)))
+				p.add_child(hb_b)
+			elif q.get("ready", false):
 				var here := tgt_node == gs.current_node
 				var fb := Button.new()
 				fb.text = "⚔ 결전 시작"
@@ -188,6 +217,8 @@ func _build_quests() -> void:
 			cnt += 1
 			var lock := RouteQueue.lock_reason(q2)
 			var p := _add_card_row("[%d등급] %s\n동선: %s%s" % [int(q2["tier"]), q2["name"], RouteQueue.describe(q2["route"]), "" if lock == "" else "\n✕ " + lock], Assets.ui_icon("quest"))
+			if String(q2.get("summary", "")) != "":
+				p.tooltip_text = String(q2["summary"])
 			var acc := Button.new()
 			acc.text = "수락"
 			acc.disabled = lock != ""

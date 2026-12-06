@@ -41,8 +41,8 @@ func _run() -> void:
 		am.play_sfx(String(key))
 		if am.last_sfx == String(key):
 			playable += 1
-	check(sfx_map.size() == 20 and loaded == 20, "SFX 20종 OGG 리소스 로드 (%d/%d)" % [loaded, sfx_map.size()])
-	check(playable == 20, "SFX 20종 AudioManager 재생 기록 (%d/20)" % playable)
+	check(sfx_map.size() >= 20 and loaded == sfx_map.size(), "SFX 전체 OGG 리소스 로드 (%d/%d)" % [loaded, sfx_map.size()])
+	check(playable == sfx_map.size(), "SFX 전체 AudioManager 재생 기록 (%d/%d)" % [playable, sfx_map.size()])
 
 	# 2. play_city_bgm() 사찰/일반 거점 분기
 	gs.current_node = "ND_17_TEMPLE_JEJUWONDANGBONGBULTAPSA"

@@ -90,6 +90,7 @@ func _ready() -> void:
 	overlay.add_child(codex_quest_modal)
 	codex_quest_modal.track_on_map.connect(func(nid): map_modal.focus_node(nid))
 	codex_quest_modal.start_instance_requested.connect(_start_instance)
+	codex_quest_modal.start_hidden_boss_requested.connect(_start_hidden_boss)
 	title_view = TitleView.new()
 	overlay.add_child(title_view)
 	title_view.continue_pressed.connect(_continue_game)
@@ -986,6 +987,24 @@ func _start_instance(inst_id: String, qid: String) -> void:
 		_begin_battle(inst, qid)
 
 
+func _start_hidden_boss(boss: Dictionary, qid: String) -> void:
+	var nv := DialogueSystem.narrative(qid)
+	var eid := String(boss.get("enemy_id", "en_samhan_imperial_dragon"))
+	var inst := {
+		"id": "hb_" + qid,
+		"name": String(boss.get("name", DataDB.display_name(eid))),
+		"waves": [[eid]],
+		"is_hidden_boss": true,
+		"battle_dialogue": nv.get("battle_dialogue", {}),
+		"dlg_bg": GameState.current_node,
+	}
+	if DialogueSystem.play_situational(inst, "battle_dialogue", "intro_banter", GameState.current_node, String(nv.get("title", inst["name"])),
+			func(_c): _begin_battle(inst, qid)):
+		_pump_dialogue.call_deferred()
+	else:
+		_begin_battle(inst, qid)
+
+
 func _begin_battle(inst: Dictionary, qid: String) -> void:
 	_close_all_modals()
 	map_modal.close()
@@ -995,7 +1014,7 @@ func _begin_battle(inst: Dictionary, qid: String) -> void:
 	dash.set_enabled(false)
 	GameState.note("전투 개시: %s" % inst.get("name", ""))
 	AudioManager.play_sfx("battle_start")
-	var has_boss := false
+	var has_boss := bool(inst.get("is_hidden_boss", false))
 	for wv in inst.get("waves", []):
 		for eid in wv:
 			if int(DataDB.get_row(String(eid)).get("boss_tier", 0)) > 0:
@@ -1024,8 +1043,13 @@ func _on_battle_finished(result: String, summary: Dictionary) -> void:
 			rep += gs.add_reputation(int(summary.get("rep_boss", 0)), gs.current_region)     # 보스 = 1회성, 도 명성 적립
 			gs.note("전투 보상: 명성 +%d · 엽전 +%d냥" % [rep, int(summary["money"])])
 			gs.bump("battle_win")
+			var killed_boss := bool(inst.get("is_hidden_boss", false))
 			for k in summary["killed"]:
 				SideSystems.on_kill(String(k))
+				if int(DataDB.get_row(String(k)).get("boss_tier", 0)) > 0:
+					killed_boss = true
+			if killed_boss:
+				gs.bump("boss_win")
 			for d in summary["drops"]:
 				gs.add_item(String(d))
 				gs.note("전리품: %s" % DataDB.display_name(String(d)))
@@ -1033,6 +1057,7 @@ func _on_battle_finished(result: String, summary: Dictionary) -> void:
 				RouteQueue.complete_external(battle.quest_id)
 			if inst.has("event"):
 				EventSystem.resolve_stage(String(inst["event"]), {"ok": true})
+			EventSystem.check_true_ending()
 			if inst.get("resume_travel", false):
 				traveler.resume()
 		"defeat":

@@ -33,16 +33,95 @@
      {
       "node": "ND_08_CITY_SUNCHEONDOHOBU",
       "action": "talk",
-      "text": "순천도호부에서 무너진 조선 수군을 다시 일으키기 위한 발걸음을 뗀다."
+      "text": "순천도호부에서 무너진 조선 수군을 다시 일으키기 위한 발걸음을 뗀다.",
+      "scene_desc": "순천도호부와 장흥 회령포, 위기 속에서 남은 열두 척의 배와 무쇠를 모으며 다시 일어서는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:fisher:회령포 사공",
+         "text": "배가 열두 척밖에 남지 않았지만, 우리 어민들과 백성들이 노를 젓겠다고 나섰소. 함께라면 해 볼 만하오!",
+         "role_type": "npc",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "nod",
+          "follow_up": "사공이 튼튼한 노를 들어 보이며 결의를 다진다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_myeongryang_ch1",
+          "illust_prompt": "회령포와 순천 포구에서 열두 척의 배와 사공들이 함께 일어서는 감동적인 역사 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_08_TOWN_JANGHEUNGDOHOBUCHISO",
       "action": "deliver",
       "text": "장흥 회령포에 남은 열두 척의 전선을 수리할 무쇠를 조달한다.",
       "item": "mat_iron",
-      "qty": 2
+      "qty": 2,
+      "scene_desc": "순천도호부와 장흥 회령포, 위기 속에서 남은 열두 척의 배와 무쇠를 모으며 다시 일어서는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "백성들이 함께 노를 저어 주니 혼자가 아니오. 늦지 않게 물자를 모아 울돌목으로 향해 봅시다!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 결의에 찬 표정으로 출항을 준비한다."
+         }
+        }
+       ]
+      },
+      "deliver_dialogue": {
+       "on_hand_over": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:장흥 현령",
+         "role_type": "npc",
+         "text": "이순신 장군께서 보내신 무쇠를 받들었소. 백성들의 굳은 의지와 함께, 부디 전선을 튼튼히 하여 적을 물리치시오.",
+         "emotion": "serious",
+         "reaction": {
+          "anim": "nod",
+          "follow_up": "현령이 무쇠를 꼼꼼히 살펴보며 감사의 뜻을 전한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "장흥도호부 치소에서 이순신 전령에게 무쇠를 건네는 장흥 현령의 모습. 굳은 결의와 희망이 느껴지는 장면."
+         },
+         "scene_desc": "장흥도호부 치소, 늦가을 햇살이 나뭇잎 사이로 쏟아진다. 굳은 결의를 가진 현령의 얼굴이 빛난다."
+        }
+       ],
+       "on_complete": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "백성들의 간절한 마음이 담긴 무쇠를 잘 받았습니다. 울돌목의 바다를 굳게 지켜 내겠습니다.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 정중하게 고개를 숙이며 무쇠를 받는다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "울돌목을 향해 떠나는 주인공의 뒷모습. 굳은 결의와 희망이 느껴지는 장면."
+         },
+         "scene_desc": "장흥도호부 치소, 무거운 무쇠를 짊어진 주인공의 뒷모습이 보인다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "순천도호부와 장흥 회령포, 위기 속에서 남은 열두 척의 배와 무쇠를 모으며 다시 일어서는 장면"
    },
    {
     "chapter": 2,
@@ -52,7 +131,23 @@
      {
       "node": "ND_08_TOWN_GANGJINHYEONCHISO",
       "action": "talk",
-      "text": "강진현에서 피난민 어선들이 자발적으로 판옥선 뒤를 따르겠다는 뜻을 전한다."
+      "text": "강진현에서 피난민 어선들이 자발적으로 판옥선 뒤를 따르겠다는 뜻을 전한다.",
+      "scene_desc": "강진현과 해남 땅끝, 피난민 어선들과 힘을 합쳐 보급과 기세를 함께 나누는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:elder:해남 피난민",
+         "text": "우리가 가진 작은 배와 곡식이라도 보태어 수군 병사들을 돕고 싶소.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "피난민들이 곡식 자루를 나란히 옮긴다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_08_TOWN_HAENAM",
@@ -75,9 +170,26 @@
          "money_mult": 1.3
         }
        }
-      ]
+      ],
+      "scene_desc": "강진현과 해남 땅끝, 피난민 어선들과 힘을 합쳐 보급과 기세를 함께 나누는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "서로를 살리려는 작은 마음이 모이면 거친 바다 앞에서도 두렵지 않아요. 고맙습니다!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 주민들에게 깊이 고개 숙여 인사한다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "강진현과 해남 땅끝, 피난민 어선들과 힘을 합쳐 보급과 기세를 함께 나누는 장면"
    },
    {
     "chapter": 3,
@@ -87,13 +199,172 @@
      {
       "node": "ND_08_TOWN_JINDO",
       "action": "talk",
-      "text": "진도 벽파진에서 울돌목의 회오리 조류가 바뀌는 시간을 계산한다."
+      "text": "진도 벽파진에서 울돌목의 회오리 조류가 바뀌는 시간을 계산한다.",
+      "scene_desc": "진도 울돌목과 여수 진남관, 거센 물살을 이겨 낸 뒤 이름 없는 사공과 의병들의 이름을 기록하는 감동의 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "물살이 거세서 조금 늦었던 순간도 있었지만, 서로를 놓지 않았기에 이 바다를 지켜 냈소. 함께 싸운 이름 없는 사공들의 이름을 잊지 않겠소!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 진남관 마루에서 잔잔한 미소를 짓는다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_myeongryang_ending",
+          "illust_prompt": "울돌목 물결이 잔잔해진 뒤 진남관에서 이름 없는 사공들의 노고를 기리는 감동 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_08_SHRINE_JINDOSSITGIMGUTDANGGOLPAN",
       "action": "minigame",
       "text": "진도와 우수영 부녀자들의 강강술래 가락으로 사기를 북돋운다.",
-      "minigame": "mg_jeonggan"
+      "minigame": "mg_jeonggan",
+      "scene_desc": "진도 울돌목과 여수 진남관, 거센 물살을 이겨 낸 뒤 이름 없는 사공과 의병들의 이름을 기록하는 감동의 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:shaman:진도 해월",
+         "role_type": "npc",
+         "text": "흐르는 물은 강물이오. 백성들의 간절한 마음과 이순신 장군님의 굳은 의지가 합쳐져 울돌목의 물때를 이겨낸 것이오.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "붉은 노을 아래, 굿판을 중심으로 춤추는 부녀자들과 굳은 표정의 백성들을 그린 그림."
+         },
+         "scene_desc": "진도 씻김굿 당골판, 저녁 노을이 붉게 물든 성황당. 굿판 주위로 백성들이 둘러앉아 있다."
+        },
+        {
+         "who": "npc:shaman:진도 해월",
+         "role_type": "npc",
+         "emotion": "warm",
+         "text": "씻김굿을 통해 그 기운을 더 돋구어 백성들의 염원을 이어받아야 하오.",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "nod",
+          "follow_up": "해월이 두 손을 모아 강강술래 가락을 흥얼거린다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "백성들의 간절한 마음과 장군님의 용기 덕분에 이렇게 큰 승리를 거둘 수 있었네요.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "붉은 노을 아래, 굿판을 중심으로 춤추는 부녀자들과 굳은 표정의 백성들을 그린 그림."
+         },
+         "scene_desc": "진도 씻김굿 당골판, 저녁 노을이 붉게 물든 성황당. 굿판 주위로 백성들이 둘러앉아 있다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "serious",
+         "text": "씻김굿을 통해 그 염원을 이어받아 울돌목을 굳게 지켜야겠소.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 해월을 향해 고개를 끄덕이며 굿판에 참여하려 한다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:shaman:진도 해월",
+         "role_type": "npc",
+         "text": "이제 진도와 우수영 사람들이 한마음으로 강강술래 가락을 맞추어 춤을 추오. 바다의 평안을 빌고 백성들의 기운을 북돋우는 춤이오.",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "붉은 노을 아래, 굿판을 중심으로 춤추는 부녀자들과 굳은 표정의 백성들을 그린 그림."
+         },
+         "scene_desc": "진도 씻김굿 당골판, 저녁 노을이 붉게 물든 성황당. 굿판 주위로 백성들이 둘러앉아 있다."
+        },
+        {
+         "who": "npc:shaman:진도 해월",
+         "role_type": "npc",
+         "emotion": "determined",
+         "text": "백성들의 기운을 북돋아 울돌목을 굳게 지켜주오!",
+         "reaction": {
+          "sfx": "se_drum_hit",
+          "anim": "strike_pose",
+          "follow_up": "해월이 춤을 시작하며 백성들에게 호응을 유도한다."
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "백성들과 함께 강강술래 가락을 맞춰 물길을 다스리는 선령을 모셔보겠소. 힘을 내어 춤을 추오!",
+         "emotion": "determined",
+         "reaction": {
+          "anim": "nod",
+          "follow_up": "주인공이 춤을 추기 위한 자세를 취한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "붉은 노을 아래, 굿판을 중심으로 춤추는 부녀자들과 굳은 표정의 백성들을 그린 그림."
+         },
+         "scene_desc": "진도 씻김굿 당골판, 저녁 노을이 붉게 물든 성황당. 굿판 주위로 백성들이 둘러앉아 있다."
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:shaman:진도 해월",
+         "role_type": "npc",
+         "text": "오, 잘 하오! 백성들의 염원이 선령에게 전해졌구려. 울돌목의 물길이 더욱 순조로워지겠소!",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "nod",
+          "follow_up": "해월이 미소를 지으며 주인공을 칭찬한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "붉은 노을 아래, 굿판을 중심으로 춤추는 부녀자들과 굳은 표정의 백성들을 그린 그림."
+         },
+         "scene_desc": "진도 씻김굿 당골판, 저녁 노을이 붉게 물든 성황당. 굿판 주위로 백성들이 둘러앉아 있다."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:shaman:진도 해월",
+         "role_type": "npc",
+         "text": "괜찮소. 다시 한번 힘을 내어 춤을 추오. 백성들의 간절한 마음을 담아 춤을 추면 분명 성공할 수 있을 것이오.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "해월이 주인공을 격려하며 다시 한번 춤을 추도록 독려한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "붉은 노을 아래, 굿판을 중심으로 춤추는 부녀자들과 굳은 표정의 백성들을 그린 그림."
+         },
+         "scene_desc": "진도 씻김굿 당골판, 저녁 노을이 붉게 물든 성황당. 굿판 주위로 백성들이 둘러앉아 있다."
+        }
+       ]
+      }
      },
      {
       "node": "ND_08_WRECK_MYEONGRYANGULDOLMOK",
@@ -109,9 +380,149 @@
         "en_pirate",
         "en_galjae_bandit"
        ]
-      ]
+      ],
+      "scene_desc": "진도 울돌목과 여수 진남관, 거센 물살을 이겨 낸 뒤 이름 없는 사공과 의병들의 이름을 기록하는 감동의 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:shaman:진도 해월",
+         "role_type": "npc",
+         "text": "흐르는 물은 강물이오. 백성들의 간절한 마음과 이순신 장군님의 굳은 의지가 합쳐져 울돌목의 물때를 이겨낸 것이오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "울돌목 석양 아래 굿판이 벌어져 있고, 해월이 춤을 추고 있다."
+         },
+         "scene_desc": "울돌목 수로 유적, 핏빛 석양 아래 잔잔한 물결이 흐른다. 침몰선 잔해들이 물속에 잠겨 있다."
+        },
+        {
+         "who": "npc:shaman:진도 해월",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "씻김굿을 통해 그 기운을 더 돋구어 백성들의 염원을 이어받아야 하오.",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "nod",
+          "follow_up": "해월이 엄숙한 표정으로 주변을 둘러본다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "백성들의 간절한 마음과 장군님의 용기 덕분에 이렇게 큰 승리를 거둘 수 있었네요.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공이 해월을 향해 고개를 끄덕이며 경의를 표한다."
+         },
+         "scene_desc": "울돌목 수로 유적, 핏빛 석양 아래 잔잔한 물결이 흐른다. 침몰선 잔해들이 물속에 잠겨 있다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "warm",
+         "text": "씻김굿을 통해 그 염원을 이어받아 울돌목을 굳게 지켜야겠소.",
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "nod",
+          "follow_up": "주인공이 해월에게 고개를 숙여 인사한다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:shaman:진도 해월",
+         "role_type": "npc",
+         "text": "이제 진도와 우수영 사람들이 한마음으로 강강술래 가락을 맞추어 춤을 추오. 바다의 평안을 빌고 백성들의 기운을 북돋우는 춤이오.",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "부녀자들이 원을 그리며 강강술래를 추고 있다."
+         },
+         "scene_desc": "울돌목 수로 유적, 핏빛 석양 아래 잔잔한 물결이 흐른다. 침몰선 잔해들이 물속에 잠겨 있다."
+        },
+        {
+         "who": "npc:shaman:진도 해월",
+         "role_type": "npc",
+         "emotion": "determined",
+         "text": "백성들의 기운을 북돋아 울돌목을 굳게 지켜주오!",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "strike_pose",
+          "follow_up": "해월이 춤을 시작하며 부녀자들에게 춤판 참여를 독려한다."
+         }
+        }
+       ]
+      },
+      "battle_dialogue": {
+       "intro_banter": [
+        {
+         "line_id": "ln_01",
+         "who": "enemy:en_galjae_bandit",
+         "role_type": "boss",
+         "text": "또다시 앞길을 막아서다니! 뱃놈들까지 모조리 쫓아내 주마!",
+         "emotion": "angry",
+         "reaction": {
+          "sfx": "se_sword_draw",
+          "anim": "strike_pose",
+          "follow_up": "적선 선장이 흉악한 웃음을 지으며 뱃전에 올라선다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "적선 선장이 흉악한 미소를 지으며 주인공을 노려본다."
+         },
+         "scene_desc": "울돌목 수로, 거대한 적선 함대가 나타나 위협적인 기세로 다가온다."
+        }
+       ],
+       "victory": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "울돌목을 지킨 백성들의 용기와 한마음 덕분에 이겨 냈소! 이 기세를 이어 바다와 고을을 끝까지 지켜 냅시다!",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "strike_pose",
+          "follow_up": "주인공이 칼을 높이 치켜들고 승리의 함성을 지른다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공이 칼을 높이 치켜들고 승리의 함성을 지르고 있다."
+         },
+         "scene_desc": "울돌목 수로, 적선들이 뿔뿔이 흩어지고 침몰하는 가운데, 승리의 함성이 울려 퍼진다."
+        }
+       ],
+       "defeat": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "아직 때는 이른가…! 적의 기세가 워낙 강하니, 일단 물러서서 전열을 정비하고 다시 쳐들어갑시다!",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "shake_head",
+          "follow_up": "주인공이 깊은 한숨을 쉬며 전황을 살핀다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공이 깊은 한숨을 쉬며 전황을 살피고 있다."
+         },
+         "scene_desc": "울돌목 수로, 적선들의 공격에 밀려 물러서는 상황."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "진도 울돌목과 여수 진남관, 거센 물살을 이겨 낸 뒤 이름 없는 사공과 의병들의 이름을 기록하는 감동의 결말"
    },
    {
     "chapter": 4,
@@ -121,20 +532,174 @@
      {
       "node": "ND_08_RUIN_WANDOMYODANGDOICHUNGMUGONGYUJEOK",
       "action": "talk",
-      "text": "완도 묘당도에서 수군 진영을 재정비한다."
+      "text": "완도 묘당도에서 수군 진영을 재정비한다.",
+      "scene_desc": "완도 묘당도와 영산포 조창, 전주 전라감영을 잇는 호남 보급선과 실록 수호의 현장",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:fisher:완도 수군 사공",
+         "text": "호남의 곡식과 기록이 무사해야 바다와 육지가 함께 버틸 수 있소. 끝까지 노를 놓지 않겠소!",
+         "role_type": "npc",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "nod",
+          "follow_up": "사공이 튼튼한 뱃줄을 단단히 묶는다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_08_STATION_YEONGSANPOJOCHANGYEOKCHAM",
       "action": "talk",
-      "text": "나주 영산포 조창의 곡식이 무사히 보존되었음을 확인한다."
+      "text": "나주 영산포 조창의 곡식이 무사히 보존되었음을 확인한다.",
+      "scene_desc": "완도 묘당도와 영산포 조창, 전주 전라감영을 잇는 호남 보급선과 실록 수호의 현장",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "작은 밥 한 그릇과 서로를 돕는 마음이 모여 이 큰 바다를 지켜 냈소. 전주까지 안전하게 이어 봅시다!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 사공들과 뜻을 나누며 나아간다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
       "action": "minigame",
       "text": "전주 전라감영에서 전주사고 실록 수호와 호남 방어 기록을 고증한다.",
-      "minigame": "mg_history_timeline"
+      "minigame": "mg_history_timeline",
+      "scene_desc": "완도 묘당도와 영산포 조창, 전주 전라감영을 잇는 호남 보급선과 실록 수호의 현장",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:scholar:이정",
+         "role_type": "npc",
+         "text": "이보게, 칠천량 해전 이후 백성들의 걱정이 태산 같소. 곡창인 전라도를 지켜야 나라 전체가 버틸 수 있소. 실록과 호남 방어 기록을 함께 살펴봅시다.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "해 질 녘, 서헌 창밖으로 보이는 전주의 풍경. 책상 위에는 웅장한 실록책이 놓여 있다."
+         },
+         "scene_desc": "전라감영 서헌. 늦가을 햇살이 쏟아지는 가운데, 낡은 실록책과 고문서가 가득한 방. 먼지 냄새가 코를 찌른다."
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "장군께서 백성들의 안전을 위해 곡창을 지켜야 한다고 하셨소. 전라도의 든든한 보급로를 확보하기 위해 최선을 다해 기록을 살펴볼게요.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 이정에게 고개를 끄덕이며 결의에 찬 눈빛을 보인다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공의 진지한 표정이 서헌의 어두운 분위기와 대비된다."
+         },
+         "scene_desc": "전라감영 서헌. 늦가을 햇살이 쏟아지는 가운데, 낡은 실록책과 고문서가 가득한 방. 먼지 냄새가 코를 찌른다."
+        },
+        {
+         "line_id": "ln_04",
+         "who": "npc:scholar:이정",
+         "role_type": "npc",
+         "text": "자, 그럼 실록 기록과 방어 계획을 꼼꼼히 살펴서 방어 계획을 재정비해 보세. 백성들의 고통을 덜어주기 위해서는 빈틈없이 대비해야 하오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "이정의 지친 표정에서 나라에 대한 염려가 느껴진다."
+         },
+         "scene_desc": "전라감영 서헌. 늦가을 햇살이 쏟아지는 가운데, 낡은 실록책과 고문서가 가득한 방. 먼지 냄새가 코를 찌른다."
+        },
+        {
+         "who": "npc:scholar:이정",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "빠진 부분은 없는지 확인해야 할 것이오.",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "nod",
+          "follow_up": "이정이 손가락으로 실록책의 내용을 가리킨다."
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "정확한 기록을 찾아야 합니다! 백성들의 안전이 달린 문제이니, 정신을 집중해서 살펴볼게요.",
+         "emotion": "determined",
+         "reaction": {
+          "anim": "nod",
+          "follow_up": "주인공이 숨을 크게 쉬고 미니게임에 집중한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공의 굳은 표정과 책상 위의 낡은 실록책이 대비된다."
+         },
+         "scene_desc": "전라감영 서헌. 낡은 실록책을 앞두고 긴장한 주인공의 모습."
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:scholar:이정",
+         "role_type": "npc",
+         "text": "훌륭하오! 실록 기록과 방어 계획을 완벽하게 재정비했구려. 덕분에 백성들의 안전을 위한 기반을 더욱 튼튼히 할 수 있게 되었소.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "이정이 주인공의 어깨를 툭 치며 칭찬한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공과 이정의 환한 미소가 서헌을 밝게 비춘다."
+         },
+         "scene_desc": "전라감영 서헌. 미니게임 성공 후 이정과 주인공의 얼굴에 미소가 번진다."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:scholar:이정",
+         "role_type": "npc",
+         "text": "괜찮소. 기록을 살피다 보면 놓치는 부분이 있을 수 있소. 다시 한번 차근차근 확인해 보시오.",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "shake_head",
+          "follow_up": "이정이 주인공을 안심시키며 다시 한번 실록을 펼쳐 보인다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "실패에 좌절하지 않고 다시 노력하는 주인공의 뒷모습."
+         },
+         "scene_desc": "전라감영 서헌. 미니게임 실패 후 이정의 격려와 함께 낡은 실록책이 놓여 있다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "완도 묘당도와 영산포 조창, 전주 전라감영을 잇는 호남 보급선과 실록 수호의 현장"
    },
    {
     "chapter": 5,
@@ -144,16 +709,67 @@
      {
       "node": "ND_08_SCENIC_YEOSUJINNAMGWAN",
       "action": "talk",
-      "text": "여수 진남관에서 함께 싸운 의병과 사공들의 이름을 일기에 적는다."
+      "text": "여수 진남관에서 함께 싸운 의병과 사공들의 이름을 일기에 적는다.",
+      "scene_desc": "여수 진남관과 한양 경조, 이름 없는 백성과 사공들의 노고를 난중일기에 새기는 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "이 승리는 이름난 장수 혼자 만든 것이 아니라, 함께 노를 젓고 곡식을 날라 준 이름 없는 백성들이 함께 만든 것이오!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 진남관 마루에서 잔잔하게 미소 짓는다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_myeongryang_ch5_hl",
+          "illust_prompt": "여수 진남관에서 이름 없는 사공과 백성들의 노고를 일기에 새기는 감동 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_02_CITY_HANYANGGYEONGJO",
       "action": "talk",
-      "text": "한양 경조에서 장군 혼자 이긴 것이 아니라 백성이 함께 지킨 나라임을 아뢴다."
+      "text": "한양 경조에서 장군 혼자 이긴 것이 아니라 백성이 함께 지킨 나라임을 아뢴다.",
+      "scene_desc": "여수 진남관과 한양 경조, 이름 없는 백성과 사공들의 노고를 난중일기에 새기는 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "나룻배 곁에, 갈라진 나무 손잡이를 삼베로 단단히 감아 손이 까지지 않게 만든 노가 놓여 있다.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "follow_up": "말없이 남은 감사 — 삼베로 꼼꼼히 감은 노 자루"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "(말없이 놓인 소품) 밤새 노를 저으며 서로의 손을 걱정했던 사공들의 따뜻한 배려.",
+         "emotion": "warm"
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "여수 진남관과 한양 경조, 이름 없는 백성과 사공들의 노고를 난중일기에 새기는 결말"
    }
-  ]
+  ],
+  "emotional_theme": "열두 척의 배와 이름 없는 백성·사공들의 노가 함께 만든 울돌목의 기적과 서로를 아끼는 연대",
+  "unspoken_thanks_prop": {
+   "prop_id": "prop_reg_myeongryang_oar",
+   "trigger": "울돌목 여정 후 포구 뱃머리에서 발견",
+   "item_name": "삼베로 꼼꼼히 감은 노 자루",
+   "scene_desc": "나룻배 곁에, 갈라진 나무 손잡이를 삼베로 단단히 감아 손이 까지지 않게 만든 노가 놓여 있다.",
+   "content": "(말없이 놓인 소품) 밤새 노를 저으며 서로의 손을 걱정했던 사공들의 따뜻한 배려."
+  }
  },
  "tutorial": [],
  "events": []

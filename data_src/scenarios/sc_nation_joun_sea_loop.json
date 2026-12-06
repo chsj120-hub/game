@@ -32,16 +32,96 @@
      {
       "node": "ND_08_STATION_YEONGSANPOJOCHANGYEOKCHAM",
       "action": "talk",
-      "text": "영산포 조창에서 삼남 세곡 조운의 출발을 점검한다."
+      "text": "영산포 조창에서 삼남 세곡 조운의 출발을 점검한다.",
+      "scene_desc": "영산포 조창과 칠산바다 초입, 곡식 자루를 살피는 사공들과 흉년 소식에 마음을 졸이는 마을 사람들",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:fisher:영산포 조창 사공",
+         "text": "칠산바다는 물살이 세서 곡식 배 한 척이 늦어도 내륙과 섬 사람들이 밥을 굶을 수 있소. 요즘 날씨가 심상치 않아 마음이 무겁구려.",
+         "role_type": "npc",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "sigh",
+          "follow_up": "사공이 바다 쪽 바람을 살피며 밧줄을 당긴다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_nat_joun_ch1",
+          "illust_prompt": "영산포 조창 부두에서 칠산바다 뱃길을 바라보는 사공과 상인, 따뜻한 새벽빛 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
       "action": "deliver",
       "text": "제주목에 구휼 및 교역 물자를 전달한다.",
       "item": "food_rice_mal",
-      "qty": 3
+      "qty": 3,
+      "scene_desc": "영산포 조창과 칠산바다 초입, 곡식 자루를 살피는 사공들과 흉년 소식에 마음을 졸이는 마을 사람들",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "큰 바다의 물길을 여는 일도 결국 한 사람 한 사람의 밥상을 지키는 데서 시작하죠. 먼저 영산포에서 제주목까지 곡식 길을 안전하게 이어 봅시다!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_abacus_click",
+          "anim": "nod",
+          "follow_up": "주인공이 조운선 장부를 꼼꼼히 확인하며 출항 신호를 보낸다."
+         }
+        }
+       ]
+      },
+      "deliver_dialogue": {
+       "on_hand_over": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "제주목에 필요한 곡식을 안전히 모셨습니다. 칠산바다의 풍랑을 이겨내어, 백성들의 굶주림을 덜 수 있기를 바랍니다.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "nod",
+          "follow_up": "만덕이 곡식을 담은 상자를 차분하게 건넨다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "비바람 속에서 백성들에게 곡식을 나누어주는 김만덕의 모습. 읍성의 웅장함과 백성들의 고단함이 대비되는 풍경."
+         },
+         "scene_desc": "제주목 제주읍성, 궂은 날씨에도 굶주린 백성들의 표정이 어두운 가운데, 만덕이 곡식을 전달한다."
+        }
+       ],
+       "on_complete": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:제주목사",
+         "role_type": "npc",
+         "text": "만덕 행수(큰 상인)의 헌신에 깊이 감사하오. 백성들의 굶주림을 덜어 준 덕분에 제주 고을이 다시 살아나는 듯하오.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "제주목사가 만덕에게 정중하게 예를 올린다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "제주목사에게 감사 인사를 받는 김만덕. 배경에는 읍성의 번성한 모습이 보인다."
+         },
+         "scene_desc": "제주목, 읍성 내, 만덕에게 감사를 표하는 제주목사의 모습."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "영산포 조창과 칠산바다 초입, 곡식 자루를 살피는 사공들과 흉년 소식에 마음을 졸이는 마을 사람들"
    },
    {
     "chapter": 2,
@@ -51,7 +131,23 @@
      {
       "node": "ND_08_SCENIC_YEOSUJINNAMGWAN",
       "action": "talk",
-      "text": "여수·통영 해로를 거치며 수산물·공예품 시세를 살핀다."
+      "text": "여수·통영 해로를 거치며 수산물·공예품 시세를 살핀다.",
+      "scene_desc": "남해 여수·통영 해로를 지나 태안 마도 앞바다, 뱃길을 위협하는 해적·밀수 무리를 막아낸 뒤 안도하는 어민들",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:fisher:태안 어민",
+         "text": "작은 고깃배만으로는 도적들을 피하기 어려웠는데, 함께 막아 주니 이제야 숨을 돌리겠소.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "어민이 그물을 걷으며 환하게 웃는다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_06_TOWN_TAEAN",
@@ -62,9 +158,88 @@
         "en_pirate",
         "en_pirate"
        ]
-      ]
+      ],
+      "scene_desc": "남해 여수·통영 해로를 지나 태안 마도 앞바다, 뱃길을 위협하는 해적·밀수 무리를 막아낸 뒤 안도하는 어민들",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "뱃길이 안전해야 땀 흘려 잡은 물고기와 곡식이 제 주인을 만날 수 있지요. 다친 곳은 없는지 먼저 살펴봅시다!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 어민의 어깨를 두드리며 상비 약초를 건넨다."
+         }
+        }
+       ]
+      },
+      "battle_dialogue": {
+       "intro_banter": [
+        {
+         "line_id": "ln_01",
+         "who": "enemy:en_pirate",
+         "role_type": "boss",
+         "text": "흥, 풋내기 상인이 웬일이냐? 이 바다는 우리 해적들 차지다! 짐을 내놓고 썩 물러서라!",
+         "emotion": "angry",
+         "reaction": {
+          "sfx": "se_sword_draw",
+          "anim": "strike_pose",
+          "follow_up": "해적이 썩은 이를 드러내며 으르렁거린다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "어둠침침한 해적선 갑판 위, 흉악한 표정의 해적이 칼을 겨누고 있다."
+         },
+         "scene_desc": "거친 파도가 해적선의 갑판을 때린다. 낡은 칼을 든 해적들이 험악한 표정을 짓고 있다."
+        }
+       ],
+       "victory": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "뱃길이 안전해야 땀 흘려 잡은 물고기와 곡식이 제 주인을 만날 수 있지요. 다친 곳은 없는지 먼저 살펴봅시다!",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 주변을 둘러보며 부상당한 이가 있는지 살핀다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "승리의 미소를 짓는 주인공과 쓰러진 해적들의 대비."
+         },
+         "scene_desc": "해적선 위, 쓰러진 해적들을 바라보는 주인공의 모습이 보인다."
+        }
+       ],
+       "defeat": [
+        {
+         "line_id": "ln_01",
+         "who": "enemy:en_pirate",
+         "role_type": "boss",
+         "text": "크하하! 아직 멀었다! 다음엔 배도 띄우지 못하게 해 주마!",
+         "emotion": "angry",
+         "reaction": {
+          "sfx": "se_wave_crash",
+          "anim": "shake_head",
+          "follow_up": "해적이 비웃으며 돛을 올리고 도망간다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "패배한 주인공의 뒷모습과 멀어지는 해적선의 모습."
+         },
+         "scene_desc": "주인공은 돛을 올리고 사라지는 해적선을 바라본다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "남해 여수·통영 해로를 지나 태안 마도 앞바다, 뱃길을 위협하는 해적·밀수 무리를 막아낸 뒤 안도하는 어민들"
    },
    {
     "chapter": 3,
@@ -74,15 +249,110 @@
      {
       "node": "ND_01_CITY_GANGHWAYUSUBU",
       "action": "talk",
-      "text": "강화 해협을 지나 한강 물길로 진입한다."
+      "text": "강화 해협을 지나 한강 물길로 진입한다.",
+      "scene_desc": "강화 해협을 지나 한강 마포나루 경창에 닿은 저녁, 등불 아래 장부를 검산하며 뱃사람들이 차를 나누는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:merchant:마포나루 객주",
+         "text": "한강까지 무사히 닿았구려. 굶주리던 고을에 쌀 한 가마라도 더 보내려는 마음이 이 긴 뱃길을 버티게 했소.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "객주가 주판을 튕기며 장부 숫자를 맞춘다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_02_CITY_HANYANGGYEONGJO",
       "action": "minigame",
       "text": "조운선 세곡과 교역 장부를 주판으로 검산한다.",
-      "minigame": "mg_abacus"
+      "minigame": "mg_abacus",
+      "scene_desc": "강화 해협을 지나 한강 마포나루 경창에 닿은 저녁, 등불 아래 장부를 검산하며 뱃사람들이 차를 나누는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "숫자 하나하나가 누군가의 끼니와 연결되어 있다는 걸 잊지 말아야겠어요. 끝까지 정확하게 검산해 봅시다!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_abacus_click",
+          "anim": "nod",
+          "follow_up": "주인공이 주판알을 가볍게 튕기며 장부를 정리한다."
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "숫자 하나하나가 누군가의 끼니와 연결되어 있다는 걸 잊지 말아야겠어요. 정확하게 검산해 봅시다! (굳은 표정으로 주판을 바라본다.)",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "strike_pose",
+          "follow_up": "주인공이 주판을 꼼꼼히 확인하며 집중한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주판을 든 김만덕의 굳은 표정을 클로즈업하여 담아낸다. 배경은 분주한 마포나루 풍경."
+         },
+         "scene_desc": "한강 마포나루 경창 안, 짐을 내리는 상인들과 물건을 옮기는 나루꾼들의 왁자지껄한 소리가 가득하다. 늦은 오후의 햇살이 짐더미에 쏟아진다."
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:merchant:마포나루 객주",
+         "role_type": "npc",
+         "text": "역시 만덕 어른의 명성 실망시키지 않았구려! 덕분에 세곡 기록에 오류가 없어 다행이오. 고을 백성들 덕에 오늘 하루도 무사하겠구려.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "객주가 껄껄 웃으며 주인공의 어깨를 두드린다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "객주와 김만덕이 함께 웃으며 주판을 바라보는 모습."
+         },
+         "scene_desc": "객주의 웃음소리에 나루터의 소란스러움이 잠시 잦아든다."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:merchant:마포나루 객주",
+         "role_type": "npc",
+         "text": "아쉬운 일이구려. 괜찮소, 누구나 실수는 할 수 있소. 다시 한번 차근차근 검산해 보시오. 백성들의 기대가 크니 말이오.",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "shake_head",
+          "follow_up": "객주가 안타까운 표정으로 주인공을 격려한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "실수하며 풀이 죽은 김만덕에게 객주가 다정하게 말을 건네는 모습."
+         },
+         "scene_desc": "객주의 말에 주변 상인들의 시선이 쏟아진다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "강화 해협을 지나 한강 마포나루 경창에 닿은 저녁, 등불 아래 장부를 검산하며 뱃사람들이 차를 나누는 장면"
    },
    {
     "chapter": 4,
@@ -92,14 +362,47 @@
      {
       "node": "ND_08_CITY_NAJUMOK",
       "action": "talk",
-      "text": "나주와 남해·경상 상단을 연결해 교역망을 넓힌다."
+      "text": "나주와 남해·경상 상단을 연결해 교역망을 넓힌다.",
+      "scene_desc": "나주와 남해·경상 상단, 그리고 제주 화북진이 이어지며 항구마다 활기가 살아나는 낮 풍경",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:fisher:화북 사공",
+         "text": "예전엔 바람이 바뀌기만 기다리며 애태웠는데, 이제 여러 포구가 서로 도우니 뱃길이 한결 든든해졌소.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "사공이 밧줄을 매며 밝게 웃는다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_17_FORT_HWABUKJIN",
       "action": "talk",
-      "text": "화북진 부두 확장과 뱃길 안전을 확보한다."
+      "text": "화북진 부두 확장과 뱃길 안전을 확보한다.",
+      "scene_desc": "나주와 남해·경상 상단, 그리고 제주 화북진이 이어지며 항구마다 활기가 살아나는 낮 풍경",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "서로 다른 고을의 손길이 이어질 때, 외로운 섬도 고립되지 않고 함께 살아갈 수 있군요!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 부두에 늘어선 짐들을 바라보며 미소 짓는다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "나주와 남해·경상 상단, 그리고 제주 화북진이 이어지며 항구마다 활기가 살아나는 낮 풍경"
    },
    {
     "chapter": 5,
@@ -109,11 +412,68 @@
      {
       "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
       "action": "talk",
-      "text": "축적한 자본을 투입해 제주목 객주·항구·의창 3단계 도시 발전을 완공하며 진엔딩을 맞는다!"
+      "text": "축적한 자본을 투입해 제주목 객주·항구·의창 3단계 도시 발전을 완공하며 진엔딩을 맞는다!",
+      "scene_desc": "탐라 제주목 성안과 항구, 굶주림을 이겨 내고 웃음꽃이 핀 마을의 따뜻한 아침",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:elder:제주 포구 촌로",
+         "text": "어려울 때 손을 내밀어 준 마음 덕분에 우리 고을이 다시 일어서게 되었소. 이 온기를 잊지 않겠소.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "촌로와 아이들이 손을 흔들며 고마움을 전한다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_nat_joun_ending",
+          "illust_prompt": "팔도 물길이 이어진 제주 항구에서 웃는 마을 사람들과 함께 서 있는 주인공, 따뜻한 감동 일러스트"
+         }
+        },
+        {
+         "who": "hero",
+         "text": "작은 밥 한 그릇과 서로를 돕는 마음이 모여 큰 바다를 건넜어요. 앞으로도 이 물길이 많은 사람의 희망이 되길 바랍니다!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "nod",
+          "follow_up": "주인공이 푸른 바다 위로 떠오르는 햇살을 바라본다."
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "조운선이 닿은 포구 난간에, 뱃사람들이 젖은 옷을 말린 뒤 남겨 둔 작은 볍씨 주머니가 햇볕을 받고 있다.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "follow_up": "말없이 남은 감사 — 노란 짚끈으로 묶은 볍씨 주머니"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "(말없이 놓인 소품) 다음 계절에도 굶주리는 이가 없기를 바라며 뱃사공들이 남긴 작은 씨앗.",
+         "emotion": "warm"
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "탐라 제주목 성안과 항구, 굶주림을 이겨 내고 웃음꽃이 핀 마을의 따뜻한 아침"
    }
-  ]
+  ],
+  "emotional_theme": "조운선(세금 곡식을 실어 나르던 배) 뱃길 위에서 굶주림을 막고 작은 밥 한 그릇의 온기를 잇는 상단·서민의 연대",
+  "unspoken_thanks_prop": {
+   "prop_id": "prop_nat_joun_rice_charm",
+   "trigger": "칠산바다·한강 조운 여정 후 포구 난간에서 발견",
+   "item_name": "노란 짚끈으로 묶은 볍씨 주머니",
+   "scene_desc": "조운선이 닿은 포구 난간에, 뱃사람들이 젖은 옷을 말린 뒤 남겨 둔 작은 볍씨 주머니가 햇볕을 받고 있다.",
+   "content": "(말없이 놓인 소품) 다음 계절에도 굶주리는 이가 없기를 바라며 뱃사공들이 남긴 작은 씨앗."
+  }
  },
  "tutorial": [],
  "events": []

@@ -32,16 +32,91 @@
      {
       "node": "ND_12_CITY_HAEJUMOK",
       "action": "talk",
-      "text": "해주목에서 눈먼 아버지를 모시며 정성껏 살아가는 효심의 길을 시작한다."
+      "text": "해주목에서 눈먼 아버지를 모시며 정성껏 살아가는 효심의 길을 시작한다.",
+      "scene_desc": "해주목과 신천 고을, 눈먼 아버지를 모시며 하루하루 정성껏 살아가는 심청의 아침",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:elder:심학규 어르신",
+         "text": "눈이 보이지 않아 늘 미안하구나. 네가 고생이 많으니 마음이 쓰이는구나.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "sigh",
+          "follow_up": "아버지가 조용히 딸의 손을 더듬는다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_simcheong_ch1",
+          "illust_prompt": "해주목과 구월산을 배경으로 눈먼 아버지를 정성껏 모시는 효녀 심청, 애틋하고 따뜻한 설화 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_12_TOWN_SINCHEONGUNGUWOLSANCHISO",
       "action": "deliver",
       "text": "신천에서 아버지께 올릴 따뜻한 식량(백미 한 말)을 마련한다.",
       "item": "food_rice_mal",
-      "qty": 2
+      "qty": 2,
+      "scene_desc": "해주목과 신천 고을, 눈먼 아버지를 모시며 하루하루 정성껏 살아가는 심청의 아침",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "아버지 곁에 있을 수만 있다면 저는 하나도 힘들지 않아요. 따뜻한 밥부터 정성껏 지어 올릴게요!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "심청이 환하게 웃으며 아버지의 손을 잡는다."
+         }
+        }
+       ]
+      },
+      "deliver_dialogue": {
+       "on_hand_over": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "아버지, 제가 정성껏 준비한 백미 한 말입니다. 맛있게 드시고 건강해지시길 바라옵니다.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "주인공이 백미를 아버지께 조심스럽게 건넨다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "따뜻한 햇살이 쏟아지는 초가집 풍경. 주인공이 정성껏 준비한 백미를 아버지께 바치고 있다."
+         },
+         "scene_desc": "구월산 치소의 낡은 초가집. 볕이 잘 드는 방 안에는 짚으로 엮은 의자에 앉아 계신 심학규 어르신이 있다."
+        }
+       ],
+       "on_complete": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:elder:심학규",
+         "role_type": "npc",
+         "text": "청아, 어린 네가 늘 애를 쓰니 고맙고도 미안하구나. 네 따뜻한 마음 덕분에 아비는 늘 든든하단다.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "심학규 어르신이 백미를 받으며 감격에 겨운 표정을 짓고 있다."
+         },
+         "scene_desc": "구월산 치소의 낡은 초가집. 짚으로 엮은 의자에 앉아 계신 심학규 어르신이 백미를 받으며 미소짓는다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "해주목과 신천 고을, 눈먼 아버지를 모시며 하루하루 정성껏 살아가는 심청의 아침"
    },
    {
     "chapter": 2,
@@ -51,15 +126,105 @@
      {
       "node": "ND_12_SCENIC_HAEJUGUWOLSANSAMSEONGSA",
       "action": "talk",
-      "text": "구월산 삼성사에서 가족의 무사와 평안을 기원한다."
+      "text": "구월산 삼성사에서 가족의 무사와 평안을 기원한다.",
+      "scene_desc": "구월산 삼성사와 봉산탈춤 마당, 황주와 강화를 거쳐 남해 완도 바다까지 이어지는 여정",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:elder:봉산 마을 이웃",
+         "text": "효심이 깊은 아이의 걸음에는 하늘과 바다도 마음을 움직이는 힘이 있다오.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "이웃들이 따뜻한 응원을 보낸다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_11_SHRINE_BONGSANTALCHUMSEONGHWANGDANG",
       "action": "minigame",
       "text": "봉산탈춤 마당에서 뱃사람들과 흥겨운 가락을 나눈다.",
-      "minigame": "mg_jeonggan"
+      "minigame": "mg_jeonggan",
+      "scene_desc": "구월산 삼성사와 봉산탈춤 마당, 황주와 강화를 거쳐 남해 완도 바다까지 이어지는 여정",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "아버지를 생각하는 마음 하나로 여기까지 왔어요. 끝까지 포기하지 않을게요!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "심청이 바닷바람을 맞으며 단단히 말한다."
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "아버지의 건강을 위해 춤을 통해 하늘의 축복을 받을 수 있다면, 최선을 다해 춤을 추겠습니다! 아버지, 부디 건강해지소서!",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "strike_pose",
+          "follow_up": "주인공이 깊게 숨을 들이쉬며 춤을 시작할 준비를 한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공이 붉은 노을 아래, 봉산 탈춤의 흥겨운 가락에 맞춰 춤을 추는 모습."
+         },
+         "scene_desc": "성황당 마당, 흥겨운 탈춤 가락이 울려 퍼진다. 붉은 노을이 춤추는 주인공을 감싸 안는다."
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:elder:봉산 마을 이웃",
+         "role_type": "npc",
+         "text": "오, 심청아! 네 춤에 효심이 담겨 하늘이 감동했으니, 구월산의 축복이 네 곁에 깃들 것이오!",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "nod",
+          "follow_up": "이웃 노인이 흐뭇한 표정으로 심청을 바라본다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "성황당 마당에 빛이 쏟아지고, 심청의 얼굴에는 은은한 미소가 번진다."
+         },
+         "scene_desc": "성황당 마당, 춤이 끝나고 사람들의 박수갈채가 울려 퍼진다. 구월산에서 은은한 빛이 쏟아져 나온다."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:elder:봉산 마을 이웃",
+         "role_type": "npc",
+         "text": "괜찮단다, 심청아. 정성은 쉽게 헛되지 않으니, 다시 한번 용기를 내어 춤을 춰 보렴. 아버지도 너를 기다리고 있단다.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "심청이 잠시 숨을 고르며 하늘을 바라보는 모습. 노을빛이 슬픔을 위로하는 듯하다."
+         },
+         "scene_desc": "성황당 마당, 춤이 끝나고 심청은 잠시 숨을 고른다. 노을빛은 여전히 붉게 타오르고 있다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "구월산 삼성사와 봉산탈춤 마당, 황주와 강화를 거쳐 남해 완도 바다까지 이어지는 여정"
    },
    {
     "chapter": 3,
@@ -69,19 +234,162 @@
      {
       "node": "ND_11_CITY_HWANGJUMOK",
       "action": "talk",
-      "text": "황주목을 거쳐 서해 연안 뱃길로 나아간다."
+      "text": "황주목을 거쳐 서해 연안 뱃길로 나아간다.",
+      "scene_desc": "한양과 수원화성을 거쳐 다시 돌아온 해주목, 광명의 기쁨과 가족의 재회를 맞는 감동의 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "서로를 아끼는 사랑과 효심이 모이면, 어둠 속에서도 다시 빛을 찾을 수 있다는 걸 알게 되었어요!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "심청이 아버지와 마주 보며 눈물 머금은 미소를 짓는다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_simcheong_ending",
+          "illust_prompt": "해주목 마당에서 아버지와 재회하며 따뜻한 햇살 아래 미소 짓는 효녀 심청, 감동 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_01_CITY_GANGHWAYUSUBU",
       "action": "talk",
-      "text": "강화유수부 해협을 지나 남쪽 물길로 향한다."
+      "text": "강화유수부 해협을 지나 남쪽 물길로 향한다.",
+      "scene_desc": "한양과 수원화성을 거쳐 다시 돌아온 해주목, 광명의 기쁨과 가족의 재회를 맞는 감동의 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:innkeeper:박문수",
+         "role_type": "npc",
+         "text": "강화 나루터에 오셨구려. 이곳은 서해와 남해로 이어지는 배들이 오가는 곳이니, 뱃길을 잘 살펴보시오.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "객주 앞, 낡은 뱃길을 배경으로 활짝 웃는 객주 노인의 모습."
+         },
+         "scene_desc": "강화유수부의 번잡한 뱃길, 낡은 객주 간판이 보인다. 따스한 햇살이 내리쬐는 오후."
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "고맙습니다. 눈먼 아버지께 효도하고 광명의 길을 찾기 위해 남쪽 뱃길을 살피고 있어요. 혹시 배편 소식을 아시나요?",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "남쪽으로 향하는 배를 찾고 있는 주인공의 굳은 표정."
+         },
+         "scene_desc": "강화유수부의 뱃길, 쉴 새 없이 배들이 오가는 소리가 들린다."
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:innkeeper:박문수",
+         "role_type": "npc",
+         "text": "아버지를 위한 길이라 하오? 남쪽 물길로 가는 배는 오늘 밤에 떠나는 것이오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "어둠 속에서 남쪽으로 향하는 배를 바라보는 주인공의 뒷모습."
+         },
+         "scene_desc": "강화유수부의 뱃길, 어둠이 서서히 내려앉기 시작한다."
+        },
+        {
+         "who": "npc:innkeeper:박문수",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "미리 표를 받아두시는 것이 좋겠소.",
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "shake_head",
+          "follow_up": "박문수가 안타까운 표정으로 주인공을 바라본다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
       "action": "talk",
-      "text": "남해 완도 청해진 바다에서 용궁 설화의 신비를 마주한다."
+      "text": "남해 완도 청해진 바다에서 용궁 설화의 신비를 마주한다.",
+      "scene_desc": "한양과 수원화성을 거쳐 다시 돌아온 해주목, 광명의 기쁨과 가족의 재회를 맞는 감동의 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:innkeeper:박문수",
+         "role_type": "npc",
+         "text": "바닷가 나루터에 오셨구려. 아버지를 위하는 효심이 참 깊으시니, 순조로운 뱃길이 열리도록 잘 살펴보시오.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "낡은 객주 간판 아래, 남녘 바다를 바라보는 주인공의 모습."
+         },
+         "scene_desc": "남해 완도 청해진의 작은 보부(촌락) 풍경. 낡은 객주 간판이 바람에 덜컹거린다. illust_prompt: 낡은 객주 간판 아래, 남녘 바다를 바라보는 주인공의 모습."
+        },
+        {
+         "who": "npc:innkeeper:박문수",
+         "role_type": "npc",
+         "emotion": "warm",
+         "text": "어머니께 효도하는 길이라, 서둘러야 할 텐데 말이오.",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "nod",
+          "follow_up": "박문수가 껄껄 웃으며 주인공을 맞이한다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "고맙습니다. 눈먼 아버지께 효도하고 광명의 길을 찾기 위해 남쪽 뱃길을 살피고 있어요. 혹시 배편 소식을 아시나요?",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "어머니를 생각하며 걱정스러운 표정을 짓는 주인공."
+         },
+         "scene_desc": "객주 안, 낡은 나무 탁자 위에 놓인 차 한 잔. illust_prompt: 어머니를 생각하며 걱정스러운 표정을 짓는 주인공."
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:innkeeper:박문수",
+         "role_type": "npc",
+         "text": "남쪽으로 가는 배는 오늘 밤에 떠나오. 미리 채비를 해 두시구려.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "촛불 아래, 박문수의 얼굴에 드리운 그림자와 주인공의 긴장된 표정."
+         },
+         "scene_desc": "객주 안, 어둠이 짙어지고 촛불이 흔들린다. illust_prompt: 촛불 아래, 박문수의 얼굴에 드리운 그림자와 주인공의 긴장된 표정."
+        },
+        {
+         "who": "npc:innkeeper:박문수",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "하지만, 바다 신령의 뜻이 담긴 배는 쉽게 구할 수 없으니, 부디 염두에 두시구려.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "shake_head",
+          "follow_up": "박문수가 의미심장한 표정으로 말을 잇는다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "한양과 수원화성을 거쳐 다시 돌아온 해주목, 광명의 기쁨과 가족의 재회를 맞는 감동의 결말"
    },
    {
     "chapter": 4,
@@ -91,14 +399,47 @@
      {
       "node": "ND_02_CITY_HANYANGGYEONGJO",
       "action": "talk",
-      "text": "한양 경조에서 베풀어진 잔치와 백성들의 축복 속에 아버지와 만난다."
+      "text": "한양 경조에서 베풀어진 잔치와 백성들의 축복 속에 아버지와 만난다.",
+      "scene_desc": "한양 경조와 수원화성을 지나며 효행의 마음이 이웃과 마을에 따뜻한 울림을 전하는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:elder:수원 마을 이웃",
+         "text": "부모님을 생각하는 지극한 효심과 고운 마음이 이웃들 마음까지 따뜻하게 데워 주었소.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "이웃이 따뜻한 미소를 짓는다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_02_CITY_SUWONHWASEONG",
       "action": "talk",
-      "text": "수원화성을 지나 효행의 미담이 팔도에 퍼진다."
+      "text": "수원화성을 지나 효행의 미담이 팔도에 퍼진다.",
+      "scene_desc": "한양 경조와 수원화성을 지나며 효행의 마음이 이웃과 마을에 따뜻한 울림을 전하는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "아버지를 향한 마음 하나로 여기까지 왔어요. 끝까지 포기하지 않아서 정말 다행이에요!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "심청이 환하게 웃는다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "한양 경조와 수원화성을 지나며 효행의 마음이 이웃과 마을에 따뜻한 울림을 전하는 장면"
    },
    {
     "chapter": 5,
@@ -108,11 +449,57 @@
      {
       "node": "ND_12_CITY_HAEJUMOK",
       "action": "talk",
-      "text": "다시 돌아온 해주에서 아버지의 눈이 뜨이는 기적과 함께 따뜻한 엔딩을 맞는다."
+      "text": "다시 돌아온 해주에서 아버지의 눈이 뜨이는 기적과 함께 따뜻한 엔딩을 맞는다.",
+      "scene_desc": "다시 돌아온 해주목 마당, 아버지와 재회하며 따뜻한 햇살 아래 광명의 기쁨을 맞는 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "서로를 아끼는 사랑과 효심이 모이면, 어둠 속에서도 다시 빛을 찾을 수 있다는 걸 알게 되었어요!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "심청이 아버지와 마주 보며 눈물 머금은 미소를 짓는다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_simcheong_ch5_hl",
+          "illust_prompt": "해주목 마당에서 아버지와 재회하며 따뜻한 햇살 아래 미소 짓는 효녀 심청, 감동 일러스트"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "우물가 돌 위에, 고사리손으로 정성스럽게 접은 하얀 연꽃 모양 종이꽃 하나가 놓여 있다.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "follow_up": "말없이 남은 감사 — 하얀 연꽃 모양 닥종이 접기"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "(말없이 놓인 소품) 효심과 따뜻한 마음이 기적을 불러오기를 바라는 마음.",
+         "emotion": "warm"
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "다시 돌아온 해주목 마당, 아버지와 재회하며 따뜻한 햇살 아래 광명의 기쁨을 맞는 결말"
    }
-  ]
+  ],
+  "emotional_theme": "눈먼 아버지를 향한 지극한 효심과 구월산·황해 바닷길의 설화 속에서 가족의 사랑과 광명을 되찾는 이야기",
+  "unspoken_thanks_prop": {
+   "prop_id": "prop_reg_simcheong_lotus",
+   "trigger": "해주목 마당 우물가 돌 위에 발견",
+   "item_name": "하얀 연꽃 모양 닥종이 접기",
+   "scene_desc": "우물가 돌 위에, 고사리손으로 정성스럽게 접은 하얀 연꽃 모양 종이꽃 하나가 놓여 있다.",
+   "content": "(말없이 놓인 소품) 효심과 따뜻한 마음이 기적을 불러오기를 바라는 마음."
+  }
  },
  "tutorial": [],
  "events": []

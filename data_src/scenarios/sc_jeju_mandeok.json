@@ -181,6 +181,66 @@
          "text": "좋아, 서문 밖 객주의 첫 뱃길을 열어 보자! 제주 말총 열 단을 선창에 실어 두었소!"
         }
        ]
+      },
+      "deliver_dialogue": {
+       "on_hand_over": [
+        {
+         "line_id": "ln_01",
+         "who": "cp_c28",
+         "role_type": "companion",
+         "text": "만덕 각시, 뱃전에 역청을 먹여 튼튼히 했으니, 이제 해남 가는 물길만 열어젖히면 되오. 허가증도 잊지 마시오!",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "nod",
+          "follow_up": "사공이 만덕에게 허가증을 꼼꼼히 확인하며 뱃전에 올라탄다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "낡은 뱃전에 서서 해남을 바라보는 만덕의 결의에 찬 모습."
+         },
+         "scene_desc": "화북진 뱃전에 만덕과 사공이 서서 뭍으로 향하는 배를 바라본다. 잔잔한 바다 위로 해풍이 불어온다."
+        },
+        {
+         "line_id": "ln_02",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "사공 어르신, 올해 봄비가 어긋나 섬에 곡식이 귀해지고 있소. 말총을 싣고 해남으로 건너가 쌀과 생필품을 바꿔 와야 하오.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "nod",
+          "follow_up": "만덕이 짐을 실을 준비를 하며 사공에게 감사 인사를 전한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "만덕이 짐을 실기 위해 뱃전에 발을 딛는 순간, 기대와 긴장이 느껴진다."
+         },
+         "scene_desc": "만덕이 뱃전에 올라타며 짐을 실을 공간을 확인한다. 뱃머리에는 복순이가 말총을 정리하고 있다."
+        }
+       ],
+       "on_complete": [
+        {
+         "line_id": "ln_01",
+         "who": "cp_c28",
+         "role_type": "companion",
+         "text": "만덕 각시, 짐은 다 싣고, 돛을 올리거라! 무사히 해남에 도착하여 돌아오시오!",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "사공이 밧줄을 당기며 돛을 올리고, 만덕에게 행운을 빈다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "뭍으로 향하는 배의 돛이 바람을 받아 부풀어 오르는 모습."
+         },
+         "scene_desc": "배가 뭍으로 향하며 잔잔한 파도를 일으킨다. 뱃머리에는 닻을 올리는 깃발이 펄럭인다."
+        }
+       ]
       }
      },
      {
@@ -259,13 +319,165 @@
         }
        }
       ],
-      "who": "npc:songsang:나주 쌀장수"
+      "who": "npc:songsang:나주 쌀장수",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:merchant:나주 박",
+         "role_type": "npc",
+         "text": "허허, 어서 오시오! 김만덕 객주(물건을 사고팔고 머물던 옛 상점·여관) 어른이신가? 나주목에 명성이 자자하단 말이구려.",
+         "emotion": "warm",
+         "glossary_refs": [
+          "객주"
+         ],
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "장터 풍경을 담은 그림. 쌀을 사려는 사람들, 흥정하는 상인들, 그리고 그 가운데 서 있는 김만덕의 모습이 보인다."
+         },
+         "scene_desc": "나주목 장터는 쌀값 폭등으로 흥정하는 사람들로 북적거린다. 궂은 날씨에도 장사는 계속된다."
+        },
+        {
+         "who": "npc:merchant:나주 박",
+         "role_type": "npc",
+         "emotion": "warm",
+         "text": "을묘년 흉년이라 쌀값이 하늘을 찌르니, 무엇을 하시려 오셨소?",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "박 노인이 만덕을 반갑게 맞이하며 손짓한다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "나주 박 어른, 안녕하십니까. 제주에서 온 김만덕입니다. 흉년 때문에 백성들이 고생하는 모습을 보니, 차마 모른 체할 수 없었습니다.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "장터 풍경을 담은 그림. 쌀을 사려는 사람들, 흥정하는 상인들, 그리고 그 가운데 서 있는 김만덕의 모습이 보인다."
+         },
+         "scene_desc": "나주목 장터는 쌀값 폭등으로 흥정하는 사람들로 북적거린다. 궂은 날씨에도 장사는 계속된다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "serious",
+         "text": "쌀을 사서 제주로 가져가 굶주린 백성들을 구휼(굶주린 백성을 돕기)하고 싶습니다.",
+         "glossary_refs": [
+          "구휼"
+         ],
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "nod",
+          "follow_up": "만덕이 박 노인에게 공손히 인사를 올린다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:merchant:나주 박",
+         "role_type": "npc",
+         "text": "오, 장한 말씀이오! 허나 쌀값이 워낙 높으니, 큰 상점 재산을 모두 털어 샀다가는 장사를 이어 갈 밑천조차 남지 않을 것이오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "장터 풍경을 담은 그림. 쌀을 사려는 사람들, 흥정하는 상인들, 그리고 그 가운데 서 있는 김만덕의 모습이 보인다."
+         },
+         "scene_desc": "나주목 장터는 쌀값 폭등으로 흥정하는 사람들로 북적거린다. 궂은 날씨에도 장사는 계속된다."
+        },
+        {
+         "who": "npc:merchant:나주 박",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "신중히 결정하시오. 어찌 할 셈이오?",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "shake_head",
+          "follow_up": "박 노인이 걱정스러운 표정으로 만덕을 바라본다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "@해남",
       "action": "talk",
       "text": "해남 포구. 사공들이 풍랑을 걱정한다. '섬이 굶는데 바람을 기다릴 수 있소.' 만덕은 쌀배를 띄운다.",
-      "who": "npc:fisher:해남 사공"
+      "who": "npc:fisher:해남 사공",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:fisher:고동",
+         "role_type": "npc",
+         "text": "에휴, 풍랑이 거세 몰아쳐서 배 띄우기도 어렵구려. 섬에서는 굶주린 백성들이 속절없이 기다리고 있는데, 바람만 맞고 있소.",
+         "emotion": "sad",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "궂은 날씨의 해남 포구. 낡은 돛단배와 쌀배가 덩그러니 떠 있고, 어부들의 절박한 표정이 드러나는 모습."
+         },
+         "scene_desc": "해남 포구는 궂은 날씨로 어수선하고, 뱃고동 소리가 들려온다. 쌀배를 띄울 준비를 하는 사람들의 표정은 심상치 않다."
+        },
+        {
+         "who": "npc:fisher:고동",
+         "role_type": "npc",
+         "emotion": "sad",
+         "text": "뱃머리 돛을 올려야 할 텐데...",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "shake_head",
+          "follow_up": "고동이 낡은 그물을 걷으며 탄식한다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "고동 어른, 풍랑이 거세기는 하지만, 굶주린 백성들을 잊고 가만히 있을 수 없소. 쌀배를 띄워 제주로 향해야겠소.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "strike_pose",
+          "follow_up": "주인공이 굳은 표정으로 쌀배가 있는 곳으로 향한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공이 쌀배를 띄우는 사람들에게 힘을 실어주는 모습. 쌀을 싣는 사람들의 바쁜 움직임이 보인다."
+         },
+         "scene_desc": "주인공은 쌀배를 띄우는 사람들에게 용기를 북돋아주며, 빠른 출항을 독려한다."
+        },
+        {
+         "line_id": "ln_04",
+         "who": "npc:fisher:고동",
+         "role_type": "npc",
+         "text": "만덕 어른이 맞소? 어른께서는 큰 뜻을 가지셨구려. 허나 풍랑이 워낙 심하니, 배가 파도에 휩쓸릴까 걱정이 앞서구려.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공을 걱정스럽게 바라보는 고동의 모습. 쌀배는 거친 파도를 헤쳐 나가고 있다."
+         },
+         "scene_desc": "주인공의 결의에 감탄하며, 고동은 만덕의 안전을 염려한다."
+        },
+        {
+         "who": "npc:fisher:고동",
+         "role_type": "npc",
+         "emotion": "warm",
+         "text": "부디 조심하시오.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "고동이 땀을 닦으며 만덕을 걱정스럽게 바라본다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "@제주목 제주읍성",
@@ -273,7 +485,124 @@
       "text": "제주목 관덕정 앞에 구휼미를 푼다(백미 3섬). 사람들이 줄지어 만덕의 이름을 부른다.",
       "item": "food_rice",
       "qty": 3,
-      "who": "npc:elder:제주 백성"
+      "who": "npc:elder:제주 백성",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:innkeeper:돌쇠",
+         "role_type": "npc",
+         "text": "아, 드디어 구휼미(굶주린 백성을 돕는 쌀)를 가져오셨구려! 김만덕 어른께서는 정말 하늘의 뜻을 받드신 분이구려.",
+         "emotion": "warm",
+         "glossary_refs": [
+          "구휼"
+         ],
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "굶주린 백성들이 구휼미를 받으며 웃는 모습. 김만덕이 미소를 지으며 백성들을 바라보는 모습."
+         },
+         "scene_desc": "제주목 관덕정 앞, 긴 줄을 서서 구휼미를 기다리는 백성들의 얼굴에 기대감이 어려 있다. 맑은 날씨."
+        },
+        {
+         "who": "npc:innkeeper:돌쇠",
+         "role_type": "npc",
+         "emotion": "warm",
+         "text": "굶주린 백성들이 큰 상인 덕분에 살 수 있게 되었소.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "돌쇠가 만덕에게 활짝 웃으며 인사한다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "굶주린 백성들을 돕는 일은 당연히 해야 할 일입니다. 백성들이 고통받는 모습을 보면, 제 마음도 아픕니다.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "만덕이 백성들에게 고개를 숙여 인사하는 모습. 백성들의 얼굴에는 감사의 눈물이 맺혀 있다."
+         },
+         "scene_desc": "관덕정 앞, 백성들의 환호성과 감사의 인사가 섞여 들린다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "serious",
+         "text": "앞으로도 더 많은 도움을 드릴 수 있도록 노력하겠습니다.",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "nod",
+          "follow_up": "만덕이 백성들에게 공손히 고개 숙여 인사한다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:innkeeper:돌쇠",
+         "role_type": "npc",
+         "text": "만덕 어른께서는 정말 고맙소. 덕분에 며칠은 굶지 않고 지낼 수 있을 것 같구려. 백성들의 큰 은인이시오!",
+         "emotion": "humorous",
+         "reaction": {
+          "sfx": "se_drum_hit",
+          "anim": "shake_head",
+          "follow_up": "돌쇠가 만덕을 칭찬하며 어깨를 토닥인다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "백성들이 만덕에게 감사 인사를 전하며 환호하는 모습."
+         },
+         "scene_desc": "백성들이 만덕에게 감사 인사를 전하며 헹궈준다."
+        }
+       ]
+      },
+      "deliver_dialogue": {
+       "on_hand_over": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "백성들을 위한 구휼미(굶주린 백성을 돕는 쌀)를 전달합니다. 부디 이 쌀이 백성들의 배를 채우고 희망을 줄 수 있기를 바랍니다.",
+         "emotion": "determined",
+         "glossary_refs": [
+          "구휼"
+         ],
+         "reaction": {
+          "anim": "nod",
+          "follow_up": "만덕이 쌀 자루를 백성 대표에게 건넨다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "만덕이 백성 대표에게 쌀 자루를 건네는 모습. 백성들의 얼굴에는 기대와 감사가 가득하다."
+         },
+         "scene_desc": "쌀을 건네는 순간, 백성들의 환호성이 더욱 커진다."
+        }
+       ],
+       "on_complete": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:innkeeper:돌쇠",
+         "role_type": "npc",
+         "text": "정말로 감사합니다, 어른! 덕분에 저희 가족 모두 살 수 있게 되었습니다. 부디 오래오래 건강하시고 번창하시길 바랍니다!",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "백성 대표가 만덕에게 깊이 고개 숙여 감사 인사를 전한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "백성 대표가 만덕에게 감사 인사를 전하는 모습. 백성들의 얼굴에는 감동과 기쁨이 가득하다."
+         },
+         "scene_desc": "백성 대표가 만덕에게 감사의 인사를 전하며 눈물을 글썽인다."
+        }
+       ]
+      }
      }
     ]
    },
@@ -286,19 +615,326 @@
       "node": "@해남",
       "action": "talk",
       "text": "목사가 전한다. '임금께서 소원을 물으셨다.' 만덕이 답한다. '한양 대궐을 우러르고 금강산 일만이천 봉을 보는 것입니다.' 제주 여인은 뭍에 나갈 수 없다는 출륙금지령이 있었으나, 임금이 특별히 허락했다.",
-      "who": "npc:official:제주 목사"
+      "who": "npc:official:제주 목사",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:innkeeper:돌쇠",
+         "role_type": "npc",
+         "text": "만덕 어른! 드디어 해남에 도착했구려! 며칠 전부터 목사님께서 서두르라 하셨소. 빨리 임금 전하의 부르심을 받으러 가야 하오.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "돌쇠가 만덕을 재촉하며 주변을 살핀다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "해남 객주 앞에 서서 김만덕을 기다리는 목사의 모습. 붉은 노을이 배경을 비춘다."
+         },
+         "scene_desc": "해남 객주 앞에 목사가 기다리고 있다. 늦은 오후, 해 질 녘의 고요한 분위기. illust_prompt: 해남 객주 앞에서 만덕을 기다리는 목사의 모습."
+        },
+        {
+         "line_id": "ln_02",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "목사님, 기다리게 해서 죄송합니다. 해남까지 오는 길은 험난했소. 임금 전하께서 소환하셨다니, 무슨 일이 생겼는지 궁금하오.",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "shake_head",
+          "follow_up": "만덕이 목사에게 정중하게 인사를 건넨다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "해남 객주 앞에 서서 김만덕을 기다리는 목사의 모습. 붉은 노을이 배경을 비춘다."
+         },
+         "scene_desc": "해남 객주 앞에 목사가 기다리고 있다. 늦은 오후, 해 질 녘의 고요한 분위기. illust_prompt: 해남 객주 앞에 서서 김만덕을 기다리는 목사의 모습."
+        },
+        {
+         "line_id": "ln_03",
+         "who": "npc:innkeeper:돌쇠",
+         "role_type": "npc",
+         "text": "어른께서는 임금 전하의 부르심에 응하여, 한양으로 향하셔야 하오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "해남 객주 앞에 서서 김만덕을 기다리는 목사의 모습. 붉은 노을이 배경을 비춘다."
+         },
+         "scene_desc": "해남 객주 앞에 목사가 기다리고 있다. 늦은 오후, 해 질 녘의 고요한 분위기. illust_prompt: 해남 객주 앞에 서서 김만덕을 기다리는 목사의 모습."
+        },
+        {
+         "who": "npc:innkeeper:돌쇠",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "출륙금지령(바다로 나가지 못하는 명령)이 있었지만, 전하께서 특별히 허락하셨다는 전갈이 왔소.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "돌쇠가 전갈을 만덕에게 건네준다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "임금 전하께서 어떤 소원을 물으셨는지 궁금하오. 한양으로 가기 전에, 먼저 상황을 파악해야 할 것 같소.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "strike_pose",
+          "follow_up": "만덕이 결의에 찬 눈빛으로 주변을 둘러본다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "해남 객주 앞에 서서 김만덕을 기다리는 목사의 모습. 붉은 노을이 배경을 비춘다."
+         },
+         "scene_desc": "해남 객주 앞에 목사가 기다리고 있다. 늦은 오후, 해 질 녘의 고요한 분위기. illust_prompt: 해남 객주 앞에 서서 김만덕을 기다리는 목사의 모습."
+        }
+       ]
+      }
      },
      {
       "node": "@전주 전라감영",
       "action": "talk",
       "text": "전라감영이 역마와 숙식을 내어 준다. 감사가 웃는다. '섬 객주가 감영 손님이 되었구려.'",
-      "who": "npc:official:전라 감사"
+      "who": "npc:official:전라 감사",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이직원",
+         "role_type": "npc",
+         "text": "제주 큰 상인 김만덕 어른, 어서 오시오! 전라감영에 역마와 숙식을 내어 드렸으니, 편안히 쉴 곳으로 안내하겠소.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "전라감영의 화려한 문과 마당을 배경으로, 김만덕이 이직원에게 안내받는 모습이 그려진다."
+         },
+         "scene_desc": "전라감영의 웅장한 문이 열리고, 만덕은 정갈하게 꾸며진 마당에 들어선다. 따스한 햇살이 내리쬐고, 곳곳에 꽃나무가 심어져 있다."
+        },
+        {
+         "who": "npc:official:이직원",
+         "role_type": "npc",
+         "emotion": "warm",
+         "text": "짐마차와 가축은 맡겨 두었소.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "이직원이 밝은 표정으로 만덕을 맞이하며 안내한다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "목사님, 기다리게 해서 죄송합니다. 해남까지 오는 길은 험난했소. 임금 전하께서 소환하셨다니, 무슨 일이 생겼는지 궁금하오.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "nod",
+          "follow_up": "만덕이 허리를 숙여 목사에게 인사를 올린다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "만덕이 목사에게 깍듯이 인사하는 모습이 그려진다. 배경은 전라감영의 정원."
+         },
+         "scene_desc": "만덕은 조심스럽게 목사에게 다가가 정중하게 인사를 건넨다."
+        },
+        {
+         "line_id": "ln_04",
+         "who": "npc:official:이직원",
+         "role_type": "npc",
+         "text": "만덕 어른께서는 임금 전하의 부르심에 응하여, 한양으로 향하셔야 하오.",
+         "emotion": "neutral",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "이직원이 서류를 읽는 모습과, 만덕의 약간 놀란 표정이 함께 그려진다."
+         },
+         "scene_desc": "이직원은 중요한 서류를 꼼꼼히 확인하며 만덕에게 상황을 설명한다."
+        },
+        {
+         "who": "npc:official:이직원",
+         "role_type": "npc",
+         "emotion": "neutral",
+         "text": "출륙금지령(바다로 나가지 못하는 명령)이 있었지만, 전하께서 특별히 허락하셨다는 전갈이 왔소.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "shake_head",
+          "follow_up": "이직원이 서류를 펼쳐 내용을 확인하며 설명한다."
+         }
+        },
+        {
+         "line_id": "ln_06",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "임금 전하께서 어떤 소원을 물으셨는지 궁금하오. 한양으로 가기 전에, 먼저 상황을 파악해야 할 것 같소.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "strike_pose",
+          "follow_up": "만덕이 결연한 표정으로 주변을 둘러본다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "만덕이 주변을 살피며 생각에 잠긴 모습이 그려진다."
+         },
+         "scene_desc": "만덕은 주변을 경계하며, 임금 전하의 부르심에 담긴 의미를 되새긴다."
+        }
+       ]
+      }
      },
      {
       "node": "@공주 충청감영",
       "action": "minigame",
       "text": "충청감영에서 구휼 장부를 셈해 올린다(주판 산학).",
-      "minigame": "mg_abacus"
+      "minigame": "mg_abacus",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이직원",
+         "role_type": "npc",
+         "text": "만덕 어른께서는 충청감영에 도착하신 후, 곧바로 감영에서 내려온 나눔 장부를 셈해 올리셔야 하오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "김만덕이 장부를 받아 들고 심각한 표정으로 바라보는 모습. 배경은 빗방울이 맺힌 충청감영의 웅장한 건물."
+         },
+         "scene_desc": "공주 충청감영 내, 웅장한 건물 앞에 김만덕이 서 있다. 잔잔한 빗줄기가 감영의 기와를 촉촉하게 적시고 있다."
+        },
+        {
+         "who": "npc:official:이직원",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "백성들을 위한 곡식을 제대로 배분하는 것이 급선무이니, 부디 실수 없이 해 주시기 바라옵니다.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "이직원이 장부를 펼쳐 김만덕에게 건넨다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "알겠습니다. 백성들을 위한 일인 만큼, 꼼꼼하게 계산하여 정확한 장부를 셈해 올리겠습니다.",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "김만덕이 장부를 꼼꼼히 살펴보고, 결의에 찬 표정을 짓는다."
+         },
+         "scene_desc": "공주 충청감영 내, 웅장한 건물 앞에 김만덕이 서 있다. 잔잔한 빗줄기가 감영의 기와를 촉촉하게 적시고 있다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "determined",
+         "text": "제 실수가 있다면, 백성들에게 피해가 갈 수 있으니, 신중히 해야겠소.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "김만덕이 장부를 꼼꼼히 살펴본다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:official:이직원",
+         "role_type": "npc",
+         "text": "만덕 어른께서 장부를 셈해 올리시는 동안, 제가 옆에서 혹시 모를 실수를 막도록 돕겠소.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "이직원이 김만덕에게 격려의 말을 건네며, 그의 어깨를 토닥인다."
+         },
+         "scene_desc": "공주 충청감영 내, 웅장한 건물 앞에 김만덕이 서 있다. 잔잔한 빗줄기가 감영의 기와를 촉촉하게 적시고 있다."
+        },
+        {
+         "who": "npc:official:이직원",
+         "role_type": "npc",
+         "emotion": "warm",
+         "text": "부디 긴장하지 마시고, 평소처럼 침착하게 주판을 두드려 주시기 바랍니다.",
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "nod",
+          "follow_up": "이직원이 김만덕 옆으로 다가선다."
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "백성을 위한 일이니, 최선을 다해야겠소. 주판을 두드려, 셈이 틀리는 일이 없도록 신경 써야겠소.",
+         "emotion": "determined",
+         "reaction": {
+          "anim": "nod",
+          "follow_up": "김만덕이 주판을 만지작거리며 정신을 집중한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "김만덕이 주판을 바라보며, 깊은 생각에 잠긴 모습."
+         },
+         "scene_desc": "공주 충청감영 내, 웅장한 건물 앞에 김만덕이 서 있다. 잔잔한 빗줄기가 감영의 기와를 촉촉하게 적시고 있다."
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이직원",
+         "role_type": "npc",
+         "text": "만덕 어른께서 정확히 셈을 하셨구려! 덕분에 백성들을 돕는 일에 차질이 없겠소. 솜씨가 아주 훌륭하시구려!",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "이직원이 김만덕에게 칭찬을 건넨다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "이직원이 김만덕에게 칭찬하며 미소를 짓는다."
+         },
+         "scene_desc": "공주 충청감영 내, 웅장한 건물 앞에 김만덕이 서 있다. 잔잔한 빗줄기가 감영의 기와를 촉촉하게 적시고 있다."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이직원",
+         "role_type": "npc",
+         "text": "아쉬운 점이 있구려. 조금만 더 주의를 기울이시면, 완벽하게 셈을 할 수 있을 것이오. 다시 한 번 꼼꼼히 확인해 보시오.",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "shake_head",
+          "follow_up": "이직원이 김만덕에게 조용히 격려한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "김만덕이 실망한 표정으로 주판을 바라본다."
+         },
+         "scene_desc": "공주 충청감영 내, 웅장한 건물 앞에 김만덕이 서 있다. 잔잔한 빗줄기가 감영의 기와를 촉촉하게 적시고 있다."
+        }
+       ]
+      }
      }
     ]
    },
@@ -311,7 +947,83 @@
       "node": "@한양 경조",
       "action": "talk",
       "text": "평민은 임금을 뵐 수 없는 법. 조정은 만덕에게 내의원 의녀반수(醫女班首) 벼슬을 내려 대궐에 들게 한다. 정조가 말한다. '네가 한 일은 사내도 못 할 일이다.'",
-      "who": "npc:king_jeongjo:정조"
+      "who": "npc:king_jeongjo:정조",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이직원",
+         "role_type": "npc",
+         "text": "만덕 어른께서 한양에 도착하셨으니, 곧이어 임금 전하의 부르심을 받으시게 되오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "웅장한 문루와 붉은 기와지붕이 보이는 풍경."
+         },
+         "scene_desc": "한양 경조의 웅장한 문루. 깃발이 펄럭이고, 관리들의 웅성거리는 소리가 들린다. illust_prompt: 웅장한 문루와 붉은 기와지붕이 보이는 풍경."
+        },
+        {
+         "who": "npc:official:이직원",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "평민 신분으로는 감히 대궐에 들어갈 수 없으니, 마음가짐을 단단히 하셔야 하오.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "이직원이 만덕을 굳게 응시하며 경고한다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "전하의 부르심을 받았다는 것은, 제가 겪었던 일들이 그만큼 널리 알려졌다는 뜻이겠지요.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "만덕의 시선이 향하는 웅장한 대궐의 모습."
+         },
+         "scene_desc": "만덕은 긴장한 얼굴로 대궐로 향하는 길을 바라본다. illust_prompt: 만덕의 시선이 향하는 웅장한 대궐의 모습."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "warm",
+         "text": "백성을 위한 제 노력이 하늘에 닿아 임금 전하께까지 전해졌으니 감사할 따름입니다.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "만덕이 겸손한 미소를 짓는다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:official:이직원",
+         "role_type": "npc",
+         "text": "전하께서는 만덕 어른의 업적을 높이 평가하시어, 특별히 내의원 의녀반수(醫女班首) 벼슬을 내리시려 하오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "정문이 열리는 순간, 만덕의 얼굴에 긴장과 기대가 교차하는 모습."
+         },
+         "scene_desc": "만덕은 숨을 죽이고 대궐의 정문이 열리는 것을 기다린다. illust_prompt: 정문이 열리는 순간, 만덕의 얼굴에 긴장과 기대가 교차하는 모습."
+        },
+        {
+         "who": "npc:official:이직원",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "이는 평민에게 내려지는 매우 드문 영광이니, 잊지 마시고 긍휼을 가지셔야 하오.",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "nod",
+          "follow_up": "이직원이 엄숙하게 고개를 끄덕인다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "@개성부",
@@ -336,21 +1048,205 @@
          }
         }
        }
-      ]
+      ],
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:merchant:송상",
+         "role_type": "npc",
+         "text": "만덕 어른, 금강산으로 가는 길에 개성에 들르신 걸 환영하오.",
+         "emotion": "humorous",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "A bustling marketplace in Kaesong, filled with merchants and animals."
+         },
+         "scene_desc": "개성부 장터. 왁자지껄한 상인들의 목소리가 요란하며, 짐승 떼가 냄새를 풍긴다. illust_prompt: 개성부 장터의 활기찬 풍경을 담은 그림."
+        },
+        {
+         "who": "npc:merchant:송상",
+         "role_type": "npc",
+         "emotion": "humorous",
+         "text": "뭍 상인들은 만덕 어른께서 쓰시는 장부법이 매우 신통하다고 듣고, 배우고 싶어 합니다.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "송상이 왁자지껄한 개성 상인 무리에게 김만덕을 소개한다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "큰 상점을 꾸려 가며 장부를 챙기는 일은 매우 중요하오. 뭍 상인들도 장부 쓰는 데 어려움이 있다면, 도움을 드릴 수 있겠소.",
+         "emotion": "neutral",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "A bustling marketplace in Kaesong, filled with merchants and animals."
+         },
+         "scene_desc": "개성부 장터. 왁자지껄한 상인들의 목소리가 요란하며, 짐승 떼가 냄새를 풍긴다. illust_prompt: 개성부 장터의 활기찬 풍경을 담은 그림."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "neutral",
+         "text": "다만, 섬과 뭍의 시세 차이가 크니, 그 점을 잘 고려해야 할 것이오.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "김만덕이 주변을 둘러보며 상인들의 표정을 살핀다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:merchant:송상",
+         "role_type": "npc",
+         "text": "어른께선 섬 장부법을 쓰신다 들었소. 뭍에서는 사개치부법(四介治簿法)이라는 독자적인 장부법도 쓰인다오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "A bustling marketplace in Kaesong, filled with merchants and animals."
+         },
+         "scene_desc": "개성부 장터. 왁자지껄한 상인들의 목소리가 요란하며, 짐승 떼가 냄새를 풍긴다. illust_prompt: 개성부 장터의 활기찬 풍경을 담은 그림."
+        },
+        {
+         "who": "npc:merchant:송상",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "섬의 장부법과 뭍의 장부법, 둘 다 배워보면 더욱 도움이 될 것이구려.",
+         "reaction": {
+          "sfx": "se_drum_hit",
+          "anim": "shake_head",
+          "follow_up": "송상이 턱을 매만지며 고개를 젓는다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "@철원도호부",
       "action": "talk",
-      "text": "철원을 지나 단발령에 오르자 구름 사이로 금강산 봉우리가 펼쳐진다. 재상 채제공은 훗날 이 여정을 「만덕전」에 적었다."
+      "text": "철원을 지나 단발령에 오르자 구름 사이로 금강산 봉우리가 펼쳐진다. 재상 채제공은 훗날 이 여정을 「만덕전」에 적었다.",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:scholar:이정",
+         "role_type": "npc",
+         "text": "흐음, 철원 고을에 도착했소. 금강산으로 가는 길은 험난하오나, 풍광은 으뜸이오.",
+         "emotion": "surprised",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "구름 사이로 드러난 금강산의 봉우리와 철원도호부의 풍경을 담은 그림. 주인공과 이정이 함께 풍경을 감상하고 있다."
+         },
+         "scene_desc": "구름이 걷히고 금강산의 웅장한 봉우리가 눈앞에 펼쳐진다. 맑은 공기가 폐부를 가득 채운다."
+        },
+        {
+         "who": "npc:scholar:이정",
+         "role_type": "npc",
+         "emotion": "surprised",
+         "text": "이 고갯길에서 바라보는 금강산 자락의 기운이 참으로 장대하구려.",
+         "reaction": {
+          "sfx": "se_wind_soft",
+          "anim": "shake_head",
+          "follow_up": "이정이 주변 풍경을 둘러보며 감탄한다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "금강산의 기운이 대단하오. 저 역시 백성과 이웃을 위해 험난한 여정을 끝까지 걸어가려 하오.",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "구름 사이로 드러난 금강산의 봉우리와 철원도호부의 풍경을 담은 그림. 주인공이 이정에게 질문하고 있다."
+         },
+         "scene_desc": "구름이 걷히고 금강산의 웅장한 봉우리가 눈앞에 펼쳐진다. 맑은 공기가 폐부를 가득 채운다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "determined",
+         "text": "혹시, 이 길에 대해 알고 계신 게 있소?",
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "nod",
+          "follow_up": "주인공이 이정에게 다가가 질문한다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:scholar:이정",
+         "role_type": "npc",
+         "text": "만덕전의 주인공은 뛰어난 경영 수완과 지혜로 큰 성공을 거두었소. 특히 장부 챙기는 일에 능숙했다고 하오.",
+         "emotion": "neutral",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "구름 사이로 드러난 금강산의 봉우리와 철원도호부의 풍경을 담은 그림. 이정이 주인공을 지그시 바라보고 있다."
+         },
+         "scene_desc": "구름이 걷히고 금강산의 웅장한 봉우리가 눈앞에 펼쳐진다. 맑은 공기가 폐부를 가득 채운다."
+        },
+        {
+         "who": "npc:scholar:이정",
+         "role_type": "npc",
+         "emotion": "neutral",
+         "text": "혹시, 상인으로서 장부에 관심이 많으신가 보시오?",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "이정이 주인공을 곰곰이 살펴보며 말을 이어간다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "@금강산 구룡폭",
       "action": "talk",
-      "text": "구룡폭 앞. '섬 여인이 금강산을 본 것은 만덕이 처음'이라 했다. 만덕은 바다 쪽을 돌아본다. 객주의 문은 여전히 열려 있다."
+      "text": "구룡폭 앞. '섬 여인이 금강산을 본 것은 만덕이 처음'이라 했다. 만덕은 바다 쪽을 돌아본다. 객주의 문은 여전히 열려 있다.",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "구룡폭 앞. '섬 여인이 금강산을 본 것은 만덕이 처음'이라 했다. 만덕은 바다 쪽을 돌아본다. 객주의 문은 여전히 열려 있다."
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "비바람이 잦아든 제주목 큰 상점 나무 계단 아래 돌멩이 밑에, 고사리손으로 꾹꾹 눌러 쓴 편지 한 장이 놓여 있다.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "follow_up": "말없이 남은 감사 — 구해진 아이의 삐뚤빼뚤한 닥종이 편지"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "「만덕 아주머니께. 배가 늦게 와서 배고팠지만, 따뜻한 죽을 먹고 엄마가 다시 웃었어요. 다음에는 예쁜 조개를 주워 올게요.」",
+         "emotion": "warm"
+        }
+       ]
+      }
      }
     ]
    }
-  ]
+  ],
+  "emotional_theme": "제주 흉년과 거친 뱃길 속에서 작은 밥 한 그릇과 나눔으로 이웃의 삶을 일으킨 김만덕의 이야기",
+  "unspoken_thanks_prop": {
+   "prop_id": "prop_reg_jeju_mandeok_letter",
+   "trigger": "제주목 객주(물건을 사고팔고 머물던 옛 상점) 구휼 후 며칠 뒤 계단 아래에서 발견",
+   "item_name": "구해진 아이의 삐뚤빼뚤한 닥종이 편지",
+   "scene_desc": "비바람이 잦아든 제주목 객주 나무 계단 아래 돌멩이 밑에, 고사리손으로 꾹꾹 눌러 쓴 편지 한 장이 놓여 있다.",
+   "content": "만덕 아주머니께. 배가 늦게 와서 배고팠지만, 따뜻한 죽을 먹고 엄마가 다시 웃었어요. 다음에는 예쁜 조개를 주워 올게요."
+  }
  },
  "tutorial": [
   {
@@ -532,14 +1428,221 @@
         "money_mult": 1.2
        }
       }
-     ]
+     ],
+     "dialogue": {
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:official:주교사",
+        "role_type": "npc",
+        "text": "을묘년(1795) 윤월에, 임금께서 어머머나 혜경궁(옛 대비)의 회갑을 기념하여 화성(화성) 현륭원(옛 임금의 덕을 기리는 곳)으로 행차하시려 하오.",
+        "emotion": "serious",
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "배다리 공사를 돕는 백성들과 지시를 내리는 주교사의 모습이 담긴 그림. 배경에는 화성으로 향하는 행렬이 보인다."
+        },
+        "scene_desc": "노량진 나루, 널판지 더미와 밧줄이 어지럽게 널려 있고, 수많은 백성들이 배다리 공사를 구경하고 있다. 날씨는 맑고 따뜻하다."
+       },
+       {
+        "who": "npc:official:주교사",
+        "role_type": "npc",
+        "emotion": "serious",
+        "text": "노량진 나루에 배다리를 놓아야 임금님 수라상과 물건을 옮길 수 있소.",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "주교사가 땀을 닦으며 주변을 살핀다."
+        }
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:official:주교사",
+        "role_type": "npc",
+        "text": "허나 일손이 부족하오! 짐승만도 못한 백성들이 꾀병을 앓는 척하며 도망가니, 어찌 이 난관을 헤쳐나갈 수 있을까?",
+        "emotion": "angry",
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주교사의 날카로운 눈빛과 만덕의 당황한 표정을 클로즈업한 그림."
+        },
+        "scene_desc": "주변 백성들의 시선이 만덕에게 쏠리고, 긴장감이 감돈다."
+       },
+       {
+        "who": "npc:official:주교사",
+        "role_type": "npc",
+        "emotion": "angry",
+        "text": "젊고 튼튼한 만덕(주인공) 젊은이, 거들겠소?",
+        "reaction": {
+         "sfx": "se_drum_hit",
+         "anim": "shake_head",
+         "follow_up": "주교사가 만덕을 쏘아보며 짜증 섞인 목소리로 외친다."
+        }
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "주교사님 말씀대로, 백성들의 어려움을 돕는 것이 만덕의 도리이옵니다.",
+        "emotion": "determined",
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "만덕이 널판지 더미를 향해 힘차게 걸어가는 모습이 역동적으로 묘사된 그림."
+        },
+        "scene_desc": "만덕의 활기찬 모습에 주변 백성들의 얼굴에 미소가 번진다."
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "emotion": "determined",
+        "text": "튼튼한 팔다리 좀 쓸려니, 널판과 밧줄을 날라 배다리 놓는 일에 거들겠습니다!",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "만덕이 주교사에게 허리를 숙여 인사한다."
+        }
+       }
+      ]
+     }
     },
     {
      "node": "@수원화성",
      "action": "minigame",
      "who": "npc:official:장용영 군관",
      "text": "화성 행궁 봉수당에서 혜경궁 회갑 잔치(봉수당 진찬)가 열린다. 잔치 음악의 장단을 맞춰 거든다.",
-     "minigame": "mg_jeonggan"
+     "minigame": "mg_jeonggan",
+     "dialogue": {
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:official:주교사:이정",
+        "role_type": "npc",
+        "text": "만덕(주인공) 소년, 드디어 수원화성에 도착했소!",
+        "emotion": "serious",
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "화려한 봉수당 내부, 연주자들이 악기를 연주하고, 만덕이 긴장한 표정으로 음악에 집중하는 모습."
+        },
+        "scene_desc": "화성행궁 봉수당, 화려한 장식과 음악 소리가 가득한 공간. 웅장한 규모에 압도되는 듯한 느낌을 준다."
+       },
+       {
+        "who": "npc:official:주교사:이정",
+        "role_type": "npc",
+        "emotion": "serious",
+        "text": "혜경궁(옛 대비) 회갑 진찬(음식을 차리는 것)을 위해 봉수당에서 음악회가 열리는데, 그 장단을 맞추는 일을 맡아야 한다오.",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "이정이 만덕을 꼼꼼히 살펴보며 짐짓 걱정하는 표정을 짓는다."
+        }
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "주교사님, 걱정 마옵소서.",
+        "emotion": "determined",
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "화려한 봉수당 내부, 연주자들이 악기를 연주하고, 만덕이 자신감 넘치는 표정으로 악기를 향해 손을 뻗는 모습."
+        },
+        "scene_desc": "화성행궁 봉수당, 화려한 장식과 음악 소리가 가득한 공간. 웅장한 규모에 압도되는 듯한 느낌을 준다."
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "emotion": "determined",
+        "text": "만덕은 어릴 적부터 잽이(풍물놀이)를 즐겨 연주하며 듣기 좋은 음악을 익혔으니, 훌륭한 음악으로 혜경궁(옛 대비)을 즐겁게 해 드리겠습니다!",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "strike_pose",
+         "follow_up": "만덕이 자신감 넘치는 표정으로 악기를 향해 손을 뻗는다."
+        }
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:official:주교사:이정",
+        "role_type": "npc",
+        "text": "좋소! 그럼, 음악 장단을 맞춰 보시오. 혜경궁(옛 대비)께 훌륭한 선물을 드리려면, 실수를 하나라도 내면 안 된다오. 잘 부탁하겠소!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "이정이 만덕의 어깨를 툭 치며 격려한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "화려한 봉수당 내부, 연주자들이 악기를 연주하고, 이정이 만덕에게 조언하는 모습."
+        },
+        "scene_desc": "화성행궁 봉수당, 화려한 장식과 음악 소리가 가득한 공간. 웅장한 규모에 압도되는 듯한 느낌을 준다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "혜경궁(옛 대비)을 즐겁게 해드려야 하오니, 마음을 다잡고 장단에 집중해야겠소. 만만치 않은 일이지만, 최선을 다하겠소!",
+        "emotion": "determined",
+        "reaction": {
+         "anim": "nod",
+         "follow_up": "만덕이 깊게 숨을 들이쉬며 악기를 꽉 잡는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "만덕이 악기를 꽉 쥐고 집중하는 모습."
+        },
+        "scene_desc": "화성행궁 봉수당, 음악 시작 전 긴장된 분위기."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:official:주교사:이정",
+        "role_type": "npc",
+        "text": "훌륭하오! 만덕 소년 덕분에 혜경궁(옛 대비)께서도 크게 만족하신다오. 정말 대단하구려!",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "이정이 만덕의 어깨를 툭 치며 칭찬한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "만덕의 성공적인 연주에 혜경궁이 미소를 짓는 모습."
+        },
+        "scene_desc": "음악 성공 후, 혜경궁의 미소와 함께 칭찬이 가득한 분위기."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:official:주교사:이정",
+        "role_type": "npc",
+        "text": "괜찮소. 다시 한 번 해 보시오. 혜경궁(옛 대비)께서는 끈기를 아끼신다오. 실수에 좌절하지 말고, 다시 도전해 보시오!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "shake_head",
+         "follow_up": "이정이 만덕의 어깨를 토닥이며 용기를 북돋아준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "만덕이 실패에 좌절하지 않고 다시 악기를 잡는 모습."
+        },
+        "scene_desc": "음악 실패 후, 만덕의 긴장된 표정과 이정의 격려."
+       }
+      ]
+     }
     }
    ],
    "deadline_days": 8,

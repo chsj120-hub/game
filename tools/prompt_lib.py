@@ -57,10 +57,53 @@ KIND_TAIL = {
 }
 
 # ── 복식 고증 ────────────────────────────────────────────────
+# 구조 해부형 기본 복식(2026-12-06): FLUX.2 Klein 은 'hanbok' 한 단어만으론 기모노·한푸로 새기 쉬워
+# 부위별 이름·모양·재질을 풀어 쓴다. Klein 은 CFG 1(negative 미사용)이라 '피할 것'도 긍정문 끝에 짧게 붙인다.
+HANBOK_F = ("authentic Korean hanbok: a short cropped jeogori jacket ending high above the waist, narrow curved sleeves, "
+            "white dongjeong collar strip on a V-shaped overlapping neckline, long goreum ribbon tied in a bow at the chest; "
+            "a high-waisted voluminous bell-shaped chima skirt from just under the arms to the floor, natural silk sheen, "
+            "no kimono sleeves, no obi belt, no Chinese qipao collar")
+HANBOK_M = ("authentic Joseon Korean menswear: white jeogori jacket and wide baji trousers tied at the ankles with daenim bands, "
+            "long overcoat with narrow sleeves, straight V-shaped overlapping collar with a white dongjeong strip and a thin tie at the chest, "
+            "crisp linen texture, no kimono, no Chinese hanfu wide sleeves, no hakama")
+GAT = ("black gat hat: a wide flat round brim of fine see-through horsehair weave with a small tall cylindrical crown, "
+       "tied under the chin with a long bead string")
+ANCIENT = ("ancient Korean Three Kingdoms clothing as in Goguryeo tomb murals: hip-length jacket wrapped left over right and belted at the waist, "
+           "colored trim on cuffs, hem and collar, wide trousers gathered at the ankle, no Chinese hanfu, no kimono")
+COSTUME_BASE = {   # 인물 복식 → 기본 복식(덧붙임). 없으면 덧붙이지 않음(괴물·신화 등)
+    **{k: HANBOK_F for k in ("innkeeper", "noblewoman", "commoner_woman", "maiden", "gisaeng", "jeju_merchant_woman")},
+    **{k: HANBOK_M for k in ("scholar", "merchant", "laborer", "hunter", "boatman", "outlaw", "yangban_poor", "eosa", "dosa", "male_disguise")},
+    **{k: ANCIENT for k in ("goguryeo", "baekje", "silla", "silla_sea")},
+}
+COSTUME_GAT = {"scholar", "outlaw", "yangban_poor", "eosa", "male_disguise"}
+# 머리 모양(2026-12-06 사용자 지적: 단발·현대 머리 많음) — 조선 남자 상투+망건, 기혼 여자 쪽머리+비녀, 처녀 땋은 머리+댕기
+HAIR_M = ("hair tied up in a sangtu topknot on the crown, held by a black horsehair manggeon headband around the forehead, "
+          "no short hair, no modern haircut")
+HAIR_F = ("hair parted in the middle, pulled back into a low jjok bun at the nape fixed with a long binyeo hairpin, "
+          "no short hair, no modern hairstyle")
+HAIR_GIRL = "hair in a single long back braid tied with a red daenggi ribbon, no short hair"
+HAIR = {**{k: HAIR_M for k in ("scholar", "merchant", "laborer", "hunter", "boatman", "outlaw", "yangban_poor", "eosa", "dosa",
+                              "civil_official", "military", "tiger_hunter", "royal_scholar", "king", "goryeo", "underworld")},
+        **{k: HAIR_F for k in ("innkeeper", "noblewoman", "commoner_woman", "jeju_merchant_woman")},
+        "maiden": HAIR_GIRL}
+
+
+def costume_full(key: str) -> str:
+    """COSTUME[key] + 구조 해부형 기본 복식(+갓)"""
+    base = COSTUME.get(key, "")
+    if key in COSTUME_GAT:
+        base += ", " + GAT
+    if key in COSTUME_BASE:
+        base += "; " + COSTUME_BASE[key]
+    if key in HAIR:
+        base += "; " + HAIR[key]
+    return base
+
+
 COSTUME = {
     "civil_official": "Joseon civil official in black dallyeong robe with round collar and crane rank badge (hyungbae), black samo winged hat, gakdae belt",
     "scholar":        "Joseon seonbi scholar in white or pale jade dopo overcoat with tie sash, black horsehair gat hat with wide brim, beoseon socks",
-    "military":       "Joseon military officer in dark blue cheollik pleated robe, jeollip felt hat with feather and beads, dongae quiver and hwando sword at the waist",
+    "military":       "Joseon military officer in a dark blue cheollik: a long robe with narrow sleeves, a waist seam and a densely pleated skirt below the waist, tied with a cloth belt; black jeollip felt hat with a round brim, a low rounded crown, a red tassel and a peacock feather; hwando sword at the waist, no modern uniform, no Japanese armor",
     "tiger_hunter":   "Joseon tiger-hunting elite soldier (chakho gapsa) in cheollik robe with leg wraps, jeollip hat, bow and spear",
     "monk":           "Korean Buddhist monk with shaved head, grey jangsam robe with a red-brown kasaya over the left shoulder, wooden prayer beads",
     "dosa":           "Korean Taoist hermit in white hakchangui robe with black trim, bokgeon cloth cap, crane-feather fan",
@@ -88,7 +131,7 @@ COSTUME = {
     "yangban_poor":   "impoverished Joseon scholar in patched worn dopo robe, battered gat hat",
     "celestial":      "Joseon novel protagonist of celestial origin, white robe with cloud patterns, jade hairpin, faint aura",
     "jeju_merchant_woman": "late 18th-century Jeju island merchant woman in her fifties, white cotton jeogori and dark chima with a Jeju galot (persimmon-dyed) apron, hair in a low jjok bun with a plain wooden binyeo, calm resolute face, holding an abacus and a ledger",
-    "king":           "early Joseon king in red gonryongpo robe with gold five-clawed dragon roundels on chest and shoulders, black ikseongwan hat, jade belt",
+    "king":           "early Joseon king in red gonryongpo robe with gold five-clawed dragon roundels on chest and shoulders, small black silk royal cap with no brim at all, shaped like a short two-tiered dome that covers only the topknot, two little upright rounded flaps at the back, forehead and ears uncovered, jade belt",
     "silla_sea":      "Unified Silla maritime commander of the 9th century, Silla-style robe with leather lamellar vest, topknot under a cloth headband, harbor and trade ships behind",
     "eosa":           "Joseon royal secret inspector (amhaeng eosa) in shabby dopo robe hiding a horse tablet (mapae), torn gat hat",
 }

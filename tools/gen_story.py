@@ -804,8 +804,11 @@ def main():
         "mg_variants": merged["mg_variants"],
         "minigames": [HQ],
         # 대사 쉬운 말 사전(docs/대사_작성_지침.md · data_src/story/dialogue_rules.json) — 대사 줄 glossary_refs 가 가리킴, 대화창 아래 풀이로 표시
-        "glossary": json.loads((STORY / "dialogue_rules.json").read_text(encoding="utf-8"))["language_rules"]["hanja_to_easy_korean"]
-        if (STORY / "dialogue_rules.json").exists() else {},
+        # + Gemini 원고의 쉬운 말(glossary_gemini.json, 기본 사전에 없는 말만) — 사전 경고는 기본 사전 낱말만 검사
+        "glossary": {**(json.loads((STORY / "glossary_gemini.json").read_text(encoding="utf-8")).get("glossary", {})
+                        if (STORY / "glossary_gemini.json").exists() else {}),
+                     **(json.loads((STORY / "dialogue_rules.json").read_text(encoding="utf-8"))["language_rules"]["hanja_to_easy_korean"]
+                        if (STORY / "dialogue_rules.json").exists() else {})},
     }
     save("24_story.json", out)
     cnt = {k: len(v) for k, v in narr.items()}

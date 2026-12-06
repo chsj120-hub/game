@@ -6,6 +6,7 @@
   python tools/ollama_dialogue.py quest q_… --only intro                 한 장면만(intro | outro | step:2)
   python tools/ollama_dialogue.py scenario sc_jeju_mandeok [--chapter 1] 시나리오 메인 장·단계 대사 + 상황별 대사 초안
   python tools/ollama_dialogue.py scenario ev_jeolla_byeokgolje          이벤트(시나리오 파일의 events) 단계 대사
+  python tools/ollama_dialogue.py batch --all-scenarios                  모든 시나리오·이벤트의 빈 단계·상황별 대사(퀘스트 제외)
   python tools/ollama_dialogue.py batch --region MAP_17                  권역의 빈 곳 전부(퀘스트 장면·시나리오/이벤트 단계·상황별 대사) 초안 + 자동 fix
   python tools/ollama_dialogue.py quest|scenario <id> --missing          이미 확장 대사가 있는 장면은 건너뜀
   python tools/ollama_dialogue.py show <id>                              초안 읽기(대사만)
@@ -29,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA, SRC  # noqa: E402
 
 DRAFTS = SRC / "story" / "ai_drafts"
+LOCAL_FILL = SRC / "story" / "local_fill"   # 가져오기가 다시 만드는 시나리오 파일에 넣은 로컬 AI 대사 보관
 BUILD_OUT = SRC / "story" / "build_out"
 SCEN = SRC / "scenarios"
 RULES = json.loads((SRC / "story" / "dialogue_rules.json").read_text(encoding="utf-8"))
@@ -521,6 +523,16 @@ def cmd_accept(a):
             if st.get(k):
                 node[k] = st[k]
     f.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if d.get("_pack") or f.name.startswith("_"):   # 가져오기가 다시 만드는 파일 → 보완층에도 기록(Gemini 대사가 없는 칸에만 다시 얹힘)
+        LOCAL_FILL.mkdir(parents=True, exist_ok=True)
+        lf = LOCAL_FILL / f"{a.id}.json"
+        keep = json.loads(lf.read_text(encoding="utf-8")) if lf.exists() else {"_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음", "stages": {}}
+        for st in doc["stages"]:
+            pth = st["path"]
+            key = f"main:{pth[2]}:{pth[4]}" if pth[0] == "main" else f"event:{d['events'][pth[1]]['id']}:{pth[3]}"
+            keep["stages"][key] = {k: st[k] for k in ("lines", "minigame_dialogue", "battle_dialogue", "deliver_dialogue") if st.get(k)}
+        lf.write_text(json.dumps(keep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"   + 보완층 {lf.relative_to(SRC.parent)} (Gemini 재가져오기 후에도 유지)")
     print(f"→ {f.relative_to(SRC.parent)} 단계 {len(doc['stages'])}개 반영. 확인: python tools/run_pipeline.py --fast")
 
 
@@ -540,9 +552,19 @@ def jeju_like(region):
     return out
 
 
+def all_scenario_ids():
+    out = []
+    for f in sorted(SCEN.glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if (d.get("scenario") or {}).get("id"):
+            out.append(d["scenario"]["id"])
+        out += [ev["id"] for ev in d.get("events") or [] if ev.get("id")]
+    return out
+
+
 def cmd_batch(a):
     """권역 하나의 빈 곳 채우기: 확장 대사 없는 퀘스트 장면 + 대사 없는 시나리오·이벤트 단계(+상황별 대사) → 초안 + 자동 fix 1회"""
-    region = a.region or sys.exit("--region MAP_17 처럼 권역을 주세요")
+    region = a.region or ("MAP_00" if a.all_scenarios else sys.exit("--region MAP_17 처럼 권역을 주세요 (또는 --all-scenarios)"))
     num = region.split("_")[1]
     def in_region(q):   # 권역 조건이 있으면 그것, 없으면 동선 절반 이상이 그 권역
         r = (q.get("avail") or {}).get("region")
@@ -551,6 +573,8 @@ def cmd_batch(a):
     qs = [q["id"] for q in STORY["quests"] if in_region(q)]
     qs = [q for q in qs if f"quest:{q}" in STORY["narratives"]]
     targets = [("quest", q) for q in qs] + [("scenario", t) for t in jeju_like(region)]
+    if a.all_scenarios:   # 권역 대신 모든 시나리오 메인·이벤트의 빈 단계·상황별 대사
+        targets = [("scenario", t) for t in all_scenario_ids()]
     print(f"[batch {region}] 퀘스트 {len(qs)} · 시나리오/이벤트 {len(targets) - len(qs)} — 모델 {a.model}", flush=True)
     done = []
     for kind, tid in targets:
@@ -591,6 +615,7 @@ def main():
     ap.add_argument("--temp", type=float, default=0.6)
     ap.add_argument("--missing", action="store_true", help="확장 대사가 이미 있는 장면·단계는 건너뜀(빈 곳만)")
     ap.add_argument("--no-fix", action="store_true", help="batch: 자동 fix 생략")
+    ap.add_argument("--all-scenarios", action="store_true", help="batch: 권역 대신 모든 시나리오·이벤트의 빈 곳")
     a = ap.parse_args()
     if a.cmd not in ("list", "batch") and not a.id:
         sys.exit("id 가 필요합니다")

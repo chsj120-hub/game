@@ -86,7 +86,7 @@ func _run() -> void:
 	check(intro.size() == 4 and String(intro[0].get("line_id", "")) == "ln_01" and nv.get("intro", {}).has("choices"), "원고(build_out) 도입 대사 반영 · 선택지 유지")
 	var ln3: Dictionary = intro[2] if intro.size() > 2 else {}
 	check("바위에 새긴 글" in DS.glossary_note(ln3), "쉬운 말 풀이(glossary_refs 마애명문)")
-	check(DS.sfx_key("se_wind_chime") == "discover_gong" and DS.sfx_key("se_footstep_light") == "step", "음원 없는 se_* → 낱말로 비슷한 효과음")
+	check(DS.sfx_key("se_wind_chime") == "se_wind_chime" and DS.sfx_key("se_temple_bell") == "discover_gong" and DS.sfx_key("se_stone_step") == "step", "전용 se_* 직접 재생 · 미제작 se_* → 낱말로 비슷한 효과음")
 
 	print("[DLG] 결과: ", "실패" if fail else "통과")
 	quit(1 if fail else 0)

@@ -700,6 +700,8 @@ def check_fx(fx, wc):
 # ---- 확장 대사 줄(docs/대사_작성_지침.md) — tools/scenario_lib.py LINE_* 와 같은 값
 LINE_KEYS = {"line_id", "who", "role_type", "text", "emotion", "reaction", "illust", "scene_desc", "glossary_refs"}
 GLOSSARY = STORY.get("glossary", {})   # data_src/story/dialogue_rules.json 쉬운 말 사전
+_rules = ROOT / "data_src" / "story" / "dialogue_rules.json"
+GLOSSARY_BASE = json.loads(_rules.read_text(encoding="utf-8"))["language_rules"]["hanja_to_easy_korean"] if _rules.exists() else GLOSSARY   # 풀이 없이 쓰면 경고하는 낱말(기본 사전만)
 SFX_TODO = set()   # 아직 음원이 없는 대사 효과음 se_* (런타임은 이름의 낱말로 비슷한 기존 음원을 씀)
 EMOTIONS = {"neutral", "warm", "serious", "determined", "surprised", "humorous", "sad", "angry"}
 ROLE_TYPES = {"npc", "companion", "boss", "hero", "narration"}
@@ -710,6 +712,7 @@ SITUATIONAL = {"minigame_dialogue": {"before", "on_success", "on_fail"}, "battle
 enemy_ids = {e["id"] for e in S["enemies"]}
 _exc = ROOT / "data_src" / "story" / "illust_exceptions.json"
 ILLUST_EXC = json.loads(_exc.read_text(encoding="utf-8")).get("quests", {}) if _exc.exists() else {}   # 사람이 허용한 선별 기준 밖 퀘스트
+FINAL_PROMO = {p["id"] for c in S["companions"] for p in c.get("promotion", []) if int(p.get("tier", 0)) == int(c.get("max_tier", 5))}
 ILLUSTS = {}   # illust_id → (프롬프트, 장면 설명, 위치) — gen_asset_manifest 가 같은 규칙으로 모음
 n_line_ext = 0
 
@@ -797,11 +800,13 @@ def check_line(ln, w):
     for g in refs:
         if g not in GLOSSARY:
             E(f"{w}: glossary_refs '{g}' 가 쉬운 말 사전(data_src/story/dialogue_rules.json)에 없음")
-        elif f"{g}(" not in text:
+        elif not re.search(rf"{re.escape(g)}[가-힣]{{0,2}}\(", text):
             W(f"{w}: '{g}' 첫 등장은 '{g}(풀이)' 형식으로")
     if set(ln) - {"who", "text"}:
-        for g, easy in GLOSSARY.items():
-            if g in text and g not in refs and f"{g}(" not in text:
+        for g, easy in GLOSSARY_BASE.items():
+            # 앞글자가 한글인 무관한 단어 내부('시선도' 등)와 '제자리' 오탐을 제외하고 검사
+            pat = r"(?<![가-힣])제자(?!리)" if g == "제자" else rf"(?<![가-힣]){re.escape(g)}"
+            if re.search(pat, text) and g not in refs and not re.search(rf"{re.escape(g)}[가-힣]{{0,2}}\(", text):
                 W(f"{w}: 어려운 말 '{g}' → '{easy}' 로 바꾸거나 '{g}({easy})' + glossary_refs")
 
 
@@ -884,7 +889,7 @@ for key, nv in STORY.get("narratives", {}).items():
     check_situational(nv, w)
     # 하이라이트 일러스트 선별: 퀘스트 서사는 5등급 전설 · 동료 영입(q_cp_*)만
     qrow = next((q for q in STORY.get("quests", []) if q["id"] == key[6:]), {})
-    ok_il = key[6:].startswith("q_cp_") or (qrow.get("type") == "lore" and int(qrow.get("tier", 0)) >= 5)         or key[6:] in ILLUST_EXC
+    ok_il = key[6:].startswith("q_cp_") or (qrow.get("type") == "lore" and int(qrow.get("tier", 0)) >= 5)         or key[6:] in ILLUST_EXC         or key[6:] in FINAL_PROMO   # 동료 마지막 승급(서사 완성) — Gemini 원고 기준
     if not ok_il:
         for part, sc_ in [("intro", nv.get("intro")), ("outro", nv.get("outro"))] + [(f"steps[{i}]", s_) for i, s_ in enumerate(nv.get("steps", []))]:
             for ln in (sc_ or {}).get("lines", []):

@@ -1,0 +1,593 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "main:0:1": {
+   "deliver_dialogue": {
+    "on_hand_over": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:장기",
+      "role_type": "npc",
+      "text": "김유신 화랑, 드디어 비단 제물이 도착했구려! 대왕암에 올릴 제물이라니, 짐으로서 경건하게 받아들여야겠소.",
+      "emotion": "warm",
+      "reaction": {
+       "anim": "nod",
+       "follow_up": "장기 진 노인이 허리를 숙여 비단 제물을 정중하게 받는다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "붉은 노을 아래 낡은 옷을 입은 노인이 비단 제물을 받으며 경건한 표정을 짓고 있다."
+      },
+      "scene_desc": "장기 진 마을 입구, 해 질 녘 붉은 노을이 든 하늘 아래 노인이 기다리고 있다."
+     }
+    ],
+    "on_complete": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:장기",
+      "role_type": "npc",
+      "text": "화랑의 정성에 깊이 감사하오. 대왕암에서 뵙겠습니다. 부디 무사히 도착하시구려.",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "노인이 허리를 숙여 다시 한번 감사의 인사를 전한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "노인이 김유신을 배웅하며 희미한 미소를 짓고 있다."
+      },
+      "scene_desc": "장기 진 마을 입구, 노인이 김유신을 바라보며 작별 인사를 한다."
+     }
+    ]
+   }
+  },
+  "main:1:1": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "만파식적의 울림을 온전히 담아내려면, 문무대왕의 정신을 이어받아야겠소. 맹세하오!",
+      "emotion": "determined",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "strike_pose",
+       "follow_up": "주인공이 오른손을 굳게 쥐며 결의에 찬 눈빛을 보인다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공이 만파식적을 든 채 비를 맞으며 힘차게 울부짖는 모습."
+      },
+      "scene_desc": "대왕암의 웅장한 기암과 푸른 동해가 눈 앞에 펼쳐진다. 빗방울이 뺨을 스친다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:monk:불국사 스님",
+      "role_type": "npc",
+      "text": "훌륭하오! 만파식적의 울림이 천하를 진정시키는 힘을 지녔구려. 왕의 뜻을 잘 이었소.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_wave_soft",
+       "anim": "nod",
+       "follow_up": "스님이 미소를 지으며 주인공의 어깨를 토닥인다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "만파식적의 울림에 감탄하는 스님과 주인공의 모습."
+      },
+      "scene_desc": "만파식적의 울림이 대왕암 일대를 가득 채우고, 빗줄기가 잦아든다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:monk:불국사 스님",
+      "role_type": "npc",
+      "text": "괜찮소. 만파식적의 울림은 쉽게 얻어지는 것이 아니오. 다시 한번 마음을 다잡고 도전해 보시오.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "shake_head",
+       "follow_up": "스님이 차분하게 주인공을 바라보며 격려한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "실패에 좌절하지 않고 다시 도전하는 주인공의 모습."
+      },
+      "scene_desc": "만파식적의 울림이 불안정하게 흔들리고, 빗줄기가 더욱 거세진다."
+     }
+    ]
+   }
+  },
+  "main:2:1": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:scholar:이정",
+     "role_type": "npc",
+     "text": "영웅이시여, 드디어 반구대 암각화(바위에 새긴 그림) 앞에 도착했소.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "붉은 노을 아래, 반구대 암각화의 고래 그림이 돋보이는 풍경화. 김유신이 암각화를 응시하는 모습."
+     },
+     "scene_desc": "울산 대곡리 반구대 암각화 앞, 해 질 녘 붉은 노을이 고분 유적을 비춘다. 묘하게 웅장한 분위기."
+    },
+    {
+     "who": "npc:scholar:이정",
+     "role_type": "npc",
+     "emotion": "serious",
+     "text": "가야의 철기와 함께 고대인의 염원이 새겨진 이곳은 신라의 번영을 기원하는 중요한 장소이니, 신중히 탁본을 새겨야 하오.",
+     "reaction": {
+      "sfx": "se_paper_rustle",
+      "anim": "nod",
+      "follow_up": "이정이 암각화를 가리키며 경건하게 말한다."
+     }
+    },
+    {
+     "line_id": "ln_03",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "이학도, 말씀하신 대로 신중히 탁본을 새겨, 후세에 이 고대의 흔적을 길이 전하도록 하겠습니다.",
+     "emotion": "determined",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "붉은 노을 아래, 반구대 암각화의 고래 그림이 돋보이는 풍경화. 김유신이 암각화를 응시하는 모습."
+     },
+     "scene_desc": "울산 대곡리 반구대 암각화 앞, 해 질 녘 붉은 노을이 고분 유적을 비춘다. 묘하게 웅장한 분위기."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "determined",
+     "text": "가야인의 염원이 담긴 이곳의 의미를 잊지 않겠습니다.",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "nod",
+      "follow_up": "주인공이 암각화를 향해 고개를 끄덕인다."
+     }
+    },
+    {
+     "line_id": "ln_05",
+     "who": "npc:scholar:이정",
+     "role_type": "npc",
+     "text": "탁본을 뜨는 과정은 쉽지 않소. 암각화의 섬세한 선을 그대로 옮겨야 하니, 집중력을 잃지 마시오.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "붉은 노을 아래, 반구대 암각화의 고래 그림이 돋보이는 풍경화. 김유신이 암각화를 응시하는 모습."
+     },
+     "scene_desc": "울산 대곡리 반구대 암각화 앞, 해 질 녘 붉은 노을이 고분 유적을 비춘다. 묘하게 웅장한 분위기."
+    },
+    {
+     "who": "npc:scholar:이정",
+     "role_type": "npc",
+     "emotion": "serious",
+     "text": "가야인의 혼이 깃든 그림을 조심스레 새겨야 하오.",
+     "reaction": {
+      "sfx": "se_wind_chime",
+      "anim": "nod",
+      "follow_up": "이정이 주인공에게 조언하며 다독인다."
+     }
+    }
+   ],
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "자, 가야인의 염원을 담은 암각화를 탁본으로 옮겨 보겠습니다. 집중하여 최선을 다해 보겠소.",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "nod",
+       "follow_up": "주인공이 탁본 도구를 챙겨 들고 자세를 취한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "붉은 노을 아래, 반구대 암각화의 고래 그림이 돋보이는 풍경화. 김유신이 암각화를 응시하는 모습."
+      },
+      "scene_desc": "울산 대곡리 반구대 암각화 앞, 해 질 녘 붉은 노을이 고분 유적을 비춘다. 묘하게 웅장한 분위기."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:이정",
+      "role_type": "npc",
+      "text": "훌륭하오! 덕분에 가야인의 염원이 담긴 암각화의 흔적을 후세에 길이 전할 수 있게 되었소.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "이정이 감탄하며 주인공을 칭찬한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "붉은 노을 아래, 반구대 암각화의 고래 그림이 돋보이는 풍경화. 김유신이 암각화를 응시하는 모습."
+      },
+      "scene_desc": "울산 대곡리 반구대 암각화 앞, 해 질 녘 붉은 노을이 고분 유적을 비춘다. 묘하게 웅장한 분위기."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:이정",
+      "role_type": "npc",
+      "text": "괜찮소, 다시 한번 해 보시오. 암각화는 서두르지 않아도 되오. 천천히, 신중하게 다시 시작하면 될 것이오.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_wind_chime",
+       "anim": "nod",
+       "follow_up": "이정이 격려하며 다시 한번 시도할 수 있도록 돕는다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "붉은 노을 아래, 반구대 암각화의 고래 그림이 돋보이는 풍경화. 김유신이 암각화를 응시하는 모습."
+      },
+      "scene_desc": "울산 대곡리 반구대 암각화 앞, 해 질 녘 붉은 노을이 고분 유적을 비춘다. 묘하게 웅장한 분위기."
+     }
+    ]
+   }
+  },
+  "main:2:2": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:scholar:이정",
+     "role_type": "npc",
+     "text": "영웅이시여, 드디어 고령 지산동 고분군에 도착했소.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "황금빛 햇살 아래 웅장한 고분들이 솟아오른 모습. 고분 앞에는 김유신이 이정과 함께 서 있다."
+     },
+     "scene_desc": "고령 지산동 고분군, 늦가을의 황금빛 햇살이 고분들을 비춘다. 묘비에는 낡은 글씨가 새겨져 있고, 주변은 덤불로 뒤덮여 있다."
+    },
+    {
+     "who": "npc:scholar:이정",
+     "role_type": "npc",
+     "emotion": "serious",
+     "text": "이곳은 신라의 왕과 고위 관료의 무덤이 모여 있는 곳이니, 훼손되지 않도록 주의해야 하오.",
+     "reaction": {
+      "sfx": "se_paper_rustle",
+      "anim": "nod",
+      "follow_up": "이정이 고분군을 둘러보며 경건한 표정을 짓는다."
+     }
+    },
+    {
+     "line_id": "ln_03",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "주변을 둘러보니, 훼손된 묘비와 부서진 기와 조각들이 흩어져 있네요. 혹시 도굴꾼들의 흔적은 없는지 살펴봐야겠소.",
+     "emotion": "serious",
+     "reaction": {
+      "sfx": "se_footstep_light",
+      "anim": "shake_head",
+      "follow_up": "주인공이 주변을 경계하며 발걸음을 옮긴다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "주인공이 고분군 내부를 살피는 모습. 주변에는 부서진 묘비와 기와 조각들이 흩어져 있다."
+     },
+     "scene_desc": "고분군 내부, 낡은 묘비와 부서진 기와 조각들이 흩어져 있다. 덤불 속에는 훼손된 흔적이 보인다."
+    },
+    {
+     "line_id": "ln_04",
+     "who": "npc:scholar:이정",
+     "role_type": "npc",
+     "text": "걱정대로입니다. 영웅이시여. 도굴꾼들이 고분군을 휩쓸고 지나간 듯하오.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "훼손된 제단과 도굴꾼들이 지나간 흔적이 보이는 고분군 전경. 이정이 걱정스러운 표정을 짓고 있다."
+     },
+     "scene_desc": "고분군 전체, 훼손된 제단과 도굴꾼들이 지나간 흔적이 눈에 띈다. 주변은 어수선하고 불안해 보인다."
+    },
+    {
+     "who": "npc:scholar:이정",
+     "role_type": "npc",
+     "emotion": "serious",
+     "text": "반구대 암각화(바위에 새긴 그림)의 제단도 훼손되었다는 보고가 들어왔소.",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "gasp",
+      "follow_up": "이정이 안타까운 표정으로 고분군을 둘러본다."
+     }
+    },
+    {
+     "line_id": "ln_06",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "도굴꾼들을 놓칠 수 없소. 지금 당장 그들을 찾아내어 고분군을 지켜야겠소. 이학도, 함께 도굴꾼들을 막아주시오.",
+     "emotion": "determined",
+     "reaction": {
+      "sfx": "se_drum_hit",
+      "anim": "strike_pose",
+      "follow_up": "주인공이 칼을 뽑고 도굴꾼들을 향해 나아간다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "칼을 뽑은 주인공이 도굴꾼들을 향해 나아가는 모습. 이정은 걱정스러운 표정을 짓고 있다."
+     },
+     "scene_desc": "고분군 앞, 주인공이 칼을 뽑고 도굴꾼들을 향해 나선다. 이정은 걱정스러운 표정으로 주인공을 바라본다."
+    }
+   ],
+   "battle_dialogue": {
+    "intro_banter": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_bandit",
+      "role_type": "boss",
+      "text": "흥, 쓸데없는 영웅 놈이 나타났군! 감히 우리의 앞길을 막겠다고? 썩 비틀거리다 사라져라!",
+      "emotion": "angry",
+      "reaction": {
+       "anim": "strike_pose",
+       "follow_up": "도굴꾼이 험악한 표정으로 주인공을 노려본다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "도굴꾼이 험악한 표정으로 주인공을 노려보는 모습."
+      },
+      "scene_desc": "고분군 앞, 도굴꾼이 험악한 표정으로 주인공을 노려본다."
+     }
+    ],
+    "victory": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_galjae_bandit",
+      "role_type": "boss",
+      "text": "크윽… 꼼짝 못 했구려… 어서 잡혀가자…",
+      "emotion": "sad",
+      "reaction": {
+       "sfx": "se_wave_soft",
+       "anim": "shake_head",
+       "follow_up": "도굴꾼이 고개를 떨구며 패배를 인정한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "패배한 도굴꾼이 고개를 떨구는 모습."
+      },
+      "scene_desc": "고분군 앞, 도굴꾼이 고개를 떨구며 패배를 인정한다."
+     }
+    ],
+    "defeat": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "아… 아직 힘이 부족하구려. 조금 더 수련해야겠소. 다음 기회를 노리겠소.",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "sigh",
+       "follow_up": "주인공이 숨을 고르며 재정비한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공이 숨을 고르며 재정비하는 모습."
+      },
+      "scene_desc": "고분군 앞, 주인공이 숨을 고르며 재정비한다."
+     }
+    ]
+   }
+  },
+  "main:3:2": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:scholar:이하",
+     "role_type": "npc",
+     "text": "김유신 장군, 드디어 도산서원에 오셨구려!",
+     "emotion": "warm",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "도산서원의 고풍스러운 정원과 김유신이 서 있는 모습이 보인다."
+     },
+     "scene_desc": "안동 도산서원, 고요한 정원이 펼쳐져 있다. 햇살이 나뭇잎 사이로 쏟아진다."
+    },
+    {
+     "who": "npc:scholar:이하",
+     "role_type": "npc",
+     "emotion": "warm",
+     "text": "늦었지만, 신라의 학문과 문물을 보존하기 위해 지어진 이곳은, 훗날 조선 시대까지 이어지는 정신의 보고이오.",
+     "reaction": {
+      "sfx": "se_paper_rustle",
+      "anim": "nod",
+      "follow_up": "이하가 정중하게 맞이하며 서원 내부를 안내한다."
+     }
+    },
+    {
+     "line_id": "ln_03",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "이하 학사, 이곳은 신라의 지혜와 정신이 깃든 곳이군요. 삼국을 통일하고, 이 땅에 평화를 가져온 신라의 역사를 되새겨야겠소.",
+     "emotion": "serious",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "nod",
+      "follow_up": "주인공이 서원 내부를 둘러보며 경건한 표정을 짓는다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "도산서원의 고풍스러운 정원과 김유신이 서 있는 모습이 보인다."
+     },
+     "scene_desc": "안동 도산서원, 고요한 정원이 펼쳐져 있다. 햇살이 나뭇잎 사이로 쏟아진다."
+    },
+    {
+     "line_id": "ln_04",
+     "who": "npc:scholar:이하",
+     "role_type": "npc",
+     "text": "장군, 이곳에는 신라의 역사와 정신을 담은 고문헌과 유물들이 많이 남아 있소.",
+     "emotion": "determined",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "책상 위에 펼쳐진 고문헌과 이하의 진지한 표정이 보인다."
+     },
+     "scene_desc": "안동 도산서원, 고문헌이 가득한 방. 책 냄새가 코를 찌른다."
+    },
+    {
+     "who": "npc:scholar:이하",
+     "role_type": "npc",
+     "emotion": "determined",
+     "text": "지금부터, 흩어진 기록들을 맞춰 신라의 지혜를 깨우는 고증 미니게임을 진행해 보시오.",
+     "reaction": {
+      "sfx": "se_scroll_open",
+      "anim": "nod",
+      "follow_up": "이하가 고문헌이 담긴 책을 펼쳐 보인다."
+     }
+    }
+   ],
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "흩어진 기록들을 맞춰 신라의 지혜를 되찾아야 하오. 신라의 역사를 잊지 않도록, 최선을 다해 보겠소.",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "nod",
+       "follow_up": "주인공이 고문헌을 응시하며 정신을 집중한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공이 고문헌을 집중해서 보는 모습."
+      },
+      "scene_desc": "미니게임 시작 직전, 고문헌이 가득한 방."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:이하",
+      "role_type": "npc",
+      "text": "훌륭하오! 장군의 뛰어난 지혜로 인해 신라의 숨겨진 지혜가 밝혀졌소! 이 기록들은 훗날 신라의 정신을 이어가는 귀한 유산이 될 것이오.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "이하가 감탄하며 주인공에게 칭찬한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공과 이하가 함께 미소를 짓는 모습."
+      },
+      "scene_desc": "미니게임 성공 후, 고문헌이 정리된 방."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:이하",
+      "role_type": "npc",
+      "text": "괜찮소. 신라의 지혜는 쉽게 얻어지는 것이 아니오. 다시 한번 신중하게 접근해 보시오. 신라의 정신을 되새기며 다시 도전해 보시오.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_wind_chime",
+       "anim": "shake_head",
+       "follow_up": "이하가 격려하며 주인공에게 다시 한번 기회를 준다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공이 실패에 아쉬움을 느끼는 모습."
+      },
+      "scene_desc": "미니게임 실패 후, 고문헌이 흩어진 방."
+     }
+    ]
+   }
+  },
+  "main:4:1": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "피리 소리에 삼한의 평화를 담아 불어보겠소. 부디 천년의 울림이 되기를!",
+      "emotion": "determined",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "strike_pose",
+       "follow_up": "주인공이 피리를 입에 대고 숨을 고른다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "김유신이 석굴암 앞에서 피리를 불고 있다. 석굴암의 웅장함과 일몰의 아름다움이 어우러진 모습."
+      },
+      "scene_desc": "석굴암 앞, 맑은 하늘 아래 잔잔한 파도가 들려온다. 일몰 직전의 석굴암은 신성한 분위기를 풍긴다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "narration",
+      "role_type": "narration",
+      "text": "피리 소리가 천년을 넘어 울려 퍼지며, 삼한일통의 기쁨과 평화의 염원을 전하오!",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_wave_soft",
+       "anim": "nod",
+       "follow_up": "피리 소리가 잦아들자, 석굴암 주변에 부드러운 바람이 불어온다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "피리 소리에 맞춰 석굴암의 불상이 미소를 짓는 듯한 모습."
+      },
+      "scene_desc": "석굴암 앞, 피리 소리가 울려 퍼진 후 잔잔한 평화가 찾아온다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "아쉬웠소. 하지만 괜찮소. 다시 한번, 마음을 다잡고 평화로운 울림을 만들어내겠소.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "shake_head",
+       "follow_up": "주인공이 피리를 내려놓고 잠시 숨을 고른 후 다시 입에 물고 준비한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "김유신이 좌절하지 않고 다시 피리를 불 준비를 하는 모습."
+      },
+      "scene_desc": "석굴암 앞, 미니게임 실패 후 주인공은 미련 없이 다시 시작할 준비를 한다."
+     }
+    ]
+   }
+  }
+ }
+}

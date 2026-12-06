@@ -284,8 +284,10 @@ func overworld() -> Texture2D:
 
 ## 9-패치 패널 (없으면 StyleBoxFlat 대체)
 func panel_style(name: String, fallback_bg: Color, border: Color) -> StyleBox:
-	# v2: 모든 창은 나무 틀 한지 창(ui/panels/modal.png). 이름별 전용 그림(ui/panels/<name>_frame.png)이 있으면 그것
+	# v2: 모든 창은 나무 틀 한지 창(ui/panels/modal.png). 이름별 전용 그림(ui/panels/<name>_frame.png 또는 <name>.png)이 있으면 우선 사용
 	var sb := _tex_box(name + "_frame", 60, 60, 46, 40)
+	if sb == null:
+		sb = _tex_box(name, 60, 60, 46, 40)
 	if sb == null:
 		sb = _tex_box("modal", 60, 60, 46, 40)
 	if sb:

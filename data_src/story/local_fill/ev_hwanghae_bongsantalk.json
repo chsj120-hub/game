@@ -1,0 +1,68 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "event:ev_hwanghae_bongsantalk:0": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "봉산탈춤 장단에 맞춰 춤과 가락을 완벽하게 맞추어 봉산 탈춤의 의미를 제대로 보여드리겠습니다!",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "strike_pose",
+       "follow_up": "주인공이 심호흡을 하며 미니게임에 집중한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공이 봉산탈춤 장단에 맞춰 춤을 연습하는 모습."
+      },
+      "scene_desc": "성황당 마당, 저녁 노을이 춤사위를 비춘다. 왁자지껄한 흥취가 감돈다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:이야기 전승자",
+      "role_type": "npc",
+      "text": "잘하오! 봉산탈춤의 흥과 웃음이 춤과 가락에 깃들었구려. 이 즐거움을 오래도록 지켜나가게나.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "이야기 전승자가 흐뭇하게 웃으며 주인공의 어깨를 토닥인다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "이야기 전승자가 주인공을 칭찬하며 미소를 짓는다."
+      },
+      "scene_desc": "성황당 마당, 춤과 가락의 흥겨움이 더욱 짙어진다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:이야기 전승자",
+      "role_type": "npc",
+      "text": "괜찮소. 몇 번 더 해 보시오. 봉산탈춤의 정신은 쉽게 얻어지는 것이 아니니, 끈기를 갖는 것이 중요하오.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_wave_soft",
+       "anim": "shake_head",
+       "follow_up": "이야기 전승자가 부드럽게 격려하며 다시 한번 기회를 주신다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공이 다시 한번 미니게임에 도전하는 모습."
+      },
+      "scene_desc": "성황당 마당, 미니게임 실패에도 굴하지 않고 다시 도전하는 주인공의 모습이 보인다."
+     }
+    ]
+   }
+  }
+ }
+}

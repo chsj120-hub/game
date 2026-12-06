@@ -52,14 +52,52 @@
          }
         }
        }
-      ]
+      ],
+      "scene_desc": "강릉 오죽헌 몽룡실과 강릉대도호부, 어머니의 따뜻한 가르침 속에서 학문과 예술의 첫걸음을 떼는 아침",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:scholar:신사임당",
+         "text": "글공부와 그림 모두 남을 뽐내기 위한 것이 아니라, 세상을 따뜻하게 바라보고 바른 뜻을 세우기 위한 것이란다.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "신사임당이 묵포도 화첩을 살며시 덮으며 미소 짓는다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_yulgok_ch1",
+          "illust_prompt": "강릉 오죽헌 뜰에서 어머니 신사임당의 가르침을 받으며 뜻을 세우는 어린 율곡 이이, 따뜻한 감성 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
       "action": "talk",
-      "text": "강릉대도호부에서 영동 고을의 민생을 살핀다."
+      "text": "강릉대도호부에서 영동 고을의 민생을 살핀다.",
+      "scene_desc": "강릉 오죽헌 몽룡실과 강릉대도호부, 어머니의 따뜻한 가르침 속에서 학문과 예술의 첫걸음을 떼는 아침",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "어머니 말씀처럼 바른 뜻을 세우고, 어려운 이웃을 돕는 학문을 꼭 이루겠습니다!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "율곡 이이가 단단한 눈빛으로 고개를 끄덕인다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "강릉 오죽헌 몽룡실과 강릉대도호부, 어머니의 따뜻한 가르침 속에서 학문과 예술의 첫걸음을 떼는 아침"
    },
    {
     "chapter": 2,
@@ -69,7 +107,23 @@
      {
       "node": "ND_04_STATION_DAEGWANRYEONGCHAM",
       "action": "talk",
-      "text": "대관령 고갯길을 넘어 원주 방향으로 향한다."
+      "text": "대관령 고갯길을 넘어 원주 방향으로 향한다.",
+      "scene_desc": "대관령을 넘어 치악산 상원사, 금강산 구룡폭과 춘천부를 지나며 자연과 사람의 은혜를 배우는 여정",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:monk:상원사 스님",
+         "text": "은혜를 잊지 않고 보답하려는 마음은 산과 골짜기를 넘어 사람의 마음을 움직인다오.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "스님이 조용히 미소 짓는다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_04_TEMPLE_WONJUCHIAKSANSANGWONSA",
@@ -80,9 +134,88 @@
         "en_dokkaebi",
         "en_dokkaebi_small"
        ]
-      ]
+      ],
+      "scene_desc": "대관령을 넘어 치악산 상원사, 금강산 구룡폭과 춘천부를 지나며 자연과 사람의 은혜를 배우는 여정",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "받은 은혜를 기억하고, 나도 누군가에게 도움이 되는 사람이 되겠습니다!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "율곡 이이가 고개 숙여 감사를 전한다."
+         }
+        }
+       ]
+      },
+      "battle_dialogue": {
+       "intro_banter": [
+        {
+         "line_id": "ln_01",
+         "who": "enemy:en_dokkaebi",
+         "role_type": "boss",
+         "text": "호호호! 배움의 뜻을 품은 아이로구나. 네 마음이 얼마나 단단한지 한번 시험해 보마!",
+         "emotion": "angry",
+         "reaction": {
+          "sfx": "se_monster_laugh",
+          "anim": "strike_pose",
+          "follow_up": "도깨비가 험악하게 웃으며 율곡 이이와 주변을 둘러싼다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "낡은 당우에서 붉은 눈을 빛내는 도깨비 무리가 율곡 이이와 대치하고 있는 모습."
+         },
+         "scene_desc": "상원사의 낡은 당우. 어둠이 짙게 드리워져 있고, 도깨비 무리가 붉은 눈을 빛내고 있다."
+        }
+       ],
+       "victory": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "받은 은혜를 기억하고, 나도 누군가에게 도움이 되는 사람이 되겠습니다!",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "율곡 이이가 굳은 결의를 다지며 주변을 둘러본다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "햇살이 쏟아지는 상원사 당우에서 율곡 이이가 밝은 표정을 짓고 있다."
+         },
+         "scene_desc": "도깨비 무리가 사라진 상원사 당우. 햇살이 쏟아지며 평화로운 분위기가 감돈다."
+        }
+       ],
+       "defeat": [
+        {
+         "line_id": "ln_01",
+         "who": "enemy:en_dokkaebi",
+         "role_type": "boss",
+         "text": "흐흐흐, 아직 네 녀석의 칼날은 무뎌졌구나! 다시 한번 시험해 보마!",
+         "emotion": "angry",
+         "reaction": {
+          "sfx": "se_monster_growl",
+          "anim": "shake_head",
+          "follow_up": "도깨비가 비웃으며 율곡 이이를 압박한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "어둠 속에서 율곡 이이가 도깨비의 공격을 피하며 고전하는 모습."
+         },
+         "scene_desc": "어둠 속에서 율곡 이이가 도깨비의 공격에 고전하고 있다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "대관령을 넘어 치악산 상원사, 금강산 구룡폭과 춘천부를 지나며 자연과 사람의 은혜를 배우는 여정"
    },
    {
     "chapter": 3,
@@ -92,20 +225,264 @@
      {
       "node": "ND_03_TOWN_GOSEONGGUNSAMILPO",
       "action": "talk",
-      "text": "고성 삼일포의 맑은 호수를 바라보며 시상을 떠올린다."
+      "text": "고성 삼일포의 맑은 호수를 바라보며 시상을 떠올린다.",
+      "scene_desc": "한양과 신륵사, 파주를 거쳐 다시 돌아온 강릉 오죽헌, 입지의 뜻을 완성하는 감동의 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "어머니의 따뜻한 사랑과 배움의 뜻을 품고, 앞으로도 백성을 이롭게 하는 길을 끝까지 걸어가겠습니다!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "율곡 이이가 오죽헌 대숲을 바라보며 미소 짓는다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_yulgok_ending",
+          "illust_prompt": "강릉 오죽헌에서 학문과 효의 뜻을 다지며 평온한 미소를 짓는 율곡 이이, 감동 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_03_SCENIC_GEUMGANGSANGURYONGPOK",
       "action": "minigame",
       "text": "금강산 구룡폭 앞에서 시문과 풍류 수수께끼를 푼다.",
-      "minigame": "mg_dokkaebi_riddle"
+      "minigame": "mg_dokkaebi_riddle",
+      "scene_desc": "한양과 신륵사, 파주를 거쳐 다시 돌아온 강릉 오죽헌, 입지의 뜻을 완성하는 감동의 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:scholar:이황",
+         "role_type": "npc",
+         "text": "이이여, 금강산 구룡폭에 닿았구나. 맑은 물소리와 웅장한 바위를 보며 배움과 마음의 뜻을 가다듬어 보거라.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "nod",
+          "follow_up": "이황이 폭포를 가리키며 흐뭇하게 미소짓는다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "금강산 구룡폭 앞에서 이황과 율곡이 풍경을 감상하는 모습. 율곡의 얼굴에는 경이로운 표정이 깃들어 있다."
+         },
+         "scene_desc": "금강산 구룡폭 앞에 서 있는 율곡과 이황. 폭포수가 쏟아지는 웅장한 풍경이 눈앞에 펼쳐져 있다."
+        },
+        {
+         "line_id": "ln_02",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "선생, 이곳은 제가 감탄하며 시를 읊고 싶도록 훌륭한 풍경이군요.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "금강산 구룡폭 앞에서 이황과 율곡이 풍경을 감상하는 모습. 율곡의 얼굴에는 경이로운 표정이 깃들어 있다."
+         },
+         "scene_desc": "금강산 구룡폭 앞에 서 있는 율곡과 이황. 폭포수가 쏟아지는 웅장한 풍경이 눈앞에 펼쳐져 있다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "serious",
+         "text": "어머니께서 늘 말씀하셨던, 자연 속에서 진리를 깨달아야 한다 하셨던 가르침이 떠오릅니다.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "율곡이 고개를 숙여 경의를 표하며 주변 풍경을 둘러본다."
+         }
+        },
+        {
+         "line_id": "ln_04",
+         "who": "npc:scholar:이황",
+         "role_type": "npc",
+         "text": "그렇구나. 자연은 스승이다. 이제부터 시문과 풍류 수수께끼를 풀어 보거라.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "금강산 구룡폭 앞에서 이황과 율곡이 풍경을 감상하는 모습. 율곡의 얼굴에는 경이로운 표정이 깃들어 있다."
+         },
+         "scene_desc": "금강산 구룡폭 앞에 서 있는 율곡과 이황. 폭포수가 쏟아지는 웅장한 풍경이 눈앞에 펼쳐져 있다."
+        },
+        {
+         "who": "npc:scholar:이황",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "네 지혜와 슬기를 시험해 볼 때가 되었으니, 마음을 다하여 정진하시오.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "strike_pose",
+          "follow_up": "이황이 손을 뻗어 율곡에게 수수께끼를 내밀며 엄한 표정을 짓는다."
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "선생의 가르침을 받들어, 제가 가진 모든 지혜를 발휘하여 수수께끼를 풀어보겠습니다!",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "금강산 구룡폭 앞에서 이황과 율곡이 풍경을 감상하는 모습. 율곡의 얼굴에는 경이로운 표정이 깃들어 있다."
+         },
+         "scene_desc": "금강산 구룡폭 앞에 서 있는 율곡과 이황. 폭포수가 쏟아지는 웅장한 풍경이 눈앞에 펼쳐져 있다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "determined",
+         "text": "어머니의 묵포도(검은 포도)와 검은 꿩처럼, 굳은 결의를 다지겠습니다.",
+         "reaction": {
+          "anim": "nod",
+          "follow_up": "율곡이 깊게 숨을 들이쉬며 수수께끼에 집중한다."
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:scholar:이황",
+         "role_type": "npc",
+         "text": "훌륭하구나, 이이여! 네 지혜와 맑은 눈빛이 어머니의 가르침을 잘 이어받았구나. 자연의 이치를 살피는 그 마음을 늘 간직하거라.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "금강산 구룡폭 앞에서 이황과 율곡이 풍경을 감상하는 모습. 율곡의 얼굴에는 경이로운 표정이 깃들어 있다."
+         },
+         "scene_desc": "금강산 구룡폭 앞에 서 있는 율곡과 이황. 폭포수가 쏟아지는 웅장한 풍경이 눈앞에 펼쳐져 있다."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:scholar:이황",
+         "role_type": "npc",
+         "text": "괜찮소, 율곡아. 좌절하지 말고 다시 도전하시오. 끈기를 가지고 정진하면, 반드시 해낼 수 있으리니.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "nod",
+          "follow_up": "이황이 율곡에게 격려의 말을 전하며 다시 한번 수수께끼를 내민다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "금강산 구룡폭 앞에서 이황과 율곡이 풍경을 감상하는 모습. 율곡의 얼굴에는 경이로운 표정이 깃들어 있다."
+         },
+         "scene_desc": "금강산 구룡폭 앞에 서 있는 율곡과 이황. 폭포수가 쏟아지는 웅장한 풍경이 눈앞에 펼쳐져 있다."
+        }
+       ]
+      }
      },
      {
       "node": "ND_03_CITY_CHUNCHEONBU",
       "action": "talk",
-      "text": "춘천부를 거쳐 내륙 길로 내려온다."
+      "text": "춘천부를 거쳐 내륙 길로 내려온다.",
+      "scene_desc": "한양과 신륵사, 파주를 거쳐 다시 돌아온 강릉 오죽헌, 입지의 뜻을 완성하는 감동의 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:merchant:김번",
+         "role_type": "npc",
+         "text": "춘천 고을에 오신 걸 환영하오. 쉼터에서 따뜻한 차 한 잔 드시며 잠시 숨을 고르시오.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "김번이 환한 미소로 주인공을 맞이하며 차를 권한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "활기 넘치는 춘천부 시장 풍경, 주인공과 김번의 모습이 담긴 그림"
+         },
+         "scene_desc": "춘천부의 번화가, 낡은 객점 간판이 보인다. 따스한 햇살 아래 짐승 떼의 냄새와 함께 활기찬 시장 소리가 들린다."
+        },
+        {
+         "line_id": "ln_02",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "덕분에 편안하게 왔습니다. 어머니께서 늘 ‘사람들과의 만남에도 예의를 갖추라’ 하셨소.",
+         "emotion": "neutral",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "객점 안 풍경, 주인공이 차를 마시는 모습"
+         },
+         "scene_desc": "객점 안, 김번은 주인공에게 자리를 안내한다. 따뜻한 차 향기가 코를 찌른다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "neutral",
+         "text": "춘천부의 풍경을 구경하며 잠시 쉬어가도록 허락해 주십시오.",
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "nod",
+          "follow_up": "주인공이 김번에게 공손하게 인사를 건넨다."
+         }
+        },
+        {
+         "line_id": "ln_04",
+         "who": "npc:merchant:김번",
+         "role_type": "npc",
+         "text": "춘천 고을에 오신 걸 환영하오. 쉼터에서 따뜻한 차 한 잔 드시며 잠시 숨을 고르시오.",
+         "emotion": "humorous",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "strike_pose",
+          "follow_up": "김번이 묵포도를 접시에 담아 주인공에게 건넨다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "묵포도를 들고 있는 김번과 주인공의 모습, 배경에는 오죽헌 풍경이 흐릿하게 보인다."
+         },
+         "scene_desc": "김번은 묵포도를 내밀며 흥미로운 이야기를 시작한다."
+        },
+        {
+         "line_id": "ln_05",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "묵포도라니, 신기하군요. 어머니께서 좋아하셨다니 더욱 귀하게 여겨야겠습니다.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "묵포도를 맛보는 주인공의 모습, 얼굴에는 따뜻한 미소가 번진다."
+         },
+         "scene_desc": "주인공은 묵포도를 음미하며 어머니를 생각한다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "warm",
+         "text": "어머니의 지혜와 예술혼이 깃든 이곳에서, 저 또한 많은 것을 배울 수 있겠소.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "주인공이 묵포도를 조심스럽게 받아 든다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "한양과 신륵사, 파주를 거쳐 다시 돌아온 강릉 오죽헌, 입지의 뜻을 완성하는 감동의 결말"
    },
    {
     "chapter": 4,
@@ -115,20 +492,180 @@
      {
       "node": "ND_02_CITY_HANYANGGYEONGJO",
       "action": "talk",
-      "text": "한양 경조에서 나라의 개혁과 구휼 방안을 논한다."
+      "text": "한양 경조에서 나라의 개혁과 구휼 방안을 논한다.",
+      "scene_desc": "한양 경조와 여주 신륵사 강변, 원주 강원감영을 지나며 바른 뜻을 세우고 민생을 살피는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:scholar:신륵사 선비",
+         "text": "배운 뜻을 백성의 살림과 이웃의 웃음으로 이어 가는 길이 참으로 귀하오.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "선비가 강변을 바라보며 고개를 끄덕인다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_02_TEMPLE_SINREUKSA",
       "action": "talk",
-      "text": "여주 신륵사 강변에서 학문의 뜻을 가다듬는다."
+      "text": "여주 신륵사 강변에서 학문의 뜻을 가다듬는다.",
+      "scene_desc": "한양 경조와 여주 신륵사 강변, 원주 강원감영을 지나며 바른 뜻을 세우고 민생을 살피는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "어머니의 가르침처럼 바른 뜻을 세우고, 어려운 이웃을 돕는 배움을 끝까지 이어 가겠습니다!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "율곡 이이가 환하게 웃는다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_04_CITY_WONJUGANGWONGAMYEONG",
       "action": "minigame",
       "text": "강원감영에서 향약과 구휼 기록을 고증한다.",
-      "minigame": "mg_history_timeline"
+      "minigame": "mg_history_timeline",
+      "scene_desc": "한양 경조와 여주 신륵사 강변, 원주 강원감영을 지나며 바른 뜻을 세우고 민생을 살피는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:scholar:이황",
+         "role_type": "npc",
+         "text": "이이여, 이곳까지 찾아온 뜻을 알겠구나. 향약(마을의 좋은 약속)과 구휼(굶주린 백성을 돕기) 기록을 살피는 모습을 보니 백성을 아끼는 마음이 깊구나.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "율곡과 이황이 마주 앉아 고서를 펼쳐 읽고 있는 모습."
+         },
+         "scene_desc": "강원감영 서당, 햇살이 스며드는 오후. 책 냄새와 잉크 냄새가 섞여 있다.  illust_prompt: 율곡과 이황이 마주 앉아 고서를 펼쳐 읽고 있는 모습."
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "선비님, 어머니께서 늘 가르치시길, 백성을 사랑하고 그들을 돕는 것이 가장 중요한 일이라고 하셨습니다.",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "율곡과 이황이 마주 앉아 고서를 펼쳐 읽고 있는 모습."
+         },
+         "scene_desc": "강원감영 서당, 햇살이 스며드는 오후. 책 냄새와 잉크 냄새가 섞여 있다.  illust_prompt: 율곡과 이황이 마주 앉아 고서를 펼쳐 읽고 있는 모습."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "determined",
+         "text": "향약(鄕約)과 구휼(굶주린 백성을 돕기) 기록을 통해 백성들의 어려움을 더 깊이 이해하고 싶습니다.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "율곡이 공손하게 고개를 숙여 답한다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:scholar:이황",
+         "role_type": "npc",
+         "text": "흐음, 백성을 사랑하는 마음은 훌륭하오. 하지만 마음만으로는 부족하오. 향약(鄕約)과 구휼(굶주린 백성을 돕기) 기록을 정확히 고증하는 지혜와 판단력이 필요하오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "율곡과 이황이 마주 앉아 고서를 펼쳐 읽고 있는 모습."
+         },
+         "scene_desc": "강원감영 서당, 햇살이 스며드는 오후. 책 냄새와 잉크 냄새가 섞여 있다.  illust_prompt: 율곡과 이황이 마주 앉아 고서를 펼쳐 읽고 있는 모습."
+        },
+        {
+         "who": "npc:scholar:이황",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "자, 이제 시험을 보겠소.",
+         "reaction": {
+          "sfx": "se_drum_hit",
+          "anim": "strike_pose",
+          "follow_up": "이황이 엄한 표정으로 율곡을 바라본다."
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "선비님의 시험을 받들겠습니다. 향약(鄕約)과 구휼(굶주린 백성을 돕기) 기록을 꼼꼼히 살펴 정확한 답을 찾도록 노력하겠습니다.",
+         "emotion": "determined",
+         "reaction": {
+          "anim": "nod",
+          "follow_up": "율곡이 결의에 찬 눈빛으로 이황을 바라본다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "율곡이 고서를 정독하며 시험 준비에 몰두하고 있는 모습."
+         },
+         "scene_desc": "강원감영 서당, 시험 직전의 긴장감이 감도는 분위기.  illust_prompt: 율곡이 고서를 정독하며 시험 준비에 몰두하고 있는 모습."
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:scholar:이황",
+         "role_type": "npc",
+         "text": "훌륭하오! 네 지혜와 판단력은 어머니의 가르침을 잇는 듯하오. 이제 다음 단계를 준비하시오.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "이황이 미소를 지으며 율곡의 어깨를 툭 친다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "이황이 율곡에게 칭찬하며 격려하고 있는 모습."
+         },
+         "scene_desc": "강원감영 서당, 시험 성공 후, 훈훈한 분위기가 감돈다.  illust_prompt: 이황이 율곡에게 칭찬하며 격려하고 있는 모습."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:scholar:이황",
+         "role_type": "npc",
+         "text": "아쉽구려. 조금 더 주의를 기울이고, 어머니의 가르침을 되새겨 보시오. 다시 도전할 기회를 주겠소.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "shake_head",
+          "follow_up": "이황이 안타까운 표정으로 율곡을 바라본다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "율곡이 고개를 숙인 채 시험 결과에 실망하고 있는 모습."
+         },
+         "scene_desc": "강원감영 서당, 시험 실패 후, 실망한 분위기가 감돈다.  illust_prompt: 율곡이 고개를 숙인 채 시험 결과에 실망하고 있는 모습."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "한양 경조와 여주 신륵사 강변, 원주 강원감영을 지나며 바른 뜻을 세우고 민생을 살피는 장면"
    },
    {
     "chapter": 5,
@@ -140,16 +677,115 @@
       "action": "deliver",
       "text": "파주 자운서원 경로에 학문 서적과 구휼 곡식을 전달한다.",
       "item": "food_rice_mal",
-      "qty": 3
+      "qty": 3,
+      "scene_desc": "파주 자운서원 길을 지나 다시 돌아온 강릉 오죽헌, 어머니의 사랑과 입지의 뜻을 완성하는 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "어머니의 따뜻한 사랑과 배움의 뜻을 품고 걸어온 이 길이, 앞으로도 많은 사람의 마음을 밝히길 바랍니다!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "율곡 이이가 오죽헌 대숲 앞에서 잔잔히 미소 짓는다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_yulgok_ch5_hl",
+          "illust_prompt": "강릉 오죽헌에서 어머니의 가르침과 입지의 뜻을 완성하며 미소 짓는 율곡 이이, 감동 일러스트"
+         }
+        }
+       ]
+      },
+      "deliver_dialogue": {
+       "on_hand_over": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "어머니의 따뜻한 사랑과 배움의 뜻을 품고 걸어온 이 길이, 앞으로도 많은 사람의 마음을 밝히길 바랍니다!",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "율곡이 서책과 곡식을 조심스럽게 내민다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "율곡이 서책과 곡식을 전달하는 모습. 배경에는 단풍든 자운서원이 보인다."
+         },
+         "scene_desc": "파주 자운서원 대문 앞에서 율곡이 서책과 곡식을 전달하고 있다. 늦가을 햇살이 서원의 기와를 따스하게 비춘다."
+        }
+       ],
+       "on_complete": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:scholar:이황",
+         "role_type": "npc",
+         "text": "네가 가져온 서적과 곡식이 자운서원의 학문과 굶주린 백성을 돕는 데 큰 도움이 될 것이오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "이황이 서책을 받으며 율곡을 따뜻하게 바라보는 모습."
+         },
+         "scene_desc": "이황이 서책을 받으며 율곡에게 감사의 인사를 전한다."
+        },
+        {
+         "who": "npc:scholar:이황",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "어머니의 가르침을 잊지 않는 마음이 보기 좋구려.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "이황이 서책을 펼쳐보며 감사의 말을 전한다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_04_SEOWON_GANGREUNGOJUKHEON",
       "action": "talk",
-      "text": "다시 돌아온 강릉 오죽헌에서 어머니의 사랑과 입지의 뜻을 완성하며 엔딩을 맞는다."
+      "text": "다시 돌아온 강릉 오죽헌에서 어머니의 사랑과 입지의 뜻을 완성하며 엔딩을 맞는다.",
+      "scene_desc": "파주 자운서원 길을 지나 다시 돌아온 강릉 오죽헌, 어머니의 사랑과 입지의 뜻을 완성하는 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "오죽헌 툇마루 위에, 섬세한 먹선으로 들꽃과 풀벌레가 그려진 작은 한지 조각이 바람에 날리지 않게 놓여 있다.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "follow_up": "말없이 남은 감사 — 풀벌레와 들꽃이 그려진 작은 한지 조각"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "(말없이 놓인 소품) 작은 생명 하나도 소중히 바라보던 따뜻한 시선의 기억.",
+         "emotion": "warm"
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "파주 자운서원 길을 지나 다시 돌아온 강릉 오죽헌, 어머니의 사랑과 입지의 뜻을 완성하는 결말"
    }
-  ]
+  ],
+  "emotional_theme": "강릉 오죽헌에서 어머니 신사임당의 따뜻한 가르침과 예술, 그리고 백성을 위하는 입지(뜻을 세움)의 길을 잇는 이야기",
+  "unspoken_thanks_prop": {
+   "prop_id": "prop_reg_yulgok_sketch",
+   "trigger": "강릉 오죽헌 대숲 툇마루에서 발견",
+   "item_name": "풀벌레와 들꽃이 그려진 작은 한지 조각",
+   "scene_desc": "오죽헌 툇마루 위에, 섬세한 먹선으로 들꽃과 풀벌레가 그려진 작은 한지 조각이 바람에 날리지 않게 놓여 있다.",
+   "content": "(말없이 놓인 소품) 작은 생명 하나도 소중히 바라보던 따뜻한 시선의 기억."
+  }
  },
  "tutorial": [],
  "events": []

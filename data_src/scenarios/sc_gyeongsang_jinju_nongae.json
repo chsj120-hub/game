@@ -32,7 +32,28 @@
      {
       "node": "ND_10_CITY_JINJUMOK",
       "action": "talk",
-      "text": "진주목에서 김시민 장군과 의병들이 성벽 방어 태세를 갖춘다."
+      "text": "진주목에서 김시민 장군과 의병들이 성벽 방어 태세를 갖춘다.",
+      "scene_desc": "진주목과 창녕 길목, 성벽을 지키기 위해 모인 의병들과 백성들의 결의가 모이는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:elder:진주 성민",
+         "text": "우리 고을과 가족을 지키려고 의병들이 성벽에 나섰소. 작은 차 한 잔이라도 보태어 힘을 드리고 싶소.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "성민이 따뜻한 차 주전자를 내민다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_nongae_ch1",
+          "illust_prompt": "진주성 촉석루와 남강을 배경으로 고을을 지키려는 의병과 성민들의 연대, 감동적인 역사 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_10_SPRING_CHANGNYEONGBUGOKONCHEON",
@@ -43,9 +64,88 @@
         "en_pirate",
         "en_bandit"
        ]
-      ]
+      ],
+      "scene_desc": "진주목과 창녕 길목, 성벽을 지키기 위해 모인 의병들과 백성들의 결의가 모이는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "서로를 아끼는 마음이 모여 성벽보다 더 단단한 방패가 됩니다. 따뜻한 마음 잊지 않고 끝까지 지켜 냅시다!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "nod",
+          "follow_up": "영남 의병장이 차를 받아 들고 굳게 고개를 끄덕인다."
+         }
+        }
+       ]
+      },
+      "battle_dialogue": {
+       "intro_banter": [
+        {
+         "line_id": "ln_01",
+         "who": "enemy:en_bandit",
+         "role_type": "boss",
+         "text": "흥, 겨우 의병 놈들이 우리 앞길을 막아? 당장 물러서지 못할까!",
+         "emotion": "angry",
+         "reaction": {
+          "sfx": "se_sword_clash",
+          "anim": "strike_pose",
+          "follow_up": "왜적 두목이 비웃으며 칼을 세운다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "왜적 선봉대가 험상궂은 표정으로 의병들을 조롱하는 모습"
+         },
+         "scene_desc": "창녕 부곡온천, 붉은 노을이 핏빛으로 물든다."
+        }
+       ],
+       "victory": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "저 썩어빠진 놈들을 물리쳤구려! 우리의 굳은 의지가 승리를 가져다 주었소.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_victory_fanfare",
+          "anim": "strike_pose",
+          "follow_up": "주인공이 칼을 높이 치켜들며 동료들을 격려한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "의병들이 승리의 함성을 지르며 칼을 높이 든 모습"
+         },
+         "scene_desc": "왜적 잔존 세력이 달아나는 가운데, 의병들은 승리의 기쁨을 만끽한다."
+        }
+       ],
+       "defeat": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "아직 덜 된 것 같소. 성을 지키기 위해서는 더욱 강해져야 하겠소. 다음 전투를 위해 재정비하시오!",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_sword_break",
+          "anim": "shake_head",
+          "follow_up": "주인공이 칼을 닦으며 동료들을 위로한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "의병들이 부상당한 채 다음 전투를 준비하는 모습"
+         },
+         "scene_desc": "패배의 아쉬움이 감도는 가운데, 의병들은 다음 전투를 위해 굳게 마음을 다진다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "진주목과 창녕 길목, 성벽을 지키기 위해 모인 의병들과 백성들의 결의가 모이는 장면"
    },
    {
     "chapter": 2,
@@ -57,14 +157,89 @@
       "action": "deliver",
       "text": "지리산 쌍계사와 진주 의병대에 따뜻한 차와 군량을 보급한다.",
       "item": "sp_hadong_jakseol",
-      "qty": 2
+      "qty": 2,
+      "scene_desc": "지리산 쌍계사와 통영 통제영, 호남과 영남의 의병·수군이 힘을 합쳐 보급과 방어를 잇는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:soldier:의병대원",
+         "text": "전라도와 경상도 이웃들이 한마음으로 뜻을 모아 주니, 지친 다리에도 다시 힘이 솟소!",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "의병대원이 활짝 웃으며 창을 고쳐 쥔다."
+         }
+        }
+       ]
+      },
+      "deliver_dialogue": {
+       "on_hand_over": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:soldier:의병대원",
+         "role_type": "npc",
+         "text": "아, 의병장님! 멀리서 차와 군량을 보내주시다니, 정말 감사합니다! 덕분에 지친 몸과 마음에 큰 힘이 되겠소.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "의병대원이 차와 군량을 성의껏 맞이한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "의병들이 따뜻한 차를 마시며 고마움을 표하는 모습을 따뜻한 색감으로 표현한다."
+         },
+         "scene_desc": "쌍계사 마당, 늦가을의 찬바람이 불어오는 가운데 의병들이 옹기종기 모여 차와 군량을 기다린다."
+        }
+       ],
+       "on_complete": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:soldier:의병대원",
+         "role_type": "npc",
+         "text": "의병장님의 따뜻한 마음, 저희 의병들이 진주성을 지키는 데 큰 힘이 되겠습니다! 반드시 왜적을 물리치고, 갚을 날을 기다리겠소!",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_drum_hit",
+          "anim": "strike_pose",
+          "follow_up": "의병대원이 굳은 결의에 찬 눈빛으로 의병장에게 답한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "의병들의 굳은 결의를 보여주는 클로즈업 샷."
+         },
+         "scene_desc": "쌍계사 마당, 의병들이 차를 마시며 의지를 다진다."
+        }
+       ]
+      }
      },
      {
       "node": "ND_10_FORT_TONGYEONGTONGJEYEONG",
       "action": "talk",
-      "text": "통영 통제영과 연계해 남해 해상 보급로를 확보한다."
+      "text": "통영 통제영과 연계해 남해 해상 보급로를 확보한다.",
+      "scene_desc": "지리산 쌍계사와 통영 통제영, 호남과 영남의 의병·수군이 힘을 합쳐 보급과 방어를 잇는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "고향이 달라도 백성을 지키려는 마음은 하나이오. 서로를 믿고 한 걸음씩 나아갑시다!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "의병장이 동료들을 바라보며 단단히 말한다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "지리산 쌍계사와 통영 통제영, 호남과 영남의 의병·수군이 힘을 합쳐 보급과 방어를 잇는 장면"
    },
    {
     "chapter": 3,
@@ -74,12 +249,123 @@
      {
       "node": "ND_07_CITY_NAMWONDOHOBU",
       "action": "talk",
-      "text": "남원도호부에서 전라도 의병들과 합류한다."
+      "text": "남원도호부에서 전라도 의병들과 합류한다.",
+      "scene_desc": "진주성 촉석루와 남강 의암 앞, 백성을 위한 용기와 충절을 기리며 잔잔한 여운을 남기는 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "두려움을 이겨 내고 소중한 사람들을 지키려 했던 그 용기와 사랑은, 남강 물결 따라 오래오래 전해질 것이오.",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "의병장이 촉석루 난간에서 남강을 바라보며 조용히 미소 짓는다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_nongae_ending",
+          "illust_prompt": "진주 촉석루와 남강 의암 위에서 백성을 위한 충절과 연대를 기리는 감동 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_10_TOWN_HAPCHEON",
       "action": "talk",
-      "text": "합천을 거쳐 진주성 구원 행군에 나선다."
+      "text": "합천을 거쳐 진주성 구원 행군에 나선다.",
+      "scene_desc": "진주성 촉석루와 남강 의암 앞, 백성을 위한 용기와 충절을 기리며 잔잔한 여운을 남기는 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:elder:합천 박팽년",
+         "role_type": "npc",
+         "text": "의병장 어른, 합천 백성들이 왜란과 고난 속에서도 고을을 지키려 애쓰고 있소. 이렇게 와 주시니 참 든든하오.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "합천 백성들이 의병장을 맞이하는 모습, 낡은 초가집 배경, 궂은 날씨."
+         },
+         "scene_desc": "합천의 작은 촌락, 낡은 초가집 마당. 궂은 날씨에도 백성들이 의병장을 맞이하려 모여 있다."
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "합천 백성들의 고통을 보니 마음이 아픕니다. 두려움도 크겠지만, 백성들의 안전을 지키는 것이 제가 마땅히 해야 할 일입니다.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "의병장이 백성들을 향해 다가가는 모습, 굳은 결의에 찬 표정."
+         },
+         "scene_desc": "합천의 작은 촌락, 낡은 초가집 마당. 궂은 날씨에도 백성들이 의병장을 맞이하려 모여 있다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "serious",
+         "text": "함께 진주성(성)을 구원하겠습니다.",
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "nod",
+          "follow_up": "주인공이 박팽년을 향해 고개를 끄덕이며 단호하게 말한다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:elder:합천 박팽년",
+         "role_type": "npc",
+         "text": "진주성(성) 구원은 쉽지 않은 길입니다. 하지만 영남 의병(의병)과 호남 의병(의병)의 연합은 큰 힘이 될 것이오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "박팽년의 걱정스러운 표정과 백성들의 기대에 찬 눈빛."
+         },
+         "scene_desc": "합천의 작은 촌락, 낡은 초가집 마당. 궂은 날씨에도 백성들이 의병장을 맞이하려 모여 있다."
+        },
+        {
+         "who": "npc:elder:합천 박팽년",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "부디 백성들의 기대를 저버리지 마옵소서.",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "shake_head",
+          "follow_up": "박팽년이 걱정스러운 표정으로 주인공을 바라본다."
+         }
+        },
+        {
+         "line_id": "ln_07",
+         "who": "npc:elder:합천 박팽년",
+         "role_type": "npc",
+         "text": "그리고 의병장 어른께 논개 낭자의 서신(편지)을 전해 드리오. 진주성의 급박한 상황과 백성들의 간절한 마음이 담겨 있소.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "박팽년이 주인공에게 편지를 건네는 모습, 낡은 편지 봉투."
+         },
+         "scene_desc": "합천의 작은 촌락, 낡은 초가집 마당. 궂은 날씨에도 백성들이 의병장을 맞이하려 모여 있다."
+        },
+        {
+         "who": "npc:elder:합천 박팽년",
+         "role_type": "npc",
+         "emotion": "warm",
+         "text": "부디 살펴 보시고, 도움이 필요하면 말씀해 주십시오.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "박팽년이 낡은 봉투를 주인공에게 건넨다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_10_CITY_JINJUMOK",
@@ -102,9 +388,87 @@
          "money_mult": 1.3
         }
        }
-      ]
+      ],
+      "scene_desc": "진주성 촉석루와 남강 의암 앞, 백성을 위한 용기와 충절을 기리며 잔잔한 여운을 남기는 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:elder:합천 박팽년",
+         "role_type": "npc",
+         "text": "의병장 어른, 진주에 도착하셨구려. 지금 진주성은 매우 위태로운 상황에 놓여 있소.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "진주목 읍내의 낡은 기와집 거리. 백성들의 얼굴에 드리운 어두운 그림자."
+         },
+         "scene_desc": "진주목의 좁은 읍내 길, 낡은 기와집들이 옹기종기 모여 있다. 백성들의 얼굴에는 걱정이 가득하다."
+        },
+        {
+         "who": "npc:elder:합천 박팽년",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "성벽은 낡았고, 백성들의 마음은 불안하기 때문이오.",
+         "reaction": {
+          "sfx": "se_wind_soft",
+          "anim": "nod",
+          "follow_up": "박팽년이 허리를 숙여 영남 의병장을 맞이한다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "진주성의 상황을 보니 마음이 무겁습니다. 백성들의 고통을 덜어드리고, 진주성을 지켜야 할 의무가 있습니다.",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "결연한 표정의 주인공이 진주목 읍내를 둘러보는 모습."
+         },
+         "scene_desc": "진주목 읍내 길, 주인공의 눈빛은 결연하다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "determined",
+         "text": "어떤 계책을 쓰던, 반드시 승리해야겠소.",
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "strike_pose",
+          "follow_up": "주인공이 굳은 표정으로 주변을 둘러본다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:elder:합천 박팽년",
+         "role_type": "npc",
+         "text": "성벽 위 석궁과 화전(화살)으로 적을 격퇴하거나, 야습(밤습격)으로 적의 보급진(보급로)을 타격하는 방법이 있소.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "고민에 잠긴 박팽년의 얼굴."
+         },
+         "scene_desc": "진주목 읍내 길, 박팽년의 표정이 심상치 않다."
+        },
+        {
+         "who": "npc:elder:합천 박팽년",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "어느 쪽을 택하시겠소? 백성들의 안전을 위한 결정을 내려 주시옵소서.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "박팽년이 두 가지 선택지를 조심스럽게 제시한다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "진주성 촉석루와 남강 의암 앞, 백성을 위한 용기와 충절을 기리며 잔잔한 여운을 남기는 결말"
    },
    {
     "chapter": 4,
@@ -115,14 +479,109 @@
       "node": "ND_10_SCENIC_TONGYEONGSEBYEONGGWAN",
       "action": "minigame",
       "text": "통영 세병관에서 수군 진법과 방어 기록을 고증한다.",
-      "minigame": "mg_history_timeline"
+      "minigame": "mg_history_timeline",
+      "scene_desc": "통영 세병관과 남해 관음포, 진주성과 남강을 지키기 위해 마음을 모으는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:soldier:진주 수비 병졸",
+         "text": "성벽 아래 마을 사람들과 함께 마음을 모으니, 지친 몸에도 다시 힘이 솟소!",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "nod",
+          "follow_up": "병졸이 힘차게 창을 고쳐 쥔다."
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "수군 진법과 방어 기록을 통해 적의 공격 패턴을 파악해야겠소. 백성들의 안전을 위해, 빈틈없이 전략을 세우도록 노력하겠소.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "strike_pose",
+          "follow_up": "주인공이 고개를 끄덕이며 기록을 꼼꼼히 살펴본다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공이 먼지 묻은 방어 기록을 진지하게 살펴보는 모습. 배경은 고풍스러운 세병관의 내부."
+         },
+         "scene_desc": "통영 세병관, 늦여름의 햇살이 쏟아지는 가운데 낡은 방어 기록들이 흩어져 있다."
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:elder:합천 박팽년",
+         "role_type": "npc",
+         "text": "훌륭하오! 수군 진법의 핵심을 정확히 짚어내셨소. 이 지혜를 바탕으로 진주 방어에 큰 도움이 될 것이오.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "박팽년이 껄껄 웃으며 주인공의 어깨를 토닥인다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "박팽년이 주인공에게 칭찬하며 미소를 짓는 모습. 배경은 통영의 아름다운 풍경을 담은 세병관."
+         },
+         "scene_desc": "세병관, 성공적인 미니게임 결과에 박팽년이 흐뭇한 표정을 짓고 있다."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:elder:합천 박팽년",
+         "role_type": "npc",
+         "text": "괜찮소. 방어 진법은 복잡한 법이니, 몇 번 더 시도해 보시오. 백성을 지킨다는 마음으로 다시 도전하면 분명 성공할 것이오.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "shake_head",
+          "follow_up": "박팽년이 안타까운 표정으로 주인공을 격려한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "박팽년이 주인공에게 격려의 말을 건네는 모습. 배경은 어두워지는 남해의 석양."
+         },
+         "scene_desc": "세병관, 미니게임 실패 후 박팽년이 진지한 표정으로 주인공에게 조언을 건넨다."
+        }
+       ]
+      }
      },
      {
       "node": "ND_10_SCENIC_NAMHAEGWANEUMPOICHUNGMUGONGJEONMOLYUHEOBI",
       "action": "talk",
-      "text": "남해 관음포에서 호국 영령들을 참배한다."
+      "text": "남해 관음포에서 호국 영령들을 참배한다.",
+      "scene_desc": "통영 세병관과 남해 관음포, 진주성과 남강을 지키기 위해 마음을 모으는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "고을과 이웃을 지키려는 진심이 모여 그 어떤 바람 앞에서도 흔들리지 않는 방패가 되었소!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "의병장이 단단히 말한다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "통영 세병관과 남해 관음포, 진주성과 남강을 지키기 위해 마음을 모으는 장면"
    },
    {
     "chapter": 5,
@@ -132,11 +591,57 @@
      {
       "node": "ND_10_SCENIC_JINJUCHOKSEOKRU",
       "action": "talk",
-      "text": "진주성 촉석루와 남강 의암 앞에서 논개와 의병들의 숭고한 충절을 기리며 엔딩을 맞는다."
+      "text": "진주성 촉석루와 남강 의암 앞에서 논개와 의병들의 숭고한 충절을 기리며 엔딩을 맞는다.",
+      "scene_desc": "진주성 촉석루와 남강 의암 앞, 백성을 위한 용기와 연대를 기억하며 잔잔한 여운을 남기는 결말",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "소중한 사람들과 고을을 지키려 했던 그 숭고한 용기와 사랑은, 남강 물결 따라 영원히 흐를 것이오.",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "의병장이 촉석루 난간에서 남강을 바라보며 미소 짓는다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_reg_nongae_ch5_hl",
+          "illust_prompt": "진주 촉석루와 남강 의암 위에서 백성을 위한 충절과 연대를 기리는 감동 일러스트"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "남강 나루터 돌 위에, 누군가 정성스럽게 붉은 실을 감아 둔 작은 매듭이 바람에 흔들리지 않고 놓여 있다.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "follow_up": "말없이 남은 감사 — 붉은 실로 감은 작은 매듭"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "(말없이 놓인 소품) 소중한 사람들과 고을을 지키려 했던 뜨거운 마음의 기억.",
+         "emotion": "warm"
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "진주성 촉석루와 남강 의암 앞, 백성을 위한 용기와 연대를 기억하며 잔잔한 여운을 남기는 결말"
    }
-  ]
+  ],
+  "emotional_theme": "진주성과 남강 의암에서 백성을 지키려 했던 의병과 논개의 숭고한 마음, 그리고 서로를 돕는 연대",
+  "unspoken_thanks_prop": {
+   "prop_id": "prop_reg_nongae_ring",
+   "trigger": "진주성 촉석루 아래 남강 나루터 돌 위에서 발견",
+   "item_name": "붉은 실로 감은 작은 매듭",
+   "scene_desc": "남강 나루터 돌 위에, 누군가 정성스럽게 붉은 실을 감아 둔 작은 매듭이 바람에 흔들리지 않고 놓여 있다.",
+   "content": "(말없이 놓인 소품) 소중한 사람들과 고을을 지키려 했던 뜨거운 마음의 기억."
+  }
  },
  "tutorial": [],
  "events": []

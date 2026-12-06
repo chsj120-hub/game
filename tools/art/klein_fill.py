@@ -83,8 +83,16 @@ STYLE = {   # 덮어쓴 주제에 붙이는 화풍(앵커: 밝은 셀 채색 일
     "icon": "Cute high-resolution pixel art game item icon, crisp clean pixels like an upscaled 64x64 sprite, bold dark outline, "
             "bright saturated colors with soft two-step shading, single object centered, plain flat white background, no text, no letters, no face.",
     "illust": "High-quality mobile game story event illustration, clean line art and vivid cel shading, bright saturated palette, "
-              "cinematic wide composition, no text, no letters, no speech bubbles, no frames, no UI.",
+              "cinematic wide composition, set in pre-modern Korea, people wear traditional Korean clothing as described, "
+              "authentic Korean hanbok only: women in short cropped jeogori jackets with a white collar strip and a goreum ribbon bow at the chest "
+              "over high-waisted voluminous floor-length chima skirts; men in jeogori, wide baji trousers tied at the ankles and narrow-sleeved overcoats; "
+              "men with hair in a sangtu topknot under a manggeon headband or a hat, women with a low jjok bun and binyeo hairpin or a single long braid, no short modern haircuts; "
+              "draw only the people described, no extra people, no hats on women; no kimono, no obi belt, no Chinese hanfu wide sleeves, "
+              "strictly pre-modern Joseon setting: no electric poles, no glass windows, no railways, no signboards with letters, no bicycles, no modern objects, "
+              "only a few figures in focus, no modern clothing, no suits, no Western armor, no modern buildings, "
+              "no text, no letters, no speech bubbles, no frames, no UI.",
 }
+KEEP = set(json.loads(OVERRIDE.read_text(encoding="utf-8")).get("_keep", [])) if OVERRIDE.exists() else set()   # 사람이 고른 그림 — --redo-override 에서도 안 건드림
 OVERRIDDEN = set()   # 영어 주제로 덮어쓴 path — --redo-override 대상
 
 
@@ -117,7 +125,7 @@ def todo(kinds, redo=False):
         if k not in kinds:
             continue
         p = ROOT / a["path"].replace("res://", "")
-        if p.exists() and not (redo and a["path"] in OVERRIDDEN):
+        if p.exists() and not (redo and a["path"] in OVERRIDDEN and p.stem not in KEEP):
             continue
         if a["path"] not in pr:
             noprompt.append(a["path"])
@@ -199,7 +207,7 @@ def main():
     for i, (path, kind, prompt) in enumerate(rows, 1):
         rel = path.replace("res://", "")
         out = (DRAFT / rel.replace("assets/", "")) if a.test else ROOT / rel
-        if out.exists() and not (a.redo_override and path in OVERRIDDEN):
+        if out.exists() and not (a.redo_override and path in OVERRIDDEN and out.stem not in KEEP):
             continue
         (w, h), _, rmbg = KIND[kind]
         seed = int(hashlib.md5(rel.encode()).hexdigest()[:8], 16)

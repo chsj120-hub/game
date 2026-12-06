@@ -1,0 +1,69 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "event:ev_jeolla_jindo_ssitgim:0": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "넋건지기 제의를 올리기 위해, 무가 장단에 맞춰 춤과 노래를 따라 해야겠네요. 부디 망신 안 치게 최선을 다하겠습니다.",
+      "emotion": "determined",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "주인공이 숨을 고르고 춤판에 참여할 준비를 한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "어둠 속에서 춤추는 주인공의 뒷모습, 굿패의 활기찬 모습이 보인다."
+      },
+      "scene_desc": "성황당 안, 굿패의 역동적인 장단이 귓가를 울린다. 붉은 깃발과 등불이 어둠을 밝히고 있다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:이야기 전승자",
+      "role_type": "npc",
+      "text": "아, 훌륭하오! 망령의 울음소리가 잦아드는 듯하오. 춤과 노래를 통해 망자의 정성을 받으신 것이오.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_wind_chime",
+       "anim": "nod",
+       "follow_up": "이야기 전승자가 주인공의 어깨를 토닥이며 칭찬한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공을 칭찬하는 이야기 전승자의 모습이 따뜻하게 그려진다."
+      },
+      "scene_desc": "성황당 안, 굿패의 장단이 더욱 활기차게 울려 퍼진다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:이야기 전승자",
+      "role_type": "npc",
+      "text": "괜찮소. 넋을 건지기는 쉽지 않은 일이오. 다시 한번 용기를 내어, 망자의 심정을 느껴 보시오.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "shake_head",
+       "follow_up": "이야기 전승자가 부드럽게 격려하며 다시 시도할 기회를 준다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "실패한 주인공에게 격려의 말을 건네는 이야기 전승자의 모습이 보인다."
+      },
+      "scene_desc": "성황당 안, 굿패의 장단이 잠시 잦아든다."
+     }
+    ]
+   }
+  }
+ }
+}

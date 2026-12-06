@@ -33,14 +33,114 @@
       "node": "ND_16_SCENIC_BAEKDUSANCHEONJI",
       "action": "minigame",
       "text": "백두산 천지에서 오악 지맥의 첫 결계를 짚어낸다.",
-      "minigame": "mg_talisman_stroke"
+      "minigame": "mg_talisman_stroke",
+      "scene_desc": "백두산 천지와 묘향산 산줄기, 차가운 산바람 속에 불안의 그림자가 스치며 지맥 봉인이 시작되는 고지",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:shaman:묘향산 무당",
+         "text": "백두산에서 시작된 산줄기가 남쪽 한라산까지 이어지오. 사람들의 불안과 한이 뭉친 요괴를 다독여야 온 땅이 숨을 쉴 수 있소.",
+         "role_type": "npc",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "gasp",
+          "follow_up": "무당이 산맥을 따라 흐르는 바람을 느낀다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_nat_baekdu_halla_ch1",
+          "illust_prompt": "백두산 천지와 묘향산 산줄기 위에서 오악 지맥 봉인을 시작하는 도사 전우치, 웅장하고 신비로운 일러스트"
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "백두산 천지의 기운을 따라 오악 지맥의 결계를 풀어야 한다고 하셨죠. 묘향산 무당님, 제가 힘을 다해 보겠습니다.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "주인공이 숨을 크게 들이쉬며 결계 풀기를 준비한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "웅장한 백두산 천지 풍경, 주인공이 결계를 풀기 위해 집중하는 모습."
+         },
+         "scene_desc": "백두산 천지, 웅장한 암벽과 짙은 안개가 어우러진 풍경. 묵직한 기운이 주인공을 압도한다."
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:shaman:묘향산 무당",
+         "role_type": "npc",
+         "text": "훌륭하오! 백두산의 기운이 다시 흐르기 시작했구려. 이제 남은 오악을 따라 남쪽으로 향하시오.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "nod",
+          "follow_up": "무당이 빙긋 웃으며 주인공의 어깨를 토닥인다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "미니게임 성공 후, 백두산 천지의 기운이 맑아지는 모습."
+         },
+         "scene_desc": "미니게임 성공 후, 백두산 천지의 기운이 조금 더 맑아 보인다."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:shaman:묘향산 무당",
+         "role_type": "npc",
+         "text": "괜찮소. 기운을 다듬고 다시 시도해 보시오. 백두산의 힘은 강하니, 서두르지 말고 천천히 느껴 보시오.",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "shake_head",
+          "follow_up": "무당이 차분하게 주인공을 격려한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "미니게임 실패 후, 백두산 천지의 기운이 짙어지는 모습."
+         },
+         "scene_desc": "미니게임 실패 후, 백두산 천지의 기운이 다시 짙어 보인다."
+        }
+       ]
+      }
      },
      {
       "node": "ND_13_TEMPLE_MYOHYANGSANBOHYEONSA",
       "action": "talk",
-      "text": "묘향산 지맥을 따라 남하 축지 여정을 시작한다."
+      "text": "묘향산 지맥을 따라 남하 축지 여정을 시작한다.",
+      "scene_desc": "백두산 천지와 묘향산 산줄기, 차가운 산바람 속에 불안의 그림자가 스치며 지맥 봉인이 시작되는 고지",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "이 땅의 사람들을 모두 확인하고 일상을 되찾을 때까지 요괴를 봉인하는 것, 그게 지금 내가 할 수 있는 일이오! 묘향산부터 남쪽으로 쭉 내려가 봅시다!",
+         "role_type": "hero",
+         "emotion": "humorous",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "전우치가 부채를 튕기며 유쾌하게 웃고 남쪽 하늘로 발걸음을 뗀다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "백두산 천지와 묘향산 산줄기, 차가운 산바람 속에 불안의 그림자가 스치며 지맥 봉인이 시작되는 고지"
    },
    {
     "chapter": 2,
@@ -50,7 +150,23 @@
      {
       "node": "ND_03_SCENIC_GEUMGANGSANGURYONGPOK",
       "action": "talk",
-      "text": "금강산 구룡폭에서 산천의 영기를 정화한다."
+      "text": "금강산 구룡폭에서 산천의 영기를 정화한다.",
+      "scene_desc": "금강산 구룡폭과 계룡산 신도안, 맑은 폭포수와 산자락에서 어지러운 기운을 가라앉히는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:monk:금강산 노승",
+         "text": "폭포 물소리가 맑아지니 마을 사람들의 마음도 조금씩 가라앉는구려. 산천을 아끼는 마음이 곧 사람을 아끼는 마음이오.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "노승이 합장하며 고개를 끄덕인다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_06_SHRINE_GYERYONGSANSINDOAN",
@@ -61,9 +177,124 @@
         "en_dokkaebi",
         "en_galjae_bandit"
        ]
-      ]
+      ],
+      "scene_desc": "금강산 구룡폭과 계룡산 신도안, 맑은 폭포수와 산자락에서 어지러운 기운을 가라앉히는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "계룡산 쪽으로 내려가면서 거친 기운에 떨던 이웃들도 하나하나 살펴볼게요. 작은 평안이라도 놓치지 말아야죠!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "nod",
+          "follow_up": "전우치가 도술 부적으로 물결 위의 탁한 기운을 걷어낸다."
+         }
+        }
+       ]
+      },
+      "battle_dialogue": {
+       "intro_banter": [
+        {
+         "line_id": "ln_01",
+         "who": "enemy:en_dokkaebi",
+         "role_type": "boss",
+         "text": "흥, 인간 녀석! 이곳 계룡산 신도안은 이미 우리 요괴들의 영역이다! 감히 발을 들이려 하다니!",
+         "emotion": "angry",
+         "reaction": {
+          "sfx": "se_monster_growl",
+          "anim": "strike_pose",
+          "follow_up": "도깨비가 험상궂은 얼굴로 으르렁거린다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "붉은 노을 아래 도깨비의 험상궂은 표정이 드러나는 장면."
+         },
+         "scene_desc": "신도안 성황당 앞, 붉은 노을이 지는 가운데 도깨비가 험악한 표정으로 주인공을 노려본다."
+        },
+        {
+         "line_id": "ln_02",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "요괴들의 영역이라? 이곳은 백성들의 안녕과 평화를 지키는 곳입니다. 굳게 자리 잡고 있겠습니다!",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_sword_draw",
+          "anim": "strike_pose",
+          "follow_up": "주인공이 검을 뽑고 요괴를 향해 당당하게 맞선다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공이 검을 뽑고 요괴를 향해 결연한 표정을 짓는 모습."
+         },
+         "scene_desc": "신도안 성황당 앞, 붉은 노을이 지는 가운데 주인공이 검을 뽑고 요괴를 향해 결연한 표정을 짓는다."
+        }
+       ],
+       "victory": [
+        {
+         "line_id": "ln_01",
+         "who": "enemy:en_dokkaebi",
+         "role_type": "boss",
+         "text": "크윽… 이 맑은 기운 앞에서는 더 버틸 수가 없구나! 물러가마!",
+         "emotion": "angry",
+         "reaction": {
+          "sfx": "se_monster_faint",
+          "anim": "shake_head",
+          "follow_up": "도깨비가 쓰러지며 씩씩거리며 불만을 토한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "도깨비가 쓰러지고, 주변의 어둠이 걷히는 모습."
+         },
+         "scene_desc": "도깨비가 쓰러지고, 주변의 어둠이 걷히며 성황당의 풍경이 드러난다."
+        },
+        {
+         "line_id": "ln_02",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "백성들의 평화를 지키는 것이 나의 길입니다. 다시는 이 곳에 나타나지 마시오.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_sword_sheath",
+          "anim": "nod",
+          "follow_up": "주인공이 검을 칼집에 넣고 주변을 둘러본다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공이 검을 칼집에 넣고 주변을 둘러보는 모습."
+         },
+         "scene_desc": "주인공이 검을 칼집에 넣고 주변을 둘러본다."
+        }
+       ],
+       "defeat": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "후… 예상보다 강하군요. 조금 더 신중하게 접근해야겠습니다.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_pant",
+          "anim": "sigh",
+          "follow_up": "주인공이 숨을 고르며 재정비한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공이 숨을 고르며 주변을 둘러보는 모습."
+         },
+         "scene_desc": "주인공이 숨을 고르며 주변을 둘러본다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "금강산 구룡폭과 계룡산 신도안, 맑은 폭포수와 산자락에서 어지러운 기운을 가라앉히는 장면"
    },
    {
     "chapter": 3,
@@ -73,14 +304,47 @@
      {
       "node": "ND_10_SCENIC_JIRISANCHEONWANGBONG",
       "action": "talk",
-      "text": "지리산 천왕봉에서 남부 산줄기의 지맥 결계를 완성한다."
+      "text": "지리산 천왕봉에서 남부 산줄기의 지맥 결계를 완성한다.",
+      "scene_desc": "지리산 천왕봉에서 해남 땅끝으로 이어지는 남녘 길, 푸른 바다와 산줄기가 맞닿는 곳",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:elder:해남 촌로",
+         "text": "땅끝까지 내려오느라 고생이 많았소. 바다 건너 섬사람들까지 무사히 일상을 되찾길 바라는 마음이 참 깊구려.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "nod",
+          "follow_up": "촌로가 바다 너머 제주 방향을 바라본다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_08_TOWN_HAENAM",
       "action": "talk",
-      "text": "해남 땅끝에서 제주 한라산으로 향할 물길을 살핀다."
+      "text": "해남 땅끝에서 제주 한라산으로 향할 물길을 살핀다.",
+      "scene_desc": "지리산 천왕봉에서 해남 땅끝으로 이어지는 남녘 길, 푸른 바다와 산줄기가 맞닿는 곳",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "끝까지 가 봐야 마음이 놓이니까요! 한라산 백록담까지 단숨에 이어 봅시다!",
+         "role_type": "hero",
+         "emotion": "humorous",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "전우치가 너스레를 떨며 바다 위 바람을 타고 도약한다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "지리산 천왕봉에서 해남 땅끝으로 이어지는 남녘 길, 푸른 바다와 산줄기가 맞닿는 곳"
    },
    {
     "chapter": 4,
@@ -91,14 +355,108 @@
       "node": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
       "action": "minigame",
       "text": "한라산 백록담에서 천지인 지맥 합일 의식을 수행한다.",
-      "minigame": "mg_talisman_stroke"
+      "minigame": "mg_talisman_stroke",
+      "scene_desc": "한라산 백록담과 경주부, 백두에서 한라까지 이어진 지맥이 고르게 숨 쉬며 사람들의 일상이 돌아오는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:shaman:제주 심방",
+         "text": "백두산에서 시작해 한라산 백록담까지 지맥이 하나로 이어졌소. 이제 마을마다 밥 짓는 연기와 웃음소리가 다시 피어오르구려.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "심방이 백록담 위 구름을 바라보며 미소 짓는다."
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "백두산에서 시작된 지맥을 한라산 백록담까지 이어야 하오. 천지인의 합일, 이제 마지막 단계입니다!",
+         "emotion": "determined",
+         "reaction": {
+          "anim": "strike_pose",
+          "follow_up": "주인공이 숨을 깊게 들이쉬며 미니게임 시작을 준비한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "한라산 백록담의 웅장한 풍경과 함께 주인공이 의지를 다지는 모습"
+         },
+         "scene_desc": "한라산 백록담 마애명문 앞에서 주인공이 마지막 의식을 준비한다. 웅장한 풍경이 눈 앞에 펼쳐진다."
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:shaman:제주 심방",
+         "role_type": "npc",
+         "text": "훌륭하오! 지맥이 완전히 연결되었구려! 한반도에 다시 평화가 찾아오겠소!",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "심방이 미소를 지으며 주인공의 어깨를 두드린다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "백록담 연기가 걷히고 주인공과 심방의 환희에 찬 모습"
+         },
+         "scene_desc": "백록담의 연기가 걷히고, 푸른 하늘이 드러난다."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:shaman:제주 심방",
+         "role_type": "npc",
+         "text": "괜찮소. 지맥의 흐름은 쉽게 끊어지지 않소. 다시 한번 힘을 내어 해 보시오!",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "shake_head",
+          "follow_up": "심방이 격려하며 주인공에게 다시 한번 기회를 준다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "백록담의 불안정한 기운과 함께 주인공의 고민하는 모습"
+         },
+         "scene_desc": "백록담의 기운이 잠시 흔들리는 듯하다."
+        }
+       ]
+      }
      },
      {
       "node": "ND_09_CITY_GYEONGJUBU",
       "action": "talk",
-      "text": "경주부에서 지맥 안정화 기록을 정리한다."
+      "text": "경주부에서 지맥 안정화 기록을 정리한다.",
+      "scene_desc": "한라산 백록담과 경주부, 백두에서 한라까지 이어진 지맥이 고르게 숨 쉬며 사람들의 일상이 돌아오는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "이 땅의 사람들을 모두 확인하고 일상을 되찾을 때까지 요괴를 봉인하는 것, 그 약속을 지켰으니 오늘 밤은 나도 푹 잘 수 있겠소!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "nod",
+          "follow_up": "전우치가 삐뚤어진 갓을 고쳐 쓰며 환하게 웃는다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "한라산 백록담과 경주부, 백두에서 한라까지 이어진 지맥이 고르게 숨 쉬며 사람들의 일상이 돌아오는 장면"
    },
    {
     "chapter": 5,
@@ -108,11 +466,57 @@
      {
       "node": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
       "action": "talk",
-      "text": "백두에서 한라까지 이어진 지맥과 요괴 봉인을 완성하며 전우치 진엔딩을 맞는다!"
+      "text": "백두에서 한라까지 이어진 지맥과 요괴 봉인을 완성하며 전우치 진엔딩을 맞는다!",
+      "scene_desc": "백두에서 한라까지 평온한 일상을 되찾은 한반도 산하, 자유롭게 바람을 가르는 전우치의 완결 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "요괴를 봉인한 건 도술만이 아니라, 서로의 아픔을 외면하지 않고 손잡아 준 평범한 사람들의 선함이었소. 이 땅의 평온한 일상이 오래오래 이어지길 바라오!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "전우치가 바람 속에 조용히 웃으며 다음 마을을 향해 손을 흔든다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_nat_baekdu_halla_ending",
+          "illust_prompt": "백두에서 한라까지 이어진 평화로운 산천과 푸른 하늘 아래 웃는 도사 전우치, 감동적인 진엔딩 일러스트"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "산기슭 돌탑 옆 평평한 바위 위에, 숯이나 흙으로 작게 웃는 얼굴이 그려진 매끄러운 하얀 돌이 놓여 있다.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "follow_up": "말없이 남은 감사 — 하얀 강돌에 그린 작은 웃는 얼굴"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "(말없이 놓인 소품) 무서운 기운이 가신 뒤, 산 아래 마을 아이가 다시 웃을 수 있게 된 마음을 담아 남긴 작은 돌.",
+         "emotion": "warm"
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "백두에서 한라까지 평온한 일상을 되찾은 한반도 산하, 자유롭게 바람을 가르는 전우치의 완결 장면"
    }
-  ]
+  ],
+  "emotional_theme": "백두에서 한라까지 오악(다섯 큰 산)과 지맥(땅속 기운 줄기)을 따라 돌며 사람들의 일상을 되찾을 때까지 요괴를 봉인하는 여정",
+  "unspoken_thanks_prop": {
+   "prop_id": "prop_nat_baekdu_halla_pebble",
+   "trigger": "한라산 백록담 지맥 봉인 후 산기슭 돌탑 옆에서 발견",
+   "item_name": "하얀 강돌에 그린 작은 웃는 얼굴",
+   "scene_desc": "산기슭 돌탑 옆 평평한 바위 위에, 숯이나 흙으로 작게 웃는 얼굴이 그려진 매끄러운 하얀 돌이 놓여 있다.",
+   "content": "(말없이 놓인 소품) 무서운 기운이 가신 뒤, 산 아래 마을 아이가 다시 웃을 수 있게 된 마음을 담아 남긴 작은 돌."
+  }
  },
  "tutorial": [],
  "events": []

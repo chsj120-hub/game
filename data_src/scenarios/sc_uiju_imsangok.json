@@ -7,7 +7,10 @@
   "class": "cls_merchant",
   "start_node": "@의주목",
   "money": 450,
-  "items": {"food_rice_mal": 2, "mat_jang": 1},
+  "items": {
+   "food_rice_mal": 2,
+   "mat_jang": 1
+  },
   "desc": "압록강 국경 도시 의주에서 인삼 무역으로 조선 제일의 거상이 된 임상옥으로 시작합니다. 튜토리얼 없이 바로 이야기가 시작됩니다(짧은 안내 3단계).",
   "portrait": "res://assets/portraits/hero_imsangok.png",
   "costume": "merchant",
@@ -18,72 +21,1583 @@
   "lore": "역사",
   "era_note": "임상옥(1779~1855)의 생애(순조·헌종 대)를 따르는 시나리오입니다. 본편 배경(1861)보다 앞선 시대입니다.",
   "chapters": [
-   {"chapter": 1, "tier": 1, "title": "만상의 점원", "stages": [
-    {"node": "@의주목", "action": "talk",
-     "text": "의주 만상(灣商)의 객주. 열여덟의 상옥이 장부를 넘기다 행수에게 불려 간다. '사신 행차가 곧 책문을 지난다. 짐 목록을 한 자도 틀리지 말고 맞춰라.'"},
-    {"node": "@의주 통군정", "action": "choice", "who": "npc:pyeongan_merchant:의주 만상",
-     "text": "통군정 아래 압록강 나루. 책문 너머 청 상인이 몰래 은을 내밀며 짐 하나를 목록에서 빼 달라고 한다.",
-     "choices": [
-      {"id": "honest", "text": "목록대로 싣는다 — '장부가 틀리면 만상의 이름이 틀립니다'", "effects": {"knowledge_xp": {"sang": 40}}},
-      {"id": "silver", "text": "은을 받고 모른 척한다", "effects": {"money_mult": 1.3}}]}]},
-   {"chapter": 2, "tier": 2, "title": "강계의 삼", "stages": [
-    {"node": "@강계", "action": "choice",
-     "text": "강계 산골. 심마니들이 캔 삼을 두고 개성 송상이 먼저 값을 불렀다. 상옥은 무엇으로 삼을 얻을까?",
-     "choices": [
-      {"id": "credit", "text": "다음 해 몫까지 선금을 치러 믿음을 산다", "effects": {"knowledge_xp": {"sang": 50}}},
-      {"id": "price", "text": "송상보다 한 푼 더 얹어 이번 삼만 가져간다", "effects": {"money_mult": 1.25}}]},
-    {"node": "@의주목", "action": "talk",
-     "text": "의주 객주 창고에 첫 삼을 들인다. 행수가 처음으로 상옥에게 도장을 맡긴다. '이제부터 네 이름으로 장부를 써라.'"}]},
-   {"chapter": 3, "tier": 3, "title": "홍삼 무역권", "stages": [
-    {"node": "@한양 경조", "action": "talk",
-     "text": "호조(戶曹). 사신 행차 때 가져갈 수 있는 홍삼 수량(포삼)을 정하는 자리다. 상옥은 권세가 박종경의 도움으로 인삼 무역권을 따낸다(1810년대)."},
-    {"node": "@파주목", "action": "talk",
-     "text": "임진나루를 건너며 개성 송상의 사람을 만난다. '홍삼은 개성에서 찐다. 의주가 판다면 개성은 무엇을 얻소?'"},
-    {"node": "@개성부", "action": "minigame",
-     "text": "개성 증포소(蒸包所)에서 두 상단의 몫을 셈한다(주판 산학).", "minigame": "mg_abacus"}]},
-   {"chapter": 4, "tier": 4, "title": "연경의 불", "stages": [
-    {"node": "@평양부", "action": "talk",
-     "text": "동지사 행렬이 평양 대동문을 나선다. 인삼을 실은 수레가 끝없이 이어진다."},
-    {"node": "@안주목", "action": "talk",
-     "text": "안주 백상루. 먼저 다녀온 역관이 전한다. '연경 상인들이 짜고 값을 후려치려 한다오. 사지 않고 버티면 조선 상인이 돌아갈 날만 기다리지.'"},
-    {"node": "@의주 통군정", "action": "choice",
-     "text": "책문 앞. 전하는 이야기에 따르면 상옥은 연경에서 삼 더미에 불을 놓았다고 한다. 조선 삼이 모두 타 버릴까 두려워진 청 상인들이 결국 값을 올렸다. 상옥은 어떻게 할까?",
-     "choices": [
-      {"id": "fire", "text": "삼 한 더미에 불을 놓는다 — '헐값에 넘기느니 태우겠소'", "effects": {"knowledge_xp": {"sang": 80}, "money_mult": 1.5}},
-      {"id": "wait", "text": "불은 놓지 않고 겨울이 끝날 때까지 버틴다", "effects": {"knowledge_xp": {"yu": 60}}}]}]},
-   {"chapter": 5, "tier": 5, "title": "재물은 물과 같다", "stages": [
-    {"node": "@의주목", "action": "talk",
-     "text": "큰 수해가 의주를 덮친다. 상옥은 곳간을 열며 말한다. '재물은 평등하기가 물과 같고, 사람은 바르기가 저울과 같다(財上平如水 人中直似衡).'"},
-    {"node": "@정주", "action": "deliver",
-     "text": "곽산 고을로 가는 길목 정주. 굶주린 사람들에게 구휼미를 나눈다(백미 한 섬 2). 조정은 그 공으로 상옥을 곽산 군수에 임명한다.", "item": "food_rice", "qty": 2},
-    {"node": "@평양부", "action": "talk",
-     "text": "평안감영. 감사가 묻는다. '상인이 수령이 되었으니 무엇이 다르던가?' — '장부 한 장이 백성 한 사람이라는 것을 알았습니다.'"},
-    {"node": "@한양 경조", "action": "choice",
-     "text": "벼슬에서 물러나며 남길 말을 고른다.",
-     "choices": [
-      {"id": "cup", "text": "계영배(戒盈杯)를 남긴다 — 가득 채우면 비워지는 잔", "effects": {"knowledge_xp": {"seon": 80}}},
-      {"id": "book", "text": "장사의 도리를 시문집 『가포집』에 남긴다", "effects": {"knowledge_xp": {"yu": 80}}}]}]}
+   {
+    "chapter": 1,
+    "tier": 1,
+    "title": "만상의 점원",
+    "stages": [
+     {
+      "node": "@의주목",
+      "action": "talk",
+      "text": "의주 만상(灣商)의 객주. 열여덟의 상옥이 장부를 넘기다 행수에게 불려 간다. '사신 행차가 곧 책문을 지난다. 짐 목록을 한 자도 틀리지 말고 맞춰라.'",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:elder:최만석",
+         "role_type": "npc",
+         "text": "상옥아, 어서 장부 가져오라! 사신 행차가 곧 책문을 지나가니, 짐 목록이 한 글짝이라도 틀리다가는 낭패를 보겠소.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "shake_head",
+          "follow_up": "최만석이 험악한 표정으로 상옥을 쏘아본다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "객주 안에서 장부를 정리하는 열여덟 소년 임상옥의 초상화. 땀방울이 송골송골 맺혀 있고, 긴박한 표정이 역력하다."
+         },
+         "scene_desc": "의주 만상의 객주, 늦은 오후의 햇살이 쏟아지는 가운데 빽빽하게 들어선 장부 더미가 눈을 아프게 한다. 일손이 부족한 듯 분주한 움직임이 느껴진다."
+        },
+        {
+         "line_id": "ln_02",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "알겠습니다, 만석 어른. 장부 꼼꼼히 확인해서 틀리는 곳 없게 하겠습니다. 사신 행차에 차질이 생기면 안 되니까요.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "상옥이 장부를 훑어보며 침착하게 확인하기 시작한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "객주 안에서 장부를 정리하는 열여덟 소년 임상옥의 초상화. 땀방울이 송골송골 맺혀 있고, 긴박한 표정이 역력하다."
+         },
+         "scene_desc": "객주 안에서 장부를 정리하는 열여덟 소년 임상옥의 초상화. 땀방울이 송골송골 맺혀 있고, 긴박한 표정이 역력하다."
+        },
+        {
+         "line_id": "ln_03",
+         "who": "npc:elder:최만석",
+         "role_type": "npc",
+         "text": "흐, 꼼꼼하게 확인해야지. 이번 사신 행차는 짐 무게가 만만치 않으니, 실수하면 큰 낭패구려.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "객주 안에서 장부를 정리하는 열여덟 소년 임상옥의 초상화. 땀방울이 송골송골 맺혀 있고, 긴박한 표정이 역력하다."
+         },
+         "scene_desc": "의주 만상의 객주, 늦은 오후의 햇살이 쏟아지는 가운데 빽빽하게 들어선 장부 더미가 눈을 아프게 한다. 일손이 부족한 듯 분주한 움직임이 느껴진다."
+        },
+        {
+         "who": "npc:elder:최만석",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "특히 공양미(절에 바치는 쌀) 목록은 한 자도 틀려서는 안 되오.",
+         "reaction": {
+          "sfx": "se_drum_hit",
+          "anim": "strike_pose",
+          "follow_up": "최만석이 손으로 공양미 목록을 가리킨다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "네, 어른. 공양미 목록은 특히 주의해서 확인하겠습니다. 혹시라도 누락되거나 잘못 기재된 곳은 없겠습니까?",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "nod",
+          "follow_up": "상옥이 고개를 숙여 만석에게 답변한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "객주 안에서 장부를 정리하는 열여덟 소년 임상옥의 초상화. 땀방울이 송골송골 맺혀 있고, 긴박한 표정이 역력하다."
+         },
+         "scene_desc": "객주 안에서 장부를 정리하는 열여덟 소년 임상옥의 초상화. 땀방울이 송골송골 맺혀 있고, 긴박한 표정이 역력하다."
+        }
+       ]
+      }
+     },
+     {
+      "node": "@의주 통군정",
+      "action": "choice",
+      "who": "npc:pyeongan_merchant:의주 만상",
+      "text": "통군정 아래 압록강 나루. 책문 너머 청 상인이 몰래 은을 내밀며 짐 하나를 목록에서 빼 달라고 한다.",
+      "choices": [
+       {
+        "id": "honest",
+        "text": "목록대로 싣는다 — '장부가 틀리면 만상의 이름이 틀립니다'",
+        "effects": {
+         "knowledge_xp": {
+          "sang": 40
+         }
+        }
+       },
+       {
+        "id": "silver",
+        "text": "은을 받고 모른 척한다",
+        "effects": {
+         "money_mult": 1.3
+        }
+       }
+      ],
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "narration",
+         "role_type": "narration",
+         "text": "압록강 물줄기가 잔잔하게 흐르는 의주 통군정, 책문 너머로 청나라 상인이 숨 막히는 듯 은을 내밀고 있소.",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "shake_head",
+          "follow_up": "강바람에 나뭇잎이 흔들리고, 책문 밖은 왁자지껄한 인파로 가득하다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "압록강변 풍경과 통군정의 모습, 책문 너머 불안한 표정의 청나라 상인"
+         },
+         "scene_desc": "압록강변 통군정, 책문 너머 청나라 상인이 은을 내밀고 있다."
+        },
+        {
+         "line_id": "ln_02",
+         "who": "npc:merchant:방백",
+         "role_type": "npc",
+         "text": "임상옥! 그대의 꼼꼼함은 익히 들어 알고 있소. 하지만 이 짐은 성에 들지 않는다면, 그 누가 그대의 인품을 칭찬하리?",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "방백의 날카로운 눈빛과 굳게 쥔 은, 그리고 그 뒤로 보이는 압록강"
+         },
+         "scene_desc": "통군정, 방백이 은을 내밀며 임상옥에게 접근한다."
+        },
+        {
+         "who": "npc:merchant:방백",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "은을 받고 짐 하나를 슬쩍 빼주시오.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "strike_pose",
+          "follow_up": "방백은 짙은 눈빛으로 임상옥을 쏘아보며 은을 더욱 굳게 쥐어 보인다."
+         }
+        },
+        {
+         "line_id": "ln_04",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "만석 어른, 장부가 틀리면 만상의 이름이 틀리는 법입니다. 공정한 거래는 만상의 근본이기도 합니다.",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "단호한 표정의 임상옥과 당황한 방백, 그리고 그 뒤로 보이는 만상의 웅장한 모습"
+         },
+         "scene_desc": "통군정, 임상옥이 방백의 제안을 거절하며 고개를 끄덕인다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "determined",
+         "text": "목록대로 싣는 것 외에는 다른 제안은 드릴 수 없소.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "임상옥은 단호한 표정으로 방백을 응시하며 목소리를 높인다."
+         }
+        },
+        {
+         "line_id": "ln_06",
+         "who": "npc:elder:최만석",
+         "role_type": "npc",
+         "text": "임상옥! 그대의 올곧음은 보기 드물구려. 하지만 청나라 방백의 성질 건드리면, 만상에 큰 화를 불러올 수도 있소.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "최만석의 우려스러운 표정과 임상옥의 결연한 눈빛, 그리고 그 뒤로 보이는 만상의 풍경"
+         },
+         "scene_desc": "통군정, 최만석이 임상옥에게 조언하며 걱정스러운 표정을 짓는다."
+        },
+        {
+         "who": "npc:elder:최만석",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "신중하게 판단해야 할 것이구려.",
+         "reaction": {
+          "sfx": "se_drum_hit",
+          "anim": "sigh",
+          "follow_up": "최만석은 깊은 한숨을 쉬며 임상옥의 어깨를 두드린다."
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "tier": 2,
+    "title": "강계의 삼",
+    "stages": [
+     {
+      "node": "@강계",
+      "action": "choice",
+      "text": "강계 산골. 심마니들이 캔 삼을 두고 개성 송상이 먼저 값을 불렀다. 상옥은 무엇으로 삼을 얻을까?",
+      "choices": [
+       {
+        "id": "credit",
+        "text": "다음 해 몫까지 선금을 치러 믿음을 산다",
+        "effects": {
+         "knowledge_xp": {
+          "sang": 50
+         }
+        }
+       },
+       {
+        "id": "price",
+        "text": "송상보다 한 푼 더 얹어 이번 삼만 가져간다",
+        "effects": {
+         "money_mult": 1.25
+        }
+       }
+      ],
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:merchant:방백",
+         "role_type": "npc",
+         "text": "흐음, 임상옥! 자네의 명성은 익히 들었소. 하지만 강계 산골의 삼은 귀한 물건이라, 값을 제대로 줬어야 할 터인데.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_wind_soft",
+          "anim": "shake_head",
+          "follow_up": "방백이 턱을 매만지며 비웃는 듯한 표정을 짓는다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "안개 속에서 웅장한 자태를 뽐내는 방백과, 그를 경계하는 임상옥의 모습이 대비된다."
+         },
+         "scene_desc": "강계 산골짜기, 짙은 안개가 자욱하다. 심마니들이 캔 삼이 쌓인 곳에서 팽팽한 긴장감이 흐른다."
+        },
+        {
+         "line_id": "ln_02",
+         "who": "npc:elder:최만석",
+         "role_type": "npc",
+         "text": "임상옥, 방백의 기분을 상하게 하면, 의주 만상뿐 아니라 우리 모두에게 큰 어려움이 닥칠 수 있소. 부디 신중하게 처신하시오.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "최만석이 임상옥의 어깨를 다독이며 걱정스러운 눈빛을 보낸다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "최만석의 굳은 표정과 불안한 눈빛이 배경의 어둠과 어우러진다."
+         },
+         "scene_desc": "강계 산골짜기, 짙은 안개가 자욱하다. 심마니들이 캔 삼이 쌓인 곳에서 팽팽한 긴장감이 흐른다."
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "만석 어른의 염려도 알겠지만, 공정한 거래는 만상의 번영을 위한 근본이옵니다. 방백께서 삼의 가치를 제대로 알아보시길 바라옵니다.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "strike_pose",
+          "follow_up": "임상옥이 굳건한 표정으로 방백을 똑바로 응시한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "임상옥의 강인한 눈빛과 굳은 표정이 긴장감을 고조시킨다."
+         },
+         "scene_desc": "강계 산골짜기, 짙은 안개가 자욱하다. 심마니들이 캔 삼이 쌓인 곳에서 팽팽한 긴장감이 흐른다."
+        }
+       ]
+      }
+     },
+     {
+      "node": "@의주목",
+      "action": "talk",
+      "text": "의주 객주 창고에 첫 삼을 들인다. 행수가 처음으로 상옥에게 도장을 맡긴다. '이제부터 네 이름으로 장부를 써라.'",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:merchant:방백:김득량",
+         "role_type": "npc",
+         "text": "흐음, 임상옥! 자네의 명성은 익히 들었소. 강계 산골의 삼이라… 나는 자네의 재간이 어떨지 시험해 보려 하오. 값은 마음에 들던가?",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_coin_jingle",
+          "anim": "shake_head",
+          "follow_up": "김득량이 팔짱을 낀 채 임상옥을 쏘아본다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "객주 창고 안, 땀에 젖은 임상옥과 김득량이 서로를 팽팽하게 노려보고 있는 모습."
+         },
+         "scene_desc": "의주목 객주 창고. 쌀 포대와 물건 더미 사이로 햇빛이 쏟아진다. 퀴퀴한 냄새와 함께 상인들의 왁자지껄한 소리가 들려온다."
+        },
+        {
+         "line_id": "ln_02",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "네, 어른. 공양미 목록은 특히 주의해서 확인하겠습니다. 혹시라도 누락되거나 잘못 기재된 곳은 없겠습니까?",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "임상옥이 정중하게 고개를 숙이며 답한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "객주 창고 안, 땀에 젖은 임상옥과 김득량이 서로를 팽팽하게 노려보고 있는 모습."
+         },
+         "scene_desc": "의주목 객주 창고. 쌀 포대와 물건 더미 사이로 햇빛이 쏟아진다. 퀴퀴한 냄새와 함께 상인들의 왁자지껄한 소리가 들려온다."
+        },
+        {
+         "line_id": "ln_03",
+         "who": "npc:elder:최만석",
+         "role_type": "npc",
+         "text": "임상옥, 방백의 기분을 상하게 하면, 의주 만상뿐 아니라 우리 모두에게 큰 어려움이 닥칠 수 있소.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "객주 창고 안, 땀에 젖은 임상옥과 김득량이 서로를 팽팽하게 노려보고 있는 모습."
+         },
+         "scene_desc": "의주목 객주 창고. 쌀 포대와 물건 더미 사이로 햇빛이 쏟아진다. 퀴퀴한 냄새와 함께 상인들의 왁자지껄한 소리가 들려온다."
+        },
+        {
+         "who": "npc:elder:최만석",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "부디 신중하게 처신하시오. 함부로 말하지 마시오.",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "shake_head",
+          "follow_up": "최만석이 엄한 표정으로 임상옥을 경고한다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:merchant:방백:김득량",
+         "role_type": "npc",
+         "text": "임상옥, 방백의 기분을 상하게 하면, 의주 만상뿐 아니라 우리 모두에게 큰 어려움이 닥칠 수 있소. 부디 신중하게 처신하시오.",
+         "emotion": "humorous",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "김득량이 호탕하게 웃으며 도장을 임상옥에게 건넨다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "객주 창고 안, 땀에 젖은 임상옥과 김득량이 서로를 팽팽하게 노려보고 있는 모습."
+         },
+         "scene_desc": "의주목 객주 창고. 쌀 포대와 물건 더미 사이로 햇빛이 쏟아진다. 퀴퀴한 냄새와 함께 상인들의 왁자지껄한 소리가 들려온다."
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "chapter": 3,
+    "tier": 3,
+    "title": "홍삼 무역권",
+    "stages": [
+     {
+      "node": "@한양 경조",
+      "action": "talk",
+      "text": "호조(戶曹). 사신 행차 때 가져갈 수 있는 홍삼 수량(포삼)을 정하는 자리다. 상옥은 권세가 박종경의 도움으로 인삼 무역권을 따낸다(1810년대).",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:scholar:이현",
+         "role_type": "npc",
+         "text": "임상옥 가, 호조(戶曹)에 도착했소. 오늘 홍삼 무역권 분량을 결정하는 중요한 자리요.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "호조 건물 안, 붉은 곤포를 입은 방백과 여러 관리들이 앉아 있는 모습. 임상옥과 이현이 조심스럽게 들어서는 모습."
+         },
+         "scene_desc": "한양 경조 호조 건물. 웅장한 건축물과 엄숙한 분위기가 느껴진다. 옅은 햇살이 창문을 통해 들어온다."
+        },
+        {
+         "who": "npc:scholar:이현",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "박종경 대감이 돕고는 있지만, 방백의 입맛에 맞추지 못하면 곤란해질 것이오.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "이현이 주변을 둘러보며 긴장한 표정을 짓는다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "알겠습니다, 만석 어른. 장부 꼼꼼히 확인해서 틀리는 곳 없게 하겠습니다. 사신 행차에 차질이 생기면 안 되니까요.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "임상옥이 허리를 숙여 예의를 갖추며 말을 이어간다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "방백을 향해 고개를 숙여 인사하는 임상옥의 모습. 긴장된 표정이 역력하다."
+         },
+         "scene_desc": "호조 건물 안, 웅장한 건축물과 엄숙한 분위기가 느껴진다. 옅은 햇살이 창문을 통해 들어온다."
+        },
+        {
+         "line_id": "ln_04",
+         "who": "npc:scholar:이현",
+         "role_type": "npc",
+         "text": "방백 전하의 칭찬을 받으려면, 홍삼의 특별한 효능과 만상의 노하우를 간략하게 설명드리는 것이 좋겠소.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "임상옥에게 조언을 해주는 이현의 모습. 부드러운 미소를 짓고 있다."
+         },
+         "scene_desc": "호조 건물 안, 웅장한 건축물과 엄숙한 분위기가 느껴진다. 옅은 햇살이 창문을 통해 들어온다."
+        },
+        {
+         "who": "npc:scholar:이현",
+         "role_type": "npc",
+         "emotion": "warm",
+         "text": "굳이 어려운 말을 쓸 필요 없으니, 솔직하게 말씀하소.",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "nod",
+          "follow_up": "이현이 임상옥에게 조언하며 걱정스러운 눈빛을 보낸다."
+         }
+        }
+       ]
+      }
+     },
+     {
+      "node": "@파주목",
+      "action": "talk",
+      "text": "임진나루를 건너며 개성 송상의 사람을 만난다. '홍삼은 개성에서 찐다. 의주가 판다면 개성은 무엇을 얻소?'",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:merchant:송상",
+         "role_type": "npc",
+         "text": "임상옥 가, 드디어 뵙게 되었구려! 임 가의 명성은 익히 들어왔지만, 실물로 뵙으니 기세가 당당하시구려.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "임진나루. 낡은 배가 쉴 새 없이 오가고, 빗방울이 뚝뚝 떨어지는 모습. 안개 속에 기다리고 있는 송상의 얼굴이 어렴풋이 보인다."
+         },
+         "scene_desc": "파주목 임진나루, 궂은 날씨에도 쉴 새 없이 배가 오가는 뱃길. 흐릿한 안개 속에 송상이 먼저 기다리고 있다."
+        },
+        {
+         "who": "npc:merchant:송상",
+         "role_type": "npc",
+         "emotion": "warm",
+         "text": "홍삼 무역권에 대한 이야기를 나누기 전에, 먼저 인사를 드리는 것이 예의 아니겠소?",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "송상이 활짝 웃으며 임상옥에게 공손히 허리를 숙인다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "방백께서 삼의 품질에 만족하신다면 기쁘옵니다. 만상의 삼은 강계의 기후와 토양 덕분에 그만두기 힘든 맛과 향을 지니고 있사옵니다.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "nod",
+          "follow_up": "임상옥이 정중하게 답하며, 주변을 둘러본다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "임진나루. 낡은 배가 쉴 새 없이 오가고, 빗방울이 뚝뚝 떨어지는 모습. 안개 속에 기다리고 있는 송상의 얼굴이 어렴풋이 보인다."
+         },
+         "scene_desc": "파주목 임진나루, 궂은 날씨에도 쉴 새 없이 배가 오가는 뱃길. 흐릿한 안개 속에 송상이 먼저 기다리고 있다."
+        },
+        {
+         "line_id": "ln_04",
+         "who": "npc:merchant:송상",
+         "role_type": "npc",
+         "text": "그 말씀, 깊이 새겨들으소. 그렇다면, '홍삼은 개성에서 찐다. '라는 말은 무슨 뜻이오?",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "임진나루. 낡은 배가 쉴 새 없이 오가고, 빗방울이 뚝뚝 떨어지는 모습. 안개 속에 기다리고 있는 송상의 얼굴이 어렴풋이 보인다."
+         },
+         "scene_desc": "파주목 임진나루, 궂은 날씨에도 쉴 새 없이 배가 오가는 뱃길. 흐릿한 안개 속에 송상이 먼저 기다리고 있다."
+        },
+        {
+         "who": "npc:merchant:송상",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "의주가 홍삼 무역권을 독점한다면, 개성은 무엇을 얻을 수 있단 말이오?",
+         "reaction": {
+          "sfx": "se_drum_hit",
+          "anim": "shake_head",
+          "follow_up": "송상이 의미심장한 표정으로 임상옥을 쏘아본다."
+         }
+        }
+       ]
+      }
+     },
+     {
+      "node": "@개성부",
+      "action": "minigame",
+      "text": "개성 증포소(蒸包所)에서 두 상단의 몫을 셈한다(주판 산학).",
+      "minigame": "mg_abacus",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "임상옥(조선 제일의 거상) 상인, 증포소에 도착했소! 오늘 두 상단의 몫을 셈하는 일에 참여하게 되었으니, 정성을 다하여 계산하시오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "웅장한 증포소 건물과 그 앞에 서 있는 임상옥의 모습. 주변에는 여러 상인들이 분주하게 움직이고 있다."
+         },
+         "scene_desc": "개성부 증포소. 웅장한 건물 앞에 여러 상인들이 북적거린다. 늦여름 햇살이 뜨겁게 내리쬘 때."
+        },
+        {
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "실수가 있다면 좋게 보지 않을 것이오.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "이정이 굳은 표정으로 임상옥을 응시한다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "이 관아의 셈에 참여하게 되어 영광입니다. 만상의 명성을 걸고, 꼼꼼하게 계산하여 실수가 없도록 하겠습니다.",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "웅장한 증포소 건물과 그 앞에 서 있는 임상옥의 모습. 주변에는 여러 상인들이 분주하게 움직이고 있다."
+         },
+         "scene_desc": "개성부 증포소. 웅장한 건물 앞에 여러 상인들이 북적거린다. 늦여름 햇살이 뜨겁게 내리쬘 때."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "determined",
+         "text": "송 가 상인과 함께 무역권에 대한 이야기를 나눌 생각에 마음이 벅차오르는군요.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "임상옥이 허리를 숙여 인사한다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "좋소. 그럼 시작해 볼 것이오. 송 가 상인부터 먼저 계산을 시작하겠소. 만약 계산에 오류가 있다면, 홍삼 무역권은 당신의 손에 들어오지 못할 것이오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "웅장한 증포소 건물과 그 앞에 서 있는 임상옥의 모습. 주변에는 여러 상인들이 분주하게 움직이고 있다."
+         },
+         "scene_desc": "개성부 증포소. 웅장한 건물 앞에 여러 상인들이 북적거린다. 늦여름 햇살이 뜨겁게 내리쬘 때."
+        },
+        {
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "명심하시오.",
+         "reaction": {
+          "sfx": "se_drum_hit",
+          "anim": "strike_pose",
+          "follow_up": "이정이 주판을 가리키며 경고한다."
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "송 가의 계산을 정확히 헤아려야만 무역권을 얻을 수 있소. 집중하여 주판알을 돌려보도록 하겠습니다.",
+         "emotion": "determined",
+         "reaction": {
+          "anim": "nod",
+          "follow_up": "임상옥이 깊게 숨을 들이쉬며 주판에 시선을 고정한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주판에 집중하고 있는 임상옥의 모습."
+         },
+         "scene_desc": "개성부 증포소. 웅장한 건물 앞에 여러 상인들이 북적거린다. 늦여름 햇살이 뜨겁게 내리쬘 때."
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "흠, 훌륭하오. 송 가의 계산을 정확하게 맞추다니, 역시 임상옥(조선 제일의 거상)이로구려! 이제 당신 차례요.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "이정이 고개를 끄덕이며 긍정한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "이정에게 승리한 듯한 미소를 짓는 임상옥."
+         },
+         "scene_desc": "개성부 증포소. 웅장한 건물 앞에 여러 상인들이 북적거린다. 늦여름 햇살이 뜨겁게 내리쬘 때."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "아쉽구려. 계산에 실수가 있었소. 홍삼 무역권은 쉽게 얻어지지 않을 것이오. 다시 한번 도전해 보시오.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "shake_head",
+          "follow_up": "이정이 아쉬운 표정으로 고개를 흔든다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "실패한 듯한 표정의 임상옥."
+         },
+         "scene_desc": "개성부 증포소. 웅장한 건물 앞에 여러 상인들이 북적거린다. 늦여름 햇살이 뜨겁게 내리쬘 때."
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "chapter": 4,
+    "tier": 4,
+    "title": "연경의 불",
+    "stages": [
+     {
+      "node": "@평양부",
+      "action": "talk",
+      "text": "동지사 행렬이 평양 대동문을 나선다. 인삼을 실은 수레가 끝없이 이어진다.",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "임상옥(조선 제일의 거상) 상인, 드디어 증포소에 도착했구려! 오늘 두 상단의 몫을 셈하는 일에 참여하게 되었으니, 정성을 다하여 계산하시오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "수많은 인삼 수레가 줄지어 서 있고, 그 옆에서 늠름한 관아의 벼슬아치가 임상옥을 쳐다보는 모습."
+         },
+         "scene_desc": "평양부의 웅장한 대동문 밖, 쉴 새 없이 오가는 상인과 수레들. 늦가을의 찬바람이 옷깃을 스친다."
+        },
+        {
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "실수가 있다면 좋게 보지 않을 것이오.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "이정이 묵직한 벼루를 두드리는 소리가 울린다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "그렇다면, 자네의 선택을 존중하겠소. 하지만 명심하시오. 불을 지피는 행위는 조선과의 관계를 악화시킬 수 있으며, 청나라의 감시 또한 더욱 심해질 것이오.",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "임상옥의 단단한 의지가 담긴 얼굴을 클로즈업하여 표현한다."
+         },
+         "scene_desc": "임상옥의 눈빛은 강렬하고, 그의 주변에는 굳은 결의가 느껴진다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "determined",
+         "text": "신중하게 결정해야 할 것이오.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "임상옥이 허리를 꼿꼿하게 세우며 정면을 응시한다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "좋소. 그럼 시작해 볼 것이오. 송 가 상인부터 먼저 계산을 시작하겠소. 송 가의 계산은 특히 꼼꼼히 살펴야 할 것이오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "증포소 안의 어두운 분위기와 긴장감을 표현한다."
+         },
+         "scene_desc": "증포소 안에는 긴장감이 감돌고, 모든 눈이 임상옥과 송 가 상인에게 쏠린다."
+        },
+        {
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "만약 계산에 오류가 있다면, 홍삼 무역권은 당신의 손에 들어오지 못할 것이오. 명심하시오.",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "shake_head",
+          "follow_up": "이정이 엄한 표정으로 임상옥을 쏘아본다."
+         }
+        }
+       ]
+      }
+     },
+     {
+      "node": "@안주목",
+      "action": "talk",
+      "text": "안주 백상루. 먼저 다녀온 역관이 전한다. '연경 상인들이 짜고 값을 후려치려 한다오. 사지 않고 버티면 조선 상인이 돌아갈 날만 기다리지.'",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "임상옥 상인, 드디어 안주목 백상루에 도착했구려! 늦었소만, 다행히 송 가 상인의 계산은 아직 시작 전이오. 서둘러 자리를 맡으시오.",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "이정이 손짓하며 임상옥에게 자리로 안내한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "웅장한 백상루의 전경과, 안주목의 쌀쌀한 날씨를 보여주는 그림."
+         },
+         "scene_desc": "안주목 백상루. 웅장한 규모의 건물에서 여러 상인들이 분주하게 움직이고 있다. 쌀쌀한 날씨에 옅은 안개가 드리워져 있다."
+        },
+        {
+         "line_id": "ln_02",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "이 관아의 셈에 참여하게 되어 영광입니다. 만상의 명성을 걸고, 꼼꼼하게 계산하여 실수가 없도록 최선을 다하겠습니다.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "임상옥의 긴장된 표정과 백상루의 웅장한 분위기를 담은 그림."
+         },
+         "scene_desc": "백상루 안, 임상옥은 긴장된 표정으로 이정의 안내를 받아 자리에 앉는다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "serious",
+         "text": "송 가 상인과 함께 무역권에 대한 이야기를 나눌 생각에 마음이 벅차오르는군요.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "임상옥이 정중하게 허리를 숙여 인사한다."
+         }
+        },
+        {
+         "line_id": "ln_04",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "좋소. 그럼 시작해 볼 것이오. 송 가 상인의 계산부터 먼저 시작하겠소. 송 가의 계산은 특히 꼼꼼히 살펴야 할 것이오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "이정의 엄숙한 표정과 백상루의 긴장감을 표현한 그림."
+         },
+         "scene_desc": "이정의 엄중한 표정과 백상루의 긴장된 분위기가 감돈다."
+        },
+        {
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "만약 계산에 오류가 있다면, 홍삼 무역권은 당신의 손에 들어오지 못할 것이오. 명심하시오.",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "strike_pose",
+          "follow_up": "이정이 엄숙한 표정으로 임상옥을 응시한다."
+         }
+        }
+       ]
+      }
+     },
+     {
+      "node": "@의주 통군정",
+      "action": "choice",
+      "text": "책문 앞. 전하는 이야기에 따르면 상옥은 연경에서 삼 더미에 불을 놓았다고 한다. 조선 삼이 모두 타 버릴까 두려워진 청 상인들이 결국 값을 올렸다. 상옥은 어떻게 할까?",
+      "choices": [
+       {
+        "id": "fire",
+        "text": "삼 한 더미에 불을 놓는다 — '헐값에 넘기느니 태우겠소'",
+        "effects": {
+         "knowledge_xp": {
+          "sang": 80
+         },
+         "money_mult": 1.5
+        }
+       },
+       {
+        "id": "wait",
+        "text": "불은 놓지 않고 겨울이 끝날 때까지 버틴다",
+        "effects": {
+         "knowledge_xp": {
+          "yu": 60
+         }
+        }
+       }
+      ],
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "임상옥, 자네 앞에 놓인 건 짚단이 아니오. 자네의 선택에 따라 조선의 인삼 운명이 걸린 일거수, 백거수요.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "붉은 단풍과 책문, 그리고 심각한 표정의 이정과 임상옥의 모습이 대비되는 풍경."
+         },
+         "scene_desc": "의주 통군정 책문 앞, 늦가을 찬바람이 흩날린다. 책문 너머로 보이는 풍경은 붉게 물든 단풍과 앙상한 나뭇가지. illust_prompt: 붉은 단풍과 책문, 그리고 심각한 표정의 이정과 임상옥의 모습이 대비되는 풍경."
+        },
+        {
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "자네는 지금 연경의 불을 지필지, 아니면 겨울을 버틸지 결정해야 하오.",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "shake_head",
+          "follow_up": "이정이 임상옥을 꿰뚫어 보듯 바라본다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "이정 관원께서 말씀하신 대로, 백성을 보살피는 것은 제 할 일입니다. 백성들의 고통은 제 고통이기도 하오.",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "책문 앞 임상옥의 뒷모습. 그의 어깨에 짊어진 무거운 책임감을 표현한다."
+         },
+         "scene_desc": "책문 앞, 임상옥은 고심하며 주변을 둘러본다. 그의 눈빛은 결연함과 불안함이 뒤섞여 있다. illust_prompt: 책문 앞 임상옥의 뒷모습. 그의 어깨에 짊어진 무거운 책임감을 표현한다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "determined",
+         "text": "재물은 물과 같으니, 나누는 기쁨도 클 것이오.",
+         "reaction": {
+          "sfx": "se_footstep_light",
+          "anim": "nod",
+          "follow_up": "임상옥이 깊은 숨을 내쉬며 주변을 둘러본다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "그렇다면, 자네의 선택을 존중하겠소. 하지만 명심하시오. 불을 지피는 행위는 조선과의 관계를 악화시킬 수 있으며, 청나라의 감시 또한 더욱 심해질 것이오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "책문 앞 이정의 측면 모습. 그의 얼굴에는 깊은 고민이 드리워져 있다."
+         },
+         "scene_desc": "책문 앞, 이정은 임상옥의 결의에 대해 걱정스러운 표정을 짓는다. illust_prompt: 책문 앞 이정의 측면 모습. 그의 얼굴에는 깊은 고민이 드리워져 있다."
+        },
+        {
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "신중하게 결정해야 할 것이오.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "shake_head",
+          "follow_up": "이정이 씁쓸한 표정으로 고개를 저으며 말한다."
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "chapter": 5,
+    "tier": 5,
+    "title": "재물은 물과 같다",
+    "stages": [
+     {
+      "node": "@의주목",
+      "action": "talk",
+      "text": "큰 수해가 의주를 덮친다. 상옥은 곳간을 열며 말한다. '재물은 평등하기가 물과 같고, 사람은 바르기가 저울과 같다(財上平如水 人中直似衡).'",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "상옥이여, 의주를 덮친 수해로 곳간이 텅 비었소. 백성들의 고통은 날마다 깊어지고, 조정에서도 긴급한 지원을 요청하고 있단 말이오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "잿빛 하늘 아래 물에 잠긴 의주목의 모습."
+         },
+         "scene_desc": "의주목의 텅 빈 곳간, 빗물에 젖은 백성들의 절박한 표정이 보인다. illust_prompt: 잿빛 하늘 아래 물에 잠긴 의주목의 모습."
+        },
+        {
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "지금이 평소와 같은 인삼 무역을 계속할 때가 아니오.",
+         "reaction": {
+          "sfx": "se_wind_soft",
+          "anim": "shake_head",
+          "follow_up": "이정이 침울한 표정으로 임상옥을 바라본다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "이정 관원께서 말씀하신 대로, 계영배(가득 채우면 비워지는 잔)를 남기겠소.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "빗소리 속에서 임상옥의 얼굴을 클로즈업하여 표현한다."
+         },
+         "scene_desc": "임상옥의 얼굴에는 고뇌와 결단이 서려 있다. illust_prompt: 빗소리 속에서 임상옥의 얼굴을 클로즈업하여 표현한다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "serious",
+         "text": "제 삶은 장사꾼의 삶이었고, 그 삶을 통해 얻은 깨달음을 후대에 전하는 것이 가장 의미 있는 일이 될 것이오.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "임상옥이 깊은 생각에 잠겨 눈을 감는다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "상옥이여, 자네의 현명한 판단을 기대하오. 백성들의 고통을 덜어주고, 조선의 이익을 지킬 수 있는 방안을 찾아주시오.",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "빗방울이 맺힌 이정의 눈빛을 강조한다."
+         },
+         "scene_desc": "이정의 눈빛은 임상옥에게 큰 책임감을 느끼게 한다. illust_prompt: 빗방울이 맺힌 이정의 눈빛을 강조한다."
+        },
+        {
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "emotion": "determined",
+         "text": "지금 자네의 결정 하나가 의주, 나아가 조선의 운명을 좌우할 것이오.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "strike_pose",
+          "follow_up": "이정이 임상옥을 엄중하게 바라보며 기대감을 드러낸다."
+         }
+        }
+       ]
+      }
+     },
+     {
+      "node": "@정주",
+      "action": "deliver",
+      "text": "곽산 고을로 가는 길목 정주. 굶주린 사람들에게 구휼미를 나눈다(백미 한 섬 2). 조정은 그 공으로 상옥을 곽산 군수에 임명한다.",
+      "item": "food_rice",
+      "qty": 2,
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "상옥이여, 곽산 고을로 향하는 길목인 정주에 도착했소. 이곳 백성들은 수해로 굶주림에 지쳐있으니, 구휼미(굶주린 백성을 돕기 위한 곡식)를 나누어 주시오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "황량한 촌락에 굶주린 백성들이 웅크리고 있는 모습, 임상옥과 이정이 백성들을 위로하는 모습."
+         },
+         "scene_desc": "정주의 낡은 촌락. 굶주린 백성들이 초라하게 웅크리고 있다. 흙먼지가 날리는 황량한 풍경이다."
+        },
+        {
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "백성을 보살피는 일은 나라의 근본이오.",
+         "reaction": {
+          "sfx": "se_wind_soft",
+          "anim": "nod",
+          "follow_up": "이정이 임상옥을 바라보며 굳건한 의지를 다짐한다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "이정 관원께서 말씀하신 대로, 백성을 보살피는 것은 제 할 일입니다. 백성들의 고통은 제 고통이기도 하오.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "임상옥이 백성들에게 미소를 지으며 구휼미를 나누어 주는 모습."
+         },
+         "scene_desc": "정주의 낡은 촌락. 굶주린 백성들이 초라하게 웅크리고 있다. 흙먼지가 날리는 황량한 풍경이다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "warm",
+         "text": "재물은 물과 같으니, 나누는 기쁨도 클 것이오.",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "임상옥이 백성들에게 미소를 지으며 구휼미를 나누어 줄 준비를 한다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "상옥이여, 자네의 선행은 조정에서도 널리 알려졌소. 조정에서는 자네의 공헌을 기려 곽산 군수에 임명하려 하오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "백성들이 임상옥의 선행에 감사를 표하며 고개를 끄덕이는 모습, 이정이 임명 서류를 건네는 모습."
+         },
+         "scene_desc": "정주의 낡은 촌락. 백성들이 임상옥의 선행에 감사를 표하며 고개를 끄덕인다."
+        },
+        {
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "이는 백성을 위한 자네의 헌신에 대한 보답이오.",
+         "reaction": {
+          "sfx": "se_fan_flutter",
+          "anim": "nod",
+          "follow_up": "이정이 임상옥에게 곽산 군수 임명 서류를 건네준다."
+         }
+        }
+       ]
+      },
+      "deliver_dialogue": {
+       "on_hand_over": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "이것이 곽산 군수 임명장(관직을 내려주는 서류)이오. 백성을 위한 자네의 헌신을 믿고 맡기는 것이오.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "이정이 임명장을 임상옥에게 정중하게 건넨다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "임상옥이 곽산 군수 임명장을 받으며 백성들을 바라보는 모습."
+         },
+         "scene_desc": "정주의 낡은 촌락. 임상옥이 곽산 군수 임명장을 받으며 백성들을 바라본다."
+        }
+       ],
+       "on_complete": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "이정 관원의 성의에 깊이 감사드리오. 곽산 군수로서 백성을 위한 정치를 펼치며, 그 기대에 부응하도록 노력하겠소.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "임상옥이 고개를 숙여 이정에게 감사를 표한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "임상옥이 곽산 군수로서 새로운 책임을 다할 것을 다짐하는 모습."
+         },
+         "scene_desc": "정주의 낡은 촌락. 임상옥이 곽산 군수로서 새로운 책임을 다할 것을 다짐한다."
+        }
+       ]
+      }
+     },
+     {
+      "node": "@평양부",
+      "action": "talk",
+      "text": "평안감영. 감사가 묻는다. '상인이 수령이 되었으니 무엇이 다르던가?' — '장부 한 장이 백성 한 사람이라는 것을 알았습니다.'",
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "임상옥, 평양부 감영에 도착했소. 조정에서 급히 부르시니, 어서 뵙소. 자네의 선행을 높이 평가하여, 뜻밖의 제안이 있을 것이오.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "이정이 굳은 표정으로 임상옥을 안내한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "황금빛 햇살이 비치는 평양부 감영의 정경. 이정과 임상옥이 마주 서 있다."
+         },
+         "scene_desc": "평양부 감영, 늦가을의 황금빛 햇살이 나뭇잎 사이로 쏟아진다. 긴장감이 감도는 분위기."
+        },
+        {
+         "line_id": "ln_02",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "이정 관원께서 부르시니 불경한 마음은 없소.",
+         "emotion": "humorous",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "임상옥이 미소를 지으며 이정을 바라보는 모습."
+         },
+         "scene_desc": "감영의 정적을 깨는 임상옥의 나지막한 목소리."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "humorous",
+         "text": "다만, 제가 가진 재물이 백성들의 고통을 덜어주는 데 조금이라도 도움이 된다면 더할 나위가 없겠소.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "shake_head",
+          "follow_up": "임상옥이 겸손한 미소를 짓는다."
+         }
+        },
+        {
+         "line_id": "ln_04",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "흠… 조정에서는 자네에게 곽산 군수에 임명하는 제안을 하려 하오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "이정이 임상옥에게 곽산 군수 임명 제안을 하는 모습."
+         },
+         "scene_desc": "감영의 어색한 침묵을 깨는 이정의 중요한 발표."
+        },
+        {
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "백성을 위한 자네의 헌신에 대한 보답이기도 하고, 자네의 능력을 지방에 펼치고자 하는 뜻도 담겨 있소.",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "nod",
+          "follow_up": "이정이 심각한 표정으로 임상옥을 응시한다."
+         }
+        }
+       ]
+      }
+     },
+     {
+      "node": "@한양 경조",
+      "action": "choice",
+      "text": "벼슬에서 물러나며 남길 말을 고른다.",
+      "choices": [
+       {
+        "id": "cup",
+        "text": "계영배(戒盈杯)를 남긴다 — 가득 채우면 비워지는 잔",
+        "effects": {
+         "knowledge_xp": {
+          "seon": 80
+         }
+        }
+       },
+       {
+        "id": "book",
+        "text": "장사의 도리를 시문집 『가포집』에 남긴다",
+        "effects": {
+         "knowledge_xp": {
+          "yu": 80
+         }
+        }
+       }
+      ],
+      "dialogue": {
+       "lines": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "임상옥, 벼슬에서 물러나는 길을 맞이하는 날이오. 마지막으로 남길 말을 신중히 골라야 할 것이오.",
+         "emotion": "serious",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "노을이 지는 한양 경조의 모습. 벼슬에서 물러나는 임상옥의 뒷모습과 이정 관원의 굳은 표정이 대비된다."
+         },
+         "scene_desc": "한양 경조의 웅장한 조정, 벼슬에서 물러나는 임상옥을 향한 시선이 집중되어 있다. 따뜻한 햇살이 창문을 통해 들어온다."
+        },
+        {
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "emotion": "serious",
+         "text": "자네의 뜻을 잘 나타낼 말이 무엇이겠소?",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "이정이 임상옥을 굳게 바라보며 조언한다."
+         }
+        },
+        {
+         "line_id": "ln_03",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "고심해 보았소. 제 삶은 장사꾼의 삶이었고, 그 삶을 통해 얻은 깨달음을 후대에 전하는 것이 가장 의미 있는 일이 될 것이오.",
+         "emotion": "determined",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "임상옥이 계영배를 들고 있는 모습. 잔에서 넘쳐흐르는 물이 삶의 무상함을 상징한다."
+         },
+         "scene_desc": "조정의 분위기는 숙연해지고, 임상옥의 말에 모두가 귀 기울인다."
+        },
+        {
+         "who": "hero",
+         "role_type": "hero",
+         "emotion": "determined",
+         "text": "계영배(가득 채우면 비워지는 잔)를 남기겠소.",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "strike_pose",
+          "follow_up": "임상옥이 깊은 숨을 내쉬며 결연한 표정을 짓는다."
+         }
+        },
+        {
+         "line_id": "ln_05",
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "text": "훌륭하오. 장사의 도리를 『가포집』에 새겨 후세에 전하겠다는 뜻이오? 자네의 뜻대로 그렇게 하시오.",
+         "emotion": "warm",
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "임상옥과 이정이 서로를 바라보며 미소짓는 모습. 그 뒤로 펼쳐질 풍경을 암시한다."
+         },
+         "scene_desc": "임상옥의 말에 조정의 관리들이 고개를 끄덕이며 감탄한다."
+        },
+        {
+         "who": "npc:official:이정",
+         "role_type": "npc",
+         "emotion": "warm",
+         "text": "백성들에게는 귀중한 지혜가 될 것이오.",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "nod",
+          "follow_up": "이정이 고개를 끄덕이며 임상옥의 결정을 존중한다."
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
   ]
  },
  "tutorial": [
-  {"title": "의주 만상", "text": "압록강 국경 도시 의주에서 시작합니다. 장터·객주에서 삼과 곡물을 사고, [무역]에서 운송 의뢰를 받을 수 있습니다. 조작이 처음이면 [도움말]을 먼저 보세요.",
-   "hint": "읽었으면 [다음]", "cond": {"type": "ack"}},
-  {"title": "통군정으로", "text": "1장 두 번째 장면은 압록강을 내려다보는 통군정에서 이어집니다. [지도]에서 통군정을 골라 이동하세요.",
-   "hint": "지도 → 의주 통군정", "cond": {"type": "at_node", "node": "@의주 통군정"}},
-  {"title": "구휼미 준비", "text": "5장에서는 백미 한 섬 2개를 정주에 풀어야 합니다. 곡물은 장터에서 '섬' 단위로 삽니다(무게 20). 미리 한 섬을 사 두면 이 안내가 끝납니다.",
-   "hint": "장터 → 백미 한 섬", "cond": {"type": "has_item", "item": "food_rice", "n": 1}}
+  {
+   "title": "의주 만상",
+   "text": "압록강 국경 도시 의주에서 시작합니다. 장터·객주에서 삼과 곡물을 사고, [무역]에서 운송 의뢰를 받을 수 있습니다. 조작이 처음이면 [도움말]을 먼저 보세요.",
+   "hint": "읽었으면 [다음]",
+   "cond": {
+    "type": "ack"
+   }
+  },
+  {
+   "title": "통군정으로",
+   "text": "1장 두 번째 장면은 압록강을 내려다보는 통군정에서 이어집니다. [지도]에서 통군정을 골라 이동하세요.",
+   "hint": "지도 → 의주 통군정",
+   "cond": {
+    "type": "at_node",
+    "node": "@의주 통군정"
+   }
+  },
+  {
+   "title": "구휼미 준비",
+   "text": "5장에서는 백미 한 섬 2개를 정주에 풀어야 합니다. 곡물은 장터에서 '섬' 단위로 삽니다(무게 20). 미리 한 섬을 사 두면 이 안내가 끝납니다.",
+   "hint": "장터 → 백미 한 섬",
+   "cond": {
+    "type": "has_item",
+    "item": "food_rice",
+    "n": 1
+   }
+  }
  ],
  "events": [
-  {"id": "ev_sc_chaekmun", "name": "책문 후시(柵門後市)", "lore": "역사", "type": "event", "tier": 1,
-   "trigger": {"region": "MAP_14", "rank_min": 1},
+  {
+   "id": "ev_sc_chaekmun",
+   "name": "책문 후시(柵門後市)",
+   "lore": "역사",
+   "type": "event",
+   "tier": 1,
+   "trigger": {
+    "region": "MAP_14",
+    "rank_min": 1
+   },
    "stages": [
-    {"node": "@의주목", "action": "talk",
-     "text": "사신 행차가 책문을 지날 때 열리는 뒷장(후시). 나라가 허락하지 않은 거래지만 만상과 청 상인이 모두 기다리는 장이다."},
-    {"node": "@의주 통군정", "action": "choice", "text": "강변 모래톱에 몰래 선 장. 무엇을 할까?",
+    {
+     "node": "@의주목",
+     "action": "talk",
+     "text": "사신 행차가 책문을 지날 때 열리는 뒷장(후시). 나라가 허락하지 않은 거래지만 만상과 청 상인이 모두 기다리는 장이다.",
+     "dialogue": {
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:merchant:최반",
+        "role_type": "npc",
+        "text": "흐음, 임상옥! 드디어 책문(柵門) 뒷골목 후시가 열렸구려. 오늘은 만상(蠻商)들과의 거래가 제대로 이루어지길 바라야겠소.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_coin_jingle",
+         "anim": "nod",
+         "follow_up": "최반이 흥정꾼처럼 주변을 두리번거리며 말한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "A bustling market scene behind the city gate of Uiju. The sounds of lively voices and the creaking of loaded carts fill the air. Im Sang-ok and Choi Ban are conversing."
+        },
+        "scene_desc": "의주목 책문 뒤의 붐비는 시장. 활기찬 목소리와 물건을 싣는 소리가 뒤섞여 있다. illust_prompt: 활기 넘치는 시장 풍경, 임상옥과 최반이 대화하고 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "최반 형님, 오늘 만상들과의 거래는 평소보다 더 중요하겠지요. 청나라에서 넘어오는 인삼의 품질과 양을 제대로 확인해야 합니다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "임상옥이 인삼 상자를 꼼꼼히 살펴보며 말한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "A bustling market scene behind the city gate of Uiju. The sounds of lively voices and the creaking of loaded carts fill the air. Im Sang-ok is carefully examining a ginseng box while speaking to Choi Ban."
+        },
+        "scene_desc": "의주목 책문 뒤의 붐비는 시장. 활기찬 목소리와 물건을 싣는 소리가 뒤섞여 있다. illust_prompt: 활기 넘치는 시장 풍경, 임상옥과 최반이 대화하고 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:merchant:최반",
+        "role_type": "npc",
+        "text": "호호, 임상옥 자네는 늘 그렇구려. 하지만 만상들의 눈치도 봐야 하니, 너무 빡세게 군거두. 오늘은 특히 조심해야 할 일이 많소.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "shake_head",
+         "follow_up": "최반이 손짓으로 주변을 경계하며 속삭인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "A bustling market scene behind the city gate of Uiju. The sounds of lively voices and the creaking of loaded carts fill the air. Choi Ban gestures cautiously while whispering to Im Sang-ok."
+        },
+        "scene_desc": "의주목 책문 뒤의 붐비는 시장. 활기찬 목소리와 물건을 싣는 소리가 뒤섞여 있다. illust_prompt: 활기 넘치는 시장 풍경, 임상옥과 최반이 대화하고 있다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "최반 형님 말씀대로, 만상의 표정도 그렇고, 다른 상인들의 시선도 예사롭지 않은데요. 무슨 뒷말이 있는지 귀를 기울여 봐야겠소.",
+        "emotion": "serious",
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "A bustling market scene behind the city gate of Uiju. The sounds of lively voices and the creaking of loaded carts fill the air. Im Sang-ok looks around cautiously."
+        },
+        "scene_desc": "의주목 책문 뒤의 붐비는 시장. 활기찬 목소리와 물건을 싣는 소리가 뒤섞여 있다. illust_prompt: 활기 넘치는 시장 풍경, 임상옥과 최반이 대화하고 있다."
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "emotion": "serious",
+        "text": "주변의 소식과 정보를 파악하는 것이 중요할 것 같습니다.",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "strike_pose",
+         "follow_up": "임상옥이 주변을 둘러보며 경계하며 주변의 소리에 귀 기울인다."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "@의주 통군정",
+     "action": "choice",
+     "text": "강변 모래톱에 몰래 선 장. 무엇을 할까?",
      "choices": [
-      {"id": "watch", "text": "거래 품목과 값을 적어 둔다", "effects": {"knowledge_xp": {"sang": 30}}},
-      {"id": "join", "text": "직접 물건을 내놓는다", "effects": {"money_mult": 1.3}}]}],
-   "deadline_days": 30, "fail_safe": {"mode": "time_decay", "text": "관원들이 모래톱 장을 흩어 버렸다."},
-   "codex": "조선 후기 의주 건너편 책문에서 열린 사무역 시장. 만상이 크게 성장한 무대였다."}
+      {
+       "id": "watch",
+       "text": "거래 품목과 값을 적어 둔다",
+       "effects": {
+        "knowledge_xp": {
+         "sang": 30
+        }
+       }
+      },
+      {
+       "id": "join",
+       "text": "직접 물건을 내놓는다",
+       "effects": {
+        "money_mult": 1.3
+       }
+      }
+     ],
+     "dialogue": {
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "책문 밖 시장이라니, 낯선 풍경이구려. 압록강 모래톱에 몰래 장터를 펼친 만상(물건을 사고파는 중국 상인)들의 기색이 심상치 않소.",
+        "emotion": "serious",
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "강바람에 흩날리는 깃발과 옹기종기 모여 앉아 물건을 거래하는 만상들의 모습. 주인공은 날카로운 눈빛으로 주변을 살피고 있다."
+        },
+        "scene_desc": "의주 통군정의 책문 밖 시장. 강바람이 불어 모래먼지가 날리고, 만상들의 활기찬 목소리가 뒤섞여 묘한 긴장감을 형성한다."
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "emotion": "serious",
+        "text": "뭔가 석연치 않은 낌새가 느껴지는 걸 보니, 주의해야 할 일이 생긴 것 같습니다.",
+        "reaction": {
+         "sfx": "se_wave_soft",
+         "anim": "shake_head",
+         "follow_up": "주인공이 주변을 경계하며 주변 상인들의 표정을 살피고, 뭔가 이상함을 감지한다."
+        }
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:merchant:최반",
+        "role_type": "npc",
+        "text": "임상옥, 조심하게. 오늘 만상들은 평소보다 더 예민해 보이는구려. 괜히 긁어 부스고 싶지 않소. 물건 가치도 잘 따져보고, 함부로 입도 맞추지 마소.",
+        "emotion": "serious",
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "강바람에 흩날리는 깃발과 옹기종기 모여 앉아 물건을 거래하는 만상들의 모습. 주인공은 날카로운 눈빛으로 주변을 살피고 있다."
+        },
+        "scene_desc": "강바람이 불어 모래먼지가 날리고, 만상들의 활기찬 목소리가 뒤섞여 묘한 긴장감을 형성한다."
+       },
+       {
+        "who": "npc:merchant:최반",
+        "role_type": "npc",
+        "emotion": "serious",
+        "text": "거래는 신중하게 진행해야 할 것 같습니다.",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "최반이 주인공의 어깨를 툭 치며 주의를 주고, 조심하라는 표정으로 덧붙인다."
+        }
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "최반 형님 말씀대로, 만상의 표정도 그렇고, 다른 상인들의 시선도 예사롭지 않은데요. 혹시 제가 모르는 숨겨진 사정이 있는 걸까요?",
+        "emotion": "serious",
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "강바람에 흩날리는 깃발과 옹기종기 모여 앉아 물건을 거래하는 만상들의 모습. 주인공은 날카로운 눈빛으로 주변을 살피고 있다."
+        },
+        "scene_desc": "의주 통군정의 책문 밖 시장. 강바람이 불어 모래먼지가 날리고, 만상들의 활기찬 목소리가 뒤섞여 묘한 긴장감을 형성한다."
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "emotion": "serious",
+        "text": "혹시라도 문제가 생기지 않도록 조심해야겠소. 무슨 이유가 있는 걸까요, 살펴봐야겠소.",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "gasp",
+         "follow_up": "주인공이 주변의 시선을 피해 최반에게 속삭이며 걱정스러운 표정을 짓는다."
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "관원들이 모래톱 장을 흩어 버렸다."
+   },
+   "codex": "조선 후기 의주 건너편 책문에서 열린 사무역 시장. 만상이 크게 성장한 무대였다."
+  }
  ]
 }

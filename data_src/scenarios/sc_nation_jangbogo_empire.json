@@ -32,7 +32,28 @@
      {
       "node": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
       "action": "talk",
-      "text": "완도 청해진에서 해상 교역 거점과 수군 기지를 세운다."
+      "text": "완도 청해진에서 해상 교역 거점과 수군 기지를 세운다.",
+      "scene_desc": "완도 청해진과 여수 진남관 앞바다, 해적 때문에 뱃길이 막혀 힘들어하던 어민들과 수군",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:fisher:완도 어민",
+         "text": "바다에 나가 고기를 잡아도 도적들을 만나면 빈손으로 돌아오기 일쑤였소. 뱃길이 안전해야 식구들 입에 풀칠을 하오.",
+         "role_type": "npc",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_wind_chime",
+          "anim": "sigh",
+          "follow_up": "어민이 낡은 노를 바라보며 한숨을 쉰다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_nat_jangbogo_ch1",
+          "illust_prompt": "완도 청해진 바다에서 푸른 돛을 펼치며 해상 교역과 안전을 다짐하는 장보고, 힘찬 서사 일러스트"
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_08_SCENIC_YEOSUJINNAMGWAN",
@@ -43,9 +64,88 @@
         "en_pirate",
         "en_pirate"
        ]
-      ]
+      ],
+      "scene_desc": "완도 청해진과 여수 진남관 앞바다, 해적 때문에 뱃길이 막혀 힘들어하던 어민들과 수군",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "바다는 막힌 벽이 아니라 서로를 잇는 길이어야 하오. 청해진에서부터 거친 물길을 바로잡아 어민들과 상인들이 안심하고 오가게 만듭시다!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "nod",
+          "follow_up": "장보고가 단단한 눈빛으로 남해 물길을 바라본다."
+         }
+        }
+       ]
+      },
+      "battle_dialogue": {
+       "intro_banter": [
+        {
+         "line_id": "ln_01",
+         "who": "enemy:en_pirate",
+         "role_type": "boss",
+         "text": "흥, 장보고! 청해진 놈들이 감히 우리 해적들의 노략질을 막겠다고? 웃기는 소리! 바다는 강자의 것!",
+         "emotion": "angry",
+         "reaction": {
+          "sfx": "se_sword_clash",
+          "anim": "strike_pose",
+          "follow_up": "해적 두목이 흉악한 미소를 지으며 칼을 번뜩인다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "거대한 파도를 배경으로, 칼을 쥔 해적 두목과 장보고의 결의에 찬 표정이 대비되는 모습."
+         },
+         "scene_desc": "진남관 앞 바다, 거친 파도가 솟구치며 해적선과 청해진 전투함이 마주한다."
+        }
+       ],
+       "victory": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "청해진의 깃발 아래, 정의는 반드시 승리하오! 해적들의 횡포는 이제 끝내리다.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "strike_pose",
+          "follow_up": "장보고가 허공에 칼을 꽂고 승리를 선언한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "승리의 기쁨에 휩싸인 장보고의 모습과, 붉게 타오르는 해적선의 잔해."
+         },
+         "scene_desc": "해적선이 침몰하고, 청해진 전투함이 승리의 깃발을 올린다."
+        }
+       ],
+       "defeat": [
+        {
+         "line_id": "ln_01",
+         "who": "enemy:en_pirate",
+         "role_type": "boss",
+         "text": "흐하하, 아직 멀었다! 청해진 놈들은 우리 바다를 넘볼 수 없다! 다시 덤비면 가만두지 않겠다!",
+         "emotion": "humorous",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "shake_head",
+          "follow_up": "해적 두목이 조롱하며 도망친다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "패배한 장보고의 모습과, 비웃는 해적 두목의 뒷모습."
+         },
+         "scene_desc": "청해진 전투함이 밀려나고, 해적선이 승리를 거둔다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "완도 청해진과 여수 진남관 앞바다, 해적 때문에 뱃길이 막혀 힘들어하던 어민들과 수군"
    },
    {
     "chapter": 2,
@@ -55,16 +155,91 @@
      {
       "node": "ND_06_TOWN_TAEAN",
       "action": "talk",
-      "text": "태안 연안을 거쳐 서해 교역로를 점검한다."
+      "text": "태안 연안을 거쳐 서해 교역로를 점검한다.",
+      "scene_desc": "태안 연안과 강화유수부, 서해와 남해를 잇는 교역로에서 물자를 나누며 신뢰를 쌓는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:merchant:서해 교역 상인",
+         "text": "뱃길이 열리니 굶주리던 포구에도 곡식과 소금이 제때 닿는구려. 장사가 곧 사람을 살리는 일이었소.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_abacus_click",
+          "anim": "nod",
+          "follow_up": "상인이 교역 장부를 접으며 고개를 끄덕인다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_01_CITY_GANGHWAYUSUBU",
       "action": "deliver",
       "text": "교역 물품과 군량을 전달한다.",
       "item": "food_rice_mal",
-      "qty": 2
+      "qty": 2,
+      "scene_desc": "태안 연안과 강화유수부, 서해와 남해를 잇는 교역로에서 물자를 나누며 신뢰를 쌓는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "한곳만 배부른 장사가 아니라, 바다로 이어진 모든 고을이 함께 살아나는 길을 열어야 진짜 해상 교역이지요.",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "장보고가 뱃사람들과 손을 맞잡으며 미소 짓는다."
+         }
+        }
+       ]
+      },
+      "deliver_dialogue": {
+       "on_hand_over": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "강화유수부에서 준비한 교역 물품과 군량을 안전히 전달하겠습니다. 바다를 통해 이어진 모든 곳에 희망을 전하는 길임을 잊지 않겠습니다.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "nod",
+          "follow_up": "장보고가 물품 목록을 확인하며 유수부 관리에게 전달한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "장보고가 강화유수부 관리에게 교역 물품과 군량을 전달하는 모습."
+         },
+         "scene_desc": "강화유수부의 웅장한 정문 앞, 맑은 하늘 아래 물건을 옮기는 병사들의 모습이 보인다. illust_prompt: 강화유수부 정문 앞에서 장보고가 물품을 전달하는 모습."
+        }
+       ],
+       "on_complete": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:강화 유수",
+         "role_type": "npc",
+         "text": "장보고 대사, 그대 덕분에 서해안 고을 백성들이 굶주림에서 벗어날 수 있게 되었소. 청해진의 노고에 깊이 감사하오.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "강화 유수가 장보고에게 공수를 표하며 머리를 숙인다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "강화 유수가 장보고에게 감사의 인사를 하는 모습."
+         },
+         "scene_desc": "강화유수부의 정문 앞, 유수가 장보고에게 감사의 인사를 전한다. illust_prompt: 강화 유수가 장보고에게 감사 인사를 하는 모습."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "태안 연안과 강화유수부, 서해와 남해를 잇는 교역로에서 물자를 나누며 신뢰를 쌓는 장면"
    },
    {
     "chapter": 3,
@@ -74,14 +249,47 @@
      {
       "node": "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
       "action": "talk",
-      "text": "영일 장기진에서 동해 연안 항로를 확인한다."
+      "text": "영일 장기진에서 동해 연안 항로를 확인한다.",
+      "scene_desc": "영일 장기진과 강릉대도호부로 이어지는 동해안 순항, 파도 소리와 함께 뱃사람들의 노랫소리가 들리는 낮",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:fisher:동해 사공",
+         "text": "동해 바람도 거칠지만, 믿을 수 있는 뱃길이 있으니 돛을 올릴 용기가 생기오.",
+         "role_type": "npc",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "사공이 환한 얼굴로 돛줄을 당긴다."
+         }
+        }
+       ]
+      }
      },
      {
       "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
       "action": "talk",
-      "text": "강릉대도호부까지 이어지는 해상 안전을 다진다."
+      "text": "강릉대도호부까지 이어지는 해상 안전을 다진다.",
+      "scene_desc": "영일 장기진과 강릉대도호부로 이어지는 동해안 순항, 파도 소리와 함께 뱃사람들의 노랫소리가 들리는 낮",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "사람들이 서로를 믿고 길을 나설 수 있을 때, 바다도 가장 너그러운 품을 내어 주는 법이오.",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "장보고가 동해 수평선을 바라보며 항로를 점검한다."
+         }
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "영일 장기진과 강릉대도호부로 이어지는 동해안 순항, 파도 소리와 함께 뱃사람들의 노랫소리가 들리는 낮"
    },
    {
     "chapter": 4,
@@ -97,15 +305,172 @@
         "en_pirate",
         "en_galjae_bandit"
        ]
-      ]
+      ],
+      "scene_desc": "통영 통제영과 나주목, 해상 질서를 바로잡고 교역 장부와 구휼 물자를 검산하는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "npc:official:나주 조창 관리",
+         "text": "물길의 질서가 잡히니 세곡과 교역품이 흐트러짐 없이 오가오. 백성들의 삶이 한결 안정되었소.",
+         "role_type": "npc",
+         "emotion": "neutral",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "관리가 장부를 확인하며 고개를 끄덕인다."
+         }
+        }
+       ]
+      },
+      "battle_dialogue": {
+       "intro_banter": [
+        {
+         "line_id": "ln_01",
+         "who": "enemy:en_galjae_bandit",
+         "role_type": "boss",
+         "text": "장보고! 청해진 깃발 아래 모인 놈들은 모조리 쫓아내 주마! 남해는 여전히 우리 차지다!",
+         "emotion": "angry",
+         "reaction": {
+          "sfx": "se_sword_clash",
+          "anim": "strike_pose",
+          "follow_up": "해적 두목이  menacing 하게 웃으며 칼을 휘두른다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "밤바다 위, 붉은 깃발과 검은 깃발이 격렬하게 부딪히는 모습."
+         },
+         "scene_desc": "어두운 밤, 통제영 앞바다에서 해적선과 청해진 수군이 마주한다. 붉은 깃발과 검은 깃발이 서로를 노려본다."
+        }
+       ],
+       "victory": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "청해진의 정의는 남해의 평화를 지킨다는 법! 더 이상 백성을 괴롭히는 짓은 용납하지 않겠소.",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "strike_pose",
+          "follow_up": "장보고가 해적선에 올라 남은 적들을 쏘아보며 굳게 다짐한다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "승리의 기쁨을 만끽하는 청해진 수군들의 모습."
+         },
+         "scene_desc": "청해진 수군이 해적을 물리친 후, 잔해를 걷어내는 바다. 밤하늘에는 별이 빛난다."
+        }
+       ],
+       "defeat": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "아직 힘이 부족했나… 남해의 평화를 위해서는 더욱 강해져야겠소. 다시 일어서리라.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_wave_soft",
+          "anim": "shake_head",
+          "follow_up": "장보고가 물러서며 다음 기회를 벼른다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "쓸쓸한 밤바다를 배경으로 장보고의 고뇌하는 모습."
+         },
+         "scene_desc": "패배의 쓴맛을 느끼는 장보고. 짙은 안개가 통제영을 감싸고 있다."
+        }
+       ]
+      }
      },
      {
       "node": "ND_08_CITY_NAJUMOK",
       "action": "minigame",
       "text": "교역 장부와 물류 수치를 주판으로 검산한다.",
-      "minigame": "mg_abacus"
+      "minigame": "mg_abacus",
+      "scene_desc": "통영 통제영과 나주목, 해상 질서를 바로잡고 교역 장부와 구휼 물자를 검산하는 장면",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "작은 약속과 정직한 거래가 쌓여 큰 바다의 평화를 만들었소. 끝까지 방심하지 말고 이 길을 지켜 냅시다!",
+         "role_type": "hero",
+         "emotion": "determined",
+         "reaction": {
+          "sfx": "se_abacus_click",
+          "anim": "nod",
+          "follow_up": "장보고가 주판을 튕기며 물류 기록을 마무리한다."
+         }
+        }
+       ]
+      },
+      "minigame_dialogue": {
+       "before": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "교역 장부와 셈을 한 번 더 꼼꼼히 살펴보겠소. 작은 실수가 큰 손실로 이어질 수 있으니 정신을 집중해야겠소.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "주인공이 주판을 바라보며 숨을 고른다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주판을 든 장보고의 모습. 그의 눈빛은 긴장감과 결의로 가득 차 있다."
+         },
+         "scene_desc": "나주목 관아 안, 늦은 오후의 햇살이 주판에 반사된다. 책상 위에는 복잡한 교역 장부들이 놓여 있다."
+        }
+       ],
+       "on_success": [
+        {
+         "line_id": "ln_01",
+         "who": "npc:official:나주 조창 관리",
+         "role_type": "npc",
+         "text": "훌륭하오! 꼼꼼하게 검산했구려. 덕분에 교역 장부의 오류를 바로잡을 수 있었소. 청해진의 번영을 위해 더욱 노력해 주시오.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "관리인이 칭찬하며 주인공의 어깨를 툭 친다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주인공과 관리인이 서로 미소 짓는 모습."
+         },
+         "scene_desc": "주인공의 성공적인 검산에 관리인이 미소를 짓는다."
+        }
+       ],
+       "on_fail": [
+        {
+         "line_id": "ln_01",
+         "who": "hero",
+         "role_type": "hero",
+         "text": "아쉽구려. 다시 한번 집중하여 교역 장부를 검산해 보겠소. 작은 실수도 놓치지 않도록 더욱 세심히 살펴야겠소.",
+         "emotion": "serious",
+         "reaction": {
+          "sfx": "se_drum_soft",
+          "anim": "shake_head",
+          "follow_up": "주인공이 한숨을 쉬며 주판을 다시 만진다."
+         },
+         "illust": {
+          "needed": false,
+          "illust_id": null,
+          "illust_prompt": "주판을 바라보는 주인공의 얼굴에 약간의 실망감이 드러나 있다."
+         },
+         "scene_desc": "주인공은 실패에 실망한 듯 주판을 응시한다."
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "통영 통제영과 나주목, 해상 질서를 바로잡고 교역 장부와 구휼 물자를 검산하는 장면"
    },
    {
     "chapter": 5,
@@ -115,11 +480,57 @@
      {
       "node": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
       "action": "talk",
-      "text": "청해진으로 돌아와 평화로운 해상 교역로의 번영을 맞으며 엔딩을 맞는다."
+      "text": "청해진으로 돌아와 평화로운 해상 교역로의 번영을 맞으며 엔딩을 맞는다.",
+      "scene_desc": "다시 돌아온 완도 청해진, 평화로운 해상 교역로 위를 오가는 배들과 웃는 어민들",
+      "dialogue": {
+       "lines": [
+        {
+         "who": "hero",
+         "text": "바다를 건너 이어진 이 물길이 앞으로도 굶주림과 불안을 덜어 주고, 많은 사람의 내일을 밝히는 길이 되길 바랍니다!",
+         "role_type": "hero",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_chime",
+          "anim": "nod",
+          "follow_up": "장보고가 푸른 청해진 바다를 바라보며 조용히 미소 짓는다."
+         },
+         "illust": {
+          "needed": true,
+          "illust_id": "ill_nat_jangbogo_ending",
+          "illust_prompt": "평화로운 청해진 항구와 푸른 바다를 배경으로 미소 짓는 장보고, 감동적인 진엔딩 일러스트"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "청해진 포구 기둥에 묶인 밧줄 곁에, 뱃사람들이 정성껏 땋아 남긴 튼튼한 매듭 조각이 놓여 있다.",
+         "emotion": "warm",
+         "reaction": {
+          "sfx": "se_paper_rustle",
+          "follow_up": "말없이 남은 감사 — 단단히 매듭지은 뱃줄 조각"
+         }
+        },
+        {
+         "who": "narration",
+         "role_type": "narration",
+         "text": "(말없이 놓인 소품) 거친 파도 속에서도 서로의 배를 놓지 않겠다는 사공들의 믿음.",
+         "emotion": "warm"
+        }
+       ]
+      }
      }
-    ]
+    ],
+    "scene_desc": "다시 돌아온 완도 청해진, 평화로운 해상 교역로 위를 오가는 배들과 웃는 어민들"
    }
-  ]
+  ],
+  "emotional_theme": "완도 청해진을 중심으로 바다의 무법과 불안을 걷어내고, 교역과 나눔으로 뱃사람들의 삶을 지킨 장보고의 서사",
+  "unspoken_thanks_prop": {
+   "prop_id": "prop_nat_jangbogo_knot",
+   "trigger": "청해진 귀환 후 포구 기둥 밧줄에서 발견",
+   "item_name": "단단히 매듭지은 뱃줄 조각",
+   "scene_desc": "청해진 포구 기둥에 묶인 밧줄 곁에, 뱃사람들이 정성껏 땋아 남긴 튼튼한 매듭 조각이 놓여 있다.",
+   "content": "(말없이 놓인 소품) 거친 파도 속에서도 서로의 배를 놓지 않겠다는 사공들의 믿음."
+  }
  },
  "tutorial": [],
  "events": []
