@@ -29,6 +29,14 @@ STEPS = [
     ("overrides", ["apply"], "build"),         # data_src/overrides/*.json 사람이 고친 값 덮어쓰기(생성기 결과 위에)
     ("import_dialogue", [], "build"),          # data_src/story/build_out 대사 원고 → edits/80_build_out.json
     ("gen_story", [], "build"),                # 대화·서사 초안 + data_src/story/edits 병합 → 24_story (레시피·전설 퀘스트, 미니게임 변형)
+    ("phase_d_world", [], "build"),            # Phase D: 중복 노드 통합 · 도시 특별 건물 · 권역 시설 균형 · 대도시 이벤트
+    ("phase_c_heritage", [], "build"),         # Phase C: 유산 설명 100% · 로어 게이트 대체 해금 · 미니게임 다양화
+    ("phase_a_balance", [], "build"),          # Phase A: 재료 계통 18종 · 조선 무기/장비/행장/소모품 · 적 드랍 · 가격/스킬 보정
+    ("phase_b_combat", [], "build"),           # Phase B: 스킬 리밸런싱 · 전 스킬 desc · 적 전용 스킬 12종 · 일반/정예 적 19종
+    ("phase_q_quests", [], "build"),           # Phase Q: 퀘스트 중복 대청소 · 54선 편입 · 권역3/전국6 · 소문/지식 게이트 · 8대 지식(예) · 모작 대장간화
+    ("phase_r_art_bond", [], "build"),         # Phase R: 친밀도 승급 · 선물 10종 · 예술 친밀도 보너스 · 국가무형유산 10종 · 춤/노래 스킬 10종
+    ("phase_s_depth", [], "build"),            # Phase S: 권역 기초·심화 136강 · 친밀도 50 정체/77명 인연 퀘스트/유물 각성 · 장착 패시브 12종
+    ("phase_t_v12_master", [], "build"),       # Phase T: V12 마스터 통합(신규 59퀘스트 · 유산 물건 일러스트 37종 · illust_sfx · 시나리오 연출)
     ("economy_sim", ["--write", "--players", "300"], "build"),   # 신분 임계·도 명성 요건 재보정(데이터에 기록)
     ("validate_data", [], "check"),
     ("balance_sim", ["--trials", "150"], "sim"),

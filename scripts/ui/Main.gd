@@ -360,10 +360,7 @@ func _on_command(cmd: String) -> void:
 		"equip": _open_equip()
 		"codex": _open_codex()
 		"camp":
-			SurvivalSystem.camp()
-			AudioManager.play_sfx("camp_fire")
-			GameState.bump("camp")
-			SideSystems.reveal_by_skill("camp")
+			_open_camp()
 		"search":
 			SideSystems.search()
 		"gather":
@@ -548,6 +545,7 @@ func _facility_action(fac: String, aid: String) -> void:
 			"load":
 				gs.load_game()
 			"craft": _open_craft()
+			"upgrade": _open_upgrade()
 			"barracks": _open_party()
 			"trade": _open_trade()
 			"shop": _open_shop()
@@ -563,6 +561,13 @@ func _facility_action(fac: String, aid: String) -> void:
 			"blessing": err = FacilitySystem.blessing()
 			"haewon": _play_field_mg("mg_bell", func(ok): FacilitySystem.haewon_done(ok))
 			"bath": err = SurvivalSystem.spring_bath()
+			"hyanggyo_study": err = FacilitySystem.hyanggyo_study()
+			"temple_study": err = FacilitySystem.temple_study()
+			"shrine_meditate": err = FacilitySystem.shrine_meditate()
+			"give_gift": _open_gift_menu(false)
+			"city_perform":
+				var perf_mg := "mg_jeonggan" if (gs.learned_skills.size() % 2 == 0) else "mg_tightrope"
+				_play_field_mg(perf_mg, func(ok): FacilitySystem.city_perform_done(ok))
 			"checkpoint_info": pass
 			"drill": err = FacilitySystem.drill()
 			"hwacheop":
@@ -588,6 +593,77 @@ func _facility_action(fac: String, aid: String) -> void:
 					_begin_battle({"id": "hazard", "name": "고개 돌파", "waves": w}, "")
 	if err != "":
 		gs.note(err)
+
+
+# ================================================================ 도시 특별 건물 · 명소
+func _open_landmark(lm_id: String) -> void:
+	var lm := DataDB.landmark(lm_id)
+	if lm.is_empty():
+		return
+	city.select_landmark(lm)
+	var first := GameState.visit_landmark(lm_id)
+	if first:
+		EventSystem.check_triggers()
+		var lines: Array = lm.get("cutscene", [])
+		if not lines.is_empty():
+			GameState.request_dialogue({
+				"bg": LandmarkSystem.bg_path(lm),
+				"lines": lines,
+				"title": String(lm.get("name", lm_id)),
+				"key": "landmark:" + lm_id,
+			}, func(_c): _open_landmark_menu(lm_id))
+			return
+	_open_landmark_menu(lm_id)
+
+
+func _open_landmark_menu(lm_id: String) -> void:
+	var lm := DataDB.landmark(lm_id)
+	if lm.is_empty():
+		return
+	var entries := []
+	if String(lm.get("desc", "")) != "":
+		entries.append({"text": String(lm["desc"])})
+	for a in LandmarkSystem.actions(lm_id):
+		entries.append({
+			"text": a["text"],
+			"hint": a.get("hint", ""),
+			"disabled": a.get("disabled", false),
+			"cb": _landmark_action.bind(lm_id, String(a["id"])),
+		})
+	open_menu("%s · %s" % [DataDB.display_name(GameState.current_node), String(lm.get("name", lm_id))], entries)
+
+
+func _landmark_action(lm_id: String, aid: String) -> void:
+	var gs := GameState
+	var lm := DataDB.landmark(lm_id)
+	if aid.begins_with("her:"):
+		_heritage_node(aid.substr(4))
+		return
+	if aid == "view_illust":
+		var lines: Array = lm.get("cutscene", [])
+		if lines.is_empty():
+			lines = [{"who": "narration", "text": String(lm.get("desc", lm.get("name", "")))}]
+		GameState.request_dialogue({
+			"bg": LandmarkSystem.bg_path(lm),
+			"lines": lines,
+			"title": String(lm.get("name", lm_id)),
+			"key": "landmark_view:" + lm_id,
+		}, func(_c): _open_landmark_menu(lm_id))
+		return
+	var res := LandmarkSystem.execute(lm_id, aid)
+	var err := String(res.get("err", ""))
+	if err != "":
+		gs.note(err)
+		return
+	match String(res.get("open", "")):
+		"heritage_pending": _open_pending()
+		"open_codex": _open_codex()
+		"bounty_board": _open_bounties()
+		"trade": _open_trade()
+		"craft": _open_craft()
+		"takbon": _do_takbon()
+		"shop": _open_shop()
+		"ferry": _open_ferry()
 
 
 # ================================================================ 유산
@@ -758,7 +834,7 @@ func _open_equip() -> void:
 	var e := []
 	for slot in GameState.EQUIP_SLOTS + GameState.LIFE_SLOTS:
 		var cur := String(gs.equipped.get(slot, gs.life_gear.get(slot, "")))
-		e.append({"text": "%s: %s" % [ko[slot], DataDB.display_name(cur) if cur != "" else "(비어 있음)"], "hint": ("기력 %d" % int(gs.mount_stamina)) if slot == "mount" and cur != "" else "", "cb": _equip_slot.bind(slot), "keep": true})
+		e.append({"text": "%s: %s" % [ko[slot], gs.item_display_name(cur) if cur != "" else "(비어 있음)"], "hint": ("기력 %d" % int(gs.mount_stamina)) if slot == "mount" and cur != "" else "", "cb": _equip_slot.bind(slot), "keep": true})
 	e.append({"text": "── 동료 3인 카드: " + ", ".join(PackedStringArray(gs.party.map(func(c): return "%s★%d" % [DataDB.display_name(String(c)), int(gs.companions.get(c, {}).get("star", 1))])))})
 	open_menu("장착 (5슬롯 + 장신구 3 + 행장 4)", e)
 
@@ -774,7 +850,7 @@ func _equip_slot(slot: String) -> void:
 		if not fits:
 			continue
 		var err := gs.can_equip(sid, slot)
-		e.append({"text": String(r["name"]), "hint": err if err != "" else JSON.stringify(r.get("stats", r.get("buffs", {"v_mount": r.get("v_mount", 0)}))), "disabled": err != "", "cb": _do_equip.bind(sid, slot)})
+		e.append({"text": gs.item_display_name(sid), "hint": err if err != "" else JSON.stringify(r.get("stats", r.get("buffs", {"v_mount": r.get("v_mount", 0)}))), "disabled": err != "", "cb": _do_equip.bind(sid, slot)})
 	open_menu("장착 — " + slot, e)
 
 
@@ -793,19 +869,174 @@ func _open_codex() -> void:
 	codex_quest_modal.open_codex()
 
 
+func _open_camp() -> void:
+	var gs := GameState
+	var e := [
+		{"text": "자동 배식 후 활동 고르기", "hint": "가성비·신선도순 자동 섭취", "cb": _open_camp_activity.bind("__auto"), "keep": true},
+		{"text": "식사 거르고 야영하기", "hint": "식량 소모 없음", "cb": _open_camp_activity.bind("none"), "keep": true},
+		{"text": "모닥불 화로 (요리 · 탕약 달이기)", "hint": "조리서·의서 기반 야외 제작", "cb": _open_craft},
+	]
+	if not gs.party.is_empty() or not gs.companions.is_empty():
+		e.append({"text": "동료에게 선물 건네기", "hint": "선물·특산물로 친밀도 상승 (동료당 일 1회)", "cb": _open_gift_menu.bind(true), "keep": true})
+	for id in gs.inventory.keys():
+		var r := DataDB.get_row(String(id))
+		var sat := float(r.get("satiety", r.get("effect", {}).get("satiety", 0)))
+		if sat <= 0 or String(r.get("kind", "")) == "staple":
+			continue
+		e.append({"text": "%s ×%d 먹기 (포만 +%.0f)" % [gs.item_display_name(String(id)), int(gs.inventory[id]), sat],
+			"icon": Assets.any_icon(String(id)), "cb": _open_camp_activity.bind(String(id)), "keep": true})
+	open_menu("야영 — 식량 선택", e)
+
+
+func _open_camp_activity(food_choice: String) -> void:
+	var gs := GameState
+	var act_done := int(gs.daily_limits.get("camp_act", -1)) == gs.day()
+	var e := [
+		{"text": "일반 야영 휴식", "hint": "피로 회복 · 동행 친밀도 +3", "cb": _exec_camp.bind(food_choice, "rest")},
+		{"text": "풍류 가무 공연 (일 1회)", "disabled": act_done,
+			"hint": "오늘 활동 완료" if act_done else "예+28 · 친밀도 추가 상승 · 풍류명인 사기 보너스", "cb": _exec_camp.bind(food_choice, "perform")},
+		{"text": "선도 야영 명상 (일 1회)", "disabled": act_done,
+			"hint": "오늘 활동 완료" if act_done else "선+25 · 피로 8 추가 회복 (상한 7랭크)", "cb": _exec_camp.bind(food_choice, "meditate")},
+		{"text": "행장 수선 손질 (일 1회)", "disabled": act_done,
+			"hint": "오늘 활동 완료" if act_done else "공+16 · 장착 행장 내구도 +15%", "cb": _exec_camp.bind(food_choice, "tinker")},
+		{"text": "모닥불 화로 열기 (요리·탕약)", "hint": "제작 목록으로 이동", "cb": _open_craft},
+	]
+	open_menu("야영 — 밤 활동 선택", e)
+
+
+func _exec_camp(food_choice: String, activity: String) -> void:
+	var fid := "" if food_choice == "__auto" else food_choice
+	SurvivalSystem.camp(fid, activity)
+	AudioManager.play_sfx("camp_fire")
+	GameState.bump("camp")
+	SideSystems.reveal_by_skill("camp")
+
+
+func _open_gift_menu(from_camp: bool) -> void:
+	var gs := GameState
+	var pref_ko := {"scholar": "문인·서책 선호", "spiritual": "향·신물 선호", "artisan": "공예·풍미 선호"}
+	var e := []
+	var cids := gs.party.duplicate() if from_camp else gs.companions.keys()
+	for raw_cid in cids:
+		var cid := String(raw_cid)
+		if gs.dispatch.has(cid):
+			continue
+		var done := int(gs.daily_limits.get("gift:" + cid, -1)) == gs.day()
+		var pref := CompanionSystem.gift_pref(cid)
+		e.append({"text": "%s (친밀도 %d/100 · %s)" % [DataDB.display_name(cid), CompanionSystem.bond_of(cid), String(pref_ko.get(pref, ""))],
+			"hint": "오늘 선물 완료" if done else "선물 고르기", "disabled": done,
+			"cb": _open_gift_items.bind(cid, from_camp), "keep": true})
+	if e.is_empty():
+		e.append({"text": "선물을 줄 수 있는 동료가 없습니다."})
+	open_menu("동료 선물 — 대상 선택", e)
+
+
+func _open_gift_items(cid: String, from_camp: bool) -> void:
+	var gs := GameState
+	var e := []
+	for raw_id in gs.inventory.keys():
+		var iid := String(raw_id)
+		if int(gs.inventory[raw_id]) <= 0 or not CompanionSystem.is_gift_item(iid):
+			continue
+		var pv := CompanionSystem.gift_bond_preview(cid, iid)
+		var tag := " ★선호" if bool(pv["matched"]) else ""
+		e.append({"text": "%s ×%d%s (친밀도 +%d)" % [gs.item_display_name(iid), int(gs.inventory[raw_id]), tag, int(pv["final"])],
+			"icon": Assets.any_icon(iid),
+			"cb": func():
+				var g_err := CompanionSystem.give_gift(cid, iid, from_camp)
+				if g_err != "":
+					gs.note(g_err)})
+	if e.is_empty():
+		e.append({"text": "보유 중인 선물·풍미품·특산물이 없습니다(공방·객주·장터에서 마련하세요)."})
+	open_menu("%s에게 선물 건네기" % DataDB.display_name(cid), e)
+
+
 func _open_knowledge() -> void:
 	var gs := GameState
 	var names: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("names", {})
 	var pk := gs.party_knowledge()
-	var e := [{"text": "지식 랭크(본인 / 파티 합산) — 학식은 유>불>선>유 상성 대미지 +8%/랭크, 생활 지식은 필드 효과"}]
+	var e := [
+		{"text": "⚔ 전투 기술·패시브 편성 (액티브 %d/%d · 패시브 %d/%d)" % [gs.equipped_active_skills.size(), gs.active_skill_slots(), gs.equipped_passive_skills.size(), gs.passive_skill_slots()],
+			"hint": "주인공 기술·패시브 교체 장착", "cb": _open_skill_loadout, "keep": true},
+		{"text": "📜 팔도 강론 수료록 (향교·사찰·명상·병영)",
+			"hint": "권역별 기초·심화 수료 현황 및 해설 열람", "cb": _open_curriculum_log, "keep": true},
+		{"text": "8대 지식 랭크(본인 / 파티 합산) — 학식(유·불·선)은 상성 +8%/랭크, 생활(사·농·공·상·예)은 무상성·필드 효과"},
+	]
 	for k in GameState.KNOWLEDGE_KEYS:
 		var r := int(gs.knowledge.get(k, 0))
 		e.append({"text": "%s: %d / %d  (XP %d/%d)" % [names.get(k, k), r, int(pk.get(k, 0)), int(gs.knowledge_xp.get(k, 0)), Balance.knowledge_xp_to_next(maxi(1, r))]})
 	for p in DataDB.classes_doc.get("four_passives", []):
-		e.append({"text": "사농공상 패시브 「%s」 %s" % [p["name"], "✔ 활성" if gs.has_life_passive(String(p["id"])) else "(조건 %s)" % JSON.stringify(p["req"])]})
+		e.append({"text": "5랭크 특기 「%s」 %s" % [p["name"], "✔ 활성" if gs.has_life_passive(String(p["id"])) else "(조건 %s)" % JSON.stringify(p["req"])]})
 	var cp: Dictionary = DataDB.class_row(gs.class_id).get("passive", {})
-	e.append({"text": "클래스 패시브 「%s」" % cp.get("name", "")})
-	open_menu("지식", e)
+	e.append({"text": "클래스 패시브 「%s」 (상시 활성)" % cp.get("name", "")})
+	open_menu("지식 · 기예 편성", e)
+
+
+func _open_skill_loadout() -> void:
+	var gs := GameState
+	var mx_a := gs.active_skill_slots()
+	var mx_p := gs.passive_skill_slots()
+	var e := [
+		{"text": "⚔ 기본 공격(고정): %s" % String(DataDB.skill(gs.hero_basic_skill()).get("name", gs.hero_basic_skill()))},
+		{"text": "▣ 장착 액티브 (%d/%d슬롯 · Rank 4에 4슬롯)" % [gs.equipped_active_skills.size(), mx_a]},
+	]
+	for raw_sid in gs.available_active_skills():
+		var sid := String(raw_sid)
+		var sk := DataDB.skill(sid)
+		var is_eq := sid in gs.equipped_active_skills
+		e.append({
+			"text": "%s %s [%dAP]" % ["✔ [장착중]" if is_eq else "○ [미장착]", String(sk.get("name", sid)), int(sk.get("ap_cost", 1))],
+			"hint": String(sk.get("desc", "")),
+			"cb": func():
+				if is_eq:
+					gs.unequip_active_skill(sid)
+				else:
+					var err := gs.equip_active_skill(sid)
+					if err != "":
+						gs.note(err)
+				_open_skill_loadout(),
+			"keep": true,
+		})
+	e.append({"text": "▣ 장착 패시브 (%d/%d슬롯 · 지식 5랭크/직업 패시브는 상시)" % [gs.equipped_passive_skills.size(), mx_p]})
+	for raw_pid in gs.learned_passives:
+		var pid := String(raw_pid)
+		var ep := gs._equip_passive_row(pid)
+		var is_peq := pid in gs.equipped_passive_skills
+		e.append({
+			"text": "%s %s (%s)" % ["✔ [장착중]" if is_peq else "○ [미장착]", String(ep.get("name", pid)), String(ep.get("source", ""))],
+			"hint": String(ep.get("desc", "")),
+			"cb": func():
+				if is_peq:
+					gs.unequip_passive_skill(pid)
+				else:
+					var err := gs.equip_passive_skill(pid)
+					if err != "":
+						gs.note(err)
+				_open_skill_loadout(),
+			"keep": true,
+		})
+	open_menu("전투 기술 · 패시브 편성", e)
+
+
+func _open_curriculum_log() -> void:
+	var gs := GameState
+	var FS := preload("res://scripts/systems/FacilitySystem.gd")
+	var e := [
+		{"text": "팔도 강론 수료 현황 — 향교 %d/34 · 사찰 %d/34 · 선도 %d/34 · 병영 %d/34" % [
+			FS.track_completed_count("hyanggyo"), FS.track_completed_count("temple"),
+			FS.track_completed_count("shrine"), FS.track_completed_count("drill")]},
+	]
+	var track_names := {"hyanggyo": "향교", "temple": "사찰", "shrine": "선도", "drill": "병영"}
+	var cur_reg: Dictionary = DataDB.classes_doc.get("curriculum", {}).get(gs.current_region, {})
+	e.append({"text": "▣ 현재 권역(%s) 강론 목록" % String(DataDB.region_row(gs.current_region).get("name", gs.current_region))})
+	for trk in ["hyanggyo", "temple", "shrine", "drill"]:
+		var done_lv := FS.lesson_tier_done(gs.current_region, trk)
+		for l in cur_reg.get(trk, []):
+			var lv := int(l.get("tier", 1))
+			var st := "✔ 수료" if done_lv >= lv else ("○ 수강 가능" if done_lv + 1 == lv else "🔒 기초 선행 필요")
+			e.append({"text": "[%s · %s] %s — %s" % [track_names[trk], "기초" if lv == 1 else "심화", String(l["title"]), st],
+				"hint": String(l.get("summary", ""))})
+	open_menu("팔도 강론 수료록", e)
 
 
 # ================================================================ 퀘스트·이벤트·수배·제작·동료
@@ -943,6 +1174,44 @@ func _craft_go(card: Dictionary) -> void:
 
 func _craft_done(ok: bool, card: Dictionary) -> void:
 	CraftingSystem.craft(card, 1.0 if ok else 0.0)
+
+
+func _open_upgrade() -> void:
+	var gs := GameState
+	var e := [{"text": "보유·장착 장비 개량 (현재 고을 상한 +%d강 · 내 신분 Rank %d)" % [CraftingSystem.max_upgrade_here(), gs.rank]}]
+	var shown := {}
+	for slot in ["weapon", "armor", "shoes", "acc1", "acc2", "acc3"]:
+		var eid := String(gs.equipped.get(slot, ""))
+		if eid != "" and not shown.has(eid):
+			shown[eid] = true
+			_append_upgrade_entry(e, eid)
+	for id in gs.inventory.keys():
+		var sid := String(id)
+		if shown.has(sid):
+			continue
+		if DataDB.sheet_of(sid) == "02_equipment.json:items" and String(DataDB.get_row(sid).get("slot", "")) in ["weapon", "armor", "shoes", "accessory"]:
+			shown[sid] = true
+			_append_upgrade_entry(e, sid)
+	open_menu("대장간 · 장비 개량", e)
+
+
+func _append_upgrade_entry(e: Array, item_id: String) -> void:
+	var c := CraftingSystem.upgrade_cost(item_id)
+	var err := String(c.get("err", ""))
+	if err != "":
+		e.append({"text": GameState.item_display_name(item_id), "hint": err, "disabled": true})
+		return
+	var mats_t := CraftingSystem.materials_text(c["materials"])
+	var can_pay := GameState.money >= int(c["money"]) and GameState.has_materials(c["materials"], CraftingSystem.material_mult())
+	e.append({
+		"text": "%s → +%d강" % [GameState.item_display_name(item_id), int(c["next_lv"])],
+		"hint": "%d냥 · %s" % [int(c["money"]), mats_t],
+		"disabled": not can_pay,
+		"cb": func():
+			CraftingSystem.upgrade_equipment(item_id)
+			_open_upgrade(),
+		"keep": true,
+	})
 
 
 func _party_cmd(kind: String, cid: String, arg: String) -> void:

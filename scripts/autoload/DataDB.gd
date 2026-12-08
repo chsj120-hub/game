@@ -48,6 +48,8 @@ var graph: Dictionary = {}           ## node id -> Array[{to, li, terrain, kind,
 var _nodes_by_region: Dictionary = {}   ## region -> Array[node]
 var _edges_by_region: Dictionary = {}   ## region -> Array[edge] (양 끝이 그 권역인 도로·오솔길)
 var _tutorial_steps: Dictionary = {}    ## tutorial id -> Array[step] (순서 유지)
+var _landmark_by_id: Dictionary = {}
+var _landmark_node: Dictionary = {}
 var consign_quests: Array = []          ## 보부상 위탁 무역 퀘스트(배낭 무게 계산용)
 var load_errors: PackedStringArray = []
 
@@ -106,11 +108,18 @@ func _build_indexes() -> void:
 	_nodes_by_region.clear()
 	_edges_by_region.clear()
 	_tutorial_steps.clear()
+	_landmark_by_id.clear()
+	_landmark_node.clear()
 	for n in nodes():
 		var r := String(n["region"])
 		if not _nodes_by_region.has(r):
 			_nodes_by_region[r] = []
 		_nodes_by_region[r].append(n)
+		for lm in n.get("landmarks", []):
+			if typeof(lm) == TYPE_DICTIONARY and lm.has("id"):
+				var lid := String(lm["id"])
+				_landmark_by_id[lid] = lm
+				_landmark_node[lid] = String(n["id"])
 	for e in docs.get("regions.json", {}).get("edges", []):
 		var r := region_of_node(String(e["a"]))
 		if r == region_of_node(String(e["b"])):
@@ -305,6 +314,29 @@ func node_has(node_id: String, facility: String) -> bool:
 	return facility in get_row(node_id).get("facilities", [])
 
 
+func landmarks_at(node_id: String) -> Array:
+	return get_row(node_id).get("landmarks", [])
+
+
+func landmark(lm_id: String) -> Dictionary:
+	return _landmark_by_id.get(lm_id, {})
+
+
+func landmark_node(lm_id: String) -> String:
+	return String(_landmark_node.get(lm_id, ""))
+
+
+func node_has_archetype(node_id: String, archetype: String) -> bool:
+	for lm in landmarks_at(node_id):
+		if String(lm.get("archetype", "")) == archetype:
+			return true
+	return false
+
+
+func region_row(region_id: String) -> Dictionary:
+	return get_row(region_id)
+
+
 func class_row(class_id: String) -> Dictionary:
 	return get_row(class_id)
 
@@ -334,3 +366,8 @@ func mg_variant(her_id: String) -> Dictionary:
 ## 전설 퀘스트로 잠긴 유산 → 퀘스트 id ("" = 잠금 없음)
 func lore_gate(her_id: String) -> String:
 	return String(docs.get("24_story.json", {}).get("lore_gate", {}).get(her_id, ""))
+
+
+## 전설 잠금 대체 해금 조건 {type, ...} (없으면 {})
+func lore_gate_alt(her_id: String) -> Dictionary:
+	return docs.get("24_story.json", {}).get("lore_gate_alt", {}).get(her_id, {})

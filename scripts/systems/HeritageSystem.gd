@@ -45,13 +45,44 @@ static func minigame_overrides(her_id: String) -> Dictionary:
 	return o
 
 
-## 전설 퀘스트 잠금 사유("" = 없음)
+## 전설 퀘스트·대체 경로 잠금 사유("" = 없음)
 static func lore_lock(her_id: String) -> String:
 	var qid := DataDB.lore_gate(her_id)
 	if qid == "" or qid in GameState.completed_quests:
 		return ""
+	var alt := DataDB.lore_gate_alt(her_id)
+	if not alt.is_empty() and _alt_gate_met(alt):
+		return ""
 	var st := "진행 중" if GameState.active_quests.has(qid) else "[퀘스트]에서 수락"
+	var alt_hint := _alt_gate_hint(alt) if not alt.is_empty() else ""
+	if alt_hint != "":
+		return "「%s」 전설 완료(%s) 또는 %s" % [DataDB.display_name(qid), st, alt_hint]
 	return "「%s」 전설을 먼저 따라가야 모습을 드러냅니다 — %s" % [DataDB.display_name(qid), st]
+
+
+static func _alt_gate_met(alt: Dictionary) -> bool:
+	match String(alt.get("type", "")):
+		"knowledge":
+			return int(GameState.party_knowledge().get(String(alt.get("key", "")), 0)) >= int(alt.get("level", 5))
+		"landmark":
+			return GameState.is_landmark_visited(String(alt.get("id", "")))
+		"heritage":
+			return GameState.heritage_state.has(String(alt.get("id", "")))
+	return false
+
+
+static func _alt_gate_hint(alt: Dictionary) -> String:
+	match String(alt.get("type", "")):
+		"knowledge":
+			var k := String(alt.get("key", ""))
+			var kn := String(DataDB.classes_doc.get("knowledge", {}).get("names", {}).get(k, k))
+			return "%s 지식 %d 이상" % [kn, int(alt.get("level", 5))]
+		"landmark":
+			var lm := DataDB.landmark(String(alt.get("id", "")))
+			return "명소 「%s」 방문" % String(lm.get("name", alt.get("id", "")))
+		"heritage":
+			return "「%s」 먼저 답사" % DataDB.display_name(String(alt.get("id", "")))
+	return ""
 
 
 static func can_visit(her_id: String) -> String:
@@ -157,14 +188,21 @@ static func preview(her_id: String) -> Dictionary:
 	elif gs.rank < need:
 		donate_err = "관아가 감정을 거부 — 신분 Rank %d 필요(보관 또는 매각)" % need
 	var pk := gs.party_knowledge()
+	var rep_exp := Balance.heritage_reward_expect(her, "donate", dv if dv != "" else "gwana", gs.rank, pk)
+	if DataDB.node_has_archetype(gs.current_node, "palace"):
+		rep_exp = int(round(rep_exp * 1.5))
+	var money_exp := Balance.heritage_reward_expect(her, "sell", sv if sv != "" else "antique", gs.rank, pk)
+	if int(gs.flags.get("buff_appraisal_until", 0)) >= gs.day():
+		rep_exp = int(round(rep_exp * 1.15))
+		money_exp = int(round(money_exp * 1.15))
 	return {
 		"use": "",
 		"donate": donate_err, "donate_venue": dv,
 		"sell": "" if sv != "" else "이 고을에 골동상/암시장이 없습니다", "sell_venue": sv,
-		"reputation": Balance.heritage_reward_expect(her, "donate", dv if dv != "" else "gwana", gs.rank, pk),
+		"reputation": rep_exp,
 		"discovery": Balance.heritage_reward_expect(her, "discover", "", gs.rank, pk),
 		"rank_gap": Balance.rank_gap_mult(int(her.get("tier", 1)), gs.rank),
-		"money": Balance.heritage_reward_expect(her, "sell", sv if sv != "" else "antique", gs.rank, pk),
+		"money": money_exp,
 		"black_market": DataDB.node_has(gs.current_node, "black_market"),
 	}
 
@@ -191,7 +229,11 @@ static func resolve(her_id: String, choice: String) -> String:
 			gs.remove_item(item_id)
 			var v := Balance.heritage_reward(her, "donate", String(pv["donate_venue"]), gs.rank, pk, gs.rng)
 			if String(pv["donate_venue"]) == "gwana":
-				v = int(v * float(gs.class_passive().get("gwana_rep_mult", 1.0)))
+				v = int(v * (float(gs.class_passive().get("gwana_rep_mult", 1.0)) + float(gs.buff_totals().get("gwana_rep_mult", 0.0))))
+			if DataDB.node_has_archetype(gs.current_node, "palace"):
+				v = int(round(v * 1.5))
+			if int(gs.flags.get("buff_appraisal_until", 0)) >= gs.day():
+				v = int(round(v * 1.15))
 			var got := gs.add_reputation(v, String(her["region"]))
 			gs.note("%s 봉납: 명성 +%d" % ["관아" if pv["donate_venue"] == "gwana" else "향교", got])
 		"sell", "sell_black":
@@ -201,6 +243,8 @@ static func resolve(her_id: String, choice: String) -> String:
 			gs.remove_item(item_id)
 			var m := Balance.heritage_reward(her, "sell", venue, gs.rank, pk, gs.rng)
 			m = int(m * float(gs.class_passive().get("sell_mult", 1.0)))
+			if int(gs.flags.get("buff_appraisal_until", 0)) >= gs.day():
+				m = int(round(m * 1.15))
 			gs.add_money(m)
 			gs.note("%s 매각: 엽전 +%d냥" % ["암시장" if venue == "black_market" else "골동상", m])
 			var bm: Dictionary = DataDB.overview.get("economy", {}).get("venue", {}).get("black_market", {})

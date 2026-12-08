@@ -162,7 +162,8 @@
    "sa",
    "nong",
    "gong",
-   "sang"
+   "sang",
+   "ye"
   ],
   "names": {
    "yu": "유교",
@@ -171,7 +172,8 @@
    "sa": "사(관찰)",
    "nong": "농(의학·농업)",
    "gong": "공(제작·장비·예술)",
-   "sang": "상(상업)"
+   "sang": "상(상업)",
+   "ye": "예(예술·풍류)"
   },
   "max": 10,
   "xp_to_next": {
@@ -182,12 +184,21 @@
   "xp_sources": {
    "heritage_visit_affinity": 40,
    "investigate_success": 60,
-   "bookstore_read": 150,
+   "bookstore_read": 120,
    "seodang_dispatch_per_day": 6,
    "trade_complete_sang": 30,
-   "craft_gong": 15,
-   "gather_nong": 8,
-   "search_sa": 5
+   "craft_gong": 18,
+   "gather_nong": 14,
+   "search_sa": 6,
+   "cook_nong": 18,
+   "herbal_nong": 18,
+   "hunt_nong": 12,
+   "hyanggyo_yu": 45,
+   "hyanggyo_sa": 20,
+   "camp_meditate_seon": 25,
+   "camp_perform_ye": 28,
+   "camp_tinker_gong": 16,
+   "shrine_seon": 45
   },
   "damage_per_rank": 0.08,
   "affinity_mult": 1.5,
@@ -225,6 +236,11 @@
    "buy_price": -0.02,
    "sell_price": 0.03,
    "trade_money": 0.03
+  },
+  "ye": {
+   "bond_gain_pct": 0.08,
+   "camp_fatigue": 2,
+   "heritage_rep_pct": 0.01
   }
  },
  "four_passives": [
@@ -245,7 +261,8 @@
     "nong": 5
    },
    "effects": {
-    "camp_no_food": true,
+    "camp_food_save_chance": 0.5,
+    "camp_satiety_bonus": 0.35,
     "gather_double_chance": 0.2
    }
   },
@@ -268,6 +285,1989 @@
    "effects": {
     "market_view_nationwide": true,
     "sell_price": 0.1
+   }
+  },
+  {
+   "id": "pas_ye",
+   "name": "풍류명인",
+   "req": {
+    "ye": 5
+   },
+   "effects": {
+    "camp_perform_buff": true,
+    "inn_discount": 0.2
+   }
+  },
+  {
+   "id": "pas_yu",
+   "name": "경세제민",
+   "req": {
+    "yu": 5
+   },
+   "effects": {
+    "gwana_rep_mult": 0.1,
+    "damage_vs": {
+     "human": 0.08
+    },
+    "persuade_bonus": 0.15
+   }
+  },
+  {
+   "id": "pas_bul",
+   "name": "자비광명",
+   "req": {
+    "bul": 5
+   },
+   "effects": {
+    "heal_bonus": 0.15,
+    "damage_vs": {
+     "ghost": 0.1
+    }
+   }
+  },
+  {
+   "id": "pas_seon",
+   "name": "청풍도골",
+   "req": {
+    "seon": 5
+   },
+   "effects": {
+    "damage_vs": {
+     "yokai": 0.1,
+     "dragon": 0.1
+    },
+    "res_all": 0.12
+   }
+  }
+ ],
+ "curriculum": {
+  "MAP_01": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "송도 사서삼경 강독",
+     "summary": "고려 말 성리학의 맥을 이은 개성·강화 유생들의 경전 주석.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "개성 심화 · 화담 서경덕 기학 강론",
+     "summary": "서경덕의 화담학파 기일원론과 사물의 이치를 깊게 강론한다.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "전등사 법화경 요해",
+     "summary": "강화 마니산 자락 전등사에서 전하는 호국 불교의 대승 경전 풀이.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "마니산 심화 · 참성단 호국 발원문",
+     "summary": "고려 팔만대장경 각판의 원력과 참회 법문을 수행한다.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "고려 숭의전 양생 조식법",
+     "summary": "임진강가 고요한 산세 속에서 호흡을 고르는 입문 양생술.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "천마산 심화 · 화담 내단 정좌",
+     "summary": "맑은 정기를 단전으로 모아 심신의 흔들림을 끊는 수련.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "강화 진무영 수군 보법",
+     "summary": "해안 진지에서 익히는 방패 진형과 짧은 칼 방어 보법.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "교동 통어영 심화 · 화포 조준술",
+     "summary": "조류와 바람을 가늠해 불랑기·총통을 쏘는 실전 병법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_02": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "한양 사자소학·소학 강해",
+     "summary": "효제충신의 기본 예법을 명쾌한 구절로 익히는 유학 입문서.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "성균관 심화 · 경국대전 치도론",
+     "summary": "왕조의 법전과 경세제민의 원리를 짚어 보는 고급 강독.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "조계사 금강경 입문 법문",
+     "summary": "도성 안 사찰에서 전하는 집착을 내려놓는 반야 사상 입문.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "북한산 중흥사 심화 · 팔도 승군 보감",
+     "summary": "산성 방어와 자비 구제를 겸비한 승가의 깊은 수행록.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "인왕산 청풍 조식법",
+     "summary": "도성 서쪽 바위 능선에서 배움을 얻는 맑은 호흡과 절제.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "관악산 심화 · 연주대 자미도법",
+     "summary": "하늘 별자리와 산맥의 기운을 읽는 선가 비전 수련.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "훈련도감 삼수기 입문",
+     "summary": "포수·사수·살수의 기본 대열과 환도 베기 수련.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "장용영 심화 · 무예도보통지 24기",
+     "summary": "정조 대 집대성된 조선 최정예 24반 무예 종합 실전 강습.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_03": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "철원 봉서원 예론 입문",
+     "summary": "관동 북부 산간 유생들이 전하는 향음주례와 검소한 선비 도리.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "춘천 문암서원 심화 · 소양강 성리 문답",
+     "summary": "북한강 물길을 굽어보며 이기(理氣)의 본질을 논하는 심화 강학.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "금강산 장안사 화엄 초록",
+     "summary": "일만이천봉 첫 관문에서 읊는 화엄경의 조화로운 세계관.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "금강산 신계사 심화 · 유점사 53불 비록",
+     "summary": "금강산 큰 절을 두루 거치며 전승된 깊은 참선 선문답.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "금강산 청학집 도인술",
+     "summary": "신선이 학을 타고 놀았다는 비로봉 기운을 본뜬 기공 입문.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "설악산 심화 · 봉정암 진신좌선",
+     "summary": "산악의 찬 기운 속에서 한 점 흐트러짐 없이 머무는 내단 수련.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "춘천 방어영 산악 기마술",
+     "summary": "험준한 강원 협곡을 오르내리는 기동 행군과 활쏘기.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "철원 심화 · 북관 요충 매복 진법",
+     "summary": "산골짜기 지형을 이용해 적의 보급로를 끊는 전술.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_04": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "강릉 오죽헌 격몽요결 입문",
+     "summary": "율곡 이이가 입지(立志)와 독서법을 일러 준 입문 지침.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "강릉 향교 심화 · 성학집요 강독",
+     "summary": "학문과 현실 개혁을 하나로 묶는 율곡 실학의 정수.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "오대산 월정사 문수 발원",
+     "summary": "태백산맥 심산 오대산에서 마음을 밝히는 염불과 지혜.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "상원사 심화 · 적멸보궁 무염 정진",
+     "summary": "번뇌를 씻어 내리고 정신적 내성을 다지는 고승의 수행.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "두타산 무릉계곡 산천 조식",
+     "summary": "영동의 맑은 계곡 바람과 어우러지는 자연 합일 호흡법.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "태백산 심화 · 천제단 성모 비법",
+     "summary": "태백 영산의 천제 의식에서 전승된 고대 선도 기운 수련.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "삼척포 해안 경비 진법",
+     "summary": "동해안 왜선 출몰에 맞서는 연안 봉수와 기습 대응법.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "강릉 진영 심화 · 영동 산성 협공술",
+     "summary": "대관령 고갯길과 바닷길을 동시에 통제하는 방위 전략.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_05": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "충주 중원 예학 천자문 해의",
+     "summary": "글자의 뜻과 춘추의 대의를 차근히 새기는 중원 선비들의 강론.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "단양·청주 심화 · 기호학파 예송 변증",
+     "summary": "예법의 세밀한 절차를 꿰뚫어 시비를 가리는 변론과 논리.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "속리산 법주사 미륵 신앙 입문",
+     "summary": "장엄한 팔상전 아래서 배우는 인연과 업보의 이치.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "구인·월악 심화 · 법주사 유식학 논소",
+     "summary": "마음의 작용을 분석해 환혹과 공포를 떨치는 고전 불학.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "월악산 신선봉 약초·기공",
+     "summary": "약초가 풍부한 충청 내륙 산중에서 배운 양기 보전법.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "속리산 심화 · 문장대 운기조식",
+     "summary": "산맥의 중심에서 사방으로 뻗는 지기를 몸에 갈무리하는 수련.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "조령관 성곽 수성전 입문",
+     "summary": "문경새재 관문 수비를 바탕으로 한 좁은 길목 방어 전법.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "청주 병영 심화 · 호서 속오군 편제",
+     "summary": "민병과 정규군을 신속히 규합해 협공을 펼치는 지휘법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_06": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "공주 충현서원 명심보감 풀이",
+     "summary": "선인들의 짧은 금언을 통해 마음가짐을 다잡는 서원 입문 강론.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "논산 돈암서원 심화 · 사계 예학대전",
+     "summary": "김장생·송시열로 이어진 충청 예학의 엄정한 법도 전수.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "마곡사 춘마곡 선 수행 입문",
+     "summary": "계룡산과 태화산 숲속에서 맑은 호흡을 다스리는 참선.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "공주 갑사·동학사 심화 · 승병 진언집",
+     "summary": "병란 속에서 사찰을 지켜낸 스님들의 정심(定心) 주문과 인내.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "계룡산 신원사 산신 정좌",
+     "summary": "풍수의 큰 맥이 모이는 계룡산 중악단 앞의 기운 수련.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "유성 온천 심화 · 지열 회양법",
+     "summary": "따뜻한 온천 지열로 막힌 혈을 풀고 내상을 회복하는 도인술.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "해미읍성 진영 방패·창술",
+     "summary": "충청 병마절도사가 주둔한 해미성에서의 창과 등패 실전 훈련.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "충청수영 심화 · 서해 조운선 호위진",
+     "summary": "안흥량 거친 물길에서 해적을 물리치는 수군 병법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_07": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "전주 향교 완판본 고전 강해",
+     "summary": "전주의 넉넉한 인쇄 문화 속에서 펴낸 명문장과 사서 풀이.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "정읍 무성서원 심화 · 치도 경세론",
+     "summary": "백성 가까이에서 목민관이 지켜야 할 공정과 애민의 학문.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "김제 금산사 미륵 도량 입문",
+     "summary": "호남 평야를 품은 모악산 큰 절에서 배우는 자비와 평등.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "무주 적상산 심화 · 실록 수호 법문",
+     "summary": "조선왕조실록을 험산에 모셔 지킨 승가의 묵직한 수호 정신.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "마이산 탑사 음양 조식법",
+     "summary": "바위 두 봉우리 사이에서 솟구치는 지기를 다스리는 호흡법.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "지리산 바래봉 심화 · 호남 선가 내공",
+     "summary": "깊은 지리산 자락에서 수백 년 내려온 도가 정통 수련.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "남원 교룡산성 기동 전법",
+     "summary": "지리산 관문을 지키는 신속한 산성 보급과 궁술.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "전주 영장영 심화 · 호남 의병 연계진",
+     "summary": "평야와 산간 병력이 한몸처럼 움직이는 장거리 포위술.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_08": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "광주 월봉서원 고봉 이기설",
+     "summary": "기대승이 퇴계와 주고받은 서신의 논리와 겸손의 학풍 입문.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "강진 다산초당 심화 · 목민심서 실학",
+     "summary": "정약용의 경세유표와 백성을 살리는 실용적 사회 개혁론.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "해남 대흥사 다선일여 입문",
+     "summary": "초의선사가 차 한 잔에 참선을 담아낸 조용한 마음 다스림.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "순천 송광사 심화 · 보조국사 수심결",
+     "summary": "돈오점수와 정혜쌍수를 아우르는 한국 선불교의 정수.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "무등산 서석대 돌기운 정좌",
+     "summary": "거대한 주상절리 바위 위에서 정신을 곧추세우는 수련.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "두륜산·월출산 심화 · 남해 선풍 환기법",
+     "summary": "바다 안개와 바위 능선의 기운을 맑은 호흡으로 바꿔 내는 비법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "여수 좌수영 화전·조총 사격",
+     "summary": "남해안 수군 거점에서 닦는 신속한 장전과 조준 감각.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "진도 벽파진 심화 · 명량 조류 전술",
+     "summary": "울돌목 거친 물살을 적의 등에 업혀 역전시키는 이순신 장군 병법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_09": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "경주 향교 신라 향가·화랑 입문",
+     "summary": "원효·최치원의 사상과 세속오계의 기개를 배우는 고도 강학.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "안동 도산서원 심화 · 퇴계 성학십도",
+     "summary": "열 폭의 그림으로 성인의 도리를 정리한 영남 유학의 최고봉.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "경주 불국사 대승기신론소",
+     "summary": "원효 대사의 화쟁 사상과 일심(一心)을 맑게 짚어 보는 법문.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "안동 봉정사 심화 · 화엄 일승법계도",
+     "summary": "의상 대사의 법계도를 통해 만물의 연결을 깨닫는 고급 수행.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "경주 남산 석불 정좌법",
+     "summary": "천 년의 돌부처가 지켜보는 골짜기에서 마음을 고요히 가다듬는 수련.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "청송 주왕산 심화 · 영남 선맥 운기법",
+     "summary": "기암절벽 아래 폭포 소리를 뚫고 내면을 지키는 깊은 호흡법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "상주 진영 검술 기초",
+     "summary": "영남 대로의 요충 상주에서 다지는 정직한 검격과 체력.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "안동·경주 심화 · 팔도 의병 결사 진법",
+     "summary": "관군이 무너진 곳에서도 고장을 지켜낸 영남 의병의 항전 전술.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_10": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "진주 촉석서원 의기 충절론",
+     "summary": "남강 변의 충의 정신과 선비의 절조를 일깨우는 강학.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "밀양·합천 심화 · 점필재 사림 예학",
+     "summary": "김종직에서 시작된 영남 사림의 꼿꼿한 직언과 백성 구제론.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "합천 해인사 대장경 판전 입문",
+     "summary": "팔만대장경 경판의 숨결을 마주하며 배우는 불교의 대장정.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "양산 통도사 심화 · 금강계단 계율 요의",
+     "summary": "부처의 사리를 모신 적멸보궁에서 내면의 어둠을 씻는 큰 법문.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "지리산 청학동 은둔 수련",
+     "summary": "세속과 떨어진 별천지 청학동에서 전하는 장생 양생법.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "동래·가야산 심화 · 오행 조화 태극법",
+     "summary": "지열 온천과 명산의 정기를 오행 상생으로 돌리는 고급 수련.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "동래성 성곽 수비 훈련",
+     "summary": "왜구 침입의 최전선에서 익히는 신속한 성벽 수호 훈련.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "통영 통제영 심화 · 학익진과 거북선 전법",
+     "summary": "넓은 바다에서 적선을 학의 날개처럼 감싸 격파하는 필승 병법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_11": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "황주 향교 해서 성리 입문",
+     "summary": "서북 방어선의 중심에서 문무를 아우르며 선비의 품격을 다지는 강학.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "봉산·서흥 심화 · 서북 변방 경세책",
+     "summary": "변경의 민심을 어루만지고 군량과 역참을 잇는 실용 유학.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "황주 성불사 풍경 소리 참선",
+     "summary": "정방산 기슭 옛 절의 풍경 소리를 들으며 잡념을 씻는 입문 수행.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "구월산 패엽사 심화 · 황해 승군 방어법",
+     "summary": "서해안과 내륙 산성을 잇는 승군의 견고한 방어 마음가짐.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "정방산 암벽 기운 정좌",
+     "summary": "험준한 바위산 능선에서 강인한 정신력을 기르는 수련.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "연탄·수안 심화 · 황해 도가 호신법",
+     "summary": "안개 자욱한 산골짜기에서 요기를 물리치는 선도 정화법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "정방산성 장창·궁시 입문",
+     "summary": "돌 성벽 위에서 먼 적을 겨누는 활쏘기와 창 방어술.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "황주 병영 심화 · 해서 기병 돌격 대응진",
+     "summary": "북쪽 평야를 내닫는 기마병의 기세를 꺾는 장창·철책 진법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_12": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "해주 소현서원 율곡 석담구곡",
+     "summary": "이이가 강학하던 해주 고산구곡가와 서원 교육의 정수.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "연안 심화 · 의병 조헌·이정암 교범",
+     "summary": "연안대첩을 승리로 이끈 문무 겸전 선비들의 결사 지휘록.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "구월산 월정사 단군·부처 화합론",
+     "summary": "민족의 시조 전설과 불교 자비가 어우러진 해서 사찰의 법문.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "신천 신광사 심화 · 열반경 깨달음 풀이",
+     "summary": "생사의 두려움을 넘어 적 앞에서도 평정을 잃지 않는 참선법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "구월산 삼성사 고조선 조식법",
+     "summary": "환인·환웅·단군을 모신 영산에서 전하는 가장 오래된 호흡법.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "장산곶 심화 · 서해 해풍 대도술",
+     "summary": "거친 서해 바람과 파도 소리를 내공으로 흡수하는 심화 수련.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "연안성 토성 수비전",
+     "summary": "해자와 흙성벽을 이용해 소수의 병력으로 대군을 막아내는 전술.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "해주 수영 심화 · 황해 연안 방어 진형",
+     "summary": "장산곶 뱃길을 지키고 상선을 보호하는 실전 수군 전술.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_13": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "평양 숭인전 기자·고구려 사학",
+     "summary": "대동강 유역의 오랜 역사와 관서 선비들의 자부심을 배우는 강독.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "안주·성천 심화 · 관서 실학 개방론",
+     "summary": "물산 교역과 북방 개척을 함께 꾀한 평안도 상·학 합일론.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "모란봉 영명사 대동강 반야문",
+     "summary": "부벽루 곁 천년 고찰에서 세속의 영욕을 강물에 띄워 보내는 법문.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "묘향산 보현사 심화 · 서산대사 선가귀감",
+     "summary": "선과 교를 하나로 꿰뚫어 본 서산대사의 핵심 수행 지침.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "성천 강선루 선도 운기법",
+     "summary": "기암과 강물이 어우러진 관서 팔경에서 익히는 맑은 호흡.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "묘향산 심화 · 단군굴 개천 조식술",
+     "summary": "묘향산 깊은 동굴에서 단군의 맑은 정기를 잇는 고급 도술 수련.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "안주성 살수 도하 방어술",
+     "summary": "청천강을 등지고 적의 도하를 요격하는 수공(水攻) 병법.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "평양 감영 심화 · 관서 포수 합동 일제사격",
+     "summary": "평양성 성벽을 따라 편제된 화승총·활 동시 사격 전술.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_14": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "영변 향교 관서 강직론",
+     "summary": "압록강을 마주한 변방의 선비들이 지킨 절개와 의리의 학문.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "의주·정주 심화 · 청북 역관 교섭술",
+     "summary": "사신 행렬이 머물던 의주·정주의 외교 문답과 사리 분별법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "영변 약산 동대 참선 입문",
+     "summary": "진달래 붉은 약산 절벽 위 천년 고찰에서 배우는 평온의 법문.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "용골산 심화 · 관북·관서 연대 보살행",
+     "summary": "험한 북녘 전쟁터에서 백성을 살린 스님들의 용기와 구호.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "약산 세검정 선가 호흡",
+     "summary": "맑은 영변 약수터 곁에서 오장육부를 다스리는 기초 양생법.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "강계 인풍루 심화 · 백두 서록 혹한 내공",
+     "summary": "영하의 추위를 이겨내고 기혈을 데우는 북방 도가의 고법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "의주성 국경 파수 검문술",
+     "summary": "압록강 국경 관문에서 수상한 자와 첩자를 가려내는 경계 훈련.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "용천·강계 심화 · 압록강 기습 요격전",
+     "summary": "강얼음과 산성을 끼고 여진 기병을 상대하는 국경 실전 병법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_15": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "함흥 문회서원 본관 예법",
+     "summary": "북녘 큰 고을 함흥에서 정약전·이성계의 고사를 함께 살피는 강학.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "원산·안변 심화 · 북관 개척 경략록",
+     "summary": "함경도의 험한 관문과 항구를 경영하는 큰 틀의 국가 경략론.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "안변 석왕사 조왕 발원문",
+     "summary": "이성계가 왕업을 꿈꾸며 기원했던 옛 절의 소원과 깨달음.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "북청·함흥 심화 · 동북 불교 정심 요람",
+     "summary": "모진 북풍 앞에서도 흔들리지 않는 단단한 불심 수련록.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "마운령 영봉 기상 관측·조식",
+     "summary": "동해와 높은 산맥이 만나는 고개에서 바람의 흐름을 타는 법.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "개마고원 심화 · 백두 영기 내단술",
+     "summary": "개마고원의 찬 공기를 마시며 내력을 극한까지 벼리는 비법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "함흥 본영 편곤(도리깨) 입문",
+     "summary": "기병과 중갑 적을 깨부수는 북방 특유의 편곤 타격술.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "북청·단천 심화 · 동북 진관 포위 격파진",
+     "summary": "넓은 고원과 좁은 포구를 번갈아 쓰며 대군을 묶는 전략.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_16": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "길주·경성 육진 선비 입지록",
+     "summary": "거친 북변 6진 땅에서도 붓을 놓지 않은 야인 교화와 교육의 글.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "회령·종성 심화 · 김종서 북방 경영론",
+     "summary": "두만강 육진을 개척한 김종서의 백전불퇴 의지와 백성 이주책.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "명천 칠보산 개심사 바위 참선",
+     "summary": "북관 제일 명산 칠보산 기암 아래서 마음을 비우는 묵언 수행.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "경성 심화 · 북방 승병 호법 결의",
+     "summary": "추위와 변란을 버텨 낸 북관 승가의 굳건한 호신 법문.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "칠보산 노적봉 산천 도인법",
+     "summary": "기이한 바위 봉우리 사이를 도는 바람으로 몸을 가볍게 하는 입문법.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "백두산 심화 · 천지 현무 도법",
+     "summary": "민족의 영산 백두산 천지 물을 바라보며 이르는 도가의 최고 경지.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "경성·회령 육진 궁기병 기초",
+     "summary": "두만강 여진족 기병에 맞서 말을 타며 쏘는 기사의 기초.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "온성·경흥 심화 · 여진 기병 섬멸전",
+     "summary": "육진의 성채와 기병을 유기적으로 엮는 북방 최정예 섬멸 병법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  },
+  "MAP_17": {
+   "hyanggyo": [
+    {
+     "tier": 1,
+     "title": "제주 오현단 사서삼경 입문",
+     "summary": "김정·송시열 등 제주 유배 학자들이 남긴 탐라 유학의 싹.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    },
+    {
+     "tier": 2,
+     "title": "대정 추사유배지 심화 · 세한도 추사체론",
+     "summary": "고립된 유배지에서도 꺾이지 않는 김정희의 금석학과 학문혼.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "yu",
+     "sub_xp_key": "sa",
+     "fatigue": 5.0
+    }
+   ],
+   "temple": [
+    {
+     "tier": 1,
+     "title": "관음사 한라산 영험 법문",
+     "summary": "한라산 기슭 천년 도량에서 바다의 풍랑을 잠재우는 염불.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    },
+    {
+     "tier": 2,
+     "title": "원당봉 불탑사 심화 · 탐라 해탈 수행록",
+     "summary": "화산섬의 거친 자연과 함께 호흡하는 제주 불교의 깊은 수행.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "bul",
+     "sub_xp_key": "",
+     "fatigue": 0.0
+    }
+   ],
+   "shrine": [
+    {
+     "tier": 1,
+     "title": "산방산 굴사 해풍 정좌",
+     "summary": "깎아지른 산방산 암굴에서 파도 소리를 명상으로 바꾼 수련.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    },
+    {
+     "tier": 2,
+     "title": "한라산 백록담 심화 · 영주 신선 기공",
+     "summary": "남극 노인성이 비춘다는 한라산 꼭대기의 선가 비전 수련.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 0,
+     "xp_key": "seon",
+     "sub_xp_key": "",
+     "fatigue": -15.0
+    }
+   ],
+   "drill": [
+    {
+     "tier": 1,
+     "title": "제주 화북진 방어 수성전",
+     "summary": "섬 포구를 지키는 돌성곽 방어와 현무암 지형 매복술.",
+     "cost": 30,
+     "hours": 2,
+     "xp": 65,
+     "sub_xp": 20,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    },
+    {
+     "tier": 2,
+     "title": "정의·대정 심화 · 탐라 해로·육로 협공전",
+     "summary": "섬을 에워싼 적선을 화공과 활로 막아 내는 제주 특화 병법.",
+     "cost": 75,
+     "hours": 4,
+     "xp": 95,
+     "sub_xp": 30,
+     "xp_key": "class_aff",
+     "sub_xp_key": "sa",
+     "fatigue": 20.0
+    }
+   ]
+  }
+ },
+ "equip_passives": [
+  {
+   "id": "pas_eq_steady_step",
+   "name": "보행 안정",
+   "source": "기본 입문",
+   "default": true,
+   "desc": "고른 보폭으로 이동해 전투 속도 +5%를 얻습니다.",
+   "effects": {
+    "spd_bonus": 0.05
+   }
+  },
+  {
+   "id": "pas_eq_sharp_eye",
+   "name": "예리한 눈썰미",
+   "source": "기본 입문",
+   "default": true,
+   "desc": "적의 틈을 읽어 치명타 확률 +3%를 얻습니다.",
+   "effects": {
+    "crit": 0.03
+   }
+  },
+  {
+   "id": "pas_eq_iron_guard",
+   "name": "기초 호신강기",
+   "source": "기본 입문",
+   "default": true,
+   "desc": "단단히 버티는 몸놀림으로 방어력 +5%를 얻습니다.",
+   "effects": {
+    "def_pct": 0.05
+   }
+  },
+  {
+   "id": "pas_eq_hyanggyo_2",
+   "name": "사자소학 심득",
+   "source": "향교 2강 수료",
+   "desc": "언변과 품격이 갖춰져 설득 성공률 +10% · 명성 획득 +4%를 얻습니다.",
+   "effects": {
+    "persuade_bonus": 0.1,
+    "reputation_gain": 0.04
+   }
+  },
+  {
+   "id": "pas_eq_hyanggyo_6",
+   "name": "경세유표 통달",
+   "source": "향교 6강 수료",
+   "desc": "인간형 적 피해 +8% · 명성 획득 +6%를 얻습니다.",
+   "effects": {
+    "damage_vs": {
+     "human": 0.08
+    },
+    "reputation_gain": 0.06
+   }
+  },
+  {
+   "id": "pas_eq_temple_2",
+   "name": "자비관상법",
+   "source": "사찰 2강 수료",
+   "desc": "마음을 다스려 전투 중 회복 효과 +8%를 얻습니다.",
+   "effects": {
+    "heal_bonus": 0.08
+   }
+  },
+  {
+   "id": "pas_eq_temple_6",
+   "name": "금강반야 호체",
+   "source": "사찰 6강 수료",
+   "desc": "원령(귀신) 피해 +10% · 모든 원소 내성 +6%를 얻습니다.",
+   "effects": {
+    "damage_vs": {
+     "ghost": 0.1
+    },
+    "res_all": 0.06
+   }
+  },
+  {
+   "id": "pas_eq_shrine_2",
+   "name": "청학 조식법",
+   "source": "선도 명상 2강 수료",
+   "desc": "가벼운 몸놀림으로 전투 속도 +8%를 얻습니다.",
+   "effects": {
+    "spd_bonus": 0.08
+   }
+  },
+  {
+   "id": "pas_eq_shrine_6",
+   "name": "태청 도인술",
+   "source": "선도 명상 6강 수료",
+   "desc": "요괴 +10% · 용 +8% 피해 · 모든 원소 내성 +6%를 얻습니다.",
+   "effects": {
+    "damage_vs": {
+     "yokai": 0.1,
+     "dragon": 0.08
+    },
+    "res_all": 0.06
+   }
+  },
+  {
+   "id": "pas_eq_drill_2",
+   "name": "십팔기 보법",
+   "source": "병영 2강 수료",
+   "desc": "실전 보법을 익혀 공격력 +6%를 얻습니다.",
+   "effects": {
+    "atk_pct": 0.06
+   }
+  },
+  {
+   "id": "pas_eq_drill_6",
+   "name": "무예도보통지 비전",
+   "source": "병영 6강 수료",
+   "desc": "공격력 +8% · 방어 무시 +6% · 치명타 확률 +4%를 얻습니다.",
+   "effects": {
+    "atk_pct": 0.08,
+    "def_ignore": 0.06,
+    "crit": 0.04
+   }
+  },
+  {
+   "id": "pas_eq_art_resonance",
+   "name": "풍류 합주 기세",
+   "source": "무형유산 전수",
+   "desc": "우리 가락의 호흡으로 최대 체력 +8% · 공격력 +5%를 얻습니다.",
+   "effects": {
+    "hp_pct": 0.08,
+    "atk_pct": 0.05
    }
   }
  ]

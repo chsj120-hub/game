@@ -73,3 +73,58 @@ static func check_banter(trigger: String, node_id: String = "") -> Dictionary:
 		gs.note("【동행 한마디 · %s】 \"%s\"" % [DataDB.display_name(cid), String(b.get("text", ""))])
 		return b
 	return {}
+
+
+## 야영 한마디 3단 우선순위: 1) 승급 퀘스트/랭크업 알림(15일 쿨) → 2) 27_road_events 야영 대사(30일 쿨) → 3) 40% 권역·활동 한마디
+static func check_camp_banter(node_id: String, activity: String = "rest") -> String:
+	var gs := GameState
+	if gs.party.is_empty():
+		return ""
+	# 1순위: 승급 가능 또는 곧 승급할 동료 알림 (15일 쿨다운)
+	for cid in gs.party:
+		var c := String(cid)
+		var pq := CompanionSystem.next_promotion(c)
+		if pq.is_empty():
+			continue
+		if gs.rank >= int(pq.get("min_rank", pq["tier"])):
+			var pid := "camp_promo:%s:%d" % [c, int(pq["tier"])]
+			if not gs.banter_seen.has(pid) or gs.day() - int(gs.banter_seen[pid]) >= 15:
+				gs.banter_seen[pid] = gs.day()
+				var lock := CompanionSystem.promotion_lock(c, pq)
+				var msg := ""
+				if lock == "":
+					msg = "지금이 바로 제 길을 시험할 때입니다. (%s 수락 가능)" % String(pq.get("name", "승급"))
+				elif lock.begins_with("친밀도"):
+					msg = "함께 더 많은 길을 걷고 마음을 나눈 뒤 승급 의뢰를 청하고 싶습니다. (%s)" % lock
+				else:
+					msg = "%s 쪽을 들를 일이 있다면 제 옛 인연을 살펴봐 주시겠소? (%s)" % [DataDB.display_name(String(pq.get("trigger_node", ""))), lock]
+				CompanionSystem.add_bond(c, 3, "야영 승급 대화")
+				gs.note("【동행 한마디 · %s】 \"%s\"" % [DataDB.display_name(c), msg])
+				return msg
+	# 2순위: 기존 정형 야영 대사 (30일 쿨다운)
+	var b := check_banter("camp", node_id)
+	if not b.is_empty():
+		return String(b.get("text", ""))
+	# 3순위: 가벼운 권역·활동별 한마디 (활동 수행 시 항상, 일반 휴식 시 40%)
+	if activity == "rest" and gs.rng.randf() >= 0.40:
+		return ""
+	var cid := String(gs.party[gs.rng.randi_range(0, gs.party.size() - 1)])
+	var pool_act := {
+		"perform": ["달빛 아래 가락이 흥겹구려. 내일 발걸음이 한결 가볍겠소.", "모닥불과 노랫소리가 있으니 고단함도 잊힙니다."],
+		"meditate": ["숨을 고르니 산천의 기운이 손끝까지 맑게 돕니다.", "밤하늘 별자리 아래서 마음이 차분히 가라앉는군요."],
+		"tinker": ["불빛 아래 행장을 손봐 두니 험로도 두렵지 않습니다.", "연장 손질을 마쳤으니 내일 짐 꾸리기가 한결 수월하겠지요."],
+	}
+	var line := ""
+	if pool_act.has(activity):
+		var arr: Array = pool_act[activity]
+		line = String(arr[gs.rng.randi_range(0, arr.size() - 1)])
+	else:
+		var rname := String(DataDB.region_row(gs.current_region).get("name", "이 고을"))
+		var rest_lines := [
+			"%s의 밤바람이 제법 서늘합니다. 불씨를 살피고 주무시죠." % rname,
+			"긴 여정 끝에 모닥불을 쬐니 한결 살 것 같습니다.",
+			"%s 길은 내일도 멀겠으나 일행과 함께라면 든든합니다." % rname,
+		]
+		line = String(rest_lines[gs.rng.randi_range(0, rest_lines.size() - 1)])
+	gs.note("【야영 · %s】 \"%s\"" % [DataDB.display_name(cid), line])
+	return line

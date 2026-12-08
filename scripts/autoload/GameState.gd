@@ -12,7 +12,7 @@ signal dialogue_requested
 const EQUIP_SLOTS := ["weapon", "armor", "shoes", "mount", "acc1", "acc2", "acc3"]
 const ACC_SLOTS := ["acc1", "acc2", "acc3"]
 const LIFE_SLOTS := ["nav", "carry", "camp", "record"]
-const KNOWLEDGE_KEYS := ["yu", "bul", "seon", "sa", "nong", "gong", "sang"]
+const KNOWLEDGE_KEYS := ["yu", "bul", "seon", "sa", "nong", "gong", "sang", "ye"]
 const MAX_PARTY := 3
 const SAVE_PATH := "user://save.json"
 const WEATHER_KO := {"clear": "맑음", "rain": "비", "storm": "폭풍우", "snow": "눈", "fog": "안개"}
@@ -85,6 +85,21 @@ var rival_state: Dictionary = {}        ## v3 라이벌 상단 상태
 var expedition_posts: Dictionary = {}   ## v3 행단 5직책 배치
 var banter_seen: Dictionary = {}        ## v3 동료 명소/야영 한마디 기록
 var road_event_cd: int = 0              ## v3 노상 돌발 이벤트 쿨다운(분)
+var unlocked_landmarks: Dictionary = {} ## Phase D 해금된 도시 특별 건물/명소 id -> true
+var visited_landmarks: Dictionary = {}  ## Phase D 최초 방문 완료 명소 id -> true
+var landmark_cooldowns: Dictionary = {} ## Phase D "lm_id:action" -> 마지막 사용 일수
+var item_quality: Dictionary = {}       ## Phase A 요리·탕약·소모품 품질 보너스(0.0~0.55)
+var item_mods: Dictionary = {}          ## Phase A 제작 장비 수식어/부가스탯 {prefix, stats}
+var item_upgrades: Dictionary = {}      ## Phase A 대장간/공방 장비 개량 등급(0..3)
+var unlocked_quests: Dictionary = {}    ## Phase Q 소문/발견으로 영구 해금된 퀘스트 id -> true
+var daily_limits: Dictionary = {}       ## Phase Q 일일 1회 제한 키 -> 마지막 사용 일수
+var learned_skills: Array = []          ## Phase R 무형유산·전수 퀘스트로 영구 습득한 주인공 스킬 id 목록
+var completed_lessons: Dictionary = {}  ## Phase S "MAP_XX:track" -> 수료 단계(1 기초, 2 심화)
+var awakened_companions: Dictionary = {} ## Phase S 인연 퀘스트 완료로 전용 유물 각성한 동료 id -> true
+var equipped_active_skills: Array = []  ## Phase S 주인공 장착 액티브 스킬(3~4슬롯, 기본기 제외)
+var learned_passives: Array = []        ## Phase S 습득한 장착형 패시브 id 목록
+var equipped_passive_skills: Array = [] ## Phase S 장착 패시브(3슬롯)
+var companion_active_skill: Dictionary = {} ## Phase S 동료별 선택 협공 스킬 id
 var dialogue_queue: Array = []          ## 재생 대기 대화 [{dialogue, cb}] (저장하지 않음)
 var rng := RandomNumberGenerator.new()
 
@@ -186,6 +201,31 @@ func new_game(cls: String, scenario := "") -> void:
 	expedition_posts = {}
 	banter_seen = {}
 	road_event_cd = 0
+	unlocked_landmarks = {}
+	visited_landmarks = {}
+	landmark_cooldowns = {}
+	item_quality = {}
+	item_mods = {}
+	item_upgrades = {}
+	unlocked_quests = {}
+	daily_limits = {}
+	learned_skills = []
+	completed_lessons = {}
+	awakened_companions = {}
+	companion_active_skill = {}
+	var cls_skills: Array = c.get("skills", [])
+	equipped_active_skills = []
+	for i in range(1, cls_skills.size()):
+		if equipped_active_skills.size() < active_skill_slots():
+			equipped_active_skills.append(String(cls_skills[i]))
+	learned_passives = []
+	equipped_passive_skills = []
+	for ep in DataDB.classes_doc.get("equip_passives", []):
+		if bool(ep.get("default", false)):
+			var pid := String(ep["id"])
+			learned_passives.append(pid)
+			if equipped_passive_skills.size() < passive_skill_slots():
+				equipped_passive_skills.append(pid)
 	dialogue_queue = []
 	_reset_transient()
 	current_region = "MAP_02"
@@ -241,9 +281,27 @@ func remove_item(id: String, qty: int = 1) -> bool:
 	if inventory[id] <= 0:
 		inventory.erase(id)
 		freshness.erase(id)
+		item_quality.erase(id)
 		unequip_if_depleted(id)
 	stats_changed.emit()
 	return true
+
+
+func item_display_name(id: String) -> String:
+	var base := DataDB.display_name(id)
+	var prefix := String(item_mods.get(id, {}).get("prefix", ""))
+	var out := (prefix + " " + base) if prefix != "" else base
+	var upg := int(item_upgrades.get(id, 0))
+	if upg > 0:
+		out += " +%d" % upg
+	var q := float(item_quality.get(id, 0.0))
+	if q >= 0.45:
+		out += " ★극상"
+	elif q >= 0.30:
+		out += " ★특급"
+	elif q >= 0.15:
+		out += " ★상급"
+	return out
 
 
 ## [H3] 매각·기증 등으로 한 개도 남지 않은 아이템이 장착(장비·행장) 칸에 남아 스탯·버프가 유지되지 않게 해제
@@ -402,7 +460,9 @@ func carry_capacity() -> float:
 	cap += CompanionSystem.post_bonus("carry_bonus")
 	var m := String(equipped.get("mount", ""))
 	if m != "" and mount_stamina > 0:
-		cap += float(DataDB.get_row(m).get("carry_capacity", 0))
+		var mrow := DataDB.get_row(m)
+		cap += float(mrow.get("carry_capacity", 0))
+		cap += float(DataDB.skill(String(mrow.get("skill", ""))).get("effects", {}).get("field_carry", 0.0))
 	return cap
 
 
@@ -448,7 +508,8 @@ func spend_money(amount: int) -> bool:
 
 ## region: 명성이 발생한 권역(도 명성 적립). repeatable=true 인 원천(수배·공문·세시·일반 처치·투자)은 전국 명성만.
 func add_reputation(amount: int, region: String = "", repeatable: bool = false) -> int:
-	var gained := int(round(amount * (1.0 + float(buff_totals().get("reputation_gain", 0.0))))) if amount > 0 else amount
+	var palace_bonus := 0.10 if int(flags.get("buff_palace_rep_until", 0)) >= day() else 0.0
+	var gained := int(round(amount * (1.0 + float(buff_totals().get("reputation_gain", 0.0)) + palace_bonus))) if amount > 0 else amount
 	reputation = maxi(0, reputation + gained)
 	if not repeatable and region != "" and gained > 0:
 		var pv := Balance.province_of_region(region)
@@ -495,20 +556,148 @@ func next_rank_progress() -> Vector2i:
 
 
 # ================================================================ 지식
-func add_knowledge_xp(k: String, xp: int) -> void:
+func add_knowledge_xp(k: String, xp: int, max_rank_cap: int = 10) -> bool:
 	if not (k in KNOWLEDGE_KEYS) or xp <= 0:
-		return
-	var mx := int(DataDB.classes_doc.get("knowledge", {}).get("max", 10))
-	var xp_mult := 1.0 + CompanionSystem.post_bonus("knowledge_xp")
+		return false
+	var mx := mini(int(DataDB.classes_doc.get("knowledge", {}).get("max", 10)), max_rank_cap)
+	var cur := int(knowledge.get(k, 0))
+	if cur >= mx:
+		return false
+	var xp_mult := 1.0 + CompanionSystem.post_bonus("knowledge_xp") + float(buff_totals().get("knowledge_xp", 0.0))
 	knowledge_xp[k] = int(knowledge_xp.get(k, 0)) + int(round(float(xp) * xp_mult))
 	while int(knowledge.get(k, 0)) < mx and int(knowledge_xp[k]) >= Balance.knowledge_xp_to_next(maxi(1, int(knowledge.get(k, 0)))):
 		knowledge_xp[k] = int(knowledge_xp[k]) - Balance.knowledge_xp_to_next(maxi(1, int(knowledge.get(k, 0))))
 		knowledge[k] = int(knowledge.get(k, 0)) + 1
 		note("지식 상승: %s %d랭크" % [DataDB.classes_doc.get("knowledge", {}).get("names", {}).get(k, k), knowledge[k]])
+	if int(knowledge.get(k, 0)) >= mx:
+		knowledge_xp[k] = 0
 	stats_changed.emit()
+	return true
 
 
-## 파티 지식 = 본인 + 서책 패시브 + 동행 동료 knowledge_add (상한 10) — 완전판 8장 '100% 합산'
+func unlock_quest(qid: String) -> bool:
+	if qid == "" or unlocked_quests.has(qid):
+		return false
+	unlocked_quests[qid] = true
+	return true
+
+
+func learn_skill(sid: String) -> bool:
+	var sk := DataDB.skill(sid)
+	if sid == "" or sk.is_empty() or (sid in learned_skills):
+		return false
+	learned_skills.append(sid)
+	if sid.begins_with("sk_art_"):
+		learn_passive("pas_eq_art_resonance", false)
+	if equipped_active_skills.size() < active_skill_slots() and not (sid in equipped_active_skills):
+		equipped_active_skills.append(sid)
+		note("새 기예 습득 및 자동 장착: 「%s」" % String(sk.get("name", sid)))
+	else:
+		note("새 기예 습득: 「%s」 ([지식/기예 → 전투 편성]에서 교체 장착)" % String(sk.get("name", sid)))
+	stats_changed.emit()
+	return true
+
+
+func active_skill_slots() -> int:
+	return 4 if rank >= 4 else 3
+
+
+func passive_skill_slots() -> int:
+	return 3
+
+
+func hero_basic_skill() -> String:
+	var c := DataDB.class_row(class_id)
+	var sks: Array = c.get("skills", [])
+	return String(sks[0]) if not sks.is_empty() else "sk_basic_strike"
+
+
+func available_active_skills() -> Array:
+	var out := []
+	var c := DataDB.class_row(class_id)
+	var basic := hero_basic_skill()
+	for sid in c.get("skills", []):
+		var s := String(sid)
+		if s != basic and not (s in out):
+			out.append(s)
+	for sid in learned_skills:
+		var s := String(sid)
+		if s != basic and not (s in out):
+			out.append(s)
+	var wp := DataDB.get_row(String(equipped.get("weapon", "")))
+	var gsk := String(wp.get("granted_skills", {}).get("active", ""))
+	if gsk != "" and gsk != basic and not (gsk in out):
+		out.append(gsk)
+	return out
+
+
+func equip_active_skill(sid: String, slot_idx: int = -1) -> String:
+	if not (sid in available_active_skills()):
+		return "습득하지 않은 기술입니다."
+	if sid in equipped_active_skills:
+		return ""
+	var mx := active_skill_slots()
+	if slot_idx >= 0 and slot_idx < equipped_active_skills.size():
+		equipped_active_skills[slot_idx] = sid
+	elif equipped_active_skills.size() < mx:
+		equipped_active_skills.append(sid)
+	else:
+		return "전투 기술 슬롯(%d칸)이 가득 찼습니다." % mx
+	stats_changed.emit()
+	return ""
+
+
+func unequip_active_skill(sid: String) -> void:
+	if equipped_active_skills.has(sid):
+		equipped_active_skills.erase(sid)
+		stats_changed.emit()
+
+
+func learn_passive(pid: String, notify: bool = true) -> bool:
+	var row := _equip_passive_row(pid)
+	if pid == "" or row.is_empty() or (pid in learned_passives):
+		return false
+	learned_passives.append(pid)
+	if equipped_passive_skills.size() < passive_skill_slots() and not (pid in equipped_passive_skills):
+		equipped_passive_skills.append(pid)
+		if notify:
+			note("새 패시브 습득 및 장착: 「%s」" % String(row.get("name", pid)))
+	elif notify:
+		note("새 패시브 습득: 「%s」 ([지식/기예 → 전투 편성]에서 장착)" % String(row.get("name", pid)))
+	stats_changed.emit()
+	return true
+
+
+func equip_passive_skill(pid: String, slot_idx: int = -1) -> String:
+	if not (pid in learned_passives):
+		return "습득하지 않은 패시브입니다."
+	if pid in equipped_passive_skills:
+		return ""
+	var mx := passive_skill_slots()
+	if slot_idx >= 0 and slot_idx < equipped_passive_skills.size():
+		equipped_passive_skills[slot_idx] = pid
+	elif equipped_passive_skills.size() < mx:
+		equipped_passive_skills.append(pid)
+	else:
+		return "패시브 슬롯(%d칸)이 가득 찼습니다." % mx
+	stats_changed.emit()
+	return ""
+
+
+func unequip_passive_skill(pid: String) -> void:
+	if equipped_passive_skills.has(pid):
+		equipped_passive_skills.erase(pid)
+		stats_changed.emit()
+
+
+func _equip_passive_row(pid: String) -> Dictionary:
+	for ep in DataDB.classes_doc.get("equip_passives", []):
+		if String(ep.get("id", "")) == pid:
+			return ep
+	return {}
+
+
+## 파티 지식 = (본인 누적XP + 현재XP + 서책 누적XP + 동행 동료 누적XP) → 랭크 환산 (상한 10)
 ## 자주 불리는 합산값(매 프레임 이동 속도·메뉴마다) 메모 — 입력 상태의 해시가 같으면 이전 결과 재사용.
 ## 해시는 엔진 내부(C++)에서 계산되어 GDScript 반복보다 훨씬 싸다. 상태가 바뀌면 해시가 달라져 자동으로 다시 계산.
 var _memo: Dictionary = {}
@@ -526,7 +715,7 @@ func _memo_put(key: String, sig: int, v) -> void:
 
 
 func party_knowledge() -> Dictionary:
-	var sig := hash([knowledge, party, equipped, companions])
+	var sig := hash([knowledge, knowledge_xp, party, equipped, companions])
 	var hit = _memo_get("pk", sig)
 	if hit != null:
 		return hit.duplicate()  # 호출한 쪽이 고쳐도 메모가 오염되지 않도록 얕은 복사
@@ -536,18 +725,27 @@ func party_knowledge() -> Dictionary:
 
 
 func _party_knowledge_calc() -> Dictionary:
-	var out := knowledge.duplicate()
+	var xp_sum := {}
+	for k in KNOWLEDGE_KEYS:
+		xp_sum[k] = Balance.knowledge_cum_xp(int(knowledge.get(k, 0))) + int(knowledge_xp.get(k, 0))
 	for slot in ACC_SLOTS:
 		var ps := String(DataDB.get_row(String(equipped.get(slot, ""))).get("passive_skill", ""))
 		for k in DataDB.skill(ps).get("effects", {}).get("passive", {}).get("knowledge", {}).keys():
-			out[k] = int(out.get(k, 0)) + int(DataDB.skill(ps)["effects"]["passive"]["knowledge"][k])
+			var v := int(DataDB.skill(ps)["effects"]["passive"]["knowledge"][k])
+			if v > 0:
+				xp_sum[k] = int(xp_sum.get(k, 0)) + Balance.knowledge_cum_xp(v)
 	for cid in party:
 		var add := CompanionSystem.knowledge_of(String(cid))  # 승급할수록 대표 지식 +1
 		for k in add.keys():
-			out[k] = int(out.get(k, 0)) + int(add[k])
-	var cap := int(DataDB.classes_doc.get("knowledge", {}).get("party_sum", {}).get("cap", 10))
-	for k in out.keys():
-		out[k] = mini(cap, int(out[k]))
+			var v := int(add[k])
+			if v > 0:
+				xp_sum[k] = int(xp_sum.get(k, 0)) + Balance.knowledge_cum_xp(v)
+	var out := {}
+	for k in KNOWLEDGE_KEYS:
+		out[k] = Balance.knowledge_rank_from_xp(int(xp_sum.get(k, 0)))
+	for k in xp_sum.keys():
+		if not out.has(k):
+			out[k] = Balance.knowledge_rank_from_xp(int(xp_sum[k]))
 	return out
 
 
@@ -644,6 +842,8 @@ func companion_carry() -> float:
 			t += float(row.get("capture_profile", {}).get("companion_bonuses", {}).get("carry", 0))
 		else:
 			t += float(row.get("carry_bonus", 0))
+		if awakened_companions.has(String(cid)):
+			t += float(row.get("signature_bonus", {}).get("carry_bonus", 0.0))
 	return t
 
 
@@ -661,7 +861,7 @@ func has_water_mount() -> bool:
 
 ## 행장·서책 패시브·음식·필드 버프 전역 합산
 func buff_totals() -> Dictionary:
-	var sig := hash([life_gear, gear_durability, equipped, food_buff, field_statuses, knowledge, party, companions])
+	var sig := hash([life_gear, gear_durability, equipped, food_buff, field_statuses, knowledge, knowledge_xp, party, companions, heritage_state.size(), codex.size(), item_upgrades, item_mods, item_quality, equipped_passive_skills, awakened_companions])
 	var hit = _memo_get("bt", sig)
 	if hit != null:
 		return hit.duplicate()
@@ -687,6 +887,23 @@ func _buff_totals_calc() -> Dictionary:
 	for sid in field_statuses.keys():
 		var r: Dictionary = DataDB.field_buffs.get(sid, DataDB.status_field.get(sid, {}))
 		_merge(total, r)
+	_merge(total, CodexSystem.bonus_totals())
+	var pk := party_knowledge()
+	for p in DataDB.classes_doc.get("four_passives", []):
+		var ok := true
+		for k in p.get("req", {}).keys():
+			if int(pk.get(k, 0)) < int(p["req"][k]):
+				ok = false
+				break
+		if ok:
+			_merge(total, p.get("effects", {}))
+	for pid in equipped_passive_skills:
+		var ep := _equip_passive_row(String(pid))
+		if not ep.is_empty():
+			_merge(total, ep.get("effects", {}))
+	for cid in party:
+		if awakened_companions.has(String(cid)):
+			_merge(total, DataDB.get_row(String(cid)).get("signature_bonus", {}))
 	return total
 
 
@@ -705,8 +922,15 @@ func hp_max() -> float:
 	var c := DataDB.class_row(class_id)
 	var v := float(c.get("base", {}).get("hp", 100)) + (rank - 1) * float(cd.get("rank_growth", {}).get("hp", 15)) + permanent_hp
 	for slot in EQUIP_SLOTS:
-		v += float(DataDB.get_row(String(equipped.get(slot, ""))).get("stats", {}).get("hp", 0))
-	v *= 1.0 + float(buff_totals().get("hp_pct", 0.0))
+		var eid := String(equipped.get(slot, ""))
+		if eid == "":
+			continue
+		var upg_mult := 1.0 + 0.10 * float(item_upgrades.get(eid, 0))
+		v += float(DataDB.get_row(eid).get("stats", {}).get("hp", 0)) * upg_mult
+		v += float(item_mods.get(eid, {}).get("stats", {}).get("hp", 0))
+	var bt := buff_totals()
+	v += float(bt.get("codex_flat_hp", 0.0))
+	v *= 1.0 + float(bt.get("hp_pct", 0.0))
 	return minf(v, float(cd.get("hp_cap", 250)))
 
 
@@ -731,9 +955,14 @@ func hero_combat_stats() -> Dictionary:
 	var s := {"id": "hero", "name": String(c.get("name", "주인공")), "kind": "human",
 		"hp": hp_max(), "hp_now": hp, "atk": float(c["base"]["atk"]) + lv * float(g.get("atk", 3)),
 		"def": float(c["base"]["def"]) + lv * float(g.get("def", 2)), "res": 0.0, "element": "none",
-		"aff": String(c.get("affinity", "none")), "skills": c.get("skills", []).duplicate(),
+		"aff": String(c.get("affinity", "none")), "skills": [hero_basic_skill()],
 		"crit": float(DataDB.overview.get("battle", {}).get("crit", {}).get("base_rate", 0.05)), "def_ignore": 0.0, "flat_red": 0.0,
 		"damage_vs": class_passive().get("damage_vs", {}).duplicate(), "affinity_bonus": {}}
+	var max_slots := active_skill_slots()
+	for sid in equipped_active_skills:
+		var asid := String(sid)
+		if asid != "" and not (asid in s["skills"]) and s["skills"].size() < 1 + max_slots:
+			s["skills"].append(asid)
 	var shoe_v := 0.0
 	for slot in EQUIP_SLOTS:
 		var id := String(equipped.get(slot, ""))
@@ -741,10 +970,15 @@ func hero_combat_stats() -> Dictionary:
 			continue
 		var it := DataDB.get_row(id)
 		var st: Dictionary = it.get("stats", {})
+		var upg_mult := 1.0 + 0.10 * float(item_upgrades.get(id, 0))
+		var mod_st: Dictionary = item_mods.get(id, {}).get("stats", {})
 		for k in ["atk", "def", "res", "crit", "def_ignore", "flat_red"]:
-			s[k] = float(s.get(k, 0.0)) + float(st.get(k, 0.0))
+			var base_v := float(st.get(k, 0.0))
+			if k in ["atk", "def", "res"]:
+				base_v *= upg_mult
+			s[k] = float(s.get(k, 0.0)) + base_v + float(mod_st.get(k, 0.0))
 		if slot == "shoes":
-			shoe_v = float(st.get("spd", 0))
+			shoe_v = float(st.get("spd", 0)) * upg_mult + float(mod_st.get("spd", 0.0))
 		if slot == "weapon":
 			s["element"] = String(it.get("element", "none"))
 			if String(it.get("affinity", "none")) != "none":
@@ -752,12 +986,25 @@ func hero_combat_stats() -> Dictionary:
 			for k in it.get("affinity_bonus", {}).keys():
 				s["affinity_bonus"][k] = float(s["affinity_bonus"].get(k, 0.0)) + float(it["affinity_bonus"][k])
 			var gsk: Dictionary = it.get("granted_skills", {})
-			if gsk.has("active") and not (gsk["active"] in s["skills"]):
-				s["skills"].append(gsk["active"])
+			if gsk.has("active"):
+				var gs_act := String(gsk["active"])
+				if (gs_act in equipped_active_skills) and not (gs_act in s["skills"]):
+					s["skills"].append(gs_act)
 		var ps := String(it.get("passive_skill", it.get("granted_skills", {}).get("passive", "")))
 		for k in DataDB.skill(ps).get("effects", {}).get("passive", {}).get("damage_vs", {}).keys():
 			s["damage_vs"][k] = float(s["damage_vs"].get(k, 0.0)) + float(DataDB.skill(ps)["effects"]["passive"]["damage_vs"][k])
 	var b := buff_totals()
+	s["crit"] = float(s["crit"]) + float(b.get("crit", 0.0))
+	s["def_ignore"] = float(s["def_ignore"]) + float(b.get("def_ignore", 0.0))
+	for pid in equipped_passive_skills:
+		var dvp: Dictionary = _equip_passive_row(String(pid)).get("effects", {}).get("damage_vs", {})
+		for k in dvp.keys():
+			s["damage_vs"][k] = float(s["damage_vs"].get(k, 0.0)) + float(dvp[k])
+	for p in DataDB.classes_doc.get("four_passives", []):
+		if has_life_passive(String(p.get("id", ""))):
+			var dv: Dictionary = p.get("effects", {}).get("damage_vs", {})
+			for k in dv.keys():
+				s["damage_vs"][k] = float(s["damage_vs"].get(k, 0.0)) + float(dv[k])
 	var mid := String(equipped.get("mount", ""))
 	var v_mount := float(DataDB.get_row(mid).get("v_mount", 0)) if mounted() else shoe_v
 	var fs := fatigue_stage()
@@ -799,6 +1046,17 @@ func companion_combat_stats(cid: String) -> Dictionary:
 			"knowledge": row.get("knowledge", {}).duplicate(), "move_speed": float(row.get("speed", 88)) * env,
 			"combat_speed": float(row.get("speed", 88)) * env * float(DataDB.overview.get("battle", {}).get("companion_combat_scale", 1.2))}
 	var b := buff_totals()
+	s["crit"] = float(s["crit"]) + float(b.get("crit", 0.0))
+	s["def_ignore"] = float(s["def_ignore"]) + float(b.get("def_ignore", 0.0))
+	for pid in equipped_passive_skills:
+		var dvp: Dictionary = _equip_passive_row(String(pid)).get("effects", {}).get("damage_vs", {})
+		for k in dvp.keys():
+			s["damage_vs"][k] = float(s["damage_vs"].get(k, 0.0)) + float(dvp[k])
+	for p in DataDB.classes_doc.get("four_passives", []):
+		if has_life_passive(String(p.get("id", ""))):
+			var dv: Dictionary = p.get("effects", {}).get("damage_vs", {})
+			for k in dv.keys():
+				s["damage_vs"][k] = float(s["damage_vs"].get(k, 0.0)) + float(dv[k])
 	s["hp"] = float(s["hp"]) * (1.0 + float(b.get("hp_pct", 0.0)))
 	if info.has("hp"):
 		s["hp_now"] = minf(float(info["hp"]), float(s["hp"]))
@@ -820,10 +1078,8 @@ func party_combat_stats() -> Array:
 		var row := DataDB.get_row(c)
 		var info: Dictionary = companions.get(c, {})
 		var mult := Balance.companion_skill_mult(CompanionSystem.tier_of(c), int(info.get("star", 1)))  # 현재(승급) 등급
-		for sid in row.get("skills", []):
-			var sk := String(sid)
-			if sk in excl or sk in s["skills"]:
-				continue
+		var sk := CompanionSystem.selected_skill(c)
+		if sk != "" and not (sk in excl) and not (sk in s["skills"]):
 			s["skills"].append(sk)
 			comp[sk] = {"cid": c, "name": String(row.get("name", c)), "mult": mult}
 	s["comp_skills"] = comp
@@ -974,6 +1230,42 @@ func discover(node_id: String) -> void:
 	stats_changed.emit()
 
 
+func is_landmark_unlocked(lm_id: String) -> bool:
+	return unlocked_landmarks.has(lm_id)
+
+
+func is_landmark_visited(lm_id: String) -> bool:
+	return visited_landmarks.has(lm_id)
+
+
+func unlock_landmark(lm_id: String, reason: String = "") -> bool:
+	if lm_id == "" or unlocked_landmarks.has(lm_id):
+		return false
+	unlocked_landmarks[lm_id] = true
+	flags["lm_unlocked:" + lm_id] = true
+	var lm := DataDB.landmark(lm_id)
+	var nm := String(lm.get("name", lm_id))
+	if reason != "":
+		note("【명소 해금】 %s — %s" % [nm, reason])
+	else:
+		note("【새 명소 발견】 %s" % nm)
+	stats_changed.emit()
+	return true
+
+
+func visit_landmark(lm_id: String) -> bool:
+	if lm_id == "":
+		return false
+	var first := not visited_landmarks.has(lm_id)
+	unlocked_landmarks[lm_id] = true
+	visited_landmarks[lm_id] = true
+	flags["lm_unlocked:" + lm_id] = true
+	flags["lm_visited:" + lm_id] = true
+	if first:
+		stats_changed.emit()
+	return first
+
+
 ## 도감 3중 분류 [역사]/[설화]/[창작]
 func codex_add(entry_id: String, lore: String) -> void:
 	if codex.has(entry_id):
@@ -1011,7 +1303,10 @@ const SAVE_FIELDS := ["class_id", "reputation", "money", "rank", "hp", "fatigue"
 	"visited_nodes", "heritage_state", "investigate_retry", "town_dev", "active_quests", "completed_quests",
 	"mojak_unlocked", "trade_cargo", "events_state", "bounties", "bounty_refresh_day", "hwacheop", "takbon", "seasonal_done",
 	"codex", "market_cycle", "food_buff", "auto_eat", "substitute_mode", "scenario_id", "hero_name", "tutorial_id", "tutorial_step", "counters", "last_checkpoint", "province_rep", "ending_seen", "walked_edges", "flags",
-	"price_ledger", "market_booms", "rival_state", "expedition_posts", "banter_seen", "road_event_cd"]
+	"price_ledger", "market_booms", "rival_state", "expedition_posts", "banter_seen", "road_event_cd",
+	"unlocked_landmarks", "visited_landmarks", "landmark_cooldowns", "item_quality", "item_mods", "item_upgrades",
+	"unlocked_quests", "daily_limits", "learned_skills",
+	"completed_lessons", "awakened_companions", "equipped_active_skills", "learned_passives", "equipped_passive_skills", "companion_active_skill"]
 const INT_FIELDS := ["reputation", "money", "rank", "permanent_hp", "minutes", "bounty_refresh_day", "tutorial_step", "road_event_cd"]
 const SAVE_VERSION := 3
 ## 세이브 호환: 데이터 개편으로 바뀐 id (옛 세이브 → 새 id)
@@ -1040,6 +1335,21 @@ func deserialize_state(d: Dictionary) -> bool:
 	expedition_posts = {}
 	banter_seen = {}
 	road_event_cd = 0
+	unlocked_landmarks = {}
+	visited_landmarks = {}
+	landmark_cooldowns = {}
+	item_quality = {}
+	item_mods = {}
+	item_upgrades = {}
+	unlocked_quests = {}
+	daily_limits = {}
+	learned_skills = []
+	completed_lessons = {}
+	awakened_companions = {}
+	equipped_active_skills = []
+	learned_passives = []
+	equipped_passive_skills = []
+	companion_active_skill = {}
 	for k in d.keys():
 		if k in INT_FIELDS:
 			set(k, int(d[k]))
@@ -1048,6 +1358,18 @@ func deserialize_state(d: Dictionary) -> bool:
 	for cid in companions.keys():
 		if typeof(companions[cid]) == TYPE_DICTIONARY and not companions[cid].has("bond"):
 			companions[cid]["bond"] = 0
+	if equipped_active_skills.is_empty():
+		var cls_s: Array = DataDB.class_row(class_id).get("skills", [])
+		for i in range(1, cls_s.size()):
+			if equipped_active_skills.size() < active_skill_slots():
+				equipped_active_skills.append(String(cls_s[i]))
+	if learned_passives.is_empty():
+		for ep in DataDB.classes_doc.get("equip_passives", []):
+			if bool(ep.get("default", false)):
+				var pid := String(ep["id"])
+				learned_passives.append(pid)
+				if equipped_passive_skills.size() < passive_skill_slots():
+					equipped_passive_skills.append(pid)
 	# JSON 은 정수를 float 로 복원하므로 수량 정규화 + 옛 세이브 id 이전
 	var inv := {}
 	for id in inventory.keys():

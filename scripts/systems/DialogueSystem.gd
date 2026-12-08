@@ -20,7 +20,13 @@ const NPC_COLOR := {
 const EMOTION_EXPR := {"neutral": "", "warm": "joy", "serious": "think", "determined": "resolve", "surprised": "surprise",
 	"humorous": "cheer", "sad": "sad", "angry": "angry"}
 ## 대사 효과음 이름 → 28_audio 효과음(전용 음원이 생기면 28_audio 에 같은 이름을 넣으면 그것을 씀)
-const SFX_ALIAS := {"se_paper_rustle": "page_turn", "se_sword_draw": "hit", "se_drum_hit": "battle_start", "se_chime": "discover_gong"}
+const SFX_ALIAS := {
+	"se_paper_rustle": "page_turn", "se_sword_draw": "hit", "se_drum_hit": "battle_start", "se_chime": "discover_gong",
+	"se_illust_chime_soft": "se_wind_chime", "se_illust_heritage_resonance": "discover_gong",
+	"se_illust_folktale_chime": "se_wind_chime", "se_illust_comic_pop": "ui_click",
+	"se_illust_compass_chime": "se_scroll_open", "se_illust_sesi_chime": "se_drum_soft",
+	"se_illust_craft_reuse": "ui_click", "se_illust_page_turn_chime": "page_turn",
+}
 const ANIMS := ["nod", "shake_head", "gasp", "strike_pose", "sigh"]
 
 
@@ -204,6 +210,9 @@ static func check_req(req: Dictionary) -> String:
 	for nd in _as_list(req.get("visited", [])):
 		if not gs.visited_nodes.has(String(nd)):
 			return "%s 방문 필요" % DataDB.display_name(String(nd))
+	var lm_err := LandmarkSystem.check_req(req)
+	if lm_err != "":
+		return lm_err
 	return ""
 
 
@@ -249,6 +258,9 @@ static func apply_effects(fx: Dictionary) -> Dictionary:
 		CompanionSystem.add_companion(String(cid), false)
 	for nid in _as_list(fx.get("rumor", [])):
 		HiddenSystem.add_rumor(String(nid), "이야기 속 소문:")
+	for lid in _as_list(fx.get("unlock_landmark", [])):
+		gs.unlock_landmark(String(lid))
+		EventSystem.check_triggers()
 	if fx.has("money_mult"):
 		out["money_mult"] = float(fx["money_mult"])
 	gs.stats_changed.emit()
@@ -307,6 +319,9 @@ static func npc_for(node_id: String) -> String:
 static func background(bg: String) -> Texture2D:
 	if bg.begins_with("res://"):
 		return Assets.tex(bg)
+	var lm := DataDB.landmark(bg)
+	if not lm.is_empty():
+		return Assets.tex(LandmarkSystem.bg_path(lm))
 	var nid := DataDB.node_of(bg)
 	var t := Assets.tex("res://assets/scenes/nodes/%s.png" % nid)
 	if t == null and bg != nid:

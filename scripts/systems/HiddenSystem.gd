@@ -95,9 +95,16 @@ static func try_discover(nid: String, skill: String, quiet := false) -> bool:
 	return false
 
 
-## 주막 [소문 듣기]: 이 권역에서 아직 못 찾은 은닉지 중 가까운 곳의 소문 1개
+## 주막 [소문 듣기]: 도시 내 숨은 명소(rumor) 우선 해금 → 없으면 권역 내 가까운 은닉지 소문 1개
 static func hear_rumor() -> String:
 	var gs := GameState
+	var cfg: Dictionary = DataDB.overview.get("movement", {}).get("hidden_unlock", {})
+	var lm := LandmarkSystem.unlock_rumor_here()
+	if not lm.is_empty():
+		gs.advance_minutes(int(float(cfg.get("rumor_hours", 1)) * 60))
+		EventSystem.check_triggers()
+		return ""
+	var qr := RouteQueue.try_rumor_quest("inn")
 	var here := gs.here_pos()
 	var best := ""
 	var bd := INF
@@ -111,12 +118,13 @@ static func hear_rumor() -> String:
 		if d < bd:
 			bd = d
 			best = id
-	var cfg: Dictionary = DataDB.overview.get("movement", {}).get("hidden_unlock", {})
 	gs.advance_minutes(int(float(cfg.get("rumor_hours", 1)) * 60))
-	if best == "":
-		return "이 고을에서 더 들을 만한 소문은 없다."
-	add_rumor(best, "주막 손님의 이야기:")
-	return ""
+	if best != "":
+		add_rumor(best, "주막 손님의 이야기:")
+		return ""
+	if qr != "":
+		return ""
+	return "이 고을에서 더 들을 만한 소문은 없다."
 
 
 ## 서점 강독서/고문서 → 현재 권역(없으면 인접 권역) 미발견 은닉지 소문 +1

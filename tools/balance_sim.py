@@ -464,19 +464,46 @@ def apply_buffs(s, b):
     return s
 
 
+def knowledge_xp_to_next(rank):
+    x = CK["knowledge"]["xp_to_next"]
+    return int(round(float(x.get("base", 100)) * (float(x.get("growth", 1.35)) ** (max(1, int(rank)) - 1))))
+
+
+def knowledge_cum_xp(rank):
+    return sum(knowledge_xp_to_next(max(1, i)) for i in range(max(0, int(rank))))
+
+
+def knowledge_rank_from_xp(xp):
+    rem = max(0, int(xp))
+    cap = CK["knowledge"]["party_sum"]["cap"]
+    r = 0
+    while r < cap:
+        need = knowledge_xp_to_next(max(1, r))
+        if rem < need:
+            break
+        rem -= need
+        r += 1
+    return r
+
+
 def party_knowledge(lo):
     cls = CLASSES[lo["cls"]]
-    k = dict(cls["knowledge"])
+    xp = {}
+    for kk, v in cls["knowledge"].items():
+        if v > 0:
+            xp[kk] = xp.get(kk, 0) + knowledge_cum_xp(v)
     for sl in ("acc1", "acc2", "acc3"):
         iid = lo["gear"].get(sl)
         if iid and IDX[iid].get("passive_skill"):
             for kk, v in IDX[IDX[iid]["passive_skill"]].get("effects", {}).get("passive", {}).get("knowledge", {}).items():
-                k[kk] = k.get(kk, 0) + v
+                if v > 0:
+                    xp[kk] = xp.get(kk, 0) + knowledge_cum_xp(v)
     for cid in lo["party"]:
         for kk, v in companion_knowledge(cid, lo).items():
-            k[kk] = k.get(kk, 0) + v
-    cap = CK["knowledge"]["party_sum"]["cap"]
-    return {kk: min(cap, v) for kk, v in k.items()}
+            if v > 0:
+                xp[kk] = xp.get(kk, 0) + knowledge_cum_xp(v)
+    all_keys = list(cls["knowledge"].keys()) + list(xp.keys())
+    return {kk: knowledge_rank_from_xp(xp.get(kk, 0)) for kk in dict.fromkeys(all_keys)}
 
 
 def hero_stats(lo):
@@ -518,6 +545,13 @@ def hero_stats(lo):
     s["shoe_combat_speed"] = 0 if mount else shoe_v * env * B["hero_combat_scale"]
     s["speed_bonus"] = IDX[mount].get("spd_bonus", 0) if mount else 0.0
     s["knowledge"] = party_knowledge(lo)
+    for p in CK.get("four_passives", []):
+        eff = p.get("effects", {})
+        if all(s["knowledge"].get(kk, 0) >= vv for kk, vv in p.get("req", {}).items()):
+            for kk, vv in eff.get("damage_vs", {}).items():
+                s["damage_vs"][kk] = s["damage_vs"].get(kk, 0) + vv
+            if eff.get("res_all"):
+                pas["res_all"] = pas.get("res_all", 0) + eff["res_all"]
     b = global_buffs(lo)
     for k, v in pas.items():
         b[k] = b.get(k, 0) + v

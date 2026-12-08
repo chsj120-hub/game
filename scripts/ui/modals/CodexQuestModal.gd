@@ -8,10 +8,19 @@ signal start_hidden_boss_requested(boss: Dictionary, qid: String)
 
 var mode: String = "codex"   ## codex | quest
 var sub_tab: String = "역사"
+var show_all_codex: bool = false
+var hide_locked_quests: bool = false
 var title_lbl: Label
 var info_lbl: Label
 var tabs_row: HBoxContainer
 var body_box: VBoxContainer
+
+const STATE_KO := {"pending": "보관·대기", "use": "실사용", "donate": "기증", "sell": "매각", "sell_black": "암시장 매각"}
+const NODE_TYPE_HINT := {
+	"temple": "산사·사찰", "stupa": "석탑·석불", "seowon": "서원·서고", "shrine": "당집·성소",
+	"tomb": "고분·왕릉", "wreck": "해저·수로", "ruin": "고적·가마터", "fort": "산성·관방",
+	"scenic": "명승·비경", "spring": "온천·약수", "beacon": "봉수·망루", "city": "도호부·감영", "town": "고을·포구",
+}
 
 
 func _ready() -> void:
@@ -90,6 +99,18 @@ func _set_tab(t: String) -> void:
 	refresh()
 
 
+func _toggle_show_all() -> void:
+	show_all_codex = not show_all_codex
+	AudioManager.play_sfx("page_turn")
+	refresh()
+
+
+func _toggle_hide_locked() -> void:
+	hide_locked_quests = not hide_locked_quests
+	AudioManager.play_sfx("page_turn")
+	refresh()
+
+
 func refresh() -> void:
 	for c in tabs_row.get_children():
 		c.queue_free()
@@ -97,14 +118,25 @@ func refresh() -> void:
 		c.queue_free()
 	if mode == "codex":
 		title_lbl.text = "팔도 도감 · 유산 앨범"
-		for t in ["역사", "설화", "창작", "물산", "도별 현황", "용어 사전"]:
+		for t in ["역사", "설화", "창작", "패시브", "물산", "도별 현황", "용어 사전"]:
 			var b := Button.new()
 			b.text = t
-			b.custom_minimum_size = Vector2(125, 38)
+			b.custom_minimum_size = Vector2(118, 38)
 			if t == sub_tab:
 				b.modulate = Color(1.2, 1.05, 0.7)
 			b.pressed.connect(_set_tab.bind(t))
 			tabs_row.add_child(b)
+		if sub_tab in ["역사", "설화", "창작"]:
+			var sp := Control.new()
+			sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			tabs_row.add_child(sp)
+			var tog := Button.new()
+			tog.text = "발견만 보기" if show_all_codex else "전체 보기(힌트)"
+			tog.custom_minimum_size = Vector2(150, 38)
+			if show_all_codex:
+				tog.modulate = Color(0.9, 1.15, 0.95)
+			tog.pressed.connect(_toggle_show_all)
+			tabs_row.add_child(tog)
 		_build_codex()
 	else:
 		title_lbl.text = "여정 퀘스트 장부"
@@ -116,14 +148,30 @@ func refresh() -> void:
 				b.modulate = Color(1.2, 1.05, 0.7)
 			b.pressed.connect(_set_tab.bind(pair[0]))
 			tabs_row.add_child(b)
+		if sub_tab == "avail":
+			var sp2 := Control.new()
+			sp2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			tabs_row.add_child(sp2)
+			var hl := Button.new()
+			hl.text = "전체 의뢰 보기" if hide_locked_quests else "잠긴 의뢰 숨기기"
+			hl.custom_minimum_size = Vector2(150, 38)
+			if hide_locked_quests:
+				hl.modulate = Color(0.9, 1.15, 0.95)
+			hl.pressed.connect(_toggle_hide_locked)
+			tabs_row.add_child(hl)
 		_build_quests()
 
 
 func _build_codex() -> void:
 	var gs := GameState
 	var total_h := DataDB.heritage_list().size()
-	info_lbl.text = "도감 등록 %d건 · 유산 답사 %d/%d · 화첩 %d장 · 탁본 %d/22첩 · 은닉지 %d곳" % [
-		gs.codex.size(), gs.heritage_state.size(), total_h, SideSystems.hwacheop_count(), SideSystems.takbon_count(), gs.discovered.size()
+	var disc_n := CodexSystem.discovered_count()
+	var ms := CodexSystem.current_milestone()
+	var rp := CodexSystem.rec_progress()
+	var totals := CodexSystem.bonus_totals()
+	info_lbl.text = "【%s】 답사 %d/%d · 《답사록》 %d/%d · 화첩 %d장 · 탁본 %d/22 · 패시브: %s" % [
+		ms["title"], disc_n, total_h, int(rp["have"]), int(rp["total"]),
+		SideSystems.hwacheop_count(), SideSystems.takbon_count(), CodexSystem.format_bonuses(totals)
 	]
 	if sub_tab == "용어 사전":
 		var gl: Dictionary = DataDB.docs.get("24_story.json", {}).get("glossary", {})
@@ -134,6 +182,22 @@ func _build_codex() -> void:
 		for k in gkeys:
 			_add_card("【%s】 %s" % [String(k), String(gl[k])], j_icon)
 		return
+	if sub_tab == "패시브":
+		var nxt := CodexSystem.next_milestone()
+		var nxt_txt := "다음 목표: %d건 「%s」 (남은 %d건)" % [int(nxt["count"]), String(nxt["title"]), int(nxt["count"]) - disc_n] if not nxt.is_empty() else "★ 팔도 유산 전수 답사 달성!"
+		_add_card("【도감 누적 등급】 %s (%d/%d건) — %s\n현재 총 활성 패시브: %s" % [ms["title"], disc_n, total_h, nxt_txt, CodexSystem.format_bonuses(totals)], Assets.ui_icon("codex"))
+		var j_icon := Assets.tex("res://assets/icons/common/icon_scroll_jokja.png")
+		_add_card("【《답사록》 수집 패시브】 %d / %d권 (10권당 명성 +0.5%% · 최대체력 +1, 최대 35단계)\n현재 《답사록》 보너스: %d단계 → 명성 +%.1f%% · 최대체력 +%d" % [
+			int(rp["have"]), int(rp["total"]), int(rp["steps"]), float(rp["rep_bonus"]) * 100.0, int(rp["hp_bonus"])
+		], j_icon)
+		for row in CodexSystem.category_rows():
+			var pct_i := int(round(float(row["pct"]) * 100.0))
+			var tier_lbl := " (%d단계 활성)" % int(row["tier"]) if int(row["tier"]) > 0 else ""
+			_add_card("【분류 · %s】 %d/%d (%d%%)%s — %s" % [String(row["name"]), int(row["have"]), int(row["total"]), pct_i, tier_lbl, String(row["desc"])], Assets.ui_icon("compass"))
+		for m in CodexSystem.MILESTONES:
+			var done_m := disc_n >= int(m["count"])
+			_add_card("%s [%d건] %s — %s" % ["✔" if done_m else "☐", int(m["count"]), String(m["title"]), CodexSystem.format_bonuses(m["bonus"])])
+		return
 	if sub_tab == "도별 현황":
 		for p in DataDB.overview.get("provinces", []):
 			var lv := int(gs.town_dev.get(String(p["capital"]), 0))
@@ -141,23 +205,94 @@ func _build_codex() -> void:
 				p["name"], int(gs.province_rep.get(p["id"], 0)), lv, Balance.standing_required(p, mini(lv + 1, 5))
 			])
 		return
-	var ids := gs.codex.keys().filter(func(k): return gs.codex[k]["cat"] == sub_tab)
+	if sub_tab == "물산":
+		var mids := gs.codex.keys().filter(func(k): return gs.codex[k]["cat"] == "물산")
+		for id in mids:
+			var sid := String(id)
+			var r := DataDB.get_row(sid)
+			_add_card("%s (%d등급) — %s: %s" % [r.get("name", sid), int(r.get("tier", 1)), r.get("real_name", ""), r.get("desc", "")], Assets.any_icon(sid))
+		if mids.is_empty():
+			_add_card("아직 [물산] 항목이 등록되지 않았습니다. 답사·특산물 교역을 통해 채워 보세요.")
+		return
+
+	# 역사 / 설화 / 창작 탭
+	var ids := []
+	var seen := {}
+	for k in gs.codex.keys():
+		if String(gs.codex[k].get("cat", "")) == sub_tab:
+			var sk := String(k)
+			ids.append(sk)
+			seen[sk] = true
+	for hid in CodexSystem.discovered_heritage_ids():
+		var sh := String(hid)
+		if not seen.has(sh) and String(DataDB.get_row(sh).get("lore", "역사")) == sub_tab:
+			ids.append(sh)
+			seen[sh] = true
+
 	for id in ids:
 		var sid := String(id)
 		var r := DataDB.get_row(sid)
-		if sub_tab == "물산":
-			_add_card("%s (%d등급) — %s: %s" % [r.get("name", sid), int(r.get("tier", 1)), r.get("real_name", ""), r.get("desc", "")], Assets.any_icon(sid))
+		if DataDB.sheet_of(sid) == "01_heritage.json:heritage":
+			var des := String(r.get("designation", "국가유산"))
+			var reg_nm := DataDB.display_name(String(r.get("region", "")))
+			var st_txt := String(STATE_KO.get(String(gs.heritage_state.get(sid, "")), "답사"))
+			var d_txt := String(r.get("desc", ""))
+			var rw_id := String(r.get("reward", ""))
+			var rw_lbl := HeritageSystem.reward_type_label(HeritageSystem.reward_type(r))
+			var pd: Dictionary = r.get("public_data", {})
+			var src := " · 출처: %s" % String(pd.get("provider", "")) if String(pd.get("provider", "")) != "" else ""
+			var msg := "[%s · %d등급 · %s · %s] %s\n%s\n보상: %s %s%s" % [
+				des, int(r.get("tier", 1)), reg_nm, st_txt, String(r.get("name", sid)),
+				d_txt, rw_lbl, DataDB.display_name(rw_id), src
+			]
+			var row := _add_card_row(msg, Assets.any_icon(sid))
+			var nid := DataDB.node_of(sid)
+			if nid != "":
+				var mb := Button.new()
+				mb.text = "지도에서 보기"
+				mb.pressed.connect(func():
+					close()
+					track_on_map.emit(nid))
+				row.add_child(mb)
 		else:
 			var pd: Dictionary = r.get("public_data", {})
 			var src := "\n출처: %s (%s) %s" % [pd.get("provider", ""), pd.get("license", ""), pd.get("source_url", "")] if not pd.is_empty() else ""
 			_add_card("%s%s" % [r.get("name", sid), src], Assets.any_icon(sid))
-	if ids.is_empty():
-		_add_card("아직 [%s] 항목이 등록되지 않았습니다. 답사·동료·특산물을 모아 채워 보세요." % sub_tab)
+
+	if show_all_codex:
+		var unfound := []
+		for h in DataDB.heritage_list():
+			if String(h.get("lore", "역사")) == sub_tab and not gs.heritage_state.has(String(h["id"])):
+				unfound.append(h)
+		for h in unfound:
+			var hid := String(h["id"])
+			var nid := String(h.get("node", ""))
+			var nd := DataDB.get_row(nid)
+			var is_hid := bool(h.get("hidden", false)) or bool(nd.get("hidden", false))
+			var known := (not is_hid) or gs.discovered.has(nid) or gs.sighted.has(nid)
+			var reg_nm := DataDB.display_name(String(h.get("region", "")))
+			var title_nm := String(h.get("name", hid)) if known else "??? (%s 단서)" % String(NODE_TYPE_HINT.get(String(h.get("node_type", "")), "유적"))
+			var ll := HeritageSystem.lore_lock(hid)
+			var hint := ll if ll != "" else ("은닉지 소문·탐색으로 위치를 찾아내세요." if not known else "%s 거점을 방문해 답사할 수 있습니다." % DataDB.display_name(nid))
+			var tag := "미발견 · 은닉" if is_hid else "미발견"
+			var row := _add_card_row("[%s · %d등급 · %s] %s\n%s" % [tag, int(h.get("tier", 1)), reg_nm, title_nm, hint])
+			if known and nid != "":
+				var mb := Button.new()
+				mb.text = "지도에서 보기"
+				mb.pressed.connect(func():
+					close()
+					track_on_map.emit(nid))
+				row.add_child(mb)
+	elif ids.is_empty():
+		_add_card("아직 [%s] 항목이 등록되지 않았습니다. 오른쪽 위 [전체 보기(힌트)]를 누르거나 답사로 채워 보세요." % sub_tab)
 
 
 func _build_quests() -> void:
 	var gs := GameState
-	info_lbl.text = "진행 중 %d건 · 완료 %d건 — 목적지를 눌러 지도에 바로 표시할 수 있습니다." % [gs.active_quests.size(), gs.completed_quests.size()]
+	var cnt_q := RouteQueue.active_counts(gs.current_region)
+	info_lbl.text = "진행 중 %d건 (권역 %d/%d · 전국 %d/%d · 필수 제외) · 완료 %d건 — 목적지를 눌러 지도에 바로 표시할 수 있습니다." % [
+		gs.active_quests.size(), int(cnt_q["region"]), int(cnt_q["max_region"]),
+		int(cnt_q["global"]), int(cnt_q["max_global"]), gs.completed_quests.size()]
 	if sub_tab == "active":
 		if bool(gs.flags.get("ch6_unlocked", false)):
 			var st6 := EventSystem.hero_6ch_status()
@@ -201,9 +336,9 @@ func _build_quests() -> void:
 					close()
 					start_instance_requested.emit(String(q["reward"]["instance"]), String(qid)))
 				p.add_child(fb)
-			else:
+			if String(q.get("type", "")) != "hero_mandatory":
 				var ab := Button.new()
-				ab.text = "포기"
+				ab.text = "포기(초기화)"
 				ab.pressed.connect(func():
 					RouteQueue.fail_quest(String(qid))
 					refresh())
@@ -214,9 +349,12 @@ func _build_quests() -> void:
 		for q2 in avail:
 			if gs.active_quests.has(q2["id"]) or q2["id"] in gs.completed_quests:
 				continue
-			cnt += 1
 			var lock := RouteQueue.lock_reason(q2)
-			var p := _add_card_row("[%d등급] %s\n동선: %s%s" % [int(q2["tier"]), q2["name"], RouteQueue.describe(q2["route"]), "" if lock == "" else "\n✕ " + lock], Assets.ui_icon("quest"))
+			if hide_locked_quests and lock != "":
+				continue
+			cnt += 1
+			var start_nm := DataDB.display_name(String(q2["route"][0])) if not q2.get("route", []).is_empty() else ""
+			var p := _add_card_row("[%d등급] %s  [출발: %s]\n동선: %s%s" % [int(q2["tier"]), q2["name"], start_nm, RouteQueue.describe(q2["route"]), "" if lock == "" else "\n✕ " + lock], Assets.ui_icon("quest"))
 			if String(q2.get("summary", "")) != "":
 				p.tooltip_text = String(q2["summary"])
 			var acc := Button.new()

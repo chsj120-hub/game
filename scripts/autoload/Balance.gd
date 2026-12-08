@@ -311,4 +311,24 @@ func capture_chance(tool_row: Dictionary, enemy_row: Dictionary, hp_ratio: float
 # ================================================================ 지식
 func knowledge_xp_to_next(rank: int) -> int:
 	var x: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("xp_to_next", {})
-	return int(round(float(x.get("base", 100)) * pow(float(x.get("growth", 1.35)), rank - 1)))
+	return int(round(float(x.get("base", 100)) * pow(float(x.get("growth", 1.35)), maxi(1, rank) - 1)))
+
+
+func knowledge_cum_xp(rank: int) -> int:
+	var total := 0
+	for i in maxi(0, rank):
+		total += knowledge_xp_to_next(maxi(1, i))
+	return total
+
+
+func knowledge_rank_from_xp(xp: int) -> int:
+	var rem := maxi(0, xp)
+	var cap := int(DataDB.classes_doc.get("knowledge", {}).get("party_sum", {}).get("cap", 10))
+	var r := 0
+	while r < cap:
+		var need := knowledge_xp_to_next(maxi(1, r))
+		if rem < need:
+			break
+		rem -= need
+		r += 1
+	return r

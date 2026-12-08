@@ -124,6 +124,14 @@ def main():
     for t, desc in SCENE_DESC.items():   # 대화 배경(노드 유형) — 노드 전용 삽화는 res://assets/scenes/nodes/<노드 id>.png 로 덮어쓰기
         out.append(entry(f"res://assets/scenes/{t}.png", "scene", f"대화 배경({t})", t))
         bp("scenes", "scene", f"scene_{t}", f"res://assets/scenes/{t}.png", t, desc + ", Joseon 1861")
+    seen_lm = set()
+    for nd in reg.get("nodes", []):
+        for lm in nd.get("landmarks", []):
+            il = lm.get("illust", "")
+            if il.startswith("res://assets/scenes/landmarks/") and il not in seen_lm:
+                seen_lm.add(il)
+                out.append(entry(il, "scene", f"특별 명소 일러스트 ({lm.get('name', lm['id'])})", lm["id"]))
+                bp("scenes_landmarks", "scene", lm["id"], il, lm.get("name", lm["id"]), f"Joseon 1861 architectural scene of {lm.get('name', lm['id'])}")
     for role, (ko, ck) in NPC_BUST.items():  # 대화 NPC 상반신(역할별 공용)
         out.append(entry(f"res://assets/portraits/npc_{role}.png", "portrait", f"대화 NPC {ko} 상반신", role))
         bp("portraits_npc", "portrait", f"npc_{role}", f"res://assets/portraits/npc_{role}.png", ko, f"half-length portrait of a Joseon {role} ({ko}), friendly, speaking", ck)
@@ -205,8 +213,8 @@ def main():
                          ("11_food_recipes.json", "recipes", "food"), ("15_recipe_books.json", "books", "recipe"), ("16_mojak_gear.json", "mojak", None),
                          ("05_materials.json", "materials", "material"), ("04_food_staples.json", "foods", "food")):
         for it in load(fn)[key]:
-            if it.get("icon"):
-                continue  # 공통 아이콘 사용(답사록)
+            if it.get("icon") or ((str(it.get("id", "")).startswith("flv_") or str(it.get("id", "")).startswith("gift_")) and it.get("icon_item")):
+                continue  # 공통 아이콘 또는 원본/선물 아이콘 재사용
             c = cat or it.get("slot", "accessory")
             icon(it["id"], it["name"], c if c in CAT_SUB else "accessory", it.get("tier", 1), f"res://assets/icons/items/{it['id']}.png")
     sp = load("03_specialties.json")

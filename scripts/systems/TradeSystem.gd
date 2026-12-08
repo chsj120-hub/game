@@ -173,13 +173,24 @@ static func shop_list() -> Array:
 	_pushed = {}
 	var market := "market" in fac or "market5" in fac
 	if market:
+		var dev_lv := int(gs.town_dev.get(gs.current_node, 0))
 		for f in DataDB.table("04_food_staples.json", "foods"):
+			var fregs: Array = f.get("regions", [])
+			if not fregs.is_empty() and not (reg in fregs):
+				continue
 			var fk := String(f["kind"])
-			if fk in ["staple", "ration", "grain", "ingredient"] or (fk == "meat" and "market" in fac):  # 쇠고기는 도회 장터만
+			if fk in ["staple", "ration", "grain", "ingredient"] or (fk == "meat" and "market" in fac):  # 육류·쇠고기/닭/돼지는 도회 장터
 				_push(out, f["id"], "market", "")
 		for m in DataDB.table("05_materials.json", "materials"):
-			if int(m["tier"]) <= 2:
+			var mregs: Array = m.get("regions", [])
+			if not mregs.is_empty() and not (reg in mregs):
+				continue
+			var mtier := int(m["tier"])
+			if mtier <= 2:
 				_push(out, m["id"], "market", "")
+			elif mtier == 3 and not mregs.is_empty():
+				var lock_m := "" if (dev_lv >= 2 or gs.rank >= 3) else "도시 발전 2 또는 Rank 3 필요"
+				_push(out, m["id"], "market", lock_m)
 		for s in DataDB.table("03_specialties.json", "specialties"):
 			if String(s["region"]) != reg or String(s["kind"]) == "crafted":
 				continue
@@ -191,13 +202,16 @@ static func shop_list() -> Array:
 		for t in DataDB.table("08_capture_tools.json", "tools"):
 			_push(out, t["id"], "market", "" if gs.rank >= int(t["tier"]) else "Rank %d 필요" % int(t["tier"]))
 		for g in DataDB.table("06_life_gear.json", "life_gear"):
-			if g.has("price"):
+			if g.has("price") and not g.get("craft_only", false):
 				var need := int(g.get("min_rank", 1))
 				_push(out, g["id"], "market", "" if gs.rank >= need else "Rank %d 필요" % need)
 	if "yakbang" in fac or "yakryeongsi" in fac or "hyeminseo" in fac:
+		var has_yrc := "yakryeongsi" in fac
 		for h in DataDB.table("10_herbs.json", "herbs"):
 			if String(h["source"]) == "yakbang":
-				_push(out, h["id"], "yakbang", "")
+				var hregs: Array = h.get("regions", [])
+				if has_yrc or hregs.is_empty() or (reg in hregs):
+					_push(out, h["id"], "yakbang", "")
 	for e in DataDB.table("02_equipment.json", "items"):
 		var a: Dictionary = e.get("acquire", {})
 		var f := String(a.get("facility", ""))

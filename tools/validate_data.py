@@ -40,6 +40,8 @@ SIDE = load("22_side_systems.json")
 MG_DOC = load("21_minigames.json")
 BATTLE_MG = load("17_instances.json")["minigames"]
 CAT_MAP = load("01_heritage.json")["category_reward_map"]
+ARCHETYPES = {"palace", "gyujanggak", "podocheong", "merchant_hq", "observatory", "pavilion", "master_gongbang", "waegwan", "monument"}
+UNLOCK_TYPES = {"always", "rumor", "rank", "knowledge", "flag", "event_done", "heritage"}
 FACILITIES = {"gwana", "jumak", "gaekju", "market", "market5", "forge", "forge_basic", "bookstore", "yakbang", "hyeminseo", "yakryeongsi",
               "antique", "black_market", "hyanggyo", "restaurant", "gongbang", "carpenter", "yeokcham", "temple", "bath", "checkpoint", "drill",
               "bounty", "beacon", "scenic", "investigate", "hazard", "ferry"}
@@ -113,6 +115,23 @@ for n in S["nodes"]:
         E(f"{w}: 좌표 범위 밖 {n['pos']}")
     if "heritage" in n:
         ref(n["heritage"], w, {"heritage"})
+lm_by_id = {}
+for n in S["nodes"]:
+    for lm in n.get("landmarks", []):
+        lmid = lm.get("id", "")
+        wl = f"node {n['id']} landmark {lmid}"
+        if not lmid or lmid in lm_by_id:
+            E(f"{wl}: id 누락/중복")
+            continue
+        lm_by_id[lmid] = (n["id"], lm)
+        if lm.get("archetype") not in ARCHETYPES:
+            E(f"{wl}: 알 수 없는 아키타입 {lm.get('archetype')}")
+        un = lm.get("unlock", {})
+        if un.get("type", "always") not in UNLOCK_TYPES:
+            E(f"{wl}: 알 수 없는 해금 타입 {un.get('type')}")
+        for hid in lm.get("heritage_ids", []):
+            if ref(hid, wl, {"heritage"}) and by[hid]["node"] != n["id"]:
+                E(f"{wl}: 유산 {hid} 의 node({by[hid]['node']}) ≠ {n['id']}")
 g = {n["id"]: set() for n in S["nodes"]}
 for e in REG["edges"] + REG["border_links"] + REG["sea_routes"]:
     for k in ("a", "b"):
@@ -231,6 +250,8 @@ for h in S["heritage"]:
             E(f"{w}: 금속공예 → 장착 장비")
     if "minigame" in h:
         ref(h["minigame"], w, {"minigames"})
+    if not str(h.get("desc", "")).strip():
+        E(f"{w}: 유산 설명(desc) 누락")
 
 # ================================================================ 장비·제작
 for it in S["items"]:
@@ -242,13 +263,19 @@ for it in S["items"]:
     elif t == "story":   # 24 서사 퀘스트 보상(퀘스트팩 등) — 그 퀘스트가 있어야 함
         if a.get("quest") not in {q["id"] for q in load("24_story.json")["quests"]}:
             E(f"{w}: 보상 퀘스트 {a.get('quest')} 없음")
-    elif it["tier"] >= 4 and t not in ("quest", "heritage"):
-        E(f"{w}: 4~5등급은 전용 퀘스트/유산 획득")
+    elif it["tier"] >= 4 and t not in ("quest", "heritage", "forge"):
+        E(f"{w}: 4~5등급은 전용 퀘스트/유산/고급 제작 획득")
     if t == "forge":
         ref(a["book"], w, {"books"})
         mats(a["materials"], w)
         if it["id"] not in by.get(a["book"], {}).get("unlocks", []):
             E(f"{w}: 비전서 {a['book']} unlocks 누락")
+    if "craft" in it:
+        cr = it["craft"]
+        ref(cr["book"], w, {"books"})
+        mats(cr["materials"], w)
+        if it["id"] not in by.get(cr["book"], {}).get("unlocks", []):
+            E(f"{w}: craft 비전서 {cr['book']} unlocks 누락")
     if t == "heritage":
         ref(a["heritage"], w, {"heritage"})
     for k in ("passive_skill",):
@@ -289,6 +316,15 @@ for rs, lab in ((S["herbal"], "09"), (S["food_recipes"], "11")):
         mats(r["ingredients"], f"{lab} {r['id']}")
         if r["id"] not in by.get(r["book"], {}).get("unlocks", []):
             E(f"{lab} {r['id']}: 비전서에서 해금되지 않음(철칙)")
+        if not isinstance(r.get("price"), (int, float)) or r.get("price", 0) <= 0:
+            E(f"{lab} {r['id']}: 가격(price) 누락/0 이하")
+for m in S["materials"]:
+    if "craft" in m:
+        cr = m["craft"]
+        ref(cr["book"], f"05 {m['id']}", {"books"})
+        mats(cr["materials"], f"05 {m['id']}")
+        if m["id"] not in by.get(cr["book"], {}).get("unlocks", []):
+            E(f"05 {m['id']}: 비전서 {cr['book']} unlocks 누락")
 fc = Counter(r["class"] for r in S["food_recipes"])
 if fc["seomin"] < 9 or fc["sura"] < 9 or set(fc) != {"seomin", "sura"}:
     E(f"11 서민·수라 각 9종 이상 필요 ({dict(fc)})")
@@ -353,8 +389,8 @@ if len(S["mojak"]) != 24 or len({(m["family"], m["slot"], m["tier"]) for m in S[
 for m in S["mojak"]:
     w = f"16 {m['id']}"
     mats(m["materials"], w)
-    if not m.get("craft_anywhere"):
-        E(f"{w}: craft_anywhere 필요")
+    if not m.get("craft_anywhere") and m.get("facility") != "forge":
+        E(f"{w}: craft_anywhere 또는 facility=forge 필요")
     if ref(m["original"], w, {"items"}):
         o = by[m["original"]]["stats"]
         for k, v in m["stats"].items():
@@ -433,6 +469,11 @@ for c in S["companions"]:
             for k in q["requires"].get("knowledge", {}):
                 if k not in KNOW:
                     E(f"{wq}: 지식 키 {k}")
+    if c.get("awakened_skill"):
+        ref(c["awakened_skill"], w, {"skills"})
+    bq = c.get("bond_quest")
+    if bq:
+        route(bq["route"], bq["tier"], f"{w} {bq['id']}", bq.get("rules", "route_rules"))
 for c in S["classes"]:
     w = f"19 {c['id']}"
     for s in c["skills"]:
@@ -505,6 +546,13 @@ for ev in S["events"]:
     tr = ev.get("trigger", {})
     if "region" in tr and tr["region"] not in adj:
         E(f"{w}: 트리거 권역")
+    if "node" in tr:
+        ref(tr["node"], w, {"nodes"})
+    for tk in ("landmark_unlocked", "landmark_visited"):
+        if tk in tr and tr[tk] not in lm_by_id:
+            E(f"{w}: 트리거 명소 {tr[tk]} 없음")
+    if "has_archetype" in tr and tr["has_archetype"] not in ARCHETYPES:
+        E(f"{w}: 트리거 아키타입 {tr['has_archetype']}")
     if "class" in tr and tr["class"] not in class_ids_ev:
         E(f"{w}: 트리거 직업 {tr['class']} 없음")
     b = ev.get("blockade")
@@ -609,8 +657,9 @@ TOWNSFOLK = load("25_townsfolk.json")
 ECON = load("26_world_economy.json")
 ROAD = load("27_road_events.json")
 AUDIO_DOC = load("28_audio.json")
-REQ_KEYS = {"rank", "money", "items", "knowledge", "party", "class", "flag", "visited"}
-FX_KEYS = {"knowledge_xp", "money", "money_mult", "give", "take", "flag", "reputation", "recruit", "rumor"}
+REQ_KEYS = {"rank", "money", "items", "knowledge", "party", "class", "flag", "visited",
+            "landmark_unlocked", "landmark_visited", "not_landmark_visited", "archetype_here", "has_archetype"}
+FX_KEYS = {"knowledge_xp", "money", "money_mult", "give", "take", "flag", "reputation", "recruit", "rumor", "unlock_landmark"}
 NPC_ROLES = {"official", "monk", "elder", "soldier", "merchant", "shaman", "scholar", "fisher", "innkeeper", "traveler"}
 NPC_ROLES |= {r["id"] for r in TOWNSFOLK.get("roles", []) if "id" in r}
 NPC_ROLES |= {p.stem[4:] for p in (ROOT / "assets" / "portraits").glob("npc_*.png")}
@@ -632,6 +681,8 @@ for c in S["companions"]:
         qids.add("q_" + c["id"])
     for pq in c.get("promotion", []):
         qids.add(pq["id"])
+    if c.get("bond_quest"):
+        qids.add(c["bond_quest"]["id"])
 for inst in S["instances"]:
     qids.add("q_" + inst["id"])
 QROUTE = {}
@@ -644,6 +695,8 @@ for c in S["companions"]:
         QROUTE["q_" + c["id"]] = c["recruit"]["route"]
     for pq in c.get("promotion", []):
         QROUTE[pq["id"]] = pq["route"]
+    if c.get("bond_quest"):
+        QROUTE[c["bond_quest"]["id"]] = c["bond_quest"]["route"]
 for q in STORY.get("quests", []):
     w = f"24 퀘스트 {q['id']}"
     if q["id"] in qids or q["id"] in by:
@@ -657,7 +710,11 @@ for q in STORY.get("quests", []):
         E(f"{w}: 동선 중복 노드")
     rw = q.get("reward", {})
     if "item" in rw:
-        ref(rw["item"], w, {"specialty_recipes", "items", "books"})
+        ref(rw["item"], w, {"specialty_recipes", "specialties", "items", "books", "foods", "materials", "herbs", "food_recipes", "herbal_recipes"})
+    if "fallback_item" in rw:
+        ref(rw["fallback_item"], w, {"specialty_recipes", "specialties", "items", "books", "foods", "materials", "herbs"})
+    if "learn_skill" in rw:
+        ref(rw["learn_skill"], w, {"skills"})
     if "heritage_unlock" in rw:
         ref(rw["heritage_unlock"], w, {"heritage"})
         if q["route"][-1] != rw["heritage_unlock"]:
@@ -670,12 +727,37 @@ for q in STORY.get("quests", []):
             ref(av[k], w, {"heritage"})
     if "scenario" in av and av["scenario"] not in {s["id"] for s in TUT.get("scenarios", [])}:
         E(f"{w}: avail.scenario {av['scenario']} 없음")
-    for k in set(av) - {"region", "not_has", "heritage_resolved", "heritage_unvisited", "scenario", "ending_done"}:
+    for k in set(av) - {"region", "not_has", "heritage_resolved", "heritage_unvisited", "scenario", "ending_done", "rumor_required", "min_knowledge", "prereq_quest"}:
         E(f"{w}: avail 키 {k} — RouteQueue.story_available 이 모름")
+    for k in av.get("min_knowledge", {}):
+        if k not in KNOW:
+            E(f"{w}: avail.min_knowledge 지식 키 {k}")
+    ur = q.get("unlock_requirements", {})
+    if isinstance(ur, dict):
+        for tk in ("landmark_unlocked", "landmark_visited"):
+            if tk in ur and ur[tk] not in lm_by_id:
+                E(f"{w}: unlock_requirements 명소 {ur[tk]} 없음")
 for hid, qid in STORY.get("lore_gate", {}).items():
     ref(hid, f"24 lore_gate {hid}", {"heritage"})
     if qid not in qids:
         E(f"24 lore_gate {hid}: 퀘스트 {qid} 없음")
+for hid, alt in STORY.get("lore_gate_alt", {}).items():
+    wa = f"24 lore_gate_alt {hid}"
+    ref(hid, wa, {"heritage"})
+    if hid not in STORY.get("lore_gate", {}):
+        E(f"{wa}: lore_gate 에 없는 유산")
+    tp = alt.get("type") if isinstance(alt, dict) else None
+    if tp == "knowledge":
+        if alt.get("key") not in KNOW or not 1 <= int(alt.get("level", 0)) <= 10:
+            E(f"{wa}: 지식 조건 오류 {alt}")
+    elif tp == "landmark":
+        if alt.get("id") not in lm_by_id:
+            E(f"{wa}: 명소 {alt.get('id')} 없음")
+    elif tp == "heritage":
+        if ref(alt.get("id", ""), wa, {"heritage"}) and alt.get("id") == hid:
+            E(f"{wa}: 자기 자신 참조")
+    else:
+        E(f"{wa}: 알 수 없는 대체 해금 타입 {tp}")
 comp_ids = {c["id"] for c in S["companions"]}
 class_ids = {c["id"] for c in S["classes"]}
 n_scene = n_choice = 0
@@ -706,7 +788,12 @@ SFX_TODO = set()   # 아직 음원이 없는 대사 효과음 se_* (런타임은
 EMOTIONS = {"neutral", "warm", "serious", "determined", "surprised", "humorous", "sad", "angry"}
 ROLE_TYPES = {"npc", "companion", "boss", "hero", "narration"}
 ANIMS = {"nod", "shake_head", "gasp", "strike_pose", "sigh"}
-SFX_ALIAS = {"se_paper_rustle", "se_sword_draw", "se_drum_hit", "se_chime"}   # DialogueSystem.SFX_ALIAS
+SFX_ALIAS = {
+    "se_paper_rustle", "se_sword_draw", "se_drum_hit", "se_chime",
+    "se_illust_chime_soft", "se_illust_heritage_resonance", "se_illust_folktale_chime",
+    "se_illust_comic_pop", "se_illust_compass_chime", "se_illust_sesi_chime",
+    "se_illust_craft_reuse", "se_illust_page_turn_chime",
+}   # DialogueSystem.SFX_ALIAS
 SITUATIONAL = {"minigame_dialogue": {"before", "on_success", "on_fail"}, "battle_dialogue": {"intro_banter", "victory", "defeat"},
                "deliver_dialogue": {"on_hand_over", "on_complete"}}
 enemy_ids = {e["id"] for e in S["enemies"]}
@@ -766,15 +853,16 @@ def check_line(ln, w):
             E(f"{w}: role_type {rt} ≠ 화자 {ln.get('who')} ({want})")
     rc = ln.get("reaction")
     if rc is not None:
-        if not isinstance(rc, dict) or set(rc) - {"sfx", "anim", "follow_up"}:
-            E(f"{w}: reaction 은 {{sfx, anim, follow_up}}")
+        if not isinstance(rc, dict) or set(rc) - {"sfx", "anim", "follow_up", "illust_sfx"}:
+            E(f"{w}: reaction 은 {{sfx, anim, follow_up, illust_sfx}}")
         else:
-            sfx = rc.get("sfx")
-            if sfx and sfx not in AUDIO_DOC.get("sfx", {}) and sfx not in SFX_ALIAS:
-                if re.match(r"^se_[a-z0-9_]+$", str(sfx)):
-                    SFX_TODO.add(sfx)
-                else:
-                    E(f"{w}: reaction.sfx {sfx} — 28_audio 효과음 이름 또는 se_<영문 소문자>")
+            for skey in ("sfx", "illust_sfx"):
+                sfx = rc.get(skey)
+                if sfx and sfx not in AUDIO_DOC.get("sfx", {}) and sfx not in SFX_ALIAS:
+                    if re.match(r"^se_[a-z0-9_]+$", str(sfx)):
+                        SFX_TODO.add(sfx)
+                    else:
+                        E(f"{w}: reaction.{skey} {sfx} — 28_audio 효과음 이름 또는 se_<영문 소문자>")
             if rc.get("anim") and rc["anim"] not in ANIMS:
                 E(f"{w}: reaction.anim {rc['anim']} (가능: {', '.join(sorted(ANIMS))})")
     il = ln.get("illust")
@@ -804,8 +892,8 @@ def check_line(ln, w):
             W(f"{w}: '{g}' 첫 등장은 '{g}(풀이)' 형식으로")
     if set(ln) - {"who", "text"}:
         for g, easy in GLOSSARY_BASE.items():
-            # 앞글자가 한글인 무관한 단어 내부('시선도' 등)와 '제자리' 오탐을 제외하고 검사
-            pat = r"(?<![가-힣])제자(?!리)" if g == "제자" else rf"(?<![가-힣]){re.escape(g)}"
+            # 앞글자가 한글인 무관한 단어 내부('시선도' 등)와 '제자리'·'현무암' 오탐을 제외하고 검사
+            pat = r"(?<![가-힣])제자(?!리)" if g == "제자" else r"(?<![가-힣])현무(?!암)" if g == "현무" else rf"(?<![가-힣]){re.escape(g)}"
             if re.search(pat, text) and g not in refs and not re.search(rf"{re.escape(g)}[가-힣]{{0,2}}\(", text):
                 W(f"{w}: 어려운 말 '{g}' → '{easy}' 로 바꾸거나 '{g}({easy})' + glossary_refs")
 
@@ -891,10 +979,13 @@ for key, nv in STORY.get("narratives", {}).items():
     qrow = next((q for q in STORY.get("quests", []) if q["id"] == key[6:]), {})
     ok_il = key[6:].startswith("q_cp_") or (qrow.get("type") == "lore" and int(qrow.get("tier", 0)) >= 5)         or key[6:] in ILLUST_EXC         or key[6:] in FINAL_PROMO   # 동료 마지막 승급(서사 완성) — Gemini 원고 기준
     if not ok_il:
+        v12_prefixes = ("ill_sesi_", "ill_exp_cluster_", "ill_heritage_obj_", "ill_craft_", "ill_yasa_")
         for part, sc_ in [("intro", nv.get("intro")), ("outro", nv.get("outro"))] + [(f"steps[{i}]", s_) for i, s_ in enumerate(nv.get("steps", []))]:
             for ln in (sc_ or {}).get("lines", []):
                 if isinstance(ln, dict) and (ln.get("illust") or {}).get("needed"):
-                    W(f"{w}.{part}: 하이라이트 일러스트 {ln['illust'].get('illust_id')} — 선별 기준 밖(5등급 전설·동료 영입·시나리오 도입/결말만)")
+                    iid = str(ln["illust"].get("illust_id") or "")
+                    if not iid.startswith(v12_prefixes):
+                        W(f"{w}.{part}: 하이라이트 일러스트 {iid} — 선별 기준 밖(5등급 전설·동료 영입·시나리오 도입/결말만)")
 for e in S["events"]:
     for i, st in enumerate(e.get("stages", [])):
         check_situational(st, f"20 {e['id']} 단계 {i}")

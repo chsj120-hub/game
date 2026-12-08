@@ -1,8 +1,8 @@
 {
  "_about": "tools/gen_asset_manifest.py 생성. 게임은 파일이 없으면 절차적 그리기로 대체하므로 어떤 순서로 넣어도 된다. 규격은 spec, 경로는 path 그대로.",
  "summary": {
-  "total": 1567,
-  "present": 1461,
+  "total": 1871,
+  "present": 1736,
   "by_kind": {
    "region_map": 17,
    "region_mask": 17,
@@ -10,12 +10,12 @@
    "battle_bg": 17,
    "overworld": 1,
    "marker": 30,
-   "scene": 15,
-   "portrait": 137,
-   "minigame": 51,
-   "icon": 1005,
-   "sprite": 111,
-   "illust": 112,
+   "scene": 60,
+   "portrait": 156,
+   "minigame": 41,
+   "icon": 1173,
+   "sprite": 130,
+   "illust": 175,
    "ui_9patch": 3
   }
  },
@@ -1702,6 +1702,546 @@
    "exists": true
   },
   {
+   "path": "res://assets/scenes/landmarks/lm_gaeseong_songsang.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (송상 본점 · 사개치부소)",
+   "ref": "lm_gaeseong_songsang",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_gaeseong_seonggyungwan.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (개성 성균관 (고려 국자감))",
+   "ref": "lm_gaeseong_seonggyungwan",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_gaeseong_manwoldae.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (개성 만월대 옛터)",
+   "ref": "lm_gaeseong_manwoldae",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_gaeseong_gyeongcheonsa.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (경천사지 십층석탑 원터)",
+   "ref": "lm_gaeseong_gyeongcheonsa",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_hanyang_palace.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (창덕궁 · 경복궁 (궁궐))",
+   "ref": "lm_hanyang_palace",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_hanyang_gyujanggak.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (규장각 (왕실 서고))",
+   "ref": "lm_hanyang_gyujanggak",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_hanyang_podocheong.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (포도청 본영)",
+   "ref": "lm_hanyang_podocheong",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_hanyang_yukuijeon.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (운종가 육의전)",
+   "ref": "lm_hanyang_yukuijeon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_hanyang_jongmyo.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (한양 종묘 정전)",
+   "ref": "lm_hanyang_jongmyo",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_hanyang_sungryemun.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (숭례문 (남대문))",
+   "ref": "lm_hanyang_sungryemun",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_hanyang_heunginjimun.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (흥인지문 (동대문))",
+   "ref": "lm_hanyang_heunginjimun",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_hanyang_wongaksa.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (원각사지 십층석탑)",
+   "ref": "lm_hanyang_wongaksa",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_suwon_haenggung.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (화성행궁)",
+   "ref": "lm_suwon_haenggung",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_suwon_geojunggi.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (화성 거중기 공방)",
+   "ref": "lm_suwon_geojunggi",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_suwon_paldalmun.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (화성 팔달문)",
+   "ref": "lm_suwon_paldalmun",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_suwon_seojangdae.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (화성 서장대 성곽)",
+   "ref": "lm_suwon_seojangdae",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_gangneung_ojukheon.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (강릉 오죽헌 문예원)",
+   "ref": "lm_gangneung_ojukheon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_gangneung_imyenggwan.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (강릉 임영관 삼문)",
+   "ref": "lm_gangneung_imyenggwan",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_jeonju_gyeonggijeon.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (경기전 (태조 어진))",
+   "ref": "lm_jeonju_gyeonggijeon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_jeonju_wanpanbon.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (완판본 · 한지 대공방)",
+   "ref": "lm_jeonju_wanpanbon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_jeonju_pungnammun.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (전주 풍남문)",
+   "ref": "lm_jeonju_pungnammun",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_andong_dosan_hall.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (안동 영남유림 강학청)",
+   "ref": "lm_andong_dosan_hall",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_gyeongju_cheomseongdae.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (첨성대 천문대)",
+   "ref": "lm_gyeongju_cheomseongdae",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_gyeongju_relic_hall.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (신라 유물감정소)",
+   "ref": "lm_gyeongju_relic_hall",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_gyeongju_daereungwon.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (경주 대릉원 · 금관총)",
+   "ref": "lm_gyeongju_daereungwon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_gyeongju_bunhwangsa.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (분황사 모전석탑)",
+   "ref": "lm_gyeongju_bunhwangsa",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_jinju_chokseokru.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (진주성 촉석루 · 의암)",
+   "ref": "lm_jinju_chokseokru",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_dongrae_waegwan.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (초량 왜관 교역소)",
+   "ref": "lm_dongrae_waegwan",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_hwangju_wolparu.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (황주 월파루)",
+   "ref": "lm_hwangju_wolparu",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_pyeongyang_bubyeokru.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (부벽루 풍류관)",
+   "ref": "lm_pyeongyang_bubyeokru",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_pyeongyang_garrison.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (서북 병참소)",
+   "ref": "lm_pyeongyang_garrison",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_pyeongyang_eulmildae.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (을밀대)",
+   "ref": "lm_pyeongyang_eulmildae",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_pyeongyang_botongmun.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (평양 보통문)",
+   "ref": "lm_pyeongyang_botongmun",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_pyeongyang_wall.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (평양성 외성 각자석)",
+   "ref": "lm_pyeongyang_wall",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_anju_baeksangru.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (안주 백상루 (관서제일루))",
+   "ref": "lm_anju_baeksangru",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_uiju_sahaenggwan.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (의주 사행관 (연경 교역소))",
+   "ref": "lm_uiju_sahaenggwan",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_uiju_tonggunjeong.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (의주 통군정)",
+   "ref": "lm_uiju_tonggunjeong",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_uiju_uisungwan.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (의주 의순관 (사신 행차록))",
+   "ref": "lm_uiju_uisungwan",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_hamheung_bongung.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (함흥 본궁 (풍패지향))",
+   "ref": "lm_hamheung_bongung",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_hamheung_yukjin.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (육진 병참소)",
+   "ref": "lm_hamheung_yukjin",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_hamheung_mansegyo.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (함흥 만세교)",
+   "ref": "lm_hamheung_mansegyo",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_hamheung_nakminru.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (함흥 낙민루 · 동종)",
+   "ref": "lm_hamheung_nakminru",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_bukcheong_sajanoleum.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (북청 사자놀음 마당)",
+   "ref": "lm_bukcheong_sajanoleum",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_jeju_gwandeokjeong.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (관덕정 (탐라 영주청))",
+   "ref": "lm_jeju_gwandeokjeong",
+   "exists": true
+  },
+  {
+   "path": "res://assets/scenes/landmarks/lm_jeju_haenyeo_port.png",
+   "kind": "scene",
+   "spec": {
+    "size": "1920x1080 (대화 배경, 하단 300px 은 대화창에 가려짐)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "특별 명소 일러스트 (건입포 · 해녀 포구)",
+   "ref": "lm_jeju_haenyeo_port",
+   "exists": true
+  },
+  {
    "path": "res://assets/portraits/npc_official.png",
    "kind": "portrait",
    "spec": {
@@ -1858,30 +2398,6 @@
    "exists": true
   },
   {
-   "path": "res://assets/minigames/heritage/her_015.png",
-   "kind": "minigame",
-   "spec": {
-    "size": "1024x1024(슬라이딩 원본) / 1600x1000(탁본 판목)",
-    "format": "PNG",
-    "import": "Lossless"
-   },
-   "use": "개성 만월대 조각 맞추기 원본",
-   "ref": "her_015",
-   "exists": true
-  },
-  {
-   "path": "res://assets/minigames/heritage/her_017.png",
-   "kind": "minigame",
-   "spec": {
-    "size": "1024x1024(슬라이딩 원본) / 1600x1000(탁본 판목)",
-    "format": "PNG",
-    "import": "Lossless"
-   },
-   "use": "백두산 정계비 터 조각 맞추기 원본",
-   "ref": "her_017",
-   "exists": true
-  },
-  {
    "path": "res://assets/minigames/heritage/her_115.png",
    "kind": "minigame",
    "spec": {
@@ -1903,30 +2419,6 @@
    },
    "use": "부안 유천리 청자 가마터 조각 맞추기 원본",
    "ref": "her_123",
-   "exists": true
-  },
-  {
-   "path": "res://assets/minigames/heritage/her_142.png",
-   "kind": "minigame",
-   "spec": {
-    "size": "1024x1024(슬라이딩 원본) / 1600x1000(탁본 판목)",
-    "format": "PNG",
-    "import": "Lossless"
-   },
-   "use": "회령 오지 가마터 조각 맞추기 원본",
-   "ref": "her_142",
-   "exists": true
-  },
-  {
-   "path": "res://assets/minigames/heritage/her_n007.png",
-   "kind": "minigame",
-   "spec": {
-    "size": "1024x1024(슬라이딩 원본) / 1600x1000(탁본 판목)",
-    "format": "PNG",
-    "import": "Lossless"
-   },
-   "use": "제주 목관아지 출토 분청사기 조각 맞추기 원본",
-   "ref": "her_n007",
    "exists": true
   },
   {
@@ -1954,18 +2446,6 @@
    "exists": true
   },
   {
-   "path": "res://assets/minigames/heritage/her_n030.png",
-   "kind": "minigame",
-   "spec": {
-    "size": "1024x1024(슬라이딩 원본) / 1600x1000(탁본 판목)",
-    "format": "PNG",
-    "import": "Lossless"
-   },
-   "use": "진도 용장산성 행궁터 유물 조각 맞추기 원본",
-   "ref": "her_n030",
-   "exists": true
-  },
-  {
    "path": "res://assets/minigames/heritage/her_n032.png",
    "kind": "minigame",
    "spec": {
@@ -1990,18 +2470,6 @@
    "exists": true
   },
   {
-   "path": "res://assets/minigames/heritage/her_n104.png",
-   "kind": "minigame",
-   "spec": {
-    "size": "1024x1024(슬라이딩 원본) / 1600x1000(탁본 판목)",
-    "format": "PNG",
-    "import": "Lossless"
-   },
-   "use": "전주 경기전 태조 이성계 어진 조각 맞추기 원본",
-   "ref": "her_n104",
-   "exists": true
-  },
-  {
    "path": "res://assets/minigames/heritage/her_n146.png",
    "kind": "minigame",
    "spec": {
@@ -2011,30 +2479,6 @@
    },
    "use": "보은 법주사 팔상전 조각 맞추기 원본",
    "ref": "her_n146",
-   "exists": true
-  },
-  {
-   "path": "res://assets/minigames/heritage/her_n185.png",
-   "kind": "minigame",
-   "spec": {
-    "size": "1024x1024(슬라이딩 원본) / 1600x1000(탁본 판목)",
-    "format": "PNG",
-    "import": "Lossless"
-   },
-   "use": "수원 화성 서장대 성곽 조각 맞추기 원본",
-   "ref": "her_n185",
-   "exists": true
-  },
-  {
-   "path": "res://assets/minigames/heritage/her_n213.png",
-   "kind": "minigame",
-   "spec": {
-    "size": "1024x1024(슬라이딩 원본) / 1600x1000(탁본 판목)",
-    "format": "PNG",
-    "import": "Lossless"
-   },
-   "use": "강릉 오죽헌 신사임당 초충도 병풍 조각 맞추기 원본",
-   "ref": "her_n213",
    "exists": true
   },
   {
@@ -2071,30 +2515,6 @@
    },
    "use": "평양 안학궁터 고구려 수막새 조각 맞추기 원본",
    "ref": "her_n292",
-   "exists": true
-  },
-  {
-   "path": "res://assets/minigames/heritage/her_n308.png",
-   "kind": "minigame",
-   "spec": {
-    "size": "1024x1024(슬라이딩 원본) / 1600x1000(탁본 판목)",
-    "format": "PNG",
-    "import": "Lossless"
-   },
-   "use": "영흥 준원당 태조 어진 보관함 조각 맞추기 원본",
-   "ref": "her_n308",
-   "exists": true
-  },
-  {
-   "path": "res://assets/minigames/heritage/her_n395.png",
-   "kind": "minigame",
-   "spec": {
-    "size": "1024x1024(슬라이딩 원본) / 1600x1000(탁본 판목)",
-    "format": "PNG",
-    "import": "Lossless"
-   },
-   "use": "경성 온천 도요지 고려 흑유자기 조각 맞추기 원본",
-   "ref": "her_n395",
    "exists": true
   },
   {
@@ -5002,6 +5422,570 @@
    "exists": true
   },
   {
+   "path": "res://assets/illust/ill_craft_food_rice_mal.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_13_chungcheong_makgeolli_brew)",
+   "ref": "ill_craft_food_rice_mal",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_craft_herb_danggwi.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_11_jeju_haenyeo_kelp)",
+   "ref": "ill_craft_herb_danggwi",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_craft_item_torch.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_25_jeju_seongsan_hearth)",
+   "ref": "ill_craft_item_torch",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_craft_mat_iron.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_22_bukgwan_clay_craft)",
+   "ref": "ill_craft_mat_iron",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_craft_silk_thread.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_16_gyeongbuk_pojang_weave)",
+   "ref": "ill_craft_silk_thread",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_craft_sp_tea.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_15_namdo_tea_pick)",
+   "ref": "ill_craft_sp_tea",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_exp_cluster_beacon.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_exp_02_beacon_relay)",
+   "ref": "ill_exp_cluster_beacon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_exp_cluster_map_shards.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_exp_01_map_shards)",
+   "ref": "ill_exp_cluster_map_shards",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_exp_cluster_relic_rubbing.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_exp_08_old_well_clue)",
+   "ref": "ill_exp_cluster_relic_rubbing",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_exp_cluster_route_survey.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_exp_03_secret_path)",
+   "ref": "ill_exp_cluster_route_survey",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_adapt_02_celadon_p.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_adapt_02_celadon_pickle_jar)",
+   "ref": "ill_heritage_obj_q_adapt_02_celadon_p",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_adapt_03_najeon_lu.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_adapt_03_najeon_lunchbox)",
+   "ref": "ill_heritage_obj_q_adapt_03_najeon_lu",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_adapt_11_taean_mad.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_adapt_11_taean_mado_wooden_tag)",
+   "ref": "ill_heritage_obj_q_adapt_11_taean_mad",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_adapt_12_ganghwa_h.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_adapt_12_ganghwa_history_box)",
+   "ref": "ill_heritage_obj_q_adapt_12_ganghwa_h",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_adapt_13_three_kin.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_adapt_13_three_kingdoms_stone_riddle)",
+   "ref": "ill_heritage_obj_q_adapt_13_three_kin",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_adapt_28_jeju_drag.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_adapt_28_jeju_dragon_orb)",
+   "ref": "ill_heritage_obj_q_adapt_28_jeju_drag",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_adapt_30_iksan_mir.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_adapt_30_iksan_mireuksa_sari)",
+   "ref": "ill_heritage_obj_q_adapt_30_iksan_mir",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_adapt_32_baekje_cr.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_adapt_32_baekje_crown_incense)",
+   "ref": "ill_heritage_obj_q_adapt_32_baekje_cr",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_adapt_34_geumgang_.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_adapt_34_geumgang_guryong_poems)",
+   "ref": "ill_heritage_obj_q_adapt_34_geumgang_",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_adapt_36_samcheok_.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_adapt_36_samcheok_antek_celadon)",
+   "ref": "ill_heritage_obj_q_adapt_36_samcheok_",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_adapt_38_guwol_bon.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_adapt_38_guwol_bongsan_mask_dance)",
+   "ref": "ill_heritage_obj_q_adapt_38_guwol_bon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_adapt_40_pyeongyan.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_adapt_40_pyeongyang_lacquer_box)",
+   "ref": "ill_heritage_obj_q_adapt_40_pyeongyan",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_adapt_42_hoeryeong.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_adapt_42_hoeryeong_ceramics)",
+   "ref": "ill_heritage_obj_q_adapt_42_hoeryeong",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_001.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_001)",
+   "ref": "ill_heritage_obj_q_lore_001",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_004.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_004)",
+   "ref": "ill_heritage_obj_q_lore_004",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_013.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_013)",
+   "ref": "ill_heritage_obj_q_lore_013",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_024.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_024)",
+   "ref": "ill_heritage_obj_q_lore_024",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_037.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_037)",
+   "ref": "ill_heritage_obj_q_lore_037",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_063.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_063)",
+   "ref": "ill_heritage_obj_q_lore_063",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_101.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_101)",
+   "ref": "ill_heritage_obj_q_lore_101",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_122.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_122)",
+   "ref": "ill_heritage_obj_q_lore_122",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_130.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_130)",
+   "ref": "ill_heritage_obj_q_lore_130",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_jeju_dragon.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_jeju_dragon)",
+   "ref": "ill_heritage_obj_q_lore_jeju_dragon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_n001.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_n001)",
+   "ref": "ill_heritage_obj_q_lore_n001",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_n125.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_n125)",
+   "ref": "ill_heritage_obj_q_lore_n125",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_n165.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_n165)",
+   "ref": "ill_heritage_obj_q_lore_n165",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_n212.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_n212)",
+   "ref": "ill_heritage_obj_q_lore_n212",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_n326.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_n326)",
+   "ref": "ill_heritage_obj_q_lore_n326",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_lore_sanbang_vein.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_lore_sanbang_vein)",
+   "ref": "ill_heritage_obj_q_lore_sanbang_vein",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_rcp_gangjin_celado.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_rcp_gangjin_celadon)",
+   "ref": "ill_heritage_obj_q_rcp_gangjin_celado",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_rcp_haeju_meok.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_rcp_haeju_meok)",
+   "ref": "ill_heritage_obj_q_rcp_haeju_meok",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_rcp_her_112.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_rcp_her_112)",
+   "ref": "ill_heritage_obj_q_rcp_her_112",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_rcp_her_121.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_rcp_her_121)",
+   "ref": "ill_heritage_obj_q_rcp_her_121",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_rcp_her_138.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_rcp_her_138)",
+   "ref": "ill_heritage_obj_q_rcp_her_138",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_rcp_her_142.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_rcp_her_142)",
+   "ref": "ill_heritage_obj_q_rcp_her_142",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_rcp_her_n007.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_rcp_her_n007)",
+   "ref": "ill_heritage_obj_q_rcp_her_n007",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_heritage_obj_q_rcp_tongyeong_naje.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_rcp_tongyeong_najeon)",
+   "ref": "ill_heritage_obj_q_rcp_tongyeong_naje",
+   "exists": true
+  },
+  {
    "path": "res://assets/illust/ill_jeju_halla_dragon.png",
    "kind": "illust",
    "spec": {
@@ -5710,6 +6694,198 @@
    "exists": true
   },
   {
+   "path": "res://assets/illust/ill_sesi_bureom_nut.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_02_bureom_nut)",
+   "ref": "ill_sesi_bureom_nut",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_sesi_chuseok_songpyeon.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_06_chuseok_songpyeon)",
+   "ref": "ill_sesi_chuseok_songpyeon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_sesi_dano_mugwort_cake.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_27_gangwon_dano_mugwort_cake)",
+   "ref": "ill_sesi_dano_mugwort_cake",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_sesi_dano_swing.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_07_dano_swing)",
+   "ref": "ill_sesi_dano_swing",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_sesi_dongji_patjuk.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_08_dongji_patjuk)",
+   "ref": "ill_sesi_dongji_patjuk",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_sesi_ganggangsullae_moon.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_30_jeonnam_ganggangsullae_circle)",
+   "ref": "ill_sesi_ganggangsullae_moon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_sesi_jibul_nori.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_09_jibul_nori)",
+   "ref": "ill_sesi_jibul_nori",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_sesi_jisin_balbgi.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_03_jisin_balbgi)",
+   "ref": "ill_sesi_jisin_balbgi",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_sesi_kimjang_salt.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_24_chungnam_taean_salt)",
+   "ref": "ill_sesi_kimjang_salt",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_sesi_kite_flying.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_04_kite_flying)",
+   "ref": "ill_sesi_kite_flying",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_sesi_seonghwang_ribbon.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_18_hwanghae_seonghwang_ribbon)",
+   "ref": "ill_sesi_seonghwang_ribbon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_sesi_tug_of_war.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_10_tug_of_war)",
+   "ref": "ill_sesi_tug_of_war",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_sesi_well_yongal.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_05_well_yongal)",
+   "ref": "ill_sesi_well_yongal",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_sesi_yagwang_shoes.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_daily_01_yagwang_shoes)",
+   "ref": "ill_sesi_yagwang_shoes",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_yasa_04_elephant_celadon.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_yasa_04_elephant_island)",
+   "ref": "ill_yasa_04_elephant_celadon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/illust/ill_yasa_09_cheomseongdae_sky.png",
+   "kind": "illust",
+   "spec": {
+    "size": "1920x1080 하이라이트 일러스트(대사 illust.needed, 그 줄 동안 배경·초상 대신 표시)",
+    "format": "PNG/WebP",
+    "import": "Lossless"
+   },
+   "use": "하이라이트 일러스트 (quest:q_yasa_09_meteor_sky_ruin)",
+   "ref": "ill_yasa_09_cheomseongdae_sky",
+   "exists": true
+  },
+  {
    "path": "res://assets/portraits/en_bandit.png",
    "kind": "portrait",
    "spec": {
@@ -6211,6 +7387,462 @@
    },
    "use": "적 역천지마 전투 도트",
    "ref": "en_yeokcheon",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_city_pickpocket.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 도성 소매치기 (전투 슬롯)",
+   "ref": "en_city_pickpocket",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_city_pickpocket/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 도성 소매치기 전투 도트",
+   "ref": "en_city_pickpocket",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_reed_waterghost.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 갈대밭 수귀 (전투 슬롯)",
+   "ref": "en_reed_waterghost",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_reed_waterghost/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 갈대밭 수귀 전투 도트",
+   "ref": "en_reed_waterghost",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_salt_smuggler.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 소금 밀수꾼 (전투 슬롯)",
+   "ref": "en_salt_smuggler",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_salt_smuggler/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 소금 밀수꾼 전투 도트",
+   "ref": "en_salt_smuggler",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_eoduksini.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 어둑시니 (전투 슬롯)",
+   "ref": "en_eoduksini",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_eoduksini/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 어둑시니 전투 도트",
+   "ref": "en_eoduksini",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_ginseng_poacher.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 산삼 도굴패 (전투 슬롯)",
+   "ref": "en_ginseng_poacher",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_ginseng_poacher/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 산삼 도굴패 전투 도트",
+   "ref": "en_ginseng_poacher",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_nakdong_raider.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 낙동강 수적 (전투 슬롯)",
+   "ref": "en_nakdong_raider",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_nakdong_raider/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 낙동강 수적 전투 도트",
+   "ref": "en_nakdong_raider",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_tomb_guardian.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 고분 석인 (전투 슬롯)",
+   "ref": "en_tomb_guardian",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_tomb_guardian/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 고분 석인 전투 도트",
+   "ref": "en_tomb_guardian",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_taebaek_snowspirit.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 태백 눈설녀 (전투 슬롯)",
+   "ref": "en_taebaek_snowspirit",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_taebaek_snowspirit/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 태백 눈설녀 전투 도트",
+   "ref": "en_taebaek_snowspirit",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_waegu_scout.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 왜구 척후 (전투 슬롯)",
+   "ref": "en_waegu_scout",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_waegu_scout/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 왜구 척후 전투 도트",
+   "ref": "en_waegu_scout",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_waegu_raider.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 왜구 쾌선대 (전투 슬롯)",
+   "ref": "en_waegu_raider",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_waegu_raider/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 왜구 쾌선대 전투 도트",
+   "ref": "en_waegu_raider",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_mudflat_crab.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 갯벌 대게괴 (전투 슬롯)",
+   "ref": "en_mudflat_crab",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_mudflat_crab/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 갯벌 대게괴 전투 도트",
+   "ref": "en_mudflat_crab",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_oreum_boar.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 오름 흑멧돼지 (전투 슬롯)",
+   "ref": "en_oreum_boar",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_oreum_boar/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 오름 흑멧돼지 전투 도트",
+   "ref": "en_oreum_boar",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_halla_serpent.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 한라 뱀신 권속 (전투 슬롯)",
+   "ref": "en_halla_serpent",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_halla_serpent/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 한라 뱀신 권속 전투 도트",
+   "ref": "en_halla_serpent",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_jurchen_rider.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 여진 약탈기병 (전투 슬롯)",
+   "ref": "en_jurchen_rider",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_jurchen_rider/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 여진 약탈기병 전투 도트",
+   "ref": "en_jurchen_rider",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_amnok_ice_spirit.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 압록강 얼음정령 (전투 슬롯)",
+   "ref": "en_amnok_ice_spirit",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_amnok_ice_spirit/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 압록강 얼음정령 전투 도트",
+   "ref": "en_amnok_ice_spirit",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_gaema_leopard.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 개마고원 설표 (전투 슬롯)",
+   "ref": "en_gaema_leopard",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_gaema_leopard/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 개마고원 설표 전투 도트",
+   "ref": "en_gaema_leopard",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_baekdu_flame_spirit.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 백두산 화정령 (전투 슬롯)",
+   "ref": "en_baekdu_flame_spirit",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_baekdu_flame_spirit/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 백두산 화정령 전투 도트",
+   "ref": "en_baekdu_flame_spirit",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_ancient_bulgasari.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 고대 철갑 불가사리 (전투 슬롯)",
+   "ref": "en_ancient_bulgasari",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_ancient_bulgasari/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 고대 철갑 불가사리 전투 도트",
+   "ref": "en_ancient_bulgasari",
+   "exists": false
+  },
+  {
+   "path": "res://assets/portraits/en_sea_imugi.png",
+   "kind": "portrait",
+   "spec": {
+    "size": "대화 일러스트 1024x1536 전신/반신 투명 · HUD 도트 초상은 portraits/hud/",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless"
+   },
+   "use": "적 동해 광풍 이무기 (전투 슬롯)",
+   "ref": "en_sea_imugi",
+   "exists": true
+  },
+  {
+   "path": "res://assets/characters/en_sea_imugi/idle.png",
+   "kind": "sprite",
+   "spec": {
+    "size": "프레임 128x128, 측면 4프레임 가로 배열(512x128) · idle 1~2프레임",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest(도트)"
+   },
+   "use": "적 동해 광풍 이무기 전투 도트",
+   "ref": "en_sea_imugi",
    "exists": false
   },
   {
@@ -13030,6 +14662,126 @@
    "exists": true
   },
   {
+   "path": "res://assets/icons/heritage/her_int_jongmyo_music.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "종묘제례악(보태평·정대업) 아이콘",
+   "ref": "her_int_jongmyo_music",
+   "exists": false
+  },
+  {
+   "path": "res://assets/icons/heritage/her_int_anseong_namsadang.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "안성 남사당놀이(줄타기·풍물) 아이콘",
+   "ref": "her_int_anseong_namsadang",
+   "exists": false
+  },
+  {
+   "path": "res://assets/icons/heritage/her_int_gangneung_danoje.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "강릉 단오제(관노가면극) 아이콘",
+   "ref": "her_int_gangneung_danoje",
+   "exists": false
+  },
+  {
+   "path": "res://assets/icons/heritage/her_int_jeongseon_arirang.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "정선 아리랑 아이콘",
+   "ref": "her_int_jeongseon_arirang",
+   "exists": false
+  },
+  {
+   "path": "res://assets/icons/heritage/her_int_chungju_gayageum.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "우륵 가야금 산조 · 탄금대 가락 아이콘",
+   "ref": "her_int_chungju_gayageum",
+   "exists": false
+  },
+  {
+   "path": "res://assets/icons/heritage/her_int_namwon_pansori.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "남원 판소리(춘향가 동편제) 아이콘",
+   "ref": "her_int_namwon_pansori",
+   "exists": false
+  },
+  {
+   "path": "res://assets/icons/heritage/her_int_jindo_ganggang.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "진도 강강술래 · 남도 풍물 아이콘",
+   "ref": "her_int_jindo_ganggang",
+   "exists": false
+  },
+  {
+   "path": "res://assets/icons/heritage/her_int_andong_hahoetal.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "안동 하회별신굿탈놀이 아이콘",
+   "ref": "her_int_andong_hahoetal",
+   "exists": false
+  },
+  {
+   "path": "res://assets/icons/heritage/her_int_jinju_geommu.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "진주 검무 · 통영 오광대 아이콘",
+   "ref": "her_int_jinju_geommu",
+   "exists": false
+  },
+  {
+   "path": "res://assets/icons/heritage/her_int_pyeongyang_seodo.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "평양 서도소리(수심가·배뱅이굿) 아이콘",
+   "ref": "her_int_pyeongyang_seodo",
+   "exists": false
+  },
+  {
    "path": "res://assets/icons/items/eq_w1_mokgeom.png",
    "kind": "icon",
    "spec": {
@@ -13279,6 +15031,630 @@
    },
    "use": "순조 인월 인일 사인검(四寅劍) 아이콘",
    "ref": "eq_saingeom_5",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w1_sling.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "무릿매(돌팔매) 아이콘",
+   "ref": "eq_w1_sling",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w1_bamboo_blade.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "협죽도 아이콘",
+   "ref": "eq_w1_bamboo_blade",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w1_oak_club.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "참나무 육모방망이 아이콘",
+   "ref": "eq_w1_oak_club",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w1_bamboo_spear.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "대나무 장창 아이콘",
+   "ref": "eq_w1_bamboo_spear",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w1_bamboo_bow.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "대나무 단궁 아이콘",
+   "ref": "eq_w1_bamboo_bow",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w1_copper_dagger.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "구리 단도 아이콘",
+   "ref": "eq_w1_copper_dagger",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w1_birch_fan.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "박달 철선 아이콘",
+   "ref": "eq_w1_birch_fan",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w2_copper_spear.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "구리 장창 아이콘",
+   "ref": "eq_w2_copper_spear",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w2_iron_spear.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "무쇠 장창 아이콘",
+   "ref": "eq_w2_iron_spear",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w2_bronze_spear.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "청동 장창 아이콘",
+   "ref": "eq_w2_bronze_spear",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w2_blue_hwando.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "청철 환도 아이콘",
+   "ref": "eq_w2_blue_hwando",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w2_jedokgeom.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "제독검 아이콘",
+   "ref": "eq_w2_jedokgeom",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w2_hyeopdo.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "홍목 협도 아이콘",
+   "ref": "eq_w2_hyeopdo",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w2_crossbow.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "조선 쇠뇌 아이콘",
+   "ref": "eq_w2_crossbow",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w2_seungja.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "소승자총통 아이콘",
+   "ref": "eq_w2_seungja",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w2_silver_dagger.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "은장도 비수 아이콘",
+   "ref": "eq_w2_silver_dagger",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w2_brass_flail.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "백동 편곤 아이콘",
+   "ref": "eq_w2_brass_flail",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w3_jochong.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "화승 조총 아이콘",
+   "ref": "eq_w3_jochong",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w3_sunogi.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "연발 수노기 아이콘",
+   "ref": "eq_w3_sunogi",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w3_ssangsudo.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "쌍수도 아이콘",
+   "ref": "eq_w3_ssangsudo",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w3_eunwoldo.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "은입사 언월도 아이콘",
+   "ref": "eq_w3_eunwoldo",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w3_mercury_sword.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "수은 벽사검 아이콘",
+   "ref": "eq_w3_mercury_sword",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w3_pyeonjeon_bow.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "통아 편전궁 아이콘",
+   "ref": "eq_w3_pyeonjeon_bow",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w3_rosewood_staff.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "자단목 철선장 아이콘",
+   "ref": "eq_w3_rosewood_staff",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_a1_hemp_robe.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "삼베 두루마기 아이콘",
+   "ref": "eq_a1_hemp_robe",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_a1_rabbit_vest.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "토끼가죽 엄심갑 아이콘",
+   "ref": "eq_a1_rabbit_vest",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_a1_wolf_armor.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "늑대가죽 갑옷 아이콘",
+   "ref": "eq_a1_wolf_armor",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_a2_boar_armor.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "멧돼지 가죽갑 아이콘",
+   "ref": "eq_a2_boar_armor",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_a2_bronze_scale.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "청동 찰갑 아이콘",
+   "ref": "eq_a2_bronze_scale",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_a2_blue_dopo.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "청포 도포 아이콘",
+   "ref": "eq_a2_blue_dopo",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_a2_white_scale.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "백찰갑 아이콘",
+   "ref": "eq_a2_white_scale",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_a3_tiger_dujeong.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "호피 두정갑 아이콘",
+   "ref": "eq_a3_tiger_dujeong",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_a3_red_gyeongbeon.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "홍칠 경번갑 아이콘",
+   "ref": "eq_a3_red_gyeongbeon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_a3_gumiho_robe.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "구미호 비단도포 아이콘",
+   "ref": "eq_a3_gumiho_robe",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_s1_mituri.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "삼베 미투리 아이콘",
+   "ref": "eq_s1_mituri",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_s1_wolf_jipsin.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "늑대가죽 짚신 아이콘",
+   "ref": "eq_s1_wolf_jipsin",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_s2_deer_hye.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "사슴가죽 혜 아이콘",
+   "ref": "eq_s2_deer_hye",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_s2_bronze_boots.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "청동징 목화 아이콘",
+   "ref": "eq_s2_bronze_boots",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_s3_tiger_boots.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "호피 가죽목화 아이콘",
+   "ref": "eq_s3_tiger_boots",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_s3_black_unhye.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "흑운혜 아이콘",
+   "ref": "eq_s3_black_unhye",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_c1_wood_ttidon.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "흑목 띠돈 아이콘",
+   "ref": "eq_c1_wood_ttidon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_c1_basalt_charm.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "현무암 호부 아이콘",
+   "ref": "eq_c1_basalt_charm",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_c2_bronze_ttidon.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "청동 띠돈 아이콘",
+   "ref": "eq_c2_bronze_ttidon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_c2_jade_seonchu.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "비취 선추 아이콘",
+   "ref": "eq_c2_jade_seonchu",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_c2_silver_hopae.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "은장 호패 아이콘",
+   "ref": "eq_c2_silver_hopae",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_c2_jeollip.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "병졸 전립 아이콘",
+   "ref": "eq_c2_jeollip",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_c2_sadang_bell.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "사당패 요령 아이콘",
+   "ref": "eq_c2_sadang_bell",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_c3_white_jade.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "백옥 선추 아이콘",
+   "ref": "eq_c3_white_jade",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_w4_bullanggi.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "불랑기 자포(명품) 아이콘",
+   "ref": "eq_w4_bullanggi",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_a4_dragon_steel.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "용린 강철갑(명품) 아이콘",
+   "ref": "eq_a4_dragon_steel",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_s4_scale_boots.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "이무기 비늘 목화(명품) 아이콘",
+   "ref": "eq_s4_scale_boots",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/eq_c4_jade_talisman.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "백옥 사인패(명품) 아이콘",
+   "ref": "eq_c4_jade_talisman",
    "exists": true
   },
   {
@@ -15190,6 +17566,90 @@
    "exists": true
   },
   {
+   "path": "res://assets/icons/items/lg_nojeonggi.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "목판 팔도 노정기 아이콘",
+   "ref": "lg_nojeonggi",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/lg_leather_pack.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "가죽 행낭 아이콘",
+   "ref": "lg_leather_pack",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/lg_handcart.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "외바퀴 손수레 아이콘",
+   "ref": "lg_handcart",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/lg_wagon.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "상단 달구지(제작 전용) 아이콘",
+   "ref": "lg_wagon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/lg_dorongi.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "짚 도롱이·삿갓 아이콘",
+   "ref": "lg_dorongi",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/lg_oil_tent.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "기름종이 천막 아이콘",
+   "ref": "lg_oil_tent",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/lg_brazier.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "휴대용 숯불 화로 아이콘",
+   "ref": "lg_brazier",
+   "exists": true
+  },
+  {
    "path": "res://assets/icons/items/mt_donkey.png",
    "kind": "icon",
    "spec": {
@@ -15670,6 +18130,102 @@
    "exists": true
   },
   {
+   "path": "res://assets/icons/items/hr_gilgyeong.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "길경 도라지탕 아이콘",
+   "ref": "hr_gilgyeong",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/hr_bakha.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "박하 청량산 아이콘",
+   "ref": "hr_bakha",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/hr_omija.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "오미자 생맥산 아이콘",
+   "ref": "hr_omija",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/hr_hwangnyeon.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "황련 해독탕 아이콘",
+   "ref": "hr_hwangnyeon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/hr_seokcheong.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "석청 보음고 아이콘",
+   "ref": "hr_seokcheong",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/hr_cheonma.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "천마 정풍환 아이콘",
+   "ref": "hr_cheonma",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/hr_ungdam.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "웅담 대보환 아이콘",
+   "ref": "hr_ungdam",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/hr_yongnoe.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "용뇌 벽사향 아이콘",
+   "ref": "hr_yongnoe",
+   "exists": true
+  },
+  {
    "path": "res://assets/icons/items/hr_galgeun.png",
    "kind": "icon",
    "spec": {
@@ -15934,6 +18490,150 @@
    "exists": true
   },
   {
+   "path": "res://assets/icons/items/herb_gilgyeong.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "길경(도라지) 아이콘",
+   "ref": "herb_gilgyeong",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/herb_bakha.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "박하 아이콘",
+   "ref": "herb_bakha",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/herb_jinpi.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "진피(귤껍질) 아이콘",
+   "ref": "herb_jinpi",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/herb_omija.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "오미자 아이콘",
+   "ref": "herb_omija",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/herb_hwangnyeon.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "황련 아이콘",
+   "ref": "herb_hwangnyeon",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/herb_gugija.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "구기자 아이콘",
+   "ref": "herb_gugija",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/herb_maekmundong.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "맥문동 아이콘",
+   "ref": "herb_maekmundong",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/herb_cheonma.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "천마 아이콘",
+   "ref": "herb_cheonma",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/herb_seokcheong.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "석청(바위꿀) 아이콘",
+   "ref": "herb_seokcheong",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/herb_ungdam.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "웅담 아이콘",
+   "ref": "herb_ungdam",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/herb_yongnoehyang.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "용뇌향 아이콘",
+   "ref": "herb_yongnoehyang",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/herb_dongchunghacho.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "동충하초 아이콘",
+   "ref": "herb_dongchunghacho",
+   "exists": true
+  },
+  {
    "path": "res://assets/icons/items/fr_gukbap.png",
    "kind": "icon",
    "spec": {
@@ -16147,6 +18847,150 @@
    },
    "use": "신선로 아이콘",
    "ref": "fr_sinseollo",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/fr_gamja_ongsimi.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "강원 감자옹심이 아이콘",
+   "ref": "fr_gamja_ongsimi",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/fr_jeju_goguma.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "제주 고구마범벅 아이콘",
+   "ref": "fr_jeju_goguma",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/fr_andong_jjimdak.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "안동 찜닭 아이콘",
+   "ref": "fr_andong_jjimdak",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/fr_jeyuk.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "매콤 제육볶음 아이콘",
+   "ref": "fr_jeyuk",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/fr_fish_jorim.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "동해 생선조림 아이콘",
+   "ref": "fr_fish_jorim",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/fr_mushroom_hotpot.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "송이 버섯전골 아이콘",
+   "ref": "fr_mushroom_hotpot",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/fr_abalone_juk.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "제주 전복죽 아이콘",
+   "ref": "fr_abalone_juk",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/fr_sannamul_bibim.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "산나물 비빔밥 아이콘",
+   "ref": "fr_sannamul_bibim",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/fr_gaeseong_bossam.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "개성 보쌈 아이콘",
+   "ref": "fr_gaeseong_bossam",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/fr_eobok_jaengban.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "평양 어복쟁반 아이콘",
+   "ref": "fr_eobok_jaengban",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/fr_ganggye_baeksuk.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "강계 산삼백숙 아이콘",
+   "ref": "fr_ganggye_baeksuk",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/fr_jukyeom_boar.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "죽염 멧돼지 구이 아이콘",
+   "ref": "fr_jukyeom_boar",
    "exists": true
   },
   {
@@ -17158,6 +20002,594 @@
    "exists": true
   },
   {
+   "path": "res://assets/icons/items/mat_bronze.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "청동 아이콘",
+   "ref": "mat_bronze",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_brass.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "백동(놋쇠) 아이콘",
+   "ref": "mat_brass",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_mercury.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "수은 아이콘",
+   "ref": "mat_mercury",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_steel.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "단련 강철 아이콘",
+   "ref": "mat_steel",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_silver.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "은괴 아이콘",
+   "ref": "mat_silver",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_gold.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "황금 아이콘",
+   "ref": "mat_gold",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_black_iron.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "오철 아이콘",
+   "ref": "mat_black_iron",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_saltpeter.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "염초 아이콘",
+   "ref": "mat_saltpeter",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_sulfur.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "유황 아이콘",
+   "ref": "mat_sulfur",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_gunpowder.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "흑색화약 아이콘",
+   "ref": "mat_gunpowder",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_pine.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "소나무 판재 아이콘",
+   "ref": "mat_pine",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_oak.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "참나무 판재 아이콘",
+   "ref": "mat_oak",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_birch.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "박달나무 아이콘",
+   "ref": "mat_birch",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_ginkgo.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "은행나무 아이콘",
+   "ref": "mat_ginkgo",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_chunyang_pine.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "춘양목 아이콘",
+   "ref": "mat_chunyang_pine",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_rosewood.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "자단목 아이콘",
+   "ref": "mat_rosewood",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_rabbit_hide.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "토끼가죽 아이콘",
+   "ref": "mat_rabbit_hide",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_wolf_hide.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "늑대가죽 아이콘",
+   "ref": "mat_wolf_hide",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_boar_hide.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "멧돼지 가죽 아이콘",
+   "ref": "mat_boar_hide",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_deer_hide.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "사슴가죽 아이콘",
+   "ref": "mat_deer_hide",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_tiger_hide.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "호피 아이콘",
+   "ref": "mat_tiger_hide",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_bear_hide.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "반달곰 가죽 아이콘",
+   "ref": "mat_bear_hide",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_imugi_scale.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "이무기 비늘 아이콘",
+   "ref": "mat_imugi_scale",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_dragon_scale.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "천년 용비늘 아이콘",
+   "ref": "mat_dragon_scale",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_granite.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "화강석 아이콘",
+   "ref": "mat_granite",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_basalt.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "제주 현무암 아이콘",
+   "ref": "mat_basalt",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_bluestone.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "청석 아이콘",
+   "ref": "mat_bluestone",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_jade.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "백옥 아이콘",
+   "ref": "mat_jade",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_jayeom.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "자염(구운 소금) 아이콘",
+   "ref": "mat_jayeom",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_jukyeom.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "죽염 아이콘",
+   "ref": "mat_jukyeom",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_rock_salt.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "암염 아이콘",
+   "ref": "mat_rock_salt",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_silk_cloth.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "비단 옷감 아이콘",
+   "ref": "mat_silk_cloth",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_dokkaebi_shard.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "도깨비 쇳조각 아이콘",
+   "ref": "mat_dokkaebi_shard",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_yokai_charcoal.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "요기 숯 아이콘",
+   "ref": "mat_yokai_charcoal",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_ghost_silk.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "원혼의 비단 아이콘",
+   "ref": "mat_ghost_silk",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/mat_gumiho_fur.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "구미호 여우털 아이콘",
+   "ref": "mat_gumiho_fur",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/item_caltrops.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "쇠마름쇠 아이콘",
+   "ref": "item_caltrops",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/item_smoke_bomb.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "연막통 아이콘",
+   "ref": "item_smoke_bomb",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/item_salt_pouch.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "소금·팥 주머니 아이콘",
+   "ref": "item_salt_pouch",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/item_fire_arrows.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "화전 다발 아이콘",
+   "ref": "item_fire_arrows",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/item_exorcism_talisman.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "벽사 주사부 아이콘",
+   "ref": "item_exorcism_talisman",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/item_poison_dart.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "황련 독침 아이콘",
+   "ref": "item_poison_dart",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/item_jillyeopo.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "질려포 아이콘",
+   "ref": "item_jillyeopo",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/item_bigyeok.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "비격진천뢰 아이콘",
+   "ref": "item_bigyeok",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/item_caravan_pack.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "행단 보급 꾸러미 아이콘",
+   "ref": "item_caravan_pack",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/item_scent_pouch.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "구충 향낭 아이콘",
+   "ref": "item_scent_pouch",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/item_straw_spare.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "행장 수선 꾸러미 아이콘",
+   "ref": "item_straw_spare",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/item_horse_feed.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "콩 여물 아이콘",
+   "ref": "item_horse_feed",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/item_flint_kit.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "화승·부싯돌 묶음 아이콘",
+   "ref": "item_flint_kit",
+   "exists": true
+  },
+  {
    "path": "res://assets/icons/items/mat_jang.png",
    "kind": "icon",
    "spec": {
@@ -17359,6 +20791,222 @@
    },
    "use": "육포 아이콘",
    "ref": "food_yukpo",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_potato.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "감자 아이콘",
+   "ref": "food_potato",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_sweet_potato.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "고구마 아이콘",
+   "ref": "food_sweet_potato",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_bean.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "메주콩 아이콘",
+   "ref": "food_bean",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_red_bean.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "붉은 팥 아이콘",
+   "ref": "food_red_bean",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_chicken.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "닭고기 아이콘",
+   "ref": "food_chicken",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_pork.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "돼지고기 아이콘",
+   "ref": "food_pork",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_venison.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "사슴고기 아이콘",
+   "ref": "food_venison",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_fresh_fish.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "민물고기 아이콘",
+   "ref": "food_fresh_fish",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_anchovy.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "말린 멸치 아이콘",
+   "ref": "food_anchovy",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_croaker.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "민어 아이콘",
+   "ref": "food_croaker",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_squid.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "동해 오징어 아이콘",
+   "ref": "food_squid",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_radish.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "무·배추 아이콘",
+   "ref": "food_radish",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_wild_greens.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "산나물 아이콘",
+   "ref": "food_wild_greens",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_shiitake.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "표고버섯 아이콘",
+   "ref": "food_shiitake",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_matsutake.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "송이버섯 아이콘",
+   "ref": "food_matsutake",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_jocheong.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "조청 아이콘",
+   "ref": "food_jocheong",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_honey.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "토종꿀 아이콘",
+   "ref": "food_honey",
+   "exists": true
+  },
+  {
+   "path": "res://assets/icons/items/food_chili.png",
+   "kind": "icon",
+   "spec": {
+    "size": "128x128 정사각, 투명 배경 도트",
+    "format": "PNG 32-bit 투명",
+    "import": "Lossless, Filter Nearest"
+   },
+   "use": "고춧가루 아이콘",
+   "ref": "food_chili",
    "exists": true
   },
   {

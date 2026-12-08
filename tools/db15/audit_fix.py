@@ -214,8 +214,11 @@ def resolve_node(tab, rid, text, map_hint=None):
     node, note, status = None, "", "일치"
     if manual:
         node = next((n for n in G.NODES if n["name"] == manual[0]), None)
+        if node is None:
+            node = next((n for n in G.NODES if any(manual[0] in lm.get("name", "") for lm in n.get("landmarks", []))), None)
         note = manual[1]
-        status = "일치" if (not hints or node["region"] in hints) else "권역 불일치"
+        if node is not None:
+            status = "일치" if (not hints or node["region"] in hints) else "권역 불일치"
     else:
         cands = [token_node(text, h) for h in hints] or [token_node(text)]
         node, sc = max(cands, key=lambda x: x[1])

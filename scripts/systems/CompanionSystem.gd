@@ -45,7 +45,14 @@ static func next_promotion(cid: String) -> Dictionary:
 	return {}
 
 
-## 승급 퀘스트 수락 조건(빈 문자열 = 가능): 신분 Rank ≥ t · 동행 · 대표 지식 ≥ t · 시작 장소(트리거 노드)에 있음
+## 승급 등급별 필요 친밀도 (00_overview.companion_promotion.bond_req)
+static func required_bond_for_tier(tier: int) -> int:
+	var br: Dictionary = _bc().get("bond_req", DataDB.overview.get("companion_promotion", {}).get("bond_req", {}))
+	var fallback := {2: 20, 3: 40, 4: 60, 5: 85}
+	return int(br.get(str(tier), fallback.get(tier, 20)))
+
+
+## 승급 퀘스트 수락 조건(빈 문자열 = 가능): 신분 Rank ≥ t · 동행 · 친밀도 ≥ 요구치 · 대표 지식 ≥ t · 시작 장소(트리거 노드)에 있음
 static func promotion_lock(cid: String, q: Dictionary) -> String:
 	var gs := GameState
 	if gs.rank < int(q.get("min_rank", q["tier"])):
@@ -53,6 +60,9 @@ static func promotion_lock(cid: String, q: Dictionary) -> String:
 	var req: Dictionary = q.get("requires", {})
 	if req.get("in_party", false) and not (cid in gs.party):
 		return "%s 동행 필요" % DataDB.display_name(cid)
+	var need_bond := required_bond_for_tier(int(q["tier"]))
+	if bond_of(cid) < need_bond:
+		return "친밀도 %d 필요 (현재 %d)" % [need_bond, bond_of(cid)]
 	var pk := gs.party_knowledge()
 	for k in req.get("knowledge", {}).keys():
 		if int(pk.get(k, 0)) < int(req["knowledge"][k]):
@@ -263,14 +273,158 @@ static func add_bond(cid: String, delta: int, reason: String = "") -> int:
 	var gs := GameState
 	if not gs.companions.has(cid) or delta == 0:
 		return 0
+	var gain := delta
+	if gain > 0:
+		gain = maxi(1, int(round(float(gain) * (1.0 + gs.life_effect("ye", "bond_gain_pct")))))
 	var info: Dictionary = gs.companions[cid]
 	var prev := int(info.get("bond", 0))
-	var nxt := clampi(prev + delta, 0, 100)
+	var cap := bond_cap(cid)
+	var nxt := clampi(prev + gain, 0, cap)
 	info["bond"] = nxt
+	if prev < 50 and nxt == 50 and not is_awakened(cid):
+		gs.note("【인연 각성 해금】 %s 친밀도 50 도달! 퀘스트 장부에서 전용 인연 퀘스트를 수락할 수 있습니다." % DataDB.display_name(cid))
 	for th in [30, 60, 90]:
 		if prev < th and nxt >= th:
 			gs.note("【동료 인연】 %s 친밀도 %d 달성 (%s)" % [DataDB.display_name(cid), th, reason if reason != "" else "동행"])
 	return nxt
+
+
+static func is_awakened(cid: String) -> bool:
+	return GameState.awakened_companions.has(cid)
+
+
+static func bond_cap(cid: String) -> int:
+	if is_awakened(cid):
+		return 100
+	return int(DataDB.overview.get("companion_promotion", {}).get("bond_cap_before_quest", 50))
+
+
+static func awaken_companion(cid: String, bonus_bond: int = 25) -> void:
+	var gs := GameState
+	if not gs.companions.has(cid):
+		return
+	gs.awakened_companions[cid] = true
+	var row := DataDB.get_row(cid)
+	var sig_name := String(row.get("signature_item", "전용 유물"))
+	var awk_sk := String(row.get("awakened_skill", ""))
+	if bonus_bond > 0:
+		add_bond(cid, bonus_bond, "전용 인연 각성")
+	if awk_sk != "":
+		gs.note("【전용 유물 각성】 %s의 「%s」 해방 · 각성 기예 「%s」 개방!" % [DataDB.display_name(cid), sig_name, String(DataDB.skill(awk_sk).get("name", awk_sk))])
+	else:
+		gs.note("【전용 유물 각성】 %s의 「%s」 진정한 힘이 깨어났습니다!" % [DataDB.display_name(cid), sig_name])
+	gs.stats_changed.emit()
+
+
+static func skills_of(cid: String) -> Array:
+	var row := DataDB.get_row(cid)
+	var excl: Array = Balance.party_merge().get("exclude_companion_skills", ["sk_basic_strike"])
+	var out := []
+	for sid in row.get("skills", []):
+		var s := String(sid)
+		if s != "" and not (s in excl) and not (s in out):
+			out.append(s)
+	var awk := String(row.get("awakened_skill", ""))
+	if awk != "" and is_awakened(cid) and not (awk in out):
+		out.append(awk)
+	return out
+
+
+static func selected_skill(cid: String) -> String:
+	var avail := skills_of(cid)
+	if avail.is_empty():
+		return ""
+	var cur := String(GameState.companion_active_skill.get(cid, ""))
+	return cur if (cur in avail) else String(avail[0])
+
+
+static func set_selected_skill(cid: String, sid: String) -> String:
+	var avail := skills_of(cid)
+	if not (sid in avail):
+		return "사용할 수 없는 동료 기술입니다."
+	GameState.companion_active_skill[cid] = sid
+	GameState.note("%s 전투 협공 기술 변경: 「%s」" % [DataDB.display_name(cid), String(DataDB.skill(sid).get("name", sid))])
+	GameState.stats_changed.emit()
+	return ""
+
+
+static func bond_quest_of(cid: String) -> Dictionary:
+	return DataDB.get_row(cid).get("bond_quest", {})
+
+
+static func bond_quest_lock(cid: String, q: Dictionary) -> String:
+	var gs := GameState
+	if is_awakened(cid):
+		return "이미 각성을 완료했습니다."
+	if not (cid in gs.party):
+		return "%s 동행 필요" % DataDB.display_name(cid)
+	var need := int(q.get("bond_req", 50))
+	if bond_of(cid) < need:
+		return "친밀도 %d 필요 (현재 %d)" % [need, bond_of(cid)]
+	if gs.current_node != String(q.get("trigger_node", "")):
+		return "시작 장소: %s" % DataDB.display_name(String(q.get("trigger_node", "")))
+	return ""
+
+
+static func gift_pref(cid: String) -> String:
+	var row := DataDB.get_row(cid)
+	var fam := String(row.get("family", row.get("yu_bul_seon_type", "")))
+	if fam == "yu":
+		return "scholar"
+	if fam in ["bul", "seon"]:
+		return "spiritual"
+	return "artisan"
+
+
+static func is_gift_item(item_id: String) -> bool:
+	var row := DataDB.get_row(item_id)
+	if row.is_empty():
+		return false
+	return String(row.get("kind", "")) == "gift" or item_id.begins_with("flv_") or String(row.get("_sheet", "")) == "03_specialties.json:specialties"
+
+
+static func gift_bond_preview(cid: String, item_id: String) -> Dictionary:
+	var row := DataDB.get_row(item_id)
+	var base := int(row.get("gift_bond", 0))
+	if base <= 0:
+		base = 10 if item_id.begins_with("flv_") else 6 + int(row.get("tier", 1)) * 3
+	var tags: Array = row.get("gift_tags", [])
+	var pref := gift_pref(cid)
+	var matched := tags.is_empty() or (pref in tags)
+	var raw := int(round(float(base) * (1.5 if matched else 1.0)))
+	var final_gain := maxi(1, int(round(float(raw) * (1.0 + GameState.life_effect("ye", "bond_gain_pct")))))
+	return {"base": base, "matched": matched, "raw": raw, "final": final_gain}
+
+
+static func can_gift_here() -> bool:
+	return DataDB.node_has(GameState.current_node, "jumak") or DataDB.node_has(GameState.current_node, "gaekju") or DataDB.node_has_archetype(GameState.current_node, "pavilion")
+
+
+static func give_gift(cid: String, item_id: String, from_camp: bool = false) -> String:
+	var gs := GameState
+	if not gs.companions.has(cid):
+		return "보유하지 않은 동료입니다."
+	if gs.dispatch.has(cid):
+		return "파견 중인 동료에게는 선물을 줄 수 없습니다."
+	if not from_camp and not can_gift_here():
+		return "선물은 야영지·주막·객주·누각에서만 건넬 수 있습니다."
+	if not is_gift_item(item_id):
+		return "선물할 수 있는 물품이 아닙니다."
+	var dkey := "gift:" + cid
+	if int(gs.daily_limits.get(dkey, -1)) == gs.day():
+		return "오늘은 이미 %s에게 선물을 건넸습니다." % DataDB.display_name(cid)
+	if not gs.has_item(item_id, 1):
+		return "보유한 선물이 부족합니다."
+	var pv := gift_bond_preview(cid, item_id)
+	gs.remove_item(item_id, 1)
+	gs.daily_limits[dkey] = gs.day()
+	var prev_b := bond_of(cid)
+	var nxt_b := add_bond(cid, int(pv["raw"]), "선물")
+	var real_gain := nxt_b - prev_b
+	var tag := " ★선호!" if bool(pv["matched"]) else ""
+	gs.note("【선물】 %s에게 %s 전달%s — 친밀도 +%d (현재 %d/100)" % [DataDB.display_name(cid), DataDB.display_name(item_id), tag, real_gain, nxt_b])
+	gs.stats_changed.emit()
+	return ""
 
 
 static func bond_mult(cid: String) -> float:

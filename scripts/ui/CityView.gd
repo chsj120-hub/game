@@ -26,6 +26,7 @@ const FAC_NPC := {"gwana": "npc_official", "jumak": "npc_innkeeper", "gaekju": "
 
 var main  ## Main.gd (시설 모달 열기)
 var cur_fac := ""
+var cur_lm := ""
 var bg: TextureRect
 var npc: TextureRect
 var npc_plate: PanelContainer
@@ -117,6 +118,7 @@ func _process(_d: float) -> void:
 		visible = want
 		if want:
 			cur_fac = ""
+			cur_lm = ""
 			refresh()
 			if not main.title_active:
 				AudioManager.play_city_bgm()
@@ -127,6 +129,7 @@ func _process(_d: float) -> void:
 
 func open_city() -> void:
 	cur_fac = ""
+	cur_lm = ""
 	_want = true
 	show()
 	AudioManager.play_city_bgm()
@@ -135,25 +138,57 @@ func open_city() -> void:
 
 func select(fac: String) -> void:
 	cur_fac = fac
+	cur_lm = ""
+	if visible:
+		refresh()
+
+
+func select_landmark(lm: Dictionary) -> void:
+	cur_fac = ""
+	cur_lm = String(lm.get("id", ""))
 	if visible:
 		refresh()
 
 
 func refresh() -> void:
 	var nid := GameState.current_node
+	LandmarkSystem.check_auto_unlocks_here()
 	var t: Texture2D = null
-	if cur_fac != "" and FAC_BG.has(cur_fac):
-		t = Assets.tex("res://assets/scenes/facility/%s.png" % FAC_BG[cur_fac])
+	var who := ""
+	var plate_label := ""
+	if cur_lm != "":
+		var cur_lm_row := DataDB.landmark(cur_lm)
+		t = Assets.tex(LandmarkSystem.bg_path(cur_lm_row))
+		who = String(LandmarkSystem.ARCHETYPE_NPC.get(String(cur_lm_row.get("archetype", "monument")), ""))
+		plate_label = String(cur_lm_row.get("name", cur_lm))
+	else:
+		if cur_fac != "" and FAC_BG.has(cur_fac):
+			t = Assets.tex("res://assets/scenes/facility/%s.png" % FAC_BG[cur_fac])
+		who = String(FAC_NPC.get(cur_fac, ""))
+		plate_label = FacilitySystem.NAMES.get(cur_fac, cur_fac)
 	if t == null:
 		t = DialogueSystem.background(nid)
 	bg.texture = t
-	var who := String(FAC_NPC.get(cur_fac, ""))
 	npc.texture = Assets.portrait(who) if who != "" else null
 	npc_plate.visible = npc.texture != null
-	npc_name.text = FacilitySystem.NAMES.get(cur_fac, cur_fac)
+	npc_name.text = plate_label
 	_refresh_text()
 	for c in list.get_children():
 		c.queue_free()
+	var lms := LandmarkSystem.visible_landmarks_here()
+	for lm_v in lms:
+		var lm: Dictionary = lm_v
+		var lid := String(lm.get("id", ""))
+		var visited := GameState.is_landmark_visited(lid)
+		var arch := String(lm.get("archetype", "monument"))
+		var prefix := "★ " if not visited else ("✦ " if arch != "monument" else "🏛 ")
+		var lb := _btn(prefix + String(lm.get("name", lid)), func(): main._open_landmark(lid))
+		if lid == cur_lm:
+			lb.modulate = Color(1.25, 1.1, 0.7)
+		elif not visited:
+			lb.modulate = Color(1.25, 1.12, 0.72)
+		elif arch != "monument":
+			lb.modulate = Color(1.08, 1.14, 1.25)
 	for f in FacilitySystem.facilities_here():
 		var fid := String(f)
 		var b := _btn(FacilitySystem.NAMES.get(fid, fid), func(): main._open_facility(fid))

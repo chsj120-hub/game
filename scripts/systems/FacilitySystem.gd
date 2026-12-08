@@ -35,6 +35,12 @@ static func actions(fac: String) -> Array:
 			out.append({"id": "save", "text": "여정 기록(저장)", "disabled": se != "", "hint": se})
 			out.append({"id": "load", "text": "여정 불러오기", "disabled": se != "" or not gs.has_save(), "hint": se})
 			out.append({"id": "craft", "text": "가마솥 조리", "hint": "조리서 필요"})
+			out.append({"id": "give_gift", "text": "동료에게 선물 건네기", "disabled": gs.companions.is_empty(),
+				"hint": "동료가 없습니다" if gs.companions.is_empty() else "선물/특산물로 친밀도 상승 (동료당 일 1회)"})
+			if String(DataDB.get_row(gs.current_node).get("type", "")) == "city":
+				var perf_used := _used_today("city_perform")
+				out.append({"id": "city_perform", "text": "거리·누각 풍류 공연 (일 1회)", "disabled": perf_used,
+					"hint": "오늘 공연 완료" if perf_used else "2시간 · 피로+12 · 엽전·명성·예(藝)+32"})
 			out.append({"id": "barracks", "text": "별채 막사(동료 보관·파견)", "hint": "%d/%d" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
 			out.append({"id": "seasonal", "text": "세시풍속 참여 (%s)" % gs.solar_term(), "hint": SideSystems.seasonal_available()})
 		"gaekju":
@@ -44,17 +50,26 @@ static func actions(fac: String) -> Array:
 			out.append({"id": "shop", "text": "물건 사기", "hint": "5일 주기 갱신"})
 			out.append({"id": "sell", "text": "물건 팔기", "hint": "원산지에서 멀수록 비싸게"})
 			out.append({"id": "trade", "text": "무역 의뢰", "hint": ""})
+			if fac == "market" and String(DataDB.get_row(gs.current_node).get("type", "")) == "city":
+				var perf_used2 := _used_today("city_perform")
+				out.append({"id": "city_perform", "text": "장터 풍류 공연 (일 1회)", "disabled": perf_used2,
+					"hint": "오늘 공연 완료" if perf_used2 else "2시간 · 피로+12 · 엽전·명성·예(藝)+32"})
 			if fac == "market":
 				var is_cap := String(Balance.province_of_node(gs.current_node).get("capital", "")) == gs.current_node
 				out.append({"id": "invest", "text": "%s 발전기금 투자" % ("감영(도 전역 혜택)" if is_cap else "도시(국지 혜택·선택 과제)"), "hint": TradeSystem.invest_hint(gs.current_node)})
 		"forge", "forge_basic", "gongbang", "carpenter":
 			out.append({"id": "craft", "text": "도면 선택 → 단조·제작", "hint": "비전서 필요"})
+			if fac in ["forge", "forge_basic", "gongbang"]:
+				out.append({"id": "upgrade", "text": "장비 개량(+1~+3)", "hint": "현재 최대 +%d강" % CraftingSystem.max_upgrade_here()})
 			out.append({"id": "shop", "text": "무구 구매", "hint": ""})
 		"bookstore":
+			var bcap := cap_rank("bookstore_max_rank", 5)
 			for k in GameState.KNOWLEDGE_KEYS:
 				var r := int(gs.knowledge.get(k, 0))
+				var used := _used_today("book:" + k)
+				var h := "오늘 정독 완료" if used else ("서점 입문 상한(%d랭크) 도달" % bcap if r >= bcap else "%d냥 · 현재 %d/%d랭크 · 소문 +1" % [read_price(k), r, bcap])
 				out.append({"id": "read:" + k, "text": "%s 강독서 정독" % DataDB.classes_doc.get("knowledge", {}).get("names", {}).get(k, k),
-					"hint": "%d냥 · 현재 %d랭크 · 소문 +1" % [read_price(k), r], "disabled": r >= 10})
+					"hint": h, "disabled": used or r >= bcap})
 			out.append({"id": "shop", "text": "서책·비전서 구매", "hint": ""})
 			out.append({"id": "takbon", "text": "판목 탁본 인출", "hint": SideSystems.takbon_can()})
 		"yakbang", "hyeminseo", "yakryeongsi", "restaurant":
@@ -65,21 +80,30 @@ static func actions(fac: String) -> Array:
 		"antique", "black_market", "hyanggyo":
 			out.append({"id": "heritage_pending", "text": "유산 감정·거래", "hint": "대기 %d건" % HeritageSystem.pending().size()})
 			out.append({"id": "sell", "text": "물건 팔기", "hint": ""})
+			if fac == "hyanggyo":
+				out.append(_curriculum_action(gs.current_region, "hyanggyo", "hyanggyo_study", "경전·사서 강독", "유·사"))
 		"yeokcham":
 			out.append({"id": "swap_horse", "text": "마필 교체(탈것 기력 회복)", "hint": "%d냥" % swap_horse_cost()})
 			out.append({"id": "fast_travel", "text": "역참 쾌속 이동", "hint": "경유 이벤트 생략"})
 			out.append({"id": "shop", "text": "탈것 매매", "hint": ""})
 		"temple":
+			var p_used := _used_today("temple_pray")
+			var w_used := _used_today("temple_haewon")
 			out.append({"id": "temple_rest", "text": "요사채 휴식(피로 60~80 회복)", "hint": ""})
-			out.append({"id": "blessing", "text": "불가 헌납(7일 가호)", "hint": "%d냥" % int(DataDB.overview.get("facilities", {}).get("temple_blessing", {}).get("donation", 100))})
-			out.append({"id": "haewon", "text": "원혼 해원(범종 타종)", "hint": "불교 지식 상승"})
+			out.append(_curriculum_action(gs.current_region, "temple", "temple_study", "사찰 법문·경전 수련", "불"))
+			out.append({"id": "blessing", "text": "불가 헌납(7일 가호 · 일 1회)", "disabled": p_used,
+				"hint": "오늘 기원 완료" if p_used else "%d냥 · 불+30" % int(DataDB.overview.get("facilities", {}).get("temple_blessing", {}).get("donation", 100))})
+			out.append({"id": "haewon", "text": "원혼 해원(범종 타종 · 일 1회)", "disabled": w_used,
+				"hint": "오늘 해원 완료" if w_used else "불교 지식 상승 (상한 %d랭크)" % cap_rank("facility_max_rank", 7)})
 			out.append({"id": "shop", "text": "사찰 비록 구매", "hint": ""})
-		"bath":
-			out.append({"id": "bath", "text": "온천욕(피로 완치·질병 치료·3일 버프)", "hint": ""})
+		"bath", "shrine":
+			if fac == "bath":
+				out.append({"id": "bath", "text": "온천욕(피로 완치·질병 치료·3일 버프)", "hint": ""})
+			out.append(_curriculum_action(gs.current_region, "shrine", "shrine_meditate", "선도 명상·조식 수양", "선"))
 		"checkpoint":
 			out.append({"id": "checkpoint_info", "text": "검문 조건 확인", "hint": TravelSystem.checkpoint_block(gs.current_node) if TravelSystem.checkpoint_block(gs.current_node) != "" else "통과 가능"})
 		"drill":
-			out.append({"id": "drill", "text": "병영 군사 훈련", "hint": "%d냥" % drill_cost()})
+			out.append(_curriculum_action(gs.current_region, "drill", "drill", "병영 병법·무예 수련", "병법·사"))
 		"bounty":
 			out.append({"id": "bounty_board", "text": "토벌 현상수배", "hint": "%d건" % gs.bounties.size()})
 		"beacon":
@@ -87,6 +111,14 @@ static func actions(fac: String) -> Array:
 			out.append({"id": "takbon", "text": "판목 탁본 인출", "hint": SideSystems.takbon_can()})
 		"scenic":
 			out.append({"id": "hwacheop", "text": "화첩 기록(진경)", "hint": "%d건 가능" % SideSystems.hwacheop_available().size()})
+			var has_bath := false
+			for nd in DataDB.nodes_in(gs.current_region):
+				var facs: Array = nd.get("facilities", [])
+				if ("bath" in facs) or ("shrine" in facs):
+					has_bath = true
+					break
+			if not has_bath:
+				out.append(_curriculum_action(gs.current_region, "shrine", "shrine_meditate", "명산 선도 명상", "선"))
 		"investigate":
 			out.append({"id": "investigate", "text": "유적 정밀 조사", "hint": ""})
 		"ferry":
@@ -97,17 +129,162 @@ static func actions(fac: String) -> Array:
 
 
 # ------------------------------------------------------------ 시설 서비스
+static func _used_today(key: String) -> bool:
+	return int(GameState.daily_limits.get(key, -1)) == GameState.day()
+
+
+static func _mark_today(key: String) -> void:
+	GameState.daily_limits[key] = GameState.day()
+
+
+static func cap_rank(key: String, fallback: int) -> int:
+	return int(DataDB.overview.get("facilities", {}).get("knowledge_caps", {}).get(key, fallback))
+
+
 static func read_price(k: String) -> int:
 	return int(round(Balance.curve(DataDB.overview.get("facilities", {}).get("bookstore", {}).get("knowledge_book_price", {}), maxi(1, int(GameState.knowledge.get(k, 0))))))
 
 
 static func read_book(k: String) -> String:
 	var gs := GameState
+	if _used_today("book:" + k):
+		return "오늘은 이미 해당 서책을 정독했습니다(내일 다시 가능)."
+	var cap := cap_rank("bookstore_max_rank", 5)
+	if int(gs.knowledge.get(k, 0)) >= cap:
+		return "서점 입문서로는 %d랭크까지만 익힐 수 있습니다(향교·사찰·현장 탐방 필요)." % cap
 	if not gs.spend_money(read_price(k)):
 		return "엽전 부족"
-	gs.add_knowledge_xp(k, int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("bookstore_read", 150)))
+	gs.add_knowledge_xp(k, int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("bookstore_read", 120)), cap)
 	gs.advance_minutes(240)
+	_mark_today("book:" + k)
 	HiddenSystem.rumor_from_book(k)
+	return ""
+
+
+static func lesson_tier_done(reg: String, track: String) -> int:
+	return int(GameState.completed_lessons.get("%s:%s" % [reg, track], 0))
+
+
+static func track_completed_count(track: String) -> int:
+	var total := 0
+	for k in GameState.completed_lessons.keys():
+		if String(k).ends_with(":" + track):
+			total += int(GameState.completed_lessons[k])
+	return total
+
+
+static func _curriculum_entry(reg: String, track: String, tier: int) -> Dictionary:
+	var arr: Array = DataDB.classes_doc.get("curriculum", {}).get(reg, {}).get(track, [])
+	for l in arr:
+		if int(l.get("tier", 0)) == tier:
+			return l
+	return {}
+
+
+static func _curriculum_action(reg: String, track: String, aid: String, fallback_name: String, stat_lbl: String) -> Dictionary:
+	var done_lv := lesson_tier_done(reg, track)
+	if done_lv >= 2:
+		return {"id": aid, "text": "%s (이 권역 수료 완료)" % fallback_name, "disabled": true,
+			"hint": "기초·심화 수료 완료 — 다른 권역에서 새로운 강론을 배울 수 있습니다."}
+	var next_lv := done_lv + 1
+	var entry := _curriculum_entry(reg, track, next_lv)
+	var title := String(entry.get("title", fallback_name))
+	var cost := int(entry.get("cost", 30 if next_lv == 1 else 75))
+	var hrs := int(entry.get("hours", 2 if next_lv == 1 else 4))
+	var xp := int(entry.get("xp", 65 if next_lv == 1 else 95))
+	var used := _used_today(aid)
+	var lv_ko := "기초" if next_lv == 1 else "심화"
+	return {"id": aid, "text": "[%s] %s" % [lv_ko, title], "disabled": used,
+		"hint": "오늘 강론 완료" if used else "%d냥 · %d시간 · %s+%d (상한 %d랭크)" % [cost, hrs, stat_lbl, xp, cap_rank("facility_max_rank", 7)]}
+
+
+static func _take_curriculum_lesson(track: String, aid: String, fallback_cost: int, fallback_hours: int, fallback_xp: int) -> String:
+	var gs := GameState
+	var reg := gs.current_region
+	var done_lv := lesson_tier_done(reg, track)
+	if done_lv >= 2:
+		return "이 권역(%s)의 기초·심화 강론을 모두 수료했습니다. 다른 권역을 방문하세요." % String(DataDB.region_row(reg).get("name", reg))
+	if _used_today(aid):
+		return "오늘은 이미 해당 수련을 마쳤습니다."
+	var next_lv := done_lv + 1
+	var entry := _curriculum_entry(reg, track, next_lv)
+	var cost := int(entry.get("cost", fallback_cost))
+	var hrs := int(entry.get("hours", fallback_hours))
+	var xp := int(entry.get("xp", fallback_xp))
+	var sub_xp := int(entry.get("sub_xp", 0))
+	if not gs.spend_money(cost):
+		return "비용(%d냥) 부족" % cost
+	var cap := cap_rank("facility_max_rank", 7)
+	var xkey := String(entry.get("xp_key", "yu"))
+	if xkey == "class_aff":
+		var aff := String(DataDB.class_row(gs.class_id).get("affinity", "yu"))
+		xkey = aff if aff != "none" else "sa"
+	gs.add_knowledge_xp(xkey, xp, cap)
+	var skey := String(entry.get("sub_xp_key", ""))
+	if skey != "" and sub_xp > 0:
+		gs.add_knowledge_xp(skey, sub_xp, cap)
+	var fat := float(entry.get("fatigue", 0.0))
+	if fat != 0.0:
+		gs.fatigue = clampf(gs.fatigue + fat, 0.0, 100.0)
+	if track == "drill":
+		gs.apply_food_buff({"atk_pct": 0.08, "def_pct": 0.05, "duration_battles": 3})
+	gs.advance_minutes(hrs * 60)
+	_mark_today(aid)
+	gs.completed_lessons["%s:%s" % [reg, track]] = next_lv
+	var lv_ko := "기초" if next_lv == 1 else "심화"
+	var title := String(entry.get("title", track))
+	var summary := String(entry.get("summary", ""))
+	gs.note("【%s %s 수료】 「%s」 — %s" % [String(DataDB.region_row(reg).get("name", reg)), lv_ko, title, summary])
+	var cnt := track_completed_count(track)
+	if cnt >= 2:
+		gs.learn_passive("pas_eq_%s_2" % track)
+	if cnt >= 6:
+		gs.learn_passive("pas_eq_%s_6" % track)
+	return ""
+
+
+static func hyanggyo_study() -> String:
+	return _take_curriculum_lesson("hyanggyo", "hyanggyo_study", 30, 2, 65)
+
+
+static func temple_study() -> String:
+	return _take_curriculum_lesson("temple", "temple_study", 30, 2, 65)
+
+
+static func shrine_meditate() -> String:
+	return _take_curriculum_lesson("shrine", "shrine_meditate", 30, 2, 65)
+
+
+static func city_perform_done(ok: bool) -> String:
+	var gs := GameState
+	if _used_today("city_perform"):
+		return "오늘 도시 풍류 공연은 이미 마쳤습니다."
+	var cfg: Dictionary = DataDB.overview.get("facilities", {}).get("city_perform", {})
+	gs.fatigue = minf(100.0, gs.fatigue + float(cfg.get("fatigue", 12)))
+	gs.advance_minutes(int(cfg.get("hours", 2)) * 60)
+	_mark_today("city_perform")
+	if not ok:
+		gs.note("【도시 공연】 가락이 어긋나 관객들의 큰 박수는 얻지 못했습니다.")
+		gs.stats_changed.emit()
+		return ""
+	var ye_rank := int(gs.party_knowledge().get("ye", 0))
+	var art_cnt := 0
+	for lsid in gs.learned_skills:
+		var sk := DataDB.skill(String(lsid))
+		if sk.has("art_kind") or String(lsid).begins_with("sk_art_"):
+			art_cnt += 1
+	var mon := 120 + gs.rank * 40 + ye_rank * 25 + art_cnt * 30
+	var rep_raw := 45 + gs.rank * 20 + ye_rank * 12 + art_cnt * 18
+	if gs.has_life_passive("pas_ye"):
+		mon = int(round(float(mon) * 1.25))
+		rep_raw = int(round(float(rep_raw) * 1.25))
+	gs.add_money(mon)
+	var rep := gs.add_reputation(rep_raw, gs.current_region, true)
+	gs.add_knowledge_xp("ye", int(cfg.get("ye_xp", 32)), cap_rank("facility_max_rank", 7))
+	for cid in gs.party:
+		CompanionSystem.add_bond(String(cid), 3, "도시 공연")
+	gs.note("【도시 풍류 공연 성공】 엽전 +%d냥 · 명성 +%d (예술 기예 %d종 반영)" % [mon, rep, art_cnt])
+	gs.stats_changed.emit()
 	return ""
 
 
@@ -116,16 +293,7 @@ static func drill_cost() -> int:
 
 
 static func drill() -> String:
-	var gs := GameState
-	if not gs.spend_money(drill_cost()):
-		return "훈련비 부족"
-	var aff := String(DataDB.class_row(gs.class_id).get("affinity", "yu"))
-	gs.add_knowledge_xp(aff if aff != "none" else "sa", 80)
-	gs.apply_food_buff({"atk_pct": 0.08, "def_pct": 0.05, "duration_battles": 3})
-	gs.fatigue = minf(100.0, gs.fatigue + 25.0)
-	gs.advance_minutes(360)
-	gs.note("병영 훈련 — 다음 전투 3회 공격 +8%·방어 +5%")
-	return ""
+	return _take_curriculum_lesson("drill", "drill", 30, 2, 65)
 
 
 static func swap_horse_cost() -> int:
@@ -147,18 +315,22 @@ static func swap_horse() -> String:
 
 static func blessing() -> String:
 	var gs := GameState
+	if _used_today("temple_pray"):
+		return "오늘 불가 헌납·기원은 이미 마쳤습니다."
 	var b: Dictionary = DataDB.overview.get("facilities", {}).get("temple_blessing", {})
 	if not gs.spend_money(int(b.get("donation", 100))):
 		return "헌납금 부족"
+	_mark_today("temple_pray")
 	gs.add_field_status(String(b.get("buff", "BUFF_TEMPLE_GAHO")), float(b.get("days", 7)))
-	gs.add_knowledge_xp("bul", 30)
+	gs.add_knowledge_xp("bul", 30, cap_rank("facility_max_rank", 7))
 	return ""
 
 
 static func haewon_done(ok: bool) -> void:
 	var gs := GameState
+	_mark_today("temple_haewon")
 	if ok:
-		gs.add_knowledge_xp("bul", 60)
+		gs.add_knowledge_xp("bul", 60, cap_rank("facility_max_rank", 7))
 		gs.add_reputation(Balance.quest_reward(maxi(1, gs.rank - 1), "gwana_doc", "rep"), gs.current_region, true)
 		gs.note("원혼이 성불했습니다.")
 	else:

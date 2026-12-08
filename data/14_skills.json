@@ -10,7 +10,8 @@
    "power": 1.0,
    "element": "weapon",
    "affinity": "weapon",
-   "cooldown": 0
+   "cooldown": 0,
+   "desc": "장착 무기로 적 하나를 베어 내리는 기본 공격. (위력 1.00 · 1AP)"
   },
   {
    "id": "sk_eosa_strike",
@@ -21,7 +22,8 @@
    "power": 1.0,
    "element": "weapon",
    "affinity": "weapon",
-   "cooldown": 0
+   "cooldown": 0,
+   "desc": "마패의 기세를 실어 적 하나를 정직하게 베어 냅니다. (위력 1.00 · 1AP)"
   },
   {
    "id": "sk_eosa_double",
@@ -32,7 +34,8 @@
    "power": 1.6,
    "element": "weapon",
    "affinity": "weapon",
-   "cooldown": 0
+   "cooldown": 0,
+   "desc": "양손으로 재빠르게 두 번 베어 높은 피해를 입힙니다. (위력 1.60 · 2AP)"
   },
   {
    "id": "sk_eosa_focus",
@@ -49,7 +52,8 @@
      "atk_pct": 0.25
     },
     "buff_turns": 3
-   }
+   },
+   "desc": "호흡을 가다듬어 3턴간 자신의 공격력을 25% 끌어올립니다. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_eosa_mapae",
@@ -70,7 +74,8 @@
     "stun_kinds": [
      "human"
     ]
-   }
+   },
+   "desc": "암행어사 출두로 적 전체를 위압해 2턴간 공격력을 15% 낮추고 인간형 적을 기절시킵니다. (위력 0.80 · 3AP · 대기 3턴)"
   },
   {
    "id": "sk_mer_strike",
@@ -81,7 +86,8 @@
    "power": 1.0,
    "element": "weapon",
    "affinity": "weapon",
-   "cooldown": 0
+   "cooldown": 0,
+   "desc": "단단한 쇠주판으로 적의 급소를 내려칩니다. (위력 1.00 · 1AP)"
   },
   {
    "id": "sk_mer_coin",
@@ -89,13 +95,15 @@
    "owner": "hero",
    "target": "enemy",
    "ap_cost": 2,
-   "power": 1.5,
+   "power": 1.55,
    "element": "none",
    "affinity": "none",
-   "cooldown": 0,
+   "cooldown": 1,
    "effects": {
-    "money_cost": 10
-   }
+    "money_cost": 10,
+    "def_ignore": 0.15
+   },
+   "desc": "10냥을 흩뿌려 적의 틈을 파고드는 방어 무시(15%) 일격. (위력 1.55 · 2AP · 대기 1턴)"
   },
   {
    "id": "sk_mer_bargain",
@@ -112,7 +120,8 @@
      "def_pct": -0.3
     },
     "buff_turns": 3
-   }
+   },
+   "desc": "예리한 언변과 거래술로 적의 빈틈을 찔러 3턴간 방어력을 30% 깎습니다. (위력 0.60 · 2AP · 대기 3턴)"
   },
   {
    "id": "sk_mer_supply",
@@ -126,7 +135,8 @@
    "cooldown": 3,
    "effects": {
     "heal_pct": 0.3
-   }
+   },
+   "desc": "비상 보따리를 풀어 아군 한 명의 체력을 30% 회복합니다. (2AP · 대기 2턴)"
   },
   {
    "id": "sk_dosa_strike",
@@ -137,7 +147,8 @@
    "power": 1.0,
    "element": "weapon",
    "affinity": "weapon",
-   "cooldown": 0
+   "cooldown": 0,
+   "desc": "도력이 깃든 철선으로 적 하나를 가격합니다. (위력 1.00 · 1AP)"
   },
   {
    "id": "sk_dosa_fire",
@@ -145,10 +156,18 @@
    "owner": "hero",
    "target": "enemy",
    "ap_cost": 2,
-   "power": 1.5,
+   "power": 1.45,
    "element": "fire",
    "affinity": "seon",
-   "cooldown": 0
+   "cooldown": 1,
+   "effects": {
+    "status": {
+     "id": "burn",
+     "turns": 2,
+     "chance": 0.45
+    }
+   },
+   "desc": "화룡 부적을 날려 화염 피해와 함께 45% 확률로 2턴간 화상을 입힙니다. (위력 1.45 · 2AP · 대기 1턴)"
   },
   {
    "id": "sk_dosa_ward",
@@ -166,7 +185,8 @@
      "def_pct": 0.15
     },
     "buff_turns": 3
-   }
+   },
+   "desc": "사방에 부적을 펼쳐 3턴간 아군 전체의 방어력과 내성을 15%씩 높입니다. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_dosa_thunder",
@@ -175,9 +195,17 @@
    "target": "enemies",
    "ap_cost": 3,
    "power": 0.9,
-   "element": "holy",
+   "element": "none",
    "affinity": "seon",
-   "cooldown": 2
+   "cooldown": 2,
+   "effects": {
+    "status": {
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.3
+    }
+   },
+   "desc": "오뢰의 벽력을 불러 적 전체를 타격하고 30% 확률로 1턴 기절시킵니다. (위력 0.90 · 3AP · 대기 3턴)"
   },
   {
    "id": "sk_act_tiger_banish",
@@ -191,7 +219,8 @@
    "cooldown": 3,
    "effects": {
     "def_ignore": 0.25
-   }
+   },
+   "desc": "사인검의 벽사 기운을 실어 적의 방어를 25% 관통하는 일격을 가합니다. (위력 2.00 · 3AP · 대기 2턴)"
   },
   {
    "id": "sk_heojun_heal",
@@ -206,7 +235,8 @@
    "effects": {
     "heal_pct": 0.35,
     "cleanse": true
-   }
+   },
+   "desc": "아군 1명 체력 35% 회복, 상태이상 정화. (2AP · 대기 1턴)"
   },
   {
    "id": "sk_heojun_group",
@@ -220,7 +250,8 @@
    "cooldown": 3,
    "effects": {
     "heal_pct": 0.2
-   }
+   },
+   "desc": "아군 전체 체력 20% 회복. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_jyy_plan",
@@ -237,7 +268,8 @@
      "def_pct": 0.15
     },
     "buff_turns": 3
-   }
+   },
+   "desc": "3턴 방어 +15%. (3AP · 대기 4턴)"
   },
   {
    "id": "sk_yss_volley",
@@ -248,7 +280,8 @@
    "power": 1.1,
    "element": "fire",
    "affinity": "yu",
-   "cooldown": 2
+   "cooldown": 2,
+   "desc": "적 전체에게 위력 1.10 타격. (3AP · 대기 2턴)"
   },
   {
    "id": "sk_samyeong_guard",
@@ -266,7 +299,8 @@
      "def_pct": 0.3
     },
     "buff_turns": 2
-   }
+   },
+   "desc": "2턴 방어 +30%, 도발 2턴. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_seosan_banner",
@@ -283,7 +317,8 @@
      "atk_pct": 0.12
     },
     "buff_turns": 3
-   }
+   },
+   "desc": "3턴 공격 +12%. (3AP · 대기 4턴)"
   },
   {
    "id": "sk_juc_firetalisman",
@@ -294,7 +329,8 @@
    "power": 1.6,
    "element": "fire",
    "affinity": "seon",
-   "cooldown": 0
+   "cooldown": 0,
+   "desc": "적 1명에게 위력 1.60 타격. (2AP)"
   },
   {
    "id": "sk_juc_hex",
@@ -311,7 +347,8 @@
      "def_pct": -0.2
     },
     "buff_turns": 3
-   }
+   },
+   "desc": "3턴 적 방어 -20%. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_nsg_fengshui",
@@ -328,7 +365,8 @@
      "res_all": 0.15
     },
     "buff_turns": 3
-   }
+   },
+   "desc": "3턴 모든 내성 +15%. (3AP · 대기 4턴)"
   },
   {
    "id": "sk_chakho_shot",
@@ -339,7 +377,8 @@
    "power": 1.9,
    "element": "metal",
    "affinity": "none",
-   "cooldown": 1
+   "cooldown": 1,
+   "desc": "적 1명에게 위력 1.90 타격. (3AP · 대기 1턴)"
   },
   {
    "id": "sk_bari_purify",
@@ -353,7 +392,8 @@
    "cooldown": 2,
    "effects": {
     "party_heal_pct": 0.08
-   }
+   },
+   "desc": "적 1명에게 위력 1.30 타격, 아군 전체 체력 8% 회복. (2AP · 대기 2턴)"
   },
   {
    "id": "sk_bari_heal",
@@ -367,7 +407,8 @@
    "cooldown": 2,
    "effects": {
     "heal_pct": 0.25
-   }
+   },
+   "desc": "아군 1명 체력 25% 회복. (2AP · 대기 2턴)"
   },
   {
    "id": "sk_bbs_supply",
@@ -381,7 +422,8 @@
    "cooldown": 2,
    "effects": {
     "heal_pct": 0.18
-   }
+   },
+   "desc": "아군 1명 체력 18% 회복. (2AP · 대기 2턴)"
   },
   {
    "id": "sk_khd_genre",
@@ -399,7 +441,8 @@
     },
     "buff_turns": 3,
     "gauge_boost": 150
-   }
+   },
+   "desc": "3턴 공격 +10%, 행동 게이지 +150. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_syb_danoh",
@@ -417,7 +460,8 @@
      "turns": 1,
      "chance": 0.35
     }
-   }
+   },
+   "desc": "35% 홀림(1턴). (2AP · 대기 3턴)"
   },
   {
    "id": "sk_hjy_song",
@@ -434,7 +478,8 @@
      "speed_pct": 0.15
     },
     "buff_turns": 2
-   }
+   },
+   "desc": "2턴 속도 +15%. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_hgd_clone",
@@ -445,7 +490,8 @@
    "power": 0.8,
    "element": "none",
    "affinity": "seon",
-   "cooldown": 2
+   "cooldown": 2,
+   "desc": "적 전체에게 위력 0.80 타격. (3AP · 대기 2턴)"
   },
   {
    "id": "sk_en_bandit_rush",
@@ -456,7 +502,8 @@
    "power": 1.15,
    "element": "weapon",
    "affinity": "weapon",
-   "cooldown": 0
+   "cooldown": 0,
+   "desc": "적 1명에게 위력 1.15 타격. (2AP)"
   },
   {
    "id": "sk_en_bite",
@@ -474,7 +521,8 @@
      "turns": 2,
      "chance": 0.25
     }
-   }
+   },
+   "desc": "적 1명에게 위력 1.25 타격, 25% 출혈(2턴). (2AP)"
   },
   {
    "id": "sk_en_bleed_slash",
@@ -492,7 +540,8 @@
      "turns": 3,
      "chance": 0.6
     }
-   }
+   },
+   "desc": "적 1명에게 위력 1.00 타격, 60% 출혈(3턴). (2AP)"
   },
   {
    "id": "sk_en_wail",
@@ -510,7 +559,8 @@
      "turns": 2,
      "chance": 0.3
     }
-   }
+   },
+   "desc": "적 전체에게 위력 0.60 타격, 30% 공포(2턴). (3AP)"
   },
   {
    "id": "sk_en_cult_curse",
@@ -528,7 +578,8 @@
      "turns": 3,
      "chance": 0.7
     }
-   }
+   },
+   "desc": "적 1명에게 위력 0.80 타격, 70% 저주(3턴). (2AP)"
   },
   {
    "id": "sk_en_fox_charm",
@@ -546,7 +597,8 @@
      "turns": 2,
      "chance": 0.8
     }
-   }
+   },
+   "desc": "80% 홀림(2턴). (3AP · 대기 3턴)"
   },
   {
    "id": "sk_en_steal_shoes",
@@ -565,7 +617,8 @@
      "turns": 3,
      "chance": 1.0
     }
-   }
+   },
+   "desc": "적 1명에게 위력 0.60 타격, 100% 신발 도둑맞음(3턴), 행동 게이지 -500. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_en_burn_breath",
@@ -583,7 +636,8 @@
      "turns": 2,
      "chance": 0.5
     }
-   }
+   },
+   "desc": "적 전체에게 위력 0.70 타격, 50% 화상(2턴). (3AP)"
   },
   {
    "id": "sk_en_bulgasari_stomp",
@@ -594,7 +648,8 @@
    "power": 0.75,
    "element": "metal",
    "affinity": "seon",
-   "cooldown": 1
+   "cooldown": 1,
+   "desc": "적 전체에게 위력 0.75 타격. (3AP · 대기 1턴)"
   },
   {
    "id": "sk_en_bulgasari_devour",
@@ -611,7 +666,8 @@
      "def_pct": 0.3
     },
     "buff_turns": 3
-   }
+   },
+   "desc": "3턴 방어 +30%. (2AP · 대기 4턴)"
   },
   {
    "id": "sk_en_imugi_tidal",
@@ -629,7 +685,8 @@
      "turns": 2,
      "chance": 0.3
     }
-   }
+   },
+   "desc": "적 전체에게 위력 0.75 타격, 30% 동상(2턴). (3AP · 대기 1턴)"
   },
   {
    "id": "sk_en_sanshin_wrath",
@@ -647,7 +704,8 @@
      "turns": 2,
      "chance": 0.4
     }
-   }
+   },
+   "desc": "적 전체에게 위력 0.75 타격, 40% 공포(2턴). (3AP · 대기 1턴)"
   },
   {
    "id": "sk_en_arang_wail",
@@ -665,7 +723,8 @@
      "turns": 2,
      "chance": 0.5
     }
-   }
+   },
+   "desc": "적 전체에게 위력 0.80 타격, 50% 저주(2턴). (3AP · 대기 1턴)"
   },
   {
    "id": "sk_en_heukryong_eruption",
@@ -683,7 +742,8 @@
      "turns": 2,
      "chance": 0.35
     }
-   }
+   },
+   "desc": "적 전체에게 위력 0.72 타격, 35% 화상(2턴). (3AP · 대기 1턴)"
   },
   {
    "id": "sk_en_yeokcheon_chaos",
@@ -700,7 +760,8 @@
      "def_pct": -0.15
     },
     "buff_turns": 2
-   }
+   },
+   "desc": "적 전체에게 위력 0.85 타격, 2턴 적 방어 -15%. (3AP · 대기 1턴)"
   },
   {
    "id": "sk_pas_gyeonggukjeon",
@@ -719,7 +780,8 @@
       "yu": 1
      }
     }
-   }
+   },
+   "desc": "패시브: 방어 +5% · 지식 유(儒) +1."
   },
   {
    "id": "sk_pas_muyedobo",
@@ -735,7 +797,8 @@
     "passive": {
      "atk_pct": 0.08
     }
-   }
+   },
+   "desc": "패시브: 공격 +8%."
   },
   {
    "id": "sk_pas_hunmin",
@@ -755,7 +818,8 @@
      }
     },
     "field_reputation_gain": 0.1
-   }
+   },
+   "desc": "패시브: 모든 내성 +5% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_evil_repel",
@@ -775,7 +839,8 @@
       "ghost": 0.15
      }
     }
-   }
+   },
+   "desc": "패시브: 모든 내성 +5% · 특효 yokai +15%, ghost +15%."
   },
   {
    "id": "sk_lg_yundo",
@@ -789,7 +854,8 @@
    "cooldown": 0,
    "effects": {
     "field_search_radius_li": 3
-   }
+   },
+   "desc": "필드 특기: 은닉 탐색 반경 +3리."
   },
   {
    "id": "sk_lg_daedong",
@@ -804,7 +870,8 @@
    "effects": {
     "field_search_radius_li": 8,
     "field_route_preview": true
-   }
+   },
+   "desc": "필드 특기: 은닉 탐색 반경 +8리 · route_preview True."
   },
   {
    "id": "sk_cap_yu",
@@ -818,7 +885,8 @@
    "cooldown": 0,
    "effects": {
     "capture_family": "yu"
-   }
+   },
+   "desc": "유교·인간 계열 적 포획 시도. (2AP)"
   },
   {
    "id": "sk_cap_bul",
@@ -832,7 +900,8 @@
    "cooldown": 0,
    "effects": {
     "capture_family": "bul"
-   }
+   },
+   "desc": "불교·원령 계열 적 포획 시도. (2AP)"
   },
   {
    "id": "sk_cap_seon",
@@ -846,7 +915,8 @@
    "cooldown": 0,
    "effects": {
     "capture_family": "seon"
-   }
+   },
+   "desc": "선도·요괴 계열 적 포획 시도. (2AP)"
   },
   {
    "id": "sk_cap_mu",
@@ -860,7 +930,8 @@
    "cooldown": 0,
    "effects": {
     "capture_family": "mu"
-   }
+   },
+   "desc": "mu 계열 적 포획 시도. (2AP)"
   },
   {
    "id": "sk_mt_donkey",
@@ -871,7 +942,11 @@
    "power": 0.0,
    "element": "none",
    "affinity": "none",
-   "cooldown": 0
+   "cooldown": 0,
+   "effects": {
+    "field_carry": 15
+   },
+   "desc": "당나귀 등에 짐을 얹어 일행의 최대 적재량을 +15 늘려 주는 필드 상시 특기."
   },
   {
    "id": "sk_mt_pony",
@@ -885,7 +960,8 @@
    "cooldown": 0,
    "effects": {
     "field_terrain_mountain": 0.75
-   }
+   },
+   "desc": "필드 특기: terrain_mountain 0.75."
   },
   {
    "id": "sk_mt_boat",
@@ -899,7 +975,8 @@
    "cooldown": 0,
    "effects": {
     "field_trade_price": 0.03
-   }
+   },
+   "desc": "필드 특기: trade_price 0.03."
   },
   {
    "id": "sk_mt_junma",
@@ -913,7 +990,8 @@
    "cooldown": 0,
    "effects": {
     "field_stamina_cost": -0.3
-   }
+   },
+   "desc": "필드 특기: stamina_cost -0.3."
   },
   {
    "id": "sk_mt_warhorse",
@@ -924,7 +1002,8 @@
    "power": 1.3,
    "element": "weapon",
    "affinity": "weapon",
-   "cooldown": 3
+   "cooldown": 3,
+   "desc": "필드 특기: 여정 상시 보조 효과."
   },
   {
    "id": "sk_mt_haetae",
@@ -941,7 +1020,8 @@
      "atk_pct": -0.1
     },
     "buff_turns": 2
-   }
+   },
+   "desc": "필드 특기: 여정 상시 보조 효과."
   },
   {
    "id": "sk_mt_cheonma",
@@ -955,7 +1035,8 @@
    "cooldown": 0,
    "effects": {
     "field_fast_travel": true
-   }
+   },
+   "desc": "필드 특기: fast_travel True."
   },
   {
    "id": "sk_mt_white_tiger",
@@ -969,7 +1050,8 @@
    "cooldown": 4,
    "effects": {
     "stun_turns": 1
-   }
+   },
+   "desc": "필드 특기: 여정 상시 보조 효과."
   },
   {
    "id": "sk_cp_03",
@@ -985,7 +1067,8 @@
     "heal_pct": 0.15,
     "cleanse": true
    },
-   "db15": "SKL_COMP_03_ACT"
+   "db15": "SKL_COMP_03_ACT",
+   "desc": "아군 전체 체력 15% 회복, 상태이상 정화. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_04",
@@ -1009,7 +1092,8 @@
      "chance": 0.35
     }
    },
-   "db15": "SKL_COMP_04_ACT"
+   "db15": "SKL_COMP_04_ACT",
+   "desc": "적 전체에게 위력 0.90 타격, 기절 1턴, 35% 공포(2턴), 2턴 적 공격 -15%. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_05",
@@ -1024,7 +1108,8 @@
    "effects": {
     "heal_pct": 0.24
    },
-   "db15": "SKL_COMP_05_ACT"
+   "db15": "SKL_COMP_05_ACT",
+   "desc": "아군 1명 체력 24% 회복. (2AP · 대기 2턴)"
   },
   {
    "id": "sk_cp_06",
@@ -1043,7 +1128,8 @@
     "buff_turns": 3,
     "gauge_boost": 150
    },
-   "db15": "SKL_COMP_06_ACT"
+   "db15": "SKL_COMP_06_ACT",
+   "desc": "3턴 공격 +10%, 행동 게이지 +150. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_07",
@@ -1061,7 +1147,8 @@
     },
     "buff_turns": 3
    },
-   "db15": "SKL_COMP_07_ACT"
+   "db15": "SKL_COMP_07_ACT",
+   "desc": "3턴 공격 +10%. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_08",
@@ -1074,7 +1161,8 @@
    "affinity": "weapon",
    "cooldown": 2,
    "effects": {},
-   "db15": "SKL_COMP_08_ACT"
+   "db15": "SKL_COMP_08_ACT",
+   "desc": "적 전체에게 위력 0.90 타격. (3AP · 대기 2턴)"
   },
   {
    "id": "sk_cp_09",
@@ -1089,7 +1177,8 @@
    "effects": {
     "stun_turns": 1
    },
-   "db15": "SKL_COMP_09_ACT"
+   "db15": "SKL_COMP_09_ACT",
+   "desc": "적 전체에게 위력 0.90 타격, 기절 1턴. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_10",
@@ -1104,7 +1193,8 @@
    "effects": {
     "stun_turns": 1
    },
-   "db15": "SKL_COMP_10_ACT"
+   "db15": "SKL_COMP_10_ACT",
+   "desc": "적 1명에게 위력 1.40 타격, 기절 1턴. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_11",
@@ -1119,7 +1209,8 @@
    "effects": {
     "def_ignore": 0.3
    },
-   "db15": "SKL_COMP_11_ACT"
+   "db15": "SKL_COMP_11_ACT",
+   "desc": "적 전체에게 위력 0.90 타격, 방어 무시 30%. (3AP · 대기 2턴)"
   },
   {
    "id": "sk_cp_12",
@@ -1137,7 +1228,8 @@
     },
     "buff_turns": 3
    },
-   "db15": "SKL_COMP_12_ACT"
+   "db15": "SKL_COMP_12_ACT",
+   "desc": "3턴 방어 +16%. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_14",
@@ -1152,7 +1244,8 @@
    "effects": {
     "def_ignore": 0.3
    },
-   "db15": "SKL_COMP_14_ACT"
+   "db15": "SKL_COMP_14_ACT",
+   "desc": "적 1명에게 위력 1.80 타격, 방어 무시 30%. (3AP · 대기 2턴)"
   },
   {
    "id": "sk_cp_15",
@@ -1165,7 +1258,8 @@
    "affinity": "weapon",
    "cooldown": 1,
    "effects": {},
-   "db15": "SKL_COMP_15_ACT"
+   "db15": "SKL_COMP_15_ACT",
+   "desc": "적 1명에게 위력 1.40 타격. (2AP · 대기 1턴)"
   },
   {
    "id": "sk_cp_17",
@@ -1183,7 +1277,8 @@
     },
     "buff_turns": 3
    },
-   "db15": "SKL_COMP_17_ACT"
+   "db15": "SKL_COMP_17_ACT",
+   "desc": "3턴 방어 +16%. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_19",
@@ -1198,7 +1293,8 @@
    "effects": {
     "heal_pct": 0.15
    },
-   "db15": "SKL_COMP_19_ACT"
+   "db15": "SKL_COMP_19_ACT",
+   "desc": "아군 전체 체력 15% 회복. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_21",
@@ -1211,7 +1307,8 @@
    "affinity": "weapon",
    "cooldown": 1,
    "effects": {},
-   "db15": "SKL_COMP_21_ACT"
+   "db15": "SKL_COMP_21_ACT",
+   "desc": "적 1명에게 위력 1.40 타격. (2AP · 대기 1턴)"
   },
   {
    "id": "sk_cp_22",
@@ -1226,7 +1323,8 @@
    "effects": {
     "heal_pct": 0.15
    },
-   "db15": "SKL_COMP_22_ACT"
+   "db15": "SKL_COMP_22_ACT",
+   "desc": "아군 전체 체력 15% 회복. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_23",
@@ -1245,7 +1343,8 @@
     },
     "buff_turns": 3
    },
-   "db15": "SKL_COMP_23_ACT"
+   "db15": "SKL_COMP_23_ACT",
+   "desc": "3턴 방어 +16%, 모든 내성 +10%. (3AP · 대기 4턴)"
   },
   {
    "id": "sk_cp_24",
@@ -1260,7 +1359,8 @@
    "effects": {
     "stun_turns": 1
    },
-   "db15": "SKL_COMP_24_ACT"
+   "db15": "SKL_COMP_24_ACT",
+   "desc": "적 전체에게 위력 0.90 타격, 기절 1턴. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_25",
@@ -1273,7 +1373,8 @@
    "affinity": "seon",
    "cooldown": 2,
    "effects": {},
-   "db15": "SKL_COMP_25_ACT"
+   "db15": "SKL_COMP_25_ACT",
+   "desc": "적 전체에게 위력 0.90 타격. (3AP · 대기 2턴)"
   },
   {
    "id": "sk_cp_26",
@@ -1286,7 +1387,8 @@
    "affinity": "weapon",
    "cooldown": 1,
    "effects": {},
-   "db15": "SKL_COMP_26_ACT"
+   "db15": "SKL_COMP_26_ACT",
+   "desc": "적 1명에게 위력 1.40 타격. (2AP · 대기 1턴)"
   },
   {
    "id": "sk_cp_27",
@@ -1301,7 +1403,8 @@
    "effects": {
     "def_ignore": 0.3
    },
-   "db15": "SKL_COMP_27_ACT"
+   "db15": "SKL_COMP_27_ACT",
+   "desc": "적 1명에게 위력 1.80 타격, 방어 무시 30%. (3AP · 대기 2턴)"
   },
   {
    "id": "sk_cp_28",
@@ -1316,7 +1419,8 @@
    "effects": {
     "stun_turns": 1
    },
-   "db15": "SKL_COMP_28_ACT"
+   "db15": "SKL_COMP_28_ACT",
+   "desc": "기절 1턴. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_30",
@@ -1335,7 +1439,8 @@
      "chance": 0.35
     }
    },
-   "db15": "SKL_COMP_30_ACT"
+   "db15": "SKL_COMP_30_ACT",
+   "desc": "35% 홀림(2턴). (2AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_31",
@@ -1354,7 +1459,8 @@
     },
     "buff_turns": 3
    },
-   "db15": "SKL_COMP_31_ACT"
+   "db15": "SKL_COMP_31_ACT",
+   "desc": "3턴 방어 +16%, 모든 내성 +10%. (3AP · 대기 4턴)"
   },
   {
    "id": "sk_cp_33",
@@ -1369,7 +1475,8 @@
    "effects": {
     "stun_turns": 1
    },
-   "db15": "SKL_COMP_33_ACT"
+   "db15": "SKL_COMP_33_ACT",
+   "desc": "적 전체에게 위력 0.90 타격, 기절 1턴. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_37",
@@ -1382,7 +1489,8 @@
    "affinity": "seon",
    "cooldown": 2,
    "effects": {},
-   "db15": "SKL_COMP_37_ACT"
+   "db15": "SKL_COMP_37_ACT",
+   "desc": "적 전체에게 위력 0.90 타격. (3AP · 대기 2턴)"
   },
   {
    "id": "sk_cp_38",
@@ -1398,7 +1506,8 @@
     "stun_turns": 1,
     "def_ignore": 0.3
    },
-   "db15": "SKL_COMP_38_ACT"
+   "db15": "SKL_COMP_38_ACT",
+   "desc": "방어 무시 30%, 기절 1턴. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_39",
@@ -1417,7 +1526,8 @@
      "chance": 0.35
     }
    },
-   "db15": "SKL_COMP_39_ACT"
+   "db15": "SKL_COMP_39_ACT",
+   "desc": "적 1명에게 위력 1.80 타격, 35% 출혈(2턴). (3AP · 대기 2턴)"
   },
   {
    "id": "sk_cp_40",
@@ -1438,7 +1548,8 @@
      "chance": 0.35
     }
    },
-   "db15": "SKL_COMP_40_ACT"
+   "db15": "SKL_COMP_40_ACT",
+   "desc": "아군 1명 체력 20% 회복, 상태이상 정화, 35% 화상(2턴). (2AP · 대기 2턴)"
   },
   {
    "id": "sk_cp_41",
@@ -1451,7 +1562,8 @@
    "affinity": "none",
    "cooldown": 2,
    "effects": {},
-   "db15": "SKL_COMP_41_ACT"
+   "db15": "SKL_COMP_41_ACT",
+   "desc": "적 전체에게 위력 0.90 타격. (3AP · 대기 2턴)"
   },
   {
    "id": "sk_cp_43",
@@ -1466,7 +1578,8 @@
    "effects": {
     "stun_turns": 1
    },
-   "db15": "SKL_COMP_43_ACT"
+   "db15": "SKL_COMP_43_ACT",
+   "desc": "적 1명에게 위력 1.40 타격, 기절 1턴. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_44",
@@ -1481,7 +1594,8 @@
    "effects": {
     "def_ignore": 0.3
    },
-   "db15": "SKL_COMP_44_ACT"
+   "db15": "SKL_COMP_44_ACT",
+   "desc": "적 1명에게 위력 1.80 타격, 방어 무시 30%. (3AP · 대기 2턴)"
   },
   {
    "id": "sk_cp_45",
@@ -1494,7 +1608,8 @@
    "affinity": "weapon",
    "cooldown": 1,
    "effects": {},
-   "db15": "SKL_COMP_45_ACT"
+   "db15": "SKL_COMP_45_ACT",
+   "desc": "적 1명에게 위력 1.40 타격. (2AP · 대기 1턴)"
   },
   {
    "id": "sk_cp_46",
@@ -1517,7 +1632,8 @@
      "chance": 0.35
     }
    },
-   "db15": "SKL_COMP_46_ACT"
+   "db15": "SKL_COMP_46_ACT",
+   "desc": "적 1명에게 위력 1.40 타격, 35% 화상(2턴), 2턴 적 방어 -15%. (2AP · 대기 1턴)"
   },
   {
    "id": "sk_cp_47",
@@ -1532,7 +1648,8 @@
    "effects": {
     "stun_turns": 1
    },
-   "db15": "SKL_COMP_47_ACT"
+   "db15": "SKL_COMP_47_ACT",
+   "desc": "적 1명에게 위력 1.40 타격, 기절 1턴. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_48",
@@ -1547,7 +1664,8 @@
    "effects": {
     "stun_turns": 1
    },
-   "db15": "SKL_COMP_48_ACT"
+   "db15": "SKL_COMP_48_ACT",
+   "desc": "적 전체에게 위력 0.90 타격, 기절 1턴. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_49",
@@ -1566,7 +1684,8 @@
     "buff_turns": 2,
     "def_ignore": 0.3
    },
-   "db15": "SKL_COMP_49_ACT"
+   "db15": "SKL_COMP_49_ACT",
+   "desc": "방어 무시 30%, 2턴 적 방어 -15%. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_50",
@@ -1585,7 +1704,8 @@
      "chance": 0.35
     }
    },
-   "db15": "SKL_COMP_50_ACT"
+   "db15": "SKL_COMP_50_ACT",
+   "desc": "35% 중독(2턴). (2AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_51",
@@ -1600,7 +1720,8 @@
    "effects": {
     "stun_turns": 1
    },
-   "db15": "SKL_COMP_51_ACT"
+   "db15": "SKL_COMP_51_ACT",
+   "desc": "기절 1턴. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_52",
@@ -1615,7 +1736,8 @@
    "effects": {
     "stun_turns": 1
    },
-   "db15": "SKL_COMP_52_ACT"
+   "db15": "SKL_COMP_52_ACT",
+   "desc": "기절 1턴. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_53",
@@ -1628,7 +1750,8 @@
    "affinity": "seon",
    "cooldown": 1,
    "effects": {},
-   "db15": "SKL_COMP_53_ACT"
+   "db15": "SKL_COMP_53_ACT",
+   "desc": "적 1명에게 위력 1.40 타격. (2AP · 대기 1턴)"
   },
   {
    "id": "sk_cp_54",
@@ -1644,7 +1767,8 @@
     "heal_pct": 0.21,
     "cleanse": true
    },
-   "db15": "SKL_COMP_54_ACT"
+   "db15": "SKL_COMP_54_ACT",
+   "desc": "아군 전체 체력 21% 회복, 상태이상 정화. (3AP · 대기 5턴)"
   },
   {
    "id": "sk_cp_55",
@@ -1662,7 +1786,8 @@
     },
     "buff_turns": 3
    },
-   "db15": "SKL_COMP_55_ACT"
+   "db15": "SKL_COMP_55_ACT",
+   "desc": "3턴 방어 +16%. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_56",
@@ -1677,7 +1802,8 @@
    "effects": {
     "stun_turns": 1
    },
-   "db15": "SKL_COMP_56_ACT"
+   "db15": "SKL_COMP_56_ACT",
+   "desc": "기절 1턴. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_57",
@@ -1690,7 +1816,8 @@
    "affinity": "weapon",
    "cooldown": 1,
    "effects": {},
-   "db15": "SKL_COMP_57_ACT"
+   "db15": "SKL_COMP_57_ACT",
+   "desc": "적 1명에게 위력 1.40 타격. (2AP · 대기 1턴)"
   },
   {
    "id": "sk_cp_58",
@@ -1703,7 +1830,8 @@
    "affinity": "weapon",
    "cooldown": 2,
    "effects": {},
-   "db15": "SKL_COMP_58_ACT"
+   "db15": "SKL_COMP_58_ACT",
+   "desc": "적 1명에게 위력 1.80 타격. (3AP · 대기 2턴)"
   },
   {
    "id": "sk_cp_59",
@@ -1716,7 +1844,8 @@
    "affinity": "weapon",
    "cooldown": 1,
    "effects": {},
-   "db15": "SKL_COMP_59_ACT"
+   "db15": "SKL_COMP_59_ACT",
+   "desc": "적 1명에게 위력 1.40 타격. (2AP · 대기 1턴)"
   },
   {
    "id": "sk_cp_60",
@@ -1735,7 +1864,8 @@
     },
     "buff_turns": 3
    },
-   "db15": "SKL_COMP_60_ACT"
+   "db15": "SKL_COMP_60_ACT",
+   "desc": "3턴 방어 +16%, 모든 내성 +10%. (3AP · 대기 4턴)"
   },
   {
    "id": "sk_cp_61",
@@ -1748,7 +1878,8 @@
    "affinity": "seon",
    "cooldown": 2,
    "effects": {},
-   "db15": "SKL_COMP_61_ACT"
+   "db15": "SKL_COMP_61_ACT",
+   "desc": "적 1명에게 위력 1.80 타격. (3AP · 대기 2턴)"
   },
   {
    "id": "sk_cp_62",
@@ -1767,7 +1898,8 @@
      "chance": 0.35
     }
    },
-   "db15": "SKL_COMP_62_ACT"
+   "db15": "SKL_COMP_62_ACT",
+   "desc": "적 전체에게 위력 0.90 타격, 35% 홀림(2턴). (3AP · 대기 2턴)"
   },
   {
    "id": "sk_cp_63",
@@ -1786,7 +1918,8 @@
     },
     "buff_turns": 3
    },
-   "db15": "SKL_COMP_63_ACT"
+   "db15": "SKL_COMP_63_ACT",
+   "desc": "아군 전체 체력 15% 회복, 3턴 속도 +13%. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_cp_64",
@@ -1805,7 +1938,8 @@
     },
     "buff_turns": 2
    },
-   "db15": "SKL_COMP_64_ACT"
+   "db15": "SKL_COMP_64_ACT",
+   "desc": "적 1명에게 위력 1.40 타격, 2턴 적 공격 -15%, 방어 -15%. (2AP · 대기 1턴)"
   },
   {
    "id": "sk_cp_65",
@@ -1820,7 +1954,764 @@
    "effects": {
     "def_ignore": 0.3
    },
-   "db15": "SKL_COMP_65_ACT"
+   "db15": "SKL_COMP_65_ACT",
+   "desc": "적 전체에게 위력 0.90 타격, 방어 무시 30%. (3AP · 대기 2턴)"
+  },
+  {
+   "id": "sk_act_gun_shot",
+   "name": "조총 정조준 사격",
+   "owner": "weapon",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.65,
+   "element": "fire",
+   "affinity": "weapon",
+   "cooldown": 1,
+   "effects": {
+    "def_ignore": 0.3
+   },
+   "desc": "화승총에 불씨를 당겨 적의 갑옷을 30% 관통하는 화염 사격을 가합니다. (위력 1.65 · 2AP · 대기 1턴)"
+  },
+  {
+   "id": "sk_act_crossbow_volley",
+   "name": "수노기 연발사",
+   "owner": "weapon",
+   "target": "all_enemies",
+   "ap_cost": 2,
+   "power": 1.05,
+   "element": "metal",
+   "affinity": "weapon",
+   "cooldown": 1,
+   "effects": {
+    "crit_bonus": 0.1
+   },
+   "desc": "대상에게 위력 1.05 타격. (2AP · 대기 1턴)"
+  },
+  {
+   "id": "sk_act_crescent_slash",
+   "name": "언월도 일섬",
+   "owner": "weapon",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.55,
+   "element": "metal",
+   "affinity": "weapon",
+   "cooldown": 1,
+   "effects": {
+    "status": {
+     "id": "bleed",
+     "turns": 2,
+     "chance": 0.7
+    }
+   },
+   "desc": "적 1명에게 위력 1.55 타격, 70% 출혈(2턴). (2AP · 대기 1턴)"
+  },
+  {
+   "id": "sk_en_tiger_roar",
+   "name": "산군 포효",
+   "owner": "enemy",
+   "target": "enemies",
+   "ap_cost": 2,
+   "power": 0.65,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "debuff": {
+     "atk_pct": -0.15
+    },
+    "buff_turns": 2,
+    "status": {
+     "id": "fear",
+     "turns": 2,
+     "chance": 0.35
+    }
+   },
+   "desc": "산군 호랑이의 우렁찬 포효로 아군 전체의 공격력을 낮추고 공포를 겁니다."
+  },
+  {
+   "id": "sk_en_boar_charge",
+   "name": "저돌 맹진",
+   "owner": "enemy",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.45,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "status": {
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.3
+    }
+   },
+   "desc": "육중한 엄니를 앞세워 돌진해 큰 피해와 함께 기절을 유발합니다."
+  },
+  {
+   "id": "sk_en_club_smash",
+   "name": "방망이 강타",
+   "owner": "enemy",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.3,
+   "element": "wood",
+   "affinity": "seon",
+   "cooldown": 2,
+   "effects": {
+    "gauge_push": 250,
+    "status": {
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.25
+    }
+   },
+   "desc": "도깨비 방망이로 내리쳐 행동 게이지를 250 밀어내고 확률적으로 기절시킵니다."
+  },
+  {
+   "id": "sk_en_pirate_net",
+   "name": "투망 투척",
+   "owner": "enemy",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 0.85,
+   "element": "water",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "debuff": {
+     "speed_pct": -0.25
+    },
+    "buff_turns": 2,
+    "gauge_push": 200
+   },
+   "desc": "질긴 그물을 던져 이동·전투 속도를 25% 늦추고 행동 게이지를 200 밀어냅니다."
+  },
+  {
+   "id": "sk_en_iron_shell",
+   "name": "철갑 응집",
+   "owner": "enemy",
+   "target": "self",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "metal",
+   "affinity": "none",
+   "cooldown": 3,
+   "effects": {
+    "buff": {
+     "def_pct": 0.35
+    },
+    "buff_turns": 3
+   },
+   "desc": "무쇠 파편을 몸에 두르며 3턴간 방어력을 35% 끌어올립니다."
+  },
+  {
+   "id": "sk_en_frost_wave",
+   "name": "혹한 파동",
+   "owner": "enemy",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 0.75,
+   "element": "water",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "status": {
+     "id": "frost",
+     "turns": 2,
+     "chance": 0.35
+    }
+   },
+   "desc": "살을 에는 냉기를 흩뿌려 전체 피해와 함께 동상을 유발합니다."
+  },
+  {
+   "id": "sk_en_flame_surge",
+   "name": "화산 열파",
+   "owner": "enemy",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 0.8,
+   "element": "fire",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "status": {
+     "id": "burn",
+     "turns": 2,
+     "chance": 0.4
+    }
+   },
+   "desc": "용암의 뜨거운 열기를 뿜어 아군 전체에게 화상 위험을 안깁니다."
+  },
+  {
+   "id": "sk_en_poison_fang",
+   "name": "독니 물기",
+   "owner": "enemy",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.15,
+   "element": "wood",
+   "affinity": "none",
+   "cooldown": 1,
+   "effects": {
+    "status": {
+     "id": "poison",
+     "turns": 3,
+     "chance": 0.55
+    }
+   },
+   "desc": "독이 묻은 송곳니로 물어 3턴간 지속되는 중독을 입힙니다."
+  },
+  {
+   "id": "sk_en_pickpocket",
+   "name": "소매치기 기습",
+   "owner": "enemy",
+   "target": "enemy",
+   "ap_cost": 1,
+   "power": 1.05,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 1,
+   "effects": {
+    "gauge_push": 200
+   },
+   "desc": "허점을 찔러 잽싸게 치고 빠지며 대상의 행동 게이지를 200 늦춥니다."
+  },
+  {
+   "id": "sk_en_stone_slam",
+   "name": "석인 강타",
+   "owner": "enemy",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.35,
+   "element": "earth",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "def_ignore": 0.2
+   },
+   "desc": "무거운 화강암 주먹으로 갑옷을 20% 뚫는 묵직한 타격을 가합니다."
+  },
+  {
+   "id": "sk_en_cavalry_raid",
+   "name": "기마 돌격",
+   "owner": "enemy",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 0.85,
+   "element": "metal",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "status": {
+     "id": "bleed",
+     "turns": 2,
+     "chance": 0.35
+    }
+   },
+   "desc": "준마를 몰아 아군 진영을 휩쓸며 35% 확률로 출혈을 남깁니다."
+  },
+  {
+   "id": "sk_en_shadow_gaze",
+   "name": "어둑시니 응시",
+   "owner": "enemy",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.1,
+   "element": "yin",
+   "affinity": "seon",
+   "cooldown": 2,
+   "effects": {
+    "status": {
+     "id": "curse",
+     "turns": 2,
+     "chance": 0.45
+    }
+   },
+   "desc": "거대해지는 어둠의 시선으로 대상을 짓눌러 2턴간 저주를 겁니다."
+  },
+  {
+   "id": "sk_art_arirang_lament",
+   "name": "아리랑 애원가",
+   "owner": "hero",
+   "art_kind": "song",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 3,
+   "effects": {
+    "party_heal_pct": 0.15,
+    "gauge_boost": 120
+   },
+   "desc": "[예·노래] 아리랑 가락을 읊어 아군 전체 HP를 15% 회복하고 행동 게이지를 120 끌어올립니다. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_art_pansori_cry",
+   "name": "판소리 득음 일갈",
+   "owner": "hero",
+   "art_kind": "song",
+   "target": "enemies",
+   "ap_cost": 2,
+   "power": 0.95,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "debuff": {
+     "def_pct": -0.15
+    },
+    "buff_turns": 2
+   },
+   "desc": "[예·노래] 폭포를 가르는 득음의 사자후로 적 전체를 타격(0.95)하고 2턴간 방어력을 15% 낮춥니다. (2AP · 대기 2턴)"
+  },
+  {
+   "id": "sk_art_seodo_chant",
+   "name": "서도소리 수심가",
+   "owner": "hero",
+   "art_kind": "song",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.15,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "status": {
+     "id": "charm",
+     "turns": 1,
+     "chance": 0.45
+    }
+   },
+   "desc": "[예·노래] 애절한 서도 가락으로 적 하나를 흔들어 타격(1.15)하고 45% 확률로 1턴 홀립니다. (2AP · 대기 2턴)"
+  },
+  {
+   "id": "sk_art_gayageum_wave",
+   "name": "가야금 산조 파동",
+   "owner": "hero",
+   "art_kind": "song",
+   "target": "enemies",
+   "ap_cost": 2,
+   "power": 0.85,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "gauge_push": 180
+   },
+   "desc": "[예·노래] 우륵의 가야금 파동으로 적 전체를 타격(0.85)하고 행동 게이지를 180 밀어냅니다. (2AP · 대기 2턴)"
+  },
+  {
+   "id": "sk_art_jongmyo_ode",
+   "name": "종묘 아악 합주",
+   "owner": "hero",
+   "art_kind": "song",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 4,
+   "effects": {
+    "party_heal_pct": 0.2,
+    "buff": {
+     "atk_pct": 0.2,
+     "def_pct": 0.2
+    },
+    "buff_turns": 3
+   },
+   "desc": "[예·노래] 웅장한 종묘제례악 장단으로 아군 전체 HP 20% 회복 및 3턴간 공격·방어를 20% 높입니다. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_art_tightrope_step",
+   "name": "어름산이 줄타기 춤",
+   "owner": "hero",
+   "art_kind": "dance",
+   "target": "self",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 3,
+   "effects": {
+    "buff": {
+     "speed_pct": 0.2
+    },
+    "buff_turns": 3,
+    "gauge_boost": 220
+   },
+   "desc": "[예·춤] 외줄 위를 내닫는 재주 몸놀림으로 3턴간 속도 +20%, 행동 게이지를 220 즉시 얻습니다. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_art_mask_satire",
+   "name": "관노 탈춤 풍자",
+   "owner": "hero",
+   "art_kind": "dance",
+   "target": "enemies",
+   "ap_cost": 2,
+   "power": 0.7,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "debuff": {
+     "atk_pct": -0.2
+    },
+    "buff_turns": 2
+   },
+   "desc": "[예·춤] 강릉 관노탈의 익살 춤사위로 적 전체를 조롱하며 타격(0.70)해 2턴간 공격력을 20% 낮춥니다. (2AP · 대기 2턴)"
+  },
+  {
+   "id": "sk_art_ganggang_circle",
+   "name": "강강술래 원무",
+   "owner": "hero",
+   "art_kind": "dance",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 4,
+   "effects": {
+    "cleanse": true,
+    "buff": {
+     "atk_pct": 0.15,
+     "speed_pct": 0.15
+    },
+    "buff_turns": 3
+   },
+   "desc": "[예·춤] 둥근 달빛 원무로 아군 전체의 상태이상을 해제하고 3턴간 공격·속도를 15% 높입니다. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_art_talchum_step",
+   "name": "탈춤 쾌지나 칭칭",
+   "owner": "hero",
+   "art_kind": "dance",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.5,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 1,
+   "effects": {
+    "gauge_boost": 150
+   },
+   "desc": "[예·춤] 하회탈의 신명 나는 어깨춤으로 적 하나를 힘차게 타격(1.50)하고 행동 게이지를 150 얻습니다. (2AP · 대기 1턴)"
+  },
+  {
+   "id": "sk_art_sword_dance",
+   "name": "진주 검무 연참",
+   "owner": "hero",
+   "art_kind": "dance",
+   "target": "enemy",
+   "ap_cost": 3,
+   "power": 1.95,
+   "element": "weapon",
+   "affinity": "weapon",
+   "cooldown": 2,
+   "effects": {
+    "def_ignore": 0.2
+   },
+   "desc": "[예·춤] 화려한 쌍검 춤사위로 방어를 20% 꿰뚫어 적 하나에게 치명적인 연격을 가합니다. (위력 1.95 · 3AP · 대기 2턴)"
+  },
+  {
+   "id": "sk_awk_yisunsin",
+   "name": "명량 학익포진",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.25,
+   "element": "fire",
+   "affinity": "yu",
+   "cooldown": 3,
+   "effects": {
+    "debuff": {
+     "def_pct": -0.2
+    },
+    "buff_turns": 2
+   },
+   "desc": "[각성] 이순신의 일제 포격으로 적 전체 타격(1.25) 및 2턴 방어 -20%. (3AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_jeongyakyong",
+   "name": "다산 경세거중",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "yu",
+   "cooldown": 3,
+   "effects": {
+    "party_heal_pct": 0.14,
+    "buff": {
+     "atk_pct": 0.18,
+     "def_pct": 0.18
+    },
+    "buff_turns": 3
+   },
+   "desc": "[각성] 정밀한 계책으로 아군 전체 HP 14% 회복 + 3턴 공격·방어 +18%. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_heojun",
+   "name": "동의보감 회춘침",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "water",
+   "affinity": "yu",
+   "cooldown": 3,
+   "effects": {
+    "party_heal_pct": 0.24,
+    "cleanse": true
+   },
+   "desc": "[각성] 금침 의술로 아군 전체 상태이상 해제 + HP 24% 회복. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_hwangjini",
+   "name": "만월 현학금곡",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 2,
+   "power": 1.05,
+   "element": "none",
+   "affinity": "yu",
+   "cooldown": 2,
+   "effects": {
+    "status": {
+     "id": "charm",
+     "turns": 1,
+     "chance": 0.55
+    },
+    "gauge_push": 160
+   },
+   "desc": "[각성] 청아한 거문고 음율로 적 전체 타격(1.05) + 55% 홀림 + 게이지 160 감소. (2AP · 대기 2턴)"
+  },
+  {
+   "id": "sk_awk_kimhongdo",
+   "name": "신선도 일필기세",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "yu",
+   "cooldown": 3,
+   "effects": {
+    "buff": {
+     "atk_pct": 0.22,
+     "speed_pct": 0.15
+    },
+    "buff_turns": 3,
+    "gauge_boost": 150
+   },
+   "desc": "[각성] 거침없는 붓놀림으로 3턴 아군 공격 +22%·속도 +15%·게이지 +150. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_sinyunbok",
+   "name": "월하 미인 유혹",
+   "owner": "companion",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.45,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "status": {
+     "id": "charm",
+     "turns": 2,
+     "chance": 0.65
+    }
+   },
+   "desc": "[각성] 매혹적인 달빛 붓선으로 적 하나 타격(1.45) + 65% 확률로 2턴 홀림. (2AP · 대기 2턴)"
+  },
+  {
+   "id": "sk_awk_kimjeonghui",
+   "name": "추사 세한금석파",
+   "owner": "companion",
+   "target": "enemy",
+   "ap_cost": 3,
+   "power": 1.85,
+   "element": "earth",
+   "affinity": "yu",
+   "cooldown": 3,
+   "effects": {
+    "def_ignore": 0.3
+   },
+   "desc": "[각성] 비석을 쪼개는 추사체 기운으로 방어 30% 관통 일격(1.85). (3AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_jangyeongsil",
+   "name": "혼천의 천벌격",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.3,
+   "element": "metal",
+   "affinity": "yu",
+   "cooldown": 3,
+   "effects": {
+    "def_ignore": 0.2
+   },
+   "desc": "[각성] 정밀한 천체 계산 기관 포격으로 방어 20% 무시 적 전체 타격(1.30). (3AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_samyeong",
+   "name": "금란가사 대자비진",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0.0,
+   "element": "holy",
+   "affinity": "bul",
+   "cooldown": 4,
+   "effects": {
+    "party_heal_pct": 0.18,
+    "buff": {
+     "def_pct": 0.3,
+     "res_all": 0.25
+    },
+    "buff_turns": 3
+   },
+   "desc": "[각성] 승군의 대호법 결계로 아군 전체 HP 18% 회복 + 3턴 방어 +30%·저항 +25%. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_awk_jeonuchi",
+   "name": "구미호 천서 분신술",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.2,
+   "element": "fire",
+   "affinity": "seon",
+   "cooldown": 3,
+   "effects": {
+    "status": {
+     "id": "burn",
+     "turns": 2,
+     "chance": 0.65
+    }
+   },
+   "desc": "[각성] 천서 둔갑 분신술로 적 전체를 혼란과 화염(1.20 · 65% 화상)으로 휩쌉니다. (3AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_honggildong",
+   "name": "율도 팔도 분신참",
+   "owner": "companion",
+   "target": "enemy",
+   "ap_cost": 3,
+   "power": 2.05,
+   "element": "wind",
+   "affinity": "seon",
+   "cooldown": 3,
+   "effects": {
+    "gauge_boost": 220
+   },
+   "desc": "[각성] 여덟 홍길동의 합동 쾌검 일격(2.05) + 시전자 게이지 +220. (3AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_chunhyang",
+   "name": "일편단심 백절참",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "yu",
+   "cooldown": 3,
+   "effects": {
+    "cleanse": true,
+    "buff": {
+     "atk_pct": 0.2,
+     "def_pct": 0.15
+    },
+    "buff_turns": 3
+   },
+   "desc": "[각성] 백절불굴의 기개로 아군 전체 상태이상 해제 + 3턴 공격 +20%·방어 +15%. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_simcheong",
+   "name": "인당수 연화 청수",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "water",
+   "affinity": "yu",
+   "cooldown": 3,
+   "effects": {
+    "party_heal_pct": 0.25,
+    "buff": {
+     "res_all": 0.2
+    },
+    "buff_turns": 3
+   },
+   "desc": "[각성] 연화봉의 가호로 아군 전체 HP 25% 회복 + 3턴 모든 내성 +20%. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_cheoyong",
+   "name": "처용가 벽사진경무",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.35,
+   "element": "holy",
+   "affinity": "seon",
+   "cooldown": 3,
+   "effects": {
+    "stun_turns": 1,
+    "stun_kinds": [
+     "ghost",
+     "yokai"
+    ],
+    "debuff": {
+     "atk_pct": -0.2
+    },
+    "buff_turns": 2
+   },
+   "desc": "[각성] 역신을 물리는 처용 가무로 적 전체 타격(1.35) + 원령·요괴 기절 + 공격 -20%. (3AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_bari",
+   "name": "서천 생명수 대부활",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0.0,
+   "element": "holy",
+   "affinity": "seon",
+   "cooldown": 4,
+   "effects": {
+    "party_heal_pct": 0.3,
+    "cleanse": true,
+    "death_ward": {
+     "turns": 2
+    }
+   },
+   "desc": "[각성] 서천 생명수로 아군 전체 상태이상 해제 + HP 30% 회복 + 2턴 불사 보호. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_awk_simbang",
+   "name": "설문대 큰굿 소용돌이",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.35,
+   "element": "wind",
+   "affinity": "seon",
+   "cooldown": 3,
+   "effects": {
+    "gauge_push": 200,
+    "status": {
+     "id": "fear",
+     "turns": 1,
+     "chance": 0.5
+    }
+   },
+   "desc": "[각성] 한라산과 백록담 바람굿으로 적 전체 타격(1.35) + 게이지 -200 + 50% 공포. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_pas_her_113",
@@ -1840,7 +2731,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +3% · 지식 유(儒) +2, 사(史) +1."
   },
   {
    "id": "sk_pas_her_124",
@@ -1859,7 +2751,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +4% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_132",
@@ -1878,7 +2771,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +3% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_144",
@@ -1897,7 +2791,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +3% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_national_gyujanggak",
@@ -1916,7 +2811,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +3% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_n001",
@@ -1935,7 +2831,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +4% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_n005",
@@ -1954,7 +2851,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +2% · 지식 선(仙) +1."
   },
   {
    "id": "sk_pas_her_n012",
@@ -1973,7 +2871,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +2% · 지식 유(儒) +1."
   },
   {
    "id": "sk_pas_her_n015",
@@ -1992,7 +2891,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +2% · 지식 선(仙) +1."
   },
   {
    "id": "sk_pas_her_n027",
@@ -2011,7 +2911,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +3% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_n028",
@@ -2030,7 +2931,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +3% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_n036",
@@ -2049,7 +2951,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +3% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_n069",
@@ -2068,7 +2971,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +3% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_n070",
@@ -2087,7 +2991,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +2% · 지식 유(儒) +1."
   },
   {
    "id": "sk_pas_her_n104",
@@ -2106,7 +3011,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +5% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_n148",
@@ -2125,7 +3031,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +5% · 지식 불(佛) +2."
   },
   {
    "id": "sk_pas_her_n152",
@@ -2144,7 +3051,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +3% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_n191",
@@ -2163,7 +3071,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +2% · 지식 유(儒) +1."
   },
   {
    "id": "sk_pas_her_n208",
@@ -2182,7 +3091,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +4% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_n209",
@@ -2201,7 +3111,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +5% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_n213",
@@ -2220,7 +3131,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +4% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_n234",
@@ -2239,7 +3151,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +2% · 지식 선(仙) +1."
   },
   {
    "id": "sk_pas_her_n273",
@@ -2258,7 +3171,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +2% · 지식 선(仙) +1."
   },
   {
    "id": "sk_pas_her_n288",
@@ -2277,7 +3191,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +4% · 지식 선(仙) +2."
   },
   {
    "id": "sk_pas_her_n313",
@@ -2296,7 +3211,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +2% · 지식 유(儒) +1."
   },
   {
    "id": "sk_pas_her_n327",
@@ -2315,7 +3231,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +4% · 지식 불(佛) +2."
   },
   {
    "id": "sk_pas_her_n355",
@@ -2334,7 +3251,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +2% · 지식 유(儒) +1."
   },
   {
    "id": "sk_pas_her_n368",
@@ -2353,7 +3271,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +3% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_n389",
@@ -2372,7 +3291,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +2% · 지식 선(仙) +1."
   },
   {
    "id": "sk_pas_her_n394",
@@ -2391,7 +3311,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +2% · 지식 유(儒) +1."
   },
   {
    "id": "sk_pas_her_n417",
@@ -2410,7 +3331,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +1% · 지식 유(儒) +1."
   },
   {
    "id": "sk_pas_her_n420",
@@ -2429,7 +3351,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +1% · 지식 선(仙) +1."
   },
   {
    "id": "sk_pas_her_n421",
@@ -2448,7 +3371,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +1% · 지식 유(儒) +1."
   },
   {
    "id": "sk_pas_her_n425",
@@ -2467,7 +3391,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +1% · 지식 유(儒) +1."
   },
   {
    "id": "sk_pas_her_n432",
@@ -2486,7 +3411,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +3% · 지식 유(儒) +2."
   },
   {
    "id": "sk_pas_her_n437",
@@ -2505,7 +3431,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +1% · 지식 유(儒) +1."
   },
   {
    "id": "sk_pas_her_n440",
@@ -2524,7 +3451,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +1% · 지식 선(仙) +1."
   },
   {
    "id": "sk_pas_her_n441",
@@ -2543,7 +3471,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +1% · 지식 유(儒) +1."
   },
   {
    "id": "sk_pas_her_n445",
@@ -2562,7 +3491,8 @@
      }
     }
    },
-   "generated": "heritage"
+   "generated": "heritage",
+   "desc": "패시브: 방어 +1% · 지식 유(儒) +1."
   },
   {
    "id": "sk_mt_heonma",
@@ -2577,7 +3507,8 @@
    "effects": {
     "gauge_boost": 300
    },
-   "generated": "content2"
+   "generated": "content2",
+   "desc": "필드 특기: 여정 상시 보조 효과."
   },
   {
    "id": "sk_mt_joun",
@@ -2595,7 +3526,8 @@
      "turns": 2
     }
    },
-   "generated": "content2"
+   "generated": "content2",
+   "desc": "필드 특기: 여정 상시 보조 효과."
   },
   {
    "id": "sk_cp_jeju_simbang",
@@ -2614,7 +3546,8 @@
      "turns": 2
     }
    },
-   "generated": "content2"
+   "generated": "content2",
+   "desc": "아군 전체 체력 18% 회복, 2턴 방어 +12%, turns +2. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_gyeonhwon_roar",
@@ -2627,7 +3560,8 @@
    "affinity": "seon",
    "cooldown": 3,
    "effects": {},
-   "generated": "override"
+   "generated": "override",
+   "desc": "적 전체에게 위력 1.60 타격. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_doseon_bibo",
@@ -2642,7 +3576,8 @@
    "effects": {
     "heal_pct": 0.16
    },
-   "generated": "override"
+   "generated": "override",
+   "desc": "아군 전체 체력 16% 회복. (3AP · 대기 4턴)"
   },
   {
    "id": "sk_ondal_shield",
@@ -2660,7 +3595,8 @@
     },
     "buff_turns": 3
    },
-   "generated": "override"
+   "generated": "override",
+   "desc": "3턴 방어 +16%. (3AP · 대기 4턴)"
   },
   {
    "id": "sk_joheon_righteous",
@@ -2675,7 +3611,8 @@
    "effects": {
     "heal_pct": 0.14
    },
-   "generated": "override"
+   "generated": "override",
+   "desc": "아군 전체 체력 14% 회복. (3AP · 대기 4턴)"
   },
   {
    "id": "sk_toegye_gyeong",
@@ -2690,7 +3627,8 @@
    "effects": {
     "heal_pct": 0.16
    },
-   "generated": "override"
+   "generated": "override",
+   "desc": "아군 전체 체력 16% 회복. (3AP · 대기 4턴)"
   },
   {
    "id": "sk_kimyushin_hwarang",
@@ -2703,7 +3641,8 @@
    "affinity": "yu",
    "cooldown": 3,
    "effects": {},
-   "generated": "override"
+   "generated": "override",
+   "desc": "적 1명에게 위력 1.60 타격. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_yulgok_ipji",
@@ -2718,7 +3657,8 @@
    "effects": {
     "heal_pct": 0.16
    },
-   "generated": "override"
+   "generated": "override",
+   "desc": "아군 전체 체력 16% 회복. (3AP · 대기 4턴)"
   },
   {
    "id": "sk_sejong_hunmin",
@@ -2733,7 +3673,8 @@
    "effects": {
     "heal_pct": 0.18
    },
-   "generated": "override"
+   "generated": "override",
+   "desc": "아군 전체 체력 18% 회복. (3AP · 대기 4턴)"
   },
   {
    "id": "sk_kimjongseo_sixforts",
@@ -2751,7 +3692,8 @@
     },
     "buff_turns": 3
    },
-   "generated": "override"
+   "generated": "override",
+   "desc": "3턴 방어 +22%. (3AP · 대기 4턴)"
   }
  ]
 }

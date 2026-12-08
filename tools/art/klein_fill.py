@@ -35,6 +35,7 @@ LOG = ROOT / "assets" / "_drafts" / "klein_fill.log"
 # 종류 → (생성 크기, 저장 크기, 배경 제거 모델 또는 None)
 KIND = {
     "illust": ((1920, 1088), (1920, 1080), None),
+    "scene": ((1536, 864), (1920, 1080), None),
     "portrait": ((832, 1040), (640, 800), "BiRefNet_toonout"),
     "minigame": ((1024, 1024), (1024, 1024), None),
     "parallax": ((1920, 720), (1920, 720), "BiRefNet-general"),
@@ -91,6 +92,14 @@ STYLE = {   # 덮어쓴 주제에 붙이는 화풍(앵커: 밝은 셀 채색 일
               "strictly pre-modern Joseon setting: no electric poles, no glass windows, no railways, no signboards with letters, no bicycles, no modern objects, "
               "only a few figures in focus, no modern clothing, no suits, no Western armor, no modern buildings, "
               "no text, no letters, no speech bubbles, no frames, no UI.",
+    "illust_still": "High-quality mobile game story event illustration, clean line art and vivid cel shading, bright saturated palette, "
+                    "cinematic wide 16:9 atmospheric composition in pre-modern Joseon-era Korea, NO PEOPLE, no human figures, "
+                    "focus strictly on authentic traditional Korean cultural artifacts, folk props, seasonal customs, wooden architecture and nature scenery, "
+                    "no modern objects, no text, no letters, no calligraphy, no speech bubbles, no UI, borderless full-bleed.",
+    "scene": "Clean wide architectural landscape illustration, crisp line art and vivid cel shading, bright saturated palette, "
+             "eye-level establishing shot in pre-modern Joseon-era Korea, open ground or stone courtyard in the foreground, "
+             "authentic traditional Korean hanok wood and curved grey tiled-roof architecture, peaceful nature and clear sky, "
+             "borderless full-bleed scenery extending cleanly to every edge.",
 }
 KEEP = set(json.loads(OVERRIDE.read_text(encoding="utf-8")).get("_keep", [])) if OVERRIDE.exists() else set()   # 사람이 고른 그림 — --redo-override 에서도 안 건드림
 OVERRIDDEN = set()   # 영어 주제로 덮어쓴 path — --redo-override 대상
@@ -106,7 +115,12 @@ def prompts():
                     out[r["path"]] = r["prompt"]
                     sub = (ov.get(r.get("kind", "")) or {}).get(r.get("id", ""))
                     if sub:
-                        out[r["path"]] = f"{sub}. {STYLE.get(r['kind'], '')}"
+                        style_key = r["kind"]
+                        if style_key == "illust" and str(r.get("id", "")).startswith(
+                            ("ill_sesi_", "ill_exp_cluster_", "ill_heritage_obj_", "ill_craft_", "ill_yasa_")
+                        ):
+                            style_key = "illust_still"
+                        out[r["path"]] = f"{sub}. {STYLE.get(style_key, '')}"
                         OVERRIDDEN.add(r["path"])
     return out
 

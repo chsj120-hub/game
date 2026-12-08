@@ -215,7 +215,7 @@ func refresh() -> void:
 				var cnt := gs.count(sid)
 				var sp := TradeSystem.sell_price(sid)
 				var fresh := " · 신선 %d%%" % int(gs.freshness[sid]) if gs.freshness.has(sid) else ""
-				var txt := "%s ×%d — 개당 %d냥%s" % [DataDB.display_name(sid), cnt, sp, fresh]
+				var txt := "%s ×%d — 개당 %d냥%s" % [gs.item_display_name(sid), cnt, sp, fresh]
 				if DataDB.sheet_of(sid) == "03_specialties.json:specialties":
 					var sm := TradeSystem.saturation_mult(sid)
 					if sm < 0.999:
@@ -237,7 +237,7 @@ func refresh() -> void:
 				var r := DataDB.get_row(sid)
 				var usable := r.has("effect") or r.has("satiety")
 				var fresh := " · 신선 %d%%" % int(gs.freshness[sid]) if gs.freshness.has(sid) else ""
-				var txt := "[%d등급] %s ×%d%s\n%s" % [int(r.get("tier", 1)), r.get("name", sid), gs.count(sid), fresh, "사용 가능" if usable else "무게 %.1f" % gs.item_weight(sid)]
+				var txt := "[%d등급] %s ×%d%s\n%s" % [int(r.get("tier", 1)), gs.item_display_name(sid), gs.count(sid), fresh, "사용 가능" if usable else "무게 %.1f" % gs.item_weight(sid)]
 				_add_cell(sid, txt, not usable, func():
 					CraftingSystem.use_consumable(sid)
 					refresh())

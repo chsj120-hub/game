@@ -250,18 +250,90 @@ func _open_picker(post: String) -> void:
 	pick_layer.move_to_front()
 
 
+func _open_gift_picker(cid: String) -> void:
+	pick_title.text = "%s에게 선물 건네기 (현재 친밀도 %d/100)" % [DataDB.display_name(cid), CompanionSystem.bond_of(cid)]
+	for c in pick_list.get_children():
+		c.queue_free()
+	var gs := GameState
+	for raw_id in gs.inventory.keys():
+		var iid := String(raw_id)
+		if int(gs.inventory[raw_id]) <= 0 or not CompanionSystem.is_gift_item(iid):
+			continue
+		var pv := CompanionSystem.gift_bond_preview(cid, iid)
+		var tag := " ★선호" if bool(pv["matched"]) else ""
+		var b := Button.new()
+		b.text = "%s ×%d%s — 친밀도 +%d" % [gs.item_display_name(iid), int(gs.inventory[raw_id]), tag, int(pv["final"])]
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size = Vector2(720, 42)
+		b.pressed.connect(func():
+			var err := CompanionSystem.give_gift(cid, iid, false)
+			if err != "":
+				GameState.note(err)
+			pick_layer.hide()
+			refresh())
+		pick_list.add_child(b)
+	if pick_list.get_child_count() == 0:
+		var l := Label.new()
+		l.text = "선물 가능한 아이템(선물·풍미 소모품·특산물)이 없습니다."
+		pick_list.add_child(l)
+	pick_layer.show()
+	pick_layer.move_to_front()
+
+
+func _open_skill_picker(cid: String) -> void:
+	pick_title.text = "%s 전투 협공 기술 선택 (1종 장착)" % DataDB.display_name(cid)
+	for c in pick_list.get_children():
+		c.queue_free()
+	var cur := CompanionSystem.selected_skill(cid)
+	for raw_sid in CompanionSystem.skills_of(cid):
+		var sid := String(raw_sid)
+		var sk := DataDB.skill(sid)
+		var b := Button.new()
+		b.text = "%s%s [%dAP] — %s" % ["✔ " if sid == cur else "", String(sk.get("name", sid)), int(sk.get("ap_cost", 1)), String(sk.get("desc", ""))]
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size = Vector2(760, 44)
+		b.pressed.connect(func():
+			CompanionSystem.set_selected_skill(cid, sid)
+			pick_layer.hide()
+			refresh())
+		pick_list.add_child(b)
+	pick_layer.show()
+	pick_layer.move_to_front()
+
+
 func _add_party_row(cid: String, here: bool) -> void:
 	var row := DataDB.get_row(cid)
 	var ct := CompanionSystem.tier_of(cid)
 	var star := int(GameState.companions.get(cid, {}).get("star", 1))
 	var bond := CompanionSystem.bond_of(cid)
+	var awk := CompanionSystem.is_awakened(cid)
+	var sig_name := String(row.get("signature_item", ""))
+	var sig_txt := ""
+	if sig_name != "":
+		sig_txt = "\n★ 전용 유물: %s [활성]" % sig_name if awk else "\n🔒 전용 유물: %s (친밀도 50 인연 퀘스트)" % sig_name
 	var cb_: Variant = row.get("carry_bonus", row.get("capture_profile", {}).get("companion_bonuses", {}).get("carry", 0))
 	var nq := CompanionSystem.next_promotion(cid)
 	var nxt := "최고 등급" if nq.is_empty() else "승급: %s (%s)" % [String(nq["name"]), CompanionSystem.promotion_lock(cid, nq) if CompanionSystem.promotion_lock(cid, nq) != "" else "퀘스트 수락 가능"]
-	var box := _card_row(cid, "%d등급 ★%d %s (숙련 ×%.2f · 일급 %d냥 · 짐 +%d)\n지식 %s · 친밀도 %d/100 · %s" % [
+	var sel_sk := CompanionSystem.selected_skill(cid)
+	var sel_nm := String(DataDB.skill(sel_sk).get("name", sel_sk)) if sel_sk != "" else "-"
+	var box := _card_row(cid, "%d등급 ★%d %s (숙련 ×%.2f · 일급 %d냥 · 짐 +%d)\n지식 %s · 친밀도 %d/%d · 협공: %s · %s%s" % [
 		ct, star, DataDB.display_name(cid), Balance.companion_skill_mult(ct, star), Balance.wage_per_day(ct), int(cb_),
-		str(CompanionSystem.knowledge_of(cid)), bond, nxt
+		str(CompanionSystem.knowledge_of(cid)), bond, CompanionSystem.bond_cap(cid), sel_nm, nxt, sig_txt
 	])
+	if CompanionSystem.skills_of(cid).size() > 1:
+		var sk_btn := Button.new()
+		sk_btn.text = "기예 변경"
+		sk_btn.custom_minimum_size = Vector2(96, 40)
+		sk_btn.pressed.connect(_open_skill_picker.bind(cid))
+		box.add_child(sk_btn)
+	var gift_btn := Button.new()
+	gift_btn.text = "선물"
+	gift_btn.custom_minimum_size = Vector2(80, 40)
+	var gift_done := int(GameState.daily_limits.get("gift:" + cid, -1)) == GameState.day()
+	gift_btn.disabled = not CompanionSystem.can_gift_here() or gift_done
+	gift_btn.tooltip_text = "오늘 선물 완료" if gift_done else ("주막·객주·누각에서 선물 전달" if not CompanionSystem.can_gift_here() else "보유 선물 전달")
+	gift_btn.pressed.connect(_open_gift_picker.bind(cid))
+	box.add_child(gift_btn)
 	var btn := Button.new()
 	btn.text = "막사로"
 	btn.disabled = not here

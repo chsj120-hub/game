@@ -207,7 +207,12 @@ func item_icon(id: String) -> Texture2D:
 		var t := tex(ROOT + "icons/common/" + String(row["icon"]))
 		if t:
 			return t
-	return tex(ROOT + "icons/items/%s.png" % id)
+	var t_own := tex(ROOT + "icons/items/%s.png" % id)
+	if t_own:
+		return t_own
+	if row.has("icon_item"):
+		return tex(ROOT + "icons/items/%s.png" % String(row["icon_item"]))
+	return null
 
 
 func heritage_icon(her_id: String) -> Texture2D:

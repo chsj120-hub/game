@@ -299,7 +299,7 @@ func _hit(actor: Combatant, t: Combatant, sk: Dictionary, power: float) -> int:
 	if a in ["yu", "bul", "seon"]:
 		krank = int(actor.knowledge.get(a, 0))
 	else:  # 무 상성: 생활 지식 최고 랭크 + 고정 배율
-		for k in ["sa", "nong", "gong", "sang"]:
+		for k in ["sa", "nong", "gong", "sang", "ye"]:
 			krank = maxi(krank, int(actor.knowledge.get(k, 0)))
 		neutral = float(b.get("neutral_affinity_mult", 1.2))
 	var hit_aff := Balance.affinity_beats(a, t.aff)
@@ -365,7 +365,8 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 				t.enraged = true
 				parts.append("%s 격노!" % t.name)
 		if eff.has("heal_pct") and t.side == actor.side:
-			parts.append("%s +%d" % [t.name, int(t.heal(float(eff["heal_pct"]) * mult))])
+			var hm := 1.0 + float(GameState.buff_totals().get("heal_bonus", 0.0)) if actor.side == "ally" else 1.0
+			parts.append("%s +%d" % [t.name, int(t.heal(float(eff["heal_pct"]) * mult * hm))])
 		if eff.get("cleanse", false) and t.side == actor.side:
 			t.cleanse()
 		if t.side != actor.side and t.is_alive():
@@ -390,8 +391,9 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 	if eff.has("taunt_turns"):
 		actor.taunt_turns = int(eff["taunt_turns"])
 	if eff.has("party_heal_pct"):
+		var phm := 1.0 + float(GameState.buff_totals().get("heal_bonus", 0.0)) if actor.side == "ally" else 1.0
 		for f in friends:
-			f.heal(float(eff["party_heal_pct"]) * mult)
+			f.heal(float(eff["party_heal_pct"]) * mult * phm)
 	if int(sk.get("cooldown", 0)) > 0:
 		actor.cooldowns[sid] = int(sk["cooldown"]) + 1  # 사용한 턴 종료 시 1 감소 → 이후 자기 턴 N번 재사용 불가
 	_emit("%s%s 「%s」(%dAP · 남은 %d) %s" % [by_name, actor.name, sk.get("name", sid), cost, actor.ap, ", ".join(parts)])
@@ -400,27 +402,65 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 	_check_end()
 
 
-## 소모품(09 한방약·11 음식) — 1 AP
+## 소모품(09 한방약·11 음식·05 전술 소모품) — 1 AP
 func use_item(actor: Combatant, item_id: String, target: Combatant, free: bool = false) -> void:
 	var row := DataDB.get_row(item_id)
 	var effect: Dictionary = row.get("effect", {})
+	var q_mult := 1.0 + float(GameState.item_quality.get(item_id, 0.0))
 	var t: Combatant = target if target else actor
+	if effect.has("flee_guaranteed"):
+		var boss := false
+		for e in living(enemies):
+			if e.is_boss():
+				boss = true
+				break
+		if not boss:
+			items[item_id] = int(items.get(item_id, 0)) - 1
+			state = State.FLED
+			_emit("%s — 연막 속에 안전하게 이탈했습니다!" % row.get("name", item_id))
+			return
+	if effect.has("damage"):
+		var raw := float(effect["damage"])
+		var di := float(effect.get("def_ignore", 0.0))
+		var foe_list := living(enemies) if effect.get("aoe", false) else [target if target and target.is_alive() and target.side != actor.side else _auto_target(actor, living(enemies))]
+		for foe in foe_list:
+			if foe == null or not foe.is_alive():
+				continue
+			var km := float(effect.get("kind_mult", {}).get(foe.kind, 1.0))
+			var d := maxf(1.0, raw * km - foe.defense() * (1.0 - di) * 0.4)
+			foe.take_damage(d)
+			foe.min_ratio = minf(foe.min_ratio, foe.hp_ratio())
+			_emit("%s → %s %s 피해 −%d" % [actor.name, foe.name, row.get("name", item_id), int(d)])
+			if effect.has("gauge_push"):
+				foe.gauge = maxf(0.0, foe.gauge - float(effect["gauge_push"]))
+			if effect.has("status") and foe.is_alive():
+				foe.add_status(String(effect["status"]), int(effect.get("status_turns", 2)))
+			if effect.has("debuff") and foe.is_alive():
+				for dk in effect["debuff"].keys():
+					foe.add_buff(dk, float(effect["debuff"][dk]), 2, item_id)
+			if not foe.is_alive():
+				defeated.append(foe.row)
+				_emit("%s 쓰러짐" % foe.name)
 	if effect.has("death_ward") and t.is_alive():  # 선단 불사환: 3턴 즉사 방지
 		var dw: Dictionary = effect["death_ward"]
 		t.add_status("death_ward", int(dw.get("turns", 3)))
 		_emit("%s 불사(不死) — %d턴 동안 HP 가 1 아래로 내려가지 않음" % [t.name, int(dw.get("turns", 3))])
-	if effect.has("heal_pct") and t.is_alive():
-		t.heal(float(effect["heal_pct"]) * (1.0 + float(DataDB.classes_doc.get("life_effects", {}).get("nong", {}).get("herbal_heal", 0.0)) * int(GameState.party_knowledge().get("nong", 0))))
+	if effect.has("heal_pct") and t.is_alive() and t.side == actor.side:
+		var hb := float(GameState.buff_totals().get("heal_bonus", 0.0))
+		t.heal(float(effect["heal_pct"]) * q_mult * (1.0 + float(DataDB.classes_doc.get("life_effects", {}).get("nong", {}).get("herbal_heal", 0.0)) * int(GameState.party_knowledge().get("nong", 0)) + hb))
 	if effect.has("cure"):
-		t.cleanse()
+		actor.cleanse()
 	if effect.has("buff"):
+		var bt := t if t.side == actor.side else actor
 		for k in effect["buff"].keys():
-			t.add_buff(k, float(effect["buff"][k]), 3)
+			bt.add_buff(k, float(effect["buff"][k]) * q_mult, 3)
 	items[item_id] = int(items.get(item_id, 0)) - 1
-	_emit("%s → %s 에게 %s 사용" % [actor.name, t.name, row.get("name", item_id)])
+	if not effect.has("damage"):
+		_emit("%s → %s 에게 %s 사용" % [actor.name, t.name, GameState.item_display_name(item_id)])
 	if not free and state == State.RUNNING:  # 1AP, 턴은 계속
 		actor.ap -= 1
 		actor.spent += 1
+	_check_end()
 
 
 func defend(actor: Combatant) -> void:

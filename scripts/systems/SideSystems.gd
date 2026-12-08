@@ -54,7 +54,8 @@ static func search() -> Array:
 	var ppl := float(sp["ppl"])
 	var here := gs.here_pos()  # 들판(자유 이동)에서도 서 있는 자리 기준
 	var found := _reveal("search", sp)
-	gs.add_knowledge_xp("sa", int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("search_sa", 5)))
+	gs.add_knowledge_xp("sa", int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("search_sa", 6)))
+	RouteQueue.try_rumor_quest("field")
 	gs.advance_minutes(int(float(sp["hours"]) * 60))
 	if found.is_empty():
 		gs.note("주변 %.0f리를 살폈으나 특별한 것은 없었다." % radius_li)
@@ -146,6 +147,7 @@ static func hunt_waves() -> Array:
 	if beasts.is_empty() or gs.rng.randf() > float(_fac().get("hunt", {}).get("encounter_beast_chance", 0.6)):
 		var got := _hunt_game()
 		gs.add_item(got)
+		gs.add_knowledge_xp("nong", int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("hunt_nong", 12)))
 		gs.note("사냥: %s을(를) 얻었다." % DataDB.display_name(got))
 		return []
 	return [[beasts[gs.rng.randi_range(0, beasts.size() - 1)]]]

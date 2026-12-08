@@ -78,7 +78,8 @@ def gen_equipment_and_mojak():
                     "element": FAMILIES[fam]["element"] if slot == "weapon" else "none",
                     "min_rank": tier,
                     "materials": [{"id": m, "qty": q} for m, q in MOJAK_MATS[(fam, tier)]],
-                    "craft_anywhere": True,
+                    "craft_anywhere": False,
+                    "facility": "forge",
                     "recipe_sources": ["sell_original", "quest_fail_consolation"],
                 })
     eq["items"] = items

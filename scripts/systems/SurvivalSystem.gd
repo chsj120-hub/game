@@ -95,7 +95,8 @@ static func tick(terrain: String) -> Dictionary:
 		gs.hp = maxf(1.0, gs.hp - gs.hp_max() * float(DataDB.status_field[sid].get("hp_loss_per_tick", 0.0)))
 	# 질병 (위험 단계 + 악천후)
 	var dt: Dictionary = DataDB.docs.get("18_status_effects.json", {}).get("disease_triggers", {})
-	if gs.fatigue >= float(dt.get("fatigue_min", 90)) and gs.weather in dt.get("weathers", []) and gs.rng.randf() < float(dt.get("chance_per_tick", 0.1)):
+	var d_res := clampf(float(b.get("disease_resist", 0.0)), 0.0, 0.9)
+	if gs.fatigue >= float(dt.get("fatigue_min", 90)) and gs.weather in dt.get("weathers", []) and gs.rng.randf() < float(dt.get("chance_per_tick", 0.1)) * (1.0 - d_res):
 		var sid := String(dt.get("table", {}).get(gs.weather, "cold"))
 		gs.add_field_status(sid, float(DataDB.status_field.get(sid, {}).get("days", 3)))
 	if terrain == "mountain" and gs.fatigue >= 90 and gs.rng.randf() < float(dt.get("fall_chance_mountain_exhausted", 0.02)):
@@ -110,7 +111,7 @@ static func tick(terrain: String) -> Dictionary:
 
 
 ## 가장 싼 휴대 식량부터 섭취
-static func auto_eat() -> bool:
+static func auto_eat(sat_mult: float = 1.0, free_consume: bool = false) -> bool:
 	var best := ""
 	var best_score := 1.0e9
 	for id in GameState.inventory.keys():
@@ -124,48 +125,102 @@ static func auto_eat() -> bool:
 			best = id
 	if best == "":
 		return false
-	return eat(best)
+	return eat(best, sat_mult, free_consume)
 
 
-static func eat(id: String) -> bool:
+static func eat(id: String, sat_mult: float = 1.0, free_consume: bool = false) -> bool:
 	var r := DataDB.get_row(id)
 	var sat := float(r.get("satiety", r.get("effect", {}).get("satiety", 0)))
 	var fresh := float(GameState.freshness.get(id, 100.0)) / 100.0  # [M1] 마지막 1개는 remove_item 이 신선도 키를 지우므로 먼저 읽음
-	if sat <= 0 or not GameState.remove_item(id):
+	var q := float(GameState.item_quality.get(id, 0.0))
+	var q_mult := 1.0 + q
+	if sat <= 0 or (not free_consume and not GameState.remove_item(id)) or (free_consume and not GameState.has_item(id)):
 		return false
-	GameState.satiety = minf(100.0, GameState.satiety + sat * maxf(0.5, fresh))
-	GameState.note("%s 섭취 — 포만 %.0f" % [r.get("name", id), GameState.satiety])
+	GameState.satiety = minf(100.0, GameState.satiety + sat * maxf(0.5, fresh) * q_mult * sat_mult)
+	GameState.note("%s 섭취 — 포만 %.0f%s" % [GameState.item_display_name(id), GameState.satiety, " (절약)" if free_consume else ""])
 	var eff: Dictionary = r.get("effect", {})
 	if eff.has("battle_buff"):
-		GameState.apply_food_buff(eff["battle_buff"])
+		var bb: Dictionary = eff["battle_buff"].duplicate()
+		for bk in bb.keys():
+			if typeof(bb[bk]) in [TYPE_INT, TYPE_FLOAT] and bk != "duration_battles":
+				bb[bk] = float(bb[bk]) * q_mult
+		if q >= 0.45:
+			bb["duration_battles"] = int(bb.get("duration_battles", 1)) + 2
+		elif q >= 0.15:
+			bb["duration_battles"] = int(bb.get("duration_battles", 1)) + 1
+		GameState.apply_food_buff(bb)
 	if eff.has("heal_pct"):
-		GameState.hp = minf(GameState.hp_max(), GameState.hp + GameState.hp_max() * float(eff["heal_pct"]))
+		GameState.hp = minf(GameState.hp_max(), GameState.hp + GameState.hp_max() * float(eff["heal_pct"]) * q_mult)
 	GameState.stats_changed.emit()
 	return true
 
 
 # ------------------------------------------------------------ 휴식
-static func camp() -> String:
+static func camp(food_id: String = "", activity: String = "rest") -> String:
 	var gs := GameState
 	var c: Dictionary = _sv().get("camp", {})
 	var meals := int(c.get("meals", 1))
-	if not gs.has_life_passive("pas_nong"):
-		for i in meals:
-			if not auto_eat():
+	var has_nong5 := gs.has_life_passive("pas_nong")
+	var sat_mult := 1.35 if has_nong5 else 1.0
+	if food_id == "none":
+		gs.note("식사를 거르고 야영합니다.")
+	elif food_id != "":
+		var saved := has_nong5 and gs.rng.randf() < 0.50
+		if not eat(food_id, sat_mult, saved):
+			if not auto_eat(sat_mult, saved):
 				gs.note("먹을 것이 없어 굶주린 채 노숙합니다.")
+		elif saved:
+			gs.note("농자천하지대본: 주변 들풀을 보태 식량을 아꼈습니다(포만 +35%).")
+	else:
+		for i in meals:
+			var saved := has_nong5 and gs.rng.randf() < 0.50
+			if not auto_eat(sat_mult, saved):
+				gs.note("먹을 것이 없어 굶주린 채 노숙합니다.")
+			elif saved:
+				gs.note("농자천하지대본: 주변 들풀을 보태 식량을 아꼈습니다(포만 +35%).")
+
+	var act := activity
+	var xps: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {})
+	if act != "rest" and int(gs.daily_limits.get("camp_act", -1)) == gs.day():
+		gs.note("오늘은 이미 야영 특기 활동을 마쳐 평범히 쉽니다.")
+		act = "rest"
+
 	var r: Array = c.get("fatigue_recover", [30, 50])
 	var rec := float(gs.rng.randi_range(int(r[0]), int(r[1])))
-	rec += gs.life_effect("gong", "camp_fatigue") + CompanionSystem.post_bonus("camp_recover")
+	rec += gs.life_effect("gong", "camp_fatigue") + gs.life_effect("ye", "camp_fatigue") + CompanionSystem.post_bonus("camp_recover")
 	if gs.has_item("item_tent"):
 		rec += 10
+	if act == "meditate":
+		rec += 8.0
+		var mcap := int(DataDB.overview.get("facilities", {}).get("knowledge_caps", {}).get("facility_max_rank", 7))
+		if not gs.add_knowledge_xp("seon", int(xps.get("camp_meditate_seon", 25)), mcap):
+			gs.note("야영 명상 상한(%d랭크)에 도달했습니다." % mcap)
+	elif act == "perform":
+		gs.add_knowledge_xp("ye", int(xps.get("camp_perform_ye", 28)))
+		if gs.has_life_passive("pas_ye"):
+			gs.add_field_status("BUFF_CAMP_PERFORMANCE", 1)
+			gs.note("풍류명인: 밤바람 속 가무로 일행의 사기가 올랐습니다.")
+	elif act == "tinker":
+		gs.add_knowledge_xp("gong", int(xps.get("camp_tinker_gong", 16)))
+		for lg_id in gs.life_gear.values():
+			var mx := int(DataDB.get_row(String(lg_id)).get("durability", 100))
+			var cur := int(gs.gear_durability.get(String(lg_id), mx))
+			gs.gear_durability[String(lg_id)] = mini(mx, cur + maxi(5, int(round(mx * 0.15))))
+		gs.note("행장을 손질해 내구를 보수했습니다.")
+
 	gs.fatigue = maxf(0.0, gs.fatigue - rec)
-	if int(gs.party_knowledge().get("gong", 0)) >= 3:
+	if int(gs.party_knowledge().get("gong", 0)) >= 3 and act in ["rest", "perform"]:
 		gs.add_field_status("BUFF_CAMP_PERFORMANCE", 1)
 	gs.advance_minutes(int(c.get("hours", 8)) * 60)
+	if act != "rest":
+		gs.daily_limits["camp_act"] = gs.day()
 	gs.note("야영 — 피로 −%d" % int(rec))
+	var bond_gain := 3
+	if act == "perform":
+		bond_gain += 2
 	for cid in gs.party:
-		CompanionSystem.add_bond(String(cid), 3, "야영")
-	RoadEventSystem.check_banter("camp", gs.current_node)
+		CompanionSystem.add_bond(String(cid), bond_gain, "야영")
+	RoadEventSystem.check_camp_banter(gs.current_node, act)
 	return ""
 
 
@@ -174,7 +229,8 @@ static func inn_rest() -> String:
 	var n := DataDB.get_row(gs.current_node)
 	var inn: Dictionary = _sv().get("inn", {})
 	var cost := int(inn.get("cost_city", 20)) if String(n.get("type", "")) == "city" else int(inn.get("cost_town", 10))
-	cost = maxi(0, int(round(cost * (1.0 - Balance.dev_benefit("inn_discount", gs.current_node)))))
+	var disc := minf(0.50, Balance.dev_benefit("inn_discount", gs.current_node) + float(gs.buff_totals().get("inn_discount", 0.0)))
+	cost = maxi(0, int(round(cost * (1.0 - disc))))
 	if not gs.spend_money(cost):
 		return "숙박비 부족"
 	gs.fatigue = 0.0

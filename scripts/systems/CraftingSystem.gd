@@ -39,7 +39,7 @@ static func known_recipes() -> Array:
 		var m := DataDB.get_row(String(mj))
 		if not m.is_empty():
 			out.append({"id": m["id"], "name": m["name"], "kind": "mojak", "output": m["id"],
-				"materials": m["materials"], "book": "", "facility": "", "min_rank": int(m["min_rank"])})
+				"materials": m["materials"], "book": "", "facility": "forge", "min_rank": int(m["min_rank"])})
 	return out
 
 
@@ -54,11 +54,18 @@ static func _card(r: Dictionary, bid: String) -> Dictionary:
 			c["kind"] = "medicine"
 			c["materials"] = r["ingredients"]
 		"02_equipment.json:items":
+			var src_cr: Dictionary = r.get("craft", {}) if r.has("craft") else r.get("acquire", {})
 			c["kind"] = "forge"
-			c["materials"] = r.get("acquire", {}).get("materials", [])
-			c["min_rank"] = int(r.get("acquire", {}).get("min_rank", 1))
-			c["facility"] = "forge"
+			c["materials"] = src_cr.get("materials", [])
+			c["min_rank"] = int(src_cr.get("min_rank", r.get("tier", 1)))
+			c["facility"] = String(src_cr.get("facility", "forge"))
 			c["minigame"] = "mg_forge"
+		"05_materials.json:materials":
+			var cr: Dictionary = r.get("craft", {})
+			c["kind"] = "material"
+			c["materials"] = cr.get("materials", [])
+			c["min_rank"] = int(cr.get("min_rank", 1))
+			c["facility"] = String(cr.get("facility", ""))
 		"06_life_gear.json:life_gear":
 			c["kind"] = "tool"
 			c["materials"] = r.get("craft", {}).get("materials", [])
@@ -70,7 +77,11 @@ static func _card(r: Dictionary, bid: String) -> Dictionary:
 
 
 static func material_mult() -> float:
-	return maxf(0.5, 1.0 + GameState.life_effect("gong", "craft_material"))
+	var base := 1.0 + GameState.life_effect("gong", "craft_material")
+	if DataDB.node_has_archetype(GameState.current_node, "master_gongbang"):
+		base -= 0.15
+		return maxf(0.4, base)
+	return maxf(0.5, base)
 
 
 static func _here_has(facility: String) -> bool:
@@ -127,6 +138,7 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 			gs.gear_durability[id] = int(DataDB.get_row(id).get("durability", 100))
 		gs.note("행장 수선 완료 (−%d냥)" % rcost)
 		return ""
+	var plan := gs.material_plan(card.get("materials", []), mult)
 	gs.consume_materials(card.get("materials", []), mult)
 	if card["kind"] == "unpack":
 		gs.add_item(String(card["output"]), int(card["out_qty"]))
@@ -134,23 +146,119 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 		gs.advance_minutes(10)
 		gs.bump("unpack")
 		return ""
-	if card["kind"] == "repair":
-		var cost := int(float(DataDB.life_gear_repair.get("money", 20)) * (1.0 + gs.life_effect("gong", "repair_cost")))
-		if not gs.spend_money(cost):
-			return "엽전 부족"
-		for id in gs.life_gear.values():
-			gs.gear_durability[id] = int(DataDB.get_row(id).get("durability", 100))
-		gs.note("행장 수선 완료 (−%d냥)" % cost)
-		return ""
 	if quality <= 0.0:
 		gs.note("단조 실패 — 재료가 상했습니다.")
 		return "실패"
-	var qty := 2 if gs.has_life_passive("pas_gong") and gs.rng.randf() < 0.15 else 1
-	gs.add_item(String(card["output"]), qty)
-	gs.add_knowledge_xp("gong", int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("craft_gong", 15)))
-	gs.note("%s 완료: %s%s" % ["야외 단조" if card["kind"] == "mojak" else "제작", DataDB.display_name(String(card["output"])), " ×2 (장인정신)" if qty == 2 else ""])
+	var double_p := 0.15 if gs.has_life_passive("pas_gong") else 0.0
+	if DataDB.node_has_archetype(gs.current_node, "master_gongbang"):
+		double_p += 0.10
+	var qty := 2 if double_p > 0.0 and gs.rng.randf() < double_p else 1
+	var out_id := String(card["output"])
+	var mod_note := ""
+	if card["kind"] in ["food", "medicine"]:
+		var gap_sum := 0
+		for su in plan.get("subs", []):
+			gap_sum += int(su["gap"]) * int(su["qty"])
+		var sp_cnt := 0
+		for tid in plan.get("take", {}).keys():
+			if String(tid).begins_with("sp_"):
+				sp_cnt += 1
+		var q_add := (0.0 if gap_sum <= 0 else (0.15 if gap_sum == 1 else (0.30 if gap_sum == 2 else 0.45))) + float(sp_cnt) * 0.10
+		q_add = minf(0.55, q_add)
+		if q_add > 0.0:
+			var had := gs.count(out_id)
+			var prev_q := float(gs.item_quality.get(out_id, 0.0))
+			gs.item_quality[out_id] = (prev_q * float(had) + q_add * float(qty)) / float(had + qty)
+			mod_note = " (품질 +%d%%)" % int(round(q_add * 100.0))
+	elif card["kind"] == "forge":
+		var best_tier := -1
+		var best_prefix := ""
+		var mod_stats := {}
+		for tid in plan.get("take", {}).keys():
+			var mr := DataDB.get_row(String(tid))
+			var tr: Dictionary = mr.get("craft_trait", {})
+			var t_lv := int(mr.get("tier", 1))
+			if tr.has("prefix") and t_lv >= best_tier:
+				best_tier = t_lv
+				best_prefix = String(tr["prefix"])
+				mod_stats = tr.get("stats", {}).duplicate()
+		if quality >= 1.0:
+			var base_st: Dictionary = DataDB.get_row(out_id).get("stats", {})
+			for k in ["atk", "def", "spd"]:
+				if float(base_st.get(k, 0.0)) > 0.0:
+					mod_stats[k] = float(mod_stats.get(k, 0.0)) + maxf(1.0, floor(float(base_st[k]) * 0.10))
+					break
+		if best_prefix != "" or not mod_stats.is_empty():
+			gs.item_mods[out_id] = {"prefix": best_prefix, "stats": mod_stats}
+			if best_prefix != "":
+				mod_note = " — 『%s』 특성 부여!" % best_prefix
+	gs.add_item(out_id, qty)
+	var xps: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {})
+	if card["kind"] == "food":
+		gs.add_knowledge_xp("nong", int(xps.get("cook_nong", 18)))
+	elif card["kind"] == "medicine":
+		gs.add_knowledge_xp("nong", int(xps.get("herbal_nong", 18)))
+	else:
+		gs.add_knowledge_xp("gong", int(xps.get("craft_gong", 18)))
+	gs.note("제작 완료: %s%s%s" % [gs.item_display_name(out_id), " ×2 (장인정신)" if qty == 2 else "", mod_note])
 	gs.advance_minutes(60)
 	gs.bump("craft")
+	return ""
+
+
+static func max_upgrade_here() -> int:
+	var gs := GameState
+	if DataDB.node_has_archetype(gs.current_node, "master_gongbang"):
+		return 3
+	if DataDB.node_has(gs.current_node, "forge") or DataDB.node_has(gs.current_node, "gongbang"):
+		var dev := int(gs.town_dev.get(gs.current_node, 0))
+		return mini(3, 1 + int(dev / 2))
+	if DataDB.node_has(gs.current_node, "forge_basic"):
+		return 1
+	return 0
+
+
+static func upgrade_cost(item_id: String) -> Dictionary:
+	var gs := GameState
+	var r := DataDB.get_row(item_id)
+	var sl := String(r.get("slot", ""))
+	if not (sl in ["weapon", "armor", "shoes", "accessory"]):
+		return {"err": "개량 불가 품목"}
+	var cur := int(gs.item_upgrades.get(item_id, 0))
+	if cur >= 3:
+		return {"err": "최대(+3) 개량 완료"}
+	var next_lv := cur + 1
+	var max_here := max_upgrade_here()
+	if max_here <= 0:
+		return {"err": "대장간·공방이 필요합니다"}
+	if next_lv > max_here:
+		return {"err": "이 고을 시설은 +%d강까지 가능(도시 발전도 필요)" % max_here}
+	if gs.rank < next_lv:
+		return {"err": "신분 Rank %d 이상 필요" % next_lv}
+	var tier := maxi(1, int(r.get("tier", 1)))
+	var grp := "metal" if sl == "weapon" else ("stone" if sl == "accessory" else "leather")
+	return {"next_lv": next_lv, "money": 50 * tier * next_lv, "materials": [{"group": grp, "qty": next_lv}], "err": ""}
+
+
+static func upgrade_equipment(item_id: String) -> String:
+	var gs := GameState
+	var c := upgrade_cost(item_id)
+	if String(c.get("err", "")) != "":
+		gs.note("개량 불가: " + String(c["err"]))
+		return String(c["err"])
+	var mats: Array = c["materials"]
+	if not gs.has_materials(mats, material_mult()):
+		var msg := "재료 부족: " + materials_text(mats)
+		gs.note(msg)
+		return msg
+	if not gs.spend_money(int(c["money"])):
+		return "엽전 부족"
+	gs.consume_materials(mats, material_mult())
+	gs.item_upgrades[item_id] = int(c["next_lv"])
+	gs.hp = minf(gs.hp, gs.hp_max())
+	gs.note("장비 개량 성공: %s (−%d냥)" % [gs.item_display_name(item_id), int(c["money"])])
+	AudioManager.play_sfx("craft")
+	gs.stats_changed.emit()
 	return ""
 
 
@@ -178,14 +286,27 @@ static func use_consumable(id: String) -> String:
 	var gs := GameState
 	var r := DataDB.get_row(id)
 	var eff: Dictionary = r.get("effect", {})
-	if r.has("satiety") or eff.has("satiety"):
-		return "" if SurvivalSystem.eat(id) else "먹을 수 없음"
-	if eff.is_empty():
+	if eff.is_empty() and not r.has("satiety"):
 		return "사용할 수 없는 아이템"
+	if r.has("satiety") or (eff.has("satiety") and not eff.has("fatigue")):
+		return "" if SurvivalSystem.eat(id) else "먹을 수 없음"
+	var q_mult := 1.0 + float(gs.item_quality.get(id, 0.0))
 	if not gs.remove_item(id):
 		return "보유하지 않음"
+	if eff.has("satiety"):
+		gs.satiety = minf(100.0, gs.satiety + float(eff["satiety"]) * q_mult)
+	if eff.has("fatigue"):
+		gs.fatigue = clampf(gs.fatigue + float(eff["fatigue"]), 0.0, 100.0)
+	if eff.has("mount_stamina"):
+		gs.mount_stamina = minf(100.0, gs.mount_stamina + float(eff["mount_stamina"]))
+	if eff.has("repair_durability"):
+		for lid in gs.life_gear.values():
+			var mx := int(DataDB.get_row(String(lid)).get("durability", 100))
+			gs.gear_durability[lid] = mini(mx, int(gs.gear_durability.get(lid, 0)) + int(eff["repair_durability"]))
+	if eff.has("field_status"):
+		gs.add_field_status(String(eff["field_status"]), float(eff.get("days", 1)))
 	if eff.has("heal_pct"):
-		gs.hp = minf(gs.hp_max(), gs.hp + gs.hp_max() * float(eff["heal_pct"]))
+		gs.hp = minf(gs.hp_max(), gs.hp + gs.hp_max() * float(eff["heal_pct"]) * q_mult)
 	var cured := []  # 18 시트 field.cure_by 에 이 처방 id 가 있으면 필드 질병 치료
 	for sid in gs.diseases():
 		if id in DataDB.status_field.get(sid, {}).get("cure_by", []):
@@ -193,8 +314,11 @@ static func use_consumable(id: String) -> String:
 	gs.cure_field(cured)
 	if eff.has("buff"):
 		var b: Dictionary = eff["buff"].duplicate()
-		b["duration_battles"] = 1
+		for bk in b.keys():
+			if typeof(b[bk]) in [TYPE_INT, TYPE_FLOAT] and bk != "duration_battles":
+				b[bk] = float(b[bk]) * q_mult
+		b["duration_battles"] = 1 + (1 if q_mult >= 1.15 else 0)
 		gs.apply_food_buff(b)
-	gs.note("%s 복용" % r["name"])
+	gs.note("%s 사용" % r["name"])
 	gs.stats_changed.emit()
 	return ""

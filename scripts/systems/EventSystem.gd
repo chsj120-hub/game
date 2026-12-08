@@ -53,11 +53,23 @@ static func check_triggers() -> void:
 		var t: Dictionary = e.get("trigger", {})
 		if t.has("region") and gs.current_region != String(t["region"]):
 			continue
+		if t.has("node") and gs.current_node != String(t["node"]):
+			continue
 		if t.has("scenario") and gs.scenario_id != String(t["scenario"]):
 			continue  # 시나리오 전용(예: 김만덕 편 = 정조 시대)
 		if t.has("class") and gs.class_id != String(t["class"]):
 			continue  # 직업 전용(예: 어사 탐라순력도 · 도사 자청비)
 		if t.has("req_flag") and not bool(gs.flags.get(String(t["req_flag"]), false)):
+			continue
+		if t.has("req_flags"):
+			var ok_flags := true
+			for rf in t["req_flags"]:
+				if not bool(gs.flags.get(String(rf), false)):
+					ok_flags = false
+					break
+			if not ok_flags:
+				continue
+		if LandmarkSystem.check_req(t) != "":
 			continue
 		if gs.rank < int(t.get("rank_min", 1)):
 			continue
@@ -107,6 +119,7 @@ static func stage_text(eid: String) -> String:
 
 
 static func on_node(node_id: String) -> void:
+	LandmarkSystem.check_auto_unlocks_here()
 	check_triggers()
 	for eid in GameState.events_state.keys():
 		if is_active(eid) and String(current_stage(eid).get("node", "")) == node_id:
@@ -168,6 +181,13 @@ static func complete(eid: String) -> void:
 	var rep := gs.add_reputation(Balance.quest_reward(tier, qtype, "rep"), reg)
 	var mon := int(Balance.quest_reward(tier, qtype, "money") * mm)
 	gs.add_money(mon)
+	var erw: Dictionary = d.get("reward", {}) if typeof(d.get("reward")) == TYPE_DICTIONARY else {}
+	if erw.has("item"):
+		gs.add_item(String(erw["item"]))
+		gs.note("이벤트 보상 획득: %s" % DataDB.display_name(String(erw["item"])))
+	if erw.has("knowledge_xp") and typeof(erw["knowledge_xp"]) == TYPE_DICTIONARY:
+		for k in erw["knowledge_xp"].keys():
+			gs.add_knowledge_xp(String(k), int(erw["knowledge_xp"][k]))
 	gs.codex_add(eid, String(d.get("lore", "역사")))
 	gs.note("【%s】 완료 — 명성 +%d, 엽전 +%d냥" % [d["name"], rep, mon])
 	for q in DataDB.get_row(eid).get("unlocks", []):

@@ -230,6 +230,10 @@ func _show_line() -> void:
 	var sfx := DialogueSystem.sfx_key(String(rc.get("sfx", "")))
 	if sfx != "":
 		AudioManager.play_sfx(sfx)
+	if ill != null and String(rc.get("illust_sfx", "")) != "":
+		var isfx := DialogueSystem.sfx_key(String(rc.get("illust_sfx", "")))
+		if isfx != "" and isfx != sfx:
+			AudioManager.play_sfx(isfx)
 	if busts.has(base) and String(rc.get("anim", "")) != "":
 		_anim(busts[base], String(rc["anim"]))
 	follow_lbl.hide()
