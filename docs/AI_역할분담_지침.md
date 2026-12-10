@@ -15,6 +15,8 @@
 
 충돌 우선순위(기존 규칙 유지): **사용자 > Gemini 원고 > 로컬 AI(Gemma)**. 고증은 Gemini가 확인하고, 마지막 판단은 사용자가 한다.
 
+**그림 도구 배정(2026-12-10):** 레퍼런스·참고 그림이 필요한 것, 난이도 높은 것, 마음에 안 든 것 → **ChatGPT**. 그 외·대량 → **ComfyUI**. 자세한 건 [`아트_지침.md`](아트_지침.md).
+
 ## 2. 토큰 절약 규칙 (Claude가 지킬 것)
 
 1. **긴 글은 Claude 창에서 만들지 않는다.** 1,000줄 넘는 설정 문서, 대량 대사, 여러 장 시나리오는 Gemini에 넘긴다.
@@ -29,7 +31,7 @@
 - **결정(2026-12-06): Gemini 역할은 Antigravity가 맡는다**(CLI 개인 로그인이 막힘). 아래 CLI 도구는 API 키를 넣을 때만 쓴다. 연결 방식: MCP 없이 CLI 직접 호출. 결과를 파일로만 받는다. 도우미는 `tools/gemini_task.py`(`dialogue`·`ask`·`check`).
 - **Claude 주의:** Claude의 샌드박스 Bash로는 설치 파일과 로그인 정보가 보이지 않는다. `gemini_task.py`는 샌드박스를 끄고 실행하거나 사용자 터미널 탭에서 실행한다.
 - **2026-12-06 확인:** 구글 계정 로그인은 되지만 Google이 "Gemini Code Assist for individuals는 이 클라이언트를 더 지원하지 않음 → Antigravity로 옮기라"고 거절한다. CLI를 쓰려면 Google AI Studio API 키가 필요하다. 사용자가 직접 `GEMINI_API_KEY` 환경 변수를 넣는다(Claude는 키를 입력하지 않는다). 남은 사용량은 CLI로 볼 수 없고 AI Studio 사용량 화면에서 본다. 대안은 Gemini 역할을 **Antigravity**가 맡는 것이다(핸드오프 문서·`ai_drafts/` 파일로 주고받음).
-- Codex CLI: 아직 설치하지 않았다(필요할 때 `npm install -g @openai/codex` → `codex login`).
+- Codex CLI: 0.175.0 설치됨(2026-12-10). 사용자가 `codex login` 해야 쓸 수 있다.
 
 ## 3. 표준 작업 흐름
 
