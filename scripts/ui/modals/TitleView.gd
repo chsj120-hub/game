@@ -4,6 +4,7 @@ extends Control
 
 signal continue_pressed
 signal new_game_pressed(cls: String, scenario: String)
+signal ngplus_pressed
 signal settings_pressed
 signal help_pressed
 
@@ -86,6 +87,9 @@ func open() -> void:
 		c.queue_free()
 	if GameState.has_save():
 		_add_btn("▶ 이어하기 (마지막 주막)", "", func(): continue_pressed.emit())
+	if NewGamePlusSystem.has_ng_meta():
+		var meta := NewGamePlusSystem.load_meta()
+		_add_btn("★ 다음 회차 시작 (NG+ · 계승 %d점)" % int(meta.get("legacy_points", 0)), "누적 %d회 완결 · 가보·특전 선택" % int(meta.get("cycles_cleared", 1)), func(): ngplus_pressed.emit())
 	var h1 := Label.new()
 	h1.text = "── 인물 시나리오"
 	h1.add_theme_font_size_override("font_size", 17)

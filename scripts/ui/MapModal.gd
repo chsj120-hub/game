@@ -50,6 +50,7 @@ func _ready() -> void:
 	filter_btn = _btn("필터: 전체", _cycle_filter)
 	_btn("현 위치로", _center_here)
 	_btn("닫기 (M)", close)
+	GameState.stats_changed.connect(_on_state_changed)
 	close()
 
 
@@ -69,6 +70,7 @@ func _cycle_filter() -> void:
 	var labels := {"all": "필터: 전체", "heritage": "필터: 미답사 유산", "quest": "필터: 퀘스트", "market": "필터: 장터·장시"}
 	if filter_btn:
 		filter_btn.text = String(labels.get(filter_mode, "필터: 전체"))
+	_dirty = true
 
 
 func focus_node(nid: String) -> void:
@@ -87,9 +89,13 @@ func focus_node(nid: String) -> void:
 
 func open() -> void:
 	_vis_key = ""
+	_targets_dirty = true
+	_booms_dirty = true
+	_dirty = true
 	visible = true
 	process_mode = Node.PROCESS_MODE_INHERIT
 	region_view = GameState.current_region
+	Assets.preload_region(region_view)
 	_center_here()
 	move_to_front()
 
@@ -129,14 +135,55 @@ func _center_here() -> void:
 	var here := traveler.pos if traveler and traveler.moving else GameState.here_pos()
 	pan = size / 2.0 - here * _base_scale() * zoom
 	pan.y = minf(pan.y, 20)
+	_dirty = true
 
 
 func _toggle_ow() -> void:
 	overworld = not overworld
+	_dirty = true
 
 
 var _vis_cache: Array = []
 var _vis_key := ""
+var _dirty := true
+var _targets_dirty := true
+var _cached_targets: Array = []
+var _booms_dirty := true
+var _cached_boom_regions: Dictionary = {}
+
+
+func _on_state_changed() -> void:
+	_targets_dirty = true
+	_booms_dirty = true
+	_vis_key = ""
+	_dirty = true
+
+
+func _get_targets() -> Array:
+	if _targets_dirty:
+		_targets_dirty = false
+		_cached_targets = []
+		var pq := GameState.tracked_quest_id
+		if pq != "" and GameState.active_quests.has(pq):
+			_cached_targets.append(DataDB.node_of(RouteQueue.current_target(pq)))
+		elif not GameState.active_quests.is_empty():
+			var first_q := String(GameState.active_quests.keys()[0])
+			_cached_targets.append(DataDB.node_of(RouteQueue.current_target(first_q)))
+		for eid in GameState.events_state.keys():
+			if EventSystem.is_active(eid):
+				_cached_targets.append(String(EventSystem.current_stage(eid).get("node", "")))
+	return _cached_targets
+
+
+func _get_boom_regions() -> Dictionary:
+	if _booms_dirty:
+		_booms_dirty = false
+		_cached_boom_regions = {}
+		for b in GameState.market_booms:
+			_cached_boom_regions[String(b.get("region", ""))] = true
+		for f in MarketEventSystem.active_fairs(""):
+			_cached_boom_regions[String(f.get("region", ""))] = true
+	return _cached_boom_regions
 
 
 func _visible_nodes() -> Array:  # [P4] 매 프레임 필터링 대신 키(권역·발견·'?' 수)가 바뀔 때만
@@ -148,8 +195,14 @@ func _visible_nodes() -> Array:  # [P4] 매 프레임 필터링 대신 키(권�
 
 
 func _process(delta: float) -> void:
-	t += delta
-	queue_redraw()
+	var need_anim := (not path.is_empty()) or (free_pts.size() >= 2) or (traveler != null and traveler.moving)
+	if need_anim:
+		t += delta
+		_dirty = false
+		queue_redraw()
+	elif _dirty:
+		_dirty = false
+		queue_redraw()
 
 
 func _gui_input(ev: InputEvent) -> void:
@@ -159,9 +212,11 @@ func _gui_input(ev: InputEvent) -> void:
 			var before := _to_map(ev.position)
 			zoom = clampf(zoom * (1.1 if ev.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.1), float(z[0]), float(z[1]))
 			pan = ev.position - before * _base_scale() * zoom
+			_dirty = true
 			accept_event()
 		elif ev.button_index == MOUSE_BUTTON_RIGHT and ev.pressed and not overworld:
 			_right_click(ev.position)  # 오른쪽 클릭 = 그 자리로 바로 이동
+			_dirty = true
 			accept_event()
 		elif ev.button_index == MOUSE_BUTTON_LEFT:
 			if ev.pressed:
@@ -171,12 +226,17 @@ func _gui_input(ev: InputEvent) -> void:
 				dragging = false
 				if drag_moved < 8.0:
 					_click(ev.position)
+			_dirty = true
 			accept_event()
 	elif ev is InputEventMouseMotion:
 		if dragging and not overworld:
 			pan += ev.relative
 			drag_moved += ev.relative.length()
+			_dirty = true
+		var prev_snap := snap_node
 		_update_snap(ev.position)
+		if snap_node != prev_snap:
+			_dirty = true
 
 
 func _update_snap(mp: Vector2) -> void:
@@ -253,9 +313,11 @@ func _preview_free(target: Vector2, nid: String) -> void:
 
 func _center_on(nid: String) -> void:
 	pan = size / 2.0 - DataDB.node_pos(nid) * _base_scale() * zoom
+	_dirty = true
 
 
 func _select(nid: String) -> void:
+	_dirty = true
 	dest = nid
 	if HiddenSystem.is_sighted(nid):  # '?' 는 이름 대신 조건
 		_preview_free(DataDB.node_pos(nid), "")
@@ -321,18 +383,11 @@ func _draw_overworld() -> void:
 		for nb in r["adjacent"]:
 			if String(r["id"]) < String(nb):
 				draw_line(_ow_screen(r["id"]), _ow_screen(nb), Color(0.6, 0.45, 0.3), 2)
+	var boom_regs := _get_boom_regions()
 	for r in DataDB.regions():
 		var p := _ow_screen(r["id"])
 		var cur: bool = r["id"] == GameState.current_region
-		var boom := false
-		for b in GameState.market_booms:
-			if String(b.get("region", "")) == String(r["id"]):
-				boom = true
-				break
-		for f in MarketEventSystem.active_fairs(""):
-			if String(f.get("region", "")) == String(r["id"]):
-				boom = true
-				break
+		var boom := boom_regs.has(String(r["id"]))
 		draw_circle(p, 16, Color(0.85, 0.2, 0.15) if cur else Color(0.3, 0.22, 0.15))
 		if boom:
 			draw_arc(p, 21, 0, TAU, 24, Color(1.0, 0.82, 0.2), 3)
@@ -397,12 +452,7 @@ func _draw_region() -> void:
 			var ft := _to_screen(free_target)
 			draw_line(ft, ft + Vector2(0, -34), Color(0.3, 0.15, 0.05), 3)
 			draw_colored_polygon(PackedVector2Array([ft + Vector2(0, -34), ft + Vector2(22, -27), ft + Vector2(0, -20)]), Color(0.95, 0.4, 0.1))
-	var targets := []
-	for qid in GameState.active_quests.keys():
-		targets.append(DataDB.node_of(RouteQueue.current_target(qid)))
-	for eid in GameState.events_state.keys():
-		if EventSystem.is_active(eid):
-			targets.append(String(EventSystem.current_stage(eid).get("node", "")))
+	var targets := _get_targets()
 	for n in vis.values():
 		var p := _to_screen(DataDB.node_pos(n["id"]))
 		if HiddenSystem.is_sighted(n["id"]):  # 위치만 아는 은닉지: 물음표 핀

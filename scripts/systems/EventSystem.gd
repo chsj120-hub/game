@@ -51,31 +51,7 @@ static func check_triggers() -> void:
 		if gs.events_state.has(eid) and String(gs.events_state[eid].get("status", "")) != "expired_recurring":
 			continue
 		var t: Dictionary = e.get("trigger", {})
-		if t.has("region") and gs.current_region != String(t["region"]):
-			continue
-		if t.has("node") and gs.current_node != String(t["node"]):
-			continue
-		if t.has("scenario") and gs.scenario_id != String(t["scenario"]):
-			continue  # 시나리오 전용(예: 김만덕 편 = 정조 시대)
-		if t.has("class") and gs.class_id != String(t["class"]):
-			continue  # 직업 전용(예: 어사 탐라순력도 · 도사 자청비)
-		if t.has("req_flag") and not bool(gs.flags.get(String(t["req_flag"]), false)):
-			continue
-		if t.has("req_flags"):
-			var ok_flags := true
-			for rf in t["req_flags"]:
-				if not bool(gs.flags.get(String(rf), false)):
-					ok_flags = false
-					break
-			if not ok_flags:
-				continue
-		if LandmarkSystem.check_req(t) != "":
-			continue
-		if gs.rank < int(t.get("rank_min", 1)):
-			continue
-		if t.has("solar_terms") and not (gs.solar_term() in t["solar_terms"]):
-			continue
-		if String(t.get("time", "")) == "NIGHT_ONLY" and not gs.is_night():
+		if ConditionEval.check(t) != "":
 			continue
 		start(eid)
 	for m in DataDB.main_scenarios():  # 시나리오 시작이면 그 시나리오 메인만, 아니면 클래스 기본 메인
@@ -345,9 +321,10 @@ static func check_true_ending() -> bool:
 		return false
 	gs.flags["ch6_unlocked"] = true
 	gs.flags["ch6_completed"] = true
+	gs.ending_seen = true
 	var t := String(st["title"])
 	gs.flags["title:진엔딩 달성"] = true
-	gs.note("【제6장 진엔딩 완결】 %s — 모든 영웅 목표를 완수했습니다!" % t)
+	gs.note("【제6장 진엔딩 완결】 %s — 모든 영웅 목표를 완수했습니다! (대도시 관아·주막에서 다음 회차 계승 가능)" % t)
 	gs.stats_changed.emit()
 	return true
 

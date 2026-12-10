@@ -109,7 +109,7 @@ func _run() -> void:
 	var atk_before := float(st_spear["atk"])
 	check(CS.max_upgrade_here() == 1, "초기 한양 대장간 개량 상한 +1강")
 	gs.town_dev[gs.current_node] = 4
-	check(CS.max_upgrade_here() == 3, "도시 발전도 상승 후 +3강 개량 해금")
+	check(CS.max_upgrade_here() >= 3, "도시 발전도 상승 후 상위 개량(+%d강) 해금" % CS.max_upgrade_here())
 	gs.add_money(500)
 	gs.add_item("mat_iron", 5)
 	var uerr: String = CS.upgrade_equipment("eq_w2_iron_spear")

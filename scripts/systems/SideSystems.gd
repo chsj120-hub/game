@@ -1,6 +1,6 @@
 class_name SideSystems
 extends RefCounted
-## 22 시트 보조 시스템 + 생활 스킬(탐색·채집·사냥) + 봉수.
+## 22 시트 보조 시스템 + 생활 스킬(탐색·채집·사냥).
 ##  · 김홍도·신윤복 풍속도 화첩 스냅샷  · 관아 현상수배지  · 24절기 세시풍속  · 대동여지도 22첩 목판 탁본
 
 
@@ -115,13 +115,32 @@ static func gather() -> Array:
 		var regs2: Array = f.get("regions", [])
 		if String(f.get("kind", "")) == "forage" and ("*" in regs2 or gs.current_region in regs2):
 			pool.append(f["id"])
-	if gs.season() == 3:  # 겨울엔 구황 위주
-		pool = pool.filter(func(id): return DataDB.sheet_of(id) == "04_food_staples.json:foods")
+	for m in DataDB.table("05_materials.json", "materials"):
+		if String(m.get("kind", "")) == "daily_gather":
+			var regs3: Array = m.get("regions", ["*"])
+			if "*" in regs3 or gs.current_region in regs3:
+				pool.append(m["id"])
+	if gs.season() == 3:  # 겨울엔 구황·세시 채집 위주
+		pool = pool.filter(func(id): return DataDB.sheet_of(id) == "04_food_staples.json:foods" or String(DataDB.get_row(String(id)).get("kind", "")) == "daily_gather")
 	var y: Array = cfg.get("yield", [1, 3])
 	var n := int(round(gs.rng.randi_range(int(y[0]), int(y[1])) * (1.0 + gs.life_effect("nong", "gather_yield"))))
 	if gs.has_life_passive("pas_nong") and gs.rng.randf() < 0.2:
 		n *= 2
 	var got := []
+	# 활성 세시·일상(daily_custom) 의뢰가 있으면 해당 권역 채집 시 필요 재료 1개 확정 보충
+	for rcp in DataDB.docs.get("24_story.json", {}).get("daily_crafting_recipes", []):
+		var qid := String(rcp.get("quest_id", ""))
+		if qid == "" or not gs.active_quests.has(qid):
+			continue
+		var rreg := String(rcp.get("region", ""))
+		if rreg != "" and rreg != gs.current_region:
+			continue
+		for inp in rcp.get("inputs", []):
+			var iid := String(inp.get("id", ""))
+			if iid != "" and DataDB.has(iid) and gs.count(iid) < int(inp.get("qty", 1)):
+				gs.add_item(iid)
+				got.append(iid)
+				break
 	for i in n:
 		if pool.is_empty():
 			break
@@ -171,10 +190,6 @@ static func _hunt_game() -> String:
 		if roll <= 0.0:
 			return String(p[0])
 	return "food_hare"
-
-
-## [봉수] 점화 → 권역 은닉 노드 영구 해금 (완전판 3.1)
-## v3: 봉화 점화 기능 삭제(은닉지 일괄 해금이 '?' 조건 규칙을 우회했음). lit_beacons 는 옛 저장 호환용으로만 남김
 
 
 # ================================================================ 화첩

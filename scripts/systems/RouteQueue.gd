@@ -68,19 +68,9 @@ static func unlock_req_reason(q: Dictionary) -> String:
 	if ur.is_empty():
 		return ""
 	var gs := GameState
-	if ur.has("rank") and gs.rank < int(ur["rank"]):
-		return "신분 Rank %d 필요" % int(ur["rank"])
-	if ur.has("req_flag") and not bool(gs.flags.get(String(ur["req_flag"]), false)):
-		return "선행 이야기 진행 필요"
-	if ur.has("req_flags"):
-		for rf in ur["req_flags"]:
-			if not bool(gs.flags.get(String(rf), false)):
-				return "선행 조건 미충족"
-	var lm_err := LandmarkSystem.check_req(ur)
-	if lm_err != "":
-		return lm_err
-	if bool(ur.get("main_ending_completed", false)) and not gs.ending_seen:
-		return "메인 시나리오 엔딩 완료 필요"
+	var ce := ConditionEval.check(ur, {"skip_location": true})
+	if ce != "":
+		return ce
 	if ur.has("all_17_regions_city_dev_tier_min"):
 		var need_lv := int(ur["all_17_regions_city_dev_tier_min"])
 		var regs := DataDB.regions()
@@ -172,17 +162,9 @@ static func lock_reason(q: Dictionary) -> String:
 	if q.has("bond_companion"):
 		return CompanionSystem.bond_quest_lock(String(q["bond_companion"]), q)
 	var av: Dictionary = q.get("avail", {})
-	if av.has("heritage_resolved") and not (String(GameState.heritage_state.get(String(av["heritage_resolved"]), "")) in ["donate", "sell", "sell_black"]):
-		return "%s 답사 후 비전서를 기증·매각했을 때만" % DataDB.display_name(String(av["heritage_resolved"]))
-	if av.has("prereq_quest") and not (String(av["prereq_quest"]) in GameState.completed_quests):
-		return "선행 퀘스트 완료 필요: %s" % DataDB.display_name(String(av["prereq_quest"]))
-	if av.has("min_knowledge") and typeof(av["min_knowledge"]) == TYPE_DICTIONARY:
-		var pk := GameState.party_knowledge()
-		var knames: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("names", {})
-		for k in av["min_knowledge"].keys():
-			var need := int(av["min_knowledge"][k])
-			if int(pk.get(k, 0)) < need:
-				return "%s %d랭크 필요" % [String(knames.get(k, k)), need]
+	var av_err := ConditionEval.check(av, {"skip_location": true})
+	if av_err != "":
+		return av_err
 	var ur_lock := unlock_req_reason(q)
 	if ur_lock != "":
 		return ur_lock
@@ -215,10 +197,14 @@ static func start_quest(q: Dictionary) -> bool:
 		gs.note("이미 진행 중이거나 완료한 퀘스트입니다.")
 		return false
 	gs.unlock_quest(String(q["id"]))
-	var entry := {"name": q["name"], "tier": int(q["tier"]), "type": q["type"], "route": q["route"].duplicate(), "index": 0, "reward": q["reward"]}
+	var entry := {"name": q["name"], "tier": int(q["tier"]), "type": q["type"], "route": q["route"].duplicate(), "index": 0, "reward": q["reward"], "hero_bias": hero_bias_of(q)}
 	if q.has("hidden_boss") and typeof(q["hidden_boss"]) == TYPE_DICTIONARY and not Dictionary(q["hidden_boss"]).is_empty():
 		entry["hidden_boss"] = Dictionary(q["hidden_boss"]).duplicate(true)
+	if q.has("step_minigame") and typeof(q["step_minigame"]) == TYPE_DICTIONARY and not Dictionary(q["step_minigame"]).is_empty():
+		entry["step_minigame"] = Dictionary(q["step_minigame"]).duplicate(true)
 	gs.active_quests[q["id"]] = entry
+	if gs.tracked_quest_id == "" or not gs.active_quests.has(gs.tracked_quest_id):
+		gs.tracked_quest_id = String(q["id"])
 	gs.note("퀘스트 수락: %s — 동선 %s" % [q["name"], describe(q["route"])])
 	DialogueSystem.play_quest(String(q["id"]), "intro")
 	_reveal_target(String(q["id"]))
@@ -236,6 +222,7 @@ static func current_target(qid: String) -> String:
 
 ## 노드(또는 유산) 방문 시 진행. 유산 목표는 그 유산 노드 도착으로도 인정.
 static func on_node_visited(node_id: String) -> Array:
+	TradeSystem.mark_trade_hub_visited(node_id)
 	var gs := GameState
 	var finished := []
 	for qid in gs.active_quests.keys():
@@ -246,6 +233,10 @@ static func on_node_visited(node_id: String) -> Array:
 		if target != node_id and DataDB.node_of(target) != node_id:
 			continue
 		DialogueSystem.play_quest(String(qid), "step", int(q["index"]))
+		var sm: Dictionary = q.get("step_minigame", {})
+		if not sm.is_empty() and int(sm.get("step_index", -1)) == int(q["index"]):
+			gs.flags["pending_mg:" + String(qid)] = sm.duplicate(true)
+			gs.note("【현장 솜씨 겨루기】 %s — 거점 목록에서 도전할 수 있습니다." % String(sm.get("label", "겨루기")))
 		q["index"] = int(q["index"]) + 1
 		if int(q["index"]) >= q["route"].size():
 			finished.append(qid)
@@ -283,15 +274,56 @@ static func _complete(qid: String) -> void:
 	complete_external(qid)
 
 
+static func _repick_tracked_quest() -> void:
+	var gs := GameState
+	if gs.tracked_quest_id != "" and gs.active_quests.has(gs.tracked_quest_id):
+		return
+	gs.tracked_quest_id = ""
+	for k in gs.active_quests.keys():
+		if String(gs.active_quests[k].get("type", "")) == "hero_mandatory":
+			gs.tracked_quest_id = String(k)
+			return
+	if not gs.active_quests.is_empty():
+		gs.tracked_quest_id = String(gs.active_quests.keys()[0])
+
+
+static func set_tracked_quest(qid: String) -> void:
+	var gs := GameState
+	if qid == "" or gs.active_quests.has(qid):
+		gs.tracked_quest_id = qid
+		gs.stats_changed.emit()
+
+
+static func hero_bias_of(q: Dictionary) -> String:
+	var b := String(q.get("hero_bias", ""))
+	if b != "":
+		return b
+	var qtype := String(q.get("type", ""))
+	if qtype in ["trade_story", "trade_comedy", "trade", "recipe", "recipe_comedy"]:
+		return "cls_merchant"
+	if qtype in ["lore", "lore_comedy", "exploration", "yasa", "intangible_art", "gwana_doc"]:
+		return "cls_eosa"
+	if qtype in ["folktale", "folktale_comedy", "folktale_warm", "daily_custom", "idiom_quest", "bounty"]:
+		return "cls_dosa"
+	return "cls_eosa"
+
+
+static func is_hero_recommended(q: Dictionary) -> bool:
+	return hero_bias_of(q) == GameState.class_id
+
+
 static func complete_external(qid: String) -> void:
 	var gs := GameState
 	if not gs.active_quests.has(qid):
 		return
 	var q: Dictionary = gs.active_quests[qid]
 	gs.active_quests.erase(qid)
+	if gs.tracked_quest_id == qid:
+		_repick_tracked_quest()
 	gs.completed_quests.append(qid)
 	DialogueSystem.play_quest(String(qid), "outro")
-	grant(q["reward"], int(q["tier"]), String(q["type"]), DataDB.region_of_node(String(q["route"][-1])))
+	var bias_mult := 1.0 + (float(quest_limits().get("hero_bias_bonus", 0.15)) if is_hero_recommended(q) else 0.0)
+	grant(q["reward"], int(q["tier"]), String(q["type"]), DataDB.region_of_node(String(q["route"][-1])), bias_mult)
 	gs.note("퀘스트 완료: %s" % q["name"])
 	EventSystem.check_true_ending()
 
@@ -303,6 +335,8 @@ static func fail_quest(qid: String, from_battle: bool = false) -> void:
 		return
 	var prog := int(q.get("index", 0))
 	gs.active_quests.erase(qid)
+	if gs.tracked_quest_id == qid:
+		_repick_tracked_quest()
 	var cons := String(q["reward"].get("fail_consolation", ""))
 	if cons != "" and (prog >= 1 or from_battle) and not (cons in gs.mojak_unlocked):
 		gs.mojak_unlocked.append(cons)
@@ -312,7 +346,7 @@ static func fail_quest(qid: String, from_battle: bool = false) -> void:
 	gs.stats_changed.emit()
 
 
-static func grant(reward: Dictionary, tier: int, qtype: String, region: String = "") -> void:
+static func grant(reward: Dictionary, tier: int, qtype: String, region: String = "", reward_mult: float = 1.0) -> void:
 	var gs := GameState
 	if reward.has("item"):
 		var it_id := String(reward["item"])
@@ -349,18 +383,52 @@ static func grant(reward: Dictionary, tier: int, qtype: String, region: String =
 		gs.learn_skill(String(reward["learn_skill"]))
 	if reward.has("bond_awaken") and String(reward["bond_awaken"]) != "":
 		CompanionSystem.awaken_companion(String(reward["bond_awaken"]), int(reward.get("bond_gain", 25)))
+	if reward.has("reveal_hidden_region") and String(reward["reveal_hidden_region"]) != "":
+		HiddenSystem.reveal_region_hidden(String(reward["reveal_hidden_region"]), String(reward.get("reveal_hidden_node", "")), "탐험 단서:")
 	if reward.has("title") and String(reward["title"]) != "":
 		var tt := String(reward["title"])
 		gs.flags["title:" + tt] = true
 		gs.flags["hero_title"] = tt
 		gs.note("칭호 획득: 【%s】" % tt)
-	var rep := Balance.quest_reward(tier, qtype, "rep")
-	var mon := Balance.quest_reward(tier, qtype, "money") + int(reward.get("money", 0))
+	var rep := int(round(float(Balance.quest_reward(tier, qtype, "rep")) * reward_mult))
+	var mon := int(round(float(Balance.quest_reward(tier, qtype, "money") + int(reward.get("money", 0))) * reward_mult))
+	if reward_mult > 1.01 and (rep > 0 or mon > 0):
+		gs.note("★ 주인공 성향 의뢰 보너스 (+%d%%)" % int(round((reward_mult - 1.0) * 100.0)))
 	if rep > 0:
 		gs.note("명성 +%d" % gs.add_reputation(rep, region, qtype in ["gwana_doc", "bounty"]))
 	if mon > 0:
 		gs.add_money(mon)
 		gs.note("엽전 +%d냥" % mon)
+
+
+## 현재 대기 중인 현장 세시/탐험 솜씨 겨루기 목록 반환
+static func pending_minigames() -> Array:
+	var gs := GameState
+	var out := []
+	for k in gs.flags.keys():
+		var ks := String(k)
+		if ks.begins_with("pending_mg:"):
+			var sm = gs.flags[k]
+			if typeof(sm) == TYPE_DICTIONARY and String(sm.get("minigame", "")) != "":
+				out.append({"qid": ks.substr(11), "mg": String(sm["minigame"]), "label": String(sm.get("label", "현장 겨루기")),
+					"bonus_money": int(sm.get("bonus_money", 80)), "bonus_xp_key": String(sm.get("bonus_xp_key", "sa"))})
+	return out
+
+
+static func claim_step_minigame(qid: String, ok: bool) -> void:
+	var gs := GameState
+	var fk := "pending_mg:" + qid
+	var sm: Dictionary = gs.flags.get(fk, {}) if typeof(gs.flags.get(fk, null)) == TYPE_DICTIONARY else {}
+	gs.flags.erase(fk)
+	if ok:
+		var mon := int(sm.get("bonus_money", 80))
+		var xk := String(sm.get("bonus_xp_key", "sa"))
+		gs.add_money(mon)
+		gs.add_knowledge_xp(xk, 25)
+		gs.note("【현장 솜씨 겨루기 성공】 %s — 엽전 +%d냥 · 지식 +25" % [String(sm.get("label", "겨루기")), mon])
+	else:
+		gs.note("【현장 솜씨 겨루기】 다음 기회에 다시 겨뤄 볼 수 있습니다.")
+	gs.stats_changed.emit()
 
 
 ## 데이터에서 퀘스트형 획득 경로 수집
@@ -399,7 +467,7 @@ static func available_quests() -> Array:
 				"min_rank": int(pq["min_rank"]), "route": pq["route"], "companion": String(cid), "lore": String(pq.get("lore", "")),
 				"reward": {"companion_tier": {"id": String(cid), "tier": int(pq["tier"])}}})
 		var cs := String(cid)
-		if not CompanionSystem.is_awakened(cs) and CompanionSystem.bond_of(cs) >= 50:
+		if (cs in gs.party) and not CompanionSystem.is_awakened(cs) and CompanionSystem.bond_of(cs) >= 50:
 			var bq := CompanionSystem.bond_quest_of(cs)
 			if not bq.is_empty():
 				var bq_copy := bq.duplicate(true)
@@ -439,9 +507,66 @@ static func story_available(q: Dictionary) -> bool:
 	return true
 
 
+static func max_rumor_active() -> int:
+	return int(quest_limits().get("max_rumor_active", 3))
+
+
+static func active_rumor_count() -> int:
+	var gs := GameState
+	var rumor_ids := {}
+	for sq in DataDB.story_quests():
+		if bool(sq.get("avail", {}).get("rumor_required", false)):
+			rumor_ids[String(sq["id"])] = true
+	var cnt := 0
+	for qid in gs.unlocked_quests.keys():
+		var s := String(qid)
+		if rumor_ids.has(s) and not (s in gs.completed_quests):
+			cnt += 1
+	return cnt
+
+
+## 주막·관아·장터 의뢰 게시판 선별 목록 (3~5건 · 주인공 성향 우선 정렬)
+static func board_quests(node_id: String, fac: String = "") -> Array:
+	var gs := GameState
+	var reg := DataDB.region_of_node(node_id)
+	var pool := []
+	for q in available_quests():
+		var qid := String(q.get("id", ""))
+		if gs.active_quests.has(qid) or (qid in gs.completed_quests):
+			continue
+		if int(q.get("min_rank", 1)) > gs.rank + 1:
+			continue
+		if lock_reason(q) != "":
+			continue
+		var bg := String(q.get("board_group", ""))
+		if fac != "" and bg != "" and bg != fac and not (fac == "market5" and bg == "market"):
+			continue
+		var qr: Array = q.get("route", [])
+		var qreg := String(q.get("avail", {}).get("region", DataDB.region_of_node(String(qr[0])) if not qr.is_empty() else ""))
+		if qreg == reg or String(q.get("type", "")) in ["daily_custom", "recipe", "recipe_comedy", "trade_story", "trade_comedy"]:
+			pool.append(q)
+	pool.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var ra := 1 if is_hero_recommended(a) else 0
+		var rb := 1 if is_hero_recommended(b) else 0
+		if ra != rb:
+			return ra > rb
+		var ta := int(a.get("tier", 1))
+		var tb := int(b.get("tier", 1))
+		if ta != tb:
+			return ta < tb
+		return String(a.get("id", "")) < String(b.get("id", ""))
+	)
+	return pool.slice(0, mini(5, pool.size()))
+
+
 ## 주막 소문 듣기 / 필드 탐색으로 현재 권역 소문 필요(rumor_required) 퀘스트 1건 영구 해금
 static func try_rumor_quest(source: String = "inn") -> String:
 	var gs := GameState
+	var cur_r := active_rumor_count()
+	var max_r := max_rumor_active()
+	if cur_r >= max_r:
+		gs.note("미결 소문 의뢰가 %d/%d건입니다. 진행 중인 소문 의뢰를 마친 뒤 새 풍문을 들을 수 있습니다." % [cur_r, max_r])
+		return ""
 	var pool := []
 	for sq in DataDB.story_quests():
 		var qid := String(sq["id"])

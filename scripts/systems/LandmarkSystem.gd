@@ -118,24 +118,7 @@ static func unlock_rumor_here() -> Dictionary:
 
 ## 공용 트리거/조건 검사기("" = 충족)
 static func check_req(req: Dictionary) -> String:
-	var gs := GameState
-	for lid in _as_list(req.get("landmark_unlocked", [])):
-		var s := String(lid)
-		var lm := DataDB.landmark(s)
-		if not (gs.is_landmark_unlocked(s) or (not lm.is_empty() and is_unlocked(lm))):
-			return "%s 해금 필요" % String(lm.get("name", s))
-	for lid2 in _as_list(req.get("landmark_visited", [])):
-		var s2 := String(lid2)
-		if not gs.is_landmark_visited(s2):
-			return "%s 방문 필요" % String(DataDB.landmark(s2).get("name", s2))
-	for lid3 in _as_list(req.get("not_landmark_visited", [])):
-		var s3 := String(lid3)
-		if gs.is_landmark_visited(s3):
-			return "이미 방문한 명소입니다"
-	var here_arch := String(req.get("archetype_here", req.get("has_archetype", "")))
-	if here_arch != "" and not DataDB.node_has_archetype(gs.current_node, here_arch):
-		return "%s 필요" % String(ARCHETYPE_LABELS.get(here_arch, here_arch))
-	return ""
+	return ConditionEval.check_landmarks(req)
 
 
 static func bg_path(lm: Dictionary) -> String:

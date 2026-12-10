@@ -39,9 +39,12 @@
     {
      "node": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
      "action": "minigame",
-     "text": "안핵사에게 수탈 증거를 제출한다(증거 제시·위증 지목).",
+     "text": "안핵사에게 수탈 증거(확실한 자취나 단서)를 제출한다(증거 제시·위증 지목).",
      "minigame": "mg_amhaeng_trial",
-     "who": "npc:hyeongam:안핵사 박규수"
+     "who": "npc:hyeongam:안핵사 박규수",
+     "glossary_refs": [
+      "증거"
+     ]
     }
    ],
    "deadline_days": 30,
@@ -364,7 +367,7 @@
    "deadline_days": 30,
    "fail_safe": {
     "mode": "time_decay",
-    "text": "한성부가 통공 정책의 취지를 되살려 운종가 상권을 중재했습니다."
+    "text": "한성부가 통공 정책의 취지를 되살려 운종이 상권을 중재했습니다."
    },
    "codex": "신해통공 이후에도 한양 운종가에서는 육의전과 사상(私商) 사이의 활기찬 경쟁이 계속되었다.",
    "reward": {
@@ -895,7 +898,10 @@
      "action": "minigame",
      "minigame": "mg_idiom",
      "who": "npc:scholar:안동 유림 대표",
-     "text": "영남 만인소에 담을 백성 구휼의 논리와 옛 성현의 경구(警句)를 다듬어 주십시오."
+     "text": "영남 만인소에 담을 백성 구휼(굶주린 백성을 돕기)의 논리와 옛 성현의 경구(警句)를 다듬어 주십시오.",
+     "glossary_refs": [
+      "구휼"
+     ]
     },
     {
      "node": "ND_09_SEOWON_ANDONGDOSANSEOWON",
@@ -1746,7 +1752,7 @@
      "node": "ND_17_TEMPLE_JEJUWONDANGBONGBULTAPSA",
      "action": "battle",
      "who": "cp_c58",
-     "text": "화북 불탑사 현무암 오층석탑 뒤편에서 고지도를 빼돌리려던 밀수꾼 무리를 제압하고, 기지를 발휘해 도운 배비장(cp_c58)을 동료로 맞는다.",
+     "text": "화북 불탑사 현무암 오층석탑 뒤편에서 고지도를 빼돌리려던 밀수꾼 무리를 제압하고, 기지를 발휘해 도운 배비장을 동료로 맞는다.",
      "waves": [
       [
        "en_bandit",
@@ -1831,7 +1837,7 @@
      "node": "ND_17_SCENIC_SEONGSANILCHULBONG",
      "action": "choice",
      "who": "npc:yeongdeung:영등할망",
-     "text": "성산일출봉 벼랑 끝, 거센 바닷바람 속에 나타난 영등할망 앞에서 자청비의 오곡 제의를 마친다(탐라 심방 cp_jeju_simbang 합류).",
+     "text": "성산일출봉 벼랑 끝, 거센 바닷바람 속에 나타난 영등할망 앞에서 자청비의 오곡 제의를 마친다(탐라 심방 탐라 심방 합류).",
      "choices": [
       {
        "id": "pray_harvest",
@@ -2057,7 +2063,7 @@
      "choices": [
       {
        "id": "hope",
-       "text": "아기장수는 언젠가 온다고 전한다",
+       "text": "아기장수는 언젠이 온다고 전한다",
        "effects": {
         "knowledge_xp": {
          "seon": 50
@@ -2299,7 +2305,7 @@
      "node": "ND_07_STATION_EUNSEONYEOK",
      "action": "talk",
      "auto": true,
-     "text": "은선역을(를) 지나며 김제군 벽골제 치소 쪽 소식을 묻는다."
+     "text": "은선역을 지나며 김제군 벽골제 치소 쪽 소식을 묻는다."
     },
     {
      "node": "ND_07_TOWN_GIMJEGUNBYEOKGOLJECHISO",
@@ -2360,13 +2366,18 @@
       "lines": [
        {
         "who": "hero",
-        "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+        "text": "오랜 세월을 건너온 이야기라 더욱 각별하게 다가옵니다. 성실히 따라가 볼게요!",
         "role_type": "hero",
         "emotion": "determined",
         "reaction": {
          "sfx": "se_chime",
          "anim": "nod",
          "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+        },
+        "hero_variants": {
+         "merchant": "부족한 소견이나마 고장의 귀한 내력(사연이나 유래)을 어루만지는 마음으로 정성껏 살피겠습니다.",
+         "eosa": "고장의 오랜 자취와 백성의 기억을 살피는 일 또한 선비의 도리요. 곧장 가 보겠소.",
+         "dosa": "허허, 세월 속에 숨은 신비한 이야기라니 구미가 당기는군! 바람처럼 한 번 둘러봅시다."
         }
        }
       ]
@@ -2383,7 +2394,7 @@
        {
         "who": "narration",
         "role_type": "narration",
-        "text": "이야기를 마친 뒤 길가나 마당 한쪽에서, 누군가 조용히 남긴 작은 감사의 흔적이 눈에 띈다.",
+        "text": "이웃의 미소가 채 가시기 전, 돌계단 위에서 정갈하게 접은 작은 보답이 시선을 끈다.",
         "emotion": "warm",
         "reaction": {
          "sfx": "se_paper_rustle",
@@ -2481,7 +2492,7 @@
      "node": "ND_07_CITY_NAMWONDOHOBU",
      "action": "talk",
      "auto": true,
-     "text": "남원도호부을(를) 지나며 오수역 쪽 소식을 묻는다."
+     "text": "남원도호부를 지나며 오수역 쪽 소식을 묻는다."
     },
     {
      "node": "ND_07_STATION_OSUYEOK",
@@ -2630,7 +2641,7 @@
      "node": "ND_07_STATION_SAMRYEYEOK",
      "action": "talk",
      "auto": true,
-     "text": "삼례역을(를) 지나며 전주 전라감영 쪽 소식을 묻는다."
+     "text": "삼례역을 지나며 전주 전라감영 쪽 소식을 묻는다."
     },
     {
      "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
@@ -2692,13 +2703,18 @@
       "lines": [
        {
         "who": "hero",
-        "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+        "text": "말로만 전해지던 전설의 실마리를 찾아 직접 발로 뛰어 보겠습니다!",
         "role_type": "hero",
         "emotion": "determined",
         "reaction": {
          "sfx": "se_chime",
          "anim": "nod",
          "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+        },
+        "hero_variants": {
+         "merchant": "부족한 소견이나마 고장의 귀한 내력(사연이나 유래)을 어루만지는 마음으로 정성껏 살피겠습니다.",
+         "eosa": "고장의 오랜 자취와 백성의 기억을 살피는 일 또한 선비의 도리요. 곧장 가 보겠소.",
+         "dosa": "허허, 세월 속에 숨은 신비한 이야기라니 구미가 당기는군! 바람처럼 한 번 둘러봅시다."
         }
        }
       ]
@@ -2716,7 +2732,7 @@
        {
         "who": "narration",
         "role_type": "narration",
-        "text": "이야기를 마친 뒤 길가나 마당 한쪽에서, 누군가 조용히 남긴 작은 감사의 흔적이 눈에 띈다.",
+        "text": "걸음을 옮기려는 찰나, 마당 평상 위에서 말없는 고마움이 담긴 작은 징표를 발견한다.",
         "emotion": "warm",
         "reaction": {
          "sfx": "se_paper_rustle",
@@ -3058,19 +3074,24 @@
       "lines": [
        {
         "who": "hero",
-        "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+        "text": "오랜 세월을 건너온 이야기라 더욱 각별하게 다가옵니다. 성실히 따라가 볼게요!",
         "role_type": "hero",
         "emotion": "determined",
         "reaction": {
          "sfx": "se_chime",
          "anim": "nod",
          "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+        },
+        "hero_variants": {
+         "merchant": "부족한 소견이나마 고장의 귀한 내력(사연이나 유래)을 어루만지는 마음으로 정성껏 살피겠습니다.",
+         "eosa": "고장의 오랜 자취와 백성의 기억을 살피는 일 또한 선비의 도리요. 곧장 가 보겠소.",
+         "dosa": "허허, 세월 속에 숨은 신비한 이야기라니 구미가 당기는군! 바람처럼 한 번 둘러봅시다."
         }
        },
        {
         "who": "narration",
         "role_type": "narration",
-        "text": "이야기를 마친 뒤 길가나 마당 한쪽에서, 누군가 조용히 남긴 작은 감사의 흔적이 눈에 띈다.",
+        "text": "이웃의 미소가 채 가시기 전, 돌계단 위에서 정갈하게 접은 작은 보답이 시선을 끈다.",
         "emotion": "warm",
         "reaction": {
          "sfx": "se_paper_rustle",
@@ -3197,19 +3218,24 @@
       "lines": [
        {
         "who": "hero",
-        "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+        "text": "고장에 깊이 뿌리내린 옛이야기네요. 사람들의 마음을 헤아리며 조심스레 살펴보겠습니다.",
         "role_type": "hero",
         "emotion": "determined",
         "reaction": {
          "sfx": "se_chime",
          "anim": "nod",
          "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+        },
+        "hero_variants": {
+         "merchant": "마을 분들 말씀을 소중히 받들어, 잊혀 가던 이야기를 조심스레 이어 가 보겠습니다.",
+         "eosa": "나라의 터전을 지탱해 온 고장의 이야기를 헛되이 하지 않도록 꼼꼼히 기록하겠소.",
+         "dosa": "점잖은 선비들 책상머리엔 없는 살아 있는 옛이야기네! 당장 현장으로 뛰어가 보세."
         }
        },
        {
         "who": "narration",
         "role_type": "narration",
-        "text": "이야기를 마친 뒤 길가나 마당 한쪽에서, 누군가 조용히 남긴 작은 감사의 흔적이 눈에 띈다.",
+        "text": "발길을 돌리기 전, 문설주 옆 작은 소반 위에 따뜻한 인사가 담긴 답례가 남겨져 있다.",
         "emotion": "warm",
         "reaction": {
          "sfx": "se_paper_rustle",
@@ -3246,7 +3272,7 @@
      "node": "ND_08_CITY_SUNCHEONDOHOBU",
      "action": "talk",
      "auto": true,
-     "text": "순천도호부을(를) 지나며 구례현 치소 쪽 소식을 묻는다."
+     "text": "순천도호부를 지나며 구례현 치소 쪽 소식을 묻는다."
     },
     {
      "node": "ND_08_TOWN_GURYEHYEONCHISO",
@@ -3280,19 +3306,24 @@
       "lines": [
        {
         "who": "hero",
-        "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+        "text": "오랜 세월을 건너온 이야기라 더욱 각별하게 다가옵니다. 성실히 따라가 볼게요!",
         "role_type": "hero",
         "emotion": "determined",
         "reaction": {
          "sfx": "se_chime",
          "anim": "nod",
          "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+        },
+        "hero_variants": {
+         "merchant": "부족한 소견이나마 고장의 귀한 내력(사연이나 유래)을 어루만지는 마음으로 정성껏 살피겠습니다.",
+         "eosa": "고장의 오랜 자취와 백성의 기억을 살피는 일 또한 선비의 도리요. 곧장 가 보겠소.",
+         "dosa": "허허, 세월 속에 숨은 신비한 이야기라니 구미가 당기는군! 바람처럼 한 번 둘러봅시다."
         }
        },
        {
         "who": "narration",
         "role_type": "narration",
-        "text": "이야기를 마친 뒤 길가나 마당 한쪽에서, 누군가 조용히 남긴 작은 감사의 흔적이 눈에 띈다.",
+        "text": "이웃의 미소가 채 가시기 전, 돌계단 위에서 정갈하게 접은 작은 보답이 시선을 끈다.",
         "emotion": "warm",
         "reaction": {
          "sfx": "se_paper_rustle",
@@ -3563,13 +3594,18 @@
       "lines": [
        {
         "who": "hero",
-        "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+        "text": "오래전부터 전해진 고장의 사연을 가볍게 지나칠 수 없지요. 차근차근 발자취를 따라가 보겠습니다!",
         "role_type": "hero",
         "emotion": "determined",
         "reaction": {
          "sfx": "se_chime",
          "anim": "nod",
          "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+        },
+        "hero_variants": {
+         "merchant": "부족한 소견이나마 고장의 귀한 내력(사연이나 유래)을 어루만지는 마음으로 정성껏 살피겠습니다.",
+         "eosa": "고장의 오랜 자취와 백성의 기억을 살피는 일 또한 선비의 도리요. 곧장 가 보겠소.",
+         "dosa": "허허, 세월 속에 숨은 신비한 이야기라니 구미가 당기는군! 바람처럼 한 번 둘러봅시다."
         }
        }
       ]
@@ -3627,7 +3663,7 @@
        {
         "who": "narration",
         "role_type": "narration",
-        "text": "이야기를 마친 뒤 길가나 마당 한쪽에서, 누군가 조용히 남긴 작은 감사의 흔적이 눈에 띈다.",
+        "text": "이야기를 마친 뒤 툇마루 한켠에, 누군가 조용히 남긴 작은 감사의 흔적이 놓여 있다.",
         "emotion": "warm",
         "reaction": {
          "sfx": "se_paper_rustle",
@@ -3665,7 +3701,7 @@
      "node": "ND_06_STATION_GONGJUIINYEOKCHAM",
      "action": "talk",
      "auto": true,
-     "text": "공주 이인역참을(를) 지나며 부여 쪽 소식을 묻는다."
+     "text": "공주 이인역참을 지나며 부여 쪽 소식을 묻는다."
     },
     {
      "node": "ND_06_TOWN_BUYEO",
@@ -3727,19 +3763,24 @@
       "lines": [
        {
         "who": "hero",
-        "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+        "text": "오래전부터 전해진 고장의 사연을 가볍게 지나칠 수 없지요. 차근차근 발자취를 따라가 보겠습니다!",
         "role_type": "hero",
         "emotion": "determined",
         "reaction": {
          "sfx": "se_chime",
          "anim": "nod",
          "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+        },
+        "hero_variants": {
+         "merchant": "부족한 소견이나마 고장의 귀한 내력(사연이나 유래)을 어루만지는 마음으로 정성껏 살피겠습니다.",
+         "eosa": "고장의 오랜 자취와 백성의 기억을 살피는 일 또한 선비의 도리요. 곧장 가 보겠소.",
+         "dosa": "허허, 세월 속에 숨은 신비한 이야기라니 구미가 당기는군! 바람처럼 한 번 둘러봅시다."
         }
        },
        {
         "who": "narration",
         "role_type": "narration",
-        "text": "이야기를 마친 뒤 길가나 마당 한쪽에서, 누군가 조용히 남긴 작은 감사의 흔적이 눈에 띈다.",
+        "text": "이야기를 마친 뒤 툇마루 한켠에, 누군가 조용히 남긴 작은 감사의 흔적이 놓여 있다.",
         "emotion": "warm",
         "reaction": {
          "sfx": "se_paper_rustle",
@@ -3804,19 +3845,24 @@
       "lines": [
        {
         "who": "hero",
-        "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+        "text": "말로만 전해지던 전설의 실마리를 찾아 직접 발로 뛰어 보겠습니다!",
         "role_type": "hero",
         "emotion": "determined",
         "reaction": {
          "sfx": "se_chime",
          "anim": "nod",
          "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+        },
+        "hero_variants": {
+         "merchant": "부족한 소견이나마 고장의 귀한 내력(사연이나 유래)을 어루만지는 마음으로 정성껏 살피겠습니다.",
+         "eosa": "고장의 오랜 자취와 백성의 기억을 살피는 일 또한 선비의 도리요. 곧장 가 보겠소.",
+         "dosa": "허허, 세월 속에 숨은 신비한 이야기라니 구미가 당기는군! 바람처럼 한 번 둘러봅시다."
         }
        },
        {
         "who": "narration",
         "role_type": "narration",
-        "text": "이야기를 마친 뒤 길가나 마당 한쪽에서, 누군가 조용히 남긴 작은 감사의 흔적이 눈에 띈다.",
+        "text": "걸음을 옮기려는 찰나, 마당 평상 위에서 말없는 고마움이 담긴 작은 징표를 발견한다.",
         "emotion": "warm",
         "reaction": {
          "sfx": "se_paper_rustle",
@@ -4079,19 +4125,24 @@
       "lines": [
        {
         "who": "hero",
-        "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+        "text": "옛사람들의 염원과 지혜가 깃든 자취를 놓치지 않고 하나씩 확인하겠습니다.",
         "role_type": "hero",
         "emotion": "determined",
         "reaction": {
          "sfx": "se_chime",
          "anim": "nod",
          "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+        },
+        "hero_variants": {
+         "merchant": "마을 분들 말씀을 소중히 받들어, 잊혀 가던 이야기를 조심스레 이어 가 보겠습니다.",
+         "eosa": "나라의 터전을 지탱해 온 고장의 이야기를 헛되이 하지 않도록 꼼꼼히 기록하겠소.",
+         "dosa": "점잖은 선비들 책상머리엔 없는 살아 있는 옛이야기네! 당장 현장으로 뛰어가 보세."
         }
        },
        {
         "who": "narration",
         "role_type": "narration",
-        "text": "이야기를 마친 뒤 길가나 마당 한쪽에서, 누군가 조용히 남긴 작은 감사의 흔적이 눈에 띈다.",
+        "text": "마을 어귀 정자 아래에, 여정의 평안을 비는 소박한 감사의 표시가 고요히 놓여 있다.",
         "emotion": "warm",
         "reaction": {
          "sfx": "se_paper_rustle",
@@ -4336,19 +4387,24 @@
       "lines": [
        {
         "who": "hero",
-        "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+        "text": "오랜 세월을 건너온 이야기라 더욱 각별하게 다가옵니다. 성실히 따라가 볼게요!",
         "role_type": "hero",
         "emotion": "determined",
         "reaction": {
          "sfx": "se_chime",
          "anim": "nod",
          "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+        },
+        "hero_variants": {
+         "merchant": "부족한 소견이나마 고장의 귀한 내력(사연이나 유래)을 어루만지는 마음으로 정성껏 살피겠습니다.",
+         "eosa": "고장의 오랜 자취와 백성의 기억을 살피는 일 또한 선비의 도리요. 곧장 가 보겠소.",
+         "dosa": "허허, 세월 속에 숨은 신비한 이야기라니 구미가 당기는군! 바람처럼 한 번 둘러봅시다."
         }
        },
        {
         "who": "narration",
         "role_type": "narration",
-        "text": "이야기를 마친 뒤 길가나 마당 한쪽에서, 누군가 조용히 남긴 작은 감사의 흔적이 눈에 띈다.",
+        "text": "이웃의 미소가 채 가시기 전, 돌계단 위에서 정갈하게 접은 작은 보답이 시선을 끈다.",
         "emotion": "warm",
         "reaction": {
          "sfx": "se_paper_rustle",
@@ -4750,19 +4806,24 @@
       "lines": [
        {
         "who": "hero",
-        "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+        "text": "선조들의 숨결이 담긴 이야기군요. 현장을 직접 둘러보며 참뜻을 새겨 보겠습니다.",
         "role_type": "hero",
         "emotion": "determined",
         "reaction": {
          "sfx": "se_chime",
          "anim": "nod",
          "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+        },
+        "hero_variants": {
+         "merchant": "마을 분들 말씀을 소중히 받들어, 잊혀 가던 이야기를 조심스레 이어 가 보겠습니다.",
+         "eosa": "나라의 터전을 지탱해 온 고장의 이야기를 헛되이 하지 않도록 꼼꼼히 기록하겠소.",
+         "dosa": "점잖은 선비들 책상머리엔 없는 살아 있는 옛이야기네! 당장 현장으로 뛰어가 보세."
         }
        },
        {
         "who": "narration",
         "role_type": "narration",
-        "text": "이야기를 마친 뒤 길가나 마당 한쪽에서, 누군가 조용히 남긴 작은 감사의 흔적이 눈에 띈다.",
+        "text": "헤어질 무렵 길가 돌담 위에, 이웃이 정성스레 포갠 작은 답례품이 반갑게 눈에 띈다.",
         "emotion": "warm",
         "reaction": {
          "sfx": "se_paper_rustle",
@@ -4847,7 +4908,7 @@
      "node": "ND_04_TOWN_PYEONGCHANG",
      "action": "talk",
      "auto": true,
-     "text": "평창을(를) 지나며 정선 쪽 소식을 묻는다."
+     "text": "평창을 지나며 정선 쪽 소식을 묻는다."
     },
     {
      "node": "ND_04_TOWN_JEONGSEON",
@@ -4941,19 +5002,24 @@
       "lines": [
        {
         "who": "hero",
-        "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+        "text": "옛사람들의 염원과 지혜가 깃든 자취를 놓치지 않고 하나씩 확인하겠습니다.",
         "role_type": "hero",
         "emotion": "determined",
         "reaction": {
          "sfx": "se_chime",
          "anim": "nod",
          "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+        },
+        "hero_variants": {
+         "merchant": "마을 분들 말씀을 소중히 받들어, 잊혀 가던 이야기를 조심스레 이어 가 보겠습니다.",
+         "eosa": "나라의 터전을 지탱해 온 고장의 이야기를 헛되이 하지 않도록 꼼꼼히 기록하겠소.",
+         "dosa": "점잖은 선비들 책상머리엔 없는 살아 있는 옛이야기네! 당장 현장으로 뛰어가 보세."
         }
        },
        {
         "who": "narration",
         "role_type": "narration",
-        "text": "이야기를 마친 뒤 길가나 마당 한쪽에서, 누군가 조용히 남긴 작은 감사의 흔적이 눈에 띈다.",
+        "text": "마을 어귀 정자 아래에, 여정의 평안을 비는 소박한 감사의 표시가 고요히 놓여 있다.",
         "emotion": "warm",
         "reaction": {
          "sfx": "se_paper_rustle",
@@ -4990,7 +5056,7 @@
      "node": "ND_02_CITY_GWANGJUYUSUBU",
      "action": "talk",
      "auto": true,
-     "text": "광주유수부을(를) 지나며 남한산성 쪽 소식을 묻는다."
+     "text": "광주유수부를 지나며 남한산성 쪽 소식을 묻는다."
     },
     {
      "node": "ND_02_FORT_NAMHANSANSEONG",
@@ -5139,7 +5205,7 @@
      "node": "ND_01_TOWN_INCHEONDOHOBUGWANA",
      "action": "talk",
      "auto": true,
-     "text": "인천도호부 관아을(를) 지나며 고양 행주산성 권율 장군 전승지 쪽 소식을 묻는다."
+     "text": "인천도호부 관아를 지나며 고양 행주산성 권율 장군 전승지 쪽 소식을 묻는다."
     },
     {
      "node": "ND_01_FORT_GOYANGHAENGJUSANSEONG",
@@ -5173,19 +5239,24 @@
       "lines": [
        {
         "who": "hero",
-        "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+        "text": "옛사람들의 염원과 지혜가 깃든 자취를 놓치지 않고 하나씩 확인하겠습니다.",
         "role_type": "hero",
         "emotion": "determined",
         "reaction": {
          "sfx": "se_chime",
          "anim": "nod",
          "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+        },
+        "hero_variants": {
+         "merchant": "마을 분들 말씀을 소중히 받들어, 잊혀 가던 이야기를 조심스레 이어 가 보겠습니다.",
+         "eosa": "나라의 터전을 지탱해 온 고장의 이야기를 헛되이 하지 않도록 꼼꼼히 기록하겠소.",
+         "dosa": "점잖은 선비들 책상머리엔 없는 살아 있는 옛이야기네! 당장 현장으로 뛰어가 보세."
         }
        },
        {
         "who": "narration",
         "role_type": "narration",
-        "text": "이야기를 마친 뒤 길가나 마당 한쪽에서, 누군가 조용히 남긴 작은 감사의 흔적이 눈에 띈다.",
+        "text": "마을 어귀 정자 아래에, 여정의 평안을 비는 소박한 감사의 표시가 고요히 놓여 있다.",
         "emotion": "warm",
         "reaction": {
          "sfx": "se_paper_rustle",
@@ -5429,19 +5500,24 @@
       "lines": [
        {
         "who": "hero",
-        "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+        "text": "오래전부터 전해진 고장의 사연을 가볍게 지나칠 수 없지요. 차근차근 발자취를 따라가 보겠습니다!",
         "role_type": "hero",
         "emotion": "determined",
         "reaction": {
          "sfx": "se_chime",
          "anim": "nod",
          "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+        },
+        "hero_variants": {
+         "merchant": "부족한 소견이나마 고장의 귀한 내력(사연이나 유래)을 어루만지는 마음으로 정성껏 살피겠습니다.",
+         "eosa": "고장의 오랜 자취와 백성의 기억을 살피는 일 또한 선비의 도리요. 곧장 가 보겠소.",
+         "dosa": "허허, 세월 속에 숨은 신비한 이야기라니 구미가 당기는군! 바람처럼 한 번 둘러봅시다."
         }
        },
        {
         "who": "narration",
         "role_type": "narration",
-        "text": "이야기를 마친 뒤 길가나 마당 한쪽에서, 누군가 조용히 남긴 작은 감사의 흔적이 눈에 띈다.",
+        "text": "이야기를 마친 뒤 툇마루 한켠에, 누군가 조용히 남긴 작은 감사의 흔적이 놓여 있다.",
         "emotion": "warm",
         "reaction": {
          "sfx": "se_paper_rustle",
@@ -5547,7 +5623,7 @@
         "emotion": "determined",
         "reaction": {
          "anim": "strike_pose",
-         "follow_up": "주인공이 심호흡을 하며 미니게임에 집중한다."
+         "follow_up": "주인공이 심호흡을 하며 솜씨 겨루기에 집중한다."
         },
         "illust": {
          "needed": false,
@@ -5608,19 +5684,24 @@
       "lines": [
        {
         "who": "hero",
-        "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+        "text": "말로만 전해지던 전설의 실마리를 찾아 직접 발로 뛰어 보겠습니다!",
         "role_type": "hero",
         "emotion": "determined",
         "reaction": {
          "sfx": "se_chime",
          "anim": "nod",
          "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+        },
+        "hero_variants": {
+         "merchant": "부족한 소견이나마 고장의 귀한 내력(사연이나 유래)을 어루만지는 마음으로 정성껏 살피겠습니다.",
+         "eosa": "고장의 오랜 자취와 백성의 기억을 살피는 일 또한 선비의 도리요. 곧장 가 보겠소.",
+         "dosa": "허허, 세월 속에 숨은 신비한 이야기라니 구미가 당기는군! 바람처럼 한 번 둘러봅시다."
         }
        },
        {
         "who": "narration",
         "role_type": "narration",
-        "text": "이야기를 마친 뒤 길가나 마당 한쪽에서, 누군가 조용히 남긴 작은 감사의 흔적이 눈에 띈다.",
+        "text": "걸음을 옮기려는 찰나, 마당 평상 위에서 말없는 고마움이 담긴 작은 징표를 발견한다.",
         "emotion": "warm",
         "reaction": {
          "sfx": "se_paper_rustle",
@@ -5657,7 +5738,7 @@
      "node": "ND_13_STATION_DAEDONGGANGYANGROCHAMYEOKCHAM",
      "action": "talk",
      "auto": true,
-     "text": "대동강 양로참 역참을(를) 지나며 평양부 쪽 소식을 묻는다."
+     "text": "대동강 양로참 역참을 지나며 평양부 쪽 소식을 묻는다."
     },
     {
      "node": "ND_13_CITY_PYEONGYANGBU",
@@ -5806,7 +5887,7 @@
      "node": "ND_16_STATION_YUSEONYEOKCHAMHOERYEONGMUSAN",
      "action": "talk",
      "auto": true,
-     "text": "유선역참(회령-무산)을(를) 지나며 회령 6진 개척지와 두만강 변방 쪽 소식을 묻는다."
+     "text": "유선역참(회령-무산)을 지나며 회령 6진 개척지와 두만강 변방 쪽 소식을 묻는다."
     },
     {
      "node": "ND_16_FORT_HOERYEONG6JIN",
@@ -7406,7 +7487,7 @@
        "node": "ND_07_TOWN_GOCHANG",
        "action": "talk",
        "auto": true,
-       "text": "고창을(를) 지나며 나주 신촌리 금동관 쪽 소식을 묻는다."
+       "text": "고창을 지나며 나주 신촌리 금동관 쪽 소식을 묻는다."
       },
       {
        "node": "ND_08_CITY_NAJUMOK",
@@ -7439,7 +7520,7 @@
        "node": "ND_02_STATION_YANGHWANARUYANGHWAJIN",
        "action": "talk",
        "auto": true,
-       "text": "양화나루 양화진을(를) 지나며 한양 경조 쪽 소식을 묻는다."
+       "text": "양화나루 양화진을 지나며 한양 경조 쪽 소식을 묻는다."
       },
       {
        "node": "ND_02_CITY_HANYANGGYEONGJO",
@@ -8261,13 +8342,13 @@
        "node": "ND_04_TOWN_YEONGWOL",
        "action": "talk",
        "auto": true,
-       "text": "영월을(를) 지나며 문경 쪽 소식을 묻는다."
+       "text": "영월을 지나며 문경 쪽 소식을 묻는다."
       },
       {
        "node": "ND_09_TOWN_MUNGYEONG",
        "action": "talk",
        "auto": true,
-       "text": "문경을(를) 지나며 문경새재 조령관 쪽 소식을 묻는다."
+       "text": "문경을 지나며 문경새재 조령관 쪽 소식을 묻는다."
       },
       {
        "node": "ND_05_FORT_MUNGYEONGSAEJAEJORYEONGGWAN",
@@ -8507,7 +8588,7 @@
           "line_id": "ln_01",
           "who": "hero",
           "role_type": "hero",
-          "text": "힘든 싸움이었소. 백성을 괴롭히는 무리는 어딘가 잘못된 것이오.",
+          "text": "힘든 싸움이었소. 백성을 괴롭히는 무리는 어딘이 잘못된 것이오.",
           "emotion": "serious",
           "reaction": {
            "sfx": "se_chime",
@@ -8669,7 +8750,7 @@
        "node": "ND_04_STATION_ANHEUNGYEOK",
        "action": "talk",
        "auto": true,
-       "text": "안흥역을(를) 지나며 인제 쪽 소식을 묻는다."
+       "text": "안흥역을 지나며 인제 쪽 소식을 묻는다."
       },
       {
        "node": "ND_03_TOWN_INJE",
@@ -9102,7 +9183,7 @@
        "node": "ND_05_TOWN_JECHEON",
        "action": "talk",
        "auto": true,
-       "text": "제천을(를) 지나며 평창 오대산 상원사 동종 쪽 소식을 묻는다."
+       "text": "제천을 지나며 평창 오대산 상원사 동종 쪽 소식을 묻는다."
       },
       {
        "node": "ND_04_TEMPLE_PYEONGCHANGSANGWONSA",
@@ -9135,7 +9216,7 @@
        "node": "ND_02_STATION_YANGHWANARUYANGHWAJIN",
        "action": "talk",
        "auto": true,
-       "text": "양화나루 양화진을(를) 지나며 한양 경조 쪽 소식을 묻는다."
+       "text": "양화나루 양화진을 지나며 한양 경조 쪽 소식을 묻는다."
       },
       {
        "node": "ND_02_CITY_HANYANGGYEONGJO",
@@ -9401,7 +9482,7 @@
        "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
        "action": "talk",
        "auto": true,
-       "text": "강릉대도호부을(를) 지나며 고성군 삼일포 쪽 소식을 묻는다."
+       "text": "강릉대도호부를 지나며 고성군 삼일포 쪽 소식을 묻는다."
       },
       {
        "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
@@ -9859,7 +9940,7 @@
        "node": "ND_02_STATION_NOWONYEOKUIJEONGBUPOCHEONYEOKCHAM",
        "action": "talk",
        "auto": true,
-       "text": "노원역(의정부-포천역참)을(를) 지나며 파주목 쪽 소식을 묻는다."
+       "text": "노원역(의정부-포천역참)을 지나며 파주목 쪽 소식을 묻는다."
       },
       {
        "node": "ND_01_TOWN_PAJUMOK",
@@ -9942,7 +10023,7 @@
        "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
        "action": "talk",
        "auto": true,
-       "text": "강릉대도호부을(를) 지나며 강릉 오죽헌 쪽 소식을 묻는다."
+       "text": "강릉대도호부를 지나며 강릉 오죽헌 쪽 소식을 묻는다."
       },
       {
        "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
@@ -10404,13 +10485,13 @@
        "node": "ND_03_TOWN_TONGCHEON",
        "action": "talk",
        "auto": true,
-       "text": "통천을(를) 지나며 경성도호부 쪽 소식을 묻는다."
+       "text": "통천을 지나며 경성도호부 쪽 소식을 묻는다."
       },
       {
        "node": "ND_15_TOWN_GAPSANDOHOBUCHISO",
        "action": "talk",
        "auto": true,
-       "text": "갑산도호부 치소을(를) 지나며 경성도호부 쪽 소식을 묻는다."
+       "text": "갑산도호부 치소를 지나며 경성도호부 쪽 소식을 묻는다."
       },
       {
        "node": "ND_15_TOWN_GAPSANDOHOBUCHISO",
@@ -10438,13 +10519,13 @@
        "node": "ND_15_STATION_GOSANYEOK",
        "action": "talk",
        "auto": true,
-       "text": "고산역을(를) 지나며 훈민정음 해례본(간송본) 쪽 소식을 묻는다."
+       "text": "고산역을 지나며 훈민정음 해례본(간송본) 쪽 소식을 묻는다."
       },
       {
        "node": "ND_03_STATION_YEONCHEONYEOK",
        "action": "talk",
        "auto": true,
-       "text": "연천역을(를) 지나며 훈민정음 해례본(간송본) 쪽 소식을 묻는다."
+       "text": "연천역을 지나며 훈민정음 해례본(간송본) 쪽 소식을 묻는다."
       },
       {
        "node": "ND_02_SEOWON_HUNMINJEONGEUMHAERYEBONGANSONGBON",
@@ -10533,7 +10614,7 @@
           "reaction": {
            "sfx": "se_chime",
            "anim": "nod",
-           "follow_up": "세종이 미니게임 시작을 앞두고 마음을 다잡는다."
+           "follow_up": "세종이 솜씨 겨루기 시작을 앞두고 마음을 다잡는다."
           },
           "illust": {
            "needed": false,
@@ -10598,13 +10679,13 @@
        "node": "ND_03_STATION_YEONCHEONYEOK",
        "action": "talk",
        "auto": true,
-       "text": "연천역을(를) 지나며 인천도호부 관아 쪽 소식을 묻는다."
+       "text": "연천역을 지나며 인천도호부 관아 쪽 소식을 묻는다."
       },
       {
        "node": "ND_01_TOWN_INCHEONDOHOBUGWANA",
        "action": "talk",
        "auto": true,
-       "text": "인천도호부 관아을(를) 지나며 한양 경조 쪽 소식을 묻는다."
+       "text": "인천도호부 관아를 지나며 한양 경조 쪽 소식을 묻는다."
       },
       {
        "node": "ND_02_CITY_HANYANGGYEONGJO",
@@ -11145,7 +11226,7 @@
        "node": "ND_08_STATION_SORANGYEOKYEOSUDOLSANYEOKCHAM",
        "action": "talk",
        "auto": true,
-       "text": "소랑역(여수 돌산역참)을(를) 지나며 통영 세병관 쪽 소식을 묻는다."
+       "text": "소랑역(여수 돌산역참)을 지나며 통영 세병관 쪽 소식을 묻는다."
       },
       {
        "node": "ND_10_SCENIC_TONGYEONGSEBYEONGGWAN",
@@ -11264,19 +11345,19 @@
        "node": "ND_08_TOWN_GURYEHYEONCHISO",
        "action": "talk",
        "auto": true,
-       "text": "구례현 치소을(를) 지나며 남원도호부 쪽 소식을 묻는다."
+       "text": "구례현 치소를 지나며 남원도호부 쪽 소식을 묻는다."
       },
       {
        "node": "ND_07_CITY_NAMWONDOHOBU",
        "action": "talk",
        "auto": true,
-       "text": "남원도호부을(를) 지나며 진주성 촉석루와 의암(논개 사적) 쪽 소식을 묻는다."
+       "text": "남원도호부를 지나며 진주성 촉석루와 의암(논개 사적) 쪽 소식을 묻는다."
       },
       {
        "node": "ND_10_CITY_JINJUMOK",
        "action": "talk",
        "auto": true,
-       "text": "진주목을(를) 지나며 진주성 촉석루와 의암(논개 사적) 쪽 소식을 묻는다."
+       "text": "진주목을 지나며 진주성 촉석루와 의암(논개 사적) 쪽 소식을 묻는다."
       },
       {
        "node": "ND_10_CITY_JINJUMOK",
@@ -11577,7 +11658,7 @@
        "node": "ND_09_CITY_GYEONGJUBU",
        "action": "talk",
        "auto": true,
-       "text": "경주부을(를) 지나며 김해 수로왕릉 쪽 소식을 묻는다."
+       "text": "경주부를 지나며 김해 수로왕릉 쪽 소식을 묻는다."
       },
       {
        "node": "ND_09_CITY_GYEONGJUBU",
@@ -12010,7 +12091,7 @@
           "who": "npc:scholar:이하",
           "role_type": "npc",
           "emotion": "determined",
-          "text": "지금부터, 흩어진 기록들을 맞춰 신라의 지혜를 깨우는 고증 미니게임을 진행해 보시오.",
+          "text": "지금부터, 흩어진 기록들을 맞춰 신라의 지혜를 깨우는 고증 솜씨 겨루기를 진행해 보시오.",
           "reaction": {
            "sfx": "se_scroll_open",
            "anim": "nod",
@@ -12093,13 +12174,13 @@
        "node": "ND_07_TOWN_MUJU",
        "action": "talk",
        "auto": true,
-       "text": "무주을(를) 지나며 청도군 치소 쪽 소식을 묻는다."
+       "text": "무주를 지나며 청도군 치소 쪽 소식을 묻는다."
       },
       {
        "node": "ND_10_TOWN_CHEONGDOGUNCHISO",
        "action": "talk",
        "auto": true,
-       "text": "청도군 치소을(를) 지나며 경주 대릉원 쪽 소식을 묻는다."
+       "text": "청도군 치소를 지나며 경주 대릉원 쪽 소식을 묻는다."
       },
       {
        "node": "ND_09_CITY_GYEONGJUBU",
@@ -12312,7 +12393,7 @@
        "node": "ND_16_STATION_YUSEONYEOKCHAMHOERYEONGMUSAN",
        "action": "talk",
        "auto": true,
-       "text": "유선역참(회령-무산)을(를) 지나며 회령 6진 개척지와 두만강 변방 쪽 소식을 묻는다."
+       "text": "유선역참(회령-무산)을 지나며 회령 6진 개척지와 두만강 변방 쪽 소식을 묻는다."
       },
       {
        "node": "ND_16_FORT_HOERYEONG6JIN",
@@ -12411,7 +12492,7 @@
           "line_id": "ln_01",
           "who": "enemy:en_bandit",
           "role_type": "boss",
-          "text": "흥, 김종서인가? 풋, 쥐새끼 몇 마리 데려와서 뭘 하겠단 말이오! 이 땅은 우리 차지요!",
+          "text": "흥, 김종서인이? 풋, 쥐새끼 몇 마리 데려와서 뭘 하겠단 말이오! 이 땅은 우리 차지요!",
           "emotion": "angry",
           "reaction": {
            "sfx": "se_sword_draw",
@@ -12721,7 +12802,7 @@
           "reaction": {
            "sfx": "se_chime",
            "anim": "nod",
-           "follow_up": "주인공이 깊게 숨을 쉬고 미니게임에 집중하려는 표정을 짓는다."
+           "follow_up": "주인공이 깊게 숨을 쉬고 솜씨 겨루기에 집중하려는 표정을 짓는다."
           }
          }
         ],
@@ -12771,7 +12852,7 @@
        "node": "ND_15_STATION_MANSEGYOYEOKCHAM",
        "action": "talk",
        "auto": true,
-       "text": "만세교 역참을(를) 지나며 함흥부 쪽 소식을 묻는다."
+       "text": "만세교 역참을 지나며 함흥부 쪽 소식을 묻는다."
       },
       {
        "node": "ND_15_CITY_HAMHEUNGBU",
@@ -12806,19 +12887,19 @@
        "node": "ND_13_TOWN_HUICHEONHYEONCHISO",
        "action": "talk",
        "auto": true,
-       "text": "희천현 치소을(를) 지나며 갑산도호부 치소 쪽 소식을 묻는다."
+       "text": "희천현 치소를 지나며 갑산도호부 치소 쪽 소식을 묻는다."
       },
       {
        "node": "ND_15_TOWN_GAPSANDOHOBUCHISO",
        "action": "talk",
        "auto": true,
-       "text": "갑산도호부 치소을(를) 지나며 백두산 천지 쪽 소식을 묻는다."
+       "text": "갑산도호부 치소를 지나며 백두산 천지 쪽 소식을 묻는다."
       },
       {
        "node": "ND_16_TOWN_HYESANJINGWANBANGMANGRU",
        "action": "talk",
        "auto": true,
-       "text": "혜산진 관방망루을(를) 지나며 백두산 천지 쪽 소식을 묻는다."
+       "text": "혜산진 관방망루를 지나며 백두산 천지 쪽 소식을 묻는다."
       },
       {
        "node": "ND_16_SCENIC_BAEKDUSANCHEONJI",
@@ -13272,7 +13353,7 @@
        "node": "ND_01_TOWN_INCHEONDOHOBUGWANA",
        "action": "talk",
        "auto": true,
-       "text": "인천도호부 관아을(를) 지나며 한양 경조 쪽 소식을 묻는다."
+       "text": "인천도호부 관아를 지나며 한양 경조 쪽 소식을 묻는다."
       },
       {
        "node": "ND_02_CITY_HANYANGGYEONGJO",
@@ -13328,19 +13409,19 @@
        "node": "ND_13_TOWN_JINNAMPO",
        "action": "talk",
        "auto": true,
-       "text": "진남포을(를) 지나며 재령현 치소 쪽 소식을 묻는다."
+       "text": "진남포를 지나며 재령현 치소 쪽 소식을 묻는다."
       },
       {
        "node": "ND_11_TOWN_JAERYEONGHYEONCHISO",
        "action": "talk",
        "auto": true,
-       "text": "재령현 치소을(를) 지나며 해주목 쪽 소식을 묻는다."
+       "text": "재령현 치소를 지나며 해주목 쪽 소식을 묻는다."
       },
       {
        "node": "ND_12_STATION_YEONGCHEONYEOK",
        "action": "talk",
        "auto": true,
-       "text": "영천역을(를) 지나며 해주목 쪽 소식을 묻는다."
+       "text": "영천역을 지나며 해주목 쪽 소식을 묻는다."
       },
       {
        "node": "ND_12_CITY_HAEJUMOK",
@@ -13423,7 +13504,7 @@
       {
        "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
        "action": "talk",
-       "text": "제주목 관아. 만덕은 관기 명부에서 이름을 지워 달라는 소지를 올리고 서문 밖 객주 터를 열 허락을 구한다. 목사는 면천을 윤허하며 '산적을 막고 옛 유물을 찾아 신용을 보이면 항해 허가증도 내리겠다'고 약조한다.",
+       "text": "제주목 관아. 만덕은 관기 명부에서 이름을 지워 달라는 소지를 올리고 서문 밖 객주(물건을 사고팔고 머물던 옛 상점·여관) 터를 열 허락을 구한다. 목사는 면천을 윤허하며 '산적을 막고 옛 유물을 찾아 신용을 보이면 항해 허가증도 내리겠다'고 약조한다.",
        "who": "npc:official:제주 목사",
        "effects": {
         "flag": [
@@ -13471,7 +13552,10 @@
           "text": "성은이 망극하옵니다! 복순아, 서문 밖 객주 간판을 달았으니 이제 첫 거래를 트러 조천포로 나가 보자!"
          }
         ]
-       }
+       },
+       "glossary_refs": [
+        "객주"
+       ]
       },
       {
        "node": "ND_17_TOWN_JOCHEON",
@@ -13635,7 +13719,7 @@
       {
        "node": "ND_17_TOWN_SEOGWIPO",
        "action": "choice",
-       "text": "서귀포 잠녀들이 딴 전복을 객주에 맡기려 한다. 관아의 진상 몫을 떼고 나면 남는 것이 없다는 하소연이다.",
+       "text": "서귀포 잠녀들이 딴 전복을 객주(물건을 사고팔고 머물던 옛 상점·여관)에 맡기려 한다. 관아의 진상 몫을 떼고 나면 남는 것이 없다는 하소연이다.",
        "choices": [
         {
          "id": "share",
@@ -13677,7 +13761,10 @@
           "text": "섬 어미들이 굶어 가며 딴 물건을 헐값에 넘기게 둘 수 없지. 잠녀들 손에 몫이 남도록 셈을 맞춰 줄까, 아니면 물량을 한꺼번에 쥐고 뭍 시세를 노릴까?"
          }
         ]
-       }
+       },
+       "glossary_refs": [
+        "객주"
+       ]
       }
      ]
     },
@@ -13715,7 +13802,7 @@
           "line_id": "ln_01",
           "who": "npc:merchant:나주 박",
           "role_type": "npc",
-          "text": "허허, 어서 오시오! 김만덕 객주(물건을 사고팔고 머물던 옛 상점·여관) 어른이신가? 나주목에 명성이 자자하단 말이구려.",
+          "text": "허허, 어서 오시오! 김만덕 객주(물건을 사고팔고 머물던 옛 상점·여관) 어른이신이? 나주목에 명성이 자자하단 말이구려.",
           "emotion": "warm",
           "glossary_refs": [
            "객주"
@@ -13871,7 +13958,7 @@
       {
        "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
        "action": "deliver",
-       "text": "제주목 관덕정 앞에 구휼미를 푼다(백미 3섬). 사람들이 줄지어 만덕의 이름을 부른다.",
+       "text": "제주목 관덕정 앞에 구휼(굶주린 백성을 돕기)미를 푼다(백미 3섬). 사람들이 줄지어 만덕의 이름을 부른다.",
        "item": "food_rice",
        "qty": 3,
        "who": "npc:elder:제주 백성",
@@ -13991,7 +14078,10 @@
           "scene_desc": "백성 대표가 만덕에게 감사의 인사를 전하며 눈물을 글썽인다."
          }
         ]
-       }
+       },
+       "glossary_refs": [
+        "구휼"
+       ]
       }
      ]
     },
@@ -14091,7 +14181,7 @@
       {
        "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
        "action": "talk",
-       "text": "전라감영이 역마와 숙식을 내어 준다. 감사가 웃는다. '섬 객주가 감영 손님이 되었구려.'",
+       "text": "전라감영이 역마와 숙식을 내어 준다. 감사가 웃는다. '섬 객주(물건을 사고팔고 머물던 옛 상점·여관)가 감영 손님이 되었구려.'",
        "who": "npc:official:전라 감사",
        "dialogue": {
         "lines": [
@@ -14180,7 +14270,10 @@
           "scene_desc": "만덕은 주변을 경계하며, 임금 전하의 부르심에 담긴 의미를 되새긴다."
          }
         ]
-       }
+       },
+       "glossary_refs": [
+        "객주"
+       ]
       },
       {
        "node": "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
@@ -14586,7 +14679,7 @@
           "who": "npc:scholar:이정",
           "role_type": "npc",
           "emotion": "neutral",
-          "text": "혹시, 상인으로서 장부에 관심이 많으신가 보시오?",
+          "text": "혹시, 상인으로서 장부에 관심이 많으신이 보시오?",
           "reaction": {
            "sfx": "se_paper_rustle",
            "anim": "nod",
@@ -14716,7 +14809,7 @@
           "line_id": "ln_01",
           "who": "enemy:en_bandit",
           "role_type": "boss",
-          "text": "흐하! 견훤, 네놈이 감히 내 수확을 탐하려 드는가! 물길을 막고 네 놈의 굶주린 군대를 쫓아내겠소!",
+          "text": "흐하! 견훤, 네놈이 감히 내 수확을 탐하려 드는이! 물길을 막고 네 놈의 굶주린 군대를 쫓아내겠소!",
           "emotion": "angry",
           "reaction": {
            "sfx": "se_sword_draw",
@@ -14898,7 +14991,7 @@
        "node": "ND_07_TOWN_GOCHANG",
        "action": "talk",
        "auto": true,
-       "text": "고창을(를) 지나며 나주목 쪽 소식을 묻는다."
+       "text": "고창을 지나며 나주목 쪽 소식을 묻는다."
       },
       {
        "node": "ND_07_TOWN_GOCHANG",
@@ -15476,7 +15569,7 @@
        "node": "ND_07_STATION_EUNSEONYEOK",
        "action": "talk",
        "auto": true,
-       "text": "은선역을(를) 지나며 모악산 금산사 쪽 소식을 묻는다."
+       "text": "은선역을 지나며 모악산 금산사 쪽 소식을 묻는다."
       },
       {
        "node": "ND_07_TEMPLE_GEUMSANSA",
@@ -15771,7 +15864,7 @@
        "node": "ND_17_TOWN_JOCHEON",
        "action": "talk",
        "auto": true,
-       "text": "조천을(를) 지나며 진도 쪽 소식을 묻는다."
+       "text": "조천을 지나며 진도 쪽 소식을 묻는다."
       },
       {
        "node": "ND_17_TOWN_JOCHEON",
@@ -16225,7 +16318,7 @@
           "emotion": "determined",
           "reaction": {
            "anim": "nod",
-           "follow_up": "주인공이 숨을 크게 쉬고 미니게임에 집중한다."
+           "follow_up": "주인공이 숨을 크게 쉬고 솜씨 겨루기에 집중한다."
           },
           "illust": {
            "needed": false,
@@ -16289,7 +16382,7 @@
        "node": "ND_07_CITY_NAMWONDOHOBU",
        "action": "talk",
        "auto": true,
-       "text": "남원도호부을(를) 지나며 여수 진남관 쪽 소식을 묻는다."
+       "text": "남원도호부를 지나며 여수 진남관 쪽 소식을 묻는다."
       },
       {
        "node": "ND_08_SCENIC_YEOSUJINNAMGWAN",
@@ -16322,7 +16415,7 @@
        "node": "ND_02_STATION_YANGHWANARUYANGHWAJIN",
        "action": "talk",
        "auto": true,
-       "text": "양화나루 양화진을(를) 지나며 한양 경조 쪽 소식을 묻는다."
+       "text": "양화나루 양화진을 지나며 한양 경조 쪽 소식을 묻는다."
       },
       {
        "node": "ND_02_CITY_HANYANGGYEONGJO",
@@ -16478,7 +16571,7 @@
        "node": "ND_15_TOWN_JEONGPYEONGDOHOBUCHISO",
        "action": "talk",
        "auto": true,
-       "text": "정평도호부 치소을(를) 지나며 묘향산 보현사 쪽 소식을 묻는다."
+       "text": "정평도호부 치소를 지나며 묘향산 보현사 쪽 소식을 묻는다."
       },
       {
        "node": "ND_13_TEMPLE_MYOHYANGSANBOHYEONSA",
@@ -16534,7 +16627,7 @@
        "node": "ND_02_TOWN_ANSEONG",
        "action": "talk",
        "auto": true,
-       "text": "안성을(를) 지나며 계룡산 신도안 쪽 소식을 묻는다."
+       "text": "안성을 지나며 계룡산 신도안 쪽 소식을 묻는다."
       },
       {
        "node": "ND_06_SHRINE_GYERYONGSANSINDOAN",
@@ -16694,7 +16787,7 @@
        "node": "ND_08_TOWN_GANGJINHYEONCHISO",
        "action": "talk",
        "auto": true,
-       "text": "강진현 치소을(를) 지나며 해남 쪽 소식을 묻는다."
+       "text": "강진현 치소를 지나며 해남 쪽 소식을 묻는다."
       },
       {
        "node": "ND_08_TOWN_HAENAM",
@@ -16729,7 +16822,7 @@
        "node": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
        "action": "talk",
        "auto": true,
-       "text": "청해진 완도보을(를) 지나며 한라산 백록담 마애명문 쪽 소식을 묻는다."
+       "text": "청해진 완도보를 지나며 한라산 백록담 마애명문 쪽 소식을 묻는다."
       },
       {
        "node": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
@@ -16762,7 +16855,7 @@
           "emotion": "determined",
           "reaction": {
            "anim": "strike_pose",
-           "follow_up": "주인공이 숨을 깊게 들이쉬며 미니게임 시작을 준비한다."
+           "follow_up": "주인공이 숨을 깊게 들이쉬며 솜씨 겨루기 시작을 준비한다."
           },
           "illust": {
            "needed": false,
@@ -16818,7 +16911,7 @@
        "node": "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
        "action": "talk",
        "auto": true,
-       "text": "영일현 장기진(포항)을(를) 지나며 경주부 쪽 소식을 묻는다."
+       "text": "영일현 장기진(포항)을 지나며 경주부 쪽 소식을 묻는다."
       },
       {
        "node": "ND_09_CITY_GYEONGJUBU",
@@ -16853,19 +16946,19 @@
        "node": "ND_07_TOWN_GOCHANG",
        "action": "talk",
        "auto": true,
-       "text": "고창을(를) 지나며 청해진 완도보 쪽 소식을 묻는다."
+       "text": "고창을 지나며 청해진 완도보 쪽 소식을 묻는다."
       },
       {
        "node": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
        "action": "talk",
        "auto": true,
-       "text": "청해진 완도보을(를) 지나며 한라산 백록담 마애명문 쪽 소식을 묻는다."
+       "text": "청해진 완도보를 지나며 한라산 백록담 마애명문 쪽 소식을 묻는다."
       },
       {
        "node": "ND_17_TOWN_SEOGWIPO",
        "action": "talk",
        "auto": true,
-       "text": "서귀포을(를) 지나며 한라산 백록담 마애명문 쪽 소식을 묻는다."
+       "text": "서귀포를 지나며 한라산 백록담 마애명문 쪽 소식을 묻는다."
       },
       {
        "node": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
@@ -17076,7 +17169,7 @@
        "node": "ND_02_STATION_YANGHWANARUYANGHWAJIN",
        "action": "talk",
        "auto": true,
-       "text": "양화나루 양화진을(를) 지나며 한양 경조 쪽 소식을 묻는다."
+       "text": "양화나루 양화진을 지나며 한양 경조 쪽 소식을 묻는다."
       },
       {
        "node": "ND_02_CITY_HANYANGGYEONGJO",
@@ -17131,7 +17224,7 @@
        "node": "ND_05_TOWN_DANYANG",
        "action": "talk",
        "auto": true,
-       "text": "단양을(를) 지나며 삼척 쪽 소식을 묻는다."
+       "text": "단양을 지나며 삼척 쪽 소식을 묻는다."
       },
       {
        "node": "ND_04_TOWN_SAMCHEOK",
@@ -17293,19 +17386,19 @@
        "node": "ND_09_TOWN_YEONGJUPUNGGIDOHOBU",
        "action": "talk",
        "auto": true,
-       "text": "영주 풍기도호부을(를) 지나며 단양 쪽 소식을 묻는다."
+       "text": "영주 풍기도호부를 지나며 단양 쪽 소식을 묻는다."
       },
       {
        "node": "ND_05_TOWN_DANYANG",
        "action": "talk",
        "auto": true,
-       "text": "단양을(를) 지나며 울릉도와 독도(동해 수호 도서) 쪽 소식을 묻는다."
+       "text": "단양을 지나며 울릉도와 독도(동해 수호 도서) 쪽 소식을 묻는다."
       },
       {
        "node": "ND_04_TOWN_SAMCHEOK",
        "action": "talk",
        "auto": true,
-       "text": "삼척을(를) 지나며 울릉도와 독도(동해 수호 도서) 쪽 소식을 묻는다."
+       "text": "삼척을 지나며 울릉도와 독도(동해 수호 도서) 쪽 소식을 묻는다."
       },
       {
        "node": "ND_04_ISLAND_ULLEUNGDOKDO",
@@ -17533,7 +17626,7 @@
        "node": "ND_02_STATION_YANGHWANARUYANGHWAJIN",
        "action": "talk",
        "auto": true,
-       "text": "양화나루 양화진을(를) 지나며 강화유수부 쪽 소식을 묻는다."
+       "text": "양화나루 양화진을 지나며 강화유수부 쪽 소식을 묻는다."
       },
       {
        "node": "ND_01_CITY_GANGHWAYUSUBU",
@@ -17633,7 +17726,7 @@
        "node": "ND_04_STATION_DAEGWANRYEONGCHAM",
        "action": "talk",
        "auto": true,
-       "text": "대관령참을(를) 지나며 강릉대도호부 쪽 소식을 묻는다."
+       "text": "대관령참을 지나며 강릉대도호부 쪽 소식을 묻는다."
       },
       {
        "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
@@ -17701,7 +17794,7 @@
           "reaction": {
            "sfx": "se_sword_clash",
            "anim": "strike_pose",
-           "follow_up": "해적 두목이  menacing 하게 웃으며 칼을 휘두른다."
+           "follow_up": "해적 두목이 menacing 하게 웃으며 칼을 휘두른다."
           },
           "illust": {
            "needed": false,
@@ -17757,7 +17850,7 @@
        "node": "ND_08_STATION_YEONGSANPOJOCHANGYEOKCHAM",
        "action": "talk",
        "auto": true,
-       "text": "영산포 조창 역참을(를) 지나며 나주목 쪽 소식을 묻는다."
+       "text": "영산포 조창 역참을 지나며 나주목 쪽 소식을 묻는다."
       },
       {
        "node": "ND_08_CITY_NAJUMOK",
@@ -17855,19 +17948,19 @@
        "node": "ND_07_TOWN_GOCHANG",
        "action": "talk",
        "auto": true,
-       "text": "고창을(를) 지나며 조천 쪽 소식을 묻는다."
+       "text": "고창을 지나며 조천 쪽 소식을 묻는다."
       },
       {
        "node": "ND_17_TOWN_JOCHEON",
        "action": "talk",
        "auto": true,
-       "text": "조천을(를) 지나며 청해진 완도보 쪽 소식을 묻는다."
+       "text": "조천을 지나며 청해진 완도보 쪽 소식을 묻는다."
       },
       {
        "node": "ND_08_TOWN_HAENAM",
        "action": "talk",
        "auto": true,
-       "text": "해남을(를) 지나며 청해진 완도보 쪽 소식을 묻는다."
+       "text": "해남을 지나며 청해진 완도보 쪽 소식을 묻는다."
       },
       {
        "node": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
@@ -17977,7 +18070,7 @@
        "node": "ND_17_STATION_SAMYANGCHAM",
        "action": "talk",
        "auto": true,
-       "text": "삼양참을(를) 지나며 제주목 제주읍성 쪽 소식을 묻는다."
+       "text": "삼양참을 지나며 제주목 제주읍성 쪽 소식을 묻는다."
       },
       {
        "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
@@ -18077,7 +18170,7 @@
        "node": "ND_07_TOWN_IKSAN",
        "action": "talk",
        "auto": true,
-       "text": "익산을(를) 지나며 태안 쪽 소식을 묻는다."
+       "text": "익산을 지나며 태안 쪽 소식을 묻는다."
       },
       {
        "node": "ND_06_TOWN_TAEAN",
@@ -18201,7 +18294,7 @@
        "node": "ND_02_STATION_YANGHWANARUYANGHWAJIN",
        "action": "talk",
        "auto": true,
-       "text": "양화나루 양화진을(를) 지나며 한양 경조 쪽 소식을 묻는다."
+       "text": "양화나루 양화진을 지나며 한양 경조 쪽 소식을 묻는다."
       },
       {
        "node": "ND_02_CITY_HANYANGGYEONGJO",
@@ -18230,7 +18323,7 @@
           "line_id": "ln_01",
           "who": "hero",
           "role_type": "hero",
-          "text": "숫자 하나하나가 누군가의 끼니와 연결되어 있다는 걸 잊지 말아야겠어요. 정확하게 검산해 봅시다! (굳은 표정으로 주판을 바라본다.)",
+          "text": "숫자 하나하나가 누군가의 끼니와 연결되어 있다는 걸 잊지 말아야겠어요. 정확하게 검산해 봅시다! 굳은 표정으로 주판을 바라보겠습니다.",
           "emotion": "serious",
           "reaction": {
            "sfx": "se_paper_rustle",
@@ -18299,7 +18392,7 @@
        "node": "ND_07_TOWN_GOCHANG",
        "action": "talk",
        "auto": true,
-       "text": "고창을(를) 지나며 나주목 쪽 소식을 묻는다."
+       "text": "고창을 지나며 나주목 쪽 소식을 묻는다."
       },
       {
        "node": "ND_08_CITY_NAJUMOK",
@@ -18326,7 +18419,7 @@
        "node": "ND_17_STATION_SAMYANGCHAM",
        "action": "talk",
        "auto": true,
-       "text": "삼양참을(를) 지나며 화북진 쪽 소식을 묻는다."
+       "text": "삼양참을 지나며 화북진 쪽 소식을 묻는다."
       },
       {
        "node": "ND_17_FORT_HWABUKJIN",
@@ -18361,19 +18454,19 @@
        "node": "ND_07_TOWN_GOCHANG",
        "action": "talk",
        "auto": true,
-       "text": "고창을(를) 지나며 청해진 완도보 쪽 소식을 묻는다."
+       "text": "고창을 지나며 청해진 완도보 쪽 소식을 묻는다."
       },
       {
        "node": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
        "action": "talk",
        "auto": true,
-       "text": "청해진 완도보을(를) 지나며 제주목 제주읍성 쪽 소식을 묻는다."
+       "text": "청해진 완도보를 지나며 제주목 제주읍성 쪽 소식을 묻는다."
       },
       {
        "node": "ND_17_STATION_SAMYANGCHAM",
        "action": "talk",
        "auto": true,
-       "text": "삼양참을(를) 지나며 제주목 제주읍성 쪽 소식을 묻는다."
+       "text": "삼양참을 지나며 제주목 제주읍성 쪽 소식을 묻는다."
       },
       {
        "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
@@ -18467,7 +18560,7 @@
        "node": "ND_01_TOWN_INCHEONDOHOBUGWANA",
        "action": "talk",
        "auto": true,
-       "text": "인천도호부 관아을(를) 지나며 한양 경조 쪽 소식을 묻는다."
+       "text": "인천도호부 관아를 지나며 한양 경조 쪽 소식을 묻는다."
       },
       {
        "node": "ND_02_CITY_HANYANGGYEONGJO",
@@ -18550,7 +18643,7 @@
        "node": "ND_09_CITY_ANDONGDAEDOHOBU",
        "action": "talk",
        "auto": true,
-       "text": "안동대도호부을(를) 지나며 안동 도산서원 쪽 소식을 묻는다."
+       "text": "안동대도호부를 지나며 안동 도산서원 쪽 소식을 묻는다."
       },
       {
        "node": "ND_09_SEOWON_ANDONGDOSANSEOWON",
@@ -18583,7 +18676,7 @@
           "emotion": "determined",
           "reaction": {
            "anim": "nod",
-           "follow_up": "박문수가 심호흡을 하며 미니게임을 시작할 준비를 한다."
+           "follow_up": "박문수가 심호흡을 하며 솜씨 겨루기를 시작할 준비를 한다."
           },
           "illust": {
            "needed": false,
@@ -18668,7 +18761,7 @@
        "node": "ND_10_STATION_BEOMEOYEOK",
        "action": "talk",
        "auto": true,
-       "text": "범어역을(를) 지나며 대구 경상감영 쪽 소식을 묻는다."
+       "text": "범어역을 지나며 대구 경상감영 쪽 소식을 묻는다."
       },
       {
        "node": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
@@ -18747,13 +18840,13 @@
        "node": "ND_05_TOWN_YEONGDONG",
        "action": "talk",
        "auto": true,
-       "text": "영동을(를) 지나며 경주부 쪽 소식을 묻는다."
+       "text": "영동을 지나며 경주부 쪽 소식을 묻는다."
       },
       {
        "node": "ND_09_CITY_GYEONGJUBU",
        "action": "talk",
        "auto": true,
-       "text": "경주부을(를) 지나며 동래현 쪽 소식을 묻는다."
+       "text": "경주부를 지나며 동래현 쪽 소식을 묻는다."
       },
       {
        "node": "ND_10_CITY_DONGRAEHYEON",
@@ -18830,19 +18923,19 @@
        "node": "ND_03_STATION_YEONCHEONYEOK",
        "action": "talk",
        "auto": true,
-       "text": "연천역을(를) 지나며 인천도호부 관아 쪽 소식을 묻는다."
+       "text": "연천역을 지나며 인천도호부 관아 쪽 소식을 묻는다."
       },
       {
        "node": "ND_01_TOWN_INCHEONDOHOBUGWANA",
        "action": "talk",
        "auto": true,
-       "text": "인천도호부 관아을(를) 지나며 한양 경조 쪽 소식을 묻는다."
+       "text": "인천도호부 관아를 지나며 한양 경조 쪽 소식을 묻는다."
       },
       {
        "node": "ND_02_STATION_YANGHWANARUYANGHWAJIN",
        "action": "talk",
        "auto": true,
-       "text": "양화나루 양화진을(를) 지나며 한양 경조 쪽 소식을 묻는다."
+       "text": "양화나루 양화진을 지나며 한양 경조 쪽 소식을 묻는다."
       },
       {
        "node": "ND_02_CITY_HANYANGGYEONGJO",
@@ -19087,7 +19180,7 @@
           "line_id": "ln_01",
           "who": "enemy:en_bandit",
           "role_type": "boss",
-          "text": "고구려의 영웅이라 칭하는 녀석이, 이 정도 실력인가? 다음엔 네 목을 벤다!",
+          "text": "고구려의 영웅이라 칭하는 녀석이, 이 정도 실력인이? 다음엔 네 목을 벤다!",
           "emotion": "humorous",
           "reaction": {
            "sfx": "se_mocking_laugh",
@@ -19456,7 +19549,7 @@
        "node": "ND_13_STATION_DAEDONGGANGYANGROCHAMYEOKCHAM",
        "action": "talk",
        "auto": true,
-       "text": "대동강 양로참 역참을(를) 지나며 평양부 쪽 소식을 묻는다."
+       "text": "대동강 양로참 역참을 지나며 평양부 쪽 소식을 묻는다."
       },
       {
        "node": "ND_13_CITY_PYEONGYANGBU",
@@ -19553,19 +19646,19 @@
        "node": "ND_12_TOWN_SINCHEONGUNGUWOLSANCHISO",
        "action": "talk",
        "auto": true,
-       "text": "신천군 구월산 치소을(를) 지나며 황주목 쪽 소식을 묻는다."
+       "text": "신천군 구월산 치소를 지나며 황주목 쪽 소식을 묻는다."
       },
       {
        "node": "ND_11_CITY_HWANGJUMOK",
        "action": "talk",
        "auto": true,
-       "text": "황주목을(를) 지나며 평양 을밀대 쪽 소식을 묻는다."
+       "text": "황주목을 지나며 평양 을밀대 쪽 소식을 묻는다."
       },
       {
        "node": "ND_13_STATION_DAEDONGYEOK",
        "action": "talk",
        "auto": true,
-       "text": "대동역을(를) 지나며 평양 을밀대 쪽 소식을 묻는다."
+       "text": "대동역을 지나며 평양 을밀대 쪽 소식을 묻는다."
       },
       {
        "node": "ND_13_CITY_PYEONGYANGBU",
@@ -19952,7 +20045,7 @@
           "line_id": "ln_01",
           "who": "npc:merchant:방백:김득량",
           "role_type": "npc",
-          "text": "흐음, 임상옥! 자네의 명성은 익히 들었소. 강계 산골의 삼이라… 나는 자네의 재간이 어떨지 시험해 보려 하오. 값은 마음에 들던가?",
+          "text": "흐음, 임상옥! 자네의 명성은 익히 들었소. 강계 산골의 삼이라… 나는 자네의 재간이 어떨지 시험해 보려 하오. 값은 마음에 들던이?",
           "emotion": "serious",
           "reaction": {
            "sfx": "se_coin_jingle",
@@ -20810,7 +20903,7 @@
       {
        "node": "ND_13_CITY_PYEONGYANGBU",
        "action": "talk",
-       "text": "평안감영. 감사가 묻는다. '상인이 수령이 되었으니 무엇이 다르던가?' — '장부 한 장이 백성 한 사람이라는 것을 알았습니다.'",
+       "text": "평안감영. 감사가 묻는다. '상인이 수령이 되었으니 무엇이 다르던이?' — '장부 한 장이 백성 한 사람이라는 것을 알았습니다.'",
        "dialogue": {
         "lines": [
          {

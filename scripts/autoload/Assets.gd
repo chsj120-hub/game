@@ -171,33 +171,92 @@ func title(c: Control, size: int) -> void:
 		c.add_theme_font_size_override("font_size", size)
 
 
-## [P3] 큰 지도·배경(4K 권역 지도·마스크·장면·전투 배경)은 최근 BIG_MAX 장만 붙잡아 둠
-const BIG_MAX := 4
-const BIG_DIRS := ["/maps/", "/scenes/", "/battle/bg_", "/parallax/"]
-var _big_order: Array = []
+## 큰 지도·배경·일러스트는 카테고리별 독립 LRU 캐시로 관리 (스래싱·VRAM 누수 방지)
+const BIG_MAX := 4  ## fix_stage2 호환용 상한 별칭
+const BIG_LIMITS := {
+	"maps": 3,
+	"parallax": 6,
+	"scenes": 6,
+	"illust": 6,
+	"battle": 4,
+}
+var _big_order: Array = []  ## fix_stage2 호환용 (maps 버킷 미러)
+var _big_buckets: Dictionary = {}  ## cat -> Array[String]
+var _pending_loads: Dictionary = {}  ## path -> true
 
 
-func _is_big(path: String) -> bool:
-	for d in BIG_DIRS:
-		if d in path:
-			return true
-	return false
+func _big_category(path: String) -> String:
+	if "/maps/" in path:
+		return "maps"
+	if "/parallax/" in path:
+		return "parallax"
+	if "/scenes/" in path:
+		return "scenes"
+	if "/illust/" in path:
+		return "illust"
+	if "/battle/bg_" in path:
+		return "battle"
+	return ""
+
+
+func preload_async(path: String) -> void:
+	if path == "" or _cache.has(path) or _pending_loads.has(path):
+		return
+	if DisplayServer.get_name() == "headless" or not ResourceLoader.exists(path):
+		return
+	if ResourceLoader.load_threaded_request(path, "Texture2D") == OK:
+		_pending_loads[path] = true
+
+
+func preload_region(region_id: String) -> void:
+	var row := DataDB.get_row(region_id)
+	if row.is_empty():
+		return
+	preload_async(String(row.get("map_texture", "")))
+	var pdir := String(row.get("parallax_dir", ""))
+	if pdir != "":
+		if ResourceLoader.exists(pdir + "far_skyfree.png"):
+			preload_async(pdir + "far_skyfree.png")
+		else:
+			preload_async(pdir + "far.png")
+		for layer in ["mid", "near"]:
+			preload_async(pdir + layer + ".png")
+
+
+func _sync_big_alias() -> void:
+	_big_order = _big_buckets.get("maps", [])
 
 
 func tex(path: String) -> Texture2D:
+	var cat := _big_category(path)
 	if _cache.has(path):
-		if _cache[path] != null and _is_big(path) and (_big_order.is_empty() or _big_order.back() != path):
-			_big_order.erase(path)
-			_big_order.append(path)
+		if _cache[path] != null and cat != "":
+			var bucket: Array = _big_buckets.get(cat, [])
+			if bucket.is_empty() or bucket.back() != path:
+				bucket.erase(path)
+				bucket.append(path)
+				_big_buckets[cat] = bucket
+				_sync_big_alias()
 		return _cache[path]
 	var t: Texture2D = null
-	if path != "" and ResourceLoader.exists(path):
+	if _pending_loads.has(path):
+		var st := ResourceLoader.load_threaded_get_status(path)
+		if st == ResourceLoader.THREAD_LOAD_LOADED:
+			t = ResourceLoader.load_threaded_get(path) as Texture2D
+		elif st == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			t = ResourceLoader.load_threaded_get(path) as Texture2D
+		_pending_loads.erase(path)
+	if t == null and path != "" and ResourceLoader.exists(path):
 		t = load(path)
 	_cache[path] = t
-	if t != null and _is_big(path):
-		_big_order.append(path)
-		while _big_order.size() > BIG_MAX:
-			_cache.erase(_big_order.pop_front())  # 참조가 사라지면 엔진이 텍스처 메모리를 놓음
+	if t != null and cat != "":
+		var bucket: Array = _big_buckets.get(cat, [])
+		bucket.append(path)
+		var limit: int = int(BIG_LIMITS.get(cat, 4))
+		while bucket.size() > limit:
+			_cache.erase(bucket.pop_front())  # 카테고리별 한도 초과 시 가장 오래된 텍스처만 해제
+		_big_buckets[cat] = bucket
+		_sync_big_alias()
 	return t
 
 
@@ -276,11 +335,66 @@ func region_map(region_id: String) -> Texture2D:
 
 
 func parallax(region_id: String, layer: String) -> Texture2D:
-	return tex(String(DataDB.get_row(region_id).get("parallax_dir", "")) + layer + ".png")
+	var pdir := String(DataDB.get_row(region_id).get("parallax_dir", ""))
+	if pdir == "":
+		return null
+	if layer == "far":
+		var sf := tex(pdir + "far_skyfree.png")
+		if sf:
+			return sf
+	return tex(pdir + layer + ".png")
 
 
 func sprite_sheet(id: String, anim: String) -> Texture2D:
 	return tex(ROOT + "characters/%s/%s.png" % [id, anim])
+
+
+const COMP_PALETTES := [
+	Color(0.86, 0.94, 1.0),   # 옥색
+	Color(0.78, 0.86, 1.0),   # 청회
+	Color(1.0, 0.86, 0.88),   # 연홍
+	Color(0.88, 0.98, 0.86),  # 비취
+	Color(1.0, 0.93, 0.78),   # 황토
+	Color(0.92, 0.84, 1.0),   # 연자
+	Color(0.98, 0.88, 0.76),  # 살구
+	Color(0.82, 0.92, 0.92),  # 청자
+]
+
+
+func companion_archetype(cid: String) -> String:
+	var row := DataDB.get_row(cid)
+	var nm := String(row.get("name", ""))
+	var fam := String(row.get("family", row.get("yu_bul_seon_type", "")))
+	var role := String(row.get("role", ""))
+	var cat := String(row.get("category", ""))
+	if "여" in nm or "부인" in nm or "황진이" in nm or "사임당" in nm or "매창" in nm or "설죽" in nm or "논개" in nm or "계월향" in nm or "유관순" in nm or "바리" in nm or "심청" in nm or "자청비" in nm or "어우동" in nm or "허난설헌" in nm or "의녀" in nm or "해녀" in nm or "주모" in nm or "무당" in nm or "심방" in nm:
+		return "arch_lady"
+	if fam == "bul" or "대사" in nm or "스님" in nm or "원효" in nm or "의상" in nm or "도선" in nm or "진표" in nm or "혜초" in nm or "지눌" in nm:
+		return "arch_monk"
+	if fam == "seon" or "도사" in nm or "도령" in nm or "신선" in nm or "선녀" in nm or "홍길동" in nm or "전우치" in nm:
+		return "arch_dosa"
+	if role == "tank" or "장군" in nm or "착호" in nm or "병" in nm or "포졸" in nm or "의병" in nm or "이순신" in nm or "권율" in nm or "남이" in nm or "김종서" in nm or "김유신" in nm or "계백" in nm or "을지문덕" in nm:
+		return "arch_warrior" if ("장" in nm or role == "attacker" or "유신" in nm or "순신" in nm or "권율" in nm or "종서" in nm) else "arch_guard"
+	if "상인" in nm or "보부상" in nm or "사공" in nm or "뱃사람" in nm or "거상" in nm or "임상옥" in nm:
+		return "arch_merchant"
+	if fam == "yu" or "유생" in nm or "선비" in nm or "학자" in nm or "이황" in nm or "이이" in nm or "정약용" in nm or "박지원" in nm or "김정희" in nm or "신숙주" in nm:
+		return "arch_scholar"
+	if "군사" in cat or role == "attacker":
+		return "arch_guard"
+	return "arch_commoner"
+
+
+func companion_palette_tint(cid: String) -> Color:
+	return COMP_PALETTES[absi(cid.hash()) % COMP_PALETTES.size()]
+
+
+func companion_sheet(cid: String, anim: String) -> Texture2D:
+	var own := sprite_sheet(cid, anim)
+	if own:
+		return own
+	var arch := companion_archetype(cid)
+	var t := sprite_sheet(arch, anim)
+	return t if t else sprite_sheet(arch, "idle")
 
 
 func overworld() -> Texture2D:

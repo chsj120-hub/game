@@ -29,11 +29,13 @@ static func region_hops(a: String, b: String) -> int:
 
 
 static func _sang_buy() -> float:
-	return maxf(0.45, 1.0 + GameState.life_effect("sang", "buy_price") - Balance.dev_benefit("buy_discount", GameState.current_node) - CompanionSystem.post_bonus("buy_discount"))
+	var perk := -0.05 if ("ng_trade_license" in GameState.ng_perks) else 0.0
+	return maxf(0.45, 1.0 + GameState.life_effect("sang", "buy_price") - Balance.dev_benefit("buy_discount", GameState.current_node) - CompanionSystem.post_bonus("buy_discount") + perk)
 
 
 static func _sang_sell() -> float:
-	var m := 1.0 + GameState.life_effect("sang", "sell_price") + float(GameState.buff_totals().get("trade_price", 0.0)) + Balance.dev_benefit("sell_bonus", GameState.current_node) + CompanionSystem.post_bonus("sell_bonus")
+	var perk := 0.05 if ("ng_trade_license" in GameState.ng_perks) else 0.0
+	var m := 1.0 + GameState.life_effect("sang", "sell_price") + float(GameState.buff_totals().get("trade_price", 0.0)) + Balance.dev_benefit("sell_bonus", GameState.current_node) + CompanionSystem.post_bonus("sell_bonus") + perk
 	if GameState.has_life_passive("pas_sang"):
 		m += 0.10
 	return m * float(GameState.class_passive().get("sell_mult", 1.0))
@@ -315,9 +317,25 @@ static func quest_state(q: Dictionary) -> String:
 	return st
 
 
+static func mark_trade_hub_visited(node_id: String) -> void:
+	if node_id == "":
+		return
+	var fac: Array = DataDB.get_row(node_id).get("facilities", [])
+	if "market" in fac or "market5" in fac or "gaekju" in fac:
+		GameState.visited_trade_hubs[node_id] = true
+
+
 static func trade_quests_here() -> Array:
+	mark_trade_hub_visited(GameState.current_node)
 	return DataDB.table("03_specialties.json", "trade_quests").filter(
 		func(q): return (q["from"] == GameState.current_node and int(q.get("tier", 1)) <= GameState.rank + 1) or q["to"] == GameState.current_node or quest_state(q) == "accepted")
+
+
+## 장부 노출용: 직접 방문해 확인한 거점 출발 무역 의뢰 또는 현재 진행 중인 무역 의뢰
+static func known_trade_quests() -> Array:
+	var gs := GameState
+	return DataDB.table("03_specialties.json", "trade_quests").filter(
+		func(q): return quest_state(q) == "accepted" or (gs.visited_trade_hubs.has(String(q.get("from", ""))) and int(q.get("tier", 1)) <= gs.rank + 1))
 
 
 static func accept_trade(q: Dictionary) -> bool:
@@ -349,6 +367,9 @@ static func deliver_trade(q: Dictionary) -> bool:
 	var base := float(DataDB.get_row(String(q["item"])).get("base_price", 0))
 	var pay := Balance.trade_quest_payout(base, int(q["qty"]), float(q.get("margin", 1.8)))
 	pay = int(pay * (1.0 + GameState.life_effect("sang", "trade_money")))
+	if gs.class_id == "cls_merchant":
+		pay = int(round(float(pay) * 1.15))
+		gs.note("★ 보부상 무역 보너스 (+15%)")
 	gs.add_money(pay)
 	var rep := gs.add_reputation(Balance.quest_reward(int(q.get("tier", 1)), "trade", "rep"), DataDB.region_of_node(String(q["to"])))
 	gs.add_knowledge_xp("sang", int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("trade_complete_sang", 30)))
@@ -411,3 +432,99 @@ static func invest_town() -> bool:
 	var rep := gs.add_reputation(int(cost * float(td.get("rep_ratio", 0.08))), "", true)
 	gs.note("%s 발전도 %d → %d (명성 +%d)" % [DataDB.display_name(t), lv, lv + 1, rep])
 	return true
+
+
+# ------------------------------------------------------------ 행단 확장 · 객주 지점 · 일일 경제
+static func caravan_tiers() -> Array:
+	var ts: Array = DataDB.overview.get("caravan", {}).get("tiers", [])
+	if not ts.is_empty():
+		return ts
+	return [
+		{"lv": 0, "name": "도보 행단", "cost": 0, "carry": 0, "speed": 0.0, "upkeep": 0},
+		{"lv": 1, "name": "짐꾼 행렬", "cost": 600, "carry": 20, "speed": 0.03, "upkeep": 8},
+		{"lv": 2, "name": "우마차 상단", "cost": 1800, "carry": 45, "speed": 0.06, "upkeep": 18},
+		{"lv": 3, "name": "쌍마 역마 행렬", "cost": 4500, "carry": 80, "speed": 0.10, "upkeep": 32},
+		{"lv": 4, "name": "어명 대행단", "cost": 9500, "carry": 130, "speed": 0.15, "upkeep": 55},
+	]
+
+
+static func caravan_info(lv: int = -1) -> Dictionary:
+	var target := GameState.caravan_level if lv < 0 else lv
+	var tiers := caravan_tiers()
+	return tiers[clampi(target, 0, tiers.size() - 1)] if not tiers.is_empty() else {"lv": 0, "name": "도보 행단", "cost": 0, "carry": 0, "speed": 0.0, "upkeep": 0}
+
+
+static func upgrade_caravan() -> String:
+	var gs := GameState
+	var fac := _fac()
+	if not ("gaekju" in fac or "yeokcham" in fac):
+		return "객주 또는 역참에서만 행단을 확장할 수 있습니다."
+	var tiers := caravan_tiers()
+	var nxt := gs.caravan_level + 1
+	if nxt >= tiers.size():
+		return "이미 최고 단계 행단(Lv.%d)입니다." % gs.caravan_level
+	var info: Dictionary = tiers[nxt]
+	var cost := int(info.get("cost", 0))
+	if not gs.spend_money(cost):
+		return "엽전 부족 (%d냥 필요)" % cost
+	gs.caravan_level = nxt
+	gs.note("【행단 확장】 %s (Lv.%d) — 적재 +%d · 속도 +%d%% · 일 유지비 %d냥" % [
+		String(info.get("name", "")), nxt, int(info.get("carry", 0)),
+		int(round(float(info.get("speed", 0.0)) * 100.0)), int(info.get("upkeep", 0))
+	])
+	gs.stats_changed.emit()
+	return ""
+
+
+static func can_setup_branch(node_id: String = "") -> String:
+	var gs := GameState
+	var nid := gs.current_node if node_id == "" else node_id
+	var row := DataDB.get_row(nid)
+	if String(row.get("type", "")) != "city" or not ("gaekju" in row.get("facilities", [])):
+		return "객주가 있는 대도시(감영·유수부)에서만 지점을 설립할 수 있습니다."
+	if gs.branches.has(nid):
+		return "이미 이 대도시에 지점이 운영 중입니다."
+	var cfg: Dictionary = DataDB.overview.get("branches", {})
+	var mx := int(cfg.get("max_branches", 8))
+	if gs.branches.size() >= mx:
+		return "최대 지점 수(%d곳)에 도달했습니다." % mx
+	return ""
+
+
+static func branch_dividend(node_id: String) -> int:
+	var cfg: Dictionary = DataDB.overview.get("branches", {})
+	var base := int(cfg.get("daily_dividend_base", 65))
+	var per_dev := int(cfg.get("dev_bonus_per_lv", 25))
+	return base + int(GameState.town_dev.get(node_id, 0)) * per_dev
+
+
+static func setup_branch(node_id: String = "") -> String:
+	var gs := GameState
+	var nid := gs.current_node if node_id == "" else node_id
+	var err := can_setup_branch(nid)
+	if err != "":
+		return err
+	var cost := int(DataDB.overview.get("branches", {}).get("setup_cost", 3500))
+	if not gs.spend_money(cost):
+		return "지점 설립 자금 부족 (%d냥 필요)" % cost
+	gs.branches[nid] = {"day": gs.day(), "region": DataDB.region_of_node(nid)}
+	gs.note("【객주 지점 설립】 %s 지점 개설 (−%d냥 · 일 배당 +%d냥)" % [DataDB.display_name(nid), cost, branch_dividend(nid)])
+	gs.stats_changed.emit()
+	return ""
+
+
+static func daily_economy(_d: int) -> void:
+	var gs := GameState
+	var upkeep := int(caravan_info().get("upkeep", 0))
+	if upkeep > 0:
+		if gs.money >= upkeep:
+			gs.money -= upkeep
+		else:
+			gs.money = 0
+			gs.note("행단 유지비(%d냥)가 부족합니다." % upkeep)
+	var div := 0
+	for nid in gs.branches.keys():
+		div += branch_dividend(String(nid))
+	if div > 0:
+		gs.money += div
+		gs.note("【객주 지점 배당】 %d곳 수익 +%d냥" % [gs.branches.size(), div])

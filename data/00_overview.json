@@ -1,2093 +1,2201 @@
 {
- "_schema": "00_총괄개요 — 전역 밸런스 상수. 코드에 수치 하드코딩 금지. rank.table.threshold 는 tools/economy_sim.py --write 가 명성 공급량으로부터 산출해 기록한다.",
- "rank": {
-  "formula": {
-   "type": "power",
-   "a": 4160.9,
-   "k": 2.245,
-   "note": "Threshold(L) = 4,161·(L−1)^2.245. R5 = 균형형이 콘텐츠 1/3 을 찾았을 때(중앙값) 도달하도록 진행 시뮬로 보정"
-  },
-  "table": [
-   {
-    "rank": 1,
-    "threshold": 0,
-    "titles": {
-     "cls_eosa": "무명 선비",
-     "cls_merchant": "등짐 장수",
-     "cls_dosa": "떠돌이 수련생"
+  "_schema": "00_총괄개요 — 전역 밸런스 상수. 코드에 수치 하드코딩 금지. rank.table.threshold 는 tools/economy_sim.py --write 가 명성 공급량으로부터 산출해 기록한다.",
+  "rank": {
+    "formula": {
+      "type": "power",
+      "a": 4160.9,
+      "k": 2.245,
+      "note": "Threshold(L) = 4,161·(L−1)^2.245. R5 = 균형형이 콘텐츠 1/3 을 찾았을 때(중앙값) 도달하도록 진행 시뮬로 보정"
     },
-    "unlocks": [
-     "tier1_gear"
-    ]
-   },
-   {
-    "rank": 2,
-    "threshold": 4200,
-    "titles": {
-     "cls_eosa": "향촌 유생",
-     "cls_merchant": "보부상",
-     "cls_dosa": "입문 도생"
-    },
-    "unlocks": [
-     "tier2_gear",
-     "tier2_mount",
-     "donate_tier3"
-    ]
-   },
-   {
-    "rank": 3,
-    "threshold": 19500,
-    "titles": {
-     "cls_eosa": "진사",
-     "cls_merchant": "객주 대행수",
-     "cls_dosa": "방사"
-    },
-    "unlocks": [
-     "tier3_trade",
-     "jige_chanhap",
-     "hyanggyo_books",
-     "checkpoint_pass",
-     "donate_tier4"
-    ]
-   },
-   {
-    "rank": 4,
-    "threshold": 49000,
-    "titles": {
-     "cls_eosa": "종사관·어사",
-     "cls_merchant": "대방",
-     "cls_dosa": "진인"
-    },
-    "unlocks": [
-     "tier4_treasure_quest",
-     "warhorse_levy",
-     "donate_tier5"
-    ]
-   },
-   {
-    "rank": 5,
-    "threshold": 93500,
-    "titles": {
-     "cls_eosa": "판서",
-     "cls_merchant": "팔도 도대행수",
-     "cls_dosa": "천사(天師)"
-    },
-    "unlocks": [
-     "tier5_mythic_mount",
-     "mythic_quest"
-    ]
-   }
-  ],
-  "promotion": {
-   "requires_facility": "gwana",
-   "note": "완전판 5장: 명성이 임계값에 도달하면 관아에서 '승급 심사'를 받아야 신분이 오른다"
-  },
-  "donate_min_rank": {
-   "1": 1,
-   "2": 1,
-   "3": 2,
-   "4": 3,
-   "5": 4
-  },
-  "rank_gift": {
-   "money": {
-    "base": 150,
-    "growth": 2.6
-   },
-   "note": "승급 하사품(엽전) = base·growth^(L−2)"
-  },
-  "ending": {
-   "main_chapter_min_rank": "chapter_tier",
-   "final_chapter": 5,
-   "note": "메인 시나리오 N장은 신분 Rank N 이상에서 진행. 5장 완료 = 엔딩"
-  },
-  "reputation_budget": {
-   "max": 530659,
-   "reference": 403502,
-   "min": 339924,
-   "by_source": {
-    "유산(답사+기증)": [
-     293439,
-     166282,
-     102704
-    ],
-    "장비 서사 퀘스트": [
-     30207,
-     30207,
-     30207
-    ],
-    "탈것 퀘스트": [
-     7704,
-     7704,
-     7704
-    ],
-    "동료 영입": [
-     17069,
-     17069,
-     17069
-    ],
-    "동료 승급 퀘스트": [
-     80839,
-     80839,
-     80839
-    ],
-    "탐색 연속전투": [
-     10840,
-     10840,
-     10840
-    ],
-    "역사·설화 이벤트": [
-     21481,
-     21481,
-     21481
-    ],
-    "무역 퀘스트": [
-     1991,
-     1991,
-     1991
-    ],
-    "레시피 비전 전수": [
-     4159,
-     4159,
-     4159
-    ],
-    "권역·신화 보스": [
-     19699,
-     19699,
-     19699
-    ],
-    "메인 시나리오": [
-     6336,
-     6336,
-     6336
-    ],
-    "화첩": [
-     1290,
-     1290,
-     1290
-    ],
-    "탁본": [
-     1760,
-     1760,
-     1760
-    ],
-    "권역 전수 수집 보너스": [
-     29344,
-     29344,
-     29344
-    ],
-    "화첩·탁본 완성": [
-     4500,
-     4500,
-     4500
-    ]
-   },
-   "columns": [
-    "최대(전부 기증)",
-    "기준(3택 균등)",
-    "최소(기증 0)"
-   ],
-   "excludes": [
-    "bounty",
-    "gwana_doc",
-    "seasonal",
-    "normal_kill",
-    "town_invest"
-   ],
-   "r5_share_of_max": 0.176,
-   "r5_share_of_reference": 0.232
-  },
-  "calibration_basis": {
-   "basis": "actual",
-   "content": {
-    "heritage": [
-     91,
-     151,
-     159,
-     80,
-     40
-    ],
-    "gear_quest": [
-     0,
-     0,
-     0,
-     12,
-     13
-    ],
-    "mount_quest": [
-     0,
-     0,
-     0,
-     4,
-     2
-    ],
-    "companion": [
-     22,
-     25,
-     30,
-     0,
-     0
-    ],
-    "instance": [
-     0,
-     2,
-     1,
-     2,
-     3
-    ],
-    "event": [
-     15,
-     41,
-     5,
-     2,
-     1
-    ],
-    "trade": [
-     6,
-     5,
-     3,
-     1,
-     0
-    ],
-    "companion_promo": [
-     0,
-     22,
-     47,
-     63,
-     54
-    ]
-   }
-  }
- },
- "economy": {
-  "heritage_rep": {
-   "base": 100,
-   "growth": 2.15,
-   "jitter": 0.08
-  },
-  "heritage_money": {
-   "base": 200,
-   "growth": 2.3,
-   "jitter": 0.08
-  },
-  "category_mult": {
-   "architecture": {
-    "rep": 0.9,
-    "money": 0.8
-   },
-   "scenic": {
-    "rep": 0.8,
-    "money": 0.6
-   },
-   "ceramic_specialty": {
-    "rep": 1.0,
-    "money": 1.25
-   },
-   "folk_craft": {
-    "rep": 0.9,
-    "money": 0.9
-   },
-   "metal": {
-    "rep": 1.0,
-    "money": 1.15
-   },
-   "document": {
-    "rep": 1.2,
-    "money": 0.9
-   }
-  },
-  "hidden_mult": 1.25,
-  "rank_gap": {
-   "above_bonus_per_tier": 0.1,
-   "below_penalty_per_tier": 0.15,
-   "floor": 0.4
-  },
-  "venue": {
-   "gwana": {
-    "rep": 1.0
-   },
-   "hyanggyo": {
-    "rep": 1.1,
-    "categories": [
-     "document",
-     "architecture"
-    ]
-   },
-   "antique": {
-    "money": 1.0
-   },
-   "black_market": {
-    "money": 1.25,
-    "bust_chance": 0.1,
-    "bust_rep_loss": 0.3
-   }
-  },
-  "knowledge_bonus": {
-   "sang_money_per_rank": 0.03,
-   "sa_rep_per_rank": 0.01
-  },
-  "region_collection_bonus": 0.1,
-  "quest_rep": {
-   "base": 120,
-   "growth": 1.9
-  },
-  "quest_money": {
-   "base": 100,
-   "growth": 2.1
-  },
-  "quest_type_mult": {
-   "gear": {
-    "rep": 1.0,
-    "money": 0.6
-   },
-   "mount": {
-    "rep": 1.2,
-    "money": 0.5
-   },
-   "companion": {
-    "rep": 0.8,
-    "money": 0.4
-   },
-   "instance": {
-    "rep": 1.5,
-    "money": 1.2
-   },
-   "event": {
-    "rep": 1.3,
-    "money": 1.0
-   },
-   "main": {
-    "rep": 2.0,
-    "money": 1.5
-   },
-   "bounty": {
-    "rep": 0.4,
-    "money": 0.6
-   },
-   "trade": {
-    "rep": 0.5,
-    "money": 0.0
-   },
-   "gwana_doc": {
-    "rep": 0.5,
-    "money": 0.5
-   },
-   "companion_promo": {
-    "rep": 0.5,
-    "money": 0.0
-   },
-   "recipe": {
-    "rep": 0.3,
-    "money": 0.0
-   },
-   "lore": {
-    "rep": 0.3,
-    "money": 0.0
-   },
-   "folktale": {
-    "rep": 0.5,
-    "money": 0.35
-   },
-   "post_ending": {
-    "rep": 2.5,
-    "money": 0.0
-   },
-   "intro": {
-    "rep": 0.4,
-    "money": 0.2
-   },
-   "trade_story": {
-    "rep": 0.5,
-    "money": 0.15
-   },
-   "hero_mandatory": {
-    "rep": 1.5,
-    "money": 0.0
-   },
-   "folktale_comedy": {
-    "rep": 0.5,
-    "money": 0.35
-   },
-   "folktale_warm": {
-    "rep": 0.5,
-    "money": 0.35
-   },
-   "lore_comedy": {
-    "rep": 0.5,
-    "money": 0.35
-   },
-   "recipe_comedy": {
-    "rep": 0.5,
-    "money": 0.35
-   },
-   "idiom_quest": {
-    "rep": 0.45,
-    "money": 0.3
-   },
-   "trade_comedy": {
-    "rep": 0.5,
-    "money": 0.15
-   },
-   "intangible_art": {
-    "rep": 0.55,
-    "money": 0.35
-   },
-   "companion_bond": {
-    "rep": 0.4,
-    "money": 0.0
-   },
-   "daily_custom": {
-    "rep": 0.7,
-    "money": 0.8
-   },
-   "exploration": {
-    "rep": 1.0,
-    "money": 0.9
-   },
-   "yasa": {
-    "rep": 0.9,
-    "money": 0.7
-   }
-  },
-  "enemy_rep": {
-   "base": 5,
-   "growth": 2.2
-  },
-  "enemy_money": {
-   "base": 8,
-   "growth": 2.2
-  },
-  "boss_mult": {
-   "rep": 25,
-   "money": 15
-  },
-  "price": {
-   "growth": 3.0,
-   "base": {
-    "weapon": 60,
-    "armor": 80,
-    "shoes": 20,
-    "accessory": 45,
-    "book": 250,
-    "mount_ground": 150,
-    "mount_water": 200,
-    "specialty": 20,
-    "specialty_crafted": 60
-   }
-  },
-  "wage_per_day": {
-   "base": 3,
-   "growth": 2.0,
-   "note": "동행 동료 일급 = base·growth^(tier−1). 막사 대기 시 0"
-  },
-  "upkeep_per_day": {
-   "base": 10,
-   "growth": 1.8,
-   "note": "식량·탕약·수리·통행·숙박 평균 일일 지출 추정(시뮬레이터 전용)"
-  },
-  "heritage_discovery_share": 0.35,
-  "_discovery_note": "유산 명성 = 답사 명성(선택과 무관, 기본값×35%) + 기증 명성(기본값×65%). 3택에 따른 명성 변동 폭을 0~100% → 35~100% 로 축소",
-  "repeatable_sources": [
-   "bounty",
-   "gwana_doc",
-   "seasonal",
-   "normal_kill",
-   "town_invest"
-  ],
-  "_repeatable_note": "반복 원천은 전국 명성(신분)에는 들어가지만 최대치 산정과 도(道) 명성에는 포함하지 않는다(파밍으로 도시 발전을 우회하지 못하게)",
-  "_promo_note": "동료 승급 퀘스트(2~5등급, 최대 201건). 보상 = 동료 성장(스킬 숙련 +8%·대표 지식 +1) + 명성(영입의 0.5배 배율). 엽전 보상 없음(엽전 여유 비율 유지)"
- },
- "trade": {
-  "buy_at_origin": 0.72,
-  "buy_elsewhere": 1.1,
-  "sell_by_hops": [
-   0.6,
-   0.95,
-   1.15,
-   1.35
-  ],
-  "specialty_quest_margin": 1.8,
-  "rice_sell_spread": 0.9,
-  "rice_price_range": [
-   35,
-   80
-  ],
-  "restock_days": 5,
-  "sell_spread_general": 0.5,
-  "stock_by_grade": [
-   20,
-   8,
-   3
-  ],
-  "grade_rank_gate": true,
-  "stock_scope": "region",
-  "sell_saturation": {
-   "per_unit": 0.02,
-   "floor": 0.6,
-   "_note": "같은 장터·같은 특산물을 이번 장(5일)에 판 개수만큼 개당 −2%, 하한 60%"
-  },
-  "seasonal_sell_bonus": [
-   {
-    "name": "동지사 사행(의주 만상)",
-    "region": "MAP_14",
-    "season": 3,
-    "mult": 1.2
-   }
-  ],
-  "free_trade_model": {
-   "trips_per_tier": 6,
-   "efficiency": 0.5,
-   "_note": "economy_sim 자유 무역 수입 = 신분 등급마다 편도 trips_per_tier 회 × trade_sim 최선 편도 이익 × efficiency"
-  }
- },
- "town_dev": {
-  "max": 5,
-  "cost_base": 800,
-  "cost_growth": 1.6,
-  "rep_ratio": 0.08,
-  "barracks_slots_per_level": 2,
-  "standing_required": true,
-  "_standing_note": "도시 발전 L단계 = 엽전 + 해당 도(道) 명성 ≥ provinces[].standing_req[L-1] (economy_sim.py --write 산출)",
-  "capital_primary": true,
-  "benefits": {
-   "_note": "엽전 여유 추천안: 감영(도 수부) 발전 = 주 지출처(도 전역 혜택), 기타 대도시 = 선택 과제(해당 도시 국지 혜택). 도시 발전은 엽전 + 도 명성 둘 다 필요.",
-   "capital_per_level": {
-    "province_buy_discount": 0.02,
-    "province_inn_discount": 0.1,
-    "province_fast_travel_discount": 0.08,
-    "barracks_slots": 2
-   },
-   "capital_level5": {
-    "title": "감영 중흥",
-    "province_rep_bonus": 0.1,
-    "note": "5단계 달성 시 그 도에서 얻는 1회성 명성 +10%"
-   },
-   "city_per_level": {
-    "local_buy_discount": 0.03,
-    "local_sell_bonus": 0.02
-   },
-   "premium_unlock": "03 시트 specialties.dev_level (원산지 도시 발전도)"
-  }
- },
- "route_rules": {
-  "1": {
-   "nodes": [
-    2,
-    2
-   ],
-   "scope": "same_region"
-  },
-  "2": {
-   "nodes": [
-    2,
-    2
-   ],
-   "scope": "same_region"
-  },
-  "3": {
-   "nodes": [
-    3,
-    3
-   ],
-   "scope": "adjacent",
-   "regions": [
-    2,
-    3
-   ]
-  },
-  "4": {
-   "nodes": [
-    3,
-    3
-   ],
-   "scope": "adjacent",
-   "regions": [
-    2,
-    3
-   ]
-  },
-  "5": {
-   "nodes": [
-    4,
-    5
-   ],
-   "scope": "nationwide",
-   "regions": [
-    3,
-    5
-   ]
-  }
- },
- "battle": {
-  "gauge_max": 1000,
-  "gauge_rate_divisor": 10,
-  "_gauge_note": "rate = combat_speed×(1+보정)/10 → G 0→1000 소요 T = 10000/(Speed×(1+보정)) (초기 기획 공식과 동일)",
-  "ap": {
-   "start": 3,
-   "per_turn": 2,
-   "max": 5,
-   "speed_bonus_step": 20,
-   "speed_bonus_base": 80
-  },
-  "restart_gauge_by_ap": {
-   "0": 300,
-   "1": 200,
-   "2": 0,
-   "3": -150,
-   "4": -300,
-   "5": -300,
-   "6": -380,
-   "7": -460,
-   "8": -540
-  },
-  "min_damage": 1,
-  "def_cap": 200,
-  "resist_cap": 0.9,
-  "crit": {
-   "base_rate": 0.05,
-   "mult": 1.5
-  },
-  "knowledge_damage_per_rank": 0.08,
-  "affinity_mult": 1.5,
-  "affinity_beats": {
-   "yu": "bul",
-   "bul": "seon",
-   "seon": "yu"
-  },
-  "dying_hp_ratio": 0.3,
-  "flee_normal": [
-   0.75,
-   0.95
-  ],
-  "flee_boss": 0.0,
-  "wave_intermission_free_actions": 1,
-  "clutch_target_turns": [
-   15,
-   16
-  ],
-  "hero_combat_scale": 1.25,
-  "companion_combat_scale": 1.2,
-  "combat_env": "weather_time_sqrt",
-  "_env_note": "전투 속도 = (V_base+V_mount)×sqrt(M_weather×M_time)×피로 보정×combat_scale. 지형·과적은 전투 제외(완전판 7.3 해석)",
-  "neutral_affinity_mult": 1.2,
-  "neutral_knowledge": "max_life",
-  "_neutral_note": "무(none) 상성 공격: 상성 1.5배를 못 받는 대신 ×1.2 고정 + 지식 보정에 생활 지식(사·농·공·상) 최고 랭크 사용 (완전판에 무 속성 규칙이 없어 추가)",
-  "party_merge": {
-   "_note": "동료 통합 전투: 전장에는 주인공 1명만 선다. 동행 동료의 스킬이 주인공 스킬 목록에 합쳐지고, 동료 수만큼 AP 상한·턴당 충전이 늘어난다. 한 턴에 AP가 남는 동안 여러 스킬을 연속 사용하며, 턴 동안 쓴 AP 총합으로 다음 게이지 재시작값이 정해진다.",
-   "ap_max_per_companion": 1,
-   "ap_regen_per_companion": 1,
-   "ap_start_per_companion": 0,
-   "companion_skill_once_per_turn": true,
-   "companion_skill_mult": {
-    "base": 1.0,
-    "per_tier_from_3": 0.08,
-    "per_star": 0.04,
-    "_note": "동료 현재 등급 기준. 1등급 0.84 · 3등급 1.00 · 5등급 1.16 (승급 1회 +8%)"
-   },
-   "exclude_companion_skills": [
-    "sk_basic_strike"
-   ],
-   "gauge_boost_to_self": true,
-   "basic_skill_once_per_turn": true,
-   "_basic_note": "1AP 기본기(일격·주판 치기 등)는 턴당 1회 — 연속 행동에서 1AP 난타가 스킬보다 효율적이 되는 것을 막음"
-  },
-  "enemy_damage_mult": 1.0,
-  "affinity_mult_enemy": 1.15,
-  "_affinity_enemy_note": "적→주인공 상성 배율. 동료 통합으로 주인공 혼자 모든 피격을 받으므로 1.5 대신 1.15 (아군→적은 1.5 유지)",
-  "normal_enemy_mult": {
-   "atk": 0.6,
-   "hp": 0.8
-  },
-  "_normal_enemy_note": "보스가 아닌 적의 전투 배율. 동료 통합으로 모든 적이 주인공 1명만 노리므로 다수 조우 난도를 보정"
- },
- "movement": {
-  "v_base": 80.0,
-  "v_min": 15.0,
-  "terrain": {
-   "road": 1.0,
-   "water": 0.85,
-   "mountain": 0.65,
-   "trail": 0.8
-  },
-  "weather": {
-   "clear": 1.0,
-   "rain": 0.8,
-   "storm": 0.7,
-   "snow": 0.6,
-   "fog": 0.9
-  },
-  "time": {
-   "day": 1.0,
-   "night": 0.75,
-   "night_torch": 0.9
-  },
-  "weight": [
-   {
-    "max": 0.3,
-    "mult": 1.15
-   },
-   {
-    "max": 0.7,
-    "mult": 1.0
-   },
-   {
-    "max": 1.0,
-    "mult": 0.8
-   }
-  ],
-  "weight_over_formula": "1.0 - 0.5*(ratio-0.7)",
-  "carry_base": 30.0,
-  "game_minutes_per_walk_second": 24,
-  "encounter": {
-   "base_per_10li": 0.04,
-   "mountain_add": 0.15,
-   "night_add": 0.05,
-   "mask_danger_max_add": 0.1,
-   "hazard_node_add": 0.25
-  },
-  "arrive_distance_px": 5.0,
-  "snap_radius_ratio": 0.038,
-  "zoom": [
-   1.0,
-   3.0
-  ],
-  "station_fast_travel": {
-   "money_per_li": 0.4,
-   "time_ratio": 0.3,
-   "min_rank": 1
-  },
-  "mount_stamina_per_10li": 3.0,
-  "field_pace_mult": 0.55,
-  "known_road_pace_mult": 2.0,
-  "fast_forward": 3.0,
-  "_pace_note": "필드 행군 배율은 화면상 이동(px/s)에만 적용 — 전투 속도·AP·게임 시간(거리 기준)은 V_base 그대로. 처음 걷는 길 ×0.75(풍경·조우 체감), 한 번 지난 간선 ×2.0(익숙한 길), 빨리 감기 ×3",
-  "free_reveal": {
-   "radius_li": 4,
-   "radius_li_per_sa": 1,
-   "_note": "자유 이동 중 1리마다 이 반경 안의 은닉지를 발견(발견 방법이 [탐색]이고 사 지식 조건 충족 시). 아니면 힌트만"
-  },
-  "free_move": true,
-  "hidden_unlock": {
-   "rumors_default": 1,
-   "grade_extra_rumor": 7,
-   "rumor_hours": 1
-  },
-  "ferry_fare": {
-   "default_fare": 5,
-   "wait_minutes": 40
-  }
- },
- "survival": {
-  "tick_li": 10,
-  "fatigue_per_tick": 2.0,
-  "fatigue_mult": {
-   "terrain": {
-    "road": 1.0,
-    "water": 0.8,
-    "mountain": 1.6,
-    "trail": 1.2
-   },
-   "weather": {
-    "clear": 1.0,
-    "rain": 1.3,
-    "storm": 1.6,
-    "snow": 1.5,
-    "fog": 1.1
-   },
-   "no_shoes": 1.3,
-   "weight": [
-    {
-     "max": 0.3,
-     "mult": 0.9
-    },
-    {
-     "max": 0.7,
-     "mult": 1.0
-    },
-    {
-     "max": 1.0,
-     "mult": 1.25
-    },
-    {
-     "max": 99,
-     "mult": 1.6
-    }
-   ],
-   "mounted": 0.5
-  },
-  "fatigue_stages": [
-   {
-    "min": 41,
-    "max": 70,
-    "name": "주의",
-    "speed": 0.9
-   },
-   {
-    "min": 71,
-    "max": 89,
-    "name": "경고",
-    "def_pct": -0.2,
-    "start_ap": -1,
-    "gauge_rate": -0.2
-   },
-   {
-    "min": 90,
-    "max": 99,
-    "name": "위험",
-    "speed": 0.5,
-    "disease_chance_bad_weather": 0.1
-   },
-   {
-    "min": 100,
-    "max": 100,
-    "name": "탈진",
-    "immobile": true
-   }
-  ],
-  "satiety_per_tick": 2.5,
-  "satiety_winter_mult": 1.5,
-  "hunger_threshold": 30,
-  "hunger_fatigue_mult": 1.3,
-  "starve_hp_loss_per_5li": 0.05,
-  "starve_atk_mult": 0.5,
-  "hp_regen_per_tick": 1,
-  "freshness_loss_per_node": 5.0,
-  "auto_eat_below": 30,
-  "camp": {
-   "fatigue_recover": [
-    30,
-    50
-   ],
-   "hours": 8,
-   "meals": 1
-  },
-  "inn": {
-   "fatigue_recover": 100,
-   "cost_city": 20,
-   "cost_town": 10
-  },
-  "temple_rest": {
-   "fatigue_recover": [
-    60,
-    80
-   ],
-   "donation": 10
-  },
-  "spring": {
-   "fatigue_recover": 100,
-   "cost": 15,
-   "buff": "BUFF_WARM_SPRING_VITALITY",
-   "buff_days": 3
-  },
-  "hp_base": 100,
-  "hp_cap": 250
- },
- "time": {
-  "start_day": 1,
-  "start_hour": 7,
-  "day_hours": [
-   5,
-   19
-  ],
-  "days_per_term": 15,
-  "terms_per_year": 24
- },
- "weather_table": {
-  "_note": "권역 기후 × 계절(0봄 1여름 2가을 3겨울) 확률. 일 단위로 갱신",
-  "warm": [
-   {
-    "clear": 0.6,
-    "rain": 0.25,
-    "fog": 0.15
-   },
-   {
-    "clear": 0.45,
-    "rain": 0.4,
-    "storm": 0.15
-   },
-   {
-    "clear": 0.7,
-    "rain": 0.2,
-    "fog": 0.1
-   },
-   {
-    "clear": 0.7,
-    "rain": 0.15,
-    "snow": 0.15
-   }
-  ],
-  "temperate": [
-   {
-    "clear": 0.6,
-    "rain": 0.2,
-    "fog": 0.2
-   },
-   {
-    "clear": 0.45,
-    "rain": 0.4,
-    "storm": 0.15
-   },
-   {
-    "clear": 0.7,
-    "rain": 0.2,
-    "fog": 0.1
-   },
-   {
-    "clear": 0.55,
-    "snow": 0.4,
-    "fog": 0.05
-   }
-  ],
-  "cold": [
-   {
-    "clear": 0.55,
-    "rain": 0.2,
-    "snow": 0.1,
-    "fog": 0.15
-   },
-   {
-    "clear": 0.5,
-    "rain": 0.35,
-    "storm": 0.15
-   },
-   {
-    "clear": 0.6,
-    "rain": 0.2,
-    "snow": 0.2
-   },
-   {
-    "clear": 0.4,
-    "snow": 0.55,
-    "storm": 0.05
-   }
-  ],
-  "frigid": [
-   {
-    "clear": 0.5,
-    "snow": 0.35,
-    "fog": 0.15
-   },
-   {
-    "clear": 0.55,
-    "rain": 0.35,
-    "fog": 0.1
-   },
-   {
-    "clear": 0.5,
-    "snow": 0.45,
-    "fog": 0.05
-   },
-   {
-    "clear": 0.3,
-    "snow": 0.6,
-    "storm": 0.1
-   }
-  ]
- },
- "facilities": {
-  "checkpoint": {
-   "min_rank": 3,
-   "pass_item": "item_tonghaengjeung",
-   "pass_price": 300
-  },
-  "ferry": {
-   "wind_cancel_weather": [
-    "storm"
-   ],
-   "fare_mult_rain": 1.5,
-   "sang_discount_per_rank": 0.05
-  },
-  "beacon": {
-   "light_cost_money": 30,
-   "reveal": "region_hidden_nodes"
-  },
-  "search": {
-   "radius_li": 13,
-   "radius_li_per_sa": 2,
-   "detect_chance": 0.5,
-   "detect_per_sa": 0.05,
-   "hours": 1
-  },
-  "gather": {
-   "hours": 2,
-   "yield": [
-    1,
-    3
-   ],
-   "yield_per_nong": 0.08
-  },
-  "hunt": {
-   "hours": 3,
-   "encounter_beast_chance": 0.6
-  },
-  "bookstore": {
-   "knowledge_book_price": {
-    "base": 120,
-    "growth": 1.7
-   }
-  },
-  "drill": {
-   "cost": {
-    "base": 100,
-    "growth": 2.5
-   }
-  },
-  "temple_blessing": {
-   "donation": 100,
-   "buff": "BUFF_TEMPLE_GAHO",
-   "days": 7
-  },
-  "rumor": {
-   "radius_li": 8,
-   "radius_li_per_sa": 1,
-   "chance_per_tick": 0.12,
-   "chance_per_sa": 0.02,
-   "note": "행군 10리 틱마다 주변 은닉지 소문 — 발견 시 지도에 '?' 표시(탐색 없이도 가끔 발견)"
-  },
-  "knowledge_caps": {
-   "bookstore_max_rank": 5,
-   "facility_max_rank": 7
-  },
-  "city_perform": {
-   "hours": 2,
-   "fatigue": 12,
-   "ye_xp": 32
-  },
-  "curriculum_tiers": {
-   "1": {
-    "label": "기초",
-    "cost": 30,
-    "hours": 2,
-    "xp": 65,
-    "sub_xp": 20
-   },
-   "2": {
-    "label": "심화",
-    "cost": 75,
-    "hours": 4,
-    "xp": 95,
-    "sub_xp": 30
-   }
-  }
- },
- "barracks": {
-  "base_slots": 10,
-  "rank_bonus": {
-   "1": 0,
-   "2": 2,
-   "3": 5,
-   "4": 7,
-   "5": 10
-  },
-  "max_slots": 30,
-  "dispatch": {
-   "seodang": {
-    "name": "서당 훈도",
-    "facility": "hyanggyo",
-    "per_day": {
-     "knowledge_xp": {
-      "yu": 6
-     },
-     "clue_chance": 0.1
-    }
-   },
-   "dunjeon": {
-    "name": "둔전 경작",
-    "facility": "market5",
-    "per_day": {
-     "items": [
+    "table": [
       {
-       "id": "herb_gamcho",
-       "qty": 1
+        "rank": 1,
+        "threshold": 0,
+        "titles": {
+          "cls_eosa": "무명 선비",
+          "cls_merchant": "등짐 장수",
+          "cls_dosa": "떠돌이 수련생"
+        },
+        "unlocks": [
+          "tier1_gear"
+        ]
       },
       {
-       "id": "food_barley",
-       "qty": 1
-      }
-     ]
-    }
-   },
-   "forge": {
-    "name": "대장간 보조",
-    "facility": "forge",
-    "per_day": {
-     "items": [
+        "rank": 2,
+        "threshold": 4200,
+        "titles": {
+          "cls_eosa": "향촌 유생",
+          "cls_merchant": "보부상",
+          "cls_dosa": "입문 도생"
+        },
+        "unlocks": [
+          "tier2_gear",
+          "tier2_mount",
+          "donate_tier3"
+        ]
+      },
       {
-       "id": "mat_iron",
-       "qty": 1
+        "rank": 3,
+        "threshold": 19500,
+        "titles": {
+          "cls_eosa": "진사",
+          "cls_merchant": "객주 대행수",
+          "cls_dosa": "방사"
+        },
+        "unlocks": [
+          "tier3_trade",
+          "jige_chanhap",
+          "hyanggyo_books",
+          "checkpoint_pass",
+          "donate_tier4"
+        ]
+      },
+      {
+        "rank": 4,
+        "threshold": 49000,
+        "titles": {
+          "cls_eosa": "종사관·어사",
+          "cls_merchant": "대방",
+          "cls_dosa": "진인"
+        },
+        "unlocks": [
+          "tier4_treasure_quest",
+          "warhorse_levy",
+          "donate_tier5"
+        ]
+      },
+      {
+        "rank": 5,
+        "threshold": 93500,
+        "titles": {
+          "cls_eosa": "판서",
+          "cls_merchant": "팔도 도대행수",
+          "cls_dosa": "천사(天師)"
+        },
+        "unlocks": [
+          "tier5_mythic_mount",
+          "mythic_quest"
+        ]
       }
-     ],
-     "repair_discount": 0.2
+    ],
+    "promotion": {
+      "requires_facility": "gwana",
+      "note": "완전판 5장: 명성이 임계값에 도달하면 관아에서 '승급 심사'를 받아야 신분이 오른다"
+    },
+    "donate_min_rank": {
+      "1": 1,
+      "2": 1,
+      "3": 2,
+      "4": 3,
+      "5": 4
+    },
+    "rank_gift": {
+      "money": {
+        "base": 150,
+        "growth": 2.6
+      },
+      "note": "승급 하사품(엽전) = base·growth^(L−2)"
+    },
+    "ending": {
+      "main_chapter_min_rank": "chapter_tier",
+      "final_chapter": 5,
+      "note": "메인 시나리오 N장은 신분 Rank N 이상에서 진행. 5장 완료 = 엔딩"
+    },
+    "reputation_budget": {
+      "max": 530659,
+      "reference": 403502,
+      "min": 339924,
+      "by_source": {
+        "유산(답사+기증)": [
+          293439,
+          166282,
+          102704
+        ],
+        "장비 서사 퀘스트": [
+          30207,
+          30207,
+          30207
+        ],
+        "탈것 퀘스트": [
+          7704,
+          7704,
+          7704
+        ],
+        "동료 영입": [
+          17069,
+          17069,
+          17069
+        ],
+        "동료 승급 퀘스트": [
+          80839,
+          80839,
+          80839
+        ],
+        "탐색 연속전투": [
+          10840,
+          10840,
+          10840
+        ],
+        "역사·설화 이벤트": [
+          21481,
+          21481,
+          21481
+        ],
+        "무역 퀘스트": [
+          1991,
+          1991,
+          1991
+        ],
+        "레시피 비전 전수": [
+          4159,
+          4159,
+          4159
+        ],
+        "권역·신화 보스": [
+          19699,
+          19699,
+          19699
+        ],
+        "메인 시나리오": [
+          6336,
+          6336,
+          6336
+        ],
+        "화첩": [
+          1290,
+          1290,
+          1290
+        ],
+        "탁본": [
+          1760,
+          1760,
+          1760
+        ],
+        "권역 전수 수집 보너스": [
+          29344,
+          29344,
+          29344
+        ],
+        "화첩·탁본 완성": [
+          4500,
+          4500,
+          4500
+        ]
+      },
+      "columns": [
+        "최대(전부 기증)",
+        "기준(3택 균등)",
+        "최소(기증 0)"
+      ],
+      "excludes": [
+        "bounty",
+        "gwana_doc",
+        "seasonal",
+        "normal_kill",
+        "town_invest"
+      ],
+      "r5_share_of_max": 0.176,
+      "r5_share_of_reference": 0.232
+    },
+    "calibration_basis": {
+      "basis": "actual",
+      "content": {
+        "heritage": [
+          91,
+          151,
+          159,
+          80,
+          40
+        ],
+        "gear_quest": [
+          0,
+          0,
+          0,
+          12,
+          13
+        ],
+        "mount_quest": [
+          0,
+          0,
+          0,
+          4,
+          2
+        ],
+        "companion": [
+          22,
+          25,
+          30,
+          0,
+          0
+        ],
+        "instance": [
+          0,
+          2,
+          1,
+          2,
+          3
+        ],
+        "event": [
+          15,
+          41,
+          5,
+          2,
+          1
+        ],
+        "trade": [
+          6,
+          5,
+          3,
+          1,
+          0
+        ],
+        "companion_promo": [
+          0,
+          22,
+          47,
+          63,
+          54
+        ]
+      }
     }
-   },
-   "bobusang": {
-    "name": "5일장 보부상",
-    "facility": "market",
-    "per_day": {
-     "money_per_tier": 12
+  },
+  "economy": {
+    "heritage_rep": {
+      "base": 100,
+      "growth": 2.15,
+      "jitter": 0.08
+    },
+    "heritage_money": {
+      "base": 200,
+      "growth": 2.3,
+      "jitter": 0.08
+    },
+    "category_mult": {
+      "architecture": {
+        "rep": 0.9,
+        "money": 0.8
+      },
+      "scenic": {
+        "rep": 0.8,
+        "money": 0.6
+      },
+      "ceramic_specialty": {
+        "rep": 1.0,
+        "money": 1.25
+      },
+      "folk_craft": {
+        "rep": 0.9,
+        "money": 0.9
+      },
+      "metal": {
+        "rep": 1.0,
+        "money": 1.15
+      },
+      "document": {
+        "rep": 1.2,
+        "money": 0.9
+      }
+    },
+    "hidden_mult": 1.25,
+    "rank_gap": {
+      "above_bonus_per_tier": 0.1,
+      "below_penalty_per_tier": 0.15,
+      "floor": 0.4
+    },
+    "venue": {
+      "gwana": {
+        "rep": 1.0
+      },
+      "hyanggyo": {
+        "rep": 1.1,
+        "categories": [
+          "document",
+          "architecture"
+        ]
+      },
+      "antique": {
+        "money": 1.0
+      },
+      "black_market": {
+        "money": 1.25,
+        "bust_chance": 0.1,
+        "bust_rep_loss": 0.3
+      }
+    },
+    "knowledge_bonus": {
+      "sang_money_per_rank": 0.03,
+      "sa_rep_per_rank": 0.01
+    },
+    "region_collection_bonus": 0.1,
+    "quest_rep": {
+      "base": 120,
+      "growth": 1.9
+    },
+    "quest_money": {
+      "base": 100,
+      "growth": 2.1
+    },
+    "quest_type_mult": {
+      "gear": {
+        "rep": 1.0,
+        "money": 0.6
+      },
+      "mount": {
+        "rep": 1.2,
+        "money": 0.5
+      },
+      "companion": {
+        "rep": 0.8,
+        "money": 0.4
+      },
+      "instance": {
+        "rep": 1.5,
+        "money": 1.2
+      },
+      "event": {
+        "rep": 1.3,
+        "money": 1.0
+      },
+      "main": {
+        "rep": 2.0,
+        "money": 1.5
+      },
+      "bounty": {
+        "rep": 0.4,
+        "money": 0.6
+      },
+      "trade": {
+        "rep": 0.5,
+        "money": 0.0
+      },
+      "gwana_doc": {
+        "rep": 0.5,
+        "money": 0.5
+      },
+      "companion_promo": {
+        "rep": 0.5,
+        "money": 0.0
+      },
+      "recipe": {
+        "rep": 0.3,
+        "money": 0.0
+      },
+      "lore": {
+        "rep": 0.3,
+        "money": 0.0
+      },
+      "folktale": {
+        "rep": 0.5,
+        "money": 0.35
+      },
+      "post_ending": {
+        "rep": 2.5,
+        "money": 0.0
+      },
+      "intro": {
+        "rep": 0.4,
+        "money": 0.2
+      },
+      "trade_story": {
+        "rep": 0.5,
+        "money": 0.15
+      },
+      "hero_mandatory": {
+        "rep": 1.5,
+        "money": 0.0
+      },
+      "folktale_comedy": {
+        "rep": 0.5,
+        "money": 0.35
+      },
+      "folktale_warm": {
+        "rep": 0.5,
+        "money": 0.35
+      },
+      "lore_comedy": {
+        "rep": 0.5,
+        "money": 0.35
+      },
+      "recipe_comedy": {
+        "rep": 0.5,
+        "money": 0.35
+      },
+      "idiom_quest": {
+        "rep": 0.45,
+        "money": 0.3
+      },
+      "trade_comedy": {
+        "rep": 0.5,
+        "money": 0.15
+      },
+      "intangible_art": {
+        "rep": 0.55,
+        "money": 0.35
+      },
+      "companion_bond": {
+        "rep": 0.4,
+        "money": 0.0
+      },
+      "daily_custom": {
+        "rep": 0.7,
+        "money": 0.8
+      },
+      "exploration": {
+        "rep": 1.0,
+        "money": 0.9
+      },
+      "yasa": {
+        "rep": 0.9,
+        "money": 0.7
+      }
+    },
+    "enemy_rep": {
+      "base": 5,
+      "growth": 2.2
+    },
+    "enemy_money": {
+      "base": 8,
+      "growth": 2.2
+    },
+    "boss_mult": {
+      "rep": 25,
+      "money": 15
+    },
+    "price": {
+      "growth": 3.0,
+      "base": {
+        "weapon": 60,
+        "armor": 80,
+        "shoes": 20,
+        "accessory": 45,
+        "book": 250,
+        "mount_ground": 150,
+        "mount_water": 200,
+        "specialty": 20,
+        "specialty_crafted": 60
+      }
+    },
+    "wage_per_day": {
+      "base": 3,
+      "growth": 2.0,
+      "note": "동행 동료 일급 = base·growth^(tier−1). 막사 대기 시 0"
+    },
+    "upkeep_per_day": {
+      "base": 10,
+      "growth": 1.8,
+      "note": "식량·탕약·수리·통행·숙박 평균 일일 지출 추정(시뮬레이터 전용)"
+    },
+    "heritage_discovery_share": 0.35,
+    "_discovery_note": "유산 명성 = 답사 명성(선택과 무관, 기본값×35%) + 기증 명성(기본값×65%). 3택에 따른 명성 변동 폭을 0~100% → 35~100% 로 축소",
+    "repeatable_sources": [
+      "bounty",
+      "gwana_doc",
+      "seasonal",
+      "normal_kill",
+      "town_invest"
+    ],
+    "_repeatable_note": "반복 원천은 전국 명성(신분)에는 들어가지만 최대치 산정과 도(道) 명성에는 포함하지 않는다(파밍으로 도시 발전을 우회하지 못하게)",
+    "_promo_note": "동료 승급 퀘스트(2~5등급, 최대 201건). 보상 = 동료 성장(스킬 숙련 +8%·대표 지식 +1) + 명성(영입의 0.5배 배율). 엽전 보상 없음(엽전 여유 비율 유지)"
+  },
+  "trade": {
+    "buy_at_origin": 0.72,
+    "buy_elsewhere": 1.1,
+    "sell_by_hops": [
+      0.6,
+      0.95,
+      1.15,
+      1.35
+    ],
+    "specialty_quest_margin": 1.8,
+    "rice_sell_spread": 0.9,
+    "rice_price_range": [
+      35,
+      80
+    ],
+    "restock_days": 5,
+    "sell_spread_general": 0.5,
+    "stock_by_grade": [
+      20,
+      8,
+      3
+    ],
+    "grade_rank_gate": true,
+    "stock_scope": "region",
+    "sell_saturation": {
+      "per_unit": 0.02,
+      "floor": 0.6,
+      "_note": "같은 장터·같은 특산물을 이번 장(5일)에 판 개수만큼 개당 −2%, 하한 60%"
+    },
+    "seasonal_sell_bonus": [
+      {
+        "name": "동지사 사행(의주 만상)",
+        "region": "MAP_14",
+        "season": 3,
+        "mult": 1.2
+      }
+    ],
+    "free_trade_model": {
+      "trips_per_tier": 6,
+      "efficiency": 0.5,
+      "_note": "economy_sim 자유 무역 수입 = 신분 등급마다 편도 trips_per_tier 회 × trade_sim 최선 편도 이익 × efficiency"
     }
-   }
   },
-  "star_stat_per_level": 0.08,
-  "star_bonus_per_level": 0.25,
-  "max_star": 5
- },
- "capture": {
-  "methods": {
-   "yu": {
-    "name": "고용",
-    "target_kind": "human",
-    "tool_kind": "포승",
-    "hire_fee_per_tier": 40
-   },
-   "bul": {
-    "name": "빙의(해원)",
-    "target_kind": "ghost",
-    "tool_kind": "염주"
-   },
-   "seon": {
-    "name": "봉인",
-    "target_kind": "yokai",
-    "tool_kind": "부적"
-   },
-   "mu": {
-    "name": "길들이기",
-    "target_kind": "beast",
-    "tool_kind": "덫",
-    "bait_bonus": 0.2
-   }
+  "town_dev": {
+    "max": 5,
+    "cost_base": 800,
+    "cost_growth": 1.6,
+    "rep_ratio": 0.08,
+    "barracks_slots_per_level": 2,
+    "standing_required": true,
+    "_standing_note": "도시 발전 L단계 = 엽전 + 해당 도(道) 명성 ≥ provinces[].standing_req[L-1] (economy_sim.py --write 산출)",
+    "capital_primary": true,
+    "benefits": {
+      "_note": "엽전 여유 추천안: 감영(도 수부) 발전 = 주 지출처(도 전역 혜택), 기타 대도시 = 선택 과제(해당 도시 국지 혜택). 도시 발전은 엽전 + 도 명성 둘 다 필요.",
+      "capital_per_level": {
+        "province_buy_discount": 0.02,
+        "province_inn_discount": 0.1,
+        "province_fast_travel_discount": 0.08,
+        "barracks_slots": 2
+      },
+      "capital_level5": {
+        "title": "감영 중흥",
+        "province_rep_bonus": 0.1,
+        "note": "5단계 달성 시 그 도에서 얻는 1회성 명성 +10%"
+      },
+      "city_per_level": {
+        "local_buy_discount": 0.03,
+        "local_sell_bonus": 0.02
+      },
+      "premium_unlock": "03 시트 specialties.dev_level (원산지 도시 발전도)"
+    },
+    "tier_costs": [
+      300,
+      800,
+      2000,
+      5000,
+      12000
+    ]
   },
-  "family_match_mult": 1.5,
-  "underleveled_tool_mult": 0.4,
-  "dying_bonus_per_missing_ratio": 2.0,
-  "max_chance": 0.95,
-  "knowledge_bonus_per_rank": 0.03,
-  "captured_stat_ratio": 0.8
- },
- "save": {
-  "city_inn_only": false,
-  "any_inn": true,
-  "checkpoint_on_inn_rest": true
- },
- "failsafe": {
-  "deadline_days": 30,
-  "time_decay_text": "조정에서 중앙 관군을 급파하여 사태가 수습되었다.",
-  "reputation_penalty": 0,
-  "codex_via_proclamation": true
- },
- "sheets": [
-  {
-   "no": "00",
-   "file": "00_overview.json",
-   "name": "총괄개요",
-   "target_count": 18
+  "route_rules": {
+    "1": {
+      "nodes": [
+        2,
+        2
+      ],
+      "scope": "same_region"
+    },
+    "2": {
+      "nodes": [
+        2,
+        2
+      ],
+      "scope": "same_region"
+    },
+    "3": {
+      "nodes": [
+        3,
+        3
+      ],
+      "scope": "adjacent",
+      "regions": [
+        2,
+        3
+      ]
+    },
+    "4": {
+      "nodes": [
+        3,
+        3
+      ],
+      "scope": "adjacent",
+      "regions": [
+        2,
+        3
+      ]
+    },
+    "5": {
+      "nodes": [
+        4,
+        5
+      ],
+      "scope": "nationwide",
+      "regions": [
+        3,
+        5
+      ]
+    }
   },
-  {
-   "no": "01",
-   "file": "01_heritage.json",
-   "name": "국가유산",
-   "target_count": 450
+  "battle": {
+    "gauge_max": 1000,
+    "gauge_rate_divisor": 10,
+    "_gauge_note": "rate = combat_speed×(1+보정)/10 → G 0→1000 소요 T = 10000/(Speed×(1+보정)) (초기 기획 공식과 동일)",
+    "ap": {
+      "start": 3,
+      "per_turn": 2,
+      "max": 5,
+      "speed_bonus_step": 20,
+      "speed_bonus_base": 80
+    },
+    "restart_gauge_by_ap": {
+      "0": 300,
+      "1": 200,
+      "2": 0,
+      "3": -150,
+      "4": -300,
+      "5": -300,
+      "6": -380,
+      "7": -460,
+      "8": -540
+    },
+    "min_damage": 1,
+    "def_cap": 200,
+    "resist_cap": 0.9,
+    "crit": {
+      "base_rate": 0.05,
+      "mult": 1.5
+    },
+    "knowledge_damage_per_rank": 0.08,
+    "affinity_mult": 1.5,
+    "affinity_beats": {
+      "yu": "bul",
+      "bul": "seon",
+      "seon": "yu"
+    },
+    "dying_hp_ratio": 0.3,
+    "flee_normal": [
+      0.75,
+      0.95
+    ],
+    "flee_boss": 0.0,
+    "wave_intermission_free_actions": 1,
+    "clutch_target_turns": [
+      15,
+      16
+    ],
+    "hero_combat_scale": 1.25,
+    "companion_combat_scale": 1.2,
+    "combat_env": "weather_time_sqrt",
+    "_env_note": "전투 속도 = (V_base+V_mount)×sqrt(M_weather×M_time)×피로 보정×combat_scale. 지형·과적은 전투 제외(완전판 7.3 해석)",
+    "neutral_affinity_mult": 1.2,
+    "neutral_knowledge": "max_life",
+    "_neutral_note": "무(none) 상성 공격: 상성 1.5배를 못 받는 대신 ×1.2 고정 + 지식 보정에 생활 지식(사·농·공·상) 최고 랭크 사용 (완전판에 무 속성 규칙이 없어 추가)",
+    "party_merge": {
+      "_note": "동료 통합 전투: 전장에는 주인공 1명만 선다. 동행 동료의 스킬이 주인공 스킬 목록에 합쳐지고, 동료 수만큼 AP 상한·턴당 충전이 늘어난다. 한 턴에 AP가 남는 동안 여러 스킬을 연속 사용하며, 턴 동안 쓴 AP 총합으로 다음 게이지 재시작값이 정해진다.",
+      "ap_max_per_companion": 1,
+      "ap_regen_per_companion": 1,
+      "ap_start_per_companion": 0,
+      "companion_skill_once_per_turn": true,
+      "companion_skill_mult": {
+        "base": 1.0,
+        "per_tier_from_3": 0.08,
+        "per_star": 0.04,
+        "_note": "동료 현재 등급 기준. 1등급 0.84 · 3등급 1.00 · 5등급 1.16 (승급 1회 +8%)"
+      },
+      "exclude_companion_skills": [
+        "sk_basic_strike"
+      ],
+      "gauge_boost_to_self": true,
+      "basic_skill_once_per_turn": true,
+      "_basic_note": "1AP 기본기(일격·주판 치기 등)는 턴당 1회 — 연속 행동에서 1AP 난타가 스킬보다 효율적이 되는 것을 막음"
+    },
+    "enemy_damage_mult": 1.0,
+    "affinity_mult_enemy": 1.15,
+    "_affinity_enemy_note": "적→주인공 상성 배율. 동료 통합으로 주인공 혼자 모든 피격을 받으므로 1.5 대신 1.15 (아군→적은 1.5 유지)",
+    "normal_enemy_mult": {
+      "atk": 0.6,
+      "hp": 0.8
+    },
+    "_normal_enemy_note": "보스가 아닌 적의 전투 배율. 동료 통합으로 모든 적이 주인공 1명만 노리므로 다수 조우 난도를 보정"
   },
-  {
-   "no": "02",
-   "file": "02_equipment.json",
-   "name": "장착아이템",
-   "target_count": 205
+  "movement": {
+    "v_base": 80.0,
+    "v_min": 15.0,
+    "terrain": {
+      "road": 1.0,
+      "water": 0.85,
+      "mountain": 0.65,
+      "trail": 0.8
+    },
+    "weather": {
+      "clear": 1.0,
+      "rain": 0.8,
+      "storm": 0.7,
+      "snow": 0.6,
+      "fog": 0.9
+    },
+    "time": {
+      "day": 1.0,
+      "night": 0.75,
+      "night_torch": 0.9
+    },
+    "weight": [
+      {
+        "max": 0.3,
+        "mult": 1.15
+      },
+      {
+        "max": 0.7,
+        "mult": 1.0
+      },
+      {
+        "max": 1.0,
+        "mult": 0.8
+      }
+    ],
+    "weight_over_formula": "1.0 - 0.5*(ratio-0.7)",
+    "carry_base": 30.0,
+    "game_minutes_per_walk_second": 24,
+    "encounter": {
+      "base_per_10li": 0.04,
+      "mountain_add": 0.15,
+      "night_add": 0.05,
+      "mask_danger_max_add": 0.1,
+      "hazard_node_add": 0.25
+    },
+    "arrive_distance_px": 5.0,
+    "snap_radius_ratio": 0.038,
+    "zoom": [
+      1.0,
+      3.0
+    ],
+    "station_fast_travel": {
+      "money_per_li": 0.4,
+      "time_ratio": 0.3,
+      "min_rank": 1
+    },
+    "mount_stamina_per_10li": 3.0,
+    "field_pace_mult": 0.55,
+    "known_road_pace_mult": 2.0,
+    "fast_forward": 3.0,
+    "_pace_note": "필드 행군 배율은 화면상 이동(px/s)에만 적용 — 전투 속도·AP·게임 시간(거리 기준)은 V_base 그대로. 처음 걷는 길 ×0.75(풍경·조우 체감), 한 번 지난 간선 ×2.0(익숙한 길), 빨리 감기 ×3",
+    "free_reveal": {
+      "radius_li": 4,
+      "radius_li_per_sa": 1,
+      "_note": "자유 이동 중 1리마다 이 반경 안의 은닉지를 발견(발견 방법이 [탐색]이고 사 지식 조건 충족 시). 아니면 힌트만"
+    },
+    "free_move": true,
+    "hidden_unlock": {
+      "rumors_default": 1,
+      "grade_extra_rumor": 7,
+      "rumor_hours": 1
+    },
+    "ferry_fare": {
+      "default_fare": 5,
+      "wait_minutes": 40
+    }
   },
-  {
-   "no": "03",
-   "file": "03_specialties.json",
-   "name": "조선특산물",
-   "target_count": 136
+  "survival": {
+    "tick_li": 10,
+    "fatigue_per_tick": 2.0,
+    "fatigue_mult": {
+      "terrain": {
+        "road": 1.0,
+        "water": 0.8,
+        "mountain": 1.6,
+        "trail": 1.2
+      },
+      "weather": {
+        "clear": 1.0,
+        "rain": 1.3,
+        "storm": 1.6,
+        "snow": 1.5,
+        "fog": 1.1
+      },
+      "no_shoes": 1.3,
+      "weight": [
+        {
+          "max": 0.3,
+          "mult": 0.9
+        },
+        {
+          "max": 0.7,
+          "mult": 1.0
+        },
+        {
+          "max": 1.0,
+          "mult": 1.25
+        },
+        {
+          "max": 99,
+          "mult": 1.6
+        }
+      ],
+      "mounted": 0.5
+    },
+    "fatigue_stages": [
+      {
+        "min": 41,
+        "max": 70,
+        "name": "주의",
+        "speed": 0.9
+      },
+      {
+        "min": 71,
+        "max": 89,
+        "name": "경고",
+        "def_pct": -0.2,
+        "start_ap": -1,
+        "gauge_rate": -0.2
+      },
+      {
+        "min": 90,
+        "max": 99,
+        "name": "위험",
+        "speed": 0.5,
+        "disease_chance_bad_weather": 0.1
+      },
+      {
+        "min": 100,
+        "max": 100,
+        "name": "탈진",
+        "immobile": true
+      }
+    ],
+    "satiety_per_tick": 2.5,
+    "satiety_winter_mult": 1.5,
+    "hunger_threshold": 30,
+    "hunger_fatigue_mult": 1.3,
+    "starve_hp_loss_per_5li": 0.05,
+    "starve_atk_mult": 0.5,
+    "hp_regen_per_tick": 1,
+    "freshness_loss_per_node": 5.0,
+    "auto_eat_below": 30,
+    "camp": {
+      "fatigue_recover": [
+        30,
+        50
+      ],
+      "hours": 8,
+      "meals": 1
+    },
+    "inn": {
+      "fatigue_recover": 100,
+      "cost_city": 20,
+      "cost_town": 10
+    },
+    "temple_rest": {
+      "fatigue_recover": [
+        60,
+        80
+      ],
+      "donation": 10
+    },
+    "spring": {
+      "fatigue_recover": 100,
+      "cost": 15,
+      "buff": "BUFF_WARM_SPRING_VITALITY",
+      "buff_days": 3
+    },
+    "hp_base": 100,
+    "hp_cap": 250
   },
-  {
-   "no": "04",
-   "file": "04_food_staples.json",
-   "name": "식량_구황_수렵",
-   "target_count": 105
+  "time": {
+    "start_day": 1,
+    "start_hour": 7,
+    "day_hours": [
+      5,
+      19
+    ],
+    "days_per_term": 15,
+    "terms_per_year": 24
   },
-  {
-   "no": "05",
-   "file": "05_materials.json",
-   "name": "기초생필품_제작",
-   "target_count": 44
+  "weather_table": {
+    "_note": "권역 기후 × 계절(0봄 1여름 2가을 3겨울) 확률. 일 단위로 갱신",
+    "warm": [
+      {
+        "clear": 0.6,
+        "rain": 0.25,
+        "fog": 0.15
+      },
+      {
+        "clear": 0.45,
+        "rain": 0.4,
+        "storm": 0.15
+      },
+      {
+        "clear": 0.7,
+        "rain": 0.2,
+        "fog": 0.1
+      },
+      {
+        "clear": 0.7,
+        "rain": 0.15,
+        "snow": 0.15
+      }
+    ],
+    "temperate": [
+      {
+        "clear": 0.6,
+        "rain": 0.2,
+        "fog": 0.2
+      },
+      {
+        "clear": 0.45,
+        "rain": 0.4,
+        "storm": 0.15
+      },
+      {
+        "clear": 0.7,
+        "rain": 0.2,
+        "fog": 0.1
+      },
+      {
+        "clear": 0.55,
+        "snow": 0.4,
+        "fog": 0.05
+      }
+    ],
+    "cold": [
+      {
+        "clear": 0.55,
+        "rain": 0.2,
+        "snow": 0.1,
+        "fog": 0.15
+      },
+      {
+        "clear": 0.5,
+        "rain": 0.35,
+        "storm": 0.15
+      },
+      {
+        "clear": 0.6,
+        "rain": 0.2,
+        "snow": 0.2
+      },
+      {
+        "clear": 0.4,
+        "snow": 0.55,
+        "storm": 0.05
+      }
+    ],
+    "frigid": [
+      {
+        "clear": 0.5,
+        "snow": 0.35,
+        "fog": 0.15
+      },
+      {
+        "clear": 0.55,
+        "rain": 0.35,
+        "fog": 0.1
+      },
+      {
+        "clear": 0.5,
+        "snow": 0.45,
+        "fog": 0.05
+      },
+      {
+        "clear": 0.3,
+        "snow": 0.6,
+        "storm": 0.1
+      }
+    ]
   },
-  {
-   "no": "06",
-   "file": "06_life_gear.json",
-   "name": "생활행장",
-   "target_count": 30
+  "facilities": {
+    "checkpoint": {
+      "min_rank": 3,
+      "pass_item": "item_tonghaengjeung",
+      "pass_price": 300
+    },
+    "ferry": {
+      "wind_cancel_weather": [
+        "storm"
+      ],
+      "fare_mult_rain": 1.5,
+      "sang_discount_per_rank": 0.05
+    },
+    "beacon": {
+      "light_cost_money": 30,
+      "reveal": "region_hidden_nodes"
+    },
+    "search": {
+      "radius_li": 13,
+      "radius_li_per_sa": 2,
+      "detect_chance": 0.5,
+      "detect_per_sa": 0.05,
+      "hours": 1
+    },
+    "gather": {
+      "hours": 2,
+      "yield": [
+        1,
+        3
+      ],
+      "yield_per_nong": 0.08
+    },
+    "hunt": {
+      "hours": 3,
+      "encounter_beast_chance": 0.6
+    },
+    "bookstore": {
+      "knowledge_book_price": {
+        "base": 120,
+        "growth": 1.7
+      }
+    },
+    "drill": {
+      "cost": {
+        "base": 100,
+        "growth": 2.5
+      }
+    },
+    "temple_blessing": {
+      "donation": 100,
+      "buff": "BUFF_TEMPLE_GAHO",
+      "days": 7
+    },
+    "rumor": {
+      "radius_li": 8,
+      "radius_li_per_sa": 1,
+      "chance_per_tick": 0.12,
+      "chance_per_sa": 0.02,
+      "note": "행군 10리 틱마다 주변 은닉지 소문 — 발견 시 지도에 '?' 표시(탐색 없이도 가끔 발견)"
+    },
+    "knowledge_caps": {
+      "bookstore_max_rank": 5,
+      "facility_max_rank": 7
+    },
+    "city_perform": {
+      "hours": 2,
+      "fatigue": 12,
+      "ye_xp": 32
+    },
+    "curriculum_tiers": {
+      "1": {
+        "label": "기초",
+        "cost": 30,
+        "hours": 2,
+        "xp": 65,
+        "sub_xp": 20
+      },
+      "2": {
+        "label": "심화",
+        "cost": 75,
+        "hours": 4,
+        "xp": 95,
+        "sub_xp": 30
+      }
+    },
+    "deep_lesson_cost_mult": 1.6
   },
-  {
-   "no": "07",
-   "file": "07_mounts.json",
-   "name": "탈것_퀘스트",
-   "target_count": 35
+  "barracks": {
+    "base_slots": 10,
+    "rank_bonus": {
+      "1": 0,
+      "2": 2,
+      "3": 5,
+      "4": 7,
+      "5": 10
+    },
+    "max_slots": 30,
+    "dispatch": {
+      "seodang": {
+        "name": "서당 훈도",
+        "facility": "hyanggyo",
+        "per_day": {
+          "knowledge_xp": {
+            "yu": 6
+          },
+          "clue_chance": 0.1
+        }
+      },
+      "dunjeon": {
+        "name": "둔전 경작",
+        "facility": "market5",
+        "per_day": {
+          "items": [
+            {
+              "id": "herb_gamcho",
+              "qty": 1
+            },
+            {
+              "id": "food_barley",
+              "qty": 1
+            }
+          ]
+        }
+      },
+      "forge": {
+        "name": "대장간 보조",
+        "facility": "forge",
+        "per_day": {
+          "items": [
+            {
+              "id": "mat_iron",
+              "qty": 1
+            }
+          ],
+          "repair_discount": 0.2
+        }
+      },
+      "bobusang": {
+        "name": "5일장 보부상",
+        "facility": "market",
+        "per_day": {
+          "money_per_tier": 12
+        }
+      }
+    },
+    "star_stat_per_level": 0.08,
+    "star_bonus_per_level": 0.25,
+    "max_star": 5
   },
-  {
-   "no": "08",
-   "file": "08_capture_tools.json",
-   "name": "포획구",
-   "target_count": 20
+  "capture": {
+    "methods": {
+      "yu": {
+        "name": "고용",
+        "target_kind": "human",
+        "tool_kind": "포승",
+        "hire_fee_per_tier": 40
+      },
+      "bul": {
+        "name": "빙의(해원)",
+        "target_kind": "ghost",
+        "tool_kind": "염주"
+      },
+      "seon": {
+        "name": "봉인",
+        "target_kind": "yokai",
+        "tool_kind": "부적"
+      },
+      "mu": {
+        "name": "길들이기",
+        "target_kind": "beast",
+        "tool_kind": "덫",
+        "bait_bonus": 0.2
+      }
+    },
+    "family_match_mult": 1.5,
+    "underleveled_tool_mult": 0.4,
+    "dying_bonus_per_missing_ratio": 2.0,
+    "max_chance": 0.95,
+    "knowledge_bonus_per_rank": 0.03,
+    "captured_stat_ratio": 0.8
   },
-  {
-   "no": "09",
-   "file": "09_herbal_recipes.json",
-   "name": "한방약_레시피",
-   "target_count": 15
+  "save": {
+    "city_inn_only": false,
+    "any_inn": true,
+    "checkpoint_on_inn_rest": true
   },
-  {
-   "no": "10",
-   "file": "10_herbs.json",
-   "name": "약초재료",
-   "target_count": 26
+  "failsafe": {
+    "deadline_days": 30,
+    "time_decay_text": "조정에서 중앙 관군을 급파하여 사태가 수습되었다.",
+    "reputation_penalty": 0,
+    "codex_via_proclamation": true
   },
-  {
-   "no": "11",
-   "file": "11_food_recipes.json",
-   "name": "음식_레시피",
-   "target_count": 18
+  "sheets": [
+    {
+      "no": "00",
+      "file": "00_overview.json",
+      "name": "총괄개요",
+      "target_count": 18
+    },
+    {
+      "no": "01",
+      "file": "01_heritage.json",
+      "name": "국가유산",
+      "target_count": 450
+    },
+    {
+      "no": "02",
+      "file": "02_equipment.json",
+      "name": "장착아이템",
+      "target_count": 205
+    },
+    {
+      "no": "03",
+      "file": "03_specialties.json",
+      "name": "조선특산물",
+      "target_count": 136
+    },
+    {
+      "no": "04",
+      "file": "04_food_staples.json",
+      "name": "식량_구황_수렵",
+      "target_count": 105
+    },
+    {
+      "no": "05",
+      "file": "05_materials.json",
+      "name": "기초생필품_제작",
+      "target_count": 44
+    },
+    {
+      "no": "06",
+      "file": "06_life_gear.json",
+      "name": "생활행장",
+      "target_count": 30
+    },
+    {
+      "no": "07",
+      "file": "07_mounts.json",
+      "name": "탈것_퀘스트",
+      "target_count": 35
+    },
+    {
+      "no": "08",
+      "file": "08_capture_tools.json",
+      "name": "포획구",
+      "target_count": 20
+    },
+    {
+      "no": "09",
+      "file": "09_herbal_recipes.json",
+      "name": "한방약_레시피",
+      "target_count": 15
+    },
+    {
+      "no": "10",
+      "file": "10_herbs.json",
+      "name": "약초재료",
+      "target_count": 26
+    },
+    {
+      "no": "11",
+      "file": "11_food_recipes.json",
+      "name": "음식_레시피",
+      "target_count": 18
+    },
+    {
+      "no": "12",
+      "file": "12_enemies.json",
+      "name": "조선설화_적목록",
+      "target_count": 42
+    },
+    {
+      "no": "13",
+      "file": "13_companions.json",
+      "name": "동료_캐릭터",
+      "target_count": 65
+    },
+    {
+      "no": "14",
+      "file": "14_skills.json",
+      "name": "전체스킬_통합",
+      "target_count": 346
+    },
+    {
+      "no": "15",
+      "file": "15_recipe_books.json",
+      "name": "제작비전서",
+      "target_count": 24
+    },
+    {
+      "no": "16",
+      "file": "16_mojak_gear.json",
+      "name": "고유제작_전투장착(모작)",
+      "target_count": 24
+    },
+    {
+      "no": "17",
+      "file": "17_instances.json",
+      "name": "탐색_미니게임_연속전투",
+      "target_count": 8
+    },
+    {
+      "no": "18",
+      "file": "18_status_effects.json",
+      "name": "상태이상_버프",
+      "target_count": 8
+    },
+    {
+      "no": "19",
+      "file": "19_classes_knowledge.json",
+      "name": "클래스_지식_사농공상",
+      "target_count": 3
+    },
+    {
+      "no": "20",
+      "file": "20_events.json",
+      "name": "역사설화_이벤트_시나리오",
+      "target_count": 7
+    },
+    {
+      "no": "21",
+      "file": "21_minigames.json",
+      "name": "미니게임_카탈로그",
+      "target_count": 21
+    },
+    {
+      "no": "22",
+      "file": "22_side_systems.json",
+      "name": "보조시스템(화첩·수배·세시·탁본)",
+      "target_count": 4
+    }
+  ],
+  "content_plan": {
+    "_note": "완성판 목표 콘텐츠 수량(등급 1~5). economy_sim.py 가 이 수량으로 명성·엽전 총공급을 계산해 신분 임계값을 산출한다. 현재 데이터 수량과 별개.",
+    "heritage": [
+      150,
+      130,
+      95,
+      50,
+      25
+    ],
+    "heritage_hidden_share": 0.35,
+    "gear_quest": [
+      0,
+      0,
+      0,
+      12,
+      12
+    ],
+    "mount_quest": [
+      0,
+      0,
+      0,
+      9,
+      6
+    ],
+    "companion": [
+      22,
+      23,
+      22,
+      0,
+      0
+    ],
+    "instance": [
+      0,
+      2,
+      1,
+      2,
+      3
+    ],
+    "event": [
+      6,
+      6,
+      5,
+      4,
+      3
+    ],
+    "main": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "trade": [
+      8,
+      8,
+      7,
+      5,
+      2
+    ],
+    "bounty": [
+      6,
+      6,
+      5,
+      4,
+      2
+    ],
+    "kills": [
+      60,
+      60,
+      50,
+      40,
+      20
+    ],
+    "boss": [
+      0,
+      0,
+      0,
+      6,
+      4
+    ],
+    "town_dev_levels": 25,
+    "heritage_use_share": 0.2,
+    "_use_share": "보상 유산 중 직접 사용 비율. 매각 비율 = 1 − donation_share − use_share",
+    "hwacheop": {
+      "scenes": 13,
+      "scenic_snapshots": 30
+    },
+    "takbon_sheets": 22,
+    "_order_model": "진행 시뮬: 신분+1 등급까지 자유 탐방(가중 1.0), 그 위 등급 유산은 가중 0.2(위험 지역 선행 탐험). 퀘스트는 등급−1 신분부터",
+    "companion_promo": [
+      0,
+      22,
+      45,
+      67,
+      67
+    ]
   },
-  {
-   "no": "12",
-   "file": "12_enemies.json",
-   "name": "조선설화_적목록",
-   "target_count": 42
+  "provinces": [
+    {
+      "id": "P_GYEONGGI",
+      "name": "경기도",
+      "regions": [
+        "MAP_01",
+        "MAP_02"
+      ],
+      "capital": "ND_02_CITY_HANYANGGYEONGJO",
+      "standing_req": [
+        2350,
+        5800,
+        9850,
+        14300,
+        19100
+      ],
+      "standing_max": 51930,
+      "standing_ref": 37010
+    },
+    {
+      "id": "P_GANGWON",
+      "name": "강원도",
+      "regions": [
+        "MAP_03",
+        "MAP_04"
+      ],
+      "capital": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+      "standing_req": [
+        2600,
+        6350,
+        10800,
+        15650,
+        20950
+      ],
+      "standing_max": 53207,
+      "standing_ref": 40117
+    },
+    {
+      "id": "P_CHUNGCHEONG",
+      "name": "충청도",
+      "regions": [
+        "MAP_05",
+        "MAP_06"
+      ],
+      "capital": "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
+      "standing_req": [
+        2250,
+        5600,
+        9450,
+        13750,
+        18350
+      ],
+      "standing_max": 45293,
+      "standing_ref": 34412
+    },
+    {
+      "id": "P_JEOLLA",
+      "name": "전라도",
+      "regions": [
+        "MAP_07",
+        "MAP_08"
+      ],
+      "capital": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "standing_req": [
+        4050,
+        9950,
+        16850,
+        24500,
+        32750
+      ],
+      "standing_max": 80301,
+      "standing_ref": 61368
+    },
+    {
+      "id": "P_GYEONGSANG",
+      "name": "경상도",
+      "regions": [
+        "MAP_09",
+        "MAP_10"
+      ],
+      "capital": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+      "standing_req": [
+        3250,
+        8000,
+        13600,
+        19750,
+        26400
+      ],
+      "standing_max": 62834,
+      "standing_ref": 49246
+    },
+    {
+      "id": "P_HWANGHAE",
+      "name": "황해도",
+      "regions": [
+        "MAP_11",
+        "MAP_12"
+      ],
+      "capital": "ND_12_CITY_HAEJUMOK",
+      "standing_req": [
+        1500,
+        3700,
+        6250,
+        9050,
+        12100
+      ],
+      "standing_max": 30783,
+      "standing_ref": 23393
+    },
+    {
+      "id": "P_PYEONGAN",
+      "name": "평안도",
+      "regions": [
+        "MAP_13",
+        "MAP_14"
+      ],
+      "capital": "ND_13_CITY_PYEONGYANGBU",
+      "standing_req": [
+        2450,
+        5950,
+        10100,
+        14700,
+        19650
+      ],
+      "standing_max": 51137,
+      "standing_ref": 38120
+    },
+    {
+      "id": "P_HAMGYEONG",
+      "name": "함경도",
+      "regions": [
+        "MAP_15",
+        "MAP_16"
+      ],
+      "capital": "ND_15_CITY_HAMHEUNGBU",
+      "standing_req": [
+        6200,
+        15250,
+        25850,
+        37600,
+        50250
+      ],
+      "standing_max": 119170,
+      "standing_ref": 92756
+    },
+    {
+      "id": "P_JEJU",
+      "name": "제주",
+      "regions": [
+        "MAP_17"
+      ],
+      "capital": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "standing_req": [
+        1400,
+        3450,
+        5850,
+        8500,
+        11350
+      ],
+      "standing_max": 31504,
+      "standing_ref": 22580
+    }
+  ],
+  "companion_promotion": {
+    "_note": "동료는 1~3등급으로 영입해 승급 퀘스트로 최대 5등급. 승급 t 트리거 = 신분 Rank ≥ t · 해당 동료 동행 · 대표 지식 ≥ t · 시작 장소(영입지) 방문. 승급 시 스킬 숙련 +8%·대표 지식 +1(지식 합 = 현재 등급)",
+    "start_tiers": [
+      1,
+      2,
+      3
+    ],
+    "max_tier": 5,
+    "min_rank": "tier",
+    "knowledge_req": "tier",
+    "knowledge_per_promotion": 1,
+    "quest_type": "companion_promo",
+    "bond_req": {
+      "2": 20,
+      "3": 40,
+      "4": 60,
+      "5": 85
+    },
+    "bond_cap_before_quest": 50,
+    "bond_quest_bonus": 25
   },
-  {
-   "no": "13",
-   "file": "13_companions.json",
-   "name": "동료_캐릭터",
-   "target_count": 65
+  "crafting": {
+    "_note": "재료 {id}: 같은 line 에서 등급 ≥ 요구 등급인 품목이 1:1 대체(정확한 품목 → 낮은 등급 → 신선도 낮은 것 순). {group}: line 전체(최저 등급 기준). no_substitute 는 직접 요구할 때만 소모. substitute_default: off|confirm|auto, confirm = 요구보다 confirm_tier_gap 등급 이상 높은 재료가 쓰일 때만 확인창.",
+    "substitute_default": "confirm",
+    "confirm_tier_gap": 2,
+    "lines": {
+      "grain": {
+        "name": "곡물(한 말)",
+        "items": [
+          "food_rice_mal",
+          "food_barley_mal",
+          "food_millet_mal",
+          "food_bean",
+          "food_red_bean"
+        ]
+      },
+      "flour": {
+        "name": "가루(진말·메밀)",
+        "items": [
+          "sp_uiju_jinmal",
+          "food_buckwheat"
+        ]
+      },
+      "meat_game": {
+        "name": "수렵육",
+        "items": [
+          "food_hare",
+          "food_pheasant",
+          "food_boar",
+          "food_venison",
+          "food_bear",
+          "food_white_deer"
+        ]
+      },
+      "gu": {
+        "name": "구황 산물",
+        "items": [
+          "food_songgi",
+          "food_acorn",
+          "food_kudzu"
+        ]
+      },
+      "fiber": {
+        "name": "섬유·옷감",
+        "items": [
+          "mat_hemp",
+          "mat_cotton",
+          "sp_jeju_malchong",
+          "sp_jeonju_hanji",
+          "mat_silk_thread",
+          "sp_hansan_mosi",
+          "sp_andong_po",
+          "mat_silk_cloth"
+        ]
+      },
+      "jujube": {
+        "name": "대추",
+        "items": [
+          "herb_daechu",
+          "sp_boeun_daechu",
+          "sp_boeun_daechu_g1",
+          "sp_boeun_daechu_g2"
+        ]
+      },
+      "ginseng": {
+        "name": "인삼",
+        "items": [
+          "sp_gaeseong_insam",
+          "sp_gaeseong_hongsam",
+          "herb_insam",
+          "sp_ganggye_sam",
+          "sp_gaeseong_insam_g2",
+          "herb_sansam"
+        ]
+      },
+      "jat": {
+        "name": "잣",
+        "items": [
+          "sp_chuncheon_jat",
+          "sp_chuncheon_jat_g1",
+          "sp_chuncheon_jat_g2"
+        ]
+      },
+      "trade_jeonju_hanji": {
+        "name": "전주 한지",
+        "items": [
+          "sp_jeonju_hanji",
+          "sp_jeonju_hanji_g1",
+          "sp_jeonju_hanji_g2"
+        ]
+      },
+      "trade_hansan_mosi": {
+        "name": "한산 모시",
+        "items": [
+          "sp_hansan_mosi",
+          "sp_hansan_mosi_g1",
+          "sp_hansan_mosi_g2"
+        ]
+      },
+      "trade_andong_po": {
+        "name": "안동포",
+        "items": [
+          "sp_andong_po",
+          "sp_andong_po_g1",
+          "sp_andong_po_g2"
+        ]
+      },
+      "trade_damyang_bamboo": {
+        "name": "담양 죽물",
+        "items": [
+          "sp_damyang_bamboo",
+          "sp_damyang_bamboo_g1",
+          "sp_damyang_bamboo_g2"
+        ]
+      },
+      "trade_yeonggwang_gulbi": {
+        "name": "영광 굴비",
+        "items": [
+          "sp_yeonggwang_gulbi",
+          "sp_yeonggwang_gulbi_g1",
+          "sp_yeonggwang_gulbi_g2"
+        ]
+      },
+      "trade_jeju_gamgyul": {
+        "name": "제주 감귤",
+        "items": [
+          "sp_jeju_gamgyul",
+          "sp_jeju_gamgyul_g1"
+        ]
+      },
+      "trade_hamgyeong_myeongtae": {
+        "name": "북관 명태",
+        "items": [
+          "sp_hamgyeong_myeongtae",
+          "sp_hamgyeong_myeongtae_g1",
+          "sp_hamgyeong_myeongtae_g2"
+        ]
+      },
+      "trade_ganghwa_hwamunseok": {
+        "name": "강화 화문석",
+        "items": [
+          "sp_ganghwa_hwamunseok",
+          "sp_ganghwa_hwamunseok_g1"
+        ]
+      },
+      "trade_anseong_yugi": {
+        "name": "안성 유기",
+        "items": [
+          "sp_anseong_yugi",
+          "sp_anseong_yugi_g1",
+          "sp_anseong_yugi_g2"
+        ]
+      },
+      "trade_uljin_daege": {
+        "name": "울진 대게",
+        "items": [
+          "sp_uljin_daege",
+          "sp_uljin_daege_g1",
+          "sp_uljin_daege_g2"
+        ]
+      },
+      "trade_gochang_bokbunja": {
+        "name": "고창 복분자주",
+        "items": [
+          "sp_gochang_bokbunja",
+          "sp_gochang_bokbunja_g1",
+          "sp_gochang_bokbunja_g2"
+        ]
+      },
+      "trade_sangju_gotgam": {
+        "name": "상주 곶감",
+        "items": [
+          "sp_sangju_gotgam",
+          "sp_sangju_gotgam_g1",
+          "sp_sangju_gotgam_g2"
+        ]
+      },
+      "trade_haeju_meok": {
+        "name": "해주 먹",
+        "items": [
+          "sp_haeju_meok",
+          "sp_haeju_meok_g1"
+        ]
+      },
+      "trade_bongsan_bae": {
+        "name": "봉산 참배",
+        "items": [
+          "sp_bongsan_bae",
+          "sp_bongsan_bae_g1",
+          "sp_bongsan_bae_g2"
+        ]
+      },
+      "trade_pyeongyang_chilgi": {
+        "name": "평양 칠기",
+        "items": [
+          "sp_pyeongyang_chilgi",
+          "sp_pyeongyang_chilgi_g1"
+        ]
+      },
+      "trade_uiju_dambi": {
+        "name": "의주 담비 가죽",
+        "items": [
+          "sp_uiju_dambi",
+          "sp_uiju_dambi_g1"
+        ]
+      },
+      "trade_hoeryeong_oji": {
+        "name": "회령 오지그릇",
+        "items": [
+          "sp_hoeryeong_oji",
+          "sp_hoeryeong_oji_g1",
+          "sp_hoeryeong_oji_g2"
+        ]
+      },
+      "meat": {
+        "name": "육류",
+        "items": [
+          "food_chicken",
+          "food_hare",
+          "food_pork",
+          "food_beef",
+          "food_pheasant",
+          "food_boar",
+          "food_venison",
+          "food_bear",
+          "food_white_deer"
+        ]
+      },
+      "tuber": {
+        "name": "구황·서류",
+        "items": [
+          "food_songgi",
+          "food_acorn",
+          "food_kudzu",
+          "food_potato",
+          "food_sweet_potato",
+          "food_buckwheat"
+        ]
+      },
+      "fish": {
+        "name": "어패류",
+        "items": [
+          "food_fresh_fish",
+          "food_anchovy",
+          "sp_hamgyeong_myeongtae",
+          "sp_gadeok_daegu",
+          "sp_ongjin_daeha",
+          "food_croaker",
+          "food_squid",
+          "sp_yeonggwang_gulbi",
+          "sp_uljin_daege",
+          "sp_jeju_jeonbok"
+        ]
+      },
+      "veg": {
+        "name": "채소·버섯",
+        "items": [
+          "food_kongnamul",
+          "food_radish",
+          "food_wild_greens",
+          "sp_jeju_miyeok",
+          "food_shiitake",
+          "food_matsutake"
+        ]
+      },
+      "fruit_nut": {
+        "name": "과실·견과",
+        "items": [
+          "sp_boeun_daechu",
+          "sp_sangju_gotgam",
+          "sp_bongsan_bae",
+          "sp_namhae_yuja",
+          "sp_chuncheon_jat",
+          "sp_jeju_gamgyul"
+        ]
+      },
+      "salt_season": {
+        "name": "소금·장·감미",
+        "items": [
+          "mat_salt",
+          "mat_jang",
+          "mat_jayeom",
+          "mat_jukyeom",
+          "food_jocheong",
+          "food_chili",
+          "sp_yeonan_chamgireum",
+          "mat_rock_salt",
+          "food_honey"
+        ]
+      },
+      "dairy_brew": {
+        "name": "다류·유제품·주류",
+        "items": [
+          "sp_pyeongyang_nokdu",
+          "sp_hanyang_tarak",
+          "sp_gochang_bokbunja",
+          "sp_hadong_jakseol"
+        ]
+      },
+      "herb_basic": {
+        "name": "기초 약재",
+        "items": [
+          "herb_daechu",
+          "herb_saenggang",
+          "herb_ssuk",
+          "herb_bakha",
+          "herb_gamcho",
+          "herb_gilgyeong",
+          "herb_jakyak",
+          "herb_danggwi",
+          "herb_cheongung",
+          "herb_baekchul",
+          "herb_jinpi",
+          "herb_hwanggi"
+        ]
+      },
+      "herb_cool": {
+        "name": "청열·풍 약재",
+        "items": [
+          "herb_geumeunhwa",
+          "herb_gugija",
+          "herb_maekmundong",
+          "herb_omija",
+          "herb_hwangnyeon",
+          "herb_cheonma"
+        ]
+      },
+      "herb_tonic": {
+        "name": "보약·삼류",
+        "items": [
+          "herb_bokryeong",
+          "herb_sukjihwang",
+          "sp_gaeseong_insam",
+          "herb_yukgye",
+          "herb_insam",
+          "herb_yeongji",
+          "sp_gaeseong_hongsam",
+          "sp_ganggye_sam",
+          "herb_sansam"
+        ]
+      },
+      "herb_rare": {
+        "name": "진귀 약재",
+        "items": [
+          "herb_seokcheong",
+          "herb_nokyong",
+          "herb_dongchunghacho",
+          "herb_uhwang",
+          "herb_ungdam",
+          "herb_yongnoehyang",
+          "herb_sahyang"
+        ]
+      },
+      "metal": {
+        "name": "금속",
+        "items": [
+          "mat_iron",
+          "mat_copper",
+          "mat_tin",
+          "mat_bronze",
+          "mat_brass",
+          "sp_anseong_yugi",
+          "mat_steel",
+          "mat_mercury",
+          "mat_silver",
+          "mat_black_iron",
+          "mat_gold",
+          "mat_meteor_iron"
+        ]
+      },
+      "wood": {
+        "name": "목재·죽재",
+        "items": [
+          "mat_bamboo",
+          "sp_damyang_bamboo",
+          "mat_pine",
+          "mat_wood",
+          "mat_oak",
+          "mat_ginkgo",
+          "mat_birch",
+          "mat_chunyang_pine",
+          "mat_rosewood"
+        ]
+      },
+      "leather": {
+        "name": "가죽·비늘",
+        "items": [
+          "mat_rabbit_hide",
+          "mat_wolf_hide",
+          "mat_cowhide",
+          "mat_boar_hide",
+          "mat_deer_hide",
+          "mat_bear_hide",
+          "mat_tiger_hide",
+          "sp_uiju_dambi",
+          "mat_imugi_scale",
+          "mat_dragon_scale"
+        ]
+      },
+      "stone": {
+        "name": "돌·옥·광물",
+        "items": [
+          "mat_granite",
+          "mat_basalt",
+          "mat_white_clay",
+          "mat_bluestone",
+          "mat_celadon_clay",
+          "mat_jade",
+          "mat_cinnabar",
+          "mat_sarira_crystal"
+        ]
+      },
+      "monster": {
+        "name": "요괴·원혼 부산물",
+        "items": [
+          "mat_dokkaebi_shard",
+          "mat_yokai_charcoal",
+          "mat_ghost_silk",
+          "mat_gumiho_fur"
+        ]
+      }
+    },
+    "no_substitute": [
+      "food_white_deer",
+      "herb_sansam",
+      "mat_meteor_iron",
+      "mat_sarira_crystal",
+      "mat_cinnabar"
+    ],
+    "upgrade_max_level": 5,
+    "upgrade_cost_quad": true
   },
-  {
-   "no": "14",
-   "file": "14_skills.json",
-   "name": "전체스킬_통합",
-   "target_count": 346
+  "lore_quest_rules": {
+    "_note": "국보급 전설 퀘스트 동선: 같은 권역, 마지막 노드 = 유산",
+    "4": {
+      "nodes": [
+        3,
+        3
+      ],
+      "scope": "same_region"
+    },
+    "5": {
+      "nodes": [
+        4,
+        4
+      ],
+      "scope": "same_region"
+    }
   },
-  {
-   "no": "15",
-   "file": "15_recipe_books.json",
-   "name": "제작비전서",
-   "target_count": 24
+  "quest_limits": {
+    "per_region": 3,
+    "global": 6,
+    "exempt_types": [
+      "hero_mandatory",
+      "post_ending",
+      "intro",
+      "companion_bond"
+    ],
+    "rumor_chance_inn": 0.65,
+    "rumor_chance_field": 0.35,
+    "rumor_per_knowledge": 0.05,
+    "max_rumor_active": 3,
+    "hero_bias_bonus": 0.15
   },
-  {
-   "no": "16",
-   "file": "16_mojak_gear.json",
-   "name": "고유제작_전투장착(모작)",
-   "target_count": 24
+  "side_quest_rules": {
+    "1": {
+      "nodes": [
+        2,
+        3
+      ],
+      "scope": "adjacent",
+      "regions": [
+        1,
+        2
+      ]
+    },
+    "2": {
+      "nodes": [
+        2,
+        3
+      ],
+      "scope": "adjacent",
+      "regions": [
+        1,
+        2
+      ]
+    },
+    "3": {
+      "nodes": [
+        2,
+        4
+      ],
+      "scope": "adjacent",
+      "regions": [
+        1,
+        3
+      ]
+    }
   },
-  {
-   "no": "17",
-   "file": "17_instances.json",
-   "name": "탐색_미니게임_연속전투",
-   "target_count": 8
+  "caravan": {
+    "tiers": [
+      {
+        "lv": 0,
+        "name": "도보 행단",
+        "cost": 0,
+        "carry": 0,
+        "speed": 0.0,
+        "upkeep": 0
+      },
+      {
+        "lv": 1,
+        "name": "짐꾼 행렬",
+        "cost": 600,
+        "carry": 20,
+        "speed": 0.03,
+        "upkeep": 8
+      },
+      {
+        "lv": 2,
+        "name": "우마차 상단",
+        "cost": 1800,
+        "carry": 45,
+        "speed": 0.06,
+        "upkeep": 18
+      },
+      {
+        "lv": 3,
+        "name": "쌍마 역마 행렬",
+        "cost": 4500,
+        "carry": 80,
+        "speed": 0.1,
+        "upkeep": 32
+      },
+      {
+        "lv": 4,
+        "name": "어명 대행단",
+        "cost": 9500,
+        "carry": 130,
+        "speed": 0.15,
+        "upkeep": 55
+      }
+    ]
   },
-  {
-   "no": "18",
-   "file": "18_status_effects.json",
-   "name": "상태이상_버프",
-   "target_count": 8
+  "branches": {
+    "setup_cost": 3500,
+    "daily_dividend_base": 65,
+    "dev_bonus_per_lv": 25,
+    "max_branches": 8
   },
-  {
-   "no": "19",
-   "file": "19_classes_knowledge.json",
-   "name": "클래스_지식_사농공상",
-   "target_count": 3
-  },
-  {
-   "no": "20",
-   "file": "20_events.json",
-   "name": "역사설화_이벤트_시나리오",
-   "target_count": 7
-  },
-  {
-   "no": "21",
-   "file": "21_minigames.json",
-   "name": "미니게임_카탈로그",
-   "target_count": 21
-  },
-  {
-   "no": "22",
-   "file": "22_side_systems.json",
-   "name": "보조시스템(화첩·수배·세시·탁본)",
-   "target_count": 4
+  "ngplus": {
+    "perks": [
+      {
+        "id": "ng_carry_money",
+        "name": "노잣돈 계승",
+        "cost": 20,
+        "desc": "이전 회차 보유 엽전의 30%(최대 5,000냥)를 지니고 출발합니다."
+      },
+      {
+        "id": "ng_cross_relics",
+        "name": "전용 유물 해방",
+        "cost": 25,
+        "desc": "다른 주인공 전용 장비·유물 제한을 풀어 자유롭게 장착합니다."
+      },
+      {
+        "id": "ng_knowledge_boost",
+        "name": "선현의 학식",
+        "cost": 20,
+        "desc": "모든 8대 지식 랭크를 +1 올린 채로 여정을 시작합니다."
+      },
+      {
+        "id": "ng_start_caravan",
+        "name": "선대 행단 인수",
+        "cost": 25,
+        "desc": "시작부터 짐꾼 행렬(행단 1단계 · 적재 +20)을 갖추고 출발합니다."
+      },
+      {
+        "id": "ng_bond_charm",
+        "name": "인연의 향낭",
+        "cost": 15,
+        "desc": "동료 친밀도 획득량이 +25% 증가합니다."
+      },
+      {
+        "id": "ng_trade_license",
+        "name": "어용 상권 허가",
+        "cost": 20,
+        "desc": "상점 매입 −5%, 매도 +5% 교역 우대를 받습니다."
+      },
+      {
+        "id": "ng_heirloom_slot",
+        "name": "추억의 가보 계승",
+        "cost": 15,
+        "desc": "이전 회차에서 남긴 '추억의 가보'를 지니고 시작합니다."
+      }
+    ]
   }
- ],
- "content_plan": {
-  "_note": "완성판 목표 콘텐츠 수량(등급 1~5). economy_sim.py 가 이 수량으로 명성·엽전 총공급을 계산해 신분 임계값을 산출한다. 현재 데이터 수량과 별개.",
-  "heritage": [
-   150,
-   130,
-   95,
-   50,
-   25
-  ],
-  "heritage_hidden_share": 0.35,
-  "gear_quest": [
-   0,
-   0,
-   0,
-   12,
-   12
-  ],
-  "mount_quest": [
-   0,
-   0,
-   0,
-   9,
-   6
-  ],
-  "companion": [
-   22,
-   23,
-   22,
-   0,
-   0
-  ],
-  "instance": [
-   0,
-   2,
-   1,
-   2,
-   3
-  ],
-  "event": [
-   6,
-   6,
-   5,
-   4,
-   3
-  ],
-  "main": [
-   1,
-   1,
-   1,
-   1,
-   1
-  ],
-  "trade": [
-   8,
-   8,
-   7,
-   5,
-   2
-  ],
-  "bounty": [
-   6,
-   6,
-   5,
-   4,
-   2
-  ],
-  "kills": [
-   60,
-   60,
-   50,
-   40,
-   20
-  ],
-  "boss": [
-   0,
-   0,
-   0,
-   6,
-   4
-  ],
-  "town_dev_levels": 25,
-  "heritage_use_share": 0.2,
-  "_use_share": "보상 유산 중 직접 사용 비율. 매각 비율 = 1 − donation_share − use_share",
-  "hwacheop": {
-   "scenes": 13,
-   "scenic_snapshots": 30
-  },
-  "takbon_sheets": 22,
-  "_order_model": "진행 시뮬: 신분+1 등급까지 자유 탐방(가중 1.0), 그 위 등급 유산은 가중 0.2(위험 지역 선행 탐험). 퀘스트는 등급−1 신분부터",
-  "companion_promo": [
-   0,
-   22,
-   45,
-   67,
-   67
-  ]
- },
- "provinces": [
-  {
-   "id": "P_GYEONGGI",
-   "name": "경기도",
-   "regions": [
-    "MAP_01",
-    "MAP_02"
-   ],
-   "capital": "ND_02_CITY_HANYANGGYEONGJO",
-   "standing_req": [
-    2350,
-    5800,
-    9850,
-    14300,
-    19100
-   ],
-   "standing_max": 51930,
-   "standing_ref": 37010
-  },
-  {
-   "id": "P_GANGWON",
-   "name": "강원도",
-   "regions": [
-    "MAP_03",
-    "MAP_04"
-   ],
-   "capital": "ND_04_CITY_WONJUGANGWONGAMYEONG",
-   "standing_req": [
-    2600,
-    6350,
-    10800,
-    15650,
-    20950
-   ],
-   "standing_max": 53207,
-   "standing_ref": 40117
-  },
-  {
-   "id": "P_CHUNGCHEONG",
-   "name": "충청도",
-   "regions": [
-    "MAP_05",
-    "MAP_06"
-   ],
-   "capital": "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
-   "standing_req": [
-    2250,
-    5600,
-    9450,
-    13750,
-    18350
-   ],
-   "standing_max": 45293,
-   "standing_ref": 34412
-  },
-  {
-   "id": "P_JEOLLA",
-   "name": "전라도",
-   "regions": [
-    "MAP_07",
-    "MAP_08"
-   ],
-   "capital": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
-   "standing_req": [
-    4050,
-    9950,
-    16850,
-    24500,
-    32750
-   ],
-   "standing_max": 80301,
-   "standing_ref": 61368
-  },
-  {
-   "id": "P_GYEONGSANG",
-   "name": "경상도",
-   "regions": [
-    "MAP_09",
-    "MAP_10"
-   ],
-   "capital": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
-   "standing_req": [
-    3250,
-    8000,
-    13600,
-    19750,
-    26400
-   ],
-   "standing_max": 62834,
-   "standing_ref": 49246
-  },
-  {
-   "id": "P_HWANGHAE",
-   "name": "황해도",
-   "regions": [
-    "MAP_11",
-    "MAP_12"
-   ],
-   "capital": "ND_12_CITY_HAEJUMOK",
-   "standing_req": [
-    1500,
-    3700,
-    6250,
-    9050,
-    12100
-   ],
-   "standing_max": 30783,
-   "standing_ref": 23393
-  },
-  {
-   "id": "P_PYEONGAN",
-   "name": "평안도",
-   "regions": [
-    "MAP_13",
-    "MAP_14"
-   ],
-   "capital": "ND_13_CITY_PYEONGYANGBU",
-   "standing_req": [
-    2450,
-    5950,
-    10100,
-    14700,
-    19650
-   ],
-   "standing_max": 51137,
-   "standing_ref": 38120
-  },
-  {
-   "id": "P_HAMGYEONG",
-   "name": "함경도",
-   "regions": [
-    "MAP_15",
-    "MAP_16"
-   ],
-   "capital": "ND_15_CITY_HAMHEUNGBU",
-   "standing_req": [
-    6200,
-    15250,
-    25850,
-    37600,
-    50250
-   ],
-   "standing_max": 119170,
-   "standing_ref": 92756
-  },
-  {
-   "id": "P_JEJU",
-   "name": "제주",
-   "regions": [
-    "MAP_17"
-   ],
-   "capital": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
-   "standing_req": [
-    1400,
-    3450,
-    5850,
-    8500,
-    11350
-   ],
-   "standing_max": 31504,
-   "standing_ref": 22580
-  }
- ],
- "companion_promotion": {
-  "_note": "동료는 1~3등급으로 영입해 승급 퀘스트로 최대 5등급. 승급 t 트리거 = 신분 Rank ≥ t · 해당 동료 동행 · 대표 지식 ≥ t · 시작 장소(영입지) 방문. 승급 시 스킬 숙련 +8%·대표 지식 +1(지식 합 = 현재 등급)",
-  "start_tiers": [
-   1,
-   2,
-   3
-  ],
-  "max_tier": 5,
-  "min_rank": "tier",
-  "knowledge_req": "tier",
-  "knowledge_per_promotion": 1,
-  "quest_type": "companion_promo",
-  "bond_req": {
-   "2": 20,
-   "3": 40,
-   "4": 60,
-   "5": 85
-  },
-  "bond_cap_before_quest": 50,
-  "bond_quest_bonus": 25
- },
- "crafting": {
-  "_note": "재료 {id}: 같은 line 에서 등급 ≥ 요구 등급인 품목이 1:1 대체(정확한 품목 → 낮은 등급 → 신선도 낮은 것 순). {group}: line 전체(최저 등급 기준). no_substitute 는 직접 요구할 때만 소모. substitute_default: off|confirm|auto, confirm = 요구보다 confirm_tier_gap 등급 이상 높은 재료가 쓰일 때만 확인창.",
-  "substitute_default": "confirm",
-  "confirm_tier_gap": 2,
-  "lines": {
-   "grain": {
-    "name": "곡물(한 말)",
-    "items": [
-     "food_rice_mal",
-     "food_barley_mal",
-     "food_millet_mal",
-     "food_bean",
-     "food_red_bean"
-    ]
-   },
-   "flour": {
-    "name": "가루(진말·메밀)",
-    "items": [
-     "sp_uiju_jinmal",
-     "food_buckwheat"
-    ]
-   },
-   "meat_game": {
-    "name": "수렵육",
-    "items": [
-     "food_hare",
-     "food_pheasant",
-     "food_boar",
-     "food_venison",
-     "food_bear",
-     "food_white_deer"
-    ]
-   },
-   "gu": {
-    "name": "구황 산물",
-    "items": [
-     "food_songgi",
-     "food_acorn",
-     "food_kudzu"
-    ]
-   },
-   "fiber": {
-    "name": "섬유·옷감",
-    "items": [
-     "mat_hemp",
-     "mat_cotton",
-     "sp_jeju_malchong",
-     "sp_jeonju_hanji",
-     "mat_silk_thread",
-     "sp_hansan_mosi",
-     "sp_andong_po",
-     "mat_silk_cloth"
-    ]
-   },
-   "jujube": {
-    "name": "대추",
-    "items": [
-     "herb_daechu",
-     "sp_boeun_daechu",
-     "sp_boeun_daechu_g1",
-     "sp_boeun_daechu_g2"
-    ]
-   },
-   "ginseng": {
-    "name": "인삼",
-    "items": [
-     "sp_gaeseong_insam",
-     "sp_gaeseong_hongsam",
-     "herb_insam",
-     "sp_ganggye_sam",
-     "sp_gaeseong_insam_g2",
-     "herb_sansam"
-    ]
-   },
-   "jat": {
-    "name": "잣",
-    "items": [
-     "sp_chuncheon_jat",
-     "sp_chuncheon_jat_g1",
-     "sp_chuncheon_jat_g2"
-    ]
-   },
-   "trade_jeonju_hanji": {
-    "name": "전주 한지",
-    "items": [
-     "sp_jeonju_hanji",
-     "sp_jeonju_hanji_g1",
-     "sp_jeonju_hanji_g2"
-    ]
-   },
-   "trade_hansan_mosi": {
-    "name": "한산 모시",
-    "items": [
-     "sp_hansan_mosi",
-     "sp_hansan_mosi_g1",
-     "sp_hansan_mosi_g2"
-    ]
-   },
-   "trade_andong_po": {
-    "name": "안동포",
-    "items": [
-     "sp_andong_po",
-     "sp_andong_po_g1",
-     "sp_andong_po_g2"
-    ]
-   },
-   "trade_damyang_bamboo": {
-    "name": "담양 죽물",
-    "items": [
-     "sp_damyang_bamboo",
-     "sp_damyang_bamboo_g1",
-     "sp_damyang_bamboo_g2"
-    ]
-   },
-   "trade_yeonggwang_gulbi": {
-    "name": "영광 굴비",
-    "items": [
-     "sp_yeonggwang_gulbi",
-     "sp_yeonggwang_gulbi_g1",
-     "sp_yeonggwang_gulbi_g2"
-    ]
-   },
-   "trade_jeju_gamgyul": {
-    "name": "제주 감귤",
-    "items": [
-     "sp_jeju_gamgyul",
-     "sp_jeju_gamgyul_g1"
-    ]
-   },
-   "trade_hamgyeong_myeongtae": {
-    "name": "북관 명태",
-    "items": [
-     "sp_hamgyeong_myeongtae",
-     "sp_hamgyeong_myeongtae_g1",
-     "sp_hamgyeong_myeongtae_g2"
-    ]
-   },
-   "trade_ganghwa_hwamunseok": {
-    "name": "강화 화문석",
-    "items": [
-     "sp_ganghwa_hwamunseok",
-     "sp_ganghwa_hwamunseok_g1"
-    ]
-   },
-   "trade_anseong_yugi": {
-    "name": "안성 유기",
-    "items": [
-     "sp_anseong_yugi",
-     "sp_anseong_yugi_g1",
-     "sp_anseong_yugi_g2"
-    ]
-   },
-   "trade_uljin_daege": {
-    "name": "울진 대게",
-    "items": [
-     "sp_uljin_daege",
-     "sp_uljin_daege_g1",
-     "sp_uljin_daege_g2"
-    ]
-   },
-   "trade_gochang_bokbunja": {
-    "name": "고창 복분자주",
-    "items": [
-     "sp_gochang_bokbunja",
-     "sp_gochang_bokbunja_g1",
-     "sp_gochang_bokbunja_g2"
-    ]
-   },
-   "trade_sangju_gotgam": {
-    "name": "상주 곶감",
-    "items": [
-     "sp_sangju_gotgam",
-     "sp_sangju_gotgam_g1",
-     "sp_sangju_gotgam_g2"
-    ]
-   },
-   "trade_haeju_meok": {
-    "name": "해주 먹",
-    "items": [
-     "sp_haeju_meok",
-     "sp_haeju_meok_g1"
-    ]
-   },
-   "trade_bongsan_bae": {
-    "name": "봉산 참배",
-    "items": [
-     "sp_bongsan_bae",
-     "sp_bongsan_bae_g1",
-     "sp_bongsan_bae_g2"
-    ]
-   },
-   "trade_pyeongyang_chilgi": {
-    "name": "평양 칠기",
-    "items": [
-     "sp_pyeongyang_chilgi",
-     "sp_pyeongyang_chilgi_g1"
-    ]
-   },
-   "trade_uiju_dambi": {
-    "name": "의주 담비 가죽",
-    "items": [
-     "sp_uiju_dambi",
-     "sp_uiju_dambi_g1"
-    ]
-   },
-   "trade_hoeryeong_oji": {
-    "name": "회령 오지그릇",
-    "items": [
-     "sp_hoeryeong_oji",
-     "sp_hoeryeong_oji_g1",
-     "sp_hoeryeong_oji_g2"
-    ]
-   },
-   "meat": {
-    "name": "육류",
-    "items": [
-     "food_chicken",
-     "food_hare",
-     "food_pork",
-     "food_beef",
-     "food_pheasant",
-     "food_boar",
-     "food_venison",
-     "food_bear",
-     "food_white_deer"
-    ]
-   },
-   "tuber": {
-    "name": "구황·서류",
-    "items": [
-     "food_songgi",
-     "food_acorn",
-     "food_kudzu",
-     "food_potato",
-     "food_sweet_potato",
-     "food_buckwheat"
-    ]
-   },
-   "fish": {
-    "name": "어패류",
-    "items": [
-     "food_fresh_fish",
-     "food_anchovy",
-     "sp_hamgyeong_myeongtae",
-     "sp_gadeok_daegu",
-     "sp_ongjin_daeha",
-     "food_croaker",
-     "food_squid",
-     "sp_yeonggwang_gulbi",
-     "sp_uljin_daege",
-     "sp_jeju_jeonbok"
-    ]
-   },
-   "veg": {
-    "name": "채소·버섯",
-    "items": [
-     "food_kongnamul",
-     "food_radish",
-     "food_wild_greens",
-     "sp_jeju_miyeok",
-     "food_shiitake",
-     "food_matsutake"
-    ]
-   },
-   "fruit_nut": {
-    "name": "과실·견과",
-    "items": [
-     "sp_boeun_daechu",
-     "sp_sangju_gotgam",
-     "sp_bongsan_bae",
-     "sp_namhae_yuja",
-     "sp_chuncheon_jat",
-     "sp_jeju_gamgyul"
-    ]
-   },
-   "salt_season": {
-    "name": "소금·장·감미",
-    "items": [
-     "mat_salt",
-     "mat_jang",
-     "mat_jayeom",
-     "mat_jukyeom",
-     "food_jocheong",
-     "food_chili",
-     "sp_yeonan_chamgireum",
-     "mat_rock_salt",
-     "food_honey"
-    ]
-   },
-   "dairy_brew": {
-    "name": "다류·유제품·주류",
-    "items": [
-     "sp_pyeongyang_nokdu",
-     "sp_hanyang_tarak",
-     "sp_gochang_bokbunja",
-     "sp_hadong_jakseol"
-    ]
-   },
-   "herb_basic": {
-    "name": "기초 약재",
-    "items": [
-     "herb_daechu",
-     "herb_saenggang",
-     "herb_ssuk",
-     "herb_bakha",
-     "herb_gamcho",
-     "herb_gilgyeong",
-     "herb_jakyak",
-     "herb_danggwi",
-     "herb_cheongung",
-     "herb_baekchul",
-     "herb_jinpi",
-     "herb_hwanggi"
-    ]
-   },
-   "herb_cool": {
-    "name": "청열·풍 약재",
-    "items": [
-     "herb_geumeunhwa",
-     "herb_gugija",
-     "herb_maekmundong",
-     "herb_omija",
-     "herb_hwangnyeon",
-     "herb_cheonma"
-    ]
-   },
-   "herb_tonic": {
-    "name": "보약·삼류",
-    "items": [
-     "herb_bokryeong",
-     "herb_sukjihwang",
-     "sp_gaeseong_insam",
-     "herb_yukgye",
-     "herb_insam",
-     "herb_yeongji",
-     "sp_gaeseong_hongsam",
-     "sp_ganggye_sam",
-     "herb_sansam"
-    ]
-   },
-   "herb_rare": {
-    "name": "진귀 약재",
-    "items": [
-     "herb_seokcheong",
-     "herb_nokyong",
-     "herb_dongchunghacho",
-     "herb_uhwang",
-     "herb_ungdam",
-     "herb_yongnoehyang",
-     "herb_sahyang"
-    ]
-   },
-   "metal": {
-    "name": "금속",
-    "items": [
-     "mat_iron",
-     "mat_copper",
-     "mat_tin",
-     "mat_bronze",
-     "mat_brass",
-     "sp_anseong_yugi",
-     "mat_steel",
-     "mat_mercury",
-     "mat_silver",
-     "mat_black_iron",
-     "mat_gold",
-     "mat_meteor_iron"
-    ]
-   },
-   "wood": {
-    "name": "목재·죽재",
-    "items": [
-     "mat_bamboo",
-     "sp_damyang_bamboo",
-     "mat_pine",
-     "mat_wood",
-     "mat_oak",
-     "mat_ginkgo",
-     "mat_birch",
-     "mat_chunyang_pine",
-     "mat_rosewood"
-    ]
-   },
-   "leather": {
-    "name": "가죽·비늘",
-    "items": [
-     "mat_rabbit_hide",
-     "mat_wolf_hide",
-     "mat_cowhide",
-     "mat_boar_hide",
-     "mat_deer_hide",
-     "mat_bear_hide",
-     "mat_tiger_hide",
-     "sp_uiju_dambi",
-     "mat_imugi_scale",
-     "mat_dragon_scale"
-    ]
-   },
-   "stone": {
-    "name": "돌·옥·광물",
-    "items": [
-     "mat_granite",
-     "mat_basalt",
-     "mat_white_clay",
-     "mat_bluestone",
-     "mat_celadon_clay",
-     "mat_jade",
-     "mat_cinnabar",
-     "mat_sarira_crystal"
-    ]
-   },
-   "monster": {
-    "name": "요괴·원혼 부산물",
-    "items": [
-     "mat_dokkaebi_shard",
-     "mat_yokai_charcoal",
-     "mat_ghost_silk",
-     "mat_gumiho_fur"
-    ]
-   }
-  },
-  "no_substitute": [
-   "food_white_deer",
-   "herb_sansam",
-   "mat_meteor_iron",
-   "mat_sarira_crystal",
-   "mat_cinnabar"
-  ]
- },
- "lore_quest_rules": {
-  "_note": "국보급 전설 퀘스트 동선: 같은 권역, 마지막 노드 = 유산",
-  "4": {
-   "nodes": [
-    3,
-    3
-   ],
-   "scope": "same_region"
-  },
-  "5": {
-   "nodes": [
-    4,
-    4
-   ],
-   "scope": "same_region"
-  }
- },
- "quest_limits": {
-  "per_region": 3,
-  "global": 6,
-  "exempt_types": [
-   "hero_mandatory",
-   "post_ending",
-   "intro",
-   "companion_bond"
-  ],
-  "rumor_chance_inn": 0.65,
-  "rumor_chance_field": 0.35,
-  "rumor_per_knowledge": 0.05
- },
- "side_quest_rules": {
-  "1": {
-   "nodes": [
-    2,
-    3
-   ],
-   "scope": "adjacent",
-   "regions": [
-    1,
-    2
-   ]
-  },
-  "2": {
-   "nodes": [
-    2,
-    3
-   ],
-   "scope": "adjacent",
-   "regions": [
-    1,
-    2
-   ]
-  },
-  "3": {
-   "nodes": [
-    2,
-    4
-   ],
-   "scope": "adjacent",
-   "regions": [
-    1,
-    3
-   ]
-  }
- }
 }

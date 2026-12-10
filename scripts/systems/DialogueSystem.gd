@@ -39,6 +39,27 @@ static func line_who(ln: Dictionary) -> String:
 	return who + ("@" + ex if ex != "" else "")
 
 
+## 주인공 성격별 대사 분기(hero_variants: merchant/eosa/dosa) 또는 기본 text 반환
+static func hero_voice_key() -> String:
+	var gs := GameState
+	if gs.scenario_id == "sc_jeju_mandeok" or gs.class_id == "cls_merchant":
+		return "merchant"
+	if gs.scenario_id == "sc_nation_tongsinsa" or gs.class_id == "cls_eosa":
+		return "eosa"
+	if gs.scenario_id == "sc_nation_baekdu_halla" or gs.class_id == "cls_dosa":
+		return "dosa"
+	return ""
+
+
+static func line_text(ln: Dictionary) -> String:
+	var hv = ln.get("hero_variants", {})
+	if typeof(hv) == TYPE_DICTIONARY and not Dictionary(hv).is_empty():
+		var vk := hero_voice_key()
+		if vk != "" and hv.has(vk) and String(hv[vk]).strip_edges() != "":
+			return String(hv[vk])
+	return String(ln.get("text", ""))
+
+
 static func reaction(ln: Dictionary) -> Dictionary:
 	var r = ln.get("reaction", {})
 	return r if typeof(r) == TYPE_DICTIONARY else {}

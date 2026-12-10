@@ -6,6 +6,8 @@ extends Control
 ## 시설 모달은 상태 머신(CLOSED→FACILITY_LIST→FACILITY→ACTION)으로 동작한다.
 
 enum FacState { CLOSED, FACILITY_LIST, FACILITY, ACTION }
+enum GameMode { TITLE, FIELD, CITY, BATTLE, DIALOGUE, MINIGAME }
+signal mode_changed(new_mode: int)
 
 const TOP := Vector2(1920, 720)
 
@@ -23,6 +25,7 @@ var mg_host: Control
 var traveler: TravelController
 var fac_state: int = FacState.CLOSED
 var fac_current: String = ""
+var game_mode: int = GameMode.TITLE
 var in_battle := false
 var tut_panel: PanelContainer
 var tut_title: Label
@@ -95,6 +98,7 @@ func _ready() -> void:
 	overlay.add_child(title_view)
 	title_view.continue_pressed.connect(_continue_game)
 	title_view.new_game_pressed.connect(_new_game)
+	title_view.ngplus_pressed.connect(func(): _open_ngplus_setup())
 	title_view.settings_pressed.connect(_open_settings.bind(true))
 	title_view.help_pressed.connect(_open_help.bind(true))
 	map_modal = MapModal.new()
@@ -335,7 +339,25 @@ func _is_modal_blocked() -> bool:
 var _hud_locked := false
 
 
+func _sync_mode() -> void:
+	var nm := GameMode.FIELD
+	if title_active:
+		nm = GameMode.TITLE
+	elif in_battle:
+		nm = GameMode.BATTLE
+	elif _mg_active():
+		nm = GameMode.MINIGAME
+	elif dlg != null:
+		nm = GameMode.DIALOGUE
+	elif city != null and city.visible:
+		nm = GameMode.CITY
+	if nm != game_mode:
+		game_mode = nm
+		mode_changed.emit(nm)
+
+
 func _process(_d: float) -> void:
+	_sync_mode()
 	var lock := _is_modal_blocked()
 	if lock != _hud_locked:
 		_hud_locked = lock
@@ -502,6 +524,12 @@ func _open_node_list() -> void:
 	for a in EventSystem.actionable_here():
 		entries.append({"text": "【이벤트】 %s" % EventSystem.definition(a["eid"]).get("name", ""), "hint": a["block"] if a["block"] != "" else String(a["stage"].get("text", "")).left(40),
 			"disabled": a["block"] != "", "cb": _event_stage.bind(String(a["eid"]))})
+	for pm in RouteQueue.pending_minigames():
+		var qid := String(pm["qid"])
+		var mg := String(pm["mg"])
+		entries.append({"text": "【현장 겨루기】 %s" % String(pm["label"]),
+			"hint": "%s (+%d냥)" % [DataDB.minigame(mg).get("name", mg), int(pm["bonus_money"])],
+			"cb": func(): _play_field_mg(mg, func(ok): RouteQueue.claim_step_minigame(qid, ok))})
 	for hw in SideSystems.hwacheop_available():
 		entries.append({"text": "【화첩】 「%s」 스냅샷 (%s)" % [hw["scene"]["title"], hw["scene"]["painter"]], "cb": func(): SideSystems.take_snapshot(hw)})
 	if not city.visible and TownsfolkSystem.people_here().size() > 0:
@@ -533,6 +561,16 @@ func _facility_action(fac: String, aid: String) -> void:
 				var q := FacilitySystem.gwana_doc_quest()
 				if not q.is_empty():
 					RouteQueue.start_quest(q)
+			"quest_board": _open_quest_board(fac)
+			"caravan_upgrade":
+				err = TradeSystem.upgrade_caravan()
+				if err == "":
+					_open_facility(fac)
+			"branch_setup":
+				err = TradeSystem.setup_branch()
+				if err == "":
+					_open_facility(fac)
+			"retire_cycle": _open_retire_cycle()
 			"bounty_board": _open_bounties()
 			"takbon": _do_takbon()
 			"seasonal": err = SideSystems.do_seasonal()
@@ -805,6 +843,106 @@ func _open_trade() -> void:
 	open_menu("무역", e)
 
 
+func _open_quest_board(fac: String) -> void:
+	var list := RouteQueue.board_quests(GameState.current_node, fac)
+	var e := [{"text": "%s 추천 의뢰 선별 (주인공 성향 보너스 +15%%)" % FacilitySystem.NAMES.get(fac, fac)}]
+	for q in list:
+		var qc: Dictionary = q
+		var rec := " ★추천(+15%)" if RouteQueue.is_hero_recommended(qc) else ""
+		var start_nm := DataDB.display_name(String(qc["route"][0])) if not qc.get("route", []).is_empty() else ""
+		e.append({
+			"text": "[%d등급] %s%s" % [int(qc.get("tier", 1)), String(qc["name"]), rec],
+			"hint": "출발: %s · %s" % [start_nm, RouteQueue.describe(qc.get("route", []))],
+			"cb": func(): RouteQueue.start_quest(qc)
+		})
+	if list.is_empty():
+		e.append({"text": "지금 게시판에 새로 올라온 의뢰가 없습니다. (여정 장부 또는 다른 고을을 확인해 보세요)"})
+	open_menu("의뢰 게시판", e)
+
+
+func _open_retire_cycle() -> void:
+	var err := NewGamePlusSystem.can_retire_here()
+	if err != "":
+		GameState.note(err)
+		return
+	var calc := NewGamePlusSystem.calc_legacy_points()
+	var e := [{"text": "현재까지의 위업으로 다음 회차 계승 점수 %d점을 얻습니다." % int(calc["total"])}]
+	for line in calc["breakdown"]:
+		e.append({"text": "   · " + String(line)})
+	e.append({"text": "── 가보('추억의 ○○') 선택 — 퀘스트 충돌 없이 다음 회차로 승계됩니다"})
+	e.append({"text": "가보 없이 여정 마감", "cb": func():
+		NewGamePlusSystem.retire_to_ngplus("")
+		_title_screen()
+	})
+	for hid in NewGamePlusSystem.eligible_heirlooms():
+		var sid := String(hid)
+		e.append({"text": "추억의 %s 계승" % DataDB.display_name(sid), "icon": Assets.any_icon(sid), "cb": func():
+			NewGamePlusSystem.retire_to_ngplus(sid)
+			_title_screen()
+		})
+	open_menu("여정 마감 · 다음 회차 계승", e)
+
+
+func _open_ngplus_setup(selected_perks: Array = []) -> void:
+	var meta := NewGamePlusSystem.load_meta()
+	if meta.is_empty():
+		GameState.note("이전 회차 완결 기록이 없습니다.")
+		return
+	var budget := int(meta.get("legacy_points", 0))
+	var spent := 0
+	for p in selected_perks:
+		spent += NewGamePlusSystem.perk_cost(String(p))
+	var e := [{"text": "제%d회차 준비 — 사용 가능 계승 점수: %d / %d점 (선택 %d종)" % [int(meta.get("cycles_cleared", 1)) + 1, budget - spent, budget, selected_perks.size()]}]
+	for perk in NewGamePlusSystem.perks():
+		var pid := String(perk["id"])
+		var pcost := int(perk["cost"])
+		var on := pid in selected_perks
+		var can_add := on or (spent + pcost <= budget)
+		e.append({
+			"text": "[%s] %s (%d점)" % ["✔ 선택" if on else "□", String(perk["name"]), pcost],
+			"hint": String(perk.get("desc", "")),
+			"disabled": not can_add,
+			"cb": func():
+				var nxt := selected_perks.duplicate()
+				if on:
+					nxt.erase(pid)
+				else:
+					nxt.append(pid)
+				_open_ngplus_setup(nxt),
+			"keep": true,
+		})
+	e.append({"text": "▶ 주인공 선택 후 다음 회차 출발", "cb": func(): _open_ngplus_hero(selected_perks), "keep": true})
+	e.append({"text": "← 시작 화면", "cb": _title_screen, "keep": true})
+	open_menu("다회차(NG+) 계승 특전 선택", e)
+
+
+func _open_ngplus_hero(chosen_perks: Array) -> void:
+	var e := [{"text": "선택한 특전 %d종을 가지고 출발할 주인공을 고르세요." % chosen_perks.size()}]
+	for sc in DataDB.table("23_tutorial.json", "scenarios"):
+		var cls := String(sc["class"])
+		var sid := String(sc["id"])
+		e.append({"text": "★ %s" % sc["name"], "hint": String(sc.get("desc", "")), "cb": func():
+			var err := NewGamePlusSystem.start_ng_plus(cls, sid, chosen_perks)
+			if err != "":
+				GameState.note(err)
+			else:
+				SideSystems.refresh_bounties()
+				_after_start()
+		})
+	for c in DataDB.table("19_classes_knowledge.json", "classes"):
+		var cid := String(c["id"])
+		e.append({"text": "[%s] 한양 출발" % String(c["name"]), "hint": String(c.get("desc", "")), "cb": func():
+			var err := NewGamePlusSystem.start_ng_plus(cid, "", chosen_perks)
+			if err != "":
+				GameState.note(err)
+			else:
+				SideSystems.refresh_bounties()
+				_after_start()
+		})
+	e.append({"text": "← 특전 다시 고르기", "cb": func(): _open_ngplus_setup(chosen_perks), "keep": true})
+	open_menu("다회차(NG+) 주인공 선택", e)
+
+
 func _open_ferry() -> void:
 	var e := []
 	for leg in DataDB.neighbors(GameState.current_node):
@@ -870,85 +1008,23 @@ func _open_codex() -> void:
 
 
 func _open_camp() -> void:
-	var gs := GameState
-	var e := [
-		{"text": "자동 배식 후 활동 고르기", "hint": "가성비·신선도순 자동 섭취", "cb": _open_camp_activity.bind("__auto"), "keep": true},
-		{"text": "식사 거르고 야영하기", "hint": "식량 소모 없음", "cb": _open_camp_activity.bind("none"), "keep": true},
-		{"text": "모닥불 화로 (요리 · 탕약 달이기)", "hint": "조리서·의서 기반 야외 제작", "cb": _open_craft},
-	]
-	if not gs.party.is_empty() or not gs.companions.is_empty():
-		e.append({"text": "동료에게 선물 건네기", "hint": "선물·특산물로 친밀도 상승 (동료당 일 1회)", "cb": _open_gift_menu.bind(true), "keep": true})
-	for id in gs.inventory.keys():
-		var r := DataDB.get_row(String(id))
-		var sat := float(r.get("satiety", r.get("effect", {}).get("satiety", 0)))
-		if sat <= 0 or String(r.get("kind", "")) == "staple":
-			continue
-		e.append({"text": "%s ×%d 먹기 (포만 +%.0f)" % [gs.item_display_name(String(id)), int(gs.inventory[id]), sat],
-			"icon": Assets.any_icon(String(id)), "cb": _open_camp_activity.bind(String(id)), "keep": true})
-	open_menu("야영 — 식량 선택", e)
+	CampModalBuilder.open_camp(self)
 
 
 func _open_camp_activity(food_choice: String) -> void:
-	var gs := GameState
-	var act_done := int(gs.daily_limits.get("camp_act", -1)) == gs.day()
-	var e := [
-		{"text": "일반 야영 휴식", "hint": "피로 회복 · 동행 친밀도 +3", "cb": _exec_camp.bind(food_choice, "rest")},
-		{"text": "풍류 가무 공연 (일 1회)", "disabled": act_done,
-			"hint": "오늘 활동 완료" if act_done else "예+28 · 친밀도 추가 상승 · 풍류명인 사기 보너스", "cb": _exec_camp.bind(food_choice, "perform")},
-		{"text": "선도 야영 명상 (일 1회)", "disabled": act_done,
-			"hint": "오늘 활동 완료" if act_done else "선+25 · 피로 8 추가 회복 (상한 7랭크)", "cb": _exec_camp.bind(food_choice, "meditate")},
-		{"text": "행장 수선 손질 (일 1회)", "disabled": act_done,
-			"hint": "오늘 활동 완료" if act_done else "공+16 · 장착 행장 내구도 +15%", "cb": _exec_camp.bind(food_choice, "tinker")},
-		{"text": "모닥불 화로 열기 (요리·탕약)", "hint": "제작 목록으로 이동", "cb": _open_craft},
-	]
-	open_menu("야영 — 밤 활동 선택", e)
+	CampModalBuilder.open_camp_activity(self, food_choice)
 
 
 func _exec_camp(food_choice: String, activity: String) -> void:
-	var fid := "" if food_choice == "__auto" else food_choice
-	SurvivalSystem.camp(fid, activity)
-	AudioManager.play_sfx("camp_fire")
-	GameState.bump("camp")
-	SideSystems.reveal_by_skill("camp")
+	CampModalBuilder.exec_camp(food_choice, activity)
 
 
 func _open_gift_menu(from_camp: bool) -> void:
-	var gs := GameState
-	var pref_ko := {"scholar": "문인·서책 선호", "spiritual": "향·신물 선호", "artisan": "공예·풍미 선호"}
-	var e := []
-	var cids := gs.party.duplicate() if from_camp else gs.companions.keys()
-	for raw_cid in cids:
-		var cid := String(raw_cid)
-		if gs.dispatch.has(cid):
-			continue
-		var done := int(gs.daily_limits.get("gift:" + cid, -1)) == gs.day()
-		var pref := CompanionSystem.gift_pref(cid)
-		e.append({"text": "%s (친밀도 %d/100 · %s)" % [DataDB.display_name(cid), CompanionSystem.bond_of(cid), String(pref_ko.get(pref, ""))],
-			"hint": "오늘 선물 완료" if done else "선물 고르기", "disabled": done,
-			"cb": _open_gift_items.bind(cid, from_camp), "keep": true})
-	if e.is_empty():
-		e.append({"text": "선물을 줄 수 있는 동료가 없습니다."})
-	open_menu("동료 선물 — 대상 선택", e)
+	CampModalBuilder.open_gift_menu(self, from_camp)
 
 
 func _open_gift_items(cid: String, from_camp: bool) -> void:
-	var gs := GameState
-	var e := []
-	for raw_id in gs.inventory.keys():
-		var iid := String(raw_id)
-		if int(gs.inventory[raw_id]) <= 0 or not CompanionSystem.is_gift_item(iid):
-			continue
-		var pv := CompanionSystem.gift_bond_preview(cid, iid)
-		var tag := " ★선호" if bool(pv["matched"]) else ""
-		e.append({"text": "%s ×%d%s (친밀도 +%d)" % [gs.item_display_name(iid), int(gs.inventory[raw_id]), tag, int(pv["final"])],
-			"icon": Assets.any_icon(iid),
-			"cb": func():
-				var g_err := CompanionSystem.give_gift(cid, iid, from_camp)
-				if g_err != "":
-					gs.note(g_err)})
-	if e.is_empty():
-		e.append({"text": "보유 중인 선물·풍미품·특산물이 없습니다(공방·객주·장터에서 마련하세요)."})
-	open_menu("%s에게 선물 건네기" % DataDB.display_name(cid), e)
+	CampModalBuilder.open_gift_items(self, cid, from_camp)
 
 
 func _open_knowledge() -> void:
@@ -1125,38 +1201,16 @@ func _open_bounties() -> void:
 	open_menu("포도청 현상수배", e)
 
 
-const SUB_MODE_KO := {"off": "끔(정확한 재료만)", "confirm": "확인(2등급 이상 높은 재료는 묻기)", "auto": "자동"}
-
-
 func _open_craft() -> void:
-	var e := [{"text": "비전서 %d권 등록 — 비전서 없이는 제작 불가. [모작]은 전국 어디서나 야외 단조. 공 지식 재료 −%d%%" % [GameState.owned_books().size(), int(-GameState.life_effect("gong", "craft_material") * 100)]},
-		{"text": "상위 재료 대체: " + String(SUB_MODE_KO.get(GameState.substitute_mode, GameState.substitute_mode)), "hint": "눌러서 전환", "cb": _cycle_sub_mode, "keep": true}]
-	for card in CraftingSystem.known_recipes():
-		var err := CraftingSystem.check(card)
-		e.append({"text": "[%s] %s" % [card["kind"], card["name"]], "hint": err if err != "" else CraftingSystem.materials_text(card.get("materials", [])),
-			"disabled": err != "", "cb": _craft.bind(card)})
-	open_menu("제작", e)
+	CraftModalBuilder.open_craft(self)
 
 
 func _cycle_sub_mode() -> void:
-	var order := ["confirm", "auto", "off"]
-	GameState.substitute_mode = order[(order.find(GameState.substitute_mode) + 1) % order.size()]
-	_open_craft()
+	CraftModalBuilder.cycle_sub_mode(self)
 
 
-## 상위 재료 대체 확인(설정 '확인' + 요구보다 2등급 이상 높은 재료 사용 시)
 func _craft(card: Dictionary) -> void:
-	var plan := GameState.material_plan(card.get("materials", []), 1.0 if card["kind"] == "unpack" else CraftingSystem.material_mult())
-	if CraftingSystem.check(card) == "" and GameState.needs_substitute_confirm(plan):
-		var e := [{"text": "%s — 상위 등급 재료가 대신 쓰입니다." % card["name"]}]
-		for su in plan["subs"]:
-			e.append({"text": "   %s ×%d → %s 대신 (+%d등급)" % [DataDB.display_name(String(su["used"])), int(su["qty"]), su["need"], int(su["gap"])]})
-		e.append({"text": "그대로 제작", "cb": _craft_go.bind(card)})
-		e.append({"text": "취소", "cb": _open_craft, "keep": true})
-		open_menu("상위 재료 대체 확인", e)
-		menu.show()
-		return
-	_craft_go(card)
+	CraftModalBuilder.craft_item(self, card)
 
 
 func _craft_go(card: Dictionary) -> void:
@@ -1177,41 +1231,7 @@ func _craft_done(ok: bool, card: Dictionary) -> void:
 
 
 func _open_upgrade() -> void:
-	var gs := GameState
-	var e := [{"text": "보유·장착 장비 개량 (현재 고을 상한 +%d강 · 내 신분 Rank %d)" % [CraftingSystem.max_upgrade_here(), gs.rank]}]
-	var shown := {}
-	for slot in ["weapon", "armor", "shoes", "acc1", "acc2", "acc3"]:
-		var eid := String(gs.equipped.get(slot, ""))
-		if eid != "" and not shown.has(eid):
-			shown[eid] = true
-			_append_upgrade_entry(e, eid)
-	for id in gs.inventory.keys():
-		var sid := String(id)
-		if shown.has(sid):
-			continue
-		if DataDB.sheet_of(sid) == "02_equipment.json:items" and String(DataDB.get_row(sid).get("slot", "")) in ["weapon", "armor", "shoes", "accessory"]:
-			shown[sid] = true
-			_append_upgrade_entry(e, sid)
-	open_menu("대장간 · 장비 개량", e)
-
-
-func _append_upgrade_entry(e: Array, item_id: String) -> void:
-	var c := CraftingSystem.upgrade_cost(item_id)
-	var err := String(c.get("err", ""))
-	if err != "":
-		e.append({"text": GameState.item_display_name(item_id), "hint": err, "disabled": true})
-		return
-	var mats_t := CraftingSystem.materials_text(c["materials"])
-	var can_pay := GameState.money >= int(c["money"]) and GameState.has_materials(c["materials"], CraftingSystem.material_mult())
-	e.append({
-		"text": "%s → +%d강" % [GameState.item_display_name(item_id), int(c["next_lv"])],
-		"hint": "%d냥 · %s" % [int(c["money"]), mats_t],
-		"disabled": not can_pay,
-		"cb": func():
-			CraftingSystem.upgrade_equipment(item_id)
-			_open_upgrade(),
-		"keep": true,
-	})
+	CraftModalBuilder.open_upgrade(self)
 
 
 func _party_cmd(kind: String, cid: String, arg: String) -> void:
@@ -1487,7 +1507,7 @@ func _open_settings(from_title := false) -> void:
 		var key := String(o[0])
 		e.append({"text": "%s: %s" % [o[1], Settings.label(key)], "hint": String(o[3]), "cb": _cycle_setting.bind(key, from_title), "keep": true})
 	if not from_title:
-		e.append({"text": "이번 게임 — 자동 섭취: %s · 상위 재료 대체: %s" % ["켜짐" if GameState.auto_eat else "꺼짐", SUB_MODE_KO.get(GameState.substitute_mode, "")]})
+		e.append({"text": "이번 게임 — 자동 섭취: %s · 상위 재료 대체: %s" % ["켜짐" if GameState.auto_eat else "꺼짐", CraftModalBuilder.SUB_MODE_KO.get(GameState.substitute_mode, "")]})
 	e.append({"text": "기본값으로 되돌리기", "cb": _settings_reset.bind(from_title), "keep": true})
 	e.append({"text": "← 시작 화면" if from_title else "닫기", "cb": _title_screen if from_title else _close_menu, "keep": from_title})
 	open_menu("설정", e)

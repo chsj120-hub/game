@@ -37,7 +37,9 @@ STEPS = [
     ("phase_r_art_bond", [], "build"),         # Phase R: 친밀도 승급 · 선물 10종 · 예술 친밀도 보너스 · 국가무형유산 10종 · 춤/노래 스킬 10종
     ("phase_s_depth", [], "build"),            # Phase S: 권역 기초·심화 136강 · 친밀도 50 정체/77명 인연 퀘스트/유물 각성 · 장착 패시브 12종
     ("phase_t_v12_master", [], "build"),       # Phase T: V12 마스터 통합(신규 59퀘스트 · 유산 물건 일러스트 37종 · illust_sfx · 시나리오 연출)
+    ("phase_u_polish", [], "build"),           # Phase U: P0/P1 대사 일괄 정제 · hero_variants 분기 · 도움말 최신화 · 동료 77명 한마디
     ("economy_sim", ["--write", "--players", "300"], "build"),   # 신분 임계·도 명성 요건 재보정(데이터에 기록)
+    ("phase_v_systems", [], "build"),          # Phase V: 순차 퀘스트·게시판·경제 싱크·NG+·동적 야영 대사
     ("validate_data", [], "check"),
     ("balance_sim", ["--trials", "150"], "sim"),
     ("db15/balance_check", ["--trials", "200"], "sim"),

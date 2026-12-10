@@ -35,7 +35,7 @@ static func speed_now(terrain: String) -> float:
 		v_mount = float(DataDB.get_row(String(gs.equipped.get("shoes", ""))).get("stats", {}).get("spd", 0))
 	var mult := float(fs.get("speed", 1.0))
 	var b := gs.buff_totals()
-	mult *= float(b.get("speed_mult", 1.0)) * (1.0 + CompanionSystem.post_bonus("speed_mult"))
+	mult *= float(b.get("speed_mult", 1.0)) * (1.0 + CompanionSystem.post_bonus("speed_mult")) * (1.0 + float(TradeSystem.caravan_info().get("speed", 0.0)))
 	if terrain in ["water", "coast"]:
 		mult *= 1.0 + CompanionSystem.sea_speed_bonus()
 	return Balance.move_speed(v_mount, terrain, gs.weather, gs.is_night(), has_torch(), gs.weight_ratio(), mult)

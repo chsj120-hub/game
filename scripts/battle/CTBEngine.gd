@@ -5,6 +5,7 @@ extends RefCounted
 ##  3~5 웨이브 연전 + 웨이브 간 정비 / 미니게임·기믹 / 도주(보스 0%) / 포획
 
 signal event(text: String)
+signal action_performed(info: Dictionary)
 
 enum State { RUNNING, INTERMISSION, VICTORY, DEFEAT, FLED }
 
@@ -345,19 +346,25 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 	var power := float(sk.get("power", 0.0)) * mult
 	var magic := not (String(sk.get("element", "weapon")) in ["weapon", "none"])
 	var parts := PackedStringArray()
+	var hits := []
 	for t in targets:
 		if t == null:
 			continue
+		var hit_info := {"target": t, "dmg": 0, "heal": 0, "crit": false, "died": false, "miss": false}
 		if power > 0.0 and t.side != actor.side:
 			if magic and t.magic_immune_turns > 0:
 				parts.append("%s 도술 면역" % t.name)
+				hit_info["miss"] = true
 			else:
 				var dmg := _hit(actor, t, sk, power)
 				var warded: bool = t.has_death_ward() and dmg >= t.hp
 				t.take_damage(dmg)
 				t.min_ratio = minf(t.min_ratio, t.hp_ratio())
+				hit_info["dmg"] = dmg
+				hit_info["crit"] = float(dmg) >= actor.atk() * maxf(0.5, power) * 1.35
 				parts.append("%s −%d%s" % [t.name, dmg, " (불사: HP 1 로 버팀)" if warded else ""])
 			if not t.is_alive():
+				hit_info["died"] = true
 				parts.append("%s 쓰러짐" % t.name)
 				if t.side == "enemy":
 					defeated.append(t.row)
@@ -366,7 +373,9 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 				parts.append("%s 격노!" % t.name)
 		if eff.has("heal_pct") and t.side == actor.side:
 			var hm := 1.0 + float(GameState.buff_totals().get("heal_bonus", 0.0)) if actor.side == "ally" else 1.0
-			parts.append("%s +%d" % [t.name, int(t.heal(float(eff["heal_pct"]) * mult * hm))])
+			var healed := int(t.heal(float(eff["heal_pct"]) * mult * hm))
+			hit_info["heal"] = healed
+			parts.append("%s +%d" % [t.name, healed])
 		if eff.get("cleanse", false) and t.side == actor.side:
 			t.cleanse()
 		if t.side != actor.side and t.is_alive():
@@ -386,6 +395,7 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 			var bt: Combatant = t if t.side == actor.side else actor
 			for k in eff["buff"].keys():
 				bt.add_buff(k, float(eff["buff"][k]) * mult, int(eff.get("buff_turns", 2)), sid)
+		hits.append(hit_info)
 	if eff.has("gauge_boost") and actor.side == "ally" and Balance.party_merge().get("gauge_boost_to_self", true):
 		actor.pending_gauge += float(eff["gauge_boost"])
 	if eff.has("taunt_turns"):
@@ -393,10 +403,20 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 	if eff.has("party_heal_pct"):
 		var phm := 1.0 + float(GameState.buff_totals().get("heal_bonus", 0.0)) if actor.side == "ally" else 1.0
 		for f in friends:
-			f.heal(float(eff["party_heal_pct"]) * mult * phm)
+			var pheal := int(f.heal(float(eff["party_heal_pct"]) * mult * phm))
+			hits.append({"target": f, "dmg": 0, "heal": pheal, "crit": false, "died": false, "miss": false})
 	if int(sk.get("cooldown", 0)) > 0:
 		actor.cooldowns[sid] = int(sk["cooldown"]) + 1  # 사용한 턴 종료 시 1 감소 → 이후 자기 턴 N번 재사용 불가
 	_emit("%s%s 「%s」(%dAP · 남은 %d) %s" % [by_name, actor.name, sk.get("name", sid), cost, actor.ap, ", ".join(parts)])
+	action_performed.emit({
+		"actor": actor,
+		"targets": targets,
+		"skill_id": sid,
+		"skill_name": String(sk.get("name", sid)),
+		"kind": "heal" if (eff.has("heal_pct") or eff.has("party_heal_pct")) else ("buff" if eff.has("buff") and power <= 0.0 else ("magic" if magic else "attack")),
+		"element": String(sk.get("element", "weapon")),
+		"hits": hits,
+	})
 	if actor.side == "enemy":
 		_finish(actor)
 	_check_end()
@@ -419,6 +439,7 @@ func use_item(actor: Combatant, item_id: String, target: Combatant, free: bool =
 			state = State.FLED
 			_emit("%s — 연막 속에 안전하게 이탈했습니다!" % row.get("name", item_id))
 			return
+	var item_hits := []
 	if effect.has("damage"):
 		var raw := float(effect["damage"])
 		var di := float(effect.get("def_ignore", 0.0))
@@ -431,6 +452,7 @@ func use_item(actor: Combatant, item_id: String, target: Combatant, free: bool =
 			foe.take_damage(d)
 			foe.min_ratio = minf(foe.min_ratio, foe.hp_ratio())
 			_emit("%s → %s %s 피해 −%d" % [actor.name, foe.name, row.get("name", item_id), int(d)])
+			item_hits.append({"target": foe, "dmg": int(d), "heal": 0, "crit": false, "died": not foe.is_alive(), "miss": false})
 			if effect.has("gauge_push"):
 				foe.gauge = maxf(0.0, foe.gauge - float(effect["gauge_push"]))
 			if effect.has("status") and foe.is_alive():
@@ -447,7 +469,8 @@ func use_item(actor: Combatant, item_id: String, target: Combatant, free: bool =
 		_emit("%s 불사(不死) — %d턴 동안 HP 가 1 아래로 내려가지 않음" % [t.name, int(dw.get("turns", 3))])
 	if effect.has("heal_pct") and t.is_alive() and t.side == actor.side:
 		var hb := float(GameState.buff_totals().get("heal_bonus", 0.0))
-		t.heal(float(effect["heal_pct"]) * q_mult * (1.0 + float(DataDB.classes_doc.get("life_effects", {}).get("nong", {}).get("herbal_heal", 0.0)) * int(GameState.party_knowledge().get("nong", 0)) + hb))
+		var iheal := int(t.heal(float(effect["heal_pct"]) * q_mult * (1.0 + float(DataDB.classes_doc.get("life_effects", {}).get("nong", {}).get("herbal_heal", 0.0)) * int(GameState.party_knowledge().get("nong", 0)) + hb)))
+		item_hits.append({"target": t, "dmg": 0, "heal": iheal, "crit": false, "died": false, "miss": false})
 	if effect.has("cure"):
 		actor.cleanse()
 	if effect.has("buff"):
@@ -457,6 +480,9 @@ func use_item(actor: Combatant, item_id: String, target: Combatant, free: bool =
 	items[item_id] = int(items.get(item_id, 0)) - 1
 	if not effect.has("damage"):
 		_emit("%s → %s 에게 %s 사용" % [actor.name, t.name, GameState.item_display_name(item_id)])
+	if not item_hits.is_empty():
+		action_performed.emit({"actor": actor, "targets": [t], "skill_id": item_id, "skill_name": String(row.get("name", item_id)),
+			"kind": "item", "element": "none", "hits": item_hits})
 	if not free and state == State.RUNNING:  # 1AP, 턴은 계속
 		actor.ap -= 1
 		actor.spent += 1
@@ -466,6 +492,8 @@ func use_item(actor: Combatant, item_id: String, target: Combatant, free: bool =
 func defend(actor: Combatant) -> void:
 	actor.add_buff("def_pct", 0.5, 1, "defend")
 	_emit("%s 방어 태세 (턴 종료)" % actor.name)
+	action_performed.emit({"actor": actor, "targets": [actor], "skill_id": "defend", "skill_name": "방어",
+		"kind": "defend", "element": "none", "hits": [{"target": actor, "dmg": 0, "heal": 0, "crit": false, "died": false, "miss": false}]})
 	_finish(actor)
 
 

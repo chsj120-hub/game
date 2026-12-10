@@ -25,11 +25,15 @@ static func actions(fac: String) -> Array:
 				"hint": "Rank %d 심사 가능" % (gs.rank + 1) if pa else "명성 %d/%d" % [gs.reputation, Balance.rank_threshold(mini(gs.rank + 1, Balance.max_rank()))]})
 			out.append({"id": "heritage_pending", "text": "유산 정식 봉납(기증)", "hint": "대기 %d건" % HeritageSystem.pending().size()})
 			out.append({"id": "gwana_doc", "text": "조정 공문 수령(전령 퀘스트)", "hint": "권역 내 2노드"})
+			out.append({"id": "quest_board", "text": "관아 의뢰 게시판 (추천 선별)", "hint": "%d건" % RouteQueue.board_quests(gs.current_node, "gwana").size()})
 			out.append({"id": "bounty_board", "text": "포도청 현상수배지", "hint": "%d건" % gs.bounties.size()})
 			out.append({"id": "takbon", "text": "대동여지도 판목 탁본 인출", "hint": SideSystems.takbon_can()})
 			out.append({"id": "seasonal", "text": "세시풍속 참여 (%s)" % gs.solar_term(), "hint": SideSystems.seasonal_available()})
+			if NewGamePlusSystem.can_retire_here() == "":
+				out.append({"id": "retire_cycle", "text": "★ 여정 마감 · 다음 회차 계승", "hint": "가보·점수 승계"})
 		"jumak":
-			out.append({"id": "rumor", "text": "주막 손님에게 소문 듣기", "hint": "1시간 · 숨은 곳의 '?' 와 소문"})
+			out.append({"id": "rumor", "text": "주막 손님에게 소문 듣기", "hint": "1시간 · 소문 %d/%d" % [RouteQueue.active_rumor_count(), RouteQueue.max_rumor_active()]})
+			out.append({"id": "quest_board", "text": "주막 의뢰 게시판 (추천 선별)", "hint": "%d건" % RouteQueue.board_quests(gs.current_node, "jumak").size()})
 			out.append({"id": "inn", "text": "온돌방 숙박(피로 완전 회복)", "hint": "여정 자동 기록" if gs.can_save_here() == "" else ""})
 			var se := gs.can_save_here()
 			out.append({"id": "save", "text": "여정 기록(저장)", "disabled": se != "", "hint": se})
@@ -43,13 +47,28 @@ static func actions(fac: String) -> Array:
 					"hint": "오늘 공연 완료" if perf_used else "2시간 · 피로+12 · 엽전·명성·예(藝)+32"})
 			out.append({"id": "barracks", "text": "별채 막사(동료 보관·파견)", "hint": "%d/%d" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
 			out.append({"id": "seasonal", "text": "세시풍속 참여 (%s)" % gs.solar_term(), "hint": SideSystems.seasonal_available()})
+			if NewGamePlusSystem.can_retire_here() == "":
+				out.append({"id": "retire_cycle", "text": "★ 여정 마감 · 다음 회차 계승", "hint": "가보·점수 승계"})
 		"gaekju":
 			out.append({"id": "barracks", "text": "객주 막사(동료 보관·파견)", "hint": "%d/%d 슬롯" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
 			out.append({"id": "trade", "text": "무역 의뢰", "hint": ""})
+			var ct_g := TradeSystem.caravan_tiers()
+			var nxt_g := gs.caravan_level + 1
+			if nxt_g < ct_g.size():
+				var ci_g: Dictionary = ct_g[nxt_g]
+				out.append({"id": "caravan_upgrade", "text": "행단 확장 → %s (Lv.%d)" % [String(ci_g["name"]), nxt_g],
+					"hint": "%d냥 · 적재+%d · 속도+%d%% · 일유지 %d냥" % [int(ci_g["cost"]), int(ci_g["carry"]), int(round(float(ci_g["speed"]) * 100.0)), int(ci_g["upkeep"])]})
+			else:
+				out.append({"id": "caravan_upgrade", "text": "행단 확장 (최대 Lv.%d)" % gs.caravan_level, "disabled": true, "hint": "최고 단계"})
+			if String(DataDB.get_row(gs.current_node).get("type", "")) == "city":
+				var owned_b := gs.branches.has(gs.current_node)
+				out.append({"id": "branch_setup", "text": "대도시 객주 지점 (%s)" % ("운영 중" if owned_b else "설립"), "disabled": owned_b,
+					"hint": "일 배당 +%d냥" % TradeSystem.branch_dividend(gs.current_node) if owned_b else "%d냥 · 일 배당 +%d냥" % [int(DataDB.overview.get("branches", {}).get("setup_cost", 3500)), TradeSystem.branch_dividend(gs.current_node)]})
 		"market", "market5":
 			out.append({"id": "shop", "text": "물건 사기", "hint": "5일 주기 갱신"})
 			out.append({"id": "sell", "text": "물건 팔기", "hint": "원산지에서 멀수록 비싸게"})
 			out.append({"id": "trade", "text": "무역 의뢰", "hint": ""})
+			out.append({"id": "quest_board", "text": "장터 의뢰 게시판 (추천 선별)", "hint": "%d건" % RouteQueue.board_quests(gs.current_node, "market").size()})
 			if fac == "market" and String(DataDB.get_row(gs.current_node).get("type", "")) == "city":
 				var perf_used2 := _used_today("city_perform")
 				out.append({"id": "city_perform", "text": "장터 풍류 공연 (일 1회)", "disabled": perf_used2,
@@ -60,7 +79,7 @@ static func actions(fac: String) -> Array:
 		"forge", "forge_basic", "gongbang", "carpenter":
 			out.append({"id": "craft", "text": "도면 선택 → 단조·제작", "hint": "비전서 필요"})
 			if fac in ["forge", "forge_basic", "gongbang"]:
-				out.append({"id": "upgrade", "text": "장비 개량(+1~+3)", "hint": "현재 최대 +%d강" % CraftingSystem.max_upgrade_here()})
+				out.append({"id": "upgrade", "text": "장비 개량(+1~+5)", "hint": "현재 최대 +%d강" % CraftingSystem.max_upgrade_here()})
 			out.append({"id": "shop", "text": "무구 구매", "hint": ""})
 		"bookstore":
 			var bcap := cap_rank("bookstore_max_rank", 5)
@@ -86,6 +105,12 @@ static func actions(fac: String) -> Array:
 			out.append({"id": "swap_horse", "text": "마필 교체(탈것 기력 회복)", "hint": "%d냥" % swap_horse_cost()})
 			out.append({"id": "fast_travel", "text": "역참 쾌속 이동", "hint": "경유 이벤트 생략"})
 			out.append({"id": "shop", "text": "탈것 매매", "hint": ""})
+			var ct_y := TradeSystem.caravan_tiers()
+			var nxt_y := gs.caravan_level + 1
+			if nxt_y < ct_y.size():
+				var ci_y: Dictionary = ct_y[nxt_y]
+				out.append({"id": "caravan_upgrade", "text": "행단 확장 → %s (Lv.%d)" % [String(ci_y["name"]), nxt_y],
+					"hint": "%d냥 · 적재+%d · 속도+%d%%" % [int(ci_y["cost"]), int(ci_y["carry"]), int(round(float(ci_y["speed"]) * 100.0))]})
 		"temple":
 			var p_used := _used_today("temple_pray")
 			var w_used := _used_today("temple_haewon")
@@ -181,6 +206,18 @@ static func _curriculum_entry(reg: String, track: String, tier: int) -> Dictiona
 	return {}
 
 
+static func _curriculum_cost(entry: Dictionary, next_lv: int, fallback_cost: int) -> int:
+	var cost := int(entry.get("cost", fallback_cost))
+	if next_lv >= 2:
+		var tot := 0
+		for v in GameState.completed_lessons.values():
+			tot += int(v)
+		if tot >= 6:
+			var mult := float(DataDB.overview.get("facilities", {}).get("deep_lesson_cost_mult", 1.6))
+			cost = int(round(float(cost) * mult))
+	return cost
+
+
 static func _curriculum_action(reg: String, track: String, aid: String, fallback_name: String, stat_lbl: String) -> Dictionary:
 	var done_lv := lesson_tier_done(reg, track)
 	if done_lv >= 2:
@@ -189,7 +226,7 @@ static func _curriculum_action(reg: String, track: String, aid: String, fallback
 	var next_lv := done_lv + 1
 	var entry := _curriculum_entry(reg, track, next_lv)
 	var title := String(entry.get("title", fallback_name))
-	var cost := int(entry.get("cost", 30 if next_lv == 1 else 75))
+	var cost := _curriculum_cost(entry, next_lv, 30 if next_lv == 1 else 75)
 	var hrs := int(entry.get("hours", 2 if next_lv == 1 else 4))
 	var xp := int(entry.get("xp", 65 if next_lv == 1 else 95))
 	var used := _used_today(aid)
@@ -208,7 +245,7 @@ static func _take_curriculum_lesson(track: String, aid: String, fallback_cost: i
 		return "오늘은 이미 해당 수련을 마쳤습니다."
 	var next_lv := done_lv + 1
 	var entry := _curriculum_entry(reg, track, next_lv)
-	var cost := int(entry.get("cost", fallback_cost))
+	var cost := _curriculum_cost(entry, next_lv, fallback_cost)
 	var hrs := int(entry.get("hours", fallback_hours))
 	var xp := int(entry.get("xp", fallback_xp))
 	var sub_xp := int(entry.get("sub_xp", 0))

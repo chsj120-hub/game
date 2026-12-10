@@ -780,7 +780,7 @@ def check_fx(fx, wc):
 
 
 # ---- 확장 대사 줄(docs/대사_작성_지침.md) — tools/scenario_lib.py LINE_* 와 같은 값
-LINE_KEYS = {"line_id", "who", "role_type", "text", "emotion", "reaction", "illust", "scene_desc", "glossary_refs"}
+LINE_KEYS = {"line_id", "who", "role_type", "text", "hero_variants", "emotion", "reaction", "illust", "scene_desc", "glossary_refs"}
 GLOSSARY = STORY.get("glossary", {})   # data_src/story/dialogue_rules.json 쉬운 말 사전
 _rules = ROOT / "data_src" / "story" / "dialogue_rules.json"
 GLOSSARY_BASE = json.loads(_rules.read_text(encoding="utf-8"))["language_rules"]["hanja_to_easy_korean"] if _rules.exists() else GLOSSARY   # 풀이 없이 쓰면 경고하는 낱말(기본 사전만)
@@ -841,6 +841,10 @@ def check_line(ln, w):
     base = check_who(str(ln.get("who", "")), w)
     if not str(ln.get("text", "")).strip():
         E(f"{w}: 빈 대사")
+    hv = ln.get("hero_variants")
+    if hv is not None:
+        if not isinstance(hv, dict) or any(not isinstance(v, str) or not v.strip() for v in hv.values()):
+            E(f"{w}: hero_variants 는 {{직업키: 비어있지 않은 문장}}")
     if "emotion" in ln and ln["emotion"] not in EMOTIONS:
         E(f"{w}: emotion {ln['emotion']} (가능: {', '.join(sorted(EMOTIONS))})")
     rt = ln.get("role_type")

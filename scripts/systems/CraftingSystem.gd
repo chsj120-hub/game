@@ -40,6 +40,29 @@ static func known_recipes() -> Array:
 		if not m.is_empty():
 			out.append({"id": m["id"], "name": m["name"], "kind": "mojak", "output": m["id"],
 				"materials": m["materials"], "book": "", "facility": "forge", "min_rank": int(m["min_rank"])})
+	for rcp in DataDB.docs.get("24_story.json", {}).get("daily_crafting_recipes", []):
+		if typeof(rcp) != TYPE_DICTIONARY:
+			continue
+		var qid := String(rcp.get("quest_id", ""))
+		var inputs: Array = rcp.get("inputs", [])
+		var unlocked := (qid != "" and (gs.active_quests.has(qid) or qid in gs.completed_quests))
+		if not unlocked:
+			for inp in inputs:
+				if gs.count(String(inp.get("id", ""))) > 0:
+					unlocked = true
+					break
+		if unlocked:
+			out.append({
+				"id": String(rcp.get("recipe_id", "")),
+				"name": String(rcp.get("craft_name", "세시 제작")),
+				"kind": "daily_custom",
+				"output": String(rcp.get("output_item_id", "")),
+				"out_qty": maxi(1, int(rcp.get("output_qty", 1))),
+				"materials": inputs,
+				"book": "",
+				"facility": "",
+				"min_rank": 1,
+			})
 	return out
 
 
@@ -152,7 +175,7 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 	var double_p := 0.15 if gs.has_life_passive("pas_gong") else 0.0
 	if DataDB.node_has_archetype(gs.current_node, "master_gongbang"):
 		double_p += 0.10
-	var qty := 2 if double_p > 0.0 and gs.rng.randf() < double_p else 1
+	var qty := maxi(1, int(card.get("out_qty", 1))) * (2 if double_p > 0.0 and gs.rng.randf() < double_p else 1)
 	var out_id := String(card["output"])
 	var mod_note := ""
 	if card["kind"] in ["food", "medicine"]:
@@ -198,9 +221,15 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 		gs.add_knowledge_xp("nong", int(xps.get("cook_nong", 18)))
 	elif card["kind"] == "medicine":
 		gs.add_knowledge_xp("nong", int(xps.get("herbal_nong", 18)))
+	elif card["kind"] == "daily_custom":
+		var out_sheet := DataDB.sheet_of(out_id)
+		if out_sheet.begins_with("04_") or out_sheet.begins_with("10_") or out_sheet.begins_with("11_") or out_sheet.begins_with("09_"):
+			gs.add_knowledge_xp("nong", int(xps.get("cook_nong", 18)))
+		else:
+			gs.add_knowledge_xp("gong", int(xps.get("craft_gong", 18)))
 	else:
 		gs.add_knowledge_xp("gong", int(xps.get("craft_gong", 18)))
-	gs.note("제작 완료: %s%s%s" % [gs.item_display_name(out_id), " ×2 (장인정신)" if qty == 2 else "", mod_note])
+	gs.note("제작 완료: %s%s%s" % [gs.item_display_name(out_id), " ×%d" % qty if qty > 1 else "", mod_note])
 	gs.advance_minutes(60)
 	gs.bump("craft")
 	return ""
@@ -208,11 +237,12 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 
 static func max_upgrade_here() -> int:
 	var gs := GameState
+	var mx := int(DataDB.overview.get("crafting", {}).get("upgrade_max_level", 5))
 	if DataDB.node_has_archetype(gs.current_node, "master_gongbang"):
-		return 3
+		return mx
 	if DataDB.node_has(gs.current_node, "forge") or DataDB.node_has(gs.current_node, "gongbang"):
 		var dev := int(gs.town_dev.get(gs.current_node, 0))
-		return mini(3, 1 + int(dev / 2))
+		return mini(mx, 1 + dev)
 	if DataDB.node_has(gs.current_node, "forge_basic"):
 		return 1
 	return 0
@@ -224,9 +254,10 @@ static func upgrade_cost(item_id: String) -> Dictionary:
 	var sl := String(r.get("slot", ""))
 	if not (sl in ["weapon", "armor", "shoes", "accessory"]):
 		return {"err": "개량 불가 품목"}
+	var mx := int(DataDB.overview.get("crafting", {}).get("upgrade_max_level", 5))
 	var cur := int(gs.item_upgrades.get(item_id, 0))
-	if cur >= 3:
-		return {"err": "최대(+3) 개량 완료"}
+	if cur >= mx:
+		return {"err": "최대(+%d) 개량 완료" % mx}
 	var next_lv := cur + 1
 	var max_here := max_upgrade_here()
 	if max_here <= 0:
@@ -237,7 +268,7 @@ static func upgrade_cost(item_id: String) -> Dictionary:
 		return {"err": "신분 Rank %d 이상 필요" % next_lv}
 	var tier := maxi(1, int(r.get("tier", 1)))
 	var grp := "metal" if sl == "weapon" else ("stone" if sl == "accessory" else "leather")
-	return {"next_lv": next_lv, "money": 50 * tier * next_lv, "materials": [{"group": grp, "qty": next_lv}], "err": ""}
+	return {"next_lv": next_lv, "money": 50 * tier * next_lv * next_lv, "materials": [{"group": grp, "qty": next_lv}], "err": ""}
 
 
 static func upgrade_equipment(item_id: String) -> String:

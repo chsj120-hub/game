@@ -8,6 +8,7 @@ signal start_hidden_boss_requested(boss: Dictionary, qid: String)
 
 var mode: String = "codex"   ## codex | quest
 var sub_tab: String = "역사"
+var quest_status: String = "all"  ## all | active | avail | done
 var show_all_codex: bool = false
 var hide_locked_quests: bool = false
 var title_lbl: Label
@@ -81,9 +82,14 @@ func open_codex(initial_tab: String = "역사") -> void:
 	move_to_front()
 
 
-func open_quests(initial_tab: String = "active") -> void:
+func open_quests(initial_tab: String = "main") -> void:
 	mode = "quest"
-	sub_tab = initial_tab
+	if initial_tab in ["active", "avail", "done"]:
+		quest_status = initial_tab
+		sub_tab = "region" if initial_tab == "avail" else "main"
+	else:
+		quest_status = "all"
+		sub_tab = initial_tab if initial_tab in ["main", "region", "bond", "trade"] else "main"
 	refresh()
 	show()
 	move_to_front()
@@ -103,6 +109,23 @@ func _toggle_show_all() -> void:
 	show_all_codex = not show_all_codex
 	AudioManager.play_sfx("page_turn")
 	refresh()
+
+
+func _set_quest_status(s: String) -> void:
+	quest_status = s
+	AudioManager.play_sfx("page_turn")
+	refresh()
+
+
+func _quest_category(q: Dictionary) -> String:
+	var qt := String(q.get("type", ""))
+	if qt in ["hero_mandatory", "intro", "post_ending", "main", "event"]:
+		return "main"
+	if qt in ["companion", "companion_promo", "companion_bond", "bond"] or q.has("companion") or q.has("bond_companion"):
+		return "bond"
+	if qt in ["trade", "trade_story", "trade_comedy", "bounty", "gwana_doc", "daily_custom", "recipe", "recipe_comedy", "gear", "mount"]:
+		return "trade"
+	return "region"
 
 
 func _toggle_hide_locked() -> void:
@@ -140,25 +163,35 @@ func refresh() -> void:
 		_build_codex()
 	else:
 		title_lbl.text = "여정 퀘스트 장부"
-		for pair in [["active", "진행 중 (%d)" % GameState.active_quests.size()], ["avail", "수락 가능"], ["done", "완료 (%d)" % GameState.completed_quests.size()]]:
+		for pair in [["main", "메인"], ["region", "지역·유산"], ["bond", "동료·인연"], ["trade", "무역·의뢰"]]:
 			var b := Button.new()
 			b.text = pair[1]
-			b.custom_minimum_size = Vector2(180, 38)
+			b.custom_minimum_size = Vector2(140, 38)
 			if pair[0] == sub_tab:
 				b.modulate = Color(1.2, 1.05, 0.7)
 			b.pressed.connect(_set_tab.bind(pair[0]))
 			tabs_row.add_child(b)
-		if sub_tab == "avail":
-			var sp2 := Control.new()
-			sp2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			tabs_row.add_child(sp2)
-			var hl := Button.new()
-			hl.text = "전체 의뢰 보기" if hide_locked_quests else "잠긴 의뢰 숨기기"
-			hl.custom_minimum_size = Vector2(150, 38)
-			if hide_locked_quests:
-				hl.modulate = Color(0.9, 1.15, 0.95)
-			hl.pressed.connect(_toggle_hide_locked)
-			tabs_row.add_child(hl)
+		var sep := Control.new()
+		sep.custom_minimum_size = Vector2(18, 1)
+		tabs_row.add_child(sep)
+		for stp in [["all", "전체"], ["active", "진행 (%d)" % GameState.active_quests.size()], ["avail", "수락 가능"], ["done", "완료 (%d)" % GameState.completed_quests.size()]]:
+			var sb := Button.new()
+			sb.text = stp[1]
+			sb.custom_minimum_size = Vector2(115, 38)
+			if stp[0] == quest_status:
+				sb.modulate = Color(0.95, 1.18, 0.9)
+			sb.pressed.connect(_set_quest_status.bind(stp[0]))
+			tabs_row.add_child(sb)
+		var sp2 := Control.new()
+		sp2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tabs_row.add_child(sp2)
+		var hl := Button.new()
+		hl.text = "전체 보기" if hide_locked_quests else "잠긴 의뢰 숨기기"
+		hl.custom_minimum_size = Vector2(140, 38)
+		if hide_locked_quests:
+			hl.modulate = Color(0.9, 1.15, 0.95)
+		hl.pressed.connect(_toggle_hide_locked)
+		tabs_row.add_child(hl)
 		_build_quests()
 
 
@@ -290,30 +323,47 @@ func _build_codex() -> void:
 func _build_quests() -> void:
 	var gs := GameState
 	var cnt_q := RouteQueue.active_counts(gs.current_region)
-	info_lbl.text = "진행 중 %d건 (권역 %d/%d · 전국 %d/%d · 필수 제외) · 완료 %d건 — 목적지를 눌러 지도에 바로 표시할 수 있습니다." % [
+	var pin_name := DataDB.display_name(gs.tracked_quest_id) if gs.tracked_quest_id != "" else "없음"
+	info_lbl.text = "진행 %d건 (권역 %d/%d · 전국 %d/%d) · 소문 %d/%d · 추적 핀: [%s] · 완료 %d건" % [
 		gs.active_quests.size(), int(cnt_q["region"]), int(cnt_q["max_region"]),
-		int(cnt_q["global"]), int(cnt_q["max_global"]), gs.completed_quests.size()]
-	if sub_tab == "active":
-		if bool(gs.flags.get("ch6_unlocked", false)):
-			var st6 := EventSystem.hero_6ch_status()
-			if not st6.is_empty():
-				var lines6 := PackedStringArray(["【%s】" % String(st6["title"])])
-				for it in st6.get("items", []):
-					lines6.append("%s %s" % ["✔" if bool(it["done"]) else "☐", String(it["label"])])
-				if bool(st6.get("completed", false)):
-					lines6.append("★ 제6장 진엔딩 모든 목표를 달성했습니다!")
-				_add_card("\n".join(lines6), Assets.ui_icon("quest"))
-		if gs.active_quests.is_empty():
-			_add_card("현재 진행 중인 퀘스트가 없습니다. [수락 가능] 탭에서 새 의뢰를 살펴보세요.")
-			return
+		int(cnt_q["global"]), int(cnt_q["max_global"]),
+		RouteQueue.active_rumor_count(), RouteQueue.max_rumor_active(), pin_name, gs.completed_quests.size()]
+	var shown := 0
+	if sub_tab == "main" and quest_status in ["all", "active"] and bool(gs.flags.get("ch6_unlocked", false)):
+		var st6 := EventSystem.hero_6ch_status()
+		if not st6.is_empty():
+			var lines6 := PackedStringArray(["【%s】" % String(st6["title"])])
+			for it in st6.get("items", []):
+				lines6.append("%s %s" % ["✔" if bool(it["done"]) else "☐", String(it["label"])])
+			if bool(st6.get("completed", false)):
+				lines6.append("★ 제6장 진엔딩 모든 목표를 달성했습니다! 대도시 관아·주막에서 다음 회차 계승 가능.")
+			_add_card("\n".join(lines6), Assets.ui_icon("quest"))
+			shown += 1
+
+	if quest_status in ["all", "active"]:
 		for qid in gs.active_quests.keys():
+			var qs_id := String(qid)
 			var q: Dictionary = gs.active_quests[qid]
-			var tgt := RouteQueue.current_target(String(qid))
+			if _quest_category(q) != sub_tab:
+				continue
+			shown += 1
+			var tgt := RouteQueue.current_target(qs_id)
 			var tgt_node := DataDB.node_of(tgt)
-			var p := _add_card_row("[%d등급] %s\n다음 목적지: %s" % [int(q.get("tier", 1)), q["name"], DataDB.display_name(tgt)], Assets.ui_icon("quest"))
+			var is_pinned := gs.tracked_quest_id == qs_id
+			var bias_tag := " ★추천(+15%)" if RouteQueue.is_hero_recommended(q) else ""
+			var pin_tag := "【추적 중】 " if is_pinned else ""
+			var p := _add_card_row("%s[%d등급] %s%s\n다음 목적지: %s" % [pin_tag, int(q.get("tier", 1)), q["name"], bias_tag, DataDB.display_name(tgt)], Assets.ui_icon("quest"))
+			var pin_b := Button.new()
+			pin_b.text = "★ 추적 중" if is_pinned else "추적 핀"
+			pin_b.modulate = Color(1.15, 1.0, 0.55) if is_pinned else Color(1, 1, 1)
+			pin_b.pressed.connect(func():
+				RouteQueue.set_tracked_quest("" if is_pinned else qs_id)
+				refresh())
+			p.add_child(pin_b)
 			var map_b := Button.new()
 			map_b.text = "지도에서 보기"
 			map_b.pressed.connect(func():
+				RouteQueue.set_tracked_quest(qs_id)
 				close()
 				track_on_map.emit(tgt_node))
 			p.add_child(map_b)
@@ -325,7 +375,7 @@ func _build_quests() -> void:
 				hb_b.tooltip_text = "" if here_hb else "%s 도착 후 시작 가능" % DataDB.display_name(tgt_node)
 				hb_b.pressed.connect(func():
 					close()
-					start_hidden_boss_requested.emit(q["hidden_boss"], String(qid)))
+					start_hidden_boss_requested.emit(q["hidden_boss"], qs_id))
 				p.add_child(hb_b)
 			elif q.get("ready", false):
 				var here := tgt_node == gs.current_node
@@ -334,27 +384,30 @@ func _build_quests() -> void:
 				fb.disabled = not here
 				fb.pressed.connect(func():
 					close()
-					start_instance_requested.emit(String(q["reward"]["instance"]), String(qid)))
+					start_instance_requested.emit(String(q["reward"]["instance"]), qs_id))
 				p.add_child(fb)
 			if String(q.get("type", "")) != "hero_mandatory":
 				var ab := Button.new()
 				ab.text = "포기(초기화)"
 				ab.pressed.connect(func():
-					RouteQueue.fail_quest(String(qid))
+					RouteQueue.fail_quest(qs_id)
 					refresh())
 				p.add_child(ab)
-	elif sub_tab == "avail":
-		var avail := RouteQueue.available_quests()
-		var cnt := 0
-		for q2 in avail:
-			if gs.active_quests.has(q2["id"]) or q2["id"] in gs.completed_quests:
+
+	if quest_status in ["all", "avail"]:
+		for q2 in RouteQueue.available_quests():
+			var q2_id := String(q2["id"])
+			if gs.active_quests.has(q2_id) or (q2_id in gs.completed_quests):
+				continue
+			if _quest_category(q2) != sub_tab:
 				continue
 			var lock := RouteQueue.lock_reason(q2)
 			if hide_locked_quests and lock != "":
 				continue
-			cnt += 1
+			shown += 1
 			var start_nm := DataDB.display_name(String(q2["route"][0])) if not q2.get("route", []).is_empty() else ""
-			var p := _add_card_row("[%d등급] %s  [출발: %s]\n동선: %s%s" % [int(q2["tier"]), q2["name"], start_nm, RouteQueue.describe(q2["route"]), "" if lock == "" else "\n✕ " + lock], Assets.ui_icon("quest"))
+			var rec_tag := " ★추천(+15%)" if RouteQueue.is_hero_recommended(q2) else ""
+			var p := _add_card_row("[%d등급] %s%s  [출발: %s]\n동선: %s%s" % [int(q2["tier"]), q2["name"], rec_tag, start_nm, RouteQueue.describe(q2["route"]), "" if lock == "" else "\n✕ " + lock], Assets.ui_icon("quest"))
 			if String(q2.get("summary", "")) != "":
 				p.tooltip_text = String(q2["summary"])
 			var acc := Button.new()
@@ -362,14 +415,49 @@ func _build_quests() -> void:
 			acc.disabled = lock != ""
 			acc.pressed.connect(func():
 				RouteQueue.start_quest(q2)
-				sub_tab = "active"
 				refresh())
 			p.add_child(acc)
-		if cnt == 0:
-			_add_card("현재 권역·신분에서 수락 가능한 퀘스트가 없습니다.")
-	else:
+
+	if sub_tab == "trade" and quest_status in ["all", "active", "avail"]:
+		for tq in TradeSystem.known_trade_quests():
+			var st := TradeSystem.quest_state(tq)
+			if quest_status == "active" and st != "accepted":
+				continue
+			if quest_status == "avail" and st != "":
+				continue
+			if st == "done":
+				continue
+			shown += 1
+			var status_lbl := "진행 중" if st == "accepted" else "수락 가능 (출발지 방문 확인)"
+			var t_row := _add_card_row("[무역 · %s] %s — %s ×%d\n%s → %s" % [
+				status_lbl, String(tq.get("name", tq["id"])), DataDB.display_name(String(tq["item"])), int(tq["qty"]),
+				DataDB.display_name(String(tq["from"])), DataDB.display_name(String(tq["to"]))
+			], Assets.any_icon(String(tq["item"])))
+			var tmb := Button.new()
+			tmb.text = "지도에서 보기"
+			var tnode := String(tq["to"] if st == "accepted" else tq["from"])
+			tmb.pressed.connect(func():
+				close()
+				track_on_map.emit(tnode))
+			t_row.add_child(tmb)
+		for b in gs.bounties:
+			shown += 1
+			_add_card("[포도청 현상수배] %s ×%d (%d/%d) — 명성 %d · %d냥" % [
+				DataDB.display_name(String(b["enemy"])), int(b["count"]), int(b["killed"]), int(b["count"]), int(b["rep"]), int(b["money"])
+			], Assets.ui_icon("quest"))
+
+	if quest_status in ["all", "done"]:
 		for qid in gs.completed_quests:
+			var qrow := DataDB.get_row(String(qid))
+			if sub_tab != "main" and not qrow.is_empty() and _quest_category(qrow) != sub_tab:
+				continue
+			if quest_status == "all" and sub_tab != "done" and gs.completed_quests.size() > 8:
+				continue
+			shown += 1
 			_add_card("✔ " + DataDB.display_name(String(qid)))
+
+	if shown == 0:
+		_add_card("이 분류에 표시할 퀘스트가 없습니다. 다른 탭이나 필터를 확인해 보세요.")
 
 
 func _add_card(text: String, icon: Texture2D = null) -> void:

@@ -50,7 +50,6 @@ var discovered: Dictionary = {}     ## 은닉 노드 id -> true
 var sighted: Dictionary = {}        ## 위치만 아는 은닉지(지도 '?') id -> true
 var rumors: Dictionary = {}         ## 은닉지 id -> 모은 소문 수
 var visited_nodes: Dictionary = {}
-var lit_beacons: Dictionary = {}    ## deprecated (구 세이브 호환용, v3에서 삭제)
 var heritage_state: Dictionary = {} ## her id -> pending|use|donate|sell
 var investigate_retry: Dictionary = {} ## heritage id -> 재시도 가능 분
 var town_dev: Dictionary = {}
@@ -100,6 +99,13 @@ var equipped_active_skills: Array = []  ## Phase S 주인공 장착 액티브 �
 var learned_passives: Array = []        ## Phase S 습득한 장착형 패시브 id 목록
 var equipped_passive_skills: Array = [] ## Phase S 장착 패시브(3슬롯)
 var companion_active_skill: Dictionary = {} ## Phase S 동료별 선택 협공 스킬 id
+var tracked_quest_id: String = ""       ## Phase V 단일 퀘스트 추적 핀 id
+var caravan_level: int = 0              ## Phase V 행단 확장 단계 (0~4)
+var branches: Dictionary = {}           ## Phase V 대도시 객주 지점 node_id -> {day, region}
+var ng_cycle: int = 1                   ## Phase V 현재 회차 번호 (1~)
+var ng_perks: Array = []                ## Phase V 다회차 활성 특전 id 목록
+var legacy_items: Dictionary = {}       ## Phase V '추억의 가보' legacy_* 커스텀 아이템 사전
+var visited_trade_hubs: Dictionary = {} ## Phase V 직접 방문해 상권을 확인한 거점 node_id -> true
 var dialogue_queue: Array = []          ## 재생 대기 대화 [{dialogue, cb}] (저장하지 않음)
 var rng := RandomNumberGenerator.new()
 
@@ -172,7 +178,6 @@ func new_game(cls: String, scenario := "") -> void:
 	sighted = {}
 	rumors = {}
 	visited_nodes = {}
-	lit_beacons = {}
 	heritage_state = {}
 	investigate_retry = {}
 	town_dev = {}
@@ -213,6 +218,13 @@ func new_game(cls: String, scenario := "") -> void:
 	completed_lessons = {}
 	awakened_companions = {}
 	companion_active_skill = {}
+	tracked_quest_id = ""
+	caravan_level = 0
+	branches = {}
+	ng_cycle = 1
+	ng_perks = []
+	legacy_items = {}
+	visited_trade_hubs = {}
 	var cls_skills: Array = c.get("skills", [])
 	equipped_active_skills = []
 	for i in range(1, cls_skills.size()):
@@ -239,6 +251,9 @@ func new_game(cls: String, scenario := "") -> void:
 		visited_nodes[current_node] = true
 	inside_node = true
 	visited_nodes[current_node] = true
+	var start_fac: Array = DataDB.get_row(current_node).get("facilities", [])
+	if "market" in start_fac or "market5" in start_fac or "gaekju" in start_fac:
+		visited_trade_hubs[current_node] = true
 	last_checkpoint = current_node
 	_roll_weather()
 	stats_changed.emit()
@@ -326,92 +341,21 @@ func unequip_if_depleted(id: String) -> void:
 	hp = minf(hp, hp_max())
 
 
-# ---------------------------------------------------------------- 재료 계획(공용 재료군 · 상위 재료 대체)
-func _craft_cfg() -> Dictionary:
-	return DataDB.overview.get("crafting", {})
-
-
-func _tier(id: String) -> int:
-	return int(DataDB.get_row(id).get("tier", 1))
-
-
+# ---------------------------------------------------------------- 재료 계획(CraftingPlanner 위임)
 func material_label(m: Dictionary) -> String:
-	if m.has("group"):
-		return String(_craft_cfg().get("lines", {}).get(String(m["group"]), {}).get("name", m["group"]))
-	return DataDB.display_name(String(m["id"]))
+	return CraftingPlanner.material_label(m)
 
 
-## 재료 1줄의 소모 후보 [id…] (우선순위 순) 과 기준 등급
 func material_candidates(m: Dictionary) -> Dictionary:
-	var cfg := _craft_cfg()
-	var lines: Dictionary = cfg.get("lines", {})
-	var nosub: Array = cfg.get("no_substitute", [])
-	var exact := ""
-	var pool := []
-	var base_tier := 99
-	if m.has("group"):
-		for x in lines.get(String(m["group"]), {}).get("items", []):
-			if not (x in nosub):
-				pool.append(String(x))
-				base_tier = mini(base_tier, _tier(String(x)))
-	else:
-		exact = String(m["id"])
-		base_tier = _tier(exact)
-		if substitute_mode != "off":
-			for ln in lines.values():
-				if exact in ln.get("items", []):
-					for x in ln["items"]:
-						var sx := String(x)
-						if sx != exact and not (sx in nosub) and not (sx in pool) and _tier(sx) >= base_tier:
-							pool.append(sx)
-	pool.sort_custom(_candidate_before)
-	if exact != "":
-		pool.push_front(exact)
-	return {"items": pool, "exact": exact, "base_tier": base_tier if base_tier < 99 else 1}
+	return CraftingPlanner.material_candidates(m)
 
 
-## 낮은 등급 먼저, 같은 등급이면 곧 상할 것(신선도 낮음) 먼저
-func _candidate_before(a: String, b: String) -> bool:
-	if _tier(a) != _tier(b):
-		return _tier(a) < _tier(b)
-	return float(freshness.get(a, 100.0)) < float(freshness.get(b, 100.0))
-
-
-## mats [{id|group, qty}] → {ok, take{id:qty}, subs[{need, used, qty, gap}], missing[{label, have, need}]}
 func material_plan(mats: Array, mult: float = 1.0) -> Dictionary:
-	var take := {}
-	var subs := []
-	var missing := []
-	for m in mats:
-		var need := maxi(1, int(ceil(int(m["qty"]) * mult)))
-		var c := material_candidates(m)
-		var left := need
-		for xv in c["items"]:
-			var x := String(xv)
-			if left <= 0:
-				break
-			var use := mini(count(x) - int(take.get(x, 0)), left)
-			if use <= 0:
-				continue
-			take[x] = int(take.get(x, 0)) + use
-			left -= use
-			var gap := _tier(x) - int(c["base_tier"])
-			if (c["exact"] != "" and x != c["exact"]) or (c["exact"] == "" and gap > 0):
-				subs.append({"need": material_label(m), "used": x, "qty": use, "gap": gap})
-		if left > 0:
-			missing.append({"label": material_label(m), "have": need - left, "need": need})
-	return {"ok": missing.is_empty(), "take": take, "subs": subs, "missing": missing}
+	return CraftingPlanner.material_plan(mats, mult)
 
 
-## '확인' 모드에서 요구보다 confirm_tier_gap 등급 이상 높은 재료가 쓰이면 true
 func needs_substitute_confirm(plan: Dictionary) -> bool:
-	if substitute_mode != "confirm":
-		return false
-	var gap_min := int(_craft_cfg().get("confirm_tier_gap", 2))
-	for s in plan.get("subs", []):
-		if int(s["gap"]) >= gap_min:
-			return true
-	return false
+	return CraftingPlanner.needs_substitute_confirm(plan)
 
 
 func has_materials(mats: Array, mult: float = 1.0) -> bool:
@@ -458,6 +402,7 @@ func carry_capacity() -> float:
 	cap += float(buff_totals().get("carry_capacity", 0.0))
 	cap += companion_carry()
 	cap += CompanionSystem.post_bonus("carry_bonus")
+	cap += float(TradeSystem.caravan_info(caravan_level).get("carry", 0))
 	var m := String(equipped.get("mount", ""))
 	if m != "" and mount_stamina > 0:
 		var mrow := DataDB.get_row(m)
@@ -583,118 +528,47 @@ func unlock_quest(qid: String) -> bool:
 
 
 func learn_skill(sid: String) -> bool:
-	var sk := DataDB.skill(sid)
-	if sid == "" or sk.is_empty() or (sid in learned_skills):
-		return false
-	learned_skills.append(sid)
-	if sid.begins_with("sk_art_"):
-		learn_passive("pas_eq_art_resonance", false)
-	if equipped_active_skills.size() < active_skill_slots() and not (sid in equipped_active_skills):
-		equipped_active_skills.append(sid)
-		note("새 기예 습득 및 자동 장착: 「%s」" % String(sk.get("name", sid)))
-	else:
-		note("새 기예 습득: 「%s」 ([지식/기예 → 전투 편성]에서 교체 장착)" % String(sk.get("name", sid)))
-	stats_changed.emit()
-	return true
+	return SkillSlotService.learn_skill(sid)
 
 
 func active_skill_slots() -> int:
-	return 4 if rank >= 4 else 3
+	return SkillSlotService.active_skill_slots()
 
 
 func passive_skill_slots() -> int:
-	return 3
+	return SkillSlotService.passive_skill_slots()
 
 
 func hero_basic_skill() -> String:
-	var c := DataDB.class_row(class_id)
-	var sks: Array = c.get("skills", [])
-	return String(sks[0]) if not sks.is_empty() else "sk_basic_strike"
+	return SkillSlotService.hero_basic_skill()
 
 
 func available_active_skills() -> Array:
-	var out := []
-	var c := DataDB.class_row(class_id)
-	var basic := hero_basic_skill()
-	for sid in c.get("skills", []):
-		var s := String(sid)
-		if s != basic and not (s in out):
-			out.append(s)
-	for sid in learned_skills:
-		var s := String(sid)
-		if s != basic and not (s in out):
-			out.append(s)
-	var wp := DataDB.get_row(String(equipped.get("weapon", "")))
-	var gsk := String(wp.get("granted_skills", {}).get("active", ""))
-	if gsk != "" and gsk != basic and not (gsk in out):
-		out.append(gsk)
-	return out
+	return SkillSlotService.available_active_skills()
 
 
 func equip_active_skill(sid: String, slot_idx: int = -1) -> String:
-	if not (sid in available_active_skills()):
-		return "습득하지 않은 기술입니다."
-	if sid in equipped_active_skills:
-		return ""
-	var mx := active_skill_slots()
-	if slot_idx >= 0 and slot_idx < equipped_active_skills.size():
-		equipped_active_skills[slot_idx] = sid
-	elif equipped_active_skills.size() < mx:
-		equipped_active_skills.append(sid)
-	else:
-		return "전투 기술 슬롯(%d칸)이 가득 찼습니다." % mx
-	stats_changed.emit()
-	return ""
+	return SkillSlotService.equip_active_skill(sid, slot_idx)
 
 
 func unequip_active_skill(sid: String) -> void:
-	if equipped_active_skills.has(sid):
-		equipped_active_skills.erase(sid)
-		stats_changed.emit()
+	SkillSlotService.unequip_active_skill(sid)
 
 
 func learn_passive(pid: String, notify: bool = true) -> bool:
-	var row := _equip_passive_row(pid)
-	if pid == "" or row.is_empty() or (pid in learned_passives):
-		return false
-	learned_passives.append(pid)
-	if equipped_passive_skills.size() < passive_skill_slots() and not (pid in equipped_passive_skills):
-		equipped_passive_skills.append(pid)
-		if notify:
-			note("새 패시브 습득 및 장착: 「%s」" % String(row.get("name", pid)))
-	elif notify:
-		note("새 패시브 습득: 「%s」 ([지식/기예 → 전투 편성]에서 장착)" % String(row.get("name", pid)))
-	stats_changed.emit()
-	return true
+	return SkillSlotService.learn_passive(pid, notify)
 
 
 func equip_passive_skill(pid: String, slot_idx: int = -1) -> String:
-	if not (pid in learned_passives):
-		return "습득하지 않은 패시브입니다."
-	if pid in equipped_passive_skills:
-		return ""
-	var mx := passive_skill_slots()
-	if slot_idx >= 0 and slot_idx < equipped_passive_skills.size():
-		equipped_passive_skills[slot_idx] = pid
-	elif equipped_passive_skills.size() < mx:
-		equipped_passive_skills.append(pid)
-	else:
-		return "패시브 슬롯(%d칸)이 가득 찼습니다." % mx
-	stats_changed.emit()
-	return ""
+	return SkillSlotService.equip_passive_skill(pid, slot_idx)
 
 
 func unequip_passive_skill(pid: String) -> void:
-	if equipped_passive_skills.has(pid):
-		equipped_passive_skills.erase(pid)
-		stats_changed.emit()
+	SkillSlotService.unequip_passive_skill(pid)
 
 
 func _equip_passive_row(pid: String) -> Dictionary:
-	for ep in DataDB.classes_doc.get("equip_passives", []):
-		if String(ep.get("id", "")) == pid:
-			return ep
-	return {}
+	return SkillSlotService.equip_passive_row(pid)
 
 
 ## 파티 지식 = (본인 누적XP + 현재XP + 서책 누적XP + 동행 동료 누적XP) → 랭크 환산 (상한 10)
@@ -780,7 +654,7 @@ func can_equip(id: String, slot: String = "") -> String:
 	if rank < need:
 		return "신분 Rank %d 이상 필요" % need
 	var cr: Array = row.get("class_restriction", [])
-	if not cr.is_empty() and not (class_id in cr):
+	if not cr.is_empty() and not (class_id in cr) and not ("ng_cross_relics" in ng_perks) and not id.begins_with("legacy_"):
 		return "%s 전용" % "/".join(PackedStringArray(cr.map(func(c): return DataDB.display_name(String(c)))))
 	var rk: Dictionary = row.get("req_knowledge", {})
 	for k in rk.keys():
@@ -1164,6 +1038,7 @@ func advance_minutes(m: int) -> void:
 func _on_new_day(d: int) -> void:
 	_roll_weather()
 	CompanionSystem.daily(d)
+	TradeSystem.daily_economy(d)
 	EventSystem.daily(d)
 	SideSystems.daily(d)
 	MarketEventSystem.daily(d)
@@ -1289,11 +1164,8 @@ func recruit(cid: String, captured := false) -> void:
 # ================================================================ 저장/불러오기 (주막 전용)
 func can_save_here() -> String:
 	var n := DataDB.get_row(current_node)
-	var city_only: bool = bool(DataDB.overview.get("save", {}).get("city_inn_only", false))
 	if not inside_node or not ("jumak" in n.get("facilities", [])):
 		return "여정 기록은 주막(온돌방)에서만 가능합니다."
-	if city_only and String(n.get("type", "")) != "city":
-		return "여정 기록은 대도시 주막(온돌방)에서만 가능합니다."
 	return ""
 
 
@@ -1306,8 +1178,9 @@ const SAVE_FIELDS := ["class_id", "reputation", "money", "rank", "hp", "fatigue"
 	"price_ledger", "market_booms", "rival_state", "expedition_posts", "banter_seen", "road_event_cd",
 	"unlocked_landmarks", "visited_landmarks", "landmark_cooldowns", "item_quality", "item_mods", "item_upgrades",
 	"unlocked_quests", "daily_limits", "learned_skills",
-	"completed_lessons", "awakened_companions", "equipped_active_skills", "learned_passives", "equipped_passive_skills", "companion_active_skill"]
-const INT_FIELDS := ["reputation", "money", "rank", "permanent_hp", "minutes", "bounty_refresh_day", "tutorial_step", "road_event_cd"]
+	"completed_lessons", "awakened_companions", "equipped_active_skills", "learned_passives", "equipped_passive_skills", "companion_active_skill",
+	"tracked_quest_id", "caravan_level", "branches", "ng_cycle", "ng_perks", "legacy_items", "visited_trade_hubs"]
+const INT_FIELDS := ["reputation", "money", "rank", "permanent_hp", "minutes", "bounty_refresh_day", "tutorial_step", "road_event_cd", "caravan_level", "ng_cycle"]
 const SAVE_VERSION := 3
 ## 세이브 호환: 데이터 개편으로 바뀐 id (옛 세이브 → 새 id)
 const ID_MIGRATION := {"sp_inje_hwangtae": "sp_chuncheon_jat"}
@@ -1350,6 +1223,13 @@ func deserialize_state(d: Dictionary) -> bool:
 	learned_passives = []
 	equipped_passive_skills = []
 	companion_active_skill = {}
+	tracked_quest_id = ""
+	caravan_level = 0
+	branches = {}
+	ng_cycle = 1
+	ng_perks = []
+	legacy_items = {}
+	visited_trade_hubs = {}
 	for k in d.keys():
 		if k in INT_FIELDS:
 			set(k, int(d[k]))
@@ -1386,6 +1266,7 @@ func deserialize_state(d: Dictionary) -> bool:
 	current_node = last_checkpoint if last_checkpoint != "" else current_node
 	current_region = DataDB.region_of_node(current_node)
 	inside_node = true
+	visited_trade_hubs[current_node] = true
 	field_pos = Vector2.INF
 	var sb: Dictionary = d.get("seasonal_buff", {})  # [H7] 세시풍속 버프 정의 복원(만료는 field_statuses 가 들고 있음)
 	if not sb.is_empty() and field_statuses.has("BUFF_SEASONAL"):

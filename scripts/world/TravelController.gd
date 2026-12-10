@@ -25,6 +25,9 @@ var terrain_now: String = "road"
 var danger_now: float = 0.0
 var _mask_cache: Dictionary = {} ## region -> Image | null  ([P2] 최근 MASK_CACHE_MAX 권역만 — 4K Image 하나가 ~33MB)
 const MASK_CACHE_MAX := 3
+var _last_mask_key := ""
+var _last_mask_terrain := ""
+var _last_mask_danger := 0.0
 var _minute_acc: float = 0.0
 # ---- 자유 이동(지도 오른쪽 클릭): 지형 마스크 A* 경로를 따라 걷는다
 var free_mode: bool = false
@@ -424,16 +427,23 @@ func _sample_mask(kind: String) -> void:
 		_mask_cache[reg] = img
 		while _mask_cache.size() > MASK_CACHE_MAX:  # 가장 오래 전에 넣은 권역부터 해제
 			_mask_cache.erase(_mask_cache.keys()[0])
-	else:  # 최근 사용 순서로 맨 뒤에
-		var keep = _mask_cache[reg]
-		_mask_cache.erase(reg)
-		_mask_cache[reg] = keep
+	else:  # 최근 사용 순서로 맨 뒤에 (이미 맨 뒤면 딕셔너리 재해싱 생략)
+		var keys := _mask_cache.keys()
+		if not keys.is_empty() and String(keys[-1]) != reg:
+			var keep = _mask_cache[reg]
+			_mask_cache.erase(reg)
+			_mask_cache[reg] = keep
 	var im = _mask_cache[reg]
 	if im == null:
 		return
 	var ms: Array = DataDB.docs.get("regions.json", {}).get("map_size", [3840, 2160])
 	var x := clampi(int(pos.x / float(ms[0]) * im.get_width()), 0, im.get_width() - 1)
 	var y := clampi(int(pos.y / float(ms[1]) * im.get_height()), 0, im.get_height() - 1)
+	var mkey := "%s|%d|%d" % [reg, x, y]
+	if mkey == _last_mask_key and _last_mask_terrain != "":
+		terrain_now = _last_mask_terrain
+		danger_now = _last_mask_danger
+		return
 	var c: Color = im.get_pixel(x, y)
 	var r := int(c.r8)
 	if r < 32:
@@ -445,3 +455,6 @@ func _sample_mask(kind: String) -> void:
 	else:
 		terrain_now = "road"
 	danger_now = c.g
+	_last_mask_key = mkey
+	_last_mask_terrain = terrain_now
+	_last_mask_danger = danger_now

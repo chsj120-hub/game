@@ -196,10 +196,18 @@ static func dict_merge(a: Dictionary, b: Dictionary) -> Dictionary:
 
 # ---------------------------------------------------------------- 조회 API
 func get_row(id: String) -> Dictionary:
+	if id.begins_with("legacy_"):
+		var _gs: Node = get_node_or_null("/root/GameState")
+		if _gs != null and _gs.legacy_items.has(id):
+			return _gs.legacy_items[id]
 	return by_id.get(id, {})
 
 
 func has(id: String) -> bool:
+	if id.begins_with("legacy_"):
+		var _gs: Node = get_node_or_null("/root/GameState")
+		if _gs != null and _gs.legacy_items.has(id):
+			return true
 	return by_id.has(id)
 
 

@@ -131,5 +131,41 @@ func _run() -> void:
 			sfx_ok = false
 	check(sfx_ok, "DialogueSystem.sfx_key() V12 illust_sfx 8종 음원 매핑 확인")
 
+	# 5. V12 생활 채집 39종(05_materials) · 제작 33종(CraftingSystem/SideSystems) 완전 통합
+	var gs = root.get_node("/root/GameState")
+	var SS = load("res://scripts/systems/SideSystems.gd")
+	var CS = load("res://scripts/systems/CraftingSystem.gd")
+	var gth_cnt := 0
+	for m in db.table("05_materials.json", "materials"):
+		if String(m.get("kind", "")) == "daily_gather" and not db.get_row(String(m.get("id", ""))).is_empty():
+			gth_cnt += 1
+	check(gth_cnt == 39, "05_materials에 V12 생활 채집물 39종 등록 (%d/39)" % gth_cnt)
+
+	gs.new_game("cls_merchant")
+	gs.current_region = "MAP_02"
+	gs.current_node = "ND_02_CITY_HANYANGGYEONGJO"
+	gs.active_quests["q_daily_01_yagwang_shoes"] = {"step": 0}
+	var got_gather: Array = SS.gather()
+	var has_gth_drop := false
+	for gid in got_gather:
+		if String(gid).begins_with("gth_"):
+			has_gth_drop = true
+			break
+	check(has_gth_drop, "활성 세시 의뢰 보유 시 SideSystems.gather()로 gth_* 재료 채집")
+
+	var first_rcp: Dictionary = rcat[0]
+	for inp in first_rcp.get("inputs", []):
+		gs.add_item(String(inp["id"]), int(inp["qty"]))
+	var daily_card := {}
+	for card in CS.known_recipes():
+		if String(card.get("id", "")) == String(first_rcp["recipe_id"]):
+			daily_card = card
+			break
+	var out_id := String(first_rcp["output_item_id"])
+	var before_out: int = gs.count(out_id)
+	var craft_err := "" if daily_card.is_empty() else String(CS.craft(daily_card))
+	check(not daily_card.is_empty() and craft_err == "" and gs.count(out_id) > before_out,
+		"CraftingSystem.known_recipes()/craft() 세시 제작 레시피 통합 동작 (%s)" % String(first_rcp["recipe_id"]))
+
 	print("[PHASE_T] SUMMARY: ", "FAIL" if fail else "ALL PASS")
 	quit(1 if fail else 0)

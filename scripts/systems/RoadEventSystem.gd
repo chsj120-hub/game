@@ -70,7 +70,12 @@ static func check_banter(trigger: String, node_id: String = "") -> Dictionary:
 			continue
 		gs.banter_seen[bid] = gs.day()
 		CompanionSystem.add_bond(cid, int(b.get("bond", 5)), "여정 한마디")
-		gs.note("【동행 한마디 · %s】 \"%s\"" % [DataDB.display_name(cid), String(b.get("text", ""))])
+		var btxt := String(b.get("text", ""))
+		if "{" in btxt:
+			var rname := String(DataDB.region_row(gs.current_region).get("name", "이 고장"))
+			var pname := DataDB.display_name(node_id) if node_id != "" else rname
+			btxt = btxt.replace("{region}", rname).replace("{place}", pname)
+		gs.note("【동행 한마디 · %s】 \"%s\"" % [DataDB.display_name(cid), btxt])
 		return b
 	return {}
 
@@ -105,10 +110,26 @@ static func check_camp_banter(node_id: String, activity: String = "rest") -> Str
 	var b := check_banter("camp", node_id)
 	if not b.is_empty():
 		return String(b.get("text", ""))
-	# 3순위: 가벼운 권역·활동별 한마디 (활동 수행 시 항상, 일반 휴식 시 40%)
+	# 3순위: 2트랙 동적 야영 한마디 (camp_banter_any 우선 → 정적 예비 대사)
 	if activity == "rest" and gs.rng.randf() >= 0.40:
 		return ""
 	var cid := String(gs.party[gs.rng.randi_range(0, gs.party.size() - 1)])
+	var any_pool: Array = doc().get("camp_banter_any", [])
+	if activity == "rest" and not any_pool.is_empty():
+		var fam := String(DataDB.get_row(cid).get("family", DataDB.get_row(cid).get("yu_bul_seon_type", "")))
+		var role := "scholar" if fam == "yu" else ("spiritual" if fam in ["bul", "seon"] else ("merchant" if "sang" in DataDB.get_row(cid).get("knowledge_add", {}).keys() else "any"))
+		var filtered := []
+		for row in any_pool:
+			var rrole := String(row.get("role", "any"))
+			if rrole == "any" or rrole == role:
+				filtered.append(row)
+		var use_pool := filtered if not filtered.is_empty() else any_pool
+		var pick: Dictionary = use_pool[gs.rng.randi_range(0, use_pool.size() - 1)]
+		var rname := String(DataDB.region_row(gs.current_region).get("name", "이 고을"))
+		var pname := DataDB.display_name(node_id) if node_id != "" else rname
+		var msg := String(pick.get("text", "")).replace("{region}", rname).replace("{place}", pname).replace("{name}", gs.hero_name if gs.hero_name != "" else DataDB.display_name(gs.class_id))
+		gs.note("【야영 · %s】 \"%s\"" % [DataDB.display_name(cid), msg])
+		return msg
 	var pool_act := {
 		"perform": ["달빛 아래 가락이 흥겹구려. 내일 발걸음이 한결 가볍겠소.", "모닥불과 노랫소리가 있으니 고단함도 잊힙니다."],
 		"meditate": ["숨을 고르니 산천의 기운이 손끝까지 맑게 돕니다.", "밤하늘 별자리 아래서 마음이 차분히 가라앉는군요."],

@@ -30,6 +30,11 @@ var bar_scroll: ScrollContainer
 var last_boss_cutin: String = ""
 var last_skill_cutin: String = ""
 var _cutin_skip := false
+var _fx_state: Dictionary = {}  ## uid -> {ox, oy, sx, sy, flash, shake, tilt, pose, pose_t}
+var _vfx_list: Array = []       ## [{kind, elem, from_pos, to_pos, t, dur, col}]
+var _popups: Array = []         ## [{pos, vy, text, col, t, dur, scale}]
+var _hitstop := 0.0
+var _cam_shake := 0.0
 
 
 func _ready() -> void:
@@ -101,6 +106,12 @@ func _on_minigame_done(ok: bool, cfg: Dictionary) -> void:
 func _begin(mg_effects: Dictionary, boss_scale: float) -> void:
 	engine = CTBEngine.new()
 	engine.event.connect(func(t): log_label.append_text(t + "\n"))
+	engine.action_performed.connect(_on_action_performed)
+	_fx_state.clear()
+	_vfx_list.clear()
+	_popups.clear()
+	_hitstop = 0.0
+	_cam_shake = 0.0
 	engine.instance_id = String(instance.get("id", ""))
 	if not mg_effects.is_empty():
 		engine.set_minigame(mg_effects, String(instance.get("minigame_applies_to", "final_wave")), boss_scale)
@@ -617,6 +628,10 @@ func _slot_rect(c: Combatant) -> Rect2:
 
 
 func _draw() -> void:
+	var cam_off := Vector2.ZERO
+	if _cam_shake > 0.2:
+		cam_off = Vector2(randf_range(-_cam_shake, _cam_shake), randf_range(-_cam_shake * 0.7, _cam_shake * 0.7))
+	draw_set_transform(cam_off, 0.0, Vector2.ONE)
 	var bgt := Assets.tex("res://assets/battle/bg_%s.png" % GameState.current_region.to_lower())
 	if bgt:
 		draw_texture_rect(bgt, Rect2(Vector2.ZERO, size), false)
@@ -624,6 +639,7 @@ func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.1, 0.09, 0.12))
 		draw_rect(Rect2(0, 430, size.x, 120), Color(0.16, 0.13, 0.1))
 	if engine == null:
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
 	if _panel_style == null:  # [P1] 창 스타일은 한 번만 만듦(매 프레임 StyleBox 할당 제거)
 		_panel_style = Assets.panel_style("battle", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18))
@@ -646,6 +662,8 @@ func _draw() -> void:
 	draw_string(font, Vector2(x, 120), "웨이브 %d/%d · 주인공 턴 %d" % [engine.wave_index + 1, engine.waves.size(), engine.hero_turns], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color.WHITE)
 	for c in engine.allies + engine.enemies:
 		_draw_fighter(c)  # v2: 땅 위에 크게 선 캐릭터(정보 칸 아래)
+	_draw_vfx_and_popups()
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	for c in engine.allies + engine.enemies:
 		_draw_slot(c)
 	_draw_companion_cards()
@@ -662,18 +680,160 @@ func _refresh_state() -> void:
 	queue_redraw()
 
 
-func _process(_d: float) -> void:
-	if visible and engine != null:
-		queue_redraw()  # 캐릭터 숨쉬기(살짝 흔들림) 애니메이션
+func _process(delta: float) -> void:
+	if not visible or engine == null:
+		return
+	if _hitstop > 0.0:
+		_hitstop = maxf(0.0, _hitstop - delta)
+		queue_redraw()
+		return
+	_cam_shake = maxf(0.0, _cam_shake - delta * 32.0)
+	for uid in _fx_state.keys():
+		var st: Dictionary = _fx_state[uid]
+		st["ox"] = lerpf(float(st["ox"]), 0.0, minf(1.0, delta * 11.0))
+		st["oy"] = lerpf(float(st["oy"]), 0.0, minf(1.0, delta * 11.0))
+		st["sx"] = lerpf(float(st["sx"]), 1.0, minf(1.0, delta * 12.0))
+		st["sy"] = lerpf(float(st["sy"]), 1.0, minf(1.0, delta * 12.0))
+		st["flash"] = maxf(0.0, float(st["flash"]) - delta * 5.0)
+		st["shake"] = maxf(0.0, float(st["shake"]) - delta * 2.5)
+		if float(st["pose_t"]) > 0.0:
+			st["pose_t"] = float(st["pose_t"]) - delta
+			if float(st["pose_t"]) <= 0.0:
+				st["pose"] = "idle"
+		if bool(st.get("dead", false)):
+			st["tilt"] = lerpf(float(st["tilt"]), 0.42, minf(1.0, delta * 6.0))
+	for i in range(_vfx_list.size() - 1, -1, -1):
+		_vfx_list[i]["t"] = float(_vfx_list[i]["t"]) + delta
+		if float(_vfx_list[i]["t"]) >= float(_vfx_list[i]["dur"]):
+			_vfx_list.remove_at(i)
+	for i in range(_popups.size() - 1, -1, -1):
+		var pop: Dictionary = _popups[i]
+		pop["t"] = float(pop["t"]) + delta
+		pop["pos"] = Vector2(pop["pos"]) + Vector2(0.0, float(pop["vy"]) * delta)
+		pop["vy"] = float(pop["vy"]) * 0.94
+		if float(pop["t"]) >= float(pop["dur"]):
+			_popups.remove_at(i)
+	queue_redraw()
+
+
+func _get_fx(uid: int) -> Dictionary:
+	if not _fx_state.has(uid):
+		_fx_state[uid] = {"ox": 0.0, "oy": 0.0, "sx": 1.0, "sy": 1.0, "flash": 0.0, "shake": 0.0, "tilt": 0.0, "pose": "idle", "pose_t": 0.0, "dead": false}
+	return _fx_state[uid]
+
+
+func _fighter_center(c: Combatant) -> Vector2:
+	if c == null or engine == null:
+		return Vector2(480.0, GROUND_Y)
+	var list := engine.allies if c.side == "ally" else engine.enemies
+	var i := maxi(0, list.find(c))
+	var cx := (330.0 - i * 140.0) if c.side == "ally" else (640.0 + i * 150.0)
+	return Vector2(cx, GROUND_Y)
+
+
+func _on_action_performed(info: Dictionary) -> void:
+	var actor: Combatant = info.get("actor")
+	if actor == null:
+		return
+	var kind := String(info.get("kind", "attack"))
+	var elem := String(info.get("element", "weapon"))
+	var afx := _get_fx(actor.uid)
+	var dir := 1.0 if actor.side == "ally" else -1.0
+	if kind in ["attack", "magic"]:
+		afx["ox"] = dir * (105.0 if kind == "attack" else 34.0)
+		afx["oy"] = -14.0 if kind == "attack" else -6.0
+		afx["sx"] = 1.14
+		afx["sy"] = 0.88
+		afx["pose"] = "attack"
+		afx["pose_t"] = 0.45
+	else:
+		afx["sx"] = 0.94
+		afx["sy"] = 1.08
+		afx["pose"] = "attack"
+		afx["pose_t"] = 0.35
+
+	var from_p := _fighter_center(actor) + Vector2(0, -110)
+	var elem_col: Color = {"yu": Color(0.45, 0.72, 1.0), "bul": Color(1.0, 0.84, 0.32), "seon": Color(0.5, 0.96, 0.86), "fire": Color(1.0, 0.45, 0.18), "water": Color(0.35, 0.76, 1.0)}.get(elem, Color(1.0, 0.92, 0.72))
+	var any_dmg := false
+	var any_crit := false
+	for h in info.get("hits", []):
+		var tgt: Combatant = h.get("target")
+		if tgt == null:
+			continue
+		var tp := _fighter_center(tgt) + Vector2(0, -110)
+		var dmg := int(h.get("dmg", 0))
+		var heal := int(h.get("heal", 0))
+		var crit := bool(h.get("crit", false))
+		var died := bool(h.get("died", false))
+		var tfx := _get_fx(tgt.uid)
+		if dmg > 0:
+			any_dmg = true
+			if crit:
+				any_crit = true
+			tfx["ox"] = dir * (34.0 if not crit else 48.0)
+			tfx["sx"] = 0.86
+			tfx["sy"] = 1.15
+			tfx["flash"] = 1.0
+			tfx["shake"] = 0.24
+			if died:
+				tfx["dead"] = true
+			_vfx_list.append({"kind": kind, "elem": elem, "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.32, "col": Color(1.0, 0.75, 0.25) if crit else elem_col})
+			_popups.append({"pos": tp + Vector2(randf_range(-16, 16), -45), "vy": -78.0, "text": ("치명! −" if crit else "−") + str(dmg),
+				"col": Color(1.0, 0.86, 0.25) if crit else Color(1.0, 0.42, 0.35), "t": 0.0, "dur": 0.85, "scale": 26 if crit else 20})
+		elif heal > 0:
+			_vfx_list.append({"kind": "heal", "elem": "heal", "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.42, "col": Color(0.35, 0.95, 0.52)})
+			_popups.append({"pos": tp + Vector2(0, -45), "vy": -68.0, "text": "+%d" % heal, "col": Color(0.42, 0.98, 0.55), "t": 0.0, "dur": 0.85, "scale": 21})
+		elif bool(h.get("miss", false)):
+			_popups.append({"pos": tp + Vector2(0, -40), "vy": -50.0, "text": "면역", "col": Color(0.85, 0.9, 1.0), "t": 0.0, "dur": 0.7, "scale": 17})
+		elif kind in ["defend", "buff"]:
+			_vfx_list.append({"kind": "shield", "elem": "none", "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.38, "col": Color(0.95, 0.82, 0.35)})
+	if DisplayServer.get_name() != "headless" and any_dmg:
+		_hitstop = 0.055 if any_crit else 0.035
+		_cam_shake = 8.5 if any_crit else 3.5
+	queue_redraw()
+
+
+func _draw_vfx_and_popups() -> void:
+	for v in _vfx_list:
+		var prog := clampf(float(v["t"]) / maxf(0.01, float(v["dur"])), 0.0, 1.0)
+		var p: Vector2 = v["to_pos"]
+		var col: Color = v["col"]
+		var a := (1.0 - prog)
+		var kind := String(v["kind"])
+		if kind == "attack":
+			var s0 := p + Vector2(-58.0, -52.0).lerp(Vector2(56.0, 48.0), prog * 0.4)
+			var s1 := p + Vector2(-20.0, -20.0).lerp(Vector2(64.0, 56.0), minf(1.0, prog * 1.4))
+			draw_line(s0, s1, Color(col.r, col.g, col.b, a), 10.0 * a + 2.0)
+			draw_line(s0 + Vector2(0, -14), s1 + Vector2(0, 14), Color(1, 1, 1, a * 0.85), 4.0)
+			draw_arc(p, 24.0 + prog * 54.0, -0.8, 1.2, 16, Color(col.r, col.g, col.b, a * 0.7), 5.0 * a)
+		elif kind == "magic":
+			draw_arc(p, 18.0 + prog * 72.0, 0.0, TAU, 24, Color(col.r, col.g, col.b, a), 6.0 * a + 1.0)
+			draw_circle(p, (1.0 - prog) * 32.0, Color(col.r, col.g, col.b, a * 0.35))
+		elif kind == "heal":
+			draw_arc(p + Vector2(0, 20.0 - prog * 50.0), 34.0 + prog * 28.0, 0.0, TAU, 24, Color(0.4, 0.96, 0.55, a), 4.0)
+		elif kind == "shield":
+			draw_arc(p, 48.0 + prog * 14.0, -PI * 0.45, PI * 0.45, 18, Color(col.r, col.g, col.b, a * 0.85), 6.0)
+	for pop in _popups:
+		var prog := clampf(float(pop["t"]) / maxf(0.01, float(pop["dur"])), 0.0, 1.0)
+		var a := 1.0 - maxf(0.0, (prog - 0.55) / 0.45)
+		var col: Color = pop["col"]
+		var pp: Vector2 = pop["pos"]
+		var fsz := int(pop["scale"])
+		draw_string_outline(font, pp, String(pop["text"]), HORIZONTAL_ALIGNMENT_CENTER, -1, fsz, 5, Color(0.08, 0.04, 0.02, a))
+		draw_string(font, pp, String(pop["text"]), HORIZONTAL_ALIGNMENT_CENTER, -1, fsz, Color(col.r, col.g, col.b, a))
 
 
 const GROUND_Y := 600.0  ## 캐릭터 발 위치(전투 배경 흙길 높이)
 const FIGHTER_H := 230.0
 
 
-## 전투 캐릭터 그림: 주인공 = 필드 걷기 도트 첫 프레임(오른쪽을 봄), 적 = 초상 그림(왼쪽을 보게 좌우 반전 없음)
-func _fighter_tex(c: Combatant) -> Texture2D:
+## 전투 캐릭터 그림: 주인공 = 필드 걷기/공격 도트, 적 = 도트/고화질 초상
+func _fighter_tex(c: Combatant, pose: String = "idle") -> Texture2D:
 	if c.side == "ally" and engine.allies.find(c) == 0:
+		if pose == "attack":
+			var atk := Assets.sprite_sheet("hero_" + GameState.class_id, "attack")
+			if atk:
+				return atk
 		var sheet := Assets.sprite_sheet("hero_" + GameState.class_id, "idle")
 		if sheet:
 			return sheet
@@ -685,22 +845,36 @@ func _fighter_tex(c: Combatant) -> Texture2D:
 
 
 func _draw_fighter(c: Combatant) -> void:
-	var tex := _fighter_tex(c)
+	var st := _get_fx(c.uid)
+	var tex := _fighter_tex(c, String(st["pose"]))
 	if tex == null:
 		return
+	var base := _fighter_center(c)
 	var list := engine.allies if c.side == "ally" else engine.enemies
 	var i := list.find(c)
-	var cx := (330.0 - i * 140.0) if c.side == "ally" else (640.0 + i * 150.0)
 	var ts := tex.get_size()
 	var h := FIGHTER_H * (1.25 if c.is_boss() else 1.0)
 	var w := h * ts.x / ts.y
-	var bob := sin(Time.get_ticks_msec() / 300.0 + i) * 3.0 if c.is_alive() else 0.0
-	var rect := Rect2(Vector2(cx - w / 2.0, GROUND_Y - h + bob), Vector2(w, h))
-	draw_ellipse_shadow(Vector2(cx, GROUND_Y), w * 0.4)
-	var mod := Color(1, 1, 1, 1) if c.is_alive() else Color(0.4, 0.4, 0.4, 0.5)
-	if c == current:
-		mod = Color(1.1, 1.1, 1.0)
+	var breath := sin(Time.get_ticks_msec() / 280.0 + float(i) * 1.1) if c.is_alive() else 0.0
+	var sx := float(st["sx"]) * (1.0 - breath * 0.015)
+	var sy := float(st["sy"]) * (1.0 + breath * 0.025)
+	var shake_x := (randf_range(-6.0, 6.0) if float(st["shake"]) > 0.0 else 0.0)
+	var pos_foot := base + Vector2(float(st["ox"]) + shake_x, float(st["oy"]))
+	draw_ellipse_shadow(Vector2(base.x + float(st["ox"]) * 0.5, GROUND_Y), w * 0.4 * sx)
+
+	var dw := w * sx
+	var dh := h * sy
+	var rect := Rect2(Vector2(-dw / 2.0, -dh), Vector2(dw, dh))
+	var tilt := (float(st["tilt"]) * (1.0 if c.side == "enemy" else -1.0)) if not c.is_alive() else 0.0
+	var mod := Color(1, 1, 1, 1) if c.is_alive() else Color(0.45, 0.35, 0.35, 0.42)
+	if float(st["flash"]) > 0.05:
+		var f := float(st["flash"])
+		mod = Color(1.0 + f * 1.8, 1.0 + f * 1.8, 1.0 + f * 1.8, mod.a)
+	elif c == current:
+		mod = Color(1.12, 1.10, 0.96, 1.0)
+	draw_set_transform(pos_foot, tilt, Vector2.ONE)
 	draw_texture_rect(tex, rect, false, mod)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 static var _unit_shadow := PackedVector2Array()  ## [P1] 24점 단위 타원(한 번만 계산)

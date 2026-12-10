@@ -213,8 +213,8 @@ def main():
                          ("11_food_recipes.json", "recipes", "food"), ("15_recipe_books.json", "books", "recipe"), ("16_mojak_gear.json", "mojak", None),
                          ("05_materials.json", "materials", "material"), ("04_food_staples.json", "foods", "food")):
         for it in load(fn)[key]:
-            if it.get("icon") or ((str(it.get("id", "")).startswith("flv_") or str(it.get("id", "")).startswith("gift_")) and it.get("icon_item")):
-                continue  # 공통 아이콘 또는 원본/선물 아이콘 재사용
+            if it.get("icon") or ((str(it.get("id", "")).startswith("flv_") or str(it.get("id", "")).startswith("gift_") or str(it.get("id", "")).startswith("gth_")) and it.get("icon_item")):
+                continue  # 공통 아이콘 또는 원본/선물/세시채집 아이콘 재사용
             c = cat or it.get("slot", "accessory")
             icon(it["id"], it["name"], c if c in CAT_SUB else "accessory", it.get("tier", 1), f"res://assets/icons/items/{it['id']}.png")
     sp = load("03_specialties.json")

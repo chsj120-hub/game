@@ -237,7 +237,7 @@ func _show_line() -> void:
 	if busts.has(base) and String(rc.get("anim", "")) != "":
 		_anim(busts[base], String(rc["anim"]))
 	follow_lbl.hide()
-	_type(String(ln.get("text", "")))
+	_type(DialogueSystem.line_text(ln))
 
 
 ## reaction.anim — 말하는 초상의 짧은 동작(nod 끄덕 · shake_head 도리도리 · gasp 움찔 · strike_pose 앞으로 · sigh 가라앉음)

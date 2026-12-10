@@ -47,6 +47,11 @@ EMOTIONS = {"neutral", "warm", "serious", "determined", "surprised", "humorous",
 ANIMS = {"nod", "shake_head", "gasp", "strike_pose", "sigh"}
 ANIM_MAP = {"smile": "nod", "bow": "nod"}
 KNOW_KEYS = {"yu", "bul", "seon", "sa", "gong", "nong", "sang", "ye"}
+MINIGAME_MAP = {
+    "mg_rhythm": "mg_jeonggan",
+    "mg_rubbing": "mg_takbon",
+    "mg_heritage_quiz": "mg_history_timeline",
+}
 
 
 def clean_text_nodes(text: str, node_names: dict, fallback_name: str = "근처 고을") -> str:
@@ -157,6 +162,7 @@ def main():
     reg_doc = load("regions.json")
     st_doc = load("24_story.json")
     ev_doc = load("20_events.json")
+    mat_doc = load("05_materials.json")
     pd_cfg = json.loads((SRC / "phase_d_world.json").read_text(encoding="utf-8"))
     explicit_merges = pd_cfg.get("explicit_merges", {})
     rules_path = SRC / "story" / "dialogue_rules.json"
@@ -260,10 +266,33 @@ def main():
             rw["item"] = crafted_id
 
         start_reg = nodes[mapped_route[0]]["region"]
+        if qt == "exploration":
+            rw["reveal_hidden_region"] = start_reg
+            t_node = (src.get("discovery_link") or {}).get("target_node")
+            rn_t = remap_node(t_node) if t_node else None
+            if rn_t and rn_t in nodes:
+                rw["reveal_hidden_node"] = rn_t
+
         av = {"region": start_reg}
         if qt in ("exploration", "yasa") and tier >= 2:
             av["rumor_required"] = True
             av["min_knowledge"] = {"sa": 1 if tier == 2 else 2}
+
+        step_mg = None
+        for si, st_src in enumerate(src.get("stages") or []):
+            raw_mg = st_src.get("minigame")
+            if raw_mg:
+                mapped_mg = MINIGAME_MAP.get(raw_mg, raw_mg)
+                s_idx = min(si, len(mapped_route) - 1)
+                xp_key = "gong" if qt == "daily_custom" else ("ye" if qt == "yasa" else "sa")
+                step_mg = {
+                    "step_index": s_idx,
+                    "minigame": mapped_mg,
+                    "label": clean_text_nodes(str(src["name"]).split("—")[0].strip(), node_names, "")[:26],
+                    "bonus_money": 80 + tier * 20,
+                    "bonus_xp_key": xp_key,
+                }
+                break
 
         qobj = {
             "id": qid,
@@ -276,6 +305,8 @@ def main():
             "reward": rw,
             "avail": av,
         }
+        if step_mg:
+            qobj["step_minigame"] = step_mg
 
         if qid in q_idx:
             quests[q_idx[qid]] = qobj
@@ -440,18 +471,87 @@ def main():
                             sfx_lines_updated += 1
 
     # ------------------------------------------------------------
-    # 5. V12 참조 카탈로그 메타 저장
+    # 5. V12 생활 채집 39종(05_materials) · 제작 33종(24_story) 완전 통합
     # ------------------------------------------------------------
-    st_doc["daily_gathering_catalog"] = v12.get("daily_gathering_catalog", [])
-    st_doc["daily_crafting_recipes"] = v12.get("daily_crafting_recipes", [])
+    def _pick_gth_icon(gid: str, gname: str) -> str:
+        s = f"{gid} {gname}"
+        checks = [
+            (("rice", "grain", "flour", "dough", "bean", "팥", "쌀", "콩", "곡식", "떡"), "food_rice_mal"),
+            (("chestnut", "walnut", "밤", "호두", "엿", "honey"), "food_honey"),
+            (("kelp", "clam", "salt", "미역", "바지락", "조개", "생선"), "food_fish_dried"),
+            (("water", "dew", "spring", "샘물", "이슬", "물"), "mat_spring_water"),
+            (("pine", "mugwort", "calamus", "herb", "tea", "fern", "나물", "찻잎", "솔잎", "쑥", "창포"), "herb_danggwi"),
+            (("bamboo", "대나무", "나무", "장작", "bark", "wood"), "mat_bamboo"),
+            (("mulberry", "hanji", "종이", "한지", "붓", "먹"), "mat_mulberry"),
+            (("hemp", "silk", "cotton", "실", "삼베", "모시", "무명"), "mat_hemp"),
+            (("iron", "tin", "metal", "철", "깡통", "징", "놋"), "mat_iron"),
+            (("charcoal", "ash", "숯", "재", "불"), "mat_charcoal"),
+            (("clay", "sand", "stone", "흙", "돌", "자갈"), "mat_clay"),
+            (("leather", "가죽"), "mat_cowhide"),
+        ]
+        for kws, cand in checks:
+            if any(k in s for k in kws) and cand in valid_items:
+                return cand
+        return "mat_hemp" if "mat_hemp" in valid_items else next(iter(valid_items))
+
+    gcat_raw = v12.get("daily_gathering_catalog", [])
+    mats_list = [m for m in mat_doc.get("materials", []) if str(m.get("kind", "")) != "daily_gather"]
+    mat_ids = {m["id"]: i for i, m in enumerate(mats_list)}
+    gth_added = 0
+    for g in gcat_raw:
+        gid = str(g.get("gather_id", "")).strip()
+        if not gid:
+            continue
+        regs = sorted({
+            str(sn.get("region", "")).strip()
+            for sn in (g.get("spawn_nodes") or [])
+            if isinstance(sn, dict) and str(sn.get("region", "")).strip() in nodes_by_reg or str(sn.get("region", "")).startswith("MAP_")
+        })
+        if not regs:
+            regs = ["*"]
+        row = {
+            "id": gid,
+            "name": str(g.get("gather_name", gid)),
+            "tier": 1,
+            "kind": "daily_gather",
+            "price": 12,
+            "weight": 0.2,
+            "regions": regs,
+            "method": str(g.get("method", "채집")),
+            "icon_item": _pick_gth_icon(gid, str(g.get("gather_name", ""))),
+            "desc": str(g.get("tool_hint", "세시·일상 풍속 채집 재료")),
+        }
+        if gid in mat_ids:
+            mats_list[mat_ids[gid]] = row
+        else:
+            mat_ids[gid] = len(mats_list)
+            mats_list.append(row)
+        valid_items.add(gid)
+        gth_added += 1
+    mat_doc["materials"] = mats_list
+
+    rcat_norm = []
+    for rcp in v12.get("daily_crafting_recipes", []):
+        if not isinstance(rcp, dict):
+            continue
+        rc = dict(rcp)
+        mg = str(rc.get("craft_minigame", "") or "")
+        if mg:
+            rc["craft_minigame"] = MINIGAME_MAP.get(mg, mg)
+        rcat_norm.append(rc)
+
+    st_doc["daily_gathering_catalog"] = gcat_raw
+    st_doc["daily_crafting_recipes"] = rcat_norm
     st_doc["illustration_strategy_v12"] = v12.get("illustration_strategy_v12", {})
 
     save("00_overview.json", ov)
+    save("05_materials.json", mat_doc)
     save("20_events.json", ev_doc)
     save("24_story.json", st_doc)
     print(
         f"[phase_t_v12_master] 신규 퀘스트 {added_new}편(총 {len(quests)}편) · "
-        f"기존 퀘스트 유산 일러스트 {updated_existing_ill}편 · 시나리오 {sc_updated}편(illust_sfx {sfx_lines_updated}줄) 반영"
+        f"기존 퀘스트 유산 일러스트 {updated_existing_ill}편 · 시나리오 {sc_updated}편(illust_sfx {sfx_lines_updated}줄) · "
+        f"생활 채집 {gth_added}종/제작 {len(rcat_norm)}종 통합"
     )
 
 

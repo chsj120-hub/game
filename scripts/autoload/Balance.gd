@@ -168,6 +168,9 @@ func wage_per_day(tier: int) -> int:
 
 func town_dev_cost(level: int) -> int:
 	var t := _cfg("town_dev")
+	var tc: Array = t.get("tier_costs", [])
+	if level >= 0 and level < tc.size():
+		return int(tc[level])
 	return int(round(float(t.get("cost_base", 800)) * pow(float(t.get("cost_growth", 1.6)), level)))
 
 

@@ -159,3 +159,42 @@ static func rumor_from_book(_knowledge_key: String = "") -> String:
 		return ""
 	add_rumor(best, "서책에서 읽은 기록:")
 	return best
+
+
+## 탐험 의뢰 완료/단서 → 지정 노드(은닉일 때) 또는 해당 권역(없으면 인접 권역) 미발견 은닉지 '?'·소문 +1
+static func reveal_region_hidden(region: String, target_node: String = "", why: String = "탐험 단서:") -> String:
+	var gs := GameState
+	if target_node != "" and DataDB.has(target_node):
+		var tr := DataDB.get_row(target_node)
+		if tr.get("hidden", false) and not gs.discovered.has(target_node):
+			add_rumor(target_node, why)
+			return target_node
+	var here := gs.here_pos()
+	var best := ""
+	var bd := INF
+	for n in DataDB.nodes_in(region):
+		var id := String(n["id"])
+		if not n.get("hidden", false) or gs.discovered.has(id):
+			continue
+		if rumor_count(id) >= int(reqs(id)["rumors"]) + 1:
+			continue
+		var d := here.distance_to(DataDB.node_pos(id)) + rumor_count(id) * 2000.0
+		if d < bd:
+			bd = d
+			best = id
+	if best == "":
+		for adj_reg in DataDB.adjacent(region):
+			for n in DataDB.nodes_in(String(adj_reg)):
+				var id2 := String(n["id"])
+				if not n.get("hidden", false) or gs.discovered.has(id2):
+					continue
+				if rumor_count(id2) >= int(reqs(id2)["rumors"]) + 1:
+					continue
+				best = id2
+				break
+			if best != "":
+				break
+	if best == "":
+		return ""
+	add_rumor(best, why)
+	return best

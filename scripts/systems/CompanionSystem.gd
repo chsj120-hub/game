@@ -275,7 +275,8 @@ static func add_bond(cid: String, delta: int, reason: String = "") -> int:
 		return 0
 	var gain := delta
 	if gain > 0:
-		gain = maxi(1, int(round(float(gain) * (1.0 + gs.life_effect("ye", "bond_gain_pct")))))
+		var perk_b := 0.25 if ("ng_bond_charm" in gs.ng_perks) else 0.0
+		gain = maxi(1, int(round(float(gain) * (1.0 + gs.life_effect("ye", "bond_gain_pct") + perk_b))))
 	var info: Dictionary = gs.companions[cid]
 	var prev := int(info.get("bond", 0))
 	var cap := bond_cap(cid)
