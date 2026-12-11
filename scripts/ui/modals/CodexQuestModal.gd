@@ -59,7 +59,7 @@ func _ready() -> void:
 	v.add_child(tabs_row)
 
 	info_lbl = Label.new()
-	info_lbl.add_theme_font_size_override("font_size", 16)
+	info_lbl.add_theme_font_size_override("font_size", 21)
 	v.add_child(info_lbl)
 
 	var sc := ScrollContainer.new()
@@ -487,7 +487,7 @@ func _add_card_row(text: String, icon: Texture2D = null) -> HBoxContainer:
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.add_theme_font_size_override("font_size", 15)
+	l.add_theme_font_size_override("font_size", 20)
 	h.add_child(l)
 	body_box.add_child(p)
 	return h

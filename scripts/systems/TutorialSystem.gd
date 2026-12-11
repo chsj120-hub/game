@@ -77,12 +77,12 @@ static func advance() -> void:
 	gs.tutorial_step += 1
 	gs.note("【안내 완료】 %s" % st.get("title", ""))
 	if not active():
-		gs.note("튜토리얼을 모두 마쳤습니다. [도움말]에서 언제든 다시 볼 수 있습니다.")
+		gs.note("튜토리얼을 모두 마쳤습니다. [≡ 메뉴 → 도움말]에서 언제든 다시 볼 수 있습니다.")
 
 
 static func skip_all() -> void:
 	GameState.tutorial_step = steps(GameState.tutorial_id).size()
-	GameState.note("튜토리얼을 건너뛰었습니다. [도움말]에서 설명을 볼 수 있습니다.")
+	GameState.note("튜토리얼을 건너뛰었습니다. [≡ 메뉴 → 도움말]에서 설명을 볼 수 있습니다.")
 
 
 static func restart() -> void:

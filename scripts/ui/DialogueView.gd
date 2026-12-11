@@ -96,30 +96,34 @@ func _ready() -> void:
 	box.position = Vector2(40, BOX_Y)
 	box.size = Vector2(W - 80, BOX_H)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.add_theme_stylebox_override("panel", Assets.panel_style("dialogue", Color(0.08, 0.06, 0.04, 0.93), Color(0.85, 0.68, 0.35)))
+	var scroll_frame: StyleBox = Assets.frame_style("scroll_box", 52, 70, 34)  # 대화창은 남색 족자 테두리
+	if scroll_frame == null:
+		scroll_frame = Assets.panel_style("dialogue", Color(0.08, 0.06, 0.04, 0.93), Color(0.85, 0.68, 0.35))
+	box.add_theme_stylebox_override("panel", scroll_frame)
 	var v := VBoxContainer.new()
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(v)
 	title_lbl = Label.new()
-	title_lbl.add_theme_font_size_override("font_size", 18)
+	title_lbl.add_theme_font_size_override("font_size", 23)
 	title_lbl.add_theme_color_override("font_color", Color(0.5, 0.3, 0.12))
 	v.add_child(title_lbl)
 	text_lbl = Label.new()
 	text_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	text_lbl.custom_minimum_size = Vector2(W - 140, 190)
+	text_lbl.custom_minimum_size = Vector2(W - 240, 110)
+	text_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	text_lbl.add_theme_font_size_override("font_size", 30)
 	text_lbl.add_theme_color_override("font_color", Color(0.2, 0.12, 0.05))  # v2: 한지 대화창 위 짙은 글씨
 	v.add_child(text_lbl)
 	follow_lbl = Label.new()
 	follow_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	follow_lbl.add_theme_font_size_override("font_size", 20)
+	follow_lbl.add_theme_font_size_override("font_size", 24)
 	follow_lbl.add_theme_color_override("font_color", Color(0.42, 0.28, 0.12, 0.9))
 	follow_lbl.hide()
 	v.add_child(follow_lbl)
 	next_mark = Label.new()
 	next_mark.text = "▼ 클릭 · Space"
 	next_mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	next_mark.add_theme_font_size_override("font_size", 18)
+	next_mark.add_theme_font_size_override("font_size", 23)
 	next_mark.add_theme_color_override("font_color", Color(0.5, 0.3, 0.12, 0.8))
 	v.add_child(next_mark)
 	name_plate = PanelContainer.new()
@@ -131,7 +135,12 @@ func _ready() -> void:
 	name_plate.add_child(name_lbl)
 	var skip := Button.new()
 	skip.text = "건너뛰기 ▶▶"
-	skip.position = Vector2(W - 230, BOX_Y - 50)
+	skip.position = Vector2(W - 250, 24)  # 이름표가 오른쪽에도 오므로 위 구석으로
+	var wood := Assets.frame_style("wood_plate", 24, 28, 12)
+	if wood:
+		skip.add_theme_stylebox_override("normal", wood)
+		skip.add_theme_stylebox_override("hover", wood)
+		skip.add_theme_stylebox_override("pressed", wood)
 	skip.pressed.connect(_skip)
 	dim = ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.45)
@@ -219,7 +228,8 @@ func _show_line() -> void:
 	if busts.has(base):
 		busts[base].tex = sp.get("portrait")
 		busts[base].queue_redraw()
-	_set_name(String(sp.get("name", "")), sp.get("color", Color(0.3, 0.3, 0.3)))
+	_set_name(String(sp.get("name", "")))
+	_place_name(base)
 	_focus(base)
 	var ill := DialogueSystem.illust_tex(ln)
 	cg.texture = ill
@@ -270,29 +280,28 @@ func _anim(b: Control, anim: String) -> void:
 			tw.kill()
 
 
-func _set_name(nm: String, col: Color) -> void:
+func _set_name(nm: String) -> void:
 	name_lbl.text = nm
 	name_plate.visible = nm != ""
-	var plaque := Assets.tex("res://assets/ui/panels/plaque.png")  # v2: 이름은 검은 나무 현판(금테)
-	if plaque:
-		var tb := StyleBoxTexture.new()
-		tb.texture = plaque
-		tb.set_texture_margin_all(24)
-		tb.content_margin_left = 34
-		tb.content_margin_right = 34
-		tb.content_margin_top = 12
-		tb.content_margin_bottom = 12
-		name_plate.add_theme_stylebox_override("panel", tb)
-		name_lbl.add_theme_color_override("font_color", Color(1, 0.88, 0.5))
-		return
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = col.darkened(0.2)
-	sb.border_color = Color(0.9, 0.75, 0.4)
-	sb.set_border_width_all(2)
-	sb.set_content_margin_all(8)
-	sb.content_margin_left = 22
-	sb.content_margin_right = 22
+	var sb := StyleBoxFlat.new()  # 나무빛 이름표(금테)
+	sb.bg_color = Color("6e2f17")
+	sb.border_color = Color("d9a53a")
+	sb.set_border_width_all(4)
+	sb.set_corner_radius_all(14)
+	sb.content_margin_left = 40
+	sb.content_margin_right = 40
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
 	name_plate.add_theme_stylebox_override("panel", sb)
+	name_lbl.add_theme_color_override("font_color", Color("ffe3a0"))
+
+
+## 이름표는 말하는 사람 쪽(오른쪽에 선 사람이면 오른쪽)에 단다
+func _place_name(who: String) -> void:
+	name_plate.reset_size()
+	var right: bool = busts.has(who) and busts[who].position.x + BUST.x / 2.0 > W / 2.0 + 1.0
+	var pw := name_plate.get_combined_minimum_size().x
+	name_plate.position.x = W - 110.0 - pw if right else 110.0
 
 
 func _type(t: String) -> void:
@@ -301,6 +310,7 @@ func _type(t: String) -> void:
 	shown = 0.0
 	typing = true
 	next_mark.modulate.a = 0.0
+	_fit_box.call_deferred()
 
 
 func _process(delta: float) -> void:
@@ -321,6 +331,14 @@ func _finish_typing() -> void:
 	follow_lbl.text = "
 ".join(PackedStringArray(["↳ " + fu] if fu != "" else []) + PackedStringArray([gl] if gl != "" else []))
 	follow_lbl.visible = follow_lbl.text != ""
+	_fit_box.call_deferred()
+
+
+## 긴 대사+덧붙임 글로 창이 커지면 화면 아래로 넘치지 않게 위로 올림(이름표도 함께)
+func _fit_box() -> void:
+	box.size = Vector2(W - 80, BOX_H)  # 내용이 더 크면 최소 크기로 늘어남
+	box.position.y = minf(BOX_Y, H - 6.0 - box.size.y)
+	name_plate.position.y = box.position.y - 52.0
 
 
 func _advance() -> void:
@@ -414,7 +432,8 @@ func _pick(cid: String, result: String) -> void:
 	for w in busts.keys():
 		if String(busts[w].info.get("name", "")) == nm:
 			who = w
-	_set_name(nm, busts[who].info.get("color", Color(0.3, 0.3, 0.3)) if who != "" else Color(0.3, 0.3, 0.3))
+	_set_name(nm)
+	_place_name(who)
 	_focus(who)
 	_type(body)
 

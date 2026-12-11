@@ -68,7 +68,7 @@ func _draw_game() -> void:
 	var judge_y := size.y - 90.0
 	for i in 4:
 		draw_rect(Rect2(x0 + i * lane_w, top, lane_w - 6, judge_y - top + 30), Color(0.12, 0.1, 0.08))
-		draw_string(font, Vector2(x0 + i * lane_w + 20, judge_y + 60), LANE_LABEL[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color.WHITE)
+		draw_string(font, Vector2(x0 + i * lane_w + 20, judge_y + 60), LANE_LABEL[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color.WHITE)
 	draw_line(Vector2(x0, judge_y), Vector2(x0 + lane_w * 4, judge_y), Color(1, 0.85, 0.3), 4)
 	for n in notes:
 		if n["state"] != 0:

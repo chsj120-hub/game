@@ -99,7 +99,7 @@ static func on_node(node_id: String) -> void:
 	check_triggers()
 	for eid in GameState.events_state.keys():
 		if is_active(eid) and String(current_stage(eid).get("node", "")) == node_id:
-			GameState.note("【%s】 이 장소에서 이야기가 진행됩니다 — [이벤트]" % definition(eid).get("name", eid))
+			GameState.note("【%s】 이 장소에서 이야기가 진행됩니다 — [≡ 메뉴 → 이벤트]" % definition(eid).get("name", eid))
 
 
 ## 현재 노드에서 진행 가능한 단계 목록 [{eid, stage}]

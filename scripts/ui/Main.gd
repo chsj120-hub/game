@@ -42,6 +42,9 @@ var ledger_modal: TradeLedgerModal
 var expedition_modal: ExpeditionModal
 var codex_quest_modal: CodexQuestModal
 var title_view: TitleView
+var camp_view: CampView
+var map_button: Button        ## 하단 창 오른쪽 끝의 큰 [지도] 버튼
+var top_box: SubViewportContainer
 
 
 func _ready() -> void:
@@ -50,6 +53,7 @@ func _ready() -> void:
 	svc.size = TOP
 	svc.stretch = true
 	add_child(svc)
+	top_box = svc
 	top_vp = SubViewport.new()
 	top_vp.size = Vector2i(TOP)
 	top_vp.handle_input_locally = true
@@ -61,6 +65,7 @@ func _ready() -> void:
 	top_vp.add_child(battle)
 	battle.size = TOP
 	battle.hide()
+	battle.visibility_changed.connect(_layout_for_battle)
 	hud = CanvasLayer.new()
 	hud.layer = 1
 	add_child(hud)
@@ -76,9 +81,14 @@ func _ready() -> void:
 	mg_host.size = TOP
 	mg_host.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.add_child(mg_host)
+	# 거점 화면이 나중에 추가되므로, 미니게임을 열 때마다 맨 위로(안 그러면 도시에서 가려짐)
+	mg_host.child_entered_tree.connect(func(_c): mg_host.move_to_front.call_deferred())
 	city = CityView.new()
 	city.main = self
 	overlay.add_child(city)  # 메뉴·지도·대화보다 아래
+	_build_map_button()
+	camp_view = CampView.new(self)
+	overlay.add_child(camp_view)  # 지도 버튼·거점 위, 메뉴·대화 아래
 	_build_menu()
 	discovery_modal = DiscoveryCardModal.new()
 	overlay.add_child(discovery_modal)
@@ -129,6 +139,42 @@ func _ready() -> void:
 	_title_screen()
 
 
+## 전투 중에는 전투 화면이 아래 창 자리까지 전부 쓴다(명령창이 전투 화면 안에 있음)
+func _layout_for_battle() -> void:
+	var on := battle.visible
+	top_box.size = Vector2(TOP.x, 1080.0 if on else TOP.y)
+	if dash:
+		dash.visible = not on
+
+
+## 지도는 수시로 부르므로 도시·이동 화면 어디서나 같은 자리(하단 창 오른쪽 끝)에 크게 둔다
+func _build_map_button() -> void:
+	map_button = Button.new()
+	map_button.text = "지도 (M)"
+	map_button.position = Vector2(1614, 736)
+	map_button.size = Vector2(292, 332)
+	map_button.add_theme_font_size_override("font_size", 32)
+	map_button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	map_button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+	var scroll_frame := Assets.frame_style("scroll_btn", 24, 18, 12)  # 눈에 띄어야 하는 곳은 남색 족자
+	if scroll_frame:
+		var lit := scroll_frame.duplicate() as StyleBoxTexture
+		lit.modulate_color = Color(1.15, 1.08, 0.9)
+		map_button.add_theme_stylebox_override("normal", scroll_frame)
+		map_button.add_theme_stylebox_override("hover", lit)
+		map_button.add_theme_stylebox_override("pressed", lit)
+	var ic := Assets.fac_icon("fmap")
+	if ic == null:
+		ic = Assets.tex("res://assets/ui/icons/map.png")
+	if ic:
+		map_button.icon = ic
+		map_button.expand_icon = true
+		map_button.add_theme_constant_override("icon_max_width", 200)
+	map_button.focus_mode = Control.FOCUS_NONE
+	map_button.pressed.connect(func(): _on_command("map"))
+	overlay.add_child(map_button)
+
+
 # ================================================================ 범용 메뉴(시설·배낭·도감 등 모달)
 func _build_menu() -> void:
 	menu = PanelContainer.new()
@@ -168,7 +214,7 @@ const MENU_ICON := 44  ## 메뉴 아이콘 크기(px). 아이콘 원본은 128x1
 ## entries: [{text, cb?, disabled?, hint?, icon?}]  icon = Texture2D(없거나 null 이면 글자만)
 func open_menu(title: String, entries: Array) -> void:
 	var was_open := menu.visible
-	menu.position = Vector2(350, 30) if city != null and city.visible else Vector2(460, 40)
+	menu.position = Vector2(420, 30) if city != null and city.visible else Vector2(460, 40)
 	menu_title.text = title
 	for c in menu_list.get_children():
 		c.queue_free()
@@ -180,7 +226,7 @@ func open_menu(title: String, entries: Array) -> void:
 			var l := Label.new()
 			l.text = String(e["text"])
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			l.add_theme_font_size_override("font_size", 17)
+			l.add_theme_font_size_override("font_size", 22)
 			l.add_theme_color_override("font_color", Color(0.45, 0.22, 0.05))
 			if icon == null:
 				l.custom_minimum_size = Vector2(940, 0)
@@ -203,13 +249,14 @@ func open_menu(title: String, entries: Array) -> void:
 		b.text = String(e["text"]) + ("" if hint == "" else "   — " + hint)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.theme_type_variation = "ListButton"  # v2: 목록 행은 한지 위 줄 모양
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # 긴 항목은 창을 넓히지 않고 줄바꿈
 		b.disabled = e.get("disabled", false)
 		b.custom_minimum_size = Vector2(940, MENU_ICON + 6 if icon else 40)
 		if icon:
 			b.icon = icon
 			b.expand_icon = true
 			b.add_theme_constant_override("icon_max_width", MENU_ICON)
-		b.add_theme_font_size_override("font_size", 17)
+		b.add_theme_font_size_override("font_size", 22)
 		b.pressed.connect(_menu_pick.bind(e["cb"], e.get("keep", false)))
 		menu_list.add_child(b)
 	menu.show()
@@ -291,7 +338,7 @@ func _after_start() -> void:
 			gs.note("※ " + String(m["era_note"]))
 	else:
 		gs.note("한양 경조에서 여정을 시작합니다. [지도]로 목적지를 정하고, [거점 시설]에서 주막·관아·장터를 이용하세요.")
-	gs.note("저장은 주막(온돌방)에서만 가능합니다. 이동 중 Space = 긴급 정지, M = 지도. 막히면 [도움말].")
+	gs.note("저장은 주막(온돌방)에서만 가능합니다. 이동 중 Space = 긴급 정지, M = 지도. 막히면 [≡ 메뉴 → 도움말].")
 	EventSystem.check_triggers()
 	field.queue_redraw()
 	_refresh_tutorial()
@@ -310,7 +357,10 @@ func _unhandled_input(ev: InputEvent) -> void:
 			map_modal.close()
 			get_viewport().set_input_as_handled()
 		elif not title_active and dlg == null and not in_battle:
-			_close_menu()
+			if camp_open() and not menu.visible:
+				camp_view.close()
+			else:
+				_close_menu()
 			get_viewport().set_input_as_handled()
 	elif ev.keycode == KEY_M:
 		if map_modal.visible:  # 열린 지도 닫기는 언제나 허용
@@ -333,7 +383,11 @@ func _mg_active() -> bool:
 
 
 func _is_modal_blocked() -> bool:
-	return title_active or in_battle or _mg_active() or dlg != null
+	return title_active or in_battle or _mg_active() or dlg != null or camp_open()
+
+
+func camp_open() -> bool:
+	return camp_view != null and camp_view.visible
 
 
 var _hud_locked := false
@@ -362,12 +416,19 @@ func _process(_d: float) -> void:
 	if lock != _hud_locked:
 		_hud_locked = lock
 		dash.set_enabled(not lock)
+	if map_button:
+		var covered := menu.visible
+		for m in [map_modal, discovery_modal, grid_modal, ledger_modal, expedition_modal, codex_quest_modal]:
+			covered = covered or (m != null and m.visible)
+		map_button.visible = not (covered or _is_modal_blocked())
 
 
 func _on_command(cmd: String) -> void:
 	if (title_active or _mg_active() or dlg != null) and not (cmd in ["help", "settings"]):
 		return
 	if in_battle and not (cmd in ["codex", "knowledge", "help", "settings"]):
+		return
+	if camp_open() and not (cmd in ["help", "settings"]):
 		return
 	if traveler.moving and not (cmd in ["stop", "ff", "map", "codex", "knowledge", "bag", "help", "settings"]):
 		GameState.note("행군 중입니다 — 먼저 정지(Space)하세요.")
@@ -1011,10 +1072,6 @@ func _open_camp() -> void:
 	CampModalBuilder.open_camp(self)
 
 
-func _open_camp_activity(food_choice: String) -> void:
-	CampModalBuilder.open_camp_activity(self, food_choice)
-
-
 func _exec_camp(food_choice: String, activity: String) -> void:
 	CampModalBuilder.exec_camp(food_choice, activity)
 
@@ -1162,7 +1219,7 @@ func _event_after_dialogue(choice: String, eid: String) -> void:
 			EventSystem.resolve_stage(eid, {"ok": true})
 		"choice":
 			if choice == "":
-				GameState.note("【%s】 결정을 미뤘습니다 — 다시 [이벤트]에서 이어 갈 수 있습니다." % EventSystem.definition(eid).get("name", eid))
+				GameState.note("【%s】 결정을 미뤘습니다 — 다시 [≡ 메뉴 → 이벤트]에서 이어 갈 수 있습니다." % EventSystem.definition(eid).get("name", eid))
 			else:
 				_event_choice(eid, choice)
 		"minigame":
@@ -1402,12 +1459,12 @@ func _build_tutorial_panel() -> void:
 	tut_panel.add_child(v)
 	tut_title = Label.new()
 	tut_title.add_theme_color_override("font_color", Color(0.5, 0.24, 0.04))
-	Assets.title(tut_title, 24)
+	Assets.title(tut_title, 30)
 	v.add_child(tut_title)
 	tut_body = Label.new()
 	tut_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tut_body.custom_minimum_size = Vector2(800, 0)
-	tut_body.add_theme_font_size_override("font_size", 16)
+	tut_body.add_theme_font_size_override("font_size", 21)
 	tut_body.add_theme_color_override("font_color", Color(0.22, 0.14, 0.06))
 	v.add_child(tut_body)
 	var h := HBoxContainer.new()

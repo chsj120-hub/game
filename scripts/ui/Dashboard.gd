@@ -2,16 +2,15 @@ class_name Dashboard
 extends Control
 ## 하단 1/3 상시 제어 HUD (1920×360, CanvasLayer) — 완전판 1.1 4개 영역
 ##  ① 아바타·신분(수묵 초상, 직업 아이콘, 칭호, 소속 인장)  ② 상태창(HP/피로도/이동속도/행동력)
-##  ③ 생활 스킬 [야영][탐색][채집][사냥]                    ④ 서브 메뉴 독 [지도][배낭][장착][도감] + 시스템 줄
+##  (v4 배치는 아래 ACTIONS · QUICK · MENU 참고)
 
 signal command(cmd: String)
 
-## v2 3구역: ① 인물 정보 ② 생활·이동(맵 상호작용) ③ 시스템 메뉴 — 각 구역은 한지 창(나무 틀)으로 묶음
-const LIFE := [["camp", "야영"], ["search", "탐색"], ["gather", "채집"], ["hunt", "사냥"]]
-const MOVE := [["map", "지도"], ["here", "거점"], ["ledger", "무역장부"], ["event", "이벤트"], ["stop", "정지"], ["ff", "빨리"]]
-const SYSM := [["bag", "배낭"], ["equip", "장착"], ["codex", "도감"], ["quest", "퀘스트"], ["craft", "제작"], ["party", "동료·막사"], ["knowledge", "지식"], ["help", "도움말"], ["settings", "설정"]]
-const SEC_W := 628.0
-const SEC_H := 348.0
+## v4(12-11, 시안 이동 A안): ① 상태(초상·게이지) ② 길에서 하는 일 6개 + 기록 ③ 자주 쓰는 것 + [≡ 메뉴]
+## 지도 버튼은 Main 이 이 창 오른쪽 끝(x 1612~)에 겹쳐 둔다.
+const ACTIONS := [["camp", "야영", "expedition", ""], ["search", "탐색", "compass", ""], ["gather", "채집", "", "🌿"], ["hunt", "사냥", "", "🏹"], ["stop", "정지", "", "■"], ["ff", "빨리", "", "▶▶"]]
+const QUICK := [["bag", "배낭", "bag", ""], ["quest", "퀘스트", "quest", ""], ["party", "동료·막사", "", "🤝"]]
+const MENU := [["here", "거점"], ["event", "이벤트"], ["ledger", "무역장부"], ["equip", "장착"], ["craft", "제작"], ["codex", "도감"], ["knowledge", "지식"], ["help", "도움말"], ["settings", "설정"]]
 
 var status_box: RichTextLabel
 var title_label: RichTextLabel
@@ -19,116 +18,182 @@ var log_box: RichTextLabel
 var portrait: Control
 var bars: Dictionary = {}
 var buttons: Array = []
+var menu_pop: Panel
+var menu_btn: Button
 
 
 func _ready() -> void:
-	var bg := ColorRect.new()  # 구역 사이 짙은 나무 바탕
+	var bg := ColorRect.new()  # 짙은 나무 바탕 + 위쪽 금색 선
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bg.color = Color(0.33, 0.21, 0.12)
+	bg.color = Color(0.29, 0.18, 0.09)
 	add_child(bg)
-	var s1 := _section(0, "인물")
-	var s2 := _section(1, "생활 · 이동")
-	var s3 := _section(2, "시스템")
-	# ① 인물 정보: 초상 · 칭호 · 상태 막대 · 상태 글
-	portrait = Control.new()
-	portrait.position = Vector2(26, 26)
-	portrait.size = Vector2(176, 296)
-	portrait.draw.connect(_draw_portrait)
-	s1.add_child(portrait)
-	title_label = RichTextLabel.new()
-	title_label.bbcode_enabled = true
-	title_label.position = Vector2(30, 262)
-	title_label.size = Vector2(172, 60)
-	title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_font(title_label, 14)
-	s1.add_child(title_label)
-	var y := 40.0
-	for k in [["hp", "체력", Color(0.75, 0.15, 0.1)], ["fatigue", "피로", Color(0.55, 0.35, 0.1)], ["satiety", "포만", Color(0.35, 0.55, 0.2)], ["weight", "짐 무게", Color(0.35, 0.35, 0.5)]]:
-		var l := Label.new()
-		l.position = Vector2(216, y)
-		l.add_theme_font_size_override("font_size", 16)
-		l.text = k[1]
-		s1.add_child(l)
-		var pb := ProgressBar.new()
-		pb.position = Vector2(288, y + 2)
-		pb.size = Vector2(300, 22)
-		pb.show_percentage = false
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = k[2]
-		sb.set_corner_radius_all(6)
-		pb.add_theme_stylebox_override("fill", sb)
-		var sbg := StyleBoxFlat.new()
-		sbg.bg_color = Color(0.4, 0.32, 0.24, 0.35)
-		sbg.set_corner_radius_all(6)
-		pb.add_theme_stylebox_override("background", sbg)
-		s1.add_child(pb)
-		var v := Label.new()
-		v.position = Vector2(288, y)
-		v.size = Vector2(300, 24)
-		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		v.add_theme_color_override("font_color", Color.WHITE)
-		v.add_theme_font_size_override("font_size", 14)
-		s1.add_child(v)
-		bars[k[0]] = [pb, v]
-		y += 30
-	status_box = RichTextLabel.new()
-	status_box.bbcode_enabled = true
-	status_box.position = Vector2(216, y + 4)
-	status_box.size = Vector2(380, SEC_H - y - 30)
-	status_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_font(status_box, 15)
-	s1.add_child(status_box)
-	# ② 생활·이동: 생활 스킬 4(크게) + 이동 5 + 기록창
-	var life := HBoxContainer.new()
-	life.position = Vector2(28, 40)
-	life.add_theme_constant_override("separation", 8)
-	s2.add_child(life)
-	for c in LIFE:
-		life.add_child(_btn(c[1], c[0], Vector2(136, 64), 22))
-	var mv := HBoxContainer.new()
-	mv.position = Vector2(28, 112)
-	mv.add_theme_constant_override("separation", 6)
-	s2.add_child(mv)
-	for c in MOVE:
-		mv.add_child(_btn(c[1], c[0], Vector2(90, 44), 15))
-	log_box = RichTextLabel.new()
-	log_box.position = Vector2(30, 166)
-	log_box.size = Vector2(SEC_W - 60, SEC_H - 192)
-	log_box.scroll_following = true
-	_font(log_box, 14)
-	s2.add_child(log_box)
-	# ③ 시스템 메뉴: 3×3
-	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.position = Vector2(34, 44)
-	grid.add_theme_constant_override("h_separation", 8)
-	grid.add_theme_constant_override("v_separation", 10)
-	s3.add_child(grid)
-	for c in SYSM:
-		grid.add_child(_btn(c[1], c[0], Vector2(178, 78), 20))
+	var line := ColorRect.new()
+	line.size = Vector2(1920, 6)
+	line.color = Color(0.85, 0.65, 0.23)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(line)
+	_build_status()
+	_build_actions()
+	_build_quick()
+	_build_menu_pop()
 	GameState.stats_changed.connect(_queue_refresh)
 	GameState.log_message.connect(_on_log)
 	refresh()
 
 
-## 구역 하나: 한지 창(나무 틀) + 위쪽 가운데 작은 제목
-func _section(i: int, title: String) -> Panel:
+func _framed(rect: Rect2, frame: String, corner: int) -> Panel:
 	var p := Panel.new()
-	p.position = Vector2(6 + i * (SEC_W + 8), 6)
-	p.size = Vector2(SEC_W, SEC_H)
+	p.position = rect.position
+	p.size = rect.size
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.add_theme_stylebox_override("panel", Assets.panel_style("hud", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
+	var st: StyleBox = Assets.frame_style(frame, corner, 0, 0)
+	if st == null:
+		st = Assets.panel_style("hud", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18))
+	p.add_theme_stylebox_override("panel", st)
 	add_child(p)
-	var t := Label.new()
-	t.text = title
-	t.position = Vector2(0, 2)
-	t.size = Vector2(SEC_W, 24)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	t.add_theme_font_size_override("font_size", 15)
-	t.add_theme_color_override("font_color", Color(1, 0.88, 0.55))  # 나무 틀 위 금빛 제목
-	p.add_child(t)
 	return p
+
+
+## ① 초상 · 칭호 | 상태 게이지 4 · 상태 글
+func _build_status() -> void:
+	var p := _framed(Rect2(14, 14, 562, 334), "lattice_panel", 34)
+	portrait = Control.new()
+	portrait.position = Vector2(30, 32)
+	portrait.size = Vector2(138, 232)
+	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	portrait.draw.connect(_draw_portrait)
+	p.add_child(portrait)
+	title_label = RichTextLabel.new()
+	title_label.bbcode_enabled = true
+	title_label.position = Vector2(30, 208)
+	title_label.size = Vector2(146, 100)
+	title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_font(title_label, 18)
+	p.add_child(title_label)
+	var y := 30.0
+	for k in [["hp", "체력", Color(0.84, 0.24, 0.17), "heart"], ["satiety", "포만", Color(0.85, 0.6, 0.1), "rice"], ["fatigue", "피로", Color(0.18, 0.5, 0.82), "drop"], ["weight", "짐", Color(0.3, 0.55, 0.22), "bundle"]]:
+		var ic := TextureRect.new()
+		ic.texture = Assets.tex("res://assets/ui/stat/%s.png" % k[3])
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.position = Vector2(186, y - 3)
+		ic.size = Vector2(32, 32)
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		p.add_child(ic)
+		var l := Label.new()
+		l.position = Vector2(224, y - 2)
+		l.add_theme_font_size_override("font_size", 21)
+		l.add_theme_color_override("font_color", Color(0.17, 0.11, 0.05))
+		l.text = k[1]
+		p.add_child(l)
+		var pb := ProgressBar.new()
+		pb.position = Vector2(274, y + 1)
+		pb.size = Vector2(258, 24)
+		pb.show_percentage = false
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = k[2]
+		sb.set_corner_radius_all(10)
+		pb.add_theme_stylebox_override("fill", sb)
+		var sbg := StyleBoxFlat.new()
+		sbg.bg_color = Color(0.45, 0.36, 0.26)
+		sbg.border_color = Color(0.23, 0.15, 0.07)
+		sbg.set_border_width_all(2)
+		sbg.set_corner_radius_all(10)
+		pb.add_theme_stylebox_override("background", sbg)
+		p.add_child(pb)
+		var v := Label.new()
+		v.position = Vector2(274, y)
+		v.size = Vector2(258, 26)
+		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_theme_color_override("font_color", Color.WHITE)
+		v.add_theme_color_override("font_outline_color", Color(0.15, 0.08, 0.03))
+		v.add_theme_constant_override("outline_size", 5)
+		v.add_theme_font_size_override("font_size", 18)
+		p.add_child(v)
+		bars[k[0]] = [pb, v]
+		y += 36
+	status_box = RichTextLabel.new()
+	status_box.bbcode_enabled = true
+	status_box.position = Vector2(188, 176)
+	status_box.size = Vector2(348, 136)
+	_font(status_box, 19)
+	p.add_child(status_box)
+
+
+## ② 길에서 하는 일(큰 버튼 6) + 기록창
+func _build_actions() -> void:
+	for i in ACTIONS.size():
+		var c: Array = ACTIONS[i]
+		_place(_icon_btn(c, 27, true), Rect2(590 + i * 134, 16, 128, 168))
+	var p := _framed(Rect2(590, 192, 798, 156), "scroll_box", 52)
+	log_box = RichTextLabel.new()
+	log_box.position = Vector2(60, 34)
+	log_box.size = Vector2(678, 90)
+	log_box.scroll_following = true
+	_font(log_box, 19)
+	p.add_child(log_box)
+
+
+## ③ 배낭 · 퀘스트 · 동료 + 나머지는 [≡ 메뉴]
+func _build_quick() -> void:
+	for i in QUICK.size():
+		_place(_icon_btn(QUICK[i], 22, false), Rect2(1404, 16 + i * 84, 194, 78))
+	menu_btn = _plain_btn("≡ 메뉴", 26)
+	menu_btn.pressed.connect(func(): menu_pop.visible = not menu_pop.visible)
+	buttons.append(menu_btn)
+	_place(menu_btn, Rect2(1404, 268, 194, 78))
+
+
+## [≡ 메뉴]: 가운데 칸(행동·기록) 위에 3×3 — 거점 화면 아래에서도 보이도록 창 안에서 연다
+func _build_menu_pop() -> void:
+	menu_pop = _framed(Rect2(582, 8, 814, 346), "lattice_panel", 34)
+	menu_pop.mouse_filter = Control.MOUSE_FILTER_STOP
+	for i in MENU.size():
+		var b := _plain_btn(MENU[i][1], 26)
+		var cmd := String(MENU[i][0])
+		b.pressed.connect(func():
+			menu_pop.hide()
+			command.emit(cmd))
+		buttons.append(b)
+		b.position = Vector2(32 + (i % 3) * 253, 28 + (i / 3) * 99)
+		b.size = Vector2(244, 92)
+		menu_pop.add_child(b)
+	menu_pop.hide()
+
+
+func _place(b: Button, rect: Rect2) -> void:
+	b.position = rect.position
+	b.size = rect.size
+	add_child(b)
+
+
+func _plain_btn(text: String, fs: int) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.clip_text = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_size_override("font_size", fs)
+	return b
+
+
+## [cmd, 이름, 아이콘 파일, 그림 글자]
+func _icon_btn(c: Array, fs: int, stacked: bool) -> Button:
+	var icon_name := String(c[2])
+	var b := _plain_btn(String(c[1]), fs)
+	if icon_name != "":
+		b.icon = Assets.tex("res://assets/ui/icons/%s.png" % icon_name)
+		b.expand_icon = true
+		b.add_theme_constant_override("icon_max_width", 72 if stacked else 44)
+		if stacked:
+			b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+	elif String(c[3]) != "":
+		b.text = ("%s\n%s" if stacked else "%s %s") % [c[3], c[1]]
+	var cmd := String(c[0])
+	b.pressed.connect(func(): command.emit(cmd))
+	buttons.append(b)
+	return b
 
 
 ## 기록창: 설정의 보관 줄 수를 넘으면 오래된 줄부터 지운다
@@ -145,20 +210,11 @@ func _font(r: RichTextLabel, s: int) -> void:
 	r.add_theme_font_size_override("bold_font_size", s + 2)
 
 
-func _btn(text: String, cmd: String, sz: Vector2, fs: int) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.custom_minimum_size = sz
-	b.clip_text = true  # v2: 나무판 여백 때문에 칸을 넘지 않게
-	b.add_theme_font_size_override("font_size", fs)
-	b.pressed.connect(func(): command.emit(cmd))
-	buttons.append(b)
-	return b
-
-
 func set_enabled(on: bool) -> void:
 	for b in buttons:
 		b.disabled = not on
+	if not on and menu_pop:
+		menu_pop.hide()
 
 
 func _bar(k: String, v: float, mx: float, text: String) -> void:
@@ -195,17 +251,23 @@ func refresh() -> void:
 	var ap := Balance.start_ap(float(hs["move_speed"]), int(hs["ap_penalty"]))
 	var base_ap := int(DataDB.overview.get("battle", {}).get("ap", {}).get("start", 3))
 	var prog := gs.next_rank_progress()
+	var pv := Balance.province_of_region(gs.current_region)
 	var ill := PackedStringArray()
 	for sid in gs.field_statuses.keys():
 		ill.append(String(DataDB.field_buffs.get(sid, DataDB.status_field.get(sid, {})).get("name", sid)))
-	status_box.text = "이  속 : [b]%.1f px/s[/b] (%s)\n행동력 : [b]%d + %d AP[/b]\n엽전 %d냥 · 명성 %d / %d%s\n%s\n%s" % [
-		SurvivalSystem.speed_now("road"), DataDB.display_name(String(gs.equipped.get("mount", ""))) if gs.mounted() else "도보",
-		base_ap, maxi(0, ap - base_ap), gs.money, prog.x, prog.y, "  [color=#a01010]▲승급 심사 가능[/color]" if gs.promotion_available() else "",
-		"상태: " + ", ".join(ill) if ill.size() > 0 else "", "도핑: 전투 %d회" % int(gs.food_buff.get("battles", 0)) if not gs.food_buff.is_empty() else ""]
+	var lines := PackedStringArray()
+	lines.append("엽전 [b]%d냥[/b]" % gs.money)
+	lines.append("이속 [b]%.0f[/b] (%s) · 행동력 [b]%d+%d[/b]" % [SurvivalSystem.speed_now("road"),
+		DataDB.display_name(String(gs.equipped.get("mount", ""))) if gs.mounted() else "도보", base_ap, maxi(0, ap - base_ap)])
+	lines.append("명성 %d / %d%s · %s %d" % [prog.x, prog.y, " [color=#a01010]▲승급[/color]" if gs.promotion_available() else "", pv.get("name", ""), int(gs.province_rep.get(pv.get("id", ""), 0))])
+	if ill.size() > 0:
+		lines.append("[color=#a01010]상태: %s[/color]" % ", ".join(ill))
+	if not gs.food_buff.is_empty():
+		lines.append("도핑: 전투 %d회" % int(gs.food_buff.get("battles", 0)))
+	status_box.text = "\n".join(lines)
 	var c := DataDB.class_row(gs.class_id)
-	var pv := Balance.province_of_region(gs.current_region)
 	var who := (gs.hero_name + " · ") if gs.hero_name != "" else ""
-	title_label.text = "[b]%s[/b] · Rank %d\n%s%s · %s 명성 %d" % [Balance.rank_title(gs.rank, gs.class_id), gs.rank, who, c.get("name", ""), pv.get("name", ""), int(gs.province_rep.get(pv.get("id", ""), 0))]
+	title_label.text = "[b]%s[/b]\n%s%s" % [Balance.rank_title(gs.rank, gs.class_id), who, c.get("name", "")]  # 품계 숫자는 초상 위 인장
 	portrait.queue_redraw()
 
 

@@ -1,17 +1,20 @@
 class_name BattleView
 extends Control
-## 상단 전투 뷰어(1920×720): 전장 + 우측 상단 '향후 7턴 깃발 예측 타임라인' + AP 표시 + 커맨드 바.
+## 전투 화면(1920×1080): 위 720 = 전장 + 행동 순서, 아래 360 = 내 상태 · 명령 · 전투 기록.
 
 signal battle_finished(result: String, summary: Dictionary)
 
 const SLOT_W := 300.0
 const SLOT_H := 92.0
 const TIMELINE_TURNS := 7
-## v2 배치: 왼쪽 한지 창 = 명령(행동 버튼·동료 카드), 오른쪽 한지 창 = 적 정보·전투 기록
-## v3(12-02): 전투 메뉴는 오른쪽 아래로 정렬 — 위쪽은 튜토리얼 안내창·행동 순서 자리
-const LEFT_PANEL := Rect2(1030, 250, 500, 462)   ## 명령·동료 카드
-const RIGHT_PANEL := Rect2(1540, 250, 370, 462)  ## 적 정보·전투 기록
-const ENEMY_SLOTS := 3
+## v4(12-11, 시안 전투 A안): 싸우는 장면은 가리지 않고 명령은 아래 창에
+const SCENE := Vector2(1920, 720)
+const PARTY_PANEL := Rect2(14, 734, 482, 334)    ## 내 상태·동료
+const CMD_AREA := Rect2(512, 734, 880, 334)      ## 안내 한 줄 + 명령 버튼
+const LOG_PANEL := Rect2(1408, 734, 498, 334)    ## 전투 기록
+const BIG_BTN := Vector2(212, 138)
+const SMALL_BTN := Vector2(212, 56)
+const LIST_BTN := Vector2(434, 54)
 
 var engine: CTBEngine
 var instance: Dictionary = {}
@@ -29,6 +32,11 @@ var _busy := false
 var bar_scroll: ScrollContainer
 var last_boss_cutin: String = ""
 var last_skill_cutin: String = ""
+var _comp_cutin: Control
+## 한 장에 두 자세가 든 전투 그림 → 컷인에는 기술 자세만 (그림 크기에 대한 비율)
+const CUTIN_CROP := {"cp_bari": Rect2(0.47, 0, 0.53, 1), "cp_c10": Rect2(0.46, 0, 0.54, 1)}
+## 두 자세가 겹쳐 잘라 낼 수 없는 것은 일반 인물 그림을 쓴다
+const CUTIN_PLAIN := ["cp_c56"]
 var _cutin_skip := false
 var _fx_state: Dictionary = {}  ## uid -> {ox, oy, sx, sy, flash, shake, tilt, pose, pose_t}
 var _vfx_list: Array = []       ## [{kind, elem, from_pos, to_pos, t, dur, col}]
@@ -42,28 +50,31 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	info_label = Label.new()
-	info_label.position = LEFT_PANEL.position + Vector2(30, 26)
-	info_label.size = Vector2(LEFT_PANEL.size.x - 60, 60)
+	info_label.position = CMD_AREA.position + Vector2(4, 0)
+	info_label.size = Vector2(CMD_AREA.size.x - 8, 48)
 	info_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info_label.add_theme_font_size_override("font_size", 16)
+	info_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	info_label.clip_text = true
+	info_label.add_theme_color_override("font_color", Color(1, 0.93, 0.75))
+	info_label.add_theme_font_size_override("font_size", 18)
 	add_child(info_label)
-	# [H10] 명령 버튼은 스크롤 상자 안에 — 동료 카드(아래)와 겹치지 않게 높이를 동료 수에 맞춤(_fit_bar)
+	# 명령 버튼은 스크롤 상자 안에 — 기술·물품 목록이 길어도 넘치지 않게
 	bar_scroll = ScrollContainer.new()
-	bar_scroll.position = LEFT_PANEL.position + Vector2(28, 96)
-	bar_scroll.size = Vector2(LEFT_PANEL.size.x - 56, 250)
+	bar_scroll.position = CMD_AREA.position + Vector2(0, 52)
+	bar_scroll.size = Vector2(CMD_AREA.size.x, CMD_AREA.size.y - 52)
 	bar_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(bar_scroll)
 	bar = HFlowContainer.new()
-	bar.custom_minimum_size = Vector2(LEFT_PANEL.size.x - 70, 0)
-	bar.add_theme_constant_override("h_separation", 8)
-	bar.add_theme_constant_override("v_separation", 6)
+	bar.custom_minimum_size = Vector2(CMD_AREA.size.x - 2, 0)
+	bar.add_theme_constant_override("h_separation", 10)
+	bar.add_theme_constant_override("v_separation", 8)
 	bar_scroll.add_child(bar)
 	log_label = RichTextLabel.new()
-	log_label.position = RIGHT_PANEL.position + Vector2(28, 30 + ENEMY_SLOTS * 80)
-	log_label.size = Vector2(RIGHT_PANEL.size.x - 56, RIGHT_PANEL.size.y - 60 - ENEMY_SLOTS * 80)
+	log_label.position = LOG_PANEL.position + Vector2(34, 32)
+	log_label.size = LOG_PANEL.size - Vector2(64, 62)
 	log_label.add_theme_color_override("default_color", Color(0.22, 0.14, 0.06))
 	log_label.scroll_following = true
-	log_label.add_theme_font_size_override("normal_font_size", 15)
+	log_label.add_theme_font_size_override("normal_font_size", 20)
 	add_child(log_label)
 
 
@@ -72,6 +83,10 @@ func start(instance_row: Dictionary, q_id: String = "") -> void:
 	quest_id = q_id
 	used_gimmicks = {}
 	auto_mode = false
+	selected_target = null
+	current = null
+	_clear_bar()
+	info_label.text = ""
 	log_label.clear()
 	var mg := String(instance.get("minigame", ""))
 	if mg != "":
@@ -115,6 +130,7 @@ func _begin(mg_effects: Dictionary, boss_scale: float) -> void:
 	engine.instance_id = String(instance.get("id", ""))
 	if not mg_effects.is_empty():
 		engine.set_minigame(mg_effects, String(instance.get("minigame_applies_to", "final_wave")), boss_scale)
+	_busy = false  # 끝나기 전에 닫힌 전투의 대기 상태를 물려받지 않게
 	engine.setup(GameState.party_combat_stats(), instance.get("waves", []), GameState.inventory)
 	await _maybe_boss_cutin()
 	_advance()
@@ -126,6 +142,7 @@ func _advance() -> void:
 		return
 	_busy = true
 	_clear_bar()
+	var battle_engine := engine
 	while true:
 		if engine.state == CTBEngine.State.INTERMISSION:
 			_show_intermission()
@@ -139,14 +156,18 @@ func _advance() -> void:
 		_refresh_state()
 		if current.side == "enemy":
 			await get_tree().create_timer(0.4).timeout
-			if not is_inside_tree() or not visible or engine == null:  # [M7] 기다리는 사이 전투 창이 닫힘
+			if engine != battle_engine:
+				return  # 새 전투가 시작됨 — 예전 차례는 버린다
+			if not is_inside_tree() or not visible:  # [M7] 기다리는 사이 전투 창이 닫힘
 				_busy = false
 				return
 			engine.enemy_act(current)
 			continue
 		if auto_mode:
 			await get_tree().create_timer(0.25).timeout
-			if not is_inside_tree() or not visible or engine == null:
+			if engine != battle_engine:
+				return
+			if not is_inside_tree() or not visible:
 				_busy = false
 				return
 			engine.auto_ally_turn(current)
@@ -178,14 +199,6 @@ func _continue_turn() -> void:
 		return
 	_show_commands()
 	_refresh_state()
-
-
-## 동료 카드 윗변(_draw_companion_cards 와 같은 계산) 바로 위까지만 명령 버튼
-func _fit_bar() -> void:
-	var top := LEFT_PANEL.end.y - 30.0
-	if not GameState.party.is_empty():
-		top = LEFT_PANEL.end.y - 40.0 - GameState.party.size() * 50.0 - 30.0
-	bar_scroll.size.y = maxf(120.0, top - bar_scroll.position.y)
 
 
 func _skill_btn_label(sid: String) -> Dictionary:
@@ -223,32 +236,34 @@ func _split_skills() -> Dictionary:
 
 
 func _show_commands() -> void:
-	_fit_bar()
 	_clear_bar()
-	info_label.text = "▶ %s 차례 — AP %d/%d (이번 턴 %d 사용 → 다음 턴 지연 %d) · HP %d/%d · 대상: %s   AP가 남는 동안 연속 행동" % [current.name, current.ap,
-		current.ap_max, current.spent, int(-Balance.restart_gauge(current.spent)), int(current.hp), int(current.max_hp), selected_target.name if selected_target else "자동"]
+	info_label.text = "▶ %s 차례 — 행동력 %d/%d (이번 턴 %d 사용 → 다음 턴 지연 %d) · 대상: %s" % [current.name, current.ap,
+		current.ap_max, current.spent, int(-Balance.restart_gauge(current.spent)), selected_target.name if selected_target else "자동"]
 	var split := _split_skills()
+	# 윗줄: 자주 쓰는 큰 버튼 4
 	var basic := String(split["basic"])
 	if basic != "":
 		var info_b := _skill_btn_label(basic)
-		var bb := _add_btn("⚔ " + String(info_b["text"]), _do_skill.bind(basic))
+		var bb := _add_btn("⚔ " + String(info_b["text"]).replace(" [", "\n["), _do_skill.bind(basic), BIG_BTN, 26)
 		bb.tooltip_text = String(info_b["desc"])
 		bb.disabled = not engine.can_use(current, basic)
 	var hero_acts: Array = split["hero"]
-	var hbtn := _add_btn("✨ 기술 (%d)" % hero_acts.size(), _open_hero_skills)
+	var hbtn := _add_btn("✨ 기술 (%d)" % hero_acts.size(), _open_hero_skills, BIG_BTN, 26)
 	hbtn.disabled = hero_acts.is_empty()
 	var comp_sks: Array = split["comp"]
-	var cbtn := _add_btn("🤝 동료 협공 (%d)" % comp_sks.size(), _open_comp_skills)
+	var cbtn := _add_btn("🤝 동료 협공\n(%d)" % comp_sks.size(), _open_comp_skills, BIG_BTN, 24)
 	cbtn.disabled = comp_sks.is_empty()
-	var items_btn := _add_btn("🍵 물품 [1AP]", _open_items.bind(false))
+	var items_btn := _add_btn("🍵 물품\n[1AP]", _open_items.bind(false), BIG_BTN, 26)
 	items_btn.disabled = current.ap < 1
-	var sp_btn := _add_btn("🎯 특수 행동 (기믹·포획)", _open_special)
+	# 아랫줄 4 + 턴 종료
+	var sp_btn := _add_btn("🎯 특수 행동", _open_special, SMALL_BTN, 22)
+	sp_btn.tooltip_text = "기믹(설득·뇌물·유인·제령)·포획"
 	sp_btn.disabled = current.ap < 1
-	var end_btn := _add_btn("턴 종료 ▶", _cmd.bind("end_turn"))
+	_add_btn("방어(턴 종료)", _cmd.bind("defend"), SMALL_BTN, 22)
+	_add_btn("도주", _cmd.bind("flee"), SMALL_BTN, 22)
+	_add_btn("자동 전투", _cmd.bind("auto"), SMALL_BTN, 22)
+	var end_btn := _add_btn("턴 종료 ▶", _cmd.bind("end_turn"), Vector2(878, 56), 24)
 	end_btn.disabled = current.spent == 0
-	_add_btn("방어(턴 종료)", _cmd.bind("defend"))
-	_add_btn("도주", _cmd.bind("flee"))
-	_add_btn("자동 전투", _cmd.bind("auto"))
 
 
 func _open_hero_skills() -> void:
@@ -307,8 +322,6 @@ func _cmd(kind: String) -> void:
 
 
 func _do_skill(sid: String) -> void:
-	if current and current.comp_skills.has(sid):
-		_play_skill_cutin(String(current.comp_skills[sid].get("cid", "")))
 	var sk := engine.skill_row(sid)
 	var sname := String(sk.get("name", ""))
 	if float(sk.get("heal", 0.0)) > 0.0 or "회복" in sname or "치유" in sname or "탕" in sname:
@@ -336,7 +349,7 @@ func _maybe_boss_cutin() -> void:
 			_cutin_skip = false
 			var overlay := Control.new()
 			overlay.position = Vector2.ZERO
-			overlay.size = Vector2(1920, 720)
+			overlay.size = SCENE
 			overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 			overlay.gui_input.connect(func(ev):
 				if ev is InputEventMouseButton and ev.pressed:
@@ -391,36 +404,66 @@ func _maybe_boss_cutin() -> void:
 			return
 
 
-func _play_skill_cutin(cid: String) -> void:
+## 동료는 평소 화면에 없고, 기술을 쓸 때만 크게 나타났다 사라진다
+func _play_skill_cutin(cid: String, skill_name: String = "") -> void:
 	if cid == "":
 		return
-	var tex := Assets.battle_portrait(cid)
+	var tex := Assets.portrait(cid) if cid in CUTIN_PLAIN else Assets.battle_portrait(cid)
 	if tex == null:
 		return
 	last_skill_cutin = cid
 	if DisplayServer.get_name() == "headless" or not is_inside_tree():
 		return
-	var card := PanelContainer.new()
-	card.position = Vector2(-260, 140)
-	card.size = Vector2(300, 360)
-	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var ps := StyleBoxFlat.new()
-	ps.bg_color = Color(0.12, 0.09, 0.06, 0.9)
-	ps.border_color = Color(0.95, 0.78, 0.35)
-	ps.set_border_width_all(3)
-	card.add_theme_stylebox_override("panel", ps)
+	if _comp_cutin and is_instance_valid(_comp_cutin):
+		_comp_cutin.queue_free()
+	var box := Control.new()
+	box.size = SCENE
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var band := ColorRect.new()
+	band.position = Vector2(0, 430)
+	band.size = Vector2(SCENE.x, 150)
+	band.color = Color(0.08, 0.05, 0.03, 0.78)
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(band)
+	for y in [430.0, 576.0]:
+		var edge := ColorRect.new()
+		edge.position = Vector2(0, y)
+		edge.size = Vector2(SCENE.x, 4)
+		edge.color = Color(0.95, 0.78, 0.35)
+		edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(edge)
+	if CUTIN_CROP.has(cid):
+		var part := AtlasTexture.new()
+		part.atlas = tex
+		var r: Rect2 = CUTIN_CROP[cid]
+		part.region = Rect2(r.position * tex.get_size(), r.size * tex.get_size())
+		tex = part
 	var pic := TextureRect.new()
 	pic.texture = tex
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.position = Vector2(-620, 60)
+	pic.size = Vector2(560, 660)
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	card.add_child(pic)
-	add_child(card)
-	var tw := create_tween()
-	tw.tween_property(card, "position:x", 24.0, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(0.5)
-	tw.tween_property(card, "modulate:a", 0.0, 0.17)
-	tw.tween_callback(card.queue_free)
+	box.add_child(pic)
+	var words := [[DataDB.display_name(cid), 40, Color(1.0, 0.86, 0.5), 446.0], [skill_name, 54, Color.WHITE, 498.0]]
+	for w in words:
+		var l := Label.new()
+		l.text = w[0]
+		l.position = Vector2(640, w[3])
+		l.add_theme_font_size_override("font_size", w[1])
+		l.add_theme_color_override("font_color", w[2])
+		l.add_theme_color_override("font_outline_color", Color(0.15, 0.08, 0.03))
+		l.add_theme_constant_override("outline_size", 8)
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(l)
+	add_child(box)
+	_comp_cutin = box
+	var tw := box.create_tween()
+	tw.tween_property(pic, "position:x", 40.0, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.8)
+	tw.tween_property(box, "modulate:a", 0.0, 0.2)
+	tw.tween_callback(box.queue_free)
 
 
 func _battle_items() -> Array:
@@ -619,12 +662,34 @@ func _gui_input(ev: InputEvent) -> void:
 			return
 
 
+## 머리 위 정보판 자리(그림에서 실제로 보이는 윗부분 바로 위)
+func _plate_rect(c: Combatant) -> Rect2:
+	var foot := _fighter_center(c)
+	var top := GROUND_Y - _visible_height(c) - PLATE.y - 8.0
+	return Rect2(Vector2(foot.x - PLATE.x / 2.0, clampf(top, 128.0, GROUND_Y - PLATE.y)), PLATE)
+
+
+func _visible_height(c: Combatant) -> float:
+	var tex := _fighter_tex(c)
+	if tex == null:
+		return 160.0
+	var key := tex.get_instance_id()
+	if not _used_top.has(key):
+		var img := tex.get_image()
+		if img == null:
+			_used_top[key] = 0.0
+		else:
+			if img.is_compressed():
+				img.decompress()
+			_used_top[key] = float(img.get_used_rect().position.y) / maxf(1.0, img.get_height())
+	var h := (PIXEL_H if tex.has_meta("pixel") else FIGHTER_H) * (1.25 if c.is_boss() else 1.0)
+	return h * (1.0 - float(_used_top[key]))
+
+
+## 눌러서 대상을 고르는 자리 = 정보판 + 몸
 func _slot_rect(c: Combatant) -> Rect2:
-	var list := engine.allies if c.side == "ally" else engine.enemies
-	var i := list.find(c)
-	if c.side == "ally":
-		return Rect2(14 + i * 330, 8, 320, 84)
-	return Rect2(RIGHT_PANEL.position.x + 26, RIGHT_PANEL.position.y + 26 + i * 80, RIGHT_PANEL.size.x - 52, 76)
+	var p := _plate_rect(c)
+	return Rect2(p.position, Vector2(p.size.x, GROUND_Y - p.position.y + 12.0))
 
 
 func _draw() -> void:
@@ -634,42 +699,113 @@ func _draw() -> void:
 	draw_set_transform(cam_off, 0.0, Vector2.ONE)
 	var bgt := Assets.tex("res://assets/battle/bg_%s.png" % GameState.current_region.to_lower())
 	if bgt:
-		draw_texture_rect(bgt, Rect2(Vector2.ZERO, size), false)
+		draw_texture_rect(bgt, Rect2(Vector2.ZERO, SCENE), false)
 	else:
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.1, 0.09, 0.12))
-		draw_rect(Rect2(0, 430, size.x, 120), Color(0.16, 0.13, 0.1))
+		draw_rect(Rect2(Vector2.ZERO, SCENE), Color(0.1, 0.09, 0.12))
+		draw_rect(Rect2(0, 430, SCENE.x, 120), Color(0.16, 0.13, 0.1))
 	if engine == null:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		_draw_bottom()
 		return
+	for c in engine.allies + engine.enemies:
+		_draw_fighter(c)
+	_draw_vfx_and_popups()
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	_draw_timeline()
+	for c in engine.allies + engine.enemies:
+		_draw_slot(c)
+	_draw_bottom()
+	_draw_party()
+
+
+func _draw_bottom() -> void:
+	draw_rect(Rect2(0, SCENE.y, 1920, 1080 - SCENE.y), Color(0.29, 0.18, 0.09))
+	draw_rect(Rect2(0, SCENE.y, 1920, 6), Color(0.85, 0.65, 0.23))
 	if _panel_style == null:  # [P1] 창 스타일은 한 번만 만듦(매 프레임 StyleBox 할당 제거)
-		_panel_style = Assets.panel_style("battle", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18))
-	draw_style_box(_panel_style, LEFT_PANEL)
-	draw_style_box(_panel_style, RIGHT_PANEL)
-	# 위쪽 가운데~왼쪽: 향후 7턴 깃발 예측 타임라인(오른쪽 위는 튜토리얼 안내창 자리)
-	var x := 400.0
-	draw_string(font, Vector2(x, 26), "향후 %d턴 행동 순서" % TIMELINE_TURNS, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 0.9, 0.6))
-	var idx := 0
+		_panel_style = Assets.frame_style("lattice_panel", 34, 0, 0)
+		if _panel_style == null:
+			_panel_style = Assets.panel_style("battle", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18))
+		_order_style = Assets.frame_style("scroll_btn", 24, 0, 0)
+		if _order_style == null:
+			_order_style = _panel_style
+	draw_style_box(_panel_style, PARTY_PANEL)
+	draw_style_box(_panel_style, LOG_PANEL)
+
+
+## 위쪽: 향후 7턴 행동 순서(둥근 말) + 웨이브. x 1030 부터는 튜토리얼 안내창 자리
+func _draw_timeline() -> void:
+	if _order_style == null:
+		_draw_bottom()
+	var ink := Color(0.17, 0.11, 0.05)
+	draw_style_box(_order_style, Rect2(330, 10, 684, 106))
+	draw_string(font, Vector2(358, 70), "차례", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, ink)
 	if _timeline_dirty:  # [P1] 행동 순서 시뮬레이션은 턴 상태가 바뀔 때만
 		_timeline = engine.preview(TIMELINE_TURNS)
 		_timeline_dirty = false
+	var x := 440.0
+	var idx := 0
 	for c in _timeline:
-		var col := Color(0.25, 0.45, 0.85) if c.side == "ally" else Color(0.8, 0.25, 0.2)
-		var fx := x + idx * 88
-		draw_line(Vector2(fx + 6, 36), Vector2(fx + 6, 92), Color(0.3, 0.2, 0.1), 3)
-		draw_colored_polygon(PackedVector2Array([Vector2(fx + 8, 38), Vector2(fx + 98, 46), Vector2(fx + 8, 76)]), col)
-		draw_string(font, Vector2(fx + 12, 64), c.name.left(5), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color.WHITE)
+		var r := 31.0 if idx == 0 else 25.0
+		var at := Vector2(x + idx * 62, 63)
+		draw_circle(at, r + 4.0, Color(1.0, 0.82, 0.25) if idx == 0 else Color(0.96, 0.93, 0.85))
+		draw_circle(at, r, Color(0.18, 0.42, 0.82) if c.side == "ally" else Color(0.76, 0.22, 0.16))
+		draw_string(font, at + Vector2(-r, 6), c.name.left(2), HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, 17, Color.WHITE)
 		idx += 1
-	draw_string(font, Vector2(x, 120), "웨이브 %d/%d · 주인공 턴 %d" % [engine.wave_index + 1, engine.waves.size(), engine.hero_turns], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color.WHITE)
-	for c in engine.allies + engine.enemies:
-		_draw_fighter(c)  # v2: 땅 위에 크게 선 캐릭터(정보 칸 아래)
-	_draw_vfx_and_popups()
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	for c in engine.allies + engine.enemies:
-		_draw_slot(c)
-	_draw_companion_cards()
+	draw_string(font, Vector2(872, 56), "웨이브 %d/%d" % [engine.wave_index + 1, engine.waves.size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
+	draw_string(font, Vector2(872, 86), "내 턴 %d" % engine.hero_turns, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color(0.4, 0.28, 0.14))
+
+
+## 아래 왼쪽: 주인공 상태 + 동행 동료
+func _draw_party() -> void:
+	if engine.allies.is_empty():
+		return
+	var hero: Combatant = engine.allies[0]
+	var o := PARTY_PANEL.position
+	var ink := Color(0.17, 0.11, 0.05)
+	var face := Assets.tex("res://assets/portraits/hud/hero_%s.png" % GameState.class_id)
+	if face == null:
+		face = Assets.tex("res://assets/portraits/hero_%s.png" % GameState.class_id)
+	var box := Rect2(o + Vector2(34, 32), Vector2(78, 78))
+	draw_rect(box, Color(0.36, 0.66, 0.66))
+	if face:
+		var side := minf(face.get_width(), face.get_height())
+		draw_texture_rect_region(face, box, Rect2((face.get_width() - side) / 2.0, 0, side, side))
+	draw_string(font, o + Vector2(126, 62), hero.name, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, ink)
+	draw_string(font, o + Vector2(126, 96), "공격 %d · 방어 %d" % [int(hero.atk()), int(hero.defense())], HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color(0.36, 0.25, 0.12))
+	draw_string(font, o + Vector2(34, 148), "체력", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
+	var hp := Rect2(o + Vector2(104, 128), Vector2(340, 26))
+	draw_rect(hp, Color(0.45, 0.36, 0.26))
+	draw_rect(Rect2(hp.position, Vector2(hp.size.x * hero.hp_ratio(), hp.size.y)), Color(0.84, 0.24, 0.17))
+	draw_rect(hp, ink, false, 2.0)
+	draw_string(font, hp.position + Vector2(0, 20), "%d / %d" % [int(hero.hp), int(hero.max_hp)], HORIZONTAL_ALIGNMENT_CENTER, hp.size.x, 18, Color.WHITE)
+	draw_string(font, o + Vector2(34, 188), "행동력", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
+	for i in hero.ap_max:
+		var at := o + Vector2(118 + i * minf(36.0, 330.0 / maxf(1.0, hero.ap_max)), 181)
+		draw_circle(at, 13.0, ink)
+		draw_circle(at, 10.0, Color(1.0, 0.71, 0.16) if i < hero.ap else Color(0.9, 0.85, 0.73))
+	if GameState.party.is_empty():
+		draw_string(font, o + Vector2(34, 238), "동행 동료 없음", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color(0.45, 0.35, 0.22))
+		return
+	draw_string(font, o + Vector2(34, 222), "동행 동료 (행동력 +%d/턴)" % (hero.ap_regen - int(DataDB.overview.get("battle", {}).get("ap", {}).get("per_turn", 2))), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0.45, 0.25, 0.08))
+	var n := 0
+	for cid in GameState.party:
+		var c := String(cid)
+		var r := Rect2(o + Vector2(32 + (n % 2) * 212, 232 + (n / 2) * 34), Vector2(206, 31))
+		var acted := hero.used_comp.has(c)
+		draw_rect(r, Color(1.0, 0.97, 0.89) if not acted else Color(0.72, 0.68, 0.6))
+		draw_rect(r, Color(0.79, 0.6, 0.31), false, 2.0)
+		var pt := Assets.portrait(c)
+		if pt:
+			draw_texture_rect(pt, Rect2(r.position + Vector2(3, 2), Vector2(27, 27)), false)
+		var star := int(GameState.companions.get(c, {}).get("star", 1))
+		draw_string(font, r.position + Vector2(34, 22), "%s ★%d%s" % [DataDB.display_name(c), star, " 완료" if acted else ""], HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 38, 17, ink)
+		n += 1
 
 
 var _panel_style: StyleBox
+var _order_style: StyleBox
+var _used_top: Dictionary = {}  ## 그림 id -> 위쪽 빈 부분 비율
+const PLATE := Vector2(236, 82)
 var _timeline: Array = []
 var _timeline_dirty := true
 
@@ -724,10 +860,11 @@ func _get_fx(uid: int) -> Dictionary:
 
 func _fighter_center(c: Combatant) -> Vector2:
 	if c == null or engine == null:
-		return Vector2(480.0, GROUND_Y)
+		return Vector2(760.0, GROUND_Y)
 	var list := engine.allies if c.side == "ally" else engine.enemies
 	var i := maxi(0, list.find(c))
-	var cx := (330.0 - i * 140.0) if c.side == "ally" else (640.0 + i * 150.0)
+	var gap := minf(280.0, 700.0 / maxf(1.0, engine.enemies.size() - 1.0))
+	var cx := (440.0 - i * 190.0) if c.side == "ally" else (1090.0 + i * gap)
 	return Vector2(cx, GROUND_Y)
 
 
@@ -735,6 +872,9 @@ func _on_action_performed(info: Dictionary) -> void:
 	var actor: Combatant = info.get("actor")
 	if actor == null:
 		return
+	var used := String(info.get("skill_id", ""))
+	if actor.comp_skills.has(used):
+		_play_skill_cutin(String(actor.comp_skills[used].get("cid", "")), String(info.get("skill_name", "")))
 	var kind := String(info.get("kind", "attack"))
 	var elem := String(info.get("element", "weapon"))
 	var afx := _get_fx(actor.uid)
@@ -825,6 +965,21 @@ func _draw_vfx_and_popups() -> void:
 
 const GROUND_Y := 600.0  ## 캐릭터 발 위치(전투 배경 흙길 높이)
 const FIGHTER_H := 230.0
+const PIXEL_H := 256.0  ## 도트(128px) 캐릭터는 정확히 2배
+var _pixel_cache: Dictionary = {}  ## 원본 경로 -> 2배 확대본(흐려지지 않게)
+
+
+func _pixel_x2(src: Texture2D) -> Texture2D:
+	var key := src.resource_path
+	if not _pixel_cache.has(key):
+		var img := src.get_image()
+		if img.is_compressed():
+			img.decompress()
+		img.resize(img.get_width() * 2, img.get_height() * 2, Image.INTERPOLATE_NEAREST)
+		var big := ImageTexture.create_from_image(img)
+		big.set_meta("pixel", true)
+		_pixel_cache[key] = big
+	return _pixel_cache[key]
 
 
 ## 전투 캐릭터 그림: 주인공 = 필드 걷기/공격 도트, 적 = 도트/고화질 초상
@@ -833,14 +988,14 @@ func _fighter_tex(c: Combatant, pose: String = "idle") -> Texture2D:
 		if pose == "attack":
 			var atk := Assets.sprite_sheet("hero_" + GameState.class_id, "attack")
 			if atk:
-				return atk
+				return _pixel_x2(atk)
 		var sheet := Assets.sprite_sheet("hero_" + GameState.class_id, "idle")
 		if sheet:
-			return sheet
+			return _pixel_x2(sheet)
 	# 적·보스 세트: 전투 = 도트(characters/<id>/idle.png), 보스전 대화 = 일러스트(portraits/boss/<id>.png)
 	var px := Assets.sprite_sheet(c.id, "idle")
 	if px:
-		return px
+		return _pixel_x2(px) if px.get_height() <= 128 else px
 	return Assets.boss_art(c.id)
 
 
@@ -853,14 +1008,15 @@ func _draw_fighter(c: Combatant) -> void:
 	var list := engine.allies if c.side == "ally" else engine.enemies
 	var i := list.find(c)
 	var ts := tex.get_size()
-	var h := FIGHTER_H * (1.25 if c.is_boss() else 1.0)
+	var pixel := tex.has_meta("pixel")
+	var h := (PIXEL_H if pixel else FIGHTER_H) * (1.25 if c.is_boss() else 1.0)
 	var w := h * ts.x / ts.y
 	var breath := sin(Time.get_ticks_msec() / 280.0 + float(i) * 1.1) if c.is_alive() else 0.0
 	var sx := float(st["sx"]) * (1.0 - breath * 0.015)
 	var sy := float(st["sy"]) * (1.0 + breath * 0.025)
 	var shake_x := (randf_range(-6.0, 6.0) if float(st["shake"]) > 0.0 else 0.0)
 	var pos_foot := base + Vector2(float(st["ox"]) + shake_x, float(st["oy"]))
-	draw_ellipse_shadow(Vector2(base.x + float(st["ox"]) * 0.5, GROUND_Y), w * 0.4 * sx)
+	draw_ellipse_shadow(Vector2(base.x + float(st["ox"]) * 0.5, GROUND_Y), w * (0.3 if pixel else 0.4) * sx)
 
 	var dw := w * sx
 	var dh := h * sy
@@ -892,50 +1048,31 @@ func draw_ellipse_shadow(center: Vector2, rx: float) -> void:
 	draw_colored_polygon(_shadow_pts, Color(0, 0, 0, 0.25))
 
 
-## 동행 동료 카드(전장에 서지 않음): 스킬 제공·이번 턴 행동 여부
-func _draw_companion_cards() -> void:
-	if engine.allies.is_empty():
-		return
-	var hero: Combatant = engine.allies[0]
-	var y := LEFT_PANEL.end.y - 40 - GameState.party.size() * 50.0
-	draw_string(font, Vector2(LEFT_PANEL.position.x + 36, y - 8), "동행 동료 (스킬·지식 합산 · AP +%d/턴)" % (hero.ap_regen - int(DataDB.overview.get("battle", {}).get("ap", {}).get("per_turn", 2))), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.45, 0.25, 0.08))
-	for cid in GameState.party:
-		var c := String(cid)
-		var r := Rect2(LEFT_PANEL.position.x + 36, y, LEFT_PANEL.size.x - 72, 44)
-		var acted := hero.used_comp.has(c)
-		draw_rect(r, Color(0.18, 0.2, 0.28) if not acted else Color(0.12, 0.12, 0.14))
-		var pt := Assets.portrait(c)
-		if pt:
-			draw_texture_rect(pt, Rect2(r.position + Vector2(3, 3), Vector2(38, 38)), false)
-		var star := int(GameState.companions.get(c, {}).get("star", 1))
-		draw_string(font, r.position + Vector2(48, 27), "%s ★%d %s" % [DataDB.display_name(c), star, "· 행동 완료" if acted else ""], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.95, 0.95, 0.9) if not acted else Color(0.6, 0.6, 0.6))
-		y += 50
-
-
+## 캐릭터 머리 위: 이름·속성·상태 / 체력 / 행동 게이지 / 숫자
 func _draw_slot(c: Combatant) -> void:
-	var r := _slot_rect(c)
-	var base := Color(0.2, 0.25, 0.35) if c.side == "ally" else Color(0.35, 0.18, 0.16)
+	var r := _plate_rect(c)
+	var base := Color(0.12, 0.17, 0.28) if c.side == "ally" else Color(0.27, 0.12, 0.1)
 	if not c.is_alive():
 		base = Color(0.15, 0.15, 0.15)
-	draw_rect(r, Color(base.r, base.g, base.b, 0.82))  # v2: 큰 캐릭터 그림이 아래에 있으므로 정보 칸만 반투명으로
+	draw_rect(r, Color(base.r, base.g, base.b, 0.8))
 	if c == current:
 		draw_rect(r, Color(1, 0.9, 0.3), false, 4)
 	elif c == selected_target:
-		draw_rect(r, Color(0.4, 1, 0.6), false, 3)
-	draw_string(font, r.position + Vector2(10, 24), ("【보스】" if c.is_boss() else "") + c.name + " [%s]" % {"yu": "유", "bul": "불", "seon": "선"}.get(c.aff, "무"), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
-	var w := r.size.x - 20
-	draw_rect(Rect2(r.position + Vector2(10, 34), Vector2(w, 12)), Color(0.1, 0.1, 0.1))
-	draw_rect(Rect2(r.position + Vector2(10, 34), Vector2(w * c.hp_ratio(), 12)), Color(0.3, 0.85, 0.35) if c.side == "ally" else Color(0.9, 0.35, 0.3))
-	draw_rect(Rect2(r.position + Vector2(10, 49), Vector2(w * clampf(c.gauge / Balance.gauge_max(), 0, 1), 4)), Color(0.9, 0.8, 0.3))
-	draw_string(font, r.position + Vector2(10, 68), "HP %d/%d  AP %d  ATK %d DEF %d" % [int(c.hp), int(c.max_hp), c.ap, int(c.atk()), int(c.defense())], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.9, 0.9, 0.9))
+		draw_rect(r, Color(0.4, 1, 0.6), false, 4)
+	var w := r.size.x - 16
+	draw_string(font, r.position + Vector2(8, 22), ("【보스】" if c.is_boss() else "") + c.name + " [%s]" % {"yu": "유", "bul": "불", "seon": "선"}.get(c.aff, "무"), HORIZONTAL_ALIGNMENT_LEFT, w, 19, Color.WHITE)
+	draw_rect(Rect2(r.position + Vector2(8, 29), Vector2(w, 12)), Color(0.1, 0.1, 0.1))
+	draw_rect(Rect2(r.position + Vector2(8, 29), Vector2(w * c.hp_ratio(), 12)), Color(0.3, 0.85, 0.35) if c.side == "ally" else Color(0.9, 0.35, 0.3))
+	draw_rect(Rect2(r.position + Vector2(8, 43), Vector2(w * clampf(c.gauge / Balance.gauge_max(), 0, 1), 4)), Color(0.95, 0.82, 0.3))
+	draw_string(font, r.position + Vector2(8, 64), "HP %d/%d · AP %d" % [int(c.hp), int(c.max_hp), c.ap], HORIZONTAL_ALIGNMENT_LEFT, w, 17, Color(0.95, 0.95, 0.95))
 	var flags := PackedStringArray()
 	for sid in c.statuses.keys():
 		flags.append(String(DataDB.status_battle.get(sid, {}).get("name", sid)))
 	if c.taunt_turns > 0: flags.append("도발")
 	if c.enraged: flags.append("격노")
 	if c.atk_mult < 1.0: flags.append("약화")
-	if flags.size() > 0:
-		draw_string(font, r.position + Vector2(r.size.x - 120, 24), " ".join(flags), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 0.8, 0.4))
+	var extra := " ".join(flags) if flags.size() > 0 else "공 %d 방 %d" % [int(c.atk()), int(c.defense())]
+	draw_string(font, r.position + Vector2(8, 79), extra, HORIZONTAL_ALIGNMENT_LEFT, w, 15, Color(1, 0.8, 0.4) if flags.size() > 0 else Color(0.78, 0.78, 0.78))
 
 
 func _clear_bar() -> void:
@@ -943,11 +1080,12 @@ func _clear_bar() -> void:
 		ch.queue_free()
 
 
-func _add_btn(text: String, cb: Callable) -> Button:
+func _add_btn(text: String, cb: Callable, min_size := LIST_BTN, font_size := 21) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(0, 36)
-	b.add_theme_font_size_override("font_size", 14)
+	b.custom_minimum_size = min_size
+	b.clip_text = true
+	b.add_theme_font_size_override("font_size", font_size)
 	b.pressed.connect(cb)
 	bar.add_child(b)
 	return b

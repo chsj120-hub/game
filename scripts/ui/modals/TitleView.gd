@@ -53,7 +53,7 @@ func _ready() -> void:
 	v.add_child(title)
 	var sub := Label.new()
 	sub.text = "1861년 조선 팔도를 걸으며 국가유산을 답사하고, 교역과 설화를 만나는 여정"
-	sub.add_theme_font_size_override("font_size", 18)
+	sub.add_theme_font_size_override("font_size", 23)
 	sub.add_theme_color_override("font_color", Color(0.32, 0.22, 0.12))
 	v.add_child(sub)
 
@@ -92,7 +92,7 @@ func open() -> void:
 		_add_btn("★ 다음 회차 시작 (NG+ · 계승 %d점)" % int(meta.get("legacy_points", 0)), "누적 %d회 완결 · 가보·특전 선택" % int(meta.get("cycles_cleared", 1)), func(): ngplus_pressed.emit())
 	var h1 := Label.new()
 	h1.text = "── 인물 시나리오"
-	h1.add_theme_font_size_override("font_size", 17)
+	h1.add_theme_font_size_override("font_size", 22)
 	list_box.add_child(h1)
 	for sc in DataDB.table("23_tutorial.json", "scenarios"):
 		var cls := String(sc["class"])
@@ -100,7 +100,7 @@ func open() -> void:
 		_add_btn("★ %s" % sc["name"], String(sc.get("desc", "")), func(): new_game_pressed.emit(cls, sid))
 	var h2 := Label.new()
 	h2.text = "── 본편: 한양에서 시작 (직업 선택)"
-	h2.add_theme_font_size_override("font_size", 17)
+	h2.add_theme_font_size_override("font_size", 22)
 	list_box.add_child(h2)
 	for c in DataDB.table("19_classes_knowledge.json", "classes"):
 		var cid := String(c["id"])
@@ -111,9 +111,11 @@ func open() -> void:
 
 func _add_btn(text: String, hint: String, cb: Callable) -> void:
 	var b := Button.new()
-	b.text = text + ("" if hint == "" else "   — " + hint)
+	b.text = text + ("" if hint == "" else "\n" + hint)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(880, 52)
-	b.add_theme_font_size_override("font_size", 17)
+	b.theme_type_variation = "ListButton"  # 두 줄 설명은 나무판 대신 줄 모양이 읽기 좋음
+	b.custom_minimum_size = Vector2(860, 64)
+	b.add_theme_font_size_override("font_size", 22)
 	b.pressed.connect(cb)
 	list_box.add_child(b)

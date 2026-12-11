@@ -36,7 +36,7 @@ func _show() -> void:
 		b.text = "%d. %s" % [i + 1, q["options"][order[i]]]
 		b.position = Vector2(80, 260 + i * 64)
 		b.custom_minimum_size = Vector2(760, 52)
-		b.add_theme_font_size_override("font_size", 22)
+		b.add_theme_font_size_override("font_size", 25)
 		b.pressed.connect(_pick.bind(order[i]))
 		add_child(b)
 		buttons.append(b)
@@ -75,4 +75,4 @@ func _input(ev: InputEvent) -> void:  # [M9] 보기 버튼에 포커스가 있�
 func _draw_game() -> void:
 	if qi < questions.size():
 		draw_string(font, Vector2(80, 210), "문항 %d — %s" % [qi + 1, questions[qi]["q"]], HORIZONTAL_ALIGNMENT_LEFT, size.x - 160, 26, Color(1, 0.95, 0.8))
-	draw_string(font, Vector2(80, size.y - 40), "정답 %d/%d   %s" % [correct, need, feedback], HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(0.9, 0.9, 0.6))
+	draw_string(font, Vector2(80, size.y - 40), "정답 %d/%d   %s" % [correct, need, feedback], HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color(0.9, 0.9, 0.6))

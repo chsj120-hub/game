@@ -44,13 +44,13 @@ func _ready() -> void:
 	title_lbl.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 	hv.add_child(title_lbl)
 	sub_lbl = Label.new()
-	sub_lbl.add_theme_font_size_override("font_size", 17)
+	sub_lbl.add_theme_font_size_override("font_size", 22)
 	sub_lbl.add_theme_color_override("font_color", Color(0.35, 0.22, 0.1))
 	hv.add_child(sub_lbl)
 	desc_lbl = Label.new()
 	desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc_lbl.custom_minimum_size = Vector2(1280, 62)
-	desc_lbl.add_theme_font_size_override("font_size", 17)
+	desc_lbl.add_theme_font_size_override("font_size", 22)
 	v.add_child(desc_lbl)
 	cards_row = HBoxContainer.new()
 	cards_row.add_theme_constant_override("separation", 16)
@@ -153,27 +153,27 @@ func _add_card(head_txt: String, body_txt: String, btn_txt: String, disabled_rea
 	card.add_child(v)
 	var h := Label.new()
 	h.text = head_txt
-	Assets.title(h, 26)
+	Assets.title(h, 30)
 	h.add_theme_color_override("font_color", accent.darkened(0.2))
 	v.add_child(h)
 	var b := Label.new()
 	b.text = body_txt
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	b.add_theme_font_size_override("font_size", 17)
+	b.add_theme_font_size_override("font_size", 22)
 	v.add_child(b)
 	if disabled_reason != "":
 		var r := Label.new()
 		r.text = "✕ " + disabled_reason
 		r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		r.add_theme_font_size_override("font_size", 14)
+		r.add_theme_font_size_override("font_size", 19)
 		r.add_theme_color_override("font_color", Color(0.7, 0.18, 0.15))
 		v.add_child(r)
 	var btn := Button.new()
 	btn.text = btn_txt
 	btn.disabled = disabled_reason != ""
 	btn.custom_minimum_size = Vector2(0, 48)
-	btn.add_theme_font_size_override("font_size", 18)
+	btn.add_theme_font_size_override("font_size", 23)
 	btn.pressed.connect(cb)
 	v.add_child(btn)
 	cards_row.add_child(card)

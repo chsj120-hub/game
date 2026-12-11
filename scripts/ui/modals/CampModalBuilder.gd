@@ -1,42 +1,11 @@
 class_name CampModalBuilder
 extends RefCounted
-## 야영 · 밤 활동 · 동료 선물 UI 빌더 (Main.gd 에서 분리).
+## 야영 실행 · 동료 선물 UI (Main.gd 에서 분리). 야영 고르기 화면은 CampView.gd.
 
 
 static func open_camp(main) -> void:
-	var gs := GameState
-	var e := [
-		{"text": "자동 배식 후 활동 고르기", "hint": "가성비·신선도순 자동 섭취", "cb": func(): open_camp_activity(main, "__auto"), "keep": true},
-		{"text": "식사 거르고 야영하기", "hint": "식량 소모 없음", "cb": func(): open_camp_activity(main, "none"), "keep": true},
-		{"text": "모닥불 화로 (요리 · 탕약 달이기)", "hint": "조리서·의서 기반 야외 제작", "cb": func(): CraftModalBuilder.open_craft(main)},
-	]
-	if not gs.party.is_empty() or not gs.companions.is_empty():
-		e.append({"text": "동료에게 선물 건네기", "hint": "선물·특산물로 친밀도 상승 (동료당 일 1회)", "cb": func(): open_gift_menu(main, true), "keep": true})
-	for id in gs.inventory.keys():
-		var r := DataDB.get_row(String(id))
-		var sat := float(r.get("satiety", r.get("effect", {}).get("satiety", 0)))
-		if sat <= 0 or String(r.get("kind", "")) == "staple":
-			continue
-		var fid := String(id)
-		e.append({"text": "%s ×%d 먹기 (포만 +%.0f)" % [gs.item_display_name(fid), int(gs.inventory[id]), sat],
-			"icon": Assets.any_icon(fid), "cb": func(): open_camp_activity(main, fid), "keep": true})
-	main.open_menu("야영 — 식량 선택", e)
-
-
-static func open_camp_activity(main, food_choice: String) -> void:
-	var gs := GameState
-	var act_done := int(gs.daily_limits.get("camp_act", -1)) == gs.day()
-	var e := [
-		{"text": "일반 야영 휴식", "hint": "피로 회복 · 동행 친밀도 +3", "cb": func(): exec_camp(food_choice, "rest")},
-		{"text": "풍류 가무 공연 (일 1회)", "disabled": act_done,
-			"hint": "오늘 활동 완료" if act_done else "예+28 · 친밀도 추가 상승 · 풍류명인 사기 보너스", "cb": func(): exec_camp(food_choice, "perform")},
-		{"text": "선도 야영 명상 (일 1회)", "disabled": act_done,
-			"hint": "오늘 활동 완료" if act_done else "선+25 · 피로 8 추가 회복 (상한 7랭크)", "cb": func(): exec_camp(food_choice, "meditate")},
-		{"text": "행장 수선 손질 (일 1회)", "disabled": act_done,
-			"hint": "오늘 활동 완료" if act_done else "공+16 · 장착 행장 내구도 +15%", "cb": func(): exec_camp(food_choice, "tinker")},
-		{"text": "모닥불 화로 열기 (요리·탕약)", "hint": "제작 목록으로 이동", "cb": func(): CraftModalBuilder.open_craft(main)},
-	]
-	main.open_menu("야영 — 밤 활동 선택", e)
+	main._close_all_modals()
+	main.camp_view.open()
 
 
 static func exec_camp(food_choice: String, activity: String) -> void:

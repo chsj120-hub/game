@@ -135,4 +135,4 @@ func apply(key: String) -> void:
 				get_tree().root.content_scale_factor = 1.0
 			for th in [ThemeDB.get_default_theme(), get_tree().root.theme if get_tree() else null]:
 				if th:
-					th.default_font_size = int(round(16 * sc))
+					th.default_font_size = int(round(21 * sc))

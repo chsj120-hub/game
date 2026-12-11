@@ -31,18 +31,29 @@ void fragment() {
 	else if (weather == 2) tint *= 0.66;
 	else if (weather == 3) tint = mix(tint, vec3(0.92, 0.95, 1.0), 0.35);
 
-	float mist_base = (weather == 4) ? 0.36 : ((weather == 1 || weather == 2) ? 0.10 : 0.0);
-	float mist = mist_base > 0.0 ? mist_base + 0.20 * noise(ua * 2.5 + vec2(t * 0.04, 0.0)) * (weather == 4 ? 1.0 : 0.35) : 0.0;
-	// 하단보다 지평선 부근이 살짝 깊어지는 대기 원근감
-	float horizon_haze = smoothstep(0.35, 0.95, UV.y) * (weather == 4 ? 0.25 : 0.06);
+	// 도트 크기(2px)로 끊어서 계산
+	vec2 pix = floor(UV * vec2(960.0, 360.0)) / vec2(960.0, 360.0);
+	vec2 pa = vec2(pix.x * aspect, pix.y);
+	float dither = mod(floor(UV.x * 960.0) + floor(UV.y * 360.0), 2.0) * 0.5;
+	float mist = 0.0;
+	if (weather == 4) {
+		// 안개: 서로 다른 속도로 흐르는 띠 세 겹. 아래 지평선일수록 짙다
+		float a1 = noise(vec2(pa.x * 2.2 - t * 0.09, pa.y * 9.0));
+		float a2 = noise(vec2(pa.x * 3.6 + t * 0.05, pa.y * 15.0 + 4.0));
+		float band = smoothstep(0.30, 0.95, a1 * 0.65 + a2 * 0.45);
+		float low = smoothstep(0.15, 0.68, pix.y) * (1.0 - 0.45 * smoothstep(0.80, 1.0, pix.y));
+		mist = 0.12 + low * (0.22 + 0.42 * band);
+		mist = floor(mist * 14.0 + dither) / 14.0;
+	} else if (weather == 1 || weather == 2) {
+		mist = 0.10 + 0.07 * noise(pa * 2.5 + vec2(t * 0.04, 0.0));
+	}
 
 	vec3 night_col = vec3(0.05, 0.08, 0.20);
 	vec3 col = mix(tint, vec3(0.84, 0.87, 0.90), clamp(mist, 0.0, 0.85));
-	col = mix(col, night_col, night * 0.82);
+	col = mix(col, night_col, night * 0.7);
 
 	float alpha = 0.08 * intensity;
-	alpha = max(alpha, mist * 0.85);
-	alpha = max(alpha, horizon_haze * intensity);
-	alpha = max(alpha, night * 0.48);
+	alpha = max(alpha, mist);
+	alpha = max(alpha, night * 0.22);
 	COLOR = vec4(col, clamp(alpha, 0.0, 0.72));
 }

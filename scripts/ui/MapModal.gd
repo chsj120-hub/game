@@ -13,6 +13,13 @@ signal free_travel_requested(pts: PackedVector2Array, dest_node: String)  ## 자
 
 var traveler: TravelController
 var font: Font
+const OPEN_ZOOM := 2.0        ## 지도를 열 때 배율(현재 위치 중심)
+const NAMES_ZOOM := 1.5       ## 이보다 작게 보면 도시·역참·목적지 이름만
+const FOG_RADIUS := 520.0     ## 가 본 거점 둘레 안개가 걷히는 반경(지도 px)
+const FOG_CELL := 16.0
+const FOG_COLOR := Color(0.90, 0.83, 0.66, 0.88)  ## 아직 안 가 본 곳 = 빈 한지
+var _fog_tex: ImageTexture
+var _fog_key := ""
 var zoom := 1.0
 var pan := Vector2.ZERO
 var dragging := false
@@ -29,6 +36,12 @@ var filter_mode := "all"   ## all | heritage | quest | market
 var filter_btn: Button
 var buttons: HBoxContainer
 var info: Label
+var card: PanelContainer      ## 목적지 카드(고르면 오른쪽에 뜸)
+var card_title: Label
+var card_body: Label
+var card_go: Button
+var _card_key := ""
+var _labels: Array = []       ## 이번 프레임에 그릴 이름표 [우선순위, 위치, 이름, 꼬리표, 꼬리표색]
 
 
 func _ready() -> void:
@@ -36,12 +49,12 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	buttons = HBoxContainer.new()
-	buttons.position = Vector2(20, 1020)
+	buttons.position = Vector2(20, 1014)
 	buttons.add_theme_constant_override("separation", 10)
 	add_child(buttons)
 	info = Label.new()
-	info.position = Vector2(20, 975)
-	info.add_theme_font_size_override("font_size", 22)
+	info.position = Vector2(20, 972)
+	info.add_theme_font_size_override("font_size", 25)
 	info.add_theme_color_override("font_color", Color(1, 0.9, 0.65))  # 어두운 아래 띠 위 밝은 글씨
 	add_child(info)
 	_btn("행군 시작 ▶", _go)
@@ -50,6 +63,7 @@ func _ready() -> void:
 	filter_btn = _btn("필터: 전체", _cycle_filter)
 	_btn("현 위치로", _center_here)
 	_btn("닫기 (M)", close)
+	_build_card()
 	GameState.stats_changed.connect(_on_state_changed)
 	close()
 
@@ -57,11 +71,74 @@ func _ready() -> void:
 func _btn(text: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(200, 44)
-	b.add_theme_font_size_override("font_size", 18)
+	b.custom_minimum_size = Vector2(240, 56)
+	b.add_theme_font_size_override("font_size", 23)
 	b.pressed.connect(cb)
 	buttons.add_child(b)
 	return b
+
+
+func _build_card() -> void:
+	card = PanelContainer.new()
+	card.position = Vector2(1440, 90)
+	card.custom_minimum_size = Vector2(450, 0)
+	card.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 14)
+	card.add_child(v)
+	card_title = Label.new()
+	Assets.title(card_title, 40)
+	card_title.add_theme_color_override("font_color", Color(0.42, 0.18, 0.04))
+	card_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	card_title.custom_minimum_size = Vector2(350, 0)
+	v.add_child(card_title)
+	card_body = Label.new()
+	card_body.add_theme_font_size_override("font_size", 24)
+	card_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	card_body.custom_minimum_size = Vector2(350, 0)
+	v.add_child(card_body)
+	card_go = Button.new()
+	card_go.text = "여기로 가기 ▶"
+	card_go.custom_minimum_size = Vector2(350, 84)
+	card_go.add_theme_font_size_override("font_size", 32)
+	card_go.pressed.connect(_go)
+	v.add_child(card_go)
+	var cancel := Button.new()
+	cancel.text = "선택 취소"
+	cancel.custom_minimum_size = Vector2(350, 52)
+	cancel.pressed.connect(_clear_dest)
+	v.add_child(cancel)
+	card.hide()
+	add_child(card)
+
+
+func _clear_dest() -> void:
+	dest = ""
+	path = []
+	free_pts = PackedVector2Array()
+	free_target = Vector2.INF
+	info.text = ""
+	_dirty = true
+
+
+## 목적지를 고른 상태면 카드에 이름·거리·시간을 크게 보여 준다(내용은 아래 안내 줄과 같음)
+func _refresh_card() -> void:
+	var has: bool = not overworld and (free_pts.size() >= 2 or (dest != "" and not path.is_empty()))
+	var key := "%s|%s|%s" % [has, dest, info.text]
+	if key == _card_key:
+		return
+	_card_key = key
+	card.visible = has
+	if not has:
+		return
+	var parts := info.text.split(" │ ")
+	card_title.text = DataDB.display_name(dest) if dest != "" else parts[0].trim_prefix("목적지 ")
+	var body := PackedStringArray()
+	for i in range(1, parts.size()):
+		if not parts[i].begins_with("오른쪽 클릭"):
+			body.append(parts[i])
+	card_body.text = "\n".join(body)
+	card.reset_size()
 
 
 func _cycle_filter() -> void:
@@ -130,12 +207,23 @@ func _ow_screen(region_id: String) -> Vector2:
 
 
 func _center_here() -> void:
-	zoom = 1.0
+	zoom = float(DataDB.overview.get("movement", {}).get("open_zoom", OPEN_ZOOM))
 	region_view = GameState.current_region
 	var here := traveler.pos if traveler and traveler.moving else GameState.here_pos()
 	pan = size / 2.0 - here * _base_scale() * zoom
-	pan.y = minf(pan.y, 20)
+	_clamp_pan()
 	_dirty = true
+
+
+## 확대한 지도가 화면 밖 빈 곳을 보이지 않게(지도가 화면보다 작은 축은 가운데)
+func _clamp_pan() -> void:
+	var m := _map_size() * _base_scale() * zoom
+	var view := Vector2(size.x, size.y - 120)
+	for axis in 2:
+		if m[axis] <= view[axis]:
+			pan[axis] = (view[axis] - m[axis]) / 2.0
+		else:
+			pan[axis] = clampf(pan[axis], view[axis] - m[axis], 0.0)
 
 
 func _toggle_ow() -> void:
@@ -195,6 +283,7 @@ func _visible_nodes() -> Array:  # [P4] 매 프레임 필터링 대신 키(권�
 
 
 func _process(delta: float) -> void:
+	_refresh_card()
 	var need_anim := (not path.is_empty()) or (free_pts.size() >= 2) or (traveler != null and traveler.moving)
 	if need_anim:
 		t += delta
@@ -212,6 +301,7 @@ func _gui_input(ev: InputEvent) -> void:
 			var before := _to_map(ev.position)
 			zoom = clampf(zoom * (1.1 if ev.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.1), float(z[0]), float(z[1]))
 			pan = ev.position - before * _base_scale() * zoom
+			_clamp_pan()
 			_dirty = true
 			accept_event()
 		elif ev.button_index == MOUSE_BUTTON_RIGHT and ev.pressed and not overworld:
@@ -231,6 +321,7 @@ func _gui_input(ev: InputEvent) -> void:
 	elif ev is InputEventMouseMotion:
 		if dragging and not overworld:
 			pan += ev.relative
+			_clamp_pan()
 			drag_moved += ev.relative.length()
 			_dirty = true
 		var prev_snap := snap_node
@@ -255,7 +346,7 @@ func _update_snap(mp: Vector2) -> void:
 func _click(mp: Vector2) -> void:
 	if overworld:
 		for r in DataDB.regions():
-			if _ow_screen(r["id"]).distance_to(mp) < 22:
+			if _ow_screen(r["id"]).distance_to(mp) < 36:
 				region_view = String(r["id"])
 				overworld = false
 				_select(String(r["hub"]))
@@ -313,6 +404,7 @@ func _preview_free(target: Vector2, nid: String) -> void:
 
 func _center_on(nid: String) -> void:
 	pan = size / 2.0 - DataDB.node_pos(nid) * _base_scale() * zoom
+	_clamp_pan()
 	_dirty = true
 
 
@@ -384,6 +476,10 @@ func _draw_overworld() -> void:
 			if String(r["id"]) < String(nb):
 				draw_line(_ow_screen(r["id"]), _ow_screen(nb), Color(0.6, 0.45, 0.3), 2)
 	var boom_regs := _get_boom_regions()
+	var used: Array[Rect2] = []
+	for r in DataDB.regions():
+		used.append(Rect2(_ow_screen(r["id"]) - Vector2(16, 16), Vector2(32, 32)))
+	var mouse := get_local_mouse_position()
 	for r in DataDB.regions():
 		var p := _ow_screen(r["id"])
 		var cur: bool = r["id"] == GameState.current_region
@@ -391,8 +487,20 @@ func _draw_overworld() -> void:
 		draw_circle(p, 16, Color(0.85, 0.2, 0.15) if cur else Color(0.3, 0.22, 0.15))
 		if boom:
 			draw_arc(p, 21, 0, TAU, 24, Color(1.0, 0.82, 0.2), 3)
-		draw_string(font, p + Vector2(20, 7), "%s (쌀 %d냥)%s" % [r["name"], int(r["rice_price"]), " ★장시/시세" if boom else ""], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 0.9, 0.7))
-	draw_string(font, Vector2(30, 40), "전국 지도 — 권역을 클릭하면 그 권역 대표 거점으로 경로를 잡습니다", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color.WHITE)
+		# 쌀값은 현재 권역·장시 권역·마우스를 올린 곳만 — 모두 쓰면 이름이 겹쳐 못 읽음
+		var detail: bool = cur or boom or p.distance_to(mouse) < 36.0
+		var label := String(r["name"]) + (" · 쌀 %d냥" % int(r["rice_price"]) if detail else "") + (" ★장시" if boom else "")
+		var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x
+		var spot := p + Vector2(22, 8)
+		for off in [Vector2(22, 8), Vector2(-w - 22, 8), Vector2(10, -22), Vector2(10, 40), Vector2(-w - 10, -22), Vector2(-w - 10, 40)]:
+			var q := Rect2(p + off + Vector2(0, -22), Vector2(w, 28))
+			if not used.any(func(u: Rect2): return u.intersects(q)):
+				spot = p + off
+				break
+		used.append(Rect2(spot + Vector2(0, -22), Vector2(w, 28)))
+		draw_string_outline(font, spot, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 23, 8, Color(0.15, 0.08, 0.02, 0.95))
+		draw_string(font, spot, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 23, Color(1, 0.93, 0.75))
+	draw_string(font, Vector2(30, 40), "전국 지도 — 권역을 클릭하면 그 권역 대표 거점으로 경로를 잡습니다", HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color.WHITE)
 
 
 func _draw_region() -> void:
@@ -410,14 +518,17 @@ func _draw_region() -> void:
 			draw_line(Vector2(gx, tl.y), Vector2(gx, br.y), Color(0.6, 0.5, 0.35, 0.18))
 			if i < 11:
 				draw_line(Vector2(tl.x, gy), Vector2(br.x, gy), Color(0.6, 0.5, 0.35, 0.18))
+	var fog := _fog_texture()
+	if fog:
+		draw_texture_rect(fog, Rect2(tl, br - tl), false)
 	var vis := {}
 	for n in _visible_nodes():
 		vis[n["id"]] = n
 	for e in DataDB.edges_in(region_view):  # 권역 색인(전체 900여 간선을 매 프레임 훑지 않음)
 		if vis.has(e["a"]) and vis.has(e["b"]):
-			var col: Color = {"road": Color(0.15, 0.1, 0.05), "mountain": Color(0.35, 0.25, 0.1), "water": Color(0.2, 0.35, 0.7), "trail": Color(0.4, 0.3, 0.2)}.get(String(e["terrain"]), Color.BLACK)
-			col.a = 0.22  # v2 자유 이동: 옛 길(간선)은 참고용으로 희미하게
-			draw_line(_to_screen(DataDB.node_pos(e["a"])), _to_screen(DataDB.node_pos(e["b"])), col, 2.0)
+			var col: Color = {"road": Color(0.28, 0.14, 0.06), "mountain": Color(0.45, 0.28, 0.1), "water": Color(0.1, 0.3, 0.65), "trail": Color(0.45, 0.32, 0.2)}.get(String(e["terrain"]), Color.BLACK)
+			col.a = 0.55  # 자유 이동: 옛 길은 참고용 점선
+			_draw_road(DataDB.node_pos(e["a"]), DataDB.node_pos(e["b"]), col)
 	# 강 건널 곳(다리·나루·여울목) — 강은 여기서만 건넘
 	for cr in FreePath.crossings(region_view):
 		var cp := _to_screen(cr["pos"])
@@ -431,10 +542,10 @@ func _draw_region() -> void:
 		draw_rect(Rect2(cp - Vector2(13, 6), Vector2(26, 12)), kc)
 		draw_rect(Rect2(cp - Vector2(13, 6), Vector2(26, 12)), Color(0.15, 0.08, 0.02), false, 2.0)
 		if nm != "":
-			draw_string_outline(font, cp + Vector2(-30, -12), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 4, Color(0.1, 0.06, 0.02))
-			draw_string(font, cp + Vector2(-30, -12), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 0.95, 0.8))
+			draw_string_outline(font, cp + Vector2(-30, -12), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, 4, Color(0.1, 0.06, 0.02))
+			draw_string(font, cp + Vector2(-30, -12), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color(1, 0.95, 0.8))
 		elif zoom >= 1.4:
-			draw_string(font, cp + Vector2(-14, -10), String(cr["kind"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 0.95, 0.8))
+			draw_string(font, cp + Vector2(-14, -10), String(cr["kind"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color(1, 0.95, 0.8))
 	# 경로 미리보기: 주황 펄스 점선
 	var pulse := 0.6 + 0.4 * sin(t * 5.0)
 	for leg in path:
@@ -470,7 +581,7 @@ func _draw_region() -> void:
 		else:
 			draw_circle(p, 9 * clampf(zoom, 1, 1.6), col)
 		if n.get("hidden", false):
-			draw_string(font, p + Vector2(-5, -12), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 1, 0.5))
+			draw_string(font, p + Vector2(-5, -12), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color(1, 1, 0.5))
 		if n["id"] in targets:
 			draw_arc(p, 16 + sin(t * 4.0) * 2.0, 0, TAU, 24, Color(1, 0.8, 0.1), 3)
 		if filter_mode == "heritage":
@@ -489,22 +600,28 @@ func _draw_region() -> void:
 				draw_arc(p, 22, 0, TAU, 24, Color(0.95, 0.78, 0.2), 3)
 		if n["id"] == dest:
 			draw_arc(p, 20, 0, TAU, 24, Color(1, 0.5, 0.1), 3)
-		if zoom >= 0.9 or String(n["type"]) == "city" or n["id"] == snap_node:  # v2: 이름은 늘 보이게, 흰 테두리 글씨
-			var nm := String(n["name"])
-			var lp := p + Vector2(-nm.length() * 8.0, 26)
-			draw_string_outline(font, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, 6, Color(1, 1, 1, 0.95))
-			draw_string(font, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(0.15, 0.1, 0.05))
-		if n.has("crossing"):  # v3 실제 나루·다리: 이름 아래 작은 표찰(강은 여기서만 건넘)
-			var ck := String(n["crossing"].get("kind", ""))
-			if not _bridge_event(String(n["id"])).is_empty():
-				ck = "배다리"
-			var tag := "%s · %s" % [ck, String(n["crossing"].get("river", ""))]
-			var tp := p + Vector2(-tag.length() * 6.5, 46)
-			var tc: Color = Color(0.15, 0.4, 0.75) if ck == "나루" else Color(0.55, 0.35, 0.15)
-			draw_rect(Rect2(tp + Vector2(-6, -15), Vector2(tag.length() * 13.0 + 12, 20)), tc)
-			draw_string(font, tp, tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 0.97, 0.9))
+		var show_name: bool = zoom >= NAMES_ZOOM or String(n["type"]) in ["city", "station"] or n["id"] == snap_node or n["id"] == dest or n["id"] in targets
+		if show_name:
+			var tag := ""
+			var tc := Color(0.55, 0.35, 0.15)
+			if n.has("crossing"):  # v3 실제 나루·다리: 이름 아래 작은 표찰(강은 여기서만 건넘)
+				var ck := String(n["crossing"].get("kind", ""))
+				if not _bridge_event(String(n["id"])).is_empty():
+					ck = "배다리"
+				tag = "%s · %s" % [ck, String(n["crossing"].get("river", ""))]
+				if ck == "나루":
+					tc = Color(0.15, 0.4, 0.75)
+			var pri := 3
+			if n["id"] == dest or n["id"] == snap_node:
+				pri = 0
+			elif n["id"] in targets:
+				pri = 1
+			elif String(n["type"]) in ["city", "station"]:
+				pri = 2
+			_labels.append([pri, p, String(n["name"]), tag, tc])
 		if n.has("border_to"):
-			draw_string(font, p + Vector2(12, 24), "→ " + ", ".join(PackedStringArray(n["border_to"].map(func(r): return DataDB.display_name(String(r))))), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.5, 0.1, 0.1))
+			draw_string(font, p + Vector2(12, 24), "→ " + ", ".join(PackedStringArray(n["border_to"].map(func(r): return DataDB.display_name(String(r))))), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0.5, 0.1, 0.1))
+	_draw_labels()
 	var here := traveler.pos if traveler and traveler.moving else GameState.here_pos()
 	if region_view == GameState.current_region:
 		var hp := _to_screen(here)
@@ -514,9 +631,97 @@ func _draw_region() -> void:
 		var sp := _to_screen(DataDB.node_pos(snap_node))
 		draw_line(sp, sp + Vector2(0, -42), Color(0.2, 0.1, 0.05), 3)
 		draw_colored_polygon(PackedVector2Array([sp + Vector2(0, -42), sp + Vector2(26, -34), sp + Vector2(0, -26)]), Color(0.85, 0.15, 0.1))
-		var n2 := DataDB.get_row(snap_node)
-		draw_string(font, sp + Vector2(30, -30), "%s [%s]" % [n2["name"], n2.get("type_label", "")], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0.1, 0.05, 0.0))
-	draw_string(font, Vector2(20, 36), "%s — 줌 %d%% (휠) · 드래그 이동 · 오른쪽 클릭 = 그곳으로 이동 · 왼쪽 클릭 = 경로 보기" % [DataDB.display_name(region_view), int(zoom * 100)], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 0.9, 0.7))
+	var head := "%s  ·  장소를 누르면 목적지  ·  오른쪽 클릭 = 바로 출발  ·  휠 = 확대" % DataDB.display_name(region_view)
+	draw_rect(Rect2(0, 0, size.x, 52), Color(0.1, 0.07, 0.04, 0.85))
+	draw_string_outline(font, Vector2(20, 36), head, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, 8, Color(0.1, 0.06, 0.02, 0.95))
+	draw_string(font, Vector2(20, 36), head, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(1, 0.9, 0.7))
+
+
+## 이름표를 중요한 것부터 놓는다. 아래가 겹치면 아이콘 위에, 그것도 겹치면 생략(마우스를 올리면 맨 먼저 놓임)
+func _draw_labels() -> void:
+	_labels.sort_custom(func(x, y): return x[0] < y[0])
+	var used: Array[Rect2] = []
+	for l in _labels:
+		var p: Vector2 = l[1]
+		var nm: String = l[2]
+		var tag: String = l[3]
+		var fs := 28 if int(l[0]) == 0 else 23
+		var w := font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var tw := font.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x + 12 if tag != "" else 0.0
+		var box := Vector2(maxf(w, tw), fs + 6 + (24 if tag != "" else 0))
+		var r := Rect2(p + Vector2(-box.x / 2.0, 8), box)
+		var free := func(q: Rect2) -> bool: return not used.any(func(u: Rect2): return u.intersects(q))
+		if not free.call(r):
+			r.position.y = p.y - 52 - box.y
+			if not free.call(r) and int(l[0]) > 0:
+				continue
+		used.append(r)
+		var tp := Vector2(p.x - w / 2.0, r.position.y + fs)
+		draw_string_outline(font, tp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 8, Color(1, 1, 1, 0.95))
+		draw_string(font, tp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.15, 0.1, 0.05))
+		if tag != "":
+			var bx := Rect2(Vector2(p.x - tw / 2.0, r.position.y + fs + 7), Vector2(tw, 23))
+			draw_rect(bx, l[4])
+			draw_string(font, bx.position + Vector2(6, 18), tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color(1, 0.97, 0.9))
+	_labels.clear()
+
+
+## 대동여지도처럼 길에 10리마다 눈금(거리를 지도에서 바로 읽음). a·b 는 지도 좌표
+func _draw_road(a: Vector2, b: Vector2, col: Color) -> void:
+	var sa := _to_screen(a)
+	var sb := _to_screen(b)
+	_dashed(sa, sb, col, 2.0, 0.0)
+	var length := a.distance_to(b)
+	var step := 10.0 * float(DataDB.docs.get("regions.json", {}).get("px_per_li", 20.0))
+	if length <= step:
+		return
+	var side := (sb - sa).normalized().orthogonal() * 6.0
+	var d := step
+	while d < length - 20.0:
+		var q := sa.lerp(sb, d / length)
+		draw_line(q - side, q + side, col, 3.0)
+		d += step
+
+
+## 가 본 거점(visited_nodes)과 지금 위치 둘레만 걷힌 안개 그림. 저장 항목을 늘리지 않음
+func _fog_texture() -> ImageTexture:
+	var pts: Array[Vector2] = []
+	for nid in GameState.visited_nodes:
+		if DataDB.region_of_node(String(nid)) == region_view:
+			pts.append(DataDB.node_pos(String(nid)))
+	var count := pts.size()
+	var here := Vector2.INF
+	if region_view == GameState.current_region:
+		here = traveler.pos if traveler and traveler.moving else GameState.here_pos()
+		pts.append(here)
+	var key := "%s|%d|%s" % [region_view, count, str(Vector2i(here / 64.0)) if here != Vector2.INF else "-"]
+	if key == _fog_key and _fog_tex:
+		return _fog_tex
+	_fog_key = key
+	var ms := _map_size()
+	var w := int(ms.x / FOG_CELL)
+	var h := int(ms.y / FOG_CELL)
+	var alpha := PackedFloat32Array()
+	alpha.resize(w * h)
+	alpha.fill(1.0)
+	var rad := FOG_RADIUS / FOG_CELL
+	for p in pts:
+		var c: Vector2 = p / FOG_CELL
+		for y in range(maxi(0, int(c.y - rad)), mini(h, int(c.y + rad) + 1)):
+			for x in range(maxi(0, int(c.x - rad)), mini(w, int(c.x + rad) + 1)):
+				var a := clampf((Vector2(x, y).distance_to(c) / rad - 0.65) / 0.35, 0.0, 1.0)
+				var i := y * w + x
+				if a < alpha[i]:
+					alpha[i] = a
+	var bytes := PackedByteArray()
+	bytes.resize(w * h * 4)
+	for i in w * h:
+		bytes[i * 4] = FOG_COLOR.r8
+		bytes[i * 4 + 1] = FOG_COLOR.g8
+		bytes[i * 4 + 2] = FOG_COLOR.b8
+		bytes[i * 4 + 3] = int(alpha[i] * FOG_COLOR.a8)
+	_fog_tex = ImageTexture.create_from_image(Image.create_from_data(w, h, false, Image.FORMAT_RGBA8, bytes))
+	return _fog_tex
 
 
 func _dashed(a: Vector2, b: Vector2, col: Color, w: float, phase: float) -> void:

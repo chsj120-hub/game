@@ -109,4 +109,4 @@ func _draw_game() -> void:
 		var col := Color(0.6, 0.1, 0.1) if ordered else Color(1, 0.95, 0.5)
 		draw_circle(_pt(i), radius * 0.5, col.lightened(0.4) if hit else col)
 		if ordered:
-			draw_string(font, _pt(i) + Vector2(-8, 8), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color.WHITE)
+			draw_string(font, _pt(i) + Vector2(-8, 8), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color.WHITE)

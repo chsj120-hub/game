@@ -61,7 +61,7 @@ static func create_from_catalog(mg_id: String, overrides: Dictionary = {}) -> Mi
 
 func _ready() -> void:
 	font = (Assets.font_ui if Assets.font_ui else ThemeDB.fallback_font)
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)  # anchors 만 바꾸면 크기가 0으로 남음
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_ALL
 	time_left = time_limit
@@ -105,7 +105,7 @@ func _end(success: bool) -> void:
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.04, 0.03, 0.82))
 	draw_string(font, Vector2(40, 60), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(1, 0.9, 0.6))
-	draw_string(font, Vector2(40, 100), instruction, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(0.9, 0.9, 0.85))
+	draw_string(font, Vector2(40, 100), instruction, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(0.9, 0.9, 0.85))
 	var bar_w := size.x - 80.0
 	draw_rect(Rect2(40, 118, bar_w, 10), Color(0.2, 0.2, 0.2))
 	if time_limit > 0.0:  # [M9] 0 나누기 방지

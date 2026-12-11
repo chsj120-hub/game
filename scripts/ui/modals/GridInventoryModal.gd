@@ -67,7 +67,7 @@ func _ready() -> void:
 	v.add_child(sub)
 	info_lbl = Label.new()
 	info_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info_lbl.add_theme_font_size_override("font_size", 17)
+	info_lbl.add_theme_font_size_override("font_size", 22)
 	sub.add_child(info_lbl)
 	weight_bar = ProgressBar.new()
 	weight_bar.custom_minimum_size = Vector2(280, 22)
@@ -252,7 +252,7 @@ func _add_cell(id: String, text: String, disabled: bool, cb: Callable) -> void:
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.custom_minimum_size = Vector2(420, 74)
 	b.clip_text = true
-	b.add_theme_font_size_override("font_size", 15)
+	b.add_theme_font_size_override("font_size", 20)
 	var ic := Assets.any_icon(id)
 	if ic:
 		b.icon = ic

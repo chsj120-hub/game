@@ -49,7 +49,7 @@ func _apply_fonts() -> void:
 		return
 	var th := Theme.new()
 	th.default_font = font_ui
-	th.default_font_size = 16
+	th.default_font_size = 21
 	_game_theme(th)
 	if font_text:
 		th.set_font("normal_font", "RichTextLabel", font_text)
@@ -399,6 +399,26 @@ func companion_sheet(cid: String, anim: String) -> Texture2D:
 
 func overworld() -> Texture2D:
 	return tex(ROOT + "maps/overworld.png")
+
+
+## "섞기" 테두리(ui/frames/<name>.png). 그림을 모서리 폭(corner)에 맞춰 미리 줄여 둠. 없으면 null
+func frame_style(name: String, corner: int, pad_h: int, pad_v: int) -> StyleBoxTexture:
+	var t := tex(ROOT + "ui/frames/%s.png" % name)
+	if t == null:
+		return null
+	var sb := StyleBoxTexture.new()
+	sb.texture = t
+	sb.set_texture_margin_all(corner)
+	sb.content_margin_left = pad_h
+	sb.content_margin_right = pad_h
+	sb.content_margin_top = pad_v
+	sb.content_margin_bottom = pad_v
+	return sb
+
+
+## 건물 아이콘(ui/fac/<name>.png)
+func fac_icon(name: String) -> Texture2D:
+	return tex(ROOT + "ui/fac/%s.png" % name) if name != "" else null
 
 
 ## 9-패치 패널 (없으면 StyleBoxFlat 대체)

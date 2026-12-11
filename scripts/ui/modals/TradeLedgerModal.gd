@@ -63,7 +63,7 @@ func _ready() -> void:
 		_tab_btns.append(tb)
 
 	info_lbl = Label.new()
-	info_lbl.add_theme_font_size_override("font_size", 16)
+	info_lbl.add_theme_font_size_override("font_size", 21)
 	v.add_child(info_lbl)
 
 	var scroll := ScrollContainer.new()
@@ -191,7 +191,7 @@ func _build_rivals() -> void:
 func _add_head(text: String) -> void:
 	var l := Label.new()
 	l.text = text
-	Assets.title(l, 22)
+	Assets.title(l, 28)
 	l.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 	list_box.add_child(l)
 
@@ -219,6 +219,6 @@ func _add_row(text: String, icon: Texture2D = null, border_col: Color = Color(0.
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.add_theme_font_size_override("font_size", 15)
+	l.add_theme_font_size_override("font_size", 20)
 	h.add_child(l)
 	list_box.add_child(p)

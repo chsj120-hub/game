@@ -39,13 +39,13 @@ func _build_confirm() -> void:
 	v.add_theme_constant_override("separation", 12)
 	confirm_box.add_child(v)
 	confirm_title = Label.new()
-	Assets.title(confirm_title, 28)
+	Assets.title(confirm_title, 32)
 	confirm_title.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 	v.add_child(confirm_title)
 	confirm_body = Label.new()
 	confirm_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	confirm_body.custom_minimum_size = Vector2(520, 80)
-	confirm_body.add_theme_font_size_override("font_size", 18)
+	confirm_body.add_theme_font_size_override("font_size", 23)
 	v.add_child(confirm_body)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 16)
@@ -86,7 +86,7 @@ func show_toast(text: String, tone: String = "info") -> void:
 	lbl.text = text
 	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lbl.custom_minimum_size = Vector2(660, 0)
-	lbl.add_theme_font_size_override("font_size", 18)
+	lbl.add_theme_font_size_override("font_size", 23)
 	lbl.add_theme_color_override("font_color", Assets.UI_INK)
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(lbl)

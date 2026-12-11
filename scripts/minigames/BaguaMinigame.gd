@@ -68,4 +68,4 @@ func _draw_game() -> void:
 		var p := _slot_pos(i)
 		draw_circle(p, 46, Color(0.18, 0.15, 0.1))
 		draw_arc(p, 46, 0, TAU, 32, Color(0.85, 0.7, 0.4), 2)
-		draw_string(font, p + Vector2(-38, 10), "%d %s" % [i + 1, TRIGRAMS[i]], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color.WHITE)
+		draw_string(font, p + Vector2(-38, 10), "%d %s" % [i + 1, TRIGRAMS[i]], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color.WHITE)

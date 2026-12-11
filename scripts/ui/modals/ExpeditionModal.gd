@@ -52,12 +52,12 @@ func _ready() -> void:
 	head.add_child(close_b)
 
 	info_lbl = Label.new()
-	info_lbl.add_theme_font_size_override("font_size", 16)
+	info_lbl.add_theme_font_size_override("font_size", 21)
 	v.add_child(info_lbl)
 
 	var plbl := Label.new()
 	plbl.text = "▣ 행단 5직책 (적합 동료 배치 시 효과 ×1.5 · 친밀도에 따라 최대 ×1.15)"
-	Assets.title(plbl, 20)
+	Assets.title(plbl, 26)
 	plbl.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 	v.add_child(plbl)
 
@@ -76,7 +76,7 @@ func _ready() -> void:
 	scroll.add_child(body)
 	var h1 := Label.new()
 	h1.text = "▣ 동행 파티 (최대 3인)"
-	Assets.title(h1, 20)
+	Assets.title(h1, 26)
 	h1.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 	body.add_child(h1)
 	party_box = VBoxContainer.new()
@@ -84,7 +84,7 @@ func _ready() -> void:
 	body.add_child(party_box)
 	var h2 := Label.new()
 	h2.text = "▣ 객주 막사 대기 동료"
-	Assets.title(h2, 20)
+	Assets.title(h2, 26)
 	h2.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 	body.add_child(h2)
 	barracks_box = VBoxContainer.new()
@@ -108,7 +108,7 @@ func _build_picker() -> void:
 	var hd := HBoxContainer.new()
 	v.add_child(hd)
 	pick_title = Label.new()
-	Assets.title(pick_title, 26)
+	Assets.title(pick_title, 30)
 	pick_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hd.add_child(pick_title)
 	var cb := Button.new()
@@ -181,12 +181,12 @@ func _add_post_card(post: String) -> void:
 	card.add_child(v)
 	var t := Label.new()
 	t.text = String(meta["name"])
-	Assets.title(t, 20)
+	Assets.title(t, 26)
 	t.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 	v.add_child(t)
 	var d := Label.new()
 	d.text = String(meta["desc"])
-	d.add_theme_font_size_override("font_size", 13)
+	d.add_theme_font_size_override("font_size", 18)
 	v.add_child(d)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 6)
@@ -204,7 +204,7 @@ func _add_post_card(post: String) -> void:
 		var nm := Label.new()
 		nm.text = "%s%s\n친밀 ×%.2f" % [DataDB.display_name(cid), fit, CompanionSystem.bond_mult(cid)]
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		nm.add_theme_font_size_override("font_size", 13)
+		nm.add_theme_font_size_override("font_size", 18)
 		hb.add_child(nm)
 		var clr := Button.new()
 		clr.text = "해제"
@@ -397,7 +397,7 @@ func _card_row(cid: String, text: String) -> HBoxContainer:
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.add_theme_font_size_override("font_size", 15)
+	l.add_theme_font_size_override("font_size", 20)
 	h.add_child(l)
 	if DataDB.node_has(GameState.current_node, "gaekju") or true:
 		pass
