@@ -1,20 +1,28 @@
 class_name TitleView
 extends Control
-## 타이틀 시작 화면 (전체 배경 일러스트 + 좌측 나무판/한지 여정 선택 메뉴).
+## 타이틀 시작 화면 (움직이는 배경 + 좌측 나무판/한지 여정 선택 메뉴).
+## 인물 버튼에 마우스를 올리면 배경이 그 인물의 영상으로 바뀐다. 영상이 없으면 정지 그림.
 
 signal continue_pressed
 signal new_game_pressed(cls: String, scenario: String)
 signal ngplus_pressed
 signal settings_pressed
 signal help_pressed
+signal intro_pressed
+
+const VIDEO_DIR := "res://assets/video/"
+const SELECT_CLIP := {"cls_merchant": "select_mandeok", "merchant": "select_mandeok", "cls_eosa": "select_eosa", "cls_dosa": "select_dosa"}
 
 var list_box: VBoxContainer
 var hero_pic: TextureRect
 var bg_tex: TextureRect
+var video: VideoStreamPlayer
+var clip := ""  ## 지금 배경 영상 이름
+var _title_clip := "title_mountain"
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)  # CanvasLayer 아래라 크기까지 맞춰야 화면을 덮는다
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var bg_col := ColorRect.new()
 	bg_col.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -26,6 +34,14 @@ func _ready() -> void:
 	bg_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg_tex.texture = Assets.tex("res://assets/scenes/title_bg.png")
 	add_child(bg_tex)
+	video = VideoStreamPlayer.new()
+	video.set_anchors_preset(Control.PRESET_FULL_RECT)
+	video.expand = true
+	video.loop = true
+	video.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	video.hide()
+	add_child(video)
+	visibility_changed.connect(_on_visibility)
 
 	hero_pic = TextureRect.new()
 	hero_pic.position = Vector2(1200, 120)
@@ -79,6 +95,11 @@ func _ready() -> void:
 	hb.custom_minimum_size = Vector2(180, 48)
 	hb.pressed.connect(func(): help_pressed.emit())
 	foot.add_child(hb)
+	var ib := Button.new()
+	ib.text = "▶ 인트로 보기"
+	ib.custom_minimum_size = Vector2(220, 48)
+	ib.pressed.connect(func(): intro_pressed.emit())
+	foot.add_child(ib)
 	hide()
 
 
@@ -97,19 +118,54 @@ func open() -> void:
 	for sc in DataDB.table("23_tutorial.json", "scenarios"):
 		var cls := String(sc["class"])
 		var sid := String(sc["id"])
-		_add_btn("★ %s" % sc["name"], String(sc.get("desc", "")), func(): new_game_pressed.emit(cls, sid))
+		_preview(_add_btn("★ %s" % sc["name"], String(sc.get("desc", "")), func(): new_game_pressed.emit(cls, sid)), cls)
 	var h2 := Label.new()
 	h2.text = "── 본편: 한양에서 시작 (직업 선택)"
 	h2.add_theme_font_size_override("font_size", 22)
 	list_box.add_child(h2)
 	for c in DataDB.table("19_classes_knowledge.json", "classes"):
 		var cid := String(c["id"])
-		_add_btn("[%s] %s" % [c["name"], c.get("desc", "")], "시작 엽전 %d냥" % int(c.get("start", {}).get("money", 0)), func(): new_game_pressed.emit(cid, ""))
+		_preview(_add_btn("[%s] %s" % [c["name"], c.get("desc", "")], "시작 엽전 %d냥" % int(c.get("start", {}).get("money", 0)), func(): new_game_pressed.emit(cid, "")), cid)
 	show()
 	move_to_front()
+	_title_clip = ["title_mountain", "title_candle"][randi() % 2]
+	show_clip(_title_clip)
 
 
-func _add_btn(text: String, hint: String, cb: Callable) -> void:
+## 버튼 위에 마우스(또는 키보드 초점)가 있는 동안 그 인물 영상을 보여 준다
+func _preview(b: Button, cls: String) -> void:
+	if not SELECT_CLIP.has(cls):
+		return
+	var name := String(SELECT_CLIP[cls])
+	b.mouse_entered.connect(show_clip.bind(name))
+	b.focus_entered.connect(show_clip.bind(name))
+	b.mouse_exited.connect(func(): show_clip(_title_clip))
+
+
+func show_clip(name: String) -> void:
+	var path := VIDEO_DIR + name + ".ogv"
+	if not visible or not ResourceLoader.exists(path):
+		return
+	hero_pic.visible = false  # 영상 위에 초상을 겹치지 않는다
+	if clip == name and video.is_playing():
+		return
+	clip = name
+	if DisplayServer.get_name() == "headless":
+		return
+	video.stream = load(path)
+	video.show()
+	video.play()
+
+
+## 시작 화면이 닫히면 영상도 멈춘다
+func _on_visibility() -> void:
+	if not visible:
+		video.stop()
+		video.hide()
+		clip = ""
+
+
+func _add_btn(text: String, hint: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text + ("" if hint == "" else "\n" + hint)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -119,3 +175,4 @@ func _add_btn(text: String, hint: String, cb: Callable) -> void:
 	b.add_theme_font_size_override("font_size", 22)
 	b.pressed.connect(cb)
 	list_box.add_child(b)
+	return b

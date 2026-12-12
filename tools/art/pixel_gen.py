@@ -204,6 +204,79 @@ def town(rid: str) -> None:
     print("town", rid)
 
 
+# ---------------------------------------------------------------- 적: 초상을 참고해 전부 도트로
+def enemy_from_portrait(eid: str) -> bool:
+    """assets/portraits/<id>.png 의 생김새 그대로 도트 한 장. 원본이 있으면 다듬기만 한다."""
+    src = SRC / f"{eid}.png"
+    prompt = (STYLE + "IMAGE 2 is the design of one enemy: keep its creature type, face, costume, weapons and colours. "
+              "Redraw it as exactly ONE enemy sprite in the pixel style of IMAGE 1: full body, side view FACING LEFT, battle-ready stance, "
+              "feet (or lowest point) on a flat baseline, chibi proportions like the game hero, filling most of the picture. "
+              "If IMAGE 2 shows a group, draw only the leader. Do not copy the background of IMAGE 2. " + KEY)
+    if not g.step(eid, src, prompt, [STYLE_REF, ROOT / f"assets/portraits/{eid}.png"]):
+        return False
+    body = trim(key_magenta(src))
+    s = min(122 / body.width, 122 / body.height)
+    if body.height > body.width:          # 두발은 주인공 키에 맞춘다
+        s = min(122 / body.width, 116 / body.height)
+    body = trim(pixelize(body, round(body.width * s), round(body.height * s), 48))
+    frame = Image.new("RGBA", (128, 128))
+    frame.alpha_composite(body, ((128 - body.width) // 2, 128 - body.height))
+    out = ROOT / f"assets/characters/{eid}/idle.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    frame.save(out)
+    return True
+
+
+def all_enemies(skip=("en_wolf",)) -> None:
+    ids = sorted(p.stem for p in (ROOT / "assets/portraits").glob("en_*.png") if p.stem not in skip)
+    with ThreadPoolExecutor(4) as ex:
+        res = list(ex.map(enemy_from_portrait, ids))
+    print("적 완료", sum(res), "/", len(ids), "실패:", [i for i, r in zip(ids, res) if not r], flush=True)
+
+
+# ---------------------------------------------------------------- 아이콘 (무형유산)
+HERITAGE_ICONS = {
+    "her_int_jongmyo_music": "a Korean royal ritual bronze bell rack (pyeonjong) with golden bells on a red wooden frame",
+    "her_int_anseong_namsadang": "a Korean tightrope walker's folding fan over a small drum and a coiled rope, namsadang troupe",
+    "her_int_gangneung_danoje": "a Korean folk mask-dance mask with a pointed hat, festival ribbons, Gangneung Dano festival",
+    "her_int_jeongseon_arirang": "a mountain path with a bamboo flute and floating musical notes, Korean folk song",
+    "her_int_chungju_gayageum": "a Korean gayageum zither with twelve strings and movable bridges, diagonal view",
+    "her_int_namwon_pansori": "a Korean pansori set: a barrel drum (buk) with a drumstick and an open paper fan",
+    "her_int_jindo_ganggang": "a full moon with a ring of small Korean women in hanbok holding hands and dancing",
+    "her_int_andong_hahoetal": "the wooden Hahoe yangban mask with a wide smiling face",
+    "her_int_jinju_geommu": "two crossed Korean dance swords with colorful tassels",
+    "her_int_pyeongyang_seodo": "a Korean janggu hourglass drum with red strings",
+}
+
+
+def heritage_icon_art(iid: str) -> bool:
+    src = SRC / f"{iid}.png"
+    prompt = ("IMAGE 1 shows item icons from the game: match their pixel art style, dark outline and bright palette. "
+              "Draw exactly ONE new icon, a single centered object filling most of a square picture, no text, no letters: "
+              + HERITAGE_ICONS[iid] + ". " + KEY)
+    if not g.step(iid, src, prompt, [ROOT / "assets/concept/pixel_src/ref_icons.png"]):
+        return False
+    body = trim(key_magenta(src))
+    s = 112 / max(body.width, body.height)
+    body = pixelize(body, round(body.width * s), round(body.height * s), 40)
+    frame = Image.new("RGBA", (128, 128))
+    frame.alpha_composite(body, ((128 - body.width) // 2, (128 - body.height) // 2))
+    frame.save(ROOT / f"assets/icons/heritage/{iid}.png")
+    return True
+
+
+def all_icons() -> None:
+    ref = SRC / "ref_icons.png"
+    if not ref.exists():
+        sheet = Image.new("RGBA", (768, 256), (255, 0, 255, 255))
+        for i, n in enumerate((7, 8, 9, 10, 11, 6)):
+            sheet.alpha_composite(Image.open(ROOT / f"assets/icons/heritage/her_{n:03d}.png").convert("RGBA"), ((i % 6) * 128, 64))
+        sheet.save(ref)
+    with ThreadPoolExecutor(2) as ex:
+        res = list(ex.map(heritage_icon_art, HERITAGE_ICONS))
+    print("아이콘 완료", sum(res), "/", len(res), flush=True)
+
+
 # ---------------------------------------------------------------- 야영
 def camp() -> None:
     """pixel_src/camp_bg.png · sit_<직업>.png → camp/bg.png(960×360), characters/hero_<직업>/sit.png"""

@@ -40,6 +40,7 @@ STEPS = [
     ("phase_u_polish", [], "build"),           # Phase U: P0/P1 대사 일괄 정제 · hero_variants 분기 · 도움말 최신화 · 동료 77명 한마디
     ("economy_sim", ["--write", "--players", "300"], "build"),   # 신분 임계·도 명성 요건 재보정(데이터에 기록)
     ("phase_v_systems", [], "build"),          # Phase V: 순차 퀘스트·게시판·경제 싱크·NG+·동적 야영 대사
+    ("phase_w_enemies", [], "build"),          # Phase W: 변형 적(색·옷·무기 다른 강화종/정예) · 적 설명
     ("validate_data", [], "check"),
     ("balance_sim", ["--trials", "150"], "sim"),
     ("db15/balance_check", ["--trials", "200"], "sim"),

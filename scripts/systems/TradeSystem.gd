@@ -106,6 +106,8 @@ static func _stock_key(id: String) -> String:
 static func stock_left(id: String) -> int:
 	var r := DataDB.get_row(id)
 	var base := 20 if DataDB.sheet_of(id) == "03_specialties.json:specialties" else 99
+	if id in ShopSupply.rare_pool():
+		base = 1  # 귀한 물건은 장마다 하나
 	if r.has("stock"):  # 품목별 물량(예: 의주 자초피 5)
 		base = int(r["stock"])
 	elif r.has("grade") and DataDB.sheet_of(id) == "03_specialties.json:specialties":  # 기본 20 / 상품 8 / 진상품 3
@@ -180,6 +182,10 @@ static func shop_list() -> Array:
 			var fregs: Array = f.get("regions", [])
 			if not fregs.is_empty() and not (reg in fregs):
 				continue
+			if not fregs.is_empty() and not ("market" in fac) and not ShopSupply.town_carries(gs.current_node, reg, String(f["id"])):
+				continue  # 5일장은 같은 지역 마을끼리 지역 산물을 나눠 판다
+			if fregs.is_empty() and not ShopSupply.sells(String(f["id"])):
+				continue
 			var fk := String(f["kind"])
 			if fk in ["staple", "ration", "grain", "ingredient"] or (fk == "meat" and "market" in fac):  # 육류·쇠고기/닭/돼지는 도회 장터
 				_push(out, f["id"], "market", "")
@@ -187,7 +193,13 @@ static func shop_list() -> Array:
 			var mregs: Array = m.get("regions", [])
 			if not mregs.is_empty() and not (reg in mregs):
 				continue
+			if not mregs.is_empty() and not ("market" in fac) and not ShopSupply.town_carries(gs.current_node, reg, String(m["id"])):
+				continue
 			var mtier := int(m["tier"])
+			if mregs.is_empty():  # 산지 없는 재료는 고을마다 나눠 판다(ShopSupply)
+				if ShopSupply.sells(String(m["id"])):
+					_push(out, m["id"], "market", "" if mtier <= 2 or gs.rank >= 2 else "Rank 2 필요")
+				continue
 			if mtier <= 2:
 				_push(out, m["id"], "market", "")
 			elif mtier == 3 and not mregs.is_empty():
@@ -196,28 +208,37 @@ static func shop_list() -> Array:
 		for s in DataDB.table("03_specialties.json", "specialties"):
 			if String(s["region"]) != reg or String(s["kind"]) == "crafted":
 				continue
+			if String(s.get("node", "")) != gs.current_node and not ("market" in fac) and not ShopSupply.town_carries(gs.current_node, reg, String(s["id"])):
+				continue
 			var lv := int(gs.town_dev.get(String(s.get("node", "")), 0))
 			var lock := "" if lv >= int(s["dev_level"]) else "도시 발전도 %d 필요" % int(s["dev_level"])
 			if lock == "" and int(s.get("grade", 0)) > 0 and _t().get("grade_rank_gate", true) and gs.rank < int(s["tier"]):
 				lock = "Rank %d 필요" % int(s["tier"])
 			_push(out, s["id"], "market", lock)
+		var big := "market" in fac
+		var half := absi(hash(gs.current_node)) % 2
+		var hub := gs.current_node == ShopSupply.HANYANG  # 한양 시전만 전부 판다
 		for t in DataDB.table("08_capture_tools.json", "tools"):
+			# 4·5등급은 제작으로. 마을은 1·2등급만, 도시도 네 갈래 중 두 갈래씩만
+			if int(t["tier"]) > 3 or (not big and int(t["tier"]) > 2) or (not hub and ["yu", "bul", "seon", "mu"].find(String(t.get("family", ""))) % 2 != half):
+				continue
 			_push(out, t["id"], "market", "" if gs.rank >= int(t["tier"]) else "Rank %d 필요" % int(t["tier"]))
 		for g in DataDB.table("06_life_gear.json", "life_gear"):
-			if g.has("price") and not g.get("craft_only", false):
+			if g.has("price") and not g.get("craft_only", false) and (big or int(g.get("tier", 1)) <= 1) and (hub or int(g.get("tier", 1)) <= 1 or absi(hash(gs.current_node + String(g["id"]))) % 2 == 0):
 				var need := int(g.get("min_rank", 1))
 				_push(out, g["id"], "market", "" if gs.rank >= need else "Rank %d 필요" % need)
 	if "yakbang" in fac or "yakryeongsi" in fac or "hyeminseo" in fac:
 		var has_yrc := "yakryeongsi" in fac
 		for h in DataDB.table("10_herbs.json", "herbs"):
-			if String(h["source"]) == "yakbang":
+			if String(h["source"]) == "yakbang" and int(h.get("tier", 1)) <= 3:  # 4·5등급은 고급상점·사냥·퀘스트
 				var hregs: Array = h.get("regions", [])
-				if has_yrc or hregs.is_empty() or (reg in hregs):
+				if has_yrc or (reg in hregs) or (hregs.is_empty() and ShopSupply.sells(String(h["id"]))):
 					_push(out, h["id"], "yakbang", "")
 	for e in DataDB.table("02_equipment.json", "items"):
 		var a: Dictionary = e.get("acquire", {})
 		var f := String(a.get("facility", ""))
-		if a.get("type", "") == "shop" and (f in fac or (f == "market5" and "market" in fac) or (f == "forge" and "forge_basic" in fac and int(e["tier"]) <= 1)):
+		var town_half := gs.current_node == ShopSupply.HANYANG or not (f == "market" or f == "market5") or absi(hash(gs.current_node + String(e["id"]))) % 2 == 0  # 5일장은 기본 장비를 절반만
+		if a.get("type", "") == "shop" and town_half and (f in fac or (f == "market5" and "market" in fac) or (f == "forge" and "forge_basic" in fac and int(e["tier"]) <= 1)):
 			var need2 := int(a.get("min_rank", e["tier"]))
 			_push(out, e["id"], f, "" if gs.rank >= need2 else "Rank %d 필요" % need2)
 	if "yeokcham" in fac:
@@ -237,7 +258,40 @@ static func shop_list() -> Array:
 		_push(out, b["id"], bf, "" if gs.rank >= need4 else "Rank %d 필요" % need4)
 	if "checkpoint" in fac or "gwana" in fac:
 		_push(out, "item_tonghaengjeung", "gwana", "")
+	if "temple" in fac:  # 사찰 앞 좌판: 약초 두 가지와 염주
+		var near := ShopSupply.stock_of(gs.current_node).keys().filter(func(i): return String(i).begins_with("herb_"))
+		near.sort()
+		for i in near.slice(0, 2):
+			_push(out, i, "temple", "")
+		_push(out, "cap_bul_1", "temple", "")
+	if "yeokcham" in fac and not market:
+		_push(out, "food_geonryang", "yeokcham", "")
+	if "luxury" in fac:
+		_luxury(out)
 	return out
+
+
+## 고급상점: 한양은 팔도의 상품·진상품, 다른 도시는 그 도의 것 + 도시를 키우면 들어오는 4·5등급
+static func _luxury(out: Array) -> void:
+	var gs := GameState
+	var hanyang := gs.current_node == ShopSupply.HANYANG
+	var pid := String(Balance.province_of_node(gs.current_node).get("id", ""))
+	for s in DataDB.table("03_specialties.json", "specialties"):
+		if String(s["kind"]) == "crafted" or not is_fine(String(s["id"])):
+			continue
+		if not hanyang and String(Balance.province_of_node(String(s.get("node", ""))).get("id", "")) != pid:
+			continue
+		var need := int(s.get("tier", 1))
+		_push(out, s["id"], "luxury", "" if gs.rank >= need else "Rank %d 필요" % need)
+	var dev := int(gs.town_dev.get(gs.current_node, 0))
+	for pair in ShopSupply.rare_stock(gs.current_node):
+		_push(out, pair[0], "luxury", "" if dev >= int(pair[1]) else "도시 발전 %d단계 필요" % int(pair[1]))
+
+
+## 상품·진상품처럼 고급상점에 놓을 만한 특산품인가
+static func is_fine(id: String) -> bool:
+	var r := DataDB.get_row(id)
+	return String(r.get("kind", "")) == "premium" or int(r.get("grade", 0)) > 0
 
 
 static var _pushed: Dictionary = {}  ## shop_list 중복 방지(목록 선형 검색 대신)

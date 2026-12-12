@@ -6,12 +6,12 @@ extends Control
 const SCENE := Rect2(0, 0, 1920, 720)
 const HERO_AT := Rect2(522, 364, 256, 256)  ## 모닥불 왼쪽에 앉는 자리 (도트 2배)
 const FIRE := Vector2(868, 540)
-## [id, 그림 글자, 이름, 설명]
+## [id(= ui/act 아이콘 이름), 이름, 설명]
 const ACTIVITIES := [
-	["rest", "😴", "푹 쉬기", "친밀도 +3"],
-	["perform", "🎵", "풍류 공연", "예 +28 · 하루 1번"],
-	["meditate", "🧘", "명상", "선 +25 · 피로 −8 더"],
-	["tinker", "🧵", "행장 손질", "공 +16 · 내구 +15%"],
+	["rest", "푹 쉬기", "친밀도 +3"],
+	["perform", "풍류 공연", "예 +28 · 하루 1번"],
+	["meditate", "명상", "선 +25 · 피로 −8 더"],
+	["tinker", "행장 손질", "공 +16 · 내구 +15%"],
 ]
 const INK := Color(0.17, 0.11, 0.05)
 const GOLD := Color(1.0, 0.91, 0.72)
@@ -23,6 +23,7 @@ var place_label: Label
 var food_row: HBoxContainer
 var act_buttons := {}
 var gift_btn: Button
+var cook_btn: Button
 var go_btn: Button
 var forecast := {}  ## key → [예상 막대, 현재 막대, 글]
 var note_label: Label
@@ -121,6 +122,16 @@ func _button(text: String, rect: Rect2, fs: int, cb: Callable) -> Button:
 	return b
 
 
+func _card_icon(b: Button, icon_name: String, px: int, stacked: bool) -> void:
+	b.icon = Assets.act_icon(icon_name)
+	b.expand_icon = true
+	b.add_theme_constant_override("icon_max_width", px)
+	b.add_theme_constant_override("h_separation", 12)
+	if stacked:
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+
+
 ## 고르는 카드: 눌린 것은 주황 테두리
 func _card(b: Button) -> void:
 	b.toggle_mode = true
@@ -148,9 +159,17 @@ func _card(b: Button) -> void:
 
 func _build_top() -> void:
 	var p := _framed(Rect2(20, 16, 380, 108), "lattice_panel", 34)
-	_label(p, "🔥 야영", Rect2(36, 20, 320, 40), 30, INK)
+	var fire := TextureRect.new()
+	fire.texture = Assets.act_icon("camp")
+	fire.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fire.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	fire.position = Vector2(30, 14)
+	fire.size = Vector2(48, 48)
+	fire.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_child(fire)
+	_label(p, "야영", Rect2(86, 20, 270, 40), 30, INK)
 	place_label = _label(p, "", Rect2(36, 62, 320, 28), 19, Color(0.35, 0.24, 0.11))
-	_button("✕ 그만두기", Rect2(420, 32, 190, 76), 23, close)  # 오른쪽 위는 길잡이 창 자리
+	_button("✕ 그만두기", Rect2(420, 32, 190, 76), 23, close).theme_type_variation = "TileButton"  # 오른쪽 위는 길잡이 창 자리
 
 
 func _build_chat() -> void:
@@ -227,19 +246,9 @@ func _bar(parent: Control, rect: Rect2, color: Color, with_bg: bool) -> Progress
 	pb.size = rect.size
 	pb.show_percentage = false
 	pb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = color
-	fill.set_corner_radius_all(10)
-	pb.add_theme_stylebox_override("fill", fill)
-	var bg: StyleBox = StyleBoxEmpty.new()
-	if with_bg:
-		var f := StyleBoxFlat.new()
-		f.bg_color = Color(0.9, 0.85, 0.73)
-		f.border_color = Color(0.23, 0.15, 0.07)
-		f.set_border_width_all(2)
-		f.set_corner_radius_all(10)
-		bg = f
-	pb.add_theme_stylebox_override("background", bg)
+	var looks: Array = Assets.bar_styles(color)
+	pb.add_theme_stylebox_override("fill", looks[1])
+	pb.add_theme_stylebox_override("background", looks[0] if with_bg else StyleBoxEmpty.new())
 	parent.add_child(pb)
 	return pb
 
@@ -259,13 +268,18 @@ func _build_choices() -> void:
 		var id: String = ACTIVITIES[i][0]
 		var b := _button("", Rect2(564 + i * 211, 916, 201, 148), 21, pick_activity.bind(id))
 		_card(b)
+		_card_icon(b, id, 66, true)
 		act_buttons[id] = b
 
 
+## 오른쪽 두 버튼은 가운데 두 줄(저녁밥 · 밤에 할 일)과 위아래를 맞춘다
 func _build_right() -> void:
-	_button("🍲 요리·탕약", Rect2(1414, 740, 240, 96), 25, func(): CraftModalBuilder.open_craft(main))
-	gift_btn = _button("🎁 선물하기", Rect2(1664, 740, 242, 96), 25, func(): CampModalBuilder.open_gift_menu(main, true))
-	go_btn = _button("🌙\n하룻밤 보내기 ▶", Rect2(1414, 850, 492, 214), 36, sleep_now)
+	cook_btn = _button("요리·탕약", Rect2(1414, 768, 240, 104), 25, func(): CraftModalBuilder.open_craft(main))
+	Assets.make_tile(cook_btn, "cook", 60, false)
+	gift_btn = _button("선물하기", Rect2(1666, 768, 240, 104), 25, func(): CampModalBuilder.open_gift_menu(main, true))
+	Assets.make_tile(gift_btn, "gift", 60, false)
+	go_btn = _button("하룻밤 보내기 ▶", Rect2(1414, 916, 492, 148), 36, sleep_now)
+	_card_icon(go_btn, "sleep", 80, false)
 	for k in ["normal", "hover", "pressed"]:
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(0.77, 0.27, 0.1) if k == "normal" else Color(0.86, 0.35, 0.13)
@@ -298,8 +312,8 @@ func refresh() -> void:
 	for c in food_row.get_children():
 		food_row.remove_child(c)
 		c.queue_free()
-	_food_card("__auto", "🍚 알아서 먹기\n%s" % ("싸고 상하기 쉬운 것부터" if not list.is_empty() else "먹을 것이 없음"), null)
-	_food_card("none", "🚫 거르기\n식량 아끼기", null)
+	_food_card("__auto", "알아서 먹기\n%s" % ("상하기 쉬운 것부터" if not list.is_empty() else "먹을 것이 없음"), Assets.act_icon("meal"))
+	_food_card("none", "거르기\n식량 아끼기", Assets.act_icon("nomeal"))
 	for id in list:
 		var r := DataDB.get_row(id)
 		var sat := float(r.get("satiety", r.get("effect", {}).get("satiety", 0)))
@@ -312,9 +326,10 @@ func refresh() -> void:
 		var b: Button = act_buttons[a[0]]
 		var used: bool = done and a[0] != "rest"
 		b.disabled = used
-		b.text = "%s\n%s\n%s" % [a[1], a[2], "오늘은 마침" if used else a[3]]
+		b.text = "%s\n%s" % [a[1], "오늘은 마침" if used else a[2]]
 		b.set_pressed_no_signal(activity == a[0])
 	gift_btn.visible = not gs.party.is_empty() or not gs.companions.is_empty()
+	cook_btn.size.x = 240.0 if gift_btn.visible else 492.0  # 선물 버튼이 없으면 한 줄을 다 쓴다
 	_refresh_forecast(list)
 
 

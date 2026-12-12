@@ -68,12 +68,21 @@ func _run() -> void:
 		break
 	var HS = load("res://scripts/systems/HeritageSystem.gd")
 	HS.visit(her_id, true)
-	main._heritage_choice(her_id)
+	main._heritage_found(her_id)
 	await process_frame
-	check(main.discovery_modal.visible and main.discovery_modal.cards_row.get_child_count() == 3, "DiscoveryCardModal 3택 카드 표시")
-	main.discovery_modal._pick("donate")
+	var reward := String(db.get_row(her_id).get("reward", ""))
+	check(not main.discovery_modal.visible and not main.grid_modal.visible and gs.count(reward) > 0, "발견 시 창 없이 유물 획득")
+	gs.rank = 5
+	main._open_pending("gwana")
 	await process_frame
-	check(not main.discovery_modal.visible and gs.heritage_state.get(her_id, "") == "donate", "3택 기증 선택 반영")
+	check(main.grid_modal.visible and main.grid_modal.mode == "relic" and main.grid_modal.grid.get_child_count() > 0, "관아 유물 봉납 화면")
+	for c in main.grid_modal.detail.get_children():
+		if c is Button and c.text == "봉납하기":
+			c.pressed.emit()
+	await process_frame
+	check(gs.heritage_state.get(her_id, "") == "donate", "유물 봉납 반영")
+	main.grid_modal.close()
+	gs.rank = 1
 
 	# 4. GridInventoryModal (상점/매각/배낭)
 	gs.money = 5000

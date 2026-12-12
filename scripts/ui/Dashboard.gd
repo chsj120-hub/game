@@ -8,8 +8,8 @@ signal command(cmd: String)
 
 ## v4(12-11, 시안 이동 A안): ① 상태(초상·게이지) ② 길에서 하는 일 6개 + 기록 ③ 자주 쓰는 것 + [≡ 메뉴]
 ## 지도 버튼은 Main 이 이 창 오른쪽 끝(x 1612~)에 겹쳐 둔다.
-const ACTIONS := [["camp", "야영", "expedition", ""], ["search", "탐색", "compass", ""], ["gather", "채집", "", "🌿"], ["hunt", "사냥", "", "🏹"], ["stop", "정지", "", "■"], ["ff", "빨리", "", "▶▶"]]
-const QUICK := [["bag", "배낭", "bag", ""], ["quest", "퀘스트", "quest", ""], ["party", "동료·막사", "", "🤝"]]
+const ACTIONS := [["camp", "야영", "camp"], ["search", "탐색", "search"], ["gather", "채집", "gather"], ["hunt", "사냥", "hunt"], ["stop", "정지", "stop"], ["ff", "빨리", "fast"]]
+const QUICK := [["bag", "배낭", "bag"], ["quest", "퀘스트", "quest"], ["party", "동료·막사", "party"]]
 const MENU := [["here", "거점"], ["event", "이벤트"], ["ledger", "무역장부"], ["equip", "장착"], ["craft", "제작"], ["codex", "도감"], ["knowledge", "지식"], ["help", "도움말"], ["settings", "설정"]]
 
 var status_box: RichTextLabel
@@ -66,8 +66,8 @@ func _build_status() -> void:
 	p.add_child(portrait)
 	title_label = RichTextLabel.new()
 	title_label.bbcode_enabled = true
-	title_label.position = Vector2(30, 208)
-	title_label.size = Vector2(146, 100)
+	title_label.position = Vector2(70, 208)  # 왼쪽은 등급 인장 자리
+	title_label.size = Vector2(114, 100)
 	title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font(title_label, 18)
 	p.add_child(title_label)
@@ -91,16 +91,9 @@ func _build_status() -> void:
 		pb.position = Vector2(274, y + 1)
 		pb.size = Vector2(258, 24)
 		pb.show_percentage = false
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = k[2]
-		sb.set_corner_radius_all(10)
-		pb.add_theme_stylebox_override("fill", sb)
-		var sbg := StyleBoxFlat.new()
-		sbg.bg_color = Color(0.45, 0.36, 0.26)
-		sbg.border_color = Color(0.23, 0.15, 0.07)
-		sbg.set_border_width_all(2)
-		sbg.set_corner_radius_all(10)
-		pb.add_theme_stylebox_override("background", sbg)
+		var looks: Array = Assets.bar_styles(k[2])
+		pb.add_theme_stylebox_override("background", looks[0])
+		pb.add_theme_stylebox_override("fill", looks[1])
 		p.add_child(pb)
 		var v := Label.new()
 		v.position = Vector2(274, y)
@@ -139,7 +132,8 @@ func _build_actions() -> void:
 func _build_quick() -> void:
 	for i in QUICK.size():
 		_place(_icon_btn(QUICK[i], 22, false), Rect2(1404, 16 + i * 84, 194, 78))
-	menu_btn = _plain_btn("≡ 메뉴", 26)
+	menu_btn = _plain_btn("메뉴", 24)
+	Assets.make_tile(menu_btn, "menu", 46, false)
 	menu_btn.pressed.connect(func(): menu_pop.visible = not menu_pop.visible)
 	buttons.append(menu_btn)
 	_place(menu_btn, Rect2(1404, 268, 194, 78))
@@ -151,6 +145,7 @@ func _build_menu_pop() -> void:
 	menu_pop.mouse_filter = Control.MOUSE_FILTER_STOP
 	for i in MENU.size():
 		var b := _plain_btn(MENU[i][1], 26)
+		b.theme_type_variation = "TileButton"
 		var cmd := String(MENU[i][0])
 		b.pressed.connect(func():
 			menu_pop.hide()
@@ -177,19 +172,10 @@ func _plain_btn(text: String, fs: int) -> Button:
 	return b
 
 
-## [cmd, 이름, 아이콘 파일, 그림 글자]
+## [cmd, 이름, 아이콘]
 func _icon_btn(c: Array, fs: int, stacked: bool) -> Button:
-	var icon_name := String(c[2])
 	var b := _plain_btn(String(c[1]), fs)
-	if icon_name != "":
-		b.icon = Assets.tex("res://assets/ui/icons/%s.png" % icon_name)
-		b.expand_icon = true
-		b.add_theme_constant_override("icon_max_width", 72 if stacked else 44)
-		if stacked:
-			b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-	elif String(c[3]) != "":
-		b.text = ("%s\n%s" if stacked else "%s %s") % [c[3], c[1]]
+	Assets.make_tile(b, String(c[2]), 96 if stacked else 50, stacked)
 	var cmd := String(c[0])
 	b.pressed.connect(func(): command.emit(cmd))
 	buttons.append(b)
@@ -275,7 +261,7 @@ func _draw_portrait() -> void:
 	var p := portrait
 	var gs := GameState
 	p.draw_rect(Rect2(Vector2(0, 0), Vector2(p.size.x, p.size.y - 62)), Color(0.45, 0.3, 0.16))
-	p.draw_rect(Rect2(Vector2(4, 4), Vector2(p.size.x - 8, p.size.y - 70)), Color(0.36, 0.66, 0.66))
+	p.draw_rect(Rect2(Vector2(4, 4), Vector2(p.size.x - 8, p.size.y - 70)), Assets.PORTRAIT_BG)
 	var sc: Dictionary = DataDB.get_row(gs.scenario_id) if gs.scenario_id != "" else {}
 	var path := String(sc.get("portrait", "res://assets/portraits/hero_%s.png" % gs.class_id))
 	# HUD 는 도트 반신(portraits/hud/), 없으면 대화용 일러스트
@@ -294,12 +280,9 @@ func _draw_portrait() -> void:
 		p.draw_circle(Vector2(cx, 112), 36, Color(0.93, 0.78, 0.62))
 		p.draw_rect(Rect2(cx - 72, 68, 144, 8), Color(0.1, 0.1, 0.1))
 		p.draw_rect(Rect2(cx - 26, 36, 52, 34), Color(0.1, 0.1, 0.1))
-	var ci := Assets.class_icon(gs.class_id)
-	if ci:
-		p.draw_texture_rect(ci, Rect2(Vector2(12, 12), Vector2(48, 48)), false)
-	var seal := Assets.tex("res://assets/ui/seals/rank_%d.png" % gs.rank)
+	var seal := Assets.tex("res://assets/ui/seals/rank_%d.png" % gs.rank)  # 등급 인장은 초상 아래, 칭호 옆
 	if seal:
-		p.draw_texture_rect(seal, Rect2(Vector2(p.size.x - 62, 12), Vector2(50, 50)), false)
-	else:  # 소속 인장(붉은 낙관)
-		p.draw_rect(Rect2(Vector2(p.size.x - 60, 14), Vector2(46, 46)), Color(0.72, 0.1, 0.08))
-		p.draw_string((Assets.font_ui if Assets.font_ui else ThemeDB.fallback_font), Vector2(p.size.x - 52, 46), str(gs.rank), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color(1, 0.9, 0.8))
+		p.draw_texture_rect(seal, Rect2(Vector2(0, 178), Vector2(36, 36)), false)
+	else:
+		p.draw_rect(Rect2(Vector2(2, 180), Vector2(32, 32)), Color(0.72, 0.1, 0.08))
+		p.draw_string((Assets.font_ui if Assets.font_ui else ThemeDB.fallback_font), Vector2(10, 204), str(gs.rank), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(1, 0.9, 0.8))

@@ -13,6 +13,8 @@ const DEFAULTS := {
 	"fast_forward": 3.0,      ## [빨리] 버튼 배속 2 / 3 / 4
 	"tutorial": true,         ## 튜토리얼 안내 창 표시
 	"tutorial_seen": {},      ## 읽고 닫은 안내 단계 id -> true (단계마다 처음 한 번만 표시)
+	"intro_seen": false,      ## 인트로 영상을 한 번 봤는지 (시작 화면 [인트로 보기]로 다시 볼 수 있음)
+	"clips_seen": {},         ## 한 번만 트는 컷신(권역 첫 진입·전설 유물) 본 기록
 	"auto_eat": true,         ## 새 게임 기본값(배낭에서 언제든 전환)
 	"confirm_substitute": "confirm",  ## 새 게임 기본 상위 재료 대체: off | confirm | auto
 	"log_lines": 200,         ## 기록창 보관 줄 수

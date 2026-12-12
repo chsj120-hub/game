@@ -220,7 +220,8 @@
    "effects": {
     "def_ignore": 0.25
    },
-   "desc": "사인검의 벽사 기운을 실어 적의 방어를 25% 관통하는 일격을 가합니다. (위력 2.00 · 3AP · 대기 2턴)"
+   "desc": "사인검의 벽사 기운을 실어 적의 방어를 25% 관통하는 일격을 가합니다. (위력 2.00 · 3AP · 대기 2턴)",
+   "gear_only": true
   },
   {
    "id": "sk_heojun_heal",
@@ -1970,7 +1971,8 @@
    "effects": {
     "def_ignore": 0.3
    },
-   "desc": "화승총에 불씨를 당겨 적의 갑옷을 30% 관통하는 화염 사격을 가합니다. (위력 1.65 · 2AP · 대기 1턴)"
+   "desc": "화승총에 불씨를 당겨 적의 갑옷을 30% 관통하는 화염 사격을 가합니다. (위력 1.65 · 2AP · 대기 1턴)",
+   "gear_only": true
   },
   {
    "id": "sk_act_crossbow_volley",
@@ -1985,7 +1987,8 @@
    "effects": {
     "crit_bonus": 0.1
    },
-   "desc": "대상에게 위력 1.05 타격. (2AP · 대기 1턴)"
+   "desc": "대상에게 위력 1.05 타격. (2AP · 대기 1턴)",
+   "gear_only": true
   },
   {
    "id": "sk_act_crescent_slash",
@@ -2004,7 +2007,8 @@
      "chance": 0.7
     }
    },
-   "desc": "적 1명에게 위력 1.55 타격, 70% 출혈(2턴). (2AP · 대기 1턴)"
+   "desc": "적 1명에게 위력 1.55 타격, 70% 출혈(2턴). (2AP · 대기 1턴)",
+   "gear_only": true
   },
   {
    "id": "sk_en_tiger_roar",
@@ -3694,6 +3698,2103 @@
    },
    "generated": "override",
    "desc": "3턴 방어 +22%. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_gx_meteor_fall",
+   "name": "운철 낙성",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 3,
+   "power": 1.9,
+   "element": "metal",
+   "affinity": "weapon",
+   "cooldown": 2,
+   "effects": {
+    "def_ignore": 0.2
+   },
+   "desc": "운철 낙성 (위력 1.90 · 3AP · 대기 2턴)",
+   "group": "act_burst",
+   "grade": 50,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gx_cheongi_thunder",
+   "name": "천기 뇌정",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 3,
+   "power": 2.0,
+   "element": "wind",
+   "affinity": "weapon",
+   "cooldown": 2,
+   "effects": {
+    "status": {
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.4
+    }
+   },
+   "desc": "천기 뇌정 (위력 2.00 · 3AP · 대기 2턴)",
+   "group": "act_burst",
+   "grade": 50,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gx_dragon_roar",
+   "name": "천룡 포효",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 3,
+   "power": 2.1,
+   "element": "fire",
+   "affinity": "weapon",
+   "cooldown": 3,
+   "effects": {
+    "def_ignore": 0.15,
+    "status": {
+     "id": "burn",
+     "turns": 2,
+     "chance": 0.6
+    }
+   },
+   "desc": "천룡 포효 (위력 2.10 · 3AP · 대기 3턴)",
+   "group": "act_burst",
+   "grade": 50,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gx_cheongdong_toll",
+   "name": "고동 타종",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.45,
+   "element": "metal",
+   "affinity": "weapon",
+   "cooldown": 1,
+   "effects": {
+    "status": {
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.3
+    }
+   },
+   "desc": "고동 타종 (위력 1.45 · 2AP · 대기 1턴)",
+   "group": "act_burst",
+   "grade": 40,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gx_imugi_tide",
+   "name": "용린 해일",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.5,
+   "element": "water",
+   "affinity": "weapon",
+   "cooldown": 1,
+   "effects": {
+    "status": {
+     "id": "frost",
+     "turns": 2,
+     "chance": 0.4
+    }
+   },
+   "desc": "용린 해일 (위력 1.50 · 2AP · 대기 1턴)",
+   "group": "act_burst",
+   "grade": 40,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_skill_5",
+   "name": "숙련 5등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "skill_power_mult": 1.066
+    }
+   },
+   "desc": "패시브: 공격 기술 위력 +6.6%.",
+   "group": "gx_skill",
+   "grade": 50,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_def_5",
+   "name": "호신 5등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "def_pct": 0.055
+    }
+   },
+   "desc": "패시브: 방어 +5.5%.",
+   "group": "gx_def",
+   "grade": 50,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_spd_5",
+   "name": "민첩 5등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "spd_bonus": 0.044
+    }
+   },
+   "desc": "패시브: 속도 +4.4%.",
+   "group": "gx_spd",
+   "grade": 50,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_pierce_5",
+   "name": "관통 5등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "def_ignore": 0.05
+    }
+   },
+   "desc": "패시브: 방어 관통 +5%.",
+   "group": "gx_pierce",
+   "grade": 50,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_heal_4",
+   "name": "자애 4등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "heal_bonus": 0.08
+    }
+   },
+   "desc": "패시브: 치유량 +8%.",
+   "group": "gx_heal",
+   "grade": 40,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_res_4",
+   "name": "정화 4등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "res_all": 0.032
+    }
+   },
+   "desc": "패시브: 저항 +3.2%.",
+   "group": "gx_res",
+   "grade": 40,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_hp_4",
+   "name": "원기 4등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "hp_pct": 0.048
+    }
+   },
+   "desc": "패시브: 체력 +4.8%.",
+   "group": "gx_hp",
+   "grade": 40,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_elem_fire_4",
+   "name": "화기 4등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "elem_fire": 0.06
+    }
+   },
+   "desc": "패시브: 화속성 피해 +6%.",
+   "group": "gx_elem_fire",
+   "grade": 40,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_spd_4",
+   "name": "민첩 4등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "spd_bonus": 0.032
+    }
+   },
+   "desc": "패시브: 속도 +3.2%.",
+   "group": "gx_spd",
+   "grade": 40,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_crit_4",
+   "name": "예리 4등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "crit": 0.036
+    }
+   },
+   "desc": "패시브: 치명 +3.6%.",
+   "group": "gx_crit",
+   "grade": 40,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_def_4",
+   "name": "호신 4등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "def_pct": 0.04
+    }
+   },
+   "desc": "패시브: 방어 +4%.",
+   "group": "gx_def",
+   "grade": 40,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_pierce_4",
+   "name": "관통 4등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "def_ignore": 0.036
+    }
+   },
+   "desc": "패시브: 방어 관통 +3.6%.",
+   "group": "gx_pierce",
+   "grade": 40,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_res_5",
+   "name": "정화 5등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "res_all": 0.044
+    }
+   },
+   "desc": "패시브: 저항 +4.4%.",
+   "group": "gx_res",
+   "grade": 50,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_crit_5",
+   "name": "예리 5등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "crit": 0.05
+    }
+   },
+   "desc": "패시브: 치명 +5%.",
+   "group": "gx_crit",
+   "grade": 50,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_atk_3",
+   "name": "기세 3등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "atk_pct": 0.03
+    }
+   },
+   "desc": "패시브: 공격 +3%.",
+   "group": "gx_atk",
+   "grade": 30,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_def_3",
+   "name": "호신 3등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "def_pct": 0.03
+    }
+   },
+   "desc": "패시브: 방어 +3%.",
+   "group": "gx_def",
+   "grade": 30,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_res_3",
+   "name": "정화 3등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "res_all": 0.024
+    }
+   },
+   "desc": "패시브: 저항 +2.4%.",
+   "group": "gx_res",
+   "grade": 30,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_elem_water_3",
+   "name": "수기 3등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "elem_water": 0.045
+    }
+   },
+   "desc": "패시브: 수속성 피해 +4.5%.",
+   "group": "gx_elem_water",
+   "grade": 30,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_heal_3",
+   "name": "자애 3등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "heal_bonus": 0.06
+    }
+   },
+   "desc": "패시브: 치유량 +6%.",
+   "group": "gx_heal",
+   "grade": 30,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_skill_4",
+   "name": "숙련 4등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "skill_power_mult": 1.048
+    }
+   },
+   "desc": "패시브: 공격 기술 위력 +4.8%.",
+   "group": "gx_skill",
+   "grade": 40,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_atk_4",
+   "name": "기세 4등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "atk_pct": 0.04
+    }
+   },
+   "desc": "패시브: 공격 +4%.",
+   "group": "gx_atk",
+   "grade": 40,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_hp_5",
+   "name": "원기 5등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "hp_pct": 0.066
+    }
+   },
+   "desc": "패시브: 체력 +6.6%.",
+   "group": "gx_hp",
+   "grade": 50,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_yu_weapon_4",
+   "name": "참사의 기세",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "atk_pct": 0.009
+    }
+   },
+   "desc": "패시브: 공격 +0.9%.",
+   "group": "gx_atk",
+   "grade": 41,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gq_eq_yu_weapon_4",
+   "name": "참사 일섬",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.7,
+   "element": "metal",
+   "affinity": "yu",
+   "cooldown": 1,
+   "effects": {
+    "def_ignore": 0.25
+   },
+   "desc": "참사 일섬 (위력 1.70 · 2AP · 대기 1턴)",
+   "group": "act_burst",
+   "grade": 41,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_yu_weapon_5",
+   "name": "용천의 숙련",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "skill_power_mult": 1.045,
+     "crit": 0.02
+    }
+   },
+   "desc": "패시브: 공격 기술 위력 +4.5% · 치명 +2%.",
+   "group": "gx_skill",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gq_eq_yu_weapon_5",
+   "name": "용천 승천검",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 3,
+   "power": 2.2,
+   "element": "metal",
+   "affinity": "yu",
+   "cooldown": 2,
+   "effects": {
+    "def_ignore": 0.3
+   },
+   "desc": "용천 승천검 (위력 2.20 · 3AP · 대기 2턴)",
+   "group": "act_burst",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_yu_armor_4",
+   "name": "두석 호신",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "def_pct": 0.012
+    }
+   },
+   "desc": "패시브: 방어 +1.2%.",
+   "group": "gx_def",
+   "grade": 41,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_yu_armor_5",
+   "name": "용린 호신",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "def_pct": 0.055,
+     "hp_pct": 0.025
+    }
+   },
+   "desc": "패시브: 방어 +5.5% · 체력 +2.5%.",
+   "group": "gx_def",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gq_eq_yu_armor_5",
+   "name": "용린 방진",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 3,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 4,
+   "effects": {
+    "buff": {
+     "def_pct": 0.25,
+     "res_all": 0.15
+    },
+    "buff_turns": 3
+   },
+   "desc": "용린 방진 (3AP · 대기 4턴)",
+   "group": "act_guard",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_yu_shoes_4",
+   "name": "흑피 질주",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "spd_bonus": 0.011
+    }
+   },
+   "desc": "패시브: 속도 +1.1%.",
+   "group": "gx_spd",
+   "grade": 41,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_yu_shoes_5",
+   "name": "청룡 질주",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "spd_bonus": 0.05,
+     "crit": 0.015
+    }
+   },
+   "desc": "패시브: 속도 +5% · 치명 +1.5%.",
+   "group": "gx_spd",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gq_eq_yu_shoes_5",
+   "name": "청룡 질풍",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 3,
+   "effects": {
+    "buff": {
+     "speed_pct": 0.2
+    },
+    "buff_turns": 3,
+    "gauge_boost": 200
+   },
+   "desc": "청룡 질풍 (2AP · 대기 3턴)",
+   "group": "act_speed",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_yu_accessory_4",
+   "name": "수군 지휘",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "def_ignore": 0.009
+    }
+   },
+   "desc": "패시브: 방어 관통 +0.9%.",
+   "group": "gx_pierce",
+   "grade": 41,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_yu_accessory_5",
+   "name": "어보의 위엄",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "def_ignore": 0.045,
+     "atk_pct": 0.02
+    }
+   },
+   "desc": "패시브: 방어 관통 +4.5% · 공격 +2%.",
+   "group": "gx_pierce",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gq_eq_yu_accessory_5",
+   "name": "어명 호령",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 3,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 4,
+   "effects": {
+    "buff": {
+     "atk_pct": 0.2,
+     "def_pct": 0.15
+    },
+    "buff_turns": 3
+   },
+   "desc": "어명 호령 (3AP · 대기 4턴)",
+   "group": "act_rally",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_bul_weapon_4",
+   "name": "금강의 기세",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "atk_pct": 0.009
+    }
+   },
+   "desc": "패시브: 공격 +0.9%.",
+   "group": "gx_atk",
+   "grade": 41,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gq_eq_bul_weapon_4",
+   "name": "금강 항마",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.5,
+   "element": "holy",
+   "affinity": "bul",
+   "cooldown": 1,
+   "effects": {
+    "stun_turns": 1,
+    "stun_kinds": [
+     "ghost",
+     "yokai"
+    ]
+   },
+   "desc": "금강 항마 (위력 1.50 · 2AP · 대기 1턴)",
+   "group": "act_burst",
+   "grade": 41,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_bul_weapon_5",
+   "name": "항마의 숙련",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "skill_power_mult": 1.045,
+     "res_all": 0.02
+    }
+   },
+   "desc": "패시브: 공격 기술 위력 +4.5% · 저항 +2%.",
+   "group": "gx_skill",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gq_eq_bul_weapon_5",
+   "name": "항마 대원력",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 3,
+   "power": 2.0,
+   "element": "holy",
+   "affinity": "bul",
+   "cooldown": 2,
+   "effects": {
+    "def_ignore": 0.25,
+    "stun_turns": 1,
+    "stun_kinds": [
+     "ghost",
+     "yokai"
+    ]
+   },
+   "desc": "항마 대원력 (위력 2.00 · 3AP · 대기 2턴)",
+   "group": "act_burst",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_bul_armor_4",
+   "name": "승군 호법",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "res_all": 0.013
+    }
+   },
+   "desc": "패시브: 저항 +1.3%.",
+   "group": "gx_res",
+   "grade": 41,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_bul_armor_5",
+   "name": "금란의 자비",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "res_all": 0.06,
+     "def_pct": 0.025
+    }
+   },
+   "desc": "패시브: 저항 +6% · 방어 +2.5%.",
+   "group": "gx_res",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gq_eq_bul_armor_5",
+   "name": "금란 대자비",
+   "owner": "gear",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0.0,
+   "element": "holy",
+   "affinity": "bul",
+   "cooldown": 4,
+   "effects": {
+    "party_heal_pct": 0.15,
+    "cleanse": true
+   },
+   "desc": "금란 대자비 (3AP · 대기 4턴)",
+   "group": "act_heal",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_bul_shoes_4",
+   "name": "행각의 원기",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "hp_pct": 0.012
+    }
+   },
+   "desc": "패시브: 체력 +1.2%.",
+   "group": "gx_hp",
+   "grade": 41,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_bul_shoes_5",
+   "name": "달마의 원기",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "hp_pct": 0.055,
+     "def_pct": 0.02
+    }
+   },
+   "desc": "패시브: 체력 +5.5% · 방어 +2%.",
+   "group": "gx_hp",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gq_eq_bul_shoes_5",
+   "name": "면벽 정진",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 4,
+   "effects": {
+    "buff": {
+     "def_pct": 0.3
+    },
+    "buff_turns": 3,
+    "taunt_turns": 2
+   },
+   "desc": "면벽 정진 (2AP · 대기 4턴)",
+   "group": "act_guard",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_bul_accessory_4",
+   "name": "사리의 자애",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "heal_bonus": 0.022
+    }
+   },
+   "desc": "패시브: 치유량 +2.2%.",
+   "group": "gx_heal",
+   "grade": 41,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_bul_accessory_5",
+   "name": "진신의 자애",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "heal_bonus": 0.11,
+     "res_all": 0.025
+    }
+   },
+   "desc": "패시브: 치유량 +11% · 저항 +2.5%.",
+   "group": "gx_heal",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gq_eq_bul_accessory_5",
+   "name": "사리 광명",
+   "owner": "gear",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0.0,
+   "element": "holy",
+   "affinity": "bul",
+   "cooldown": 5,
+   "effects": {
+    "party_heal_pct": 0.2,
+    "cleanse": true
+   },
+   "desc": "사리 광명 (3AP · 대기 5턴)",
+   "group": "act_heal",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_seon_weapon_4",
+   "name": "칠성의 예기",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "crit": 0.011
+    }
+   },
+   "desc": "패시브: 치명 +1.1%.",
+   "group": "gx_crit",
+   "grade": 41,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gq_eq_seon_weapon_4",
+   "name": "칠성 북두",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.55,
+   "element": "wind",
+   "affinity": "seon",
+   "cooldown": 1,
+   "effects": {
+    "crit_bonus": 0.15
+   },
+   "desc": "칠성 북두 (위력 1.55 · 2AP · 대기 1턴)",
+   "group": "act_burst",
+   "grade": 41,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_seon_weapon_5",
+   "name": "태을의 숙련",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "skill_power_mult": 1.045,
+     "crit": 0.025
+    }
+   },
+   "desc": "패시브: 공격 기술 위력 +4.5% · 치명 +2.5%.",
+   "group": "gx_skill",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gq_eq_seon_weapon_5",
+   "name": "태을 뇌정",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 3,
+   "power": 2.1,
+   "element": "holy",
+   "affinity": "seon",
+   "cooldown": 2,
+   "effects": {
+    "def_ignore": 0.15,
+    "status": {
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.35
+    }
+   },
+   "desc": "태을 뇌정 (위력 2.10 · 3AP · 대기 2턴)",
+   "group": "act_burst",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_seon_armor_4",
+   "name": "학창의 풍류",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "elem_wind": 0.015
+    }
+   },
+   "desc": "패시브: 풍속성 피해 +1.5%.",
+   "group": "gx_elem_wind",
+   "grade": 41,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_seon_armor_5",
+   "name": "우의의 풍류",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "elem_wind": 0.07,
+     "res_all": 0.03
+    }
+   },
+   "desc": "패시브: 풍속성 피해 +7% · 저항 +3%.",
+   "group": "gx_elem_wind",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gq_eq_seon_armor_5",
+   "name": "우화등선",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "wind",
+   "affinity": "seon",
+   "cooldown": 4,
+   "effects": {
+    "buff": {
+     "res_all": 0.2,
+     "speed_pct": 0.15
+    },
+    "buff_turns": 3
+   },
+   "desc": "우화등선 (2AP · 대기 4턴)",
+   "group": "act_guard",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_seon_shoes_4",
+   "name": "운혜의 걸음",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "spd_bonus": 0.012
+    }
+   },
+   "desc": "패시브: 속도 +1.2%.",
+   "group": "gx_spd",
+   "grade": 41,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_seon_shoes_5",
+   "name": "축지의 걸음",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "spd_bonus": 0.06,
+     "crit": 0.015
+    }
+   },
+   "desc": "패시브: 속도 +6% · 치명 +1.5%.",
+   "group": "gx_spd",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gq_eq_seon_shoes_5",
+   "name": "축지법",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "wind",
+   "affinity": "seon",
+   "cooldown": 3,
+   "effects": {
+    "buff": {
+     "speed_pct": 0.25
+    },
+    "buff_turns": 3,
+    "gauge_boost": 300
+   },
+   "desc": "축지법 (2AP · 대기 3턴)",
+   "group": "act_speed",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_seon_accessory_4",
+   "name": "호로의 원기",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "hp_pct": 0.011
+    }
+   },
+   "desc": "패시브: 체력 +1.1%.",
+   "group": "gx_hp",
+   "grade": 41,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pq_eq_seon_accessory_5",
+   "name": "선도의 원기",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "hp_pct": 0.05,
+     "heal_bonus": 0.05
+    }
+   },
+   "desc": "패시브: 체력 +5% · 치유량 +5%.",
+   "group": "gx_hp",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gq_eq_seon_accessory_5",
+   "name": "반도 선과",
+   "owner": "gear",
+   "target": "ally",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "holy",
+   "affinity": "seon",
+   "cooldown": 3,
+   "effects": {
+    "heal_pct": 0.3
+   },
+   "desc": "반도 선과 (2AP · 대기 3턴)",
+   "group": "act_heal",
+   "grade": 51,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gx_art_satire_2",
+   "name": "풍자 한마당 2등",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 0.7,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "debuff": {
+     "atk_pct": -0.15
+    },
+    "buff_turns": 2
+   },
+   "desc": "풍자 한마당 2등 (위력 0.70 · 2AP · 대기 2턴)",
+   "group": "act_debuff",
+   "grade": 20,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gx_art_charm_2",
+   "name": "구성진 한 대목 2등",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 0.9,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "status": {
+     "id": "charm",
+     "turns": 1,
+     "chance": 0.4
+    }
+   },
+   "desc": "구성진 한 대목 2등 (위력 0.90 · 2AP · 대기 2턴)",
+   "group": "act_control",
+   "grade": 20,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_elem_metal_3",
+   "name": "금기 3등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "elem_metal": 0.045
+    }
+   },
+   "desc": "패시브: 금속성 피해 +4.5%.",
+   "group": "gx_elem_metal",
+   "grade": 30,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_elem_holy_3",
+   "name": "성기 3등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "elem_holy": 0.045
+    }
+   },
+   "desc": "패시브: 성속성 피해 +4.5%.",
+   "group": "gx_elem_holy",
+   "grade": 30,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_hp_2",
+   "name": "원기 2등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "hp_pct": 0.026
+    }
+   },
+   "desc": "패시브: 체력 +2.6%.",
+   "group": "gx_hp",
+   "grade": 20,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_elem_holy_1",
+   "name": "성기 1등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "elem_holy": 0.022
+    }
+   },
+   "desc": "패시브: 성속성 피해 +2.2%.",
+   "group": "gx_elem_holy",
+   "grade": 10,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gx_w3_flame",
+   "name": "화룡 화염참",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.3,
+   "element": "fire",
+   "affinity": "weapon",
+   "cooldown": 1,
+   "effects": {
+    "status": {
+     "id": "burn",
+     "turns": 2,
+     "chance": 0.5
+    }
+   },
+   "desc": "화룡 화염참 (위력 1.30 · 2AP · 대기 1턴)",
+   "group": "act_burst",
+   "grade": 30,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_spd_3",
+   "name": "민첩 3등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "spd_bonus": 0.024
+    }
+   },
+   "desc": "패시브: 속도 +2.4%.",
+   "group": "gx_spd",
+   "grade": 30,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_armor_hp_4",
+   "name": "철갑 원기 4등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "hp_pct": 0.062
+    }
+   },
+   "desc": "패시브: 체력 +6.2%.",
+   "group": "gx_hp",
+   "grade": 42,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gx_art_blade_2",
+   "name": "검무 연참 2등",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.4,
+   "element": "none",
+   "affinity": "weapon",
+   "cooldown": 2,
+   "effects": {
+    "def_ignore": 0.15
+   },
+   "desc": "검무 연참 2등 (위력 1.40 · 2AP · 대기 2턴)",
+   "group": "act_art_blade",
+   "grade": 20,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gx_art_heal_2",
+   "name": "위로의 가락 2등",
+   "owner": "gear",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 3,
+   "effects": {
+    "party_heal_pct": 0.1
+   },
+   "desc": "위로의 가락 2등 (2AP · 대기 3턴)",
+   "group": "act_heal",
+   "grade": 20,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_hp_3",
+   "name": "원기 3등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "hp_pct": 0.036
+    }
+   },
+   "desc": "패시브: 체력 +3.6%.",
+   "group": "gx_hp",
+   "grade": 30,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gx_w3_slash",
+   "name": "호국 일섬",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.35,
+   "element": "metal",
+   "affinity": "weapon",
+   "cooldown": 1,
+   "effects": {
+    "status": {
+     "id": "bleed",
+     "turns": 2,
+     "chance": 0.45
+    }
+   },
+   "desc": "호국 일섬 (위력 1.35 · 2AP · 대기 1턴)",
+   "group": "act_burst",
+   "grade": 30,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_armor_def_3",
+   "name": "철갑 호신 3등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "def_pct": 0.039
+    }
+   },
+   "desc": "패시브: 방어 +3.9%.",
+   "group": "gx_def",
+   "grade": 32,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gx_w3_frost",
+   "name": "한파 도강",
+   "owner": "gear",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.3,
+   "element": "water",
+   "affinity": "weapon",
+   "cooldown": 1,
+   "effects": {
+    "status": {
+     "id": "frost",
+     "turns": 2,
+     "chance": 0.4
+    }
+   },
+   "desc": "한파 도강 (위력 1.30 · 2AP · 대기 1턴)",
+   "group": "act_burst",
+   "grade": 30,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_armor_res_3",
+   "name": "철갑 정화 3등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "res_all": 0.031
+    }
+   },
+   "desc": "패시브: 저항 +3.1%.",
+   "group": "gx_res",
+   "grade": 32,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_elem_metal_2",
+   "name": "금기 2등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "elem_metal": 0.033
+    }
+   },
+   "desc": "패시브: 금속성 피해 +3.3%.",
+   "group": "gx_elem_metal",
+   "grade": 20,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_spd_2",
+   "name": "민첩 2등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "spd_bonus": 0.018
+    }
+   },
+   "desc": "패시브: 속도 +1.8%.",
+   "group": "gx_spd",
+   "grade": 20,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_atk_2",
+   "name": "기세 2등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "atk_pct": 0.022
+    }
+   },
+   "desc": "패시브: 공격 +2.2%.",
+   "group": "gx_atk",
+   "grade": 20,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_gx_art_dance_2",
+   "name": "원무의 흥 2등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 3,
+   "effects": {
+    "buff": {
+     "atk_pct": 0.12,
+     "speed_pct": 0.1
+    },
+    "buff_turns": 3
+   },
+   "desc": "원무의 흥 2등 (2AP · 대기 3턴)",
+   "group": "act_rally",
+   "grade": 20,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_elem_metal_5",
+   "name": "금기 5등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "elem_metal": 0.083
+    }
+   },
+   "desc": "패시브: 금속성 피해 +8.3%.",
+   "group": "gx_elem_metal",
+   "grade": 50,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_pierce_3",
+   "name": "관통 3등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "def_ignore": 0.027
+    }
+   },
+   "desc": "패시브: 방어 관통 +2.7%.",
+   "group": "gx_pierce",
+   "grade": 30,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_heal_5",
+   "name": "자애 5등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "heal_bonus": 0.11
+    }
+   },
+   "desc": "패시브: 치유량 +11%.",
+   "group": "gx_heal",
+   "grade": 50,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_crit_2",
+   "name": "예리 2등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "crit": 0.02
+    }
+   },
+   "desc": "패시브: 치명 +2%.",
+   "group": "gx_crit",
+   "grade": 20,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_elem_holy_4",
+   "name": "성기 4등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "elem_holy": 0.06
+    }
+   },
+   "desc": "패시브: 성속성 피해 +6%.",
+   "group": "gx_elem_holy",
+   "grade": 40,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_elem_holy_2",
+   "name": "성기 2등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "elem_holy": 0.033
+    }
+   },
+   "desc": "패시브: 성속성 피해 +3.3%.",
+   "group": "gx_elem_holy",
+   "grade": 20,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_pierce_2",
+   "name": "관통 2등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "def_ignore": 0.02
+    }
+   },
+   "desc": "패시브: 방어 관통 +2%.",
+   "group": "gx_pierce",
+   "grade": 20,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_def_2",
+   "name": "호신 2등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "def_pct": 0.022
+    }
+   },
+   "desc": "패시브: 방어 +2.2%.",
+   "group": "gx_def",
+   "grade": 20,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_res_2",
+   "name": "정화 2등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "res_all": 0.018
+    }
+   },
+   "desc": "패시브: 저항 +1.8%.",
+   "group": "gx_res",
+   "grade": 20,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_pas_gx_hp_1",
+   "name": "원기 1등",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "hp_pct": 0.018
+    }
+   },
+   "desc": "패시브: 체력 +1.8%.",
+   "group": "gx_hp",
+   "grade": 10,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_ps_eq_daedong_master_scroll",
+   "name": "진본의 안목",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "knowledge_xp": 0.1,
+     "spd_bonus": 0.06
+    }
+   },
+   "desc": "패시브: 지식 경험 +10% · 속도 +6%.",
+   "group": "story_scroll",
+   "grade": 55,
+   "gear_only": true,
+   "generated": "override"
+  },
+  {
+   "id": "sk_ps_eq_samhan_dragon_seal",
+   "name": "옥새의 위엄",
+   "owner": "gear",
+   "target": "self",
+   "ap_cost": 0,
+   "power": 0.0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "effects": {
+    "passive": {
+     "atk_pct": 0.06,
+     "def_pct": 0.06,
+     "skill_power_mult": 1.08
+    }
+   },
+   "desc": "패시브: 공격 +6% · 방어 +6% · 공격 기술 위력 +8%.",
+   "group": "story_seal",
+   "grade": 55,
+   "gear_only": true,
+   "generated": "override"
   }
  ]
 }

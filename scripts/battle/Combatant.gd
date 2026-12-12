@@ -28,6 +28,8 @@ var def_ignore: float = 0.0
 var flat_red: float = 0.0
 var damage_vs: Dictionary = {}
 var affinity_bonus: Dictionary = {}
+var skill_mult: float = 1.0  ## 장비 효과: 공격 기술 위력 배수
+var elem_bonus: Dictionary = {}  ## 장비 효과: 속성별 추가 피해(예 {"fire": 0.1})
 var enrage: Dictionary = {}
 var enraged: bool = false
 var ap: int = 3
@@ -77,6 +79,8 @@ static func from_stats(s: Dictionary, side_: String) -> Combatant:
 	c.def_ignore = float(s.get("def_ignore", 0.0))
 	c.flat_red = float(s.get("flat_red", 0.0))
 	c.damage_vs = s.get("damage_vs", {}).duplicate()
+	c.skill_mult = float(s.get("skill_mult", 1.0))
+	c.elem_bonus = s.get("elem_bonus", {}).duplicate()
 	c.affinity_bonus = s.get("affinity_bonus", {}).duplicate()
 	c.enrage = s.get("enrage", {})
 	var pm := Balance.party_merge()

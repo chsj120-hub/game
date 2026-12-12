@@ -1,7 +1,7 @@
 class_name CityView
 extends Control
 ## 거점 화면(세일링 에라식, v3 12-02): 거점에 들어가면 위쪽 화면 전체가 거점 그림이 된다.
-##  · 왼쪽: 시설 선택 메뉴(한지 창 + 나무판 버튼)
+##  · 왼쪽: 자주 가는 곳(MAIN_FACS)  · 오른쪽(거점 전경에서만): 명소·이야기와 가끔 가는 곳. 모르는 명소는 ？ 줄
 ##  · 시설을 누르면 배경이 그 시설 그림으로 바뀌고, 오른쪽에 시설 사람이 서고, 가운데에 행동 모달이 열린다.
 ##  · 모달을 닫으면 거점 전경으로 돌아온다. [성 밖으로]를 누르면 필드로 나간다.
 ## 그림: 거점 = assets/scenes/nodes/<노드>.png(없으면 유형 배경), 시설 = assets/scenes/facility/<종류>.png(없으면 거점 그림)
@@ -15,20 +15,24 @@ const FAC_BG := {
 	"forge": "forge", "forge_basic": "forge", "gongbang": "forge", "carpenter": "forge",
 	"yakbang": "yakbang", "hyeminseo": "yakbang", "yakryeongsi": "yakbang",
 	"temple": "temple",
+	"luxury": "market",
 	"yeokcham": "yeokcham",
 }
 const FAC_NPC := {"gwana": "npc_official", "jumak": "npc_innkeeper", "gaekju": "npc_merchant", "restaurant": "npc_innkeeper",
 	"market": "npc_merchant", "market5": "npc_merchant", "antique": "npc_merchant", "black_market": "npc_traveler",
 	"ferry": "npc_fisher", "yakbang": "npc_uinyeo", "hyeminseo": "npc_uinyeo", "yakryeongsi": "npc_uinyeo",
-	"temple": "npc_monk", "bookstore": "npc_scholar", "hyanggyo": "npc_scholar", "yeokcham": "npc_soldier",
+	"temple": "npc_monk", "luxury": "npc_merchant", "bookstore": "npc_scholar", "hyanggyo": "npc_scholar", "yeokcham": "npc_soldier",
 	"checkpoint": "npc_soldier", "drill": "npc_soldier", "bounty": "npc_soldier", "forge": "npc_elder", "forge_basic": "npc_elder",
 	"gongbang": "npc_elder", "carpenter": "npc_elder", "bath": "npc_granny"}
+
+## 왼쪽에 늘 두는 곳. 나머지 시설은 오른쪽 "가끔 가는 곳"
+const MAIN_FACS := ["jumak", "gaekju", "restaurant", "market", "market5", "luxury", "forge", "forge_basic", "yakbang", "gwana", "ferry", "yeokcham"]
 
 ## 목록 버튼 앞 건물 그림(ui/fac/). 없는 시설(나루·역참·목욕탕 등)은 글자만
 const FAC_ICON := {
 	"jumak": "jumak", "gaekju": "jumak", "restaurant": "jumak",
 	"market": "market", "market5": "market",
-	"forge": "forge", "forge_basic": "forge", "gongbang": "forge",
+	"forge": "forge", "forge_basic": "forge", "gongbang": "forge", "luxury": "shop",
 	"yakbang": "yakbang", "hyeminseo": "yakbang", "yakryeongsi": "yakbang",
 	"bookstore": "books", "hyanggyo": "books", "carpenter": "saw",
 	"antique": "antique", "black_market": "black", "temple": "pagoda",
@@ -47,6 +51,8 @@ var npc_name: Label
 var title: Label
 var sub: Label
 var list: VBoxContainer
+var side_panel: PanelContainer
+var side_list: VBoxContainer
 var _want := false
 var _last_node := ""
 
@@ -121,12 +127,56 @@ func _ready() -> void:
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_theme_constant_override("separation", 6)
 	scroll.add_child(list)
+	_build_side()
 	GameState.stats_changed.connect(func(): if visible: _refresh_text())
 	hide()
 
 
+## 오른쪽 "명소와 이야기" 창 (시설 사람이 서는 자리라 거점 전경에서만 보인다)
+func _build_side() -> void:
+	side_panel = PanelContainer.new()
+	side_panel.position = Vector2(1514, 16)
+	side_panel.custom_minimum_size = Vector2(390, 688)
+	side_panel.size = Vector2(390, 688)
+	side_panel.clip_contents = true
+	var lattice: StyleBox = Assets.frame_style("lattice_panel", 34, 22, 28)
+	if lattice:
+		side_panel.add_theme_stylebox_override("panel", lattice)
+	add_child(side_panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	side_panel.add_child(v)
+	v.add_child(_header("명소와 이야기"))
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(340, 560)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(scroll)
+	side_list = VBoxContainer.new()
+	side_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side_list.add_theme_constant_override("separation", 6)
+	scroll.add_child(side_list)
+
+
+func _header(text: String) -> Label:
+	var l := Label.new()
+	l.text = text
+	Assets.title(l, 28)
+	l.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.custom_minimum_size = Vector2(326, 0)
+	return l
+
+
 ## 거점에 있고(성 안) 행군·전투·들판이 아닐 때만 보인다
 func _process(_d: float) -> void:
+	if main != null and visible:  # 넓은 창이 열리면 오른쪽 명소 창이 반쯤 비치지 않게 숨긴다
+		var wide := false
+		for m in [main.grid_modal, main.ledger_modal, main.codex_quest_modal, main.discovery_modal, main.expedition_modal]:
+			wide = wide or (m != null and m.visible)
+		side_panel.visible = cur_fac == "" and cur_lm == "" and not wide
+	if main != null and main.tut_panel != null:  # 길잡이 창이 오른쪽 명소 창을 가리지 않게 가운데로
+		main.tut_panel.position.x = 530.0 if visible and side_panel.visible else 1030.0
 	var want: bool = GameState.inside_node and not GameState.in_field() and main != null and not main.in_battle \
 		and not (main.traveler != null and main.traveler.moving)
 	# [H10] 역참 쾌속 이동·불러오기로 거점이 바뀌어도 바로 갱신
@@ -183,7 +233,7 @@ func refresh() -> void:
 		if cur_fac != "" and FAC_BG.has(cur_fac):
 			t = Assets.tex("res://assets/scenes/facility/%s.png" % FAC_BG[cur_fac])
 		who = String(FAC_NPC.get(cur_fac, ""))
-		plate_label = FacilitySystem.NAMES.get(cur_fac, cur_fac)
+		plate_label = FacilitySystem.name_of(cur_fac)
 	if t == null:
 		t = DialogueSystem.background(nid)
 	bg.texture = t
@@ -191,8 +241,11 @@ func refresh() -> void:
 	npc_plate.visible = npc.texture != null
 	npc_name.text = plate_label
 	_refresh_text()
-	for c in list.get_children():
-		c.queue_free()
+	for box in [list, side_list]:
+		for c in box.get_children():
+			box.remove_child(c)
+			c.queue_free()
+	side_panel.visible = cur_fac == "" and cur_lm == ""
 	var lms := LandmarkSystem.visible_landmarks_here()
 	for lm_v in lms:
 		var lm: Dictionary = lm_v
@@ -200,26 +253,44 @@ func refresh() -> void:
 		var visited := GameState.is_landmark_visited(lid)
 		var arch := String(lm.get("archetype", "monument"))
 		var prefix := "★ " if not visited else ("✦ " if arch != "monument" else "🏛 ")
-		var lb := _btn(prefix + String(lm.get("name", lid)), func(): main._open_landmark(lid), Assets.fac_icon(String(LM_ICON.get(arch, ""))))
+		var lb := _btn(prefix + String(lm.get("name", lid)), func(): main._open_landmark(lid), Assets.fac_icon(String(LM_ICON.get(arch, ""))), side_list)
 		if lid == cur_lm:
 			lb.modulate = Color(1.25, 1.1, 0.7)
 		elif not visited:
 			lb.modulate = Color(1.25, 1.12, 0.72)
 		elif arch != "monument":
 			lb.modulate = Color(1.08, 1.14, 1.25)
-	for f in FacilitySystem.facilities_here():
-		var fid := String(f)
-		var b := _btn(FacilitySystem.NAMES.get(fid, fid), func(): main._open_facility(fid), Assets.fac_icon(String(FAC_ICON.get(fid, ""))))
-		if fid == cur_fac:
-			b.modulate = Color(1.25, 1.1, 0.7)
+	for lm_all in DataDB.landmarks_at(nid):  # 아직 모르는 명소는 ？ 로 자리만
+		if not LandmarkSystem.is_unlocked(lm_all):
+			var q := _btn("아직 모르는 곳", func(): pass, Assets.act_icon("unknown"), side_list)
+			q.disabled = true
+			q.tooltip_text = "소문을 듣거나 답사를 하면 여기에 나타납니다"
 	var cnt := DataDB.heritages_at(GameState.current_node).size() + EventSystem.actionable_here().size() + SideSystems.hwacheop_available().size()
-	var sb := _btn("유산 · 이야기 · 화첩" + (" (%d)" % cnt if cnt > 0 else ""), func(): main._open_node_list(), Assets.ui_icon("codex"))
+	var sb := _btn("유산 · 이야기 · 화첩" + (" (%d)" % cnt if cnt > 0 else ""), func(): main._open_node_list(), Assets.ui_icon("codex"), side_list)
 	if EventSystem.actionable_here().size() > 0:
 		sb.modulate = Color(1.2, 1.05, 0.75)  # 진행할 이야기가 있으면 강조
 	var folk := TownsfolkSystem.people_here()
 	if folk.size() > 0:
-		_btn("사람들과 이야기 (%d)" % folk.size(), func(): main._open_townsfolk(), Assets.ui_icon("expedition"))
+		_btn("사람들과 이야기 (%d)" % folk.size(), func(): main._open_townsfolk(), Assets.ui_icon("expedition"), side_list)
+	var others := []
+	for f in FacilitySystem.facilities_here():
+		if String(f) == "luxury" and GameState.current_node == ShopSupply.HANYANG:
+			continue  # 한양의 고급상점은 오른쪽 명소 [운종가 육의전]에서 연다
+		if String(f) in MAIN_FACS:
+			_fac_btn(String(f), list)
+		else:
+			others.append(String(f))
+	if not others.is_empty():
+		side_list.add_child(_header("가끔 가는 곳"))
+		for fid in others:
+			_fac_btn(fid, side_list)
 	_btn("성 밖으로 나가기", _leave, Assets.fac_icon("gate"))
+
+
+func _fac_btn(fid: String, parent: Control) -> void:
+	var b := _btn(FacilitySystem.name_of(fid), func(): main._open_facility(fid), Assets.fac_icon(String(FAC_ICON.get(fid, ""))), parent)
+	if fid == cur_fac:
+		b.modulate = Color(1.25, 1.1, 0.7)
 
 
 func _refresh_text() -> void:
@@ -242,7 +313,7 @@ func _row_style(bg_c: Color, border: Color) -> StyleBoxFlat:
 	return f
 
 
-func _btn(text: String, cb: Callable, icon: Texture2D = null) -> Button:
+func _btn(text: String, cb: Callable, icon: Texture2D = null, parent: Control = null) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(326, 58)
@@ -260,7 +331,7 @@ func _btn(text: String, cb: Callable, icon: Texture2D = null) -> Button:
 	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	b.tooltip_text = text
 	b.pressed.connect(cb)
-	list.add_child(b)
+	(parent if parent else list).add_child(b)
 	return b
 
 

@@ -232,6 +232,10 @@ func _show_line() -> void:
 	_place_name(base)
 	_focus(base)
 	var ill := DialogueSystem.illust_tex(ln)
+	var il = ln.get("illust", {})
+	var iid = il.get("illust_id") if typeof(il) == TYPE_DICTIONARY else null  # 비어 있으면 null
+	if iid is String and IntroView.ILLUST_CLIPS.has(iid):
+		IntroView.cutscene(IntroView.ILLUST_CLIPS[iid])  # 진엔딩 영상 뒤에 대사가 이어짐
 	cg.texture = ill
 	cg.visible = ill != null
 	for b in busts.values():

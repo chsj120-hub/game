@@ -21,7 +21,7 @@ func _ready() -> void:
 	dim.color = Color(0.05, 0.03, 0.02, 0.55)
 	add_child(dim)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(260, 24)
+	panel.position = Vector2(424, 24)
 	panel.size = Vector2(1400, 676)
 	panel.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
 	add_child(panel)

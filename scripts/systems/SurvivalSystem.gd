@@ -139,6 +139,13 @@ static func eat(id: String, sat_mult: float = 1.0, free_consume: bool = false) -
 	GameState.satiety = minf(100.0, GameState.satiety + sat * maxf(0.5, fresh) * q_mult * sat_mult)
 	GameState.note("%s 섭취 — 포만 %.0f%s" % [GameState.item_display_name(id), GameState.satiety, " (절약)" if free_consume else ""])
 	var eff: Dictionary = r.get("effect", {})
+	var mfx: Dictionary = GameState.item_mods.get(id, {}).get("food_buff", {})
+	if not mfx.is_empty():  # 귀한 재료로 만든 음식·약제의 추가 전투 버프
+		eff = eff.duplicate(true)
+		var base_bb: Dictionary = eff.get("battle_buff", {"duration_battles": 1}).duplicate()
+		for mk in mfx.keys():
+			base_bb[mk] = float(base_bb.get(mk, 0.0)) + float(mfx[mk])
+		eff["battle_buff"] = base_bb
 	if eff.has("battle_buff"):
 		var bb: Dictionary = eff["battle_buff"].duplicate()
 		for bk in bb.keys():

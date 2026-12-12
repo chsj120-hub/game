@@ -87,6 +87,7 @@ func _box(bg: Color, border: Color, bw: int, radius: int, pad: int) -> StyleBoxF
 
 
 const UI_INK := Color(0.22, 0.14, 0.06)  ## 한지·나무 위 글씨(짙은 갈색)
+const PORTRAIT_BG := Color(0.93, 0.85, 0.67)  ## 초상 뒤 바탕(누런 한지)
 
 
 ## 9-패치 텍스처 스타일(ui/panels/<name>.png). 없으면 null
@@ -108,52 +109,135 @@ func _tex_box(name: String, margin_h: int, margin_v: int, pad_h: int, pad_v: int
 	return sb
 
 
-## 버튼·창 모양: 나무판 버튼 · 나무 틀 한지 창(기준: assets/concept/anchors/ui_kit_sheet.png). 텍스처가 없으면 단색 둥근 버튼
+## 버튼·창 모양("섞기"): 작은 버튼 = 크림 줄 버튼 · 큰 버튼(TileButton) = 붉은 나무틀 · 창 = 한옥 창살
 func _game_theme(th: Theme) -> void:
-	var wood := _tex_box("btn_normal", 34, 30, 30, 8)
-	if wood:
-		th.set_stylebox("normal", "Button", wood)
-		th.set_stylebox("hover", "Button", _tex_box("btn_hover", 44, 40, 34, 8))
-		th.set_stylebox("pressed", "Button", _tex_box("btn_hover", 44, 40, 34, 10))
-		th.set_stylebox("disabled", "Button", _tex_box("btn_disabled", 34, 30, 30, 8))
-		th.set_stylebox("focus", "Button", StyleBoxEmpty.new())
-		var frame := _tex_box("modal", 60, 60, 46, 40)
-		th.set_stylebox("panel", "PanelContainer", frame)
-		th.set_color("font_color", "Label", UI_INK)
-		# 목록 행(메뉴·상점·배낭): 나무판 대신 한지 위 줄 — 마우스를 올리면 감귤빛
-		th.set_type_variation("ListButton", "Button")
-		var row := StyleBoxFlat.new()
-		row.bg_color = Color(1, 1, 1, 0)
-		row.border_color = Color(0.55, 0.4, 0.22, 0.35)
-		row.border_width_bottom = 2
-		row.set_content_margin_all(6)
-		row.content_margin_left = 12
-		var row_h := row.duplicate() as StyleBoxFlat
-		row_h.bg_color = Color(1.0, 0.78, 0.4, 0.45)
-		row_h.set_corner_radius_all(8)
-		var row_d := row.duplicate() as StyleBoxFlat
-		th.set_stylebox("normal", "ListButton", row)
-		th.set_stylebox("hover", "ListButton", row_h)
-		th.set_stylebox("pressed", "ListButton", row_h)
-		th.set_stylebox("disabled", "ListButton", row_d)
-		th.set_color("font_disabled_color", "ListButton", Color(0.55, 0.5, 0.45))
-		th.set_color("default_color", "RichTextLabel", UI_INK)
-	else:
-		th.set_stylebox("normal", "Button", _box(UI_BTN, UI_BORDER, 2, 10, 6))
-		th.set_stylebox("hover", "Button", _box(UI_BTN_HOVER, Color(0.85, 0.45, 0.1), 3, 10, 6))
-		th.set_stylebox("pressed", "Button", _box(Color(0.93, 0.7, 0.35), Color(0.6, 0.3, 0.08), 3, 10, 6))
-		th.set_stylebox("focus", "Button", StyleBoxEmpty.new())
-		th.set_stylebox("disabled", "Button", _box(Color(0.82, 0.82, 0.8, 0.8), Color(0.6, 0.6, 0.58), 2, 10, 6))
-		th.set_stylebox("panel", "PanelContainer", _box(UI_PANEL, UI_BORDER, 4, 16, 14))
+	th.set_stylebox("normal", "Button", _cream_btn(Color("fff5de"), Color("b0702f"), 4))
+	th.set_stylebox("hover", "Button", _cream_btn(Color("ffe6ae"), Color("cf5f1c"), 4))
+	th.set_stylebox("pressed", "Button", _cream_btn(Color("f6cf85"), Color("a84a14"), 2))
+	th.set_stylebox("disabled", "Button", _cream_btn(Color("e4dac6"), Color("b3a48a"), 2))
+	th.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	th.set_color("font_color", "Button", UI_BTN_TEXT)
 	th.set_color("font_hover_color", "Button", UI_BTN_TEXT)
 	th.set_color("font_pressed_color", "Button", UI_BTN_TEXT)
 	th.set_color("font_focus_color", "Button", UI_BTN_TEXT)
 	th.set_color("font_disabled_color", "Button", Color(0.45, 0.45, 0.43))
-	var grab := _box(Color(1, 0.82, 0.45), Color(1, 0.82, 0.45), 0, 6, 0)
+	th.set_type_variation("TileButton", "Button")
+	for k in [["normal", Color.WHITE], ["hover", Color(1.14, 1.06, 0.9)], ["pressed", Color(0.9, 0.82, 0.7)], ["disabled", Color(0.74, 0.71, 0.68)]]:
+		var tile := frame_style("wood_plate", 24, 14, 12)
+		if tile:
+			tile.modulate_color = k[1]
+			th.set_stylebox(k[0], "TileButton", tile)
+	var window := frame_style("lattice_panel", 34, 40, 34)
+	if window:
+		th.set_stylebox("panel", "PanelContainer", window)
+	# 목록 행(메뉴·상점·배낭): 한지 위 줄 — 마우스를 올리면 감귤빛
+	th.set_type_variation("ListButton", "Button")
+	var row := StyleBoxFlat.new()
+	row.bg_color = Color(1, 1, 1, 0)
+	row.border_color = Color(0.55, 0.4, 0.22, 0.35)
+	row.border_width_bottom = 2
+	row.set_content_margin_all(6)
+	row.content_margin_left = 12
+	var row_h := row.duplicate() as StyleBoxFlat
+	row_h.bg_color = Color(1.0, 0.78, 0.4, 0.45)
+	row_h.set_corner_radius_all(8)
+	th.set_stylebox("normal", "ListButton", row)
+	th.set_stylebox("hover", "ListButton", row_h)
+	th.set_stylebox("pressed", "ListButton", row_h)
+	th.set_stylebox("disabled", "ListButton", row.duplicate())
+	th.set_color("font_disabled_color", "ListButton", Color(0.55, 0.5, 0.45))
+	th.set_color("default_color", "RichTextLabel", UI_INK)
+	th.set_color("font_color", "Label", UI_INK)
+	var gauge := bar_styles(Color("4a9b3c"))
+	th.set_stylebox("background", "ProgressBar", gauge[0])
+	th.set_stylebox("fill", "ProgressBar", gauge[1])
+	th.set_color("font_color", "ProgressBar", Color.WHITE)
+	th.set_color("font_outline_color", "ProgressBar", Color("3a1e0a"))
+	th.set_constant("outline_size", "ProgressBar", 6)
+	var grab := _box(Color("c8873a"), Color("c8873a"), 0, 6, 0)
 	th.set_stylebox("grabber", "VScrollBar", grab)
 	th.set_stylebox("grabber_highlight", "VScrollBar", grab)
-	th.set_stylebox("scroll", "VScrollBar", _box(Color(0, 0, 0, 0.25), Color(0, 0, 0, 0), 0, 6, 2))
+	th.set_stylebox("scroll", "VScrollBar", _box(Color(0, 0, 0, 0.12), Color(0, 0, 0, 0), 0, 6, 2))
+
+
+func _cream_btn(bg: Color, border: Color, lip: int) -> StyleBoxFlat:
+	var f := StyleBoxFlat.new()
+	f.bg_color = bg
+	f.border_color = border
+	f.set_border_width_all(2)
+	f.border_width_bottom = lip  # 아래가 두꺼워 눌리는 버튼처럼 보임
+	f.set_corner_radius_all(12)
+	f.content_margin_left = 16
+	f.content_margin_right = 16
+	f.content_margin_top = 6
+	f.content_margin_bottom = 6
+	return f
+
+
+## 게이지 모양(체력·포만·피로·짐 공통): [바탕, 채움]
+func bar_styles(color: Color) -> Array:
+	var back := StyleBoxFlat.new()
+	back.bg_color = Color("e9d9b4")
+	back.border_color = Color("5a3516")
+	back.set_border_width_all(3)
+	back.set_corner_radius_all(9)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = color
+	fill.border_color = Color("5a3516")
+	fill.set_border_width_all(3)
+	fill.border_width_top = 5
+	fill.border_blend = true
+	fill.set_corner_radius_all(9)
+	return [back, fill]
+
+
+var _bar_cache: Dictionary = {}
+
+
+## _draw 안에서 그리는 게이지. text 가 있으면 가운데에 흰 글씨(검은 테)
+func draw_bar(ci: CanvasItem, rect: Rect2, ratio: float, color: Color, text := "", fs := 17) -> void:
+	if not _bar_cache.has(color):
+		_bar_cache[color] = bar_styles(color)
+	ci.draw_style_box(_bar_cache[color][0], rect)
+	var w := rect.size.x * clampf(ratio, 0.0, 1.0)
+	if w >= 1.0:
+		ci.draw_style_box(_bar_cache[color][1], Rect2(rect.position, Vector2(maxf(w, 14.0), rect.size.y)))
+	if text != "":
+		var font: Font = font_title if font_title else ThemeDB.fallback_font
+		var at := rect.position + Vector2(0, rect.size.y / 2.0 + fs * 0.36)
+		ci.draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, fs, 6, Color("3a1e0a"))
+		ci.draw_string(font, at, text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, fs, Color.WHITE)
+
+
+## 행동력 구슬: 찬 것은 금빛 마름모, 빈 것은 어두운 마름모
+func draw_ap(ci: CanvasItem, at: Vector2, ap: int, ap_max: int, step: float, r: float) -> void:
+	for i in ap_max:
+		var c := at + Vector2(i * step, 0)
+		for layer in [[r + 3.0, Color("5a3516")], [r, Color("ffbe2e") if i < ap else Color("cdbc98")]]:
+			var d: float = layer[0]
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -d), c + Vector2(d, 0), c + Vector2(0, d), c + Vector2(-d, 0)]), layer[1])
+		if i < ap:
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -r * 0.7), c + Vector2(r * 0.35, -r * 0.25), c + Vector2(-r * 0.35, -r * 0.25)]), Color(1, 0.96, 0.75))
+
+
+## 행동 버튼 아이콘(ui/act/<name>.png)
+func act_icon(name: String) -> Texture2D:
+	return tex(ROOT + "ui/act/%s.png" % name)
+
+
+## 큰 버튼 꾸미기: 나무틀 + 아이콘(stacked 면 아이콘 위, 글자 아래)
+func make_tile(b: Button, icon_name: String, icon_px: int, stacked: bool) -> void:
+	b.theme_type_variation = "TileButton"
+	var ic := act_icon(icon_name) if icon_name != "" else null
+	if ic == null:
+		return
+	b.icon = ic
+	b.expand_icon = true
+	b.add_theme_constant_override("icon_max_width", icon_px)
+	b.add_theme_constant_override("h_separation", 8)
+	if stacked:
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 
 
 ## 제목용 굵은 글씨 적용(Label·RichTextLabel)
@@ -262,13 +346,13 @@ func tex(path: String) -> Texture2D:
 
 func item_icon(id: String) -> Texture2D:
 	var row := DataDB.get_row(id)
+	var t_own := tex(ROOT + "icons/items/%s.png" % id)  # 전용 그림이 있으면 공용 그림보다 먼저
+	if t_own:
+		return t_own
 	if row.has("icon"):
 		var t := tex(ROOT + "icons/common/" + String(row["icon"]))
 		if t:
 			return t
-	var t_own := tex(ROOT + "icons/items/%s.png" % id)
-	if t_own:
-		return t_own
 	if row.has("icon_item"):
 		return tex(ROOT + "icons/items/%s.png" % String(row["icon_item"]))
 	return null
@@ -292,7 +376,14 @@ func node_marker(node_type: String) -> Texture2D:
 
 
 func portrait(id: String) -> Texture2D:
-	return tex(ROOT + "portraits/%s.png" % id)
+	var t := tex(ROOT + "portraits/%s.png" % id)
+	if t == null:  # 변형 적은 원본 적의 초상을 같이 쓴다
+		var base := String(DataDB.get_row(id).get("variant_of", ""))
+		if base != "":
+			t = tex(ROOT + "portraits/%s.png" % base)
+		if t == null and id.begins_with("en_"):  # 초상이 아직 없는 새 적은 전투 도트를 대신 쓴다
+			t = tex(ROOT + "characters/%s/idle.png" % id)
+	return t
 
 
 func portrait_expr(base_id: String, expr: String) -> Texture2D:
@@ -423,6 +514,10 @@ func fac_icon(name: String) -> Texture2D:
 
 ## 9-패치 패널 (없으면 StyleBoxFlat 대체)
 func panel_style(name: String, fallback_bg: Color, border: Color) -> StyleBox:
+	if name in ["modal", "hud", "battle"]:  # "섞기": 목록 창은 한옥 창살
+		var lattice := frame_style("lattice_panel", 34, 46, 40)
+		if lattice:
+			return lattice
 	# v2: 모든 창은 나무 틀 한지 창(ui/panels/modal.png). 이름별 전용 그림(ui/panels/<name>_frame.png 또는 <name>.png)이 있으면 우선 사용
 	var sb := _tex_box(name + "_frame", 60, 60, 46, 40)
 	if sb == null:

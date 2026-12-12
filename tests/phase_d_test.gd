@@ -127,7 +127,8 @@ func _run() -> void:
 	gs.current_region = "MAP_02"
 	main.city.open_city()
 	await process_frame
-	check(main.city.list.get_child_count() >= 15, "CityView 한양 특별 건물 + 시설 버튼 렌더링 (%d개)" % main.city.list.get_child_count())
+	var city_rows: int = main.city.list.get_child_count() + main.city.side_list.get_child_count()  # 왼쪽 자주 가는 곳 + 오른쪽 명소
+	check(city_rows >= 15, "CityView 한양 특별 건물 + 시설 버튼 렌더링 (%d개)" % city_rows)
 
 	var snap: Dictionary = JSON.parse_string(JSON.stringify(gs.serialize_state()))
 	gs.unlocked_landmarks.clear()

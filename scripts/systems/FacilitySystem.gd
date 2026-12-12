@@ -7,7 +7,16 @@ const NAMES := {"gwana": "관아", "jumak": "주막", "gaekju": "객주(막사)"
 	"forge_basic": "촌 대장간", "bookstore": "서점·학관", "yakbang": "약방", "hyeminseo": "혜민서", "yakryeongsi": "약령시",
 	"antique": "골동상", "black_market": "암시장", "hyanggyo": "향교", "restaurant": "식당", "gongbang": "공방", "carpenter": "목공소",
 	"yeokcham": "역참", "temple": "명찰", "bath": "온천탕", "checkpoint": "관문 검문소", "drill": "병영", "bounty": "현상수배 방",
-	"beacon": "봉수대", "scenic": "절경", "investigate": "유적 조사", "hazard": "위험 고개", "ferry": "나루터"}
+	"beacon": "봉수대", "luxury": "고급상점", "scenic": "절경", "investigate": "유적 조사", "hazard": "위험 고개", "ferry": "나루터", "rematch": "결전지"}
+
+const REMATCH_DAYS := 30  ## 보스 재전 간격(일)
+
+
+## 화면에 보일 시설 이름(고급상점은 도시마다 다름)
+static func name_of(fac: String) -> String:
+	if fac == "luxury":
+		return ShopSupply.luxury_name(GameState.current_node)
+	return String(NAMES.get(fac, fac))
 
 
 static func facilities_here() -> Array:
@@ -19,11 +28,26 @@ static func actions(fac: String) -> Array:
 	var gs := GameState
 	var out := []
 	match fac:
+		"rematch":
+			for inst in DataDB.table("17_instances.json", "instances"):
+				var rt: Array = inst.get("route", [])
+				if not inst.has("boss") or rt.is_empty() or String(rt[-1]) != gs.current_node:
+					continue
+				var bname := DataDB.display_name(String(inst["boss"]))
+				if not (("q_" + String(inst["id"])) in gs.completed_quests or gs.flags.get("boss_cleared_" + String(inst["id"]), false)):
+					out.append({"id": "none", "text": "%s — 아직 맞설 수 없다" % bname, "disabled": true, "hint": "[탐색] %s 퀘스트를 먼저 완수하세요" % String(inst["name"])})
+					continue
+				var last := int(gs.flags.get("rematch_" + String(inst["id"]), -9999))
+				var left := REMATCH_DAYS - (gs.day() - last)
+				out.append({"id": "rematch:" + String(inst["id"]), "text": "%s와 다시 겨룬다" % bname, "disabled": left > 0,
+					"hint": ("%d일 뒤 다시 나타납니다" % left) if left > 0 else (String(inst.get("rematch_line", "")) + " · 재료를 노릴 수 있습니다(확률)").lstrip(" ·")})
+		"luxury":
+			out.append({"id": "shop", "text": "귀한 물건 보기", "hint": "도시를 키울수록 더 들어옵니다"})
 		"gwana":
 			var pa := gs.promotion_available()
 			out.append({"id": "promote", "text": "신분 승급 심사", "disabled": not pa,
 				"hint": "Rank %d 심사 가능" % (gs.rank + 1) if pa else "명성 %d/%d" % [gs.reputation, Balance.rank_threshold(mini(gs.rank + 1, Balance.max_rank()))]})
-			out.append({"id": "heritage_pending", "text": "유산 정식 봉납(기증)", "hint": "대기 %d건" % HeritageSystem.pending().size()})
+			out.append({"id": "heritage_pending", "text": "유물 봉납", "hint": "가진 유물 %d점" % HeritageSystem.pending().size()})
 			out.append({"id": "gwana_doc", "text": "조정 공문 수령(전령 퀘스트)", "hint": "권역 내 2노드"})
 			out.append({"id": "quest_board", "text": "관아 의뢰 게시판 (추천 선별)", "hint": "%d건" % RouteQueue.board_quests(gs.current_node, "gwana").size()})
 			out.append({"id": "bounty_board", "text": "포도청 현상수배지", "hint": "%d건" % gs.bounties.size()})
@@ -97,7 +121,7 @@ static func actions(fac: String) -> Array:
 			if fac == "hyeminseo":
 				out.append({"id": "cure_all", "text": "혜민서 진료(역병 무료 치료)", "hint": ""})
 		"antique", "black_market", "hyanggyo":
-			out.append({"id": "heritage_pending", "text": "유산 감정·거래", "hint": "대기 %d건" % HeritageSystem.pending().size()})
+			out.append({"id": "heritage_pending", "text": "유물 봉납" if fac == "hyanggyo" else "유물 매각", "hint": "가진 유물 %d점" % HeritageSystem.pending().size()})
 			out.append({"id": "sell", "text": "물건 팔기", "hint": ""})
 			if fac == "hyanggyo":
 				out.append(_curriculum_action(gs.current_region, "hyanggyo", "hyanggyo_study", "경전·사서 강독", "유·사"))

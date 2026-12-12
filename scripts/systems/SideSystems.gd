@@ -113,7 +113,7 @@ static func gather() -> Array:
 			pool.append(h["id"])
 	for f in DataDB.table("04_food_staples.json", "foods"):
 		var regs2: Array = f.get("regions", [])
-		if String(f.get("kind", "")) == "forage" and ("*" in regs2 or gs.current_region in regs2):
+		if String(f.get("kind", "")) == "forage" and ("*" in regs2 or gs.current_region in regs2) and int(f.get("tier", 1)) <= gs.rank + 1:
 			pool.append(f["id"])
 	for m in DataDB.table("05_materials.json", "materials"):
 		if String(m.get("kind", "")) == "daily_gather":
@@ -141,16 +141,58 @@ static func gather() -> Array:
 				gs.add_item(iid)
 				got.append(iid)
 				break
+	var far := []  # 다른 권역 산물 — 낮은 확률로 섞여 나온다
+	for h2 in DataDB.table("10_herbs.json", "herbs"):
+		var rg: Array = h2.get("regions", [])
+		if String(h2.get("source", "")) == "gather" and not rg.is_empty() and not ("*" in rg) and not (gs.current_region in rg) and int(h2["tier"]) <= gs.rank + 1:
+			far.append(h2["id"])
 	for i in n:
 		if pool.is_empty():
 			break
 		var id: String = pool[gs.rng.randi_range(0, pool.size() - 1)]
+		if not far.is_empty() and gs.rng.randf() < 0.12:
+			id = String(far[gs.rng.randi_range(0, far.size() - 1)])
 		gs.add_item(id)
 		got.append(id)
 	gs.add_knowledge_xp("nong", int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("gather_nong", 8)))
 	gs.advance_minutes(int(float(cfg.get("hours", 2)) * 60))
 	gs.note("채집: " + (", ".join(PackedStringArray(got.map(func(x): return DataDB.display_name(String(x))))) if got.size() > 0 else "빈손"))
 	return got
+
+
+## 지역 가중 무작위 뽑기: 이 권역 산물이면 가중 4, 권역 제한이 없으면 2, 다른 권역 산물이면 1 (확률이니 타지 물건도 나올 수 있다)
+static func _pick_weighted(ids: Array) -> String:
+	var gs := GameState
+	var total := 0.0
+	var ws := []
+	for id in ids:
+		var regs: Array = DataDB.get_row(String(id)).get("regions", [])
+		var w := 2.0 if regs.is_empty() or "*" in regs else (4.0 if gs.current_region in regs else 1.0)
+		ws.append(w)
+		total += w
+	var roll := gs.rng.randf() * total
+	for i in ids.size():
+		roll -= float(ws[i])
+		if roll <= 0.0:
+			return String(ids[i])
+	return "" if ids.is_empty() else String(ids[ids.size() - 1])
+
+
+## 적 처치 추가 전리품 — 고정 드롭 말고도 재료·약초(등급 ≤ 적 등급)가 낮은 확률로 더 나온다. 상점이 없는 지역 재료·희귀 재료 포함, 지역 산물 우선.
+static func bonus_drop(enemy: Dictionary) -> String:
+	var gs := GameState
+	var tier := int(enemy.get("tier", 1))
+	var chance := 0.10 + 0.04 * tier + (0.25 if int(enemy.get("boss_tier", 0)) > 0 else 0.0)
+	if gs.rng.randf() > chance:
+		return ""
+	var pool := []
+	for m in DataDB.table("05_materials.json", "materials"):
+		if String(m["id"]).begins_with("mat_") and String(m.get("kind", "")) != "daily_gather" and int(m["tier"]) >= 2 and int(m["tier"]) <= tier:
+			pool.append(String(m["id"]))
+	for h in DataDB.table("10_herbs.json", "herbs"):
+		if int(h["tier"]) >= 2 and int(h["tier"]) <= tier:
+			pool.append(String(h["id"]))
+	return _pick_weighted(pool)
 
 
 ## [사냥] 맹수 조우 웨이브 반환 (전투는 UI 가 시작)
@@ -166,6 +208,14 @@ static func hunt_waves() -> Array:
 	if beasts.is_empty() or gs.rng.randf() > float(_fac().get("hunt", {}).get("encounter_beast_chance", 0.6)):
 		var got := _hunt_game()
 		gs.add_item(got)
+		var hh := []  # 사냥 약재(녹용·우황·사향 등) — 지역 우선, 타지 것도 가능
+		for h3 in DataDB.table("10_herbs.json", "herbs"):
+			if String(h3.get("source", "")) == "hunt" and int(h3["tier"]) <= gs.rank + 1:
+				hh.append(String(h3["id"]))
+		if not hh.is_empty() and gs.rng.randf() < 0.12:
+			var hid := _pick_weighted(hh)
+			gs.add_item(hid)
+			gs.note("사냥: %s도 얻었다." % DataDB.display_name(hid))
 		gs.add_knowledge_xp("nong", int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("hunt_nong", 12)))
 		gs.note("사냥: %s을(를) 얻었다." % DataDB.display_name(got))
 		return []
@@ -179,9 +229,11 @@ static func _hunt_game() -> String:
 	var total := 0.0
 	for f in DataDB.table("04_food_staples.json", "foods"):
 		var regs: Array = f.get("regions", ["*"])
-		if String(f.get("kind", "")) != "game" or int(f["tier"]) > gs.rank or not ("*" in regs or gs.current_region in regs):
+		if String(f.get("kind", "")) != "game" or int(f["tier"]) > gs.rank:
 			continue
 		var w := pow(2.0, gs.rank - int(f["tier"]))
+		if not ("*" in regs or gs.current_region in regs):
+			w *= 0.2  # 다른 권역 짐승도 드물게
 		pool.append([String(f["id"]), w])
 		total += w
 	var roll := gs.rng.randf() * total

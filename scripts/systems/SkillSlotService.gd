@@ -54,10 +54,9 @@ static func available_active_skills() -> Array:
 		var s := String(sid)
 		if s != basic and not (s in out):
 			out.append(s)
-	var wp := DataDB.get_row(String(gs.equipped.get("weapon", "")))
-	var gsk := String(wp.get("granted_skills", {}).get("active", ""))
-	if gsk != "" and gsk != basic and not (gsk in out):
-		out.append(gsk)
+	for gsk in gs.gear_skill_ids("active"):  # 모든 장비 칸이 주는 기술(같은 종류는 높은 등급만)
+		if gsk != basic and not (gsk in out):
+			out.append(gsk)
 	return out
 
 

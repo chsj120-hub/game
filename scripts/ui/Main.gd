@@ -42,6 +42,7 @@ var ledger_modal: TradeLedgerModal
 var expedition_modal: ExpeditionModal
 var codex_quest_modal: CodexQuestModal
 var title_view: TitleView
+var intro_view: IntroView
 var camp_view: CampView
 var map_button: Button        ## 하단 창 오른쪽 끝의 큰 [지도] 버튼
 var top_box: SubViewportContainer
@@ -107,7 +108,8 @@ func _ready() -> void:
 	title_view = TitleView.new()
 	overlay.add_child(title_view)
 	title_view.continue_pressed.connect(_continue_game)
-	title_view.new_game_pressed.connect(_new_game)
+	title_view.new_game_pressed.connect(_new_game_with_intro)
+	title_view.intro_pressed.connect(_watch_intro)
 	title_view.ngplus_pressed.connect(func(): _open_ngplus_setup())
 	title_view.settings_pressed.connect(_open_settings.bind(true))
 	title_view.help_pressed.connect(_open_help.bind(true))
@@ -116,6 +118,8 @@ func _ready() -> void:
 	overlay.add_child(map_modal)
 	toast_overlay = ToastOverlay.new()
 	overlay.add_child(toast_overlay)
+	intro_view = IntroView.new()
+	overlay.add_child(intro_view)
 	traveler = TravelController.new()
 	add_child(traveler)
 	field.traveler = traveler
@@ -317,6 +321,26 @@ func _title_screen() -> void:
 func _continue_game() -> void:
 	GameState.load_game()
 	_after_start()
+
+
+## 시작 화면에서 고른 새 게임: 처음 한 번은 인트로 영상을 먼저 보여 준다
+func _new_game_with_intro(cls: String, scenario := "") -> void:
+	if intro_view.visible:
+		return
+	if not bool(Settings.get_value("intro_seen")) and intro_view.play():
+		title_view.hide()  # 뒤에서 배경 영상이 같이 돌지 않게
+		await intro_view.finished
+		Settings.set_value("intro_seen", true)
+	_new_game(cls, scenario)
+
+
+func _watch_intro() -> void:
+	if intro_view.visible or not intro_view.play():
+		return
+	title_view.hide()
+	await intro_view.finished
+	if title_active:
+		title_view.open()
 
 
 func _new_game(cls: String, scenario := "") -> void:
@@ -575,12 +599,12 @@ func _open_node_list() -> void:
 	else:
 		if not city.visible:
 			for f in FacilitySystem.facilities_here():
-				entries.append({"text": FacilitySystem.NAMES.get(f, f), "cb": _open_facility.bind(String(f)), "keep": true})
+				entries.append({"text": FacilitySystem.name_of(String(f)), "cb": _open_facility.bind(String(f)), "keep": true})
 	for her in DataDB.heritages_at(gs.current_node):
 		var st := String(gs.heritage_state.get(her["id"], ""))
 		var desig := (" · " + String(her["designation"])) if her.has("designation") else ""
 		entries.append({"text": "【유산】 %s (%d등급 · %s%s)" % [her["name"], int(her["tier"]), HeritageSystem.reward_type_label(HeritageSystem.reward_type(her)), desig],
-			"hint": ("전설 퀘스트 필요" if st == "" and HeritageSystem.lore_lock(String(her["id"])) != "" else {"": "답사 가능", "pending": "보상 선택 대기"}.get(st, "완료")),
+			"hint": ("전설 퀘스트 필요" if st == "" and HeritageSystem.lore_lock(String(her["id"])) != "" else {"": "답사 가능", "pending": "유물 소장 중"}.get(st, "완료")),
 			"cb": _heritage_node.bind(String(her["id"])), "keep": true})
 	for a in EventSystem.actionable_here():
 		entries.append({"text": "【이벤트】 %s" % EventSystem.definition(a["eid"]).get("name", ""), "hint": a["block"] if a["block"] != "" else String(a["stage"].get("text", "")).left(40),
@@ -605,7 +629,7 @@ func _open_facility(fac: String) -> void:
 	var entries := []
 	for a in FacilitySystem.actions(fac):
 		entries.append({"text": a["text"], "hint": a.get("hint", ""), "disabled": a.get("disabled", false), "cb": _facility_action.bind(fac, String(a["id"]))})
-	open_menu("%s · %s" % [DataDB.display_name(GameState.current_node), FacilitySystem.NAMES.get(fac, fac)], entries)
+	open_menu("%s · %s" % [DataDB.display_name(GameState.current_node), FacilitySystem.name_of(fac)], entries)
 
 
 func _facility_action(fac: String, aid: String) -> void:
@@ -614,10 +638,13 @@ func _facility_action(fac: String, aid: String) -> void:
 	var err := ""
 	if aid.begins_with("read:"):
 		err = FacilitySystem.read_book(aid.substr(5))
+	elif aid.begins_with("rematch:"):
+		_start_rematch(aid.substr(8))
+		return
 	else:
 		match aid:
 			"promote": gs.promote()
-			"heritage_pending": _open_pending()
+			"heritage_pending": _open_pending(fac)
 			"gwana_doc":
 				var q := FacilitySystem.gwana_doc_quest()
 				if not q.is_empty():
@@ -647,8 +674,8 @@ func _facility_action(fac: String, aid: String) -> void:
 			"upgrade": _open_upgrade()
 			"barracks": _open_party()
 			"trade": _open_trade()
-			"shop": _open_shop()
-			"sell": _open_sell()
+			"shop": _open_shop(fac)
+			"sell": _open_sell(fac)
 			"invest": TradeSystem.invest_town()
 			"cure_all": gs.cure_field(gs.diseases())
 			"swap_horse": err = FacilitySystem.swap_horse()
@@ -761,7 +788,7 @@ func _landmark_action(lm_id: String, aid: String) -> void:
 		"trade": _open_trade()
 		"craft": _open_craft()
 		"takbon": _do_takbon()
-		"shop": _open_shop()
+		"shop": _open_shop("luxury" if lm_id == "lm_hanyang_yukuijeon" else "")
 		"ferry": _open_ferry()
 
 
@@ -780,13 +807,13 @@ func _heritage_node(her_id: String) -> void:
 			return
 		var mg := HeritageSystem.required_minigame(DataDB.get_row(her_id))
 		if mg == "":
-			HeritageSystem.visit(her_id, true)
-			_heritage_choice(her_id)
+			if HeritageSystem.visit(her_id, true) == "":
+				_heritage_found(her_id)
 		else:
 			gs.note("유적 조사: %s" % DataDB.minigame(mg).get("name", mg))
 			_play_field_mg(mg, _on_investigate_done.bind(her_id), HeritageSystem.minigame_overrides(her_id))
 	elif st == "pending":
-		_heritage_choice(her_id)
+		gs.note("%s — 유물은 배낭에 있습니다. 관아·향교에서 봉납하거나 골동상에 팔 수 있습니다." % DataDB.display_name(her_id))
 	else:
 		RouteQueue.on_node_visited(her_id)
 		gs.note("%s — 이미 답사 완료(%s)" % [DataDB.display_name(her_id), st])
@@ -806,14 +833,15 @@ func _lore_locked(her_id: String, reason: String) -> void:
 
 
 func _on_investigate_done(ok: bool, her_id: String) -> void:
-	HeritageSystem.visit(her_id, ok)
-	if ok:
-		_heritage_choice(her_id)
+	if HeritageSystem.visit(her_id, ok) == "" and ok:
+		_heritage_found(her_id)
 
 
-func _heritage_choice(her_id: String) -> void:
-	_close_all_modals()
-	discovery_modal.open_heritage(her_id)
+## 발견하면 창을 띄우지 않는다. 유물은 visit() 이 배낭에 넣고 알림도 남긴다.
+func _heritage_found(her_id: String) -> void:
+	GameState.note("유물은 배낭에 넣었습니다. 관아·향교에서 봉납하거나 골동상에 팔 수 있습니다.")
+	if IntroView.HERITAGE_CLIPS.has(her_id):
+		IntroView.cutscene([IntroView.HERITAGE_CLIPS[her_id]], her_id)
 
 
 func _resolve_her(her_id: String, choice: String) -> void:
@@ -822,11 +850,18 @@ func _resolve_her(her_id: String, choice: String) -> void:
 		GameState.note(err)
 
 
-func _open_pending() -> void:
-	var e := []
-	for id in HeritageSystem.pending():
-		e.append({"text": DataDB.display_name(String(id)), "icon": Assets.any_icon(String(id)), "cb": _heritage_choice.bind(String(id))})
-	open_menu("보상 선택 대기 유산", e)
+## 유물 봉납(관아·향교) · 매각(골동상·암시장). fac 가 비면 이 고을에 있는 곳으로.
+func _open_pending(fac: String = "") -> void:
+	if fac == "":
+		for v in HeritageSystem.DONATE_VENUES + HeritageSystem.SELL_VENUES:
+			if DataDB.node_has(GameState.current_node, String(v)):
+				fac = String(v)
+				break
+	if fac == "":
+		GameState.note("유물은 관아·향교에서 봉납하거나 골동상·암시장에서 팔 수 있습니다.")
+		return
+	_close_all_modals()
+	grid_modal.open_relic(fac)
 
 
 # ================================================================ 필드 미니게임
@@ -871,14 +906,14 @@ func _do_takbon() -> void:
 
 
 # ================================================================ 상점·무역·뱃길·쾌속
-func _open_shop() -> void:
+func _open_shop(fac: String = "") -> void:
 	_close_all_modals()
-	grid_modal.open_shop()
+	grid_modal.open_shop(fac)
 
 
-func _open_sell() -> void:
+func _open_sell(fac: String = "") -> void:
 	_close_all_modals()
-	grid_modal.open_sell()
+	grid_modal.open_sell(fac)
 
 
 func _open_ledger() -> void:
@@ -1028,39 +1063,8 @@ func _open_bag() -> void:
 
 
 func _open_equip() -> void:
-	var gs := GameState
-	var ko := {"weapon": "무기", "armor": "갑주", "shoes": "신발", "mount": "탈것", "acc1": "장신구1", "acc2": "장신구2", "acc3": "장신구3", "nav": "행장·지남", "carry": "행장·운반", "camp": "행장·야영", "record": "행장·답사록"}
-	var e := []
-	for slot in GameState.EQUIP_SLOTS + GameState.LIFE_SLOTS:
-		var cur := String(gs.equipped.get(slot, gs.life_gear.get(slot, "")))
-		e.append({"text": "%s: %s" % [ko[slot], gs.item_display_name(cur) if cur != "" else "(비어 있음)"], "hint": ("기력 %d" % int(gs.mount_stamina)) if slot == "mount" and cur != "" else "", "cb": _equip_slot.bind(slot), "keep": true})
-	e.append({"text": "── 동료 3인 카드: " + ", ".join(PackedStringArray(gs.party.map(func(c): return "%s★%d" % [DataDB.display_name(String(c)), int(gs.companions.get(c, {}).get("star", 1))])))})
-	open_menu("장착 (5슬롯 + 장신구 3 + 행장 4)", e)
-
-
-func _equip_slot(slot: String) -> void:
-	var gs := GameState
-	var e := [{"text": "해제", "cb": _do_unequip.bind(slot)}]
-	for id in gs.inventory.keys():
-		var sid := String(id)
-		var r := DataDB.get_row(sid)
-		var s := gs.slot_for(sid)
-		var fits := (s == slot) or (slot in GameState.ACC_SLOTS and String(r.get("slot", "")) in ["accessory", "book"])
-		if not fits:
-			continue
-		var err := gs.can_equip(sid, slot)
-		e.append({"text": gs.item_display_name(sid), "hint": err if err != "" else JSON.stringify(r.get("stats", r.get("buffs", {"v_mount": r.get("v_mount", 0)}))), "disabled": err != "", "cb": _do_equip.bind(sid, slot)})
-	open_menu("장착 — " + slot, e)
-
-
-func _do_unequip(slot: String) -> void:
-	GameState.unequip(slot)
-	_open_equip()
-
-
-func _do_equip(id: String, slot: String) -> void:
-	GameState.equip(id, slot)
-	_open_equip()
+	_close_all_modals()
+	grid_modal.open_equip()
 
 
 func _open_codex() -> void:
@@ -1262,10 +1266,6 @@ func _open_craft() -> void:
 	CraftModalBuilder.open_craft(self)
 
 
-func _cycle_sub_mode() -> void:
-	CraftModalBuilder.cycle_sub_mode(self)
-
-
 func _craft(card: Dictionary) -> void:
 	CraftModalBuilder.craft_item(self, card)
 
@@ -1285,6 +1285,7 @@ func _craft_go(card: Dictionary) -> void:
 
 func _craft_done(ok: bool, card: Dictionary) -> void:
 	CraftingSystem.craft(card, 1.0 if ok else 0.0)
+	_open_craft()
 
 
 func _open_upgrade() -> void:
@@ -1324,13 +1325,25 @@ func _start_instance(inst_id: String, qid: String) -> void:
 		return
 	# 퀘스트 결전: 서사(24 narratives)의 battle_dialogue — intro_banter 를 본 뒤 전투, 승패 뒤 victory/defeat
 	var nv := DialogueSystem.narrative(qid)
-	inst["battle_dialogue"] = nv.get("battle_dialogue", {})
+	if nv.has("battle_dialogue"):
+		inst["battle_dialogue"] = nv["battle_dialogue"]  # 서사가 없으면 결전 행 자신의 대사를 쓴다
 	inst["dlg_bg"] = GameState.current_node
-	if DialogueSystem.play_situational(inst, "battle_dialogue", "intro_banter", GameState.current_node, String(nv.get("title", "")),
+	if DialogueSystem.play_situational(inst, "battle_dialogue", "intro_banter", GameState.current_node, String(nv.get("title", inst.get("name", ""))),
 			func(_c): _begin_battle(inst, qid)):
 		_pump_dialogue.call_deferred()
 	else:
 		_begin_battle(inst, qid)
+
+
+## 보스 재전 — 퀘스트를 마친 결전지에서 일정 주기마다. 퀘스트 보상은 없고 재료는 확률로만.
+func _start_rematch(inst_id: String) -> void:
+	var inst := DataDB.get_row(inst_id).duplicate(true)
+	if inst.is_empty():
+		return
+	inst["rematch"] = true
+	inst["name"] = "재전: " + String(inst.get("name", ""))
+	inst["dlg_bg"] = GameState.current_node
+	_begin_battle(inst, "")
 
 
 func _start_hidden_boss(boss: Dictionary, qid: String) -> void:
@@ -1396,6 +1409,10 @@ func _on_battle_finished(result: String, summary: Dictionary) -> void:
 					killed_boss = true
 			if killed_boss:
 				gs.bump("boss_win")
+			if bool(inst.get("rematch", false)):
+				gs.flags["rematch_" + String(inst.get("id", ""))] = gs.day()
+			elif killed_boss:
+				gs.flags["boss_cleared_" + String(inst.get("id", ""))] = true  # 첫 결전 보상은 한 번만, 재전 해금 기준
 			for d in summary["drops"]:
 				gs.add_item(String(d))
 				gs.note("전리품: %s" % DataDB.display_name(String(d)))
@@ -1558,16 +1575,119 @@ func _show_help(hid: String, from_title := false) -> void:
 
 
 # ================================================================ 설정 (Settings 자동 로드, user://settings.json)
+## 설정: 음량은 막대, 켜고 끄는 것은 스위치, 나머지는 나란한 선택 버튼
 func _open_settings(from_title := false) -> void:
-	var e := [{"text": "설정은 게임 저장과 따로 보관됩니다. 항목을 누를 때마다 값이 바뀝니다."}]
+	open_menu("설정", [{"text": "누르면 바로 적용됩니다."}])
 	for o in Settings.OPTIONS:
-		var key := String(o[0])
-		e.append({"text": "%s: %s" % [o[1], Settings.label(key)], "hint": String(o[3]), "cb": _cycle_setting.bind(key, from_title), "keep": true})
-	if not from_title:
-		e.append({"text": "이번 게임 — 자동 섭취: %s · 상위 재료 대체: %s" % ["켜짐" if GameState.auto_eat else "꺼짐", CraftModalBuilder.SUB_MODE_KO.get(GameState.substitute_mode, "")]})
-	e.append({"text": "기본값으로 되돌리기", "cb": _settings_reset.bind(from_title), "keep": true})
-	e.append({"text": "← 시작 화면" if from_title else "닫기", "cb": _title_screen if from_title else _close_menu, "keep": from_title})
-	open_menu("설정", e)
+		_setting_row(o, from_title)
+	var foot := HBoxContainer.new()
+	foot.alignment = BoxContainer.ALIGNMENT_CENTER
+	foot.add_theme_constant_override("separation", 16)
+	foot.custom_minimum_size = Vector2(940, 56)
+	var rb := Button.new()
+	rb.text = "기본값으로 되돌리기"
+	rb.custom_minimum_size = Vector2(260, 48)
+	rb.pressed.connect(_settings_reset.bind(from_title))
+	foot.add_child(rb)
+	var cb := Button.new()
+	cb.text = "← 시작 화면" if from_title else "닫기"
+	cb.custom_minimum_size = Vector2(200, 48)
+	cb.pressed.connect(_title_screen if from_title else _close_menu)
+	foot.add_child(cb)
+	menu_list.add_child(foot)
+
+
+func _setting_row(o: Array, from_title: bool) -> void:
+	var key := String(o[0])
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	row.custom_minimum_size = Vector2(940, 46)
+	var name_l := Label.new()
+	name_l.text = String(o[1])
+	name_l.tooltip_text = String(o[3])
+	name_l.mouse_filter = Control.MOUSE_FILTER_STOP
+	name_l.custom_minimum_size = Vector2(290, 0)
+	name_l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	name_l.add_theme_font_size_override("font_size", 23)
+	name_l.add_theme_color_override("font_color", Color(0.3, 0.15, 0.03))
+	row.add_child(name_l)
+	var cur = Settings.get_value(key)
+	if key.ends_with("volume"):
+		var sl := HSlider.new()
+		sl.min_value = 0.0
+		sl.max_value = 1.0
+		sl.step = 0.05
+		sl.value = float(cur)
+		sl.custom_minimum_size = Vector2(440, 40)
+		sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var track := StyleBoxFlat.new()
+		track.bg_color = Color(0.78, 0.66, 0.46)
+		track.set_corner_radius_all(6)
+		track.content_margin_top = 6
+		track.content_margin_bottom = 6
+		sl.add_theme_stylebox_override("slider", track)
+		var fill := track.duplicate() as StyleBoxFlat
+		fill.bg_color = Color(0.78, 0.33, 0.1)
+		sl.add_theme_stylebox_override("grabber_area", fill)
+		sl.add_theme_stylebox_override("grabber_area_highlight", fill)
+		row.add_child(sl)
+		var pct := Label.new()
+		pct.text = "%d%%" % int(round(float(cur) * 100))
+		pct.custom_minimum_size = Vector2(90, 0)
+		pct.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		pct.add_theme_font_size_override("font_size", 23)
+		pct.add_theme_color_override("font_color", Color(0.3, 0.15, 0.03))
+		row.add_child(pct)
+		sl.value_changed.connect(func(v):
+			Settings.set_value(key, v)
+			pct.text = "%d%%" % int(round(v * 100)))
+	elif cur is bool:
+		var on: bool = cur
+		var tg := Button.new()
+		tg.text = "● 켜짐" if on else "○ 꺼짐"
+		tg.custom_minimum_size = Vector2(180, 42)
+		_setting_style(tg, on)
+		tg.pressed.connect(func():
+			Settings.set_value(key, not on)
+			_open_settings(from_title))
+		row.add_child(tg)
+	else:
+		var opts: Array = o[2]
+		for v in opts:
+			var b := Button.new()
+			b.text = _setting_label(key, v)
+			b.custom_minimum_size = Vector2(120, 42)
+			_setting_style(b, v == cur)
+			b.pressed.connect(func():
+				Settings.set_value(key, v)
+				_open_settings(from_title))
+			row.add_child(b)
+	menu_list.add_child(row)
+
+
+func _setting_label(key: String, v) -> String:
+	match key:
+		"ui_scale": return {0.9: "작게", 1.0: "보통", 1.1: "크게"}.get(v, str(v))
+		"march_speed": return {0.75: "느리게", 1.0: "보통", 1.25: "빠르게", 1.5: "아주 빠르게"}.get(v, str(v))
+		"fast_forward": return "%d배" % int(v)
+		"confirm_substitute": return {"confirm": "물어보기", "auto": "자동", "off": "안 씀"}.get(v, str(v))
+	return "%s줄" % str(int(v))
+
+
+func _setting_style(b: Button, on: bool) -> void:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.78, 0.33, 0.1) if on else Color(1.0, 0.96, 0.86)
+	sb.border_color = Color(1.0, 0.82, 0.4) if on else Color(0.7, 0.52, 0.28)
+	sb.set_border_width_all(3)
+	sb.set_corner_radius_all(10)
+	var hv := sb.duplicate() as StyleBoxFlat
+	hv.bg_color = sb.bg_color.lightened(0.12) if on else Color(1.0, 0.88, 0.62)
+	b.add_theme_stylebox_override("normal", sb)
+	b.add_theme_stylebox_override("hover", hv)
+	b.add_theme_stylebox_override("pressed", sb)
+	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(k, Color(1, 0.97, 0.9) if on else Color(0.3, 0.15, 0.03))
+	b.add_theme_font_size_override("font_size", 21)
 
 
 func _settings_reset(from_title: bool) -> void:
@@ -1581,6 +1701,3 @@ func _tutorial_restart() -> void:
 	_refresh_tutorial()
 
 
-func _cycle_setting(key: String, from_title: bool) -> void:
-	Settings.cycle(key)
-	_open_settings(from_title)

@@ -195,7 +195,17 @@ func _run() -> void:
 	say("  메뉴: " + menu_dump())
 	await press("사기") or await press("상점")
 	say("  메뉴: " + menu_dump())
-	await press("콩나물 —")
+	# 아이콘 칸을 누른 뒤 오른쪽의 [사기]를 누른다
+	for c in main.grid_modal.grid.get_children():
+		if c is Button and c.tooltip_text.begins_with("콩나물\n"):
+			c.pressed.emit()
+			break
+	await frames(3)
+	for c in main.grid_modal.detail.get_children():
+		if c is Button and c.text == "사기":
+			c.pressed.emit()
+			break
+	await frames(3)
 	if not await expect_step(3, "콩나물 사기"): return _end()
 
 	# 4. 요리 (콩나물국밥)
@@ -203,7 +213,17 @@ func _run() -> void:
 	main._on_command("craft")
 	await frames(3)
 	say("  메뉴: " + menu_dump())
-	await press("콩나물국밥")
+	for c in main.grid_modal.grid.get_children():
+		if c is Button and c.tooltip_text == "콩나물국밥":
+			c.pressed.emit()
+			break
+	await frames(3)
+	for c in main.grid_modal.detail.get_children():
+		if c is Button and c.text == "만들기":
+			c.pressed.emit()
+			break
+	await frames(3)
+	main._close_menu()
 	await clear_dialogue()
 	if not await expect_step(4, "요리"): return _end()
 

@@ -297,6 +297,8 @@ func remove_item(id: String, qty: int = 1) -> bool:
 		inventory.erase(id)
 		freshness.erase(id)
 		item_quality.erase(id)
+		if item_mods.get(id, {}).has("food_buff"):
+			item_mods.erase(id)  # 귀한 재료 음식·약제 효과는 그 재고와 함께 사라진다
 		unequip_if_depleted(id)
 	stats_changed.emit()
 	return true
@@ -602,10 +604,9 @@ func _party_knowledge_calc() -> Dictionary:
 	var xp_sum := {}
 	for k in KNOWLEDGE_KEYS:
 		xp_sum[k] = Balance.knowledge_cum_xp(int(knowledge.get(k, 0))) + int(knowledge_xp.get(k, 0))
-	for slot in ACC_SLOTS:
-		var ps := String(DataDB.get_row(String(equipped.get(slot, ""))).get("passive_skill", ""))
-		for k in DataDB.skill(ps).get("effects", {}).get("passive", {}).get("knowledge", {}).keys():
-			var v := int(DataDB.skill(ps)["effects"]["passive"]["knowledge"][k])
+	for ps in gear_skill_ids("passive"):
+		for k in DataDB.skill(String(ps)).get("effects", {}).get("passive", {}).get("knowledge", {}).keys():
+			var v := int(DataDB.skill(String(ps))["effects"]["passive"]["knowledge"][k])
 			if v > 0:
 				xp_sum[k] = int(xp_sum.get(k, 0)) + Balance.knowledge_cum_xp(v)
 	for cid in party:
@@ -676,6 +677,20 @@ func slot_for(id: String) -> String:
 	return s
 
 
+## 장비가 새로 주는 기술은 빈 전투 기술 칸이 있으면 바로 편성하고, 꽉 찼으면 알려 준다.
+func _auto_slot_gear_actives() -> void:
+	for sid in gear_skill_ids("active"):
+		var s := String(sid)
+		if s in equipped_active_skills:
+			continue
+		var nm := String(DataDB.skill(s).get("name", s))
+		if equipped_active_skills.size() < SkillSlotService.active_skill_slots():
+			equipped_active_skills.append(s)
+			note("장비 기술 편성: 「%s」" % nm)
+		else:
+			note("장비가 새 기술 「%s」을 준다 — [전투 편성]에서 교체 장착" % nm)
+
+
 func equip(id: String, slot: String = "") -> bool:
 	if slot == "":
 		slot = slot_for(id)
@@ -695,6 +710,7 @@ func equip(id: String, slot: String = "") -> bool:
 		if not gear_durability.has(id):
 			gear_durability[id] = int(DataDB.get_row(id).get("durability", 999))
 	note("%s 장착" % DataDB.display_name(id))
+	_auto_slot_gear_actives()
 	hp = minf(hp, hp_max())
 	stats_changed.emit()
 	return true
@@ -750,9 +766,8 @@ func _buff_totals_calc() -> Dictionary:
 		if int(gear_durability.get(id, 1)) <= 0:
 			continue
 		_merge(total, DataDB.get_row(id).get("buffs", {}))
-	for slot in ACC_SLOTS:
-		var ps := String(DataDB.get_row(String(equipped.get(slot, ""))).get("passive_skill", ""))
-		var eff: Dictionary = DataDB.skill(ps).get("effects", {})
+	for ps in gear_skill_ids("passive"):
+		var eff: Dictionary = DataDB.skill(String(ps)).get("effects", {})
 		_merge(total, eff.get("passive", {}))
 		if eff.has("field_reputation_gain"):
 			_merge(total, {"reputation_gain": eff["field_reputation_gain"]})
@@ -779,6 +794,44 @@ func _buff_totals_calc() -> Dictionary:
 		if awakened_companions.has(String(cid)):
 			_merge(total, DataDB.get_row(String(cid)).get("signature_bonus", {}))
 	return total
+
+
+## 장비(고정 부여 + 제작 특성)가 주는 스킬 id. kind = "passive" | "active".
+## 같은 group 은 grade(등급)가 가장 높은 하나만 켜진다 — 같은 종류 효과는 겹치지 않고 높은 등급만 적용.
+func gear_skill_ids(kind: String) -> Array:
+	var out := []
+	var best := {}
+	for slot in EQUIP_SLOTS:
+		var id := String(equipped.get(slot, ""))
+		if id == "" or slot == "mount":
+			continue
+		var it := DataDB.get_row(id)
+		var mods: Dictionary = item_mods.get(id, {})
+		var cand := []
+		if kind == "passive":
+			cand.append(String(it.get("passive_skill", "")))
+			cand.append(String(it.get("granted_skills", {}).get("passive", "")))
+			cand.append_array(mods.get("passive", []))
+		else:
+			cand.append(String(it.get("granted_skills", {}).get("active", "")))
+			cand.append(String(mods.get("active", "")))
+		for c in cand:
+			var sid := String(c)
+			if sid == "" or sid in out:
+				continue
+			var row := DataDB.skill(sid)
+			if row.is_empty():
+				continue
+			var g := String(row.get("group", ""))
+			if g == "":
+				out.append(sid)
+			elif not best.has(g):
+				best[g] = [int(row.get("grade", 0)), sid]
+			elif int(row.get("grade", 0)) > int(best[g][0]):
+				best[g] = [int(row.get("grade", 0)), sid]
+	for g in best.keys():
+		out.append(String(best[g][1]))
+	return out
 
 
 func _merge(total: Dictionary, add: Dictionary) -> void:
@@ -833,8 +886,11 @@ func hero_combat_stats() -> Dictionary:
 		"crit": float(DataDB.overview.get("battle", {}).get("crit", {}).get("base_rate", 0.05)), "def_ignore": 0.0, "flat_red": 0.0,
 		"damage_vs": class_passive().get("damage_vs", {}).duplicate(), "affinity_bonus": {}}
 	var max_slots := active_skill_slots()
+	var gear_act := gear_skill_ids("active")
 	for sid in equipped_active_skills:
 		var asid := String(sid)
+		if bool(DataDB.skill(asid).get("gear_only", false)) and not (asid in gear_act):
+			continue  # 장비를 벗으면 그 장비가 주던 기술도 쓸 수 없다
 		if asid != "" and not (asid in s["skills"]) and s["skills"].size() < 1 + max_slots:
 			s["skills"].append(asid)
 	var shoe_v := 0.0
@@ -854,20 +910,25 @@ func hero_combat_stats() -> Dictionary:
 		if slot == "shoes":
 			shoe_v = float(st.get("spd", 0)) * upg_mult + float(mod_st.get("spd", 0.0))
 		if slot == "weapon":
-			s["element"] = String(it.get("element", "none"))
+			s["element"] = String(item_mods.get(id, {}).get("element", it.get("element", "none")))
 			if String(it.get("affinity", "none")) != "none":
 				s["aff"] = String(it["affinity"])
 			for k in it.get("affinity_bonus", {}).keys():
 				s["affinity_bonus"][k] = float(s["affinity_bonus"].get(k, 0.0)) + float(it["affinity_bonus"][k])
-			var gsk: Dictionary = it.get("granted_skills", {})
-			if gsk.has("active"):
-				var gs_act := String(gsk["active"])
-				if (gs_act in equipped_active_skills) and not (gs_act in s["skills"]):
-					s["skills"].append(gs_act)
-		var ps := String(it.get("passive_skill", it.get("granted_skills", {}).get("passive", "")))
-		for k in DataDB.skill(ps).get("effects", {}).get("passive", {}).get("damage_vs", {}).keys():
-			s["damage_vs"][k] = float(s["damage_vs"].get(k, 0.0)) + float(DataDB.skill(ps)["effects"]["passive"]["damage_vs"][k])
+	for gs_act in gear_act:  # 장비가 주는 기술 중 편성한 것만 (슬롯 수는 위에서 이미 제한)
+		if (gs_act in equipped_active_skills) and not (gs_act in s["skills"]) and s["skills"].size() < 1 + max_slots:
+			s["skills"].append(gs_act)
+	for ps in gear_skill_ids("passive"):
+		var dvp0: Dictionary = DataDB.skill(String(ps)).get("effects", {}).get("passive", {}).get("damage_vs", {})
+		for k in dvp0.keys():
+			s["damage_vs"][k] = float(s["damage_vs"].get(k, 0.0)) + float(dvp0[k])
 	var b := buff_totals()
+	s["skill_mult"] = float(b.get("skill_power_mult", 1.0))
+	var eb := {}
+	for bk in b.keys():
+		if String(bk).begins_with("elem_"):
+			eb[String(bk).substr(5)] = float(b[bk])
+	s["elem_bonus"] = eb
 	s["crit"] = float(s["crit"]) + float(b.get("crit", 0.0))
 	s["def_ignore"] = float(s["def_ignore"]) + float(b.get("def_ignore", 0.0))
 	for pid in equipped_passive_skills:

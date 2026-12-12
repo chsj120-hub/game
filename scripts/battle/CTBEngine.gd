@@ -304,10 +304,10 @@ func _hit(actor: Combatant, t: Combatant, sk: Dictionary, power: float) -> int:
 			krank = maxi(krank, int(actor.knowledge.get(k, 0)))
 		neutral = float(b.get("neutral_affinity_mult", 1.2))
 	var hit_aff := Balance.affinity_beats(a, t.aff)
-	var bonus := (1.0 + float(actor.affinity_bonus.get(t.aff, 0.0)) + float(actor.damage_vs.get(t.kind, 0.0))) * neutral
+	var bonus := (1.0 + float(actor.affinity_bonus.get(t.aff, 0.0)) + float(actor.damage_vs.get(t.kind, 0.0)) + float(actor.elem_bonus.get(elem, 0.0))) * neutral
 	if actor.side == "enemy":
 		bonus *= float(b.get("enemy_damage_mult", 1.0))
-	var crit := rng.randf() < actor.crit
+	var crit := rng.randf() < actor.crit + float(sk.get("effects", {}).get("crit_bonus", 0.0))
 	var di := actor.def_ignore + float(sk.get("effects", {}).get("def_ignore", 0.0))
 	var am := float(b.get("affinity_mult_enemy", b.get("affinity_mult", 1.5))) if actor.side == "enemy" else float(b.get("affinity_mult", 1.5))
 	return Balance.damage(actor.atk() * power, krank, hit_aff, bonus, crit, t.defense(), di, t.resist(elem), t.flat_red, am)
@@ -343,7 +343,7 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 			targets = friends
 		_:
 			targets = [actor]
-	var power := float(sk.get("power", 0.0)) * mult
+	var power := float(sk.get("power", 0.0)) * mult * (actor.skill_mult if actor.side == "ally" else 1.0)
 	var magic := not (String(sk.get("element", "weapon")) in ["weapon", "none"])
 	var parts := PackedStringArray()
 	var hits := []

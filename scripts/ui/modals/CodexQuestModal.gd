@@ -16,7 +16,7 @@ var info_lbl: Label
 var tabs_row: HBoxContainer
 var body_box: VBoxContainer
 
-const STATE_KO := {"pending": "보관·대기", "use": "실사용", "donate": "기증", "sell": "매각", "sell_black": "암시장 매각"}
+const STATE_KO := {"pending": "소장", "use": "실사용", "donate": "기증", "sell": "매각", "sell_black": "암시장 매각"}
 const NODE_TYPE_HINT := {
 	"temple": "산사·사찰", "stupa": "석탑·석불", "seowon": "서원·서고", "shrine": "당집·성소",
 	"tomb": "고분·왕릉", "wreck": "해저·수로", "ruin": "고적·가마터", "fort": "산성·관방",
@@ -32,7 +32,7 @@ func _ready() -> void:
 	dim.color = Color(0.05, 0.03, 0.02, 0.55)
 	add_child(dim)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(240, 24)
+	panel.position = Vector2(424, 24)
 	panel.size = Vector2(1440, 676)
 	panel.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
 	add_child(panel)

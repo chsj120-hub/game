@@ -125,7 +125,7 @@ func _run() -> void:
 		if ch is Button:
 			btn_texts.append(String(ch.text))
 	var joined := " | ".join(PackedStringArray(btn_texts))
-	check(("✨ 기술" in joined) and ("🤝 동료 협공" in joined) and ("🎯 특수 행동" in joined) and ("자동 전투" in joined),
+	check(("기술 (" in joined) and ("협공" in joined) and ("특수 행동" in joined) and ("자동 전투" in joined),  # 이모지 대신 아이콘
 		"BattleView 2단 명령 메뉴 렌더링 (%d버튼)" % btn_texts.size())
 	main._on_battle_finished("fled", {})
 	await process_frame

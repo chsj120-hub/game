@@ -147,6 +147,8 @@ static func actions(lm_id: String) -> Array:
 	var gs := GameState
 	var arch := String(lm.get("archetype", "monument"))
 	var out := []
+	if lm_id == "lm_hanyang_yukuijeon":  # 한양의 고급상점
+		out.append({"id": "shop", "text": "육의전 물건 보기", "hint": "팔도의 상품·진상품"})
 	match arch:
 		"palace":
 			if DataDB.landmark_node(lm_id) == "ND_02_CITY_HANYANGGYEONGJO":
@@ -163,7 +165,7 @@ static func actions(lm_id: String) -> Array:
 				"disabled": not _cd_ready(lm_id, "palace_pray", 7),
 				"hint": ("7일간 유·사 명성 +10% (무료)" if _cd_ready(lm_id, "palace_pray", 7) else "7일 주기 참배 완료")
 			})
-			out.append({"id": "heritage_pending", "text": "유산 정식 봉납(기증)", "hint": "대기 %d건 (궁궐 1.5배)" % HeritageSystem.pending().size()})
+			out.append({"id": "heritage_pending", "text": "유물 봉납", "hint": "가진 유물 %d점 (궁궐 1.5배)" % HeritageSystem.pending().size()})
 		"gyujanggak":
 			var ready_st := _cd_ready(lm_id, "gyujanggak_study", 1)
 			out.append({
@@ -246,7 +248,7 @@ static func actions(lm_id: String) -> Array:
 		if h.is_empty():
 			continue
 		var st := String(gs.heritage_state.get(String(hid), ""))
-		var hhint := "답사 가능" if st == "" else ("보상 선택 대기" if st == "pending" else "답사 완료")
+		var hhint := "답사 가능" if st == "" else ("유물 소장 중" if st == "pending" else "답사 완료")
 		out.append({"id": "her:" + String(hid), "text": "【유산 답사】 %s (%d등급)" % [h["name"], int(h.get("tier", 1))], "hint": hhint})
 
 	out.append({"id": "view_illust", "text": "풍경 · 일러스트 다시 감상", "hint": ARCHETYPE_LABELS.get(arch, "명소")})

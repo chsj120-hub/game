@@ -7,23 +7,12 @@ const KIND_KO := {"food": "요리", "medicine": "탕약", "forge": "단조", "mo
 
 
 static func open_craft(main) -> void:
-	var e := [
-		{"text": "비전서 %d권 등록 — 비전서 없이는 제작 불가. [모작]은 대장간에서 단조 · [세시] 채집품은 즉시 제작. 공 지식 재료 −%d%%" % [GameState.owned_books().size(), int(-GameState.life_effect("gong", "craft_material") * 100)]},
-		{"text": "상위 재료 대체: " + String(SUB_MODE_KO.get(GameState.substitute_mode, GameState.substitute_mode)), "hint": "눌러서 전환", "cb": func(): cycle_sub_mode(main), "keep": true},
-	]
-	for card in CraftingSystem.known_recipes():
-		var err := CraftingSystem.check(card)
-		var c: Dictionary = card
-		e.append({"text": "[%s] %s" % [String(KIND_KO.get(String(c["kind"]), c["kind"])), c["name"]],
-			"hint": err if err != "" else CraftingSystem.materials_text(c.get("materials", [])),
-			"disabled": err != "", "cb": func(): craft_item(main, c)})
-	main.open_menu("제작", e)
-
-
-static func cycle_sub_mode(main) -> void:
-	var order := ["confirm", "auto", "off"]
-	GameState.substitute_mode = order[(order.find(GameState.substitute_mode) + 1) % order.size()]
-	open_craft(main)
+	main._close_all_modals()
+	main.grid_modal.open_craft(func(c: Dictionary):
+		main.grid_modal.close()
+		craft_item(main, c)
+		if not c.has("minigame") and not main.menu.visible:
+			open_craft(main))
 
 
 static func craft_item(main, card: Dictionary) -> void:
@@ -33,7 +22,7 @@ static func craft_item(main, card: Dictionary) -> void:
 		for su in plan["subs"]:
 			e.append({"text": "   %s ×%d → %s 대신 (+%d등급)" % [DataDB.display_name(String(su["used"])), int(su["qty"]), su["need"], int(su["gap"])]})
 		e.append({"text": "그대로 제작", "cb": func(): main._craft_go(card)})
-		e.append({"text": "취소", "cb": func(): open_craft(main), "keep": true})
+		e.append({"text": "취소", "cb": func(): open_craft(main)})
 		main.open_menu("상위 재료 대체 확인", e)
 		main.menu.show()
 		return

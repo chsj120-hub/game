@@ -21,7 +21,7 @@ func _ready() -> void:
 	dim.color = Color(0.05, 0.03, 0.02, 0.62)
 	add_child(dim)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(260, 42)
+	panel.position = Vector2(424, 42)
 	panel.size = Vector2(1400, 640)
 	panel.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
 	add_child(panel)
@@ -135,6 +135,8 @@ func open_heritage(her_id: String) -> void:
 
 	show()
 	move_to_front()
+	if IntroView.HERITAGE_CLIPS.has(her_id):  # 팝업을 앞으로 가져온 뒤에 틀어야 영상이 위에 온다
+		IntroView.cutscene([IntroView.HERITAGE_CLIPS[her_id]], her_id)
 
 
 func _add_card(head_txt: String, body_txt: String, btn_txt: String, disabled_reason: String, accent: Color, cb: Callable) -> void:

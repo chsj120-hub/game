@@ -63,6 +63,74 @@ static func known_recipes() -> Array:
 				"facility": "",
 				"min_rank": 1,
 			})
+	var have := {}
+	for c in out:
+		have[String(c["id"])] = true
+	for key in gs.flags.keys():  # 비전서 없이 성공해서 적어 둔 제작서
+		var k := String(key)
+		if k.begins_with("recipe:") and not have.has(k.substr(7)):
+			var card := _free_card(DataDB.get_row(k.substr(7)))
+			if not card.is_empty():
+				out.append(card)
+	return out
+
+
+## 비전서 없이 만드는 카드(재료가 없는 물건은 빈 값)
+static func _free_card(r: Dictionary) -> Dictionary:
+	if r.is_empty():
+		return {}
+	if String(r.get("_sheet", "")) == "08_capture_tools.json:tools":
+		return {"id": r["id"], "name": r["name"], "kind": "capture", "output": r["id"], "book": "",
+			"materials": r.get("craft", {}).get("materials", []), "facility": "", "min_rank": int(r.get("tier", 1))}
+	var c := _card(r, "")
+	return {} if c.get("materials", []).is_empty() else c
+
+
+## 비전서 없이 시도해 볼 수 있는 낮은 등급(2등급 이하). 재료를 하나라도 가진 것만 보여 준다.
+static func experiment_recipes() -> Array:
+	var gs := GameState
+	var known := {}
+	for c in known_recipes():
+		known[String(c["output"])] = true
+	var out := []
+	for src in [["11_food_recipes.json", "recipes"], ["09_herbal_recipes.json", "recipes"], ["02_equipment.json", "items"],
+			["08_capture_tools.json", "tools"], ["05_materials.json", "materials"], ["06_life_gear.json", "life_gear"]]:
+		for row in DataDB.table(src[0], src[1]):
+			var id := String(row.get("id", ""))
+			if known.has(id) or int(row.get("tier", 1)) > 2:
+				continue
+			var c := _free_card(DataDB.get_row(id))
+			if c.is_empty():
+				continue
+			for m in c["materials"]:
+				if gs.material_candidates(m)["items"].any(func(x): return gs.count(String(x)) > 0):
+					c["experiment"] = true
+					out.append(c)
+					break
+	return out
+
+
+## 더 넣으면 성능이 오르는 재료. 필요한 몫을 빼고도 남는 것만.
+static func extra_candidates(card: Dictionary) -> Array:
+	var kind := String(card.get("kind", ""))
+	if not (kind in ["forge", "food", "medicine"]):
+		return []
+	var gs := GameState
+	var take: Dictionary = gs.material_plan(card.get("materials", []), material_mult()).get("take", {})
+	var worn := gs.equipped.values() + gs.life_gear.values()
+	var out := []
+	for id in gs.inventory.keys():
+		var sid := String(id)
+		if sid in worn or gs.count(sid) - int(take.get(sid, 0)) <= 0:
+			continue
+		var sheet := DataDB.sheet_of(sid)
+		var r := DataDB.get_row(sid)
+		if kind == "forge":
+			if r.has("craft_trait") and sheet != "04_food_staples.json:foods" and sheet != "10_herbs.json:herbs":
+				out.append(sid)
+		elif sheet == "04_food_staples.json:foods" or sheet == "10_herbs.json:herbs":
+			if not r.has("unpack"):
+				out.append(sid)
 	return out
 
 
@@ -162,7 +230,18 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 		gs.note("행장 수선 완료 (−%d냥)" % rcost)
 		return ""
 	var plan := gs.material_plan(card.get("materials", []), mult)
+	var extra := String(card.get("extra", ""))
+	if extra != "" and not (extra in extra_candidates(card)):
+		extra = ""
 	gs.consume_materials(card.get("materials", []), mult)
+	if extra != "":
+		gs.remove_item(extra, 1)
+	if card.get("experiment", false):  # 성공률은 화면에 보여 주지 않는다(공 지식이 높을수록 잘 됨)
+		var p := clampf(0.45 + 0.07 * float(gs.party_knowledge().get("gong", 0)), 0.45, 0.85)
+		if quality <= 0.0 or gs.rng.randf() >= p:
+			gs.note("%s 만들기에 실패했습니다 — 재료만 버렸습니다." % card["name"])
+			gs.advance_minutes(60)
+			return "실패"
 	if card["kind"] == "unpack":
 		gs.add_item(String(card["output"]), int(card["out_qty"]))
 		gs.note("%s 완료" % card["name"])
@@ -188,11 +267,32 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 				sp_cnt += 1
 		var q_add := (0.0 if gap_sum <= 0 else (0.15 if gap_sum == 1 else (0.30 if gap_sum == 2 else 0.45))) + float(sp_cnt) * 0.10
 		q_add = minf(0.55, q_add)
+		if extra != "":
+			q_add = minf(0.75, q_add + 0.15 + 0.05 * float(int(DataDB.get_row(extra).get("tier", 1)) - 1))
 		if q_add > 0.0:
 			var had := gs.count(out_id)
 			var prev_q := float(gs.item_quality.get(out_id, 0.0))
 			gs.item_quality[out_id] = (prev_q * float(had) + q_add * float(qty)) / float(had + qty)
 			mod_note = " (품질 +%d%%)" % int(round(q_add * 100.0))
+		# 귀한 재료의 고정 특성(음식·약제): 먹을 때 전투 버프가 더 붙는다
+		var fbest := {}
+		var fb_tier := -1
+		for tid2 in plan.get("take", {}).keys():
+			var fr: Dictionary = DataDB.get_row(String(tid2))
+			var f1: Dictionary = fr.get("craft_trait", {}).get("fx", {}).get(String(card["kind"]), {})
+			if not f1.is_empty() and int(fr.get("tier", 1)) >= fb_tier:
+				fbest = f1
+				fb_tier = int(fr.get("tier", 1))
+		if extra != "":
+			var f2: Dictionary = DataDB.get_row(extra).get("craft_trait", {}).get("fx", {}).get(String(card["kind"]), {})
+			if not f2.is_empty():
+				fbest = f2
+		if fbest.is_empty():
+			if gs.item_mods.get(out_id, {}).has("food_buff"):
+				gs.item_mods.erase(out_id)  # 이번엔 귀한 재료를 안 썼으면 지난 효과를 이어받지 않는다
+		else:
+			gs.item_mods[out_id] = {"prefix": String(fbest.get("prefix", "")), "stats": {}, "food_buff": fbest.get("buff", {}).duplicate()}
+			mod_note += " — %s" % String(fbest.get("note", "귀한 재료의 기운"))
 	elif card["kind"] == "forge":
 		var best_tier := -1
 		var best_prefix := ""
@@ -211,10 +311,43 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 				if float(base_st.get(k, 0.0)) > 0.0:
 					mod_stats[k] = float(mod_stats.get(k, 0.0)) + maxf(1.0, floor(float(base_st[k]) * 0.10))
 					break
-		if best_prefix != "" or not mod_stats.is_empty():
-			gs.item_mods[out_id] = {"prefix": best_prefix, "stats": mod_stats}
+		if extra != "":  # 더 넣은 재료의 특성을 얹는다
+			var xt: Dictionary = DataDB.get_row(extra).get("craft_trait", {})
+			if xt.has("prefix"):
+				best_prefix = String(xt["prefix"])
+			for k in xt.get("stats", {}).keys():
+				mod_stats[k] = float(mod_stats.get(k, 0.0)) + float(xt["stats"][k])
+		# 귀한 재료의 고정 특성: 만드는 장비 종류(무기·방어구·신발·장신구)마다 붙는 것이 다르다. 속성·추가 기술·스킬 배수·패시브.
+		var cat := String(DataDB.get_row(out_id).get("slot", "accessory"))
+		var fx := {}
+		var fx_tier := -1
+		for tid3 in plan.get("take", {}).keys():
+			var fr3: Dictionary = DataDB.get_row(String(tid3))
+			var f3: Dictionary = fr3.get("craft_trait", {}).get("fx", {}).get(cat, {})
+			if not f3.is_empty() and int(fr3.get("tier", 1)) >= fx_tier:
+				fx = f3
+				fx_tier = int(fr3.get("tier", 1))
+		if extra != "":  # 따로 더 넣은 귀한 재료가 우선
+			var f4: Dictionary = DataDB.get_row(extra).get("craft_trait", {}).get("fx", {}).get(cat, {})
+			if not f4.is_empty():
+				fx = f4
+		var fx_notes := []
+		var mod := {"prefix": best_prefix, "stats": mod_stats}
+		if fx.has("element") and cat == "weapon":
+			mod["element"] = String(fx["element"])
+			fx_notes.append("속성 " + String(fx["element"]))
+		if fx.has("active") and cat == "weapon":
+			mod["active"] = String(fx["active"])
+			fx_notes.append("기술 「%s」" % String(DataDB.skill(String(fx["active"])).get("name", fx["active"])))
+		if fx.has("passive"):
+			mod["passive"] = [String(fx["passive"])]
+			fx_notes.append("「%s」" % String(DataDB.skill(String(fx["passive"])).get("name", fx["passive"])))
+		if best_prefix != "" or not mod_stats.is_empty() or not fx_notes.is_empty():
+			gs.item_mods[out_id] = mod
 			if best_prefix != "":
 				mod_note = " — 『%s』 특성 부여!" % best_prefix
+			if not fx_notes.is_empty():
+				mod_note += " — 귀한 재료의 힘: " + ", ".join(PackedStringArray(fx_notes))
 	gs.add_item(out_id, qty)
 	var xps: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {})
 	if card["kind"] == "food":
@@ -230,6 +363,9 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 	else:
 		gs.add_knowledge_xp("gong", int(xps.get("craft_gong", 18)))
 	gs.note("제작 완료: %s%s%s" % [gs.item_display_name(out_id), " ×%d" % qty if qty > 1 else "", mod_note])
+	if card.get("experiment", false):
+		gs.flags["recipe:" + String(card["id"])] = true
+		gs.note("「%s」 제작서를 적어 두었습니다 — 이제 비전서 없이도 실패하지 않습니다." % card["name"])
 	gs.advance_minutes(60)
 	gs.bump("craft")
 	return ""
@@ -343,6 +479,13 @@ static func use_consumable(id: String) -> String:
 		if id in DataDB.status_field.get(sid, {}).get("cure_by", []):
 			cured.append(sid)
 	gs.cure_field(cured)
+	var mfx2: Dictionary = gs.item_mods.get(id, {}).get("food_buff", {})
+	if not mfx2.is_empty():
+		eff = eff.duplicate(true)
+		var base_b: Dictionary = eff.get("buff", {}).duplicate()
+		for mk in mfx2.keys():
+			base_b[mk] = float(base_b.get(mk, 0.0)) + float(mfx2[mk])
+		eff["buff"] = base_b
 	if eff.has("buff"):
 		var b: Dictionary = eff["buff"].duplicate()
 		for bk in b.keys():

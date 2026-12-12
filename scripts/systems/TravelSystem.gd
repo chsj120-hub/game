@@ -214,6 +214,9 @@ static func arrive(node_id: String, enter: bool) -> void:
 		gs.visited_nodes[node_id] = true
 	if gs.current_region != prev_region:
 		gs.note("%s 권역에 들어섰습니다." % DataDB.display_name(gs.current_region))
+		if IntroView.REGION_CLIPS.has(gs.current_region):
+			var clip: String = IntroView.REGION_CLIPS[gs.current_region]
+			IntroView.cutscene([clip], clip)
 	RouteQueue.on_node_visited(node_id)
 	EventSystem.on_node(node_id)
 	MarketEventSystem.record_ledger(node_id)

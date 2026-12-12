@@ -115,6 +115,16 @@ func _build_indexes() -> void:
 		if not _nodes_by_region.has(r):
 			_nodes_by_region[r] = []
 		_nodes_by_region[r].append(n)
+		for inst in table("17_instances.json", "instances"):  # 보스 결전지마다 재전 시설(데이터 파일에는 없고 읽을 때 붙인다)
+			var rt: Array = inst.get("route", [])
+			if inst.has("boss") and not rt.is_empty() and String(rt[-1]) == String(n["id"]):
+				var fr: Array = n.get("facilities", [])
+				if not ("rematch" in fr):
+					fr.append("rematch")
+		if String(n.get("type", "")) == "city":  # 대도시마다 고급상점(이름은 ShopSupply.luxury_name). 데이터 파일에는 없고 읽을 때 붙인다
+			var facs: Array = n.get("facilities", [])
+			if not ("luxury" in facs):
+				facs.append("luxury")
 		for lm in n.get("landmarks", []):
 			if typeof(lm) == TYPE_DICTIONARY and lm.has("id"):
 				var lid := String(lm["id"])

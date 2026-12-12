@@ -132,6 +132,12 @@ func _begin(mg_effects: Dictionary, boss_scale: float) -> void:
 		engine.set_minigame(mg_effects, String(instance.get("minigame_applies_to", "final_wave")), boss_scale)
 	_busy = false  # 끝나기 전에 닫힌 전투의 대기 상태를 물려받지 않게
 	engine.setup(GameState.party_combat_stats(), instance.get("waves", []), GameState.inventory)
+	var told := {}
+	for e in engine.enemies:  # 마주친 적 소개 한 줄(설명이 있는 적만, 같은 종은 한 번)
+		var row := DataDB.get_row(e.id)
+		if row.has("desc") and not told.has(e.id):
+			told[e.id] = true
+			log_label.append_text("%s — %s\n" % [e.name, row["desc"]])
 	await _maybe_boss_cutin()
 	_advance()
 
@@ -244,25 +250,33 @@ func _show_commands() -> void:
 	var basic := String(split["basic"])
 	if basic != "":
 		var info_b := _skill_btn_label(basic)
-		var bb := _add_btn("⚔ " + String(info_b["text"]).replace(" [", "\n["), _do_skill.bind(basic), BIG_BTN, 26)
+		var bb := _add_btn(String(info_b["text"]).replace(" [", "\n["), _do_skill.bind(basic), BIG_BTN, 24)
+		Assets.make_tile(bb, "attack", 58, false)
 		bb.tooltip_text = String(info_b["desc"])
 		bb.disabled = not engine.can_use(current, basic)
 	var hero_acts: Array = split["hero"]
-	var hbtn := _add_btn("✨ 기술 (%d)" % hero_acts.size(), _open_hero_skills, BIG_BTN, 26)
+	var hbtn := _add_btn("기술 (%d)" % hero_acts.size(), _open_hero_skills, BIG_BTN, 26)
+	Assets.make_tile(hbtn, "skill", 58, false)
 	hbtn.disabled = hero_acts.is_empty()
 	var comp_sks: Array = split["comp"]
-	var cbtn := _add_btn("🤝 동료 협공\n(%d)" % comp_sks.size(), _open_comp_skills, BIG_BTN, 24)
+	var cbtn := _add_btn("동료 협공\n(%d)" % comp_sks.size(), _open_comp_skills, BIG_BTN, 24)
+	Assets.make_tile(cbtn, "combo", 58, false)
 	cbtn.disabled = comp_sks.is_empty()
-	var items_btn := _add_btn("🍵 물품\n[1AP]", _open_items.bind(false), BIG_BTN, 26)
+	var items_btn := _add_btn("물품\n[1AP]", _open_items.bind(false), BIG_BTN, 24)
+	Assets.make_tile(items_btn, "item", 58, false)
 	items_btn.disabled = current.ap < 1
 	# 아랫줄 4 + 턴 종료
-	var sp_btn := _add_btn("🎯 특수 행동", _open_special, SMALL_BTN, 22)
+	var sp_btn := _add_btn("특수 행동", _open_special, SMALL_BTN, 21)
+	Assets.make_tile(sp_btn, "special", 36, false)
 	sp_btn.tooltip_text = "기믹(설득·뇌물·유인·제령)·포획"
 	sp_btn.disabled = current.ap < 1
-	_add_btn("방어(턴 종료)", _cmd.bind("defend"), SMALL_BTN, 22)
-	_add_btn("도주", _cmd.bind("flee"), SMALL_BTN, 22)
-	_add_btn("자동 전투", _cmd.bind("auto"), SMALL_BTN, 22)
-	var end_btn := _add_btn("턴 종료 ▶", _cmd.bind("end_turn"), Vector2(878, 56), 24)
+	var guard_btn := _add_btn("방어", _cmd.bind("defend"), SMALL_BTN, 21)
+	guard_btn.tooltip_text = "방어하고 턴을 마칩니다"
+	Assets.make_tile(guard_btn, "guard", 36, false)
+	Assets.make_tile(_add_btn("도주", _cmd.bind("flee"), SMALL_BTN, 21), "flee", 36, false)
+	Assets.make_tile(_add_btn("자동 전투", _cmd.bind("auto"), SMALL_BTN, 21), "auto", 36, false)
+	var end_btn := _add_btn("턴 종료", _cmd.bind("end_turn"), Vector2(878, 56), 24)
+	Assets.make_tile(end_btn, "endturn", 36, false)
 	end_btn.disabled = current.spent == 0
 
 
@@ -625,17 +639,26 @@ func _show_result() -> void:
 	var result := "fled"
 	if engine.state == CTBEngine.State.VICTORY:
 		result = "victory"
+		var rematch := bool(instance.get("rematch", false))
 		for row in engine.defeated:
-			summary["money"] += int(row.get("money_reward", 0))
-			if int(row.get("boss_tier", 0)) > 0:
+			var boss_row := int(row.get("boss_tier", 0)) > 0
+			summary["money"] += int(int(row.get("money_reward", 0)) * (0.5 if rematch else 1.0))
+			if boss_row and not rematch:
 				summary["rep_boss"] = int(summary.get("rep_boss", 0)) + int(row.get("rep_reward", 0))
 			else:
-				summary["reputation"] += int(row.get("rep_reward", 0))
+				summary["reputation"] += int(int(row.get("rep_reward", 0)) * (0.3 if rematch and boss_row else 1.0))
 			summary["killed"].append(String(row.get("id", "")))
 			for d in row.get("drops", []):
-				if GameState.rng.randf() < float(d["rate"]):
+				# 보스 전용 드롭: 퀘스트 첫 결전은 확정, 재전은 확률(원래 비율의 절반 이하)
+				var rate := float(d["rate"])
+				if boss_row:
+					rate = minf(rate * 0.5, 0.5) if (rematch or GameState.flags.get("boss_cleared_" + String(instance.get("id", "")), false)) else 1.0
+				if GameState.rng.randf() < rate:
 					summary["drops"].append(d["id"])
-		for d2 in instance.get("rewards", {}).get("items", []):
+			var extra := SideSystems.bonus_drop(DataDB.get_row(String(row.get("id", ""))))
+			if extra != "":
+				summary["drops"].append(extra)
+		for d2 in ([] if rematch else instance.get("rewards", {}).get("items", [])):
 			if GameState.rng.randf() < float(d2["rate"]):
 				summary["drops"].append(d2["id"])
 		if String(instance.get("id", "")) == "hunt":
@@ -766,23 +789,16 @@ func _draw_party() -> void:
 	if face == null:
 		face = Assets.tex("res://assets/portraits/hero_%s.png" % GameState.class_id)
 	var box := Rect2(o + Vector2(34, 32), Vector2(78, 78))
-	draw_rect(box, Color(0.36, 0.66, 0.66))
+	draw_rect(box, Assets.PORTRAIT_BG)
 	if face:
 		var side := minf(face.get_width(), face.get_height())
 		draw_texture_rect_region(face, box, Rect2((face.get_width() - side) / 2.0, 0, side, side))
 	draw_string(font, o + Vector2(126, 62), hero.name, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, ink)
 	draw_string(font, o + Vector2(126, 96), "공격 %d · 방어 %d" % [int(hero.atk()), int(hero.defense())], HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color(0.36, 0.25, 0.12))
 	draw_string(font, o + Vector2(34, 148), "체력", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
-	var hp := Rect2(o + Vector2(104, 128), Vector2(340, 26))
-	draw_rect(hp, Color(0.45, 0.36, 0.26))
-	draw_rect(Rect2(hp.position, Vector2(hp.size.x * hero.hp_ratio(), hp.size.y)), Color(0.84, 0.24, 0.17))
-	draw_rect(hp, ink, false, 2.0)
-	draw_string(font, hp.position + Vector2(0, 20), "%d / %d" % [int(hero.hp), int(hero.max_hp)], HORIZONTAL_ALIGNMENT_CENTER, hp.size.x, 18, Color.WHITE)
+	Assets.draw_bar(self, Rect2(o + Vector2(104, 126), Vector2(340, 30)), hero.hp_ratio(), Color("d43d2b"), "%d / %d" % [int(hero.hp), int(hero.max_hp)], 19)
 	draw_string(font, o + Vector2(34, 188), "행동력", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
-	for i in hero.ap_max:
-		var at := o + Vector2(118 + i * minf(36.0, 330.0 / maxf(1.0, hero.ap_max)), 181)
-		draw_circle(at, 13.0, ink)
-		draw_circle(at, 10.0, Color(1.0, 0.71, 0.16) if i < hero.ap else Color(0.9, 0.85, 0.73))
+	Assets.draw_ap(self, o + Vector2(122, 181), hero.ap, hero.ap_max, minf(40.0, 320.0 / maxf(1.0, hero.ap_max)), 13.0)
 	if GameState.party.is_empty():
 		draw_string(font, o + Vector2(34, 238), "동행 동료 없음", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color(0.45, 0.35, 0.22))
 		return
@@ -886,11 +902,13 @@ func _on_action_performed(info: Dictionary) -> void:
 		afx["sy"] = 0.88
 		afx["pose"] = "attack"
 		afx["pose_t"] = 0.45
+		afx["pose_len"] = 0.45
 	else:
 		afx["sx"] = 0.94
 		afx["sy"] = 1.08
 		afx["pose"] = "attack"
 		afx["pose_t"] = 0.35
+		afx["pose_len"] = 0.35
 
 	var from_p := _fighter_center(actor) + Vector2(0, -110)
 	var elem_col: Color = {"yu": Color(0.45, 0.72, 1.0), "bul": Color(1.0, 0.84, 0.32), "seon": Color(0.5, 0.96, 0.86), "fire": Color(1.0, 0.45, 0.18), "water": Color(0.35, 0.76, 1.0)}.get(elem, Color(1.0, 0.92, 0.72))
@@ -915,6 +933,9 @@ func _on_action_performed(info: Dictionary) -> void:
 			tfx["sy"] = 1.15
 			tfx["flash"] = 1.0
 			tfx["shake"] = 0.24
+			tfx["pose"] = "hit"  # 맞는 동작(스트립이 없으면 평소 그림)
+			tfx["pose_t"] = 0.4
+			tfx["pose_len"] = 0.4
 			if died:
 				tfx["dead"] = true
 			_vfx_list.append({"kind": kind, "elem": elem, "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.32, "col": Color(1.0, 0.75, 0.25) if crit else elem_col})
@@ -982,8 +1003,35 @@ func _pixel_x2(src: Texture2D) -> Texture2D:
 	return _pixel_cache[key]
 
 
-## 전투 캐릭터 그림: 주인공 = 필드 걷기/공격 도트, 적 = 도트/고화질 초상
-func _fighter_tex(c: Combatant, pose: String = "idle") -> Texture2D:
+var _strips := {}  ## "id/동작" → 프레임 목록 (characters/<id>/<동작>_strip.png)
+
+
+func _strip_frames(id: String, pose: String) -> Array:
+	var key := id + "/" + pose
+	if not _strips.has(key):
+		var out: Array = []
+		var strip := Assets.sprite_sheet(id, pose + "_strip")
+		if strip:
+			var img := strip.get_image()
+			if img.is_compressed():
+				img.decompress()
+			var h := img.get_height()
+			for i in int(img.get_width() / float(h)):
+				var cell := img.get_region(Rect2i(i * h, 0, h, h))
+				cell.resize(h * 2, h * 2, Image.INTERPOLATE_NEAREST)
+				var t := ImageTexture.create_from_image(cell)
+				t.set_meta("pixel", true)
+				out.append(t)
+		_strips[key] = out
+	return _strips[key]
+
+
+## 전투 캐릭터 그림: 주인공 = 필드 걷기/공격 도트, 적 = 도트(동작 스트립이 있으면 프레임)/고화질 초상
+func _fighter_tex(c: Combatant, pose: String = "idle", progress := 0.0) -> Texture2D:
+	if pose != "idle" and c.side != "ally":
+		var fr := _strip_frames(c.id, pose)
+		if not fr.is_empty():
+			return fr[clampi(int(progress * fr.size()), 0, fr.size() - 1)]
 	if c.side == "ally" and engine.allies.find(c) == 0:
 		if pose == "attack":
 			var atk := Assets.sprite_sheet("hero_" + GameState.class_id, "attack")
@@ -1001,7 +1049,8 @@ func _fighter_tex(c: Combatant, pose: String = "idle") -> Texture2D:
 
 func _draw_fighter(c: Combatant) -> void:
 	var st := _get_fx(c.uid)
-	var tex := _fighter_tex(c, String(st["pose"]))
+	var prog := 1.0 - float(st["pose_t"]) / maxf(0.01, float(st.get("pose_len", 0.45)))
+	var tex := _fighter_tex(c, String(st["pose"]), prog)
 	if tex == null:
 		return
 	var base := _fighter_center(c)
@@ -1048,23 +1097,34 @@ func draw_ellipse_shadow(center: Vector2, rx: float) -> void:
 	draw_colored_polygon(_shadow_pts, Color(0, 0, 0, 0.25))
 
 
-## 캐릭터 머리 위: 이름·속성·상태 / 체력 / 행동 게이지 / 숫자
+## 캐릭터 머리 위: 크림 이름판 — 이름·속성 / 체력 막대(숫자) / 행동 차례 게이지 / 행동력 구슬·상태
 func _draw_slot(c: Combatant) -> void:
 	var r := _plate_rect(c)
-	var base := Color(0.12, 0.17, 0.28) if c.side == "ally" else Color(0.27, 0.12, 0.1)
-	if not c.is_alive():
-		base = Color(0.15, 0.15, 0.15)
-	draw_rect(r, Color(base.r, base.g, base.b, 0.8))
+	var ally := c.side == "ally"
+	var edge := Color("2f5f9e") if ally else Color("9e3222")
 	if c == current:
-		draw_rect(r, Color(1, 0.9, 0.3), false, 4)
+		edge = Color("f2a900")
 	elif c == selected_target:
-		draw_rect(r, Color(0.4, 1, 0.6), false, 4)
-	var w := r.size.x - 16
-	draw_string(font, r.position + Vector2(8, 22), ("【보스】" if c.is_boss() else "") + c.name + " [%s]" % {"yu": "유", "bul": "불", "seon": "선"}.get(c.aff, "무"), HORIZONTAL_ALIGNMENT_LEFT, w, 19, Color.WHITE)
-	draw_rect(Rect2(r.position + Vector2(8, 29), Vector2(w, 12)), Color(0.1, 0.1, 0.1))
-	draw_rect(Rect2(r.position + Vector2(8, 29), Vector2(w * c.hp_ratio(), 12)), Color(0.3, 0.85, 0.35) if c.side == "ally" else Color(0.9, 0.35, 0.3))
-	draw_rect(Rect2(r.position + Vector2(8, 43), Vector2(w * clampf(c.gauge / Balance.gauge_max(), 0, 1), 4)), Color(0.95, 0.82, 0.3))
-	draw_string(font, r.position + Vector2(8, 64), "HP %d/%d · AP %d" % [int(c.hp), int(c.max_hp), c.ap], HORIZONTAL_ALIGNMENT_LEFT, w, 17, Color(0.95, 0.95, 0.95))
+		edge = Color("2e9e4f")
+	if _plate_box == null:
+		_plate_box = StyleBoxFlat.new()
+		_plate_box.set_corner_radius_all(12)
+	_plate_box.bg_color = Color("fff3d9") if c.is_alive() else Color("b9b1a2")
+	_plate_box.border_color = edge
+	_plate_box.set_border_width_all(5 if c == current or c == selected_target else 3)
+	draw_style_box(_plate_box, r)
+	var ink := Color("2e1a0a")
+	var w := r.size.x - 20
+	var title: String = ("【보스】" if c.is_boss() else "") + c.name + " [%s]" % {"yu": "유", "bul": "불", "seon": "선"}.get(c.aff, "무")
+	var title_font: Font = Assets.font_title if Assets.font_title else font
+	var title_size := 18
+	while title_size > 12 and title_font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, title_size).x > w:  # 긴 이름은 글자를 줄인다
+		title_size -= 1
+	draw_string(title_font, r.position + Vector2(10, 22), title, HORIZONTAL_ALIGNMENT_CENTER, w, title_size, ink)
+	Assets.draw_bar(self, Rect2(r.position + Vector2(10, 29), Vector2(w, 22)), c.hp_ratio(), Color("4a9b3c") if ally else Color("d43d2b"), "%d / %d" % [int(c.hp), int(c.max_hp)], 15)
+	draw_rect(Rect2(r.position + Vector2(12, 53), Vector2((w - 4) * clampf(c.gauge / Balance.gauge_max(), 0, 1), 4)), Color("e09a12"))
+	var shown := mini(c.ap_max, 6)
+	Assets.draw_ap(self, r.position + Vector2(20, 69), mini(c.ap, shown), shown, 18.0, 5.5)
 	var flags := PackedStringArray()
 	for sid in c.statuses.keys():
 		flags.append(String(DataDB.status_battle.get(sid, {}).get("name", sid)))
@@ -1072,7 +1132,11 @@ func _draw_slot(c: Combatant) -> void:
 	if c.enraged: flags.append("격노")
 	if c.atk_mult < 1.0: flags.append("약화")
 	var extra := " ".join(flags) if flags.size() > 0 else "공 %d 방 %d" % [int(c.atk()), int(c.defense())]
-	draw_string(font, r.position + Vector2(8, 79), extra, HORIZONTAL_ALIGNMENT_LEFT, w, 15, Color(1, 0.8, 0.4) if flags.size() > 0 else Color(0.78, 0.78, 0.78))
+	var left := 22.0 + shown * 18.0
+	draw_string(font, r.position + Vector2(left, 75), extra, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - left - 10, 14, Color("a8340f") if flags.size() > 0 else Color("6b5234"))
+
+
+var _plate_box: StyleBoxFlat
 
 
 func _clear_bar() -> void:

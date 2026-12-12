@@ -87,6 +87,8 @@ class C:
         self.flat_red = float(s.get("flat_red", 0.0))
         self.damage_vs = dict(s.get("damage_vs", {}))
         self.affinity_bonus = dict(s.get("affinity_bonus", {}))
+        self.skill_mult = float(s.get("skill_mult", 1.0))  # 장비 효과(GameState 미러)
+        self.elem_bonus = dict(s.get("elem_bonus", {}))
         self.enrage = s.get("enrage", {})
         self.enraged = False
         n = int(s.get("n_companions", 0))
@@ -254,10 +256,10 @@ class Engine:
             krank = max([actor.knowledge.get(k, 0) for k in ("sa", "nong", "gong", "sang")] + [0])
             neutral = B["neutral_affinity_mult"]
         aff_hit = aff in B["affinity_beats"] and B["affinity_beats"][aff] == t.aff
-        bonus = (1.0 + actor.affinity_bonus.get(t.aff, 0.0) + actor.damage_vs.get(t.kind, 0.0)) * neutral
+        bonus = (1.0 + actor.affinity_bonus.get(t.aff, 0.0) + actor.damage_vs.get(t.kind, 0.0) + actor.elem_bonus.get(elem, 0.0)) * neutral
         if actor.side == "enemy":
             bonus *= B["enemy_damage_mult"]
-        crit = self.rng.random() < actor.crit
+        crit = self.rng.random() < actor.crit + sk.get("effects", {}).get("crit_bonus", 0.0)
         di = actor.def_ignore + sk.get("effects", {}).get("def_ignore", 0.0)
         am = B["affinity_mult_enemy"] if actor.side == "enemy" else B["affinity_mult"]
         return damage(actor.atk() * power, krank, aff_hit, bonus, crit, t.defense(), di, t.resist(elem), t.flat_red, am)
@@ -288,7 +290,7 @@ class Engine:
             targets = friends
         else:
             targets = [actor]
-        power = float(sk.get("power", 0.0)) * mult
+        power = float(sk.get("power", 0.0)) * mult * (actor.skill_mult if actor.side == "ally" else 1.0)
         for t in targets:
             if t is None:
                 continue
@@ -515,6 +517,7 @@ def hero_stats(lo):
          "element": "none", "aff": cls["affinity"], "skills": cls["skills"], "crit": B["crit"]["base_rate"],
          "def_ignore": 0.0, "flat_red": 0.0, "damage_vs": dict(cls["passive"]["effects"].get("damage_vs", {})), "affinity_bonus": {}}
     pas = {}
+    gear_pas = []
     shoe_v = 0
     for slot, iid in lo["gear"].items():
         it = IDX[iid]
@@ -529,13 +532,31 @@ def hero_stats(lo):
                 s["aff"] = it["affinity"]
             for k, v in it.get("affinity_bonus", {}).items():
                 s["affinity_bonus"][k] = s["affinity_bonus"].get(k, 0) + v
-        if it.get("passive_skill"):
-            for k, v in IDX[it["passive_skill"]].get("effects", {}).get("passive", {}).items():
-                if k == "damage_vs":
-                    for kk, vv in v.items():
-                        s["damage_vs"][kk] = s["damage_vs"].get(kk, 0) + vv
-                elif isinstance(v, (int, float)):
-                    pas[k] = pas.get(k, 0) + v
+        for sid in (it.get("passive_skill"), it.get("granted_skills", {}).get("passive")):
+            if sid and sid in IDX:
+                gear_pas.append(sid)
+    # GameState.gear_skill_ids 미러: 같은 group 은 grade 높은 하나만
+    best, chosen = {}, []
+    for sid in gear_pas:
+        row = IDX[sid]
+        g = row.get("group", "")
+        if not g:
+            chosen.append(sid)
+        elif g not in best or row.get("grade", 0) > IDX[best[g]].get("grade", 0):
+            best[g] = sid
+    for sid in chosen + list(best.values()):
+        for k, v in IDX[sid].get("effects", {}).get("passive", {}).items():
+            if k == "damage_vs":
+                for kk, vv in v.items():
+                    s["damage_vs"][kk] = s["damage_vs"].get(kk, 0) + vv
+            elif k == "skill_power_mult":
+                s["skill_mult"] = s.get("skill_mult", 1.0) * v
+            elif k.startswith("elem_"):
+                s.setdefault("elem_bonus", {})[k[5:]] = s.get("elem_bonus", {}).get(k[5:], 0) + v
+            elif k in ("crit", "def_ignore"):
+                s[k] = s.get(k, 0) + v
+            elif isinstance(v, (int, float)):
+                pas[k] = pas.get(k, 0) + v
     mount = lo.get("mount")
     v_mount = IDX[mount]["v_mount"] if mount else shoe_v
     move = OV["movement"]["v_base"] + v_mount
