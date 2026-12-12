@@ -81,7 +81,11 @@ func _run() -> void:
 	gs.barracks = ["cp_a", "cp_b"]
 	gs.party = []
 	gs.dispatch = {}
+	gs.town_dev.erase(home)
+	check(OS_.upgrade() != "" and OS_.lv() == 1, "거점 발전도가 모자라면 확장 불가")
+	gs.town_dev[home] = 1
 	check(OS_.upgrade() == "" and OS_.lv() == 2, "파견소 Lv.2 확장")
+	gs.town_dev.erase(home)
 	check(OS_.send("cp_a", "city_aid", 7) == "", "이 도시 발전 지원 파견(Lv.2)")
 	check(OS_.send("cp_b", "home_aid", 7) != "", "정원 초과 거절(Lv.2 정원 1)")
 	var base_cost: int = TS_.dev_cost(home, 0)
@@ -96,6 +100,23 @@ func _run() -> void:
 	check(TS_.invest_town(), "발전기금 투자 성공")
 	check(m1 - gs.money == int(round(float(root.get_node("/root/Balance").town_dev_cost(0)) * (1.0 - aid))), "지원이 반영된 금액 지불")
 	check(not gs.dev_aid.has(home), "투자 후 지원 초기화")
+	# 도시별 전용 의뢰: 거점의 것만 열린다
+	for h in ["ND_17_TOWN_SEOGWIPO", "ND_09_CITY_GYEONGJUBU", "ND_02_CITY_SUWONHWASEONG"]:
+		check(not OS_.city_job(h).is_empty(), "시작 거점 전용 의뢰 존재 " + h)
+	gs.home_node = "ND_17_TOWN_SEOGWIPO"
+	gs.current_node = gs.home_node
+	gs.barracks = ["cp_a"]
+	gs.party = []
+	gs.dispatch = {}
+	var job: Dictionary = OS_.city_job(gs.home_node)
+	check(String(job["id"]) in OS_.open_ids(), "거점 전용 의뢰가 목록에 열림")
+	check(not (String(OS_.city_job("ND_09_CITY_GYEONGJUBU")["id"]) in OS_.open_ids()), "다른 도시 의뢰는 안 열림")
+	var have0: int = int(gs.inventory.get(job["reward_items"][0], 0))
+	check(OS_.send("cp_a", String(job["id"]), 7) == "", "전용 의뢰 파견")
+	gs.minutes += 7 * 1440
+	OS_.settle_due()
+	check(int(gs.inventory.get(job["reward_items"][0], 0)) > have0, "전용 의뢰 물자 정산")
+	gs.home_node = home
 	# 저장 직렬화
 	var d: Dictionary = gs.serialize_state()
 	check(String(d.get("home_node", "")) == home and int(d.get("outpost_lv", 0)) == 2, "세이브에 거점·파견소 포함")

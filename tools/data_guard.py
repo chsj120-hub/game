@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA, SRC  # noqa: E402
 
 SNAP = SRC / "_snapshot"            # .gitignore
-MANUAL = ("25_", "26_", "27_", "28_")
+MANUAL = ("25_", "26_", "27_", "28_", "29_")
 
 
 def watched():

@@ -664,6 +664,21 @@ TOWNSFOLK = load("25_townsfolk.json")
 ECON = load("26_world_economy.json")
 ROAD = load("27_road_events.json")
 AUDIO_DOC = load("28_audio.json")
+_item_ids = {r["id"] for f, k in (("03_specialties.json", "specialties"), ("04_food_staples.json", "foods"), ("05_materials.json", "materials"), ("10_herbs.json", "herbs"))
+             for r in load(f).get(k, [])}
+_node_ids = {n["id"] for n in load("regions.json").get("nodes", [])}
+_job_seen = set()
+for j in load("29_outpost_jobs.json").get("jobs", []):
+    if j.get("id") in _job_seen or j.get("node") in _job_seen:
+        E(f"29 {j.get('id')}: id 또는 node 중복")
+    _job_seen |= {j.get("id"), j.get("node")}
+    if j.get("node") not in _node_ids:
+        E(f"29 {j.get('id')}: 없는 지점 {j.get('node')}")
+    for x in j.get("reward_items", []):
+        if x not in _item_ids:
+            E(f"29 {j.get('id')}: 없는 아이템 {x}")
+    if not (j.get("reward_items") or j.get("money_per_tier") or j.get("xp")) or not j.get("name") or not j.get("desc"):
+        E(f"29 {j.get('id')}: name/desc/보상 누락")
 REQ_KEYS = {"rank", "money", "items", "knowledge", "party", "class", "flag", "visited",
             "landmark_unlocked", "landmark_visited", "not_landmark_visited", "archetype_here", "has_archetype"}
 FX_KEYS = {"knowledge_xp", "money", "money_mult", "give", "take", "flag", "reputation", "recruit", "rumor", "unlock_landmark"}

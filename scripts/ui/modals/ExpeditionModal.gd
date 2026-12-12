@@ -372,19 +372,20 @@ func _add_barracks_row(cid: String, here: bool) -> void:
 		_days = 30 if _days == 7 else 7
 		refresh())
 	box.add_child(per)
-	for dt in OutpostSystem.TYPES.keys():
-		if not OutpostSystem.type_open(String(dt)):
-			continue
+	var jobs := HFlowContainer.new()  # 파견 종류가 많아 카드 아래 줄바꿈 행에 놓는다
+	barracks_box.add_child(jobs)
+	for dt in OutpostSystem.open_ids():
+		var def := OutpostSystem.type_def(String(dt))
 		var q := OutpostSystem.quote(String(dt), _days)
 		var db_btn := Button.new()
-		db_btn.text = "%s %d냥" % [OutpostSystem.TYPES[dt]["name"], int(q["total"])]
-		db_btn.tooltip_text = "수당 %d + 편지 %d냥 · %d일간 묶임" % [int(q["fee"]), int(q["letter"]), _days]
+		db_btn.text = "%s%s %d냥" % ["★ " if def.has("node") else "", def["name"], int(q["total"])]
+		db_btn.tooltip_text = "%s수당 %d + 편지 %d냥 · %d일간 묶임" % [String(def.get("desc", "")) + "\n" if def.has("desc") else "", int(q["fee"]), int(q["letter"]), _days]
 		db_btn.pressed.connect(func():
 			var err := CompanionSystem.send_dispatch(cid, String(dt), _days)
 			if err != "":
 				GameState.note(err)
 			refresh())
-		box.add_child(db_btn)
+		jobs.add_child(db_btn)
 
 
 func _card_row(cid: String, text: String) -> HBoxContainer:

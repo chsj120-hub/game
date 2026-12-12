@@ -15,7 +15,7 @@ defs = collections.defaultdict(list)  # id -> [(file, path)]
 def walk(o, fn, path=""):
     if isinstance(o, dict):
         i = o.get("id")
-        if isinstance(i, str) and re.match(r"^[a-z]+_[\w]+$", i):
+        if isinstance(i, str) and re.match(r"^[a-z]+_[\w]+$", i) and not ("qty" in o or "rate" in o):  # 재료·드롭 참조는 정의가 아님
             defs[i].append((fn, path))
         for k, v in o.items(): walk(v, fn, path + "/" + str(k))
     elif isinstance(o, list):
@@ -30,7 +30,7 @@ for i, locs in defs.items():
     # 정의 1번(id 값) 말고 다른 곳에서 안 나오면 미사용
     if cnt[i] <= len(locs): unref[locs[0][0]].append(i)
 print("== 데이터 id 점검 ==")
-print("정의된 id:", len(defs), "· 중복 정의:", len(dup), "· 어디서도 참조되지 않는 id:", sum(len(v) for v in unref.values()))
+print("정의된 id:", len(defs), "· 중복 정의:", len(dup), "· 문자열로 직접 참조되지 않는 id(데이터 순회·조건 선택으로 쓰이면 정상 — 미사용 판정 아님):", sum(len(v) for v in unref.values()))
 for fn in sorted(unref):
     ids = sorted(unref[fn]); pref = collections.Counter(i.split("_")[0] for i in ids)
     print(f"  {fn}: {len(ids)}  ({', '.join(f'{k}×{v}' for k, v in pref.most_common(6))})")

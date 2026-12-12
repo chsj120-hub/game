@@ -8,6 +8,8 @@ const MAX_LV := 5
 const LEVEL_COST := [0, 300, 800, 2000, 5000, 12000]  ## 목표 레벨별 건설·확장비
 const SLOTS := [0, 1, 1, 2, 2, 3]                        ## 레벨별 동시 파견 정원
 const XP_MULT := [0.0, 1.0, 1.15, 1.3, 1.5, 1.75]        ## 레벨별 경험치·보상 배율
+const LEVEL_DEV := [0, 0, 1, 2, 3, 4]                    ## 목표 레벨에 필요한 거점 도시 발전도 (마을이 커야 파견소도 커진다)
+const CITY_JOB_VALUE := 1.3                              ## 전용 의뢰 물자: 낸 수당의 1.3배 값어치
 const HOME_COST := 200                                   ## 거점 삼기
 const HOME_MOVE_COST := 400                              ## 거점 이전(파견소는 1단계 낮아짐)
 const PERIODS := {7: {"name": "일주일", "mult": 1.0, "fee_mult": 1.0, "bond": 2}, 30: {"name": "한 달", "mult": 1.25, "fee_mult": 0.9, "bond": 6}}
@@ -75,8 +77,47 @@ static func menu_hint() -> String:
 	return "거점 %s · Lv.%d · 파견 %d/%d" % [home_name(), lv(), active_count(), slots()]
 
 
+## 도시별 전용 의뢰 (data/29_outpost_jobs.json)
+static func city_job(node: String) -> Dictionary:
+	for j in DataDB.docs.get("29_outpost_jobs.json", {}).get("jobs", []):
+		if String(j["node"]) == node:
+			return j
+	return {}
+
+
+static func type_def(dtype: String) -> Dictionary:
+	if TYPES.has(dtype):
+		return TYPES[dtype]
+	for j in DataDB.docs.get("29_outpost_jobs.json", {}).get("jobs", []):
+		if String(j["id"]) == dtype:
+			return j
+	return {}
+
+
 static func type_open(dtype: String) -> bool:
-	return TYPES.has(dtype) and lv() >= int(TYPES[dtype]["min_lv"])
+	var t := type_def(dtype)
+	if t.is_empty() or (t.has("node") and String(t["node"]) != GameState.home_node):
+		return false
+	return lv() >= int(t["min_lv"])
+
+
+## 지금 고를 수 있는 파견 (공통 + 거점 전용)
+static func open_ids() -> Array:
+	var ids: Array = TYPES.keys()
+	var j := city_job(GameState.home_node)
+	if not j.is_empty():
+		ids.append(String(j["id"]))
+	return ids.filter(func(i): return type_open(String(i)))
+
+
+## 다음 단계 확장을 막는 발전도 조건 ("" = 충족)
+static func upgrade_block() -> String:
+	if lv() >= MAX_LV:
+		return "파견소가 최고 단계입니다"
+	var need: int = LEVEL_DEV[lv() + 1]
+	if home_dev() < need:
+		return "거점 발전도 %d 필요 (현재 %d) — 발전기금을 먼저 투자하세요" % [need, home_dev()]
+	return ""
 
 
 # ---------------------------------------------------------------- 거점·건물
@@ -108,8 +149,9 @@ static func upgrade() -> String:
 	var gs := GameState
 	if not at_home():
 		return "거점 도시에서만 파견소를 지을 수 있습니다"
-	if lv() >= MAX_LV:
-		return "파견소가 최고 단계입니다"
+	var block := upgrade_block()
+	if block != "":
+		return block
 	var cost := upgrade_cost()
 	if not gs.spend_money(cost):
 		return "비용(%d냥) 부족" % cost
@@ -128,7 +170,7 @@ static func letter_fee(fee: int) -> int:
 
 
 static func quote(dtype: String, days: int) -> Dictionary:
-	var t: Dictionary = TYPES.get(dtype, {})
+	var t := type_def(dtype)
 	var p: Dictionary = PERIODS.get(days, {})
 	if t.is_empty() or p.is_empty():
 		return {}
@@ -157,8 +199,9 @@ static func send(cid: String, dtype: String, days: int) -> String:
 	if q.is_empty():
 		return "알 수 없는 파견"
 	var target := gs.home_node
-	if String(TYPES[dtype].get("aid", "")) != "":
-		if String(TYPES[dtype]["aid"]) == "here":
+	var def := type_def(dtype)
+	if String(def.get("aid", "")) != "":
+		if String(def["aid"]) == "here":
 			target = gs.current_node
 		if not dev_target_ok(target):
 			return "대도시(또는 거점)에서만 발전 지원을 보낼 수 있습니다"
@@ -171,7 +214,7 @@ static func send(cid: String, dtype: String, days: int) -> String:
 			gs.expedition_posts.erase(post)
 	gs.dispatch[cid] = {"type": dtype, "node": target, "since": gs.day(), "until": gs.day() + days, "days": days}
 	var how := "" if int(q["letter"]) == 0 else " (편지 요금 %d냥 포함)" % int(q["letter"])
-	gs.note("%s → %s %s 파견 (-%d냥%s) · %d일 뒤 복귀" % [DataDB.display_name(cid), String(TYPES[dtype]["name"]), String(PERIODS[days]["name"]), int(q["total"]), how, days])
+	gs.note("%s → %s %s 파견 (-%d냥%s) · %d일 뒤 복귀" % [DataDB.display_name(cid), String(def["name"]), String(PERIODS[days]["name"]), int(q["total"]), how, days])
 	gs.stats_changed.emit()
 	return ""
 
@@ -187,7 +230,7 @@ static func status_text(cid: String) -> String:
 	var dp: Dictionary = GameState.dispatch.get(cid, {})
 	if dp.is_empty():
 		return ""
-	return "%s · %d일 남음" % [String(TYPES.get(String(dp.get("type", "")), {}).get("name", "파견")), days_left(cid)]
+	return "%s · %d일 남음" % [String(type_def(String(dp.get("type", ""))).get("name", "파견")), days_left(cid)]
 
 
 ## 복귀한 동료의 보수를 정산 (하루가 바뀔 때·막사를 열 때)
@@ -207,7 +250,7 @@ static func settle_due() -> void:
 
 static func _settle(cid: String, dp: Dictionary) -> void:
 	var gs := GameState
-	var t: Dictionary = TYPES.get(String(dp.get("type", "")), {})
+	var t := type_def(String(dp.get("type", "")))
 	var days := int(dp.get("days", 7))
 	var p: Dictionary = PERIODS.get(days, PERIODS[7])
 	var m: float = float(XP_MULT[maxi(1, lv())]) * float(p["mult"]) * (1.0 + 0.04 * home_dev())  # 거점이 클수록 보상 +4%/단계
@@ -225,6 +268,15 @@ static func _settle(cid: String, dp: Dictionary) -> void:
 		var q := maxi(1, int(round(float(it[1]) * days * m)))
 		gs.add_item(String(it[0]), q)
 		parts.append("%s ×%d" % [DataDB.display_name(String(it[0])), q])
+	var wares: Array = t.get("reward_items", [])
+	if not wares.is_empty():
+		var value := float(t["fee"]) * days * CITY_JOB_VALUE * m
+		for id in wares:
+			var row := DataDB.get_row(String(id))
+			var price := maxf(1.0, float(row.get("price", row.get("base_price", 10))))
+			var n := maxi(1, int(round(value / wares.size() / price)))
+			gs.add_item(String(id), n)
+			parts.append("%s ×%d" % [DataDB.display_name(String(id)), n])
 	if t.has("money_per_tier"):
 		var mon := int(round(float(t["money_per_tier"]) * CompanionSystem.tier_of(cid) * days * m))
 		gs.money += mon
