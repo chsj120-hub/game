@@ -18,10 +18,7 @@
 - **`00_overview.json` / `regions.json` 수정 원칙:** `run_pipeline.py` 실행 시 날아가지 않도록 `data_src/overrides/local.json` 또는 해당 `tools/phase_*.py`에 반드시 함께 기록한다.
 
 ## 3. 작업 종료 시 필수 절차
-1. 데이터 무결성 & 밸런스 검증:
-   - `"C:\AI\ComfyUI_windows_portable\python_embeded\python.exe" -c "import sys, runpy; sys.path.insert(0, 'tools'); runpy.run_path('tools/validate_data.py', run_name='__main__')"`
-   - `"C:\AI\ComfyUI_windows_portable\python_embeded\python.exe" -c "import sys, runpy; sys.path.insert(0, 'tools'); sys.argv=['tools/balance_sim.py','--trials','80']; runpy.run_path('tools/balance_sim.py', run_name='__main__')"`
-2. Godot 헤드리스 회귀 테스트(전체 26종 모두 통과 확인):
-   - `tests\*_test.gd` 23종(`baedari`, `dialogue_schema`, `fix_stage1`, `fix_stage2`, `free_move`, `phase_a`~`phase_d`, `phase_q`~`phase_u`, `phase_v_visual`, `phase_v_systems`, `phase1`~`phase4`, `phase5a`, `phase5b2`, `townsfolk`) + `tests/crossing_check.gd` + `tests/tutorial_bot.gd` + `tests/grid_reach.gd`
-   - 참고: `tutorial_bot.gd`는 9단계 전투 난수로 간헐 실패할 수 있으므로 실패 시 단독 재실행 및 배치 재확인.
+1. 작업 중에는 바뀐 부분만: `bash tools/run_checks.sh quick [파일...]` 또는 `area economy|battle|companion|world|ui|dialogue`.
+2. 마무리 때 한 번 전부: `bash tools/run_checks.sh full` (데이터 검증 + 밸런스 80회 + 스크립트 읽기 + Godot 테스트 27종, 약 1분). 메모리 점검은 `leak`.
+   - `tutorial_bot.gd`는 전투 난수로 간헐 실패할 수 있어 실행기가 한 번 더 돌린다.
 3. [`docs/작업_핸드오프.md`](docs/작업_핸드오프.md)의 **Phase 체크리스트**와 **최근 작업 로그**를 갱신하고 마무리한다.

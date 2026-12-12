@@ -283,3 +283,5 @@ static func _settle(cid: String, dp: Dictionary) -> void:
 		parts.append("엽전 +%d냥" % mon)
 	CompanionSystem.add_bond(cid, int(p["bond"]), "파견 복귀")
 	gs.note("【파견 복귀】 %s — %s 완료: %s" % [DataDB.display_name(cid), String(t.get("name", "파견")), ", ".join(parts) if not parts.is_empty() else "무사 귀환"])
+	if String(t.get("done", "")) != "":
+		gs.note(String(t["done"]))
