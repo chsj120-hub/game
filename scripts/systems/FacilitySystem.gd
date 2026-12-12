@@ -24,6 +24,16 @@ static func facilities_here() -> Array:
 
 
 ## [{id, text, hint, disabled}]
+## 받침이 있으면 "과", 없으면 "와"
+static func _wa(s: String) -> String:
+	if s == "":
+		return "와"
+	var c := s.unicode_at(s.length() - 1)
+	if c < 0xAC00 or c > 0xD7A3:
+		return "와"
+	return "과" if (c - 0xAC00) % 28 != 0 else "와"
+
+
 static func actions(fac: String) -> Array:
 	var gs := GameState
 	var out := []
@@ -39,7 +49,7 @@ static func actions(fac: String) -> Array:
 					continue
 				var last := int(gs.flags.get("rematch_" + String(inst["id"]), -9999))
 				var left := REMATCH_DAYS - (gs.day() - last)
-				out.append({"id": "rematch:" + String(inst["id"]), "text": "%s와 다시 겨룬다" % bname, "disabled": left > 0,
+				out.append({"id": "rematch:" + String(inst["id"]), "text": "%s%s 다시 겨룬다" % [bname, _wa(bname)], "disabled": left > 0,
 					"hint": ("%d일 뒤 다시 나타납니다" % left) if left > 0 else (String(inst.get("rematch_line", "")) + " · 재료를 노릴 수 있습니다(확률)").lstrip(" ·")})
 		"luxury":
 			out.append({"id": "shop", "text": "귀한 물건 보기", "hint": "도시를 키울수록 더 들어옵니다"})
@@ -69,12 +79,14 @@ static func actions(fac: String) -> Array:
 				var perf_used := _used_today("city_perform")
 				out.append({"id": "city_perform", "text": "거리·누각 풍류 공연 (일 1회)", "disabled": perf_used,
 					"hint": "오늘 공연 완료" if perf_used else "2시간 · 피로+12 · 엽전·명성·예(藝)+32"})
-			out.append({"id": "barracks", "text": "별채 막사(동료 보관·파견)", "hint": "%d/%d" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
+			out.append({"id": "barracks", "text": "별채 막사(동료 보관·파티 편성)", "hint": "%d/%d" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
+			out.append({"id": "outpost", "text": "거점 파견소", "hint": OutpostSystem.menu_hint()})
 			out.append({"id": "seasonal", "text": "세시풍속 참여 (%s)" % gs.solar_term(), "hint": SideSystems.seasonal_available()})
 			if NewGamePlusSystem.can_retire_here() == "":
 				out.append({"id": "retire_cycle", "text": "★ 여정 마감 · 다음 회차 계승", "hint": "가보·점수 승계"})
 		"gaekju":
-			out.append({"id": "barracks", "text": "객주 막사(동료 보관·파견)", "hint": "%d/%d 슬롯" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
+			out.append({"id": "barracks", "text": "객주 막사(동료 보관·파티 편성)", "hint": "%d/%d 슬롯" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
+			out.append({"id": "outpost", "text": "거점 파견소", "hint": OutpostSystem.menu_hint()})
 			out.append({"id": "trade", "text": "무역 의뢰", "hint": ""})
 			var ct_g := TradeSystem.caravan_tiers()
 			var nxt_g := gs.caravan_level + 1
@@ -153,6 +165,12 @@ static func actions(fac: String) -> Array:
 			out.append({"id": "checkpoint_info", "text": "검문 조건 확인", "hint": TravelSystem.checkpoint_block(gs.current_node) if TravelSystem.checkpoint_block(gs.current_node) != "" else "통과 가능"})
 		"drill":
 			out.append(_curriculum_action(gs.current_region, "drill", "drill", "병영 병법·무예 수련", "병법·사"))
+			var js := joint_stage()
+			var jq := _used_today("drill_joint")
+			out.append({"id": "drill_joint", "text": "[%s] 동행 동료 합동 수련" % JOINT_NAMES[js], "disabled": jq or gs.party.is_empty(),
+				"hint": "오늘 합동 수련 완료" if jq else ("동행 동료가 있어야 합니다" if gs.party.is_empty() else "%d냥 · 3시간 · 병법·사+%d · 동행 동료 친밀도+%d" % [joint_cost(js), JOINT_XP[js], JOINT_BOND[js]])})
+			out.append({"id": "barracks", "text": "병영 막사(파티 편성·파견 보고)", "hint": "%d/%d 슬롯" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
+			out.append({"id": "outpost", "text": "거점 파견소(편지로 의뢰)", "hint": OutpostSystem.menu_hint()})
 		"bounty":
 			out.append({"id": "bounty_board", "text": "토벌 현상수배", "hint": "%d건" % gs.bounties.size()})
 		"beacon":
@@ -351,6 +369,46 @@ static func city_perform_done(ok: bool) -> String:
 
 static func drill_cost() -> int:
 	return int(round(Balance.curve(DataDB.overview.get("facilities", {}).get("drill", {}).get("cost", {}), GameState.rank)))
+
+
+const JOINT_NAMES := ["기초", "숙련", "정예"]
+const JOINT_XP := [40, 60, 85]
+const JOINT_BOND := [2, 3, 4]
+const JOINT_MULT := [0.5, 1.0, 1.8]
+
+
+## 합동 수련 단계: 지금까지 한 횟수로 기초(0~2회) → 숙련(3~7회) → 정예(8회~)
+static func joint_stage() -> int:
+	var n := int(GameState.counters.get("drill_joint", 0))
+	return 0 if n < 3 else (1 if n < 8 else 2)
+
+
+static func joint_cost(stage: int) -> int:
+	return int(round(float(drill_cost()) * JOINT_MULT[stage]))
+
+
+## 병영에서 주인공과 동행 중인 동료만 함께 수련한다
+static func drill_joint() -> String:
+	var gs := GameState
+	if gs.party.is_empty():
+		return "동행 중인 동료가 있어야 합니다"
+	if _used_today("drill_joint"):
+		return "오늘은 이미 합동 수련을 마쳤습니다."
+	var st := joint_stage()
+	var cost := joint_cost(st)
+	if not gs.spend_money(cost):
+		return "비용(%d냥) 부족" % cost
+	gs.add_knowledge_xp("sa", JOINT_XP[st], cap_rank("facility_max_rank", 7))
+	gs.fatigue = clampf(gs.fatigue + 10.0, 0.0, 100.0)
+	for cid in gs.party:
+		CompanionSystem.add_bond(String(cid), JOINT_BOND[st], "병영 합동 수련")
+	gs.apply_food_buff({"atk_pct": 0.08, "def_pct": 0.05, "duration_battles": 3})
+	gs.counters["drill_joint"] = int(gs.counters.get("drill_joint", 0)) + 1
+	gs.advance_minutes(180)
+	_mark_today("drill_joint")
+	gs.note("【병영 합동 수련 · %s】 동행 동료 %d명과 땀을 흘렸습니다 (-%d냥)" % [JOINT_NAMES[st], gs.party.size(), cost])
+	gs.stats_changed.emit()
+	return ""
 
 
 static func drill() -> String:

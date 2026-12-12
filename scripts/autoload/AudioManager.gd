@@ -85,21 +85,6 @@ func play_bgm(key: String, fade: float = 0.8) -> void:
 	_bgm_idx = next_idx
 
 
-func stop_bgm(fade: float = 0.5) -> void:
-	current_bgm = ""
-	var cur := _bgm_players[_bgm_idx]
-	if not cur.playing:
-		return
-	if fade > 0.0 and DisplayServer.get_name() != "headless":
-		if _bgm_tween and _bgm_tween.is_valid():
-			_bgm_tween.kill()
-		_bgm_tween = create_tween()
-		_bgm_tween.tween_property(cur, "volume_db", -45.0, fade)
-		_bgm_tween.tween_callback(cur.stop)
-	else:
-		cur.stop()
-
-
 func play_sfx(key: String, pitch_jitter: float = 0.04) -> void:
 	last_sfx = key
 	var entry: Dictionary = catalog().get("sfx", {}).get(key, {})

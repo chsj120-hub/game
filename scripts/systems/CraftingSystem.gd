@@ -111,6 +111,32 @@ static func experiment_recipes() -> Array:
 
 
 ## 더 넣으면 성능이 오르는 재료. 필요한 몫을 빼고도 남는 것만.
+## 고른 추가 재료가 이 제작에 얹어 줄 효과를 미리 한 줄씩 보여 준다(제작 때 쓰는 규칙과 같음)
+static func extra_preview(card: Dictionary, extra: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	if extra == "":
+		return out
+	var tr: Dictionary = DataDB.get_row(extra).get("craft_trait", {})
+	var kind := String(card.get("kind", ""))
+	var cat := String(DataDB.get_row(String(card.get("output", ""))).get("slot", "accessory")) if kind == "forge" else kind
+	if kind == "forge" and String(tr.get("prefix", "")) != "":
+		out.append("『%s』 접두어와 능력치가 붙습니다" % String(tr["prefix"]))
+	var fx: Dictionary = tr.get("fx", {}).get(cat, {})
+	if fx.has("element") and cat == "weapon":
+		out.append("무기 속성이 「%s」으로 바뀝니다" % String(fx["element"]))
+	if fx.has("active") and cat == "weapon":
+		var a := DataDB.skill(String(fx["active"]))
+		var ad := String(a.get("desc", ""))
+		var an := String(a.get("name", fx["active"]))
+		out.append("기술 「%s」 %s" % [an, ad.trim_prefix(an).strip_edges() if ad.begins_with(an) else ad])
+	if fx.has("passive"):
+		var p := DataDB.skill(String(fx["passive"]))
+		out.append("패시브 「%s」: %s" % [String(p.get("name", fx["passive"])), String(p.get("desc", "")).trim_prefix("패시브: ")])
+	if fx.has("buff"):
+		out.append(String(fx.get("note", "먹을 때 전투 버프가 붙습니다")))
+	return out
+
+
 static func extra_candidates(card: Dictionary) -> Array:
 	var kind := String(card.get("kind", ""))
 	if not (kind in ["forge", "food", "medicine"]):

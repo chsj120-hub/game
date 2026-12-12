@@ -184,19 +184,6 @@ static func best_sell_hint(item_id: String) -> Dictionary:
 	return best
 
 
-## 현재 거점에 있는 라이벌 상단 계약 목록
-static func rival_contracts_here(node_id: String = "") -> Array:
-	ensure_cycle()
-	var nid := node_id if node_id != "" else GameState.current_node
-	var contracts: Dictionary = GameState.rival_state.get("contracts", {})
-	var out := []
-	for rid in contracts.keys():
-		var c: Dictionary = contracts[rid]
-		if String(c.get("node", "")) == nid:
-			out.append(c)
-	return out
-
-
 static func fulfill_rival(rival_id: String) -> String:
 	ensure_cycle()
 	var gs := GameState

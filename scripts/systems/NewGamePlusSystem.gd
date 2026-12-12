@@ -49,10 +49,6 @@ static func perk_cost(pid: String) -> int:
 	return 999
 
 
-static func cross_hero_unlocked() -> bool:
-	return "ng_cross_relics" in GameState.ng_perks
-
-
 static func can_retire_here() -> String:
 	var gs := GameState
 	if String(DataDB.get_row(gs.current_node).get("type", "")) != "city":

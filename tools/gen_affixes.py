@@ -340,7 +340,13 @@ def _clean(t):
     t = t.replace(" [창작]", "").replace("[창작]", "").replace("찾아오오", "찾아온다오")
     for a in ("다시 청하는 굿/시험을 올릴 수 있소", "다시 청하는 굿/시험을 치를 수 있소"):
         t = t.replace(a, "다시 시험을 청할 수 있소")
-    return t.replace("다시 청하는 굿/시험", "다시 청하는 시험")
+    t = t.replace("다시 청하는 굿/시험", "다시 청하는 시험")
+    return t.replace("전설·신령의 시험이오", "시험이오. 그러나 봐주지는 않을 것이니 각오하시오")
+
+
+def _rematch(t):
+    """재전 안내문: '— 설명을 다시 청하는 시험.' 꼬리를 떼어 군더더기를 없앤다."""
+    return _clean(t).split(" — ")[0].rstrip(".") + "."
 
 
 def _line(ln, n):
@@ -370,7 +376,7 @@ def load_showdown_dialogue():
     for wid, w in d.items():
         out[wid] = {"battle_dialogue": {"intro_banter": [_line(l, i + 1) for i, l in enumerate(w["intro_dialogues"])],
                                          "victory": [_line(l, i + 1) for i, l in enumerate(w["outro_dialogues"])]},
-                    "rematch_line": _clean(w["rematch_facility_line"])}
+                    "rematch_line": _rematch(w["rematch_facility_line"])}
     return out
 
 

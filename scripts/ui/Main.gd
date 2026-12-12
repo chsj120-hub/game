@@ -673,6 +673,8 @@ func _facility_action(fac: String, aid: String) -> void:
 			"craft": _open_craft()
 			"upgrade": _open_upgrade()
 			"barracks": _open_party()
+			"outpost": _open_outpost(fac)
+			"drill_joint": err = FacilitySystem.drill_joint()
 			"trade": _open_trade()
 			"shop": _open_shop(fac)
 			"sell": _open_sell(fac)
@@ -1301,6 +1303,42 @@ func _party_cmd(kind: String, cid: String, arg: String) -> void:
 	if err != "":
 		GameState.note(err)
 	_open_party()
+
+
+## 거점 파견소 메뉴: 거점 삼기 · 건설/확장 · 파견 현황 · 막사 열기
+func _open_outpost(fac: String) -> void:
+	var gs := GameState
+	var es: Array = []
+	es.append({"text": "거점 %s · 파견소 %s · 정원 %d/%d · 보상 ×%.2f\n파견은 7일/30일 동안 묶이고, 거점 밖에서는 편지 요금이 더 듭니다." % [
+		OutpostSystem.home_name(), ("Lv.%d" % OutpostSystem.lv()) if OutpostSystem.lv() > 0 else "미건설",
+		OutpostSystem.active_count(), OutpostSystem.slots(), OutpostSystem.XP_MULT[OutpostSystem.lv()]]})
+	if gs.home_node != gs.current_node and DataDB.node_has(gs.current_node, "gaekju"):
+		var mv := OutpostSystem.has_home()
+		es.append({"text": "이곳을 거점으로 %s (%d냥)" % ["이전" if mv else "삼기", OutpostSystem.HOME_MOVE_COST if mv else OutpostSystem.HOME_COST],
+			"hint": "이전하면 파견소가 1단계 낮아집니다" if mv else "", "cb": func():
+				var e := OutpostSystem.set_home()
+				if e != "":
+					gs.note(e)
+				_open_outpost(fac)})
+	if OutpostSystem.at_home() and OutpostSystem.lv() < OutpostSystem.MAX_LV:
+		var nl := OutpostSystem.lv() + 1
+		es.append({"text": "파견소 %s → Lv.%d (%d냥)" % ["건설" if nl == 1 else "확장", nl, OutpostSystem.upgrade_cost()],
+			"hint": "정원 %d명 · 보상 ×%.2f" % [OutpostSystem.SLOTS[nl], OutpostSystem.XP_MULT[nl]], "cb": func():
+				var e2 := OutpostSystem.upgrade()
+				if e2 != "":
+					gs.note(e2)
+				_open_outpost(fac)})
+	if OutpostSystem.at_home() and OutpostSystem.home_dev() < int(DataDB.overview.get("town_dev", {}).get("max", 5)):
+		es.append({"text": "거점 발전기금 투자", "hint": TradeSystem.invest_hint(gs.home_node), "cb": func():
+			TradeSystem.invest_town()
+			_open_outpost(fac)})
+	if OutpostSystem.has_home() and OutpostSystem.lv() > 0:
+		es.append({"text": "발전 지원 현황: 거점 %s 발전도 %d/5 · 지원 −%d%%  (파견 '발전 지원'으로 다음 단계 비용·명성 요건을 최대 50%%까지 덜어 줍니다)" % [
+			OutpostSystem.home_name(), OutpostSystem.home_dev(), int(round(TradeSystem.dev_aid_of(gs.home_node) * 100.0))]})
+	for cid in gs.dispatch.keys():
+		es.append({"text": "  · %s — %s" % [DataDB.display_name(String(cid)), OutpostSystem.status_text(String(cid))]})
+	es.append({"text": "막사 열기 (파견 보내기)", "cb": func(): _open_party()})
+	open_menu("거점 파견소", es)
 
 
 func _open_party() -> void:

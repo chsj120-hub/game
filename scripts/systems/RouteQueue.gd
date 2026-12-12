@@ -206,6 +206,9 @@ static func start_quest(q: Dictionary) -> bool:
 	if gs.tracked_quest_id == "" or not gs.active_quests.has(gs.tracked_quest_id):
 		gs.tracked_quest_id = String(q["id"])
 	gs.note("퀘스트 수락: %s — 동선 %s" % [q["name"], describe(q["route"])])
+	if IntroView.QUEST_CLIPS.has(String(q["id"])):  # 세시풍속 영상(처음 한 번)
+		var sclip: String = IntroView.QUEST_CLIPS[String(q["id"])]
+		IntroView.cutscene([sclip], sclip)
 	DialogueSystem.play_quest(String(q["id"]), "intro")
 	_reveal_target(String(q["id"]))
 	on_node_visited(gs.current_node)

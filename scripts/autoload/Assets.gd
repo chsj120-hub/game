@@ -10,7 +10,6 @@ const FONT_UI := "res://assets/fonts/GowunDodum-Regular.ttf"
 const FONT_TEXT := "res://assets/fonts/GowunBatang-Regular.ttf"
 const FONT_BOLD := "res://assets/fonts/GowunBatang-Bold.ttf"
 const FONT_HANJA := "res://assets/fonts/NotoSerifKR-Regular.otf"
-const FONT_TITLE := "res://assets/fonts/NanumBrush.ttf"  ## 나눔손글씨 붓 — 제목·칭호·지명(나눔글꼴 라이선스)
 var font_ui: Font
 var font_text: Font
 var font_bold: Font
@@ -69,8 +68,6 @@ func _apply_fonts() -> void:
 ## v2 게임 UI 색 — 기준: 아이콘·거점 시트의 청록 배경, 목재 테두리, 감귤 주황 강조
 const UI_PANEL := Color(0.13, 0.27, 0.31, 0.97)    # 짙은 청록 창
 const UI_BORDER := Color(0.55, 0.36, 0.18)          # 목재 테두리
-const UI_BTN := Color(0.98, 0.95, 0.86)             # 밝은 크림 버튼
-const UI_BTN_HOVER := Color(1.0, 0.86, 0.55)        # 감귤빛 하이라이트
 const UI_BTN_TEXT := Color(0.24, 0.16, 0.08)
 
 
@@ -415,10 +412,6 @@ func class_icon(class_id: String) -> Texture2D:
 
 func ui_icon(id: String) -> Texture2D:
 	return tex(ROOT + "ui/icons/%s.png" % id)
-
-
-func status_icon(sid: String) -> Texture2D:
-	return tex(ROOT + "ui/status/%s.png" % sid)
 
 
 func region_map(region_id: String) -> Texture2D:

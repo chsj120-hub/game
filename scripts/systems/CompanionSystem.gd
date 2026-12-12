@@ -114,14 +114,15 @@ static func add_companion(cid: String, captured: bool) -> void:
 
 
 static func can_use_barracks() -> bool:
-	return DataDB.node_has(GameState.current_node, "gaekju") or DataDB.node_has(GameState.current_node, "jumak")
+	var n := GameState.current_node
+	return DataDB.node_has(n, "gaekju") or DataDB.node_has(n, "jumak") or DataDB.node_has(n, "drill")
 
 
 ## 파티 ↔ 막사 이동 (객주·주막에서만)
 static func to_barracks(cid: String) -> String:
 	var gs := GameState
 	if not can_use_barracks():
-		return "객주·주막 막사에서만 가능"
+		return "객주·주막·병영에서만 가능"
 	if gs.barracks.size() >= barracks_slots():
 		return "막사 슬롯 부족"
 	gs.party.erase(cid)
@@ -133,33 +134,21 @@ static func to_barracks(cid: String) -> String:
 static func to_party(cid: String) -> String:
 	var gs := GameState
 	if not can_use_barracks():
-		return "객주·주막 막사에서만 가능"
+		return "객주·주막·병영에서만 가능"
 	if gs.party.size() >= GameState.MAX_PARTY:
 		return "파티 3인 가득 참"
+	OutpostSystem.settle_due()
+	if gs.dispatch.has(cid):
+		return "파견 중입니다 (%s)" % OutpostSystem.status_text(cid)
 	gs.barracks.erase(cid)
-	gs.dispatch.erase(cid)
 	gs.party.append(cid)
 	gs.stats_changed.emit()
 	return ""
 
 
-## 사농공상 거점 파견: 막사 대기 동료만, 해당 시설이 있는 노드에서
-static func send_dispatch(cid: String, dtype: String) -> String:
-	var gs := GameState
-	var d: Dictionary = _bc().get("dispatch", {}).get(dtype, {})
-	if d.is_empty():
-		return "알 수 없는 파견"
-	if not (cid in gs.barracks):
-		return "막사 대기 동료만 파견 가능"
-	if not DataDB.node_has(gs.current_node, String(d.get("facility", ""))):
-		return "%s 시설이 필요합니다" % d.get("facility", "")
-	for p in gs.expedition_posts.keys():
-		if String(gs.expedition_posts[p]) == cid:
-			gs.expedition_posts.erase(p)
-	gs.dispatch[cid] = {"type": dtype, "node": gs.current_node, "since": gs.day()}
-	gs.note("%s → %s 파견" % [DataDB.display_name(cid), d.get("name", dtype)])
-	gs.stats_changed.emit()
-	return ""
+## 거점 파견소로 파견 (days: 7 또는 30). 상세는 OutpostSystem
+static func send_dispatch(cid: String, dtype: String, days: int = 7) -> String:
+	return OutpostSystem.send(cid, dtype, days)
 
 
 ## 일일 처리: 동행 일급·식량 / 파견 수익 (막사 대기는 비용 0)
@@ -178,16 +167,7 @@ static func daily(_d: int) -> void:
 			gs.money -= wage
 		else:
 			gs.note("일급 %d냥을 치르지 못해 동료들의 사기가 떨어집니다." % wage)
-	for cid in gs.dispatch.keys():
-		var dp: Dictionary = gs.dispatch[cid]
-		var d: Dictionary = _bc().get("dispatch", {}).get(String(dp["type"]), {}).get("per_day", {})
-		var tier := tier_of(String(cid))
-		for it in d.get("items", []):
-			gs.add_item(String(it["id"]), int(it["qty"]))
-		if d.has("money_per_tier"):
-			gs.money += int(d["money_per_tier"]) * tier
-		for k in d.get("knowledge_xp", {}).keys():
-			gs.add_knowledge_xp(k, int(d["knowledge_xp"][k]))
+	OutpostSystem.settle_due()
 	gs.stats_changed.emit()
 
 

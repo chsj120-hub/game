@@ -27,26 +27,11 @@ func rank_threshold(rank: int) -> int:
 	return 0
 
 
-## 명성으로 '심사 가능한' 최고 신분 (실제 승급은 관아 심사)
-func rank_for_reputation(reputation: int) -> int:
-	var result := 1
-	for r in rank_table():
-		if reputation >= int(r["threshold"]):
-			result = maxi(result, int(r["rank"]))
-	return result
-
-
 func rank_title(rank: int, class_id: String) -> String:
 	for r in rank_table():
 		if int(r["rank"]) == rank:
 			return String(r.get("titles", {}).get(class_id, ""))
 	return ""
-
-
-## 참고 적합식 Threshold(L) ≈ a·(L−1)^k
-func rank_formula_value(level: int) -> float:
-	var f: Dictionary = _cfg("rank").get("formula", {})
-	return 0.0 if level <= 1 else float(f.get("a", 0)) * pow(float(level - 1), float(f.get("k", 1)))
 
 
 func rank_gift_money(new_rank: int) -> int:
@@ -228,10 +213,6 @@ func gauge_max() -> float:
 ## 게이지 충전율 (초기 기획 T = 10000/(Speed×(1+보정)) 과 동일)
 func gauge_rate(speed: float, bonus: float, rate_mod: float) -> float:
 	return maxf(1.0, speed * (1.0 + bonus) * maxf(0.1, 1.0 + rate_mod) / float(_b().get("gauge_rate_divisor", 10)))
-
-
-func turn_time(speed: float, bonus: float) -> float:
-	return gauge_max() / gauge_rate(speed, bonus, 0.0)
 
 
 ## 턴 동안 쓴 AP 총합 → 다음 게이지 시작값 (표의 최대 키에서 클램프)

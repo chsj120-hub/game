@@ -100,6 +100,9 @@ var learned_passives: Array = []        ## Phase S 습득한 장착형 패시브
 var equipped_passive_skills: Array = [] ## Phase S 장착 패시브(3슬롯)
 var companion_active_skill: Dictionary = {} ## Phase S 동료별 선택 협공 스킬 id
 var tracked_quest_id: String = ""       ## Phase V 단일 퀘스트 추적 핀 id
+var home_node: String = ""             ## 거점 도시(파견소가 있는 곳)
+var dev_aid: Dictionary = {}           ## 파견으로 쌓인 도시 발전 지원 node -> {money, rep} (다음 단계 요건의 일부를 채움)
+var outpost_lv: int = 0                 ## 거점 파견소 단계 (0~5)
 var caravan_level: int = 0              ## Phase V 행단 확장 단계 (0~4)
 var branches: Dictionary = {}           ## Phase V 대도시 객주 지점 node_id -> {day, region}
 var ng_cycle: int = 1                   ## Phase V 현재 회차 번호 (1~)
@@ -220,6 +223,9 @@ func new_game(cls: String, scenario := "") -> void:
 	companion_active_skill = {}
 	tracked_quest_id = ""
 	caravan_level = 0
+	home_node = OutpostSystem.start_home(cls) if scenario_id == "" else ""
+	outpost_lv = 0
+	dev_aid = {}
 	branches = {}
 	ng_cycle = 1
 	ng_perks = []
@@ -959,48 +965,6 @@ func hero_combat_stats() -> Dictionary:
 	return s
 
 
-## (구) 동료 개별 전투원 스탯 — 동료 통합 전투 전환 후 사용하지 않음. 도감·정보 표시용으로만 유지
-func companion_combat_stats(cid: String) -> Dictionary:
-	var info: Dictionary = companions.get(cid, {})
-	var row := DataDB.get_row(cid)
-	var star := int(info.get("star", 1))
-	var sm := 1.0 + float(DataDB.overview.get("barracks", {}).get("star_stat_per_level", 0.08)) * (star - 1)
-	var env := Balance.combat_env(weather, is_night())
-	var s: Dictionary
-	if info.get("captured", false):  # 포획 몬스터 동료
-		var e := Combatant.enemy_stats(row)
-		var ratio := float(DataDB.overview.get("capture", {}).get("captured_stat_ratio", 0.8))
-		s = {"id": cid, "name": String(row.get("name", cid)), "kind": e["kind"], "aff": e["aff"], "element": e["element"],
-			"hp": float(e["hp"]) * ratio * sm, "atk": float(e["atk"]) * ratio * sm, "def": float(e["def"]) * ratio * sm, "res": 0.0,
-			"skills": e["skills"], "knowledge": {}, "move_speed": float(row.get("speed", 90)) * env,
-			"combat_speed": float(row.get("speed", 90)) * env * float(DataDB.overview.get("battle", {}).get("companion_combat_scale", 1.2))}
-	else:
-		s = {"id": cid, "name": String(row.get("name", cid)), "kind": "human", "aff": String(row.get("yu_bul_seon_type", "none")),
-			"element": String(row.get("element", "none")), "hp": float(row.get("hp", 100)) * sm, "atk": float(row.get("atk", 15)) * sm,
-			"def": float(row.get("def", 10)) * sm, "res": float(row.get("res", 0.0)), "skills": row.get("skills", []),
-			"knowledge": row.get("knowledge", {}).duplicate(), "move_speed": float(row.get("speed", 88)) * env,
-			"combat_speed": float(row.get("speed", 88)) * env * float(DataDB.overview.get("battle", {}).get("companion_combat_scale", 1.2))}
-	var b := buff_totals()
-	s["crit"] = float(s["crit"]) + float(b.get("crit", 0.0))
-	s["def_ignore"] = float(s["def_ignore"]) + float(b.get("def_ignore", 0.0))
-	for pid in equipped_passive_skills:
-		var dvp: Dictionary = _equip_passive_row(String(pid)).get("effects", {}).get("damage_vs", {})
-		for k in dvp.keys():
-			s["damage_vs"][k] = float(s["damage_vs"].get(k, 0.0)) + float(dvp[k])
-	for p in DataDB.classes_doc.get("four_passives", []):
-		if has_life_passive(String(p.get("id", ""))):
-			var dv: Dictionary = p.get("effects", {}).get("damage_vs", {})
-			for k in dv.keys():
-				s["damage_vs"][k] = float(s["damage_vs"].get(k, 0.0)) + float(dv[k])
-	s["hp"] = float(s["hp"]) * (1.0 + float(b.get("hp_pct", 0.0)))
-	if info.has("hp"):
-		s["hp_now"] = minf(float(info["hp"]), float(s["hp"]))
-	s["atk"] = float(s["atk"]) * (1.0 + float(b.get("atk_pct", 0.0)))
-	s["def"] = float(s["def"]) * (1.0 + float(b.get("def_pct", 0.0)))
-	s["res"] = float(s["res"]) + float(b.get("res_all", 0.0))
-	return s
-
-
 ## 동료 통합 전투: 전장에는 주인공 1명. 동행 동료의 스킬을 주인공 목록에 합치고(숙련 보정), 동료 수만큼 AP 상한·충전 가산.
 ## 동료가 기여하는 것은 ①스킬 ②지식(party_knowledge) ③짐 무게(companion_carry) 뿐이며 스탯은 합산하지 않는다.
 func party_combat_stats() -> Array:
@@ -1240,8 +1204,8 @@ const SAVE_FIELDS := ["class_id", "reputation", "money", "rank", "hp", "fatigue"
 	"unlocked_landmarks", "visited_landmarks", "landmark_cooldowns", "item_quality", "item_mods", "item_upgrades",
 	"unlocked_quests", "daily_limits", "learned_skills",
 	"completed_lessons", "awakened_companions", "equipped_active_skills", "learned_passives", "equipped_passive_skills", "companion_active_skill",
-	"tracked_quest_id", "caravan_level", "branches", "ng_cycle", "ng_perks", "legacy_items", "visited_trade_hubs"]
-const INT_FIELDS := ["reputation", "money", "rank", "permanent_hp", "minutes", "bounty_refresh_day", "tutorial_step", "road_event_cd", "caravan_level", "ng_cycle"]
+	"tracked_quest_id", "home_node", "outpost_lv", "dev_aid", "caravan_level", "branches", "ng_cycle", "ng_perks", "legacy_items", "visited_trade_hubs"]
+const INT_FIELDS := ["reputation", "money", "rank", "permanent_hp", "minutes", "bounty_refresh_day", "tutorial_step", "road_event_cd", "caravan_level", "outpost_lv", "ng_cycle"]
 const SAVE_VERSION := 3
 ## 세이브 호환: 데이터 개편으로 바뀐 id (옛 세이브 → 새 id)
 const ID_MIGRATION := {"sp_inje_hwangtae": "sp_chuncheon_jat"}
@@ -1286,6 +1250,9 @@ func deserialize_state(d: Dictionary) -> bool:
 	companion_active_skill = {}
 	tracked_quest_id = ""
 	caravan_level = 0
+	home_node = ""
+	outpost_lv = 0
+	dev_aid = {}
 	branches = {}
 	ng_cycle = 1
 	ng_perks = []

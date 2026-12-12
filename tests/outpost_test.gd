@@ -1,0 +1,103 @@
+extends SceneTree
+## 거점 파견소·병영 합동 수련 검증: 거점 삼기 → 건설 → 파견(편지 요금) → 기간 묶임 → 복귀 정산 → 병영 파티 편성 → 합동 수련 단계
+
+var main: Control
+var fail := false
+var OS_
+var FS_
+var CS_
+var TS_
+
+
+func _initialize() -> void:
+	main = load("res://scenes/Main.tscn").instantiate()
+	root.add_child(main)
+	_run.call_deferred()
+
+
+func check(ok: bool, what: String) -> void:
+	print("[OUTPOST] ", ("✓ " if ok else "✗ ") + what)
+	if not ok:
+		fail = true
+
+
+func _find(fac: String, skip := "") -> String:
+	for reg in ["MAP_02", "MAP_03", "MAP_07", "MAP_09", "MAP_10", "MAP_04", "MAP_08"]:
+		for nd in root.get_node("/root/DataDB").nodes_in(reg):
+			if fac in nd.get("facilities", []) and String(nd["id"]) != skip:
+				return String(nd["id"])
+	return ""
+
+
+func _run() -> void:
+	for i in 5:
+		await process_frame
+	var gs = root.get_node("/root/GameState")
+	OS_ = load("res://scripts/systems/OutpostSystem.gd")
+	FS_ = load("res://scripts/systems/FacilitySystem.gd")
+	CS_ = load("res://scripts/systems/CompanionSystem.gd")
+	TS_ = load("res://scripts/systems/TradeSystem.gd")
+	main._new_game("cls_merchant")
+	await create_timer(0.3).timeout
+	check(gs.home_node == "ND_17_TOWN_SEOGWIPO", "상인 시작 거점은 서귀포")
+	var home := _find("gaekju")
+	var drill := _find("drill")
+	check(home != "" and drill != "", "객주·병영 노드 존재")
+	gs.money = 100000
+	gs.current_node = home
+	check(OS_.set_home() == "", "거점 삼기")
+	check(OS_.upgrade() == "" and OS_.lv() == 1, "파견소 Lv.1 건설")
+	# 동료 2명을 막사에
+	gs.companions = {"cp_a": {"star": 1, "dupes": 0, "captured": false, "tier": 2, "bond": 0}, "cp_b": {"star": 1, "dupes": 0, "captured": false, "tier": 2, "bond": 0}}
+	gs.party = []
+	gs.barracks = ["cp_a", "cp_b"]
+	check(OS_.send("cp_a", "bobusang", 7) != "", "Lv.1 에서는 보부상 불가")
+	var m0: int = gs.money
+	check(OS_.send("cp_a", "seodang", 7) == "", "서당 훈도 7일 파견(거점)")
+	check(m0 - gs.money == OS_.quote("seodang", 7)["fee"], "거점 파견은 편지 요금 없음")
+	check(OS_.send("cp_b", "seodang", 7) != "", "정원 1명 초과 거절")
+	check(CS_.to_party("cp_a") != "", "파견 중에는 동행 불가")
+	# 거점 밖: 편지 요금
+	gs.current_node = drill
+	check(OS_.quote("seodang", 7)["letter"] > 0, "거점 밖 편지 요금 부과")
+	# 병영에서 파티 편성
+	check(CS_.to_party("cp_b") == "", "병영에서 파티 편성 가능")
+	# 복귀 정산
+	var xp0: int = int(gs.knowledge_xp.get("yu", 0))
+	gs.minutes += 7 * 1440
+	OS_.settle_due()
+	check(not gs.dispatch.has("cp_a"), "7일 뒤 복귀")
+	check(int(gs.companions["cp_a"].get("bond", 0)) > 0, "복귀 시 친밀도 상승")
+	check(int(gs.knowledge_xp.get("yu", 0)) > xp0 or int(gs.knowledge.get("yu", 0)) > 0, "복귀 경험치 정산")
+	# 합동 수련
+	var st0: int = FS_.joint_stage()
+	var bond0: int = int(gs.companions["cp_b"].get("bond", 0))
+	check(FS_.drill_joint() == "", "병영 합동 수련")
+	check(int(gs.companions["cp_b"].get("bond", 0)) > bond0, "동행 동료 친밀도 상승")
+	check(FS_.drill_joint() != "", "합동 수련은 일 1회")
+	check(st0 == 0, "합동 수련 첫 단계는 기초")
+	# 발전 지원: 거점 발전 지원 파견 → 다음 단계 비용·명성 요건 감소
+	gs.current_node = home
+	gs.barracks = ["cp_a", "cp_b"]
+	gs.party = []
+	gs.dispatch = {}
+	check(OS_.upgrade() == "" and OS_.lv() == 2, "파견소 Lv.2 확장")
+	check(OS_.send("cp_a", "city_aid", 7) == "", "이 도시 발전 지원 파견(Lv.2)")
+	check(OS_.send("cp_b", "home_aid", 7) != "", "정원 초과 거절(Lv.2 정원 1)")
+	var base_cost: int = TS_.dev_cost(home, 0)
+	gs.minutes += 7 * 1440
+	OS_.settle_due()
+	var aid: float = TS_.dev_aid_of(home)
+	check(aid > 0.0 and aid <= OS_.AID_CAP, "발전 지원 누적(상한 이내)")
+	check(TS_.dev_cost(home, 0) < base_cost, "발전기금 비용 감소")
+	var pv = root.get_node("/root/Balance").province_of_node(home)
+	gs.province_rep[pv["id"]] = 99999
+	var m1: int = gs.money
+	check(TS_.invest_town(), "발전기금 투자 성공")
+	check(m1 - gs.money == int(round(float(root.get_node("/root/Balance").town_dev_cost(0)) * (1.0 - aid))), "지원이 반영된 금액 지불")
+	check(not gs.dev_aid.has(home), "투자 후 지원 초기화")
+	# 저장 직렬화
+	var d: Dictionary = gs.serialize_state()
+	check(String(d.get("home_node", "")) == home and int(d.get("outpost_lv", 0)) == 2, "세이브에 거점·파견소 포함")
+	print("[OUTPOST] ", "FAIL" if fail else "PASS")
+	quit(1 if fail else 0)

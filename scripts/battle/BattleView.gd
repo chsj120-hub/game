@@ -4,8 +4,6 @@ extends Control
 
 signal battle_finished(result: String, summary: Dictionary)
 
-const SLOT_W := 300.0
-const SLOT_H := 92.0
 const TIMELINE_TURNS := 7
 ## v4(12-11, 시안 전투 A안): 싸우는 장면은 가리지 않고 명령은 아래 창에
 const SCENE := Vector2(1920, 720)
@@ -78,8 +76,29 @@ func _ready() -> void:
 	add_child(log_label)
 
 
+## 전투 배경: 보스전은 전용 그림(결전 id → 보스 id 순)이 있으면 그것을, 없으면 지역 배경
+## assets/battle/boss/<결전id 또는 보스 enemy id>.png (1920x720, 바닥은 지역 배경처럼 y≈600 흙길)
+func _pick_background() -> Texture2D:
+	var keys: Array = [String(instance.get("id", ""))]
+	for wv in instance.get("waves", []):
+		for eid in wv:
+			if int(DataDB.get_row(String(eid)).get("boss_tier", 0)) > 0:
+				keys.append(String(eid))
+	for k in keys:
+		if k == "":
+			continue
+		var t := Assets.tex("res://assets/battle/boss/%s.png" % k)
+		if t:
+			return t
+	return Assets.tex("res://assets/battle/bg_%s.png" % GameState.current_region.to_lower())
+
+
+var _bg_tex: Texture2D
+
+
 func start(instance_row: Dictionary, q_id: String = "") -> void:
 	instance = instance_row
+	_bg_tex = _pick_background()
 	quest_id = q_id
 	used_gimmicks = {}
 	auto_mode = false
@@ -361,6 +380,10 @@ func _maybe_boss_cutin() -> void:
 			if DisplayServer.get_name() == "headless" or not is_inside_tree():
 				return
 			_cutin_skip = false
+			if IntroView.cutscene(["boss/" + c.id], "boss_" + c.id):  # 처음 만나는 강적은 8초 영상 먼저
+				await IntroView.current.finished
+				if not is_inside_tree() or not visible:
+					return
 			var overlay := Control.new()
 			overlay.position = Vector2.ZERO
 			overlay.size = SCENE
@@ -720,7 +743,7 @@ func _draw() -> void:
 	if _cam_shake > 0.2:
 		cam_off = Vector2(randf_range(-_cam_shake, _cam_shake), randf_range(-_cam_shake * 0.7, _cam_shake * 0.7))
 	draw_set_transform(cam_off, 0.0, Vector2.ONE)
-	var bgt := Assets.tex("res://assets/battle/bg_%s.png" % GameState.current_region.to_lower())
+	var bgt := _bg_tex if _bg_tex else Assets.tex("res://assets/battle/bg_%s.png" % GameState.current_region.to_lower())
 	if bgt:
 		draw_texture_rect(bgt, Rect2(Vector2.ZERO, SCENE), false)
 	else:
@@ -1130,6 +1153,7 @@ func _draw_slot(c: Combatant) -> void:
 		flags.append(String(DataDB.status_battle.get(sid, {}).get("name", sid)))
 	if c.taunt_turns > 0: flags.append("도발")
 	if c.enraged: flags.append("격노")
+	if c.ward_label() != "": flags.append(c.ward_label())
 	if c.atk_mult < 1.0: flags.append("약화")
 	var extra := " ".join(flags) if flags.size() > 0 else "공 %d 방 %d" % [int(c.atk()), int(c.defense())]
 	var left := 22.0 + shown * 18.0

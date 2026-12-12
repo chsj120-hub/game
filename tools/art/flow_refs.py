@@ -54,6 +54,16 @@ SHOTS = {
                        "Waves rolling gently onto the rocks, sun rising slowly. No people."),
     "reg_jeju": (None, "Jeju island basalt stone walls, yellow canola fields and tangerine orchards under a bright blue sky with Hallasan behind, no people.",
                  "Canola flowers swaying, clouds drifting over Hallasan, slow pan. No people."),
+    "sesi_daeboreum": (None, "Luminous full moon rising over a peaceful Korean village hill at night, pine torches glowing warmly along rice paddy ridges, soft moonlight on tiled roofs, no people.",
+                       "Static shot, torch flames flickering, moon glow softly pulsing, clouds drifting slowly. No people. No text."),
+    "sesi_dano": (None, "An empty wooden swing hanging from a giant lush zelkova tree in a sunlit Korean village meadow in early summer, wildflowers around, no people.",
+                  "Static shot, the swing ropes gently swaying in the breeze, leaves rustling, wildflowers moving. No people. No text."),
+    "sesi_chuseok": (None, "A traditional Korean wooden veranda at dusk with a bamboo basket of steamed songpyeon rice cakes on pine needles under a bright harvest moon, warm lantern glow, no people.",
+                     "Static shot, soft steam rising from the rice cakes, lantern light flickering, moon glowing. No people. No text."),
+    "sesi_dongji": (None, "Warm steam rising from an iron cauldron of red bean porridge in a snowy Korean courtyard at twilight, glowing hanji paper doors, no people.",
+                    "Static shot, steam rising, snow falling softly, firelight flickering. No people. No text."),
+    "camp_night": (None, "A quiet Joseon-era travelers' campsite at night on a grassy hillside: a crackling campfire with an iron pot, a small canvas tent and bedrolls, a bamboo walking staff, a starry sky with a crescent moon, distant mountain silhouettes, no people.",
+                   "Static shot, campfire flames flickering, sparks rising, stars twinkling softly, grass swaying slightly. No people. No text."),
 }
 
 

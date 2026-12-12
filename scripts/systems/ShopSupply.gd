@@ -13,6 +13,10 @@ const PROVINCES := ["P_GYEONGGI", "P_GANGWON", "P_CHUNGCHEONG", "P_JEOLLA", "P_G
 const CORE := ["food_rice", "food_rice_mal", "food_barley", "food_barley_mal", "food_geonryang", "food_kongnamul", "mat_jang", "herb_gamcho"]
 ## 생필품: 여덟 도 모두에 있고, 고을끼리 나눠 판다
 const BASIC_KINDS := ["staple", "ration", "grain", "ingredient"]
+## 1등급 식재라도 모든 가게에 놓지 않고 도별로 나눠 놓는 것(가게마다 물건이 너무 많아지지 않게)
+const NOT_BASIC := ["food_egg", "food_tofu", "food_garlic", "food_kimchi"]
+## 새 일상 재료는 3개 도 대신 2개 도에만 놓는다(가게당 물건 수 유지)
+const SPARSE := ["food_egg", "food_tofu", "food_garlic", "food_kimchi", "mat_sesame_oil", "mat_perilla_oil", "mat_vinegar", "mat_firewood", "mat_straw_rope"]
 const BASIC := ["mat_wood", "mat_pine", "mat_hemp", "mat_cotton", "mat_iron", "mat_charcoal", "mat_salt", "mat_bamboo", "herb_saenggang", "herb_danggwi"]
 
 ## 고급상점 이름: 감영은 진상방, 국경·포구는 귀물전, 나머지는 명품전
@@ -37,6 +41,8 @@ const AFFINITY := {
 	"gift_jongmyo_jade": ["P_GYEONGGI", "P_CHUNGCHEONG"],
 	"mat_celadon_clay": ["P_JEOLLA", "P_CHUNGCHEONG", "P_GYEONGGI"],
 	"mat_tiger_hide": ["P_GANGWON", "P_HAMGYEONG", "P_PYEONGAN"],
+	"food_jeotgal": ["P_GYEONGGI", "P_JEOLLA", "P_GYEONGSANG", "P_HWANGHAE", "P_HAMGYEONG"],
+	"mat_oil_paper": ["P_GYEONGGI", "P_JEOLLA", "P_CHUNGCHEONG", "P_GYEONGSANG"],
 }
 
 ## 도시마다 고급상점에 들어오는 4·5등급 [[물건, 필요한 도시 발전 단계]] — 도시 성격에 맞춰 Gemini 가 짝지음
@@ -126,7 +132,7 @@ static func _pool() -> Array:
 
 static func _is_basic(r: Dictionary) -> bool:
 	var id := String(r["id"])
-	return id in BASIC or (id.begins_with("food_") and int(r.get("tier", 1)) == 1 and String(r.get("kind", "")) in BASIC_KINDS)
+	return id in BASIC or (id.begins_with("food_") and int(r.get("tier", 1)) == 1 and String(r.get("kind", "")) in BASIC_KINDS and not (id in NOT_BASIC))
 
 
 ## 그 도에 놓인 물건 id 목록(순서 고정)
@@ -147,7 +153,7 @@ static func _province_items(p: int) -> Array:
 					out.append([String(r["id"]), t])
 				i += 1
 				continue
-			if p in [i % 8, (i + 3) % 8, (i + 5) % 8]:
+			if p in ([i % 8, (i + 4) % 8] if String(r["id"]) in SPARSE else [i % 8, (i + 3) % 8, (i + 5) % 8]):
 				out.append([String(r["id"]), t])
 			i += 1
 		_cache[key] = out

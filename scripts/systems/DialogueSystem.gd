@@ -27,7 +27,6 @@ const SFX_ALIAS := {
 	"se_illust_compass_chime": "se_scroll_open", "se_illust_sesi_chime": "se_drum_soft",
 	"se_illust_craft_reuse": "ui_click", "se_illust_page_turn_chime": "page_turn",
 }
-const ANIMS := ["nod", "shake_head", "gasp", "strike_pose", "sigh"]
 
 
 ## 확장 줄의 화면용 화자(emotion 을 @표정으로)

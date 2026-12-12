@@ -44,6 +44,13 @@ var buy_tab: Button
 var sell_tab: Button
 var auto_btn: Button
 var filter_row: HBoxContainer
+var sort_row: HBoxContainer  ## 배낭: 정렬·등급·쓸 수 있는 것 거르기
+## 배낭 정렬 기준(창을 닫았다 열어도 유지)
+const SORTS := [["tier", "등급"], ["cat", "종류"], ["weight", "무게"], ["name", "이름"], ["count", "수량"], ["price", "값어치"], ["total_w", "무게 합계"]]
+var bag_sort := "tier"
+var bag_desc := true
+var bag_tier := 0          ## 0 = 모든 등급, 1~5 = 그 등급만
+var bag_usable_only := false
 var scroll: ScrollContainer
 var grid: GridContainer
 var empty_lbl: Label
@@ -105,6 +112,9 @@ func _ready() -> void:
 	filter_row = HBoxContainer.new()
 	filter_row.add_theme_constant_override("separation", 8)
 	v.add_child(filter_row)
+	sort_row = HBoxContainer.new()
+	sort_row.add_theme_constant_override("separation", 8)
+	v.add_child(sort_row)
 
 	var body := HBoxContainer.new()
 	body.add_theme_constant_override("separation", 14)
@@ -282,7 +292,7 @@ func _build_filters(ids: Array) -> void:
 					break
 	if cat_filter != "all" and not count.has(cat_filter):
 		cat_filter = "all"
-	filter_row.visible = count.size() > 1
+	filter_row.visible = count.size() > 1 or mode == "bag"
 	var tabs := [["all", "전체", ids.size()]]
 	for c in CATS:
 		if count.has(c[0]):
@@ -300,6 +310,7 @@ func refresh() -> void:
 	_clear(doll)
 	_clear(comp_box)
 	comp_box.visible = mode == "equip"
+	sort_row.visible = false  # 배낭에서만 _build_sort_row 가 켠다
 	var cw := gs.carry_weight()
 	var cap := maxf(1.0, gs.carry_capacity())
 	weight_bar.max_value = cap
@@ -346,6 +357,7 @@ func refresh() -> void:
 			title_lbl.text = "%s %s — 유물 %s" % [DataDB.display_name(gs.current_node), FacilitySystem.NAMES.get(shop_fac, shop_fac), "봉납" if donate else "매각"]
 			info_lbl.text = "바치면 명성을 얻어 신분 승급에 도움이 됩니다" if donate else "팔면 바로 엽전이 됩니다"
 			filter_row.hide()
+			sort_row.hide()
 			_fill_relic()
 		"craft":
 			title_lbl.text = "제작"
@@ -355,6 +367,7 @@ func refresh() -> void:
 			title_lbl.text = "장착"
 			info_lbl.text = "왼쪽 칸을 누르면 그 자리에 쓸 수 있는 장비가 나옵니다"
 			filter_row.hide()
+			sort_row.hide()
 			_fill_equip()
 
 
@@ -491,12 +504,77 @@ func _fill_sell() -> void:
 
 
 # ---------------------------------------------------------------- 배낭
+## 정렬 키 값(같으면 이름순으로 안정되게)
+func _sort_value(id: String) -> Variant:
+	var gs := GameState
+	match bag_sort:
+		"cat":
+			var order := ["specialty", "food", "equip", "book", "mat", "misc"]
+			return order.find(_category(id))
+		"weight": return gs.item_weight(id)
+		"total_w": return gs.item_weight(id) * gs.count(id)
+		"name": return gs.item_display_name(id)
+		"count": return gs.count(id)
+		"price": return int(DataDB.get_row(id).get("price", 0))
+	return _tier(id)
+
+
+func _build_sort_row() -> void:
+	_clear(sort_row)
+	sort_row.visible = mode == "bag"
+	if mode != "bag":
+		return
+	var lbl := Label.new()
+	lbl.text = "정렬"
+	sort_row.add_child(lbl)
+	for s in SORTS:
+		var b := _btn(String(s[1]), 84, func():
+			if bag_sort == String(s[0]):
+				bag_desc = not bag_desc  # 같은 기준을 다시 누르면 방향 뒤집기
+			else:
+				bag_sort = String(s[0])
+				bag_desc = String(s[0]) != "name" and String(s[0]) != "cat"
+			refresh())
+		b.custom_minimum_size = Vector2(84, 36)
+		_mark(b, bag_sort == String(s[0]))
+		sort_row.add_child(b)
+	var dir := _btn("▼ 큰 것부터" if bag_desc else "▲ 작은 것부터", 130, func():
+		bag_desc = not bag_desc
+		refresh())
+	dir.custom_minimum_size = Vector2(130, 36)
+	sort_row.add_child(dir)
+	var sp := Control.new()
+	sp.custom_minimum_size = Vector2(18, 1)
+	sort_row.add_child(sp)
+	var tb := _btn("등급 전체" if bag_tier == 0 else "%d등급만" % bag_tier, 100, func():
+		bag_tier = (bag_tier + 1) % 6
+		sel = ""
+		refresh())
+	tb.custom_minimum_size = Vector2(100, 36)
+	tb.tooltip_text = "누를 때마다 전체 → 1등급 → … → 5등급"
+	_mark(tb, bag_tier != 0)
+	sort_row.add_child(tb)
+	var ub := _btn("쓸 수 있는 것만" if bag_usable_only else "쓸 수 있는 것: 모두", 150, func():
+		bag_usable_only = not bag_usable_only
+		sel = ""
+		refresh())
+	ub.custom_minimum_size = Vector2(150, 36)
+	_mark(ub, bag_usable_only)
+	sort_row.add_child(ub)
+
+
 func _fill_bag() -> void:
 	var gs := GameState
 	var ids := gs.inventory.keys()
-	ids.sort_custom(func(a, b): return int(DataDB.get_row(a).get("tier", 1)) > int(DataDB.get_row(b).get("tier", 1)))
+	ids.sort_custom(func(a, b):
+		var va = _sort_value(String(a))
+		var vb = _sort_value(String(b))
+		if va == vb:
+			return gs.item_display_name(String(a)) < gs.item_display_name(String(b))
+		return (va > vb) if bag_desc else (va < vb))
 	_build_filters(ids)
-	var shown := ids.filter(func(i): return cat_filter == "all" or _category(String(i)) == cat_filter)
+	_build_sort_row()
+	var shown := ids.filter(func(i): return (cat_filter == "all" or _category(String(i)) == cat_filter) and (bag_tier == 0 or _tier(String(i)) == bag_tier) and (not bag_usable_only or _usable(String(i))))
 	empty_lbl.visible = shown.is_empty()
 	empty_lbl.text = "배낭이 비었습니다."
 	if not (sel in shown):
@@ -617,6 +695,8 @@ func _fill_craft() -> void:
 		row.add_child(xb)
 		if not extras.is_empty():
 			_detail_text("재료를 1개 더 넣으면 성능이 오릅니다" if extra_sel == "" else "성능이 오릅니다 (1개 더 씀)", Color(0.1, 0.25, 0.55), 16)
+			for pv in CraftingSystem.extra_preview(card, extra_sel):
+				_detail_text("◇ " + pv, Color(0.12, 0.35, 0.15), 16)
 
 	var experiment: bool = card.get("experiment", false)
 	if experiment:
@@ -848,6 +928,13 @@ func _companion_detail(cid: String) -> void:
 	_detail_text("지금 효과가 적용되고 있습니다." if CompanionSystem.is_awakened(cid) else "친밀도 50에서 열리는 인연 퀘스트를 마치면 효과가 켜집니다.", Color(0.4, 0.3, 0.15), 18)
 
 
+## 설명이 이름으로 시작하면 이름을 떼고 괄호 속 수치만 남긴다
+static func _skill_desc(sk: Dictionary) -> String:
+	var d := String(sk.get("desc", "")).trim_prefix("패시브: ")
+	var nm := String(sk.get("name", ""))
+	return d.trim_prefix(nm).strip_edges() if nm != "" and d.begins_with(nm) else d
+
+
 ## 장비가 주는 패시브·액티브(고정 + 제작으로 붙은 것)를 한 줄씩. 같은 종류는 높은 등급만 켜진다는 안내 포함.
 func _gear_effect_lines(id: String) -> PackedStringArray:
 	var r := DataDB.get_row(id)
@@ -872,7 +959,7 @@ func _gear_effect_lines(id: String) -> PackedStringArray:
 			out.append("◇ 패시브 「%s」 %s" % [String(sk.get("name", sid)), String(sk.get("desc", "")).trim_prefix("패시브: ")])
 	for sid in act:
 		var sk := DataDB.skill(sid)
-		out.append("◆ 기술 「%s」 %s — 전투 편성에 자동으로 오릅니다(칸이 차면 교체)" % [String(sk.get("name", sid)), String(sk.get("desc", ""))])
+		out.append("◆ 기술 「%s」 %s — 전투 편성에 자동으로 오릅니다(칸이 차면 교체)" % [String(sk.get("name", sid)), _skill_desc(sk)])
 	if String(mods.get("element", "")) != "" and ELEMENT_KO.has(String(mods["element"])):
 		out.append("◇ 제작 속성: %s" % ELEMENT_KO[String(mods["element"])])
 	if not out.is_empty():

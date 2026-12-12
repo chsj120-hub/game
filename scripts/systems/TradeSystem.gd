@@ -447,11 +447,26 @@ static func invest_block(node_id: String) -> String:
 	if pv.is_empty():
 		return ""
 	var nxt := int(gs.town_dev.get(node_id, 0)) + 1
-	var need := Balance.standing_required(pv, nxt)
+	var need := int(ceil(float(Balance.standing_required(pv, nxt)) * (1.0 - dev_aid_of(node_id))))
 	var have := int(gs.province_rep.get(pv["id"], 0))
 	if have < need:
 		return "%s 명성 부족 — %d단계에는 도 명성 %d 필요(현재 %d). 이 도의 유산·퀘스트를 더 찾아보세요." % [pv["name"], nxt, need, have]
 	return ""
+
+
+## 파견 발전 지원: 다음 단계의 엽전 비용과 도 명성 요건을 같은 비율로 덜어 준다 (상한 OutpostSystem.AID_CAP)
+static func dev_aid_of(node_id: String) -> float:
+	return clampf(float(GameState.dev_aid.get(node_id, 0.0)), 0.0, OutpostSystem.AID_CAP)
+
+
+static func add_dev_aid(node_id: String, pct: float, cap: float) -> float:
+	var v := minf(cap, float(GameState.dev_aid.get(node_id, 0.0)) + pct)
+	GameState.dev_aid[node_id] = v
+	return v
+
+
+static func dev_cost(node_id: String, lv: int) -> int:
+	return int(round(float(Balance.town_dev_cost(lv)) * (1.0 - dev_aid_of(node_id))))
 
 
 static func invest_hint(node_id: String) -> String:
@@ -459,12 +474,14 @@ static func invest_hint(node_id: String) -> String:
 	var lv := int(GameState.town_dev.get(node_id, 0))
 	if lv >= int(DataDB.overview.get("town_dev", {}).get("max", 5)):
 		return "최대"
-	return "%d/5단계 · 다음 %d냥 · %s 명성 %d/%d" % [lv, Balance.town_dev_cost(lv), pv.get("name", ""), int(GameState.province_rep.get(pv.get("id", ""), 0)), Balance.standing_required(pv, lv + 1)]
+	var aid := dev_aid_of(node_id)
+	return "%d/5단계 · 다음 %d냥 · %s 명성 %d/%d%s" % [lv, dev_cost(node_id, lv), pv.get("name", ""), int(GameState.province_rep.get(pv.get("id", ""), 0)),
+		int(ceil(float(Balance.standing_required(pv, lv + 1)) * (1.0 - aid))), (" · 파견 지원 −%d%%" % int(round(aid * 100.0))) if aid > 0.0 else ""]
 static func invest_town() -> bool:
 	var gs := GameState
 	var t := gs.current_node
-	if String(DataDB.get_row(t).get("type", "")) != "city":
-		gs.note("발전기금 투자는 대도시(감영·유수부)에서만 가능합니다.")
+	if String(DataDB.get_row(t).get("type", "")) != "city" and t != gs.home_node:
+		gs.note("발전기금 투자는 대도시(감영·유수부)나 거점에서만 가능합니다.")
 		return false
 	var td: Dictionary = DataDB.overview.get("town_dev", {})
 	var lv := int(gs.town_dev.get(t, 0))
@@ -475,15 +492,16 @@ static func invest_town() -> bool:
 	if err != "":
 		gs.note(err)
 		return false
-	var cost := Balance.town_dev_cost(lv)
+	var cost := dev_cost(t, lv)
 	if not gs.spend_money(cost):
 		return false
+	gs.dev_aid.erase(t)
 	gs.town_dev[t] = lv + 1
 	var pv := Balance.province_of_node(t)
 	if String(pv.get("capital", "")) == t:
 		gs.note("【%s 감영】 도 전역 혜택: 매입 −%d%% · 숙박 −%d%% · 역마 −%d%%%s" % [pv["name"], int(Balance.dev_benefit("buy_discount", t) * 100),
 			int(Balance.dev_benefit("inn_discount", t) * 100), int(Balance.dev_benefit("fast_travel_discount", t) * 100), " · 감영 중흥(도 명성 +10%)" if lv + 1 >= 5 else ""])
-	var rep := gs.add_reputation(int(cost * float(td.get("rep_ratio", 0.08))), "", true)
+	var rep := gs.add_reputation(int(Balance.town_dev_cost(lv) * float(td.get("rep_ratio", 0.08))), "", true)
 	gs.note("%s 발전도 %d → %d (명성 +%d)" % [DataDB.display_name(t), lv, lv + 1, rep])
 	return true
 

@@ -229,6 +229,8 @@ func begin_next_turn() -> Combatant:
 		c.spent = 0
 		c.used_comp = {}
 		c.used_basic = {}
+		if c.tick_ward():
+			_emit("%s 방어막이 풀렸다" % c.name)
 		for sid in c.statuses.keys():
 			var dot := float(DataDB.status_battle.get(sid, {}).get("dot", 0.0))
 			if dot > 0.0:
@@ -357,12 +359,32 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 				hit_info["miss"] = true
 			else:
 				var dmg := _hit(actor, t, sk, power)
-				var warded: bool = t.has_death_ward() and dmg >= t.hp
-				t.take_damage(dmg)
-				t.min_ratio = minf(t.min_ratio, t.hp_ratio())
-				hit_info["dmg"] = dmg
-				hit_info["crit"] = float(dmg) >= actor.atk() * maxf(0.5, power) * 1.35
-				parts.append("%s −%d%s" % [t.name, dmg, " (불사: HP 1 로 버팀)" if warded else ""])
+				var raw_elem := String(sk.get("element", "weapon"))
+				var we: Dictionary = t.ward_effect(raw_elem, actor.element if raw_elem == "weapon" else raw_elem)
+				if float(we["mult"]) != 1.0:
+					dmg = int(dmg * float(we["mult"]))
+					parts.append("%s 약점을 찔림!" % t.name)
+				if String(we["kind"]) == "immune":
+					parts.append("%s 「%s」 — 통하지 않는다" % [t.name, t.ward.get("label", "방어막")])
+					hit_info["miss"] = true
+				elif String(we["kind"]) == "absorb":
+					var gain := int(t.heal(minf(0.5, float(dmg) / maxf(t.max_hp, 1.0) * float(t.ward.get("heal", 0.6)))))
+					parts.append("%s 「%s」 — 기운을 흡수해 +%d 회복" % [t.name, t.ward.get("label", "방어막"), gain])
+					hit_info["heal"] = gain
+				else:
+					var warded: bool = t.has_death_ward() and dmg >= t.hp
+					t.take_damage(dmg)
+					t.min_ratio = minf(t.min_ratio, t.hp_ratio())
+					hit_info["dmg"] = dmg
+					hit_info["crit"] = float(dmg) >= actor.atk() * maxf(0.5, power) * 1.35
+					parts.append("%s −%d%s" % [t.name, dmg, " (불사: HP 1 로 버팀)" if warded else ""])
+					if float(we["reflect"]) > 0.0 and actor.is_alive():
+						var back := minf(float(dmg) * float(we["reflect"]), actor.max_hp * 0.25)
+						actor.take_damage(back)
+						actor.min_ratio = minf(actor.min_ratio, actor.hp_ratio())
+						parts.append("%s 「%s」 반사 −%d" % [actor.name, t.ward.get("label", "반사"), int(back)])
+						if not actor.is_alive():
+							parts.append("%s 쓰러짐" % actor.name)
 			if not t.is_alive():
 				hit_info["died"] = true
 				parts.append("%s 쓰러짐" % t.name)
@@ -400,6 +422,15 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 		actor.pending_gauge += float(eff["gauge_boost"])
 	if eff.has("taunt_turns"):
 		actor.taunt_turns = int(eff["taunt_turns"])
+	if eff.has("ward"):  # 보스 방어막: 반사·무효·흡수
+		actor.ward = eff["ward"].duplicate()
+		actor.ward_turns = int(eff["ward"].get("turns", 1))
+		parts.append("%s 「%s」 태세" % [actor.name, actor.ward.get("label", "방어막")])
+		_boss_tip("ward_" + String(actor.ward.get("type", "")), _ward_hint(actor.ward))
+	if eff.has("charge"):  # 기 모으기: 다음 차례에 큰 기술. brk 비율 이상 깎으면 끊긴다
+		actor.charge = {"sid": String(eff["charge"]["skill"]), "hp_at": actor.hp, "brk": float(eff["charge"].get("break_pct", 0.1))}
+		parts.append("%s 기를 모은다 — 최대 체력의 %d%% 이상 깎으면 끊을 수 있다!" % [actor.name, int(float(actor.charge["brk"]) * 100.0)])
+		_boss_tip("charge", "기를 모으는 동안 큰 피해를 주면 끊깁니다. 못 끊겠으면 [방어]로 버티세요 — 모은 기운은 다음 차례에 쏟아집니다.")
 	if eff.has("party_heal_pct"):
 		var phm := 1.0 + float(GameState.buff_totals().get("heal_bonus", 0.0)) if actor.side == "ally" else 1.0
 		for f in friends:
@@ -545,9 +576,55 @@ func try_capture(actor: Combatant, tool_row: Dictionary, target: Combatant, bonu
 
 
 # ------------------------------------------------------------ AI (balance_sim.py 와 동일 규칙)
+## 보스 기믹 도움말 — 종류마다 처음 겪을 때 한 번만 전투 기록에 남긴다
+func _boss_tip(key: String, text: String) -> void:
+	if GameState.flags.get("tip_" + key, false):
+		return
+	GameState.flags["tip_" + key] = true
+	_emit("※ 도움말: " + text)
+
+
+func _ward_hint(w: Dictionary) -> String:
+	match String(w.get("type", "")):
+		"reflect":
+			return "반사 중에 때리면 피해가 되돌아옵니다. 이 차례에는 [방어]나 회복·강화로 넘기고, 끝난 뒤에 공격하세요."
+		"immune":
+			var kinds: Array = w.get("kinds", [])
+			if "physical" in kinds:
+				return "물리 공격이 통하지 않습니다. 도술 같은 속성 기술을 쓰거나 방어하며 풀리길 기다리세요."
+			if "magic" in kinds:
+				return "속성 기술(도술)이 통하지 않습니다. 무기 공격으로 맞서거나 풀리길 기다리세요."
+			return "일부 공격이 통하지 않습니다. 다른 종류의 공격을 쓰세요."
+		"absorb":
+			return "같은 속성 공격은 먹혀서 오히려 회복해 줍니다. 다른 속성으로 치고, 약점 속성이면 더 크게 들어갑니다."
+	return ""
+
+
 func enemy_act(actor: Combatant) -> void:
 	var sid := ""
+	if not actor.charge.is_empty():  # 모은 기운을 쏟을지, 끊겼는지
+		var ch: Dictionary = actor.charge
+		actor.charge = {}
+		if float(ch["hp_at"]) - actor.hp >= actor.max_hp * float(ch["brk"]):
+			_emit("%s 자세가 무너졌다! 기운이 흩어진다" % actor.name)
+			actor.pending_gauge -= 250.0
+			_finish(actor)
+			return
+		use_skill(actor, String(ch["sid"]), _auto_target(actor, living(allies)))
+		return
+	if not actor.pattern.is_empty():  # 정해진 순서로 돌려 쓴다(못 쓰면 다음 것)
+		var n := actor.pattern.size()
+		for k in n:
+			var cand := String(actor.pattern[(actor.pattern_i + k) % n])
+			if cand == "basic" and actor.ap < 1:
+				continue
+			if cand == "basic" or can_use(actor, cand):
+				sid = cand
+				actor.pattern_i = (actor.pattern_i + k + 1) % n
+				break
 	for s in actor.skills:
+		if sid != "":
+			break
 		if can_use(actor, String(s)) and rng.randf() < 0.6:
 			sid = String(s)
 			break
@@ -598,6 +675,8 @@ func choose(a: Combatant) -> Dictionary:
 		if String(sk3.get("target", "")) in ["enemy", "enemies"] and float(sk3.get("power", 0.0)) <= 1.0 and int(sk3.get("ap_cost", 1)) <= 2 \
 				and (e3.has("debuff") or e3.has("status")) and not focus.has_buff_from(s) and not (focus.is_boss() and is_stun):
 			return {"kind": "skill", "id": s, "target": focus}
+	if focus.ward_turns > 0 and String(focus.ward.get("type", "")) == "reflect":
+		return {}  # 반사 중에는 공격을 아낀다(턴이 비면 방어 자세)
 	var best := ""
 	var bs := 0.0
 	for s in usable:
@@ -607,9 +686,12 @@ func choose(a: Combatant) -> Dictionary:
 		var elem := a.element if String(sk4.get("element", "weapon")) == "weapon" else String(sk4.get("element", "none"))
 		if focus.resist(elem) >= 0.5:
 			continue
+		var wfx: Dictionary = focus.ward_effect(String(sk4.get("element", "weapon")), elem)
+		if String(wfx["kind"]) != "none":
+			continue  # 무효·흡수 속성은 피한다
 		var n := foes.size() if String(sk4["target"]) == "enemies" else 1
 		var mult := float(a.comp_skills[s].get("mult", 1.0)) if a.comp_skills.has(s) else 1.0
-		var score := float(sk4["power"]) * mult * n * (1.0 - focus.resist(elem)) / maxf(1.0, float(sk4.get("ap_cost", 1)))
+		var score := float(sk4["power"]) * mult * n * (1.0 - focus.resist(elem)) * float(wfx["mult"]) / maxf(1.0, float(sk4.get("ap_cost", 1)))
 		if score > bs:
 			bs = score
 			best = s

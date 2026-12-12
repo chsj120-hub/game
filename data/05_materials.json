@@ -15,7 +15,17 @@
    "tier": 1,
    "price": 6,
    "weight": 1.0,
-   "desc": "화력을 높게 내는 참숯. 쇠를 달구거나 화로를 지필 때 유용하다."
+   "desc": "화력을 높게 내는 참숯. 쇠를 달구거나 화로를 지필 때 유용하다.",
+   "craft": {
+    "book": "bk_tool_gongbang",
+    "facility": "gongbang",
+    "materials": [
+     {
+      "id": "mat_firewood",
+      "qty": 2
+     }
+    ]
+   }
   },
   {
    "id": "mat_cowhide",
@@ -2344,6 +2354,193 @@
       "passive": "sk_pas_gx_crit_5"
      }
     }
+   },
+   "generated": "override"
+  },
+  {
+   "id": "mat_sesame_oil",
+   "name": "참기름",
+   "tier": 1,
+   "price": 14,
+   "weight": 0.4,
+   "icon_item": "mat_jang",
+   "desc": "볶은 참깨를 짜 낸 고소한 기름. 음식에 향을 더하고 등잔불을 밝힌다.",
+   "generated": "override"
+  },
+  {
+   "id": "mat_perilla_oil",
+   "name": "들기름",
+   "tier": 1,
+   "price": 9,
+   "weight": 0.4,
+   "icon_item": "mat_jang",
+   "desc": "들깨를 짠 기름. 나물밥에 두르면 고소하고, 종이에 먹여 방수에도 쓴다.",
+   "generated": "override"
+  },
+  {
+   "id": "mat_vinegar",
+   "name": "막걸리 식초",
+   "tier": 1,
+   "price": 6,
+   "weight": 0.4,
+   "icon_item": "mat_jang",
+   "desc": "막걸리가 시어져 만든 식초. 음식에 새콤한 맛을 내고 오래 두게 한다.",
+   "generated": "override"
+  },
+  {
+   "id": "mat_firewood",
+   "name": "장작 한 단",
+   "tier": 1,
+   "price": 4,
+   "weight": 1.5,
+   "icon_item": "mat_wood",
+   "desc": "아궁이와 화로에 넣는 마른 장작. 겨울 난방과 요리에 늘 모자란다.",
+   "generated": "override"
+  },
+  {
+   "id": "mat_straw_rope",
+   "name": "새끼줄",
+   "tier": 1,
+   "price": 3,
+   "weight": 0.5,
+   "icon_item": "gth_rice_straw",
+   "desc": "볏짚을 꼬아 만든 질긴 줄. 짐을 묶고 짚신을 엮는다.",
+   "generated": "override"
+  },
+  {
+   "id": "mat_oil_paper",
+   "name": "유지(기름 먹인 종이)",
+   "tier": 1,
+   "price": 8,
+   "weight": 0.2,
+   "icon_item": "gth_mulberry_hanji_sheet",
+   "desc": "들기름을 먹여 물에 강한 종이. 우산·등롱·짐 덮개에 쓴다.",
+   "generated": "override"
+  },
+  {
+   "id": "item_oil_lantern",
+   "name": "기름 등롱",
+   "tier": 1,
+   "price": 14,
+   "weight": 0.6,
+   "use": "night_torch",
+   "icon_item": "item_torch",
+   "note": "밤 행군 M_time 0.75→0.90, 사용 시 1개/밤 소모(횃불과 같은 효과, 바람에 강한 등롱)",
+   "desc": "들기름 먹인 종이를 바른 등롱. 바람에 꺼지지 않아 밤길을 밝혀 준다.",
+   "craft": {
+    "book": "bk_tool_gongbang",
+    "facility": "gongbang",
+    "materials": [
+     {
+      "id": "mat_perilla_oil",
+      "qty": 1
+     },
+     {
+      "id": "mat_oil_paper",
+      "qty": 1
+     },
+     {
+      "id": "mat_bamboo",
+      "qty": 1
+     }
+    ]
+   },
+   "generated": "override"
+  },
+  {
+   "id": "gift_misori",
+   "name": "미투리 한 켤레",
+   "tier": 1,
+   "kind": "gift",
+   "price": 30,
+   "weight": 0.3,
+   "icon_item": "eq_s1_jipsin",
+   "gift_bond": 11,
+   "gift_tags": [
+    "artisan"
+   ],
+   "desc": "삼과 새끼줄을 곱게 엮은 미투리. 길동무에게 건네면 친밀도가 오른다.",
+   "craft": {
+    "book": "bk_tool_gongbang",
+    "facility": "gongbang",
+    "materials": [
+     {
+      "id": "mat_straw_rope",
+      "qty": 2
+     },
+     {
+      "id": "mat_hemp",
+      "qty": 1
+     }
+    ]
+   },
+   "generated": "override"
+  },
+  {
+   "id": "gift_oiled_umbrella",
+   "name": "지우산(기름 먹인 우산)",
+   "tier": 2,
+   "kind": "gift",
+   "price": 70,
+   "weight": 0.5,
+   "icon_item": "gift_bamboo_fan",
+   "gift_bond": 14,
+   "gift_tags": [
+    "scholar",
+    "artisan"
+   ],
+   "desc": "대나무 살에 기름종이를 바른 우산. 비 오는 날 건네면 마음이 따뜻해진다.",
+   "craft": {
+    "book": "bk_tool_gongbang",
+    "facility": "gongbang",
+    "materials": [
+     {
+      "id": "mat_oil_paper",
+      "qty": 2
+     },
+     {
+      "id": "mat_bamboo",
+      "qty": 2
+     },
+     {
+      "id": "mat_perilla_oil",
+      "qty": 1
+     }
+    ]
+   },
+   "generated": "override"
+  },
+  {
+   "id": "gift_sesame_dasik",
+   "name": "깨다식",
+   "tier": 2,
+   "kind": "gift",
+   "price": 60,
+   "weight": 0.2,
+   "icon_item": "gift_honey_yakgwa",
+   "gift_bond": 13,
+   "gift_tags": [
+    "scholar",
+    "spiritual"
+   ],
+   "desc": "참기름 낸 깨와 조청을 버무려 박아 낸 다식. 차와 함께 내면 고맙게 받는다.",
+   "craft": {
+    "book": "bk_tool_gongbang",
+    "facility": "gongbang",
+    "materials": [
+     {
+      "id": "mat_sesame_oil",
+      "qty": 1
+     },
+     {
+      "id": "food_jocheong",
+      "qty": 1
+     },
+     {
+      "id": "food_rice",
+      "qty": 1
+     }
+    ]
    },
    "generated": "override"
   }

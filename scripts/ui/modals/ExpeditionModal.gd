@@ -12,6 +12,7 @@ var pick_layer: PanelContainer
 var pick_title: Label
 var pick_list: VBoxContainer
 var _picking_post: String = ""
+var _days: int = 7  ## 파견 기간(7=일주일, 30=한 달)
 
 
 func _ready() -> void:
@@ -137,10 +138,12 @@ func close() -> void:
 
 func refresh() -> void:
 	var gs := GameState
+	OutpostSystem.settle_due()
 	var here := CompanionSystem.can_use_barracks()
-	info_lbl.text = "파티 %d/3 · 막사 %d/%d슬롯 %s · 동료 짐 무게 +%d" % [
+	info_lbl.text = "파티 %d/3 · 막사 %d/%d슬롯 %s · 동료 짐 무게 +%d\n파견소: %s%s" % [
 		gs.party.size(), gs.barracks.size(), CompanionSystem.barracks_slots(),
-		"(막사 조작 가능)" if here else "(막사 이동·파견은 객주·주막에서)", int(gs.companion_carry())
+		"(파티 편성 가능)" if here else "(파티 편성은 객주·주막·병영에서)", int(gs.companion_carry()),
+		OutpostSystem.menu_hint(), "" if OutpostSystem.at_home() else " · 거점 밖: 편지 요금 추가"
 	]
 	for c in posts_row.get_children():
 		c.queue_free()
@@ -348,25 +351,36 @@ func _add_party_row(cid: String, here: bool) -> void:
 
 func _add_barracks_row(cid: String, here: bool) -> void:
 	var dp: Dictionary = GameState.dispatch.get(cid, {})
-	var dp_txt := " · 파견: " + String(DataDB.overview.get("barracks", {}).get("dispatch", {}).get(String(dp.get("type", "")), {}).get("name", "")) if not dp.is_empty() else ""
+	var dp_txt := " · 파견: " + OutpostSystem.status_text(cid) if not dp.is_empty() else ""
 	var box := _card_row(cid, "%d등급 ★%d %s — 막사 대기%s (친밀도 %d/100)" % [
 		CompanionSystem.tier_of(cid), int(GameState.companions.get(cid, {}).get("star", 1)), DataDB.display_name(cid), dp_txt, CompanionSystem.bond_of(cid)
 	])
 	var to_p := Button.new()
 	to_p.text = "동행"
-	to_p.disabled = not here
+	to_p.disabled = not here or not dp.is_empty()
 	to_p.pressed.connect(func():
 		var err := CompanionSystem.to_party(cid)
 		if err != "":
 			GameState.note(err)
 		refresh())
 	box.add_child(to_p)
-	for dt in DataDB.overview.get("barracks", {}).get("dispatch", {}).keys():
+	if not dp.is_empty():
+		return
+	var per := Button.new()
+	per.text = "기간: " + String(OutpostSystem.PERIODS[_days]["name"])
+	per.pressed.connect(func():
+		_days = 30 if _days == 7 else 7
+		refresh())
+	box.add_child(per)
+	for dt in OutpostSystem.TYPES.keys():
+		if not OutpostSystem.type_open(String(dt)):
+			continue
+		var q := OutpostSystem.quote(String(dt), _days)
 		var db_btn := Button.new()
-		db_btn.text = "%s 파견" % DataDB.overview["barracks"]["dispatch"][dt]["name"]
-		db_btn.disabled = not here
+		db_btn.text = "%s %d냥" % [OutpostSystem.TYPES[dt]["name"], int(q["total"])]
+		db_btn.tooltip_text = "수당 %d + 편지 %d냥 · %d일간 묶임" % [int(q["fee"]), int(q["letter"]), _days]
 		db_btn.pressed.connect(func():
-			var err := CompanionSystem.send_dispatch(cid, String(dt))
+			var err := CompanionSystem.send_dispatch(cid, String(dt), _days)
 			if err != "":
 				GameState.note(err)
 			refresh())

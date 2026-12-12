@@ -415,6 +415,13 @@ for e in S["enemies"]:
     w = f"12 {e['id']}"
     for s in e["skills"]:
         ref(s, w, {"skills"})
+    for s in e.get("pattern", []):  # 보스 기술 순환: 기술 id 또는 basic
+        if s != "basic":
+            ref(s, w + " pattern", {"skills"})
+    for s in e.get("skills", []):  # 방어막·기 모으기 기술의 참조
+        eff_ = by.get(s, {}).get("effects", {}) if isinstance(by.get(s), dict) else {}
+        if "charge" in eff_:
+            ref(eff_["charge"]["skill"], w + " charge", {"skills"})
     for d in e.get("drops", []):
         ref(d["id"], w)
     if e.get("boss_tier"):

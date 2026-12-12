@@ -11,6 +11,7 @@ GameState.party_combat_stats() 를 1:1 미러링한다. (한쪽을 고치면 반
 import argparse
 import json
 import math
+import os
 import random
 import statistics
 import sys
@@ -91,6 +92,8 @@ class C:
         self.elem_bonus = dict(s.get("elem_bonus", {}))
         self.enrage = s.get("enrage", {})
         self.enraged = False
+        self.ward, self.ward_turns, self.charge = {}, 0, {}  # 보스 기믹(Combatant 미러)
+        self.pattern, self.pattern_i = list(s.get("pattern", [])), 0
         n = int(s.get("n_companions", 0))
         self.ap_max = B["ap"]["max"] + PM["ap_max_per_companion"] * n
         self.ap_regen = B["ap"]["per_turn"] + PM["ap_regen_per_companion"] * n
@@ -154,6 +157,32 @@ class C:
         """Combatant.take_damage 미러 — 불사(death_ward) 중이면 HP 1 아래로 내려가지 않음."""
         self.hp = max(min(self.hp, 1.0), self.hp - d) if "death_ward" in self.statuses else max(0.0, self.hp - d)
 
+    def ward_effect(self, raw_elem, elem):
+        out = {"kind": "none", "mult": 1.0, "reflect": 0.0}
+        if not self.ward or self.ward_turns <= 0:
+            return out
+        physical = raw_elem in ("weapon", "none")
+        w = self.ward
+        if w["type"] == "reflect":
+            out["reflect"] = w.get("pct", 0.3)
+        elif w["type"] == "immune":
+            kinds = w.get("kinds", [])
+            if (physical and "physical" in kinds) or (not physical and "magic" in kinds) or elem in kinds:
+                out["kind"] = "immune"
+        elif w["type"] == "absorb":
+            if elem == w.get("elem"):
+                out["kind"] = "absorb"
+            elif elem == w.get("weak"):
+                out["mult"] = w.get("weak_mult", 1.5)
+        return out
+
+    def tick_ward(self):
+        if not self.ward:
+            return
+        self.ward_turns -= 1
+        if self.ward_turns <= 0:
+            self.ward = {}
+
     def add_status(self, sid, turns):
         if sid == "stun" and self.boss_tier:
             return
@@ -203,6 +232,7 @@ class Engine:
         c.spent = 0
         c.used_comp = set()
         c.used_basic = set()
+        c.tick_ward()
         for sid in list(c.statuses):
             dot = STATUS[sid].get("dot", 0.0)
             if dot:
@@ -295,8 +325,21 @@ class Engine:
             if t is None:
                 continue
             if power > 0 and t.side != actor.side:
-                t.take(self.hit(actor, t, sk, power))
-                t.min_ratio = min(t.min_ratio, t.ratio)
+                dmg = self.hit(actor, t, sk, power)
+                raw = sk.get("element", "weapon")
+                we = t.ward_effect(raw, actor.element if raw == "weapon" else raw)
+                if we["mult"] != 1.0:
+                    dmg = int(dmg * we["mult"])
+                if we["kind"] == "immune":
+                    pass
+                elif we["kind"] == "absorb":
+                    t.heal(min(0.5, dmg / max(t.max_hp, 1) * t.ward.get("heal", 0.6)))
+                else:
+                    t.take(dmg)
+                    t.min_ratio = min(t.min_ratio, t.ratio)
+                    if we["reflect"] > 0 and actor.alive:
+                        actor.take(min(dmg * we["reflect"], actor.max_hp * 0.25))
+                        actor.min_ratio = min(actor.min_ratio, actor.ratio)
                 if t.alive and t.boss_tier and not t.enraged and t.enrage and t.ratio <= t.enrage.get("hp_ratio", 0.3):
                     t.enraged = True
             if "heal_pct" in eff and t.side == actor.side:
@@ -322,6 +365,10 @@ class Engine:
             actor.pending_gauge += eff["gauge_boost"]
         if "taunt_turns" in eff:
             actor.taunt = eff["taunt_turns"]
+        if "ward" in eff:
+            actor.ward, actor.ward_turns = dict(eff["ward"]), eff["ward"].get("turns", 1)
+        if "charge" in eff:
+            actor.charge = {"sid": eff["charge"]["skill"], "hp_at": actor.hp, "brk": eff["charge"].get("break_pct", 0.1)}
         if "party_heal_pct" in eff:
             for f in friends:
                 f.heal(eff["party_heal_pct"] * mult)
@@ -346,9 +393,25 @@ class Engine:
         self.finish(actor)
 
     def enemy_act(self, a):
+        if a.charge:
+            ch, a.charge = a.charge, {}
+            if ch["hp_at"] - a.hp >= a.max_hp * ch["brk"]:
+                a.pending_gauge -= 250.0
+                return self.finish(a)
+            self.use_skill(a, ch["sid"], self.auto_target(a, self.living(self.allies)))
+            self.finish(a)
+            return
         opts = [s for s in a.skills if self.can_use(a, s)]
         sid = None
-        for s in opts:
+        n = len(a.pattern)
+        for k in range(n):
+            cand = a.pattern[(a.pattern_i + k) % n]
+            if cand == "basic" and a.ap < 1:
+                continue
+            if cand == "basic" or self.can_use(a, cand):
+                sid, a.pattern_i = cand, (a.pattern_i + k + 1) % n
+                break
+        for s in ([] if sid else opts):
             if self.rng.random() < 0.6:
                 sid = s
                 break
@@ -384,6 +447,8 @@ class Engine:
             if sk.get("target") in ("enemy", "enemies") and float(sk.get("power", 0)) <= 1.0 and int(sk.get("ap_cost", 1)) <= 2 \
                     and ("debuff" in eff or "status" in eff) and not focus.has_buff_from(s) and not (focus.boss_tier and eff.get("status", {}).get("id") == "stun"):
                 return ("skill", s, focus)
+        if focus.ward_turns > 0 and focus.ward.get("type") == "reflect":
+            return None
         best, bs = None, 0.0
         for s in usable:
             sk = self.skill(s)
@@ -392,9 +457,12 @@ class Engine:
             elem = a.element if sk.get("element", "weapon") == "weapon" else sk.get("element", "none")
             if focus.resist(elem) >= 0.5:
                 continue
+            wfx = focus.ward_effect(sk.get("element", "weapon"), elem)
+            if wfx["kind"] != "none":
+                continue
             n = len(foes) if sk["target"] == "enemies" else 1
             mult = a.comp_skills[s]["mult"] if s in a.comp_skills else 1.0
-            score = float(sk["power"]) * mult * n * (1 - focus.resist(elem)) / max(1, sk.get("ap_cost", 1))
+            score = float(sk["power"]) * mult * n * (1 - focus.resist(elem)) * wfx["mult"] / max(1, sk.get("ap_cost", 1))
             if score > bs:
                 best, bs = s, score
         if best:
@@ -636,9 +704,12 @@ def enemy_stats(eid, scale=None):
     if scale:
         e.update(scale)
     nm = B.get("normal_enemy_mult", {"atk": 1.0, "hp": 1.0}) if not e.get("boss_tier") else {"atk": 1.0, "hp": 1.0}
+    if os.environ.get("SIM_NO_PATTERN"):  # 비교용: 방어막·기 모으기 기술을 뺀 예전 동작
+        e["skills"] = [s for s in e["skills"] if not ({"ward", "charge"} & set(IDX.get(s, {}).get("effects", {})))]
+        e["pattern"] = []
     return {"id": e["id"], "name": e["name"], "hp": e["hp"] * nm["hp"], "atk": e["atk"] * nm["atk"], "def": e["def"], "kind": e["kind"],
             "aff": e.get("yu_bul_seon_type", "none"), "boss_tier": e.get("boss_tier", 0), "element": e.get("element", "none"),
-            "res_map": e.get("res", {}), "skills": e["skills"], "enrage": e.get("enrage", {}), "base_ap": e.get("base_ap", 3),
+            "res_map": e.get("res", {}), "skills": e["skills"], "pattern": e.get("pattern", []), "enrage": e.get("enrage", {}), "base_ap": e.get("base_ap", 3),
             "combat_speed": e["speed"] * e.get("combat_scale", 1.0)}
 
 

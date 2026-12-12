@@ -27,6 +27,14 @@ const REGION_CLIPS := {
 	"MAP_08": "reg_jeolla", "MAP_09": "reg_gyeongsang", "MAP_10": "reg_gyeongsang", "MAP_17": "reg_jeju",
 }
 
+## 세시풍속 퀘스트를 수락할 때 (한 번만)
+const QUEST_CLIPS := {
+	"q_daily_01_yagwang_shoes": "sesi_daeboreum", "q_daily_02_bureom_nut": "sesi_daeboreum",
+	"q_daily_07_dano_swing": "sesi_dano", "q_art_03_gangneung_dano": "sesi_dano", "q_daily_27_gangwon_dano_mugwort_cake": "sesi_dano",
+	"q_daily_06_chuseok_songpyeon": "sesi_chuseok", "q_art_07_jindo_ganggang": "sesi_chuseok",
+	"q_daily_08_dongji_patjuk": "sesi_dongji", "q_adapt_17_patjuk_teamwork": "sesi_dongji",
+}
+
 static var current: IntroView
 
 var video: VideoStreamPlayer
@@ -38,15 +46,18 @@ var _queue: Array = []  ## 이어서 틀 클립 경로
 
 
 ## 컷신 재생. once 를 주면 그 이름으로는 한 번만(설정 파일에 기록)
-static func cutscene(names: Array, once := "") -> void:
+static func cutscene(names: Array, once := "") -> bool:
 	if not is_instance_valid(current):
-		return
+		return false
 	var seen: Dictionary = Settings.get_value("clips_seen").duplicate()
 	if once != "" and seen.has(once):
-		return
-	if current.play_clips(names) and once != "":
-		seen[once] = true
-		Settings.set_value("clips_seen", seen)
+		return false
+	if current.play_clips(names):
+		if once != "":
+			seen[once] = true
+			Settings.set_value("clips_seen", seen)
+		return true
+	return false
 
 
 func _ready() -> void:

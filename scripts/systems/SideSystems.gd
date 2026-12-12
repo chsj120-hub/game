@@ -88,18 +88,6 @@ static func reveal_by_skill(skill: String) -> Array:
 	return _reveal(skill, _search_params())
 
 
-static func hint_hidden() -> Array:
-	## '선비의 안목': 현재 권역 미발견 노드 중 가장 가까운 것 방향 힌트
-	var gs := GameState
-	if not gs.has_life_passive("pas_sa"):
-		return []
-	var out := []
-	for n in DataDB.nodes_in(gs.current_region):
-		if n.get("hidden", false) and not gs.discovered.has(n["id"]):
-			out.append(n["id"])
-	return out
-
-
 ## [채집] 권역·절기 기반 약초/구황 식물 (농 지식 수확 보너스)
 static func gather() -> Array:
 	var gs := GameState
@@ -185,6 +173,22 @@ static func bonus_drop(enemy: Dictionary) -> String:
 	var chance := 0.10 + 0.04 * tier + (0.25 if int(enemy.get("boss_tier", 0)) > 0 else 0.0)
 	if gs.rng.randf() > chance:
 		return ""
+	# 그 지역 산지의 귀한 것(3등급 이상: 고동·철광석·약초·맹수 고기 등)을 절반쯤은 먼저 노린다 — 지역 보스·정예를 잡는 보람
+	var reach := tier + (1 if int(enemy.get("boss_tier", 0)) > 0 else 0)
+	var local := []
+	for src in [["05_materials.json", "materials"], ["10_herbs.json", "herbs"], ["04_food_staples.json", "foods"]]:
+		for r in DataDB.table(src[0], src[1]):
+			var regs: Array = r.get("regions", [])
+			var rt := int(r.get("tier", 1))
+			if regs.is_empty() or "*" in regs or not (gs.current_region in regs) or rt < 3 or rt > reach:
+				continue
+			if src[0] == "04_food_staples.json" and String(enemy.get("kind", "")) != "beast":
+				continue
+			if src[0] == "05_materials.json" and String(r.get("kind", "")) == "daily_gather":
+				continue
+			local.append(String(r["id"]))
+	if not local.is_empty() and gs.rng.randf() < 0.5:
+		return String(local[gs.rng.randi_range(0, local.size() - 1)])
 	var pool := []
 	for m in DataDB.table("05_materials.json", "materials"):
 		if String(m["id"]).begins_with("mat_") and String(m.get("kind", "")) != "daily_gather" and int(m["tier"]) >= 2 and int(m["tier"]) <= tier:

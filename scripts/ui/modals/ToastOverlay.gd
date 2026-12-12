@@ -97,14 +97,6 @@ func show_toast(text: String, tone: String = "info") -> void:
 	tw.tween_callback(card.queue_free)
 
 
-func ask_confirm(title: String, body: String, on_yes: Callable) -> void:
-	confirm_title.text = title
-	confirm_body.text = body
-	_confirm_cb = on_yes
-	confirm_layer.show()
-	confirm_layer.move_to_front()
-
-
 func _on_yes() -> void:
 	confirm_layer.hide()
 	if _confirm_cb.is_valid():

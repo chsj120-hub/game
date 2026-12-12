@@ -50,6 +50,12 @@ var taunt_turns: int = 0
 var magic_immune_turns: int = 0
 var atk_mult: float = 1.0
 var atk_mult_turns: int = 0
+## 보스 기믹: 방어막(반사·무효·흡수) / 기 모으기 / 기술 순환
+var ward: Dictionary = {}        ## {type: reflect|immune|absorb, ...} — ward_turns 동안 이 보스가 맞는 공격에 적용
+var ward_turns: int = 0          ## 이 보스의 자기 차례가 시작될 때마다 1 감소(1 = 플레이어 차례 한 바퀴)
+var charge: Dictionary = {}      ## {sid, hp_at, brk} — 다음 차례에 sid 를 쓴다. 그 사이 brk(최대 HP 비율) 이상 깎이면 끊긴다
+var pattern: Array = []          ## 기술 순환 목록(비면 기존 무작위 선택)
+var pattern_i: int = 0
 var row: Dictionary = {}
 
 
@@ -83,6 +89,7 @@ static func from_stats(s: Dictionary, side_: String) -> Combatant:
 	c.elem_bonus = s.get("elem_bonus", {}).duplicate()
 	c.affinity_bonus = s.get("affinity_bonus", {}).duplicate()
 	c.enrage = s.get("enrage", {})
+	c.pattern = s.get("pattern", []).duplicate()
 	var pm := Balance.party_merge()
 	var a: Dictionary = DataDB.overview.get("battle", {}).get("ap", {})
 	var n := int(s.get("n_companions", 0))
@@ -105,11 +112,42 @@ static func enemy_stats(e: Dictionary) -> Dictionary:
 	return {"id": e["id"], "name": e.get("name", e["id"]), "hp": float(e.get("hp", 50)) * float(nm.get("hp", 1.0)), "atk": float(e.get("atk", 10)) * float(nm.get("atk", 1.0)), "def": e.get("def", 5),
 		"kind": e.get("kind", "human"), "aff": e.get("yu_bul_seon_type", "none"), "tier": e.get("tier", 1),
 		"boss_tier": e.get("boss_tier", 0), "element": e.get("element", "none"), "res_map": e.get("res", {}),
-		"skills": e.get("skills", []), "enrage": e.get("enrage", {}), "base_ap": e.get("base_ap", 3),
+		"skills": e.get("skills", []), "pattern": e.get("pattern", []), "enrage": e.get("enrage", {}), "base_ap": e.get("base_ap", 3),
 		"combat_speed": float(e.get("speed", 90)) * float(e.get("combat_scale", 1.0)),
 		"capturable": e.get("capturable", false), "flee_rate": e.get("flee_rate", 0.9),
 		"money_reward": Balance.enemy_reward(e, "money"), "rep_reward": Balance.enemy_reward(e, "rep"), "drops": e.get("drops", []),
 		"gimmicks": e.get("gimmicks", []), "capture_profile": e.get("capture_profile", {})}
+
+
+## HUD 에 보일 이름표(방어막·기 모으기)
+func ward_label() -> String:
+	if not charge.is_empty():
+		return "기 모으는 중"
+	if ward.is_empty() or ward_turns <= 0:
+		return ""
+	return String(ward.get("label", "방어막"))
+
+
+## 방어막 종류별 이 공격 처리. 반환 {kind: none|immune|absorb, mult: 피해 배율, reflect: 되돌릴 비율}
+## raw_elem = 기술의 원래 속성(weapon·none = 물리), elem = 실제 속성(weapon 은 무기 속성)
+func ward_effect(raw_elem: String, elem: String) -> Dictionary:
+	var out := {"kind": "none", "mult": 1.0, "reflect": 0.0}
+	if ward.is_empty() or ward_turns <= 0:
+		return out
+	var physical := raw_elem in ["weapon", "none"]
+	match String(ward.get("type", "")):
+		"reflect":
+			out["reflect"] = float(ward.get("pct", 0.3))
+		"immune":
+			var kinds: Array = ward.get("kinds", [])
+			if (physical and "physical" in kinds) or (not physical and "magic" in kinds) or elem in kinds:
+				out["kind"] = "immune"
+		"absorb":
+			if elem == String(ward.get("elem", "")):
+				out["kind"] = "absorb"
+			elif elem == String(ward.get("weak", "")):
+				out["mult"] = float(ward.get("weak_mult", 1.5))
+	return out
 
 
 func is_alive() -> bool:
@@ -219,6 +257,17 @@ func has_death_ward() -> bool:
 
 func skill_ready(sid: String) -> bool:
 	return int(cooldowns.get(sid, 0)) <= 0
+
+
+## 자기 차례가 시작될 때: 방어막 기간 줄이기. 다 되면 true
+func tick_ward() -> bool:
+	if ward.is_empty():
+		return false
+	ward_turns -= 1
+	if ward_turns <= 0:
+		ward = {}
+		return true
+	return false
 
 
 func end_turn() -> void:

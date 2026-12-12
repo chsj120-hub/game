@@ -2,8 +2,6 @@ class_name CraftModalBuilder
 extends RefCounted
 ## 제작 · 상위 재료 대체 · 대장간 개량 UI 빌더 (Main.gd 에서 분리).
 
-const SUB_MODE_KO := {"off": "끔(정확한 재료만)", "confirm": "확인(2등급 이상 높은 재료는 묻기)", "auto": "자동"}
-const KIND_KO := {"food": "요리", "medicine": "탕약", "forge": "단조", "mojak": "모작", "material": "재료", "tool": "행장", "capture": "포획구", "specialty": "특산", "daily_custom": "세시", "unpack": "풀기", "repair": "수선", "etc": "기타"}
 
 
 static func open_craft(main) -> void:

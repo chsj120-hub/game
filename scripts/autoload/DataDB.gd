@@ -280,11 +280,6 @@ func heritages_at(node_id: String) -> Array:
 	return out
 
 
-func heritage_at(node_id: String) -> Dictionary:
-	var hid := String(get_row(node_id).get("heritage", ""))
-	return get_row(hid) if hid != "" else {}
-
-
 func instances() -> Array:
 	return table("17_instances.json", "instances")
 
