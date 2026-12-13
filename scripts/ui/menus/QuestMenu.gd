@@ -22,8 +22,25 @@ static func _open_trade(host) -> void:
 
 
 static func _open_quest_board(host, fac: String) -> void:
+	var comms := SideSystems.board_commissions_for(fac)
 	var list := RouteQueue.board_quests(GameState.current_node, fac)
-	var e := [{"text": "%s 추천 의뢰 선별 (주인공 성향 보너스 +15%%)" % FacilitySystem.NAMES.get(fac, fac)}]
+	var e := [{"text": "%s 의뢰 게시판 (반복 청부 · 주인공 성향 보너스 +15%%)" % FacilitySystem.NAMES.get(fac, fac)}]
+	for c in comms:
+		var cid := String(c.get("id", ""))
+		var rec_c := " ★특화(+15%)" if String(c.get("hero_bonus_class", "")) == GameState.class_id else ""
+		var need := int(c.get("need", 1))
+		var prog := int(c.get("progress", 0)) if String(c.get("kind", "")) in ["hunt_bounty", "escort_patrol"] else GameState.count(String(c.get("target_id", "")))
+		var lbl := "[%s] %s%s" % [String(c.get("kind_name", "청부")), String(c.get("title", "")), rec_c]
+		if not bool(c.get("accepted", false)):
+			e.append({"text": lbl, "hint": "수락 · %d냥 · 명성 %d — %s" % [int(c.get("money", 0)), int(c.get("rep", 0)), String(c.get("desc", ""))], "cb": func():
+				SideSystems.accept_commission(cid)
+				_open_quest_board(host, fac)})
+		elif SideSystems.can_complete_commission(c):
+			e.append({"text": "★ [완료 보고] " + lbl, "hint": "보상 수령 +%d냥 · 명성 +%d" % [int(c.get("money", 0)), int(c.get("rep", 0))], "cb": func():
+				SideSystems.complete_commission(cid)
+				_open_quest_board(host, fac)})
+		else:
+			e.append({"text": "[진행 %d/%d] %s" % [mini(prog, need), need, lbl], "hint": String(c.get("desc", ""))})
 	for q in list:
 		var qc: Dictionary = q
 		var rec := " ★추천(+15%)" if RouteQueue.is_hero_recommended(qc) else ""
@@ -33,7 +50,7 @@ static func _open_quest_board(host, fac: String) -> void:
 			"hint": "출발: %s · %s" % [start_nm, RouteQueue.describe(qc.get("route", []))],
 			"cb": func(): RouteQueue.start_quest(qc)
 		})
-	if list.is_empty():
+	if comms.is_empty() and list.is_empty():
 		e.append({"text": "지금 게시판에 새로 올라온 의뢰가 없습니다. (여정 장부 또는 다른 고을을 확인해 보세요)"})
 	host.open_menu("의뢰 게시판", e)
 

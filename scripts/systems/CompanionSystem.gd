@@ -25,6 +25,25 @@ static func tier_of(cid: String) -> int:
 	return int(GameState.companions.get(cid, {}).get("tier", row.get("start_tier", row.get("tier", 1))))
 
 
+## 동료 분류: mortal(필멸자) / spirit_hero(고대 영령) / spirit_myth(수호 신령)
+static func companion_kind(cid: String) -> String:
+	return String(DataDB.get_row(cid).get("companion_kind", "mortal"))
+
+
+static func is_spirit(cid: String) -> bool:
+	return companion_kind(cid) != "mortal"
+
+
+static func kind_badge(cid: String) -> String:
+	match companion_kind(cid):
+		"spirit_hero":
+			return "[고대 영령]"
+		"spirit_myth":
+			return "[수호 신령]"
+		_:
+			return ""
+
+
 ## 지식 가산 = 시작 knowledge_add + knowledge_per_promotion × (현재 등급 − 시작 등급)  → 지식 합 = 현재 등급
 static func knowledge_of(cid: String) -> Dictionary:
 	var row := DataDB.get_row(cid)
@@ -156,6 +175,8 @@ static func daily(_d: int) -> void:
 	var gs := GameState
 	var wage := 0
 	for cid in gs.party:
+		if is_spirit(String(cid)):  # 영령·수호 신령은 일급 없음
+			continue
 		var info: Dictionary = gs.companions.get(cid, {})
 		if info.get("captured", false):
 			var up: Dictionary = DataDB.get_row(String(cid)).get("capture_profile", {}).get("companion_bonuses", {}).get("upkeep", {})

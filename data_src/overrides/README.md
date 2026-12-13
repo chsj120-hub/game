@@ -1,13 +1,5 @@
-# 사람이 고친 값 (overrides)
+# overrides (옛 기록, 2026-12-13 부터 쓰지 않음)
 
-이 폴더의 `*.json`은 파이프라인의 `overrides` 단계가 생성기 결과 **위에** 얹습니다. 초안이나 월드를 다시 만들어도 여기 적은 값은 남습니다.
-`_`로 시작하는 파일(`_applied.json`)은 되돌리기 기록이라 직접 고치지 않습니다.
+`data/*.json`이 단일 원본이 되어 이 폴더의 값은 게임에 자동으로 덧입혀지지 않습니다. 값은 `data/`를 직접 고치고 검사하세요.
 
-```
-python3 tools/overrides.py where 목검                     # 찾기
-python3 tools/overrides.py set eq_w1_mokgeom stats.atk 7   # local.json 에 기록 + 적용
-python3 tools/overrides.py unset eq_w1_mokgeom stats.atk   # 원래 값으로
-python3 tools/overrides.py list
-```
-주제별로 파일을 나눠도 됩니다(`balance_적.json`, `문구_유산.json` …). 파일 이름 순서로 합칩니다.
-자세한 내용: `docs/수정_가이드.md`
+`tools/overrides.py set/unset/apply`는 옛 값으로 `data/`를 덮어쓸 수 있으니 쓰지 않습니다. 고칠 방법: [`docs/수정_가이드.md`](../../docs/수정_가이드.md)

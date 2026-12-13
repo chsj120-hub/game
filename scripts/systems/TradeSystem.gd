@@ -35,7 +35,12 @@ static func _sang_buy() -> float:
 
 static func _sang_sell() -> float:
 	var perk := 0.05 if ("ng_trade_license" in GameState.ng_perks) else 0.0
-	var m := 1.0 + GameState.life_effect("sang", "sell_price") + float(GameState.buff_totals().get("trade_price", 0.0)) + Balance.dev_benefit("sell_bonus", GameState.current_node) + CompanionSystem.post_bonus("sell_bonus") + perk
+	var comp_sang := 0
+	for cid in GameState.party:
+		if int(CompanionSystem.knowledge_of(String(cid)).get("sang", 0)) > 0:
+			comp_sang += 1
+	var comp_bonus := minf(0.12, 0.04 * float(comp_sang))
+	var m := 1.0 + GameState.life_effect("sang", "sell_price") + float(GameState.buff_totals().get("trade_price", 0.0)) + Balance.dev_benefit("sell_bonus", GameState.current_node) + CompanionSystem.post_bonus("sell_bonus") + perk + comp_bonus
 	if GameState.has_life_passive("pas_sang"):
 		m += 0.10
 	return m * float(GameState.class_passive().get("sell_mult", 1.0))
@@ -379,17 +384,24 @@ static func mark_trade_hub_visited(node_id: String) -> void:
 		GameState.visited_trade_hubs[node_id] = true
 
 
+static func prereq_ok(q: Dictionary) -> bool:
+	var pre := String(q.get("prereq_trade", ""))
+	if pre == "":
+		return true
+	return bool(GameState.flags.get("tq_done:" + pre, false)) or String(GameState.trade_cargo.get(pre, "")).begins_with("done")
+
+
 static func trade_quests_here() -> Array:
 	mark_trade_hub_visited(GameState.current_node)
 	return DataDB.table("03_specialties.json", "trade_quests").filter(
-		func(q): return (q["from"] == GameState.current_node and int(q.get("tier", 1)) <= GameState.rank + 1) or q["to"] == GameState.current_node or quest_state(q) == "accepted")
+		func(q): return prereq_ok(q) and ((q["from"] == GameState.current_node and int(q.get("tier", 1)) <= GameState.rank + 1) or q["to"] == GameState.current_node or quest_state(q) == "accepted"))
 
 
 ## 장부 노출용: 직접 방문해 확인한 거점 출발 무역 의뢰 또는 현재 진행 중인 무역 의뢰
 static func known_trade_quests() -> Array:
 	var gs := GameState
 	return DataDB.table("03_specialties.json", "trade_quests").filter(
-		func(q): return quest_state(q) == "accepted" or (gs.visited_trade_hubs.has(String(q.get("from", ""))) and int(q.get("tier", 1)) <= gs.rank + 1))
+		func(q): return prereq_ok(q) and (quest_state(q) == "accepted" or (gs.visited_trade_hubs.has(String(q.get("from", ""))) and int(q.get("tier", 1)) <= gs.rank + 1)))
 
 
 ## 의뢰에 대사가 있으면 재생 (accept · deliver_dialogue — 대사 작성 지침의 줄 형식)
@@ -401,6 +413,9 @@ static func _quest_talk(q: Dictionary, key: String) -> void:
 
 static func accept_trade(q: Dictionary) -> bool:
 	var gs := GameState
+	if not prereq_ok(q):
+		gs.note("선행 교역(%s)을 먼저 마쳐야 수락할 수 있습니다." % String(q.get("prereq_trade", "")))
+		return false
 	if gs.current_node != q["from"]:
 		gs.note("출발지(%s)에서만 수락할 수 있습니다." % DataDB.display_name(String(q["from"])))
 		return false
@@ -436,6 +451,7 @@ static func deliver_trade(q: Dictionary) -> bool:
 	var rep := gs.add_reputation(Balance.quest_reward(int(q.get("tier", 1)), "trade", "rep"), DataDB.region_of_node(String(q["to"])))
 	gs.add_knowledge_xp("sang", int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("trade_complete_sang", 30)))
 	gs.trade_cargo[q["id"]] = "done@%d" % market_cycle_id()
+	gs.flags["tq_done:" + String(q["id"])] = true
 	gs.bump("trade_done")
 	_quest_talk(q, "deliver_dialogue")
 	gs.note("무역 완료: +%d냥, 명성 +%d" % [pay, rep])

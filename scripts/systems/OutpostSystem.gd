@@ -180,6 +180,8 @@ static func send(cid: String, dtype: String, days: int) -> String:
 	var gs := GameState
 	if not has_home() or lv() <= 0:
 		return "거점 도시에 파견소가 있어야 합니다 (객주 → 거점 파견소)"
+	if CompanionSystem.is_spirit(cid):
+		return "영령·신령 동료는 파견소에 보낼 수 없습니다"
 	if not type_open(dtype):
 		return "파견소 단계가 부족합니다"
 	if not (cid in gs.barracks):

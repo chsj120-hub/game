@@ -194,7 +194,7 @@ static func _card(r: Dictionary, bid: String) -> Dictionary:
 
 
 static func material_mult() -> float:
-	var base := 1.0 + GameState.life_effect("gong", "craft_material")
+	var base := 1.0 + GameState.life_effect("gong", "craft_material") - float(GameState.class_passive().get("craft_material_discount", 0.0))
 	if DataDB.node_has_archetype(GameState.current_node, "master_gongbang"):
 		base -= 0.15
 		return maxf(0.4, base)
@@ -277,7 +277,7 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 	if quality <= 0.0:
 		gs.note("단조 실패 — 재료가 상했습니다.")
 		return "실패"
-	var double_p := 0.15 if gs.has_life_passive("pas_gong") else 0.0
+	var double_p := (0.15 if gs.has_life_passive("pas_gong") else 0.0) + float(gs.class_passive().get("craft_double_bonus", 0.0))
 	if DataDB.node_has_archetype(gs.current_node, "master_gongbang"):
 		double_p += 0.10
 	var qty := maxi(1, int(card.get("out_qty", 1))) * (2 if double_p > 0.0 and gs.rng.randf() < double_p else 1)
@@ -291,7 +291,7 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 		for tid in plan.get("take", {}).keys():
 			if String(tid).begins_with("sp_"):
 				sp_cnt += 1
-		var q_add := (0.0 if gap_sum <= 0 else (0.15 if gap_sum == 1 else (0.30 if gap_sum == 2 else 0.45))) + float(sp_cnt) * 0.10
+		var q_add := (0.0 if gap_sum <= 0 else (0.15 if gap_sum == 1 else (0.30 if gap_sum == 2 else 0.45))) + float(sp_cnt) * 0.10 + float(gs.class_passive().get("craft_quality_bonus", 0.0))
 		q_add = minf(0.55, q_add)
 		if extra != "":
 			q_add = minf(0.75, q_add + 0.15 + 0.05 * float(int(DataDB.get_row(extra).get("tier", 1)) - 1))

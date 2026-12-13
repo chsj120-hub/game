@@ -682,7 +682,7 @@ for j in load("29_outpost_jobs.json").get("jobs", []):
 REQ_KEYS = {"rank", "money", "items", "knowledge", "party", "class", "flag", "visited",
             "landmark_unlocked", "landmark_visited", "not_landmark_visited", "archetype_here", "has_archetype"}
 FX_KEYS = {"knowledge_xp", "money", "money_mult", "give", "take", "flag", "reputation", "recruit", "rumor", "unlock_landmark"}
-NPC_ROLES = {"official", "monk", "elder", "soldier", "merchant", "shaman", "scholar", "fisher", "innkeeper", "traveler"}
+NPC_ROLES = {"official", "monk", "elder", "soldier", "merchant", "shaman", "scholar", "fisher", "innkeeper", "traveler", "sejong_spirit"}
 NPC_ROLES |= {r["id"] for r in TOWNSFOLK.get("roles", []) if "id" in r}
 NPC_ROLES |= {p.stem[4:] for p in (ROOT / "assets" / "portraits").glob("npc_*.png")}
 for m in STORY.get("minigames", []):
@@ -759,6 +759,23 @@ for q in STORY.get("quests", []):
         for tk in ("landmark_unlocked", "landmark_visited"):
             if tk in ur and ur[tk] not in lm_by_id:
                 E(f"{w}: unlock_requirements 명소 {ur[tk]} 없음")
+q_by_id_chk = {q["id"]: q for q in STORY.get("quests", []) if "id" in q}
+for q in STORY.get("quests", []):
+    qid = q.get("id", "")
+    w = f"24 퀘스트 {qid}"
+    pq = q.get("avail", {}).get("prereq_quest")
+    if pq:
+        if pq not in q_by_id_chk:
+            E(f"{w}: avail.prereq_quest '{pq}' 없음")
+        elif int(q_by_id_chk[pq].get("min_rank", 1)) > int(q.get("min_rank", 1)):
+            E(f"{w}: 선행 '{pq}'(rank {q_by_id_chk[pq].get('min_rank')}) > 후속(rank {q.get('min_rank')})")
+        seen_c, cur_c = {qid}, pq
+        while cur_c in q_by_id_chk:
+            if cur_c in seen_c:
+                E(f"{w}: prereq_quest 순환 참조 감지 ({cur_c})")
+                break
+            seen_c.add(cur_c)
+            cur_c = q_by_id_chk[cur_c].get("avail", {}).get("prereq_quest")
 for hid, qid in STORY.get("lore_gate", {}).items():
     ref(hid, f"24 lore_gate {hid}", {"heritage"})
     if qid not in qids:
@@ -922,6 +939,77 @@ def check_line(ln, w):
             pat = r"(?<![가-힣])제자(?!리)" if g == "제자" else r"(?<![가-힣])현무(?!암)" if g == "현무" else rf"(?<![가-힣]){re.escape(g)}"
             if re.search(pat, text) and g not in refs and not re.search(rf"{re.escape(g)}[가-힣]{{0,2}}\(", text):
                 W(f"{w}: 어려운 말 '{g}' → '{easy}' 로 바꾸거나 '{g}({easy})' + glossary_refs")
+    check_korean_josa_and_leaks(text, w)
+    if isinstance(hv, dict):
+        for hk, htxt in hv.items():
+            check_korean_josa_and_leaks(str(htxt), f"{w}.{hk}")
+
+
+RE_PAREN_JOSA = re.compile(r"([가-힣])\s*\([^()]+\)(을|를|이|가|은|는|과|와|으로|로)(?=[\s.,!?~…·]|$)")
+RE_QUOTE_JOSA = re.compile(r"([가-힣])([』」》'\"”’])(을|를|이|가|은|는|과|와|으로|로)(?=[\s.,!?~…·]|$)")
+RE_BARE_RO = re.compile(r"([가-힣]{2,})(로)(?=\s+(?:향해|갑시다|가|떠나|돌아|오|내려|올라|건너|향하|나서))")
+RE_BARE_EURO = re.compile(r"([가-힣]{2,})(으로)(?=\s+(?:향해|갑시다|가|떠나|돌아|오|내려|올라|건너|향하|나서))")
+RE_UI_LEAK = re.compile(r"(【(?:전설|전우치|김만덕|박문수|인연)|\(통합\)|\(통합판\)|전승 서사\s*—|[2-5]등급\s*—|동료 영입:|비전 전수:)")
+
+
+def _batchim(ch):
+    code = ord(ch)
+    if code < 0xAC00 or code > 0xD7A3:
+        return None
+    jong = (code - 0xAC00) % 28
+    return (jong != 0, jong == 8)
+
+
+def _josa_mismatch(has_b, is_r, j):
+    if j == "을" and not has_b:
+        return "를"
+    if j == "를" and has_b:
+        return "을"
+    if j == "이" and not has_b:
+        return "가"
+    if j == "가" and has_b:
+        return "이"
+    if j == "은" and not has_b:
+        return "는"
+    if j == "는" and has_b:
+        return "은"
+    if j == "과" and not has_b:
+        return "와"
+    if j == "와" and has_b:
+        return "과"
+    if j == "으로" and (not has_b or is_r):
+        return "로"
+    if j == "로" and (has_b and not is_r):
+        return "으로"
+    return None
+
+
+def check_korean_josa_and_leaks(txt, w):
+    for m in RE_PAREN_JOSA.finditer(txt):
+        b = _batchim(m.group(1))
+        if b:
+            want = _josa_mismatch(b[0], b[1], m.group(2))
+            if want:
+                E(f"{w}: 괄호 앞 '{m.group(1)}' 받침 조사 불일치 '{m.group(0)}' → '{want}'")
+    for m in RE_QUOTE_JOSA.finditer(txt):
+        b = _batchim(m.group(1))
+        if b:
+            want = _josa_mismatch(b[0], b[1], m.group(3))
+            if want:
+                E(f"{w}: 따옴표 앞 '{m.group(1)}' 받침 조사 불일치 '{m.group(0)}' → '{want}'")
+    for m in RE_BARE_RO.finditer(txt):
+        stem = m.group(1)
+        b = _batchim(stem[-1])
+        if b and b[0] and not b[1] and not re.search(r"(?:스스로|실로|참로)$", stem):
+            E(f"{w}: 조사 오기 '{m.group(0)}' → '{stem}으로'")
+    for m in RE_BARE_EURO.finditer(txt):
+        stem = m.group(1)
+        b = _batchim(stem[-1])
+        if b and (not b[0] or b[1]):
+            E(f"{w}: 조사 오기 '{m.group(0)}' → '{stem}로'")
+    lm = RE_UI_LEAK.search(txt)
+    if lm:
+        E(f"{w}: 대사 내 UI/메타 표기 누출 '{lm.group(1)}'")
 
 
 def check_situational(src, w):
@@ -1148,6 +1236,7 @@ for bn in ROAD.get("banter", []):
             E(f"{w}: 권역 {rg} 없음")
     for nd in bn.get("nodes", []):
         ref(nd, w, {"nodes"})
+    check_korean_josa_and_leaks(str(bn.get("text", "")), w)
 
 # ================================================================ 28 오디오 카탈로그
 for sec in ("bgm", "sfx"):

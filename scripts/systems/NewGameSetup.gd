@@ -98,6 +98,8 @@ static func new_game(cls: String, scenario := "") -> void:
 	GameState.ng_perks = []
 	GameState.legacy_items = {}
 	GameState.visited_trade_hubs = {}
+	GameState.board_commissions = []
+	GameState.board_refresh_day = 0
 	var cls_skills: Array = c.get("skills", [])
 	GameState.equipped_active_skills = []
 	for i in range(1, cls_skills.size()):

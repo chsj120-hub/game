@@ -860,9 +860,9 @@ def main():
     ok_all = True
     groups = []
     if args.tier in ("4", "all"):
-        groups.append(("4등급 권역보스 — 클러치 빅토리 (Rank 3)", ["en_bulgasari", "en_imugi", "en_jirisan_sanshin"], scenarios, "A", ("B", "D")))
+        groups.append(("4등급 권역보스 — 클러치 빅토리 (Rank 3)", ["en_bulgasari", "en_imugi", "en_jirisan_sanshin", "en_boss_baekdu_cheongryong"], scenarios, "A", ("B", "D")))
     if args.tier in ("5", "all"):
-        groups.append(("5등급 신화보스 (Rank 5)", ["en_arang", "en_heukryong", "en_yeokcheon", "en_boss_jeju_seolmundae"], scenarios_t5, "F", ("H",)))
+        groups.append(("5등급 신화보스 (Rank 5)", ["en_arang", "en_heukryong", "en_yeokcheon", "en_boss_jeju_seolmundae", "en_samhan_imperial_dragon"], scenarios_t5, "F", ("H",)))
     for title, bosses, fn, main_key, fail_keys in groups:
         print(f"\n══ {title}   (판정: 3클래스 평균 — 개별 클래스 편차는 상성 카운터로 허용)")
         jobs, keys = [], []

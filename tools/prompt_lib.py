@@ -143,7 +143,7 @@ COMPANION_COSTUME = {
     "신사임당": "noblewoman", "허준": "civil_official", "이제마": "scholar", "채규서": "civil_official", "정약종": "scholar",
     "을지문덕": "goguryeo", "연개소문": "goguryeo", "계백": "baekje", "강림도령": "underworld", "뱃사공": "boatman",
     "사명대사": "monk", "원효대사": "silla_monk", "의상대사": "silla_monk", "서산대사(휴정)": "monk", "보조국사 지눌": "monk",
-    "바리공주": "princess_myth", "전우치": "dosa", "홍길동": "outlaw", "처용(處容)": "cheoyong",
+    "바리공주": "princess_myth", "전우치": "dosa", "토정 이지함": "scholar", "홍길동": "outlaw", "처용(處容)": "cheoyong",
     "대장장이": "laborer", "백정": "laborer", "약초꾼": "laborer", "옹기장이": "laborer", "보부상(부상)": "merchant", "역졸(마부)": "laborer",
     "산포수": "hunter", "짚신장이": "laborer", "주모": "innkeeper", "시골 훈장": "scholar", "뗏목사공": "boatman", "채석 광부": "laborer",
     "옻칠장": "laborer", "한지장이": "laborer", "석공(석수)": "laborer",
@@ -153,7 +153,7 @@ COMPANION_COSTUME = {
     "탐라 심방": "shaman",
     # 퀘스트팩(2026-12-05)
     "견훤": "silla", "도선국사": "silla_monk", "온달 & 평강공주": "goguryeo", "중봉 조헌": "scholar", "퇴계 이황": "scholar",
-    "김유신": "silla", "율곡 이이": "scholar", "세종대왕": "king", "북방 개척 명장 김종서": "military",
+    "김유신": "silla", "율곡 이이": "scholar", "세종대왕": "king", "정인지": "civil_official", "난계 박연": "scholar", "북방 개척 명장 김종서": "military",
 }
 HERO_COSTUME = {"cls_eosa": "eosa", "cls_merchant": "merchant", "cls_dosa": "dosa"}
 

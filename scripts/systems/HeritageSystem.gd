@@ -120,7 +120,7 @@ static func visit(her_id: String, ok: bool) -> String:
 	gs.heritage_state[her_id] = "pending"
 	gs.add_item(String(her["reward"]))
 	var disc := Balance.heritage_reward(her, "discover", "", gs.rank, gs.party_knowledge(), gs.rng)
-	disc = int(round(float(disc) * (1.0 + CompanionSystem.post_bonus("heritage_rep"))))
+	disc = int(round(float(disc) * (1.0 + CompanionSystem.post_bonus("heritage_rep")) * float(gs.class_passive().get("heritage_discover_rep_mult", 1.0))))
 	var dg := gs.add_reputation(disc, String(her["region"]))
 	for cid in gs.party:
 		CompanionSystem.add_bond(String(cid), 4, "유산 답사")

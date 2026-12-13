@@ -59,7 +59,7 @@ static func actions(fac: String) -> Array:
 				"hint": "Rank %d 심사 가능" % (gs.rank + 1) if pa else "명성 %d/%d" % [gs.reputation, Balance.rank_threshold(mini(gs.rank + 1, Balance.max_rank()))]})
 			out.append({"id": "heritage_pending", "text": "유물 봉납", "hint": "가진 유물 %d점" % HeritageSystem.pending().size()})
 			out.append({"id": "gwana_doc", "text": "조정 공문 수령(전령 퀘스트)", "hint": "권역 내 2노드"})
-			out.append({"id": "quest_board", "text": "관아 의뢰 게시판 (추천 선별)", "hint": "%d건" % RouteQueue.board_quests(gs.current_node, "gwana").size()})
+			out.append({"id": "quest_board", "text": "관아 의뢰 게시판 (추천·청부)", "hint": "%d건" % (RouteQueue.board_quests(gs.current_node, "gwana").size() + SideSystems.board_commissions_for("gwana").size())})
 			out.append({"id": "bounty_board", "text": "포도청 현상수배지", "hint": "%d건" % gs.bounties.size()})
 			out.append({"id": "takbon", "text": "대동여지도 판목 탁본 인출", "hint": SideSystems.takbon_can()})
 			out.append({"id": "seasonal", "text": "세시풍속 참여 (%s)" % gs.solar_term(), "hint": SideSystems.seasonal_available()})
@@ -67,7 +67,7 @@ static func actions(fac: String) -> Array:
 				out.append({"id": "retire_cycle", "text": "★ 여정 마감 · 다음 회차 계승", "hint": "가보·점수 승계"})
 		"jumak":
 			out.append({"id": "rumor", "text": "주막 손님에게 소문 듣기", "hint": "1시간 · 소문 %d/%d" % [RouteQueue.active_rumor_count(), RouteQueue.max_rumor_active()]})
-			out.append({"id": "quest_board", "text": "주막 의뢰 게시판 (추천 선별)", "hint": "%d건" % RouteQueue.board_quests(gs.current_node, "jumak").size()})
+			out.append({"id": "quest_board", "text": "주막 의뢰 게시판 (추천·청부)", "hint": "%d건" % (RouteQueue.board_quests(gs.current_node, "jumak").size() + SideSystems.board_commissions_for("jumak").size())})
 			out.append({"id": "inn", "text": "온돌방 숙박(피로 완전 회복)", "hint": "여정 자동 기록" if gs.can_save_here() == "" else ""})
 			var se := gs.can_save_here()
 			out.append({"id": "save", "text": "여정 기록(저장)", "disabled": se != "", "hint": se})
@@ -104,7 +104,7 @@ static func actions(fac: String) -> Array:
 			out.append({"id": "shop", "text": "물건 사기", "hint": "5일 주기 갱신"})
 			out.append({"id": "sell", "text": "물건 팔기", "hint": "원산지에서 멀수록 비싸게"})
 			out.append({"id": "trade", "text": "무역 의뢰", "hint": ""})
-			out.append({"id": "quest_board", "text": "장터 의뢰 게시판 (추천 선별)", "hint": "%d건" % RouteQueue.board_quests(gs.current_node, "market").size()})
+			out.append({"id": "quest_board", "text": "장터 의뢰 게시판 (추천·청부)", "hint": "%d건" % (RouteQueue.board_quests(gs.current_node, "market").size() + SideSystems.board_commissions_for("market").size())})
 			if fac == "market" and String(DataDB.get_row(gs.current_node).get("type", "")) == "city":
 				var perf_used2 := _used_today("city_perform")
 				out.append({"id": "city_perform", "text": "장터 풍류 공연 (일 1회)", "disabled": perf_used2,

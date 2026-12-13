@@ -323,7 +323,7 @@
   },
   {
    "id": "sk_juc_firetalisman",
-   "name": "화룡 부적",
+   "name": "토정 화괘술",
    "owner": "companion",
    "target": "enemy",
    "ap_cost": 2,
@@ -331,11 +331,11 @@
    "element": "fire",
    "affinity": "seon",
    "cooldown": 0,
-   "desc": "적 1명에게 위력 1.60 타격. (2AP)"
+   "desc": "주역 화괘(火卦)의 기운을 일으켜 적 1명에게 위력 1.60 타격. (2AP)"
   },
   {
    "id": "sk_juc_hex",
-   "name": "둔갑 천문",
+   "name": "천문 상수진",
    "owner": "companion",
    "target": "enemy",
    "ap_cost": 2,
@@ -349,7 +349,7 @@
     },
     "buff_turns": 3
    },
-   "desc": "3턴 적 방어 -20%. (2AP · 대기 3턴)"
+   "desc": "별자리와 괘상으로 적의 허점을 꿰뚫어 3턴 적 방어 -20%. (2AP · 대기 3턴)"
   },
   {
    "id": "sk_nsg_fengshui",
@@ -3666,19 +3666,18 @@
   },
   {
    "id": "sk_sejong_hunmin",
-   "name": "훈민정음 반포",
+   "name": "훈민정음 해례",
    "owner": "companion",
    "target": "allies",
    "ap_cost": 3,
-   "power": 0.0,
+   "power": 0,
    "element": "weapon",
    "affinity": "weapon",
    "cooldown": 4,
    "effects": {
     "heal_pct": 0.18
    },
-   "generated": "override",
-   "desc": "아군 전체 체력 18% 회복. (3AP · 대기 4턴)"
+   "desc": "정음의 이치로 아군 전체 체력 18% 회복. (3AP · 대기 4턴)"
   },
   {
    "id": "sk_kimjongseo_sixforts",
@@ -6208,6 +6207,508 @@
    "grade": 55,
    "gear_only": true,
    "generated": "override"
+  },
+  {
+   "id": "sk_jeonginji_gyeongyeon",
+   "name": "집현전 경연",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0,
+   "element": "weapon",
+   "affinity": "weapon",
+   "cooldown": 3,
+   "effects": {
+    "buff": {
+     "atk_pct": 0.15,
+     "def_pct": 0.15
+    },
+    "buff_turns": 3
+   },
+   "desc": "경연의 가르침으로 3턴 아군 전체 공격 +15%, 방어 +15%. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_sejong",
+   "name": "해례 정음진",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "holy",
+   "affinity": "yu",
+   "cooldown": 4,
+   "effects": {
+    "heal_pct": 0.25,
+    "buff": {
+     "atk_pct": 0.15
+    },
+    "buff_turns": 3
+   },
+   "desc": "[각성] 백성을 가르치던 큰 뜻이 깃들어 아군 전체 체력 25% 회복, 3턴 공격 +15%. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_pakyeon_pyeongyeong",
+   "name": "편경 정음",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0,
+   "element": "metal",
+   "affinity": "yu",
+   "cooldown": 3,
+   "effects": {
+    "buff": {
+     "speed_pct": 0.2
+    },
+    "buff_turns": 3
+   },
+   "desc": "맑은 옥경 소리로 3턴 아군 전체 속도 +20%. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_pakyeon_aak",
+   "name": "아악 천지조화",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 2,
+   "power": 0.85,
+   "element": "metal",
+   "affinity": "yu",
+   "cooldown": 3,
+   "effects": {
+    "debuff": {
+     "atk_pct": -0.15
+    },
+    "buff_turns": 3,
+    "party_heal_pct": 0.1
+   },
+   "desc": "예악의 선율로 적 전체 위력 0.85 타격·공격 -15%·아군 체력 10% 회복. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_pakyeon",
+   "name": "황종율관 대합주",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "metal",
+   "affinity": "yu",
+   "cooldown": 4,
+   "effects": {
+    "buff": {
+     "atk_pct": 0.18,
+     "speed_pct": 0.2
+    },
+    "buff_turns": 3
+   },
+   "desc": "[각성] 천지의 음률을 맞춘 대합주로 3턴 아군 전체 공격 +18%, 속도 +20%. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_c24_yeosujang",
+   "name": "여수장 우중문 시",
+   "owner": "companion",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.35,
+   "element": "water",
+   "affinity": "seon",
+   "cooldown": 3,
+   "effects": {
+    "debuff": {
+     "def_pct": -0.25
+    },
+    "buff_turns": 3
+   },
+   "desc": "허를 찌르는 병법 시구로 적 1명 위력 1.35 타격 및 3턴 방어 -25%. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_c24",
+   "name": "살수 청천 대홍수",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.25,
+   "element": "water",
+   "affinity": "seon",
+   "cooldown": 4,
+   "effects": {
+    "gauge_push": 250
+   },
+   "desc": "[각성] 영령의 수공으로 적 전체 위력 1.25 타격 및 행동 게이지 -250. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_c25_iron_will",
+   "name": "천리장성 호령",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0,
+   "element": "metal",
+   "affinity": "seon",
+   "cooldown": 3,
+   "effects": {
+    "buff": {
+     "atk_pct": 0.18
+    },
+    "buff_turns": 3
+   },
+   "desc": "고구려 기개로 3턴 아군 전체 공격 +18%. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_c25",
+   "name": "막리지 오검 연쇄",
+   "owner": "companion",
+   "target": "enemy",
+   "ap_cost": 3,
+   "power": 2.1,
+   "element": "metal",
+   "affinity": "seon",
+   "cooldown": 4,
+   "effects": {
+    "def_ignore": 0.35
+   },
+   "desc": "[각성] 다섯 비도가 영령과 함께 내리꽂혀 위력 2.10 타격(방어 35% 관통). (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_c26_gyeolsa",
+   "name": "결사 항전",
+   "owner": "companion",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.75,
+   "element": "wood",
+   "affinity": "seon",
+   "cooldown": 2,
+   "effects": {
+    "def_ignore": 0.25
+   },
+   "desc": "물러서지 않는 검격으로 적 1명 위력 1.75 타격(방어 25% 관통). (2AP · 대기 2턴)"
+  },
+  {
+   "id": "sk_awk_c26",
+   "name": "황산벌 불멸의 기개",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.3,
+   "element": "wood",
+   "affinity": "seon",
+   "cooldown": 4,
+   "effects": {
+    "buff": {
+     "atk_pct": 0.15,
+     "def_pct": 0.15
+    },
+    "buff_turns": 3
+   },
+   "desc": "[각성] 백제 결사대의 기백이 깃들어 적 전체 1.30 타격, 3턴 아군 공·방 +15%. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_kimyushin_faith",
+   "name": "화랑 세속오계",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0,
+   "element": "fire",
+   "affinity": "yu",
+   "cooldown": 3,
+   "effects": {
+    "buff": {
+     "atk_pct": 0.14,
+     "speed_pct": 0.12
+    },
+    "buff_turns": 3
+   },
+   "desc": "화랑의 신의로 3턴 아군 전체 공격 +14%, 속도 +12%. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_kimyushin",
+   "name": "삼한 통일 대검무",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.35,
+   "element": "fire",
+   "affinity": "yu",
+   "cooldown": 4,
+   "effects": {
+    "def_ignore": 0.25
+   },
+   "desc": "[각성] 용화향도 영령의 검무로 적 전체 위력 1.35 타격(방어 25% 관통). (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_ondal_pyeonggang",
+   "name": "평강 병법 보좌",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0,
+   "element": "earth",
+   "affinity": "yu",
+   "cooldown": 3,
+   "effects": {
+    "buff": {
+     "def_pct": 0.22
+    },
+    "buff_turns": 3,
+    "heal_pct": 0.12
+   },
+   "desc": "아단성 합심으로 3턴 아군 방어 +22%, 체력 12% 회복. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_ondal",
+   "name": "아단성 불굴 수호",
+   "owner": "companion",
+   "target": "self",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "earth",
+   "affinity": "yu",
+   "cooldown": 4,
+   "effects": {
+    "taunt_turns": 3,
+    "buff": {
+     "def_pct": 0.4
+    },
+    "buff_turns": 3,
+    "party_heal_pct": 0.15
+   },
+   "desc": "[각성] 성벽의 영령이 강림해 3턴 도발·방어 +40%, 아군 전체 체력 15% 회복. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_gyeonhwon_assault",
+   "name": "완산주 맹습",
+   "owner": "companion",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.65,
+   "element": "earth",
+   "affinity": "seon",
+   "cooldown": 2,
+   "effects": {
+    "status": {
+     "id": "bleed",
+     "chance": 0.7,
+     "turns": 3
+    }
+   },
+   "desc": "호랑이 같은 기세로 적 1명 위력 1.65 타격, 70% 출혈 3턴. (2AP · 대기 2턴)"
+  },
+  {
+   "id": "sk_awk_gyeonhwon",
+   "name": "패왕 진천동지",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.3,
+   "element": "earth",
+   "affinity": "seon",
+   "cooldown": 4,
+   "effects": {
+    "debuff": {
+     "atk_pct": -0.18,
+     "def_pct": -0.18
+    },
+    "buff_turns": 3
+   },
+   "desc": "[각성] 후백제 패왕의 기운으로 적 전체 위력 1.30 타격 및 3턴 공·방 -18%. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_c30_hwajaeng",
+   "name": "화쟁의 노래",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0,
+   "element": "holy",
+   "affinity": "bul",
+   "cooldown": 3,
+   "effects": {
+    "heal_pct": 0.2,
+    "cleanse": true
+   },
+   "desc": "원효의 화쟁 염원으로 아군 전체 체력 20% 회복 및 상태이상 정화. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_c30",
+   "name": "무애 대각성",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "holy",
+   "affinity": "bul",
+   "cooldown": 4,
+   "effects": {
+    "heal_pct": 0.25,
+    "cleanse": true,
+    "buff": {
+     "res_all": 0.2
+    },
+    "buff_turns": 3
+   },
+   "desc": "[각성] 모든 얽매임을 풀어 아군 체력 25% 회복·정화 및 3턴 내성 +20%. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_c31_buseok",
+   "name": "부석 선묘 가호",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0,
+   "element": "holy",
+   "affinity": "bul",
+   "cooldown": 3,
+   "effects": {
+    "buff": {
+     "def_pct": 0.25,
+     "res_all": 0.15
+    },
+    "buff_turns": 3
+   },
+   "desc": "뜬 바위의 가호로 3턴 아군 방어 +25%, 내성 +15%. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_c31",
+   "name": "해동 화엄 큰결계",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "holy",
+   "affinity": "bul",
+   "cooldown": 4,
+   "effects": {
+    "buff": {
+     "def_pct": 0.3,
+     "res_all": 0.25
+    },
+    "buff_turns": 3,
+    "heal_pct": 0.18
+   },
+   "desc": "[각성] 법계도 빛이 퍼져 3턴 아군 방어 +30%·내성 +25%, 체력 18% 회복. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_doseon_jigi",
+   "name": "산천 지기 조율",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0,
+   "element": "wood",
+   "affinity": "bul",
+   "cooldown": 3,
+   "effects": {
+    "gauge_boost": 200,
+    "heal_pct": 0.15
+   },
+   "desc": "땅의 맥을 짚어 아군 전체 행동 게이지 +200, 체력 15% 회복. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_doseon",
+   "name": "비보 산천 대진",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.15,
+   "element": "wood",
+   "affinity": "bul",
+   "cooldown": 4,
+   "effects": {
+    "debuff": {
+     "speed_pct": -0.2,
+     "def_pct": -0.2
+    },
+    "buff_turns": 3,
+    "party_heal_pct": 0.15
+   },
+   "desc": "[각성] 산천비기의 진법으로 적 전체 1.15 타격·속도/방어 -20% 및 아군 15% 회복. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_c33_gongjeok",
+   "name": "조계 정혜 선풍",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0,
+   "element": "holy",
+   "affinity": "bul",
+   "cooldown": 3,
+   "effects": {
+    "cleanse": true,
+    "buff": {
+     "res_all": 0.18,
+     "atk_pct": 0.12
+    },
+    "buff_turns": 3
+   },
+   "desc": "맑은 선풍으로 상태이상 정화 및 3턴 아군 내성 +18%·공격 +12%. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_c33",
+   "name": "목조삼존 큰자비",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "holy",
+   "affinity": "bul",
+   "cooldown": 4,
+   "effects": {
+    "heal_pct": 0.32,
+    "cleanse": true
+   },
+   "desc": "[각성] 정혜쌍수의 큰 자비로 아군 전체 체력 32% 회복 및 상태이상 완전 정화. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_c27_judgment",
+   "name": "명부 판결",
+   "owner": "companion",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.65,
+   "element": "yin",
+   "affinity": "seon",
+   "cooldown": 2,
+   "effects": {
+    "def_ignore": 0.4
+   },
+   "desc": "명부의 저승 칼날로 적 1명 위력 1.65 타격(방어 40% 관통). (2AP · 대기 2턴)"
+  },
+  {
+   "id": "sk_awk_c27",
+   "name": "저승차사 혼백 심판",
+   "owner": "companion",
+   "target": "enemy",
+   "ap_cost": 3,
+   "power": 2.25,
+   "element": "yin",
+   "affinity": "seon",
+   "cooldown": 4,
+   "effects": {
+    "def_ignore": 0.45,
+    "gauge_push": 300
+   },
+   "desc": "[각성] 차사의 신령한 심판으로 적 1명 위력 2.25 타격(방어 45% 관통, 게이지 -300). (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_c37_yeoksin",
+   "name": "역신 퇴치 홍포",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0,
+   "element": "holy",
+   "affinity": "seon",
+   "cooldown": 3,
+   "effects": {
+    "cleanse": true,
+    "buff": {
+     "res_all": 0.22
+    },
+    "buff_turns": 3
+   },
+   "desc": "벽사 가무로 아군 전체 상태이상을 씻고 3턴 내성 +22%. (2AP · 대기 3턴)"
   }
  ]
 }

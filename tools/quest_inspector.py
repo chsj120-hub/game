@@ -793,16 +793,71 @@ def build_html() -> None:
     print(f"quest_inspector built: {OUT_HTML} (quests={len(ds['quests'])}, mains={len(ds['mains'])}, events={len(ds['events'])}, comps={len(ds['companions'])}, trades={len(ds['trades'])}, art={len(ds['art'])})")
 
 
+def _apply_inspector_edits() -> int:
+    if not EDITS_PATH.exists():
+        return 0
+    edits = json.loads(EDITS_PATH.read_text(encoding="utf-8"))
+    n_applied = 0
+    story_path = DATA / "24_story.json"
+    st = json.loads(story_path.read_text(encoding="utf-8"))
+    qmap = {str(q["id"]): q for q in st.get("quests", [])}
+    nmap = st.get("narratives", {})
+    for qid, patch in edits.get("quests", {}).items():
+        if qid in qmap:
+            for k in ("name", "summary"):
+                if k in patch:
+                    qmap[qid][k] = patch[k]
+                    n_applied += 1
+    for nid, secs in edits.get("narratives", {}).items():
+        if nid not in nmap:
+            continue
+        nar = nmap[nid]
+        for skey, lpatches in secs.items():
+            target_lines = None
+            if skey in ("intro", "outro") and isinstance(nar.get(skey), dict):
+                target_lines = nar[skey].get("lines")
+            elif skey.startswith("step:") and isinstance(nar.get("steps"), list):
+                idx = int(skey.split(":")[1])
+                if 0 <= idx < len(nar["steps"]) and isinstance(nar["steps"][idx], dict):
+                    target_lines = nar["steps"][idx].get("lines")
+            elif ":" in skey:
+                cat, sub = skey.split(":", 1)
+                if isinstance(nar.get(cat), dict) and isinstance(nar[cat].get(sub), dict):
+                    target_lines = nar[cat][sub].get("lines")
+            if not isinstance(target_lines, list):
+                continue
+            for lidx_s, lp in lpatches.items():
+                lidx = int(lidx_s)
+                if 0 <= lidx < len(target_lines) and isinstance(target_lines[lidx], dict):
+                    ln = target_lines[lidx]
+                    for f in ("text", "emotion", "hero_variants"):
+                        if f in lp:
+                            ln[f] = lp[f]
+                    if "sfx" in lp or "illust_sfx" in lp:
+                        rc = ln.setdefault("reaction", {})
+                        if "sfx" in lp:
+                            if lp["sfx"]:
+                                rc["sfx"] = lp["sfx"]
+                            else:
+                                rc.pop("sfx", None)
+                        if "illust_sfx" in lp:
+                            if lp["illust_sfx"]:
+                                rc["illust_sfx"] = lp["illust_sfx"]
+                            else:
+                                rc.pop("illust_sfx", None)
+                    n_applied += 1
+    if n_applied:
+        story_path.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return n_applied
+
+
 def apply_edits() -> int:
     if not EDITS_PATH.exists():
         print(f"No edits file at {EDITS_PATH}")
         return 0
-    sys.path.insert(0, str(ROOT / "tools"))
-    import phase_v_systems
-    n = phase_v_systems.apply_inspector_edits()
-    subprocess.run([sys.executable, str(ROOT / "tools" / "data_guard.py"), "snapshot"], cwd=ROOT, check=False)
+    n = _apply_inspector_edits()
     build_html()
-    print(f"Applied {n} edit fields and updated snapshot.")
+    print(f"Applied {n} edit fields.")
     return n
 
 

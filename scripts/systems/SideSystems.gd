@@ -20,10 +20,13 @@ static func _search_params() -> Dictionary:
 	var cfg: Dictionary = _fac().get("search", {})
 	var sa := int(gs.party_knowledge().get("sa", 0))
 	var radius_li := float(cfg.get("radius_li", 15)) + float(cfg.get("radius_li_per_sa", 3)) * sa
+	var h_bonus := float(gs.class_passive().get("heritage_search_bonus", 0.0))
+	if h_bonus > 0.0:
+		radius_li += 3.0
 	for id in gs.life_gear.values():
 		radius_li += float(DataDB.skill(String(DataDB.get_row(id).get("skill", ""))).get("effects", {}).get("field_search_radius_li", 0))
 	return {"radius_li": radius_li, "ppl": float(DataDB.docs.get("regions.json", {}).get("px_per_li", 20.0)),
-		"chance": float(cfg.get("detect_chance", 0.55)) + float(cfg.get("detect_per_sa", 0.05)) * sa, "hours": float(cfg.get("hours", 1))}
+		"chance": float(cfg.get("detect_chance", 0.55)) + float(cfg.get("detect_per_sa", 0.05)) * sa + h_bonus, "hours": float(cfg.get("hours", 1))}
 
 
 ## 현재 노드 주변 은닉지 중 skill 로 찾을 수 있는 것을 확률 판정해 발견
@@ -111,7 +114,8 @@ static func gather() -> Array:
 	if gs.season() == 3:  # 겨울엔 구황·세시 채집 위주
 		pool = pool.filter(func(id): return DataDB.sheet_of(id) == "04_food_staples.json:foods" or String(DataDB.get_row(String(id)).get("kind", "")) == "daily_gather")
 	var y: Array = cfg.get("yield", [1, 3])
-	var n := int(round(gs.rng.randi_range(int(y[0]), int(y[1])) * (1.0 + gs.life_effect("nong", "gather_yield"))))
+	var g_bonus := 1.0 + gs.life_effect("nong", "gather_yield") + float(gs.class_passive().get("gather_yield_bonus", 0.0))
+	var n := int(round(gs.rng.randi_range(int(y[0]), int(y[1])) * g_bonus))
 	if gs.has_life_passive("pas_nong") and gs.rng.randf() < 0.2:
 		n *= 2
 	var got := []
@@ -325,6 +329,215 @@ static func on_kill(enemy_id: String) -> void:
 	for b in gs.bounties:
 		if b["enemy"] == enemy_id and not b.get("done", false):
 			b["killed"] = int(b["killed"]) + 1
+	var e_tier := int(DataDB.get_row(enemy_id).get("tier", 1))
+	for c in gs.board_commissions:
+		if String(c.get("kind", "")) == "hunt_bounty" and bool(c.get("accepted", false)) and not bool(c.get("done", false)):
+			if String(c.get("target_id", "")) == enemy_id or e_tier >= int(c.get("target_tier", 1)):
+				c["progress"] = mini(int(c.get("need", 1)), int(c.get("progress", 0)) + 1)
+
+
+static func on_visit_node(node_id: String) -> void:
+	var gs := GameState
+	for c in gs.board_commissions:
+		if String(c.get("kind", "")) == "escort_patrol" and bool(c.get("accepted", false)) and not bool(c.get("done", false)):
+			if String(c.get("target_id", "")) == node_id:
+				c["progress"] = int(c.get("need", 1))
+				gs.note("【순찰 완료】 %s 순찰 확인 — 관아 게시판에서 보고하세요." % DataDB.display_name(node_id))
+
+
+static func _make_commission(board: String, kind: String, cfg: Dictionary, seq: int) -> Dictionary:
+	var gs := GameState
+	var reg := gs.current_region
+	var tdef: Dictionary = cfg.get("types", {}).get(kind, {})
+	var target_id := ""
+	var target_tier := 1
+	var need := 1
+	var title := ""
+	var desc := ""
+	match kind:
+		"hunt_bounty":
+			var pool := DataDB.table("12_enemies.json", "enemies").filter(func(e): return int(e.get("boss_tier", 0)) == 0 and int(e.get("tier", 1)) <= gs.rank + 1)
+			var row: Dictionary = pool[gs.rng.randi_range(0, pool.size() - 1)] if not pool.is_empty() else DataDB.get_row("en_bandit")
+			target_id = String(row.get("id", "en_bandit"))
+			target_tier = int(row.get("tier", 1))
+			need = gs.rng.randi_range(1, 3)
+			title = "%s 토벌 ×%d" % [String(row.get("name", target_id)), need]
+			desc = "인근을 어지럽히는 %s %d마리를 제압하십시오." % [String(row.get("name", target_id)), need]
+		"escort_patrol":
+			var npool := DataDB.nodes_in(reg).filter(func(n): return String(n.get("id", "")) != gs.current_node and not bool(n.get("hidden", false)))
+			if npool.is_empty():
+				for adj in DataDB.adjacent(reg):
+					for n2 in DataDB.nodes_in(String(adj)):
+						if not bool(n2.get("hidden", false)):
+							npool.append(n2)
+			var nrow: Dictionary = npool[gs.rng.randi_range(0, npool.size() - 1)] if not npool.is_empty() else DataDB.get_row(gs.current_node)
+			target_id = String(nrow.get("id", gs.current_node))
+			target_tier = maxi(1, gs.rank)
+			need = 1
+			title = "%s 일대 순찰" % String(nrow.get("name", target_id))
+			desc = "%s까지 직접 들러 치안과 민심을 살핀 뒤 복명하십시오." % String(nrow.get("name", target_id))
+		"official_supply":
+			var mpool := DataDB.table("05_materials.json", "materials").filter(func(m): return int(m.get("tier", 1)) <= gs.rank + 1)
+			var mrow: Dictionary = mpool[gs.rng.randi_range(0, mpool.size() - 1)] if not mpool.is_empty() else DataDB.get_row("mat_iron")
+			target_id = String(mrow.get("id", "mat_iron"))
+			target_tier = int(mrow.get("tier", 1))
+			need = gs.rng.randi_range(2, 4)
+			title = "%s ×%d 관수 납품" % [String(mrow.get("name", target_id)), need]
+			desc = "관아 창고에 필요한 %s %d개를 조달하십시오." % [String(mrow.get("name", target_id)), need]
+		"gather_herb":
+			var hpool := DataDB.table("10_herbs.json", "herbs").filter(func(h): return int(h.get("tier", 1)) <= gs.rank + 1)
+			var hrow: Dictionary = hpool[gs.rng.randi_range(0, hpool.size() - 1)] if not hpool.is_empty() else DataDB.get_row("herb_mugwort")
+			target_id = String(hrow.get("id", "herb_mugwort"))
+			target_tier = int(hrow.get("tier", 1))
+			need = gs.rng.randi_range(2, 4)
+			title = "%s ×%d 채집 납품" % [String(hrow.get("name", target_id)), need]
+			desc = "약방과 주막에서 급히 찾는 %s %d개를 채집해 오십시오." % [String(hrow.get("name", target_id)), need]
+		"cook_brew":
+			var cpool := []
+			for fr in DataDB.table("11_food_recipes.json", "recipes"):
+				if int(fr.get("tier", 1)) <= gs.rank + 1:
+					cpool.append(fr)
+			for hr in DataDB.table("09_herbal_recipes.json", "recipes"):
+				if int(hr.get("tier", 1)) <= gs.rank + 1:
+					cpool.append(hr)
+			var crow: Dictionary = cpool[gs.rng.randi_range(0, cpool.size() - 1)] if not cpool.is_empty() else DataDB.table("11_food_recipes.json", "recipes")[0]
+			target_id = String(crow.get("id", "fd_gukbap"))
+			target_tier = int(crow.get("tier", 1))
+			need = gs.rng.randi_range(1, 2)
+			title = "%s ×%d 조리·달임 납품" % [String(crow.get("name", target_id)), need]
+			desc = "손님들과 일행 몫으로 %s %d개를 만들어 주막에 납품하십시오." % [String(crow.get("name", target_id)), need]
+		"hunt_game":
+			var gpool := DataDB.table("04_food_staples.json", "foods").filter(func(f): return String(f.get("kind", "")) in ["meat", "forage"] and int(f.get("tier", 1)) <= gs.rank + 1)
+			var grow: Dictionary = gpool[gs.rng.randi_range(0, gpool.size() - 1)] if not gpool.is_empty() else DataDB.get_row("food_hare")
+			target_id = String(grow.get("id", "food_hare"))
+			target_tier = int(grow.get("tier", 1))
+			need = gs.rng.randi_range(1, 3)
+			title = "%s ×%d 수렵·채취 납품" % [String(grow.get("name", target_id)), need]
+			desc = "주막 부엌에 쓸 신선한 %s %d개를 구해 오십시오." % [String(grow.get("name", target_id)), need]
+		"craft_order":
+			var opool := DataDB.table("08_capture_tools.json", "tools").filter(func(t): return int(t.get("tier", 1)) <= gs.rank + 1)
+			var orow: Dictionary = opool[gs.rng.randi_range(0, opool.size() - 1)] if not opool.is_empty() else DataDB.get_row("cap_yu_1")
+			target_id = String(orow.get("id", "cap_yu_1"))
+			target_tier = int(orow.get("tier", 1))
+			need = 1
+			title = "%s 제작 납품" % String(orow.get("name", target_id))
+			desc = "장터에서 주문이 들어온 %s 1점을 직접 만들어 전하십시오." % String(orow.get("name", target_id))
+		"local_trade":
+			var adj_regs := DataDB.adjacent(reg)
+			var spool := DataDB.table("03_specialties.json", "specialties").filter(func(s): return String(s.get("kind", "")) != "crafted" and int(s.get("tier", 1)) <= gs.rank + 1 and (adj_regs.is_empty() or String(s.get("region", "")) in adj_regs))
+			if spool.is_empty():
+				spool = DataDB.table("03_specialties.json", "specialties").filter(func(s): return String(s.get("kind", "")) != "crafted" and int(s.get("tier", 1)) <= gs.rank + 1)
+			var srow: Dictionary = spool[gs.rng.randi_range(0, spool.size() - 1)] if not spool.is_empty() else DataDB.get_row("sp_jeonju_hanji")
+			target_id = String(srow.get("id", "sp_jeonju_hanji"))
+			target_tier = int(srow.get("tier", 1))
+			need = gs.rng.randi_range(2, 4)
+			title = "%s ×%d 장터 조달" % [String(srow.get("name", target_id)), need]
+			desc = "타 고을 산지 특산물 %s %d개를 장터 객주에 들여놓으십시오." % [String(srow.get("name", target_id)), need]
+	var base_rep := int(Balance.quest_reward(target_tier, "bounty", "rep"))
+	var base_mon := int(Balance.quest_reward(target_tier, "bounty", "money"))
+	var qty_mult := sqrt(float(maxi(1, need)))
+	return {
+		"id": "bc_%s_%d_%d" % [kind, gs.day(), seq],
+		"board": board,
+		"kind": kind,
+		"kind_name": String(tdef.get("name", kind)),
+		"hero_bonus_class": String(tdef.get("hero_bonus_class", "")),
+		"title": title,
+		"desc": desc,
+		"target_id": target_id,
+		"target_tier": target_tier,
+		"need": need,
+		"progress": 0,
+		"accepted": false,
+		"done": false,
+		"rep": maxi(15, int(round(float(base_rep) * float(tdef.get("rep_mult", 0.45)) * qty_mult))),
+		"money": maxi(35, int(round(float(base_mon) * float(tdef.get("money_mult", 0.75)) * qty_mult))),
+		"xp_key": String(tdef.get("xp_key", "sa")),
+		"xp_val": 12 + target_tier * 5,
+		"expire": gs.day() + int(cfg.get("expire_days", 10)),
+	}
+
+
+static func refresh_board_commissions(force := false) -> void:
+	var gs := GameState
+	var cfg: Dictionary = _sd().get("board_commissions", {})
+	if cfg.is_empty():
+		return
+	var rdays := int(cfg.get("refresh_days", 5))
+	if not force and not gs.board_commissions.is_empty() and (gs.day() - gs.board_refresh_day < rdays):
+		gs.board_commissions = gs.board_commissions.filter(func(c): return int(c.get("expire", 0)) > gs.day() and not bool(c.get("done", false)))
+		if not gs.board_commissions.is_empty():
+			return
+	var kept := []
+	for c in gs.board_commissions:
+		if bool(c.get("accepted", false)) and not bool(c.get("done", false)) and int(c.get("expire", 0)) > gs.day():
+			kept.append(c)
+	gs.board_commissions = kept
+	var boards: Dictionary = cfg.get("boards", {})
+	var per_board := int(cfg.get("per_board", 3))
+	var seq := 0
+	for bkey in boards.keys():
+		var board := String(bkey)
+		var existing := gs.board_commissions.filter(func(c): return String(c.get("board", "")) == board).size()
+		var kinds: Array = boards[board]
+		var idx := 0
+		while existing < per_board and not kinds.is_empty():
+			var kind := String(kinds[idx % kinds.size()])
+			gs.board_commissions.append(_make_commission(board, kind, cfg, seq))
+			seq += 1
+			idx += 1
+			existing += 1
+	gs.board_refresh_day = gs.day()
+
+
+static func board_commissions_for(fac: String) -> Array:
+	var b := "market" if fac == "market5" else fac
+	refresh_board_commissions(GameState.board_commissions.is_empty())
+	return GameState.board_commissions.filter(func(c): return String(c.get("board", "")) == b and not bool(c.get("done", false)))
+
+
+static func can_complete_commission(c: Dictionary) -> bool:
+	if not bool(c.get("accepted", false)) or bool(c.get("done", false)):
+		return false
+	var kind := String(c.get("kind", ""))
+	if kind in ["hunt_bounty", "escort_patrol"]:
+		return int(c.get("progress", 0)) >= int(c.get("need", 1))
+	return GameState.count(String(c.get("target_id", ""))) >= int(c.get("need", 1))
+
+
+static func accept_commission(cid: String) -> String:
+	for c in GameState.board_commissions:
+		if String(c.get("id", "")) == cid and not bool(c.get("done", false)):
+			if bool(c.get("accepted", false)):
+				return "이미 수락한 청부입니다."
+			c["accepted"] = true
+			GameState.note("【게시판 청부 수락】 %s — %s" % [String(c.get("title", "")), String(c.get("desc", ""))])
+			GameState.stats_changed.emit()
+			return ""
+	return "해당 의뢰를 찾을 수 없습니다."
+
+
+static func complete_commission(cid: String) -> String:
+	var gs := GameState
+	for c in gs.board_commissions:
+		if String(c.get("id", "")) != cid:
+			continue
+		if not can_complete_commission(c):
+			return "완료 조건이 부족합니다."
+		var kind := String(c.get("kind", ""))
+		if not (kind in ["hunt_bounty", "escort_patrol"]):
+			if not gs.remove_item(String(c.get("target_id", "")), int(c.get("need", 1))):
+				return "납품 물품이 부족합니다."
+		c["done"] = true
+		var bonus := 1.15 if String(c.get("hero_bonus_class", "")) == gs.class_id else 1.0
+		var rep := gs.add_reputation(int(round(float(c.get("rep", 0)) * bonus)), gs.current_region, true)
+		var mon := int(round(float(c.get("money", 0)) * bonus))
+		gs.add_money(mon)
+		gs.add_knowledge_xp(String(c.get("xp_key", "sa")), int(c.get("xp_val", 15)))
+		gs.note("【청부 완료】 %s — 명성 +%d, +%d냥%s" % [String(c.get("title", "")), rep, mon, " (성향 +15%)" if bonus > 1.0 else ""])
+		gs.stats_changed.emit()
+		return ""
+	return "의뢰를 찾을 수 없습니다."
 
 
 static func claim_bounties() -> int:
@@ -468,3 +681,5 @@ static func daily(d: int) -> void:
 	var gs := GameState
 	if d - gs.bounty_refresh_day >= int(_sd().get("bounty", {}).get("refresh_days", 5)):
 		refresh_bounties()
+	if d - gs.board_refresh_day >= int(_sd().get("board_commissions", {}).get("refresh_days", 5)):
+		refresh_board_commissions(true)

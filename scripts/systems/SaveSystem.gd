@@ -57,6 +57,8 @@ static func deserialize_state(d: Dictionary) -> bool:
 	GameState.ng_perks = []
 	GameState.legacy_items = {}
 	GameState.visited_trade_hubs = {}
+	GameState.board_commissions = []
+	GameState.board_refresh_day = 0
 	for k in d.keys():
 		if k in GameState.INT_FIELDS:
 			GameState.set(k, int(d[k]))

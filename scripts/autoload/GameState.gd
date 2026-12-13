@@ -109,6 +109,8 @@ var ng_cycle: int = 1                   ## Phase V 현재 회차 번호 (1~)
 var ng_perks: Array = []                ## Phase V 다회차 활성 특전 id 목록
 var legacy_items: Dictionary = {}       ## Phase V '추억의 가보' legacy_* 커스텀 아이템 사전
 var visited_trade_hubs: Dictionary = {} ## Phase V 직접 방문해 상권을 확인한 거점 node_id -> true
+var board_commissions: Array = []       ## 게시판 반복 의뢰 8종 목록
+var board_refresh_day: int = 0          ## 게시판 반복 의뢰 마지막 갱신일
 var dialogue_queue: Array = []          ## 재생 대기 대화 [{dialogue, cb}] (저장하지 않음)
 var rng := RandomNumberGenerator.new()
 
@@ -890,8 +892,9 @@ const SAVE_FIELDS := ["class_id", "reputation", "money", "rank", "hp", "fatigue"
 	"unlocked_landmarks", "visited_landmarks", "landmark_cooldowns", "item_quality", "item_mods", "item_upgrades",
 	"unlocked_quests", "daily_limits", "learned_skills",
 	"completed_lessons", "awakened_companions", "equipped_active_skills", "learned_passives", "equipped_passive_skills", "companion_active_skill",
-	"tracked_quest_id", "home_node", "outpost_lv", "dev_aid", "caravan_level", "branches", "ng_cycle", "ng_perks", "legacy_items", "visited_trade_hubs"]
-const INT_FIELDS := ["reputation", "money", "rank", "permanent_hp", "minutes", "bounty_refresh_day", "tutorial_step", "road_event_cd", "caravan_level", "outpost_lv", "ng_cycle"]
+	"tracked_quest_id", "home_node", "outpost_lv", "dev_aid", "caravan_level", "branches", "ng_cycle", "ng_perks", "legacy_items", "visited_trade_hubs",
+	"board_commissions", "board_refresh_day"]
+const INT_FIELDS := ["reputation", "money", "rank", "permanent_hp", "minutes", "bounty_refresh_day", "board_refresh_day", "tutorial_step", "road_event_cd", "caravan_level", "outpost_lv", "ng_cycle"]
 const SAVE_VERSION := 3
 ## 세이브 호환: 데이터 개편으로 바뀐 id (옛 세이브 → 새 id)
 const ID_MIGRATION := {"sp_inje_hwangtae": "sp_chuncheon_jat"}

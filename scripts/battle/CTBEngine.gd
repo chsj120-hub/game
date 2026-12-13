@@ -457,7 +457,7 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 func use_item(actor: Combatant, item_id: String, target: Combatant, free: bool = false) -> void:
 	var row := DataDB.get_row(item_id)
 	var effect: Dictionary = row.get("effect", {})
-	var q_mult := 1.0 + float(GameState.item_quality.get(item_id, 0.0))
+	var q_mult := (1.0 + float(GameState.item_quality.get(item_id, 0.0))) * float(GameState.class_passive().get("consumable_effect_mult", 1.0))
 	var t: Combatant = target if target else actor
 	if effect.has("flee_guaranteed"):
 		var boss := false

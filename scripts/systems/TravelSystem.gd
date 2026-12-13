@@ -218,6 +218,7 @@ static func arrive(node_id: String, enter: bool) -> void:
 			var clip: String = IntroView.REGION_CLIPS[gs.current_region]
 			IntroView.cutscene([clip], clip)
 	RouteQueue.on_node_visited(node_id)
+	SideSystems.on_visit_node(node_id)
 	EventSystem.on_node(node_id)
 	MarketEventSystem.record_ledger(node_id)
 	RoadEventSystem.check_banter("arrive", node_id)

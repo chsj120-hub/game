@@ -120,7 +120,7 @@ func _run() -> void:
 	var banter_comps := {}
 	for b in road_doc.get("banter", []):
 		banter_comps[String(b.get("companion", ""))] = true
-	check(banter_comps.size() == 77, "27_road_events.banter 동료 77명 전원 커버 (%d/77)" % banter_comps.size())
+	check(banter_comps.size() == 78, "27_road_events.banter 동료 78명 전원 커버 (%d/78)" % banter_comps.size())
 
 	var help_rows: Array = db.table("23_tutorial.json", "help")
 	var help_save_txt := ""
@@ -143,6 +143,63 @@ func _run() -> void:
 		if path != "" and FileAccess.file_exists(path):
 			sfx_ok += 1
 	check(sfx_ok == 8, "P2 전용 일러스트 효과음 8종 28_audio 등록·파일 존재 (%d/8)" % sfx_ok)
+
+	# 4. 영령 규칙(정인지/박연/견훤) · 게시판 8종 반복 청부 · 연계 무역 · 3주인공 특화 패시브
+	var Comp = load("res://scripts/systems/CompanionSystem.gd")
+	var Out = load("res://scripts/systems/OutpostSystem.gd")
+	var Side = load("res://scripts/systems/SideSystems.gd")
+	var TS = load("res://scripts/systems/TradeSystem.gd")
+	check(Comp.is_spirit("cp_gyeonhwon") and not Comp.is_spirit("cp_sejong") and not Comp.is_spirit("cp_pakyeon"),
+		"영령 분류(견훤=영령, 정인지·박연=필멸자) 확인")
+	gs.home_node = "ND_02_CITY_HANYANGGYEONGJO"
+	gs.outpost_lv = 1
+	if not ("cp_gyeonhwon" in gs.barracks):
+		gs.barracks.append("cp_gyeonhwon")
+	var sp_block: String = Out.send("cp_gyeonhwon", "study", 7)
+	check("영령" in sp_block, "영령 파견소 파견 차단 확인 (%s)" % sp_block)
+
+	gs.new_game("cls_merchant")
+	gs.rank = 3
+	Side.refresh_board_commissions(true)
+	var kinds_seen := {}
+	for bc in gs.board_commissions:
+		kinds_seen[String(bc.get("kind", ""))] = true
+	check(kinds_seen.size() == 8, "게시판 반복 청부 8종 생성 확인 (%d/8)" % kinds_seen.size())
+	var target_bc: Dictionary = {}
+	for bc2 in gs.board_commissions:
+		if not (String(bc2.get("kind", "")) in ["hunt_bounty", "escort_patrol"]):
+			target_bc = bc2
+			break
+	if not target_bc.is_empty():
+		var bcid := String(target_bc["id"])
+		var acc_err: String = Side.accept_commission(bcid)
+		gs.add_item(String(target_bc["target_id"]), int(target_bc["need"]))
+		var can_c: bool = Side.can_complete_commission(target_bc)
+		var comp_err: String = Side.complete_commission(bcid)
+		check(acc_err == "" and can_c and comp_err == "" and bool(target_bc.get("done", false)),
+			"게시판 반복 청부 수락→납품 완료 정상 동작 (%s)" % String(target_bc.get("kind", "")))
+	else:
+		check(false, "납품형 게시판 반복 청부 샘플 생성 실패")
+	check("board_commissions" in gs.SAVE_FIELDS, "GameState.SAVE_FIELDS 에 board_commissions 포함")
+
+	var tq12 := {}
+	for tq_row in db.table("03_specialties.json", "trade_quests"):
+		if String(tq_row.get("id", "")) == "tq_012":
+			tq12 = tq_row
+			break
+	var locked_before: bool = (not tq12.is_empty()) and (not TS.prereq_ok(tq12))
+	gs.flags["tq_done:tq_003"] = true
+	var open_after: bool = (not tq12.is_empty()) and TS.prereq_ok(tq12)
+	check(locked_before and open_after, "연계 무역 tq_003 → tq_012 해금 정상 동작")
+
+	var p_eosa: Dictionary = db.class_row("cls_eosa").get("passive", {}).get("effects", {})
+	var p_mer: Dictionary = db.class_row("cls_merchant").get("passive", {}).get("effects", {})
+	var p_dosa: Dictionary = db.class_row("cls_dosa").get("passive", {}).get("effects", {})
+	check(float(p_eosa.get("heritage_search_bonus", 0.0)) > 0.0
+		and float(p_mer.get("gather_yield_bonus", 0.0)) > 0.0
+		and float(p_mer.get("consumable_effect_mult", 1.0)) > 1.0
+		and float(p_dosa.get("craft_double_bonus", 0.0)) > 0.0,
+		"3주인공(어사·상인·도사) 특화 패시브 로드 확인")
 
 	print("[PHASE_U] SUMMARY: ", "FAIL" if fail else "ALL PASS")
 	quit(1 if fail else 0)

@@ -19,7 +19,7 @@
 | `data_src/` | 기획자가 수정하는 원천 표 |
 | `tools/` | Python 생성·검증·시뮬레이터 |
 | `docs/DESIGN.md` | 전체 설계서(충돌 정리, 공식, 명성·엽전·전투 밸런스) |
-| `docs/archive/DB15_점검보고서.md` · `data_src/db15/` | DB-15 데이터셋 점검 보고서 · 원본/수정본 xlsx · 게임 스키마 변환 JSON. 재생성 순서: `python3 tools/db15/audit_fix.py` → `tools/db15/merge_companions.py`(동료 67명·승급 퀘스트 병합) → `tools/economy_sim.py --write` → `tools/validate_data.py` · `tools/balance_sim.py` · `tools/db15/balance_check.py` |
+| `docs/archive/DB15_점검보고서.md` · `data_src/db15/` | DB-15 데이터셋 점검 보고서 · 원본/수정본 xlsx · 게임 스키마 변환 JSON. 이관이 끝난 옛 원본(도구는 `tools/archive/db15/`) |
 | `assets/ASSET_MANIFEST.json` · `assets/PROMPTS.csv` | 넣어야 할 에셋 목록과 이미지 생성 프롬프트 |
 
 적용 순서:
@@ -33,37 +33,10 @@
 ## 데이터 파이프라인
 **에셋 만들기:** [docs/에셋_제작_가이드_2025.md](docs/에셋_제작_가이드_2025.md) — 구글 AI 스튜디오(브라우저 무설치)와 Comfy Desktop(맥 앱)을 단계별로 설명합니다. 모든 프롬프트는 `assets/prompts/*.csv`에 미리 만들어져 있습니다(총 1,786건). 파일이 없어도 게임이 대체 그림으로 실행됩니다.
 
-**고치는 법 한눈에:** [docs/수정_가이드.md](docs/수정_가이드.md) — 값·문구는 `tools/overrides.py`(where · set · unset · copy · list)로 `data_src/overrides/`에 기록합니다. `data/*.json`은 생성 결과이므로 직접 고치지 않습니다.
+**고치는 법 한눈에:** [docs/수정_가이드.md](docs/수정_가이드.md) — `data/*.json`이 유일한 원본이며 직접 고친 뒤 검사합니다.
 
-**한 번에 실행:** `python3 tools/run_pipeline.py` (전체 약 33초) · `--fast` (전투 시뮬 생략, 약 17초) · `--terrain` (지형 마스크 재생성 포함) · `--from 단계`
+**검사·내보내기:** `python3 tools/run_pipeline.py` (검증 → 밸런스·이동·교역 시뮬 → 에셋 목록·엑셀·대본 내보내기) · `--fast` · `--terrain`. 데이터를 새로 만들지는 않습니다.
 
-**시나리오 추가:** `data_src/scenarios/*.json` 파일 하나가 1편입니다. [docs/시나리오_작성_가이드.md](docs/시나리오_작성_가이드.md)를 보고 `tools/scenario_tool.py`(nodes · new · check)로 작성합니다.
-
-**대화·서사 수정:** 동료 영입·승급, 고등급 장비·탈것, 특산물 비전 전수, 국보급 전설 퀘스트의 대사와 선택지는 `tools/gen_story.py`가 초안을 만듭니다. 고친 내용은 `data_src/story/edits/`에만 두면 초안을 다시 만들어도 사라지지 않습니다. `tools/story_tool.py`(list · show · edit · export · import · check)를 쓰고, 엑셀(`docs/대화_서사.xlsx`)로 왕복할 수도 있습니다. [docs/대화_서사_편집_가이드.md](docs/대화_서사_편집_가이드.md)
-
-```
-data_src/world_table.json, heritage_curated.json   ← 기획자가 수정하는 원천 (완전판 3.3 노드 표 + 분류 보정 + 은닉 노드)
-        │  python3 tools/import_heritage450.py 국가유산 448·공식/이벤트 노드(data_src/heritage450/*.xlsx) 중복·좌표·지명 검증 → import.json
-        │  python3 tools/build_world.py       17권역·763노드·도로/국경/뱃길 + 유산 721종 + 보상 아이템 자동 생성
-        │        [--report] 배치 간격·고증 노드 슬롯 리포트  [--period] 고증 대체 후보로 교체(좌표·id 고정)
-        │  python3 tools/craft_trade_update.py  무역품 등급 사슬(상품·진상품)·곡물 말 단위·요리 고증·공용 재료군/상위 대체 적용
-        │  python3 tools/content_expand.py    이벤트·권역 적·무예 장비·탈것·김만덕 시나리오·튜토리얼·도움말(23 시트)
-        │  python3 tools/gen_systematic.py    4·5등급 유불선 세트 24 · 모작 24 · 포획구 20
-        │  python3 tools/overrides.py apply   data_src/overrides/*.json 사람이 고친 값·새 행을 생성 결과 위에 덮어쓰기(되돌리기 기록)
-        │  python3 tools/gen_story.py         대화·서사 443건 + 비전 전수 61 · 전설 83 퀘스트 + 유산별 미니게임 변형 481 → 24_story (edits 병합)
-        ▼
-data/00~24 *.json, regions.json                    ← 런타임 데이터 (DataDB 가 로드)
-        │  python3 tools/economy_sim.py --write   명성 총량·진행 몬테카를로 → 신분 임계·도 명성 요건 기록, 엽전 여유 점검
-        │        (기본 = 실제 데이터 개수로 보정, --plan = 계획 수량 content_plan 기준 비교)
-        │  python3 tools/travel_sim.py            이동 시간·피로·탐색 반경 측정
-        │  python3 tools/trade_sim.py             자유 무역(시장 매매) 수익 상한 — 콘텐츠 수입 대비
-        │  python3 tools/balance_sim.py           CTB v2 보스 클러치 몬테카를로(3클래스) — 실패 시 exit 1
-        │  python3 tools/validate_data.py         교차 참조·동선 큐·규칙 검증 — 실패 시 exit 1
-        │  python3 tools/gen_asset_manifest.py    assets/ASSET_MANIFEST.json · PROMPTS.csv · 폴더 생성
-        │  python3 tools/export_xlsx.py           docs/데이터셋_전체.xlsx (전 시트 + 목차·재검증)
-        │  python3 tools/report_heritage450.py    docs/국가유산450_반영_점검.xlsx (충돌·수정 내역·등급·보상)
-        │  python3 tools/gen_terrain.py --jobs 8  노드가 바뀌면 권역 마스크·밑그림 재생성(투영 변경)
-```
 Python 3.9 이상이면 되고 외부 패키지는 필요 없습니다. 수치는 `data/00_overview.json` 한 곳에만 있습니다.
 
 ## 구조

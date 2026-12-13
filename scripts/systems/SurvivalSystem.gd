@@ -83,6 +83,12 @@ static func tick(terrain: String) -> Dictionary:
 	if gs.season() == 3:
 		s *= float(sv.get("satiety_winter_mult", 1.5))
 	s *= float(b.get("satiety_drain_mult", 1.0))
+	var spirit_cnt := 0
+	for cid in gs.party:
+		if CompanionSystem.is_spirit(String(cid)):
+			spirit_cnt += 1
+	if spirit_cnt > 0:
+		s *= maxf(0.80, 1.0 - 0.10 * float(spirit_cnt))  # 영령·신령 1명당 식량 소모 -10% (최대 -20%)
 	gs.satiety = maxf(0.0, gs.satiety - s)
 	if gs.auto_eat and gs.satiety < float(sv.get("auto_eat_below", 30)):
 		auto_eat()
@@ -134,6 +140,8 @@ static func eat(id: String, sat_mult: float = 1.0, free_consume: bool = false) -
 	var fresh := float(GameState.freshness.get(id, 100.0)) / 100.0  # [M1] 마지막 1개는 remove_item 이 신선도 키를 지우므로 먼저 읽음
 	var q := float(GameState.item_quality.get(id, 0.0))
 	var q_mult := 1.0 + q
+	var c_mult := float(GameState.class_passive().get("consumable_effect_mult", 1.0))
+	var cq_mult := q_mult * c_mult
 	if sat <= 0 or (not free_consume and not GameState.remove_item(id)) or (free_consume and not GameState.has_item(id)):
 		return false
 	GameState.satiety = minf(100.0, GameState.satiety + sat * maxf(0.5, fresh) * q_mult * sat_mult)
@@ -150,14 +158,14 @@ static func eat(id: String, sat_mult: float = 1.0, free_consume: bool = false) -
 		var bb: Dictionary = eff["battle_buff"].duplicate()
 		for bk in bb.keys():
 			if typeof(bb[bk]) in [TYPE_INT, TYPE_FLOAT] and bk != "duration_battles":
-				bb[bk] = float(bb[bk]) * q_mult
+				bb[bk] = float(bb[bk]) * cq_mult
 		if q >= 0.45:
 			bb["duration_battles"] = int(bb.get("duration_battles", 1)) + 2
 		elif q >= 0.15:
 			bb["duration_battles"] = int(bb.get("duration_battles", 1)) + 1
 		GameState.apply_food_buff(bb)
 	if eff.has("heal_pct"):
-		GameState.hp = minf(GameState.hp_max(), GameState.hp + GameState.hp_max() * float(eff["heal_pct"]) * q_mult)
+		GameState.hp = minf(GameState.hp_max(), GameState.hp + GameState.hp_max() * float(eff["heal_pct"]) * cq_mult)
 	GameState.stats_changed.emit()
 	return true
 
