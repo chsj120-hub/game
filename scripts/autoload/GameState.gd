@@ -137,132 +137,7 @@ func request_dialogue(d: Dictionary, cb: Callable = Callable()) -> void:
 
 # ================================================================ 새 게임
 func new_game(cls: String, scenario := "") -> void:
-	var c := DataDB.class_row(cls)
-	var sc: Dictionary = DataDB.get_row(scenario) if scenario != "" else {}
-	if not sc.is_empty():
-		cls = String(sc["class"])
-		c = DataDB.class_row(cls)
-	class_id = cls
-	scenario_id = scenario if not sc.is_empty() else ""
-	hero_name = String(sc.get("hero_name", ""))
-	tutorial_id = String(sc.get("tutorial", ""))
-	tutorial_step = 0
-	counters = {}
-	var t: Dictionary = DataDB.overview.get("time", {})
-	minutes = (int(t.get("start_day", 1)) - 1) * 1440 + int(t.get("start_hour", 7)) * 60
-	reputation = 0
-	rank = 1
-	money = int(c.get("start", {}).get("money", 300))
-	inventory = c.get("start", {}).get("items", {}).duplicate()
-	freshness = {}
-	for id in inventory.keys():
-		_init_fresh(id)
-	knowledge = {}
-	knowledge_xp = {}
-	for k in KNOWLEDGE_KEYS:
-		knowledge[k] = int(c.get("knowledge", {}).get(k, 0))
-		knowledge_xp[k] = 0
-	equipped = {"weapon": "eq_w1_mokgeom", "armor": "eq_a1_cheollik", "shoes": "eq_s1_jipsin", "acc1": "eq_c1_hopae"}
-	life_gear = {"nav": "lg_yundo", "carry": "lg_botjim"}
-	gear_durability = {}
-	for id in life_gear.values():
-		gear_durability[id] = int(DataDB.get_row(id).get("durability", 100))
-	mount_stamina = 100.0
-	permanent_hp = 0
-	hp = hp_max()
-	fatigue = 0.0
-	satiety = 80.0
-	companions = {}
-	party = []
-	barracks = []
-	dispatch = {}
-	field_statuses = {}
-	discovered = {}
-	sighted = {}
-	rumors = {}
-	visited_nodes = {}
-	heritage_state = {}
-	investigate_retry = {}
-	town_dev = {}
-	active_quests = {}
-	completed_quests = []
-	mojak_unlocked = []
-	trade_cargo = {}
-	events_state = {}
-	bounties = []
-	bounty_refresh_day = 0
-	hwacheop = {}
-	takbon = {}
-	seasonal_done = {}
-	codex = {}
-	substitute_mode = String(Settings.get_value("confirm_substitute"))
-	auto_eat = bool(Settings.get_value("auto_eat"))
-	market_cycle = {}
-	food_buff = {}
-	province_rep = {}
-	walked_edges = {}
-	ending_seen = false
-	flags = {}
-	price_ledger = {}
-	market_booms = []
-	rival_state = {}
-	expedition_posts = {}
-	banter_seen = {}
-	road_event_cd = 0
-	unlocked_landmarks = {}
-	visited_landmarks = {}
-	landmark_cooldowns = {}
-	item_quality = {}
-	item_mods = {}
-	item_upgrades = {}
-	unlocked_quests = {}
-	daily_limits = {}
-	learned_skills = []
-	completed_lessons = {}
-	awakened_companions = {}
-	companion_active_skill = {}
-	tracked_quest_id = ""
-	caravan_level = 0
-	home_node = OutpostSystem.start_home(cls) if scenario_id == "" else ""
-	outpost_lv = 0
-	dev_aid = {}
-	branches = {}
-	ng_cycle = 1
-	ng_perks = []
-	legacy_items = {}
-	visited_trade_hubs = {}
-	var cls_skills: Array = c.get("skills", [])
-	equipped_active_skills = []
-	for i in range(1, cls_skills.size()):
-		if equipped_active_skills.size() < active_skill_slots():
-			equipped_active_skills.append(String(cls_skills[i]))
-	learned_passives = []
-	equipped_passive_skills = []
-	for ep in DataDB.classes_doc.get("equip_passives", []):
-		if bool(ep.get("default", false)):
-			var pid := String(ep["id"])
-			learned_passives.append(pid)
-			if equipped_passive_skills.size() < passive_skill_slots():
-				equipped_passive_skills.append(pid)
-	dialogue_queue = []
-	_reset_transient()
-	current_region = "MAP_02"
-	current_node = String(DataDB.get_row("MAP_02").get("hub", ""))
-	if not sc.is_empty():  # 시나리오 시작 노드·엽전·추가 아이템
-		current_node = String(sc["start_node"])
-		current_region = DataDB.region_of_node(current_node)
-		money = int(sc.get("money", money))
-		for it in sc.get("items", {}).keys():
-			add_item(String(it), int(sc["items"][it]))
-		visited_nodes[current_node] = true
-	inside_node = true
-	visited_nodes[current_node] = true
-	var start_fac: Array = DataDB.get_row(current_node).get("facilities", [])
-	if "market" in start_fac or "market5" in start_fac or "gaekju" in start_fac:
-		visited_trade_hubs[current_node] = true
-	last_checkpoint = current_node
-	_roll_weather()
-	stats_changed.emit()
+	NewGameSetup.new_game(cls, scenario)
 
 
 # ================================================================ 인벤토리 · 무게 · 신선도
@@ -271,7 +146,7 @@ func count(id: String) -> int:
 
 
 func has_item(id: String, qty: int = 1) -> bool:
-	return id != "" and count(id) >= qty
+	return Inventory.has_item(id, qty)
 
 
 func _perishable(id: String) -> bool:
@@ -284,47 +159,15 @@ func _init_fresh(id: String) -> void:
 
 
 func add_item(id: String, qty: int = 1) -> void:
-	if qty <= 0:
-		return
-	var had := count(id)
-	inventory[id] = had + qty
-	if _perishable(id):  # 가중 평균 신선도
-		freshness[id] = (float(freshness.get(id, 100.0)) * had + 100.0 * qty) / float(had + qty)
-	if DataDB.get_row(id).has("real_name"):
-		codex_add(id, "물산")
-	stats_changed.emit()
+	Inventory.add_item(id, qty)
 
 
 func remove_item(id: String, qty: int = 1) -> bool:
-	if count(id) < qty:
-		return false
-	inventory[id] = count(id) - qty
-	if inventory[id] <= 0:
-		inventory.erase(id)
-		freshness.erase(id)
-		item_quality.erase(id)
-		if item_mods.get(id, {}).has("food_buff"):
-			item_mods.erase(id)  # 귀한 재료 음식·약제 효과는 그 재고와 함께 사라진다
-		unequip_if_depleted(id)
-	stats_changed.emit()
-	return true
+	return Inventory.remove_item(id, qty)
 
 
 func item_display_name(id: String) -> String:
-	var base := DataDB.display_name(id)
-	var prefix := String(item_mods.get(id, {}).get("prefix", ""))
-	var out := (prefix + " " + base) if prefix != "" else base
-	var upg := int(item_upgrades.get(id, 0))
-	if upg > 0:
-		out += " +%d" % upg
-	var q := float(item_quality.get(id, 0.0))
-	if q >= 0.45:
-		out += " ★극상"
-	elif q >= 0.30:
-		out += " ★특급"
-	elif q >= 0.15:
-		out += " ★상급"
-	return out
+	return Inventory.item_display_name(id)
 
 
 ## [H3] 매각·기증 등으로 한 개도 남지 않은 아이템이 장착(장비·행장) 칸에 남아 스탯·버프가 유지되지 않게 해제
@@ -338,15 +181,7 @@ func _reset_transient() -> void:
 
 
 func unequip_if_depleted(id: String) -> void:
-	if count(id) > 0:
-		return
-	for slot in equipped.keys():
-		if String(equipped[slot]) == id:
-			equipped.erase(slot)
-	for slot in life_gear.keys():
-		if String(life_gear[slot]) == id:
-			life_gear.erase(slot)
-	hp = minf(hp, hp_max())
+	Inventory.unequip_if_depleted(id)
 
 
 # ---------------------------------------------------------------- 재료 계획(CraftingPlanner 위임)
@@ -355,28 +190,23 @@ func material_label(m: Dictionary) -> String:
 
 
 func material_candidates(m: Dictionary) -> Dictionary:
-	return CraftingPlanner.material_candidates(m)
+	return Inventory.material_candidates(m)
 
 
 func material_plan(mats: Array, mult: float = 1.0) -> Dictionary:
-	return CraftingPlanner.material_plan(mats, mult)
+	return Inventory.material_plan(mats, mult)
 
 
 func needs_substitute_confirm(plan: Dictionary) -> bool:
-	return CraftingPlanner.needs_substitute_confirm(plan)
+	return Inventory.needs_substitute_confirm(plan)
 
 
 func has_materials(mats: Array, mult: float = 1.0) -> bool:
-	return material_plan(mats, mult)["ok"]
+	return Inventory.has_materials(mats, mult)
 
 
 func consume_materials(mats: Array, mult: float = 1.0) -> bool:
-	var plan := material_plan(mats, mult)
-	if not plan["ok"]:
-		return false
-	for id in plan["take"].keys():
-		remove_item(String(id), int(plan["take"][id]))
-	return true
+	return Inventory.consume_materials(mats, mult)
 
 
 func item_weight(id: String) -> float:
@@ -384,64 +214,28 @@ func item_weight(id: String) -> float:
 
 
 func carry_weight() -> float:
-	var sig := hash([inventory, equipped, life_gear, trade_cargo])
-	var hit = _memo_get("cw", sig)
-	if hit != null:
-		return float(hit)
-	var w := _carry_weight_calc()
-	_memo_put("cw", sig, w)
-	return w
+	return Inventory.carry_weight()
 
 
 func _carry_weight_calc() -> float:
-	var w := 0.0
-	for q in DataDB.consign_quests:  # 보부상 위탁 짐
-		if String(trade_cargo.get(q["id"], "")) == "accepted":
-			w += item_weight(String(q["item"])) * int(q["qty"])
-	var worn := equipped.values() + life_gear.values()
-	for id in inventory.keys():
-		var q := count(id) - (1 if id in worn else 0)
-		w += item_weight(id) * maxi(0, q)
-	return w
+	return Inventory._carry_weight_calc()
 
 
 func carry_capacity() -> float:
-	var cap := float(DataDB.overview.get("movement", {}).get("carry_base", 30.0))
-	cap += float(buff_totals().get("carry_capacity", 0.0))
-	cap += companion_carry()
-	cap += CompanionSystem.post_bonus("carry_bonus")
-	cap += float(TradeSystem.caravan_info(caravan_level).get("carry", 0))
-	var m := String(equipped.get("mount", ""))
-	if m != "" and mount_stamina > 0:
-		var mrow := DataDB.get_row(m)
-		cap += float(mrow.get("carry_capacity", 0))
-		cap += float(DataDB.skill(String(mrow.get("skill", ""))).get("effects", {}).get("field_carry", 0.0))
-	return cap
+	return Inventory.carry_capacity()
 
 
 func weight_ratio() -> float:
-	return carry_weight() / maxf(1.0, carry_capacity())
+	return Inventory.weight_ratio()
 
 
 ## 노드 이동 1회: 부패성 물품 신선도 −5%(농 지식 감쇠), 0% 폐기
 func decay_freshness() -> void:
-	var loss := float(DataDB.overview.get("survival", {}).get("freshness_loss_per_node", 5.0))
-	loss *= 1.0 + life_effect("nong", "freshness_decay") + float(buff_totals().get("food_decay", 0.0))
-	for id in freshness.keys():
-		freshness[id] = float(freshness[id]) - maxf(0.5, loss)
-		if float(freshness[id]) <= 0.0:
-			note("%s 이(가) 상해 버렸습니다(신선도 0%%)." % DataDB.display_name(id))
-			inventory.erase(id)
-			freshness.erase(id)
+	Inventory.decay_freshness()
 
 
 func owned_books() -> Array:
-	var out := []
-	for id in inventory.keys():
-		var sh := DataDB.sheet_of(id)
-		if sh == "15_recipe_books.json:books" or sh == "03_specialties.json:specialty_recipes":
-			out.append(id)
-	return out
+	return Inventory.owned_books()
 
 
 # ================================================================ 엽전 · 명성 · 신분
@@ -881,123 +675,18 @@ func fatigue_stage() -> Dictionary:
 
 
 func hero_combat_stats() -> Dictionary:
-	var cd := DataDB.classes_doc
-	var c := DataDB.class_row(class_id)
-	var g: Dictionary = cd.get("rank_growth", {})
-	var lv := rank - 1
-	var s := {"id": "hero", "name": String(c.get("name", "주인공")), "kind": "human",
-		"hp": hp_max(), "hp_now": hp, "atk": float(c["base"]["atk"]) + lv * float(g.get("atk", 3)),
-		"def": float(c["base"]["def"]) + lv * float(g.get("def", 2)), "res": 0.0, "element": "none",
-		"aff": String(c.get("affinity", "none")), "skills": [hero_basic_skill()],
-		"crit": float(DataDB.overview.get("battle", {}).get("crit", {}).get("base_rate", 0.05)), "def_ignore": 0.0, "flat_red": 0.0,
-		"damage_vs": class_passive().get("damage_vs", {}).duplicate(), "affinity_bonus": {}}
-	var max_slots := active_skill_slots()
-	var gear_act := gear_skill_ids("active")
-	for sid in equipped_active_skills:
-		var asid := String(sid)
-		if bool(DataDB.skill(asid).get("gear_only", false)) and not (asid in gear_act):
-			continue  # 장비를 벗으면 그 장비가 주던 기술도 쓸 수 없다
-		if asid != "" and not (asid in s["skills"]) and s["skills"].size() < 1 + max_slots:
-			s["skills"].append(asid)
-	var shoe_v := 0.0
-	for slot in EQUIP_SLOTS:
-		var id := String(equipped.get(slot, ""))
-		if id == "" or slot == "mount":
-			continue
-		var it := DataDB.get_row(id)
-		var st: Dictionary = it.get("stats", {})
-		var upg_mult := 1.0 + 0.10 * float(item_upgrades.get(id, 0))
-		var mod_st: Dictionary = item_mods.get(id, {}).get("stats", {})
-		for k in ["atk", "def", "res", "crit", "def_ignore", "flat_red"]:
-			var base_v := float(st.get(k, 0.0))
-			if k in ["atk", "def", "res"]:
-				base_v *= upg_mult
-			s[k] = float(s.get(k, 0.0)) + base_v + float(mod_st.get(k, 0.0))
-		if slot == "shoes":
-			shoe_v = float(st.get("spd", 0)) * upg_mult + float(mod_st.get("spd", 0.0))
-		if slot == "weapon":
-			s["element"] = String(item_mods.get(id, {}).get("element", it.get("element", "none")))
-			if String(it.get("affinity", "none")) != "none":
-				s["aff"] = String(it["affinity"])
-			for k in it.get("affinity_bonus", {}).keys():
-				s["affinity_bonus"][k] = float(s["affinity_bonus"].get(k, 0.0)) + float(it["affinity_bonus"][k])
-	for gs_act in gear_act:  # 장비가 주는 기술 중 편성한 것만 (슬롯 수는 위에서 이미 제한)
-		if (gs_act in equipped_active_skills) and not (gs_act in s["skills"]) and s["skills"].size() < 1 + max_slots:
-			s["skills"].append(gs_act)
-	for ps in gear_skill_ids("passive"):
-		var dvp0: Dictionary = DataDB.skill(String(ps)).get("effects", {}).get("passive", {}).get("damage_vs", {})
-		for k in dvp0.keys():
-			s["damage_vs"][k] = float(s["damage_vs"].get(k, 0.0)) + float(dvp0[k])
-	var b := buff_totals()
-	s["skill_mult"] = float(b.get("skill_power_mult", 1.0))
-	var eb := {}
-	for bk in b.keys():
-		if String(bk).begins_with("elem_"):
-			eb[String(bk).substr(5)] = float(b[bk])
-	s["elem_bonus"] = eb
-	s["crit"] = float(s["crit"]) + float(b.get("crit", 0.0))
-	s["def_ignore"] = float(s["def_ignore"]) + float(b.get("def_ignore", 0.0))
-	for pid in equipped_passive_skills:
-		var dvp: Dictionary = _equip_passive_row(String(pid)).get("effects", {}).get("damage_vs", {})
-		for k in dvp.keys():
-			s["damage_vs"][k] = float(s["damage_vs"].get(k, 0.0)) + float(dvp[k])
-	for p in DataDB.classes_doc.get("four_passives", []):
-		if has_life_passive(String(p.get("id", ""))):
-			var dv: Dictionary = p.get("effects", {}).get("damage_vs", {})
-			for k in dv.keys():
-				s["damage_vs"][k] = float(s["damage_vs"].get(k, 0.0)) + float(dv[k])
-	var mid := String(equipped.get("mount", ""))
-	var v_mount := float(DataDB.get_row(mid).get("v_mount", 0)) if mounted() else shoe_v
-	var fs := fatigue_stage()
-	var env := Balance.combat_env(weather, is_night())
-	var mv := (float(DataDB.overview.get("movement", {}).get("v_base", 80.0)) + v_mount) * env
-	var scale := float(DataDB.overview.get("battle", {}).get("hero_combat_scale", 1.25))
-	s["move_speed"] = mv
-	s["combat_speed"] = mv * scale
-	s["shoe_combat_speed"] = 0.0 if mounted() else shoe_v * env * scale
-	s["speed_bonus"] = (float(DataDB.get_row(mid).get("spd_bonus", 0.0)) if mounted() else 0.0) + float(b.get("spd_bonus", 0.0))
-	s["gauge_rate_mod"] = float(fs.get("gauge_rate", 0.0))
-	s["ap_penalty"] = -int(fs.get("start_ap", 0))
-	s["knowledge"] = party_knowledge()
-	s["atk"] = float(s["atk"]) * (1.0 + float(b.get("atk_pct", 0.0))) * (float(DataDB.overview.get("survival", {}).get("starve_atk_mult", 0.5)) if satiety <= 0.0 else 1.0)
-	s["def"] = float(s["def"]) * (1.0 + float(b.get("def_pct", 0.0)) + float(fs.get("def_pct", 0.0)))
-	s["res"] = float(s["res"]) + float(b.get("res_all", 0.0))
-	return s
+	return HeroStats.hero_combat_stats()
 
 
 ## 동료 통합 전투: 전장에는 주인공 1명. 동행 동료의 스킬을 주인공 목록에 합치고(숙련 보정), 동료 수만큼 AP 상한·충전 가산.
 ## 동료가 기여하는 것은 ①스킬 ②지식(party_knowledge) ③짐 무게(companion_carry) 뿐이며 스탯은 합산하지 않는다.
 func party_combat_stats() -> Array:
-	var s := hero_combat_stats()
-	var pm := Balance.party_merge()
-	var excl: Array = pm.get("exclude_companion_skills", ["sk_basic_strike"])
-	var comp := {}
-	for cid in party:
-		var c := String(cid)
-		var row := DataDB.get_row(c)
-		var info: Dictionary = companions.get(c, {})
-		var mult := Balance.companion_skill_mult(CompanionSystem.tier_of(c), int(info.get("star", 1)))  # 현재(승급) 등급
-		var sk := CompanionSystem.selected_skill(c)
-		if sk != "" and not (sk in excl) and not (sk in s["skills"]):
-			s["skills"].append(sk)
-			comp[sk] = {"cid": c, "name": String(row.get("name", c)), "mult": mult}
-	s["comp_skills"] = comp
-	s["n_companions"] = party.size()
-	return [s]
+	return HeroStats.party_combat_stats()
 
 
 ## 전투 종료 후 HP 반영
 func sync_after_battle(engine: CTBEngine) -> void:
-	for c in engine.allies:
-		if c.id == "hero":
-			hp = maxf(1.0, c.hp)
-	for id in engine.items.keys():
-		var used := count(id) - int(engine.items[id])
-		if used > 0:
-			remove_item(id, used)
-	if engine.money_spent > 0:
-		money = maxi(0, money - engine.money_spent)
-	stats_changed.emit()
+	HeroStats.sync_after_battle(engine)
 
 
 # ================================================================ 음식 도핑
@@ -1188,10 +877,7 @@ func recruit(cid: String, captured := false) -> void:
 
 # ================================================================ 저장/불러오기 (주막 전용)
 func can_save_here() -> String:
-	var n := DataDB.get_row(current_node)
-	if not inside_node or not ("jumak" in n.get("facilities", [])):
-		return "여정 기록은 주막(온돌방)에서만 가능합니다."
-	return ""
+	return SaveSystem.can_save_here()
 
 
 const SAVE_FIELDS := ["class_id", "reputation", "money", "rank", "hp", "fatigue", "satiety", "permanent_hp", "current_region",
@@ -1212,124 +898,20 @@ const ID_MIGRATION := {"sp_inje_hwangtae": "sp_chuncheon_jat"}
 
 
 func serialize_state(checkpoint := false) -> Dictionary:
-	last_checkpoint = current_node
-	var d := {}
-	for k in SAVE_FIELDS:
-		d[k] = get(k)
-	d["save_version"] = SAVE_VERSION
-	counters["save"] = int(counters.get("save", 0)) + 1
-	d["counters"] = counters
-	d["seasonal_buff"] = DataDB.field_buffs.get("BUFF_SEASONAL", {})  # [H7] 세시풍속 버프 정의도 저장
-	return d
+	return SaveSystem.serialize_state(checkpoint)
 
 
 func deserialize_state(d: Dictionary) -> bool:
-	_reset_transient()
-	sighted = {}
-	rumors = {}
-	price_ledger = {}
-	market_booms = []
-	rival_state = {}
-	expedition_posts = {}
-	banter_seen = {}
-	road_event_cd = 0
-	unlocked_landmarks = {}
-	visited_landmarks = {}
-	landmark_cooldowns = {}
-	item_quality = {}
-	item_mods = {}
-	item_upgrades = {}
-	unlocked_quests = {}
-	daily_limits = {}
-	learned_skills = []
-	completed_lessons = {}
-	awakened_companions = {}
-	equipped_active_skills = []
-	learned_passives = []
-	equipped_passive_skills = []
-	companion_active_skill = {}
-	tracked_quest_id = ""
-	caravan_level = 0
-	home_node = ""
-	outpost_lv = 0
-	dev_aid = {}
-	branches = {}
-	ng_cycle = 1
-	ng_perks = []
-	legacy_items = {}
-	visited_trade_hubs = {}
-	for k in d.keys():
-		if k in INT_FIELDS:
-			set(k, int(d[k]))
-		elif k in SAVE_FIELDS:
-			set(k, d[k])
-	for cid in companions.keys():
-		if typeof(companions[cid]) == TYPE_DICTIONARY and not companions[cid].has("bond"):
-			companions[cid]["bond"] = 0
-	if equipped_active_skills.is_empty():
-		var cls_s: Array = DataDB.class_row(class_id).get("skills", [])
-		for i in range(1, cls_s.size()):
-			if equipped_active_skills.size() < active_skill_slots():
-				equipped_active_skills.append(String(cls_s[i]))
-	if learned_passives.is_empty():
-		for ep in DataDB.classes_doc.get("equip_passives", []):
-			if bool(ep.get("default", false)):
-				var pid := String(ep["id"])
-				learned_passives.append(pid)
-				if equipped_passive_skills.size() < passive_skill_slots():
-					equipped_passive_skills.append(pid)
-	# JSON 은 정수를 float 로 복원하므로 수량 정규화 + 옛 세이브 id 이전
-	var inv := {}
-	for id in inventory.keys():
-		var nid := String(ID_MIGRATION.get(id, id))
-		if DataDB.has(nid):
-			inv[nid] = int(inv.get(nid, 0)) + int(inventory[id])
-		else:
-			note("세이브 호환: 사라진 아이템 %s ×%d 을(를) 정리했습니다." % [id, int(inventory[id])])
-	inventory = inv
-	for k in counters.keys():
-		counters[k] = int(counters[k])
-	if int(d.get("save_version", 1)) < SAVE_VERSION:
-		note("이전 버전 세이브를 불러왔습니다(v%d → v%d)." % [int(d.get("save_version", 1)), SAVE_VERSION])
-	current_node = last_checkpoint if last_checkpoint != "" else current_node
-	current_region = DataDB.region_of_node(current_node)
-	inside_node = true
-	visited_trade_hubs[current_node] = true
-	field_pos = Vector2.INF
-	var sb: Dictionary = d.get("seasonal_buff", {})  # [H7] 세시풍속 버프 정의 복원(만료는 field_statuses 가 들고 있음)
-	if not sb.is_empty() and field_statuses.has("BUFF_SEASONAL"):
-		DataDB.field_buffs["BUFF_SEASONAL"] = sb
-	EventSystem.rebuild_runtime_links()  # [H7] 진행 중 봉쇄 이벤트의 우회로 다시 놓기
-	stats_changed.emit()
-	node_changed.emit(current_node)
-	note("여정을 불러왔습니다 — %s 주막" % DataDB.display_name(current_node))
-	return true
+	return SaveSystem.deserialize_state(d)
 
 
 func save_game(checkpoint := false) -> bool:
-	var err := can_save_here()
-	if err != "":
-		note(err)
-		return false
-	var d := serialize_state(checkpoint)
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f == null:  # [H6] 쓰기 실패(권한·디스크) 시 크래시 대신 안내
-		push_error("save_game failed: %s" % error_string(FileAccess.get_open_error()))
-		note("저장에 실패했습니다.")
-		return false
-	f.store_string(JSON.stringify(d, "\t"))
-	note("여정 기록 완료%s" % (" (자동 체크포인트)" if checkpoint else ""))
-	return true
+	return SaveSystem.save_game(checkpoint)
 
 
 func has_save() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
+	return SaveSystem.has_save()
 
 
 func load_game() -> bool:
-	if not has_save():
-		return false
-	var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
-	if typeof(d) != TYPE_DICTIONARY:
-		return false
-	return deserialize_state(d)
+	return SaveSystem.load_game()

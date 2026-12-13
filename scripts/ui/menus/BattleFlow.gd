@@ -1,0 +1,120 @@
+class_name BattleFlow
+extends RefCounted
+## 결전 시작과 전투 결과 처리 (Main 에서 분리).
+
+
+static func _start_instance(host, inst_id: String, qid: String) -> void:
+	var inst = DataDB.get_row(inst_id).duplicate()
+	if inst.is_empty():
+		return
+	# 퀘스트 결전: 서사(24 narratives)의 battle_dialogue — intro_banter 를 본 뒤 전투, 승패 뒤 victory/defeat
+	var nv = DialogueSystem.narrative(qid)
+	if nv.has("battle_dialogue"):
+		inst["battle_dialogue"] = nv["battle_dialogue"]  # 서사가 없으면 결전 행 자신의 대사를 쓴다
+	inst["dlg_bg"] = GameState.current_node
+	if DialogueSystem.play_situational(inst, "battle_dialogue", "intro_banter", GameState.current_node, String(nv.get("title", inst.get("name", ""))),
+			func(_c): host._begin_battle(inst, qid)):
+		host._pump_dialogue.call_deferred()
+	else:
+		host._begin_battle(inst, qid)
+
+
+## 보스 재전 — 퀘스트를 마친 결전지에서 일정 주기마다. 퀘스트 보상은 없고 재료는 확률로만.
+static func _start_rematch(host, inst_id: String) -> void:
+	var inst = DataDB.get_row(inst_id).duplicate(true)
+	if inst.is_empty():
+		return
+	inst["rematch"] = true
+	inst["name"] = "재전: " + String(inst.get("name", ""))
+	inst["dlg_bg"] = GameState.current_node
+	host._begin_battle(inst, "")
+
+
+static func _start_hidden_boss(host, boss: Dictionary, qid: String) -> void:
+	var nv = DialogueSystem.narrative(qid)
+	var eid = String(boss.get("enemy_id", "en_samhan_imperial_dragon"))
+	var inst = {
+		"id": "hb_" + qid,
+		"name": String(boss.get("name", DataDB.display_name(eid))),
+		"waves": [[eid]],
+		"is_hidden_boss": true,
+		"battle_dialogue": nv.get("battle_dialogue", {}),
+		"dlg_bg": GameState.current_node,
+	}
+	if DialogueSystem.play_situational(inst, "battle_dialogue", "intro_banter", GameState.current_node, String(nv.get("title", inst["name"])),
+			func(_c): host._begin_battle(inst, qid)):
+		host._pump_dialogue.call_deferred()
+	else:
+		host._begin_battle(inst, qid)
+
+
+static func _begin_battle(host, inst: Dictionary, qid: String) -> void:
+	host._close_all_modals()
+	host.map_modal.close()
+	host.in_battle = true
+	host.field.hide()
+	host.battle.show()
+	host.dash.set_enabled(false)
+	GameState.note("전투 개시: %s" % inst.get("name", ""))
+	AudioManager.play_sfx("battle_start")
+	var has_boss = bool(inst.get("is_hidden_boss", false))
+	for wv in inst.get("waves", []):
+		for eid in wv:
+			if int(DataDB.get_row(String(eid)).get("boss_tier", 0)) > 0:
+				has_boss = true
+				break
+	AudioManager.play_bgm("boss" if has_boss else "battle")
+	host.battle.start(inst, qid)
+
+
+static func _on_battle_finished(host, result: String, summary: Dictionary) -> void:
+	var gs = GameState
+	host.in_battle = false
+	host.battle.hide()
+	host.field.show()
+	host.dash.set_enabled(true)
+	AudioManager.play_field_bgm()
+	gs.tick_battle_buffs()
+	var inst = host.battle.instance
+	if result in ["victory", "defeat"]:   # 전투 상황별 대사(승리·패배) — 전투 화면이 닫힌 뒤 재생
+		DialogueSystem.play_situational(inst, "battle_dialogue", result, String(inst.get("dlg_bg", gs.current_node)), String(inst.get("name", "")))
+	match result:
+		"victory":
+			AudioManager.play_sfx("quest_done")
+			gs.add_money(int(summary["money"]))
+			var rep = gs.add_reputation(int(summary["reputation"]), gs.current_region, true)  # 일반 처치 = 반복 원천
+			rep += gs.add_reputation(int(summary.get("rep_boss", 0)), gs.current_region)     # 보스 = 1회성, 도 명성 적립
+			gs.note("전투 보상: 명성 +%d · 엽전 +%d냥" % [rep, int(summary["money"])])
+			gs.bump("battle_win")
+			var killed_boss = bool(inst.get("is_hidden_boss", false))
+			for k in summary["killed"]:
+				SideSystems.on_kill(String(k))
+				if int(DataDB.get_row(String(k)).get("boss_tier", 0)) > 0:
+					killed_boss = true
+			if killed_boss:
+				gs.bump("boss_win")
+			if bool(inst.get("rematch", false)):
+				gs.flags["rematch_" + String(inst.get("id", ""))] = gs.day()
+			elif killed_boss:
+				gs.flags["boss_cleared_" + String(inst.get("id", ""))] = true  # 첫 결전 보상은 한 번만, 재전 해금 기준
+			for d in summary["drops"]:
+				gs.add_item(String(d))
+				gs.note("전리품: %s" % DataDB.display_name(String(d)))
+			if host.battle.quest_id != "":
+				RouteQueue.complete_external(host.battle.quest_id)
+			if inst.has("event"):
+				EventSystem.resolve_stage(String(inst["event"]), {"ok": true})
+			EventSystem.check_true_ending()
+			if inst.get("resume_travel", false):
+				host.traveler.resume()
+		"defeat":
+			AudioManager.play_sfx("defeat")
+			SurvivalSystem.rescue_to_inn()
+			if inst.has("event"):
+				EventSystem.resolve_stage(String(inst["event"]), {"ok": false})
+		_:
+			gs.note("전장에서 이탈했습니다.")
+			if inst.get("resume_travel", false):
+				host.traveler.resume()
+	gs.stats_changed.emit()
+	host._pump_dialogue.call_deferred()

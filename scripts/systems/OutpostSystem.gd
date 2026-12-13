@@ -1,7 +1,7 @@
 class_name OutpostSystem
 extends RefCounted
 ## 거점 도시 파견소 — 막사에 쉬는 동료를 일정 기간 맡겨 수당(경험치·물자·엽전)을 받는 보충 시설.
-## 거점(객주가 있는 도시 1곳)에 파견소를 짓고 키울수록 정원·효과·파견 종류가 늘고, 한 번 보내면 7일/30일 묶인다.
+## 거점(한 번 정하면 바꿀 수 없는 고을 1곳)에 파견소를 짓고 키울수록 정원·효과·파견 종류가 늘고, 한 번 보내면 7일/30일 묶인다.
 ## 거점 밖에서는 편지(전령)로 시킬 수 있지만 요금이 더 든다. 수치는 임시값(밸런스 일괄 조정 대기).
 
 const MAX_LV := 5
@@ -10,8 +10,7 @@ const SLOTS := [0, 1, 1, 2, 2, 3]                        ## 레벨별 동시 파
 const XP_MULT := [0.0, 1.0, 1.15, 1.3, 1.5, 1.75]        ## 레벨별 경험치·보상 배율
 const LEVEL_DEV := [0, 0, 1, 2, 3, 4]                    ## 목표 레벨에 필요한 거점 도시 발전도 (마을이 커야 파견소도 커진다)
 const CITY_JOB_VALUE := 1.3                              ## 전용 의뢰 물자: 낸 수당의 1.3배 값어치
-const HOME_COST := 200                                   ## 거점 삼기
-const HOME_MOVE_COST := 400                              ## 거점 이전(파견소는 1단계 낮아짐)
+const HOME_COST := 200                                   ## 거점 삼기 (시작 거점이 없는 시나리오·옛 세이브만)
 const PERIODS := {7: {"name": "일주일", "mult": 1.0, "fee_mult": 1.0, "bond": 2}, 30: {"name": "한 달", "mult": 1.25, "fee_mult": 0.9, "bond": 6}}
 
 ## 클래스별 시작 거점 (파견소는 짓기 전). 상인=서귀포 · 도사=경주 · 어사=수원화성
@@ -23,9 +22,9 @@ const AID_CAP := 0.5         ## 한 단계에 지원으로 채울 수 있는 상
 ## 파견 종류. min_lv 이상 파견소에서 열림. fee = 하루 수당(주인공이 낸다), 보상은 복귀 때 한꺼번에.
 const TYPES := {
 	"seodang": {"name": "서당 훈도", "min_lv": 1, "fee": 8, "xp": {"yu": 4}},
-	"dunjeon": {"name": "둔전 경작", "min_lv": 1, "fee": 6, "items": [["herb_gamcho", 0.5], ["food_barley", 0.5]]},
+	"dunjeon": {"name": "둔전 경작", "min_lv": 1, "fee": 6, "items": [["herb_gamcho", 0.5], ["food_barley", 0.3]]},
 	"forge": {"name": "대장간 보조", "min_lv": 2, "fee": 10, "items": [["mat_iron", 0.5]]},
-	"bobusang": {"name": "5일장 보부상", "min_lv": 2, "fee": 10, "money_per_tier": 6},
+	"bobusang": {"name": "5일장 보부상", "min_lv": 2, "fee": 6, "money_per_tier": 4},
 	"guard": {"name": "병영 교관", "min_lv": 3, "fee": 14, "xp": {"sa": 5}},
 	"home_aid": {"name": "거점 발전 지원", "min_lv": 1, "fee": 12, "aid": "home"},
 	"city_aid": {"name": "이 도시 발전 지원", "min_lv": 2, "fee": 12, "aid": "here"},
@@ -123,20 +122,14 @@ static func upgrade_block() -> String:
 # ---------------------------------------------------------------- 거점·건물
 static func set_home() -> String:
 	var gs := GameState
+	if has_home():
+		return "거점은 바꿀 수 없습니다"
 	if not (DataDB.node_has(gs.current_node, "gaekju") or DataDB.node_has(gs.current_node, "jumak")):
 		return "객주나 주막이 있는 고을에서만 거점을 삼을 수 있습니다"
-	if gs.home_node == gs.current_node:
-		return "이미 거점입니다"
-	var move := has_home()
-	if move and not gs.dispatch.is_empty():
-		return "파견 중인 동료가 모두 돌아온 뒤에 옮길 수 있습니다"
-	var cost := HOME_MOVE_COST if move else HOME_COST
-	if not gs.spend_money(cost):
-		return "비용(%d냥) 부족" % cost
+	if not gs.spend_money(HOME_COST):
+		return "비용(%d냥) 부족" % HOME_COST
 	gs.home_node = gs.current_node
-	if move and gs.outpost_lv > 1:
-		gs.outpost_lv -= 1
-	gs.note("【거점 %s】 거점을 %s(으)로 삼았습니다 (-%d냥)" % ["이전" if move else "설정", home_name(), cost])
+	gs.note("【거점 설정】 거점을 %s(으)로 삼았습니다 (-%d냥)" % [home_name(), HOME_COST])
 	gs.stats_changed.emit()
 	return ""
 

@@ -122,6 +122,10 @@ static func check_req(req: Dictionary) -> String:
 
 
 static func bg_path(lm: Dictionary) -> String:
+	# 명소 전용 그림이 있으면 데이터의 유형 공용 그림보다 먼저 쓴다
+	var own := "res://assets/scenes/landmarks/%s.png" % String(lm.get("id", ""))
+	if ResourceLoader.exists(own):
+		return own
 	var p := String(lm.get("illust", ""))
 	if p != "" and ResourceLoader.exists(p):
 		return p

@@ -100,6 +100,10 @@ for _id, _h in HP.items():
     ROWS[_id]["hp"] = _h
 
 
+# 탐라 설문대 거신: 5등급 결전인데 4등급 수준이라 끝까지 버티지 못했다 → 흑룡·아랑과 같은 급으로 (2026-12-12)
+ROWS["en_boss_jeju_seolmundae"].update({"hp": 2900, "atk": 132, "def": 82})
+
+
 def build():
     return {"_about": "tools/gen_bosses.py 가 만든 파일(새 결전 보스 전용 기술).", "rows": ROWS, "add": {"14_skills.json:skills": SKILLS}}
 

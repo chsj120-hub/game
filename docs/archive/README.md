@@ -12,3 +12,4 @@
 | 김만덕_시나리오_퀘스트_정리.xlsx | 시나리오 정리표 |
 | ../../tools/archive/data_gap_report.py | 데이터 빈칸 보고 도구(일회용) |
 | ../../tools/archive/jeju_slice.sh | 제주 지도 자르기(일회용) |
+| ../../tools/archive/split_gd.py | 큰 GDScript 분리 도구(2026-12-12 1차 분리) |

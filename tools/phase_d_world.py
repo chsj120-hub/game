@@ -168,7 +168,6 @@ def main():
             "illust": sl.get("illust", "res://assets/scenes/scenic.png"),
             "cutscene": list(sl.get("cutscene", [])),
             "heritage_ids": list(sl.get("heritage_ids", [])),
-            "source_nodes": [],
         }
         landmarks_by_node[node_id].append(entry)
         landmark_by_id[entry["id"]] = entry
@@ -187,7 +186,6 @@ def main():
             for hid in hids:
                 if hid not in lm["heritage_ids"]:
                     lm["heritage_ids"].append(hid)
-            lm["source_nodes"].append(old_id)
             if old.get("hidden") and lm["unlock"].get("type") == "rumor" and not lm.get("clue"):
                 clue = old.get("discover", {}).get("clue")
                 if clue:
@@ -202,7 +200,6 @@ def main():
             for hid in hids:
                 if hid not in lm["heritage_ids"]:
                     lm["heritage_ids"].append(hid)
-            lm["source_nodes"].append(old_id)
             continue
 
         # 흡수된 도시/마을 명소 → monument 아키타입
@@ -231,7 +228,6 @@ def main():
             "illust": scene_bg_for_node(old),
             "cutscene": cut,
             "heritage_ids": hids,
-            "source_nodes": [old_id],
         }
         if old.get("discover", {}).get("clue"):
             entry["clue"] = old["discover"]["clue"]
@@ -273,15 +269,11 @@ def main():
                 for hid in old_lm.get("heritage_ids", []):
                     if hid not in cur_lm.setdefault("heritage_ids", []):
                         cur_lm["heritage_ids"].append(hid)
-                for sn in old_lm.get("source_nodes", []):
-                    if sn not in cur_lm.setdefault("source_nodes", []):
-                        cur_lm["source_nodes"].append(sn)
             else:
                 lms.append(old_lm)
         if lms:
             for lm in lms:
-                if not lm.get("source_nodes"):
-                    lm.pop("source_nodes", None)
+                lm.pop("source_nodes", None)  # 흡수 전 옛 노드 id — 읽는 코드가 없어 남기지 않는다
                 if not lm.get("heritage_ids"):
                     lm.pop("heritage_ids", None)
             n["landmarks"] = lms

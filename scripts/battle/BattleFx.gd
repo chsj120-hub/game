@@ -1,0 +1,89 @@
+class_name BattleFx
+extends RefCounted
+## 타격 연출·프레임 갱신 (BattleView 에서 분리).
+
+
+static func _get_fx(host, uid: int) -> Dictionary:
+	if not host._fx_state.has(uid):
+		host._fx_state[uid] = {"ox": 0.0, "oy": 0.0, "sx": 1.0, "sy": 1.0, "flash": 0.0, "shake": 0.0, "tilt": 0.0, "pose": "idle", "pose_t": 0.0, "dead": false}
+	return host._fx_state[uid]
+
+
+static func _fighter_center(host, c: Combatant) -> Vector2:
+	if c == null or host.engine == null:
+		return Vector2(760.0, host.GROUND_Y)
+	var list = host.engine.allies if c.side == "ally" else host.engine.enemies
+	var i = maxi(0, list.find(c))
+	var gap = minf(280.0, 700.0 / maxf(1.0, host.engine.enemies.size() - 1.0))
+	var cx = (440.0 - i * 190.0) if c.side == "ally" else (1090.0 + i * gap)
+	return Vector2(cx, host.GROUND_Y)
+
+
+static func _on_action_performed(host, info: Dictionary) -> void:
+	var actor: Combatant = info.get("actor")
+	if actor == null:
+		return
+	var used = String(info.get("skill_id", ""))
+	if actor.comp_skills.has(used):
+		host._play_skill_cutin(String(actor.comp_skills[used].get("cid", "")), String(info.get("skill_name", "")))
+	var kind = String(info.get("kind", "attack"))
+	var elem = String(info.get("element", "weapon"))
+	var afx = host._get_fx(actor.uid)
+	var dir = 1.0 if actor.side == "ally" else -1.0
+	if kind in ["attack", "magic"]:
+		afx["ox"] = dir * (105.0 if kind == "attack" else 34.0)
+		afx["oy"] = -14.0 if kind == "attack" else -6.0
+		afx["sx"] = 1.14
+		afx["sy"] = 0.88
+		afx["pose"] = "attack"
+		afx["pose_t"] = 0.45
+		afx["pose_len"] = 0.45
+	else:
+		afx["sx"] = 0.94
+		afx["sy"] = 1.08
+		afx["pose"] = "attack"
+		afx["pose_t"] = 0.35
+		afx["pose_len"] = 0.35
+
+	var from_p = host._fighter_center(actor) + Vector2(0, -110)
+	var elem_col: Color = {"yu": Color(0.45, 0.72, 1.0), "bul": Color(1.0, 0.84, 0.32), "seon": Color(0.5, 0.96, 0.86), "fire": Color(1.0, 0.45, 0.18), "water": Color(0.35, 0.76, 1.0)}.get(elem, Color(1.0, 0.92, 0.72))
+	var any_dmg = false
+	var any_crit = false
+	for h in info.get("hits", []):
+		var tgt: Combatant = h.get("target")
+		if tgt == null:
+			continue
+		var tp = host._fighter_center(tgt) + Vector2(0, -110)
+		var dmg = int(h.get("dmg", 0))
+		var heal = int(h.get("heal", 0))
+		var crit = bool(h.get("crit", false))
+		var died = bool(h.get("died", false))
+		var tfx = host._get_fx(tgt.uid)
+		if dmg > 0:
+			any_dmg = true
+			if crit:
+				any_crit = true
+			tfx["ox"] = dir * (34.0 if not crit else 48.0)
+			tfx["sx"] = 0.86
+			tfx["sy"] = 1.15
+			tfx["flash"] = 1.0
+			tfx["shake"] = 0.24
+			tfx["pose"] = "hit"  # 맞는 동작(스트립이 없으면 평소 그림)
+			tfx["pose_t"] = 0.4
+			tfx["pose_len"] = 0.4
+			if died:
+				tfx["dead"] = true
+			host._vfx_list.append({"kind": kind, "elem": elem, "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.32, "col": Color(1.0, 0.75, 0.25) if crit else elem_col})
+			host._popups.append({"pos": tp + Vector2(randf_range(-16, 16), -45), "vy": -78.0, "text": ("치명! −" if crit else "−") + str(dmg),
+				"col": Color(1.0, 0.86, 0.25) if crit else Color(1.0, 0.42, 0.35), "t": 0.0, "dur": 0.85, "scale": 26 if crit else 20})
+		elif heal > 0:
+			host._vfx_list.append({"kind": "heal", "elem": "heal", "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.42, "col": Color(0.35, 0.95, 0.52)})
+			host._popups.append({"pos": tp + Vector2(0, -45), "vy": -68.0, "text": "+%d" % heal, "col": Color(0.42, 0.98, 0.55), "t": 0.0, "dur": 0.85, "scale": 21})
+		elif bool(h.get("miss", false)):
+			host._popups.append({"pos": tp + Vector2(0, -40), "vy": -50.0, "text": "면역", "col": Color(0.85, 0.9, 1.0), "t": 0.0, "dur": 0.7, "scale": 17})
+		elif kind in ["defend", "buff"]:
+			host._vfx_list.append({"kind": "shield", "elem": "none", "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.38, "col": Color(0.95, 0.82, 0.35)})
+	if DisplayServer.get_name() != "headless" and any_dmg:
+		host._hitstop = 0.055 if any_crit else 0.035
+		host._cam_shake = 8.5 if any_crit else 3.5
+	host.queue_redraw()

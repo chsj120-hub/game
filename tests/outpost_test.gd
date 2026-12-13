@@ -45,7 +45,9 @@ func _run() -> void:
 	check(home != "" and drill != "", "객주·병영 노드 존재")
 	gs.money = 100000
 	gs.current_node = home
-	check(OS_.set_home() == "", "거점 삼기")
+	check(OS_.set_home() != "" and gs.home_node == "ND_17_TOWN_SEOGWIPO", "거점은 바꿀 수 없음")
+	gs.home_node = ""  # 시작 거점이 없는 경우(시나리오·옛 세이브)
+	check(OS_.set_home() == "" and gs.home_node == home, "거점이 없으면 한 번 정할 수 있음")
 	check(OS_.upgrade() == "" and OS_.lv() == 1, "파견소 Lv.1 건설")
 	# 동료 2명을 막사에
 	gs.companions = {"cp_a": {"star": 1, "dupes": 0, "captured": false, "tier": 2, "bond": 0}, "cp_b": {"star": 1, "dupes": 0, "captured": false, "tier": 2, "bond": 0}}
@@ -117,6 +119,20 @@ func _run() -> void:
 	OS_.settle_due()
 	check(int(gs.inventory.get(job["reward_items"][0], 0)) > have0, "전용 의뢰 물자 정산")
 	gs.home_node = home
+	# 무역 의뢰 대사 재생, 나눈 화면의 함수 참조가 Callable 인지
+	var tq: Dictionary = root.get_node("/root/DataDB").table("03_specialties.json", "trade_quests")[0].duplicate(true)
+	tq["accept"] = [{"who": "hero", "text": "시험"}]
+	gs.current_node = String(tq["from"])
+	gs.trade_cargo.erase(tq["id"])
+	var asked := [0]  # 화면이 대기열에서 바로 꺼내 가므로 요청 신호를 센다
+	var count_req := func(): asked[0] += 1
+	gs.dialogue_requested.connect(count_req)
+	check(TS_.accept_trade(tq) and asked[0] == 1, "무역 의뢰 수락 대사 재생")
+	gs.dialogue_requested.disconnect(count_req)
+	gs.trade_cargo.erase(tq["id"])
+	gs.dialogue_queue.clear()
+	var untyped = main
+	check(untyped._open_ledger is Callable and untyped._open_party is Callable, "메뉴 콜백 참조")
 	# 저장 직렬화
 	var d: Dictionary = gs.serialize_state()
 	check(String(d.get("home_node", "")) == home and int(d.get("outpost_lv", 0)) == 2, "세이브에 거점·파견소 포함")

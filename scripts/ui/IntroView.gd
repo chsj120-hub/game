@@ -10,11 +10,18 @@ const CUES := [[0.3, "se_illust_chime_soft"], [7.2, "se_wind_chime"], [14.3, "se
 const LENGTH := 22.1
 const CLIP_DIR := "res://assets/video/"
 const CLIP_LENGTH := 8.0
-## 진엔딩 대사의 일러스트 id → 이어서 틀 클립
+## 시나리오·진엔딩 대사의 일러스트 id → 이어서 틀 클립
 const ILLUST_CLIPS := {
-	"ill_nat_joun_ending": ["end_mandeok_a", "end_mandeok_b", "epi_letter"],
-	"ill_nat_tongsinsa_ending": ["end_eosa_a", "end_eosa_b", "epi_seeds"],
-	"ill_nat_baekdu_halla_ending": ["end_dosa_a", "end_dosa_b", "epi_seeds"],
+	"ill_nat_baekdu_halla_ch1": ["nat_baekdu_halla_ch1"],
+	"ill_nat_baekdu_halla_ending": ["nat_baekdu_halla_ending", "end_dosa_a", "end_dosa_b", "epi_seeds"],
+	"ill_nat_dokdo_ch1": ["nat_dokdo_ch1"],
+	"ill_nat_dokdo_ending": ["nat_dokdo_ending"],
+	"ill_nat_jangbogo_ch1": ["nat_jangbogo_ch1"],
+	"ill_nat_jangbogo_ending": ["nat_jangbogo_ending"],
+	"ill_nat_joun_ch1": ["nat_joun_ch1"],
+	"ill_nat_joun_ending": ["nat_joun_ending", "end_mandeok_a", "end_mandeok_b", "epi_letter"],
+	"ill_nat_tongsinsa_ch1": ["nat_tongsinsa_ch1"],
+	"ill_nat_tongsinsa_ending": ["nat_tongsinsa_ending", "end_eosa_a", "end_eosa_b", "epi_seeds"],
 }
 ## 전설 유물을 처음 발견할 때
 const HERITAGE_CLIPS := {

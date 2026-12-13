@@ -392,6 +392,13 @@ static func known_trade_quests() -> Array:
 		func(q): return quest_state(q) == "accepted" or (gs.visited_trade_hubs.has(String(q.get("from", ""))) and int(q.get("tier", 1)) <= gs.rank + 1))
 
 
+## 의뢰에 대사가 있으면 재생 (accept · deliver_dialogue — 대사 작성 지침의 줄 형식)
+static func _quest_talk(q: Dictionary, key: String) -> void:
+	var lines: Array = q.get(key, [])
+	if not lines.is_empty():
+		GameState.request_dialogue({"title": String(q.get("name", "무역 의뢰")), "bg": GameState.current_node, "lines": lines})
+
+
 static func accept_trade(q: Dictionary) -> bool:
 	var gs := GameState
 	if gs.current_node != q["from"]:
@@ -401,6 +408,7 @@ static func accept_trade(q: Dictionary) -> bool:
 		return false
 	gs.trade_cargo[q["id"]] = "accepted"
 	gs.bump("trade_accept")
+	_quest_talk(q, "accept")
 	if q.get("consign", false):  # 보부상 위탁: 화주가 짐을 맡김(배낭 무게에 포함, 되팔 수 없음)
 		gs.note("위탁 짐 인수: %s ×%d (무게 %.1f)" % [DataDB.display_name(String(q["item"])), int(q["qty"]), gs.item_weight(String(q["item"])) * int(q["qty"])])
 	gs.note("무역 수락: %s — %s ×%d → %s" % [q["name"], DataDB.display_name(String(q["item"])), int(q["qty"]), DataDB.display_name(String(q["to"]))])
@@ -429,6 +437,7 @@ static func deliver_trade(q: Dictionary) -> bool:
 	gs.add_knowledge_xp("sang", int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("trade_complete_sang", 30)))
 	gs.trade_cargo[q["id"]] = "done@%d" % market_cycle_id()
 	gs.bump("trade_done")
+	_quest_talk(q, "deliver_dialogue")
 	gs.note("무역 완료: +%d냥, 명성 +%d" % [pay, rep])
 	var rw := String(q.get("reward_item", ""))
 	if rw != "" and not gs.has_item(rw):
