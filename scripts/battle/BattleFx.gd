@@ -25,7 +25,10 @@ static func _on_action_performed(host, info: Dictionary) -> void:
 		return
 	var used = String(info.get("skill_id", ""))
 	if actor.comp_skills.has(used):
-		host._play_skill_cutin(String(actor.comp_skills[used].get("cid", "")), String(info.get("skill_name", "")))
+		var act_cid := String(actor.comp_skills[used].get("cid", ""))
+		host._play_skill_cutin(act_cid, String(info.get("skill_name", "")))
+		if act_cid != "":
+			host._comp_act = {"cid": act_cid, "t": 0.0, "dur": 0.72, "is_spirit": CompanionSystem.is_spirit(act_cid)}
 	var kind = String(info.get("kind", "attack"))
 	var elem = String(info.get("element", "weapon"))
 	var afx = host._get_fx(actor.uid)

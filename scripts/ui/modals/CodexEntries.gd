@@ -8,7 +8,12 @@ const ENEMY_KINDS := [["human", "사람"], ["beast", "짐승"], ["yokai", "요�
 const PLACE_CATS := ["architecture", "scenic"]
 const CRAFT_CATS := ["folk_craft", "ceramic_specialty"]
 ## 참고 사진의 이용조건이 출처 표기를 요구하는 도감 그림
-const PICTURE_CREDITS := {"her_n084": "그림 참고 사진: 금관총 금관 — 국가유산청, 공공누리 제1유형"}
+const PICTURE_CREDITS := {
+	"her_n084": "그림 참고 사진: 금관총 금관 — 국가유산청, 공공누리 제1유형",
+	"her_n062": "그림 참고 사진: 나주 신촌리 금동관 — 국립중앙박물관, 공공누리 제1유형",
+	"her_n209": "그림 참고 사진: 조선왕조실록(태백산사고본) — 국가유산청, 공공누리 제1유형",
+	"her_n213": "그림 참고 사진: 신사임당 초충도 — 국립중앙박물관, 공공누리 제1유형",
+}
 
 
 static func _entry(name: String, sub: String, detail: String, paths: Array, icon: Texture2D = null, dim := 0, node := "") -> Dictionary:

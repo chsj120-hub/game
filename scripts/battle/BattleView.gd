@@ -38,6 +38,7 @@ const CUTIN_PLAIN := ["cp_c56"]
 var _cutin_skip := false
 var _fx_state: Dictionary = {}  ## uid -> {ox, oy, sx, sy, flash, shake, tilt, pose, pose_t}
 var _vfx_list: Array = []       ## [{kind, elem, from_pos, to_pos, t, dur, col}]
+var _comp_act: Dictionary = {}  ## {cid, t, dur, is_spirit} 동료 협공 SD 등장 연출
 var _popups: Array = []         ## [{pos, vy, text, col, t, dur, scale}]
 var _hitstop := 0.0
 var _cam_shake := 0.0
@@ -633,6 +634,7 @@ func _draw() -> void:
 		return
 	for c in engine.allies + engine.enemies:
 		_draw_fighter(c)
+	BattleDraw._draw_companion_action(self)
 	_draw_vfx_and_popups()
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	_draw_timeline()
@@ -696,6 +698,10 @@ func _process(delta: float) -> void:
 		_vfx_list[i]["t"] = float(_vfx_list[i]["t"]) + delta
 		if float(_vfx_list[i]["t"]) >= float(_vfx_list[i]["dur"]):
 			_vfx_list.remove_at(i)
+	if not _comp_act.is_empty():
+		_comp_act["t"] = float(_comp_act["t"]) + delta
+		if float(_comp_act["t"]) >= float(_comp_act.get("dur", 0.72)):
+			_comp_act = {}
 	for i in range(_popups.size() - 1, -1, -1):
 		var pop: Dictionary = _popups[i]
 		pop["t"] = float(pop["t"]) + delta

@@ -201,5 +201,43 @@ func _run() -> void:
 		and float(p_dosa.get("craft_double_bonus", 0.0)) > 0.0,
 		"3주인공(어사·상인·도사) 특화 패시브 로드 확인")
 
+	# 5. 전국 이야기 5종 삽화 · BGM 30종 라우팅 · 유물 도감 10종(출처 포함) 검증
+	var main_ills := ["ill_ev_main_dosa", "ill_ev_main_eosa", "ill_ev_main_mandeok", "ill_ev_main_merchant", "ill_ev_main_uiju_imsangok"]
+	var ill_files_ok := true
+	for iid in main_ills:
+		if not FileAccess.file_exists("res://assets/illust/%s.png" % iid):
+			ill_files_ok = false
+	var ev_mandeok := {}
+	var ev_imsangok := {}
+	for ev_row in db.table("20_events.json", "main_scenarios"):
+		var eid := String(ev_row.get("id", ""))
+		if eid == "ev_main_mandeok":
+			ev_mandeok = ev_row
+		elif eid == "ev_main_uiju_imsangok":
+			ev_imsangok = ev_row
+	var m_st0: Dictionary = ev_mandeok.get("chapters", [{}])[0].get("stages", [{}])[0]
+	var i_st0: Dictionary = ev_imsangok.get("chapters", [{}])[0].get("stages", [{}])[0]
+	var m_ok: bool = String(m_st0.get("illust", {}).get("illust_id", "")) == "ill_ev_main_mandeok"
+	var i_ok: bool = String(i_st0.get("illust", {}).get("illust_id", "")) == "ill_ev_main_uiju_imsangok"
+	check(ill_files_ok and m_ok and i_ok, "전국 이야기 삽화 5종 파일 및 ev_main_mandeok/uiju_imsangok 연결 확인 (%s/%s/%s/%s)" % [ill_files_ok, m_ok, i_ok, ev_imsangok.size()])
+
+	var bgm_tbl: Dictionary = db.docs.get("28_audio.json", {}).get("bgm", {})
+	var reg_ok: bool = am.REGION_BGM.size() == 17
+	var fb_key: String = am._resolve_bgm_key("hero_eosa")
+	var boss_prev: String = am.current_bgm
+	am.play_boss_bgm(["en_samhan_imperial_dragon"])
+	var boss_last: String = am.last_bgm
+	check(bgm_tbl.size() >= 30 and reg_ok and bgm_tbl.has(fb_key) and boss_last == "boss_final",
+		"BGM 30종 카탈로그·17권역 매핑·대체(fallback)·최종보스 라우팅 확인 (%s/%s)" % [fb_key, boss_last])
+
+	var CE = load("res://scripts/ui/modals/CodexEntries.gd")
+	var codex_hids := ["her_012", "her_013", "her_119", "her_n062", "her_n084", "her_n104", "her_n123", "her_n148", "her_n208", "her_n209", "her_n213"]
+	var her_files_ok := true
+	for hid in codex_hids:
+		if not FileAccess.file_exists("res://assets/codex/heritage/%s.png" % hid):
+			her_files_ok = false
+	var credits_ok: bool = CE.PICTURE_CREDITS.has("her_n084") and CE.PICTURE_CREDITS.has("her_n062") and CE.PICTURE_CREDITS.has("her_n209") and CE.PICTURE_CREDITS.has("her_n213")
+	check(her_files_ok and credits_ok, "유물 도감 10종(11파일) 설치 및 공공누리 제1유형 출처 4건 등재 확인")
+
 	print("[PHASE_U] SUMMARY: ", "FAIL" if fail else "ALL PASS")
 	quit(1 if fail else 0)

@@ -315,6 +315,8 @@ static func from_stage(eid: String, s: Dictionary) -> Dictionary:
 		d["bg"] = node
 	if not d.has("choices") and s.has("choices"):
 		d["choices"] = s["choices"]
+	if s.has("illust") and not Array(d.get("lines", [])).is_empty() and not Dictionary(d["lines"][0]).has("illust"):
+		d["lines"][0]["illust"] = s["illust"]
 	match String(s.get("action", "talk")):   # 행동 직전 대사(미니게임 before · 전투 intro_banter)를 장면 끝에 잇는다
 		"minigame":
 			d["lines"] = Array(d.get("lines", [])) + situational(s, "minigame_dialogue", "before")

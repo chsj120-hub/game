@@ -66,17 +66,33 @@ func _run() -> void:
 	main.codex_quest_modal._set_tab("전설")
 	check(am.last_sfx == "page_turn", "CodexQuestModal 탭 전환 시 page_turn 연결")
 
-	# 4. Suno BGM 전체 12곡 OGG 로드·길이·루프 + 17권역 배경 + 초반 시나리오 1차 각색 확인
+	# 4. Suno BGM 기본 12곡 OGG 로드·루프 + 확장 18슬롯 fallback 라우팅 + 17권역 배경 + 초반 시나리오 확인
 	var bgm_map: Dictionary = am.catalog().get("bgm", {})
-	var bgm_ok := 0
+	var core_total := 0
+	var core_ok := 0
+	var fb_total := 0
+	var fb_ok := 0
 	for bkey in bgm_map.keys():
-		var bpath := String(bgm_map[bkey].get("path", ""))
-		if ResourceLoader.exists(bpath):
-			var bst := load(bpath)
-			am.play_bgm(String(bkey), 0.0)
-			if bst is AudioStreamOggVorbis and bst.get_length() > 10.0 and bst.loop:
-				bgm_ok += 1
-	check(bgm_map.size() == 12 and bgm_ok == 12, "Suno BGM 전체 12곡 OGG 로드·루프 (%d/%d)" % [bgm_ok, bgm_map.size()])
+		var entry: Dictionary = bgm_map[bkey]
+		var bpath := String(entry.get("path", ""))
+		var fb := String(entry.get("fallback", ""))
+		if fb == "":
+			core_total += 1
+			if ResourceLoader.exists(bpath):
+				var bst := load(bpath)
+				am.play_bgm(String(bkey), 0.0)
+				if bst is AudioStreamOggVorbis and bst.get_length() > 10.0 and bst.loop:
+					core_ok += 1
+		else:
+			fb_total += 1
+			if ResourceLoader.exists(bpath):
+				var bst2 := load(bpath)
+				if bst2 is AudioStreamOggVorbis and bst2.get_length() > 10.0 and bst2.loop:
+					fb_ok += 1
+			elif am.has_bgm_file(am._resolve_bgm_key(String(bkey))):
+				fb_ok += 1
+	check(core_total >= 12 and core_ok == core_total and fb_ok == fb_total and bgm_map.size() >= 30,
+		"Suno BGM 기본 %d/%d + 대기 슬롯 fallback %d/%d (총 %d)" % [core_ok, core_total, fb_ok, fb_total, bgm_map.size()])
 
 	var db = root.get_node("/root/DataDB")
 	var mandeok_ch1: Dictionary = db.get_row("ev_main_mandeok").get("chapters", [{}])[0]

@@ -366,7 +366,7 @@ func _after_start() -> void:
 	EventSystem.check_triggers()
 	field.queue_redraw()
 	_refresh_tutorial()
-	AudioManager.play_bgm("city") if gs.inside_node else AudioManager.play_field_bgm()
+	AudioManager.play_city_bgm() if gs.inside_node else AudioManager.play_field_bgm()
 
 
 # ================================================================ 입력

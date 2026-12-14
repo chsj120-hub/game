@@ -201,6 +201,40 @@ static func _draw_fighter(host, c: Combatant) -> void:
 	host.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
+static func _draw_companion_action(host) -> void:
+	if host._comp_act.is_empty():
+		return
+	var cid := String(host._comp_act.get("cid", ""))
+	if cid == "":
+		return
+	var prog := clampf(float(host._comp_act.get("t", 0.0)) / maxf(0.01, float(host._comp_act.get("dur", 0.72))), 0.0, 1.0)
+	var frames: Array = host._strip_frames(cid, "attack")
+	var tex: Texture2D = null
+	if not frames.is_empty():
+		tex = frames[clampi(int(prog * frames.size()), 0, frames.size() - 1)]
+	else:
+		tex = Assets.party_sprite(cid)
+		if tex and tex.get_height() <= 128:
+			tex = host._pixel_x2(tex)
+	if tex == null:
+		return
+	var rush := sin(prog * PI)
+	var pos_foot := Vector2(540.0 + 150.0 * rush, host.GROUND_Y - 12.0 * rush)
+	var ts := tex.get_size()
+	var h := float(host.PIXEL_H) * 0.92
+	var w := h * ts.x / maxf(1.0, ts.y)
+	var sx := 1.0 + 0.14 * rush
+	var sy := 1.0 - 0.08 * rush
+	var alpha := minf(1.0, prog * 5.0) * minf(1.0, (1.0 - prog) * 4.5)
+	if bool(host._comp_act.get("is_spirit", false)):
+		host.draw_circle(pos_foot + Vector2(0, -h * 0.45), h * 0.42, Color(0.95, 0.85, 0.45, 0.25 * alpha))
+	host.draw_ellipse_shadow(Vector2(pos_foot.x, host.GROUND_Y), w * 0.28 * sx)
+	var mod := Color(1.08, 1.05, 0.98, alpha) if bool(host._comp_act.get("is_spirit", false)) else Color(1, 1, 1, alpha)
+	host.draw_set_transform(pos_foot, 0.0, Vector2.ONE)
+	host.draw_texture_rect(tex, Rect2(Vector2(-w * sx / 2.0, -h * sy), Vector2(w * sx, h * sy)), false, mod)
+	host.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
 static func draw_ellipse_shadow(host, center: Vector2, rx: float) -> void:
 	if host._unit_shadow.is_empty():
 		for k in 24:

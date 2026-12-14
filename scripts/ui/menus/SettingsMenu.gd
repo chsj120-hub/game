@@ -14,15 +14,34 @@ static func _open_settings(host, from_title := false) -> void:
 	foot.custom_minimum_size = Vector2(940, 56)
 	var rb := Button.new()
 	rb.text = "기본값으로 되돌리기"
-	rb.custom_minimum_size = Vector2(260, 48)
+	rb.custom_minimum_size = Vector2(240, 48)
 	rb.pressed.connect(host._settings_reset.bind(from_title))
 	foot.add_child(rb)
+	var crb := Button.new()
+	crb.text = "출처 · 크레딧"
+	crb.custom_minimum_size = Vector2(200, 48)
+	crb.pressed.connect(func(): _open_credits(host, from_title))
+	foot.add_child(crb)
 	var cb := Button.new()
 	cb.text = "← 시작 화면" if from_title else "닫기"
 	cb.custom_minimum_size = Vector2(200, 48)
 	cb.pressed.connect(host._title_screen if from_title else host._close_menu)
 	foot.add_child(cb)
 	host.menu_list.add_child(foot)
+
+
+static func _open_credits(host, from_title: bool) -> void:
+	var rows := [
+		{"text": "대동여지도 어드벤처 — 외부 리소스 출처 · 라이선스"},
+		{"text": "전투 도트 이펙트: pixelfx (patch-gg, MIT License) · github.com/patch-gg/pixelfx", "hint": "14종 도트 전투 이펙트"},
+		{"text": "엔진: Godot Engine 4.7.2 (MIT License)", "hint": "게임 엔진"},
+		{"text": "국가유산 공공데이터: 국가유산청 · 위키미디어 커먼즈 (공공누리 제1유형 / 퍼블릭 도메인)", "hint": "도감 유물·사적 정보"},
+	]
+	for hid in CodexEntries.PICTURE_CREDITS.keys():
+		rows.append({"text": "  · %s: %s" % [DataDB.display_name(String(hid)), String(CodexEntries.PICTURE_CREDITS[hid])]})
+	rows.append({"text": "국악 참고 음원(공유마당 CC BY · 기증): 결혼행진곡·꽃노래·사랑의인사·캐논·경기아리랑(한국저작권위원회), Beautiful Korea(윤영현), 우리네 소리를 듣다(임다솔), 러브 테마(김정식)", "hint": "docs/음원_출처.md 참고"})
+	rows.append({"text": "← 설정으로 돌아가기", "cb": func(): _open_settings(host, from_title)})
+	host.open_menu("출처 · 크레딧", rows)
 
 
 static func _setting_row(host, o: Array, from_title: bool) -> void:

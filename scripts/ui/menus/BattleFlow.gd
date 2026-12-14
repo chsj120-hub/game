@@ -62,12 +62,16 @@ static func _begin_battle(host, inst: Dictionary, qid: String) -> void:
 			GameState.note("%s %s 강림 — 전투에 기운을 실어 줍니다." % [CompanionSystem.kind_badge(scid), String(DataDB.get_row(scid).get("name", scid))])
 	AudioManager.play_sfx("battle_start")
 	var has_boss = bool(inst.get("is_hidden_boss", false))
+	var boss_ids := []
 	for wv in inst.get("waves", []):
 		for eid in wv:
 			if int(DataDB.get_row(String(eid)).get("boss_tier", 0)) > 0:
 				has_boss = true
-				break
-	AudioManager.play_bgm("boss" if has_boss else "battle")
+				boss_ids.append(String(eid))
+	if has_boss:
+		AudioManager.play_boss_bgm(boss_ids)
+	else:
+		AudioManager.play_bgm("battle")
 	host.battle.start(inst, qid)
 
 
