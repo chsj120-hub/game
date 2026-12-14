@@ -20,6 +20,37 @@ def save(name, obj):
     (DATA / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+def load_fmt(name_or_path):
+    """JSON 파일과 원본 형식(들여쓰기·줄바꿈·끝 개행)을 함께 읽는다."""
+    p = Path(name_or_path)
+    if not p.is_absolute():
+        p = DATA / name_or_path
+    text = p.read_bytes().decode("utf-8")
+    newline = "\r\n" if "\r\n" in text else "\n"
+    trailing = text.endswith("\n")
+    indent = 1
+    for line in text.splitlines():
+        stripped = line.lstrip(" \t")
+        if stripped.startswith('"') and len(line) > len(stripped):
+            lead = line[:len(line) - len(stripped)]
+            indent = "\t" if "\t" in lead else len(lead)
+            break
+    return json.loads(text), {"indent": indent, "newline": newline, "trailing": trailing}
+
+
+def save_fmt(name_or_path, obj, fmt):
+    """원본 형식(들여쓰기·줄바꿈·끝 개행)을 유지해 JSON을 기록한다."""
+    p = Path(name_or_path)
+    if not p.is_absolute():
+        p = DATA / name_or_path
+    dumped = json.dumps(obj, ensure_ascii=False, indent=fmt["indent"])
+    if fmt.get("trailing", True):
+        dumped += "\n"
+    if fmt.get("newline") == "\r\n":
+        dumped = dumped.replace("\n", "\r\n")
+    p.write_bytes(dumped.encode("utf-8"))
+
+
 # ---------------------------------------------------------------- 로마자 (국어의 로마자 표기법 간이판, 음운변동 생략)
 _CHO = ["g", "kk", "n", "d", "tt", "r", "m", "b", "pp", "s", "ss", "", "j", "jj", "ch", "k", "t", "p", "h"]
 _JUNG = ["a", "ae", "ya", "yae", "eo", "e", "yeo", "ye", "o", "wa", "wae", "oe", "yo", "u", "wo", "we", "wi", "yu", "eu", "ui", "i"]

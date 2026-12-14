@@ -19,7 +19,7 @@ ACTIONS = {"talk", "choice", "minigame", "deliver", "battle", "instance"}
 CONDS = {"ack", "counter", "visited", "at_node", "has_item", "event_progress"}
 COUNTERS = {"open_facilities", "open_map", "buy", "sell", "craft", "unpack", "heritage", "battle_win", "trade_accept", "trade_done",
             "save", "event_stage", "gather", "camp"}
-EFFECT_KEYS = {"knowledge_xp", "money_mult", "money", "give", "take", "flag", "reputation", "recruit", "rumor"}  # 24_story 대화 효과와 같은 키
+EFFECT_KEYS = {"knowledge_xp", "money_mult", "money", "give", "take", "flag", "reputation", "recruit", "rumor", "unlock_landmark"}  # 24_story 대화 효과와 같은 키
 
 
 def _load(n):
@@ -221,6 +221,14 @@ def autofix_stages(world, stages, tier, where, rules=None):
     return st, notes
 
 
+def _resolve_stage_dialogue_bg(st, world, where, errs):
+    dlg = st.get("dialogue")
+    if isinstance(dlg, dict):
+        bg = dlg.get("bg")
+        if isinstance(bg, str) and bg.startswith("@"):
+            dlg["bg"] = world.resolve(bg, f"{where} dialogue.bg", errs)
+
+
 def load_events(doc, w, world, errs):
     """events[] 검사·노드 해석 (시나리오 파일·이벤트 전용 파일 공용)"""
     events = []
@@ -230,18 +238,40 @@ def load_events(doc, w, world, errs):
             if not e.get(k):
                 errs.append(f"{w} 이벤트 {e.get('id')}: {k} 비어 있음")
         e.setdefault("type", "event")
+        tr = e.get("trigger")
+        if isinstance(tr, dict) and isinstance(tr.get("node"), str) and tr["node"].startswith("@"):
+            tr["node"] = world.resolve(tr["node"], f"{w} 이벤트 {e.get('id')} trigger.node", errs)
+        blk = e.get("blockade")
+        if isinstance(blk, dict):
+            if isinstance(blk.get("node"), str) and blk["node"].startswith("@"):
+                blk["node"] = world.resolve(blk["node"], f"{w} 이벤트 {e.get('id')} blockade.node", errs)
+            dt = blk.get("detour")
+            if isinstance(dt, dict):
+                for dk in ("a", "b"):
+                    if isinstance(dt.get(dk), str) and dt[dk].startswith("@"):
+                        dt[dk] = world.resolve(dt[dk], f"{w} 이벤트 {e.get('id')} blockade.detour.{dk}", errs)
         for i, st in enumerate(e.get("stages", []), 1):
             st["node"] = world.resolve(st.get("node"), f"{w} 이벤트 {e.get('id')} {i}단계", errs)
+            _resolve_stage_dialogue_bg(st, world, f"{w} 이벤트 {e.get('id')} {i}단계", errs)
         if doc.get("route_autofix"):
             e["stages"], notes = autofix_stages(world, e["stages"], e.get("tier", 1), f"{w} 이벤트 {e.get('id')}")
             world.notes += notes
-            if st.get("action") == "minigame" and st.get("minigame") not in world.ids:
-                errs.append(f"{w} 이벤트 {e.get('id')} {i}단계: 미니게임 {st.get('minigame')} 없음")
-            if st.get("action") == "battle":
+        for i, st in enumerate(e.get("stages", []), 1):
+            sw = f"{w} 이벤트 {e.get('id')} {i}단계"
+            a = st.get("action", "talk")
+            if a not in ACTIONS:
+                errs.append(f"{sw}: action '{a}' (가능: {', '.join(sorted(ACTIONS))})")
+            if a == "minigame" and st.get("minigame") not in world.ids:
+                errs.append(f"{sw}: 미니게임 {st.get('minigame')} 없음")
+            if a == "deliver" and st.get("item") not in world.ids:
+                errs.append(f"{sw}: 납품 아이템 {st.get('item')} 없음")
+            if a == "battle":
                 for wv in st.get("waves", []):
                     for en in wv:
                         if en not in world.ids:
-                            errs.append(f"{w} 이벤트 {e.get('id')} {i}단계: 적 {en} 없음")
+                            errs.append(f"{sw}: 적 {en} 없음")
+            if a == "instance" and st.get("instance") not in world.ids:
+                errs.append(f"{sw}: 연속전투 {st.get('instance')} 없음")
         if all(s["node"] for s in e.get("stages", [])):
             rerr = []
             world.check_route([s["node"] for s in e["stages"]], e.get("tier", 1), f"{w} 이벤트 {e.get('id')}", rerr)
@@ -276,7 +306,7 @@ def load_file(path, world):
     for it in sc.get("items", {}):
         if it not in world.ids:
             errs.append(f"{w}: 시작 아이템 {it} 없음")
-    main.setdefault("id", "ev_main_" + sid[3:])
+    main.setdefault("id", sc.get("main") or ("ev_main_" + sid[3:]))
     main["class"], main["scenario"], main["type"] = sc["class"], sid, "main"
     main.setdefault("lore", "창작")
     sc["main"] = main["id"]
@@ -288,6 +318,7 @@ def load_file(path, world):
         last_tier = ch.get("tier", 0)
         for i, st in enumerate(ch.get("stages", []), 1):
             st["node"] = world.resolve(st.get("node"), f"{where} {i}단계", errs)
+            _resolve_stage_dialogue_bg(st, world, f"{where} {i}단계", errs)
         if doc.get("route_autofix"):
             ch["stages"], notes = autofix_stages(world, ch.get("stages", []), ch.get("tier", 1), where)
             world.notes += notes
@@ -335,7 +366,7 @@ def load_file(path, world):
         st = dict(st)
         st.setdefault("id", f"{sc['tutorial']}_{i:02d}")
         st["tutorial"] = sc["tutorial"]
-        c = st.get("cond", {"type": "ack"})
+        c = dict(st.get("cond", {"type": "ack"}))
         tw = f"{w} 튜토리얼 {i}"
         if c.get("type") not in CONDS:
             errs.append(f"{tw}: 조건 '{c.get('type')}' (가능: {', '.join(sorted(CONDS))})")

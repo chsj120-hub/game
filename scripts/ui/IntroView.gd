@@ -32,6 +32,8 @@ const HERITAGE_CLIPS := {
 const REGION_CLIPS := {
 	"MAP_02": "reg_hanyang", "MAP_03": "reg_gangwon", "MAP_04": "reg_gangwon", "MAP_07": "reg_jeolla",
 	"MAP_08": "reg_jeolla", "MAP_09": "reg_gyeongsang", "MAP_10": "reg_gyeongsang", "MAP_17": "reg_jeju",
+	"MAP_05": "reg_chungcheong", "MAP_06": "reg_chungcheong", "MAP_11": "reg_hwanghae", "MAP_12": "reg_hwanghae",
+	"MAP_13": "reg_pyeongan", "MAP_14": "reg_pyeongan", "MAP_15": "reg_hamgyeong", "MAP_16": "reg_hamgyeong",
 }
 
 ## 세시풍속 퀘스트를 수락할 때 (한 번만)

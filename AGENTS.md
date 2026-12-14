@@ -13,7 +13,8 @@
 - **대화 표정 규격:** 화자 문자열 뒤에 `@표정` 사용 (`hero@joy`, `npc:guide:복순@cheer`, `cp_c08@serious`). `DialogueSystem.split_who()`가 파싱하며 미존재 시 기본 초상으로 폴백.
 - **오디오 카탈로그:** `data/28_audio.json` + `default_bus_layout.tres` + `AudioManager.gd`. 효과음은 `plinkfx`(총 57종 임포트 완료, V12 `se_illust_*` 8종 전용 `.ogg` 포함), 국악 BGM은 Suno BGM 12곡 임포트·`loop=true` 완료.
 - **데이터 단일 진실(Option A):** `data/*.json`(31개)이 유일한 원본이다. `data/` 직접 수정이 허용되며, 수정 후 반드시 `python tools/validate_data.py`와 `bash tools/run_checks.sh` 검증을 통과해야 한다.
-- **`data/`를 덮어쓰는 옛 생성기는 돌리지 않는다:** `build_world.py` · `gen_story.py` · `gen_systematic.py` · `gen_affixes.py` · `gen_bosses.py` · `gen_daily.py`(반영 옵션) · `overrides.py set/unset/apply` · `economy_sim.py --write` · `story_tool.py import`. 직접 고친 값이 사라질 수 있다. `data_src/`의 overrides·story·scenarios·world_table 은 옛 기록이며 게임에 자동 반영되지 않는다.
+- **`data/`를 덮어쓰는 옛 생성기는 돌리지 않는다:** `build_world.py` · `gen_story.py` · `gen_systematic.py` · `gen_affixes.py` · `gen_bosses.py` · `gen_daily.py`(반영 옵션) · `overrides.py set/unset/apply` · `economy_sim.py --write`. 직접 고친 값이 사라질 수 있다. `data_src/`의 overrides·story·scenarios·world_table 은 옛 기록이며 게임에 자동 반영되지 않는다.
+- **직접 편집 도구(Option A 복구):** `docs/대화_서사.xlsx` 수정 반영은 `python tools/story_tool.py import [--check]`, 신규 시나리오 1편 추가는 `python tools/scenario_tool.py add <파일> [--check]`를 사용한다(단, `data_src/scenarios/` 옛 원본에 `--replace` 실행 시 최신 `data/` 대사가 덮어씌워지므로 주의).
 - **신규 데이터 시트(`25~29`):** 수동/전용 시트이며 `tools/validate_data.py`에서 함께 검증한다.
 - **데이터 파이프라인(`run_pipeline.py`):** 데이터 검증·밸런스/이동/교역 시뮬·에셋 매니페스트·엑셀/대본 내보내기(`validate_data`, `balance_sim`, `travel_sim`, `trade_sim`, `gen_asset_manifest`, `export_xlsx`, `story_tool export`, `report_heritage450`, 선택 `--terrain`)를 실행한다. 완료된 1회성 마이그레이션(`phase_*.py`, `import_*.py`, 구 `db15/`)은 `tools/archive/`에 보관한다.
 - **에셋 관리:** `assets/`는 Git에서 빼고 Google Drive 백업으로 관리한다(링크는 핸드오프 2026-12-13 기록). 커밋으로 되돌릴 수 없으므로 그림·소리를 덮어쓰기 전에 원본을 따로 복사한다. 그림 도구는 `tools/art/`, 끝난 문서는 `docs/archive/`.
