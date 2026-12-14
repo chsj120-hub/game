@@ -306,6 +306,8 @@ static func from_stage(eid: String, s: Dictionary) -> Dictionary:
 	if d.is_empty():
 		var who := String(s.get("who", npc_for(node)))
 		d = {"bg": node, "lines": [{"who": who, "text": String(s.get("text", ""))}]}
+		if s.has("illust"):  # 대사 묶음 없이 글만 있는 장면의 삽화
+			d["lines"][0]["illust"] = s["illust"]
 		if s.has("choices"):
 			d["choices"] = s["choices"]
 		d["cast"] = ["hero", who]

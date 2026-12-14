@@ -44,6 +44,17 @@ static func kind_badge(cid: String) -> String:
 			return ""
 
 
+## 화면 표시용: "유교 1 · 사(관찰) 2"
+static func knowledge_text(cid: String) -> String:
+	var names: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("names", {})
+	var parts: Array[String] = []
+	var know := knowledge_of(cid)
+	for k in know.keys():
+		if int(know[k]) > 0:
+			parts.append("%s %d" % [names.get(k, k), int(know[k])])
+	return " · ".join(parts) if not parts.is_empty() else "없음"
+
+
 ## 지식 가산 = 시작 knowledge_add + knowledge_per_promotion × (현재 등급 − 시작 등급)  → 지식 합 = 현재 등급
 static func knowledge_of(cid: String) -> Dictionary:
 	var row := DataDB.get_row(cid)
@@ -98,7 +109,7 @@ static func promote(cid: String, tier: int) -> void:
 	var info: Dictionary = gs.companions[cid]
 	info["tier"] = clampi(tier, tier_of(cid), int(DataDB.get_row(cid).get("max_tier", 5)))
 	var m := Balance.companion_skill_mult(int(info["tier"]), int(info.get("star", 1)))
-	gs.note("%s %d등급 승급! 스킬 숙련 ×%.2f · 지식 %s" % [DataDB.display_name(cid), int(info["tier"]), m, str(knowledge_of(cid))])
+	gs.note("%s %d등급 승급! 스킬 숙련 ×%.2f · 지식 %s" % [DataDB.display_name(cid), int(info["tier"]), m, knowledge_text(cid)])
 	gs.stats_changed.emit()
 
 

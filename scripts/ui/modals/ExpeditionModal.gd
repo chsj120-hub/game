@@ -195,11 +195,12 @@ func _add_post_card(post: String) -> void:
 	hb.add_theme_constant_override("separation", 6)
 	v.add_child(hb)
 	if cid != "":
-		var pt := Assets.portrait(cid)
+		var pt := Assets.party_sprite(cid)
 		if pt:
 			var tr := TextureRect.new()
 			tr.texture = pt
-			tr.custom_minimum_size = Vector2(40, 40)
+			tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			tr.custom_minimum_size = Vector2(64, 64)
 			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			hb.add_child(tr)
@@ -321,7 +322,7 @@ func _add_party_row(cid: String, here: bool) -> void:
 	var sel_nm := String(DataDB.skill(sel_sk).get("name", sel_sk)) if sel_sk != "" else "-"
 	var box := _card_row(cid, "%d등급 ★%d %s (숙련 ×%.2f · 일급 %d냥 · 짐 +%d)\n지식 %s · 친밀도 %d/%d · 협공: %s · %s%s" % [
 		ct, star, DataDB.display_name(cid), Balance.companion_skill_mult(ct, star), Balance.wage_per_day(ct), int(cb_),
-		str(CompanionSystem.knowledge_of(cid)), bond, CompanionSystem.bond_cap(cid), sel_nm, nxt, sig_txt
+		CompanionSystem.knowledge_text(cid), bond, CompanionSystem.bond_cap(cid), sel_nm, nxt, sig_txt
 	])
 	if CompanionSystem.skills_of(cid).size() > 1:
 		var sk_btn := Button.new()
@@ -400,11 +401,12 @@ func _card_row(cid: String, text: String) -> HBoxContainer:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 10)
 	p.add_child(h)
-	var pt := Assets.portrait(cid)
+	var pt := Assets.party_sprite(cid)
 	if pt:
 		var tr := TextureRect.new()
 		tr.texture = pt
-		tr.custom_minimum_size = Vector2(56, 56)
+		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		tr.custom_minimum_size = Vector2(88, 88)
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		h.add_child(tr)

@@ -73,16 +73,25 @@ static func _on_action_performed(host, info: Dictionary) -> void:
 			tfx["pose_len"] = 0.4
 			if died:
 				tfx["dead"] = true
-			host._vfx_list.append({"kind": kind, "elem": elem, "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.32, "col": Color(1.0, 0.75, 0.25) if crit else elem_col})
+			var feet: Vector2 = tp + Vector2(0, 110)
+			if not BattleSheets.add(host._vfx_list, BattleSheets.BY_ELEMENT.get(elem, "slash"), feet, tp, actor.side == "enemy"):
+				host._vfx_list.append({"kind": kind, "elem": elem, "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.32, "col": Color(1.0, 0.75, 0.25) if crit else elem_col})
+			elif crit:
+				BattleSheets.add(host._vfx_list, "crit", feet, tp, false)
 			host._popups.append({"pos": tp + Vector2(randf_range(-16, 16), -45), "vy": -78.0, "text": ("치명! −" if crit else "−") + str(dmg),
 				"col": Color(1.0, 0.86, 0.25) if crit else Color(1.0, 0.42, 0.35), "t": 0.0, "dur": 0.85, "scale": 26 if crit else 20})
 		elif heal > 0:
-			host._vfx_list.append({"kind": "heal", "elem": "heal", "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.42, "col": Color(0.35, 0.95, 0.52)})
+			if not BattleSheets.add(host._vfx_list, "heal", tp + Vector2(0, 110), tp, false):
+				host._vfx_list.append({"kind": "heal", "elem": "heal", "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.42, "col": Color(0.35, 0.95, 0.52)})
 			host._popups.append({"pos": tp + Vector2(0, -45), "vy": -68.0, "text": "+%d" % heal, "col": Color(0.42, 0.98, 0.55), "t": 0.0, "dur": 0.85, "scale": 21})
 		elif bool(h.get("miss", false)):
 			host._popups.append({"pos": tp + Vector2(0, -40), "vy": -50.0, "text": "면역", "col": Color(0.85, 0.9, 1.0), "t": 0.0, "dur": 0.7, "scale": 17})
 		elif kind in ["defend", "buff"]:
-			host._vfx_list.append({"kind": "shield", "elem": "none", "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.38, "col": Color(0.95, 0.82, 0.35)})
+			var sheet := "shield" if kind == "defend" else "buff"
+			if not BattleSheets.add(host._vfx_list, sheet, tp + Vector2(0, 110), tp, tgt.side == "enemy"):
+				host._vfx_list.append({"kind": "shield", "elem": "none", "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.38, "col": Color(0.95, 0.82, 0.35)})
+		elif bool(info.get("debuff", false)) and tgt.side != actor.side:
+			BattleSheets.add(host._vfx_list, "curse", tp + Vector2(0, 110), tp, false)
 	if DisplayServer.get_name() != "headless" and any_dmg:
 		host._hitstop = 0.055 if any_crit else 0.035
 		host._cam_shake = 8.5 if any_crit else 3.5

@@ -61,6 +61,7 @@ static func new_game(cls: String, scenario := "") -> void:
 	GameState.hwacheop = {}
 	GameState.takbon = {}
 	GameState.seasonal_done = {}
+	GameState.bestiary = {}
 	GameState.codex = {}
 	GameState.substitute_mode = String(Settings.get_value("confirm_substitute"))
 	GameState.auto_eat = bool(Settings.get_value("auto_eat"))

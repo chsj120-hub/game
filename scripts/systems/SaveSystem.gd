@@ -25,6 +25,7 @@ static func serialize_state(checkpoint := false) -> Dictionary:
 static func deserialize_state(d: Dictionary) -> bool:
 	GameState._reset_transient()
 	GameState.sighted = {}
+	GameState.bestiary = {}
 	GameState.rumors = {}
 	GameState.price_ledger = {}
 	GameState.market_booms = []

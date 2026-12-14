@@ -534,6 +534,10 @@ func _show_result() -> void:
 	_clear_bar()
 	var summary := {"money": 0, "reputation": 0, "drops": [], "killed": [], "captured": engine.captured.duplicate(), "hero_turns": engine.hero_turns}
 	var result := "fled"
+	for row in engine.defeated:
+		CodexSystem.record_enemy(String(row.get("id", "")), "kill")
+	for cid in engine.captured:
+		CodexSystem.record_enemy(String(cid), "capture")
 	if engine.state == CTBEngine.State.VICTORY:
 		result = "victory"
 		var rematch := bool(instance.get("rematch", false))

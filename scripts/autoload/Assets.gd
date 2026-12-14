@@ -383,6 +383,12 @@ func portrait(id: String) -> Texture2D:
 	return t
 
 
+## 동료 편성 화면: SD 도트, 없으면 초상 (대화·도감은 초상 일러스트를 쓴다)
+func party_sprite(cid: String) -> Texture2D:
+	var t := tex(ROOT + "characters/%s/idle.png" % cid)
+	return t if t else portrait(cid)
+
+
 func portrait_expr(base_id: String, expr: String) -> Texture2D:
 	if expr != "":
 		var t := tex(ROOT + "portraits/expr/%s_%s.png" % [base_id, expr])

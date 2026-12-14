@@ -87,7 +87,9 @@ static func _draw_vfx_and_popups(host) -> void:
 		var col: Color = v["col"]
 		var a = (1.0 - prog)
 		var kind = String(v["kind"])
-		if kind == "attack":
+		if kind == "sheet":
+			BattleSheets.draw(host, v)
+		elif kind == "attack":
 			var s0 = p + Vector2(-58.0, -52.0).lerp(Vector2(56.0, 48.0), prog * 0.4)
 			var s1 = p + Vector2(-20.0, -20.0).lerp(Vector2(64.0, 56.0), minf(1.0, prog * 1.4))
 			host.draw_line(s0, s1, Color(col.r, col.g, col.b, a), 10.0 * a + 2.0)

@@ -63,6 +63,7 @@ var bounty_refresh_day: int = 0
 var hwacheop: Dictionary = {}       ## scene id -> day
 var takbon: Dictionary = {}         ## "첩번호" -> true
 var seasonal_done: Dictionary = {}  ## "year:term" -> true
+var bestiary: Dictionary = {}       ## 적 도감: enemy id -> {kill, capture}
 var codex: Dictionary = {}          ## entry id -> {cat, day}
 var market_cycle: Dictionary = {}   ## node -> 갱신 주기 번호
 var food_buff: Dictionary = {}
@@ -886,7 +887,7 @@ const SAVE_FIELDS := ["class_id", "reputation", "money", "rank", "hp", "fatigue"
 	"current_node", "inside_node", "minutes", "weather", "inventory", "freshness", "equipped", "life_gear", "gear_durability",
 	"mount_stamina", "knowledge", "knowledge_xp", "companions", "party", "barracks", "dispatch", "field_statuses", "discovered", "sighted", "rumors",
 	"visited_nodes", "heritage_state", "investigate_retry", "town_dev", "active_quests", "completed_quests",
-	"mojak_unlocked", "trade_cargo", "events_state", "bounties", "bounty_refresh_day", "hwacheop", "takbon", "seasonal_done",
+	"mojak_unlocked", "trade_cargo", "events_state", "bounties", "bounty_refresh_day", "hwacheop", "takbon", "seasonal_done", "bestiary",
 	"codex", "market_cycle", "food_buff", "auto_eat", "substitute_mode", "scenario_id", "hero_name", "tutorial_id", "tutorial_step", "counters", "last_checkpoint", "province_rep", "ending_seen", "walked_edges", "flags",
 	"price_ledger", "market_booms", "rival_state", "expedition_posts", "banter_seen", "road_event_cd",
 	"unlocked_landmarks", "visited_landmarks", "landmark_cooldowns", "item_quality", "item_mods", "item_upgrades",

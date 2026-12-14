@@ -446,6 +446,7 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 		"skill_name": String(sk.get("name", sid)),
 		"kind": "heal" if (eff.has("heal_pct") or eff.has("party_heal_pct")) else ("buff" if eff.has("buff") and power <= 0.0 else ("magic" if magic else "attack")),
 		"element": String(sk.get("element", "weapon")),
+		"debuff": eff.has("debuff") or eff.has("status") or eff.has("stun_turns"),
 		"hits": hits,
 	})
 	if actor.side == "enemy":

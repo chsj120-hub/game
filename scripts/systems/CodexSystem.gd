@@ -178,3 +178,11 @@ static func format_bonuses(b: Dictionary) -> String:
 	if float(b.get("fatigue_gain", 0.0)) < 0.0:
 		parts.append("피로감소 %d%%" % int(round(-float(b["fatigue_gain"]) * 100.0)))
 	return " · ".join(parts) if not parts.is_empty() else "없음"
+
+## 적 도감 기록: how = "kill" | "capture"
+static func record_enemy(id: String, how: String) -> void:
+	if id == "":
+		return
+	var rec: Dictionary = GameState.bestiary.get(id, {})
+	rec[how] = int(rec.get(how, 0)) + 1
+	GameState.bestiary[id] = rec

@@ -137,17 +137,20 @@ func _run() -> void:
 	main.codex_quest_modal.show_all_codex = false
 	main.codex_quest_modal.open_codex("역사")
 	await process_frame
-	check(main.codex_quest_modal.body_box.get_child_count() >= 1, "도감 [역사] 탭 발견 유산 카드 렌더링")
-	var first_card: Node = main.codex_quest_modal.body_box.get_child(0)
-	var card_text := ""
-	for ch in first_card.get_child(0).get_children():
-		if ch is Label:
-			card_text = ch.text
-	check("김대성" in card_text and "보상:" in card_text, "도감 유산 카드에 상세 설명 및 보상·출처 표시")
+	var cards := func() -> Array:
+		var out := []
+		for g in main.codex_quest_modal.gallery._groups:
+			out.append_array(g["cards"])
+		return out
+	var found_cards: Array = cards.call()
+	check(found_cards.size() >= 1, "도감 [역사] 탭 발견 유산 카드 렌더링")
+	found_cards[0][0].pressed.emit()
+	var card_text: String = main.codex_quest_modal.detail_text.text
+	check("김대성" in card_text and "보상:" in card_text, "도감 유산 카드를 누르면 상세 설명 및 보상·출처 표시")
 
 	main.codex_quest_modal._toggle_show_all()
 	await process_frame
-	check(main.codex_quest_modal.body_box.get_child_count() > 20, "전체 보기(힌트) 토글 시 미발견 유산 힌트 목록 표시 (%d건)" % main.codex_quest_modal.body_box.get_child_count())
+	check(cards.call().size() > 20, "전체 보기(힌트) 토글 시 미발견 유산 힌트 목록 표시 (%d건)" % cards.call().size())
 
 	main.codex_quest_modal.open_codex("패시브")
 	await process_frame

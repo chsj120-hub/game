@@ -15,6 +15,15 @@ var title_lbl: Label
 var info_lbl: Label
 var tabs_row: HBoxContainer
 var body_box: VBoxContainer
+var search_box: LineEdit
+var show_all_btn: Button
+var gallery: CodexGallery
+var detail_layer: Control
+var detail_pics: GridContainer
+var detail_text: Label
+var detail_map: Button
+
+const CODEX_TABS := ["역사", "설화", "창작", "적 도감", "세시풍속", "공예·탁본", "패시브", "물산", "도별 현황", "용어 사전"]
 
 const STATE_KO := {"pending": "소장", "use": "실사용", "donate": "기증", "sell": "매각", "sell_black": "암시장 매각"}
 const NODE_TYPE_HINT := {
@@ -58,9 +67,34 @@ func _ready() -> void:
 	tabs_row.add_theme_constant_override("separation", 8)
 	v.add_child(tabs_row)
 
+	var tool_row := HBoxContainer.new()
+	tool_row.add_theme_constant_override("separation", 10)
+	v.add_child(tool_row)
 	info_lbl = Label.new()
 	info_lbl.add_theme_font_size_override("font_size", 21)
-	v.add_child(info_lbl)
+	info_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tool_row.add_child(info_lbl)
+	search_box = LineEdit.new()
+	search_box.placeholder_text = "이름·지역 찾기"
+	search_box.clear_button_enabled = true
+	search_box.custom_minimum_size = Vector2(230, 38)
+	search_box.text_changed.connect(_on_search)
+	for st in [["normal", Color(0.55, 0.4, 0.22, 0.6)], ["focus", Color(0.75, 0.45, 0.1)]]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(1.0, 0.98, 0.93)
+		sb.border_color = st[1]
+		sb.set_border_width_all(2)
+		sb.set_corner_radius_all(8)
+		sb.set_content_margin_all(6)
+		search_box.add_theme_stylebox_override(st[0], sb)
+	search_box.add_theme_color_override("font_color", Color(0.2, 0.12, 0.05))
+	search_box.add_theme_color_override("font_placeholder_color", Color(0.5, 0.42, 0.32))
+	tool_row.add_child(search_box)
+	show_all_btn = Button.new()
+	show_all_btn.custom_minimum_size = Vector2(150, 38)
+	show_all_btn.pressed.connect(_toggle_show_all)
+	tool_row.add_child(show_all_btn)
 
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(1340, 470)
@@ -71,6 +105,7 @@ func _ready() -> void:
 	body_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body_box.add_theme_constant_override("separation", 8)
 	sc.add_child(body_box)
+	_build_detail_layer()
 	hide()
 
 
@@ -99,7 +134,17 @@ func close() -> void:
 	hide()
 
 
+func _on_search(q: String) -> void:
+	if gallery:
+		gallery.filter(q)
+		return
+	for row in body_box.get_children():   # 목록형 탭(용어 사전 등)
+		var labels := row.find_children("*", "Label", true, false)
+		(row as Control).visible = q == "" or (not labels.is_empty() and String(labels[0].text).contains(q))
+
+
 func _set_tab(t: String) -> void:
+	search_box.text = ""
 	sub_tab = t
 	AudioManager.play_sfx("page_turn")
 	refresh()
@@ -139,30 +184,27 @@ func refresh() -> void:
 		c.queue_free()
 	for c in body_box.get_children():
 		c.queue_free()
+	gallery = null
+	detail_layer.hide()
 	if mode == "codex":
 		title_lbl.text = "팔도 도감 · 유산 앨범"
-		for t in ["역사", "설화", "창작", "패시브", "물산", "도별 현황", "용어 사전"]:
+		for t in CODEX_TABS:
 			var b := Button.new()
 			b.text = t
-			b.custom_minimum_size = Vector2(118, 38)
+			b.custom_minimum_size = Vector2(104, 38)
 			if t == sub_tab:
 				b.modulate = Color(1.2, 1.05, 0.7)
 			b.pressed.connect(_set_tab.bind(t))
 			tabs_row.add_child(b)
-		if sub_tab in ["역사", "설화", "창작"]:
-			var sp := Control.new()
-			sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			tabs_row.add_child(sp)
-			var tog := Button.new()
-			tog.text = "발견만 보기" if show_all_codex else "전체 보기(힌트)"
-			tog.custom_minimum_size = Vector2(150, 38)
-			if show_all_codex:
-				tog.modulate = Color(0.9, 1.15, 0.95)
-			tog.pressed.connect(_toggle_show_all)
-			tabs_row.add_child(tog)
+		search_box.show()
+		show_all_btn.visible = sub_tab in ["역사", "설화", "창작", "적 도감", "세시풍속", "공예·탁본"]
+		show_all_btn.text = "발견만 보기" if show_all_codex else "전체 보기(힌트)"
+		show_all_btn.modulate = Color(0.9, 1.15, 0.95) if show_all_codex else Color.WHITE
 		_build_codex()
 	else:
 		title_lbl.text = "여정 퀘스트 장부"
+		search_box.hide()
+		show_all_btn.hide()
 		for pair in [["main", "메인"], ["region", "지역·유산"], ["bond", "동료·인연"], ["trade", "무역·의뢰"]]:
 			var b := Button.new()
 			b.text = pair[1]
@@ -238,86 +280,106 @@ func _build_codex() -> void:
 				p["name"], int(gs.province_rep.get(p["id"], 0)), lv, Balance.standing_required(p, mini(lv + 1, 5))
 			])
 		return
-	if sub_tab == "물산":
-		var mids := gs.codex.keys().filter(func(k): return gs.codex[k]["cat"] == "물산")
-		for id in mids:
-			var sid := String(id)
-			var r := DataDB.get_row(sid)
-			_add_card("%s (%d등급) — %s: %s" % [r.get("name", sid), int(r.get("tier", 1)), r.get("real_name", ""), r.get("desc", "")], Assets.any_icon(sid))
-		if mids.is_empty():
-			_add_card("아직 [물산] 항목이 등록되지 않았습니다. 답사·특산물 교역을 통해 채워 보세요.")
+	_build_gallery()
+
+
+func _build_gallery() -> void:
+	var groups: Array
+	match sub_tab:
+		"물산": groups = CodexEntries.goods()
+		"적 도감": groups = CodexEntries.enemies(show_all_codex)
+		"세시풍속": groups = CodexEntries.seasons(show_all_codex)
+		"공예·탁본": groups = CodexEntries.crafts(show_all_codex)
+		_: groups = CodexEntries.lore_tab(sub_tab, show_all_codex)
+	if groups.is_empty():
+		_add_card("아직 [%s] 항목이 등록되지 않았습니다. [전체 보기(힌트)]를 누르거나 답사로 채워 보세요." % sub_tab)
 		return
+	gallery = CodexGallery.new()
+	gallery.card_picked.connect(_open_detail)
+	body_box.add_child(gallery)
+	gallery.build(groups)
+	gallery.filter(search_box.text)
 
-	# 역사 / 설화 / 창작 탭
-	var ids := []
-	var seen := {}
-	for k in gs.codex.keys():
-		if String(gs.codex[k].get("cat", "")) == sub_tab:
-			var sk := String(k)
-			ids.append(sk)
-			seen[sk] = true
-	for hid in CodexSystem.discovered_heritage_ids():
-		var sh := String(hid)
-		if not seen.has(sh) and String(DataDB.get_row(sh).get("lore", "역사")) == sub_tab:
-			ids.append(sh)
-			seen[sh] = true
 
-	for id in ids:
-		var sid := String(id)
-		var r := DataDB.get_row(sid)
-		if DataDB.sheet_of(sid) == "01_heritage.json:heritage":
-			var des := String(r.get("designation", "국가유산"))
-			var reg_nm := DataDB.display_name(String(r.get("region", "")))
-			var st_txt := String(STATE_KO.get(String(gs.heritage_state.get(sid, "")), "답사"))
-			var d_txt := String(r.get("desc", ""))
-			var rw_id := String(r.get("reward", ""))
-			var rw_lbl := HeritageSystem.reward_type_label(HeritageSystem.reward_type(r))
-			var pd: Dictionary = r.get("public_data", {})
-			var src := " · 출처: %s" % String(pd.get("provider", "")) if String(pd.get("provider", "")) != "" else ""
-			var msg := "[%s · %d등급 · %s · %s] %s\n%s\n보상: %s %s%s" % [
-				des, int(r.get("tier", 1)), reg_nm, st_txt, String(r.get("name", sid)),
-				d_txt, rw_lbl, DataDB.display_name(rw_id), src
-			]
-			var row := _add_card_row(msg, Assets.any_icon(sid))
-			var nid := DataDB.node_of(sid)
-			if nid != "":
-				var mb := Button.new()
-				mb.text = "지도에서 보기"
-				mb.pressed.connect(func():
-					close()
-					track_on_map.emit(nid))
-				row.add_child(mb)
-		else:
-			var pd: Dictionary = r.get("public_data", {})
-			var src := "\n출처: %s (%s) %s" % [pd.get("provider", ""), pd.get("license", ""), pd.get("source_url", "")] if not pd.is_empty() else ""
-			_add_card("%s%s" % [r.get("name", sid), src], Assets.any_icon(sid))
+func _open_detail(e: Dictionary) -> void:
+	AudioManager.play_sfx("page_turn")
+	for c in detail_pics.get_children():
+		c.queue_free()
+	var paths: Array = e["paths"].filter(func(p): return not String(p).ends_with("/idle.png") or e["paths"].size() == 1)
+	var textures: Array = []
+	if not paths.is_empty():
+		for p in paths:
+			textures.append(Assets.tex(p))
+			if not String(p).begins_with("res://assets/illust/ill_sesi_"):
+				break
+	if textures.is_empty() and e["icon"] != null:
+		textures.append(e["icon"])
+	var w := 460.0 if textures.size() == 1 else 300.0
+	for t in textures:
+		var tr := TextureRect.new()
+		tr.texture = t
+		if int(e["dim"]) == 2:
+			tr.modulate = Color(0.16, 0.13, 0.1, 0.75)
+		tr.custom_minimum_size = Vector2(w, 420 if textures.size() == 1 else 190)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		if t and t.get_width() <= 128:
+			tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		detail_pics.add_child(tr)
+	detail_pics.columns = 1 if textures.size() == 1 else 2
+	detail_text.text = String(e["detail"])
+	var node := String(e["node"])
+	detail_map.visible = node != ""
+	detail_map.set_meta("node", node)
+	detail_layer.show()
 
-	if show_all_codex:
-		var unfound := []
-		for h in DataDB.heritage_list():
-			if String(h.get("lore", "역사")) == sub_tab and not gs.heritage_state.has(String(h["id"])):
-				unfound.append(h)
-		for h in unfound:
-			var hid := String(h["id"])
-			var nid := String(h.get("node", ""))
-			var nd := DataDB.get_row(nid)
-			var is_hid := bool(h.get("hidden", false)) or bool(nd.get("hidden", false))
-			var known := (not is_hid) or gs.discovered.has(nid) or gs.sighted.has(nid)
-			var reg_nm := DataDB.display_name(String(h.get("region", "")))
-			var title_nm := String(h.get("name", hid)) if known else "??? (%s 단서)" % String(NODE_TYPE_HINT.get(String(h.get("node_type", "")), "유적"))
-			var ll := HeritageSystem.lore_lock(hid)
-			var hint := ll if ll != "" else ("은닉지 소문·탐색으로 위치를 찾아내세요." if not known else "%s 거점을 방문해 답사할 수 있습니다." % DataDB.display_name(nid))
-			var tag := "미발견 · 은닉" if is_hid else "미발견"
-			var row := _add_card_row("[%s · %d등급 · %s] %s\n%s" % [tag, int(h.get("tier", 1)), reg_nm, title_nm, hint])
-			if known and nid != "":
-				var mb := Button.new()
-				mb.text = "지도에서 보기"
-				mb.pressed.connect(func():
-					close()
-					track_on_map.emit(nid))
-				row.add_child(mb)
-	elif ids.is_empty():
-		_add_card("아직 [%s] 항목이 등록되지 않았습니다. 오른쪽 위 [전체 보기(힌트)]를 누르거나 답사로 채워 보세요." % sub_tab)
+
+func _on_detail_map() -> void:
+	close()
+	track_on_map.emit(String(detail_map.get_meta("node", "")))
+
+
+func _build_detail_layer() -> void:
+	detail_layer = ColorRect.new()
+	(detail_layer as ColorRect).color = Color(0.05, 0.03, 0.02, 0.6)
+	detail_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(detail_layer)
+	var box := PanelContainer.new()
+	box.position = Vector2(560, 80)
+	box.size = Vector2(1160, 540)
+	box.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.99, 0.96, 0.89), Color(0.55, 0.36, 0.18)))
+	detail_layer.add_child(box)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 18)
+	box.add_child(h)
+	detail_pics = GridContainer.new()
+	var psc := ScrollContainer.new()
+	psc.custom_minimum_size = Vector2(620, 480)
+	psc.add_child(detail_pics)
+	h.add_child(psc)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(v)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(sc)
+	detail_text = Label.new()
+	detail_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	detail_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	detail_text.add_theme_font_size_override("font_size", 22)
+	sc.add_child(detail_text)
+	detail_map = Button.new()
+	detail_map.text = "지도에서 보기"
+	detail_map.custom_minimum_size = Vector2(0, 44)
+	detail_map.pressed.connect(_on_detail_map)
+	v.add_child(detail_map)
+	var back := Button.new()
+	back.text = "돌아가기"
+	back.custom_minimum_size = Vector2(0, 44)
+	back.pressed.connect(func(): detail_layer.hide())
+	v.add_child(back)
+	detail_layer.hide()
 
 
 func _build_quests() -> void:
