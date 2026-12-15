@@ -377,7 +377,10 @@ static func _make_commission(board: String, kind: String, cfg: Dictionary, seq: 
 			title = "%s 일대 순찰" % String(nrow.get("name", target_id))
 			desc = "%s까지 직접 들러 치안과 민심을 살핀 뒤 복명하십시오." % String(nrow.get("name", target_id))
 		"official_supply":
-			var mpool := DataDB.table("05_materials.json", "materials").filter(func(m): return int(m.get("tier", 1)) <= gs.rank + 1)
+			var mpool := DataDB.table("05_materials.json", "materials").filter(func(m):
+				var mid := String(m.get("id", ""))
+				return int(m.get("tier", 1)) <= gs.rank and not mid.begins_with("gift_") and not mid.begins_with("flv_") and String(m.get("source", "")) != "quest"
+			)
 			var mrow: Dictionary = mpool[gs.rng.randi_range(0, mpool.size() - 1)] if not mpool.is_empty() else DataDB.get_row("mat_iron")
 			target_id = String(mrow.get("id", "mat_iron"))
 			target_tier = int(mrow.get("tier", 1))
@@ -385,7 +388,10 @@ static func _make_commission(board: String, kind: String, cfg: Dictionary, seq: 
 			title = "%s ×%d 관수 납품" % [String(mrow.get("name", target_id)), need]
 			desc = "관아 창고에 필요한 %s %d개를 조달하십시오." % [String(mrow.get("name", target_id)), need]
 		"gather_herb":
-			var hpool := DataDB.table("10_herbs.json", "herbs").filter(func(h): return int(h.get("tier", 1)) <= gs.rank + 1)
+			var hpool := DataDB.table("10_herbs.json", "herbs").filter(func(h):
+				var hid := String(h.get("id", ""))
+				return int(h.get("tier", 1)) <= gs.rank and not hid.begins_with("flv_") and String(h.get("source", "")) != "quest"
+			)
 			var hrow: Dictionary = hpool[gs.rng.randi_range(0, hpool.size() - 1)] if not hpool.is_empty() else DataDB.get_row("herb_mugwort")
 			target_id = String(hrow.get("id", "herb_mugwort"))
 			target_tier = int(hrow.get("tier", 1))
@@ -395,10 +401,10 @@ static func _make_commission(board: String, kind: String, cfg: Dictionary, seq: 
 		"cook_brew":
 			var cpool := []
 			for fr in DataDB.table("11_food_recipes.json", "recipes"):
-				if int(fr.get("tier", 1)) <= gs.rank + 1:
+				if int(fr.get("tier", 1)) <= gs.rank:
 					cpool.append(fr)
 			for hr in DataDB.table("09_herbal_recipes.json", "recipes"):
-				if int(hr.get("tier", 1)) <= gs.rank + 1:
+				if int(hr.get("tier", 1)) <= gs.rank:
 					cpool.append(hr)
 			var crow: Dictionary = cpool[gs.rng.randi_range(0, cpool.size() - 1)] if not cpool.is_empty() else DataDB.table("11_food_recipes.json", "recipes")[0]
 			target_id = String(crow.get("id", "fd_gukbap"))
@@ -407,7 +413,7 @@ static func _make_commission(board: String, kind: String, cfg: Dictionary, seq: 
 			title = "%s ×%d 조리·달임 납품" % [String(crow.get("name", target_id)), need]
 			desc = "손님들과 일행 몫으로 %s %d개를 만들어 주막에 납품하십시오." % [String(crow.get("name", target_id)), need]
 		"hunt_game":
-			var gpool := DataDB.table("04_food_staples.json", "foods").filter(func(f): return String(f.get("kind", "")) in ["meat", "forage"] and int(f.get("tier", 1)) <= gs.rank + 1)
+			var gpool := DataDB.table("04_food_staples.json", "foods").filter(func(f): return String(f.get("kind", "")) in ["game", "meat", "forage"] and int(f.get("tier", 1)) <= gs.rank)
 			var grow: Dictionary = gpool[gs.rng.randi_range(0, gpool.size() - 1)] if not gpool.is_empty() else DataDB.get_row("food_hare")
 			target_id = String(grow.get("id", "food_hare"))
 			target_tier = int(grow.get("tier", 1))
@@ -415,7 +421,7 @@ static func _make_commission(board: String, kind: String, cfg: Dictionary, seq: 
 			title = "%s ×%d 수렵·채취 납품" % [String(grow.get("name", target_id)), need]
 			desc = "주막 부엌에 쓸 신선한 %s %d개를 구해 오십시오." % [String(grow.get("name", target_id)), need]
 		"craft_order":
-			var opool := DataDB.table("08_capture_tools.json", "tools").filter(func(t): return int(t.get("tier", 1)) <= gs.rank + 1)
+			var opool := DataDB.table("08_capture_tools.json", "tools").filter(func(t): return int(t.get("tier", 1)) <= gs.rank)
 			var orow: Dictionary = opool[gs.rng.randi_range(0, opool.size() - 1)] if not opool.is_empty() else DataDB.get_row("cap_yu_1")
 			target_id = String(orow.get("id", "cap_yu_1"))
 			target_tier = int(orow.get("tier", 1))
@@ -424,9 +430,14 @@ static func _make_commission(board: String, kind: String, cfg: Dictionary, seq: 
 			desc = "장터에서 주문이 들어온 %s 1점을 직접 만들어 전하십시오." % String(orow.get("name", target_id))
 		"local_trade":
 			var adj_regs := DataDB.adjacent(reg)
-			var spool := DataDB.table("03_specialties.json", "specialties").filter(func(s): return String(s.get("kind", "")) != "crafted" and int(s.get("tier", 1)) <= gs.rank + 1 and (adj_regs.is_empty() or String(s.get("region", "")) in adj_regs))
+			var spool := DataDB.table("03_specialties.json", "specialties").filter(func(s):
+				var sreg := String(s.get("region", ""))
+				return String(s.get("kind", "")) != "crafted" and sreg != reg and int(s.get("dev_level", 0)) == 0 and int(s.get("tier", 1)) <= gs.rank and (adj_regs.is_empty() or sreg in adj_regs)
+			)
 			if spool.is_empty():
-				spool = DataDB.table("03_specialties.json", "specialties").filter(func(s): return String(s.get("kind", "")) != "crafted" and int(s.get("tier", 1)) <= gs.rank + 1)
+				spool = DataDB.table("03_specialties.json", "specialties").filter(func(s):
+					return String(s.get("kind", "")) != "crafted" and String(s.get("region", "")) != reg and int(s.get("dev_level", 0)) == 0 and int(s.get("tier", 1)) <= gs.rank
+				)
 			var srow: Dictionary = spool[gs.rng.randi_range(0, spool.size() - 1)] if not spool.is_empty() else DataDB.get_row("sp_jeonju_hanji")
 			target_id = String(srow.get("id", "sp_jeonju_hanji"))
 			target_tier = int(srow.get("tier", 1))
@@ -439,6 +450,7 @@ static func _make_commission(board: String, kind: String, cfg: Dictionary, seq: 
 	return {
 		"id": "bc_%s_%d_%d" % [kind, gs.day(), seq],
 		"board": board,
+		"region": reg,
 		"kind": kind,
 		"kind_name": String(tdef.get("name", kind)),
 		"hero_bonus_class": String(tdef.get("hero_bonus_class", "")),
@@ -478,10 +490,12 @@ static func refresh_board_commissions(force := false) -> void:
 	var seq := 0
 	for bkey in boards.keys():
 		var board := String(bkey)
-		var existing := gs.board_commissions.filter(func(c): return String(c.get("board", "")) == board).size()
+		var existing_list := gs.board_commissions.filter(func(c): return String(c.get("board", "")) == board)
+		var existing := existing_list.size()
 		var kinds: Array = boards[board]
-		var idx := 0
-		while existing < per_board and not kinds.is_empty():
+		var target_cnt := mini(per_board, kinds.size()) if kinds.size() > 0 else 0
+		var idx := existing
+		while existing < target_cnt and not kinds.is_empty():
 			var kind := String(kinds[idx % kinds.size()])
 			gs.board_commissions.append(_make_commission(board, kind, cfg, seq))
 			seq += 1
@@ -492,7 +506,12 @@ static func refresh_board_commissions(force := false) -> void:
 
 static func board_commissions_for(fac: String) -> Array:
 	var b := "market" if fac == "market5" else fac
-	refresh_board_commissions(GameState.board_commissions.is_empty())
+	var stale_reg := false
+	for c in GameState.board_commissions:
+		if not bool(c.get("accepted", false)) and String(c.get("region", GameState.current_region)) != GameState.current_region:
+			stale_reg = true
+			break
+	refresh_board_commissions(GameState.board_commissions.is_empty() or stale_reg)
 	return GameState.board_commissions.filter(func(c): return String(c.get("board", "")) == b and not bool(c.get("done", false)))
 
 

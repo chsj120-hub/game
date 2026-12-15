@@ -51,6 +51,9 @@ static func perk_cost(pid: String) -> int:
 
 static func can_retire_here() -> String:
 	var gs := GameState
+	EventSystem.check_true_ending()
+	if bool(gs.flags.get("ng_retired", false)):
+		return "이미 이번 회차의 계승 정산을 완료했습니다."
 	if String(DataDB.get_row(gs.current_node).get("type", "")) != "city":
 		return "대도시(감영·유수부) 관아·주막에서만 여정을 마감하고 다음 회차로 넘길 수 있습니다."
 	if not (gs.ending_seen or bool(gs.flags.get("ch6_completed", false))):
@@ -98,6 +101,52 @@ static func calc_legacy_points() -> Dictionary:
 	return {"total": total, "breakdown": bk}
 
 
+static func sanitize_heirloom(raw: Variant) -> Dictionary:
+	if typeof(raw) != TYPE_DICTIONARY:
+		return {}
+	var h: Dictionary = raw
+	var hid := String(h.get("id", "")).strip_edges()
+	var sl := String(h.get("slot", "")).strip_edges()
+	if not hid.begins_with("legacy_") or "/" in hid or "\\" in hid or ".." in hid:
+		return {}
+	if not (sl in ["weapon", "armor", "shoes", "accessory"]):
+		return {}
+	var icon := String(h.get("icon", "")).strip_edges()
+	if "/" in icon or "\\" in icon or ".." in icon:
+		icon = ""
+	var stats := {}
+	if typeof(h.get("stats", {})) == TYPE_DICTIONARY:
+		for k in (h["stats"] as Dictionary).keys():
+			var ks := String(k)
+			if typeof(h["stats"][k]) in [TYPE_INT, TYPE_FLOAT]:
+				stats[ks] = float(h["stats"][k])
+	var clean := {
+		"id": hid,
+		"name": String(h.get("name", "추억의 가보")),
+		"_sheet": "02_equipment.json:items",
+		"slot": sl,
+		"icon": icon,
+		"tier": clampi(int(h.get("tier", 1)), 1, 5),
+		"stats": stats,
+		"class_restriction": [],
+		"min_rank": 1,
+		"is_heirloom": true,
+		"weight": clampf(float(h.get("weight", 1.0)), 0.0, 50.0),
+		"desc": String(h.get("desc", "이전 회차 여정에서 물려받은 가보입니다.")),
+		"legacy_origin": String(h.get("legacy_origin", "")),
+	}
+	for opt_k in ["element", "affinity", "passive_skill"]:
+		if h.has(opt_k) and typeof(h[opt_k]) == TYPE_STRING:
+			clean[opt_k] = String(h[opt_k])
+	if h.has("affinity_bonus") and typeof(h["affinity_bonus"]) in [TYPE_INT, TYPE_FLOAT]:
+		clean["affinity_bonus"] = float(h["affinity_bonus"])
+	if h.has("granted_skills") and typeof(h["granted_skills"]) == TYPE_ARRAY:
+		clean["granted_skills"] = (h["granted_skills"] as Array).duplicate(true)
+	if h.has("req_knowledge") and typeof(h["req_knowledge"]) == TYPE_DICTIONARY:
+		clean["req_knowledge"] = (h["req_knowledge"] as Dictionary).duplicate(true)
+	return clean
+
+
 static func create_heirloom(orig_item_id: String) -> Dictionary:
 	var orig := DataDB.get_row(orig_item_id)
 	if orig.is_empty():
@@ -105,7 +154,8 @@ static func create_heirloom(orig_item_id: String) -> Dictionary:
 	var sl := String(orig.get("slot", ""))
 	if not (sl in ["weapon", "armor", "shoes", "accessory"]):
 		return {}
-	var upg := int(GameState.item_upgrades.get(orig_item_id, 0))
+	var already_legacy := orig_item_id.begins_with("legacy_")
+	var upg := 0 if already_legacy else int(GameState.item_upgrades.get(orig_item_id, 0))
 	var upg_mult := 1.0 + 0.10 * float(upg)
 	var base_stats: Dictionary = orig.get("stats", {})
 	var new_stats := {}
@@ -117,8 +167,8 @@ static func create_heirloom(orig_item_id: String) -> Dictionary:
 		new_stats[ks] = v
 	var orig_name := DataDB.display_name(orig_item_id)
 	var clean_name := orig_name if orig_name.begins_with("추억의 ") else "추억의 %s" % orig_name
-	return {
-		"id": orig_item_id if orig_item_id.begins_with("legacy_") else ("legacy_" + orig_item_id),
+	var row := {
+		"id": orig_item_id if already_legacy else ("legacy_" + orig_item_id),
 		"name": clean_name,
 		"_sheet": "02_equipment.json:items",
 		"slot": sl,
@@ -127,10 +177,15 @@ static func create_heirloom(orig_item_id: String) -> Dictionary:
 		"stats": new_stats,
 		"class_restriction": [],
 		"min_rank": 1,
+		"is_heirloom": true,
 		"weight": float(orig.get("weight", 1.0)),
 		"desc": "이전 회차 여정에서 물려받은 가보입니다. (%s +%d강 승계)" % [orig_name, upg],
-		"legacy_origin": orig_item_id,
+		"legacy_origin": String(orig.get("legacy_origin", orig_item_id)),
 	}
+	for opt_k in ["element", "affinity", "affinity_bonus", "passive_skill", "granted_skills", "req_knowledge"]:
+		if orig.has(opt_k):
+			row[opt_k] = orig[opt_k].duplicate(true) if typeof(orig[opt_k]) in [TYPE_ARRAY, TYPE_DICTIONARY] else orig[opt_k]
+	return sanitize_heirloom(row)
 
 
 static func eligible_heirlooms() -> Array:
@@ -157,24 +212,38 @@ static func eligible_heirlooms() -> Array:
 
 static func retire_to_ngplus(heirloom_item_id: String = "") -> Dictionary:
 	var gs := GameState
+	EventSystem.check_true_ending()
 	var meta := load_meta()
+	if bool(gs.flags.get("ng_retired", false)):
+		return meta
 	var prev_pts := int(meta.get("legacy_points", 0))
 	var calc := calc_legacy_points()
 	var gained := int(calc["total"])
 	var cycles := int(meta.get("cycles_cleared", 0)) + 1
-	var cleared: Array = meta.get("cleared_heroes", [])
+	var cleared_raw = meta.get("cleared_heroes", [])
+	var cleared: Array = cleared_raw.duplicate() if typeof(cleared_raw) == TYPE_ARRAY else []
 	var tag := gs.scenario_id if gs.scenario_id != "" else gs.class_id
 	if tag != "" and not (tag in cleared):
 		cleared.append(tag)
-	var heirloom: Dictionary = create_heirloom(heirloom_item_id) if heirloom_item_id != "" else meta.get("heirloom", {})
+	var heirloom: Dictionary = create_heirloom(heirloom_item_id) if heirloom_item_id != "" else sanitize_heirloom(meta.get("heirloom", {}))
 	meta["cycles_cleared"] = cycles
 	meta["legacy_points"] = maxi(prev_pts, gained) if cycles == 1 else (prev_pts + gained)
 	meta["last_points"] = gained
 	meta["last_breakdown"] = calc["breakdown"]
 	meta["saved_money"] = gs.money
 	meta["cleared_heroes"] = cleared
-	if typeof(heirloom) == TYPE_DICTIONARY and not heirloom.is_empty():
+	if not heirloom.is_empty():
 		meta["heirloom"] = heirloom
+	gs.flags["ng_retired"] = true
+	if SaveSystem.has_save():
+		var saved = JSON.parse_string(FileAccess.get_file_as_string(GameState.SAVE_PATH))
+		if typeof(saved) == TYPE_DICTIONARY:
+			var sf: Dictionary = saved.get("flags", {}) if typeof(saved.get("flags", {})) == TYPE_DICTIONARY else {}
+			sf["ng_retired"] = true
+			saved["flags"] = sf
+			var f := FileAccess.open(GameState.SAVE_PATH, FileAccess.WRITE)
+			if f:
+				f.store_string(JSON.stringify(saved, "\t"))
 	save_meta(meta)
 	return meta
 
@@ -204,8 +273,8 @@ static func start_ng_plus(cls: String, scenario: String, chosen_perks: Array) ->
 	if "ng_start_caravan" in gs.ng_perks:
 		gs.caravan_level = maxi(gs.caravan_level, 1)
 	if "ng_heirloom_slot" in gs.ng_perks:
-		var h: Dictionary = meta.get("heirloom", {})
-		if typeof(h) == TYPE_DICTIONARY and not h.is_empty():
+		var h: Dictionary = sanitize_heirloom(meta.get("heirloom", {}))
+		if not h.is_empty():
 			var hid := String(h["id"])
 			gs.legacy_items[hid] = h.duplicate(true)
 			gs.add_item(hid, 1)

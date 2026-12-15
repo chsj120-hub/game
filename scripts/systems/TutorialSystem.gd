@@ -36,7 +36,7 @@ static func met(cond: Dictionary) -> bool:
 		"event_progress":
 			var st: Dictionary = gs.events_state.get(String(cond["event"]), {})
 			var done := int(st.get("stage", 0))
-			if int(st.get("chapter", 0)) > 0 or String(st.get("status", "")) == "done":
+			if int(st.get("chapter", 0)) > 0 or String(st.get("status", "")) in ["done", "resolved_by_court"]:
 				done = 999
 			return done >= int(cond.get("n", 1))
 	return false

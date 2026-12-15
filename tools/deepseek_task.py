@@ -70,11 +70,20 @@ def main():
     if not a.request or not a.out:
         sys.exit("ask 에는 요청서와 --out 이 필요합니다.")
     out = Path(a.out).resolve()
-    if ROOT / "data" in out.parents or out.parent == ROOT / "data":
-        sys.exit("data/ 에는 바로 쓰지 않습니다. _drafts/deepseek/ 로 받으세요.")
-    prompt = Path(a.request).read_text(encoding="utf-8")
+    if not out.is_relative_to(ROOT):
+        sys.exit("저장 경로는 저장소 내부여야 합니다.")
+    for blocked in ("data", "scripts", ".git"):
+        bdir = ROOT / blocked
+        if out == bdir or bdir in out.parents:
+            sys.exit(f"{blocked}/ 에는 바로 쓰지 않습니다. _drafts/deepseek/ 로 받으세요.")
+    req_p = Path(a.request).resolve()
+    if not req_p.is_relative_to(ROOT):
+        sys.exit("요청서 경로는 저장소 내부여야 합니다.")
+    prompt = req_p.read_text(encoding="utf-8")
     for ref in a.ref:
-        p = Path(ref)
+        p = Path(ref).resolve()
+        if not p.is_relative_to(ROOT):
+            sys.exit(f"참고 파일은 저장소 내부여야 합니다: {ref}")
         prompt += f"\n\n--- 참고: {p.name} ---\n{p.read_text(encoding='utf-8')}"
 
     model = a.model

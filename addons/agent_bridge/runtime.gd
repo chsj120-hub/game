@@ -54,13 +54,15 @@ func _enter_tree() -> void:
 
 
 func _should_enable() -> bool:
+	if not OS.is_debug_build():
+		return false
 	var args := OS.get_cmdline_args() + OS.get_cmdline_user_args()
-	if "--agent-bridge" in args:
-		return true
 	if "--no-agent-bridge" in args:
 		return false
+	if "--agent-bridge" in args:
+		return true
 	# Launched from the editor's play buttons: the editor attaches its debugger and passes its pid.
-	return OS.is_debug_build() and ("--editor-pid" in args or EngineDebugger.is_active())
+	return "--editor-pid" in args or EngineDebugger.is_active()
 
 
 func _exit_tree() -> void:

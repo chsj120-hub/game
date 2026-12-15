@@ -113,9 +113,15 @@ static func _draw_vfx_and_popups(host) -> void:
 
 
 static func _pixel_x2(host, src: Texture2D) -> Texture2D:
+	if src == null:
+		return null
 	var key = src.resource_path
 	if not host._pixel_cache.has(key):
+		if host._pixel_cache.size() > 64:
+			host._pixel_cache.clear()
 		var img = src.get_image()
+		if img == null:
+			return src
 		if img.is_compressed():
 			img.decompress()
 		img.resize(img.get_width() * 2, img.get_height() * 2, Image.INTERPOLATE_NEAREST)
@@ -128,19 +134,23 @@ static func _pixel_x2(host, src: Texture2D) -> Texture2D:
 static func _strip_frames(host, id: String, pose: String) -> Array:
 	var key = id + "/" + pose
 	if not host._strips.has(key):
+		if host._strips.size() > 48:
+			host._strips.clear()
 		var out: Array = []
 		var strip = Assets.sprite_sheet(id, pose + "_strip")
 		if strip:
 			var img = strip.get_image()
-			if img.is_compressed():
-				img.decompress()
-			var h = img.get_height()
-			for i in int(img.get_width() / float(h)):
-				var cell = img.get_region(Rect2i(i * h, 0, h, h))
-				cell.resize(h * 2, h * 2, Image.INTERPOLATE_NEAREST)
-				var t = ImageTexture.create_from_image(cell)
-				t.set_meta("pixel", true)
-				out.append(t)
+			if img != null:
+				if img.is_compressed():
+					img.decompress()
+				var h = img.get_height()
+				if h > 0:
+					for i in int(img.get_width() / float(h)):
+						var cell = img.get_region(Rect2i(i * h, 0, h, h))
+						cell.resize(h * 2, h * 2, Image.INTERPOLATE_NEAREST)
+						var t = ImageTexture.create_from_image(cell)
+						t.set_meta("pixel", true)
+						out.append(t)
 		host._strips[key] = out
 	return host._strips[key]
 
@@ -178,7 +188,7 @@ static func _draw_fighter(host, c: Combatant) -> void:
 	var ts = tex.get_size()
 	var pixel = tex.has_meta("pixel")
 	var h = (host.PIXEL_H if pixel else host.FIGHTER_H) * (1.25 if c.is_boss() else 1.0)
-	var w = h * ts.x / ts.y
+	var w = h * ts.x / maxf(1.0, ts.y)
 	var breath = sin(Time.get_ticks_msec() / 280.0 + float(i) * 1.1) if c.is_alive() else 0.0
 	var sx = float(st["sx"]) * (1.0 - breath * 0.015)
 	var sy = float(st["sy"]) * (1.0 + breath * 0.025)

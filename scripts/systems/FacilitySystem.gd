@@ -152,6 +152,14 @@ static func actions(fac: String) -> Array:
 			var w_used := _used_today("temple_haewon")
 			out.append({"id": "temple_rest", "text": "요사채 휴식(피로 60~80 회복)", "hint": ""})
 			out.append(_curriculum_action(gs.current_region, "temple", "temple_study", "사찰 법문·경전 수련", "불"))
+			var reg_has_shrine := false
+			for nd0 in DataDB.nodes_in(gs.current_region):
+				var facs0: Array = nd0.get("facilities", [])
+				if ("bath" in facs0) or ("shrine" in facs0) or ("scenic" in facs0):
+					reg_has_shrine = true
+					break
+			if not reg_has_shrine:  # MAP_07 등 신단·온천·명승이 없는 권역은 명찰에서 선도 수련 개방
+				out.append(_curriculum_action(gs.current_region, "shrine", "shrine_meditate", "명산 선도 명상·조식 수양", "선"))
 			out.append({"id": "blessing", "text": "불가 헌납(7일 가호 · 일 1회)", "disabled": p_used,
 				"hint": "오늘 기원 완료" if p_used else "%d냥 · 불+30" % int(DataDB.overview.get("facilities", {}).get("temple_blessing", {}).get("donation", 100))})
 			out.append({"id": "haewon", "text": "원혼 해원(범종 타종 · 일 1회)", "disabled": w_used,
@@ -222,8 +230,8 @@ static func read_book(k: String) -> String:
 	if not gs.spend_money(read_price(k)):
 		return "엽전 부족"
 	gs.add_knowledge_xp(k, int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("bookstore_read", 120)), cap)
-	gs.advance_minutes(240)
 	_mark_today("book:" + k)
+	gs.advance_minutes(240)
 	HiddenSystem.rumor_from_book(k)
 	return ""
 
@@ -307,8 +315,8 @@ static func _take_curriculum_lesson(track: String, aid: String, fallback_cost: i
 		gs.fatigue = clampf(gs.fatigue + fat, 0.0, 100.0)
 	if track == "drill":
 		gs.apply_food_buff({"atk_pct": 0.08, "def_pct": 0.05, "duration_battles": 3})
-	gs.advance_minutes(hrs * 60)
 	_mark_today(aid)
+	gs.advance_minutes(hrs * 60)
 	gs.completed_lessons["%s:%s" % [reg, track]] = next_lv
 	var lv_ko := "기초" if next_lv == 1 else "심화"
 	var title := String(entry.get("title", track))
@@ -340,8 +348,8 @@ static func city_perform_done(ok: bool) -> String:
 		return "오늘 도시 풍류 공연은 이미 마쳤습니다."
 	var cfg: Dictionary = DataDB.overview.get("facilities", {}).get("city_perform", {})
 	gs.fatigue = minf(100.0, gs.fatigue + float(cfg.get("fatigue", 12)))
-	gs.advance_minutes(int(cfg.get("hours", 2)) * 60)
 	_mark_today("city_perform")
+	gs.advance_minutes(int(cfg.get("hours", 2)) * 60)
 	if not ok:
 		gs.note("【도시 공연】 가락이 어긋나 관객들의 큰 박수는 얻지 못했습니다.")
 		gs.stats_changed.emit()
@@ -404,8 +412,8 @@ static func drill_joint() -> String:
 		CompanionSystem.add_bond(String(cid), JOINT_BOND[st], "병영 합동 수련")
 	gs.apply_food_buff({"atk_pct": 0.08, "def_pct": 0.05, "duration_battles": 3})
 	gs.counters["drill_joint"] = int(gs.counters.get("drill_joint", 0)) + 1
-	gs.advance_minutes(180)
 	_mark_today("drill_joint")
+	gs.advance_minutes(180)
 	gs.note("【병영 합동 수련 · %s】 동행 동료 %d명과 땀을 흘렸습니다 (-%d냥)" % [JOINT_NAMES[st], gs.party.size(), cost])
 	gs.stats_changed.emit()
 	return ""

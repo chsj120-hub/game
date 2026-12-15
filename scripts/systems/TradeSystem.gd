@@ -313,6 +313,8 @@ static func _push(out: Array, id: String, facility: String, lock: String) -> voi
 
 static func buy(entry: Dictionary, qty: int = 1) -> bool:
 	var gs := GameState
+	if qty <= 0:
+		return false
 	if String(entry.get("lock", "")) != "":
 		gs.note("구매 불가: " + String(entry["lock"]))
 		return false

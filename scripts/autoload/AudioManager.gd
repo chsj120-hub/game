@@ -53,6 +53,10 @@ func catalog() -> Dictionary:
 	return DataDB.docs.get("28_audio.json", {})
 
 
+const MAX_STREAM_CACHE := 48
+var _stream_order: Array[String] = []
+
+
 func _load_stream(path: String) -> AudioStream:
 	if path == "":
 		return null
@@ -62,6 +66,11 @@ func _load_stream(path: String) -> AudioStream:
 	if ResourceLoader.exists(path):
 		st = load(path) as AudioStream
 	_stream_cache[path] = st
+	_stream_order.append(path)
+	while _stream_order.size() > MAX_STREAM_CACHE:
+		var old_p: String = _stream_order.pop_front()
+		if old_p != _active_bgm_path:
+			_stream_cache.erase(old_p)
 	return st
 
 

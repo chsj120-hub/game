@@ -58,9 +58,18 @@ def cmd_dialogue(a):
 def cmd_ask(a):
     stdin = ""
     for f in a.files or []:
-        stdin += f"\n\n===== {f} =====\n" + (ROOT / f).read_text(encoding="utf-8")
+        fp = (ROOT / f).resolve()
+        if not fp.is_relative_to(ROOT):
+            sys.exit(f"참고 파일은 저장소 내부여야 합니다: {f}")
+        stdin += f"\n\n===== {f} =====\n" + fp.read_text(encoding="utf-8")
     out, sec = gemini(a.question + "\n한국어로, 근거와 함께 간결하게. 마크다운.", stdin, a.model)
-    p = ROOT / a.out
+    p = (ROOT / a.out).resolve()
+    if not p.is_relative_to(ROOT):
+        sys.exit(f"출력 경로는 저장소 내부여야 합니다: {a.out}")
+    for blocked in ("data", "scripts", ".git"):
+        bdir = ROOT / blocked
+        if p == bdir or bdir in p.parents:
+            sys.exit(f"{blocked}/ 에는 직접 쓰지 않습니다.")
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(out, encoding="utf-8")
     print(f"Gemini {sec:.0f}s → {a.out} ({len(out.splitlines())}줄)")

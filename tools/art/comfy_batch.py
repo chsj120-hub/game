@@ -150,9 +150,10 @@ class Comfy:
             return []
 
     def upload(self, path, name):
+        safe_name = re.sub(r'[^A-Za-z0-9_.\-]', '_', Path(name).name)
         bnd = uuid.uuid4().hex
         body = (f"--{bnd}\r\nContent-Disposition: form-data; name=\"overwrite\"\r\n\r\ntrue\r\n"
-                f"--{bnd}\r\nContent-Disposition: form-data; name=\"image\"; filename=\"{name}\"\r\n"
+                f"--{bnd}\r\nContent-Disposition: form-data; name=\"image\"; filename=\"{safe_name}\"\r\n"
                 f"Content-Type: image/png\r\n\r\n").encode() + Path(path).read_bytes() + f"\r\n--{bnd}--\r\n".encode()
         req = urllib.request.Request(self.base + "/upload/image", data=body, method="POST",
                                      headers={"Content-Type": f"multipart/form-data; boundary={bnd}"})
@@ -454,6 +455,11 @@ def main():
                 fails.append(r["id"])
                 if "거부" in str(e):
                     break
+                continue
+            dest = dest.resolve()
+            if not dest.is_relative_to(ROOT):
+                print(f"  ✗ 저장소 외부 경로 거부: {dest}")
+                fails.append(r["id"])
                 continue
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(png)

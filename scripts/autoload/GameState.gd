@@ -452,8 +452,9 @@ func can_equip(id: String, slot: String = "") -> String:
 		return "알 수 없는 아이템"
 	if not has_item(id):
 		return "보유하지 않음"
+	var is_heirloom := id.begins_with("legacy_") or bool(row.get("is_heirloom", false))
 	var need := int(row.get("min_rank", row.get("acquire", {}).get("min_rank", 1)))
-	if DataDB.sheet_of(id) == "02_equipment.json:items" and int(row.get("tier", 1)) >= 4:
+	if not is_heirloom and DataDB.sheet_of(id) == "02_equipment.json:items" and int(row.get("tier", 1)) >= 4:
 		need = maxi(need, int(row.get("tier", 1)) - 1)
 	if rank < need:
 		return "신분 Rank %d 이상 필요" % need

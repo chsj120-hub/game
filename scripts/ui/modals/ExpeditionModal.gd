@@ -225,11 +225,16 @@ func _add_post_card(post: String) -> void:
 	posts_row.add_child(card)
 
 
+func _clear_pick_list() -> void:
+	for c in pick_list.get_children():
+		pick_list.remove_child(c)
+		c.queue_free()
+
+
 func _open_picker(post: String) -> void:
 	_picking_post = post
 	pick_title.text = "%s 직책 배치 — 동료 선택" % String(CompanionSystem.POSTS[post]["name"])
-	for c in pick_list.get_children():
-		c.queue_free()
+	_clear_pick_list()
 	for cid in GameState.companions.keys():
 		var c := String(cid)
 		if GameState.dispatch.has(c):
@@ -255,9 +260,8 @@ func _open_picker(post: String) -> void:
 
 
 func _open_gift_picker(cid: String) -> void:
-	pick_title.text = "%s에게 선물 건네기 (현재 친밀도 %d/100)" % [DataDB.display_name(cid), CompanionSystem.bond_of(cid)]
-	for c in pick_list.get_children():
-		c.queue_free()
+	pick_title.text = "%s에게 선물 건네기 (현재 친밀도 %d/%d)" % [DataDB.display_name(cid), CompanionSystem.bond_of(cid), CompanionSystem.bond_cap(cid)]
+	_clear_pick_list()
 	var gs := GameState
 	for raw_id in gs.inventory.keys():
 		var iid := String(raw_id)
@@ -286,8 +290,7 @@ func _open_gift_picker(cid: String) -> void:
 
 func _open_skill_picker(cid: String) -> void:
 	pick_title.text = "%s 전투 협공 기술 선택 (1종 장착)" % DataDB.display_name(cid)
-	for c in pick_list.get_children():
-		c.queue_free()
+	_clear_pick_list()
 	var cur := CompanionSystem.selected_skill(cid)
 	for raw_sid in CompanionSystem.skills_of(cid):
 		var sid := String(raw_sid)
@@ -301,6 +304,38 @@ func _open_skill_picker(cid: String) -> void:
 			pick_layer.hide()
 			refresh())
 		pick_list.add_child(b)
+	pick_layer.show()
+	pick_layer.move_to_front()
+
+
+func _open_dismiss_confirm(cid: String) -> void:
+	var nm := DataDB.display_name(cid)
+	var ct := CompanionSystem.tier_of(cid)
+	var bond := CompanionSystem.bond_of(cid)
+	pick_title.text = "⚠ 동료 해고 경고 — %s" % nm
+	_clear_pick_list()
+	var warn := Label.new()
+	warn.text = "%s 동료를 해고하시겠습니까?\n\n• 해고 시 현재 등급(%d등급)과 친밀도(%d)·각성 상태가 모두 초기화됩니다.\n• 다시 합류시키려면 처음 영입 퀘스트부터 다시 시작해야 합니다." % [nm, ct, bond]
+	warn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	warn.custom_minimum_size = Vector2(740, 100)
+	warn.add_theme_font_size_override("font_size", 19)
+	warn.add_theme_color_override("font_color", Color(0.62, 0.12, 0.08))
+	pick_list.add_child(warn)
+	var ok_btn := Button.new()
+	ok_btn.text = "예, 해고합니다 (등급·친밀도 초기화)"
+	ok_btn.custom_minimum_size = Vector2(720, 44)
+	ok_btn.pressed.connect(func():
+		var err := CompanionSystem.dismiss_companion(cid)
+		if err != "":
+			GameState.note(err)
+		pick_layer.hide()
+		refresh())
+	pick_list.add_child(ok_btn)
+	var cancel_btn := Button.new()
+	cancel_btn.text = "아니오, 유지합니다"
+	cancel_btn.custom_minimum_size = Vector2(720, 44)
+	cancel_btn.pressed.connect(func(): pick_layer.hide())
+	pick_list.add_child(cancel_btn)
 	pick_layer.show()
 	pick_layer.move_to_front()
 
@@ -320,8 +355,11 @@ func _add_party_row(cid: String, here: bool) -> void:
 	var nxt := "최고 등급" if nq.is_empty() else "승급: %s (%s)" % [String(nq["name"]), CompanionSystem.promotion_lock(cid, nq) if CompanionSystem.promotion_lock(cid, nq) != "" else "퀘스트 수락 가능"]
 	var sel_sk := CompanionSystem.selected_skill(cid)
 	var sel_nm := String(DataDB.skill(sel_sk).get("name", sel_sk)) if sel_sk != "" else "-"
-	var box := _card_row(cid, "%d등급 ★%d %s (숙련 ×%.2f · 일급 %d냥 · 짐 +%d)\n지식 %s · 친밀도 %d/%d · 협공: %s · %s%s" % [
-		ct, star, DataDB.display_name(cid), Balance.companion_skill_mult(ct, star), Balance.wage_per_day(ct), int(cb_),
+	var wage_txt := "일급 0냥(영령)" if CompanionSystem.is_spirit(cid) else ("일급 %d냥" % CompanionSystem.daily_wage_of(cid))
+	var badge := CompanionSystem.kind_badge(cid)
+	var bprefix := (badge + " ") if badge != "" else ""
+	var box := _card_row(cid, "%s%d등급 ★%d %s (숙련 ×%.2f · %s · 짐 +%d)\n지식 %s · 친밀도 %d/%d · 협공: %s · %s%s" % [
+		bprefix, ct, star, DataDB.display_name(cid), Balance.companion_skill_mult(ct, star), wage_txt, int(cb_),
 		CompanionSystem.knowledge_text(cid), bond, CompanionSystem.bond_cap(cid), sel_nm, nxt, sig_txt
 	])
 	if CompanionSystem.skills_of(cid).size() > 1:
@@ -353,8 +391,13 @@ func _add_party_row(cid: String, here: bool) -> void:
 func _add_barracks_row(cid: String, here: bool) -> void:
 	var dp: Dictionary = GameState.dispatch.get(cid, {})
 	var dp_txt := " · 파견: " + OutpostSystem.status_text(cid) if not dp.is_empty() else ""
-	var box := _card_row(cid, "%d등급 ★%d %s — 막사 대기%s (친밀도 %d/100)" % [
-		CompanionSystem.tier_of(cid), int(GameState.companions.get(cid, {}).get("star", 1)), DataDB.display_name(cid), dp_txt, CompanionSystem.bond_of(cid)
+	var is_sp := CompanionSystem.is_spirit(cid)
+	var badge := CompanionSystem.kind_badge(cid)
+	var bprefix := (badge + " ") if badge != "" else ""
+	var upk_txt := "월 유지비 0냥(영령)" if is_sp else ("월 유지비 %d냥" % CompanionSystem.monthly_barracks_upkeep(cid))
+	var box := _card_row(cid, "%s%d등급 ★%d %s — 막사 대기%s · %s (친밀도 %d/%d)" % [
+		bprefix, CompanionSystem.tier_of(cid), int(GameState.companions.get(cid, {}).get("star", 1)),
+		DataDB.display_name(cid), dp_txt, upk_txt, CompanionSystem.bond_of(cid), CompanionSystem.bond_cap(cid)
 	])
 	var to_p := Button.new()
 	to_p.text = "동행"
@@ -365,7 +408,13 @@ func _add_barracks_row(cid: String, here: bool) -> void:
 			GameState.note(err)
 		refresh())
 	box.add_child(to_p)
-	if not dp.is_empty():
+	var dis_btn := Button.new()
+	dis_btn.text = "해고"
+	dis_btn.disabled = not dp.is_empty()
+	dis_btn.tooltip_text = "파견 복귀 후 해고 가능" if not dp.is_empty() else "해고 시 등급·친밀도 초기화 (영입 퀘스트부터 재시작)"
+	dis_btn.pressed.connect(_open_dismiss_confirm.bind(cid))
+	box.add_child(dis_btn)
+	if not dp.is_empty() or is_sp:
 		return
 	var per := Button.new()
 	per.text = "기간: " + String(OutpostSystem.PERIODS[_days]["name"])

@@ -61,6 +61,19 @@ static func check_triggers() -> void:
 			start(String(m["id"]))
 
 
+static func _sight_stage_node(eid: String) -> void:
+	var s := current_stage(eid)
+	if s.is_empty():
+		return
+	var nid := String(s.get("node", ""))
+	if nid == "":
+		return
+	var n := DataDB.get_row(nid)
+	if bool(n.get("hidden", false)) and not GameState.discovered.has(nid):
+		GameState.sighted[nid] = true
+		GameState.rumors[nid] = maxi(1, int(GameState.rumors.get(nid, 0)))
+
+
 static func start(eid: String) -> void:
 	var gs := GameState
 	var d := definition(eid)
@@ -70,7 +83,9 @@ static func start(eid: String) -> void:
 	st["status"] = "active"
 	st["stage"] = 0
 	st["started"] = gs.day()
+	st["money_mult"] = 1.0
 	gs.events_state[eid] = st
+	_sight_stage_node(eid)
 	var b: Dictionary = DataDB.get_row(eid).get("blockade", {})
 	if b.has("detour"):
 		var dt: Dictionary = b["detour"]
@@ -142,6 +157,7 @@ static func resolve_stage(eid: String, result: Dictionary) -> void:
 	if current_stage(eid).is_empty():
 		complete(eid)
 	else:
+		_sight_stage_node(eid)
 		gs.note("【%s】 다음: %s" % [definition(eid).get("name", eid), stage_text(eid)])
 	gs.stats_changed.emit()
 
@@ -171,6 +187,7 @@ static func complete(eid: String) -> void:
 	if qtype == "main":
 		gs.events_state[eid]["chapter"] = int(gs.events_state[eid].get("chapter", 0)) + 1
 		gs.events_state[eid]["stage"] = 0
+		gs.events_state[eid]["money_mult"] = 1.0
 		if definition(eid).is_empty():
 			gs.events_state[eid]["status"] = "done"
 			gs.ending_seen = true
@@ -186,9 +203,13 @@ static func complete(eid: String) -> void:
 			check_true_ending()
 		else:
 			gs.events_state[eid]["started"] = gs.day()
+			_sight_stage_node(eid)
 			gs.note("다음 장: %s — %s" % [definition(eid)["name"], stage_text(eid)])
 	else:
 		gs.events_state[eid]["status"] = "done"
+		if DataDB.get_row(eid).has("blockade"):
+			DataDB.clear_runtime_links()
+			rebuild_runtime_links()
 
 
 const HERO_6CH := {
@@ -220,7 +241,20 @@ const HERO_6CH := {
 
 
 static func hero_6ch_config() -> Dictionary:
-	return HERO_6CH.get(GameState.scenario_id, {})
+	var sid := GameState.scenario_id
+	if HERO_6CH.has(sid):
+		return HERO_6CH[sid]
+	if sid == "sc_nation_joun_sea_loop" or sid == "sc_uiju_imsangok":
+		return HERO_6CH["sc_jeju_mandeok"]
+	if sid == "":
+		match GameState.class_id:
+			"cls_merchant":
+				return HERO_6CH["sc_jeju_mandeok"]
+			"cls_eosa":
+				return HERO_6CH["sc_nation_tongsinsa"]
+			"cls_dosa":
+				return HERO_6CH["sc_nation_baekdu_halla"]
+	return {}
 
 
 static func hero_6ch_status() -> Dictionary:
@@ -278,7 +312,9 @@ static func hero_6ch_status() -> Dictionary:
 			var need := int(kn[k])
 			var ok := cur >= need
 			all_ok = all_ok and ok
-			items.append({"label": "%s 지식 %d / %d" % [DataDB.display_name(String(k)), cur, need], "done": ok})
+			var kn_names: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("names", {})
+			var klabel := String(kn_names.get(String(k), String(k)))
+			items.append({"label": "%s 지식 %d / %d" % [klabel, cur, need], "done": ok})
 	if cfg.has("boss_wins"):
 		var bw := int(gs.counters.get("boss_win", 0))
 		var ok := bw >= int(cfg["boss_wins"])
@@ -292,11 +328,13 @@ static func hero_6ch_status() -> Dictionary:
 	if cfg.has("t5_gear"):
 		var gears := {}
 		for gid in gs.inventory.keys():
-			if int(gs.inventory[gid]) > 0 and int(DataDB.get_row(String(gid)).get("tier", 0)) >= 5:
-				gears[String(gid)] = true
+			var sg := String(gid)
+			if int(gs.inventory[gid]) > 0 and DataDB.sheet_of(sg) == "02_equipment.json:items" and int(DataDB.get_row(sg).get("tier", 0)) >= 5:
+				gears[sg] = true
 		for gid in gs.equipped.values():
-			if String(gid) != "" and int(DataDB.get_row(String(gid)).get("tier", 0)) >= 5:
-				gears[String(gid)] = true
+			var sg2 := String(gid)
+			if sg2 != "" and DataDB.sheet_of(sg2) == "02_equipment.json:items" and int(DataDB.get_row(sg2).get("tier", 0)) >= 5:
+				gears[sg2] = true
 		var ok := gears.size() >= int(cfg["t5_gear"])
 		all_ok = all_ok and ok
 		items.append({"label": "5등급 전설 장비 %d / %d종" % [gears.size(), int(cfg["t5_gear"])], "done": ok})
@@ -347,6 +385,9 @@ static func daily(d: int) -> void:
 				gs.codex_add(eid, String(dd.get("lore", "역사")))
 			if String(eid) == "ev_yagwanggwi":  # 해마다 반복되는 세시 설화
 				gs.events_state.erase(eid)
+			if DataDB.get_row(eid).has("blockade"):
+				DataDB.clear_runtime_links()
+				rebuild_runtime_links()
 
 
 ## [H7] 진행 중인 봉쇄 이벤트의 우회로를 다시 놓는다(불러오기 직후). 메시지 없이

@@ -387,6 +387,7 @@ func _show_choices() -> void:
 		b.queue_free()
 	choice_buttons.clear()
 	var n := 0
+	var enabled_cnt := 0
 	var choices: Array = d.get("choices", [])
 	if choices.is_empty():  # [H10] 선택지가 비어 있으면 닫기 하나
 		choices = [{"id": "", "text": "닫기"}]
@@ -396,6 +397,8 @@ func _show_choices() -> void:
 		n += 1
 		b.text = "%d. %s%s" % [n, String(c.get("text", "")), "" if reason == "" else "   ✕ " + reason]
 		b.disabled = reason != ""
+		if not b.disabled:
+			enabled_cnt += 1
 		b.tooltip_text = reason
 		b.custom_minimum_size = Vector2(760, 58)
 		b.add_theme_font_size_override("font_size", 24)
@@ -403,6 +406,16 @@ func _show_choices() -> void:
 		b.pressed.connect(_pick.bind(String(c.get("id", "")), String(c.get("result", ""))))
 		choice_box.add_child(b)
 		choice_buttons.append(b)
+	if enabled_cnt == 0:  # 모든 선택지가 조건 미달일 때 화면 영구 프리징 방지
+		var fb := Button.new()
+		n += 1
+		fb.text = "%d. 지금은 조건이 맞지 않는다 (물러난다)" % n
+		fb.custom_minimum_size = Vector2(760, 58)
+		fb.add_theme_font_size_override("font_size", 24)
+		fb.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		fb.pressed.connect(_pick.bind("", ""))
+		choice_box.add_child(fb)
+		choice_buttons.append(fb)
 	dim.show()
 	choice_box.show()
 	choice_box.size = Vector2(760, 0)

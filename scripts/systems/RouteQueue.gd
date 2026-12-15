@@ -232,19 +232,30 @@ static func on_node_visited(node_id: String) -> Array:
 		var q: Dictionary = gs.active_quests[qid]
 		if q.get("ready", false):
 			continue
-		var target := String(q["route"][int(q["index"])])
-		if target != node_id and DataDB.node_of(target) != node_id:
+		var route: Array = q.get("route", [])
+		if route.is_empty():
 			continue
-		DialogueSystem.play_quest(String(qid), "step", int(q["index"]))
-		var sm: Dictionary = q.get("step_minigame", {})
-		if not sm.is_empty() and int(sm.get("step_index", -1)) == int(q["index"]):
-			gs.flags["pending_mg:" + String(qid)] = sm.duplicate(true)
-			gs.note("【현장 솜씨 겨루기】 %s — 거점 목록에서 도전할 수 있습니다." % String(sm.get("label", "겨루기")))
-		q["index"] = int(q["index"]) + 1
-		if int(q["index"]) >= q["route"].size():
+		var advanced := false
+		for _hop in 3:
+			var idx := int(q.get("index", 0))
+			if idx >= route.size():
+				break
+			var target := String(route[idx])
+			if target != node_id and DataDB.node_of(target) != node_id:
+				break
+			advanced = true
+			DialogueSystem.play_quest(String(qid), "step", idx)
+			var sm: Dictionary = q.get("step_minigame", {})
+			if not sm.is_empty() and int(sm.get("step_index", -1)) == idx:
+				gs.flags["pending_mg:" + String(qid)] = sm.duplicate(true)
+				gs.note("【현장 솜씨 겨루기】 %s — 거점 목록에서 도전할 수 있습니다." % String(sm.get("label", "겨루기")))
+			q["index"] = idx + 1
+		if not advanced:
+			continue
+		if int(q["index"]) >= route.size():
 			finished.append(qid)
 		else:
-			gs.note("[%s] %d/%d — 다음: %s" % [q["name"], q["index"], q["route"].size(), DataDB.display_name(String(q["route"][q["index"]]))])
+			gs.note("[%s] %d/%d — 다음: %s" % [q["name"], q["index"], route.size(), DataDB.display_name(String(route[q["index"]]))])
 			_reveal_target(String(qid))
 	for qid in finished:
 		_complete(qid)
@@ -338,6 +349,7 @@ static func fail_quest(qid: String, from_battle: bool = false) -> void:
 		return
 	var prog := int(q.get("index", 0))
 	gs.active_quests.erase(qid)
+	gs.flags.erase("pending_mg:" + qid)  # 포기 시 대기 중 현장 겨루기 정리(무한 파밍 차단)
 	if gs.tracked_quest_id == qid:
 		_repick_tracked_quest()
 	var cons := String(q["reward"].get("fail_consolation", ""))
@@ -422,8 +434,8 @@ static func claim_step_minigame(qid: String, ok: bool) -> void:
 	var gs := GameState
 	var fk := "pending_mg:" + qid
 	var sm: Dictionary = gs.flags.get(fk, {}) if typeof(gs.flags.get(fk, null)) == TYPE_DICTIONARY else {}
-	gs.flags.erase(fk)
 	if ok:
+		gs.flags.erase(fk)
 		var mon := int(sm.get("bonus_money", 80))
 		var xk := String(sm.get("bonus_xp_key", "sa"))
 		gs.add_money(mon)
@@ -456,6 +468,8 @@ static func available_quests() -> Array:
 			out.append({"id": "q_" + m["id"], "name": String(a2["quest_name"]), "tier": int(m["tier"]), "type": "mount",
 				"min_rank": int(m.get("min_rank", 1)), "route": a2["route"], "reward": {"mount": m["id"]}})
 	for c in DataDB.table("13_companions.json", "companions"):
+		if gs.companions.has(String(c["id"])):
+			continue
 		var r: Dictionary = c.get("recruit", {})
 		if r.has("route"):
 			var rc: Array = r.get("route", [])
@@ -468,6 +482,9 @@ static func available_quests() -> Array:
 		if not pq.is_empty():
 			out.append({"id": String(pq["id"]), "name": String(pq["name"]), "tier": int(pq["tier"]), "type": String(DataDB.overview.get("companion_promotion", {}).get("quest_type", "companion_promo")),
 				"min_rank": int(pq["min_rank"]), "route": pq["route"], "companion": String(cid), "lore": String(pq.get("lore", "")),
+				"trigger_node": String(pq.get("trigger_node", "")),
+				"requires": (pq.get("requires", {}) as Dictionary).duplicate(true),
+				"req_bond": int(pq.get("req_bond", 0)),
 				"reward": {"companion_tier": {"id": String(cid), "tier": int(pq["tier"])}}})
 		var cs := String(cid)
 		if (cs in gs.party) and not CompanionSystem.is_awakened(cs) and CompanionSystem.bond_of(cs) >= 50:
@@ -514,17 +531,30 @@ static func max_rumor_active() -> int:
 	return int(quest_limits().get("max_rumor_active", 3))
 
 
+static func _is_rumor_dead(sq: Dictionary) -> bool:
+	var gs := GameState
+	var av: Dictionary = sq.get("avail", {})
+	if av.has("heritage_unvisited") and gs.heritage_state.has(String(av["heritage_unvisited"])):
+		return true
+	if av.has("heritage_resolved"):
+		var hr := String(av["heritage_resolved"])
+		if gs.heritage_state.has(hr) and String(gs.heritage_state.get(hr, "")) == "use":
+			return true
+	return false
+
+
 static func active_rumor_count() -> int:
 	var gs := GameState
-	var rumor_ids := {}
+	var rumor_map := {}
 	for sq in DataDB.story_quests():
 		if bool(sq.get("avail", {}).get("rumor_required", false)):
-			rumor_ids[String(sq["id"])] = true
+			rumor_map[String(sq["id"])] = sq
 	var cnt := 0
 	for qid in gs.unlocked_quests.keys():
 		var s := String(qid)
-		if rumor_ids.has(s) and not (s in gs.completed_quests):
-			cnt += 1
+		if rumor_map.has(s) and not (s in gs.completed_quests):
+			if not _is_rumor_dead(rumor_map[s]):
+				cnt += 1
 	return cnt
 
 
@@ -583,6 +613,17 @@ static func try_rumor_quest(source: String = "inn") -> String:
 		if av.has("scenario") and String(av["scenario"]) != gs.scenario_id:
 			continue
 		if bool(av.get("ending_done", false)) and not gs.ending_seen:
+			continue
+		if int(sq.get("min_rank", 1)) > gs.rank:
+			continue
+		var pre := String(sq.get("prereq_quest", ""))
+		if pre != "" and not (pre in gs.completed_quests):
+			continue
+		if _is_rumor_dead(sq):
+			continue
+		if av.has("heritage_resolved") and not gs.heritage_state.has(String(av["heritage_resolved"])):
+			continue
+		if unlock_req_reason(sq) != "":
 			continue
 		pool.append(sq)
 	if pool.is_empty():

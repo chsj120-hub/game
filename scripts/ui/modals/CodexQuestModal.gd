@@ -392,6 +392,7 @@ func _build_quests() -> void:
 		RouteQueue.active_rumor_count(), RouteQueue.max_rumor_active(), pin_name, gs.completed_quests.size()]
 	var shown := 0
 	if sub_tab == "main" and quest_status in ["all", "active"] and bool(gs.flags.get("ch6_unlocked", false)):
+		EventSystem.check_true_ending()
 		var st6 := EventSystem.hero_6ch_status()
 		if not st6.is_empty():
 			var lines6 := PackedStringArray(["【%s】" % String(st6["title"])])

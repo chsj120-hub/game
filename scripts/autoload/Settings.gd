@@ -97,13 +97,23 @@ func load_settings() -> void:
 				continue
 			match typeof(DEFAULTS[k]):  # [M3] JSON 은 숫자를 float 로 돌려줌 → 기본값 타입으로 되돌림
 				TYPE_INT:
-					data[k] = int(d[k])
+					if typeof(d[k]) in [TYPE_INT, TYPE_FLOAT]:
+						data[k] = int(d[k])
 				TYPE_FLOAT:
-					data[k] = float(d[k])
+					if typeof(d[k]) in [TYPE_INT, TYPE_FLOAT]:
+						data[k] = float(d[k])
 				TYPE_BOOL:
-					data[k] = bool(d[k])
+					if typeof(d[k]) == TYPE_BOOL:
+						data[k] = bool(d[k])
+				TYPE_DICTIONARY:
+					if typeof(d[k]) == TYPE_DICTIONARY:
+						data[k] = (d[k] as Dictionary).duplicate(true)
+				TYPE_STRING:
+					if typeof(d[k]) == TYPE_STRING:
+						data[k] = String(d[k])
 				_:
-					data[k] = d[k]
+					if typeof(d[k]) == typeof(DEFAULTS[k]):
+						data[k] = d[k]
 
 
 func save_settings() -> void:

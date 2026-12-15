@@ -53,9 +53,13 @@ func poll() -> void:
 			continue
 		var n := peer.get_available_bytes()
 		if n > 0:
-			var got := peer.get_data(n)
+			var got := peer.get_data(mini(n, 65536))
 			if got[0] == OK:
 				c.buf.append_array(got[1])
+				if c.buf.size() > 1048576:
+					peer.disconnect_from_host()
+					_clients.erase(c)
+					continue
 		while true:
 			var i: int = c.buf.find(10)
 			if i < 0:

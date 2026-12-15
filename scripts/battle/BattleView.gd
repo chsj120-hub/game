@@ -334,7 +334,13 @@ func _open_special() -> void:
 	_add_btn("← 뒤로", _show_commands)
 
 
+var _cutin_busy := false
+var _idle_redraw_acc := 0.0
+
+
 func _cmd(kind: String) -> void:
+	if _cutin_busy:
+		return
 	match kind:
 		"defend": engine.defend(current)
 		"end_turn": engine.end_ally_turn(current)
@@ -344,10 +350,13 @@ func _cmd(kind: String) -> void:
 			if current and current.side == "ally" and engine.state == CTBEngine.State.RUNNING:
 				engine.auto_ally_turn(current)
 		"next_wave":
+			_cutin_busy = true
+			_clear_bar()
 			engine.remove_meta("im")
 			intermission_left = 0
 			engine.next_wave()
 			await _maybe_boss_cutin()
+			_cutin_busy = false
 		"retreat":
 			engine.state = CTBEngine.State.FLED
 			_show_result()
@@ -412,7 +421,10 @@ func _use_item(id: String, free: bool) -> void:
 		t = selected_target if selected_target and selected_target.is_alive() and selected_target.side == "enemy" else (foes[0] if not foes.is_empty() else null)
 	else:
 		t = selected_target if selected_target and selected_target.side == "ally" else _most_wounded(false)  # 선단(불사)도 살아 있는 아군 대상
-	var actor: Combatant = current if not free else engine.living(engine.allies)[0]
+	var alive_allies := engine.living(engine.allies)
+	if free and alive_allies.is_empty():
+		return
+	var actor: Combatant = current if not free else alive_allies[0]
 	engine.use_item(actor, id, t, free)
 	if free:
 		intermission_left -= 1
@@ -598,8 +610,10 @@ func _visible_height(c: Combatant) -> float:
 	var tex := _fighter_tex(c)
 	if tex == null:
 		return 160.0
-	var key := tex.get_instance_id()
+	var key := tex.resource_path if tex.resource_path != "" else str(tex.get_instance_id())
 	if not _used_top.has(key):
+		if _used_top.size() > 96:
+			_used_top.clear()
 		var img := tex.get_image()
 		if img == null:
 			_used_top[key] = 0.0
@@ -679,9 +693,12 @@ func _process(delta: float) -> void:
 		_hitstop = maxf(0.0, _hitstop - delta)
 		queue_redraw()
 		return
+	var active_anim := _cam_shake > 0.2 or not _vfx_list.is_empty() or not _popups.is_empty() or not _comp_act.is_empty()
 	_cam_shake = maxf(0.0, _cam_shake - delta * 32.0)
 	for uid in _fx_state.keys():
 		var st: Dictionary = _fx_state[uid]
+		if absf(float(st["ox"])) > 0.25 or absf(float(st["oy"])) > 0.25 or absf(float(st["sx"]) - 1.0) > 0.004 or absf(float(st["sy"]) - 1.0) > 0.004 or float(st["flash"]) > 0.01 or float(st["shake"]) > 0.01 or float(st["pose_t"]) > 0.0:
+			active_anim = true
 		st["ox"] = lerpf(float(st["ox"]), 0.0, minf(1.0, delta * 11.0))
 		st["oy"] = lerpf(float(st["oy"]), 0.0, minf(1.0, delta * 11.0))
 		st["sx"] = lerpf(float(st["sx"]), 1.0, minf(1.0, delta * 12.0))
@@ -692,7 +709,8 @@ func _process(delta: float) -> void:
 			st["pose_t"] = float(st["pose_t"]) - delta
 			if float(st["pose_t"]) <= 0.0:
 				st["pose"] = "idle"
-		if bool(st.get("dead", false)):
+		if bool(st.get("dead", false)) and absf(float(st["tilt"]) - 0.42) > 0.005:
+			active_anim = true
 			st["tilt"] = lerpf(float(st["tilt"]), 0.42, minf(1.0, delta * 6.0))
 	for i in range(_vfx_list.size() - 1, -1, -1):
 		_vfx_list[i]["t"] = float(_vfx_list[i]["t"]) + delta
@@ -709,7 +727,14 @@ func _process(delta: float) -> void:
 		pop["vy"] = float(pop["vy"]) * 0.94
 		if float(pop["t"]) >= float(pop["dur"]):
 			_popups.remove_at(i)
-	queue_redraw()
+	if active_anim:
+		_idle_redraw_acc = 0.0
+		queue_redraw()
+	else:
+		_idle_redraw_acc += delta
+		if _idle_redraw_acc >= 0.066:  # 대기 중 호흡 애니메이션만 ~15FPS 로 경량 갱신
+			_idle_redraw_acc = 0.0
+			queue_redraw()
 
 
 func _get_fx(uid: int) -> Dictionary:

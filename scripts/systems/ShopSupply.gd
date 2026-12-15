@@ -196,11 +196,10 @@ static func stock_of(node_id: String) -> Dictionary:
 			if int(r.get("tier", 1)) <= 3:
 				out[String(r["id"])] = true
 	else:
-		var pid := String(Balance.province_of_node(node_id).get("id", ""))
-		if pid == "P_JEJU":  # 제주는 전라도 물길을 따른다
-			pid = "P_JEOLLA"
+		var raw_pid := String(Balance.province_of_node(node_id).get("id", ""))
+		var pid := "P_JEOLLA" if raw_pid == "P_JEJU" else raw_pid  # 제주는 전라도 물길을 따른다
 		var p := PROVINCES.find(pid)
-		if pid == "P_JEJU":
+		if raw_pid == "P_JEJU":
 			for aid in AFFINITY:
 				if "P_JEJU" in AFFINITY[aid] and (big or int(DataDB.get_row(aid).get("tier", 1)) <= 2):
 					out[aid] = true

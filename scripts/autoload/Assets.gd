@@ -275,9 +275,25 @@ func _big_category(path: String) -> String:
 		return "scenes"
 	if "/illust/" in path:
 		return "illust"
-	if "/battle/bg_" in path:
+	if "/battle/bg_" in path or "/battle/boss/" in path:
 		return "battle"
 	return ""
+
+
+static func _safe_tex_path(path: String) -> bool:
+	if path == "" or ".." in path or "\\" in path:
+		return false
+	if not path.begins_with(ROOT):
+		return false
+	var low := path.to_lower()
+	return low.ends_with(".png") or low.ends_with(".jpg") or low.ends_with(".jpeg") or low.ends_with(".webp") or low.ends_with(".svg")
+
+
+static func _safe_icon_name(raw: String) -> String:
+	var s := raw.strip_edges()
+	if s == "" or "/" in s or "\\" in s or ".." in s:
+		return ""
+	return s
 
 
 func preload_async(path: String) -> void:
@@ -309,6 +325,8 @@ func _sync_big_alias() -> void:
 
 
 func tex(path: String) -> Texture2D:
+	if not _safe_tex_path(path):
+		return null
 	var cat := _big_category(path)
 	if _cache.has(path):
 		if _cache[path] != null and cat != "":
@@ -342,16 +360,23 @@ func tex(path: String) -> Texture2D:
 
 
 func item_icon(id: String) -> Texture2D:
-	var row := DataDB.get_row(id)
-	var t_own := tex(ROOT + "icons/items/%s.png" % id)  # 전용 그림이 있으면 공용 그림보다 먼저
+	var safe_id := _safe_icon_name(id)
+	if safe_id == "":
+		return null
+	var row := DataDB.get_row(safe_id)
+	var t_own := tex(ROOT + "icons/items/%s.png" % safe_id)  # 전용 그림이 있으면 공용 그림보다 먼저
 	if t_own:
 		return t_own
 	if row.has("icon"):
-		var t := tex(ROOT + "icons/common/" + String(row["icon"]))
-		if t:
-			return t
+		var ic := _safe_icon_name(String(row["icon"]))
+		if ic != "":
+			var t := tex(ROOT + "icons/common/" + ic)
+			if t:
+				return t
 	if row.has("icon_item"):
-		return tex(ROOT + "icons/items/%s.png" % String(row["icon_item"]))
+		var ii := _safe_icon_name(String(row["icon_item"]))
+		if ii != "":
+			return tex(ROOT + "icons/items/%s.png" % ii)
 	return null
 
 

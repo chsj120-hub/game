@@ -12,7 +12,10 @@ static func _open_trade(host) -> void:
 			terms += " + " + DataDB.display_name(String(q["reward_item"]))
 		var desc := "%s: %s ×%d  %s → %s (%s)" % [q["name"], DataDB.display_name(String(q["item"])), int(q["qty"]), DataDB.display_name(String(q["from"])), DataDB.display_name(String(q["to"])), terms]
 		if st == "":
-			e.append({"text": desc, "hint": "수락", "cb": func(): TradeSystem.accept_trade(q)})
+			if String(q.get("from", "")) == GameState.current_node:
+				e.append({"text": desc, "hint": "수락", "cb": func(): TradeSystem.accept_trade(q)})
+			else:
+				e.append({"text": "%s (출발지 %s에서 수락)" % [desc, DataDB.display_name(String(q.get("from", "")))]})
 		elif st == "accepted":
 			e.append({"text": desc, "hint": "납품", "cb": func(): TradeSystem.deliver_trade(q)})
 	for b in DataDB.overview.get("trade", {}).get("seasonal_sell_bonus", []):
@@ -59,14 +62,20 @@ static func _open_events(host) -> void:
 	var gs := GameState
 	var e := []
 	for eid in gs.events_state.keys():
-		var st: Dictionary = gs.events_state[eid]
-		var d := EventSystem.definition(eid)
+		var es := String(eid)
+		var st: Dictionary = gs.events_state[es]
+		var d := EventSystem.definition(es)
 		var status := String(st.get("status", ""))
 		var left := ""
 		if status == "active" and int(d.get("deadline_days", 0)) > 0:
 			left = " · 기한 %d일" % (int(d["deadline_days"]) - (gs.day() - int(st.get("started", gs.day()))))
-		e.append({"text": "%s [%s]%s" % [d.get("name", DataDB.display_name(eid)), {"active": "진행", "done": "완료", "resolved_by_court": "관군 수습"}.get(status, status), left],
-			"hint": EventSystem.stage_text(eid) if status == "active" else ""})
+		var s_txt := EventSystem.stage_text(es) if status == "active" else ""
+		var title_s := "%s [%s]%s" % [d.get("name", DataDB.display_name(es)), {"active": "진행", "done": "완료", "resolved_by_court": "관군 수습"}.get(status, status), left]
+		if status == "active" and String(EventSystem.current_stage(es).get("node", "")) == gs.current_node:
+			var blk := EventSystem.rank_block(es)
+			e.append({"text": "★ " + title_s, "hint": blk if blk != "" else ("지금 진행: " + s_txt), "disabled": blk != "", "cb": func(): _event_stage(host, es)})
+		else:
+			e.append({"text": title_s + (" — " + s_txt if s_txt != "" else "")})
 	host.open_menu("이벤트·시나리오", e)
 
 

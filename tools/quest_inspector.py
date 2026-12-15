@@ -10,6 +10,7 @@ import argparse
 import functools
 import http.server
 import json
+import secrets
 import shutil
 import subprocess
 import sys
@@ -492,6 +493,7 @@ let TAB = "quests";
 let SEL_ID = null;
 
 function esc(s){ return String(s||"").replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+function escJs(s){ return esc(String(s||"").replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/\r/g,"\\r").replace(/\n/g,"\\n")); }
 function countEdits(){
   let n = Object.keys(EDITS.quests||{}).length;
   for(const nid in (EDITS.narratives||{})){
@@ -750,11 +752,11 @@ function renderArt(){
       <div class="art-cols">
         <div>
           <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">기존 ComfyUI</div>
-          <img src="${esc(a.old_url)}" onclick="zoomImg('${esc(a.old_url)}','기존 ComfyUI: ${esc(a.title)}')" />
+          <img src="${esc(a.old_url)}" onclick="zoomImg('${escJs(a.old_url)}','기존 ComfyUI: ${escJs(a.title)}')" />
         </div>
         <div>
           <div style="font-size:12px;font-weight:700;color:var(--acc);margin-bottom:4px;">신규 1순위 (${a.ready?'준비됨':'대기'})</div>
-          ${a.ready ? `<img src="${esc(a.new_url)}" onclick="zoomImg('${esc(a.new_url)}','신규 1순위: ${esc(a.title)}')" />` : '<div style="padding:40px;text-align:center;color:#999;">미생성</div>'}
+          ${a.ready ? `<img src="${esc(a.new_url)}" onclick="zoomImg('${escJs(a.new_url)}','신규 1순위: ${escJs(a.title)}')" />` : '<div style="padding:40px;text-align:center;color:#999;">미생성</div>'}
         </div>
       </div>
     </div>`).join("") + `</div>`;
@@ -769,7 +771,8 @@ function exportEdits(){
 }
 async function saveToServer(){
   try{
-    const r = await fetch("/api/save", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(EDITS)});
+    const tok = window.__INSPECTOR_TOKEN__ || "";
+    const r = await fetch("/api/save", {method:"POST", headers:{"Content-Type":"application/json","X-Inspector-Token":tok}, body:JSON.stringify(EDITS)});
     if(!r.ok) throw new Error("HTTP " + r.status);
     const d = await r.json();
     alert("저장 완료! 반영된 수정: " + d.applied + "건 (" + d.path + ")");
@@ -788,7 +791,8 @@ init();
 def build_html() -> None:
     ds = build_dataset()
     DOCS.mkdir(parents=True, exist_ok=True)
-    html = HTML_TEMPLATE.replace("__DATA_JSON__", json.dumps(ds, ensure_ascii=False))
+    safe_json = json.dumps(ds, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\!--")
+    html = HTML_TEMPLATE.replace("__DATA_JSON__", safe_json)
     OUT_HTML.write_text(html, encoding="utf-8")
     print(f"quest_inspector built: {OUT_HTML} (quests={len(ds['quests'])}, mains={len(ds['mains'])}, events={len(ds['events'])}, comps={len(ds['companions'])}, trades={len(ds['trades'])}, art={len(ds['art'])})")
 
@@ -863,14 +867,49 @@ def apply_edits() -> int:
 
 def serve(port: int) -> None:
     build_html()
+    session_token = secrets.token_urlsafe(24)
+    allowed_prefixes = ("/docs/quest_inspector.html", "/assets/")
 
     class Handler(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=str(ROOT), **kwargs)
 
+        def do_GET(self):
+            clean_path = self.path.split("?", 1)[0]
+            if clean_path == "/docs/quest_inspector.html":
+                raw_html = OUT_HTML.read_text(encoding="utf-8")
+                injected = raw_html.replace("<script>", f"<script>window.__INSPECTOR_TOKEN__={json.dumps(session_token)};", 1).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(injected)))
+                self.end_headers()
+                self.wfile.write(injected)
+                return
+            if not any(clean_path.startswith(p) for p in allowed_prefixes) or ".." in clean_path:
+                self.send_response(403)
+                self.end_headers()
+                return
+            super().do_GET()
+
         def do_POST(self):
             if self.path == "/api/save":
-                length = int(self.headers.get("Content-Length", 0))
+                origin = self.headers.get("Origin", "")
+                if origin and not (origin.startswith(f"http://127.0.0.1:{port}") or origin.startswith(f"http://localhost:{port}")):
+                    self.send_response(403)
+                    self.end_headers()
+                    return
+                if self.headers.get("X-Inspector-Token", "") != session_token:
+                    self.send_response(403)
+                    self.end_headers()
+                    return
+                try:
+                    length = int(self.headers.get("Content-Length", 0))
+                except ValueError:
+                    length = -1
+                if length <= 0 or length > 10_000_000:
+                    self.send_response(413)
+                    self.end_headers()
+                    return
                 raw = self.rfile.read(length)
                 data = json.loads(raw.decode("utf-8"))
                 EDITS_PATH.parent.mkdir(parents=True, exist_ok=True)

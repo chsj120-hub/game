@@ -124,14 +124,16 @@ static func _open_ngplus_setup(host, selected_perks: Array = []) -> void:
 	for p in selected_perks:
 		spent += NewGamePlusSystem.perk_cost(String(p))
 	var e := [{"text": "제%d회차 준비 — 사용 가능 계승 점수: %d / %d점 (선택 %d종)" % [int(meta.get("cycles_cleared", 1)) + 1, budget - spent, budget, selected_perks.size()]}]
+	var has_heirloom := not NewGamePlusSystem.sanitize_heirloom(meta.get("heirloom", {})).is_empty()
 	for perk in NewGamePlusSystem.perks():
 		var pid := String(perk["id"])
 		var pcost := int(perk["cost"])
 		var on := pid in selected_perks
-		var can_add := on or (spent + pcost <= budget)
+		var missing_h := (pid == "ng_heirloom_slot" and not has_heirloom)
+		var can_add := (not missing_h) and (on or (spent + pcost <= budget))
 		e.append({
-			"text": "[%s] %s (%d점)" % ["✔ 선택" if on else "□", String(perk["name"]), pcost],
-			"hint": String(perk.get("desc", "")),
+			"text": "[%s] %s (%d점)%s" % ["✔ 선택" if on else "□", String(perk["name"]), pcost, " (가보 없음)" if missing_h else ""],
+			"hint": "이전 회차에서 선택한 가보가 없습니다." if missing_h else String(perk.get("desc", "")),
 			"disabled": not can_add,
 			"cb": func():
 				var nxt := selected_perks.duplicate()

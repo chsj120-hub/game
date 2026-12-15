@@ -197,7 +197,7 @@ func _to_screen(p: Vector2) -> Vector2:
 
 
 func _to_map(s: Vector2) -> Vector2:
-	return (s - pan) / (_base_scale() * zoom)
+	return (s - pan) / maxf(0.0001, _base_scale() * zoom)
 
 
 func _ow_screen(region_id: String) -> Vector2:
@@ -720,7 +720,11 @@ func _fog_texture() -> ImageTexture:
 		bytes[i * 4 + 1] = FOG_COLOR.g8
 		bytes[i * 4 + 2] = FOG_COLOR.b8
 		bytes[i * 4 + 3] = int(alpha[i] * FOG_COLOR.a8)
-	_fog_tex = ImageTexture.create_from_image(Image.create_from_data(w, h, false, Image.FORMAT_RGBA8, bytes))
+	var img := Image.create_from_data(w, h, false, Image.FORMAT_RGBA8, bytes)
+	if _fog_tex != null and _fog_tex.get_width() == w and _fog_tex.get_height() == h:
+		_fog_tex.update(img)
+	else:
+		_fog_tex = ImageTexture.create_from_image(img)
 	return _fog_tex
 
 

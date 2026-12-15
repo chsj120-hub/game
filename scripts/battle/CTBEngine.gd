@@ -68,6 +68,9 @@ func all_living() -> Array:
 
 func _spawn_wave(idx: int) -> void:
 	enemies.clear()
+	if idx < 0 or idx >= waves.size():
+		state = State.VICTORY
+		return
 	for eid in waves[idx]:
 		var row := DataDB.get_row(String(eid))
 		if row.is_empty():
@@ -182,7 +185,7 @@ func _advance_to_next() -> Combatant:
 	var bt := 1.0e18
 	for c in all_living():
 		var t := _time_to_turn(c)
-		if t < bt - 1e-9 or (absf(t - bt) < 1e-9 and c.side == "ally" and best.side == "enemy"):
+		if t < bt - 1e-9 or (best != null and absf(t - bt) < 1e-9 and c.side == "ally" and best.side == "enemy"):
 			best = c
 			bt = t
 	if best == null:

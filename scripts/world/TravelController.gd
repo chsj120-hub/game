@@ -423,7 +423,10 @@ func _sample_mask(kind: String) -> void:
 		var img: Image = null
 		if path != "" and ResourceLoader.exists(path):
 			var tex: Texture2D = load(path)
-			img = tex.get_image()
+			if tex != null:
+				img = tex.get_image()
+				if img != null and img.is_compressed():
+					img.decompress()
 		_mask_cache[reg] = img
 		while _mask_cache.size() > MASK_CACHE_MAX:  # 가장 오래 전에 넣은 권역부터 해제
 			_mask_cache.erase(_mask_cache.keys()[0])

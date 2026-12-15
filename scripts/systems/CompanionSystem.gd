@@ -9,13 +9,45 @@ static func _bc() -> Dictionary:
 
 static func barracks_slots() -> int:
 	var b := _bc()
-	var slots := int(b.get("base_slots", 10))
-	slots += int(b.get("rank_bonus", {}).get(str(GameState.rank), 0))
+	var slots := int(b.get("base_slots", 10)) + 10  # 기본 20슬롯(78동료 체계 대응, 월 유지비로 인원 조절)
+	slots += int(b.get("rank_bonus", {}).get(str(GameState.rank), 0)) * 2
 	var best_dev := 0  # 감영 발전 단계 중 최고치만 막사 확장에 반영(주 지출처 = 감영)
 	for p in DataDB.overview.get("provinces", []):
 		best_dev = maxi(best_dev, int(GameState.town_dev.get(String(p["capital"]), 0)))
-	slots += best_dev * int(DataDB.overview.get("town_dev", {}).get("benefits", {}).get("capital_per_level", {}).get("barracks_slots", 2))
-	return mini(slots, int(b.get("max_slots", 30)))
+	slots += best_dev * 4
+	return mini(slots, maxi(80, int(b.get("max_slots", 80))))
+
+
+static func party_spirit_count() -> int:
+	var n := 0
+	for cid in GameState.party:
+		if is_spirit(String(cid)):
+			n += 1
+	return n
+
+
+static func daily_wage_of(cid: String) -> int:
+	if is_spirit(cid):
+		return 0
+	var info: Dictionary = GameState.companions.get(cid, {})
+	if info.get("captured", false):
+		var up: Dictionary = DataDB.get_row(cid).get("capture_profile", {}).get("companion_bonuses", {}).get("upkeep", {})
+		return int(up.get("cost", 0))
+	return Balance.wage_per_day(tier_of(cid))
+
+
+## 막사 대기 동료 월(30일) 유지비: 영령·신령은 0냥, 필멸자·포획 동료는 일급의 4일치/월
+static func monthly_barracks_upkeep(cid: String) -> int:
+	if is_spirit(cid):
+		return 0
+	return daily_wage_of(cid) * 4
+
+
+static func total_monthly_barracks_upkeep() -> int:
+	var tot := 0
+	for cid in GameState.barracks:
+		tot += monthly_barracks_upkeep(String(cid))
+	return tot
 
 
 # ================================================================ 등급 승급(1~3등급 시작 → 승급 퀘스트로 최대 5등급)
@@ -130,12 +162,16 @@ static func add_companion(cid: String, captured: bool) -> void:
 		gs.stats_changed.emit()
 		return
 	gs.companions[cid] = {"star": 1, "dupes": 0, "captured": captured, "tier": int(row.get("start_tier", row.get("tier", 1))), "bond": 0}
-	if gs.party.size() < GameState.MAX_PARTY:
+	var spirit_blocked := is_spirit(cid) and party_spirit_count() >= 1
+	if gs.party.size() < GameState.MAX_PARTY and not spirit_blocked:
 		gs.party.append(cid)
 		gs.note("동료 합류: %s" % row.get("name", cid))
 	elif gs.barracks.size() < barracks_slots():
 		gs.barracks.append(cid)
-		gs.note("%s — 파티가 가득 차 객주 막사로 보냈습니다." % row.get("name", cid))
+		if spirit_blocked:
+			gs.note("%s — 일행에는 영령·신령을 1명까지만 동행할 수 있어 막사로 모셨습니다." % row.get("name", cid))
+		else:
+			gs.note("%s — 파티가 가득 차 객주 막사로 보냈습니다." % row.get("name", cid))
 	else:
 		gs.note("막사가 가득 찼습니다(%d슬롯). %s 은(는) 합류하지 못했습니다." % [barracks_slots(), row.get("name", cid)])
 		gs.companions.erase(cid)
@@ -167,6 +203,8 @@ static func to_party(cid: String) -> String:
 		return "객주·주막·병영에서만 가능"
 	if gs.party.size() >= GameState.MAX_PARTY:
 		return "파티 3인 가득 참"
+	if is_spirit(cid) and party_spirit_count() >= 1:
+		return "일행에는 영령·신령을 최대 1명까지만 동행할 수 있습니다."
 	OutpostSystem.settle_due()
 	if gs.dispatch.has(cid):
 		return "파견 중입니다 (%s)" % OutpostSystem.status_text(cid)
@@ -176,29 +214,76 @@ static func to_party(cid: String) -> String:
 	return ""
 
 
+## 동료 해고(등급·친밀도·각성 초기화, 재영입 시 처음 영입 퀘스트부터 다시 시작)
+static func dismiss_companion(cid: String) -> String:
+	var gs := GameState
+	if not gs.companions.has(cid):
+		return "보유하지 않은 동료입니다."
+	OutpostSystem.settle_due()
+	if gs.dispatch.has(cid):
+		return "파견 중인 동료는 복귀 후 해고할 수 있습니다."
+	var nm := DataDB.display_name(cid)
+	var row := DataDB.get_row(cid)
+	gs.party.erase(cid)
+	gs.barracks.erase(cid)
+	gs.companions.erase(cid)
+	gs.awakened_companions.erase(cid)
+	gs.companion_active_skill.erase(cid)
+	for post in gs.expedition_posts.keys():
+		if String(gs.expedition_posts[post]) == cid:
+			gs.expedition_posts.erase(post)
+	# 영입·인연·승급 퀘스트 이력 초기화 → 재영입 시 1단계부터 다시 진행
+	var reset_qids := ["q_" + cid]
+	var bq_id := String(row.get("bond_quest", {}).get("id", ""))
+	if bq_id != "":
+		reset_qids.append(bq_id)
+	for pq in row.get("promotion", []):
+		var pid := String(pq.get("id", ""))
+		if pid != "":
+			reset_qids.append(pid)
+	for qid in reset_qids:
+		gs.completed_quests.erase(qid)
+		gs.active_quests.erase(qid)
+		gs.unlocked_quests.erase(qid)
+		if gs.tracked_quest_id == qid:
+			gs.tracked_quest_id = ""
+	gs.note("【동료 해고】 %s 동료를 해고했습니다. (등급·친밀도 초기화 — 영입 퀘스트로 재영입 가능)" % nm)
+	gs.stats_changed.emit()
+	return ""
+
+
 ## 거점 파견소로 파견 (days: 7 또는 30). 상세는 OutpostSystem
 static func send_dispatch(cid: String, dtype: String, days: int = 7) -> String:
 	return OutpostSystem.send(cid, dtype, days)
 
 
-## 일일 처리: 동행 일급·식량 / 파견 수익 (막사 대기는 비용 0)
-static func daily(_d: int) -> void:
+## 일일 처리: 동행 일급 / 막사 월 유지비(30일마다, 영령 0냥) / 파견 정산
+static func daily(d: int) -> void:
 	var gs := GameState
 	var wage := 0
 	for cid in gs.party:
-		if is_spirit(String(cid)):  # 영령·수호 신령은 일급 없음
-			continue
-		var info: Dictionary = gs.companions.get(cid, {})
-		if info.get("captured", false):
-			var up: Dictionary = DataDB.get_row(String(cid)).get("capture_profile", {}).get("companion_bonuses", {}).get("upkeep", {})
-			wage += int(up.get("cost", 0))
-		else:
-			wage += Balance.wage_per_day(tier_of(String(cid)))
+		wage += daily_wage_of(String(cid))
 	if wage > 0:
 		if gs.money >= wage:
 			gs.money -= wage
 		else:
 			gs.note("일급 %d냥을 치르지 못해 동료들의 사기가 떨어집니다." % wage)
+	if d > 1 and (d % 30) == 0 and int(gs.flags.get("last_barracks_pay_day", 0)) != d:
+		gs.flags["last_barracks_pay_day"] = d
+		var m_upkeep := total_monthly_barracks_upkeep()
+		if m_upkeep > 0:
+			var mortal_cnt := 0
+			for bcid in gs.barracks:
+				if not is_spirit(String(bcid)):
+					mortal_cnt += 1
+			if gs.money >= m_upkeep:
+				gs.money -= m_upkeep
+				gs.note("【막사 월 유지비】 대기 동료 %d명 정산 −%d냥 (영령·신령 면제)" % [mortal_cnt, m_upkeep])
+			else:
+				for bcid in gs.barracks:
+					if not is_spirit(String(bcid)) and gs.companions.has(bcid):
+						gs.companions[bcid]["bond"] = maxi(0, int(gs.companions[bcid].get("bond", 0)) - 3)
+				gs.note("【막사 유지비 미납】 월 유지비 %d냥 부족 — 막사 동료 친밀도가 떨어졌습니다. 불필요한 인원은 해고해 조절하세요." % m_upkeep)
 	OutpostSystem.settle_due()
 	gs.stats_changed.emit()
 

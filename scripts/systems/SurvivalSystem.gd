@@ -227,9 +227,9 @@ static func camp(food_id: String = "", activity: String = "rest") -> String:
 	gs.fatigue = maxf(0.0, gs.fatigue - rec)
 	if int(gs.party_knowledge().get("gong", 0)) >= 3 and act in ["rest", "perform"]:
 		gs.add_field_status("BUFF_CAMP_PERFORMANCE", 1)
-	gs.advance_minutes(int(c.get("hours", 8)) * 60)
 	if act != "rest":
-		gs.daily_limits["camp_act"] = gs.day()
+		gs.daily_limits["camp_act"] = gs.day()  # 자정 전 마킹하여 익일 오잠금 방지
+	gs.advance_minutes(int(c.get("hours", 8)) * 60)
 	gs.note("야영 — 피로 −%d" % int(rec))
 	var bond_gain := 3
 	if act == "perform":

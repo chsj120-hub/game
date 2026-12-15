@@ -103,6 +103,7 @@ func _run() -> void:
 
 	# 3. 서점(일1회/R5상한) · 향교 · 선도 명상
 	gs.add_money(5000)
+	gs.minutes = (gs.day() - 1) * 1440 + 9 * 60  # 같은 날(09:00) 중복 강독 검증
 	gs.knowledge["sa"] = 1
 	gs.knowledge_xp["sa"] = 0
 	var r_ok: String = FS.read_book("sa")

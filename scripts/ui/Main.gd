@@ -269,6 +269,8 @@ func open_menu(title: String, entries: Array) -> void:
 		AudioManager.play_sfx("ui_open")
 	if dlg != null:
 		dlg.move_to_front()  # 대화가 끝날 때까지 대화 화면이 위
+	if intro_view != null and intro_view.visible:
+		intro_view.move_to_front()  # 컷신 영상 재생 중에는 최상단 유지
 
 
 func _menu_pick(cb: Callable, keep: bool) -> void:
@@ -407,7 +409,7 @@ func _mg_active() -> bool:
 
 
 func _is_modal_blocked() -> bool:
-	return title_active or in_battle or _mg_active() or dlg != null or camp_open()
+	return title_active or in_battle or _mg_active() or dlg != null or camp_open() or (intro_view != null and intro_view.visible)
 
 
 func camp_open() -> bool:
@@ -848,7 +850,7 @@ func _on_battle_finished(result: String, summary: Dictionary) -> void:
 # ================================================================ 대화 (24 시트 서사 · 이벤트 단계)
 ## 대기열의 대화를 하나씩 재생. 전투·필드 미니게임·행군 중에는 기다렸다가 끝난 뒤 재생
 func _pump_dialogue() -> void:
-	if dlg != null or in_battle or traveler.moving or GameState.dialogue_queue.is_empty():
+	if dlg != null or in_battle or traveler.moving or GameState.dialogue_queue.is_empty() or (intro_view != null and intro_view.visible):
 		return
 	for c in mg_host.get_children():  # 진행 중인 필드 미니게임(끝나서 지워지는 중인 것은 제외)
 		if not c.is_queued_for_deletion():

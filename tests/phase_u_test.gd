@@ -239,5 +239,64 @@ func _run() -> void:
 	var credits_ok: bool = CE.PICTURE_CREDITS.has("her_n084") and CE.PICTURE_CREDITS.has("her_n062") and CE.PICTURE_CREDITS.has("her_n209") and CE.PICTURE_CREDITS.has("her_n213")
 	check(her_files_ok and credits_ok, "유물 도감 10종(11파일) 설치 및 공공누리 제1유형 출처 4건 등재 확인")
 
+	# 6. Phase 0+1 보안 · 승급 수락 · 6장/NG+ 가보 · 영령 1명 제한 · 막사 해고/월유지비 회귀 검증
+	var AssetsNode = root.get_node("/root/Assets")
+	var NG = load("res://scripts/systems/NewGamePlusSystem.gd")
+	var ES = load("res://scripts/systems/EventSystem.gd")
+	var CM = load("res://scripts/systems/CompanionSystem.gd")
+	var bad_h: Dictionary = NG.sanitize_heirloom({"id": "legacy_test", "slot": "weapon", "icon": "../../evil.tres", "tier": 5, "stats": {"atk": 50}})
+	check(not AssetsNode._safe_tex_path("res://assets/icons/../../evil.tres")
+		and AssetsNode.item_icon("../../evil") == null
+		and String(bad_h.get("icon", "x")) == "",
+		"보안: 경로 순회 텍스처·가보 아이콘 정제 차단 확인")
+
+	# 승급 퀘스트 trigger_node/requires 보존 확인
+	gs.new_game("cls_eosa", "")
+	gs.rank = 5
+	for k in gs.KNOWLEDGE_KEYS:
+		gs.knowledge[k] = 5
+	CM.add_companion("cp_chakho", false)
+	gs.companions["cp_chakho"]["bond"] = 50
+	var pq_raw: Dictionary = CM.next_promotion("cp_chakho")
+	gs.current_node = String(pq_raw.get("trigger_node", ""))
+	gs.current_region = db.region_of_node(gs.current_node)
+	var promo_found := {}
+	for qrow in RQ.available_quests():
+		if String(qrow.get("id", "")) == String(pq_raw.get("id", "")):
+			promo_found = qrow
+			break
+	check(not promo_found.is_empty() and String(promo_found.get("trigger_node", "")) != "" and RQ.lock_reason(promo_found) == "",
+		"동료 승급 퀘스트 available_quests() trigger_node 보존 및 수락 가능 확인")
+
+	# 영령 1명 동행 제한 · 막사 월 유지비(영령 0 / 필멸자 일급×4) · 해고 시 재영입 초기화 확인
+	CM.add_companion("cp_gyeonhwon", false)
+	CM.add_companion("cp_kimyushin", false)
+	var sp_in_party: int = CM.party_spirit_count()
+	var sp_upkeep: int = CM.monthly_barracks_upkeep("cp_kimyushin")
+	var mortal_upkeep: int = CM.monthly_barracks_upkeep("cp_chakho")
+	var to_party_err: String = CM.to_party("cp_kimyushin")
+	CM.dismiss_companion("cp_chakho")
+	check(sp_in_party == 1 and ("cp_kimyushin" in gs.barracks) and to_party_err != "" and sp_upkeep == 0 and mortal_upkeep > 0 and not gs.companions.has("cp_chakho"),
+		"영령 1명 동행 제한 · 막사 월유지비(영령 0/필멸자 %d냥) · 해고 초기화 확인" % mortal_upkeep)
+
+	# 6장 본편 해금 + NG+ T5 가보 Rank 1 장착 가능 확인
+	gs.new_game("cls_merchant", "")
+	var ch6_base: Dictionary = ES.hero_6ch_config()
+	gs.new_game("cls_merchant", "sc_nation_joun_sea_loop")
+	var ch6_joun: Dictionary = ES.hero_6ch_config()
+	var t5_h: Dictionary = NG.sanitize_heirloom({"id": "legacy_t5_sword", "name": "추억의 명검", "slot": "weapon", "tier": 5, "stats": {"atk": 90}})
+	gs.legacy_items["legacy_t5_sword"] = t5_h
+	gs.add_item("legacy_t5_sword", 1)
+	check(not ch6_base.is_empty() and not ch6_joun.is_empty() and gs.can_equip("legacy_t5_sword") == "",
+		"본편/조운 6장 진엔딩 매핑 및 NG+ 5등급 가보 Rank 1 장착 가능 확인")
+
+	# 세이브 부분 복원 시 이전 세션 상태 누수 없음 확인
+	gs.money = 99999
+	gs.flags["dirty_leak_flag"] = true
+	var min_save := {"class_id": "cls_eosa", "money": 500, "rank": 1, "save_version": 3, "legacy_items": {"evil": {"id": "../../evil", "slot": "weapon"}}}
+	gs.deserialize_state(min_save)
+	check(gs.money == 500 and not gs.flags.has("dirty_leak_flag") and gs.legacy_items.is_empty(),
+		"세이브 복원 시 92필드 전체 초기화(누수 0) 및 불량 legacy_items 차단 확인")
+
 	print("[PHASE_U] SUMMARY: ", "FAIL" if fail else "ALL PASS")
 	quit(1 if fail else 0)

@@ -91,7 +91,7 @@ func show_toast(text: String, tone: String = "info") -> void:
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(lbl)
 	stack.add_child(card)
-	var tw := create_tween()
+	var tw := card.create_tween()
 	tw.tween_interval(2.2)
 	tw.tween_property(card, "modulate:a", 0.0, 0.35)
 	tw.tween_callback(card.queue_free)

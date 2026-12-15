@@ -7,11 +7,31 @@ signal card_picked(entry: Dictionary)
 const CARD := Vector2(182, 196)
 const THUMB := 256
 const PER_FRAME := 3
+const MAX_THUMBS := 160
 
 static var _thumbs: Dictionary = {}   ## path -> Texture2D
+static var _thumb_order: Array[String] = []
+static var _sb_norm: StyleBoxFlat
+static var _sb_hov: StyleBoxFlat
 
 var _pending: Array = []              ## [TextureRect, path]
+var _pend_i: int = 0
 var _groups: Array = []               ## {head, flow, cards: [[Button, search_text]]}
+
+
+static func _ensure_card_styles() -> void:
+	if _sb_norm != null:
+		return
+	_sb_norm = StyleBoxFlat.new()
+	_sb_norm.bg_color = Color(0.99, 0.96, 0.89, 0.92)
+	_sb_norm.border_color = Color(0.55, 0.4, 0.22, 0.5)
+	_sb_norm.set_border_width_all(2)
+	_sb_norm.set_corner_radius_all(8)
+	_sb_hov = StyleBoxFlat.new()
+	_sb_hov.bg_color = Color(1.0, 0.98, 0.9)
+	_sb_hov.border_color = Color(0.75, 0.45, 0.1)
+	_sb_hov.set_border_width_all(2)
+	_sb_hov.set_corner_radius_all(8)
 
 
 static func thumbnail(path: String) -> Texture2D:
@@ -23,12 +43,16 @@ static func thumbnail(path: String) -> Texture2D:
 	var out := tex
 	if maxi(tex.get_width(), tex.get_height()) > THUMB:
 		var img := tex.get_image()
-		if img.is_compressed():
-			img.decompress()
-		var k := float(THUMB) / maxi(img.get_width(), img.get_height())
-		img.resize(maxi(1, int(img.get_width() * k)), maxi(1, int(img.get_height() * k)), Image.INTERPOLATE_BILINEAR)
-		out = ImageTexture.create_from_image(img)
+		if img != null:
+			if img.is_compressed():
+				img.decompress()
+			var k := float(THUMB) / maxf(1.0, float(maxi(img.get_width(), img.get_height())))
+			img.resize(maxi(1, int(img.get_width() * k)), maxi(1, int(img.get_height() * k)), Image.INTERPOLATE_BILINEAR)
+			out = ImageTexture.create_from_image(img)
 	_thumbs[path] = out
+	_thumb_order.append(path)
+	while _thumb_order.size() > MAX_THUMBS:
+		_thumbs.erase(_thumb_order.pop_front())
 	return out
 
 
@@ -68,12 +92,17 @@ func filter(q: String) -> void:
 
 func _process(_delta: float) -> void:
 	for i in PER_FRAME:
-		if _pending.is_empty():
+		if _pend_i >= _pending.size():
+			_pending.clear()
+			_pend_i = 0
 			set_process(false)
 			return
-		var job: Array = _pending.pop_front()
+		var job: Array = _pending[_pend_i]
+		_pend_i += 1
+		if not is_instance_valid(job[0]):
+			continue
 		var t := thumbnail(String(job[1]))
-		if t:
+		if t and is_instance_valid(job[0]):
 			_set_picture(job[0], t)
 
 
@@ -83,15 +112,13 @@ static func _set_picture(tr: TextureRect, t: Texture2D) -> void:
 
 
 func _card(e: Dictionary) -> Button:
+	_ensure_card_styles()
 	var b := Button.new()
 	b.custom_minimum_size = CARD
-	for state in ["normal", "hover", "pressed", "focus"]:
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(1.0, 0.98, 0.9) if state in ["hover", "pressed"] else Color(0.99, 0.96, 0.89, 0.92)
-		sb.border_color = Color(0.75, 0.45, 0.1) if state in ["hover", "pressed"] else Color(0.55, 0.4, 0.22, 0.5)
-		sb.set_border_width_all(2)
-		sb.set_corner_radius_all(8)
-		b.add_theme_stylebox_override(state, sb)
+	b.add_theme_stylebox_override("normal", _sb_norm)
+	b.add_theme_stylebox_override("focus", _sb_norm)
+	b.add_theme_stylebox_override("hover", _sb_hov)
+	b.add_theme_stylebox_override("pressed", _sb_hov)
 	var v := VBoxContainer.new()
 	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE

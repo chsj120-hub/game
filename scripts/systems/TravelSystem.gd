@@ -20,15 +20,18 @@ static func flood_block_reason(node_id: String) -> String:
 	return "장마·큰비로 강물이 불어 %s 나루·여울 통행이 일시 중단되었습니다." % DataDB.display_name(node_id)
 
 
-static func leg_passable(leg: Dictionary, dest: String) -> String:
+static func leg_passable(leg: Dictionary, dest: String, blocked_cache: Variant = null, has_water_cache: Variant = null) -> String:
 	var to := String(leg["to"])
 	if not GameState.node_visible(to) and to != dest:
 		return "미발견"
 	if not GameState.node_visible(to) and to == dest:
 		return "미발견"
-	if String(leg["terrain"]) == "water" and String(leg["kind"]) != "ferry" and not GameState.has_water_mount():
-		return "선박 필요"
-	if to in EventSystem.blocked_nodes():
+	if String(leg["terrain"]) == "water" and String(leg["kind"]) != "ferry":
+		var has_w: bool = bool(has_water_cache) if has_water_cache != null else GameState.has_water_mount()
+		if not has_w:
+			return "선박 필요"
+	var blk: Array = blocked_cache if blocked_cache != null else EventSystem.blocked_nodes()
+	if to in blk:
 		return "봉쇄"
 	if String(DataDB.get_row(to).get("type", "")) == "fort" and to != dest and checkpoint_block(to) != "":
 		return "검문"
@@ -55,6 +58,8 @@ static func _cost(leg: Dictionary) -> float:
 static func find_path(from: String, to: String) -> Array:
 	if from == to:
 		return []
+	var blocked_now := EventSystem.blocked_nodes()
+	var has_water_now := GameState.has_water_mount()
 	var dist := {from: 0.0}
 	var prev := {}
 	var heap := [[0.0, from]]  # 이진 힙 [거리, 노드] — 노드 760여 곳에서 O(E log V)
@@ -68,7 +73,7 @@ static func find_path(from: String, to: String) -> Array:
 			continue
 		done[cur] = true
 		for leg in DataDB.neighbors(cur):
-			if leg_passable(leg, to) != "":
+			if leg_passable(leg, to, blocked_now, has_water_now) != "":
 				continue
 			var nx := String(leg["to"])
 			var nd := float(dist[cur]) + _cost(leg)
