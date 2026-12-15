@@ -9,7 +9,7 @@ const MILESTONES := [
 	{"count": 150, "title": "규장각 외사관", "bonus": {"reputation_gain": 0.12, "knowledge_xp": 0.15, "trade_price": 0.05, "speed_mult": 1.05}},
 	{"count": 250, "title": "대동지리 편찬관", "bonus": {"reputation_gain": 0.16, "knowledge_xp": 0.20, "trade_price": 0.08, "speed_mult": 1.08, "atk_pct": 0.05, "def_pct": 0.05}},
 	{"count": 400, "title": "팔도 국보 감식가", "bonus": {"reputation_gain": 0.20, "knowledge_xp": 0.25, "trade_price": 0.10, "speed_mult": 1.12, "atk_pct": 0.08, "def_pct": 0.08, "res_all": 0.05}},
-	{"count": 511, "title": "대동여지 완성자", "bonus": {"reputation_gain": 0.25, "knowledge_xp": 0.30, "trade_price": 0.12, "speed_mult": 1.15, "atk_pct": 0.12, "def_pct": 0.12, "res_all": 0.08}},
+	{"count": 521, "title": "대동여지 완성자", "bonus": {"reputation_gain": 0.25, "knowledge_xp": 0.30, "trade_price": 0.12, "speed_mult": 1.15, "atk_pct": 0.12, "def_pct": 0.12, "res_all": 0.08}},
 ]
 
 const CATEGORIES := [

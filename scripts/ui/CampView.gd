@@ -57,11 +57,15 @@ func open() -> void:
 	refresh()
 	_pick_chat()
 	show()
+	AudioManager.play_situation_bgm("camp")
 	AudioManager.play_sfx("camp_fire")
 
 
 func close() -> void:
+	var was_open := visible
 	hide()
+	if was_open:
+		AudioManager.play_city_bgm() if GameState.inside_node else AudioManager.play_field_bgm()
 
 
 func sleep_now() -> void:

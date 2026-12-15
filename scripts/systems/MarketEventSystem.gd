@@ -168,10 +168,18 @@ static func record_ledger(node_id: String = "") -> void:
 	gs.price_ledger[reg] = {"day": gs.day(), "node": nid, "items": entries}
 
 
-## 장부 기준 최고 매각 권역 힌트 반환 {region, price, day, node}
+## 장부 기준 최고 매각 권역 힌트 반환 {region, price, day, node} (보부상 통문 해금 시 팔도 전역 실시간 계산)
 static func best_sell_hint(item_id: String) -> Dictionary:
 	var best := {}
 	var best_p := -1
+	if GameState.has_life_passive("pas_sang") and DataDB.sheet_of(item_id) == "03_specialties.json:specialties":
+		for rrow in DataDB.regions():
+			var reg := String(rrow["id"])
+			var p := TradeSystem.sell_price_at(item_id, reg)
+			if p > best_p:
+				best_p = p
+				best = {"region": reg, "price": p, "day": GameState.day(), "node": "", "nationwide": true}
+		return best
 	for reg in GameState.price_ledger.keys():
 		var rec: Dictionary = GameState.price_ledger[reg]
 		var it: Dictionary = rec.get("items", {}).get(item_id, {})
@@ -202,7 +210,7 @@ static func fulfill_rival(rival_id: String) -> String:
 	var base := float(DataDB.get_row(item_id).get("base_price", 20))
 	var pay := maxi(20, int(round(base * qty * float(c.get("reward_mult", 1.6)))))
 	gs.add_money(pay)
-	var rep := gs.add_reputation(int(c.get("rep_bonus", 120)), String(c.get("region", gs.current_region)))
+	var rep := gs.add_reputation(int(c.get("rep_bonus", 120)), String(c.get("region", gs.current_region)), true)
 	gs.add_knowledge_xp("sang", 40)
 	c["done"] = true
 	contracts[rival_id] = c

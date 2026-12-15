@@ -100,10 +100,18 @@ static func party_combat_stats() -> Array:
 		var row := DataDB.get_row(c)
 		var info: Dictionary = GameState.companions.get(c, {})
 		var mult := Balance.companion_skill_mult(CompanionSystem.tier_of(c), int(info.get("star", 1)))  # 현재(승급) 등급
+		if not CompanionSystem.is_spirit(c) and CompanionSystem.bond_of(c) >= 80:
+			mult *= 1.15  # 인간 동료 고친밀도(80+) 전투 위력 +15%
 		var sk := CompanionSystem.selected_skill(c)
 		if sk != "" and not (sk in excl) and not (sk in s["skills"]):
 			s["skills"].append(sk)
 			comp[sk] = {"cid": c, "name": String(row.get("name", c)), "mult": mult}
+	if GameState.mounted():
+		var mid := String(GameState.equipped.get("mount", ""))
+		var msk := String(DataDB.get_row(mid).get("skill", ""))
+		var mrow := DataDB.skill(msk)
+		if msk != "" and not mrow.is_empty() and String(mrow.get("target", "field")) != "field" and not (msk in s["skills"]):
+			s["skills"].append(msk)
 	s["comp_skills"] = comp
 	s["n_companions"] = GameState.party.size()
 	return [s]

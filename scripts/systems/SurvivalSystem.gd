@@ -8,7 +8,7 @@ static func _sv() -> Dictionary:
 
 
 static func has_torch() -> bool:
-	return GameState.has_item("item_torch")
+	return GameState.has_item("item_torch") or GameState.has_item("item_oil_lantern")
 
 
 ## Final Speed = (V_base + V_mount) × M_terrain × M_weather × M_time × M_weight × (피로·질병)
@@ -212,12 +212,14 @@ static func camp(food_id: String = "", activity: String = "rest") -> String:
 		if not gs.add_knowledge_xp("seon", int(xps.get("camp_meditate_seon", 25)), mcap):
 			gs.note("야영 명상 상한(%d랭크)에 도달했습니다." % mcap)
 	elif act == "perform":
-		gs.add_knowledge_xp("ye", int(xps.get("camp_perform_ye", 28)))
+		var pcap := int(DataDB.overview.get("facilities", {}).get("knowledge_caps", {}).get("facility_max_rank", 7))
+		gs.add_knowledge_xp("ye", int(xps.get("camp_perform_ye", 28)), pcap)
 		if gs.has_life_passive("pas_ye"):
 			gs.add_field_status("BUFF_CAMP_PERFORMANCE", 1)
 			gs.note("풍류명인: 밤바람 속 가무로 일행의 사기가 올랐습니다.")
 	elif act == "tinker":
-		gs.add_knowledge_xp("gong", int(xps.get("camp_tinker_gong", 16)))
+		var tcap := int(DataDB.overview.get("facilities", {}).get("knowledge_caps", {}).get("facility_max_rank", 7))
+		gs.add_knowledge_xp("gong", int(xps.get("camp_tinker_gong", 16)), tcap)
 		for lg_id in gs.life_gear.values():
 			var mx := int(DataDB.get_row(String(lg_id)).get("durability", 100))
 			var cur := int(gs.gear_durability.get(String(lg_id), mx))

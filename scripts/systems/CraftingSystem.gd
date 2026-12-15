@@ -483,13 +483,17 @@ static func use_consumable(id: String) -> String:
 		return "사용할 수 없는 아이템"
 	if r.has("satiety") or (eff.has("satiety") and not eff.has("fatigue")):
 		return "" if SurvivalSystem.eat(id) else "먹을 수 없음"
-	var q_mult := 1.0 + float(gs.item_quality.get(id, 0.0))
+	var cls_mult := float(gs.class_passive().get("consumable_effect_mult", 1.0))
+	var q_mult := (1.0 + float(gs.item_quality.get(id, 0.0))) * cls_mult
 	if not gs.remove_item(id):
 		return "보유하지 않음"
 	if eff.has("satiety"):
 		gs.satiety = minf(100.0, gs.satiety + float(eff["satiety"]) * q_mult)
 	if eff.has("fatigue"):
-		gs.fatigue = clampf(gs.fatigue + float(eff["fatigue"]), 0.0, 100.0)
+		var f_delta := float(eff["fatigue"])
+		if f_delta < 0.0:
+			f_delta *= cls_mult
+		gs.fatigue = clampf(gs.fatigue + f_delta, 0.0, 100.0)
 	if eff.has("mount_stamina"):
 		gs.mount_stamina = minf(100.0, gs.mount_stamina + float(eff["mount_stamina"]))
 	if eff.has("repair_durability"):

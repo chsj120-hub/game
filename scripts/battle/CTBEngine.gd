@@ -146,8 +146,11 @@ func apply_gimmick(target: Combatant, g: Dictionary, context: Dictionary) -> Str
 			if int(context.get("money", 0)) < int(g.get("money", 0)):
 				return "뇌물 엽전 부족"
 		"persuade":
-			if int(context.get("rank", 1)) < int(g.get("min_rank", 1)) and not context.get("persuade_any_rank", false):
-				return "신분이 낮아 설득 불가 (Rank %d 필요)" % int(g.get("min_rank", 1))
+			var req_rank := int(g.get("min_rank", 1))
+			if float(context.get("persuade_bonus", GameState.buff_totals().get("persuade_bonus", 0.0))) > 0.0:
+				req_rank = maxi(1, req_rank - 1)
+			if int(context.get("rank", 1)) < req_rank and not context.get("persuade_any_rank", false):
+				return "신분이 낮아 설득 불가 (Rank %d 필요)" % req_rank
 		"lure":
 			if int(context.get("item_count", 0)) < int(g.get("qty", 1)):
 				return "유인 먹이(%s) 부족" % DataDB.display_name(String(g.get("item", "")))
@@ -238,6 +241,8 @@ func begin_next_turn() -> Combatant:
 			var dot := float(DataDB.status_battle.get(sid, {}).get("dot", 0.0))
 			if dot > 0.0:
 				var d: float = c.max_hp * dot
+				if c.is_boss():
+					d = minf(d, 45.0 + 15.0 * float(c.boss_tier))
 				c.take_damage(d)
 				c.min_ratio = minf(c.min_ratio, c.hp_ratio())
 				_emit("%s %s 피해 −%d" % [c.name, DataDB.status_battle[sid].get("name", sid), int(d)])

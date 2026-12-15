@@ -617,6 +617,14 @@ static func do_seasonal() -> String:
 				for kk in fx[k].keys():
 					gs.add_knowledge_xp(kk, int(fx[k][kk]))
 			"weather_force": gs.weather = String(fx[k])
+			"hwacheop_bonus":
+				if bool(fx[k]):
+					gs.add_reputation(40, gs.current_region, true)
+					gs.note("설경 화첩 영감으로 풍류 명성이 올랐습니다.")
+			"event":
+				var ev_id := String(fx[k])
+				if ev_id != "" and not EventSystem.is_active(ev_id):
+					EventSystem.start(ev_id)
 	var buff := {}
 	for k in ["reputation_gain", "res_all", "atk_pct", "fatigue_gain_mult", "satiety_drain_mult"]:
 		if fx.has(k):
@@ -663,9 +671,27 @@ static func takbon_done(ok: bool) -> void:
 	var ps: Dictionary = t.get("per_sheet", {})
 	gs.add_reputation(int(ps.get("reputation", 0)), gs.current_region)
 	if ps.get("reveal_region_nodes", false):
+		# v3 §2.5 원복: 권역 은닉지를 1단계 단서('?'·소문)로 해금하되, 제주 튜토리얼·초반(Rank 1~2) 입문 은닉지(sa 0) 최대 2곳은 발견 완화
+		var direct_left := 2 if (gs.current_region == "MAP_17" or gs.rank <= 2) else 0
+		var sighted_n := 0
+		var direct_n := 0
 		for n in DataDB.nodes_in(gs.current_region):
-			if n.get("hidden", false):
-				gs.discovered[n["id"]] = true
+			if not bool(n.get("hidden", false)):
+				continue
+			var nid := String(n["id"])
+			if gs.discovered.has(nid):
+				continue
+			var sa_req := int(n.get("unlock", {}).get("sa", 0))
+			if direct_left > 0 and sa_req <= 0:
+				gs.discovered[nid] = true
+				direct_left -= 1
+				direct_n += 1
+			else:
+				gs.sighted[nid] = true
+				gs.rumors[nid] = maxi(1, int(gs.rumors.get(nid, 0)))
+				sighted_n += 1
+		if direct_n > 0 or sighted_n > 0:
+			gs.note("【탁본 지형 단서】 은닉지 1단계 단서('?') %d곳%s 확보!" % [sighted_n, (" · 입문 은닉지 %d곳 발견" % direct_n) if direct_n > 0 else ""])
 	gs.note("대동여지도 제%d첩 인출 (%d/22)" % [sheet, takbon_count()])
 	if takbon_count() >= int(t.get("sheets", 22)) and not gs.takbon.has("_complete"):
 		gs.takbon["_complete"] = gs.day()

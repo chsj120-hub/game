@@ -245,7 +245,7 @@ func _run() -> void:
 	var ES = load("res://scripts/systems/EventSystem.gd")
 	var CM = load("res://scripts/systems/CompanionSystem.gd")
 	var bad_h: Dictionary = NG.sanitize_heirloom({"id": "legacy_test", "slot": "weapon", "icon": "../../evil.tres", "tier": 5, "stats": {"atk": 50}})
-	check(not AssetsNode._safe_tex_path("res://assets/icons/../../evil.tres")
+	check(not AssetsNode._safe_tex_path("res://assets/icons/" + "../../evil.tres")
 		and AssetsNode.item_icon("../../evil") == null
 		and String(bad_h.get("icon", "x")) == "",
 		"보안: 경로 순회 텍스처·가보 아이콘 정제 차단 확인")
@@ -297,6 +297,92 @@ func _run() -> void:
 	gs.deserialize_state(min_save)
 	check(gs.money == 500 and not gs.flags.has("dirty_leak_flag") and gs.legacy_items.is_empty(),
 		"세이브 복원 시 92필드 전체 초기화(누수 0) 및 불량 legacy_items 차단 확인")
+
+	# 7. Phase 2 탁본 1단계·경제/파견소·선물·미연결 훅·전투 보스 내성·인간 동료 보너스 검증
+	var OSys = load("res://scripts/systems/OutpostSystem.gd")
+	var Surv = load("res://scripts/systems/SurvivalSystem.gd")
+	var Craft = load("res://scripts/systems/CraftingSystem.gd")
+	var HS = load("res://scripts/systems/HeroStats.gd")
+	var CS = load("res://scripts/systems/CodexSystem.gd")
+	var Bal = root.get_node("/root/Balance")
+	var Comb = load("res://scripts/battle/Combatant.gd")
+	var Eng = load("res://scripts/battle/CTBEngine.gd")
+
+	# 탁본: 고등급 지역(MAP_02, Rank 4)은 1단계 단서(sighted)만 해금, 초기(MAP_17, Rank 1)는 초급 은닉지 직접 발견 완화
+	gs.new_game("cls_eosa", "")
+	gs.rank = 4
+	gs.current_region = "MAP_02"
+	gs.discovered.clear()
+	gs.sighted.clear()
+	Side.takbon_done(true)
+	check(gs.discovered.is_empty() and gs.sighted.size() > 0,
+		"탁본: 중후반(MAP_02/R4) 1단계 단서(sighted=%d)만 해금·즉시발견 0" % gs.sighted.size())
+	gs.new_game("cls_eosa", "")
+	gs.rank = 1
+	gs.current_region = "MAP_17"
+	gs.discovered.clear()
+	gs.sighted.clear()
+	Side.takbon_done(true)
+	check(gs.discovered.size() <= 2 and (gs.discovered.size() + gs.sighted.size()) > 0,
+		"탁본: 초기(MAP_17/R1) 완화(직접 %d + 단서 %d)" % [gs.discovered.size(), gs.sighted.size()])
+	# pas_sa 권역 진입 자동 은닉지 단서 검증
+	var Trv = load("res://scripts/systems/TravelSystem.gd")
+	gs.new_game("cls_eosa", "")
+	gs.knowledge["sa"] = 5
+	gs.discovered.clear()
+	gs.sighted.clear()
+	gs.current_region = "MAP_01"
+	Trv.arrive("ND_02_CITY_HANYANGGYEONGJO", true)
+	check(gs.sighted.size() >= 1, "pas_sa 권역 진입 시 은닉지 1단계 단서 자동 확보 (%d)" % gs.sighted.size())
+
+	# 파견소 반감·보부상 상향·선물 경제 정상화·유물 예(藝) 보너스·호롱불·도감 521
+	var sk40: Dictionary = db.skill("sk_cp_40")
+	var sk_joun: Dictionary = db.skill("sk_mt_joun")
+	var sk_jeju: Dictionary = db.skill("sk_cp_jeju_simbang")
+	var gp_neutral: Dictionary = CM.gift_bond_preview("cp_chakho", "food_rice")
+	var gp_ded: Dictionary = CM.gift_bond_preview("cp_chakho", "gift_inkstone")
+	gs.add_item("item_oil_lantern", 1)
+	var torch_ok: bool = Surv.has_torch()
+	var rep_ye0: int = Bal.heritage_reward_expect({"tier": 3, "category": "metal", "hidden": false}, "discover", "", 3, {"sa": 0, "ye": 0})
+	var rep_ye5: int = Bal.heritage_reward_expect({"tier": 3, "category": "metal", "hidden": false}, "discover", "", 3, {"sa": 0, "ye": 5})
+	check(int(OSys.LEVEL_COST[1]) == 150 and int(OSys.TYPES["bobusang"]["money_per_tier"]) == 12
+		and not sk40.get("effects", {}).has("status")
+		and int(sk_joun.get("effects", {}).get("buff_turns", 0)) == 2
+		and int(sk_jeju.get("effects", {}).get("buff_turns", 0)) == 2
+		and not bool(gp_neutral["matched"]) and int(gp_ded["final"]) > int(gp_neutral["final"])
+		and torch_ok and rep_ye5 > rep_ye0 and int(CS.MILESTONES[CS.MILESTONES.size() - 1]["count"]) == 521,
+		"Phase 2 경제·스킬 3종·선물·호롱불·예(藝) 유산보너스·도감 521 확인")
+
+	# 인간 동료 고친밀도(80+) +15% & 탈것 전투 스킬 편입 & 보스 charm 면역/DoT 상한
+	gs.new_game("cls_merchant", "")
+	gs.add_item("mt_joun_ship", 1)
+	gs.equipped["mount"] = "mt_joun_ship"
+	gs.mount_stamina = 100.0
+	CM.add_companion("cp_chakho", false)
+	gs.companions["cp_chakho"]["bond"] = 50
+	var ps_lo: Dictionary = HS.party_combat_stats()[0]
+	var mult_lo: float = float(ps_lo.get("comp_skills", {}).values()[0]["mult"])
+	gs.companions["cp_chakho"]["bond"] = 85
+	var ps_hi: Dictionary = HS.party_combat_stats()[0]
+	var mult_hi: float = float(ps_hi.get("comp_skills", {}).values()[0]["mult"])
+	var has_mt_sk: bool = "sk_mt_joun" in ps_hi.get("skills", [])
+	var boss_c = Comb.from_stats({"id": "test_boss", "name": "시험보스", "hp": 3000.0, "atk": 40.0, "def": 20.0, "boss_tier": 4, "combat_speed": 100.0}, "enemy")
+	boss_c.add_status("charm", 2)
+	boss_c.add_status("fear", 3)
+	boss_c.add_status("poison", 2)
+	var charm_blocked: bool = not boss_c.statuses.has("charm")
+	var fear_capped: bool = int(boss_c.statuses.get("fear", 0)) == 1
+	var eng = Eng.new()
+	eng.setup([ps_hi], [["en_bulgasari"]], {}, 1)
+	eng.enemies[0].max_hp = 3000.0
+	eng.enemies[0].hp = 3000.0
+	eng.enemies[0].speed = 500.0
+	eng.enemies[0].add_status("poison", 2)
+	var hp_before: float = eng.enemies[0].hp
+	eng.begin_next_turn()
+	var dot_dmg: float = hp_before - eng.enemies[0].hp
+	check(mult_hi > mult_lo * 1.14 and has_mt_sk and charm_blocked and fear_capped and dot_dmg > 0.0 and dot_dmg <= 106.0,
+		"인간 동료 80+ 위력+15%%(%.2f→%.2f) · 탈것 전투스킬(%s) · 보스 charm면역/fear1턴/DoT상한(%.0f)" % [mult_lo, mult_hi, has_mt_sk, dot_dmg])
 
 	print("[PHASE_U] SUMMARY: ", "FAIL" if fail else "ALL PASS")
 	quit(1 if fail else 0)

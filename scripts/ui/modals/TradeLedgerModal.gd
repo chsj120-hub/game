@@ -122,8 +122,22 @@ func _build_ledger() -> void:
 			var h := MarketEventSystem.best_sell_hint(sid)
 			var txt := "%s ×%d — 현재가 %d냥" % [DataDB.display_name(sid), gs.count(sid), TradeSystem.sell_price(sid)]
 			if not h.is_empty():
-				txt += "  │  장부 최고가: %s (%d냥, %d일차 기록)" % [DataDB.display_name(String(h["region"])), int(h["price"]), int(h["day"])]
+				var tag := "팔도 통문" if bool(h.get("nationwide", false)) else "%d일차 기록" % int(h["day"])
+				txt += "  │  최고가: %s (%d냥, %s)" % [DataDB.display_name(String(h["region"])), int(h["price"]), tag]
 			_add_row(txt, Assets.any_icon(sid))
+	if gs.has_life_passive("pas_sang"):
+		_add_head("【보부상 통문】 팔도 17권역 실시간 특산물 시세")
+		for rrow in DataDB.regions():
+			var rkey := String(rrow["id"])
+			var summary := []
+			for sp in DataDB.table("03_specialties.json", "specialties"):
+				if String(sp.get("region", "")) == rkey:
+					var spid := String(sp["id"])
+					var best_h := MarketEventSystem.best_sell_hint(spid)
+					var dest := DataDB.display_name(String(best_h.get("region", rkey)))
+					summary.append("%s(원산 %d → %s %d)" % [DataDB.display_name(spid), TradeSystem.sell_price_at(spid, rkey), dest, int(best_h.get("price", 0))])
+			if not summary.is_empty():
+				_add_row("【%s】 %s" % [DataDB.display_name(rkey), ", ".join(PackedStringArray(summary.slice(0, 4)))])
 	_add_head("방문 장터 기록 (%d / 17 권역)" % gs.price_ledger.size())
 	if gs.price_ledger.is_empty():
 		_add_row("아직 장터 시세 기록이 없습니다. 상설시장·5일장이 있는 거점에 들르면 자동 기록됩니다.")

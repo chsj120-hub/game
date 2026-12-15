@@ -286,8 +286,9 @@ static func execute(lm_id: String, aid: String) -> Dictionary:
 				return {"err": "7일 뒤에 다시 참배할 수 있습니다."}
 			_mark_cd(lm_id, aid)
 			gs.flags["buff_palace_rep_until"] = gs.day() + 7
-			gs.add_knowledge_xp("yu", 35)
-			gs.add_knowledge_xp("sa", 35)
+			var lm_cap := FacilitySystem.cap_rank("facility_max_rank", 7)
+			gs.add_knowledge_xp("yu", 35, lm_cap)
+			gs.add_knowledge_xp("sa", 35, lm_cap)
 			gs.advance_minutes(60)
 			gs.note("왕실 참배 완료 — 7일간 유/사 학문 기운과 명성 가호가 깃듭니다.")
 		"gyujanggak_study":
@@ -299,8 +300,9 @@ static func execute(lm_id: String, aid: String) -> Dictionary:
 			var k := String(DataDB.class_row(gs.class_id).get("affinity", "yu"))
 			if k == "none" or k == "":
 				k = "sa"
-			gs.add_knowledge_xp(k, 60)
-			gs.add_knowledge_xp("sa", 30)
+			var g_cap := FacilitySystem.cap_rank("facility_max_rank", 7)
+			gs.add_knowledge_xp(k, 60, g_cap)
+			gs.add_knowledge_xp("sa", 30, g_cap)
 			gs.advance_minutes(120)
 			gs.note("집중 강학 완료 — 학문과 역사 식견이 깊어졌습니다.")
 		"gyujanggak_appraise":
@@ -310,7 +312,7 @@ static func execute(lm_id: String, aid: String) -> Dictionary:
 				return {"err": "감정 수수료 50냥이 부족합니다."}
 			_mark_cd(lm_id, aid)
 			gs.flags["buff_appraisal_until"] = gs.day() + 7
-			gs.add_knowledge_xp("sa", 40)
+			gs.add_knowledge_xp("sa", 40, FacilitySystem.cap_rank("facility_max_rank", 7))
 			gs.note("정밀 감정 인증 — 7일간 유산 기증/매각 보상 +15%!")
 		"podocheong_drill":
 			if not _cd_ready(lm_id, aid, 1):
@@ -336,24 +338,28 @@ static func execute(lm_id: String, aid: String) -> Dictionary:
 				var rp := int(r.get("rice_price", 50))
 				lows.append({"name": r["name"], "p": rp})
 			lows.sort_custom(func(a, b): return int(a["p"]) < int(b["p"]))
-			var cheap := "%s(%d냥), %s(%d냥)" % [lows[0]["name"], lows[0]["p"], lows[1]["name"], lows[1]["p"]]
-			var top_i := lows.size() - 1
-			var dear := "%s(%d냥), %s(%d냥)" % [lows[top_i]["name"], lows[top_i]["p"], lows[top_i - 1]["name"], lows[top_i - 1]["p"]]
-			gs.note("【팔도 시세】 쌀 최저: %s / 최고: %s" % [cheap, dear])
+			if lows.size() >= 2:
+				var cheap := "%s(%d냥), %s(%d냥)" % [lows[0]["name"], lows[0]["p"], lows[1]["name"], lows[1]["p"]]
+				var top_i := lows.size() - 1
+				var dear := "%s(%d냥), %s(%d냥)" % [lows[top_i]["name"], lows[top_i]["p"], lows[top_i - 1]["name"], lows[top_i - 1]["p"]]
+				gs.note("【팔도 시세】 쌀 최저: %s / 최고: %s" % [cheap, dear])
 		"merchant_dividend":
+			if not gs.branches.has(gs.current_node) and int(gs.town_dev.get(gs.current_node, 0)) < 2:
+				return {"err": "이 도시에 객주 지점을 설립하거나 도시 발전 2단계 이상 달성해야 배당을 받을 수 있습니다."}
 			if not _cd_ready(lm_id, aid, 7):
 				return {"err": "다음 7일 주기 배당일을 기다리세요."}
 			_mark_cd(lm_id, aid)
 			var sang := int(gs.party_knowledge().get("sang", 0))
-			var payout := 150 + gs.rank * 40 + sang * 25
+			var payout := 80 + gs.rank * 30 + sang * 15
 			gs.add_money(payout)
 			gs.note("상단 투자 배당 수령: 엽전 +%d냥!" % payout)
 		"observatory_watch":
 			if not _cd_ready(lm_id, aid, 3):
 				return {"err": "3일 뒤에 다시 천문을 살필 수 있습니다."}
 			_mark_cd(lm_id, aid)
-			gs.add_knowledge_xp("seon", 25)
-			gs.add_knowledge_xp("sa", 25)
+			var o_cap := FacilitySystem.cap_rank("facility_max_rank", 7)
+			gs.add_knowledge_xp("seon", 25, o_cap)
+			gs.add_knowledge_xp("sa", 25, o_cap)
 			gs.advance_minutes(90)
 			var rumor_lm := unlock_rumor_here()
 			if not rumor_lm.is_empty():
@@ -368,9 +374,10 @@ static func execute(lm_id: String, aid: String) -> Dictionary:
 				return {"err": "주안상 비용 60냥이 부족합니다."}
 			_mark_cd(lm_id, aid)
 			gs.fatigue = 0.0
-			gs.add_knowledge_xp("yu", 20)
-			gs.add_knowledge_xp("sa", 15)
-			gs.add_knowledge_xp("ye", 25, 7)
+			var p_cap := FacilitySystem.cap_rank("facility_max_rank", 7)
+			gs.add_knowledge_xp("yu", 20, p_cap)
+			gs.add_knowledge_xp("sa", 15, p_cap)
+			gs.add_knowledge_xp("ye", 25, p_cap)
 			for cid in gs.party:
 				CompanionSystem.add_bond(String(cid), 3, "누각 풍류")
 			var lm2 := unlock_rumor_here()
@@ -383,7 +390,7 @@ static func execute(lm_id: String, aid: String) -> Dictionary:
 				return {"err": "오늘은 이미 순례했습니다."}
 			_mark_cd(lm_id, aid)
 			gs.fatigue = maxf(0.0, gs.fatigue - 15.0)
-			gs.add_knowledge_xp("sa", 15)
+			gs.add_knowledge_xp("sa", 15, FacilitySystem.cap_rank("facility_max_rank", 7))
 			gs.advance_minutes(60)
 			gs.note("%s 순례 — 피로 −15, 사(史) 지식 +15" % lm["name"])
 	gs.stats_changed.emit()

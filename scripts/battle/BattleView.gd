@@ -513,7 +513,8 @@ func _do_gimmick(mg_ok: bool, e: Combatant, g: Dictionary) -> void:
 	var bribe := int(int(g.get("money", 0)) * float(gs.class_passive().get("bribe_mult", 1.0)))
 	var ctx := {"money": gs.money - engine.money_spent, "rank": gs.rank, "item_count": gs.count(String(g.get("item", ""))),
 		"minigame_success": mg_ok, "has_required_item": gs.has_item(String(g.get("requires_item", ""))),
-		"persuade_any_rank": gs.class_passive().get("persuade_any_rank", false)}
+		"persuade_any_rank": gs.class_passive().get("persuade_any_rank", false),
+		"persuade_bonus": float(gs.buff_totals().get("persuade_bonus", 0.0))}
 	var gg := g.duplicate()
 	gg["money"] = bribe
 	var err := engine.apply_gimmick(e, gg, ctx)

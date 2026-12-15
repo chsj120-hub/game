@@ -212,8 +212,10 @@ func heal(pct: float) -> float:
 
 
 func add_status(sid: String, turns: int) -> void:
-	if sid == "stun" and is_boss():
+	if (sid == "stun" or sid == "charm") and is_boss():
 		return
+	if sid == "fear" and is_boss():
+		turns = mini(turns, 1)
 	statuses[sid] = maxi(int(statuses.get(sid, 0)), turns)
 
 

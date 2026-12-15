@@ -168,18 +168,21 @@ static func station_fast_travel(to_station: String) -> String:
 	var legs := find_path(gs.current_node, to_station)
 	if legs.is_empty():
 		return "경로 없음"
+	var has_cheonma := gs.mounted() and bool(DataDB.skill(String(DataDB.get_row(String(gs.equipped.get("mount", ""))).get("skill", ""))).get("effects", {}).get("field_fast_travel", false))
 	for l in legs:
-		if String(l["kind"]) == "ferry":
+		if String(l["kind"]) == "ferry" and not has_cheonma:
 			return "뱃길이 포함된 경로는 쾌속 이동 불가"
 	var cfg: Dictionary = DataDB.overview.get("movement", {}).get("station_fast_travel", {})
 	var li := path_li(legs)
 	var cost := int(ceil(li * float(cfg.get("money_per_li", 0.4)) * maxf(0.2, 1.0 - Balance.dev_benefit("fast_travel_discount", gs.current_node))))
+	if has_cheonma:
+		cost = maxi(0, int(round(float(cost) * 0.5)))
 	if not gs.spend_money(cost):
 		return "역마 삯 부족"
 	gs.advance_minutes(int(eta_minutes(legs) * float(cfg.get("time_ratio", 0.3))))
 	gs.fatigue = minf(100.0, gs.fatigue + li * 0.05)
 	arrive(to_station, true)
-	gs.note("역마 쾌속 이동 %.0f리 (−%d냥)" % [li, cost])
+	gs.note("%s 쾌속 이동 %.0f리 (−%d냥)" % ["천마 비천" if has_cheonma else "역마", li, cost])
 	return ""
 
 
@@ -219,6 +222,14 @@ static func arrive(node_id: String, enter: bool) -> void:
 		gs.visited_nodes[node_id] = true
 	if gs.current_region != prev_region:
 		gs.note("%s 권역에 들어섰습니다." % DataDB.display_name(gs.current_region))
+		if gs.has_life_passive("pas_sa"):
+			for hn in DataDB.nodes_in(gs.current_region):
+				var hnid := String(hn["id"])
+				if hn.get("hidden", false) and not gs.discovered.has(hnid) and not gs.sighted.has(hnid):
+					gs.sighted[hnid] = true
+					gs.rumors[hnid] = maxi(1, int(gs.rumors.get(hnid, 0)))
+					gs.note("【선비의 안목】 %s 권역 비경 「%s」의 실마리를 포착했습니다." % [DataDB.display_name(gs.current_region), hn.get("name", hnid)])
+					break
 		if IntroView.REGION_CLIPS.has(gs.current_region):
 			var clip: String = IntroView.REGION_CLIPS[gs.current_region]
 			IntroView.cutscene([clip], clip)

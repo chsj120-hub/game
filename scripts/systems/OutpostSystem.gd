@@ -5,7 +5,7 @@ extends RefCounted
 ## 거점 밖에서는 편지(전령)로 시킬 수 있지만 요금이 더 든다. 수치는 임시값(밸런스 일괄 조정 대기).
 
 const MAX_LV := 5
-const LEVEL_COST := [0, 300, 800, 2000, 5000, 12000]  ## 목표 레벨별 건설·확장비
+const LEVEL_COST := [0, 150, 400, 1000, 2500, 5000]  ## 목표 레벨별 건설·확장비 (Phase 2 반감 조정)
 const SLOTS := [0, 1, 1, 2, 2, 3]                        ## 레벨별 동시 파견 정원
 const XP_MULT := [0.0, 1.0, 1.15, 1.3, 1.5, 1.75]        ## 레벨별 경험치·보상 배율
 const LEVEL_DEV := [0, 0, 1, 2, 3, 4]                    ## 목표 레벨에 필요한 거점 도시 발전도 (마을이 커야 파견소도 커진다)
@@ -24,7 +24,7 @@ const TYPES := {
 	"seodang": {"name": "서당 훈도", "min_lv": 1, "fee": 8, "xp": {"yu": 4}},
 	"dunjeon": {"name": "둔전 경작", "min_lv": 1, "fee": 6, "items": [["herb_gamcho", 0.5], ["food_barley", 0.3]]},
 	"forge": {"name": "대장간 보조", "min_lv": 2, "fee": 10, "items": [["mat_iron", 0.5]]},
-	"bobusang": {"name": "5일장 보부상", "min_lv": 2, "fee": 6, "money_per_tier": 4},
+	"bobusang": {"name": "5일장 보부상", "min_lv": 2, "fee": 4, "money_per_tier": 12},
 	"guard": {"name": "병영 교관", "min_lv": 3, "fee": 14, "xp": {"sa": 5}},
 	"home_aid": {"name": "거점 발전 지원", "min_lv": 1, "fee": 12, "aid": "home"},
 	"city_aid": {"name": "이 도시 발전 지원", "min_lv": 2, "fee": 12, "aid": "here"},

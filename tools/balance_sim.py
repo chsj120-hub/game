@@ -184,8 +184,10 @@ class C:
             self.ward = {}
 
     def add_status(self, sid, turns):
-        if sid == "stun" and self.boss_tier:
+        if sid in ("stun", "charm") and self.boss_tier:
             return
+        if sid == "fear" and self.boss_tier:
+            turns = min(turns, 1)
         self.statuses[sid] = max(self.statuses.get(sid, 0), turns)
 
     def end_turn(self):
@@ -236,7 +238,10 @@ class Engine:
         for sid in list(c.statuses):
             dot = STATUS[sid].get("dot", 0.0)
             if dot:
-                c.take(c.max_hp * dot)
+                d = c.max_hp * dot
+                if c.boss_tier:
+                    d = min(d, 45.0 + 15.0 * c.boss_tier)
+                c.take(d)
                 c.min_ratio = min(c.min_ratio, c.ratio)
         if not c.alive:
             self.check()
@@ -283,7 +288,7 @@ class Engine:
         if aff in ("yu", "bul", "seon"):
             krank, neutral = actor.knowledge.get(aff, 0), 1.0
         else:
-            krank = max([actor.knowledge.get(k, 0) for k in ("sa", "nong", "gong", "sang")] + [0])
+            krank = max([actor.knowledge.get(k, 0) for k in ("sa", "nong", "gong", "sang", "ye")] + [0])
             neutral = B["neutral_affinity_mult"]
         aff_hit = aff in B["affinity_beats"] and B["affinity_beats"][aff] == t.aff
         bonus = (1.0 + actor.affinity_bonus.get(t.aff, 0.0) + actor.damage_vs.get(t.kind, 0.0) + actor.elem_bonus.get(elem, 0.0)) * neutral

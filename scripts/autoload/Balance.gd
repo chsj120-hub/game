@@ -71,7 +71,7 @@ func heritage_reward(her: Dictionary, choice: String, venue: String, rank: int, 
 	var share := float(e.get("heritage_discovery_share", 0.0))
 	if key == "rep":
 		v *= rank_gap_mult(tier, rank)
-		v *= 1.0 + float(kb.get("sa_rep_per_rank", 0.0)) * int(knowledge.get("sa", 0))
+		v *= 1.0 + float(kb.get("sa_rep_per_rank", 0.0)) * int(knowledge.get("sa", 0)) + float(kb.get("ye_rep_per_rank", 0.01)) * int(knowledge.get("ye", 0))
 		v *= share if choice == "discover" else 1.0 - share
 	else:
 		v *= 1.0 + float(kb.get("sang_money_per_rank", 0.0)) * int(knowledge.get("sang", 0))

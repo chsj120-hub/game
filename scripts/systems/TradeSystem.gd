@@ -40,7 +40,9 @@ static func _sang_sell() -> float:
 		if int(CompanionSystem.knowledge_of(String(cid)).get("sang", 0)) > 0:
 			comp_sang += 1
 	var comp_bonus := minf(0.12, 0.04 * float(comp_sang))
-	var m := 1.0 + GameState.life_effect("sang", "sell_price") + float(GameState.buff_totals().get("trade_price", 0.0)) + Balance.dev_benefit("sell_bonus", GameState.current_node) + CompanionSystem.post_bonus("sell_bonus") + perk + comp_bonus
+	var bt := GameState.buff_totals()
+	var boat_b := 0.03 if String(GameState.equipped.get("mount", "")) == "mt_hwangpo_boat" else 0.0
+	var m := 1.0 + GameState.life_effect("sang", "sell_price") + float(bt.get("trade_price", 0.0)) + float(bt.get("sell_bonus", 0.0)) + Balance.dev_benefit("sell_bonus", GameState.current_node) + CompanionSystem.post_bonus("sell_bonus") + perk + comp_bonus + boat_b
 	if GameState.has_life_passive("pas_sang"):
 		m += 0.10
 	return m * float(GameState.class_passive().get("sell_mult", 1.0))
@@ -74,6 +76,15 @@ static func _price_cat(r: Dictionary) -> String:
 	return "accessory"
 
 
+static func sell_price_at(id: String, reg: String) -> int:
+	var r := DataDB.get_row(id)
+	if DataDB.sheet_of(id) != "03_specialties.json:specialties":
+		return sell_price(id)
+	var hops := region_hops(String(r.get("region", reg)), reg)
+	var fresh := float(GameState.freshness.get(id, 100.0)) / 100.0 if r.get("perishable", false) else 1.0
+	return maxi(1, int(round(float(r["base_price"]) * Balance.trade_sell_mult(hops) * fresh * _sang_sell() * seasonal_mult(id) * saturation_mult(id) * MarketEventSystem.price_mult(id, reg, false))))
+
+
 static func sell_price(id: String) -> int:
 	var r := DataDB.get_row(id)
 	var reg := GameState.current_region
@@ -82,9 +93,7 @@ static func sell_price(id: String) -> int:
 	if r.has("unit_of"):
 		return maxi(1, int(round(sell_price(String(r["unit_of"])) * float(r.get("unit_ratio", 0.1)))))
 	if DataDB.sheet_of(id) == "03_specialties.json:specialties":
-		var hops := region_hops(String(r.get("region", reg)), reg)
-		var fresh := float(GameState.freshness.get(id, 100.0)) / 100.0 if r.get("perishable", false) else 1.0
-		return maxi(1, int(round(float(r["base_price"]) * Balance.trade_sell_mult(hops) * fresh * _sang_sell() * seasonal_mult(id) * saturation_mult(id) * MarketEventSystem.price_mult(id, reg, false))))
+		return sell_price_at(id, reg)
 	var base := 0
 	if r.has("price") and typeof(r["price"]) != TYPE_STRING:
 		base = int(r["price"])
@@ -365,7 +374,7 @@ static func sell(id: String, qty: int = 1) -> bool:
 	var mj := String(DataDB.get_row(id).get("mojak_recipe", ""))
 	if mj != "" and not (mj in gs.mojak_unlocked):
 		gs.mojak_unlocked.append(mj)
-		gs.note("%s 단조법 해금 (전국 어디서나 야외 단조)" % DataDB.display_name(mj))
+		gs.note("%s 단조법 해금 (대장간 모작 단조)" % DataDB.display_name(mj))
 	return true
 
 
@@ -450,7 +459,8 @@ static func deliver_trade(q: Dictionary) -> bool:
 		pay = int(round(float(pay) * 1.15))
 		gs.note("★ 보부상 무역 보너스 (+15%)")
 	gs.add_money(pay)
-	var rep := gs.add_reputation(Balance.quest_reward(int(q.get("tier", 1)), "trade", "rep"), DataDB.region_of_node(String(q["to"])))
+	var is_rep := bool(q.get("consign", false)) or bool(q.get("repeat", false))
+	var rep := gs.add_reputation(Balance.quest_reward(int(q.get("tier", 1)), "trade", "rep"), DataDB.region_of_node(String(q["to"])), is_rep)
 	gs.add_knowledge_xp("sang", int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("trade_complete_sang", 30)))
 	gs.trade_cargo[q["id"]] = "done@%d" % market_cycle_id()
 	gs.flags["tq_done:" + String(q["id"])] = true

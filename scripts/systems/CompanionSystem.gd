@@ -483,14 +483,18 @@ static func is_gift_item(item_id: String) -> bool:
 
 static func gift_bond_preview(cid: String, item_id: String) -> Dictionary:
 	var row := DataDB.get_row(item_id)
+	var is_ded := String(row.get("kind", "")) == "gift"
 	var base := int(row.get("gift_bond", 0))
 	if base <= 0:
 		base = 10 if item_id.begins_with("flv_") else 6 + int(row.get("tier", 1)) * 3
+	if is_ded:
+		base = int(round(float(base) * 1.6))  # 전용 선물 품목 보너스 (저가 특산물 남용 역전 해소)
 	var tags: Array = row.get("gift_tags", [])
 	var pref := gift_pref(cid)
-	var matched := tags.is_empty() or (pref in tags)
+	var matched := (not tags.is_empty()) and (pref in tags)  # 빈 gift_tags 는 중립(×1.0)
 	var raw := int(round(float(base) * (1.5 if matched else 1.0)))
-	var final_gain := maxi(1, int(round(float(raw) * (1.0 + GameState.life_effect("ye", "bond_gain_pct")))))
+	var perk_b := 0.25 if ("ng_bond_charm" in GameState.ng_perks) else 0.0
+	var final_gain := maxi(1, int(round(float(raw) * (1.0 + GameState.life_effect("ye", "bond_gain_pct") + perk_b))))
 	return {"base": base, "matched": matched, "raw": raw, "final": final_gain}
 
 

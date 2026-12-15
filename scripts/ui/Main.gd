@@ -368,7 +368,10 @@ func _after_start() -> void:
 	EventSystem.check_triggers()
 	field.queue_redraw()
 	_refresh_tutorial()
-	AudioManager.play_city_bgm() if gs.inside_node else AudioManager.play_field_bgm()
+	if gs.day() == 1 and gs.scenario_id != "" and gs.visited_nodes.size() <= 1:
+		AudioManager.play_hero_bgm()
+	else:
+		AudioManager.play_city_bgm() if gs.inside_node else AudioManager.play_field_bgm()
 
 
 # ================================================================ 입력

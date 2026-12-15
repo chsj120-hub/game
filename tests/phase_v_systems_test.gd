@@ -147,7 +147,7 @@ func _run() -> void:
 	check(TS.setup_branch() == "" and gs.branches.has(gs.current_node), "대도시 객주 지점 설립 성공")
 	var mon_before_day: int = gs.money
 	TS.daily_economy(gs.day() + 1)
-	check(gs.money == mon_before_day - 18 + 65, "일일 경제(객주 배당+65 − 행단 유지비18) 정확성")
+	check(gs.money == mon_before_day - 18 + 30, "일일 경제(객주 배당+30 − 행단 유지비18) 정확성")
 
 	# 대장간 +5 개량
 	gs.town_dev[gs.current_node] = 5

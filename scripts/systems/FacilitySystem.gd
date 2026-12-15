@@ -360,11 +360,12 @@ static func city_perform_done(ok: bool) -> String:
 		var sk := DataDB.skill(String(lsid))
 		if sk.has("art_kind") or String(lsid).begins_with("sk_art_"):
 			art_cnt += 1
-	var mon := 120 + gs.rank * 40 + ye_rank * 25 + art_cnt * 30
-	var rep_raw := 45 + gs.rank * 20 + ye_rank * 12 + art_cnt * 18
+	var mon := 45 + gs.rank * 25 + ye_rank * 12 + art_cnt * 10
+	var rep_raw := 25 + gs.rank * 12 + ye_rank * 6 + art_cnt * 8
 	if gs.has_life_passive("pas_ye"):
 		mon = int(round(float(mon) * 1.25))
 		rep_raw = int(round(float(rep_raw) * 1.25))
+	mon = mini(360, mon)
 	gs.add_money(mon)
 	var rep := gs.add_reputation(rep_raw, gs.current_region, true)
 	gs.add_knowledge_xp("ye", int(cfg.get("ye_xp", 32)), cap_rank("facility_max_rank", 7))
