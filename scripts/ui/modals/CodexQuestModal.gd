@@ -26,11 +26,6 @@ var detail_map: Button
 const CODEX_TABS := ["역사", "설화", "창작", "적 도감", "세시풍속", "공예·탁본", "패시브", "물산", "도별 현황", "용어 사전"]
 
 const STATE_KO := {"pending": "소장", "use": "실사용", "donate": "기증", "sell": "매각", "sell_black": "암시장 매각"}
-const NODE_TYPE_HINT := {
-	"temple": "산사·사찰", "stupa": "석탑·석불", "seowon": "서원·서고", "shrine": "당집·성소",
-	"tomb": "고분·왕릉", "wreck": "해저·수로", "ruin": "고적·가마터", "fort": "산성·관방",
-	"scenic": "명승·비경", "spring": "온천·약수", "beacon": "봉수·망루", "city": "도호부·감영", "town": "고을·포구",
-}
 
 
 func _ready() -> void:

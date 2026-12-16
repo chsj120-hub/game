@@ -173,7 +173,7 @@ static func eat(id: String, sat_mult: float = 1.0, free_consume: bool = false) -
 # ------------------------------------------------------------ 휴식
 static func camp(food_id: String = "", activity: String = "rest") -> String:
 	var gs := GameState
-	IntroView.cutscene(["camp_night"], "camp_night")  # 처음 야영할 때 밤 풍경
+	gs.cutscene_requested.emit(["camp_night"], "camp_night")  # 처음 야영할 때 밤 풍경
 	var c: Dictionary = _sv().get("camp", {})
 	var meals := int(c.get("meals", 1))
 	var has_nong5 := gs.has_life_passive("pas_nong")

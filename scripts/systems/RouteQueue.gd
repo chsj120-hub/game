@@ -208,7 +208,7 @@ static func start_quest(q: Dictionary) -> bool:
 	gs.note("퀘스트 수락: %s — 동선 %s" % [q["name"], describe(q["route"])])
 	if IntroView.QUEST_CLIPS.has(String(q["id"])):  # 세시풍속 영상(처음 한 번)
 		var sclip: String = IntroView.QUEST_CLIPS[String(q["id"])]
-		IntroView.cutscene([sclip], sclip)
+		gs.cutscene_requested.emit([sclip], sclip)
 	DialogueSystem.play_quest(String(q["id"]), "intro")
 	_reveal_target(String(q["id"]))
 	on_node_visited(gs.current_node)

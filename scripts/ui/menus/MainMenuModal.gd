@@ -1,0 +1,227 @@
+class_name MainMenuModal
+extends RefCounted
+## 범용 메뉴 모달 · 모달 닫기/뒤로 · 나루터/역참/도움말 메뉴 (Main.gd 에서 분리).
+
+const MENU_ICON := 44
+
+
+static func build_menu(host) -> void:
+	host.menu = PanelContainer.new()
+	host.menu.position = Vector2(460, 40)
+	host.menu.size = Vector2(1000, 660)
+	host.menu.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.12, 0.09, 0.06, 0.97), Color(0.85, 0.68, 0.35)))
+	var v := VBoxContainer.new()
+	host.menu.add_child(v)
+	var head := HBoxContainer.new()
+	v.add_child(head)
+	host.menu_title = Label.new()
+	host.menu_title.add_theme_font_size_override("font_size", 24)
+	Assets.title(host.menu_title, 34)
+	host.menu_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(host.menu_title)
+	var back := Button.new()
+	back.text = "← 뒤로"
+	back.pressed.connect(host._menu_back)
+	head.add_child(back)
+	var close := Button.new()
+	close.text = "닫기 ✕"
+	close.pressed.connect(host._close_menu)
+	head.add_child(close)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(960, 560)
+	v.add_child(scroll)
+	host.menu_list = VBoxContainer.new()
+	host.menu_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(host.menu_list)
+	host.overlay.add_child(host.menu)
+	host.menu.hide()
+
+
+static func open_menu(host, title: String, entries: Array) -> void:
+	var was_open: bool = host.menu.visible
+	host.menu.position = Vector2(420, 30) if host.city != null and host.city.visible else Vector2(460, 40)
+	host.menu_title.text = title
+	for c in host.menu_list.get_children():
+		c.queue_free()
+	if entries.is_empty():
+		entries = [{"text": "(항목 없음)"}]
+	for e in entries:
+		var icon: Texture2D = e.get("icon")
+		if not e.has("cb"):
+			_add_label_row(host, String(e["text"]), icon)
+			continue
+		_add_button_row(host, e, icon)
+	host.menu.show()
+	host.menu.move_to_front()
+	if not was_open and not host.title_active:
+		AudioManager.play_sfx("ui_open")
+	if host.dlg != null:
+		host.dlg.move_to_front()
+	if host.intro_view != null and host.intro_view.visible:
+		host.intro_view.move_to_front()
+
+
+static func _add_label_row(host, text: String, icon: Texture2D) -> void:
+	var l := Label.new()
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", 22)
+	l.add_theme_color_override("font_color", Color(0.45, 0.22, 0.05))
+	if icon == null:
+		l.custom_minimum_size = Vector2(940, 0)
+		host.menu_list.add_child(l)
+		return
+	var row := HBoxContainer.new()
+	var tr := TextureRect.new()
+	tr.texture = icon
+	tr.custom_minimum_size = Vector2(MENU_ICON, MENU_ICON)
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(tr)
+	l.custom_minimum_size = Vector2(940 - MENU_ICON - 8, 0)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(l)
+	host.menu_list.add_child(row)
+
+
+static func _add_button_row(host, e: Dictionary, icon: Texture2D) -> void:
+	var b := Button.new()
+	var hint := String(e.get("hint", ""))
+	b.text = String(e["text"]) + ("" if hint == "" else "   — " + hint)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.theme_type_variation = "ListButton"
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.disabled = e.get("disabled", false)
+	b.custom_minimum_size = Vector2(940, MENU_ICON + 6 if icon else 40)
+	if icon:
+		b.icon = icon
+		b.expand_icon = true
+		b.add_theme_constant_override("icon_max_width", MENU_ICON)
+	b.add_theme_font_size_override("font_size", 22)
+	b.pressed.connect(host._menu_pick.bind(e["cb"], e.get("keep", false)))
+	host.menu_list.add_child(b)
+
+
+static func close_all_modals(host) -> void:
+	host.menu.hide()
+	if host.discovery_modal: host.discovery_modal.close()
+	if host.grid_modal: host.grid_modal.close()
+	if host.ledger_modal: host.ledger_modal.close()
+	if host.expedition_modal: host.expedition_modal.close()
+	if host.codex_quest_modal: host.codex_quest_modal.close()
+
+
+static func close_menu(host) -> void:
+	var any_open: bool = host.menu.visible or (host.discovery_modal and host.discovery_modal.visible) or (host.grid_modal and host.grid_modal.visible) or (host.ledger_modal and host.ledger_modal.visible) or (host.expedition_modal and host.expedition_modal.visible) or (host.codex_quest_modal and host.codex_quest_modal.visible)
+	close_all_modals(host)
+	if any_open and not host.title_active:
+		AudioManager.play_sfx("ui_close")
+	host.fac_state = host.FacState.CLOSED
+	if host.city != null and host.city.visible:
+		host.city.select("")
+
+
+static func menu_back(host) -> void:
+	match host.fac_state:
+		host.FacState.ACTION:
+			host._open_facility(host.fac_current)
+		host.FacState.FACILITY:
+			if host.city.visible:
+				host._close_menu()
+			else:
+				host._open_facilities()
+		_:
+			host._close_menu()
+
+
+static func open_ferry(host) -> void:
+	var e := []
+	for leg in DataDB.neighbors(GameState.current_node):
+		if String(leg["kind"]) == "ferry":
+			var to := String(leg["to"])
+			e.append({"text": "%s 행 (%d일 · %d냥%s)" % [DataDB.display_name(to), int(leg.get("days", 1)), int(leg.get("fare", 0)), " · 풍향 영향" if leg.get("wind", false) else ""], "cb": host._start_travel.bind(to)})
+	host.open_menu("나루터 뱃길", e)
+
+
+static func open_fast_travel(host) -> void:
+	var e := []
+	for n in DataDB.nodes_in(GameState.current_region) + DataDB.nodes().filter(func(x): return x["region"] in DataDB.adjacent(GameState.current_region)):
+		if "yeokcham" in n.get("facilities", []) and n["id"] != GameState.current_node:
+			e.append({"text": "%s (%s)" % [n["name"], DataDB.display_name(String(n["region"]))], "cb": host._fast_travel.bind(String(n["id"]))})
+	host.open_menu("역참 쾌속 이동 (현 권역·인접 권역)", e)
+
+
+static func open_help(host, from_title := false) -> void:
+	var e := [{"text": "시스템 설명 — 항목을 누르면 자세히 봅니다."}]
+	for h in DataDB.table("23_tutorial.json", "help"):
+		e.append({"text": "▸ " + String(h["title"]), "cb": host._show_help.bind(String(h["id"]), from_title), "keep": true})
+	if GameState.tutorial_id != "":
+		e.append({"text": "튜토리얼 처음부터 다시 보기", "cb": host._tutorial_restart})
+	if from_title:
+		e.append({"text": "← 시작 화면", "cb": host._title_screen, "keep": true})
+	host.open_menu("도움말", e)
+
+
+static func show_help(host, hid: String, from_title := false) -> void:
+	var h := DataDB.get_row(hid)
+	host.open_menu("도움말 — " + String(h.get("title", "")), [{"text": String(h.get("text", ""))},
+		{"text": "← 도움말 목록", "cb": host._open_help.bind(from_title), "keep": true}])
+
+
+static func craft_go(host, card: Dictionary) -> void:
+	if card.has("minigame"):
+		var mg := MinigameBase.create_from_catalog(String(card["minigame"]))
+		if mg:
+			host.menu.hide()
+			host.mg_host.mouse_filter = Control.MOUSE_FILTER_STOP
+			host.mg_host.add_child(mg)
+			AudioManager.play_bgm("minigame")
+			mg.finished.connect(host._on_field_mg_done.bind(host._craft_done.bind(card)))
+			return
+	CraftingSystem.craft(card)
+
+
+static func party_cmd(host, kind: String, cid: String, arg: String) -> void:
+	var err := ""
+	match kind:
+		"barracks": err = CompanionSystem.to_barracks(cid)
+		"party": err = CompanionSystem.to_party(cid)
+		"dispatch": err = CompanionSystem.send_dispatch(cid, arg)
+	if err != "":
+		GameState.note(err)
+	host._open_party()
+
+
+static func on_toast_log(host, t: String) -> void:
+	if host.toast_overlay == null or host.title_active:
+		return
+	for kw in ["답사 완료", "신분 승급", "행단 배치", "동료 인연", "납품 경쟁", "숨은 장소 발견", "구매:", "매각:", "여정 기록 완료"]:
+		if kw in t:
+			var tone := "gold" if ("답사" in t or "승급" in t or "인연" in t or "납품" in t) else "info"
+			host.toast_overlay.show_toast(t, tone)
+			return
+
+
+static func pump_dialogue(host) -> void:
+	if host.dlg != null or host.in_battle or host.traveler.moving or GameState.dialogue_queue.is_empty() or (host.intro_view != null and host.intro_view.visible):
+		return
+	for c in host.mg_host.get_children():
+		if not c.is_queued_for_deletion():
+			return
+	var entry: Dictionary = GameState.dialogue_queue.pop_front()
+	host.dlg = DialogueView.new()
+	host.overlay.add_child(host.dlg)
+	host.dlg.start(entry["dialogue"])
+	host.dlg.finished.connect(host._on_dialogue_done.bind(entry))
+
+
+static func on_dialogue_done(host, choice: String, entry: Dictionary) -> void:
+	host.dlg = null
+	var cb: Callable = entry.get("cb", Callable())
+	if cb.is_valid():
+		cb.call(choice)
+	elif choice != "":
+		DialogueSystem.apply_choice(entry["dialogue"], choice)
+	if entry.get("dialogue", {}).get("resume_travel", false) and not host.in_battle:
+		host.traveler.resume()
+	host._pump_dialogue.call_deferred()

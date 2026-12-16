@@ -147,3 +147,79 @@ static func owned_books() -> Array:
 		if sh == "15_recipe_books.json:books" or sh == "03_specialties.json:specialty_recipes":
 			out.append(id)
 	return out
+
+
+static func can_equip(id: String, _slot: String = "") -> String:
+	var gs := GameState
+	var row := DataDB.get_row(id)
+	if row.is_empty():
+		return "알 수 없는 아이템"
+	if not gs.has_item(id):
+		return "보유하지 않음"
+	var is_heirloom := id.begins_with("legacy_") or bool(row.get("is_heirloom", false))
+	var need := int(row.get("min_rank", row.get("acquire", {}).get("min_rank", 1)))
+	if not is_heirloom and DataDB.sheet_of(id) == "02_equipment.json:items" and int(row.get("tier", 1)) >= 4:
+		need = maxi(need, int(row.get("tier", 1)) - 1)
+	if gs.rank < need:
+		return "신분 Rank %d 이상 필요" % need
+	var cr: Array = row.get("class_restriction", [])
+	if not cr.is_empty() and not (gs.class_id in cr) and not ("ng_cross_relics" in gs.ng_perks) and not id.begins_with("legacy_"):
+		return "%s 전용" % "/".join(PackedStringArray(cr.map(func(c): return DataDB.display_name(String(c)))))
+	var rk: Dictionary = row.get("req_knowledge", {})
+	for k in rk.keys():
+		if int(gs.party_knowledge().get(k, 0)) < int(rk[k]):
+			return "지식 %s %d 필요" % [k, int(rk[k])]
+	return ""
+
+
+static func slot_for(id: String) -> String:
+	var row := DataDB.get_row(id)
+	if DataDB.sheet_of(id) == "07_mounts.json:mounts":
+		return "mount"
+	var s := String(row.get("slot", ""))
+	if s in ["accessory", "book"]:
+		for a in GameState.ACC_SLOTS:
+			if String(GameState.equipped.get(a, "")) == "":
+				return a
+		return "acc1"
+	return s
+
+
+static func equip(id: String, slot: String = "") -> bool:
+	var gs := GameState
+	if slot == "":
+		slot = slot_for(id)
+	var err := can_equip(id, slot)
+	if err == "" and not (slot in gs.EQUIP_SLOTS or slot in gs.LIFE_SLOTS):
+		err = "장착 불가 아이템"
+	if err != "":
+		gs.note("장착 실패: " + err)
+		return false
+	for s in gs.equipped.keys():
+		if gs.equipped[s] == id:
+			gs.equipped.erase(s)
+	if slot in gs.EQUIP_SLOTS:
+		gs.equipped[slot] = id
+	else:
+		gs.life_gear[slot] = id
+		if not gs.gear_durability.has(id):
+			gs.gear_durability[id] = int(DataDB.get_row(id).get("durability", 999))
+	gs.note("%s 장착" % DataDB.display_name(id))
+	gs._auto_slot_gear_actives()
+	gs.hp = minf(gs.hp, gs.hp_max())
+	gs.stats_changed.emit()
+	return true
+
+
+static func companion_carry() -> float:
+	var gs := GameState
+	var t := 0.0
+	for cid in gs.party:
+		var row := DataDB.get_row(String(cid))
+		if gs.companions.get(cid, {}).get("captured", false):
+			t += float(row.get("capture_profile", {}).get("companion_bonuses", {}).get("carry", 0))
+		else:
+			t += float(row.get("carry_bonus", 0))
+		if gs.awakened_companions.has(String(cid)):
+			t += float(row.get("signature_bonus", {}).get("carry_bonus", 0.0))
+	return t

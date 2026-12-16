@@ -37,6 +37,16 @@ static func _wa(s: String) -> String:
 static func actions(fac: String) -> Array:
 	var gs := GameState
 	var out := []
+	if fac in ["rematch", "luxury", "gwana", "jumak"]:
+		_actions_city_core(fac, gs, out)
+	elif fac in ["gaekju", "market", "market5", "forge", "forge_basic", "gongbang", "carpenter", "bookstore", "yakbang", "hyeminseo", "yakryeongsi", "restaurant"]:
+		_actions_trade_craft(fac, gs, out)
+	else:
+		_actions_study_field(fac, gs, out)
+	return out
+
+
+static func _actions_city_core(fac: String, gs, out: Array) -> void:
 	match fac:
 		"rematch":
 			for inst in DataDB.table("17_instances.json", "instances"):
@@ -48,13 +58,13 @@ static func actions(fac: String) -> Array:
 					out.append({"id": "none", "text": "%s — 아직 맞설 수 없다" % bname, "disabled": true, "hint": "[탐색] %s 퀘스트를 먼저 완수하세요" % String(inst["name"])})
 					continue
 				var last := int(gs.flags.get("rematch_" + String(inst["id"]), -9999))
-				var left := REMATCH_DAYS - (gs.day() - last)
+				var left: int = REMATCH_DAYS - (int(gs.day()) - last)
 				out.append({"id": "rematch:" + String(inst["id"]), "text": "%s%s 다시 겨룬다" % [bname, _wa(bname)], "disabled": left > 0,
 					"hint": ("%d일 뒤 다시 나타납니다" % left) if left > 0 else (String(inst.get("rematch_line", "")) + " · 재료를 노릴 수 있습니다(확률)").lstrip(" ·")})
 		"luxury":
 			out.append({"id": "shop", "text": "귀한 물건 보기", "hint": "도시를 키울수록 더 들어옵니다"})
 		"gwana":
-			var pa := gs.promotion_available()
+			var pa: bool = gs.promotion_available()
 			out.append({"id": "promote", "text": "신분 승급 심사", "disabled": not pa,
 				"hint": "Rank %d 심사 가능" % (gs.rank + 1) if pa else "명성 %d/%d" % [gs.reputation, Balance.rank_threshold(mini(gs.rank + 1, Balance.max_rank()))]})
 			out.append({"id": "heritage_pending", "text": "유물 봉납", "hint": "가진 유물 %d점" % HeritageSystem.pending().size()})
@@ -69,7 +79,7 @@ static func actions(fac: String) -> Array:
 			out.append({"id": "rumor", "text": "주막 손님에게 소문 듣기", "hint": "1시간 · 소문 %d/%d" % [RouteQueue.active_rumor_count(), RouteQueue.max_rumor_active()]})
 			out.append({"id": "quest_board", "text": "주막 의뢰 게시판 (추천·청부)", "hint": "%d건" % (RouteQueue.board_quests(gs.current_node, "jumak").size() + SideSystems.board_commissions_for("jumak").size())})
 			out.append({"id": "inn", "text": "온돌방 숙박(피로 완전 회복)", "hint": "여정 자동 기록" if gs.can_save_here() == "" else ""})
-			var se := gs.can_save_here()
+			var se: String = gs.can_save_here()
 			out.append({"id": "save", "text": "여정 기록(저장)", "disabled": se != "", "hint": se})
 			out.append({"id": "load", "text": "여정 불러오기", "disabled": se != "" or not gs.has_save(), "hint": se})
 			out.append({"id": "craft", "text": "가마솥 조리", "hint": "조리서 필요"})
@@ -84,12 +94,16 @@ static func actions(fac: String) -> Array:
 			out.append({"id": "seasonal", "text": "세시풍속 참여 (%s)" % gs.solar_term(), "hint": SideSystems.seasonal_available()})
 			if NewGamePlusSystem.can_retire_here() == "":
 				out.append({"id": "retire_cycle", "text": "★ 여정 마감 · 다음 회차 계승", "hint": "가보·점수 승계"})
+
+
+static func _actions_trade_craft(fac: String, gs, out: Array) -> void:
+	match fac:
 		"gaekju":
 			out.append({"id": "barracks", "text": "객주 막사(동료 보관·파티 편성)", "hint": "%d/%d 슬롯" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
 			out.append({"id": "outpost", "text": "거점 파견소", "hint": OutpostSystem.menu_hint()})
 			out.append({"id": "trade", "text": "무역 의뢰", "hint": ""})
 			var ct_g := TradeSystem.caravan_tiers()
-			var nxt_g := gs.caravan_level + 1
+			var nxt_g: int = gs.caravan_level + 1
 			if nxt_g < ct_g.size():
 				var ci_g: Dictionary = ct_g[nxt_g]
 				out.append({"id": "caravan_upgrade", "text": "행단 확장 → %s (Lv.%d)" % [String(ci_g["name"]), nxt_g],
@@ -97,7 +111,7 @@ static func actions(fac: String) -> Array:
 			else:
 				out.append({"id": "caravan_upgrade", "text": "행단 확장 (최대 Lv.%d)" % gs.caravan_level, "disabled": true, "hint": "최고 단계"})
 			if String(DataDB.get_row(gs.current_node).get("type", "")) == "city":
-				var owned_b := gs.branches.has(gs.current_node)
+				var owned_b: bool = gs.branches.has(gs.current_node)
 				out.append({"id": "branch_setup", "text": "대도시 객주 지점 (%s)" % ("운영 중" if owned_b else "설립"), "disabled": owned_b,
 					"hint": "일 배당 +%d냥" % TradeSystem.branch_dividend(gs.current_node) if owned_b else "%d냥 · 일 배당 +%d냥" % [int(DataDB.overview.get("branches", {}).get("setup_cost", 3500)), TradeSystem.branch_dividend(gs.current_node)]})
 		"market", "market5":
@@ -110,7 +124,7 @@ static func actions(fac: String) -> Array:
 				out.append({"id": "city_perform", "text": "장터 풍류 공연 (일 1회)", "disabled": perf_used2,
 					"hint": "오늘 공연 완료" if perf_used2 else "2시간 · 피로+12 · 엽전·명성·예(藝)+32"})
 			if fac == "market":
-				var is_cap := String(Balance.province_of_node(gs.current_node).get("capital", "")) == gs.current_node
+				var is_cap: bool = String(Balance.province_of_node(String(gs.current_node)).get("capital", "")) == String(gs.current_node)
 				out.append({"id": "invest", "text": "%s 발전기금 투자" % ("감영(도 전역 혜택)" if is_cap else "도시(국지 혜택·선택 과제)"), "hint": TradeSystem.invest_hint(gs.current_node)})
 		"forge", "forge_basic", "gongbang", "carpenter":
 			out.append({"id": "craft", "text": "도면 선택 → 단조·제작", "hint": "비전서 필요"})
@@ -132,6 +146,10 @@ static func actions(fac: String) -> Array:
 			out.append({"id": "craft", "text": "조제·조리", "hint": "의서·조리서 필요"})
 			if fac == "hyeminseo":
 				out.append({"id": "cure_all", "text": "혜민서 진료(역병 무료 치료)", "hint": ""})
+
+
+static func _actions_study_field(fac: String, gs, out: Array) -> void:
+	match fac:
 		"antique", "black_market", "hyanggyo":
 			out.append({"id": "heritage_pending", "text": "유물 봉납" if fac == "hyanggyo" else "유물 매각", "hint": "가진 유물 %d점" % HeritageSystem.pending().size()})
 			out.append({"id": "sell", "text": "물건 팔기", "hint": ""})
@@ -142,7 +160,7 @@ static func actions(fac: String) -> Array:
 			out.append({"id": "fast_travel", "text": "역참 쾌속 이동", "hint": "경유 이벤트 생략"})
 			out.append({"id": "shop", "text": "탈것 매매", "hint": ""})
 			var ct_y := TradeSystem.caravan_tiers()
-			var nxt_y := gs.caravan_level + 1
+			var nxt_y: int = gs.caravan_level + 1
 			if nxt_y < ct_y.size():
 				var ci_y: Dictionary = ct_y[nxt_y]
 				out.append({"id": "caravan_upgrade", "text": "행단 확장 → %s (Lv.%d)" % [String(ci_y["name"]), nxt_y],
@@ -158,7 +176,7 @@ static func actions(fac: String) -> Array:
 				if ("bath" in facs0) or ("shrine" in facs0) or ("scenic" in facs0):
 					reg_has_shrine = true
 					break
-			if not reg_has_shrine:  # MAP_07 등 신단·온천·명승이 없는 권역은 명찰에서 선도 수련 개방
+			if not reg_has_shrine:
 				out.append(_curriculum_action(gs.current_region, "shrine", "shrine_meditate", "명산 선도 명상·조식 수양", "선"))
 			out.append({"id": "blessing", "text": "불가 헌납(7일 가호 · 일 1회)", "disabled": p_used,
 				"hint": "오늘 기원 완료" if p_used else "%d냥 · 불+30" % int(DataDB.overview.get("facilities", {}).get("temple_blessing", {}).get("donation", 100))})
@@ -182,7 +200,6 @@ static func actions(fac: String) -> Array:
 		"bounty":
 			out.append({"id": "bounty_board", "text": "토벌 현상수배", "hint": "%d건" % gs.bounties.size()})
 		"beacon":
-			# v3: 봉화 점화(권역 은닉지 일괄 해금) 삭제 — 봉수대는 일반 유적·풍경 노드로만 남김
 			out.append({"id": "takbon", "text": "판목 탁본 인출", "hint": SideSystems.takbon_can()})
 		"scenic":
 			out.append({"id": "hwacheop", "text": "화첩 기록(진경)", "hint": "%d건 가능" % SideSystems.hwacheop_available().size()})
@@ -200,7 +217,6 @@ static func actions(fac: String) -> Array:
 			out.append({"id": "ferry", "text": "뱃길 선택", "hint": "풍향·요금"})
 		"hazard":
 			out.append({"id": "hazard_fight", "text": "고개 돌파(조우)", "hint": "위험"})
-	return out
 
 
 # ------------------------------------------------------------ 시설 서비스

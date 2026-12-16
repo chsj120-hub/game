@@ -139,6 +139,7 @@ func _ready() -> void:
 	_build_tutorial_panel()
 	GameState.stats_changed.connect(_queue_tutorial)
 	GameState.dialogue_requested.connect(_pump_dialogue)
+	GameState.cutscene_requested.connect(func(clips: Array, once: String): IntroView.cutscene(clips, once))
 	Settings.changed.connect(func(_k): _refresh_tutorial())
 	_title_screen()
 
@@ -179,98 +180,13 @@ func _build_map_button() -> void:
 	overlay.add_child(map_button)
 
 
-# ================================================================ 범용 메뉴(시설·배낭·도감 등 모달)
+# ================================================================ 범용 메뉴(MainMenuModal 위임)
 func _build_menu() -> void:
-	menu = PanelContainer.new()
-	menu.position = Vector2(460, 40)
-	menu.size = Vector2(1000, 660)
-	menu.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.12, 0.09, 0.06, 0.97), Color(0.85, 0.68, 0.35)))
-	var v := VBoxContainer.new()
-	menu.add_child(v)
-	var head := HBoxContainer.new()
-	v.add_child(head)
-	menu_title = Label.new()
-	menu_title.add_theme_font_size_override("font_size", 24)
-	Assets.title(menu_title, 34)  # 메뉴 제목: 나눔손글씨 붓
-	menu_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(menu_title)
-	var back := Button.new()
-	back.text = "← 뒤로"
-	back.pressed.connect(_menu_back)
-	head.add_child(back)
-	var close := Button.new()
-	close.text = "닫기 ✕"
-	close.pressed.connect(_close_menu)
-	head.add_child(close)
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(960, 560)
-	v.add_child(scroll)
-	menu_list = VBoxContainer.new()
-	menu_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(menu_list)
-	overlay.add_child(menu)
-	menu.hide()
+	MainMenuModal.build_menu(self)
 
 
-const MENU_ICON := 44  ## 메뉴 아이콘 크기(px). 아이콘 원본은 128x128 투명 PNG
-
-
-## entries: [{text, cb?, disabled?, hint?, icon?}]  icon = Texture2D(없거나 null 이면 글자만)
 func open_menu(title: String, entries: Array) -> void:
-	var was_open := menu.visible
-	menu.position = Vector2(420, 30) if city != null and city.visible else Vector2(460, 40)
-	menu_title.text = title
-	for c in menu_list.get_children():
-		c.queue_free()
-	if entries.is_empty():
-		entries = [{"text": "(항목 없음)"}]
-	for e in entries:
-		var icon: Texture2D = e.get("icon")
-		if not e.has("cb"):
-			var l := Label.new()
-			l.text = String(e["text"])
-			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			l.add_theme_font_size_override("font_size", 22)
-			l.add_theme_color_override("font_color", Color(0.45, 0.22, 0.05))
-			if icon == null:
-				l.custom_minimum_size = Vector2(940, 0)
-				menu_list.add_child(l)
-				continue
-			var row := HBoxContainer.new()
-			var tr := TextureRect.new()
-			tr.texture = icon
-			tr.custom_minimum_size = Vector2(MENU_ICON, MENU_ICON)
-			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			row.add_child(tr)
-			l.custom_minimum_size = Vector2(940 - MENU_ICON - 8, 0)
-			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			row.add_child(l)
-			menu_list.add_child(row)
-			continue
-		var b := Button.new()
-		var hint := String(e.get("hint", ""))
-		b.text = String(e["text"]) + ("" if hint == "" else "   — " + hint)
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.theme_type_variation = "ListButton"  # v2: 목록 행은 한지 위 줄 모양
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # 긴 항목은 창을 넓히지 않고 줄바꿈
-		b.disabled = e.get("disabled", false)
-		b.custom_minimum_size = Vector2(940, MENU_ICON + 6 if icon else 40)
-		if icon:
-			b.icon = icon
-			b.expand_icon = true
-			b.add_theme_constant_override("icon_max_width", MENU_ICON)
-		b.add_theme_font_size_override("font_size", 22)
-		b.pressed.connect(_menu_pick.bind(e["cb"], e.get("keep", false)))
-		menu_list.add_child(b)
-	menu.show()
-	menu.move_to_front()
-	if not was_open and not title_active:
-		AudioManager.play_sfx("ui_open")
-	if dlg != null:
-		dlg.move_to_front()  # 대화가 끝날 때까지 대화 화면이 위
-	if intro_view != null and intro_view.visible:
-		intro_view.move_to_front()  # 컷신 영상 재생 중에는 최상단 유지
+	MainMenuModal.open_menu(self, title, entries)
 
 
 func _menu_pick(cb: Callable, keep: bool) -> void:
@@ -281,35 +197,15 @@ func _menu_pick(cb: Callable, keep: bool) -> void:
 
 
 func _close_all_modals() -> void:
-	menu.hide()
-	if discovery_modal: discovery_modal.close()
-	if grid_modal: grid_modal.close()
-	if ledger_modal: ledger_modal.close()
-	if expedition_modal: expedition_modal.close()
-	if codex_quest_modal: codex_quest_modal.close()
+	MainMenuModal.close_all_modals(self)
 
 
 func _close_menu() -> void:
-	var any_open := menu.visible or (discovery_modal and discovery_modal.visible) or (grid_modal and grid_modal.visible) or (ledger_modal and ledger_modal.visible) or (expedition_modal and expedition_modal.visible) or (codex_quest_modal and codex_quest_modal.visible)
-	_close_all_modals()
-	if any_open and not title_active:
-		AudioManager.play_sfx("ui_close")
-	fac_state = FacState.CLOSED
-	if city != null and city.visible:
-		city.select("")  # 거점 전경으로
+	MainMenuModal.close_menu(self)
 
 
 func _menu_back() -> void:
-	match fac_state:
-		FacState.ACTION:
-			_open_facility(fac_current)
-		FacState.FACILITY:
-			if city.visible:
-				_close_menu()
-			else:
-				_open_facilities()
-		_:
-			_close_menu()
+	MainMenuModal.menu_back(self)
 
 
 # ================================================================ 시작 화면
@@ -675,20 +571,11 @@ func _open_ngplus_hero(chosen_perks: Array) -> void:
 
 
 func _open_ferry() -> void:
-	var e := []
-	for leg in DataDB.neighbors(GameState.current_node):
-		if String(leg["kind"]) == "ferry":
-			var to := String(leg["to"])
-			e.append({"text": "%s 행 (%d일 · %d냥%s)" % [DataDB.display_name(to), int(leg.get("days", 1)), int(leg.get("fare", 0)), " · 풍향 영향" if leg.get("wind", false) else ""], "cb": _start_travel.bind(to)})
-	open_menu("나루터 뱃길", e)
+	MainMenuModal.open_ferry(self)
 
 
 func _open_fast_travel() -> void:
-	var e := []
-	for n in DataDB.nodes_in(GameState.current_region) + DataDB.nodes().filter(func(x): return x["region"] in DataDB.adjacent(GameState.current_region)):
-		if "yeokcham" in n.get("facilities", []) and n["id"] != GameState.current_node:
-			e.append({"text": "%s (%s)" % [n["name"], DataDB.display_name(String(n["region"]))], "cb": _fast_travel.bind(String(n["id"]))})
-	open_menu("역참 쾌속 이동 (현 권역·인접 권역)", e)
+	MainMenuModal.open_fast_travel(self)
 
 
 # ================================================================ 배낭·장착·도감·지식
@@ -775,16 +662,7 @@ func _craft(card: Dictionary) -> void:
 
 
 func _craft_go(card: Dictionary) -> void:
-	if card.has("minigame"):
-		var mg := MinigameBase.create_from_catalog(String(card["minigame"]))
-		if mg:
-			menu.hide()
-			mg_host.mouse_filter = Control.MOUSE_FILTER_STOP
-			mg_host.add_child(mg)
-			AudioManager.play_bgm("minigame")
-			mg.finished.connect(_on_field_mg_done.bind(_craft_done.bind(card)))
-			return
-	CraftingSystem.craft(card)
+	MainMenuModal.craft_go(self, card)
 
 
 func _craft_done(ok: bool, card: Dictionary) -> void:
@@ -797,14 +675,7 @@ func _open_upgrade() -> void:
 
 
 func _party_cmd(kind: String, cid: String, arg: String) -> void:
-	var err := ""
-	match kind:
-		"barracks": err = CompanionSystem.to_barracks(cid)
-		"party": err = CompanionSystem.to_party(cid)
-		"dispatch": err = CompanionSystem.send_dispatch(cid, arg)
-	if err != "":
-		GameState.note(err)
-	_open_party()
+	MainMenuModal.party_cmd(self, kind, cid, arg)
 
 
 ## 거점 파견소 메뉴: 거점 삼기 · 건설/확장 · 파견 현황 · 막사 열기
@@ -818,13 +689,7 @@ func _open_party() -> void:
 
 
 func _on_toast_log(t: String) -> void:
-	if toast_overlay == null or title_active:
-		return
-	for kw in ["답사 완료", "신분 승급", "행단 배치", "동료 인연", "납품 경쟁", "숨은 장소 발견", "구매:", "매각:", "여정 기록 완료"]:
-		if kw in t:
-			var tone := "gold" if ("답사" in t or "승급" in t or "인연" in t or "납품" in t) else "info"
-			toast_overlay.show_toast(t, tone)
-			return
+	MainMenuModal.on_toast_log(self, t)
 
 
 # ================================================================ 전투
@@ -850,32 +715,13 @@ func _on_battle_finished(result: String, summary: Dictionary) -> void:
 
 
 
-# ================================================================ 대화 (24 시트 서사 · 이벤트 단계)
-## 대기열의 대화를 하나씩 재생. 전투·필드 미니게임·행군 중에는 기다렸다가 끝난 뒤 재생
+# ================================================================ 대화 (MainMenuModal 위임)
 func _pump_dialogue() -> void:
-	if dlg != null or in_battle or traveler.moving or GameState.dialogue_queue.is_empty() or (intro_view != null and intro_view.visible):
-		return
-	for c in mg_host.get_children():  # 진행 중인 필드 미니게임(끝나서 지워지는 중인 것은 제외)
-		if not c.is_queued_for_deletion():
-			return
-	var entry: Dictionary = GameState.dialogue_queue.pop_front()
-	dlg = DialogueView.new()
-	overlay.add_child(dlg)
-	dlg.start(entry["dialogue"])
-	dlg.finished.connect(_on_dialogue_done.bind(entry))
+	MainMenuModal.pump_dialogue(self)
 
 
-## cb 가 있으면 cb 가 선택 결과를 처리(이벤트), 없으면 선택지 효과를 여기서 적용(퀘스트 서사)
 func _on_dialogue_done(choice: String, entry: Dictionary) -> void:
-	dlg = null
-	var cb: Callable = entry.get("cb", Callable())
-	if cb.is_valid():
-		cb.call(choice)
-	elif choice != "":
-		DialogueSystem.apply_choice(entry["dialogue"], choice)
-	if entry.get("dialogue", {}).get("resume_travel", false) and not in_battle:
-		traveler.resume()
-	_pump_dialogue.call_deferred()
+	MainMenuModal.on_dialogue_done(self, choice, entry)
 
 
 # ================================================================ 튜토리얼 안내 창 (23 시트 · TutorialSystem)
@@ -913,20 +759,11 @@ func _refresh_tutorial() -> void:
 
 # ================================================================ 도움말 (23 시트 help)
 func _open_help(from_title := false) -> void:
-	var e := [{"text": "시스템 설명 — 항목을 누르면 자세히 봅니다."}]
-	for h in DataDB.table("23_tutorial.json", "help"):
-		e.append({"text": "▸ " + String(h["title"]), "cb": _show_help.bind(String(h["id"]), from_title), "keep": true})
-	if GameState.tutorial_id != "":
-		e.append({"text": "튜토리얼 처음부터 다시 보기", "cb": _tutorial_restart})
-	if from_title:
-		e.append({"text": "← 시작 화면", "cb": _title_screen, "keep": true})
-	open_menu("도움말", e)
+	MainMenuModal.open_help(self, from_title)
 
 
 func _show_help(hid: String, from_title := false) -> void:
-	var h := DataDB.get_row(hid)
-	open_menu("도움말 — " + String(h.get("title", "")), [{"text": String(h.get("text", ""))},
-		{"text": "← 도움말 목록", "cb": _open_help.bind(from_title), "keep": true}])
+	MainMenuModal.show_help(self, hid, from_title)
 
 
 # ================================================================ 설정 (Settings 자동 로드, user://settings.json)

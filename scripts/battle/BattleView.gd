@@ -227,111 +227,20 @@ func _continue_turn() -> void:
 	_refresh_state()
 
 
-func _skill_btn_label(sid: String) -> Dictionary:
-	var sk := engine.skill_row(sid)
-	var cd := maxi(0, int(current.cooldowns.get(sid, 0)) - 1)
-	var who := ""
-	if current.comp_skills.has(sid):
-		who = "%s·" % current.comp_skills[sid].get("name", "")
-	var tag := ""
-	if current.comp_skills.has(sid) and current.used_comp.has(String(current.comp_skills[sid]["cid"])):
-		tag = " (동료 행동 완료)"
-	elif int(sk.get("ap_cost", 1)) == 1 and current.used_basic.has(sid):
-		tag = " (이번 턴 사용)"
-	elif int(current.cooldowns.get(sid, 0)) > 0:
-		tag = " (대기 %d턴)" % maxi(1, cd)
-	return {
-		"text": "%s%s [%dAP]%s" % [who, sk.get("name", sid), int(sk.get("ap_cost", 1)), tag],
-		"desc": String(sk.get("desc", "")),
-	}
-
-
-func _split_skills() -> Dictionary:
-	var basic := ""
-	var hero_actives := []
-	var comp_list := []
-	for raw_sid in current.skills:
-		var sid := String(raw_sid)
-		if current.comp_skills.has(sid):
-			comp_list.append(sid)
-		elif basic == "" and int(engine.skill_row(sid).get("ap_cost", 1)) == 1:
-			basic = sid
-		else:
-			hero_actives.append(sid)
-	return {"basic": basic, "hero": hero_actives, "comp": comp_list}
-
-
 func _show_commands() -> void:
-	_clear_bar()
-	info_label.text = "▶ %s 차례 — 행동력 %d/%d (이번 턴 %d 사용 → 다음 턴 지연 %d) · 대상: %s" % [current.name, current.ap,
-		current.ap_max, current.spent, int(-Balance.restart_gauge(current.spent)), selected_target.name if selected_target else "자동"]
-	var split := _split_skills()
-	# 윗줄: 자주 쓰는 큰 버튼 4
-	var basic := String(split["basic"])
-	if basic != "":
-		var info_b := _skill_btn_label(basic)
-		var bb := _add_btn(String(info_b["text"]).replace(" [", "\n["), _do_skill.bind(basic), BIG_BTN, 24)
-		Assets.make_tile(bb, "attack", 58, false)
-		bb.tooltip_text = String(info_b["desc"])
-		bb.disabled = not engine.can_use(current, basic)
-	var hero_acts: Array = split["hero"]
-	var hbtn := _add_btn("기술 (%d)" % hero_acts.size(), _open_hero_skills, BIG_BTN, 26)
-	Assets.make_tile(hbtn, "skill", 58, false)
-	hbtn.disabled = hero_acts.is_empty()
-	var comp_sks: Array = split["comp"]
-	var cbtn := _add_btn("동료 협공\n(%d)" % comp_sks.size(), _open_comp_skills, BIG_BTN, 24)
-	Assets.make_tile(cbtn, "combo", 58, false)
-	cbtn.disabled = comp_sks.is_empty()
-	var items_btn := _add_btn("물품\n[1AP]", _open_items.bind(false), BIG_BTN, 24)
-	Assets.make_tile(items_btn, "item", 58, false)
-	items_btn.disabled = current.ap < 1
-	# 아랫줄 4 + 턴 종료
-	var sp_btn := _add_btn("특수 행동", _open_special, SMALL_BTN, 21)
-	Assets.make_tile(sp_btn, "special", 36, false)
-	sp_btn.tooltip_text = "기믹(설득·뇌물·유인·제령)·포획"
-	sp_btn.disabled = current.ap < 1
-	var guard_btn := _add_btn("방어", _cmd.bind("defend"), SMALL_BTN, 21)
-	guard_btn.tooltip_text = "방어하고 턴을 마칩니다"
-	Assets.make_tile(guard_btn, "guard", 36, false)
-	Assets.make_tile(_add_btn("도주", _cmd.bind("flee"), SMALL_BTN, 21), "flee", 36, false)
-	Assets.make_tile(_add_btn("자동 전투", _cmd.bind("auto"), SMALL_BTN, 21), "auto", 36, false)
-	var end_btn := _add_btn("턴 종료", _cmd.bind("end_turn"), Vector2(878, 56), 24)
-	Assets.make_tile(end_btn, "endturn", 36, false)
-	end_btn.disabled = current.spent == 0
+	BattleCommands.show_commands(self)
 
 
 func _open_hero_skills() -> void:
-	_clear_bar()
-	info_label.text = "✨ 주인공 전투 기술 (AP %d/%d) — 사용할 기술을 고르세요" % [current.ap, current.ap_max]
-	for raw_sid in _split_skills()["hero"]:
-		var sid := String(raw_sid)
-		var lb := _skill_btn_label(sid)
-		var b := _add_btn(String(lb["text"]), _do_skill.bind(sid))
-		b.tooltip_text = String(lb["desc"])
-		b.disabled = not engine.can_use(current, sid)
-	_add_btn("← 뒤로", _show_commands)
+	BattleCommands.open_hero_skills(self)
 
 
 func _open_comp_skills() -> void:
-	_clear_bar()
-	info_label.text = "🤝 동료 협공 기술 (AP %d/%d · 동료당 턴 1회)" % [current.ap, current.ap_max]
-	for raw_sid in _split_skills()["comp"]:
-		var sid := String(raw_sid)
-		var lb := _skill_btn_label(sid)
-		var b := _add_btn(String(lb["text"]), _do_skill.bind(sid))
-		b.tooltip_text = String(lb["desc"])
-		b.disabled = not engine.can_use(current, sid)
-	_add_btn("← 뒤로", _show_commands)
+	BattleCommands.open_comp_skills(self)
 
 
 func _open_special() -> void:
-	_clear_bar()
-	info_label.text = "🎯 특수 행동 (AP %d/%d)" % [current.ap, current.ap_max]
-	var gm_btn := _add_btn("기믹 (설득·뇌물·유인·제령) [1AP]", _open_gimmicks)
-	gm_btn.disabled = current.ap < 1
-	var cap_btn := _add_btn("포획 [2AP]", _open_capture)
-	cap_btn.disabled = current.ap < 2
-	_add_btn("← 뒤로", _show_commands)
+	BattleCommands.open_special(self)
 
 
 var _cutin_busy := false
@@ -388,28 +297,11 @@ func _play_skill_cutin(cid: String, skill_name: String = "") -> void:
 
 
 func _battle_items() -> Array:
-	var out := []
-	for id in engine.items.keys():
-		if int(engine.items[id]) <= 0:
-			continue
-		var r := DataDB.get_row(id)
-		var eff: Dictionary = r.get("effect", {})
-		var sh := String(r.get("_sheet", ""))
-		if sh == "09_herbal_recipes.json:recipes" and r.get("battle_usable", false):
-			out.append(id)
-		elif sh == "11_food_recipes.json:recipes" and (eff.has("heal_pct") or eff.has("cure")):
-			out.append(id)
-		elif sh == "05_materials.json:materials" and r.get("battle_usable", false):
-			out.append(id)
-	return out
+	return BattleCommands.battle_items(self)
 
 
 func _open_items(free: bool) -> void:
-	_clear_bar()
-	info_label.text = "소모품 선택 (아군/적군 선택 후 사용)"
-	for id in _battle_items():
-		_add_btn("%s ×%d" % [GameState.item_display_name(String(id)), int(engine.items[id])], _use_item.bind(String(id), free))
-	_add_btn("← 뒤로", _show_intermission if free else _show_commands)
+	BattleCommands.open_items(self, free)
 
 
 func _use_item(id: String, free: bool) -> void:
@@ -442,16 +334,7 @@ func _most_wounded(include_dead: bool) -> Combatant:
 
 
 func _open_capture() -> void:
-	_clear_bar()
-	var t: Combatant = selected_target if selected_target and selected_target.side == "enemy" else engine._lowest_hp(engine.living(engine.enemies))
-	info_label.text = "포획 대상: %s (HP %d%%) — 빈사(30%% 이하)에서만, 보스 불가" % [t.name if t else "-", int(t.hp_ratio() * 100) if t else 0]
-	for id in GameState.inventory.keys():
-		var r := DataDB.get_row(id)
-		if String(r.get("_sheet", "")) != "08_capture_tools.json:tools" or t == null:
-			continue
-		var chance := Balance.capture_chance(r, t.row, t.hp_ratio(), CompanionSystem.capture_bonus(r))
-		_add_btn("%s(%s) ×%d — %.0f%%" % [r["name"], r.get("method", ""), GameState.count(id), chance * 100], _capture.bind(String(id), t))
-	_add_btn("← 뒤로", _open_special)
+	BattleCommands.open_capture(self)
 
 
 func _capture(id: String, t: Combatant) -> void:
@@ -470,26 +353,7 @@ func _capture(id: String, t: Combatant) -> void:
 
 
 func _open_gimmicks() -> void:
-	_clear_bar()
-	info_label.text = "비전투 제압/약화 (적마다 1회)"
-	for e in engine.living(engine.enemies):
-		for g in e.row.get("gimmicks", []):
-			var key := "%d:%s" % [e.uid, g["type"]]
-			if used_gimmicks.has(key):
-				continue
-			_add_btn("%s — %s" % [e.name, _gimmick_label(g)], _gimmick.bind(e, g, key))
-	_add_btn("← 뒤로", _open_special)
-
-
-func _gimmick_label(g: Dictionary) -> String:
-	match String(g["type"]):
-		"bribe": return "뇌물 %d냥" % int(int(g["money"]) * float(GameState.class_passive().get("bribe_mult", 1.0)))
-		"persuade": return "설득 (Rank %d)" % int(g.get("min_rank", 1))
-		"lure": return "먹이 유인 (%s ×%d)" % [DataDB.display_name(String(g["item"])), int(g.get("qty", 1))]
-		"purify": return "제령 (리듬)"
-		"riddle": return "수수께끼 문답"
-		"debate": return "삼도 문답"
-	return String(g["type"])
+	BattleCommands.open_gimmicks(self)
 
 
 func _gimmick(e: Combatant, g: Dictionary, key: String) -> void:

@@ -267,7 +267,14 @@ static func execute(lm_id: String, aid: String) -> Dictionary:
 		return {"err": "알 수 없는 명소입니다."}
 	if aid in ["heritage_pending", "open_codex", "bounty_board", "trade", "craft", "takbon", "shop", "ferry", "view_illust"]:
 		return {"err": "", "open": aid}
+	var res := _exec_palace_study(lm_id, aid, gs) if aid in ["palace_audience", "palace_pray", "gyujanggak_study", "gyujanggak_appraise", "podocheong_drill", "podocheong_pardon"] else _exec_merchant_pilgrim(lm_id, aid, lm, gs)
+	if String(res.get("err", "")) != "" or res.has("note"):
+		return res
+	gs.stats_changed.emit()
+	return {"err": ""}
 
+
+static func _exec_palace_study(lm_id: String, aid: String, gs) -> Dictionary:
 	match aid:
 		"palace_audience":
 			if gs.rank < 5:
@@ -276,7 +283,7 @@ static func execute(lm_id: String, aid: String) -> Dictionary:
 			if first:
 				gs.flags["palace_audience_rewarded"] = true
 				gs.add_money(1000)
-				var got := gs.add_reputation(150, gs.current_region)
+				var got: int = gs.add_reputation(150, gs.current_region)
 				gs.note("【어전 알현】 임금의 치하를 받아 하사금 1,000냥 · 명성 +%d!" % got)
 			else:
 				gs.note("어전에 배알했습니다. 이곳에서 유산 봉납 시 명성이 1.5배 오릅니다.")
@@ -330,8 +337,13 @@ static func execute(lm_id: String, aid: String) -> Dictionary:
 			if not gs.spend_money(200):
 				return {"err": "공탁금 200냥이 부족합니다."}
 			_mark_cd(lm_id, aid)
-			var rep_got := gs.add_reputation(60, gs.current_region, true)
+			var rep_got: int = gs.add_reputation(60, gs.current_region, true)
 			gs.note("포도청 치안 협력 — 명성 +%d 회복!" % rep_got)
+	return {"err": ""}
+
+
+static func _exec_merchant_pilgrim(lm_id: String, aid: String, lm: Dictionary, gs) -> Dictionary:
+	match aid:
 		"merchant_rates":
 			var lows := []
 			for r in DataDB.regions():
@@ -350,7 +362,7 @@ static func execute(lm_id: String, aid: String) -> Dictionary:
 				return {"err": "다음 7일 주기 배당일을 기다리세요."}
 			_mark_cd(lm_id, aid)
 			var sang := int(gs.party_knowledge().get("sang", 0))
-			var payout := 80 + gs.rank * 30 + sang * 15
+			var payout: int = 80 + gs.rank * 30 + sang * 15
 			gs.add_money(payout)
 			gs.note("상단 투자 배당 수령: 엽전 +%d냥!" % payout)
 		"observatory_watch":
@@ -393,5 +405,4 @@ static func execute(lm_id: String, aid: String) -> Dictionary:
 			gs.add_knowledge_xp("sa", 15, FacilitySystem.cap_rank("facility_max_rank", 7))
 			gs.advance_minutes(60)
 			gs.note("%s 순례 — 피로 −15, 사(史) 지식 +15" % lm["name"])
-	gs.stats_changed.emit()
 	return {"err": ""}

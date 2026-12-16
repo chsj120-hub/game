@@ -232,7 +232,7 @@ static func arrive(node_id: String, enter: bool) -> void:
 					break
 		if IntroView.REGION_CLIPS.has(gs.current_region):
 			var clip: String = IntroView.REGION_CLIPS[gs.current_region]
-			IntroView.cutscene([clip], clip)
+			gs.cutscene_requested.emit([clip], clip)
 	RouteQueue.on_node_visited(node_id)
 	SideSystems.on_visit_node(node_id)
 	EventSystem.on_node(node_id)
