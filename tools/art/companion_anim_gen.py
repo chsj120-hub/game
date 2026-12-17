@@ -41,7 +41,7 @@ def frames(run: Path, state: str) -> list:
     return [Image.open(p).convert("RGBA") for p in sorted(fs, key=lambda p: int(re.findall(r"\d+", p.stem)[-1]))]
 
 
-def generate_one(c: dict, dry_run: bool = False) -> bool:
+def generate_one(c: dict, dry_run: bool = False, install: bool = False) -> bool:
     cid = c["id"]
     idle_path = ROOT / "assets" / "characters" / cid / "idle.png"
     if not idle_path.exists():
@@ -84,7 +84,8 @@ def generate_one(c: dict, dry_run: bool = False) -> bool:
     strip = Image.new("RGBA", (128 * len(fs), 128), (0, 0, 0, 0))
     for i, f in enumerate(fs):
         strip.paste(f.resize((128, 128), Image.NEAREST), (i * 128, 0))
-    strip.save(ROOT / "assets" / "characters" / cid / "attack_strip.png")
+    dest = (ROOT / "assets" / "characters" / cid if install else home) / "attack_strip.png"  # 게임 반영은 확인 뒤 --install
+    strip.save(dest)
     print(f"OK   {cid}: wrote attack_strip.png ({len(fs)} frames)")
     return True
 
@@ -93,6 +94,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="Report idle/attack_strip coverage")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--install", action="store_true", help="Write into assets/characters (only after user approval)")
     ap.add_argument("--ids", nargs="*", help="Specific companion IDs")
     args = ap.parse_args()
 
@@ -105,7 +107,7 @@ def main() -> int:
 
     targets = [c for c in comps if not args.ids or c["id"] in set(args.ids)]
     for c in targets:
-        generate_one(c, dry_run=args.dry_run)
+        generate_one(c, dry_run=args.dry_run, install=args.install)
     return 0
 
 
