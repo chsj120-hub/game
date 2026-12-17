@@ -385,6 +385,18 @@ func _build_quests() -> void:
 		gs.active_quests.size(), int(cnt_q["region"]), int(cnt_q["max_region"]),
 		int(cnt_q["global"]), int(cnt_q["max_global"]),
 		RouteQueue.active_rumor_count(), RouteQueue.max_rumor_active(), pin_name, gs.completed_quests.size()]
+	var shown := _quest_cards_ending()
+	shown += _quest_cards_active()
+	shown += _quest_cards_available()
+	shown += _quest_cards_trade()
+	shown += _quest_cards_done()
+	if shown == 0:
+		_add_card("이 분류에 표시할 퀘스트가 없습니다. 다른 탭이나 필터를 확인해 보세요.")
+
+
+## 제6장 진엔딩 목표. 붙인 카드 수를 돌려준다
+func _quest_cards_ending() -> int:
+	var gs := GameState
 	var shown := 0
 	if sub_tab == "main" and quest_status in ["all", "active"] and bool(gs.flags.get("ch6_unlocked", false)):
 		EventSystem.check_true_ending()
@@ -397,7 +409,13 @@ func _build_quests() -> void:
 				lines6.append("★ 제6장 진엔딩 모든 목표를 달성했습니다! 대도시 관아·주막에서 다음 회차 계승 가능.")
 			_add_card("\n".join(lines6), Assets.ui_icon("quest"))
 			shown += 1
+	return shown
 
+
+## 진행 중 퀘스트. 붙인 카드 수를 돌려준다
+func _quest_cards_active() -> int:
+	var gs := GameState
+	var shown := 0
 	if quest_status in ["all", "active"]:
 		for qid in gs.active_quests.keys():
 			var qs_id := String(qid)
@@ -451,7 +469,13 @@ func _build_quests() -> void:
 					RouteQueue.fail_quest(qs_id)
 					refresh())
 				p.add_child(ab)
+	return shown
 
+
+## 수락할 수 있는 퀘스트. 붙인 카드 수를 돌려준다
+func _quest_cards_available() -> int:
+	var gs := GameState
+	var shown := 0
 	if quest_status in ["all", "avail"]:
 		for q2 in RouteQueue.available_quests():
 			var q2_id := String(q2["id"])
@@ -475,7 +499,13 @@ func _build_quests() -> void:
 				RouteQueue.start_quest(q2)
 				refresh())
 			p.add_child(acc)
+	return shown
 
+
+## 무역 의뢰와 현상수배. 붙인 카드 수를 돌려준다
+func _quest_cards_trade() -> int:
+	var gs := GameState
+	var shown := 0
 	if sub_tab == "trade" and quest_status in ["all", "active", "avail"]:
 		for tq in TradeSystem.known_trade_quests():
 			var st := TradeSystem.quest_state(tq)
@@ -503,7 +533,13 @@ func _build_quests() -> void:
 			_add_card("[포도청 현상수배] %s ×%d (%d/%d) — 명성 %d · %d냥" % [
 				DataDB.display_name(String(b["enemy"])), int(b["count"]), int(b["killed"]), int(b["count"]), int(b["rep"]), int(b["money"])
 			], Assets.ui_icon("quest"))
+	return shown
 
+
+## 끝낸 퀘스트. 붙인 카드 수를 돌려준다
+func _quest_cards_done() -> int:
+	var gs := GameState
+	var shown := 0
 	if quest_status in ["all", "done"]:
 		for qid in gs.completed_quests:
 			var qrow := DataDB.get_row(String(qid))
@@ -513,9 +549,7 @@ func _build_quests() -> void:
 				continue
 			shown += 1
 			_add_card("✔ " + DataDB.display_name(String(qid)))
-
-	if shown == 0:
-		_add_card("이 분류에 표시할 퀘스트가 없습니다. 다른 탭이나 필터를 확인해 보세요.")
+	return shown
 
 
 func _add_card(text: String, icon: Texture2D = null) -> void:

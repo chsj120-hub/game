@@ -1,0 +1,51 @@
+class_name RoadStrip
+extends RefCounted
+## 지형에 맞는 길 조각을 이어 붙여 반복한다. 그림: assets/parallax/road/<종류>_<1~6>.png
+## 그림이 없으면 null 을 돌려주고 FieldView 가 지금 흙길을 그린다. 규격은 docs/길_그림_지침.md
+
+const DIR := "res://assets/parallax/road/"
+const KINDS := {"highway": "관도", "dirt": "흙길", "grass": "수풀길", "forest": "숲길", "shore": "해안·강변길"}
+
+var _variants := {}  ## 종류 -> 그림 목록
+var _segments := {}  ## 화면 조각 번호 -> 그림 (한 번 정하면 지나갈 때까지 유지)
+
+
+## 지금 걷는 곳의 길 종류
+static func kind_for(terrain: String, near_water: bool, node_type: String, season: int) -> String:
+	if near_water:
+		return "shore"
+	if terrain == "mountain":
+		return "forest"
+	if node_type == "city":
+		return "highway"
+	return "grass" if season <= 1 else "dirt"
+
+
+func variants(kind: String) -> Array:
+	if not _variants.has(kind):
+		var list := []
+		for i in range(1, 7):
+			var path := DIR + "%s_%d.png" % [kind, i]
+			if ResourceLoader.exists(path):
+				list.append(load(path))
+		_variants[kind] = list
+	return _variants[kind]
+
+
+## index 번째 화면 조각. 새 조각은 오른쪽에서 들어올 때 그때의 지형으로 정한다
+func segment(index: int, kind: String) -> Texture2D:
+	if _segments.has(index):
+		return _segments[index]
+	var list := variants(kind)
+	if list.is_empty():
+		list = variants("dirt")
+	if list.is_empty():
+		return null
+	var pick := int(absi(hash("%s:%d" % [kind, index])) % list.size())
+	if list.size() > 1 and _segments.get(index - 1) == list[pick]:
+		pick = (pick + 1) % list.size()
+	for old in _segments.keys():
+		if absi(int(old) - index) > 2:
+			_segments.erase(old)
+	_segments[index] = list[pick]
+	return list[pick]

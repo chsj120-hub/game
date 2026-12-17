@@ -349,101 +349,26 @@ static func _make_commission(board: String, kind: String, cfg: Dictionary, seq: 
 	var gs := GameState
 	var reg := gs.current_region
 	var tdef: Dictionary = cfg.get("types", {}).get(kind, {})
-	var target_id := ""
-	var target_tier := 1
-	var need := 1
-	var title := ""
-	var desc := ""
+	var job := {}
 	match kind:
 		"hunt_bounty":
-			var pool := DataDB.table("12_enemies.json", "enemies").filter(func(e): return int(e.get("boss_tier", 0)) == 0 and int(e.get("tier", 1)) <= gs.rank + 1)
-			var row: Dictionary = pool[gs.rng.randi_range(0, pool.size() - 1)] if not pool.is_empty() else DataDB.get_row("en_bandit")
-			target_id = String(row.get("id", "en_bandit"))
-			target_tier = int(row.get("tier", 1))
-			need = gs.rng.randi_range(1, 3)
-			title = "%s 토벌 ×%d" % [String(row.get("name", target_id)), need]
-			desc = "인근을 어지럽히는 %s %d마리를 제압하십시오." % [String(row.get("name", target_id)), need]
+			job = _job_hunt_bounty()
 		"escort_patrol":
-			var npool := DataDB.nodes_in(reg).filter(func(n): return String(n.get("id", "")) != gs.current_node and not bool(n.get("hidden", false)))
-			if npool.is_empty():
-				for adj in DataDB.adjacent(reg):
-					for n2 in DataDB.nodes_in(String(adj)):
-						if not bool(n2.get("hidden", false)):
-							npool.append(n2)
-			var nrow: Dictionary = npool[gs.rng.randi_range(0, npool.size() - 1)] if not npool.is_empty() else DataDB.get_row(gs.current_node)
-			target_id = String(nrow.get("id", gs.current_node))
-			target_tier = maxi(1, gs.rank)
-			need = 1
-			title = "%s 일대 순찰" % String(nrow.get("name", target_id))
-			desc = "%s까지 직접 들러 치안과 민심을 살핀 뒤 복명하십시오." % String(nrow.get("name", target_id))
+			job = _job_escort_patrol(reg)
 		"official_supply":
-			var mpool := DataDB.table("05_materials.json", "materials").filter(func(m):
-				var mid := String(m.get("id", ""))
-				return int(m.get("tier", 1)) <= gs.rank and not mid.begins_with("gift_") and not mid.begins_with("flv_") and String(m.get("source", "")) != "quest"
-			)
-			var mrow: Dictionary = mpool[gs.rng.randi_range(0, mpool.size() - 1)] if not mpool.is_empty() else DataDB.get_row("mat_iron")
-			target_id = String(mrow.get("id", "mat_iron"))
-			target_tier = int(mrow.get("tier", 1))
-			need = gs.rng.randi_range(2, 4)
-			title = "%s ×%d 관수 납품" % [String(mrow.get("name", target_id)), need]
-			desc = "관아 창고에 필요한 %s %d개를 조달하십시오." % [String(mrow.get("name", target_id)), need]
+			job = _job_official_supply()
 		"gather_herb":
-			var hpool := DataDB.table("10_herbs.json", "herbs").filter(func(h):
-				var hid := String(h.get("id", ""))
-				return int(h.get("tier", 1)) <= gs.rank and not hid.begins_with("flv_") and String(h.get("source", "")) != "quest"
-			)
-			var hrow: Dictionary = hpool[gs.rng.randi_range(0, hpool.size() - 1)] if not hpool.is_empty() else DataDB.get_row("herb_mugwort")
-			target_id = String(hrow.get("id", "herb_mugwort"))
-			target_tier = int(hrow.get("tier", 1))
-			need = gs.rng.randi_range(2, 4)
-			title = "%s ×%d 채집 납품" % [String(hrow.get("name", target_id)), need]
-			desc = "약방과 주막에서 급히 찾는 %s %d개를 채집해 오십시오." % [String(hrow.get("name", target_id)), need]
+			job = _job_gather_herb()
 		"cook_brew":
-			var cpool := []
-			for fr in DataDB.table("11_food_recipes.json", "recipes"):
-				if int(fr.get("tier", 1)) <= gs.rank:
-					cpool.append(fr)
-			for hr in DataDB.table("09_herbal_recipes.json", "recipes"):
-				if int(hr.get("tier", 1)) <= gs.rank:
-					cpool.append(hr)
-			var crow: Dictionary = cpool[gs.rng.randi_range(0, cpool.size() - 1)] if not cpool.is_empty() else DataDB.table("11_food_recipes.json", "recipes")[0]
-			target_id = String(crow.get("id", "fd_gukbap"))
-			target_tier = int(crow.get("tier", 1))
-			need = gs.rng.randi_range(1, 2)
-			title = "%s ×%d 조리·달임 납품" % [String(crow.get("name", target_id)), need]
-			desc = "손님들과 일행 몫으로 %s %d개를 만들어 주막에 납품하십시오." % [String(crow.get("name", target_id)), need]
+			job = _job_cook_brew()
 		"hunt_game":
-			var gpool := DataDB.table("04_food_staples.json", "foods").filter(func(f): return String(f.get("kind", "")) in ["game", "meat", "forage"] and int(f.get("tier", 1)) <= gs.rank)
-			var grow: Dictionary = gpool[gs.rng.randi_range(0, gpool.size() - 1)] if not gpool.is_empty() else DataDB.get_row("food_hare")
-			target_id = String(grow.get("id", "food_hare"))
-			target_tier = int(grow.get("tier", 1))
-			need = gs.rng.randi_range(1, 3)
-			title = "%s ×%d 수렵·채취 납품" % [String(grow.get("name", target_id)), need]
-			desc = "주막 부엌에 쓸 신선한 %s %d개를 구해 오십시오." % [String(grow.get("name", target_id)), need]
+			job = _job_hunt_game()
 		"craft_order":
-			var opool := DataDB.table("08_capture_tools.json", "tools").filter(func(t): return int(t.get("tier", 1)) <= gs.rank)
-			var orow: Dictionary = opool[gs.rng.randi_range(0, opool.size() - 1)] if not opool.is_empty() else DataDB.get_row("cap_yu_1")
-			target_id = String(orow.get("id", "cap_yu_1"))
-			target_tier = int(orow.get("tier", 1))
-			need = 1
-			title = "%s 제작 납품" % String(orow.get("name", target_id))
-			desc = "장터에서 주문이 들어온 %s 1점을 직접 만들어 전하십시오." % String(orow.get("name", target_id))
+			job = _job_craft_order()
 		"local_trade":
-			var adj_regs := DataDB.adjacent(reg)
-			var spool := DataDB.table("03_specialties.json", "specialties").filter(func(s):
-				var sreg := String(s.get("region", ""))
-				return String(s.get("kind", "")) != "crafted" and sreg != reg and int(s.get("dev_level", 0)) == 0 and int(s.get("tier", 1)) <= gs.rank and (adj_regs.is_empty() or sreg in adj_regs)
-			)
-			if spool.is_empty():
-				spool = DataDB.table("03_specialties.json", "specialties").filter(func(s):
-					return String(s.get("kind", "")) != "crafted" and String(s.get("region", "")) != reg and int(s.get("dev_level", 0)) == 0 and int(s.get("tier", 1)) <= gs.rank
-				)
-			var srow: Dictionary = spool[gs.rng.randi_range(0, spool.size() - 1)] if not spool.is_empty() else DataDB.get_row("sp_jeonju_hanji")
-			target_id = String(srow.get("id", "sp_jeonju_hanji"))
-			target_tier = int(srow.get("tier", 1))
-			need = gs.rng.randi_range(2, 4)
-			title = "%s ×%d 장터 조달" % [String(srow.get("name", target_id)), need]
-			desc = "타 고을 산지 특산물 %s %d개를 장터 객주에 들여놓으십시오." % [String(srow.get("name", target_id)), need]
+			job = _job_local_trade(reg)
+	var target_tier := int(job.get("target_tier", 1))
+	var need := int(job.get("need", 1))
 	var base_rep := int(Balance.quest_reward(target_tier, "bounty", "rep"))
 	var base_mon := int(Balance.quest_reward(target_tier, "bounty", "money"))
 	var qty_mult := sqrt(float(maxi(1, need)))
@@ -454,9 +379,9 @@ static func _make_commission(board: String, kind: String, cfg: Dictionary, seq: 
 		"kind": kind,
 		"kind_name": String(tdef.get("name", kind)),
 		"hero_bonus_class": String(tdef.get("hero_bonus_class", "")),
-		"title": title,
-		"desc": desc,
-		"target_id": target_id,
+		"title": job.get("title", ""),
+		"desc": job.get("desc", ""),
+		"target_id": job.get("target_id", ""),
 		"target_tier": target_tier,
 		"need": need,
 		"progress": 0,
@@ -468,6 +393,127 @@ static func _make_commission(board: String, kind: String, cfg: Dictionary, seq: 
 		"xp_val": 12 + target_tier * 5,
 		"expire": gs.day() + int(cfg.get("expire_days", 10)),
 	}
+
+
+static func _job_hunt_bounty() -> Dictionary:
+	var gs := GameState
+	var pool := DataDB.table("12_enemies.json", "enemies").filter(func(e): return int(e.get("boss_tier", 0)) == 0 and int(e.get("tier", 1)) <= gs.rank + 1)
+	var row: Dictionary = pool[gs.rng.randi_range(0, pool.size() - 1)] if not pool.is_empty() else DataDB.get_row("en_bandit")
+	var target_id := String(row.get("id", "en_bandit"))
+	var target_tier := int(row.get("tier", 1))
+	var need := gs.rng.randi_range(1, 3)
+	var title := "%s 토벌 ×%d" % [String(row.get("name", target_id)), need]
+	var desc := "인근을 어지럽히는 %s %d마리를 제압하십시오." % [String(row.get("name", target_id)), need]
+	return {"target_id": target_id, "target_tier": target_tier, "need": need, "title": title, "desc": desc}
+
+
+static func _job_escort_patrol(reg: String) -> Dictionary:
+	var gs := GameState
+	var npool := DataDB.nodes_in(reg).filter(func(n): return String(n.get("id", "")) != gs.current_node and not bool(n.get("hidden", false)))
+	if npool.is_empty():
+		for adj in DataDB.adjacent(reg):
+			for n2 in DataDB.nodes_in(String(adj)):
+				if not bool(n2.get("hidden", false)):
+					npool.append(n2)
+	var nrow: Dictionary = npool[gs.rng.randi_range(0, npool.size() - 1)] if not npool.is_empty() else DataDB.get_row(gs.current_node)
+	var target_id := String(nrow.get("id", gs.current_node))
+	var target_tier := maxi(1, gs.rank)
+	var need := 1
+	var title := "%s 일대 순찰" % String(nrow.get("name", target_id))
+	var desc := "%s까지 직접 들러 치안과 민심을 살핀 뒤 복명하십시오." % String(nrow.get("name", target_id))
+	return {"target_id": target_id, "target_tier": target_tier, "need": need, "title": title, "desc": desc}
+
+
+static func _job_official_supply() -> Dictionary:
+	var gs := GameState
+	var mpool := DataDB.table("05_materials.json", "materials").filter(func(m):
+		var mid := String(m.get("id", ""))
+		return int(m.get("tier", 1)) <= gs.rank and not mid.begins_with("gift_") and not mid.begins_with("flv_") and String(m.get("source", "")) != "quest"
+	)
+	var mrow: Dictionary = mpool[gs.rng.randi_range(0, mpool.size() - 1)] if not mpool.is_empty() else DataDB.get_row("mat_iron")
+	var target_id := String(mrow.get("id", "mat_iron"))
+	var target_tier := int(mrow.get("tier", 1))
+	var need := gs.rng.randi_range(2, 4)
+	var title := "%s ×%d 관수 납품" % [String(mrow.get("name", target_id)), need]
+	var desc := "관아 창고에 필요한 %s %d개를 조달하십시오." % [String(mrow.get("name", target_id)), need]
+	return {"target_id": target_id, "target_tier": target_tier, "need": need, "title": title, "desc": desc}
+
+
+static func _job_gather_herb() -> Dictionary:
+	var gs := GameState
+	var hpool := DataDB.table("10_herbs.json", "herbs").filter(func(h):
+		var hid := String(h.get("id", ""))
+		return int(h.get("tier", 1)) <= gs.rank and not hid.begins_with("flv_") and String(h.get("source", "")) != "quest"
+	)
+	var hrow: Dictionary = hpool[gs.rng.randi_range(0, hpool.size() - 1)] if not hpool.is_empty() else DataDB.get_row("herb_mugwort")
+	var target_id := String(hrow.get("id", "herb_mugwort"))
+	var target_tier := int(hrow.get("tier", 1))
+	var need := gs.rng.randi_range(2, 4)
+	var title := "%s ×%d 채집 납품" % [String(hrow.get("name", target_id)), need]
+	var desc := "약방과 주막에서 급히 찾는 %s %d개를 채집해 오십시오." % [String(hrow.get("name", target_id)), need]
+	return {"target_id": target_id, "target_tier": target_tier, "need": need, "title": title, "desc": desc}
+
+
+static func _job_cook_brew() -> Dictionary:
+	var gs := GameState
+	var cpool := []
+	for fr in DataDB.table("11_food_recipes.json", "recipes"):
+		if int(fr.get("tier", 1)) <= gs.rank:
+			cpool.append(fr)
+	for hr in DataDB.table("09_herbal_recipes.json", "recipes"):
+		if int(hr.get("tier", 1)) <= gs.rank:
+			cpool.append(hr)
+	var crow: Dictionary = cpool[gs.rng.randi_range(0, cpool.size() - 1)] if not cpool.is_empty() else DataDB.table("11_food_recipes.json", "recipes")[0]
+	var target_id := String(crow.get("id", "fd_gukbap"))
+	var target_tier := int(crow.get("tier", 1))
+	var need := gs.rng.randi_range(1, 2)
+	var title := "%s ×%d 조리·달임 납품" % [String(crow.get("name", target_id)), need]
+	var desc := "손님들과 일행 몫으로 %s %d개를 만들어 주막에 납품하십시오." % [String(crow.get("name", target_id)), need]
+	return {"target_id": target_id, "target_tier": target_tier, "need": need, "title": title, "desc": desc}
+
+
+static func _job_hunt_game() -> Dictionary:
+	var gs := GameState
+	var gpool := DataDB.table("04_food_staples.json", "foods").filter(func(f): return String(f.get("kind", "")) in ["game", "meat", "forage"] and int(f.get("tier", 1)) <= gs.rank)
+	var grow: Dictionary = gpool[gs.rng.randi_range(0, gpool.size() - 1)] if not gpool.is_empty() else DataDB.get_row("food_hare")
+	var target_id := String(grow.get("id", "food_hare"))
+	var target_tier := int(grow.get("tier", 1))
+	var need := gs.rng.randi_range(1, 3)
+	var title := "%s ×%d 수렵·채취 납품" % [String(grow.get("name", target_id)), need]
+	var desc := "주막 부엌에 쓸 신선한 %s %d개를 구해 오십시오." % [String(grow.get("name", target_id)), need]
+	return {"target_id": target_id, "target_tier": target_tier, "need": need, "title": title, "desc": desc}
+
+
+static func _job_craft_order() -> Dictionary:
+	var gs := GameState
+	var opool := DataDB.table("08_capture_tools.json", "tools").filter(func(t): return int(t.get("tier", 1)) <= gs.rank)
+	var orow: Dictionary = opool[gs.rng.randi_range(0, opool.size() - 1)] if not opool.is_empty() else DataDB.get_row("cap_yu_1")
+	var target_id := String(orow.get("id", "cap_yu_1"))
+	var target_tier := int(orow.get("tier", 1))
+	var need := 1
+	var title := "%s 제작 납품" % String(orow.get("name", target_id))
+	var desc := "장터에서 주문이 들어온 %s 1점을 직접 만들어 전하십시오." % String(orow.get("name", target_id))
+	return {"target_id": target_id, "target_tier": target_tier, "need": need, "title": title, "desc": desc}
+
+
+static func _job_local_trade(reg: String) -> Dictionary:
+	var gs := GameState
+	var adj_regs := DataDB.adjacent(reg)
+	var spool := DataDB.table("03_specialties.json", "specialties").filter(func(s):
+		var sreg := String(s.get("region", ""))
+		return String(s.get("kind", "")) != "crafted" and sreg != reg and int(s.get("dev_level", 0)) == 0 and int(s.get("tier", 1)) <= gs.rank and (adj_regs.is_empty() or sreg in adj_regs)
+	)
+	if spool.is_empty():
+		spool = DataDB.table("03_specialties.json", "specialties").filter(func(s):
+			return String(s.get("kind", "")) != "crafted" and String(s.get("region", "")) != reg and int(s.get("dev_level", 0)) == 0 and int(s.get("tier", 1)) <= gs.rank
+		)
+	var srow: Dictionary = spool[gs.rng.randi_range(0, spool.size() - 1)] if not spool.is_empty() else DataDB.get_row("sp_jeonju_hanji")
+	var target_id := String(srow.get("id", "sp_jeonju_hanji"))
+	var target_tier := int(srow.get("tier", 1))
+	var need := gs.rng.randi_range(2, 4)
+	var title := "%s ×%d 장터 조달" % [String(srow.get("name", target_id)), need]
+	var desc := "타 고을 산지 특산물 %s %d개를 장터 객주에 들여놓으십시오." % [String(srow.get("name", target_id)), need]
+	return {"target_id": target_id, "target_tier": target_tier, "need": need, "title": title, "desc": desc}
 
 
 static func refresh_board_commissions(force := false) -> void:

@@ -257,8 +257,13 @@ static func encounter_chance(terrain: String, danger_mask: float, at_hazard: boo
 	return clampf(c, 0.0, 0.8)
 
 
-## 출현 조건(권역·지형·시간·절기·노드) 에 맞는 일반 적 웨이브 생성
-static func roll_encounter(terrain: String, near_node: String) -> Array:
+## 노상 조우 편성. 규칙은 docs/적_등장_규칙.md
+const ELITE_GAP := [6, 8]        ## 일반 전투가 이만큼 지나면 정예 1회
+const REPEAT_WEIGHT := 0.15      ## 직전 전투에 나온 원종의 가중치
+
+
+## 출현 조건(권역·지형·시간·절기·노드)에 맞는 일반·정예 적
+static func encounter_pool(terrain: String, near_node: String) -> Array:
 	var gs := GameState
 	var pool := []
 	for e in DataDB.table("12_enemies.json", "enemies"):
@@ -282,10 +287,69 @@ static func roll_encounter(terrain: String, near_node: String) -> Array:
 		var st: Array = sc.get("seasonal_trigger", [])
 		if not st.is_empty() and not (gs.solar_term() in st):
 			continue
-		pool.append(e["id"])
+		pool.append(e)
+	return pool
+
+
+static func _base_of(e: Dictionary) -> String:
+	var v := String(e.get("variant_of", ""))
+	return v if v != "" else String(e["id"])
+
+
+## 주인공의 약점을 찌르는 적: 상성에서 이기거나, 주인공 무기 속성에 저항한다
+static func is_counter(e: Dictionary, hero: Dictionary) -> bool:
+	if Balance.affinity_beats(String(e.get("yu_bul_seon_type", "none")), String(hero.get("aff", "none"))):
+		return true
+	return float(e.get("res", {}).get(String(hero.get("element", "none")), 0.0)) > 0.0
+
+
+static func _pick(list: Array, last_bases: Array) -> Dictionary:
+	var total := 0.0
+	var weights := []
+	for e in list:
+		var w := REPEAT_WEIGHT if _base_of(e) in last_bases else 1.0
+		weights.append(w)
+		total += w
+	var r := GameState.rng.randf() * total
+	for i in list.size():
+		r -= float(weights[i])
+		if r <= 0.0:
+			return list[i]
+	return list[list.size() - 1]
+
+
+static func roll_encounter(terrain: String, near_node: String) -> Array:
+	var gs := GameState
+	var pool := encounter_pool(terrain, near_node)
 	if pool.is_empty():
 		return []
-	var wave := []
-	for i in gs.rng.randi_range(1, 3):
-		wave.append(pool[gs.rng.randi_range(0, pool.size() - 1)])
-	return [wave]
+	var hist: Dictionary = gs.encounter_log
+	var since := int(hist.get("since", 0))
+	var gap := int(hist.get("gap", 0))
+	if gap <= 0:
+		gap = gs.rng.randi_range(ELITE_GAP[0], ELITE_GAP[1])
+	var last_bases: Array = hist.get("bases", [])
+	var hero := HeroStats.hero_combat_stats()
+	if bool(hist.get("counter", false)):  # 역속성은 두 번 연속 내지 않는다
+		var calm := pool.filter(func(e): return not is_counter(e, hero))
+		if not calm.is_empty():
+			pool = calm
+	var elites := pool.filter(func(e): return String(e.get("enemy_tier", "NORMAL")) == "ELITE")
+	var normals := pool.filter(func(e): return String(e.get("enemy_tier", "NORMAL")) != "ELITE")
+	var want_elite: bool = not elites.is_empty() and (since >= gap or normals.is_empty())
+	var picked := []
+	if want_elite:
+		var seasonal := elites.filter(func(e): return not e.get("spawn_conditions", {}).get("seasonal_trigger", []).is_empty())
+		picked.append(_pick(seasonal if not seasonal.is_empty() else elites, last_bases))
+	var count := gs.rng.randi_range(1, 3)
+	while picked.size() < count and not normals.is_empty():
+		picked.append(_pick(normals, last_bases))
+	if picked.is_empty():  # 정예만 있는데 차례가 아닌 경우
+		picked.append(_pick(pool, last_bases))
+	gs.encounter_log = {
+		"since": 0 if want_elite else since + 1,
+		"gap": gs.rng.randi_range(ELITE_GAP[0], ELITE_GAP[1]) if want_elite else gap,
+		"bases": picked.map(func(e): return _base_of(e)),
+		"counter": picked.any(func(e): return is_counter(e, hero)),
+	}
+	return [picked.map(func(e): return e["id"])]

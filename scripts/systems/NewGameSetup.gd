@@ -9,6 +9,18 @@ static func new_game(cls: String, scenario := "") -> void:
 	if not sc.is_empty():
 		cls = String(sc["class"])
 		c = DataDB.class_row(cls)
+	_reset_hero(c, cls, scenario, sc)
+	_reset_world(cls)
+	_equip_start_skills(c)
+	GameState.dialogue_queue = []
+	GameState._reset_transient()
+	_place_start(sc)
+	GameState._roll_weather()
+	GameState.stats_changed.emit()
+
+
+## 주인공 신분·시간·소지품·장비·몸 상태
+static func _reset_hero(c: Dictionary, cls: String, scenario: String, sc: Dictionary) -> void:
 	GameState.class_id = cls
 	GameState.scenario_id = scenario if not sc.is_empty() else ""
 	GameState.hero_name = String(sc.get("hero_name", ""))
@@ -39,6 +51,10 @@ static func new_game(cls: String, scenario := "") -> void:
 	GameState.hp = GameState.hp_max()
 	GameState.fatigue = 0.0
 	GameState.satiety = 80.0
+
+
+## 동료·발견·퀘스트·장사 등 진행 기록 비우기
+static func _reset_world(cls: String) -> void:
 	GameState.companions = {}
 	GameState.party = []
 	GameState.barracks = []
@@ -93,6 +109,7 @@ static func new_game(cls: String, scenario := "") -> void:
 	GameState.caravan_level = 0
 	GameState.home_node = OutpostSystem.start_home(cls) if GameState.scenario_id == "" else ""
 	GameState.outpost_lv = 0
+	GameState.encounter_log = {}
 	GameState.dev_aid = {}
 	GameState.branches = {}
 	GameState.ng_cycle = 1
@@ -101,6 +118,9 @@ static func new_game(cls: String, scenario := "") -> void:
 	GameState.visited_trade_hubs = {}
 	GameState.board_commissions = []
 	GameState.board_refresh_day = 0
+
+
+static func _equip_start_skills(c: Dictionary) -> void:
 	var cls_skills: Array = c.get("skills", [])
 	GameState.equipped_active_skills = []
 	for i in range(1, cls_skills.size()):
@@ -114,8 +134,10 @@ static func new_game(cls: String, scenario := "") -> void:
 			GameState.learned_passives.append(pid)
 			if GameState.equipped_passive_skills.size() < GameState.passive_skill_slots():
 				GameState.equipped_passive_skills.append(pid)
-	GameState.dialogue_queue = []
-	GameState._reset_transient()
+
+
+## 시작 위치 (시나리오가 있으면 그 노드)
+static func _place_start(sc: Dictionary) -> void:
 	GameState.current_region = "MAP_02"
 	GameState.current_node = String(DataDB.get_row("MAP_02").get("hub", ""))
 	if not sc.is_empty():  # 시나리오 시작 노드·엽전·추가 아이템
@@ -131,5 +153,3 @@ static func new_game(cls: String, scenario := "") -> void:
 	if "market" in start_fac or "market5" in start_fac or "gaekju" in start_fac:
 		GameState.visited_trade_hubs[GameState.current_node] = true
 	GameState.last_checkpoint = GameState.current_node
-	GameState._roll_weather()
-	GameState.stats_changed.emit()

@@ -143,7 +143,10 @@ static func _actions_trade_craft(fac: String, gs, out: Array) -> void:
 			out.append({"id": "takbon", "text": "판목 탁본 인출", "hint": SideSystems.takbon_can()})
 		"yakbang", "hyeminseo", "yakryeongsi", "restaurant":
 			out.append({"id": "shop", "text": "구매", "hint": ""})
-			out.append({"id": "craft", "text": "조제·조리", "hint": "의서·조리서 필요"})
+			if fac == "restaurant":
+				out.append({"id": "craft", "text": "조리", "hint": "조리서 필요"})
+			else:
+				out.append({"id": "craft", "text": "조제", "hint": "의서 필요"})
 			if fac == "hyeminseo":
 				out.append({"id": "cure_all", "text": "혜민서 진료(역병 무료 치료)", "hint": ""})
 

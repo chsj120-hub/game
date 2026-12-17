@@ -9,6 +9,7 @@
 ## 2. 확정된 핵심 규칙·스키마
 - **저장 규칙:** 대도시·촌락·역참 구분 없이 `jumak` 시설이 있는 모든 거점 내부에서 저장 가능(`00_overview.json` `save.city_inn_only: false, any_inn: true`).
 - **세이브 버전:** `GameState.SAVE_VERSION = 3` (`serialize_state`/`deserialize_state` 경유, 구 세이브 호환 유지).
+- **적 등장 규칙:** 노상 조우 편성은 [`docs/적_등장_규칙.md`](docs/적_등장_규칙.md)를 따른다(정예 6~8전마다 1회, 같은 원종·역속성 연속 억제).
 - **대사 작성 지침:** 퀘스트·시나리오·이벤트 대사는 [`docs/대사_작성_지침.md`](docs/대사_작성_지침.md)의 확장 줄 스키마(`emotion`·`reaction`·`illust`·`scene_desc`, 상황별 `minigame_dialogue`·`battle_dialogue`·`deliver_dialogue`)와 화자별 어조·일러스트 선별 기준을 따른다. 런타임 검사 `tests/dialogue_schema_test.gd`.
 - **대화 표정 규격:** 화자 문자열 뒤에 `@표정` 사용 (`hero@joy`, `npc:guide:복순@cheer`, `cp_c08@serious`). `DialogueSystem.split_who()`가 파싱하며 미존재 시 기본 초상으로 폴백.
 - **오디오 카탈로그:** `data/28_audio.json` + `default_bus_layout.tres` + `AudioManager.gd`. 효과음은 `plinkfx`(총 57종 임포트 완료, V12 `se_illust_*` 8종 전용 `.ogg` 포함), 국악 BGM은 Suno BGM 12곡 임포트·`loop=true` 완료.

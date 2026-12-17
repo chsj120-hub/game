@@ -22,6 +22,7 @@ var pos: Vector2 = Vector2.ZERO  ## 권역 지도 좌표(국경 구간은 보간
 var walked_total: float = 0.0    ## 패럴랙스 스크롤용 누적 px
 var speed_now: float = 0.0
 var terrain_now: String = "road"
+var near_water := false  ## 바다·강 옆을 걷는 중(길 그림 고르기)
 var danger_now: float = 0.0
 var _mask_cache: Dictionary = {} ## region -> Image | null  ([P2] 최근 MASK_CACHE_MAX 권역만 — 4K Image 하나가 ~33MB)
 const MASK_CACHE_MAX := 3
@@ -449,6 +450,7 @@ func _sample_mask(kind: String) -> void:
 		return
 	var c: Color = im.get_pixel(x, y)
 	var r := int(c.r8)
+	near_water = _water_around(im, x, y)
 	if r < 32:
 		terrain_now = "mountain"  # 통행불가 픽셀 위 간선은 험로로 취급(데이터 간선 우선)
 	elif r < 96:
@@ -461,3 +463,11 @@ func _sample_mask(kind: String) -> void:
 	_last_mask_key = mkey
 	_last_mask_terrain = terrain_now
 	_last_mask_danger = danger_now
+
+## 주변 몇 칸 안에 물이 있는가
+static func _water_around(im: Image, x: int, y: int) -> bool:
+	for d in [Vector2i(-6, 0), Vector2i(6, 0), Vector2i(0, -6), Vector2i(0, 6), Vector2i(-4, -4), Vector2i(4, 4), Vector2i(-4, 4), Vector2i(4, -4)]:
+		var v: int = im.get_pixel(clampi(x + d.x, 0, im.get_width() - 1), clampi(y + d.y, 0, im.get_height() - 1)).r8
+		if v >= 32 and v < 96:
+			return true
+	return false

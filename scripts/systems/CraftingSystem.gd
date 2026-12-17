@@ -215,39 +215,56 @@ static func _has_campfire() -> bool:
 
 
 const CRAFT_FACS := ["jumak", "forge", "forge_basic", "gongbang", "carpenter", "yakbang", "hyeminseo", "yakryeongsi", "restaurant"]
+const PHARMACY := ["yakbang", "hyeminseo", "yakryeongsi"]  ## 탕약·환약은 약방 계통에서만
+const WORKSHOP := ["gongbang", "carpenter"]  ## 지정 시설이 없는 도구·포획구·꾸러미를 만드는 곳
 
 
 ## 연 곳에서 다루는 제작인가. place: 시설 id · "camp"(야영) · "landmark"(명장 공방)
 static func made_at(card: Dictionary, place: String) -> bool:
-	if card["kind"] == "food":
+	var kind := String(card["kind"])
+	if kind == "food":
 		var spots: Array = card.get("cook_at", [])
 		if place == "camp":
 			return "campfire" in spots
 		return "jumak_gamasot" in spots and place in ["jumak", "restaurant"]
-	var fac := String(card.get("facility", ""))
-	if fac == "":
+	if kind == "medicine":
+		return place in PHARMACY
+	if kind == "unpack" or kind == "daily_custom":  # 섬 풀기 · 세시 손일
+		return place in ["camp", "jumak"]
+	if kind == "repair" and place == "camp":  # 행장 수선은 길에서도
 		return true
+	var fac := String(card.get("facility", ""))
 	if place == "camp":
 		return false
-	if place == "landmark" or fac == place:
+	if fac == "":
+		return place in WORKSHOP or place == "landmark"
+	if fac == place or (place == "landmark" and (fac == "forge" or fac in WORKSHOP)):
 		return true
 	if fac == "forge":
 		return place == "forge_basic"
+	if fac in PHARMACY:
+		return place in PHARMACY
 	return not (fac in CRAFT_FACS) and _here_has(fac)  # 장터 등 제작 버튼이 없는 곳 지정품
 
 
 ## 제작서 목록에 적는 '만드는 곳'
 static func place_text(card: Dictionary) -> String:
-	if card["kind"] == "food":
+	var kind := String(card["kind"])
+	if kind == "food":
 		var names := []
 		if "jumak_gamasot" in card.get("cook_at", []):
-			names.append("주막 가마솥")
+			names.append("주막·식당")
 		if "campfire" in card.get("cook_at", []):
 			names.append("야영 모닥불")
 		return " · ".join(names)
+	if kind == "medicine":
+		return "약방·혜민서·약령시"
+	if kind == "unpack" or kind == "daily_custom":
+		return "주막 · 야영"
 	var fac := String(card.get("facility", ""))
-	return "야영·제작 시설" if fac == "" else FacilitySystem.name_of(fac)
-
+	if fac != "":
+		return FacilitySystem.name_of(fac)
+	return "공방·목공소 · 야영" if kind == "repair" else "공방·목공소"
 
 static func check(card: Dictionary) -> String:
 	var gs := GameState
@@ -264,6 +281,8 @@ static func check(card: Dictionary) -> String:
 				ok = true
 		if not ok:
 			return "주막 가마솥 또는 야영 모닥불(무쇠 노구솥) 필요"
+	elif card["kind"] == "medicine" and not PHARMACY.any(func(f): return _here_has(f)):
+		return "약방·혜민서·약령시에서만 조제"
 	elif not _here_has(String(card.get("facility", ""))):
 		return "%s 이(가) 있는 곳에서만 제작" % FacilitySystem.name_of(String(card["facility"]))
 	if not gs.has_materials(card.get("materials", []), material_mult()):
@@ -279,17 +298,8 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 		gs.note("제작 불가 (%s): %s" % [card["name"], err])
 		return err
 	var mult := 1.0 if card["kind"] == "unpack" else material_mult()
-	if card["kind"] == "repair":  # [H4] 엽전이 모자라면 재료를 쓰기 전에 멈춤
-		var rcost := int(float(DataDB.life_gear_repair.get("money", 20)) * (1.0 + gs.life_effect("gong", "repair_cost")))
-		if gs.money < rcost:
-			gs.note("행장 수선 불가: 엽전 부족 (%d냥 필요)" % rcost)
-			return "엽전 부족"
-		gs.spend_money(rcost)
-		gs.consume_materials(card.get("materials", []), mult)
-		for id in gs.life_gear.values():
-			gs.gear_durability[id] = int(DataDB.get_row(id).get("durability", 100))
-		gs.note("행장 수선 완료 (−%d냥)" % rcost)
-		return ""
+	if card["kind"] == "repair":
+		return _repair(card, mult)
 	var plan := gs.material_plan(card.get("materials", []), mult)
 	var extra := String(card.get("extra", ""))
 	if extra != "" and not (extra in extra_candidates(card)):
@@ -319,97 +329,140 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 	var out_id := String(card["output"])
 	var mod_note := ""
 	if card["kind"] in ["food", "medicine"]:
-		var gap_sum := 0
-		for su in plan.get("subs", []):
-			gap_sum += int(su["gap"]) * int(su["qty"])
-		var sp_cnt := 0
-		for tid in plan.get("take", {}).keys():
-			if String(tid).begins_with("sp_"):
-				sp_cnt += 1
-		var q_add := (0.0 if gap_sum <= 0 else (0.15 if gap_sum == 1 else (0.30 if gap_sum == 2 else 0.45))) + float(sp_cnt) * 0.10 + float(gs.class_passive().get("craft_quality_bonus", 0.0))
-		q_add = minf(0.55, q_add)
-		if extra != "":
-			q_add = minf(0.75, q_add + 0.15 + 0.05 * float(int(DataDB.get_row(extra).get("tier", 1)) - 1))
-		if q_add > 0.0:
-			var had := gs.count(out_id)
-			var prev_q := float(gs.item_quality.get(out_id, 0.0))
-			gs.item_quality[out_id] = (prev_q * float(had) + q_add * float(qty)) / float(had + qty)
-			mod_note = " (품질 +%d%%)" % int(round(q_add * 100.0))
-		# 귀한 재료의 고정 특성(음식·약제): 먹을 때 전투 버프가 더 붙는다
-		var fbest := {}
-		var fb_tier := -1
-		for tid2 in plan.get("take", {}).keys():
-			var fr: Dictionary = DataDB.get_row(String(tid2))
-			var f1: Dictionary = fr.get("craft_trait", {}).get("fx", {}).get(String(card["kind"]), {})
-			if not f1.is_empty() and int(fr.get("tier", 1)) >= fb_tier:
-				fbest = f1
-				fb_tier = int(fr.get("tier", 1))
-		if extra != "":
-			var f2: Dictionary = DataDB.get_row(extra).get("craft_trait", {}).get("fx", {}).get(String(card["kind"]), {})
-			if not f2.is_empty():
-				fbest = f2
-		if fbest.is_empty():
-			if gs.item_mods.get(out_id, {}).has("food_buff"):
-				gs.item_mods.erase(out_id)  # 이번엔 귀한 재료를 안 썼으면 지난 효과를 이어받지 않는다
-		else:
-			gs.item_mods[out_id] = {"prefix": String(fbest.get("prefix", "")), "stats": {}, "food_buff": fbest.get("buff", {}).duplicate()}
-			mod_note += " — %s" % String(fbest.get("note", "귀한 재료의 기운"))
+		mod_note = _apply_quality_and_trait(card, plan, extra, out_id, qty)
 	elif card["kind"] == "forge":
-		var best_tier := -1
-		var best_prefix := ""
-		var mod_stats := {}
-		for tid in plan.get("take", {}).keys():
-			var mr := DataDB.get_row(String(tid))
-			var tr: Dictionary = mr.get("craft_trait", {})
-			var t_lv := int(mr.get("tier", 1))
-			if tr.has("prefix") and t_lv >= best_tier:
-				best_tier = t_lv
-				best_prefix = String(tr["prefix"])
-				mod_stats = tr.get("stats", {}).duplicate()
-		if quality >= 1.0:
-			var base_st: Dictionary = DataDB.get_row(out_id).get("stats", {})
-			for k in ["atk", "def", "spd"]:
-				if float(base_st.get(k, 0.0)) > 0.0:
-					mod_stats[k] = float(mod_stats.get(k, 0.0)) + maxf(1.0, floor(float(base_st[k]) * 0.10))
-					break
-		if extra != "":  # 더 넣은 재료의 특성을 얹는다
-			var xt: Dictionary = DataDB.get_row(extra).get("craft_trait", {})
-			if xt.has("prefix"):
-				best_prefix = String(xt["prefix"])
-			for k in xt.get("stats", {}).keys():
-				mod_stats[k] = float(mod_stats.get(k, 0.0)) + float(xt["stats"][k])
-		# 귀한 재료의 고정 특성: 만드는 장비 종류(무기·방어구·신발·장신구)마다 붙는 것이 다르다. 속성·추가 기술·스킬 배수·패시브.
-		var cat := String(DataDB.get_row(out_id).get("slot", "accessory"))
-		var fx := {}
-		var fx_tier := -1
-		for tid3 in plan.get("take", {}).keys():
-			var fr3: Dictionary = DataDB.get_row(String(tid3))
-			var f3: Dictionary = fr3.get("craft_trait", {}).get("fx", {}).get(cat, {})
-			if not f3.is_empty() and int(fr3.get("tier", 1)) >= fx_tier:
-				fx = f3
-				fx_tier = int(fr3.get("tier", 1))
-		if extra != "":  # 따로 더 넣은 귀한 재료가 우선
-			var f4: Dictionary = DataDB.get_row(extra).get("craft_trait", {}).get("fx", {}).get(cat, {})
-			if not f4.is_empty():
-				fx = f4
-		var fx_notes := []
-		var mod := {"prefix": best_prefix, "stats": mod_stats}
-		if fx.has("element") and cat == "weapon":
-			mod["element"] = String(fx["element"])
-			fx_notes.append("속성 " + String(fx["element"]))
-		if fx.has("active") and cat == "weapon":
-			mod["active"] = String(fx["active"])
-			fx_notes.append("기술 「%s」" % String(DataDB.skill(String(fx["active"])).get("name", fx["active"])))
-		if fx.has("passive"):
-			mod["passive"] = [String(fx["passive"])]
-			fx_notes.append("「%s」" % String(DataDB.skill(String(fx["passive"])).get("name", fx["passive"])))
-		if best_prefix != "" or not mod_stats.is_empty() or not fx_notes.is_empty():
-			gs.item_mods[out_id] = mod
-			if best_prefix != "":
-				mod_note = " — 『%s』 특성 부여!" % best_prefix
-			if not fx_notes.is_empty():
-				mod_note += " — 귀한 재료의 힘: " + ", ".join(PackedStringArray(fx_notes))
+		mod_note = _apply_forge_mods(plan, extra, out_id, quality)
 	gs.add_item(out_id, qty)
+	_gain_craft_xp(card, out_id)
+	gs.note("제작 완료: %s%s%s" % [gs.item_display_name(out_id), " ×%d" % qty if qty > 1 else "", mod_note])
+	if card.get("experiment", false):
+		gs.flags["recipe:" + String(card["id"])] = true
+		gs.note("「%s」 제작서를 적어 두었습니다 — 이제 비전서 없이도 실패하지 않습니다." % card["name"])
+	gs.advance_minutes(60)
+	gs.bump("craft")
+	return ""
+
+
+## 행장 수선: [H4] 엽전이 모자라면 재료를 쓰기 전에 멈춤
+static func _repair(card: Dictionary, mult: float) -> String:
+	var gs := GameState
+	var rcost := int(float(DataDB.life_gear_repair.get("money", 20)) * (1.0 + gs.life_effect("gong", "repair_cost")))
+	if gs.money < rcost:
+		gs.note("행장 수선 불가: 엽전 부족 (%d냥 필요)" % rcost)
+		return "엽전 부족"
+	gs.spend_money(rcost)
+	gs.consume_materials(card.get("materials", []), mult)
+	for id in gs.life_gear.values():
+		gs.gear_durability[id] = int(DataDB.get_row(id).get("durability", 100))
+	gs.note("행장 수선 완료 (−%d냥)" % rcost)
+	return ""
+
+
+## 음식·약제: 상위 재료의 품질 보너스와 귀한 재료의 먹는 효과
+static func _apply_quality_and_trait(card: Dictionary, plan: Dictionary, extra: String, out_id: String, qty: int) -> String:
+	var gs := GameState
+	var mod_note := ""
+	var gap_sum := 0
+	for su in plan.get("subs", []):
+		gap_sum += int(su["gap"]) * int(su["qty"])
+	var sp_cnt := 0
+	for tid in plan.get("take", {}).keys():
+		if String(tid).begins_with("sp_"):
+			sp_cnt += 1
+	var q_add := (0.0 if gap_sum <= 0 else (0.15 if gap_sum == 1 else (0.30 if gap_sum == 2 else 0.45))) + float(sp_cnt) * 0.10 + float(gs.class_passive().get("craft_quality_bonus", 0.0))
+	q_add = minf(0.55, q_add)
+	if extra != "":
+		q_add = minf(0.75, q_add + 0.15 + 0.05 * float(int(DataDB.get_row(extra).get("tier", 1)) - 1))
+	if q_add > 0.0:
+		var had := gs.count(out_id)
+		var prev_q := float(gs.item_quality.get(out_id, 0.0))
+		gs.item_quality[out_id] = (prev_q * float(had) + q_add * float(qty)) / float(had + qty)
+		mod_note = " (품질 +%d%%)" % int(round(q_add * 100.0))
+	# 귀한 재료의 고정 특성(음식·약제): 먹을 때 전투 버프가 더 붙는다
+	var fbest := {}
+	var fb_tier := -1
+	for tid2 in plan.get("take", {}).keys():
+		var fr: Dictionary = DataDB.get_row(String(tid2))
+		var f1: Dictionary = fr.get("craft_trait", {}).get("fx", {}).get(String(card["kind"]), {})
+		if not f1.is_empty() and int(fr.get("tier", 1)) >= fb_tier:
+			fbest = f1
+			fb_tier = int(fr.get("tier", 1))
+	if extra != "":
+		var f2: Dictionary = DataDB.get_row(extra).get("craft_trait", {}).get("fx", {}).get(String(card["kind"]), {})
+		if not f2.is_empty():
+			fbest = f2
+	if fbest.is_empty():
+		if gs.item_mods.get(out_id, {}).has("food_buff"):
+			gs.item_mods.erase(out_id)  # 이번엔 귀한 재료를 안 썼으면 지난 효과를 이어받지 않는다
+	else:
+		gs.item_mods[out_id] = {"prefix": String(fbest.get("prefix", "")), "stats": {}, "food_buff": fbest.get("buff", {}).duplicate()}
+		mod_note += " — %s" % String(fbest.get("note", "귀한 재료의 기운"))
+	return mod_note
+
+
+## 단조: 재료 특성 접두어·능력치·속성·기술
+static func _apply_forge_mods(plan: Dictionary, extra: String, out_id: String, quality: float) -> String:
+	var gs := GameState
+	var mod_note := ""
+	var best_tier := -1
+	var best_prefix := ""
+	var mod_stats := {}
+	for tid in plan.get("take", {}).keys():
+		var mr := DataDB.get_row(String(tid))
+		var tr: Dictionary = mr.get("craft_trait", {})
+		var t_lv := int(mr.get("tier", 1))
+		if tr.has("prefix") and t_lv >= best_tier:
+			best_tier = t_lv
+			best_prefix = String(tr["prefix"])
+			mod_stats = tr.get("stats", {}).duplicate()
+	if quality >= 1.0:
+		var base_st: Dictionary = DataDB.get_row(out_id).get("stats", {})
+		for k in ["atk", "def", "spd"]:
+			if float(base_st.get(k, 0.0)) > 0.0:
+				mod_stats[k] = float(mod_stats.get(k, 0.0)) + maxf(1.0, floor(float(base_st[k]) * 0.10))
+				break
+	if extra != "":  # 더 넣은 재료의 특성을 얹는다
+		var xt: Dictionary = DataDB.get_row(extra).get("craft_trait", {})
+		if xt.has("prefix"):
+			best_prefix = String(xt["prefix"])
+		for k in xt.get("stats", {}).keys():
+			mod_stats[k] = float(mod_stats.get(k, 0.0)) + float(xt["stats"][k])
+	# 귀한 재료의 고정 특성: 만드는 장비 종류(무기·방어구·신발·장신구)마다 붙는 것이 다르다. 속성·추가 기술·스킬 배수·패시브.
+	var cat := String(DataDB.get_row(out_id).get("slot", "accessory"))
+	var fx := {}
+	var fx_tier := -1
+	for tid3 in plan.get("take", {}).keys():
+		var fr3: Dictionary = DataDB.get_row(String(tid3))
+		var f3: Dictionary = fr3.get("craft_trait", {}).get("fx", {}).get(cat, {})
+		if not f3.is_empty() and int(fr3.get("tier", 1)) >= fx_tier:
+			fx = f3
+			fx_tier = int(fr3.get("tier", 1))
+	if extra != "":  # 따로 더 넣은 귀한 재료가 우선
+		var f4: Dictionary = DataDB.get_row(extra).get("craft_trait", {}).get("fx", {}).get(cat, {})
+		if not f4.is_empty():
+			fx = f4
+	var fx_notes := []
+	var mod := {"prefix": best_prefix, "stats": mod_stats}
+	if fx.has("element") and cat == "weapon":
+		mod["element"] = String(fx["element"])
+		fx_notes.append("속성 " + String(fx["element"]))
+	if fx.has("active") and cat == "weapon":
+		mod["active"] = String(fx["active"])
+		fx_notes.append("기술 「%s」" % String(DataDB.skill(String(fx["active"])).get("name", fx["active"])))
+	if fx.has("passive"):
+		mod["passive"] = [String(fx["passive"])]
+		fx_notes.append("「%s」" % String(DataDB.skill(String(fx["passive"])).get("name", fx["passive"])))
+	if best_prefix != "" or not mod_stats.is_empty() or not fx_notes.is_empty():
+		gs.item_mods[out_id] = mod
+		if best_prefix != "":
+			mod_note = " — 『%s』 특성 부여!" % best_prefix
+		if not fx_notes.is_empty():
+			mod_note += " — 귀한 재료의 힘: " + ", ".join(PackedStringArray(fx_notes))
+	return mod_note
+
+
+static func _gain_craft_xp(card: Dictionary, out_id: String) -> void:
+	var gs := GameState
 	var xps: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {})
 	if card["kind"] == "food":
 		gs.add_knowledge_xp("nong", int(xps.get("cook_nong", 18)))
@@ -423,13 +476,6 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 			gs.add_knowledge_xp("gong", int(xps.get("craft_gong", 18)))
 	else:
 		gs.add_knowledge_xp("gong", int(xps.get("craft_gong", 18)))
-	gs.note("제작 완료: %s%s%s" % [gs.item_display_name(out_id), " ×%d" % qty if qty > 1 else "", mod_note])
-	if card.get("experiment", false):
-		gs.flags["recipe:" + String(card["id"])] = true
-		gs.note("「%s」 제작서를 적어 두었습니다 — 이제 비전서 없이도 실패하지 않습니다." % card["name"])
-	gs.advance_minutes(60)
-	gs.bump("craft")
-	return ""
 
 
 static func max_upgrade_here() -> int:

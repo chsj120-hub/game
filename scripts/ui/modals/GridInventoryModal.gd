@@ -209,7 +209,7 @@ func _open(m: String) -> void:
 	sel_comp = ""
 	qty = 1
 	if m == "shop" or (m == "sell" and not visible):
-		keeper_line = randi()
+		keeper_line = randi() % 1000 if keeper_line == 0 else keeper_line + 1
 	scroll.scroll_vertical = 0
 	refresh()
 	show()

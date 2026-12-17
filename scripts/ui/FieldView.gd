@@ -16,6 +16,7 @@ const LAYERS := [
 ]
 const WEATHER_IDX := {"clear": 0, "rain": 1, "storm": 2, "snow": 3, "fog": 4}
 const GROUND_Y := 604.0
+var _road := RoadStrip.new()
 const SKY_DIR := "res://assets/parallax/sky/"
 const SHARED_ROAD := "res://assets/parallax/map_02/ground.png"
 const RIVER_DIR := "res://assets/parallax/river/"
@@ -403,6 +404,8 @@ func _draw_terrain_road(canvas: Control) -> void:
 	var gs := GameState
 	var terr := traveler.terrain_now if traveler and traveler.terrain_now != "" else "road"
 	var is_winter := gs.season() == 3 or gs.weather == "snow"
+	if _draw_road_strip(canvas, terr, is_winter):
+		return
 	var ground_tex: Texture2D = _par_tex.get("ground")
 	if ground_tex == null and not is_winter:
 		ground_tex = Assets.tex(SHARED_ROAD)  # 길 그림이 없는 지역은 도트 흙길을 같이 쓴다
@@ -436,6 +439,23 @@ func _draw_terrain_road(canvas: Control) -> void:
 		canvas.draw_rect(Rect2(sx + 10.0, road_top + 28.0, 38.0, 6.0), stripe_col)
 		canvas.draw_rect(Rect2(sx + 66.0, road_top + 64.0, 26.0, 5.0), stripe_col)
 	_draw_dust(canvas)
+
+
+## 지형별 길 조각 잇기. 그림이 아직 없으면 false
+func _draw_road_strip(canvas: Control, terr: String, is_winter: bool) -> bool:
+	var scroll := _scroll()
+	var idx := int(floor(scroll / maxf(size.x, 1.0)))
+	var kind := RoadStrip.kind_for(terr, traveler != null and traveler.near_water, String(DataDB.get_row(GameState.current_node).get("type", "")), GameState.season())
+	var first := _road.segment(idx, kind)
+	if first == null:
+		return false
+	var goff := fmod(scroll, size.x)
+	canvas.draw_texture_rect(first, Rect2(-goff, 0, size.x, size.y), false, _layer_tint())
+	canvas.draw_texture_rect(_road.segment(idx + 1, kind), Rect2(size.x - goff, 0, size.x, size.y), false, _layer_tint())
+	if is_winter:
+		_draw_snow_cover(canvas, goff)
+	_draw_dust(canvas)
+	return true
 
 
 ## 눈 오는 날: 길에 쌓인 눈과 얼룩

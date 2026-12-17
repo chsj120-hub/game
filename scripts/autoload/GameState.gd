@@ -103,6 +103,7 @@ var equipped_passive_skills: Array = [] ## Phase S 장착 패시브(3슬롯)
 var companion_active_skill: Dictionary = {} ## Phase S 동료별 선택 협공 스킬 id
 var tracked_quest_id: String = ""       ## Phase V 단일 퀘스트 추적 핀 id
 var home_node: String = ""             ## 거점 도시(파견소가 있는 곳)
+var encounter_log: Dictionary = {}     ## 적 등장 규칙: 정예 간격·직전 원종·역속성
 var dev_aid: Dictionary = {}           ## 파견으로 쌓인 도시 발전 지원 node -> {money, rep} (다음 단계 요건의 일부를 채움)
 var outpost_lv: int = 0                 ## 거점 파견소 단계 (0~5)
 var caravan_level: int = 0              ## Phase V 행단 확장 단계 (0~4)
@@ -724,7 +725,7 @@ func can_save_here() -> String:
 	return SaveSystem.can_save_here()
 
 
-const SAVE_FIELDS := ["class_id", "reputation", "money", "rank", "hp", "fatigue", "satiety", "permanent_hp", "current_region",
+const SAVE_FIELDS := ["encounter_log", "class_id", "reputation", "money", "rank", "hp", "fatigue", "satiety", "permanent_hp", "current_region",
 	"current_node", "inside_node", "minutes", "weather", "inventory", "freshness", "equipped", "life_gear", "gear_durability",
 	"mount_stamina", "knowledge", "knowledge_xp", "companions", "party", "barracks", "dispatch", "field_statuses", "discovered", "sighted", "rumors",
 	"visited_nodes", "heritage_state", "investigate_retry", "town_dev", "active_quests", "completed_quests",
