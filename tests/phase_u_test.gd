@@ -120,7 +120,7 @@ func _run() -> void:
 	var banter_comps := {}
 	for b in road_doc.get("banter", []):
 		banter_comps[String(b.get("companion", ""))] = true
-	check(banter_comps.size() == 78, "27_road_events.banter 동료 78명 전원 커버 (%d/78)" % banter_comps.size())
+	check(banter_comps.size() == 79, "27_road_events.banter 동료 79명 전원 커버 (%d/79)" % banter_comps.size())
 
 	var help_rows: Array = db.table("23_tutorial.json", "help")
 	var help_save_txt := ""

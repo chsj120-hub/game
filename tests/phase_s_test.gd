@@ -53,7 +53,7 @@ func _run() -> void:
 			bq_cnt += 1
 		if String(c.get("awakened_skill", "")) != "":
 			awk_cnt += 1
-	check(comps.size() == 78 and sig_ok and bq_cnt == comps.size() and awk_cnt >= 27,
+	check(comps.size() == 79 and sig_ok and bq_cnt == comps.size() and awk_cnt >= 27,
 		"동료 %d명 전원 전용유물/인연퀘스트(%d) · 각성스킬(%d)" % [comps.size(), bq_cnt, awk_cnt])
 
 	# 2. 권역별 기초(1) → 심화(2) → 완료 차단 + 마일스톤 패시브

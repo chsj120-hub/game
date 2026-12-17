@@ -171,6 +171,7 @@ static func _actions_study_field(fac: String, gs, out: Array) -> void:
 		"temple":
 			var p_used := _used_today("temple_pray")
 			var w_used := _used_today("temple_haewon")
+			out.append({"id": "craft", "text": "염주·부적 만들기", "hint": "비전서 필요"})
 			out.append({"id": "temple_rest", "text": "요사채 휴식(피로 60~80 회복)", "hint": ""})
 			out.append(_curriculum_action(gs.current_region, "temple", "temple_study", "사찰 법문·경전 수련", "불"))
 			var reg_has_shrine := false

@@ -273,18 +273,6 @@
    "desc": "3턴 방어 +15%. (3AP · 대기 4턴)"
   },
   {
-   "id": "sk_yss_volley",
-   "name": "천자총통 일제사격",
-   "owner": "companion",
-   "target": "enemies",
-   "ap_cost": 3,
-   "power": 1.1,
-   "element": "fire",
-   "affinity": "yu",
-   "cooldown": 2,
-   "desc": "적 전체에게 위력 1.10 타격. (3AP · 대기 2턴)"
-  },
-  {
    "id": "sk_samyeong_guard",
    "name": "사명당 호법",
    "owner": "companion",
@@ -2413,24 +2401,6 @@
     "def_ignore": 0.2
    },
    "desc": "[예·춤] 화려한 쌍검 춤사위로 방어를 20% 꿰뚫어 적 하나에게 치명적인 연격을 가합니다. (위력 1.95 · 3AP · 대기 2턴)"
-  },
-  {
-   "id": "sk_awk_yisunsin",
-   "name": "명량 학익포진",
-   "owner": "companion",
-   "target": "enemies",
-   "ap_cost": 3,
-   "power": 1.25,
-   "element": "fire",
-   "affinity": "yu",
-   "cooldown": 3,
-   "effects": {
-    "debuff": {
-     "def_pct": -0.2
-    },
-    "buff_turns": 2
-   },
-   "desc": "[각성] 이순신의 일제 포격으로 적 전체 타격(1.25) 및 2턴 방어 -20%. (3AP · 대기 3턴)"
   },
   {
    "id": "sk_awk_jeongyakyong",
@@ -6704,6 +6674,76 @@
     "buff_turns": 3
    },
    "desc": "벽사 가무로 아군 전체 상태이상을 씻고 3턴 내성 +22%. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_eyd_waterway",
+   "name": "물길 길잡이",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 2,
+   "power": 0,
+   "element": "water",
+   "affinity": "yu",
+   "cooldown": 3,
+   "effects": {
+    "buff": {
+     "speed_pct": 0.15,
+     "def_pct": 0.1
+    },
+    "buff_turns": 3
+   },
+   "desc": "물때와 물목을 짚어 3턴 아군 전체 속도 +15%, 방어 +10%. (2AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_eoyeongdam",
+   "name": "견내량 유인 길안내",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "water",
+   "affinity": "yu",
+   "cooldown": 4,
+   "effects": {
+    "buff": {
+     "speed_pct": 0.2,
+     "def_pct": 0.15
+    },
+    "buff_turns": 3,
+    "gauge_boost": 150
+   },
+   "desc": "[각성] 좁은 물목에서 넓은 바다로 길을 열어 3턴 아군 전체 속도 +20%·방어 +15%, 행동 게이지 +150. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_nadaeyong_chongtong",
+   "name": "총통 조준 사격",
+   "owner": "companion",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.4,
+   "element": "fire",
+   "affinity": "yu",
+   "cooldown": 2,
+   "effects": {},
+   "desc": "적 1명에게 위력 1.40 타격. (2AP · 대기 2턴)"
+  },
+  {
+   "id": "sk_awk_nadaeyong",
+   "name": "거북선 돌격",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.2,
+   "element": "fire",
+   "affinity": "yu",
+   "cooldown": 3,
+   "effects": {
+    "debuff": {
+     "def_pct": -0.15
+    },
+    "buff_turns": 2
+   },
+   "desc": "[각성] 거북선이 적진 한가운데로 돌격해 적 전체 타격(1.20) 및 2턴 방어 -15%. (3AP · 대기 3턴)"
   }
  ]
 }

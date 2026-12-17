@@ -4,20 +4,29 @@ extends RefCounted
 ## 그림이 없으면 null 을 돌려주고 FieldView 가 지금 흙길을 그린다. 규격은 docs/길_그림_지침.md
 
 const DIR := "res://assets/parallax/road/"
-const KINDS := {"highway": "관도", "dirt": "흙길", "grass": "수풀길", "forest": "숲길", "shore": "해안·강변길"}
+const KINDS := {"highway": "관도", "dirt": "흙길", "grass": "수풀길", "forest": "숲길", "sea": "해안길", "river": "강변길", "basalt": "현무암 돌길", "pass": "고갯길", "wall": "돌담길", "paddy": "논둑길"}
+const PASS_NODES := ["temple", "fort", "beacon", "stupa", "shrine"]
+const PADDY_REGIONS := ["MAP_02", "MAP_05", "MAP_06", "MAP_07", "MAP_08", "MAP_11", "MAP_12"]
+const JEJU := "MAP_17"
 
 var _variants := {}  ## 종류 -> 그림 목록
 var _segments := {}  ## 화면 조각 번호 -> 그림 (한 번 정하면 지나갈 때까지 유지)
 
 
-## 지금 걷는 곳의 길 종류
-static func kind_for(terrain: String, near_water: bool, node_type: String, season: int) -> String:
-	if near_water:
-		return "shore"
+## 지금 걷는 곳의 길 종류. water: "" · "sea" · "river"
+static func kind_for(terrain: String, water: String, node_type: String, season: int, region: String = "") -> String:
+	if water != "":
+		return water
+	if region == JEJU:
+		return "basalt"
 	if terrain == "mountain":
-		return "forest"
+		return "pass" if node_type in PASS_NODES else "forest"
 	if node_type == "city":
 		return "highway"
+	if node_type in ["town", "station"]:
+		return "wall"
+	if region in PADDY_REGIONS and (season == 1 or season == 2):
+		return "paddy"
 	return "grass" if season <= 1 else "dirt"
 
 

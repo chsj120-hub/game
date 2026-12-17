@@ -488,8 +488,8 @@ func companion_archetype(cid: String) -> String:
 		return "arch_monk"
 	if fam == "seon" or "도사" in nm or "도령" in nm or "신선" in nm or "선녀" in nm or "홍길동" in nm or "전우치" in nm:
 		return "arch_dosa"
-	if role == "tank" or "장군" in nm or "착호" in nm or "병" in nm or "포졸" in nm or "의병" in nm or "이순신" in nm or "권율" in nm or "남이" in nm or "김종서" in nm or "김유신" in nm or "계백" in nm or "을지문덕" in nm:
-		return "arch_warrior" if ("장" in nm or role == "attacker" or "유신" in nm or "순신" in nm or "권율" in nm or "종서" in nm) else "arch_guard"
+	if role == "tank" or "장군" in nm or "착호" in nm or "병" in nm or "포졸" in nm or "의병" in nm or "이순신" in nm or "어영담" in nm or "나대용" in nm or "권율" in nm or "남이" in nm or "김종서" in nm or "김유신" in nm or "계백" in nm or "을지문덕" in nm:
+		return "arch_warrior" if ("장" in nm or role == "attacker" or "유신" in nm or "순신" in nm or "영담" in nm or "대용" in nm or "권율" in nm or "종서" in nm) else "arch_guard"
 	if "상인" in nm or "보부상" in nm or "사공" in nm or "뱃사람" in nm or "거상" in nm or "임상옥" in nm:
 		return "arch_merchant"
 	if fam == "yu" or "유생" in nm or "선비" in nm or "학자" in nm or "이황" in nm or "이이" in nm or "정약용" in nm or "박지원" in nm or "김정희" in nm or "신숙주" in nm:

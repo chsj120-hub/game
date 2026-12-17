@@ -27,7 +27,7 @@ static func _fill_keeper(host, t: Dictionary) -> void:
 	who.size = Vector2(280, 350)
 	who.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	host.keeper.add_child(who)
-	var lines: Array = t["lines"]
+	var lines: Array = ShopShelf.lines_of(t, String(DataDB.get_row(GameState.current_node).get("type", "")))
 	var bubble = Button.new()
 	bubble.text = String(lines[host.keeper_line % lines.size()])
 	bubble.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

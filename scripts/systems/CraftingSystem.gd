@@ -26,7 +26,7 @@ static func known_recipes() -> Array:
 			if rs == "@capture_tools":
 				for t in DataDB.table("08_capture_tools.json", "tools"):
 					out.append({"id": t["id"], "name": t["name"], "kind": "capture", "output": t["id"],
-						"materials": t["craft"]["materials"], "book": bid, "facility": "", "min_rank": int(t["tier"])})
+						"materials": t["craft"]["materials"], "book": bid, "facility": String(t["craft"].get("facility", "")), "min_rank": int(t["tier"])})
 				continue
 			if rs == "@repair_life_gear":
 				out.append({"id": "@repair", "name": "행장 수선", "kind": "repair", "output": "", "book": bid,
@@ -81,7 +81,7 @@ static func _free_card(r: Dictionary) -> Dictionary:
 		return {}
 	if String(r.get("_sheet", "")) == "08_capture_tools.json:tools":
 		return {"id": r["id"], "name": r["name"], "kind": "capture", "output": r["id"], "book": "",
-			"materials": r.get("craft", {}).get("materials", []), "facility": "", "min_rank": int(r.get("tier", 1))}
+			"materials": r.get("craft", {}).get("materials", []), "facility": String(r.get("craft", {}).get("facility", "")), "min_rank": int(r.get("tier", 1))}
 	var c := _card(r, "")
 	return {} if c.get("materials", []).is_empty() else c
 
@@ -176,7 +176,8 @@ static func _card(r: Dictionary, bid: String) -> Dictionary:
 			c["materials"] = src_cr.get("materials", [])
 			c["min_rank"] = int(src_cr.get("min_rank", r.get("tier", 1)))
 			c["facility"] = String(src_cr.get("facility", "forge"))
-			c["minigame"] = "mg_forge"
+			if c["facility"] == "forge":  # 망치 미니게임은 대장간 물건만
+				c["minigame"] = "mg_forge"
 		"05_materials.json:materials":
 			var cr: Dictionary = r.get("craft", {})
 			c["kind"] = "material"
@@ -187,6 +188,7 @@ static func _card(r: Dictionary, bid: String) -> Dictionary:
 			c["kind"] = "tool"
 			c["materials"] = r.get("craft", {}).get("materials", [])
 			c["min_rank"] = int(r.get("min_rank", 1))
+			c["facility"] = String(r.get("craft", {}).get("facility", ""))
 		_:
 			c["kind"] = "etc"
 			c["materials"] = []
@@ -214,7 +216,7 @@ static func _has_campfire() -> bool:
 	return camp != "" and String(DataDB.get_row(camp).get("unlock_cooking", "")) == "campfire"
 
 
-const CRAFT_FACS := ["jumak", "forge", "forge_basic", "gongbang", "carpenter", "yakbang", "hyeminseo", "yakryeongsi", "restaurant"]
+const CRAFT_FACS := ["jumak", "forge", "forge_basic", "gongbang", "carpenter", "yakbang", "hyeminseo", "yakryeongsi", "restaurant", "temple"]
 const PHARMACY := ["yakbang", "hyeminseo", "yakryeongsi"]  ## 탕약·환약은 약방 계통에서만
 const WORKSHOP := ["gongbang", "carpenter"]  ## 지정 시설이 없는 도구·포획구·꾸러미를 만드는 곳
 
@@ -283,7 +285,7 @@ static func check(card: Dictionary) -> String:
 			return "주막 가마솥 또는 야영 모닥불(무쇠 노구솥) 필요"
 	elif card["kind"] == "medicine" and not PHARMACY.any(func(f): return _here_has(f)):
 		return "약방·혜민서·약령시에서만 조제"
-	elif not _here_has(String(card.get("facility", ""))):
+	elif not (String(card.get("facility", "")) in PHARMACY and PHARMACY.any(func(f): return _here_has(f))) and not _here_has(String(card.get("facility", ""))):
 		return "%s 이(가) 있는 곳에서만 제작" % FacilitySystem.name_of(String(card["facility"]))
 	if not gs.has_materials(card.get("materials", []), material_mult()):
 		return "재료 부족: " + materials_text(card.get("materials", []))
@@ -331,7 +333,7 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 	if card["kind"] in ["food", "medicine"]:
 		mod_note = _apply_quality_and_trait(card, plan, extra, out_id, qty)
 	elif card["kind"] == "forge":
-		mod_note = _apply_forge_mods(plan, extra, out_id, quality)
+		mod_note = _apply_forge_mods(plan, extra, out_id, quality if card.has("minigame") or card["kind"] == "mojak" else 0.5)
 	gs.add_item(out_id, qty)
 	_gain_craft_xp(card, out_id)
 	gs.note("제작 완료: %s%s%s" % [gs.item_display_name(out_id), " ×%d" % qty if qty > 1 else "", mod_note])

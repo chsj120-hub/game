@@ -69,7 +69,7 @@ func _run() -> void:
 		var sh = assets.companion_sheet(cid, "idle")
 		if arch != "" and tint.a > 0.0 and sh != null:
 			sheet_ok += 1
-	check(comps.size() == 78 and sheet_ok == 78, "동료 78명 전원 아키타입·팔레트·idle 시트 매핑 (%d/78)" % sheet_ok)
+	check(comps.size() == 79 and sheet_ok == 79, "동료 79명 전원 아키타입·팔레트·idle 시트 매핑 (%d/79)" % sheet_ok)
 
 	# 5. Main GameMode FSM 전환
 	check(int(main.game_mode) == int(main.GameMode.TITLE), "초기 타이틀 GameMode.TITLE 확인")

@@ -12,7 +12,7 @@ extends RefCounted
 const NPC_COLOR := {
 	"official": Color(0.35, 0.42, 0.62), "monk": Color(0.55, 0.45, 0.3), "elder": Color(0.5, 0.48, 0.42), "soldier": Color(0.55, 0.3, 0.28),
 	"merchant": Color(0.42, 0.52, 0.35), "shaman": Color(0.65, 0.3, 0.45), "scholar": Color(0.3, 0.45, 0.5), "fisher": Color(0.28, 0.45, 0.58),
-	"innkeeper": Color(0.62, 0.48, 0.3), "traveler": Color(0.45, 0.5, 0.45), "sejong_spirit": Color(0.78, 0.62, 0.22),
+	"innkeeper": Color(0.62, 0.48, 0.3), "traveler": Color(0.45, 0.5, 0.45), "sejong_spirit": Color(0.78, 0.62, 0.22), "yisunsin_spirit": Color(0.3, 0.45, 0.7),
 }
 
 

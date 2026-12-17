@@ -445,7 +445,7 @@ func _draw_terrain_road(canvas: Control) -> void:
 func _draw_road_strip(canvas: Control, terr: String, is_winter: bool) -> bool:
 	var scroll := _scroll()
 	var idx := int(floor(scroll / maxf(size.x, 1.0)))
-	var kind := RoadStrip.kind_for(terr, traveler != null and traveler.near_water, String(DataDB.get_row(GameState.current_node).get("type", "")), GameState.season())
+	var kind := RoadStrip.kind_for(terr, traveler.near_water if traveler else "", String(DataDB.get_row(GameState.current_node).get("type", "")), GameState.season(), GameState.current_region)
 	var first := _road.segment(idx, kind)
 	if first == null:
 		return false

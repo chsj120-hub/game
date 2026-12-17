@@ -9810,38 +9810,38 @@
     },
     "quest:q_cp_yisunsin": {
       "status": "edited",
-      "title": "동료 영입: 충무공 이순신",
+      "title": "동료 영입: 물길 귀신 어영담",
       "intro": {
-        "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+        "bg": "ND_08_TOWN_GWANGYANGHYEONCHISO",
         "lines": [
           {
             "who": "cp_yisunsin",
-            "text": "남해안 물길을 어지럽히는 왜구 잔당과 해적들이 백성들의 어선을 노리고 있소. 나주를 거쳐 전라좌수영 여수 진남관으로 집결해 바다를 함께 지키겠소?"
+            "text": "광양 앞바다 물길이라면 내 손바닥 같소. 하나 요즘 남해 포구마다 왜구 잔당이 숨어들어 어선을 노리니, 물길을 아는 이가 길을 열어야 하겠소. 거제를 거쳐 여수 진남관까지 함께 바다를 살펴 주겠소?"
           },
           {
             "who": "hero",
-            "text": "장군님의 뒤를 따라 여수 진남관과 남해 바다를 수호하겠습니다!"
+            "text": "어르신의 물길 지식이 있다면 든든하겠습니다. 함께 가겠습니다!"
           },
           {
             "who": "cp_yisunsin",
-            "text": "바다가 막히면 고기잡이 어민과 굶주리는 백성들이 가장 먼저 고통받소. 나주 영산창의 군량을 점검하고, 여수 진남관 앞바다의 위협을 함께 물리치겠소?",
+            "text": "물때를 모르고 노를 저으면 아무리 큰 배도 암초에 걸리오. 거제 포구에서 물때를 확인하고, 진남관 앞바다의 해적선을 몰아냅시다.",
             "role_type": "companion",
             "emotion": "determined",
             "reaction": {
               "sfx": "se_drum_soft",
               "anim": "nod",
-              "follow_up": "이순신 장군이 칼자루를 단단히 쥐며 남해 수평선을 응시한다."
+              "follow_up": "어영담이 소매를 걷고 손으로 조류의 방향을 짚어 보인다."
             }
           },
           {
             "who": "hero",
-            "text": "장군님과 함께라면 거친 파도 앞에서도 두렵지 않아요! 백성들의 뱃길을 지키는 일에 힘을 보태겠습니다!",
+            "text": "물길을 몰라 헤매는 어부들이 많다고 들었어요. 길잡이로서 어르신 곁에서 힘을 보탤게요!",
             "role_type": "hero",
             "emotion": "determined",
             "reaction": {
               "sfx": "se_chime",
               "anim": "nod",
-              "follow_up": "주인공이 결의에 찬 표정으로 장군 곁에 선다."
+              "follow_up": "주인공이 결의에 찬 표정으로 노장 곁에 선다."
             }
           }
         ],
@@ -9852,7 +9852,7 @@
         "choices": [
           {
             "id": "know",
-            "text": "〔사(史) 4〕 조수간만의 차와 학익진·일자진 해전 진법을 논한다.",
+            "text": "〔사(史) 4〕 남해의 조수간만과 물목 이름을 논한다.",
             "req": {
               "knowledge": {
                 "sa": 4
@@ -9864,11 +9864,11 @@
               },
               "flag": "choice:q_cp_yisunsin:know"
             },
-            "result": "이순신: 물때와 진법을 꿰뚫고 있으니 천군만마를 얻은 듯하오!"
+            "result": "어영담: 물목 이름까지 아시다니, 길잡이 노릇이 한결 수월하겠소!"
           },
           {
             "id": "pay",
-            "text": "〔엽전 150냥〕 수군 군량과 화약 보급 자금을 지원한다.",
+            "text": "〔엽전 150냥〕 어선 수리와 물때표 필사 비용을 보탠다.",
             "req": {
               "money": 150
             },
@@ -9879,23 +9879,23 @@
               },
               "flag": "choice:q_cp_yisunsin:pay"
             },
-            "result": "이순신: 백성을 위한 귀한 군자금, 헛되이 쓰지 않겠소."
+            "result": "어영담: 어민들의 배가 다시 뜨겠구려. 고맙소."
           },
           {
             "id": "plain",
-            "text": "검을 쥐고 선봉에 서겠다고 맹세한다.",
+            "text": "노를 잡고 뱃머리를 맡겠다고 나선다.",
             "effects": {
               "flag": "choice:q_cp_yisunsin:plain"
             },
-            "result": "이순신: 필사즉생의 각오로 나아갑시다!"
+            "result": "어영담: 그 기개라면 거친 물살도 두렵지 않겠소!"
           }
         ],
-        "scene_desc": "ND_17_CITY_JEJUMOKJEJUEUPSEONG 일대, 오랜 세월의 이야기와 사람들의 숨결이 겹쳐 흐르는 서사 무대",
+        "scene_desc": "ND_08_TOWN_GWANGYANGHYEONCHISO 포구, 늙은 길잡이가 물때를 짚으며 바다를 가리키는 장면",
         "dialogues": [
           {
             "who": "npc:elder:이야기 전승자",
             "role_type": "npc",
-            "text": "이 고을 노인들이 입에서 입으로 전해 온 충무공 이순신 사연을 들어 보시오. 세월이 흘러도 잊어선 안 될 뜻이 담겨 있구려.",
+            "text": "이 고을 노인들이 입에서 입으로 전해 온 남해 물길을 지킨 길잡이 사연을 들어 보시오. 세월이 흘러도 잊어선 안 될 뜻이 담겨 있구려.",
             "emotion": "warm",
             "reaction": {
               "sfx": "se_paper_rustle",
@@ -9905,7 +9905,7 @@
             "illust": {
               "needed": false,
               "illust_id": null,
-              "illust_prompt": "ND_17_CITY_JEJUMOKJEJUEUPSEONG에서 잊혀지려던 역사와 설화의 자취를 마주하는 감동적인 장면, 한국적 서사 일러스트"
+              "illust_prompt": "ND_08_TOWN_GWANGYANGHYEONCHISO에서 잊혀지려던 역사와 설화의 자취를 마주하는 감동적인 장면, 한국적 서사 일러스트"
             },
             "glossary_refs": [
               "유산"
@@ -9924,7 +9924,7 @@
             "illust": {
               "needed": false,
               "illust_id": null,
-              "illust_prompt": "ND_17_CITY_JEJUMOKJEJUEUPSEONG에서 사연을 새기며 나아가는 주인공"
+              "illust_prompt": "ND_08_TOWN_GWANGYANGHYEONCHISO에서 사연을 새기며 나아가는 주인공"
             },
             "glossary_refs": []
           }
@@ -9932,19 +9932,19 @@
       },
       "steps": [
         {
-          "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+          "bg": "ND_08_TOWN_GWANGYANGHYEONCHISO",
           "cast": [
             "hero"
           ],
           "lines": [
             {
               "who": "hero",
-              "text": "제주목에서 바다를 건너 전라도 나주로 향했습니다."
+              "text": "광양에서 어부들에게 물때를 물은 뒤 바다를 건너 거제로 향했습니다."
             }
           ]
         },
         {
-          "bg": "ND_08_CITY_NAJUMOK",
+          "bg": "ND_10_TOWN_GEOJEHYEONGISEONGGWAN",
           "cast": [
             "hero",
             "cp_yisunsin"
@@ -9952,7 +9952,7 @@
           "lines": [
             {
               "who": "cp_yisunsin",
-              "text": "나주 영산창의 군량과 무기를 점검했소. 이제 여수 좌수영으로 갑시다."
+              "text": "거제 포구의 물때와 암초를 살폈소. 이제 진남관 앞바다로 가서 해적선을 몰아냅시다."
             }
           ]
         },
@@ -9965,7 +9965,7 @@
           "lines": [
             {
               "who": "cp_yisunsin",
-              "text": "여수 진남관 앞바다의 해적들을 모두 물리쳤소! 이제 팔도의 바다와 육지를 함께 지킵시다."
+              "text": "진남관 앞바다의 해적선을 모두 몰아냈소! 이제 이 물길은 우리 것이오."
             }
           ]
         }
@@ -9975,7 +9975,18 @@
         "lines": [
           {
             "who": "cp_yisunsin",
-            "text": "백성이 있는 한 이 바다는 결코 무너지지 않소."
+            "text": "물길을 아는 것이 곧 길을 여는 일이오. 앞으로도 그대의 길잡이가 되겠소."
+          },
+          {
+            "who": "npc:yisunsin_spirit:이순신 장군의 영령",
+            "role_type": "npc",
+            "text": "어영담 현감, 그대가 짚은 물길이 내 함대를 여러 번 살렸소. 이제 이 길벗에게도 그 길을 일러 주시오.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "이순신 장군의 영령이 그윽한 눈빛으로 두 사람을 바라본다."
+            }
           },
           {
             "who": "narration",
@@ -9990,7 +10001,8 @@
         ],
         "cast": [
           "hero",
-          "cp_yisunsin"
+          "cp_yisunsin",
+          "npc:yisunsin_spirit:이순신 장군의 영령"
         ]
       },
       "heart_theme": "잊혀지려던 역사와 설화, 그리고 사람과 사람을 잇는 마음"
@@ -24777,27 +24789,25 @@
     },
     "quest:promo_cp_yisunsin_4": {
       "status": "edited",
-      "title": "[이순신] 4등급 승급 — 물때와 지형을 읽는 필승의 지략 · 억울한 누명과 백의종군의 눈물",
+      "title": "[어영담] 4등급 승급 — 옥포의 첫 물길 · 좁은 물목을 짚는 길잡이",
       "intro": {
         "bg": "ND_08_SCENIC_YEOSUJINNAMGWAN",
         "lines": [
           {
             "who": "cp_yisunsin",
-            "text": "싸움은 무모하게 힘만 겨루는 것이 아니오. 바람과 물때를 정확히 알고 학익진(학이 날개를 펼친 모양으로 적선을 감싸 안아 무찌르던 수군 진법)으로 빈틈없이 맞서야 병사 한 명이라도 더 살릴 수 있소!",
+            "text": "첫 출전이던 옥포 앞바다는 물목이 좁고 암초가 많았소. 내가 앞서 물길을 짚고 판옥선이 그 뒤를 따랐기에 한 척도 상하지 않았소. 길잡이의 손끝이 곧 함대의 목숨이오.",
             "role_type": "companion",
             "emotion": "serious",
             "reaction": {
               "sfx": "se_paper_rustle",
               "anim": "nod",
-              "follow_up": "이순신 장군이 지도 위 물길 흐름을 짚으며 차분히 설명한다."
+              "follow_up": "어영담이 지도 위 물목을 손끝으로 따라 그리며 차분히 설명한다."
             },
-            "glossary_refs": [
-              "학익진"
-            ]
+            "glossary_refs": []
           },
           {
             "who": "hero",
-            "text": "병사들의 목숨을 소중히 여기시기 때문에 이렇게 치밀하게 준비하시는군요. 저도 물때 기록을 함께 챙길게요!",
+            "text": "한 사람의 길잡이가 수많은 배의 목숨을 지킨 거군요. 저도 물때 기록을 함께 챙길게요!",
             "role_type": "hero",
             "emotion": "determined",
             "reaction": {
@@ -24818,15 +24828,15 @@
           "lines": [
             {
               "who": "hero",
-              "text": "(경치를 즐기던 유람객이 충무공 친필 장도 이야기를 들려준다)"
+              "text": "(진남관 마루에서 늙은 사공이 옛 물길 이야기를 들려준다)"
             },
             {
               "who": "npc:traveler:유람객 정씨",
-              "text": "충무공 친필 장도 소식이라면 남해로 가 보는 게 빠를 게요. 거기 사람들이 그 물건을 기억하오."
+              "text": "어영담 영감의 물때표라면 남해 포구에서 필사본을 봤다는 이가 있소."
             },
             {
               "who": "cp_yisunsin",
-              "text": "충무공 친필 장도를 쥔 손에 힘이 들어가는군. 다음은 남해요."
+              "text": "내 물때표가 아직 남아 있다니… 다음은 남해요."
             }
           ],
           "cast": [
@@ -24840,15 +24850,15 @@
           "lines": [
             {
               "who": "hero",
-              "text": "(마을 어귀 정자나무 아래서 충무공 친필 장도 이야기를 듣는다)"
+              "text": "(포구 정자나무 아래서 물때표 이야기를 듣는다)"
             },
             {
               "who": "npc:elder:촌로 강씨",
-              "text": "충무공 친필 장도를 찾으시는군요. 마침 서귀포 쪽에서 그 물건의 행방을 들었다는 이가 있었소."
+              "text": "물때표 말이오? 거제 기성관 쪽 늙은 뱃사람이 베껴 둔 것이 있다 하더이다."
             },
             {
               "who": "cp_yisunsin",
-              "text": "여기까지 온 것도 그대 덕이오. 서귀포로 갑시다."
+              "text": "그 뱃사람이 아직 노를 잡고 있다니 반갑구려. 거제로 갑시다."
             }
           ],
           "cast": [
@@ -24858,19 +24868,19 @@
           ]
         },
         {
-          "bg": "ND_17_TOWN_SEOGWIPO",
+          "bg": "ND_10_TOWN_GEOJEHYEONGISEONGGWAN",
           "lines": [
             {
               "who": "npc:elder:촌로 고씨",
-              "text": "예사 손님이 아니신 줄 한눈에 알아봤소. 이순신님이 벼려 온 기량을 여기서 보여 주실 차례요."
+              "text": "예사 길잡이가 아니신 줄 한눈에 알아봤소. 어영담 영감의 눈썰미를 여기서 보여 주시오."
             },
             {
               "who": "cp_yisunsin",
-              "text": "말이 아니라 솜씨로 대답하겠소! 충무공 친필 장도를 단단히 쥐었으니 어떤 시험이든 정면으로 받겠소."
+              "text": "말이 아니라 눈썰미로 대답하겠소! 물목과 암초를 짚어 낼 테니 보시오."
             },
             {
               "who": "hero",
-              "text": "이순신이 시험을 치르는 동안 무엇을 도울까?"
+              "text": "어영담이 물길을 짚는 동안 무엇을 도울까?"
             }
           ],
           "cast": [
@@ -24892,7 +24902,7 @@
                   "sa": 100
                 }
               },
-              "result": "이순신: 그대의 한마디에 막힌 곳이 뚫렸소."
+              "result": "어영담: 그대의 한마디에 막힌 곳이 뚫렸소."
             },
             {
               "id": "pay",
@@ -24907,63 +24917,63 @@
                 },
                 "flag": "paid:promo_cp_yisunsin_4"
               },
-              "result": "이순신: 이 재료라면 제대로 해낼 수 있겠소."
+              "result": "어영담: 이 재료라면 제대로 해낼 수 있겠소."
             },
             {
               "id": "plain",
               "text": "묵묵히 지켜보며 믿는다",
               "req": {},
               "effects": {},
-              "result": "이순신: 믿어 주는 이가 있으니 두렵지 않소."
+              "result": "어영담: 믿어 주는 이가 있으니 두렵지 않소."
             }
           ]
         }
       ],
       "outro": {
-        "bg": "ND_17_TOWN_SEOGWIPO",
+        "bg": "ND_10_TOWN_GEOJEHYEONGISEONGGWAN",
         "lines": [
           {
             "who": "cp_yisunsin",
-            "text": "억울하고 가슴이 찢어지는 일도 많았소. 하지만 내가 멈추면 죄 없는 백성들이 쓰러지니, 벼슬이 없어도 나라를 지키는 발걸음은 멈출 수 없소이다.",
+            "text": "옥포에서 첫 승리를 거둔 뒤에도 물길을 한 번 더 짚으며 뱃길을 지켰소. 늙은 몸이라도 물때만큼은 놓치지 않겠소.",
             "role_type": "companion",
             "emotion": "serious",
             "reaction": {
               "sfx": "se_breath_in",
               "anim": "nod",
-              "follow_up": "이순신 장군이 빗물을 닦으며 흔들림 없는 눈빛으로 앞을 본다."
+              "follow_up": "어영담이 잔잔한 포구 물결을 보며 흔들림 없는 눈빛으로 고개를 끄덕인다."
             }
           },
           {
             "who": "hero",
-            "text": "어떤 시련 속에서도 백성을 먼저 떠올리시는 그 마음이 정말 숭고해요. 제가 곁에서 끝까지 함께 걷겠습니다!",
+            "text": "연세가 드셔도 끝까지 길잡이 일을 놓지 않으시는 모습이 존경스러워요. 제가 곁에서 함께하겠습니다!",
             "role_type": "hero",
             "emotion": "warm",
             "reaction": {
               "sfx": "se_chime",
               "anim": "nod",
-              "follow_up": "주인공이 장군의 곁을 지키며 단단히 말한다."
+              "follow_up": "주인공이 노장의 곁을 지키며 단단히 말한다."
             }
           },
           {
             "who": "narration",
             "role_type": "narration",
-            "text": "군막 앞 기둥에, 밤늦도록 작전을 짜는 장군을 위해 수군 병졸이 걸어 둔 밝은 초롱이 놓여 있다.",
+            "text": "뱃전 선반에, 물때를 기록하던 길잡이를 위해 사공들이 얹어 둔 밝은 등롱이 놓여 있다.",
             "emotion": "warm",
             "reaction": {
               "sfx": "se_paper_rustle",
-              "follow_up": "말없이 남은 감사 — 기름을 가득 채운 작은 종이 초롱"
+              "follow_up": "말없이 남은 감사 — 기름을 가득 채운 작은 등롱"
             }
           },
           {
             "who": "narration",
             "role_type": "narration",
-            "text": "(말없이 놓인 소품) 병사들의 생명을 아껴 주는 지휘관에게 보내는 부하들의 깊은 신뢰.",
+            "text": "(말없이 놓인 소품) 길을 열어 주는 이에게 보내는 사공들의 깊은 신뢰.",
             "emotion": "warm"
           },
           {
             "who": "narration",
             "role_type": "narration",
-            "text": "주막 툇마루 위에, 백의종군 행렬을 눈물로 배웅하던 고을 아낙이 남긴 주먹밥과 새 짚신이 놓여 있다.",
+            "text": "포구 주막 툇마루 위에, 물때를 물으러 온 어부가 남긴 주먹밥과 새 짚신이 놓여 있다.",
             "emotion": "warm",
             "reaction": {
               "sfx": "se_paper_rustle",
@@ -24973,7 +24983,7 @@
           {
             "who": "narration",
             "role_type": "narration",
-            "text": "(말없이 놓인 소품) 모진 시련 속에서도 다시 길을 나선 장군을 응원하는 백성들의 눈물 어린 정성.",
+            "text": "(말없이 놓인 소품) 물길을 일러 준 노장에게 보내는 어민들의 따뜻한 정성.",
             "emotion": "warm"
           }
         ],
@@ -24985,30 +24995,30 @@
     },
     "quest:promo_cp_yisunsin_5": {
       "status": "edited",
-      "title": "[이순신] 5등급 승급 — 열두 척의 배와 이름 없는 사공들의 노 · 백성이 있는 한 무너지지 않는 바다",
+      "title": "[어영담] 5등급 승급 — 견내량의 유인과 학익진 · 물길 귀신의 마지막 길안내",
       "intro": {
         "bg": "ND_08_SCENIC_YEOSUJINNAMGWAN",
         "lines": [
           {
             "who": "cp_yisunsin",
-            "text": "신에게는 아직 열두 척의 배가 있고, 무엇보다 두려움을 이겨 내고 함께 노를 저어 준 백성들이 있소! 필사즉생의 각오로 이 바다를 지켜 냅시다!",
+            "text": "한산 앞바다 견내량은 좁고 암초가 많아 큰 배가 싸울 곳이 못 되었소. 적을 넓은 바다로 끌어낼 길잡이 노릇이 내 몫이었지. 물길 한 줄기가 곧 승패였소.",
             "role_type": "companion",
             "emotion": "determined",
             "reaction": {
               "sfx": "se_drum_soft",
               "anim": "nod",
-              "follow_up": "이순신 장군이 뱃머리에서 힘차게 외치자 수군과 사공들이 일제히 함성을 올린다."
+              "follow_up": "어영담이 지도 위 견내량 물목을 손끝으로 따라 그리며 낮게 말한다."
             }
           },
           {
             "who": "hero",
-            "text": "장군님과 백성들이 하나가 되니 거센 물살마저 우리 편이 된 것 같아요!",
+            "text": "좁은 물목에서 적을 넓은 바다로 끌어내신 거군요. 그 길을 저도 끝까지 따라가 볼게요!",
             "role_type": "hero",
             "emotion": "warm",
             "reaction": {
               "sfx": "se_chime",
               "anim": "nod",
-              "follow_up": "주인공이 힘차게 노를 저으며 외친다."
+              "follow_up": "주인공이 지도에 물목을 표시하며 힘차게 말한다."
             }
           }
         ],
@@ -25023,15 +25033,15 @@
           "lines": [
             {
               "who": "hero",
-              "text": "(바위에 새겨진 옛 시에서 충무공 친필 장도의 단서를 읽는다)"
+              "text": "(바위에 새겨진 옛 물때 눈금을 읽는다)"
             },
             {
               "who": "npc:traveler:유람객 이씨",
-              "text": "아, 충무공 친필 장도라고 하셨소? 얼마 전 차귀도 해역 침몰선 해저 청자로 지나가던 길손이 거기서 자취를 보았다더구려."
+              "text": "견내량 물목 이야기라면 거제 기성관의 늙은 어부가 그날 물때를 기억한다더이다."
             },
             {
               "who": "cp_yisunsin",
-              "text": "옛일이 떠오르는구려. 차귀도 해역 침몰선 해저 청자에서 매듭을 지어야겠소."
+              "text": "그날의 물때를 기억하는 이가 있다니… 거제로 갑시다."
             }
           ],
           "cast": [
@@ -25041,19 +25051,19 @@
           ]
         },
         {
-          "bg": "ND_17_WRECK_CHAGWIDOHAEYEOKCHIMMOLSEONHAEJEOCHEONGJA",
+          "bg": "ND_10_TOWN_GEOJEHYEONGISEONGGWAN",
           "lines": [
             {
               "who": "hero",
-              "text": "(어부가 그물을 손질하며 충무공 친필 장도 이야기를 꺼낸다)"
+              "text": "(어부가 그물을 손질하며 한산 앞바다 이야기를 꺼낸다)"
             },
             {
               "who": "npc:fisher:어부 황씨",
-              "text": "내가 직접 보진 못했지만, 문산포구에 사는 늙은이가 충무공 친필 장도 이야기를 줄줄 꿰고 있다 하더군."
+              "text": "견내량에서 적을 끌어낸 날 얘기라면 통영 세병관 쪽 어른이 더 잘 아시오."
             },
             {
               "who": "cp_yisunsin",
-              "text": "충무공 친필 장도를 쥔 손에 힘이 들어가는군. 다음은 문산포구요."
+              "text": "통영이라… 그곳에서 더 들어 봅시다."
             }
           ],
           "cast": [
@@ -25063,19 +25073,19 @@
           ]
         },
         {
-          "bg": "ND_01_TOWN_MUNSANPOGU",
+          "bg": "ND_10_SCENIC_TONGYEONGSEBYEONGGWAN",
           "lines": [
             {
               "who": "hero",
-              "text": "(촌로의 사랑방에서 충무공 친필 장도의 옛일을 묻는다)"
+              "text": "(촌로의 사랑방에서 한산도 승전 이야기를 묻는다)"
             },
             {
               "who": "npc:elder:촌로 송씨",
-              "text": "충무공 친필 장도는 흔한 물건이 아닌데… 명량 울돌목 장터나 고을 어른들께 물으면 단서가 나올 게요."
+              "text": "그날의 승전보는 한양까지 올라갔다 하오. 장계가 올라간 길을 따라가 보시오."
             },
             {
               "who": "cp_yisunsin",
-              "text": "여기까지 온 것도 그대 덕이오. 명량 울돌목으로 갑시다."
+              "text": "한양이라… 여기까지 온 것도 그대 덕이오. 경조로 갑시다."
             }
           ],
           "cast": [
@@ -25085,19 +25095,19 @@
           ]
         },
         {
-          "bg": "ND_08_WRECK_MYEONGRYANGULDOLMOK",
+          "bg": "ND_02_CITY_HANYANGGYEONGJO",
           "lines": [
             {
               "who": "npc:fisher:어부 전씨",
-              "text": "먼 길 오시느라 수고 많으셨소. 이 자리에서는 오직 이순신님의 진짜 솜씨와 마음가짐만 봅니다."
+              "text": "먼 길 오시느라 수고 많으셨소. 이 자리에서는 오직 어영담 영감의 물길 눈썰미와 마음가짐만 봅니다."
             },
             {
               "who": "cp_yisunsin",
-              "text": "망설일 것 없소. 전장과 험한 길에서 몸으로 익힌 기량을 충무공 친필 장도와 함께 전부 쏟아붓겠소."
+              "text": "망설일 것 없소. 평생 물길에서 익힌 눈썰미를 전부 내놓겠소."
             },
             {
               "who": "hero",
-              "text": "이순신이 시험을 치르는 동안 무엇을 도울까?"
+              "text": "어영담이 시험을 치르는 동안 무엇을 도울까?"
             }
           ],
           "cast": [
@@ -25119,7 +25129,7 @@
                   "sa": 125
                 }
               },
-              "result": "이순신: 그대의 한마디에 막힌 곳이 뚫렸소."
+              "result": "어영담: 그대의 한마디에 막힌 곳이 뚫렸소."
             },
             {
               "id": "pay",
@@ -25134,52 +25144,52 @@
                 },
                 "flag": "paid:promo_cp_yisunsin_5"
               },
-              "result": "이순신: 이 재료라면 제대로 해낼 수 있겠소."
+              "result": "어영담: 이 재료라면 제대로 해낼 수 있겠소."
             },
             {
               "id": "plain",
               "text": "묵묵히 지켜보며 믿는다",
               "req": {},
               "effects": {},
-              "result": "이순신: 믿어 주는 이가 있으니 두렵지 않소."
+              "result": "어영담: 믿어 주는 이가 있으니 두렵지 않소."
             }
           ]
         }
       ],
       "outro": {
-        "bg": "ND_08_WRECK_MYEONGRYANGULDOLMOK",
+        "bg": "ND_02_CITY_HANYANGGYEONGJO",
         "lines": [
           {
             "who": "cp_yisunsin",
-            "text": "이 바다는 내 혼자 힘으로 지킨 것이 아니오. 묵묵히 노를 젓고 곡식을 날라 준 이름 없는 백성들이 있었기에 이 나라가 살아남았소. 백성이 있는 한 이 바다는 결코 무너지지 않소!",
+            "text": "큰 싸움은 장수 혼자 이기는 것이 아니오. 물길을 짚는 이, 노를 젓는 이, 불을 밝히는 이가 하나로 움직여야 이기오. 나는 길잡이로서 할 일을 다했으니 여한이 없소.",
             "role_type": "companion",
             "emotion": "warm",
             "reaction": {
               "sfx": "se_chime",
               "anim": "nod",
-              "follow_up": "이순신 장군이 잔잔해진 남해 수평선을 바라보며 묵직한 미소를 짓는다."
+              "follow_up": "어영담이 먼 남쪽 바다 쪽을 바라보며 고개를 끄덕인다."
             },
             "illust": {
               "needed": true,
               "illust_id": "ill_cp_yisunsin_t5_hl",
-              "illust_prompt": "아침 햇살 아래 잔잔해진 남해 바다와 어민들의 배를 바라보며 묵직한 미소를 짓는 충무공 이순신, 감동 일러스트"
+              "illust_prompt": "아침 햇살 아래 잔잔해진 남해 바다와 어민들의 배를 바라보며 묵직한 미소를 짓는 노련한 길잡이 어영담, 감동 일러스트"
             }
           },
           {
             "who": "hero",
-            "text": "장군님과 백성들이 함께 지킨 이 평화로운 바다를 오래오래 기억하겠습니다!",
+            "text": "길잡이의 눈썰미가 함대의 길을 열었다는 것을 오래오래 기억하겠습니다!",
             "role_type": "hero",
             "emotion": "warm",
             "reaction": {
               "sfx": "se_chime",
               "anim": "nod",
-              "follow_up": "주인공이 공손히 예를 올리며 푸른 바다를 바라본다."
+              "follow_up": "주인공이 공손히 예를 올리며 남쪽 바다를 바라본다."
             }
           },
           {
             "who": "narration",
             "role_type": "narration",
-            "text": "나룻배 뱃머리에, 밤새 노를 저으며 서로의 손을 아끼던 사공들이 남긴 삼베 천이 놓여 있다.",
+            "text": "여관 마루에, 밤새 물길을 일러 준 노장을 위해 남쪽에서 올라온 사공들이 접어 둔 삼베 천이 놓여 있다.",
             "emotion": "warm",
             "reaction": {
               "sfx": "se_paper_rustle",
@@ -25189,23 +25199,23 @@
           {
             "who": "narration",
             "role_type": "narration",
-            "text": "(말없이 놓인 소품) 장군과 함께 바다를 지켜 낸 이름 없는 백성들의 연대와 자부심.",
+            "text": "(말없이 놓인 소품) 길을 일러 준 이를 잊지 않는 사공들의 연대와 자부심.",
             "emotion": "warm"
           },
           {
             "who": "narration",
             "role_type": "narration",
-            "text": "진남관 툇마루 위에, 바닷가 아이와 사공이 정성껏 적어 둔 한지 편지 한 장이 놓여 있다.",
+            "text": "경조 여관 툇마루 위에, 남쪽 포구 아이가 정성껏 적어 보낸 한지 편지 한 장이 놓여 있다.",
             "emotion": "warm",
             "reaction": {
               "sfx": "se_paper_rustle",
-              "follow_up": "말없이 남은 감사 — 포구 아이와 사공이 함께 보낸 감사 편지"
+              "follow_up": "말없이 남은 감사 — 포구 아이가 보낸 감사 편지"
             }
           },
           {
             "who": "narration",
             "role_type": "narration",
-            "text": "「장군님께. 장군님과 우리 아버지가 함께 지켜 주신 바다에서 오늘도 무사히 고기를 잡았습니다. 늘 고맙습니다!」",
+            "text": "「영감님께. 영감님이 짚어 주신 물길로 오늘도 무사히 고기를 잡았습니다. 늘 고맙습니다!」",
             "emotion": "warm"
           }
         ],
@@ -81293,9 +81303,9 @@
     },
     "quest:q_bond_cp_yisunsin": {
       "status": "edited",
-      "title": "【인연】 이순신 — 충무공 친필 장도",
+      "title": "【인연】 어영담 — 물때표",
       "intro": {
-        "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+        "bg": "ND_08_TOWN_GWANGYANGHYEONCHISO",
         "cast": [
           "hero",
           "cp_yisunsin"
@@ -81303,17 +81313,17 @@
         "lines": [
           {
             "who": "cp_yisunsin",
-            "text": "한산도와 명량에서 갈고닦은 학익진 비책을 그대에게만큼은 숨김없이 일러 주고 싶소."
+            "text": "남해 물때와 물목을 적어 둔 내 물때표를 그대에게만큼은 숨김없이 보여 주고 싶소."
           },
           {
             "who": "hero",
-            "text": "기꺼이 동행하겠습니다. 제주목 제주읍성에서 제주 사라봉 봉수까지 그 사연의 끝을 함께 보죠."
+            "text": "기꺼이 동행하겠습니다. 광양현 치소에서 여수 돌산 봉수까지 물때표의 사연을 함께 확인하죠."
           }
         ]
       },
       "steps": [
         {
-          "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+          "bg": "ND_08_TOWN_GWANGYANGHYEONCHISO",
           "cast": [
             "hero",
             "cp_yisunsin"
@@ -81321,16 +81331,16 @@
           "lines": [
             {
               "who": "cp_yisunsin",
-              "text": "진영의 각도와 조류 흐름을 함께 짚어 보며 무너진 대열을 세우는 연습을 합니다."
+              "text": "조류가 들고 나는 시각과 암초 자리를 함께 짚어 보며 물때표를 맞춰 봅시다."
             },
             {
               "who": "hero",
-              "text": "제주목 제주읍성에서 옛 단서를 확인했습니다. 이제 제주 사라봉 봉수로 향해 보시죠."
+              "text": "광양현 치소에서 옛 기록을 확인했습니다. 이제 여수 돌산 봉수로 향해 보시죠."
             }
           ]
         },
         {
-          "bg": "ND_17_BEACON_JEJUSARABONGBONGSU",
+          "bg": "ND_08_BEACON_YEOSUDOLSANBONGSU",
           "cast": [
             "hero",
             "cp_yisunsin"
@@ -81338,7 +81348,7 @@
           "lines": [
             {
               "who": "cp_yisunsin",
-              "text": "장도 끝에 담긴 결의를 확인하며 서로의 빈틈을 맡길 수 있는 전우로 거듭납니다."
+              "text": "물때표 끝에 적힌 이름 하나하나가 모두 이 바다를 함께 지킨 사람들이오. 그대 이름도 적어 넣겠소."
             },
             {
               "who": "hero",
@@ -81353,7 +81363,7 @@
         }
       ],
       "outro": {
-        "bg": "ND_17_BEACON_JEJUSARABONGBONGSU",
+        "bg": "ND_08_BEACON_YEOSUDOLSANBONGSU",
         "cast": [
           "hero",
           "cp_yisunsin"
@@ -81361,11 +81371,11 @@
         "lines": [
           {
             "who": "cp_yisunsin",
-            "text": "이제 내 장도 끝에는 그대의 이름이 함께 있소. 바다든 육지든 끝까지 함께 싸웁시다!"
+            "text": "이제 내 물때표 끝에는 그대의 이름이 함께 있소. 바다든 뭍이든 길은 내가 열겠소!"
           },
           {
             "who": "hero",
-            "text": "이순신의 유물이 각성하고 깊은 인연(친밀도 +25)이 맺어졌습니다!"
+            "text": "어영담의 물때표가 각성하고 깊은 인연(친밀도 +25)이 맺어졌습니다!"
           }
         ]
       }
@@ -94084,6 +94094,722 @@
           {
             "who": "hero",
             "text": "박연의 유물이 각성하고 깊은 인연(친밀도 +25)이 맺어졌습니다!"
+          }
+        ]
+      }
+    },
+    "quest:q_cp_nadaeyong": {
+      "status": "edited",
+      "title": "동료 영입: 거북선의 손 나대용",
+      "intro": {
+        "bg": "ND_08_CITY_NAJUMOK",
+        "lines": [
+          {
+            "who": "cp_nadaeyong",
+            "text": "나주 영산창의 목재와 쇠를 모아 전라좌수영 선소로 가는 길이오. 판옥선을 돌격선으로 고치는 일에 손이 모자라니, 도와주겠소?"
+          },
+          {
+            "who": "hero",
+            "text": "배를 만드는 일이라면 힘을 보태겠습니다!"
+          },
+          {
+            "who": "cp_nadaeyong",
+            "text": "배는 못 하나, 널판 한 장이 목숨을 가르오. 여수 좌수영 선소에서 거북선 뼈대를 맞추고, 거제 포구에서 시험 항해를 해 봅시다.",
+            "role_type": "companion",
+            "emotion": "determined",
+            "reaction": {
+              "sfx": "se_drum_soft",
+              "anim": "nod",
+              "follow_up": "나대용이 소매를 걷고 널판의 결을 손바닥으로 쓸어 보인다."
+            }
+          },
+          {
+            "who": "hero",
+            "text": "널판 한 장이 곧 목숨이라는 말씀이 마음에 남아요. 함께 만들어 보겠습니다!",
+            "role_type": "hero",
+            "emotion": "determined",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "주인공이 결의에 찬 표정으로 나대용 곁에 선다."
+            }
+          }
+        ],
+        "cast": [
+          "hero",
+          "cp_nadaeyong"
+        ],
+        "choices": [
+          {
+            "id": "know",
+            "text": "〔공(工) 4〕 판옥선과 돌격선의 구조, 철갑과 총통 배치를 논한다.",
+            "req": {
+              "knowledge": {
+                "gong": 4
+              }
+            },
+            "effects": {
+              "knowledge_xp": {
+                "gong": 60
+              },
+              "flag": "choice:q_cp_nadaeyong:know"
+            },
+            "result": "나대용: 배의 뼈대를 아시는 분이구려! 일이 한결 빠르겠소."
+          },
+          {
+            "id": "pay",
+            "text": "〔엽전 150냥〕 목재와 쇠못 값을 보탠다.",
+            "req": {
+              "money": 150
+            },
+            "effects": {
+              "money": -150,
+              "knowledge_xp": {
+                "yu": 35
+              },
+              "flag": "choice:q_cp_nadaeyong:pay"
+            },
+            "result": "나대용: 좋은 목재라면 배가 오래 가겠소. 고맙소."
+          },
+          {
+            "id": "plain",
+            "text": "망치를 들고 널판 박는 일을 거들겠다고 나선다.",
+            "effects": {
+              "flag": "choice:q_cp_nadaeyong:plain"
+            },
+            "result": "나대용: 손이 거칠어도 믿음직하구려!"
+          }
+        ],
+        "scene_desc": "ND_08_CITY_NAJUMOK 영산창, 목재와 쇠못을 쌓은 수레 곁에서 설계 도면을 펼친 군관의 장면",
+        "dialogues": [
+          {
+            "who": "npc:elder:이야기 전승자",
+            "role_type": "npc",
+            "text": "이 고을 노인들이 입에서 입으로 전해 온 남해에서 배를 지어 온 목수들의 사연을 들어 보시오. 세월이 흘러도 잊어선 안 될 뜻이 담겨 있구려.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod",
+              "follow_up": "전승자가 오래된 사연과 자취를 조용히 들려준다."
+            },
+            "illust": {
+              "needed": false,
+              "illust_id": null,
+              "illust_prompt": "ND_17_CITY_JEJUMOKJEJUEUPSEONG에서 잊혀지려던 역사와 설화의 자취를 마주하는 감동적인 장면, 한국적 서사 일러스트"
+            },
+            "glossary_refs": [
+              "유산"
+            ]
+          },
+          {
+            "who": "hero",
+            "role_type": "hero",
+            "text": "오래된 이야기 속에 담긴 사람들의 마음을 놓치지 않고 잘 새길게요. 한 걸음씩 차근차근 따라가 보겠습니다!",
+            "emotion": "determined",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "smile",
+              "follow_up": "주인공이 따뜻한 마음으로 다음 걸음을 내딛는다."
+            },
+            "illust": {
+              "needed": false,
+              "illust_id": null,
+              "illust_prompt": "ND_17_CITY_JEJUMOKJEJUEUPSEONG에서 사연을 새기며 나아가는 주인공"
+            },
+            "glossary_refs": []
+          }
+        ]
+      },
+      "steps": [
+        {
+          "bg": "ND_08_CITY_NAJUMOK",
+          "cast": [
+            "hero"
+          ],
+          "lines": [
+            {
+              "who": "hero",
+              "text": "나주 영산창에서 목재와 쇠못을 챙겨 여수로 향했습니다."
+            }
+          ]
+        },
+        {
+          "bg": "ND_08_FORT_YEOSUJWASUYEONG",
+          "cast": [
+            "hero",
+            "cp_nadaeyong"
+          ],
+          "lines": [
+            {
+              "who": "cp_nadaeyong",
+              "text": "좌수영 선소에서 거북선 뼈대를 맞췄소. 이제 거제로 가서 시험 항해를 합시다."
+            }
+          ]
+        },
+        {
+          "bg": "ND_10_TOWN_GEOJEHYEONGISEONGGWAN",
+          "cast": [
+            "hero",
+            "cp_nadaeyong"
+          ],
+          "lines": [
+            {
+              "who": "cp_nadaeyong",
+              "text": "시험 항해가 끝났소! 포를 쏴도 배가 흔들리지 않는구려. 이제 어디든 함께 나서 봅시다."
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "bg": "ND_10_TOWN_GEOJEHYEONGISEONGGWAN",
+        "lines": [
+          {
+            "who": "cp_nadaeyong",
+            "text": "배는 만드는 이의 마음을 닮소. 나는 군사들의 목숨을 싣는 배를 만들겠소."
+          },
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "헤어질 무렵 길가 돌담 위에, 이웃이 정성스레 포갠 작은 답례품이 반갑게 눈에 띈다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "follow_up": "말없이 남은 감사 — 오래된 돌이나 나무 곁에 놓인 작은 감사 소품"
+            }
+          }
+        ],
+        "cast": [
+          "hero",
+          "cp_nadaeyong"
+        ]
+      },
+      "heart_theme": "잊혀지려던 역사와 설화, 그리고 사람과 사람을 잇는 마음"
+    },
+    "quest:promo_cp_nadaeyong_4": {
+      "status": "edited",
+      "title": "[나대용] 4등급 승급 — 사천포의 총상 · 불에도 꺾이지 않는 거북 등껍질",
+      "intro": {
+        "bg": "ND_08_FORT_YEOSUJWASUYEONG",
+        "lines": [
+          {
+            "who": "cp_nadaeyong",
+            "text": "사천 앞바다에서 왜선과 맞붙다 어깨에 총탄을 맞았소. 쓰러져도 배는 지켜야 했지. 철판과 널판을 다시 덧대 돌격선을 더 단단히 고쳤소.",
+            "role_type": "companion",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod",
+              "follow_up": "나대용이 어깨를 한번 돌려 보이며 널판 위의 낡은 자국을 짚는다."
+            },
+            "glossary_refs": []
+          },
+          {
+            "who": "hero",
+            "text": "다친 몸으로도 배를 먼저 챙기셨군요. 저도 못과 널판을 함께 챙기겠습니다!",
+            "role_type": "hero",
+            "emotion": "determined",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "주인공이 작업대 위의 못과 널판을 가지런히 정리한다."
+            }
+          }
+        ],
+        "cast": [
+          "hero",
+          "cp_nadaeyong"
+        ]
+      },
+      "steps": [
+        {
+          "bg": "ND_08_FORT_YEOSUJWASUYEONG",
+          "lines": [
+            {
+              "who": "hero",
+              "text": "(선소에서 늙은 목수가 옛 거북선 이야기를 들려준다)"
+            },
+            {
+              "who": "npc:traveler:유람객 정씨",
+              "text": "나 군관의 거북선 도면이라면 통영 쪽 대장장이가 본 적이 있다 하오."
+            },
+            {
+              "who": "cp_nadaeyong",
+              "text": "그 도면이 아직 남아 있다니… 통영으로 갑시다."
+            }
+          ],
+          "cast": [
+            "hero",
+            "cp_nadaeyong",
+            "npc:traveler:유람객 정씨"
+          ]
+        },
+        {
+          "bg": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+          "lines": [
+            {
+              "who": "hero",
+              "text": "(대장간 앞에서 철판 이음새 이야기를 듣는다)"
+            },
+            {
+              "who": "npc:elder:촌로 강씨",
+              "text": "도면이라면 남해 포구 선소에 사본이 있다더이다."
+            },
+            {
+              "who": "cp_nadaeyong",
+              "text": "남해 선소라… 여기까지 온 것도 그대 덕이오."
+            }
+          ],
+          "cast": [
+            "hero",
+            "cp_nadaeyong",
+            "npc:elder:촌로 강씨"
+          ]
+        },
+        {
+          "bg": "ND_10_TOWN_NAMHAE",
+          "lines": [
+            {
+              "who": "npc:elder:촌로 고씨",
+              "text": "예사 목수가 아니신 줄 한눈에 알아봤소. 나 군관의 솜씨를 여기서 보여 주시오."
+            },
+            {
+              "who": "cp_nadaeyong",
+              "text": "말이 아니라 대패질로 대답하겠소! 이 널판 결을 맞춰 거북 등을 덮어 보이겠소."
+            },
+            {
+              "who": "hero",
+              "text": "나대용이 널판을 맞추는 동안 무엇을 도울까?"
+            }
+          ],
+          "cast": [
+            "hero",
+            "cp_nadaeyong",
+            "npc:elder:촌로 고씨"
+          ],
+          "choices": [
+            {
+              "id": "know",
+              "text": "〔공(工) 5〕 공(工)의 지식으로 곁에서 조언한다",
+              "req": {
+                "knowledge": {
+                  "gong": 5
+                }
+              },
+              "effects": {
+                "knowledge_xp": {
+                  "gong": 100
+                }
+              },
+              "result": "나대용: 그대의 한마디에 막힌 곳이 뚫렸소."
+            },
+            {
+              "id": "pay",
+              "text": "〔엽전 170냥〕 귀한 재료를 구해 건넨다",
+              "req": {
+                "money": 170
+              },
+              "effects": {
+                "money": -170,
+                "knowledge_xp": {
+                  "sang": 40
+                },
+                "flag": "paid:promo_cp_nadaeyong_4"
+              },
+              "result": "나대용: 이 재료라면 제대로 해낼 수 있겠소."
+            },
+            {
+              "id": "plain",
+              "text": "묵묵히 지켜보며 믿는다",
+              "req": {},
+              "effects": {},
+              "result": "나대용: 믿어 주는 이가 있으니 든든하오."
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "bg": "ND_10_TOWN_NAMHAE",
+        "lines": [
+          {
+            "who": "cp_nadaeyong",
+            "text": "몸은 다쳤어도 손은 멀쩡했소. 상처보다 배가 먼저였지. 그래서 아직도 대패를 놓지 못하오.",
+            "role_type": "companion",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_breath_in",
+              "anim": "nod",
+              "follow_up": "나대용이 거친 손바닥으로 널판을 쓸며 고개를 끄덕인다."
+            }
+          },
+          {
+            "who": "hero",
+            "text": "다치고도 배를 먼저 챙기는 그 마음이 정말 든든해요. 제가 곁에서 끝까지 함께 만들겠습니다!",
+            "role_type": "hero",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "주인공이 나대용의 곁에서 단단히 말한다."
+            }
+          },
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "선소 작업대 위에, 밤늦도록 배를 손보는 군관을 위해 목수들이 놓아 둔 밝은 등롱이 있다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "follow_up": "말없이 남은 감사 — 기름을 가득 채운 작은 등롱"
+            }
+          },
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "(말없이 놓인 소품) 함께 배를 만드는 이에게 보내는 목수들의 깊은 신뢰.",
+            "emotion": "warm"
+          },
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "선소 앞 주막 툇마루 위에, 다친 군관을 위해 이웃이 정성껏 짜 둔 새 짚신과 주먹밥이 놓여 있다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "follow_up": "말없이 남은 감사 — 따뜻한 보리밥 주먹밥과 짚신 한 켤레"
+            }
+          },
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "(말없이 놓인 소품) 다치고도 배를 먼저 챙긴 군관을 응원하는 사람들의 정성.",
+            "emotion": "warm"
+          }
+        ],
+        "cast": [
+          "hero",
+          "cp_nadaeyong"
+        ]
+      }
+    },
+    "quest:promo_cp_nadaeyong_5": {
+      "status": "edited",
+      "title": "[나대용] 5등급 승급 — 울돌목의 남은 배와 노량의 마지막 새벽 · 거북선을 지은 손",
+      "intro": {
+        "bg": "ND_08_SCENIC_YEOSUJINNAMGWAN",
+        "lines": [
+          {
+            "who": "cp_nadaeyong",
+            "text": "칠천량에서 대부분의 배를 잃고도, 남은 배를 손보아 울돌목에 섰소. 장군께서 함께 계시니 두려울 것이 없었지. 노량의 마지막 새벽까지, 나는 배와 사람을 잇는 일을 놓지 않았소.",
+            "role_type": "companion",
+            "emotion": "determined",
+            "reaction": {
+              "sfx": "se_drum_soft",
+              "anim": "nod",
+              "follow_up": "나대용이 거친 손으로 낡은 배의 널판을 쓰다듬으며 말한다."
+            }
+          },
+          {
+            "who": "hero",
+            "text": "남은 배를 한 척 한 척 살려 내신 그 마음을 따라가 볼게요!",
+            "role_type": "hero",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "주인공이 널판을 어깨에 메고 힘차게 걷는다."
+            }
+          }
+        ],
+        "cast": [
+          "hero",
+          "cp_nadaeyong"
+        ]
+      },
+      "steps": [
+        {
+          "bg": "ND_08_SCENIC_YEOSUJINNAMGWAN",
+          "lines": [
+            {
+              "who": "hero",
+              "text": "(진남관 툇마루에서 늙은 목수가 옛 배 이야기를 한다)"
+            },
+            {
+              "who": "npc:traveler:유람객 이씨",
+              "text": "울돌목 얘기라면 그 물목 근처 어부가 잘 아오. 배 손보던 군관 이야기도 전한다더이다."
+            },
+            {
+              "who": "cp_nadaeyong",
+              "text": "그때를 기억하는 이가 있구려. 울돌목으로 갑시다."
+            }
+          ],
+          "cast": [
+            "hero",
+            "cp_nadaeyong",
+            "npc:traveler:유람객 이씨"
+          ]
+        },
+        {
+          "bg": "ND_08_WRECK_MYEONGRYANGULDOLMOK",
+          "lines": [
+            {
+              "who": "hero",
+              "text": "(어부가 거센 물살을 가리키며 옛이야기를 꺼낸다)"
+            },
+            {
+              "who": "npc:fisher:어부 황씨",
+              "text": "그 물목에 배가 섰던 날 이야기를 남해 관음포 쪽에서 지금도 한다오."
+            },
+            {
+              "who": "cp_nadaeyong",
+              "text": "관음포… 노량의 마지막 새벽이오. 그곳으로 갑시다."
+            }
+          ],
+          "cast": [
+            "hero",
+            "cp_nadaeyong",
+            "npc:fisher:어부 황씨"
+          ]
+        },
+        {
+          "bg": "ND_10_SCENIC_NAMHAEGWANEUMPOICHUNGMUGONGJEONMOLYUHEOBI",
+          "lines": [
+            {
+              "who": "hero",
+              "text": "(유허비 앞에서 늙은 촌로가 옛 새벽의 이야기를 들려준다)"
+            },
+            {
+              "who": "npc:elder:촌로 송씨",
+              "text": "장군께서 마지막 새벽에 쓰러지신 곳이 여기요. 아산 고향의 어른들께 이 소식을 전해 주시구려."
+            },
+            {
+              "who": "cp_nadaeyong",
+              "text": "장군의 고향 아산으로 가야겠소. 여기까지 온 것도 그대 덕이오."
+            }
+          ],
+          "cast": [
+            "hero",
+            "cp_nadaeyong",
+            "npc:elder:촌로 송씨"
+          ]
+        },
+        {
+          "bg": "ND_06_TOWN_ASAN",
+          "lines": [
+            {
+              "who": "npc:fisher:어부 전씨",
+              "text": "먼 길 오시느라 수고 많으셨소. 이 자리에서는 오직 나 군관의 마지막 솜씨와 마음가짐만 봅니다."
+            },
+            {
+              "who": "cp_nadaeyong",
+              "text": "망설일 것 없소. 평생 배를 지은 손으로 마지막 일을 해내겠소."
+            },
+            {
+              "who": "hero",
+              "text": "나대용이 시험을 치르는 동안 무엇을 도울까?"
+            }
+          ],
+          "cast": [
+            "hero",
+            "cp_nadaeyong",
+            "npc:fisher:어부 전씨"
+          ],
+          "choices": [
+            {
+              "id": "know",
+              "text": "〔공(工) 6〕 공(工)의 지식으로 곁에서 조언한다",
+              "req": {
+                "knowledge": {
+                  "gong": 6
+                }
+              },
+              "effects": {
+                "knowledge_xp": {
+                  "gong": 125
+                }
+              },
+              "result": "나대용: 그대의 한마디에 막힌 곳이 뚫렸소."
+            },
+            {
+              "id": "pay",
+              "text": "〔엽전 350냥〕 귀한 재료를 구해 건넨다",
+              "req": {
+                "money": 350
+              },
+              "effects": {
+                "money": -350,
+                "knowledge_xp": {
+                  "sang": 50
+                },
+                "flag": "paid:promo_cp_nadaeyong_5"
+              },
+              "result": "나대용: 이 재료라면 제대로 해낼 수 있겠소."
+            },
+            {
+              "id": "plain",
+              "text": "묵묵히 지켜보며 믿는다",
+              "req": {},
+              "effects": {},
+              "result": "나대용: 믿어 주는 이가 있으니 든든하오."
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "bg": "ND_06_TOWN_ASAN",
+        "lines": [
+          {
+            "who": "cp_nadaeyong",
+            "text": "배를 짓는 손은 이름이 남지 않지만, 그 배에 탄 이들이 돌아오면 그걸로 족하오. 이름 없는 목수와 사공들이 있었기에 이 바다가 지켜졌소.",
+            "role_type": "companion",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "나대용이 잔잔해진 하늘을 바라보며 묵직한 미소를 짓는다."
+            },
+            "illust": {
+              "needed": true,
+              "illust_id": "ill_cp_nadaeyong_t5_hl",
+              "illust_prompt": "아침 햇살 아래 잔잔해진 남해 바다와 어민들의 배를 바라보며 묵직한 미소를 짓는 배를 지은 군관 나대용, 감동 일러스트"
+            }
+          },
+          {
+            "who": "npc:yisunsin_spirit:이순신 장군의 영령",
+            "role_type": "npc",
+            "text": "나 군관, 그대가 지은 배와 그대가 보살핀 사람들이 있었기에 이 바다를 지켰소. 진심으로 고맙소.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "이순신 장군의 영령이 그윽한 눈빛으로 두 사람을 바라본다."
+            }
+          },
+          {
+            "who": "hero",
+            "text": "장군님과 나 군관이 함께 지킨 바다를 오래오래 기억하겠습니다!",
+            "role_type": "hero",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "주인공이 공손히 예를 올리며 먼 남쪽 바다를 떠올린다."
+            }
+          },
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "현충사 마당 돌담 위에, 배를 짓던 목수들이 보낸 작은 나무 노 모형이 놓여 있다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "follow_up": "말없이 남은 감사 — 작은 나무 노 모형"
+            }
+          },
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "(말없이 놓인 소품) 장군과 함께 바다를 지켜 낸 이름 없는 목수와 사공들의 자부심.",
+            "emotion": "warm"
+          },
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "아산 주막 툇마루 위에, 바닷가 아이가 정성껏 적어 둔 한지 편지 한 장이 놓여 있다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "follow_up": "말없이 남은 감사 — 포구 아이가 보낸 감사 편지"
+            }
+          },
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "「나 군관님께. 군관님이 지으신 배 덕분에 우리 아버지가 살아 돌아오셨습니다. 늘 고맙습니다!」",
+            "emotion": "warm"
+          }
+        ],
+        "cast": [
+          "hero",
+          "cp_nadaeyong",
+          "npc:yisunsin_spirit:이순신 장군의 영령"
+        ]
+      }
+    },
+    "quest:q_bond_cp_nadaeyong": {
+      "status": "edited",
+      "title": "【인연】 나대용 — 거북선 설계 도면",
+      "intro": {
+        "bg": "ND_08_CITY_NAJUMOK",
+        "cast": [
+          "hero",
+          "cp_nadaeyong"
+        ],
+        "lines": [
+          {
+            "who": "cp_nadaeyong",
+            "text": "배를 지으며 그려 온 거북선 설계 도면을 그대에게만큼은 숨김없이 보여 주고 싶소."
+          },
+          {
+            "who": "hero",
+            "text": "기꺼이 동행하겠습니다. 나주목에서 여수 좌수영까지 도면의 사연을 함께 확인하죠."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "bg": "ND_08_CITY_NAJUMOK",
+          "cast": [
+            "hero",
+            "cp_nadaeyong"
+          ],
+          "lines": [
+            {
+              "who": "cp_nadaeyong",
+              "text": "널판 이음새와 철갑 못의 간격을 함께 짚어 보며 도면을 맞춰 봅시다."
+            },
+            {
+              "who": "hero",
+              "text": "나주목에서 옛 단서를 확인했습니다. 이제 여수 좌수영으로 향해 보시죠."
+            }
+          ]
+        },
+        {
+          "bg": "ND_08_FORT_YEOSUJWASUYEONG",
+          "cast": [
+            "hero",
+            "cp_nadaeyong"
+          ],
+          "lines": [
+            {
+              "who": "cp_nadaeyong",
+              "text": "도면 끝에 적힌 선소 목수들의 이름 하나하나가 이 배를 함께 지은 이들이오. 그대 이름도 적어 넣겠소."
+            },
+            {
+              "who": "hero",
+              "text": "이제는 말하지 않아도 서로의 마음을 알 것 같아요. 앞으로도 든든히 함께 걷겠습니다.",
+              "hero_variants": {
+                "merchant": "저처럼 낮은 처지의 사람 마음까지 깊이 헤아려 주셔서 감사해요. 이 정으로 백성들을 더 따뜻이 도울게요.",
+                "eosa": "사사로운 정을 넘어 백성과 나라를 위하는 대의로 맺은 신의니, 이 한 몸 다해 지켜 나가겠소.",
+                "dosa": "허허, 격식이나 신분 따위 집어치우고 마음이 통했으면 그만이지! 약한 사람들 도우며 신명 나게 가 봅시다."
+              }
+            }
+          ]
+        }
+      ],
+      "outro": {
+        "bg": "ND_08_FORT_YEOSUJWASUYEONG",
+        "cast": [
+          "hero",
+          "cp_nadaeyong"
+        ],
+        "lines": [
+          {
+            "who": "cp_nadaeyong",
+            "text": "이제 내 도면 끝에는 그대의 이름이 함께 있소. 바다든 뭍이든 배가 필요하면 말하시오!"
+          },
+          {
+            "who": "hero",
+            "text": "나대용의 거북선 설계 도면이 각성하고 깊은 인연(친밀도 +25)이 맺어졌습니다!"
           }
         ]
       }

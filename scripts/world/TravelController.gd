@@ -22,10 +22,11 @@ var pos: Vector2 = Vector2.ZERO  ## 권역 지도 좌표(국경 구간은 보간
 var walked_total: float = 0.0    ## 패럴랙스 스크롤용 누적 px
 var speed_now: float = 0.0
 var terrain_now: String = "road"
-var near_water := false  ## 바다·강 옆을 걷는 중(길 그림 고르기)
+var near_water := ""  ## 바다("sea")·강("river") 옆을 걷는 중(길 그림 고르기)
 var danger_now: float = 0.0
 var _mask_cache: Dictionary = {} ## region -> Image | null  ([P2] 최근 MASK_CACHE_MAX 권역만 — 4K Image 하나가 ~33MB)
 const MASK_CACHE_MAX := 3
+const SEA_REGIONS := ["MAP_01", "MAP_02", "MAP_03", "MAP_04", "MAP_06", "MAP_07", "MAP_08", "MAP_10", "MAP_12", "MAP_15", "MAP_16", "MAP_17"]  ## 바다에 닿는 권역
 var _last_mask_key := ""
 var _last_mask_terrain := ""
 var _last_mask_danger := 0.0
@@ -450,7 +451,7 @@ func _sample_mask(kind: String) -> void:
 		return
 	var c: Color = im.get_pixel(x, y)
 	var r := int(c.r8)
-	near_water = _water_around(im, x, y)
+	near_water = _water_kind(im, x, y, reg)
 	if r < 32:
 		terrain_now = "mountain"  # 통행불가 픽셀 위 간선은 험로로 취급(데이터 간선 우선)
 	elif r < 96:
@@ -464,10 +465,24 @@ func _sample_mask(kind: String) -> void:
 	_last_mask_terrain = terrain_now
 	_last_mask_danger = danger_now
 
-## 주변 몇 칸 안에 물이 있는가
-static func _water_around(im: Image, x: int, y: int) -> bool:
+## 주변에 물이 있으면 바다인지 강인지. 바닷가 권역에서 물이 넓게 퍼져 있으면 바다
+static func _water_kind(im: Image, x: int, y: int, reg: String) -> String:
+	var near := 0
 	for d in [Vector2i(-6, 0), Vector2i(6, 0), Vector2i(0, -6), Vector2i(0, 6), Vector2i(-4, -4), Vector2i(4, 4), Vector2i(-4, 4), Vector2i(4, -4)]:
-		var v: int = im.get_pixel(clampi(x + d.x, 0, im.get_width() - 1), clampi(y + d.y, 0, im.get_height() - 1)).r8
-		if v >= 32 and v < 96:
-			return true
-	return false
+		if _is_water(im, x + d.x, y + d.y):
+			near += 1
+	if near == 0:
+		return ""
+	if not (reg in SEA_REGIONS):
+		return "river"
+	var wide := 0
+	for gx in range(-3, 4):
+		for gy in range(-3, 4):
+			if _is_water(im, x + gx * 9, y + gy * 9):
+				wide += 1
+	return "sea" if wide >= 20 else "river"
+
+
+static func _is_water(im: Image, x: int, y: int) -> bool:
+	var v: int = im.get_pixel(clampi(x, 0, im.get_width() - 1), clampi(y, 0, im.get_height() - 1)).r8
+	return v >= 32 and v < 96
