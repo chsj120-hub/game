@@ -4,8 +4,18 @@ extends RefCounted
 
 
 
-static func open_craft(main) -> void:
+## place 를 주면 그곳 제작으로 열고, 비우면 마지막으로 연 곳에서 다시 연다
+static func open_craft(main, place: String = "") -> void:
+	var first_tip := ""
+	if place != "":
+		main.craft_place = place
+		if place != "camp" and not GameState.flags.has("tip_craft"):
+			GameState.flags["tip_craft"] = true
+			first_tip = "※ 제작은 주막·대장간·공방·약방 같은 시설이나 야영에서 하며, 그곳에서 만들 수 있는 것만 보입니다. 배운 제작법은 [≡ 메뉴 → 제작서]에서 볼 수 있습니다."
+			GameState.note(first_tip)
 	main._close_all_modals()
+	main.grid_modal.craft_place = main.craft_place
+	main.grid_modal.craft_tip = first_tip
 	main.grid_modal.open_craft(func(c: Dictionary):
 		main.grid_modal.close()
 		craft_item(main, c)
@@ -25,6 +35,19 @@ static func craft_item(main, card: Dictionary) -> void:
 		main.menu.show()
 		return
 	main._craft_go(card)
+
+
+## [≡ 메뉴 → 제작서]: 배운 제작법 보기(여기서는 만들지 않음)
+static func open_recipes(main) -> void:
+	var e := [{"text": "배운 제작법입니다. 만들기는 제작 시설이나 야영에서 합니다."}]
+	for c in CraftingSystem.known_recipes():
+		if c["kind"] == "unpack":
+			continue
+		e.append({"text": String(c["name"]), "hint": "%s · %s" % [CraftingSystem.place_text(c), CraftingSystem.materials_text(c.get("materials", []))], "disabled": true})
+	if e.size() == 1:
+		e.append({"text": "아직 배운 제작법이 없습니다."})
+	main.open_menu("제작서", e)
+	main.menu.show()
 
 
 static func open_upgrade(main) -> void:

@@ -116,7 +116,7 @@ static func _facility_action(host, fac: String, aid: String) -> void:
 			"save": gs.save_game()
 			"load":
 				gs.load_game()
-			"craft": host._open_craft()
+			"craft": host._open_craft(fac)
 			"upgrade": host._open_upgrade()
 			"barracks": host._open_party()
 			"outpost": host._open_outpost(fac)

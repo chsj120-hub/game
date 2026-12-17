@@ -36,6 +36,7 @@ var dlg: DialogueView = null   ## 재생 중인 대화(없으면 null)
 var title_active := false     ## [H8] 시작 화면이 떠 있는 동안 HUD·단축키 막음
 var city: CityView             ## 거점 화면(세일링 에라식 — 왼쪽 시설 메뉴, 시설마다 배경·사람이 바뀜)
 var toast_overlay: ToastOverlay
+var craft_place: String = ""  ## 마지막으로 제작을 연 곳
 var discovery_modal: DiscoveryCardModal
 var grid_modal: GridInventoryModal
 var ledger_modal: TradeLedgerModal
@@ -384,7 +385,7 @@ func _on_command(cmd: String) -> void:
 		"ledger": _open_ledger()
 		"event": _open_events()
 		"quest": _open_quests()
-		"craft": _open_craft()
+		"recipes": CraftModalBuilder.open_recipes(self)
 		"party": _open_party()
 		"knowledge": _open_knowledge()
 		"stop": traveler.stop("user")
@@ -653,8 +654,8 @@ func _open_bounties() -> void:
 	QuestMenu._open_bounties(self)
 
 
-func _open_craft() -> void:
-	CraftModalBuilder.open_craft(self)
+func _open_craft(place: String = "") -> void:
+	CraftModalBuilder.open_craft(self, place)
 
 
 func _craft(card: Dictionary) -> void:

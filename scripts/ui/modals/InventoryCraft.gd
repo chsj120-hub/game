@@ -35,10 +35,11 @@ static func _fill_craft(host) -> void:
 	var ready = []
 	var waiting = []
 	for c in CraftingSystem.known_recipes() + CraftingSystem.experiment_recipes():
-		(ready if CraftingSystem.check(c) == "" else waiting).append(c)
+		if CraftingSystem.made_at(c, host.craft_place):
+			(ready if CraftingSystem.check(c) == "" else waiting).append(c)
 	var cards = ready + waiting
 	host.empty_lbl.visible = cards.is_empty()
-	host.empty_lbl.text = "만들 수 있는 것이 없습니다. 비전서를 얻거나 재료를 모아 보세요."
+	host.empty_lbl.text = "여기서 만들 수 있는 것이 없습니다. 비전서를 얻거나 다른 제작 시설을 찾아보세요."
 	var by_id = {}
 	for c in cards:
 		by_id[String(c["id"])] = c
@@ -52,6 +53,8 @@ static func _fill_craft(host) -> void:
 			host.craft_sel = cid
 			host.extra_sel = ""
 			host.refresh(), cid == host.craft_sel, ok, not ok)
+	if host.craft_tip != "":
+		host._detail_text(host.craft_tip, Color(0.1, 0.25, 0.55), 17)
 	if host.craft_sel == "":
 		return
 	var card: Dictionary = by_id[host.craft_sel]

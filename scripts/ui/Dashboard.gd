@@ -10,7 +10,7 @@ signal command(cmd: String)
 ## 지도 버튼은 Main 이 이 창 오른쪽 끝(x 1612~)에 겹쳐 둔다.
 const ACTIONS := [["camp", "야영", "camp"], ["search", "탐색", "search"], ["gather", "채집", "gather"], ["hunt", "사냥", "hunt"], ["stop", "정지", "stop"], ["ff", "빨리", "fast"]]
 const QUICK := [["bag", "배낭", "bag"], ["quest", "퀘스트", "quest"], ["party", "동료·막사", "party"]]
-const MENU := [["here", "거점"], ["event", "이벤트"], ["ledger", "무역장부"], ["equip", "장착"], ["craft", "제작"], ["codex", "도감"], ["knowledge", "지식"], ["help", "도움말"], ["settings", "설정"]]
+const MENU := [["here", "거점"], ["event", "이벤트"], ["ledger", "무역장부"], ["equip", "장착"], ["recipes", "제작서"], ["codex", "도감"], ["knowledge", "지식"], ["help", "도움말"], ["settings", "설정"]]
 
 var status_box: RichTextLabel
 var title_label: RichTextLabel

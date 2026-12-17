@@ -214,6 +214,41 @@ static func _has_campfire() -> bool:
 	return camp != "" and String(DataDB.get_row(camp).get("unlock_cooking", "")) == "campfire"
 
 
+const CRAFT_FACS := ["jumak", "forge", "forge_basic", "gongbang", "carpenter", "yakbang", "hyeminseo", "yakryeongsi", "restaurant"]
+
+
+## 연 곳에서 다루는 제작인가. place: 시설 id · "camp"(야영) · "landmark"(명장 공방)
+static func made_at(card: Dictionary, place: String) -> bool:
+	if card["kind"] == "food":
+		var spots: Array = card.get("cook_at", [])
+		if place == "camp":
+			return "campfire" in spots
+		return "jumak_gamasot" in spots and place in ["jumak", "restaurant"]
+	var fac := String(card.get("facility", ""))
+	if fac == "":
+		return true
+	if place == "camp":
+		return false
+	if place == "landmark" or fac == place:
+		return true
+	if fac == "forge":
+		return place == "forge_basic"
+	return not (fac in CRAFT_FACS) and _here_has(fac)  # 장터 등 제작 버튼이 없는 곳 지정품
+
+
+## 제작서 목록에 적는 '만드는 곳'
+static func place_text(card: Dictionary) -> String:
+	if card["kind"] == "food":
+		var names := []
+		if "jumak_gamasot" in card.get("cook_at", []):
+			names.append("주막 가마솥")
+		if "campfire" in card.get("cook_at", []):
+			names.append("야영 모닥불")
+		return " · ".join(names)
+	var fac := String(card.get("facility", ""))
+	return "야영·제작 시설" if fac == "" else FacilitySystem.name_of(fac)
+
+
 static func check(card: Dictionary) -> String:
 	var gs := GameState
 	if card["kind"] != "mojak" and String(card.get("book", "")) != "" and not gs.has_item(String(card["book"])):
@@ -230,7 +265,7 @@ static func check(card: Dictionary) -> String:
 		if not ok:
 			return "주막 가마솥 또는 야영 모닥불(무쇠 노구솥) 필요"
 	elif not _here_has(String(card.get("facility", ""))):
-		return "%s 이(가) 있는 곳에서만 제작" % card["facility"]
+		return "%s 이(가) 있는 곳에서만 제작" % FacilitySystem.name_of(String(card["facility"]))
 	if not gs.has_materials(card.get("materials", []), material_mult()):
 		return "재료 부족: " + materials_text(card.get("materials", []))
 	return ""

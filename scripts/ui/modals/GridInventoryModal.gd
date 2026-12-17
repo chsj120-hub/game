@@ -181,6 +181,8 @@ func open_relic(fac: String) -> void:
 var craft_cb: Callable        ## 제작 단추가 눌리면 부른다(card)
 var craft_sel: String = ""     ## 다시 열 때 같은 것을 고른 채로
 var extra_sel: String = ""     ## 더 넣을 재료
+var craft_place: String = ""   ## 시설 id · camp · landmark
+var craft_tip: String = ""     ## 처음 한 번 보여 주는 안내
 
 
 func open_craft(cb: Callable) -> void:

@@ -210,7 +210,7 @@ func _run() -> void:
 
 	# 4. 요리 (콩나물국밥)
 	main._close_menu()
-	main._on_command("craft")
+	main._open_craft("jumak")
 	await frames(3)
 	say("  메뉴: " + menu_dump())
 	for c in main.grid_modal.grid.get_children():

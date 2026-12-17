@@ -67,7 +67,7 @@ static func _landmark_action(host, lm_id: String, aid: String) -> void:
 		"open_codex": host._open_codex()
 		"bounty_board": host._open_bounties()
 		"trade": host._open_trade()
-		"craft": host._open_craft()
+		"craft": host._open_craft("landmark")
 		"takbon": host._do_takbon()
 		"shop": host._open_shop("luxury" if lm_id == "lm_hanyang_yukuijeon" else "")
 		"ferry": host._open_ferry()

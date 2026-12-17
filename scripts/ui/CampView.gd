@@ -278,7 +278,7 @@ func _build_choices() -> void:
 
 ## 오른쪽 두 버튼은 가운데 두 줄(저녁밥 · 밤에 할 일)과 위아래를 맞춘다
 func _build_right() -> void:
-	cook_btn = _button("요리·탕약", Rect2(1414, 768, 240, 104), 25, func(): CraftModalBuilder.open_craft(main))
+	cook_btn = _button("요리·제작", Rect2(1414, 768, 240, 104), 25, func(): CraftModalBuilder.open_craft(main, "camp"))
 	Assets.make_tile(cook_btn, "cook", 60, false)
 	gift_btn = _button("선물하기", Rect2(1666, 768, 240, 104), 25, func(): CampModalBuilder.open_gift_menu(main, true))
 	Assets.make_tile(gift_btn, "gift", 60, false)
