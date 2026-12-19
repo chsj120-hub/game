@@ -83,13 +83,26 @@ func clear_dialogue() -> void:
 		var d = main.dlg
 		if d.has_method("_finish_typing"):
 			d._finish_typing()
-		var choice := _first_choice(d)
+		var choice := _find_button(d, "맡는다")
+		if choice == null:
+			choice = _first_choice(d)
 		if choice:
 			say("  · 선택: " + choice.text.left(50))
 			choice.pressed.emit()
 		else:
 			d._advance()
 		await frames(3)
+
+
+func _find_button(d: Node, key: String) -> Button:
+	var stack: Array = [d]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is Button and n.is_visible_in_tree() and not n.disabled and key in n.text:
+			return n
+		for c in n.get_children():
+			stack.append(c)
+	return null
 
 
 func _first_choice(d: Node) -> Button:
@@ -284,6 +297,9 @@ func _run() -> void:
 
 	# 9. 첫 전투
 	main._close_menu()
+	if main.city.visible:  # 거점 안에서는 사냥이 막혀 있으므로 성 밖으로 나간다
+		main.city._leave()
+		await frames(5)
 	for tries in 8:
 		main._on_command("hunt")
 		await frames(3)

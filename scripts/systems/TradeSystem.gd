@@ -30,7 +30,7 @@ static func region_hops(a: String, b: String) -> int:
 
 static func _sang_buy() -> float:
 	var perk := -0.05 if ("ng_trade_license" in GameState.ng_perks) else 0.0
-	return maxf(0.45, 1.0 + GameState.life_effect("sang", "buy_price") - Balance.dev_benefit("buy_discount", GameState.current_node) - CompanionSystem.post_bonus("buy_discount") + perk)
+	return maxf(0.45, 1.0 + GameState.life_effect("sang", "buy_price") - Balance.dev_benefit("buy_discount", GameState.current_node) - float(GameState.buff_totals().get("buy_discount", 0.0)) + perk)
 
 
 static func _sang_sell() -> float:
@@ -42,7 +42,7 @@ static func _sang_sell() -> float:
 	var comp_bonus := minf(0.12, 0.04 * float(comp_sang))
 	var bt := GameState.buff_totals()
 	var boat_b := 0.03 if String(GameState.equipped.get("mount", "")) == "mt_hwangpo_boat" else 0.0
-	var m := 1.0 + GameState.life_effect("sang", "sell_price") + float(bt.get("trade_price", 0.0)) + float(bt.get("sell_bonus", 0.0)) + Balance.dev_benefit("sell_bonus", GameState.current_node) + CompanionSystem.post_bonus("sell_bonus") + perk + comp_bonus + boat_b
+	var m := 1.0 + GameState.life_effect("sang", "sell_price") + float(bt.get("trade_price", 0.0)) + float(bt.get("sell_bonus", 0.0)) + Balance.dev_benefit("sell_bonus", GameState.current_node) + perk + comp_bonus + boat_b
 	if GameState.has_life_passive("pas_sang"):
 		m += 0.10
 	return m * float(GameState.class_passive().get("sell_mult", 1.0))

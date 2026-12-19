@@ -360,7 +360,7 @@ func tex(path: String) -> Texture2D:
 
 
 func item_icon(id: String) -> Texture2D:
-	var safe_id := _safe_icon_name(id)
+	var safe_id := _safe_icon_name(DataDB.base_id(id))
 	if safe_id == "":
 		return null
 	var row := DataDB.get_row(safe_id)

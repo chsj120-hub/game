@@ -238,14 +238,45 @@ static func arrive(node_id: String, enter: bool) -> void:
 	EventSystem.on_node(node_id)
 	MarketEventSystem.record_ledger(node_id)
 	RoadEventSystem.check_banter("arrive", node_id)
+	RoadEventSystem.try_arrival_scene(node_id)
 	gs.node_changed.emit(node_id)
 	gs.stats_changed.emit()
 
 
 ## 조우 확률 (10리당)
-static func encounter_chance(terrain: String, danger_mask: float, at_hazard: bool) -> float:
+## 거점 주변 조우 경감 배율(1.0 = 경감 없음). 거점 등급별 반경(리)·경감폭, 중심에서 가장 세고 가장자리에서 0.
+## 설정: movement.encounter.calm = {유형: {radius_li, reduce}} — 대도시 8리·읍 4리·역참 2리
+static func settlement_calm(pos: Vector2) -> float:
+	var cfg: Dictionary = DataDB.overview.get("movement", {}).get("encounter", {}).get("calm", {})
+	if cfg.is_empty():
+		return 1.0
+	var ppl := float(DataDB.docs.get("regions.json", {}).get("px_per_li", 20.0))
+	var best := 1.0
+	for n in DataDB.nodes_in(GameState.current_region):
+		var rule: Dictionary = cfg.get(String(n.get("type", "")), {})
+		if rule.is_empty():
+			continue
+		var d := pos.distance_to(DataDB.node_pos(String(n["id"]))) / ppl
+		var r := float(rule.get("radius_li", 0))
+		if d < r:
+			best = minf(best, 1.0 - float(rule.get("reduce", 0.0)) * (1.0 - d / r))
+	return best
+
+
+## 판정 한 번은 10리 구간 몫이므로, 지난 판정 지점(a)에서 지금(b)까지 6곳을 재서 평균을 쓴다
+static func settlement_calm_along(a: Vector2, b: Vector2) -> float:
+	var sum := 0.0
+	for i in 6:
+		sum += settlement_calm(a.lerp(b, (float(i) + 0.5) / 6.0))
+	return sum / 6.0
+
+
+static func encounter_chance(terrain: String, danger_mask: float, at_hazard: bool, calm: float = 1.0) -> float:
 	var e: Dictionary = DataDB.overview.get("movement", {}).get("encounter", {})
-	var c := float(e.get("base_per_10li", 0.04))
+	if GameState.minutes < int(GameState.flags.get("enc_grace_until", -1)):
+		return 0.0  # 막 싸운 직후에는 한동안 다시 마주치지 않는다 (grace_minutes)
+	var c := float(e.get("base_per_10li", 0.04)) * float(e.get("terrain_mult", {}).get(terrain, 1.0))  # 관도는 한적, 산·오솔길은 그대로
+	c += float(e.get("terrain_add", {}).get(terrain, 0.0))
 	if terrain == "mountain":
 		c += float(e.get("mountain_add", 0.15))
 	if GameState.is_night():
@@ -253,7 +284,9 @@ static func encounter_chance(terrain: String, danger_mask: float, at_hazard: boo
 	c += danger_mask * float(e.get("mask_danger_max_add", 0.1))
 	if at_hazard:
 		c += float(e.get("hazard_node_add", 0.25))
-	c *= maxf(0.25, 1.0 - CompanionSystem.post_bonus("encounter_reduce"))
+	else:
+		c *= calm  # 거점 바로 옆(2~8리)만 치안이 좋다
+	c *= maxf(0.25, 1.0 - float(GameState.buff_totals().get("encounter_reduce", 0.0)))
 	return clampf(c, 0.0, 0.8)
 
 
@@ -306,8 +339,10 @@ static func is_counter(e: Dictionary, hero: Dictionary) -> bool:
 static func _pick(list: Array, last_bases: Array) -> Dictionary:
 	var total := 0.0
 	var weights := []
+	var night_w: Dictionary = DataDB.overview.get("movement", {}).get("encounter", {}).get("night_kind_weight", {}) if GameState.is_night() else {}
 	for e in list:
 		var w := REPEAT_WEIGHT if _base_of(e) in last_bases else 1.0
+		w *= float(night_w.get(String(e.get("kind", "")), 1.0))  # 밤에는 짐승·요괴·귀신이 더 자주
 		weights.append(w)
 		total += w
 	var r := GameState.rng.randf() * total

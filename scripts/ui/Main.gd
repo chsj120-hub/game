@@ -41,7 +41,10 @@ var discovery_modal: DiscoveryCardModal
 var grid_modal: GridInventoryModal
 var ledger_modal: TradeLedgerModal
 var expedition_modal: ExpeditionModal
+var barracks_modal: ExpeditionModal
 var codex_quest_modal: CodexQuestModal
+var journal_modal: QuestJournalModal
+var board_modal: QuestBoardModal
 var title_view: TitleView
 var intro_view: IntroView
 var camp_view: CampView
@@ -99,13 +102,28 @@ func _ready() -> void:
 	overlay.add_child(grid_modal)
 	ledger_modal = TradeLedgerModal.new()
 	overlay.add_child(ledger_modal)
-	expedition_modal = ExpeditionModal.new()
+	expedition_modal = ExpeditionModal.new()  # 동료창(정보)
+	expedition_modal.mode = "info"
 	overlay.add_child(expedition_modal)
+	barracks_modal = ExpeditionModal.new()  # 막사창(편성·파견)
+	barracks_modal.mode = "barracks"
+	overlay.add_child(barracks_modal)
+	expedition_modal.open_barracks_requested.connect(_open_barracks)
 	codex_quest_modal = CodexQuestModal.new()
 	overlay.add_child(codex_quest_modal)
 	codex_quest_modal.track_on_map.connect(func(nid): map_modal.focus_node(nid))
 	codex_quest_modal.start_instance_requested.connect(_start_instance)
 	codex_quest_modal.start_hidden_boss_requested.connect(_start_hidden_boss)
+	board_modal = QuestBoardModal.new()
+	overlay.add_child(board_modal)
+	journal_modal = QuestJournalModal.new()
+	overlay.add_child(journal_modal)
+	journal_modal.track_on_map.connect(func(nid): map_modal.focus_node(nid))
+	journal_modal.start_instance_requested.connect(_start_instance)
+	journal_modal.start_hidden_boss_requested.connect(_start_hidden_boss)
+	journal_modal.open_board_requested.connect(func():
+		journal_modal.close()
+		codex_quest_modal.open_quests("avail"))
 	title_view = TitleView.new()
 	overlay.add_child(title_view)
 	title_view.continue_pressed.connect(_continue_game)
@@ -260,7 +278,7 @@ func _after_start() -> void:
 		if m.has("era_note"):
 			gs.note("※ " + String(m["era_note"]))
 	else:
-		gs.note("한양 경조에서 여정을 시작합니다. [지도]로 목적지를 정하고, [거점 시설]에서 주막·관아·장터를 이용하세요.")
+		gs.note("%s에서 %s의 여정이 시작됩니다. [지도]로 목적지를 정하고, [거점 시설]에서 주막·관아·장터를 이용하세요." % [DataDB.display_name(gs.current_node), gs.hero_name if gs.hero_name != "" else "나그네"])
 	gs.note("저장은 주막(온돌방)에서만 가능합니다. 이동 중 Space = 긴급 정지, M = 지도. 막히면 [≡ 메뉴 → 도움말].")
 	EventSystem.check_triggers()
 	field.queue_redraw()
@@ -342,9 +360,10 @@ func _process(_d: float) -> void:
 	if lock != _hud_locked:
 		_hud_locked = lock
 		dash.set_enabled(not lock)
+	dash.set_context(city != null and city.visible, traveler != null and traveler.moving)
 	if map_button:
 		var covered := menu.visible
-		for m in [map_modal, discovery_modal, grid_modal, ledger_modal, expedition_modal, codex_quest_modal]:
+		for m in [map_modal, discovery_modal, grid_modal, ledger_modal, expedition_modal, barracks_modal, codex_quest_modal, journal_modal, board_modal]:
 			covered = covered or (m != null and m.visible)
 		map_button.visible = not (covered or _is_modal_blocked())
 
@@ -358,6 +377,9 @@ func _on_command(cmd: String) -> void:
 		return
 	if traveler.moving and not (cmd in ["stop", "ff", "map", "codex", "knowledge", "bag", "help", "settings"]):
 		GameState.note("행군 중입니다 — 먼저 정지(Space)하세요.")
+		return
+	if city != null and city.visible and cmd in Dashboard.CITY_OFF:
+		GameState.note("거점 안에서는 탐색만 할 수 있습니다. 쉬려면 주막, 그 밖의 일은 성 밖에서 하세요.")
 		return
 	match cmd:
 		"map":
@@ -626,7 +648,7 @@ func _open_curriculum_log() -> void:
 # ================================================================ 퀘스트·이벤트·수배·제작·동료
 func _open_quests() -> void:
 	_close_all_modals()
-	codex_quest_modal.open_quests()
+	journal_modal.open_journal()
 
 
 func _abandon_quest(qid: String) -> void:
@@ -687,6 +709,15 @@ func _open_outpost(fac: String) -> void:
 func _open_party() -> void:
 	_close_all_modals()
 	expedition_modal.open()
+
+
+## 막사창: 객주·주막·병영에서만 연다(동행 편성·해고·파견)
+func _open_barracks() -> void:
+	if not CompanionSystem.can_use_barracks():
+		GameState.note("막사는 객주·주막·병영에서만 열 수 있습니다.")
+		return
+	_close_all_modals()
+	barracks_modal.open()
 
 
 func _on_toast_log(t: String) -> void:

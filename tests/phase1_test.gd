@@ -59,16 +59,14 @@ func _run() -> void:
 	gs.current_node = "ND_17_TOWN_JOCHEON"
 	gs.inside_node = true
 	gs.companions["cp_c08"] = {"star": 1, "dupes": 0, "captured": false, "tier": 3, "bond": 15}
-	gs.expedition_posts = {"guide": "cp_c08"}
 	gs.price_ledger = {"sp_jeju_gamgyul": {"node": "ND_17_CITY_JEJUMOK", "price": 120}}
 	var snap: Dictionary = JSON.parse_string(JSON.stringify(gs.serialize_state(true)))
-	check(gs.SAVE_VERSION == 3 and int(snap.get("save_version", 0)) == 3 and snap.has("expedition_posts"), "SAVE_VERSION=3 직렬화 성공")
+	check(gs.SAVE_VERSION == 3 and int(snap.get("save_version", 0)) == 3 and snap.has("price_ledger"), "SAVE_VERSION=3 직렬화 성공")
 	var raw_v2: Dictionary = snap.duplicate(true)
 	raw_v2["save_version"] = 2
-	raw_v2.erase("expedition_posts")
 	raw_v2.erase("price_ledger")
 	raw_v2["companions"]["cp_c08"].erase("bond")
-	check(gs.deserialize_state(raw_v2) and gs.companions["cp_c08"].get("bond", -1) == 0 and gs.expedition_posts.is_empty(), "v2 세이브 마이그레이션(bond/v3 필드 기본화)")
+	check(gs.deserialize_state(raw_v2) and gs.companions["cp_c08"].get("bond", -1) == 0 and gs.price_ledger.is_empty(), "v2 세이브 마이그레이션(bond/v3 필드 기본화)")
 
 	# 3. 서점 강독서 → 은닉지 소문 +1
 	gs.current_region = "MAP_02"
@@ -114,17 +112,23 @@ func _run() -> void:
 	gs.party = ["cp_yisunsin"]
 	var boss_inst := {"id": "phase1_boss_test", "name": "보스 컷인 시험", "waves": [["en_bulgasari"]]}
 	main._begin_battle(boss_inst, "")
-	for _i in 60:
+	# 보스가 먼저 움직이고 적 차례마다 0.4초를 기다리므로, 프레임 수가 아니라 시간(최대 5초)으로 아군 차례를 기다린다.
+	# (예전 60프레임 제한은 프레임이 빠르게 돌면 0.4초보다 먼저 끝나 간헐 실패했다)
+	var t_wait := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t_wait < 5000:
 		await process_frame
 		if main.battle.current and main.battle.current.side == "ally" and not main.battle._busy:
 			break
+	var waited := Time.get_ticks_msec() - t_wait
 	check(main.battle.last_boss_cutin == "en_bulgasari", "보스전 시작 시 보스 컷인 트리거")
+	var used_comp := ""
 	if main.battle.current and main.battle.current.side == "ally":
 		for sid in main.battle.current.skills:
 			if main.battle.current.comp_skills.has(sid):
-				main.battle._do_skill(String(sid))
+				used_comp = String(sid)
+				main.battle._do_skill(used_comp)
 				break
-	check(main.battle.last_skill_cutin == "cp_yisunsin", "동료 스킬 사용 시 전투 컷인 트리거")
+	check(main.battle.last_skill_cutin == "cp_yisunsin", "동료 스킬 사용 시 전투 컷인 트리거 (아군 차례까지 %dms · 쓴 기술 %s)" % [waited, used_comp if used_comp != "" else "없음"])
 	main._on_battle_finished("fled", {"money": 0, "reputation": 0, "drops": [], "killed": [], "captured": [], "hero_turns": 0})
 
 	# 6. AudioManager 4버스·28_audio.json·무음원 무오류

@@ -28,30 +28,22 @@ func check(ok: bool, what: String) -> void:
 		fail = true
 
 
+var encounters := 0  ## 걷다가 만난 노상 조우 수(결과 줄에 표시)
+
+
+## 걷기: 이 테스트는 이동·발견만 본다. 노상 조우는 바로 이탈 처리하고 계속 걷는다.
+## (예전에는 자동 전투로 치렀는데, 초반 주인공이 지면 주막으로 구조되어 출발지로 돌아가 ⑤가 간헐 실패했다 — 약 10%)
 func _walk(max_frames := 20000) -> void:
 	main.traveler.fast_forward = 20.0
 	for i in max_frames:
 		if main.in_battle:
-			for b in ["필드로 돌아가기", "건너뛰기", "자동 전투"]:
-				var x = _find(main.battle, b)
-				if x:
-					x.pressed.emit()
-					break
+			encounters += 1
+			main._on_battle_finished("fled", {"money": 0, "reputation": 0, "drops": [], "killed": [], "captured": [], "hero_turns": 0})
 		elif main.dlg != null:
 			main.dlg._skip()
 		elif not main.traveler.moving:
 			break
 		await process_frame
-
-
-func _find(n: Node, sub: String) -> Button:
-	if n is Button and sub in n.text and n.is_visible_in_tree() and not n.disabled:
-		return n
-	for c in n.get_children():
-		var r := _find(c, sub)
-		if r:
-			return r
-	return null
 
 
 func _go(target: Vector2, dest := "") -> void:
@@ -90,7 +82,7 @@ func _run() -> void:
 	check(not FP.walkable(gs.current_region, Vector2(100, 100)), "④ 바다는 걸어갈 수 없음")
 	# ⑤
 	await _go(db.node_pos("ND_17_TOWN_JOCHEON"), "ND_17_TOWN_JOCHEON")
-	check(gs.current_node == "ND_17_TOWN_JOCHEON" and not gs.in_field(), "⑤ 조천 도착")
+	check(gs.current_node == "ND_17_TOWN_JOCHEON" and not gs.in_field(), "⑤ 조천 도착 (node=%s · 지금까지 노상 조우 %d번, 이탈 처리)" % [gs.current_node, encounters])
 	# ⑥ 강: 건널 곳(다리·나루·여울목)이 있고, 그 밖의 강 칸은 못 디딤
 	var crs: Array = FP.crossings("MAP_17")
 	check(crs.size() > 0, "⑥ 제주 강 건널 곳 %d곳 (%s)" % [crs.size(), ", ".join(PackedStringArray(crs.map(func(c): return String(c["kind"]))))])

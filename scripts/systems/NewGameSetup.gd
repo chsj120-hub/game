@@ -3,6 +3,22 @@ extends RefCounted
 ## 새 게임 초기 상태 (GameState 에서 분리).
 
 
+## 본편 주인공 (직업 → 인물). 시작 도시는 OutpostSystem.START_HOMES
+const HERO_NAMES := {"cls_merchant": "김만덕", "cls_eosa": "박문수", "cls_dosa": "전우치"}
+## 본편 시작 도시. 튜토리얼에 시장·주막·관아·객주·대장간이 다 필요해 시설이 갖춰진 대도시로 둔다
+## (거점 파견소 시작 도시 OutpostSystem.START_HOMES 와는 별개 — 상인은 서귀포가 파견소)
+const START_NODES := {"cls_merchant": "ND_17_CITY_JEJUMOKJEJUEUPSEONG", "cls_eosa": "ND_02_CITY_SUWONHWASEONG", "cls_dosa": "ND_09_CITY_GYEONGJUBU"}
+
+
+## 시작하기에서 고른 주인공의 본편 시나리오(튜토리얼·메인 이야기·시작 도시를 묶은 것).
+## 직업만 주고 시작하는 옛 경로(테스트·NG+)는 그대로 두고, 타이틀 화면이 이 값을 시나리오로 넘긴다.
+const HERO_SCENARIOS := {"cls_merchant": "sc_jeju_mandeok", "cls_eosa": "sc_main_eosa", "cls_dosa": "sc_main_dosa"}
+
+
+static func hero_scenario(cls: String) -> String:
+	return String(HERO_SCENARIOS.get(cls, ""))
+
+
 static func new_game(cls: String, scenario := "") -> void:
 	var c := DataDB.class_row(cls)
 	var sc: Dictionary = DataDB.get_row(scenario) if scenario != "" else {}
@@ -23,7 +39,7 @@ static func new_game(cls: String, scenario := "") -> void:
 static func _reset_hero(c: Dictionary, cls: String, scenario: String, sc: Dictionary) -> void:
 	GameState.class_id = cls
 	GameState.scenario_id = scenario if not sc.is_empty() else ""
-	GameState.hero_name = String(sc.get("hero_name", ""))
+	GameState.hero_name = String(sc.get("hero_name", HERO_NAMES.get(cls, "")))  # 본편 주인공도 직업마다 인물 고정
 	GameState.tutorial_id = String(sc.get("tutorial", ""))
 	GameState.tutorial_step = 0
 	GameState.counters = {}
@@ -90,7 +106,6 @@ static func _reset_world(cls: String) -> void:
 	GameState.price_ledger = {}
 	GameState.market_booms = []
 	GameState.rival_state = {}
-	GameState.expedition_posts = {}
 	GameState.banter_seen = {}
 	GameState.road_event_cd = 0
 	GameState.unlocked_landmarks = {}
@@ -99,6 +114,7 @@ static func _reset_world(cls: String) -> void:
 	GameState.item_quality = {}
 	GameState.item_mods = {}
 	GameState.item_upgrades = {}
+	GameState.item_serial = 0
 	GameState.unlocked_quests = {}
 	GameState.daily_limits = {}
 	GameState.learned_skills = []
@@ -107,7 +123,7 @@ static func _reset_world(cls: String) -> void:
 	GameState.companion_active_skill = {}
 	GameState.tracked_quest_id = ""
 	GameState.caravan_level = 0
-	GameState.home_node = OutpostSystem.start_home(cls) if GameState.scenario_id == "" else ""
+	GameState.home_node = OutpostSystem.start_home(cls) if GameState.scenario_id == "" or GameState.scenario_id in HERO_SCENARIOS.values() else ""
 	GameState.outpost_lv = 0
 	GameState.encounter_log = {}
 	GameState.dev_aid = {}
@@ -140,6 +156,10 @@ static func _equip_start_skills(c: Dictionary) -> void:
 static func _place_start(sc: Dictionary) -> void:
 	GameState.current_region = "MAP_02"
 	GameState.current_node = String(DataDB.get_row("MAP_02").get("hub", ""))
+	var home := String(START_NODES.get(GameState.class_id, ""))
+	if sc.is_empty() and home != "" and not DataDB.get_row(home).is_empty():  # 본편: 직업별 시작 도시
+		GameState.current_node = home
+		GameState.current_region = DataDB.region_of_node(home)
 	if not sc.is_empty():  # 시나리오 시작 노드·엽전·추가 아이템
 		GameState.current_node = String(sc["start_node"])
 		GameState.current_region = DataDB.region_of_node(GameState.current_node)

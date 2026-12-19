@@ -167,7 +167,7 @@
   },
   "seasonal": [
     {
-      "term": "입춘",
+      "term": "입춘", "illust": ["ill_sesi_ipchun_chop"],
       "activity": "입춘첩 붙이기",
       "effect": {
         "reputation_gain": 0.05
@@ -183,21 +183,21 @@
       }
     },
     {
-      "term": "경칩",
+      "term": "경칩", "illust": ["ill_sesi_gyeongchip_frog"],
       "activity": "개구리알 먹기(보양)",
       "effect": {
         "hp": 5
       }
     },
     {
-      "term": "춘분",
+      "term": "춘분", "illust": ["ill_sesi_chunbun_meoseum_songpyeon"],
       "activity": "머슴날 송편",
       "effect": {
         "satiety": 30
       }
     },
     {
-      "term": "청명",
+      "term": "청명", "illust": ["ill_sesi_cheongmyeong_seongmyo"],
       "activity": "성묘·한식",
       "effect": {
         "knowledge_xp": {
@@ -206,14 +206,14 @@
       }
     },
     {
-      "term": "곡우",
+      "term": "곡우", "illust": ["ill_sesi_gogu_water"],
       "activity": "곡우물 마시기",
       "effect": {
         "fatigue": -20
       }
     },
     {
-      "term": "입하",
+      "term": "입하", "illust": ["ill_sesi_ipha_lantern"],
       "activity": "초파일 연등",
       "effect": {
         "res_all": 0.03
@@ -221,7 +221,7 @@
       "facility": "temple"
     },
     {
-      "term": "소만",
+      "term": "소만", "illust": ["ill_sesi_soman_barley"],
       "activity": "보리 베기 품앗이",
       "effect": {
         "money": 40
@@ -236,28 +236,28 @@
       "minigame": "ssireum"
     },
     {
-      "term": "하지",
+      "term": "하지", "illust": ["ill_sesi_haji_rain"],
       "activity": "기우제",
       "effect": {
         "weather_force": "rain"
       }
     },
     {
-      "term": "소서",
+      "term": "소서", "illust": ["ill_sesi_soseo_yudu"],
       "activity": "유두 물맞이",
       "effect": {
         "fatigue": -30
       }
     },
     {
-      "term": "대서",
+      "term": "대서", "illust": ["ill_sesi_daeseo_bok"],
       "activity": "복날 삼계탕",
       "effect": {
         "hp": 5
       }
     },
     {
-      "term": "입추",
+      "term": "입추", "illust": ["ill_sesi_ipchu_chilseok"],
       "activity": "칠석 걸교",
       "effect": {
         "knowledge_xp": {
@@ -266,14 +266,14 @@
       }
     },
     {
-      "term": "처서",
+      "term": "처서", "illust": ["ill_sesi_cheoseo_homissi"],
       "activity": "백중 호미씻이",
       "effect": {
         "fatigue": -20
       }
     },
     {
-      "term": "백로",
+      "term": "백로", "illust": ["ill_sesi_baengno_beolcho"],
       "activity": "벌초",
       "effect": {
         "knowledge_xp": {
@@ -289,14 +289,14 @@
       }
     },
     {
-      "term": "한로",
+      "term": "한로", "illust": ["ill_sesi_hanro_gukhwajeon"],
       "activity": "중양절 국화전",
       "effect": {
         "hp": 5
       }
     },
     {
-      "term": "상강",
+      "term": "상강", "illust": ["ill_sesi_sanggang_foliage"],
       "activity": "단풍 상춘(상추) 유람",
       "effect": {
         "fatigue_gain_mult": 0.9
@@ -310,7 +310,7 @@
       }
     },
     {
-      "term": "소설",
+      "term": "소설", "illust": ["ill_sesi_soseol_sihyang"],
       "activity": "시향(시제)",
       "effect": {
         "knowledge_xp": {
@@ -319,7 +319,7 @@
       }
     },
     {
-      "term": "대설",
+      "term": "대설", "illust": ["ill_sesi_daeseol_snow"],
       "activity": "설경 화첩",
       "effect": {
         "hwacheop_bonus": true
@@ -336,7 +336,7 @@
       }
     },
     {
-      "term": "소한",
+      "term": "소한", "illust": ["ill_sesi_sohan_ice"],
       "activity": "얼음 채빙",
       "effect": {
         "money": 60
@@ -469,5 +469,50 @@
         "hero_bonus_class": "cls_merchant"
       }
     }
+  },
+  "people": {
+    "_schema": "인물 도감(도감 탭 '인물'). entries: 주인공·역사 인물·NPC. 동료(13_companions)는 자동 수록. unlock: always | class(직업 id) | speaker(대화 화자 이름) | trace(traces 중 하나를 발견). traces: 이야기 단계 effects.flag 로 'trace_<id>' 를 세우면 해금(해당 인물 항목에 '흔적' 줄 추가).",
+    "entries": [
+      {"id": "pp_mandeok", "name": "김만덕", "kind": "주인공", "era": "조선 후기 (1739~1812)", "class": "cls_merchant", "portrait": "hero_cls_merchant",
+       "intro": "제주 객주에서 시작해 굶주린 섬을 구한 거상.",
+       "desc": "관기의 신분에서 양인으로 돌아와 객주를 열고, 을묘년(1795) 흉년에 재산을 털어 쌀을 사 와 제주 백성을 살렸다. 정조는 소원을 물었고, 만덕은 금강산 구경을 청했다.",
+       "unlock": "class"},
+      {"id": "pp_munsu", "name": "박문수", "kind": "주인공", "era": "조선 영조 (1691~1756)", "class": "cls_eosa", "portrait": "hero_cls_eosa",
+       "intro": "수원 화성에서 시작해 팔도를 도는 암행어사.",
+       "desc": "영조 때의 어사로 탐관오리를 가려내고 굶주린 고을을 살폈다. 이야기 속에서는 한양에서 봉서를 받아 어사가 되는 길을 걷는다. 마패와 봉서 사본 같은 자취가 팔도 곳곳에 전해진다.",
+       "unlock": "class"},
+      {"id": "pp_uchi", "name": "전우치", "kind": "주인공", "era": "조선 중기 (16세기)", "class": "cls_dosa", "portrait": "hero_cls_dosa",
+       "intro": "경주에서 시작해 지맥을 잇는 젊은 도사.",
+       "desc": "축지법과 부적 술수로 이름난 전설 속 도사. 이야기에서는 스승의 부적을 바로잡으며 팔도 지맥의 어긋남을 따라간다. 부적 바위와 축지법의 자취가 산천에 남아 있다.",
+       "unlock": "class"},
+      {"id": "pp_jeongjo", "name": "정조", "kind": "역사 인물", "era": "조선 후기 (1752~1800)", "portrait": "npc_daegam",
+       "intro": "만덕에게 소원을 물은 임금.",
+       "desc": "규장각과 화성 축성으로 개혁을 이끈 임금. 을묘년 흉년에 제주를 구한 만덕을 대궐로 불러 상을 내리려 했다.",
+       "unlock": "speaker"},
+      {"id": "pp_jeju_mokssa", "name": "제주 목사", "kind": "NPC", "era": "조선 후기", "portrait": "npc_official",
+       "intro": "제주목 관아의 수령.",
+       "desc": "섬의 행정과 진상을 맡은 목사. 만덕의 면천 소지를 받아 객주 설립을 허락했다.",
+       "unlock": "speaker"},
+      {"id": "pp_bogsun", "name": "복순", "kind": "NPC", "era": "조선 후기", "portrait": "npc_child_girl",
+       "intro": "길 안내를 맡은 소녀.",
+       "desc": "처음 길을 나선 나그네에게 거점의 쓰임새를 알려 주는 소녀.",
+       "unlock": "speaker"}
+    ],
+    "traces": [
+      {"id": "mapae", "person": "pp_munsu", "name": "마패 상자", "place": "제주목 관아",
+       "text": "관아 벽장에 옛 암행어사의 마패 상자가 있다. 목사는 \"어사가 다녀가면 장부부터 바뀐다\"고 농을 던진다."},
+      {"id": "bujeok_rock", "person": "pp_uchi", "name": "부적 바위", "place": "서귀포",
+       "text": "한라산 중턱에 도술 하는 선비가 부적을 새겼다는 바위가 있다고 서귀포 노인이 귀띔한다."},
+      {"id": "hwangok", "person": "pp_munsu", "name": "환곡 기준", "place": "해남",
+       "text": "흉년 구휼 장부에 옛 어사가 정한 환곡 기준이 남아 있어 쌀값을 따질 때 근거가 된다."},
+      {"id": "chukji", "person": "pp_uchi", "name": "축지법의 자취", "place": "금강산 구룡폭",
+       "text": "단발령 바위에 축지법 전설의 자취가 있고, 구룡폭 앞에서 낡은 부적 한 장을 줍는다."},
+      {"id": "mandeok_ledger", "person": "pp_mandeok", "name": "객주 낙인 장부", "place": "한양",
+       "text": "낡은 구휼미 장부 귀퉁이에 제주 객주의 낙인이 찍혀 있다. 만덕이 한양 대궐에 다녀간 자취다."},
+      {"id": "mandeok_gaekju", "person": "pp_mandeok", "name": "제주 객주 터", "place": "제주목",
+       "text": "서문 밖에 한때 섬을 먹여 살렸다는 객주의 터가 남아 있다. 장부에는 만덕의 이름이 선명하다."},
+      {"id": "bongseo_copy", "person": "pp_munsu", "name": "어사 봉서 사본", "place": "한양",
+       "text": "마패 자국이 찍힌 봉서 사본. \"밤마다 남쪽 성문 밖에서 쇠 소리가 난다\"는 기록이 적혀 있다."}
+    ]
   }
 }

@@ -25,37 +25,7 @@ static func _open_trade(host) -> void:
 
 
 static func _open_quest_board(host, fac: String) -> void:
-	var comms := SideSystems.board_commissions_for(fac)
-	var list := RouteQueue.board_quests(GameState.current_node, fac)
-	var e := [{"text": "%s 의뢰 게시판 (반복 청부 · 주인공 성향 보너스 +15%%)" % FacilitySystem.NAMES.get(fac, fac)}]
-	for c in comms:
-		var cid := String(c.get("id", ""))
-		var rec_c := " ★특화(+15%)" if String(c.get("hero_bonus_class", "")) == GameState.class_id else ""
-		var need := int(c.get("need", 1))
-		var prog := int(c.get("progress", 0)) if String(c.get("kind", "")) in ["hunt_bounty", "escort_patrol"] else GameState.count(String(c.get("target_id", "")))
-		var lbl := "[%s] %s%s" % [String(c.get("kind_name", "청부")), String(c.get("title", "")), rec_c]
-		if not bool(c.get("accepted", false)):
-			e.append({"text": lbl, "hint": "수락 · %d냥 · 명성 %d — %s" % [int(c.get("money", 0)), int(c.get("rep", 0)), String(c.get("desc", ""))], "cb": func():
-				SideSystems.accept_commission(cid)
-				_open_quest_board(host, fac)})
-		elif SideSystems.can_complete_commission(c):
-			e.append({"text": "★ [완료 보고] " + lbl, "hint": "보상 수령 +%d냥 · 명성 +%d" % [int(c.get("money", 0)), int(c.get("rep", 0))], "cb": func():
-				SideSystems.complete_commission(cid)
-				_open_quest_board(host, fac)})
-		else:
-			e.append({"text": "[진행 %d/%d] %s" % [mini(prog, need), need, lbl], "hint": String(c.get("desc", ""))})
-	for q in list:
-		var qc: Dictionary = q
-		var rec := " ★추천(+15%)" if RouteQueue.is_hero_recommended(qc) else ""
-		var start_nm := DataDB.display_name(String(qc["route"][0])) if not qc.get("route", []).is_empty() else ""
-		e.append({
-			"text": "[%d등급] %s%s" % [int(qc.get("tier", 1)), String(qc["name"]), rec],
-			"hint": "출발: %s · %s" % [start_nm, RouteQueue.describe(qc.get("route", []))],
-			"cb": func(): RouteQueue.start_quest(qc)
-		})
-	if comms.is_empty() and list.is_empty():
-		e.append({"text": "지금 게시판에 새로 올라온 의뢰가 없습니다. (여정 장부 또는 다른 고을을 확인해 보세요)"})
-	host.open_menu("의뢰 게시판", e)
+	host.board_modal.open_board(fac)
 
 
 static func _open_events(host) -> void:
@@ -70,8 +40,14 @@ static func _open_events(host) -> void:
 		if status == "active" and int(d.get("deadline_days", 0)) > 0:
 			left = " · 기한 %d일" % (int(d["deadline_days"]) - (gs.day() - int(st.get("started", gs.day()))))
 		var s_txt := EventSystem.stage_text(es) if status == "active" else ""
-		var title_s := "%s [%s]%s" % [d.get("name", DataDB.display_name(es)), {"active": "진행", "done": "완료", "resolved_by_court": "관군 수습"}.get(status, status), left]
-		if status == "active" and String(EventSystem.current_stage(es).get("node", "")) == gs.current_node:
+		var title_s := "%s [%s]%s" % [d.get("name", DataDB.display_name(es)), {"active": "진행", "done": "완료", "resolved_by_court": "관군 수습", "offered": "새 제안", "declined": "사양함"}.get(status, status), left]
+		if EventSystem.is_offered(es):
+			var onode := EventSystem.offer_node(es)
+			if onode == gs.current_node:
+				e.append({"text": "★ " + title_s, "hint": "이곳에서 맡을지 정합니다", "cb": func(): _event_stage(host, es)})
+			else:
+				e.append({"text": title_s + " — " + DataDB.display_name(onode) + "에서 들을 수 있음"})
+		elif status == "active" and String(EventSystem.current_stage(es).get("node", "")) == gs.current_node:
 			var blk := EventSystem.rank_block(es)
 			e.append({"text": "★ " + title_s, "hint": blk if blk != "" else ("지금 진행: " + s_txt), "disabled": blk != "", "cb": func(): _event_stage(host, es)})
 		else:
@@ -81,6 +57,14 @@ static func _open_events(host) -> void:
 
 ## 이벤트 단계: 먼저 대화 장면(stage.dialogue 또는 text) → talk 는 진행, choice 는 가운데 선택지(조건 미충족 비활성), 나머지는 행동 실행
 static func _event_stage(host, eid: String) -> void:
+	if EventSystem.is_offered(eid):
+		GameState.request_dialogue(EventSystem.offer_scene(eid), func(choice: String):
+			if choice == "accept":
+				EventSystem.accept(eid)
+				_event_stage(host, eid)
+			elif choice == "decline":
+				EventSystem.decline(eid))
+		return
 	var s := EventSystem.current_stage(eid)
 	if s.is_empty():
 		return
@@ -170,5 +154,5 @@ static func _open_outpost(host, fac: String) -> void:
 		es.append({"text": "★ 이 거점 전용 의뢰 【%s】 %s" % [job["name"], job["desc"]]})
 	for cid in gs.dispatch.keys():
 		es.append({"text": "  · %s — %s" % [DataDB.display_name(String(cid)), OutpostSystem.status_text(String(cid))]})
-	es.append({"text": "막사 열기 (파견 보내기)", "cb": func(): host._open_party()})
+	es.append({"text": "막사 열기 (파견 보내기)", "cb": func(): host._open_barracks()})
 	host.open_menu("거점 파견소", es)

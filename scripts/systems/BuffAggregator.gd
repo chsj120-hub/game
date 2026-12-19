@@ -60,6 +60,9 @@ static func buff_totals(gs) -> Dictionary:
 	for cid in gs.party:
 		if gs.awakened_companions.has(String(cid)):
 			merge(total, DataDB.get_row(String(cid)).get("signature_bonus", {}))
+	for stat in CompanionSystem.job_effects().keys():  # 동료 직능 패시브(같은 직능은 가장 센 하나만)
+		var jv := float(CompanionSystem.job_effects()[stat])
+		merge(total, {stat: (1.0 + jv) if String(stat).ends_with("_mult") else jv})
 	return total
 
 

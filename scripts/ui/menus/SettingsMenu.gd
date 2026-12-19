@@ -22,6 +22,19 @@ static func _open_settings(host, from_title := false) -> void:
 	crb.custom_minimum_size = Vector2(200, 48)
 	crb.pressed.connect(func(): _open_credits(host, from_title))
 	foot.add_child(crb)
+	if not from_title:
+		var tb := Button.new()
+		tb.text = "시작 화면으로"
+		tb.custom_minimum_size = Vector2(200, 48)
+		tb.tooltip_text = "저장하지 않은 진행은 사라집니다"
+		tb.pressed.connect(func():
+			if tb.text == "시작 화면으로":
+				tb.text = "정말 나갈까요? (저장 안 한 진행은 사라짐)"
+				tb.custom_minimum_size = Vector2(420, 48)
+			else:
+				host.traveler.stop("user")
+				host._title_screen())
+		foot.add_child(tb)
 	var cb := Button.new()
 	cb.text = "← 시작 화면" if from_title else "닫기"
 	cb.custom_minimum_size = Vector2(200, 48)

@@ -51,7 +51,7 @@ FLOW_VIDEO_SLOTS = {
     "sc_nation_joun_sea_loop": {"id": "vid_nat_joun_ending", "title": "김만덕 진엔딩: 제주 포구 아침 햇살"},
     "sc_nation_tongsinsa": {"id": "vid_nat_tongsinsa_ending", "title": "박문수 진엔딩: 한양 경조 평화 행렬"},
     "sc_nation_baekdu_halla": {"id": "vid_nat_baekdu_halla_ending", "title": "전우치 진엔딩: 백두~한라 지맥의 빛"},
-    "ev_main_merchant": {"id": "vid_select_mandeok", "title": "김만덕 캐릭터 선택/오프닝"},
+    "ev_main_mandeok": {"id": "vid_select_mandeok", "title": "김만덕 캐릭터 선택/오프닝"},
     "ev_main_eosa": {"id": "vid_select_parkmunsu", "title": "박문수 캐릭터 선택/오프닝"},
     "ev_main_dosa": {"id": "vid_select_jeonwoochi", "title": "전우치 캐릭터 선택/오프닝"},
 }

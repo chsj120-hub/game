@@ -34,8 +34,6 @@ var qty: int = 1
 var cat_filter: String = "all"
 var sel: String = ""        ## 고른 물건 id
 var sel_slot: String = "weapon"
-var sel_comp: String = ""    ## 장착 화면에서 고른 동료
-var comp_box: VBoxContainer  ## 동료 전용 유물
 var title_lbl: Label
 var info_lbl: Label
 var weight_bar: ProgressBar
@@ -141,8 +139,6 @@ func _ready() -> void:
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	scroll.add_child(grid)
-	comp_box = VBoxContainer.new()
-	left.add_child(comp_box)
 
 	var box := PanelContainer.new()
 	box.custom_minimum_size = Vector2(380, 0)
@@ -183,12 +179,20 @@ var craft_sel: String = ""     ## 다시 열 때 같은 것을 고른 채로
 var extra_sel: String = ""     ## 더 넣을 재료
 var craft_place: String = ""   ## 시설 id · camp · landmark
 var craft_tip: String = ""     ## 처음 한 번 보여 주는 안내
+var craft_combo: bool = false  ## true 면 '새 조합' 화면(배낭에서 재료를 골라 짐작해 본다)
+var combo_slots: Array = ["", "", "", "", ""]
+var craft_count: int = 1       ## 소모품 한 번에 만들 개수
+var combo_msg: String = ""      ## 새 조합 시도 결과 안내
 
 
 func open_craft(cb: Callable) -> void:
 	shop_fac = ""
 	craft_cb = cb
 	extra_sel = ""
+	craft_count = 1
+	craft_combo = false
+	combo_msg = ""
+	combo_slots = ["", "", "", "", ""]
 	_open("craft")
 
 
@@ -206,7 +210,6 @@ func _open(m: String) -> void:
 	mode = m
 	cat_filter = ""  # 처음 열 때: 물건이 많으면 첫 종류, 적으면 전체
 	sel = ""
-	sel_comp = ""
 	qty = 1
 	if m == "shop" or (m == "sell" and not visible):
 		keeper_line = randi() % 1000 if keeper_line == 0 else keeper_line + 1
@@ -229,14 +232,12 @@ func _set_filter(f: String) -> void:
 
 func _select(id: String) -> void:
 	sel = id
-	sel_comp = ""
 	qty = 1
 	refresh()
 
 
 func _select_slot(slot: String) -> void:
 	sel_slot = slot
-	sel_comp = ""
 	sel = ""
 	refresh()
 
@@ -310,8 +311,6 @@ func refresh() -> void:
 	_clear(grid)
 	_clear(detail)
 	_clear(doll)
-	_clear(comp_box)
-	comp_box.visible = mode == "equip"
 	sort_row.visible = false  # 배낭에서만 _build_sort_row 가 켠다
 	var cw := gs.carry_weight()
 	var cap := maxf(1.0, gs.carry_capacity())
@@ -363,7 +362,7 @@ func refresh() -> void:
 			_fill_relic()
 		"craft":
 			title_lbl.text = "제작"
-			info_lbl.text = "초록 = 지금 만들 수 있는 것 · ? = 비전서 없이 시도 (비전서 %d권)" % gs.owned_books().size()
+			info_lbl.text = "초록 = 지금 만들 수 있는 것 · [새 조합] = 비전서 없이 재료를 골라 시도"
 			_fill_craft()
 		"equip":
 			title_lbl.text = "장착"
@@ -471,14 +470,6 @@ func _doll_label(text: String, pos: Vector2, size_: Vector2, fs: int, color: Col
 func _fill_equip() -> void:
 	InventoryEquip._fill_equip(self)
 
-
-## 동료는 장비를 갈아 끼우지 않고, 저마다 전용 유물 하나를 지닌다(인연 퀘스트로 깨어남)
-func _fill_companions() -> void:
-	InventoryEquip._fill_companions(self)
-
-
-func _companion_detail(cid: String) -> void:
-	InventoryEquip._companion_detail(self, cid)
 
 
 ## 설명이 이름으로 시작하면 이름을 떼고 괄호 속 수치만 남긴다

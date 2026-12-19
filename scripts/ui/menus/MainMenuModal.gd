@@ -108,11 +108,14 @@ static func close_all_modals(host) -> void:
 	if host.grid_modal: host.grid_modal.close()
 	if host.ledger_modal: host.ledger_modal.close()
 	if host.expedition_modal: host.expedition_modal.close()
+	if host.barracks_modal: host.barracks_modal.close()
 	if host.codex_quest_modal: host.codex_quest_modal.close()
+	if host.journal_modal: host.journal_modal.close()
+	if host.board_modal: host.board_modal.close()
 
 
 static func close_menu(host) -> void:
-	var any_open: bool = host.menu.visible or (host.discovery_modal and host.discovery_modal.visible) or (host.grid_modal and host.grid_modal.visible) or (host.ledger_modal and host.ledger_modal.visible) or (host.expedition_modal and host.expedition_modal.visible) or (host.codex_quest_modal and host.codex_quest_modal.visible)
+	var any_open: bool = host.menu.visible or (host.discovery_modal and host.discovery_modal.visible) or (host.grid_modal and host.grid_modal.visible) or (host.ledger_modal and host.ledger_modal.visible) or (host.expedition_modal and host.expedition_modal.visible) or (host.barracks_modal and host.barracks_modal.visible) or (host.codex_quest_modal and host.codex_quest_modal.visible) or (host.journal_modal and host.journal_modal.visible) or (host.board_modal and host.board_modal.visible)
 	close_all_modals(host)
 	if any_open and not host.title_active:
 		AudioManager.play_sfx("ui_close")
@@ -178,7 +181,7 @@ static func craft_go(host, card: Dictionary) -> void:
 			AudioManager.play_bgm("minigame")
 			mg.finished.connect(host._on_field_mg_done.bind(host._craft_done.bind(card)))
 			return
-	CraftingSystem.craft(card)
+	CraftingSystem.craft_many(card, int(card.get("count", 1)))
 
 
 static func party_cmd(host, kind: String, cid: String, arg: String) -> void:
@@ -220,8 +223,20 @@ static func on_dialogue_done(host, choice: String, entry: Dictionary) -> void:
 	var cb: Callable = entry.get("cb", Callable())
 	if cb.is_valid():
 		cb.call(choice)
-	elif choice != "":
-		DialogueSystem.apply_choice(entry["dialogue"], choice)
-	if entry.get("dialogue", {}).get("resume_travel", false) and not host.in_battle:
+	var followed := false
+	if not cb.is_valid() and choice != "":
+		var dd: Dictionary = entry["dialogue"]
+		DialogueSystem.apply_choice(dd, choice)
+		for c in dd.get("choices", []):  # 선택 결과 한 줄 + 이어지는 대사(선택지 장면)
+			if String(c.get("id", "")) == choice and String(c.get("note", "")) != "":
+				GameState.note("【선택】 " + String(c["note"]))
+		var rl: Array = dd.get("result_lines", {}).get(choice, [])
+		if not rl.is_empty():
+			var fd := {"bg": String(dd.get("bg", "")), "cast": dd.get("cast", ["hero"]), "title": String(dd.get("title", "")), "lines": rl}
+			if dd.get("resume_travel", false):
+				fd["resume_travel"] = true
+			GameState.request_dialogue(fd)
+			followed = true
+	if not followed and entry.get("dialogue", {}).get("resume_travel", false) and not host.in_battle:
 		host.traveler.resume()
 	host._pump_dialogue.call_deferred()

@@ -142,6 +142,11 @@ static func play_quest(qid: String, part: String, i: int = -1) -> void:
 	if sc.is_empty() or Array(sc.get("lines", [])).is_empty():
 		return
 	var d := sc.duplicate(true)
+	var shown := []  # 줄에 req 가 있으면 조건이 맞을 때만(앞서 고른 선택에 따라 달라지는 여운 줄)
+	for ln in Array(d.get("lines", [])):
+		if typeof(ln) != TYPE_DICTIONARY or check_req(ln.get("req", {})) == "":
+			shown.append(ln)
+	d["lines"] = shown
 	d["title"] = String(narrative(qid).get("title", ""))
 	d["key"] = "quest:%s:%s%s" % [qid, part, "" if i < 0 else str(i)]
 	GameState.request_dialogue(d, Callable())
@@ -178,10 +183,12 @@ static func speaker(who: String) -> Dictionary:
 		var parts := base.split(":", false, 2)
 		var role := parts[1] if parts.size() > 1 else "elder"
 		var nm2 := parts[2] if parts.size() > 2 else role
+		PeopleSystem.meet_speaker(base, nm2)
 		return {"name": nm2, "portrait": Assets.portrait_expr("npc_" + role, expr), "color": NPC_COLOR.get(role, Color(0.45, 0.45, 0.45)), "role": role, "base": base, "expr": expr}
 	if base.begins_with("enemy:"):
 		base = base.substr(6)
 	var row := DataDB.get_row(base)
+	PeopleSystem.meet_speaker(base, "")
 	var col := Color(0.4, 0.5, 0.6)
 	match String(row.get("family", row.get("yu_bul_seon_type", ""))):
 		"yu": col = Color(0.3, 0.45, 0.62)
@@ -195,7 +202,10 @@ static func speaker(who: String) -> Dictionary:
 
 
 # ---------------------------------------------------------------- 조건
-## 조건 사유("" = 충족). req 키: rank · money · items{} · knowledge{} · party(id|[]) · class(id|[]) · flag(이름|!이름|[]) · visited(노드|[])
+## 조건 사유("" = 충족). req 키: bond{동료id:친밀도} · job(직능id|[]) · rank · money · items{} · knowledge{} · party(id|[]) · class(id|[]) · flag(이름|!이름|[]) · visited(노드|[])
+const VALUE_NAMES := {"uiri": "의리", "silri": "실리", "wonchik": "원칙", "jabi": "자비", "jayu": "자유", "tamgu": "탐구"}
+
+
 static func check_req(req: Dictionary) -> String:
 	var gs := GameState
 	if req.is_empty():
@@ -227,6 +237,24 @@ static func check_req(req: Dictionary) -> String:
 		var key := fs.substr(1) if neg else fs
 		if bool(gs.flags.get(key, false)) == neg:
 			return "조건 미충족" if not neg else "이미 선택한 길"
+	var vq: Dictionary = req.get("value", {})  # {가치관: 최소 누적 횟수} — 지금까지 고른 성향
+	for vk in vq.keys():
+		if int(gs.flags.get("val_" + String(vk), 0)) < int(vq[vk]):
+			return "%s 성향 %d회 이상 필요" % [VALUE_NAMES.get(String(vk), String(vk)), int(vq[vk])]
+	var bq: Dictionary = req.get("bond", {})  # {동료id: 최소 친밀도} — 동행 중이어야 함
+	for cid in bq.keys():
+		if not (cid in gs.party):
+			return "%s 동행 필요" % DataDB.display_name(String(cid))
+		if CompanionSystem.bond_of(String(cid)) < int(bq[cid]):
+			return "%s와(과) 친밀도 %d 필요" % [DataDB.display_name(String(cid)), int(bq[cid])]
+	var jb := _as_list(req.get("job", []))  # 동행 중인 동료의 직능(job id) 중 하나
+	if not jb.is_empty():
+		var have := false
+		for cid in gs.party:
+			if String(CompanionSystem.job_of(String(cid)).get("id", "")) in jb:
+				have = true
+		if not have:
+			return "%s 직능 동료 필요" % " · ".join(PackedStringArray(jb.map(func(j): return String(j))))
 	for nd in _as_list(req.get("visited", [])):
 		if not gs.visited_nodes.has(String(nd)):
 			return "%s 방문 필요" % DataDB.display_name(String(nd))
@@ -245,7 +273,7 @@ static func _as_list(v) -> Array:
 
 
 # ---------------------------------------------------------------- 효과
-## effects 키: knowledge_xp{} · money(±) · money_mult · give{} · take{} · flag(이름|!이름|[]) · reputation · recruit · rumor
+## effects 키: bond{동료id|"party":±} · knowledge_xp{} · money(±) · money_mult · give{} · take{} · flag(이름|!이름|[]) · reputation · recruit · rumor
 ## 반환: {"money_mult": x} (이벤트 보상 배율처럼 호출한 쪽이 쓰는 값)
 static func apply_effects(fx: Dictionary) -> Dictionary:
 	var gs := GameState
@@ -271,11 +299,24 @@ static func apply_effects(fx: Dictionary) -> Dictionary:
 		if fs.begins_with("!"):
 			gs.flags.erase(fs.substr(1))
 		else:
+			if fs.begins_with("trace_") and not gs.flags.has(fs):
+				PeopleSystem.on_trace(fs.substr(6))
 			gs.flags[fs] = true
+	var vd: Dictionary = fx.get("value", {})  # 가치관 누적: {가치관: 횟수} — 선택한 성향이 쌓인다(flags 'val_<이름>')
+	for vk in vd.keys():
+		gs.flags["val_" + String(vk)] = int(gs.flags.get("val_" + String(vk), 0)) + int(vd[vk])
+	var bd: Dictionary = fx.get("bond", {})  # 동료 친밀도: {동료id|"party": 증감}
+	for k in bd.keys():
+		var ids: Array = Array(gs.party) if String(k) == "party" else [String(k)]
+		for cid in ids:
+			if gs.companions.has(String(cid)):
+				CompanionSystem.add_bond(String(cid), int(bd[k]), "선택")
 	if fx.has("reputation"):
 		gs.note("명성 +%d" % gs.add_reputation(int(fx["reputation"]), gs.current_region))
 	for cid in _as_list(fx.get("recruit", [])):
 		CompanionSystem.add_companion(String(cid), false)
+	for ntxt in _as_list(fx.get("note", [])):  # 선택 결과 한 줄 기록(소문·여운 등 자유 문장)
+		gs.note(String(ntxt))
 	for nid in _as_list(fx.get("rumor", [])):
 		HiddenSystem.add_rumor(String(nid), "이야기 속 소문:")
 	for lid in _as_list(fx.get("unlock_landmark", [])):

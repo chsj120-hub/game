@@ -106,7 +106,9 @@ static func _lore_locked(host, her_id: String, reason: String) -> void:
 	var e := [{"text": reason}]
 	if not q.is_empty() and not GameState.active_quests.has(qid):
 		var lock := RouteQueue.lock_reason(q)
-		e.append({"text": "전설 따라가기 — %s" % RouteQueue.describe(q["route"]), "disabled": lock != "", "hint": lock, "cb": func(): RouteQueue.start_quest(q)})
+		e.append({"text": "전설 따라가기 — %s" % RouteQueue.describe(q["route"]), "disabled": lock != "", "hint": lock, "cb": func(): GameState.request_dialogue(RouteQueue.offer_scene(q), func(choice: String):
+			if choice == "accept":
+				RouteQueue.start_quest(q))})
 	elif GameState.active_quests.has(qid):
 		e.append({"text": "다음 목적지: %s" % DataDB.display_name(RouteQueue.current_target(qid))})
 	host.open_menu(DataDB.display_name(her_id), e)
@@ -120,8 +122,17 @@ static func _on_investigate_done(host, ok: bool, her_id: String) -> void:
 ## 발견하면 창을 띄우지 않는다. 유물은 visit() 이 배낭에 넣고 알림도 남긴다.
 static func _heritage_found(host, her_id: String) -> void:
 	GameState.note("유물은 배낭에 넣었습니다. 관아·향교에서 봉납하거나 골동상에 팔 수 있습니다.")
+	var her := DataDB.get_row(her_id)
+	var nid := String(her.get("node", GameState.current_node))
+	var lines := ["%d등급 · %s" % [int(her.get("tier", 1)), HeritageSystem.reward_type_label(HeritageSystem.reward_type(her))]]
+	if her.has("designation"):
+		lines.append(String(her["designation"]))
+	lines.append("유물은 배낭에 넣었습니다 — 관아·향교에 봉납하거나 골동상에 팔 수 있습니다.")
+	var after := Callable()
 	if IntroView.HERITAGE_CLIPS.has(her_id):
-		IntroView.cutscene([IntroView.HERITAGE_CLIPS[her_id]], her_id)
+		after = func(): IntroView.cutscene([IntroView.HERITAGE_CLIPS[her_id]], her_id)
+	DiscoveryReveal.show_reveal(host, "새 유산 발견", DataDB.display_name(her_id),
+		DiscoveryReveal.first_texture(["res://assets/codex/heritage/%s.png" % her_id, "res://assets/scenes/heritage/%s.png" % her_id, "res://assets/scenes/nodes/%s.png" % nid]), lines, after)
 
 
 static func _resolve_her(host, her_id: String, choice: String) -> void:

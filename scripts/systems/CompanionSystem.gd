@@ -229,9 +229,6 @@ static func dismiss_companion(cid: String) -> String:
 	gs.companions.erase(cid)
 	gs.awakened_companions.erase(cid)
 	gs.companion_active_skill.erase(cid)
-	for post in gs.expedition_posts.keys():
-		if String(gs.expedition_posts[post]) == cid:
-			gs.expedition_posts.erase(post)
 	# 영입·인연·승급 퀘스트 이력 초기화 → 재영입 시 1단계부터 다시 진행
 	var reset_qids := ["q_" + cid]
 	var bq_id := String(row.get("bond_quest", {}).get("id", ""))
@@ -313,53 +310,80 @@ static func capture_bonus(tool_row: Dictionary) -> float:
 	return b
 
 
-# ================================================================ 행단 5직책 & 친밀도(bond)
-const POSTS := {
-	"guide": {"name": "길잡이", "desc": "이동 속도·은닉지 탐색", "stats": {"speed_mult": 0.08}},
-	"steward": {"name": "행수", "desc": "매매 흥정·짐 무게", "stats": {"buy_discount": 0.04, "sell_bonus": 0.05, "carry_bonus": 8.0}},
-	"medic": {"name": "의원", "desc": "피로 경감·야영 회복", "stats": {"fatigue_reduce": 0.10, "camp_recover": 8.0}},
-	"guard": {"name": "호위", "desc": "노상 조우 감소", "stats": {"encounter_reduce": 0.15}},
-	"chronicler": {"name": "기록관", "desc": "답사 명성·지식 경험치", "stats": {"heritage_rep": 0.08, "knowledge_xp": 0.10}},
-}
-
-
+# ================================================================ 친밀도(bond)
 const BOATMAN_IDS := ["cp_c28", "cp_c48"]
 
 
-static func post_match(cid: String, post: String) -> bool:
-	var row := DataDB.get_row(cid)
-	var ka := knowledge_of(cid)
-	var fam := String(row.get("family", row.get("yu_bul_seon_type", "")))
-	match post:
-		"guide": return int(ka.get("sa", 0)) > 0 or int(ka.get("seon", 0)) > 0 or fam == "seon" or cid in BOATMAN_IDS
-		"steward": return int(ka.get("sang", 0)) > 0
-		"medic": return int(ka.get("nong", 0)) > 0 or int(ka.get("bul", 0)) > 0
-		"guard": return int(row.get("carry_bonus", 0)) >= 6 or fam == "bul" or int(ka.get("bul", 0)) > 0
-		"chronicler": return int(ka.get("yu", 0)) > 0 or int(ka.get("sa", 0)) > 0 or fam == "yu"
-	return false
+## 동료 직능 패시브: 동료마다 하나. 같은 직능이 여럿이면 가장 센 하나만 적용(합산 안 됨) → 직능이 다른 동료를 섞어야 이득.
+## 값 = 기본값 × (1 + 0.1×(등급-1)) × 친밀도 배율. 사공(boat)은 뱃삯·물길 패시브가 따로 있다.
+static func job_of(cid: String) -> Dictionary:
+	return DataDB.get_row(cid).get("job", {})
 
 
-static func assign_post(post: String, cid: String) -> String:
-	if not POSTS.has(post):
-		return "알 수 없는 직책"
-	var gs := GameState
-	if not gs.companions.has(cid):
-		return "보유하지 않은 동료"
-	if gs.dispatch.has(cid):
-		return "파견 중인 동료는 직책을 맡을 수 없습니다"
-	for p in gs.expedition_posts.keys():
-		if String(gs.expedition_posts[p]) == cid:
-			gs.expedition_posts.erase(p)
-	gs.expedition_posts[post] = cid
-	var match_tag := " (적합 ×1.5)" if post_match(cid, post) else ""
-	gs.note("행단 배치: %s → %s%s" % [DataDB.display_name(cid), String(POSTS[post]["name"]), match_tag])
-	gs.stats_changed.emit()
+static func job_value(cid: String) -> float:
+	var j := job_of(cid)
+	if j.is_empty() or String(j.get("stat", "")) == "boat":
+		return 0.0
+	# 등급은 완만하게(+5%/등급), 비전투 동료는 직능이 본업이라 +25%, 전투 동료는 -15%, 영령은 -25%(일급이 0냥)
+	var role := String(DataDB.get_row(cid).get("role", "support"))
+	var rf := 1.25 if role in ["support", "healer"] else 0.85
+	if is_spirit(cid):
+		rf *= 0.75
+	return float(j.get("base", 0.0)) * (1.0 + 0.05 * float(tier_of(cid) - 1)) * rf * bond_mult(cid)
+
+
+static func job_text(cid: String) -> String:
+	var j := job_of(cid)
+	if j.is_empty():
+		return ""
+	var v := job_value(cid)
+	var d := String(j.get("desc", ""))
+	d = d.replace("{p}", "%.1f" % (absf(v) * 100.0)).replace("{v}", "%.1f" % absf(v))
+	return "%s — %s" % [String(j.get("name", "")), d]
+
+
+## 지금 일행(파견 중 제외)이 내는 직능 효과: stat -> 값(같은 stat 은 절댓값이 큰 하나)
+static func job_effects() -> Dictionary:
+	var best := {}
+	for cid in GameState.party:
+		var c := String(cid)
+		if GameState.dispatch.has(c):
+			continue
+		var j := job_of(c)
+		var stat := String(j.get("stat", ""))
+		if stat == "" or stat == "boat":
+			continue
+		var v := job_value(c)
+		if not best.has(stat) or absf(v) > absf(float(best[stat])):
+			best[stat] = v
+	return best
+
+
+## 같은 직능이 겹쳐서 효과가 묻히는 동료 목록(안내용)
+static func job_overlaps() -> Array:
+	var out := []
+	var top := {}
+	for cid in GameState.party:
+		var c := String(cid)
+		var stat := String(job_of(c).get("stat", ""))
+		if stat == "" or stat == "boat":
+			continue
+		if top.has(stat):
+			out.append(c if absf(job_value(c)) <= absf(job_value(String(top[stat]))) else String(top[stat]))
+			if absf(job_value(c)) > absf(job_value(String(top[stat]))):
+				top[stat] = c
+		else:
+			top[stat] = c
+	return out
+
+
+## 영입 상성: 이미 데려온 동료와 함께할 수 없는 사이면 사유(빈 문자열 = 가능)
+static func exclusive_block(cid: String) -> String:
+	for other in DataDB.get_row(cid).get("exclusive_with", []):
+		if GameState.companions.has(String(other)):
+			var dn := String(DataDB.get_row(cid).get("declined_note", ""))
+			return "%s와(과) 함께한다 — 같은 일을 맡는 사이라 함께하지 못한다%s" % [DataDB.display_name(String(other)), (" (" + dn + ")") if dn != "" else ""]
 	return ""
-
-
-static func clear_post(post: String) -> void:
-	if GameState.expedition_posts.erase(post):
-		GameState.stats_changed.emit()
 
 
 static func bond_of(cid: String) -> int:
@@ -540,24 +564,6 @@ static func bond_mult(cid: String) -> float:
 	return 1.0
 
 
-static func post_bonus(stat: String) -> float:
-	var gs := GameState
-	var total := 0.0
-	for p in gs.expedition_posts.keys():
-		var cid := String(gs.expedition_posts[p])
-		if cid == "" or not gs.companions.has(cid) or gs.dispatch.has(cid):
-			continue
-		var stats: Dictionary = POSTS.get(p, {}).get("stats", {})
-		if not stats.has(stat):
-			continue
-		var v := float(stats[stat])
-		if post_match(cid, String(p)):
-			v *= 1.5
-		v *= bond_mult(cid)
-		total += v
-	return total
-
-
 # ================================================================ 사공 해로 보너스
 ## 파티 내 동행 중인 사공 ID (없으면 "")
 static func active_boatman() -> String:
@@ -572,26 +578,20 @@ static func has_boatman() -> bool:
 	return active_boatman() != ""
 
 
-## 나루·뱃길 요금 할인율 (기본 30%, 길잡이 배치 시 +10%, 친밀도 배율, 상한 50%)
+## 나루·뱃길 요금 할인율 (기본 30%, 친밀도 배율, 상한 50%)
 static func ferry_discount() -> float:
 	var cid := active_boatman()
 	if cid == "":
 		return 0.0
-	var d := 0.30
-	if String(GameState.expedition_posts.get("guide", "")) == cid:
-		d += 0.10
-	return minf(0.50, d * bond_mult(cid))
+	return minf(0.50, 0.30 * bond_mult(cid))
 
 
-## 물길(water)·해안(coast) 이동 속도 가산율 (기본 +25%, 길잡이 배치 시 +10%, 친밀도 배율, 상한 +50%)
+## 물길(water)·해안(coast) 이동 속도 가산율 (기본 +25%, 친밀도 배율, 상한 +50%)
 static func sea_speed_bonus() -> float:
 	var cid := active_boatman()
 	if cid == "":
 		return 0.0
-	var b := 0.25
-	if String(GameState.expedition_posts.get("guide", "")) == cid:
-		b += 0.10
-	return minf(0.50, b * bond_mult(cid))
+	return minf(0.50, 0.25 * bond_mult(cid))
 
 
 ## 원거리 뱃길 항해 일수 단축 (최소 1일 보장)

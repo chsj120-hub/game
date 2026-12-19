@@ -1,7 +1,7 @@
 class_name CityView
 extends Control
 ## 거점 화면(세일링 에라식, v3 12-02): 거점에 들어가면 위쪽 화면 전체가 거점 그림이 된다.
-##  · 왼쪽: 자주 가는 곳(MAIN_FACS)  · 오른쪽(거점 전경에서만): 명소·이야기와 가끔 가는 곳. 모르는 명소는 ？ 줄
+##  · 왼쪽: 자주 가는 곳(MAIN_FACS)  · 오른쪽(항상 고정): 명소·이야기와 가끔 가는 곳. 모르는 명소는 ？ 줄
 ##  · 시설을 누르면 배경이 그 시설 그림으로 바뀌고, 오른쪽에 시설 사람이 서고, 가운데에 행동 모달이 열린다.
 ##  · 모달을 닫으면 거점 전경으로 돌아온다. [성 밖으로]를 누르면 필드로 나간다.
 ## 그림: 거점 = assets/scenes/nodes/<노드>.png(없으면 유형 배경), 시설 = assets/scenes/facility/<종류>.png(없으면 거점 그림)
@@ -172,9 +172,9 @@ func _header(text: String) -> Label:
 func _process(_d: float) -> void:
 	if main != null and visible:  # 넓은 창이 열리면 오른쪽 명소 창이 반쯤 비치지 않게 숨긴다
 		var wide := false
-		for m in [main.grid_modal, main.ledger_modal, main.codex_quest_modal, main.discovery_modal, main.expedition_modal]:
+		for m in [main.grid_modal, main.ledger_modal, main.codex_quest_modal, main.journal_modal, main.board_modal, main.discovery_modal, main.expedition_modal, main.barracks_modal]:
 			wide = wide or (m != null and m.visible)
-		side_panel.visible = cur_fac == "" and cur_lm == "" and not wide
+		side_panel.visible = not wide  # 시설·명소를 열어도 항상 고정 (넓은 창이 덮을 때만 숨김)
 	if main != null and main.tut_panel != null:  # 길잡이 창이 오른쪽 명소 창을 가리지 않게 가운데로
 		main.tut_panel.position.x = 530.0 if visible and side_panel.visible else 1030.0
 	var want: bool = GameState.inside_node and not GameState.in_field() and main != null and not main.in_battle \
@@ -245,7 +245,7 @@ func refresh() -> void:
 		for c in box.get_children():
 			box.remove_child(c)
 			c.queue_free()
-	side_panel.visible = cur_fac == "" and cur_lm == ""
+	side_panel.visible = true
 	var lms := LandmarkSystem.visible_landmarks_here()
 	for lm_v in lms:
 		var lm: Dictionary = lm_v

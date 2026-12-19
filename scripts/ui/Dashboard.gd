@@ -9,8 +9,8 @@ signal command(cmd: String)
 ## v4(12-11, 시안 이동 A안): ① 상태(초상·게이지) ② 길에서 하는 일 6개 + 기록 ③ 자주 쓰는 것 + [≡ 메뉴]
 ## 지도 버튼은 Main 이 이 창 오른쪽 끝(x 1612~)에 겹쳐 둔다.
 const ACTIONS := [["camp", "야영", "camp"], ["search", "탐색", "search"], ["gather", "채집", "gather"], ["hunt", "사냥", "hunt"], ["stop", "정지", "stop"], ["ff", "빨리", "fast"]]
-const QUICK := [["bag", "배낭", "bag"], ["quest", "퀘스트", "quest"], ["party", "동료·막사", "party"]]
-const MENU := [["here", "거점"], ["event", "이벤트"], ["ledger", "무역장부"], ["equip", "장착"], ["recipes", "제작서"], ["codex", "도감"], ["knowledge", "지식"], ["help", "도움말"], ["settings", "설정"]]
+const QUICK := [["bag", "배낭", "bag"], ["quest", "퀘스트", "quest"], ["party", "동료", "party"]]
+const MENU := [["here", "거점"], ["event", "이벤트"], ["ledger", "무역장부"], ["equip", "장착"], ["recipes", "제작법"], ["codex", "도감"], ["knowledge", "지식"], ["help", "도움말"], ["settings", "설정"]]
 
 var status_box: RichTextLabel
 var title_label: RichTextLabel
@@ -179,6 +179,7 @@ func _icon_btn(c: Array, fs: int, stacked: bool) -> Button:
 	var cmd := String(c[0])
 	b.pressed.connect(func(): command.emit(cmd))
 	buttons.append(b)
+	cmd_btns[cmd] = b
 	return b
 
 
@@ -196,11 +197,42 @@ func _font(r: RichTextLabel, s: int) -> void:
 	r.add_theme_font_size_override("bold_font_size", s + 2)
 
 
+## 거점 안에서는 탐색만 켜 둔다(야영·채집·사냥·빨리는 성 밖, 정지는 이동 중에만)
+const CITY_OFF := ["camp", "gather", "hunt", "ff"]
+var cmd_btns := {}
+var _on := true
+var _in_city := true   ## 첫 set_context 호출이 반드시 한 번 적용되도록 일부러 어긋난 초깃값
+var _moving := true
+
+
 func set_enabled(on: bool) -> void:
-	for b in buttons:
-		b.disabled = not on
+	_on = on
+	_apply_enabled()
 	if not on and menu_pop:
 		menu_pop.hide()
+
+
+func set_context(in_city: bool, moving: bool) -> void:
+	if in_city == _in_city and moving == _moving:
+		return
+	_in_city = in_city
+	_moving = moving
+	_apply_enabled()
+
+
+func _apply_enabled() -> void:
+	for b in buttons:
+		b.disabled = not _on
+	for cmd in cmd_btns.keys():
+		var b: Button = cmd_btns[cmd]
+		if cmd in CITY_OFF and _in_city:
+			b.disabled = true
+			b.tooltip_text = "거점 안에서는 쓸 수 없습니다 — 성 밖에서 하세요" if cmd != "camp" else "거점 안에서는 주막에서 쉽니다"
+		elif cmd == "stop" and not _moving:
+			b.disabled = true
+			b.tooltip_text = "이동 중에만 쓸 수 있습니다"
+		else:
+			b.tooltip_text = ""
 
 
 func _bar(k: String, v: float, mx: float, text: String) -> void:

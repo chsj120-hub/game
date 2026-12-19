@@ -375,7 +375,7 @@ func _refresh_forecast(list: Array) -> void:
 	_set_bar("satiety", gs.satiety, sat, 100.0, "%.0f" % gs.satiety if is_equal_approx(sat, gs.satiety) else "%.0f → %.0f" % [gs.satiety, sat])
 
 	var range_: Array = rule.get("fatigue_recover", [30, 50])
-	var bonus := gs.life_effect("gong", "camp_fatigue") + gs.life_effect("ye", "camp_fatigue") + CompanionSystem.post_bonus("camp_recover")
+	var bonus := gs.life_effect("gong", "camp_fatigue") + gs.life_effect("ye", "camp_fatigue") + float(gs.buff_totals().get("camp_recover", 0.0))
 	if gs.has_item("item_tent"):
 		bonus += 10.0
 	if activity == "meditate":

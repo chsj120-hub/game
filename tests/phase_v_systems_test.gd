@@ -159,6 +159,10 @@ func _run() -> void:
 		if CS.upgrade_equipment(w_id) != "":
 			upg_ok = false
 			break
+		if not "#" in w_id:  # 첫 강화에서 번호 붙은 개체로 바뀐다
+			for k in gs.inventory.keys():
+				if String(k).begins_with(w_id + "#"):
+					w_id = String(k)
 	check(upg_ok and int(gs.item_upgrades.get(w_id, 0)) == 5, "장비 +5강 개량 및 2차 비용 적용")
 	gs.completed_lessons = {"MAP_01:hyanggyo": 2, "MAP_03:temple": 2, "MAP_04:shrine": 2, "MAP_02:hyanggyo": 1}
 	var deep_act: Dictionary = FS._curriculum_action("MAP_02", "hyanggyo", "hyanggyo_study", "경전 강독", "유")

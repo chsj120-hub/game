@@ -13,6 +13,8 @@ const PICTURE_CREDITS := {
 	"her_n062": "그림 참고 사진: 나주 신촌리 금동관 — 국립중앙박물관, 공공누리 제1유형",
 	"her_n209": "그림 참고 사진: 조선왕조실록(태백산사고본) — 국가유산청, 공공누리 제1유형",
 	"her_n213": "그림 참고 사진: 신사임당 초충도 — 국립중앙박물관, 공공누리 제1유형",
+	"her_n288": "그림: 강서대묘 현무도를 바탕으로 한 상상도 (AI 생성)",
+	"her_n024": "그림: 청자 상감운학문 매병 상상도 (AI 생성)",
 }
 
 
@@ -101,6 +103,73 @@ static func lore_tab(tab: String, show_all: bool) -> Array:
 	return _groups([["인물", people], ["사건", events], ["유산", relics], ["기타", others]])
 
 
+# ------------------------------------------------------------ 인물 도감
+static func _trace_lines(pid: String, show_all: bool) -> String:
+	var all := PeopleSystem.traces_of(pid)
+	if all.is_empty():
+		return ""
+	var lines := PackedStringArray()
+	var hidden_n := 0
+	for t in all:
+		if PeopleSystem.trace_found(String(t.get("id", ""))):
+			lines.append("· %s (%s) — %s" % [t.get("name", ""), t.get("place", ""), t.get("text", "")])
+		elif show_all:
+			lines.append("· ??? (%s)" % t.get("place", ""))
+		else:
+			hidden_n += 1
+	if hidden_n > 0:
+		lines.append("· 아직 발견하지 못한 흔적 %d건 — 길 위에서 전설과 기록의 자취를 찾아보세요." % hidden_n)
+	return "\n\n【흔적】\n" + "\n".join(lines)
+
+
+static func people(show_all: bool) -> Array:
+	var gs := GameState
+	var mains := []
+	var others := []
+	for e in PeopleSystem.entries():
+		var pid := String(e["id"])
+		var open := PeopleSystem.known(e)
+		var paths := [A + "portraits/%s.png" % String(e.get("portrait", pid))]
+		var sub := "%s · %s" % [e.get("kind", ""), e.get("era", "")]
+		var entry: Dictionary
+		if open:
+			var detail := "%s (%s · %s)\n%s\n\n%s%s" % [e["name"], e.get("kind", ""), e.get("era", ""), e.get("intro", ""), e.get("desc", ""), _trace_lines(pid, show_all)]
+			entry = _entry(String(e["name"]), sub, detail, paths, null, 0)
+		elif show_all:
+			entry = _entry(String(e["name"]), sub, "%s (%s)\n아직 만나지 못했습니다.%s" % [e["name"], e.get("kind", ""), _trace_lines(pid, true)], paths, null, 1)
+		else:
+			entry = _entry("???", "미지의 인물", "아직 만나지 못한 인물입니다. 이야기를 따라가다 보면 만나게 됩니다.", [], null, 2)
+		if String(e.get("kind", "")) == "주인공":
+			mains.append(entry)
+		else:
+			others.append(entry)
+	var by_cat := {}
+	var rows: Array = DataDB.docs.get("13_companions.json", {}).get("companions", [])
+	for r in rows:
+		var cid := String(r.get("id", ""))
+		var owned: bool = gs.companions.has(cid)
+		var seen: bool = owned or bool(gs.flags.get("ppl_seen_" + cid, false))
+		var cat := String(r.get("category", "동료"))
+		var cp := [A + "portraits/%s.png" % cid]
+		var item: Dictionary
+		if seen:
+			var st := "동행한 적 있는 동료" if owned else "만난 적 있는 인물"
+			var sig := String(r.get("signature_item", ""))
+			var detail := "%s (%s · %s)\n%s%s\n\n%s" % [r.get("name", cid), cat, r.get("era", ""), r.get("desc", ""), "\n애장품: %s" % sig if sig != "" else "", st]
+			item = _entry(String(r.get("name", cid)), "%s · %s" % [cat, r.get("era", "")], detail, cp, null, 0)
+		elif show_all:
+			item = _entry(String(r.get("name", cid)), cat, "%s (%s)\n아직 만나지 못했습니다." % [r.get("name", cid), cat], cp, null, 1)
+		else:
+			item = _entry("???", cat, "아직 만나지 못한 인물입니다.", [], null, 2)
+		if not by_cat.has(cat):
+			by_cat[cat] = []
+		by_cat[cat].append(item)
+	var groups := [["주인공", mains], ["역사 인물·NPC", others]]
+	for cat in by_cat.keys():
+		groups.append(["동료 · %s" % cat, by_cat[cat]])
+	return _groups(groups)
+
+
 static func goods() -> Array:
 	var out := []
 	for k in GameState.codex.keys():
@@ -179,7 +248,16 @@ static func crafts(show_all: bool) -> Array:
 		var nm := String(sc.get("title", sid)) if got or show_all else "???"
 		scrolls.append(_entry(nm, String(sc.get("painter", "")), "%s · %s\n%s" % [nm, sc.get("painter", ""), "화첩에 기록했습니다." if got else "조건이 맞는 곳에서 [화첩 기록]으로 남깁니다."],
 			[A + "codex/hwacheop/%s.png" % sid], _scroll_icon(), 0 if got else (1 if show_all else 2)))
-	return _groups([["공예품", wares], ["대동여지도 탁본", sheets], ["풍속 화첩", scrolls]])
+	var recipes := []
+	for c in CraftingSystem.known_recipes():
+		if String(c.get("kind", "")) in ["unpack", "repair"]:
+			continue
+		var out_id := String(c.get("output", c["id"]))
+		var ic: Texture2D = Assets.any_icon(out_id)
+		recipes.append(_entry(String(c["name"]), CraftingSystem.place_text(c),
+			"%s\n만드는 곳: %s\n재료: %s" % [c["name"], CraftingSystem.place_text(c), CraftingSystem.materials_text(c.get("materials", []))],
+			[], ic if ic != null else _scroll_icon(), 0))
+	return _groups([["제작법", recipes], ["공예품", wares], ["대동여지도 탁본", sheets], ["풍속 화첩", scrolls]])
 
 
 static func _groups(pairs: Array) -> Array:

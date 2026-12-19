@@ -16,6 +16,7 @@ var legs: Array = []
 var leg_i: int = 0
 var leg_px: float = 0.0          ## 현재 구간 진행 px
 var tick_acc: float = 0.0
+var _tick_from := Vector2(-1, -1)  ## 지난 생존 틱 지점 (조우 경감 평균용, -1 = 없음)
 var moving: bool = false
 var fast_forward: float = 1.0
 var pos: Vector2 = Vector2.ZERO  ## 권역 지도 좌표(국경 구간은 보간)
@@ -65,6 +66,7 @@ func start(path: Array) -> void:
 	leg_i = 0
 	leg_px = 0.0
 	tick_acc = 0.0
+	_tick_from = DataDB.node_pos(String(legs[0]["from"])) if not legs.is_empty() else Vector2(-1, -1)
 	moving = not legs.is_empty()
 	pos = DataDB.node_pos(GameState.current_node)
 	GameState.inside_node = false
@@ -184,9 +186,13 @@ func _on_tick(near: String) -> void:
 		return
 	_rumor()
 	var hazard := String(DataDB.get_row(near).get("type", "")) == "hazard"
-	if GameState.rng.randf() < TravelSystem.encounter_chance(terrain_now, danger_now, hazard):
+	var calm := TravelSystem.settlement_calm_along(_tick_from if _tick_from.x >= 0.0 else pos, pos)
+	_tick_from = pos
+	if GameState.rng.randf() < TravelSystem.encounter_chance(terrain_now, danger_now, hazard, calm):
 		var waves := TravelSystem.roll_encounter(terrain_now, near)
 		if not waves.is_empty():
+			var grace := int(DataDB.overview.get("movement", {}).get("encounter", {}).get("grace_minutes", 0))
+			GameState.flags["enc_grace_until"] = GameState.minutes + grace  # 이번 전투 뒤 일정 시간은 조우 없음
 			moving = false
 			encounter.emit(waves, near)
 			return
@@ -215,6 +221,7 @@ func _reach_node(node_id: String) -> void:
 func start_free(pts: PackedVector2Array, dest_node: String = "") -> void:
 	_ferried.clear()
 	_last_land = pts[0] if pts.size() > 0 else pos
+	_tick_from = pts[0] if pts.size() > 0 else Vector2(-1, -1)
 	if pts.size() < 2:
 		return
 	free_mode = true
@@ -379,7 +386,7 @@ func _check_ferry(trail: PackedVector2Array) -> void:
 func _reveal_nearby() -> void:
 	var cfg: Dictionary = DataDB.overview.get("movement", {}).get("free_reveal", {})
 	var sa := int(GameState.party_knowledge().get("sa", 0))
-	var rad := (float(cfg.get("radius_li", 4)) + float(cfg.get("radius_li_per_sa", 1)) * sa) * px_per_li()
+	var rad := (float(cfg.get("radius_li", 4)) + float(cfg.get("radius_li_per_sa", 1)) * sa + float(GameState.buff_totals().get("reveal_radius_li", 0.0))) * px_per_li()
 	for n in DataDB.nodes_in(GameState.current_region):
 		if not n.get("hidden", false) or GameState.discovered.has(n["id"]):
 			continue

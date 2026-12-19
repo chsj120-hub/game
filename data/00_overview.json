@@ -725,8 +725,8 @@
   },
   "time": {
    "day": 1.0,
-   "night": 0.75,
-   "night_torch": 0.9
+   "night": 0.5,
+   "night_torch": 0.7
   },
   "weight": [
    {
@@ -744,11 +744,41 @@
   ],
   "weight_over_formula": "1.0 - 0.5*(ratio-0.7)",
   "carry_base": 30.0,
-  "game_minutes_per_walk_second": 24,
+  "game_minutes_per_walk_second": 66,
   "encounter": {
-   "base_per_10li": 0.04,
-   "mountain_add": 0.15,
-   "night_add": 0.05,
+   "base_per_10li": 0.1,
+   "terrain_mult": {
+    "road": 0.5,
+    "water": 0.8,
+    "trail": 1.0,
+    "mountain": 1.0
+   },
+   "terrain_add": {
+    "trail": 0.06
+   },
+   "calm": {
+    "city": {
+     "radius_li": 8,
+     "reduce": 0.8
+    },
+    "town": {
+     "radius_li": 4,
+     "reduce": 0.6
+    },
+    "station": {
+     "radius_li": 2,
+     "reduce": 0.4
+    }
+   },
+   "grace_minutes": 240,
+   "mountain_add": 0.22,
+   "night_add": 0.25,
+   "night_kind_weight": {
+    "beast": 3.0,
+    "yokai": 2.0,
+    "ghost": 2.0,
+    "human": 0.6
+   },
    "mask_danger_max_add": 0.1,
    "hazard_node_add": 0.25
   },
@@ -764,10 +794,10 @@
    "min_rank": 1
   },
   "mount_stamina_per_10li": 3.0,
-  "field_pace_mult": 0.55,
+  "field_pace_mult": 0.3,
   "known_road_pace_mult": 2.0,
   "fast_forward": 3.0,
-  "_pace_note": "필드 행군 배율은 화면상 이동(px/s)에만 적용 — 전투 속도·AP·게임 시간(거리 기준)은 V_base 그대로. 처음 걷는 길 ×0.75(풍경·조우 체감), 한 번 지난 간선 ×2.0(익숙한 길), 빨리 감기 ×3",
+  "_pace_note": "필드 행군 배율은 화면상 이동(px/s)에만 적용 — 전투 속도·AP는 V_base 그대로. 게임 시간은 거리 기준: 1리≈15분(시속 약 4리, 1리≈1km). 처음 걷는 길은 field_pace_mult, 한 번 지난 간선은 ×known_road_pace_mult, 빨리 감기 ×3. 밤 이동 ×0.5, 밤 피로 ×1.6, 밤 조우 +25%p(짐승·요괴·귀신 가중). 수치는 밸런스 조정 대상(핸드오프 '밸런스 조정' 참고)",
   "free_reveal": {
    "radius_li": 4,
    "radius_li_per_sa": 1,
@@ -786,7 +816,9 @@
  },
  "survival": {
   "tick_li": 10,
-  "fatigue_per_tick": 2.0,
+  "fatigue_per_tick": 4.0,
+  "night_fatigue_mult": 1.6,
+  "night_fatigue_mult_torch": 1.3,
   "fatigue_mult": {
    "terrain": {
     "road": 1.0,
@@ -827,21 +859,26 @@
     "min": 41,
     "max": 70,
     "name": "주의",
-    "speed": 0.9
+    "speed": 0.85,
+    "def_pct": -0.05
    },
    {
     "min": 71,
     "max": 89,
     "name": "경고",
-    "def_pct": -0.2,
+    "speed": 0.7,
+    "def_pct": -0.25,
     "start_ap": -1,
-    "gauge_rate": -0.2
+    "gauge_rate": -0.25
    },
    {
     "min": 90,
     "max": 99,
     "name": "위험",
-    "speed": 0.5,
+    "speed": 0.4,
+    "def_pct": -0.4,
+    "start_ap": -2,
+    "gauge_rate": -0.4,
     "disease_chance_bad_weather": 0.1
    },
    {

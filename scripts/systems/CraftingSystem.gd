@@ -86,28 +86,125 @@ static func _free_card(r: Dictionary) -> Dictionary:
 	return {} if c.get("materials", []).is_empty() else c
 
 
-## 비전서 없이 시도해 볼 수 있는 낮은 등급(2등급 이하). 재료를 하나라도 가진 것만 보여 준다.
-static func experiment_recipes() -> Array:
-	var gs := GameState
-	var known := {}
+const UNKNOWN_FOOD := "food_unknown"
+const UNKNOWN_MED := "food_unknown_med"
+const COMBO_SLOTS := 5
+const RECIPE_SHEETS := [["11_food_recipes.json", "recipes"], ["09_herbal_recipes.json", "recipes"], ["02_equipment.json", "items"],
+	["08_capture_tools.json", "tools"], ["05_materials.json", "materials"], ["06_life_gear.json", "life_gear"]]
+
+
+## 등록된 제작법 id (비전서를 얻었거나, 새 조합이 성공해서 적어 둔 것)
+static func registered_ids() -> Dictionary:
+	var out := {}
 	for c in known_recipes():
-		known[String(c["output"])] = true
-	var out := []
-	for src in [["11_food_recipes.json", "recipes"], ["09_herbal_recipes.json", "recipes"], ["02_equipment.json", "items"],
-			["08_capture_tools.json", "tools"], ["05_materials.json", "materials"], ["06_life_gear.json", "life_gear"]]:
-		for row in DataDB.table(src[0], src[1]):
-			var id := String(row.get("id", ""))
-			if known.has(id) or int(row.get("tier", 1)) > 2:
-				continue
-			var c := _free_card(DataDB.get_row(id))
-			if c.is_empty():
-				continue
-			for m in c["materials"]:
-				if gs.material_candidates(m)["items"].any(func(x): return gs.count(String(x)) > 0):
-					c["experiment"] = true
-					out.append(c)
-					break
+		out[String(c["id"])] = true
 	return out
+
+
+static func register_recipe(card: Dictionary) -> bool:
+	var id := String(card.get("id", ""))
+	if id == "" or id.begins_with("@"):
+		return false
+	var key := "recipe:" + id
+	if GameState.flags.has(key):
+		return false
+	GameState.flags[key] = true
+	return true
+
+
+## 새 조합 시도에서 짐작해 볼 수 있는 제작 카드: 이곳(place)에서 만드는 것만. 화면에는 보여 주지 않는다.
+static func _combo_cards(place: String) -> Array:
+	var out := []
+	for src in RECIPE_SHEETS:
+		for row in DataDB.table(src[0], src[1]):
+			var c := _free_card(DataDB.get_row(String(row.get("id", ""))))
+			if not c.is_empty() and made_at(c, place):
+				out.append(c)
+	return out
+
+
+## 고른 재료 종류(slot_ids)가 카드 재료와 얼마나 맞는지. {"matched": 맞은 칸 수, "exact": 종류가 정확히 같음}
+static func _combo_match(card: Dictionary, slot_ids: Array) -> Dictionary:
+	var gs := GameState
+	var used := {}
+	var matched := 0
+	for m in card.get("materials", []):
+		var cands: Array = gs.material_candidates(m)["items"]
+		for sid in slot_ids:
+			if not used.has(sid) and (sid in cands):
+				used[sid] = true
+				matched += 1
+				break
+	var n: int = (card.get("materials", []) as Array).size()
+	return {"matched": matched, "exact": matched == n and slot_ids.size() == n}
+
+
+## 새 조합 시도. 반환 {"ok": 시도가 이루어졌는가, "msg": 알림, "result": success|unknown|lost|known|short}
+## ok=false 이면 아무것도 소모하지 않는다. 규칙: 레시피를 모르면 확률로 성공, 실패하면 재료가 없어진다.
+## 소모품(음식·약)은 어설프게 맞추면 최하급 '알 수 없는 음식·탕약', 장비·도구는 확실하지 않으면 아예 만들어지지 않는다.
+static func try_combo(place: String, slot_ids: Array) -> Dictionary:
+	var gs := GameState
+	var ids := []
+	for s in slot_ids:
+		if String(s) != "" and not (String(s) in ids) and gs.count(String(s)) > 0:
+			ids.append(String(s))
+	if ids.is_empty():
+		return {"ok": false, "msg": "재료를 고르세요.", "result": ""}
+	var known := registered_ids()
+	var best := {}
+	var best_score := -1.0
+	for c in _combo_cards(place):
+		var mt := _combo_match(c, ids)
+		if int(mt["matched"]) <= 0:
+			continue
+		var score := float(mt["matched"]) / float(maxi(1, c["materials"].size())) + (10.0 if mt["exact"] else 0.0)
+		if score > best_score:
+			best_score = score
+			best = c
+			best["_exact"] = mt["exact"]
+	if not best.is_empty() and best.get("_exact", false):
+		var bid := String(best["id"])
+		if known.has(bid) or gs.flags.has("recipe:" + bid):
+			return {"ok": false, "msg": "이미 아는 제작법입니다. 제작법 목록에서 만드세요.", "result": "known"}
+		if gs.rank < int(best.get("min_rank", 1)):
+			return {"ok": false, "msg": "이 조합은 신분이 더 높아야 만들 수 있을 것 같습니다.", "result": "short"}
+		if not gs.has_materials(best["materials"], material_mult()):
+			return {"ok": false, "msg": "재료의 양이 모자란 듯합니다. 더 모아서 다시 시도하세요.", "result": "short"}
+		var p := clampf(0.45 + 0.07 * float(gs.party_knowledge().get("gong", 0)), 0.45, 0.85)
+		if gs.rng.randf() < p:
+			best.erase("_exact")
+			best.erase("minigame")
+			best["from_combo"] = true
+			var err := craft(best, 0.6)
+			return {"ok": err == "", "msg": "", "result": "success" if err == "" else "lost"}
+		gs.consume_materials(best["materials"], material_mult())
+		gs.note("조합이 틀어졌습니다 — 재료를 모두 버렸습니다.")
+		gs.advance_minutes(60)
+		return {"ok": true, "msg": "", "result": "lost"}
+	# 어설프게 맞았거나 전혀 안 맞는 조합: 넣은 재료를 1개씩 잃는다
+	var kind := String(best.get("kind", "")) if not best.is_empty() else ""
+	if kind == "":
+		var food_n := 0
+		var herb_n := 0
+		for sid in ids:
+			var sh := DataDB.sheet_of(String(sid))
+			if sh == "04_food_staples.json:foods":
+				food_n += 1
+			elif sh == "10_herbs.json:herbs":
+				herb_n += 1
+		kind = "food" if food_n == ids.size() else ("medicine" if herb_n == ids.size() else "")
+	var worn := gs.equipped.values() + gs.life_gear.values()
+	for sid in ids:
+		if not (sid in worn):
+			gs.remove_item(String(sid), 1)
+	gs.advance_minutes(30)
+	if kind == "food" or kind == "medicine":
+		var out_id := UNKNOWN_FOOD if kind == "food" else UNKNOWN_MED
+		gs.add_item(out_id, 1)
+		gs.note("조합이 맞지 않아 「%s」이(가) 만들어졌습니다." % DataDB.display_name(out_id))
+		return {"ok": true, "msg": "", "result": "unknown"}
+	gs.note("조합이 맞지 않아 넣은 재료가 못 쓰게 되었습니다.")
+	return {"ok": true, "msg": "", "result": "lost"}
 
 
 ## 더 넣으면 성능이 오르는 재료. 필요한 몫을 빼고도 남는 것만.
@@ -309,12 +406,6 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 	gs.consume_materials(card.get("materials", []), mult)
 	if extra != "":
 		gs.remove_item(extra, 1)
-	if card.get("experiment", false):  # 성공률은 화면에 보여 주지 않는다(공 지식이 높을수록 잘 됨)
-		var p := clampf(0.45 + 0.07 * float(gs.party_knowledge().get("gong", 0)), 0.45, 0.85)
-		if quality <= 0.0 or gs.rng.randf() >= p:
-			gs.note("%s 만들기에 실패했습니다 — 재료만 버렸습니다." % card["name"])
-			gs.advance_minutes(60)
-			return "실패"
 	if card["kind"] == "unpack":
 		gs.add_item(String(card["output"]), int(card["out_qty"]))
 		gs.note("%s 완료" % card["name"])
@@ -332,17 +423,50 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 	var mod_note := ""
 	if card["kind"] in ["food", "medicine"]:
 		mod_note = _apply_quality_and_trait(card, plan, extra, out_id, qty)
-	elif card["kind"] == "forge":
+		gs.add_item(out_id, qty)
+	elif card["kind"] == "forge" and Inventory.is_gear(out_id):
+		# 장비는 만들 때마다 번호가 붙은 개체가 된다(접두·강화가 개체마다 따로 붙는다)
+		qty = 1
+		out_id = Inventory.mint_instance(out_id)
 		mod_note = _apply_forge_mods(plan, extra, out_id, quality if card.has("minigame") or card["kind"] == "mojak" else 0.5)
-	gs.add_item(out_id, qty)
+	else:
+		gs.add_item(out_id, qty)
 	_gain_craft_xp(card, out_id)
 	gs.note("제작 완료: %s%s%s" % [gs.item_display_name(out_id), " ×%d" % qty if qty > 1 else "", mod_note])
-	if card.get("experiment", false):
-		gs.flags["recipe:" + String(card["id"])] = true
-		gs.note("「%s」 제작서를 적어 두었습니다 — 이제 비전서 없이도 실패하지 않습니다." % card["name"])
-	gs.advance_minutes(60)
+	if register_recipe(card) and card.get("from_combo", false):
+		gs.note("「%s」 제작법을 도감에 등록했습니다 — 이제 제작법 목록에서 실패 없이 만들 수 있습니다." % card["name"])
+	gs.advance_minutes(int(card.get("minutes", 60)))
 	gs.bump("craft")
 	return ""
+
+
+## 소모품(음식·약제)은 한 번에 여러 개: 첫 개는 1시간, 이어지는 개당 20분. 재료가 떨어지면 거기서 멈춘다.
+static func craft_many(card: Dictionary, count: int) -> int:
+	var made := 0
+	var n := maxi(1, count) if String(card.get("kind", "")) in ["food", "medicine", "material", "capture"] else 1
+	for i in n:
+		var c := card.duplicate()
+		c["minutes"] = 60 if i == 0 else 20
+		if craft(c) != "":
+			break
+		made += 1
+	return made
+
+
+## 한 번에 만들 수 있는 최대 개수(소모품만, 최대 10)
+static func max_batch(card: Dictionary) -> int:
+	if not (String(card.get("kind", "")) in ["food", "medicine", "material", "capture"]):
+		return 1
+	var gs := GameState
+	var mult := material_mult()
+	var best := 10
+	for m in card.get("materials", []):
+		var need := maxi(1, int(ceil(int(m["qty"]) * mult)))
+		var have := 0
+		for x in gs.material_candidates(m)["items"]:
+			have += gs.count(String(x))
+		best = mini(best, floori(float(have) / float(need)))
+	return maxi(1, best)
 
 
 ## 행장 수선: [H4] 엽전이 모자라면 재료를 쓰기 전에 멈춤
@@ -485,7 +609,7 @@ static func max_upgrade_here() -> int:
 	var mx := int(DataDB.overview.get("crafting", {}).get("upgrade_max_level", 5))
 	if DataDB.node_has_archetype(gs.current_node, "master_gongbang"):
 		return mx
-	if DataDB.node_has(gs.current_node, "forge") or DataDB.node_has(gs.current_node, "gongbang"):
+	if DataDB.node_has(gs.current_node, "forge"):
 		var dev := int(gs.town_dev.get(gs.current_node, 0))
 		return mini(mx, 1 + dev)
 	if DataDB.node_has(gs.current_node, "forge_basic"):
@@ -516,6 +640,84 @@ static func upgrade_cost(item_id: String) -> Dictionary:
 	return {"next_lv": next_lv, "money": 50 * tier * next_lv * next_lv, "materials": [{"group": grp, "qty": next_lv}], "err": ""}
 
 
+## 번호 없는 장비(상점·획득품)를 번호 붙은 개체로 바꾼다. 이미 개체면 그대로. 장착 중이던 칸도 옮긴다.
+static func to_instance(item_id: String) -> String:
+	var gs := GameState
+	if "#" in item_id:
+		return item_id
+	if gs.count(item_id) < 1:
+		return ""
+	var iid := Inventory.mint_instance(item_id)
+	var base_mods: Dictionary = gs.item_mods.get(item_id, {})
+	if not base_mods.is_empty() and not base_mods.has("food_buff"):
+		gs.item_mods[iid] = base_mods.duplicate(true)  # 옛 기록(번호 없는 접두)을 물려받는다
+	if gs.count(item_id) == 1:
+		for slot in gs.equipped.keys():
+			if String(gs.equipped[slot]) == item_id:
+				gs.equipped[slot] = iid
+		for slot in gs.life_gear.keys():
+			if String(gs.life_gear[slot]) == item_id:
+				gs.life_gear[slot] = iid
+	gs.remove_item(item_id, 1)
+	return iid
+
+
+## 재제작은 접두·능력치를 가진 재료로 하고, 대장간(또는 명장 공방)에서만 한다.
+static func reforge_here() -> bool:
+	var gs := GameState
+	return DataDB.node_has(gs.current_node, "forge") or DataDB.node_has_archetype(gs.current_node, "master_gongbang")
+
+
+static func reforge_materials() -> Array:
+	var out := []
+	for id in GameState.inventory.keys():
+		var tr: Dictionary = DataDB.get_row(String(id)).get("craft_trait", {})
+		if tr.has("prefix") and GameState.count(String(id)) > 0:
+			out.append(String(id))
+	return out
+
+
+static func reforge_cost(item_id: String, mat_id: String) -> Dictionary:
+	if not Inventory.is_gear(item_id):
+		return {"err": "재제작 불가 품목"}
+	if not reforge_here():
+		return {"err": "대장간(명장 공방)에서만 가능합니다"}
+	var tr: Dictionary = DataDB.get_row(mat_id).get("craft_trait", {})
+	if not tr.has("prefix"):
+		return {"err": "접두 특성이 있는 재료가 필요합니다"}
+	var tier := maxi(1, int(DataDB.get_row(item_id).get("tier", 1)))
+	return {"money": 40 * tier, "err": ""}
+
+
+## 재료 1개로 접두·능력치를 갈아 끼운다. 강화 단계는 그대로 둔다.
+static func reforge_equipment(item_id: String, mat_id: String) -> String:
+	var gs := GameState
+	var c := reforge_cost(item_id, mat_id)
+	if String(c.get("err", "")) != "":
+		gs.note("재제작 불가: " + String(c["err"]))
+		return String(c["err"])
+	if gs.count(mat_id) < 1:
+		return "재료 부족"
+	if not gs.spend_money(int(c["money"])):
+		return "엽전 부족"
+	var iid := to_instance(item_id)
+	if iid == "":
+		return "보유하지 않음"
+	gs.remove_item(mat_id, 1)
+	var tr: Dictionary = DataDB.get_row(mat_id).get("craft_trait", {})
+	var mod := {"prefix": String(tr["prefix"]), "stats": tr.get("stats", {}).duplicate()}
+	var old: Dictionary = gs.item_mods.get(iid, {})
+	for k in ["element", "active", "passive"]:  # 귀한 재료로 얻은 속성·기술은 유지
+		if old.has(k):
+			mod[k] = old[k]
+	gs.item_mods[iid] = mod
+	gs.hp = minf(gs.hp, gs.hp_max())
+	gs.note("재제작 완료: %s (−%d냥, %s 1개)" % [gs.item_display_name(iid), int(c["money"]), DataDB.display_name(mat_id)])
+	AudioManager.play_sfx("craft")
+	gs.stats_changed.emit()
+	return ""
+
+
 static func upgrade_equipment(item_id: String) -> String:
 	var gs := GameState
 	var c := upgrade_cost(item_id)
@@ -530,6 +732,7 @@ static func upgrade_equipment(item_id: String) -> String:
 	if not gs.spend_money(int(c["money"])):
 		return "엽전 부족"
 	gs.consume_materials(mats, material_mult())
+	item_id = to_instance(item_id)
 	gs.item_upgrades[item_id] = int(c["next_lv"])
 	gs.hp = minf(gs.hp, gs.hp_max())
 	gs.note("장비 개량 성공: %s (−%d냥)" % [gs.item_display_name(item_id), int(c["money"])])

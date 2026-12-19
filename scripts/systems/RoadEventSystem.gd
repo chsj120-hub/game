@@ -31,10 +31,22 @@ static func try_road_event(terrain: String, near_node: String, force: bool = fal
 		if not wts.is_empty() and not (gs.weather in wts):
 			continue
 		pool.append(ev)
+	for sc in d.get("choice_scenes", []):  # 선택지 장면(노상형)
+		if String(sc.get("kind", "")) != "road" or not scene_ok(sc):
+			continue
+		var regs2: Array = sc.get("regions", ["*"])
+		if not ("*" in regs2 or gs.current_region in regs2):
+			continue
+		var terrs2: Array = sc.get("terrains", [])
+		if not terrs2.is_empty() and not (terrain in terrs2):
+			continue
+		pool.append(sc)
 	if pool.is_empty():
 		return {}
 	var picked: Dictionary = pool[gs.rng.randi_range(0, pool.size() - 1)]
 	gs.road_event_cd = gs.minutes + int(d.get("cooldown_minutes", 360))
+	if picked.has("kind"):
+		gs.banter_seen["scene:" + String(picked["id"])] = gs.day()
 	var dlg: Dictionary = picked.get("dialogue", {}).duplicate(true)
 	if String(dlg.get("bg", "")) == "":
 		dlg["bg"] = near_node
@@ -44,6 +56,65 @@ static func try_road_event(terrain: String, near_node: String, force: bool = fal
 		dlg["resume_travel"] = true
 	gs.request_dialogue(dlg)
 	return picked
+
+
+## 선택지 장면이 지금 나올 수 있는가: 켜짐 · 등급 · 한 번만/쿨다운
+static func scene_ok(sc: Dictionary) -> bool:
+	var gs := GameState
+	if not bool(sc.get("enabled", true)):
+		return false
+	if gs.rank < int(sc.get("rank_min", 1)) or gs.rank > int(sc.get("rank_max", 99)):
+		return false
+	var sid := "scene:" + String(sc.get("id", ""))
+	if gs.banter_seen.has(sid):
+		if bool(sc.get("once", false)):
+			return false
+		if gs.day() - int(gs.banter_seen[sid]) < int(sc.get("cooldown_days", 7)):
+			return false
+	return true
+
+
+## 장소에 도착했을 때 선택지 장면(node_enter) 한 편을 확률로 띄운다. 띄우면 true
+static func try_arrival_scene(node_id: String, force_id: String = "") -> bool:
+	var d := doc()
+	var gs := GameState
+	if d.is_empty():
+		return false
+	if force_id == "":
+		if gs.tutorial_id != "" and gs.tutorial_step < 11:
+			return false
+		if gs.minutes < gs.road_event_cd or gs.rng.randf() >= float(d.get("arrival_scene_chance", 0.3)):
+			return false
+	var ntype := String(DataDB.get_row(node_id).get("type", ""))
+	var pool := []
+	for sc in d.get("choice_scenes", []):
+		if String(sc.get("kind", "")) != "node_enter":
+			continue
+		if force_id != "" and String(sc.get("id", "")) != force_id:
+			continue
+		if force_id == "" and not scene_ok(sc):
+			continue
+		var regs: Array = sc.get("regions", ["*"])
+		if not ("*" in regs or gs.current_region in regs):
+			continue
+		var types: Array = sc.get("node_types", [])
+		if not types.is_empty() and not (ntype in types):
+			continue
+		var nds: Array = sc.get("nodes", [])
+		if not nds.is_empty() and not (node_id in nds):
+			continue
+		pool.append(sc)
+	if pool.is_empty():
+		return false
+	var picked: Dictionary = pool[gs.rng.randi_range(0, pool.size() - 1)]
+	gs.road_event_cd = gs.minutes + int(d.get("cooldown_minutes", 360))
+	gs.banter_seen["scene:" + String(picked["id"])] = gs.day()
+	var dlg: Dictionary = picked.get("dialogue", {}).duplicate(true)
+	if String(dlg.get("bg", "")) == "":
+		dlg["bg"] = node_id
+	dlg["title"] = String(picked.get("title", "이야기"))
+	gs.request_dialogue(dlg)
+	return true
 
 
 static func check_banter(trigger: String, node_id: String = "") -> Dictionary:

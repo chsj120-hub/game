@@ -35,10 +35,61 @@ static func speed_now(terrain: String) -> float:
 		v_mount = float(DataDB.get_row(String(gs.equipped.get("shoes", ""))).get("stats", {}).get("spd", 0))
 	var mult := float(fs.get("speed", 1.0))
 	var b := gs.buff_totals()
-	mult *= float(b.get("speed_mult", 1.0)) * (1.0 + CompanionSystem.post_bonus("speed_mult")) * (1.0 + float(TradeSystem.caravan_info().get("speed", 0.0)))
+	mult *= float(b.get("speed_mult", 1.0)) * (1.0 + float(TradeSystem.caravan_info().get("speed", 0.0)))
 	if terrain in ["water", "coast"]:
 		mult *= 1.0 + CompanionSystem.sea_speed_bonus()
 	return Balance.move_speed(v_mount, terrain, gs.weather, gs.is_night(), has_torch(), gs.weight_ratio(), mult)
+
+
+const TERRAIN_KO := {"road": "관도", "mountain": "산길", "water": "물길", "trail": "오솔길"}
+
+
+## 시속(리/시간): 게임 시간은 거리 기준이라 속도 → 1리당 걸리는 시간으로 환산
+static func li_per_hour(speed: float) -> float:
+	var mv: Dictionary = DataDB.overview.get("movement", {})
+	var ppl := float(DataDB.docs.get("regions.json", {}).get("px_per_li", 20.0))
+	return 60.0 * speed / maxf(ppl * float(mv.get("game_minutes_per_walk_second", 66)), 1.0)
+
+
+## 지금 속도가 왜 이런지: 1.0 이 아닌 배율만 [[이름, 배율], …] 로 (지형·날씨·밤·짐·피로)
+static func speed_factors(terrain: String) -> Array:
+	var gs := GameState
+	var mv: Dictionary = DataDB.overview.get("movement", {})
+	var out := []
+	var t := terrain
+	if gs.mounted() and t == "mountain":  # 산길을 잘 타는 탈것은 오솔길 취급 (speed_now 와 같은 규칙)
+		var sk := DataDB.skill(String(DataDB.get_row(String(gs.equipped.get("mount", ""))).get("skill", "")))
+		if sk.get("effects", {}).has("field_terrain_mountain"):
+			t = "trail"
+	var mt := float(mv.get("terrain", {}).get(t, 1.0))
+	if absf(mt - 1.0) > 0.001:
+		out.append([String(TERRAIN_KO.get(t, t)), mt])
+	var mw := float(mv.get("weather", {}).get(gs.weather, 1.0))
+	if absf(mw - 1.0) > 0.001:
+		out.append([String(GameState.WEATHER_KO.get(gs.weather, gs.weather)), mw])
+	if gs.is_night():
+		var tm: Dictionary = mv.get("time", {})
+		out.append(["밤길(횃불)" if has_torch() else "밤길", float(tm.get("night_torch", 0.9)) if has_torch() else float(tm.get("night", 0.75))])
+	var wm := Balance.weight_mult(gs.weight_ratio())
+	if absf(wm - 1.0) > 0.001:
+		out.append(["짐 무게", wm])
+	var fs := gs.fatigue_stage()
+	if not fs.is_empty() and float(fs.get("speed", 1.0)) < 0.999:
+		out.append(["피로(%s)" % String(fs.get("name", "")), float(fs["speed"])])
+	return out
+
+
+## 상단 줄에 붙일 설명: "시속 3.1리 │ 산길 ×0.65 · 비 ×0.80"
+static func speed_note(terrain: String, speed: float) -> String:
+	var parts := PackedStringArray()
+	for f in speed_factors(terrain):
+		parts.append("%s ×%.2f" % [f[0], float(f[1])])
+	var s := "시속 %.1f리" % li_per_hour(speed)
+	if not parts.is_empty():
+		s += " │ 느려지는 까닭: " + " · ".join(parts)
+		if not GameState.mounted() and (terrain == "mountain" or terrain == "trail"):
+			s += " (탈것·신발로 보완)"
+	return s
 
 
 static func _weight_fatigue(ratio: float) -> float:
@@ -58,6 +109,8 @@ static func tick(terrain: String) -> Dictionary:
 	var f := float(sv.get("fatigue_per_tick", 2.0))
 	f *= float(fm.get("terrain", {}).get(terrain, 1.0))
 	f *= float(fm.get("weather", {}).get(gs.weather, 1.0))
+	if gs.is_night():  # 밤길은 훨씬 고되다 (횃불이 있으면 덜)
+		f *= float(sv.get("night_fatigue_mult_torch", 1.3)) if has_torch() else float(sv.get("night_fatigue_mult", 1.6))
 	var shoes := String(gs.equipped.get("shoes", ""))
 	f *= float(fm.get("no_shoes", 1.3)) if shoes == "" else float(DataDB.get_row(shoes).get("fatigue_mult", 1.0))
 	f *= _weight_fatigue(gs.weight_ratio())
@@ -74,7 +127,6 @@ static func tick(terrain: String) -> Dictionary:
 	f *= float(b.get("fatigue_gain_mult", 1.0)) * maxf(0.2, 1.0 + float(b.get("fatigue_gain", 0.0)))
 	f *= float(b.get("region_fatigue_gain_mult", 1.0))
 	f *= SideSystems.takbon_region_bonus()  # [M4] 권역 첩을 다 인출했으면 피로 누적 −5%
-	f *= maxf(0.5, 1.0 - CompanionSystem.post_bonus("fatigue_reduce"))
 	gs.fatigue = minf(100.0, gs.fatigue + f)
 	for cid in gs.party:
 		CompanionSystem.add_bond(String(cid), 1, "행군 동행")
@@ -203,7 +255,7 @@ static func camp(food_id: String = "", activity: String = "rest") -> String:
 
 	var r: Array = c.get("fatigue_recover", [30, 50])
 	var rec := float(gs.rng.randi_range(int(r[0]), int(r[1])))
-	rec += gs.life_effect("gong", "camp_fatigue") + gs.life_effect("ye", "camp_fatigue") + CompanionSystem.post_bonus("camp_recover")
+	rec += gs.life_effect("gong", "camp_fatigue") + gs.life_effect("ye", "camp_fatigue") + float(gs.buff_totals().get("camp_recover", 0.0))
 	if gs.has_item("item_tent"):
 		rec += 10
 	if act == "meditate":

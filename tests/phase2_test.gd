@@ -111,17 +111,14 @@ func _run() -> void:
 	var bn2: Dictionary = RES.check_banter("arrive", "ND_17_TOWN_DAEJEONGHYEON")
 	check(bn1.get("id", "") == "bn_chusa_daejeong" and bn2.is_empty() and CS.bond_of("cp_c08") > b0, "동료 명소 한마디(김정희 대정현) · 중복 방지 · 친밀도 %d→%d" % [b0, CS.bond_of("cp_c08")])
 
-	# 7. 행단 5직책 + 적합 배율 + 친밀도 배율 + 시스템 반영
+	# 7. 직책 보너스 제거 확인 + 친밀도 배율
 	CS.add_companion("cp_bobusang", false)
-	CS.add_companion("cp_heojun", false)
 	var cap0: float = gs.carry_capacity()
 	var spd0: float = SS.speed_now("road")
-	check(CS.assign_post("guide", "cp_c08") == "" and CS.assign_post("steward", "cp_bobusang") == "" and CS.assign_post("medic", "cp_heojun") == "", "행단 직책 3종 배치 성공")
-	check(CS.post_match("cp_c08", "guide") and CS.post_match("cp_bobusang", "steward") and CS.post_match("cp_heojun", "medic"), "적합 직책 자동 판정")
-	check(gs.carry_capacity() > cap0 and SS.speed_now("road") > spd0, "직책 효과 반영 (짐무게 %.1f→%.1f · 속도 %.1f→%.1f)" % [cap0, gs.carry_capacity(), spd0, SS.speed_now("road")])
-	var sb_before: float = CS.post_bonus("carry_bonus")
+	var mult0: float = CS.bond_mult("cp_bobusang")
 	CS.add_bond("cp_bobusang", 90, "시험")
-	check(CS.post_bonus("carry_bonus") > sb_before, "친밀도 90 달성 시 직책 효과 배율 상승 (%.1f→%.1f)" % [sb_before, CS.post_bonus("carry_bonus")])
+	check(CS.bond_mult("cp_bobusang") > mult0, "친밀도 90 달성 시 친밀도 배율 상승 (×%.2f→×%.2f)" % [mult0, CS.bond_mult("cp_bobusang")])
+	check(is_equal_approx(gs.carry_capacity(), cap0) and is_equal_approx(SS.speed_now("road"), spd0), "직책 보너스 없음(짐 무게·속도는 친밀도로 안 변함)")
 
 	# 8. 장마/홍수 나루 통제 훅
 	gs.weather = "clear"

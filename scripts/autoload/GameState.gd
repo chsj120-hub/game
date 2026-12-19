@@ -83,7 +83,6 @@ var flags: Dictionary = {}              ## 대화 선택·서사 분기 플래�
 var price_ledger: Dictionary = {}       ## v3 무역 장부(방문 거점 특산물 시세 기록)
 var market_booms: Array = []            ## v3 시세 변동 이벤트 목록
 var rival_state: Dictionary = {}        ## v3 라이벌 상단 상태
-var expedition_posts: Dictionary = {}   ## v3 행단 5직책 배치
 var banter_seen: Dictionary = {}        ## v3 동료 명소/야영 한마디 기록
 var road_event_cd: int = 0              ## v3 노상 돌발 이벤트 쿨다운(분)
 var unlocked_landmarks: Dictionary = {} ## Phase D 해금된 도시 특별 건물/명소 id -> true
@@ -91,7 +90,8 @@ var visited_landmarks: Dictionary = {}  ## Phase D 최초 방문 완료 명소 i
 var landmark_cooldowns: Dictionary = {} ## Phase D "lm_id:action" -> 마지막 사용 일수
 var item_quality: Dictionary = {}       ## Phase A 요리·탕약·소모품 품질 보너스(0.0~0.55)
 var item_mods: Dictionary = {}          ## Phase A 제작 장비 수식어/부가스탯 {prefix, stats}
-var item_upgrades: Dictionary = {}      ## Phase A 대장간/공방 장비 개량 등급(0..3)
+var item_upgrades: Dictionary = {}      ## 장비 개체(id#번호)별 강화 등급(0..5)
+var item_serial: int = 0                ## 장비 개체 번호 발급기(다음 번호 = +1)
 var unlocked_quests: Dictionary = {}    ## Phase Q 소문/발견으로 영구 해금된 퀘스트 id -> true
 var daily_limits: Dictionary = {}       ## Phase Q 일일 1회 제한 키 -> 마지막 사용 일수
 var learned_skills: Array = []          ## Phase R 무형유산·전수 퀘스트로 영구 습득한 주인공 스킬 id 목록
@@ -315,7 +315,7 @@ func add_knowledge_xp(k: String, xp: int, max_rank_cap: int = 10) -> bool:
 	var cur := int(knowledge.get(k, 0))
 	if cur >= mx:
 		return false
-	var xp_mult := 1.0 + CompanionSystem.post_bonus("knowledge_xp") + float(buff_totals().get("knowledge_xp", 0.0))
+	var xp_mult := 1.0 + float(buff_totals().get("knowledge_xp", 0.0))
 	knowledge_xp[k] = int(knowledge_xp.get(k, 0)) + int(round(float(xp) * xp_mult))
 	while int(knowledge.get(k, 0)) < mx and int(knowledge_xp[k]) >= Balance.knowledge_xp_to_next(maxi(1, int(knowledge.get(k, 0)))):
 		knowledge_xp[k] = int(knowledge_xp[k]) - Balance.knowledge_xp_to_next(maxi(1, int(knowledge.get(k, 0))))
@@ -731,13 +731,13 @@ const SAVE_FIELDS := ["encounter_log", "class_id", "reputation", "money", "rank"
 	"visited_nodes", "heritage_state", "investigate_retry", "town_dev", "active_quests", "completed_quests",
 	"mojak_unlocked", "trade_cargo", "events_state", "bounties", "bounty_refresh_day", "hwacheop", "takbon", "seasonal_done", "bestiary",
 	"codex", "market_cycle", "food_buff", "auto_eat", "substitute_mode", "scenario_id", "hero_name", "tutorial_id", "tutorial_step", "counters", "last_checkpoint", "province_rep", "ending_seen", "walked_edges", "flags",
-	"price_ledger", "market_booms", "rival_state", "expedition_posts", "banter_seen", "road_event_cd",
-	"unlocked_landmarks", "visited_landmarks", "landmark_cooldowns", "item_quality", "item_mods", "item_upgrades",
+	"price_ledger", "market_booms", "rival_state", "banter_seen", "road_event_cd",
+	"unlocked_landmarks", "visited_landmarks", "landmark_cooldowns", "item_quality", "item_mods", "item_upgrades", "item_serial",
 	"unlocked_quests", "daily_limits", "learned_skills",
 	"completed_lessons", "awakened_companions", "equipped_active_skills", "learned_passives", "equipped_passive_skills", "companion_active_skill",
 	"tracked_quest_id", "home_node", "outpost_lv", "dev_aid", "caravan_level", "branches", "ng_cycle", "ng_perks", "legacy_items", "visited_trade_hubs",
 	"board_commissions", "board_refresh_day"]
-const INT_FIELDS := ["reputation", "money", "rank", "permanent_hp", "minutes", "bounty_refresh_day", "board_refresh_day", "tutorial_step", "road_event_cd", "caravan_level", "outpost_lv", "ng_cycle"]
+const INT_FIELDS := ["reputation", "money", "rank", "permanent_hp", "minutes", "bounty_refresh_day", "board_refresh_day", "tutorial_step", "road_event_cd", "caravan_level", "outpost_lv", "ng_cycle", "item_serial"]
 const SAVE_VERSION := 3
 ## 세이브 호환: 데이터 개편으로 바뀐 id (옛 세이브 → 새 id)
 const ID_MIGRATION := {"sp_inje_hwangtae": "sp_chuncheon_jat"}

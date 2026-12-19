@@ -100,26 +100,31 @@ func _run() -> void:
 	gs.add_item("mat_iron", 4)
 	gs.add_item("mat_birch", 2)  # 박달나무 -> 날카로운(crit +0.03)
 	CS.craft(spear_card, 1.0)
-	check(gs.has_item("eq_w2_iron_spear") and String(gs.item_mods.get("eq_w2_iron_spear", {}).get("prefix", "")) == "날카로운", "박달나무 투입 제작 시 '날카로운' 특성 부여")
-	gs.equip("eq_w2_iron_spear", "weapon")
+	var spear_id := ""
+	for k in gs.inventory.keys():
+		if String(k).begins_with("eq_w2_iron_spear#"):
+			spear_id = String(k)
+	check(spear_id != "" and String(gs.item_mods.get(spear_id, {}).get("prefix", "")) == "날카로운", "박달나무 투입 제작 시 개체 번호 장비('%s')에 '날카로운' 특성 부여" % spear_id)
+	gs.equip(spear_id, "weapon")
 	var st_spear: Dictionary = gs.hero_combat_stats()
 	check(float(st_spear["crit"]) >= 0.08, "수식어 회심(+0.03)이 전투 스탯에 합산 (crit=%.3f)" % float(st_spear["crit"]))
 
 	# 4. 대장간 장비 개량(+1~+3) + 세이브/로드 보존
 	var atk_before := float(st_spear["atk"])
+	gs.current_node = "ND_02_CITY_HANYANGGYEONGJO"  # 본편 시작 도시가 직업별로 바뀌어, 한양 기준 검사는 한양으로 이동해 확인
 	check(CS.max_upgrade_here() == 1, "초기 한양 대장간 개량 상한 +1강")
 	gs.town_dev[gs.current_node] = 4
 	check(CS.max_upgrade_here() >= 3, "도시 발전도 상승 후 상위 개량(+%d강) 해금" % CS.max_upgrade_here())
 	gs.add_money(500)
 	gs.add_item("mat_iron", 5)
-	var uerr: String = CS.upgrade_equipment("eq_w2_iron_spear")
-	check(uerr == "" and int(gs.item_upgrades.get("eq_w2_iron_spear", 0)) == 1, "장비 +1강 개량 성공")
+	var uerr: String = CS.upgrade_equipment(spear_id)
+	check(uerr == "" and int(gs.item_upgrades.get(spear_id, 0)) == 1, "장비 +1강 개량 성공")
 	check(float(gs.hero_combat_stats()["atk"]) > atk_before, "장비 개량 후 공격력 실제 상승 (%.1f -> %.1f)" % [atk_before, float(gs.hero_combat_stats()["atk"])])
 	var saved_json := JSON.stringify(gs.serialize_state())
 	var parsed = JSON.parse_string(saved_json)
 	main._new_game("cls_merchant")
 	gs.deserialize_state(parsed)
-	check(int(gs.item_upgrades.get("eq_w2_iron_spear", 0)) == 1 and String(gs.item_mods.get("eq_w2_iron_spear", {}).get("prefix", "")) == "날카로운", "세이브/로드 후 item_upgrades · item_mods 보존")
+	check(int(gs.item_upgrades.get(spear_id, 0)) == 1 and String(gs.item_mods.get(spear_id, {}).get("prefix", "")) == "날카로운" and gs.count(spear_id) == 1, "세이브/로드 후 개체 장비 item_upgrades · item_mods 보존")
 
 	# 5. 전투 전술 소모품 & 여정 소모품
 	main._new_game("cls_eosa")

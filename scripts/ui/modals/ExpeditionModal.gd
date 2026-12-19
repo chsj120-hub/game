@@ -1,17 +1,19 @@
 class_name ExpeditionModal
 extends Control
-## 동료 · 행단 5직책 · 친밀도(bond) · 객주 막사 통합 모달.
+## 동료창(mode "info") / 막사창(mode "barracks") 공용 모달. 두 인스턴스로 쓴다.
+##  동료창: 지금 동행 중인 동료의 정보(등급·일급·친밀도·전용 유물·승급/인연 퀘스트·기예·선물). 편성은 못 한다.
+##  막사창: 동행 편성(동행↔막사)·해고·파견. 객주·주막·병영에서만 편성할 수 있다.
 
-const POST_ORDER := ["guide", "steward", "medic", "guard", "chronicler"]
+signal open_barracks_requested
 
+var mode: String = "info"
+var barracks_btn: Button
 var info_lbl: Label
-var posts_row: HBoxContainer
 var party_box: VBoxContainer
 var barracks_box: VBoxContainer
 var pick_layer: PanelContainer
 var pick_title: Label
 var pick_list: VBoxContainer
-var _picking_post: String = ""
 var _days: int = 7  ## 파견 기간(7=일주일, 30=한 달)
 
 
@@ -41,11 +43,17 @@ func _ready() -> void:
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	head.add_child(icon)
 	var tl := Label.new()
-	tl.text = "행단 편성 · 동료 · 객주 막사"
+	tl.text = "동료 — 함께 걷는 사람들" if mode == "info" else "객주 막사 — 동행 편성 · 파견"
 	Assets.title(tl, 32)
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tl.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 	head.add_child(tl)
+	if mode == "info":
+		barracks_btn = Button.new()
+		barracks_btn.text = "막사 열기"
+		barracks_btn.custom_minimum_size = Vector2(130, 40)
+		barracks_btn.pressed.connect(func(): open_barracks_requested.emit())
+		head.add_child(barracks_btn)
 	var close_b := Button.new()
 	close_b.text = "닫기 ✕"
 	close_b.custom_minimum_size = Vector2(110, 40)
@@ -56,18 +64,8 @@ func _ready() -> void:
 	info_lbl.add_theme_font_size_override("font_size", 21)
 	v.add_child(info_lbl)
 
-	var plbl := Label.new()
-	plbl.text = "▣ 행단 5직책 (적합 동료 배치 시 효과 ×1.5 · 친밀도에 따라 최대 ×1.15)"
-	Assets.title(plbl, 26)
-	plbl.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
-	v.add_child(plbl)
-
-	posts_row = HBoxContainer.new()
-	posts_row.add_theme_constant_override("separation", 10)
-	v.add_child(posts_row)
-
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(1400, 360)
+	scroll.custom_minimum_size = Vector2(1400, 520)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(scroll)
@@ -84,7 +82,7 @@ func _ready() -> void:
 	party_box.add_theme_constant_override("separation", 8)
 	body.add_child(party_box)
 	var h2 := Label.new()
-	h2.text = "▣ 객주 막사 대기 동료"
+	h2.text = "▣ 막사 대기 동료 (편성·파견은 객주·주막·병영의 막사에서)" if mode == "info" else "▣ 객주 막사 대기 동료"
 	Assets.title(h2, 26)
 	h2.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 	body.add_child(h2)
@@ -140,15 +138,25 @@ func refresh() -> void:
 	var gs := GameState
 	OutpostSystem.settle_due()
 	var here := CompanionSystem.can_use_barracks()
-	info_lbl.text = "파티 %d/3 · 막사 %d/%d슬롯 %s · 동료 짐 무게 +%d\n파견소: %s%s" % [
-		gs.party.size(), gs.barracks.size(), CompanionSystem.barracks_slots(),
-		"(파티 편성 가능)" if here else "(파티 편성은 객주·주막·병영에서)", int(gs.companion_carry()),
-		OutpostSystem.menu_hint(), "" if OutpostSystem.at_home() else " · 거점 밖: 편지 요금 추가"
-	]
-	for c in posts_row.get_children():
-		c.queue_free()
-	for p in POST_ORDER:
-		_add_post_card(p)
+	var daily := 0
+	for cid in gs.party:
+		if not CompanionSystem.is_spirit(String(cid)):
+			daily += CompanionSystem.daily_wage_of(String(cid))
+	var monthly := 0
+	for cid in gs.barracks:
+		if not CompanionSystem.is_spirit(String(cid)):
+			monthly += CompanionSystem.monthly_barracks_upkeep(String(cid))
+	if mode == "info":
+		info_lbl.text = "동행 %d/3 · 막사 대기 %d명 · 동료 짐 무게 +%d · 동행 일급 합계 %d냥 · 막사 월 유지비 합계 %d냥" % [
+			gs.party.size(), gs.barracks.size(), int(gs.companion_carry()), daily, monthly]
+		barracks_btn.disabled = not here
+		barracks_btn.tooltip_text = "" if here else "막사는 객주·주막·병영에서만 열 수 있습니다"
+	else:
+		info_lbl.text = "동행 %d/3 · 막사 %d/%d슬롯 %s · 동행 일급 %d냥 · 막사 월 유지비 %d냥\n파견소: %s%s" % [
+			gs.party.size(), gs.barracks.size(), CompanionSystem.barracks_slots(),
+			"(편성 가능)" if here else "(편성은 객주·주막·병영에서)", daily, monthly,
+			OutpostSystem.menu_hint(), "" if OutpostSystem.at_home() else " · 거점 밖: 편지 요금 추가"
+		]
 	for c in party_box.get_children():
 		c.queue_free()
 	if gs.party.is_empty():
@@ -164,99 +172,16 @@ func refresh() -> void:
 		el2.text = "막사에 대기 중인 동료가 없습니다."
 		barracks_box.add_child(el2)
 	for cid in gs.barracks:
-		_add_barracks_row(String(cid), here)
-
-
-func _add_post_card(post: String) -> void:
-	var meta: Dictionary = CompanionSystem.POSTS[post]
-	var cid := String(GameState.expedition_posts.get(post, ""))
-	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(272, 134)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.99, 0.96, 0.89, 0.96)
-	sb.border_color = Color(0.82, 0.62, 0.2) if cid != "" else Color(0.55, 0.4, 0.22, 0.5)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(8)
-	sb.set_content_margin_all(10)
-	card.add_theme_stylebox_override("panel", sb)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 4)
-	card.add_child(v)
-	var t := Label.new()
-	t.text = String(meta["name"])
-	Assets.title(t, 26)
-	t.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
-	v.add_child(t)
-	var d := Label.new()
-	d.text = String(meta["desc"])
-	d.add_theme_font_size_override("font_size", 18)
-	v.add_child(d)
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 6)
-	v.add_child(hb)
-	if cid != "":
-		var pt := Assets.party_sprite(cid)
-		if pt:
-			var tr := TextureRect.new()
-			tr.texture = pt
-			tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			tr.custom_minimum_size = Vector2(64, 64)
-			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			hb.add_child(tr)
-		var fit := " ★적합" if CompanionSystem.post_match(cid, post) else ""
-		var nm := Label.new()
-		nm.text = "%s%s\n친밀 ×%.2f" % [DataDB.display_name(cid), fit, CompanionSystem.bond_mult(cid)]
-		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		nm.add_theme_font_size_override("font_size", 18)
-		hb.add_child(nm)
-		var clr := Button.new()
-		clr.text = "해제"
-		clr.pressed.connect(func():
-			CompanionSystem.clear_post(post)
-			refresh())
-		hb.add_child(clr)
-	else:
-		var b := Button.new()
-		b.text = "동료 배치 +"
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.pressed.connect(_open_picker.bind(post))
-		hb.add_child(b)
-	posts_row.add_child(card)
+		if mode == "info":
+			_add_barracks_brief(String(cid))
+		else:
+			_add_barracks_row(String(cid), here)
 
 
 func _clear_pick_list() -> void:
 	for c in pick_list.get_children():
 		pick_list.remove_child(c)
 		c.queue_free()
-
-
-func _open_picker(post: String) -> void:
-	_picking_post = post
-	pick_title.text = "%s 직책 배치 — 동료 선택" % String(CompanionSystem.POSTS[post]["name"])
-	_clear_pick_list()
-	for cid in GameState.companions.keys():
-		var c := String(cid)
-		if GameState.dispatch.has(c):
-			continue
-		var fit := " ★적합(×1.5)" if CompanionSystem.post_match(c, post) else ""
-		var b := Button.new()
-		b.text = "%s%s — 친밀도 %d/100" % [DataDB.display_name(c), fit, CompanionSystem.bond_of(c)]
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.custom_minimum_size = Vector2(720, 42)
-		b.pressed.connect(func():
-			var err := CompanionSystem.assign_post(_picking_post, c)
-			if err != "":
-				GameState.note(err)
-			pick_layer.hide()
-			refresh())
-		pick_list.add_child(b)
-	if pick_list.get_child_count() == 0:
-		var l := Label.new()
-		l.text = "배치 가능한 동료가 없습니다."
-		pick_list.add_child(l)
-	pick_layer.show()
-	pick_layer.move_to_front()
 
 
 func _open_gift_picker(cid: String) -> void:
@@ -349,7 +274,12 @@ func _add_party_row(cid: String, here: bool) -> void:
 	var sig_name := String(row.get("signature_item", ""))
 	var sig_txt := ""
 	if sig_name != "":
-		sig_txt = "\n★ 전용 유물: %s [활성]" % sig_name if awk else "\n🔒 전용 유물: %s (친밀도 50 인연 퀘스트)" % sig_name
+		var bparts := PackedStringArray()
+		var sb_: Dictionary = row.get("signature_bonus", {})
+		for k in sb_.keys():
+			bparts.append("%s +%d%%" % [GridInventoryModal.STAT_KO.get(k, k), int(round(float(sb_[k]) * 100))])
+		var eff := (" — " + " · ".join(bparts)) if not bparts.is_empty() else ""
+		sig_txt = "\n★ 전용 유물(동료 전용 1칸): %s [활성]%s" % [sig_name, eff] if awk else "\n🔒 전용 유물(동료 전용 1칸): %s%s (친밀도 50 인연 퀘스트로 해방)" % [sig_name, eff]
 	var cb_: Variant = row.get("carry_bonus", row.get("capture_profile", {}).get("companion_bonuses", {}).get("carry", 0))
 	var nq := CompanionSystem.next_promotion(cid)
 	var nxt := "최고 등급" if nq.is_empty() else "승급: %s (%s)" % [String(nq["name"]), CompanionSystem.promotion_lock(cid, nq) if CompanionSystem.promotion_lock(cid, nq) != "" else "퀘스트 수락 가능"]
@@ -358,9 +288,31 @@ func _add_party_row(cid: String, here: bool) -> void:
 	var wage_txt := "일급 0냥(영령)" if CompanionSystem.is_spirit(cid) else ("일급 %d냥" % CompanionSystem.daily_wage_of(cid))
 	var badge := CompanionSystem.kind_badge(cid)
 	var bprefix := (badge + " ") if badge != "" else ""
-	var box := _card_row(cid, "%s%d등급 ★%d %s (숙련 ×%.2f · %s · 짐 +%d)\n지식 %s · 친밀도 %d/%d · 협공: %s · %s%s" % [
+	var job_txt := CompanionSystem.job_text(cid)
+	if job_txt != "":
+		sig_txt = "\n직능: %s%s%s" % [job_txt, "  ⚠ 같은 직능 동료가 더 세서 효과가 묻힘" if cid in CompanionSystem.job_overlaps() else "", sig_txt]
+	var bq := CompanionSystem.bond_quest_of(cid)
+	var bq_txt := ""
+	if not bq.is_empty():
+		var bq_state := "각성 완료" if awk else ("진행 중" if GameState.active_quests.has(String(bq.get("id", ""))) else "친밀도 %d에 시작 장소(%s)에서" % [int(bq.get("bond_req", 50)), DataDB.display_name(String(bq.get("trigger_node", "")))])
+		bq_txt = "\n인연 이야기: %s — %s" % [String(bq.get("name", "인연 퀘스트")), bq_state]
+	if mode == "barracks":
+		var upk := "일급 0냥(영령)" if CompanionSystem.is_spirit(cid) else wage_txt
+		var bbox := _card_row(cid, "%s%d등급 ★%d %s — 동행 중 · %s (친밀도 %d/%d)\n직능: %s" % [bprefix, ct, star, DataDB.display_name(cid), upk, bond, CompanionSystem.bond_cap(cid), job_txt])
+		var bbtn := Button.new()
+		bbtn.text = "막사로"
+		bbtn.disabled = not here
+		bbtn.custom_minimum_size = Vector2(110, 40)
+		bbtn.pressed.connect(func():
+			var err := CompanionSystem.to_barracks(cid)
+			if err != "":
+				GameState.note(err)
+			refresh())
+		bbox.add_child(bbtn)
+		return
+	var box := _card_row(cid, "%s%d등급 ★%d %s (숙련 ×%.2f · %s · 짐 +%d)\n지식 %s · 친밀도 %d/%d · 협공: %s · %s%s%s" % [
 		bprefix, ct, star, DataDB.display_name(cid), Balance.companion_skill_mult(ct, star), wage_txt, int(cb_),
-		CompanionSystem.knowledge_text(cid), bond, CompanionSystem.bond_cap(cid), sel_nm, nxt, sig_txt
+		CompanionSystem.knowledge_text(cid), bond, CompanionSystem.bond_cap(cid), sel_nm, nxt, sig_txt, bq_txt
 	])
 	if CompanionSystem.skills_of(cid).size() > 1:
 		var sk_btn := Button.new()
@@ -376,16 +328,16 @@ func _add_party_row(cid: String, here: bool) -> void:
 	gift_btn.tooltip_text = "오늘 선물 완료" if gift_done else ("주막·객주·누각에서 선물 전달" if not CompanionSystem.can_gift_here() else "보유 선물 전달")
 	gift_btn.pressed.connect(_open_gift_picker.bind(cid))
 	box.add_child(gift_btn)
-	var btn := Button.new()
-	btn.text = "막사로"
-	btn.disabled = not here
-	btn.custom_minimum_size = Vector2(110, 40)
-	btn.pressed.connect(func():
-		var err := CompanionSystem.to_barracks(cid)
-		if err != "":
-			GameState.note(err)
-		refresh())
-	box.add_child(btn)
+
+
+## 동료창의 막사 대기 동료: 한 줄 요약(편성은 막사창에서)
+func _add_barracks_brief(cid: String) -> void:
+	var dp: Dictionary = GameState.dispatch.get(cid, {})
+	var dp_txt := " · 파견: " + OutpostSystem.status_text(cid) if not dp.is_empty() else ""
+	var upk := "월 유지비 0냥(영령)" if CompanionSystem.is_spirit(cid) else "월 유지비 %d냥" % CompanionSystem.monthly_barracks_upkeep(cid)
+	_card_row(cid, "%d등급 ★%d %s — 막사 대기%s · %s (친밀도 %d/%d)\n직능: %s" % [
+		CompanionSystem.tier_of(cid), int(GameState.companions.get(cid, {}).get("star", 1)), DataDB.display_name(cid),
+		dp_txt, upk, CompanionSystem.bond_of(cid), CompanionSystem.bond_cap(cid), CompanionSystem.job_text(cid)])
 
 
 func _add_barracks_row(cid: String, here: bool) -> void:
@@ -395,9 +347,9 @@ func _add_barracks_row(cid: String, here: bool) -> void:
 	var badge := CompanionSystem.kind_badge(cid)
 	var bprefix := (badge + " ") if badge != "" else ""
 	var upk_txt := "월 유지비 0냥(영령)" if is_sp else ("월 유지비 %d냥" % CompanionSystem.monthly_barracks_upkeep(cid))
-	var box := _card_row(cid, "%s%d등급 ★%d %s — 막사 대기%s · %s (친밀도 %d/%d)" % [
+	var box := _card_row(cid, "%s%d등급 ★%d %s — 막사 대기%s · %s (친밀도 %d/%d)\n직능: %s" % [
 		bprefix, CompanionSystem.tier_of(cid), int(GameState.companions.get(cid, {}).get("star", 1)),
-		DataDB.display_name(cid), dp_txt, upk_txt, CompanionSystem.bond_of(cid), CompanionSystem.bond_cap(cid)
+		DataDB.display_name(cid), dp_txt, upk_txt, CompanionSystem.bond_of(cid), CompanionSystem.bond_cap(cid), CompanionSystem.job_text(cid)
 	])
 	var to_p := Button.new()
 	to_p.text = "동행"

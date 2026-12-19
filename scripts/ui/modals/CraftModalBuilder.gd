@@ -11,7 +11,7 @@ static func open_craft(main, place: String = "") -> void:
 		main.craft_place = place
 		if place != "camp" and not GameState.flags.has("tip_craft"):
 			GameState.flags["tip_craft"] = true
-			first_tip = "※ 제작은 주막·대장간·공방·약방 같은 시설이나 야영에서 하며, 그곳에서 만들 수 있는 것만 보입니다. 배운 제작법은 [≡ 메뉴 → 제작서]에서 볼 수 있습니다."
+			first_tip = "※ 제작은 주막·대장간·공방·약방 같은 시설이나 야영에서 하며, 그곳에서 만들 수 있는 것만 보입니다. 처음 만드는 것은 [새 조합]에서 재료를 직접 골라 시도하고, 성공하면 제작법이 도감에 등록됩니다. 배운 제작법은 [≡ 메뉴 → 제작법]에서 볼 수 있습니다."
 			GameState.note(first_tip)
 	main._close_all_modals()
 	main.grid_modal.craft_place = main.craft_place
@@ -37,22 +37,22 @@ static func craft_item(main, card: Dictionary) -> void:
 	main._craft_go(card)
 
 
-## [≡ 메뉴 → 제작서]: 배운 제작법 보기(여기서는 만들지 않음)
+## [≡ 메뉴 → 제작법]: 등록된 제작법 보기(여기서는 만들지 않음)
 static func open_recipes(main) -> void:
-	var e := [{"text": "배운 제작법입니다. 만들기는 제작 시설이나 야영에서 합니다."}]
+	var e := [{"text": "등록된 제작법입니다. 만들기는 제작 시설이나 야영에서 합니다."}]
 	for c in CraftingSystem.known_recipes():
 		if c["kind"] == "unpack":
 			continue
 		e.append({"text": String(c["name"]), "hint": "%s · %s" % [CraftingSystem.place_text(c), CraftingSystem.materials_text(c.get("materials", []))], "disabled": true})
 	if e.size() == 1:
-		e.append({"text": "아직 배운 제작법이 없습니다."})
-	main.open_menu("제작서", e)
+		e.append({"text": "아직 등록된 제작법이 없습니다."})
+	main.open_menu("제작법", e)
 	main.menu.show()
 
 
 static func open_upgrade(main) -> void:
 	var gs := GameState
-	var e := [{"text": "보유·장착 장비 개량 (현재 고을 상한 +%d강 · 내 신분 Rank %d)" % [CraftingSystem.max_upgrade_here(), gs.rank]}]
+	var e := [{"text": "보유·장착 장비 강화 (현재 고을 상한 +%d강 · 내 신분 Rank %d)" % [CraftingSystem.max_upgrade_here(), gs.rank]}]
 	var shown := {}
 	for slot in ["weapon", "armor", "shoes", "acc1", "acc2", "acc3"]:
 		var eid := String(gs.equipped.get(slot, ""))
@@ -66,12 +66,43 @@ static func open_upgrade(main) -> void:
 		if DataDB.sheet_of(sid) == "02_equipment.json:items" and String(DataDB.get_row(sid).get("slot", "")) in ["weapon", "armor", "shoes", "accessory"]:
 			shown[sid] = true
 			_append_upgrade_entry(main, e, sid)
-	main.open_menu("대장간 · 장비 개량", e)
+	main.open_menu("대장간 · 장비 강화·재제작", e)
+
+
+static func open_reforge(main, item_id: String) -> void:
+	var gs := GameState
+	var e := [{"text": "「%s」 재제작 — 넣는 재료의 접두·능력치로 바뀝니다. 강화 단계는 그대로입니다." % gs.item_display_name(item_id)}]
+	var mats := CraftingSystem.reforge_materials()
+	if mats.is_empty():
+		e.append({"text": "접두 특성이 있는 재료가 없습니다.", "disabled": true})
+	for mid in mats:
+		var c := CraftingSystem.reforge_cost(item_id, String(mid))
+		var tr: Dictionary = DataDB.get_row(String(mid)).get("craft_trait", {})
+		var st := PackedStringArray()
+		for k in tr.get("stats", {}).keys():
+			st.append("%s +%s" % [GridInventoryModal.STAT_KO.get(String(k), String(k)), str(tr["stats"][k])])
+		e.append({
+			"text": "『%s』 ← %s ×%d" % [String(tr["prefix"]), DataDB.display_name(String(mid)), gs.count(String(mid))],
+			"hint": "%d냥 · %s" % [int(c.get("money", 0)), ", ".join(st)],
+			"disabled": String(c.get("err", "")) != "" or gs.money < int(c.get("money", 0)),
+			"cb": func():
+				CraftingSystem.reforge_equipment(item_id, String(mid))
+				open_upgrade(main),
+			"keep": true,
+		})
+	main.open_menu("대장간 · 재제작", e)
 
 
 static func _append_upgrade_entry(main, e: Array, item_id: String) -> void:
 	var c := CraftingSystem.upgrade_cost(item_id)
 	var err := String(c.get("err", ""))
+	if CraftingSystem.reforge_here():
+		e.append({
+			"text": "재제작 · %s" % GameState.item_display_name(item_id),
+			"hint": "접두·능력치를 재료 1개로 바꿈 (강화 단계 유지)",
+			"cb": func(): open_reforge(main, item_id),
+			"keep": true,
+		})
 	if err != "":
 		e.append({"text": GameState.item_display_name(item_id), "hint": err, "disabled": true})
 		return

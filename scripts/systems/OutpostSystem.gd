@@ -204,9 +204,6 @@ static func send(cid: String, dtype: String, days: int) -> String:
 			return "이미 최대 발전도입니다"
 	if not gs.spend_money(int(q["total"])):
 		return "비용(%d냥) 부족" % int(q["total"])
-	for post in gs.expedition_posts.keys():  # 파견 가는 동료는 행단 직책에서 내려옴
-		if String(gs.expedition_posts[post]) == cid:
-			gs.expedition_posts.erase(post)
 	gs.dispatch[cid] = {"type": dtype, "node": target, "since": gs.day(), "until": gs.day() + days, "days": days}
 	var how := "" if int(q["letter"]) == 0 else " (편지 요금 %d냥 포함)" % int(q["letter"])
 	gs.note("%s → %s %s 파견 (-%d냥%s) · %d일 뒤 복귀" % [DataDB.display_name(cid), String(def["name"]), String(PERIODS[days]["name"]), int(q["total"]), how, days])

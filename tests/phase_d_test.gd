@@ -88,15 +88,17 @@ func _run() -> void:
 	await process_frame
 	check(gs.is_landmark_visited("lm_hanyang_palace") and bool(gs.flags.get("lm_visited:lm_hanyang_palace", false)),
 		"한양 궁궐 방문 기록 및 플래그 미러링")
-	check(ES.is_active("ev_city_hanyang_palace_order"),
-		"궁궐 방문 + Rank 3+ 조건으로 'ev_city_hanyang_palace_order' 자동 트리거")
+	check(ES.is_offered("ev_city_hanyang_palace_order"),
+		"궁궐 방문 + Rank 3+ 조건으로 'ev_city_hanyang_palace_order' 제안(수락 전 대기)")
+	ES.accept("ev_city_hanyang_palace_order")
+	check(ES.is_active("ev_city_hanyang_palace_order"), "제안 수락 시 이벤트 시작")
 
 	# 4. 주막 탐문 → 숨은 명소(규장각 등) 해금 → 규장각 이벤트 트리거
 	var safety := 0
 	while not gs.is_landmark_unlocked("lm_hanyang_gyujanggak") and safety < 10:
 		HS.hear_rumor()
 		safety += 1
-	check(gs.is_landmark_unlocked("lm_hanyang_gyujanggak") and ES.is_active("ev_city_hanyang_gyujanggak_map"),
+	check(gs.is_landmark_unlocked("lm_hanyang_gyujanggak") and ES.is_offered("ev_city_hanyang_gyujanggak_map"),
 		"주막 탐문으로 한양 규장각 해금 & 'ev_city_hanyang_gyujanggak_map' 트리거")
 
 	# 5. DialogueSystem / RouteQueue 트리거·조건 공용 검사기

@@ -23,7 +23,7 @@ var detail_pics: GridContainer
 var detail_text: Label
 var detail_map: Button
 
-const CODEX_TABS := ["역사", "설화", "창작", "적 도감", "세시풍속", "공예·탁본", "패시브", "물산", "도별 현황", "용어 사전"]
+const CODEX_TABS := ["역사", "설화", "창작", "인물", "적 도감", "세시풍속", "공예·탁본", "패시브", "물산", "도별 현황", "용어 사전"]
 
 const STATE_KO := {"pending": "소장", "use": "실사용", "donate": "기증", "sell": "매각", "sell_black": "암시장 매각"}
 
@@ -192,7 +192,7 @@ func refresh() -> void:
 			b.pressed.connect(_set_tab.bind(t))
 			tabs_row.add_child(b)
 		search_box.show()
-		show_all_btn.visible = sub_tab in ["역사", "설화", "창작", "적 도감", "세시풍속", "공예·탁본"]
+		show_all_btn.visible = sub_tab in ["역사", "설화", "창작", "인물", "적 도감", "세시풍속", "공예·탁본"]
 		show_all_btn.text = "발견만 보기" if show_all_codex else "전체 보기(힌트)"
 		show_all_btn.modulate = Color(0.9, 1.15, 0.95) if show_all_codex else Color.WHITE
 		_build_codex()
@@ -211,7 +211,7 @@ func refresh() -> void:
 		var sep := Control.new()
 		sep.custom_minimum_size = Vector2(18, 1)
 		tabs_row.add_child(sep)
-		for stp in [["all", "전체"], ["active", "진행 (%d)" % GameState.active_quests.size()], ["avail", "수락 가능"], ["done", "완료 (%d)" % GameState.completed_quests.size()]]:
+		for stp in [["all", "전체"], ["active", "진행 (%d)" % GameState.active_quests.size()], ["avail", "맡을 수 있는 곳"], ["done", "완료 (%d)" % GameState.completed_quests.size()]]:
 			var sb := Button.new()
 			sb.text = stp[1]
 			sb.custom_minimum_size = Vector2(115, 38)
@@ -282,6 +282,7 @@ func _build_gallery() -> void:
 	var groups: Array
 	match sub_tab:
 		"물산": groups = CodexEntries.goods()
+		"인물": groups = CodexEntries.people(show_all_codex)
 		"적 도감": groups = CodexEntries.enemies(show_all_codex)
 		"세시풍속": groups = CodexEntries.seasons(show_all_codex)
 		"공예·탁본": groups = CodexEntries.crafts(show_all_codex)
@@ -492,13 +493,15 @@ func _quest_cards_available() -> int:
 			var p := _add_card_row("[%d등급] %s%s  [출발: %s]\n동선: %s%s" % [int(q2["tier"]), q2["name"], rec_tag, start_nm, RouteQueue.describe(q2["route"]), "" if lock == "" else "\n✕ " + lock], Assets.ui_icon("quest"))
 			if String(q2.get("summary", "")) != "":
 				p.tooltip_text = String(q2["summary"])
-			var acc := Button.new()
-			acc.text = "수락"
-			acc.disabled = lock != ""
-			acc.pressed.connect(func():
-				RouteQueue.start_quest(q2)
-				refresh())
-			p.add_child(acc)
+			# 수락은 게시판·시작 장소에서만 한다. 장부는 어디서 받는지 보여 주기만 한다
+			if not q2.get("route", []).is_empty():
+				var mb := Button.new()
+				mb.text = "지도에서 보기"
+				var start_id := String(q2["route"][0])
+				mb.pressed.connect(func():
+					close()
+					track_on_map.emit(start_id))
+				p.add_child(mb)
 	return shown
 
 

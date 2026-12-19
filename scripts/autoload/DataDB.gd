@@ -206,12 +206,18 @@ static func dict_merge(a: Dictionary, b: Dictionary) -> Dictionary:
 
 
 # ---------------------------------------------------------------- 조회 API
+## 장비 개별 번호: "eq_w2_iron_spear#3" 은 원본 "eq_w2_iron_spear" 의 3번째 개체. 원본 id 만 돌려준다.
+static func base_id(id: String) -> String:
+	var i := id.find("#")
+	return id if i < 0 else id.substr(0, i)
+
+
 func get_row(id: String) -> Dictionary:
 	if id.begins_with("legacy_"):
 		var _gs: Node = get_node_or_null("/root/GameState")
 		if _gs != null and _gs.legacy_items.has(id):
 			return _gs.legacy_items[id]
-	return by_id.get(id, {})
+	return by_id.get(base_id(id), {})
 
 
 func has(id: String) -> bool:
@@ -219,7 +225,7 @@ func has(id: String) -> bool:
 		var _gs: Node = get_node_or_null("/root/GameState")
 		if _gs != null and _gs.legacy_items.has(id):
 			return true
-	return by_id.has(id)
+	return by_id.has(base_id(id))
 
 
 func table(file_name: String, key: String) -> Array:

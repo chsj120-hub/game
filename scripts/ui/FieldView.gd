@@ -707,15 +707,20 @@ func _ellipse(center: Vector2, rx: float, ry: float) -> PackedVector2Array:
 
 func _draw_strip() -> void:
 	var gs := GameState
-	_hud_layer.draw_rect(Rect2(0, 0, size.x, 44), Color(0.05, 0.04, 0.03, 0.65))
+	var walking: bool = traveler != null and traveler.moving
+	_hud_layer.draw_rect(Rect2(0, 0, size.x, 72 if walking else 44), Color(0.05, 0.04, 0.03, 0.65))
+	if walking:  # 둘째 줄: 시속과 느려지는 까닭(지형·날씨·밤·짐·피로)
+		var slow: bool = not SurvivalSystem.speed_factors(traveler.terrain_now).is_empty()
+		_hud_layer.draw_string(font, Vector2(16, 62), SurvivalSystem.speed_note(traveler.terrain_now, traveler.speed_now), HORIZONTAL_ALIGNMENT_LEFT, size.x - 32, 19,
+			Color(1, 0.8, 0.55) if slow else Color(0.8, 0.95, 0.8))
 	var where := DataDB.display_name(gs.current_node)
 	if traveler and traveler.moving and traveler.free_mode:
-		where = "%s 쪽으로 (남은 %.0f리 · %.0fpx/s · %s)" % [DataDB.display_name(traveler.free_dest) if traveler.free_dest != "" else "들판", traveler.remaining_li(), traveler.speed_now, {"road": "평지", "mountain": "산길", "water": "강 건너기"}.get(traveler.terrain_now, "")]
+		where = "%s 쪽으로 (남은 %.0f리 · %s)" % [DataDB.display_name(traveler.free_dest) if traveler.free_dest != "" else "들판", traveler.remaining_li(), {"road": "평지", "mountain": "산길", "water": "강 건너기", "trail": "오솔길"}.get(traveler.terrain_now, "")]
 	elif gs.in_field() and traveler:
 		where = "들판 (%s 부근)" % DataDB.display_name(traveler.nearest_node(gs.field_pos))
 	elif traveler and traveler.moving and traveler.leg_i < traveler.legs.size():
-		where = "%s → %s (남은 %.0f리 · %.0fpx/s · %s)" % [DataDB.display_name(String(traveler.legs[traveler.leg_i]["from"])),
-			DataDB.display_name(String(traveler.legs[-1]["to"])), traveler.remaining_li(), traveler.speed_now, {"road": "관로", "mountain": "산길", "water": "수로", "trail": "오솔길"}.get(traveler.terrain_now, "")]
+		where = "%s → %s (남은 %.0f리 · %s)" % [DataDB.display_name(String(traveler.legs[traveler.leg_i]["from"])),
+			DataDB.display_name(String(traveler.legs[-1]["to"])), traveler.remaining_li(), {"road": "관로", "mountain": "산길", "water": "수로", "trail": "오솔길"}.get(traveler.terrain_now, "")]
 	elif not gs.inside_node:
 		where += " (외곽)"
 	_hud_layer.draw_string(font, Vector2(16, 30), "%s · %s │ %s │ %s · %s%s" % [DataDB.display_name(gs.current_region), where, gs.clock_text(),

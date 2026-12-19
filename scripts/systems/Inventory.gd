@@ -15,8 +15,20 @@ static func add_item(id: String, qty: int = 1) -> void:
 	if GameState._perishable(id):  # 가중 평균 신선도
 		GameState.freshness[id] = (float(GameState.freshness.get(id, 100.0)) * had + 100.0 * qty) / float(had + qty)
 	if DataDB.get_row(id).has("real_name"):
-		GameState.codex_add(id, "물산")
+		GameState.codex_add(DataDB.base_id(id), "물산")
 	GameState.stats_changed.emit()
+
+
+## 장비 개체 만들기: 원본 id 에 번호를 붙여("eq_x#3") 배낭에 1개 넣고 그 id 를 돌려준다.
+static func mint_instance(base: String) -> String:
+	GameState.item_serial += 1
+	var iid := "%s#%d" % [DataDB.base_id(base), GameState.item_serial]
+	add_item(iid, 1)
+	return iid
+
+
+static func is_gear(id: String) -> bool:
+	return String(DataDB.get_row(id).get("slot", "")) in ["weapon", "armor", "shoes", "accessory"] and DataDB.sheet_of(id) == "02_equipment.json:items"
 
 
 static func remove_item(id: String, qty: int = 1) -> bool:
@@ -25,6 +37,9 @@ static func remove_item(id: String, qty: int = 1) -> bool:
 	GameState.inventory[id] = GameState.count(id) - qty
 	if GameState.inventory[id] <= 0:
 		GameState.inventory.erase(id)
+		if "#" in id:  # 개체 장비가 없어지면 그 강화·접두 기록도 지운다
+			GameState.item_mods.erase(id)
+			GameState.item_upgrades.erase(id)
 		GameState.freshness.erase(id)
 		GameState.item_quality.erase(id)
 		if GameState.item_mods.get(id, {}).has("food_buff"):
@@ -114,7 +129,6 @@ static func carry_capacity() -> float:
 	var cap := float(DataDB.overview.get("movement", {}).get("carry_base", 30.0))
 	cap += float(GameState.buff_totals().get("carry_capacity", 0.0))
 	cap += GameState.companion_carry()
-	cap += CompanionSystem.post_bonus("carry_bonus")
 	cap += float(TradeSystem.caravan_info(GameState.caravan_level).get("carry", 0))
 	var m := String(GameState.equipped.get("mount", ""))
 	if m != "" and GameState.mount_stamina > 0:
@@ -149,13 +163,15 @@ static func owned_books() -> Array:
 	return out
 
 
-static func can_equip(id: String, _slot: String = "") -> String:
+static func can_equip(id: String, slot: String = "") -> String:
 	var gs := GameState
 	var row := DataDB.get_row(id)
 	if row.is_empty():
 		return "알 수 없는 아이템"
 	if not gs.has_item(id):
 		return "보유하지 않음"
+	if slot != "" and not fits_slot(id, slot):
+		return "이 칸에는 낄 수 없는 종류"
 	var is_heirloom := id.begins_with("legacy_") or bool(row.get("is_heirloom", false))
 	var need := int(row.get("min_rank", row.get("acquire", {}).get("min_rank", 1)))
 	if not is_heirloom and DataDB.sheet_of(id) == "02_equipment.json:items" and int(row.get("tier", 1)) >= 4:
@@ -170,6 +186,16 @@ static func can_equip(id: String, _slot: String = "") -> String:
 		if int(gs.party_knowledge().get(k, 0)) < int(rk[k]):
 			return "지식 %s %d 필요" % [k, int(rk[k])]
 	return ""
+
+
+## 아이템 종류가 그 칸에 맞는지(장신구·서책은 장신구 3칸 공용). 소모품·포획 도구는 어느 칸에도 맞지 않는다.
+static func fits_slot(id: String, slot: String) -> bool:
+	if DataDB.sheet_of(id) == "07_mounts.json:mounts":
+		return slot == "mount"
+	var s := String(DataDB.get_row(id).get("slot", ""))
+	if s in ["accessory", "book"]:
+		return slot in GameState.ACC_SLOTS
+	return s != "" and s == slot
 
 
 static func slot_for(id: String) -> String:

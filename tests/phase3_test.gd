@@ -103,16 +103,24 @@ func _run() -> void:
 	check(main.ledger_modal.list_box.get_child_count() > 0, "TradeLedgerModal 4탭 순회 정상")
 	main.ledger_modal.close()
 
-	# 6. ExpeditionModal (행단 5직책)
+	# 6. 동료창(정보) / 막사창(편성) 분리
 	var CS = load("res://scripts/systems/CompanionSystem.gd")
 	CS.add_companion("cp_c08", false)
+	gs.party = ["cp_c08"]
 	main._open_party()
 	await process_frame
-	check(main.expedition_modal.visible and main.expedition_modal.posts_row.get_child_count() == 5, "ExpeditionModal 행단 5직책 카드 표시")
-	CS.assign_post("guide", "cp_c08")
-	main.expedition_modal.refresh()
-	check(String(gs.expedition_posts.get("guide", "")) == "cp_c08", "ExpeditionModal 직책 배치 반영")
+	check(main.expedition_modal.visible and main.expedition_modal.mode == "info" and main.expedition_modal.party_box.get_child_count() == 1, "동료창: 동행 동료 정보 표시")
+	check(main.expedition_modal.find_children("*", "Button", true, false).filter(func(b): return b.text == "막사로").is_empty(), "동료창에는 편성(막사로) 버튼이 없음")
 	main.expedition_modal.close()
+	gs.current_node = "ND_17_CITY_JEJUMOKJEJUEUPSEONG"
+	main._open_barracks()
+	await process_frame
+	check(main.barracks_modal.visible and main.barracks_modal.mode == "barracks" and not main.expedition_modal.visible, "막사창: 객주·주막 거점에서 열림")
+	check(not main.barracks_modal.find_children("*", "Button", true, false).filter(func(b): return b.text == "막사로").is_empty(), "막사창에는 편성(막사로) 버튼이 있음")
+	main.barracks_modal.close()
+	gs.current_node = "ND_17_WILD_NONE"
+	main._open_barracks()
+	check(not main.barracks_modal.visible, "막사 없는 곳에서는 막사창이 안 열림")
 
 	# 7. CodexQuestModal + MapModal 추적 핀 & 필터
 	main._open_codex()
@@ -120,7 +128,10 @@ func _run() -> void:
 	check(main.codex_quest_modal.visible and main.codex_quest_modal.mode == "codex", "CodexQuestModal 도감 열림")
 	main._open_quests()
 	await process_frame
-	check(main.codex_quest_modal.visible and main.codex_quest_modal.mode == "quest", "CodexQuestModal 퀘스트 장부 열림")
+	check(main.journal_modal.visible and not main.codex_quest_modal.visible, "여정 저널 열림")
+	main.journal_modal.open_board_requested.emit()
+	await process_frame
+	check(main.codex_quest_modal.visible and main.codex_quest_modal.mode == "quest" and not main.journal_modal.visible, "저널의 [수락할 수 있는 의뢰 보기] → 퀘스트 장부 열림")
 	main.codex_quest_modal.close()
 
 	main.map_modal._cycle_filter()

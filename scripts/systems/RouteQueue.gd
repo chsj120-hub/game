@@ -157,6 +157,10 @@ static func active_counts(region_id: String = "") -> Dictionary:
 
 
 static func lock_reason(q: Dictionary) -> String:
+	if String(q.get("type", "")) == "companion" and q.get("reward", {}).has("companion"):
+		var xb := CompanionSystem.exclusive_block(String(q["reward"]["companion"]))
+		if xb != "":
+			return xb
 	if q.has("companion"):
 		return CompanionSystem.promotion_lock(String(q["companion"]), q)
 	if q.has("bond_companion"):
@@ -559,12 +563,45 @@ static func active_rumor_count() -> int:
 
 
 ## 주막·관아·장터 의뢰 게시판 선별 목록 (3~5건 · 주인공 성향 우선 정렬)
+## 시작 장소에서 직접 제안받는 퀘스트 종류(게시판에는 올리지 않는다)
+const PLACE_OFFER_TYPES := ["companion"]
+
+
+## 지금 거점이 시작 장소인 제안 퀘스트(동료 영입). 맡을 수 있는 것만
+static func place_offers() -> Array:
+	var out := []
+	for q in available_quests():
+		if String(q.get("type", "")) not in PLACE_OFFER_TYPES:
+			continue
+		var qid := String(q.get("id", ""))
+		if GameState.active_quests.has(qid) or qid in GameState.completed_quests:
+			continue
+		var qr: Array = q.get("route", [])
+		if qr.is_empty() or String(qr[0]) != GameState.current_node:
+			continue
+		out.append(q)
+	return out
+
+
+## 수락·거절을 묻는 장면 (시작 장소의 인물이 청한다)
+static func offer_scene(q: Dictionary) -> Dictionary:
+	var node := GameState.current_node
+	var who := DialogueSystem.npc_for(node)
+	var summ := String(q.get("summary", DataDB.get_row(String(q.get("id", ""))).get("summary", "")))
+	var lines := [{"who": who, "text": "%s%s" % [String(q.get("name", "")), (" — " + summ) if summ != "" else ""]},
+		{"who": who, "text": "동선: %s\n이 일을 맡아 주시겠소?" % describe(q["route"])}]
+	return {"bg": node, "lines": lines, "cast": ["hero", who], "title": String(q.get("name", "")), "key": "qoffer:%s" % String(q.get("id", "")),
+		"choices": [{"id": "accept", "text": "맡는다"}, {"id": "decline", "text": "지금은 사양한다"}]}
+
+
 static func board_quests(node_id: String, fac: String = "") -> Array:
 	var gs := GameState
 	var reg := DataDB.region_of_node(node_id)
 	var pool := []
 	for q in available_quests():
 		var qid := String(q.get("id", ""))
+		if String(q.get("type", "")) in PLACE_OFFER_TYPES:
+			continue
 		if gs.active_quests.has(qid) or (qid in gs.completed_quests):
 			continue
 		if int(q.get("min_rank", 1)) > gs.rank + 1:

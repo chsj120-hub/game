@@ -128,8 +128,8 @@ static func _actions_trade_craft(fac: String, gs, out: Array) -> void:
 				out.append({"id": "invest", "text": "%s 발전기금 투자" % ("감영(도 전역 혜택)" if is_cap else "도시(국지 혜택·선택 과제)"), "hint": TradeSystem.invest_hint(gs.current_node)})
 		"forge", "forge_basic", "gongbang", "carpenter":
 			out.append({"id": "craft", "text": "도면 선택 → 단조·제작", "hint": "비전서 필요"})
-			if fac in ["forge", "forge_basic", "gongbang"]:
-				out.append({"id": "upgrade", "text": "장비 개량(+1~+5)", "hint": "현재 최대 +%d강" % CraftingSystem.max_upgrade_here()})
+			if fac in ["forge", "forge_basic"]:
+				out.append({"id": "upgrade", "text": "장비 강화·재제작(+1~+5)", "hint": "현재 최대 +%d강" % CraftingSystem.max_upgrade_here()})
 			out.append({"id": "shop", "text": "무구 구매", "hint": ""})
 		"bookstore":
 			var bcap := cap_rank("bookstore_max_rank", 5)

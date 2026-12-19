@@ -53,10 +53,14 @@ static func check_triggers() -> void:
 		var t: Dictionary = e.get("trigger", {})
 		if ConditionEval.check(t) != "":
 			continue
-		start(eid)
+		if offer_mode(eid):
+			offer(eid)  # 바로 시작하지 않고 첫 장소에서 수락·거절을 묻는다
+		else:
+			start(eid)
 	for m in DataDB.main_scenarios():  # 시나리오 시작이면 그 시나리오 메인만, 아니면 클래스 기본 메인
 		var sc := String(m.get("scenario", ""))
-		var mine := sc == gs.scenario_id if gs.scenario_id != "" else (sc == "" and String(m.get("class", "")) == gs.class_id)
+		var hero_sc := NewGameSetup.hero_scenario(gs.class_id)  # 직업만 주고 시작한 경우에도 그 직업의 주인공 메인이 열린다
+		var mine := sc == gs.scenario_id if gs.scenario_id != "" else (String(m.get("class", "")) == gs.class_id and (sc == "" or sc == hero_sc))
 		if mine and not gs.events_state.has(m["id"]):
 			start(String(m["id"]))
 
@@ -72,6 +76,56 @@ static func _sight_stage_node(eid: String) -> void:
 	if bool(n.get("hidden", false)) and not GameState.discovered.has(nid):
 		GameState.sighted[nid] = true
 		GameState.rumors[nid] = maxi(1, int(GameState.rumors.get(nid, 0)))
+
+
+## 메인 시나리오·영웅 필수는 바로 시작하고, 그 밖의 이벤트는 수락·거절을 묻는다
+static func offer_mode(eid: String) -> bool:
+	var e := DataDB.get_row(eid)
+	return String(e.get("type", "")) != "main" and not bool(e.get("auto_start", false))
+
+
+static func is_offered(eid: String) -> bool:
+	return String(state(eid).get("status", "")) in ["offered", "declined"]
+
+
+static func offer_node(eid: String) -> String:
+	var stages: Array = definition(eid).get("stages", [])
+	return String(stages[0].get("node", "")) if not stages.is_empty() else ""
+
+
+static func offer(eid: String) -> void:
+	var gs := GameState
+	var d := definition(eid)
+	if d.is_empty():
+		return
+	gs.events_state[eid] = {"status": "offered", "offered": gs.day()}
+	gs.note("【새 이야기】 %s — %s에서 들어 볼 수 있습니다 (수락·거절은 마음대로)" % [d["name"], DataDB.display_name(offer_node(eid))])
+	gs.stats_changed.emit()
+
+
+static func accept(eid: String) -> void:
+	if is_offered(eid):
+		start(eid)
+
+
+static func decline(eid: String) -> void:
+	var gs := GameState
+	if is_offered(eid):
+		gs.events_state[eid]["status"] = "declined"
+		gs.note("【%s】 지금은 사양했습니다 — %s에서 다시 들을 수 있습니다." % [definition(eid).get("name", eid), DataDB.display_name(offer_node(eid))])
+		gs.stats_changed.emit()
+
+
+## 수락·거절을 묻는 장면 (첫 단계 장소의 이야기꾼이 청한다)
+static func offer_scene(eid: String) -> Dictionary:
+	var d := definition(eid)
+	var s0: Dictionary = (d.get("stages", []) as Array)[0] if not (d.get("stages", []) as Array).is_empty() else {}
+	var node := String(s0.get("node", GameState.current_node))
+	var who := String(s0.get("who", DialogueSystem.npc_for(node)))
+	var lines := [{"who": who, "text": "%s — %s" % [d.get("name", ""), String(s0.get("text", ""))]},
+		{"who": who, "text": "이 일을 맡아 주시겠소?"}]
+	return {"bg": node, "lines": lines, "cast": ["hero", who], "title": String(d.get("name", "")), "key": "offer:%s" % eid,
+		"choices": [{"id": "accept", "text": "맡는다"}, {"id": "decline", "text": "지금은 사양한다"}]}
 
 
 static func start(eid: String) -> void:
@@ -129,6 +183,8 @@ static func actionable_here() -> Array:
 	for eid in GameState.events_state.keys():
 		if is_active(eid) and String(current_stage(eid).get("node", "")) == GameState.current_node:
 			out.append({"eid": eid, "stage": current_stage(eid), "block": rank_block(eid)})
+		elif is_offered(eid) and offer_node(eid) == GameState.current_node:
+			out.append({"eid": eid, "stage": {"text": "새 이야기 — 맡을지 정합니다"}, "block": rank_block(eid), "offer": true})
 	return out
 
 
@@ -246,6 +302,10 @@ static func hero_6ch_config() -> Dictionary:
 		return HERO_6CH[sid]
 	if sid == "sc_nation_joun_sea_loop" or sid == "sc_uiju_imsangok":
 		return HERO_6CH["sc_jeju_mandeok"]
+	if sid == "sc_main_eosa":
+		return HERO_6CH["sc_nation_tongsinsa"]
+	if sid == "sc_main_dosa":
+		return HERO_6CH["sc_nation_baekdu_halla"]
 	if sid == "":
 		match GameState.class_id:
 			"cls_merchant":

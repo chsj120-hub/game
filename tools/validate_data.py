@@ -680,8 +680,10 @@ for j in load("29_outpost_jobs.json").get("jobs", []):
     if not (j.get("reward_items") or j.get("money_per_tier") or j.get("xp")) or not j.get("name") or not j.get("desc"):
         E(f"29 {j.get('id')}: name/desc/보상 누락")
 REQ_KEYS = {"rank", "money", "items", "knowledge", "party", "class", "flag", "visited",
-            "landmark_unlocked", "landmark_visited", "not_landmark_visited", "archetype_here", "has_archetype"}
-FX_KEYS = {"knowledge_xp", "money", "money_mult", "give", "take", "flag", "reputation", "recruit", "rumor", "unlock_landmark"}
+            "landmark_unlocked", "landmark_visited", "not_landmark_visited", "archetype_here", "has_archetype",
+            "value", "job", "bond"}   # value=가치관 횟수, job=직능, bond=동료 친밀도
+FX_KEYS = {"knowledge_xp", "money", "money_mult", "give", "take", "flag", "reputation", "recruit", "rumor", "unlock_landmark",
+           "value", "note", "bond"}   # value=가치관 누적, note=알림 한 줄, bond=동료 친밀도(DialogueSystem.apply_effects)
 NPC_ROLES = {"official", "monk", "elder", "soldier", "merchant", "shaman", "scholar", "fisher", "innkeeper", "traveler", "sejong_spirit"}
 NPC_ROLES |= {r["id"] for r in TOWNSFOLK.get("roles", []) if "id" in r}
 NPC_ROLES |= {p.stem[4:] for p in (ROOT / "assets" / "portraits").glob("npc_*.png")}
@@ -872,9 +874,13 @@ def check_line(ln, w):
     if not isinstance(ln, dict):
         E(f"{w}: 대사 줄은 객체")
         return
-    extra = set(ln) - LINE_KEYS
+    extra = set(ln) - LINE_KEYS - {"req"}   # req: 앞서 고른 선택에 따라 보이는 여운 줄(DialogueSystem.play_quest 가 거른다)
     if extra:
-        E(f"{w}: 대사 줄 키 {sorted(extra)} (가능: {', '.join(sorted(LINE_KEYS))})")
+        E(f"{w}: 대사 줄 키 {sorted(extra)} (가능: {', '.join(sorted(LINE_KEYS | {'req'}))})")
+    if isinstance(ln.get("req"), dict):
+        bad_req = set(ln["req"]) - REQ_KEYS
+        if bad_req:
+            E(f"{w}: 줄 req 키 {sorted(bad_req)} (가능: {', '.join(sorted(REQ_KEYS))})")
     if set(ln) - {"who", "text"}:
         n_line_ext += 1
     base = check_who(str(ln.get("who", "")), w)

@@ -260,6 +260,8 @@ func _get_targets() -> Array:
 		for eid in GameState.events_state.keys():
 			if EventSystem.is_active(eid):
 				_cached_targets.append(String(EventSystem.current_stage(eid).get("node", "")))
+			elif EventSystem.is_offered(eid):
+				_cached_targets.append(EventSystem.offer_node(eid))
 	return _cached_targets
 
 

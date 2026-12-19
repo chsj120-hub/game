@@ -7,10 +7,8 @@ static func _worn(host, slot: String) -> String:
 	return String(GameState.equipped.get(slot, GameState.life_gear.get(slot, "")))
 
 
-static func _fits(host, id: String, slot: String) -> bool:
-	if slot in GameState.ACC_SLOTS:
-		return String(DataDB.get_row(id).get("slot", "")) in ["accessory", "book"]
-	return GameState.slot_for(id) == slot
+static func _fits(_host, id: String, slot: String) -> bool:
+	return Inventory.fits_slot(id, slot)
 
 
 static func _doll_label(host, text: String, pos: Vector2, size_: Vector2, fs: int, color: Color, center := false) -> void:
@@ -44,7 +42,7 @@ static func _fill_equip(host) -> void:
 		var tip := "%s (비어 있음)" % kind
 		if cur != "":
 			tip = "%s\n%s\n%s" % [kind, gs.item_display_name(cur), host._stats_text(cur)]
-		var b = host._cell(cur, gs.item_display_name(cur) if cur != "" else "", "", tip, slot == host.sel_slot and host.sel_comp == "", false, false, kind)
+		var b = host._cell(cur, gs.item_display_name(cur) if cur != "" else "", "", tip, slot == host.sel_slot, false, false, kind)
 		b.custom_minimum_size = Vector2(104, 92)
 		b.position = host.SLOT_POS.get(slot, Vector2.ZERO)
 		b.size = Vector2(104, 92)
@@ -76,11 +74,7 @@ static func _fill_equip(host) -> void:
 		var tip2 = gs.item_display_name(sid) + "\n" + host._stats_text(sid)
 		if err != "":
 			tip2 += "\n✕ " + err
-		host._add_cell(sid, gs.item_display_name(sid), "착용" if sid == worn_here else "", tip2, host._select.bind(sid), sid == host.sel and host.sel_comp == "", sid == worn_here, err != "")
-	host._fill_companions()
-	if host.sel_comp != "":
-		host._companion_detail(host.sel_comp)
-		return
+		host._add_cell(sid, gs.item_display_name(sid), "착용" if sid == worn_here else "", tip2, host._select.bind(sid), sid == host.sel, sid == worn_here, err != "")
 	if host.sel == "":
 		host._detail_text("장비는 상점이나 제작으로 얻습니다.", Color(0.4, 0.3, 0.15), 18)
 		return
@@ -105,72 +99,3 @@ static func _fill_equip(host) -> void:
 		host._action("착용", err2 != "", func():
 			GameState.equip(sid2, host.sel_slot)
 			host.refresh())
-
-
-## 동료는 장비를 갈아 끼우지 않고, 저마다 전용 유물 하나를 지닌다(인연 퀘스트로 깨어남)
-static func _fill_companions(host) -> void:
-	var head := Label.new()
-	head.text = "동료 전용 유물 (동료마다 1개)"
-	head.add_theme_font_size_override("font_size", 18)
-	head.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
-	host.comp_box.add_child(head)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	host.comp_box.add_child(row)
-	for i in 3:
-		var cid := String(GameState.party[i]) if i < GameState.party.size() else ""
-		var b := Button.new()
-		b.custom_minimum_size = Vector2(144, 128)
-		var on := cid != "" and CompanionSystem.is_awakened(cid)
-		var border = host.USABLE_GREEN if on else Color(0.72, 0.6, 0.42)
-		if cid != "" and cid == host.sel_comp:
-			border = Color(0.9, 0.42, 0.05)
-		var sb = host._flat(Color(1.0, 0.97, 0.89), border, 4 if cid == host.sel_comp and cid != "" else 2)
-		for k in ["normal", "hover", "pressed", "disabled"]:
-			b.add_theme_stylebox_override(k, sb)
-		if cid == "":
-			b.disabled = true
-			var el = host._small("동료 없음", 16)
-			el.position = Vector2(2, 50)
-			el.size = Vector2(140, 22)
-			b.add_child(el)
-		else:
-			var face := TextureRect.new()
-			face.texture = Assets.portrait(cid)
-			face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			face.position = Vector2(36, 4)
-			face.size = Vector2(72, 76)
-			face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			b.add_child(face)
-			var nm = host._small(DataDB.display_name(cid), 15)
-			nm.position = Vector2(4, 82)
-			nm.size = Vector2(136, 20)
-			b.add_child(nm)
-			var stt = host._small("유물 깨어남" if on else "🔒 잠김", 14)
-			stt.position = Vector2(4, 102)
-			stt.size = Vector2(136, 20)
-			b.add_child(stt)
-			b.tooltip_text = String(DataDB.get_row(cid).get("signature_item", "전용 유물"))
-			b.pressed.connect(func():
-				host.sel_comp = cid
-				host.refresh())
-		row.add_child(b)
-
-
-static func _companion_detail(host, cid: String) -> void:
-	var r := DataDB.get_row(cid)
-	var face := TextureRect.new()
-	face.texture = Assets.portrait(cid)
-	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	face.custom_minimum_size = Vector2(150, 170)
-	host.detail.add_child(face)
-	host._detail_text(DataDB.display_name(cid), Color(0.45, 0.2, 0.04), 26)
-	host._detail_text("전용 유물: " + String(r.get("signature_item", "없음")), Color(0.3, 0.2, 0.1), 20)
-	var parts := PackedStringArray()
-	var bonus: Dictionary = r.get("signature_bonus", {})
-	for k in bonus.keys():
-		parts.append("%s +%d%%" % [host.STAT_KO.get(k, k), int(round(float(bonus[k]) * 100))])
-	host._detail_text(" · ".join(parts), Color(0.12, 0.35, 0.15), 19)
-	host._detail_text("지금 효과가 적용되고 있습니다." if CompanionSystem.is_awakened(cid) else "친밀도 50에서 열리는 인연 퀘스트를 마치면 효과가 켜집니다.", Color(0.4, 0.3, 0.15), 18)
