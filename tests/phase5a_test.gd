@@ -64,7 +64,7 @@ func _run() -> void:
 	for st in tsteps:
 		if String(st.get("cond", {}).get("event", "")) == "ev_jeju_folklore_side":
 			tut_has_side = true
-	check(tsteps.size() == 13 and tut_has_side, "tut_jeju 13단계 & 설화 사이드 퀘스트 필수 단계 등록")
+	check(tsteps.size() == 18 and tut_has_side, "tut_jeju 18단계(서귀포 시작) & 설화 사이드 퀘스트 필수 단계 등록")
 
 	# 4. 관아 의뢰(삼양 고개 산적 + 유물 보고) → 항해 허가증 획득
 	var m0 := int(gs.money)

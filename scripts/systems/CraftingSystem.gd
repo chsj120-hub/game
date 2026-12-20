@@ -367,7 +367,7 @@ static func place_text(card: Dictionary) -> String:
 
 static func check(card: Dictionary) -> String:
 	var gs := GameState
-	if card["kind"] != "mojak" and String(card.get("book", "")) != "" and not gs.has_item(String(card["book"])):
+	if card["kind"] != "mojak" and String(card.get("book", "")) != "" and not gs.has_item(String(card["book"])) and not Inventory.book_learned(String(card["book"])):
 		return "비전서 미보유"
 	if gs.rank < int(card.get("min_rank", 1)):
 		return "신분 Rank %d 이상 필요" % int(card["min_rank"])

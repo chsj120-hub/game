@@ -61,6 +61,23 @@ static func people_here(nid: String = "") -> Array:
 	return out.slice(0, int(_doc().get("max_people", 3)))
 
 
+## 사람들이 어울리는 시설에 있다: 시설이 지정된 인물은 그 시설에, 지정이 없는 인물은 관아·주막·장터 중 첫 곳에 둔다
+static func fac_of(role: Dictionary, nid: String = "") -> String:
+	var n := DataDB.get_row(nid if nid != "" else GameState.current_node)
+	var facs: Array = n.get("facilities", [])
+	for f in role.get("where", {}).get("facilities", []):
+		if f in facs:
+			return String(f)
+	for f in ["gwana", "jumak", "market", "market5", "gaekju"]:
+		if f in facs:
+			return f
+	return ""
+
+
+static func people_at(fac: String) -> Array:
+	return people_here().filter(func(r): return fac_of(r) == fac)
+
+
 static func speaker(role: Dictionary) -> String:
 	return "npc:%s:%s" % [role["id"], role["name"]]
 
@@ -79,6 +96,7 @@ static func talk(role: Dictionary) -> void:
 	else:
 		hint = _hint(role)
 		gs.flags[key] = gs.day()
+		gs.add_hint("들은 말", "%s (%s): %s" % [String(role.get("name", "")), DataDB.display_name(nid), hint])
 	gs.advance_minutes(int(_doc().get("talk_minutes", 20)))
 	var d := {"bg": nid, "title": "%s · 사람들과 이야기" % DataDB.display_name(nid), "cast": ["hero", who],
 		"lines": [{"who": who, "text": greet}, {"who": who, "text": hint}]}

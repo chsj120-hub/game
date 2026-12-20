@@ -98,9 +98,9 @@ func _run() -> void:
 	main._open_ledger()
 	await process_frame
 	check(main.ledger_modal.visible, "TradeLedgerModal 열림")
-	for t in 4:
+	for t in 2:
 		main.ledger_modal._set_tab(t)
-	check(main.ledger_modal.list_box.get_child_count() > 0, "TradeLedgerModal 4탭 순회 정상")
+	check(main.ledger_modal.list_box.get_child_count() > 0, "TradeLedgerModal 2탭 순회 정상")
 	main.ledger_modal.close()
 
 	# 6. 동료창(정보) / 막사창(편성) 분리

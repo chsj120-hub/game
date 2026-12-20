@@ -139,7 +139,7 @@ func travel_to(node_id: String) -> void:
 			say("  · 경유지 %s → 외곽 통과" % gs.current_node)
 			await press("외곽 통과")
 		elif not main.traveler.moving:
-			say("  ✗ 이동이 멈춤: %s (메뉴: %s)" % [gs.current_node, menu_dump()])
+			say("  ✗ 이동이 멈춤: %s (메뉴: %s) 알림: %s" % [gs.current_node, menu_dump(), str(gs.log[-1]) if "log" in gs and gs.log.size() > 0 else ""])
 			main.traveler.resume()
 	say("  · 도착 위치: %s" % gs.current_node)
 	if main.menu.visible and find_button("거점 진입", main.menu_list):
@@ -168,6 +168,9 @@ func battle() -> void:
 func expect_step(n: int, what: String) -> bool:
 	main._refresh_tutorial() if main.has_method("_refresh_tutorial") else null
 	await frames(3)
+	await clear_dialogue()  # 안내는 인물 대화 장면으로 나오므로 끝까지 넘겨야 다음 단계로 간다
+	main._refresh_tutorial() if main.has_method("_refresh_tutorial") else null
+	await frames(2)
 	if step_no() > n:
 		say("✓ %d단계 통과: %s" % [n, what])
 		return true
@@ -187,21 +190,26 @@ func _run() -> void:
 		st.set_value("tutorial", true)  # 이전 미리보기 스크립트가 꺼 둔 설정 복구
 	seen_before = st.get_value("tutorial_seen")
 	st.set_value("tutorial_seen", {})  # 처음 하는 사람처럼(안내 창은 단계마다 처음 한 번만 뜸)
-	say("새 게임: 제주 김만덕 편")
+	say("새 게임: 서귀포 김만덕 편")
 	main._new_game("merchant", "sc_jeju_mandeok")
 	await frames(5)
 	await clear_dialogue()
 	main._close_menu()
 
-	# 1. 환영 (다음)
-	await press("다음")
+	# 1. 환영 (오프닝 이야기 + 안내 인물 대화 — 끝까지 넘기면 완료)
 	if not await expect_step(1, "환영 인사"): return _end()
+
+	# 1b. 행장 차리기 (목검·천릭·짚신 착용)
+	for gid in ["eq_w1_mokgeom", "eq_a1_cheollik", "eq_s1_jipsin"]:
+		gs.equip(gid)
+	await frames(2)
+	if not await expect_step(2, "행장 차리기"): return _end()
 
 	# 2. 거점 시설 열기
 	here_list()
 	await frames(3)
 	say("  메뉴: " + menu_dump())
-	if not await expect_step(2, "거점 시설 열기"): return _end()
+	if not await expect_step(3, "거점 시설 열기"): return _end()
 
 	# 3. 장터에서 콩나물 사기
 	await press_any(["상설시장", "장터", "5일장"])
@@ -219,9 +227,18 @@ func _run() -> void:
 			c.pressed.emit()
 			break
 	await frames(3)
-	if not await expect_step(3, "콩나물 사기"): return _end()
+	if not await expect_step(4, "콩나물 사기"): return _end()
 
 	# 4. 요리 (콩나물국밥)
+	main._close_menu()
+	var TSB = load("res://scripts/systems/TradeSystem.gd")
+	main._open_facility("jumak")  # 주막에서 조리서를 사서 읽어 익힌다
+	await frames(3)
+	var bought := false
+	for en in TSB.shop_list():
+		if String(en["id"]) == "bk_food_jumak":
+			bought = TSB.buy(en)
+	say("  조리서 구매: %s · 제작법 %d종" % [str(bought), load("res://scripts/systems/CraftingSystem.gd").known_recipes().size()])
 	main._close_menu()
 	main._open_craft("jumak")
 	await frames(3)
@@ -238,43 +255,50 @@ func _run() -> void:
 	await frames(3)
 	main._close_menu()
 	await clear_dialogue()
-	if not await expect_step(4, "요리"): return _end()
+	if not await expect_step(5, "요리"): return _end()
+
+	# 4b. 성 밖 채집과 야영
+	if main.city.visible:
+		main.city._leave()
+		await frames(3)
+	main._on_command("gather")
+	await frames(3)
+	await clear_dialogue()
+	if not await expect_step(6, "성 밖 채집"): return _end()
 
 	# 5. 지도 열기
 	main._on_command("map")
 	await frames(3)
 	main.map_modal.close()
-	if not await expect_step(5, "지도 열기"): return _end()
+	if not await expect_step(7, "지도 열기"): return _end()
 
-	# 6. 조천 이동
+	# 6. 제주목으로 올라가기
+	await travel_to("ND_17_CITY_JEJUMOKJEJUEUPSEONG")
+	if not await expect_step(8, "제주목 도착"): return _end()
+
+	# 7. 관아에서 첫 이야기(김만덕 1장 1단계)
+	await talk_story()
+	if not await expect_step(9, "관아 첫 이야기"): return _end()
+
+	# 8. 조천 이동
 	await travel_to("ND_17_TOWN_JOCHEON")
-	if not await expect_step(6, "조천 도착"): return _end()
+	if not await expect_step(10, "조천 도착"): return _end()
 
-	# 7. 이야기 진행(김만덕 1장 2단계) — 제주목 1단계가 남았으면 되돌아가서 진행
+	# 9. 이야기 진행(김만덕 1장 2단계) — 제주목 1단계가 남았으면 되돌아가서 진행
 	for tries in 4:
-		here_list()
-		await frames(3)
-		say("  메뉴: " + menu_dump())
-		var b := find_button("김만덕", main.menu_list)
-		if b == null:
-			b = find_button("이야기", main.menu_list)
-		if b == null:
+		if not await talk_story():
 			if gs.current_node != "ND_17_CITY_JEJUMOKJEJUEUPSEONG":
 				await travel_to("ND_17_CITY_JEJUMOKJEJUEUPSEONG")
 			else:
 				await travel_to("ND_17_TOWN_JOCHEON")
 			continue
-		say("  · 누름: " + b.text.left(60))
-		b.pressed.emit()
-		await frames(3)
-		await clear_dialogue()
-		if step_no() > 7:
+		if step_no() > 10:
 			break
 		if gs.current_node == "ND_17_CITY_JEJUMOKJEJUEUPSEONG":
 			await travel_to("ND_17_TOWN_JOCHEON")
-	if not await expect_step(7, "이야기 진행"): return _end()
+	if not await expect_step(11, "이야기 진행"): return _end()
 
-	# 8. 유산 답사
+	# 12. 유산 답사
 	here_list()
 	await frames(3)
 	say("  메뉴: " + menu_dump())
@@ -293,10 +317,20 @@ func _run() -> void:
 		if main.menu.visible and "선택형 보상" in main.menu_title.text:
 			await press("기증") or await press("나중에")
 		await frames(3)
-	if not await expect_step(8, "유산 답사"): return _end()
+	if not await expect_step(12, "유산 답사"): return _end()
 
-	# 9. 첫 전투
+	# 13. 유물 봉납 (제주목 관아)
+	await travel_to("ND_17_CITY_JEJUMOKJEJUEUPSEONG")
+	var HS = load("res://scripts/systems/HeritageSystem.gd")
+	for h_id in HS.pending():
+		HS.resolve(String(h_id), "donate")
+		break
+	if not await expect_step(13, "유물 봉납"): return _end()
+
+	# 14. 첫 전투 (이전 이동 조우로 체력이 깎였을 수 있으므로 주막 회복 후 사냥)
 	main._close_menu()
+	gs.hp = gs.hp_max()
+	gs.fatigue = 0.0
 	if main.city.visible:  # 거점 안에서는 사냥이 막혀 있으므로 성 밖으로 나간다
 		main.city._leave()
 		await frames(5)
@@ -305,41 +339,73 @@ func _run() -> void:
 		await frames(3)
 		if main.in_battle:
 			await battle()
-			break
+			if int(gs.counters.get("battle_win", 0)) >= 1:
+				break
+			gs.hp = gs.hp_max()
+			if main.city.visible:
+				main.city._leave()
+				await frames(3)
+			continue
 		say("  · 사냥 실패 %d: %s" % [tries + 1, str(gs.log[-1]) if "log" in gs and gs.log.size() > 0 else ""])
 	await clear_dialogue()
-	if not await expect_step(9, "첫 전투"): return _end()
+	if not await expect_step(14, "첫 전투"): return _end()
 
-	# 10. 보부상 위탁 (제주목 무역)
+	# 15. 보부상 위탁 (제주목 무역)
 	await travel_to("ND_17_CITY_JEJUMOKJEJUEUPSEONG")
-	here_list()
+	main._close_menu()
+	if not main.city.visible:
+		main._enter_node()
+		await frames(3)
+	main._open_facility("market")
 	await frames(3)
-	await press_any(["객주", "상설시장", "장터"])
 	await press("무역")
 	say("  메뉴: " + menu_dump())
 	await press("수락")
-	if not await expect_step(10, "위탁 수락"): return _end()
+	if not await expect_step(15, "위탁 수락"): return _end()
 
-	# 11. 저장
+	# 16. 저장
 	here_list()
 	await frames(3)
 	await press("=주막")
 	say("  메뉴: " + menu_dump())
 	await press("여정 기록") or await press("저장")
-	if not await expect_step(11, "여정 기록"): return _end()
+	if not await expect_step(16, "여정 기록"): return _end()
 
-	# 12. 설화 사이드 퀘스트 (탐라의 숨결)
+	# 17. 설화 사이드 퀘스트 (탐라의 숨결)
 	here_list()
 	await frames(3)
 	say("  메뉴: " + menu_dump())
-	await press("탐라의 숨결")
+	await press("말을 걸어 본다")  # 맡기 전에는 이름을 드러내지 않는다
 	await clear_dialogue()
-	if not await expect_step(12, "설화 사이드 퀘스트"): return _end()
+	if not await expect_step(17, "설화 사이드 퀘스트"): return _end()
 
-	# 13. 완료
-	await press("다음")
-	await expect_step(13, "완료")
+	# 18. 완료 (마지막 안내 대화를 끝까지 넘기면 끝)
+	await expect_step(18, "완료")
 	_end()
+
+
+## 시설을 차례로 열어 [대화하기] → 【이야기】 카드를 누른다. 눌렀으면 true
+func talk_story() -> bool:
+	if not main.city.visible:
+		main._on_command("here")
+	var FS = load("res://scripts/systems/FacilitySystem.gd")
+	for f in FS.facilities_here():
+		main._open_facility(String(f))
+		await frames(3)
+		if find_button("대화하기"):
+			await press("대화하기")
+			var b := find_button("이야기", main.menu_list)
+			if b == null:
+				b = find_button("김만덕", main.menu_list)
+			if b and not b.disabled:
+				say("  · 이야기: " + b.text.left(50))
+				b.pressed.emit()
+				await frames(3)
+				await clear_dialogue()
+				main._close_menu()
+				return true
+		main._close_menu()
+	return false
 
 
 ## [거점]: 성 안이면 거점 화면 → [유산·이야기] 목록까지 연다(시설은 거점 화면 왼쪽 버튼)
@@ -350,9 +416,9 @@ func here_list() -> void:
 
 
 func _end() -> void:
-	if step_no() <= 13 and int(gs.tutorial_step) < 13:
+	if step_no() <= 17 and int(gs.tutorial_step) < 17:
 		failed = true
-	say("결과: " + ("실패" if failed else "튜토리얼 13단계 모두 통과"))
+	say("결과: " + ("실패" if failed else "튜토리얼 18단계 모두 통과"))
 	root.get_node("/root/Settings").set_value("tutorial_seen", seen_before)  # 사용자의 읽음 기록 되돌림
 	var f := FileAccess.open("user://tutorial_bot.log", FileAccess.WRITE)
 	if f:

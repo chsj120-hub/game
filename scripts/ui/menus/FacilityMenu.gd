@@ -37,41 +37,135 @@ static func _open_node_list(host) -> void:
 	host.fac_state = host.FacState.FACILITY_LIST
 	var gs = GameState
 	var n = DataDB.get_row(gs.current_node)
-	var entries = [{"text": "%s [%s] — %s" % [n["name"], n.get("type_label", ""), n.get("note", "")]}]
+	var entries = []
+	var intro := "%s [%s] — %s" % [n["name"], n.get("type_label", ""), n.get("note", "")]
 	if n.has("anachronism"):
-		entries.append({"text": "※ 고증 메모: " + String(n["anachronism"])})
+		intro += "\n※ 고증 메모: " + String(n["anachronism"])
+	intro += "\n이곳에서 알게 된 유적은 답사해 [답사록]에 적고, 눈에 담은 풍경은 [화첩]에 그립니다. 아직 모르는 곳은 소문·대화로 알아내야 합니다."
 	if not gs.inside_node:
-		entries.append({"text": "거점 진입하기", "cb": host._enter_node})
+		entries.append({"text": "거점 진입하기", "icon": Assets.fac_icon("gate"), "cb": host._enter_node})
 	else:
 		if not host.city.visible:
 			for f in FacilitySystem.facilities_here():
-				entries.append({"text": FacilitySystem.name_of(String(f)), "cb": host._open_facility.bind(String(f)), "keep": true})
-	for her in DataDB.heritages_at(gs.current_node):
+				entries.append({"text": FacilitySystem.name_of(String(f)), "icon": Assets.fac_icon(String(CityView.FAC_ICON.get(String(f), ""))), "cb": host._open_facility.bind(String(f)), "keep": true})
+	var hs: Dictionary = HeritageSystem.status_at(gs.current_node)
+	for her in Array(hs["open"]) + Array(hs["done"]):
 		var st = String(gs.heritage_state.get(her["id"], ""))
 		var desig = (" · " + String(her["designation"])) if her.has("designation") else ""
-		entries.append({"text": "【유산】 %s (%d등급 · %s%s)" % [her["name"], int(her["tier"]), HeritageSystem.reward_type_label(HeritageSystem.reward_type(her)), desig],
-			"hint": ("전설 퀘스트 필요" if st == "" and HeritageSystem.lore_lock(String(her["id"])) != "" else {"": "답사 가능", "pending": "유물 소장 중"}.get(st, "완료")),
+		var mark = "【답사록 작성함】 " if st != "" else "【답사록 작성】 "
+		entries.append({"icon": Assets.fac_icon("pagoda"), "text": "%s%s (%d등급 · %s%s)" % [mark, her["name"], int(her["tier"]), HeritageSystem.reward_type_label(HeritageSystem.reward_type(her)), desig],
+			"hint": ("전설 퀘스트 필요" if st == "" and HeritageSystem.lore_lock(String(her["id"])) != "" else {"": "답사 가능", "pending": "답사함 · 유물을 관아·향교에 보고하거나 쓸 곳을 정하세요"}.get(st, "답사 완료")),
 			"cb": host._heritage_node.bind(String(her["id"])), "keep": true})
+	if int(hs["hidden"]) > 0:
+		entries.append({"icon": Assets.act_icon("unknown"), "text": "？ 아직 드러나지 않은 유적 %d곳" % int(hs["hidden"]),
+			"hint": "주막 소문을 듣거나 학문 지식을 쌓거나 퀘스트를 따라가면 알게 됩니다", "disabled": true, "cb": func(): pass})
 	for a in EventSystem.actionable_here():
-		entries.append({"text": "%s %s" % ["【새 이야기】" if a.get("offer", false) else "【이벤트】", EventSystem.definition(a["eid"]).get("name", "")], "hint": a["block"] if a["block"] != "" else String(a["stage"].get("text", "")).left(40),
-			"disabled": a["block"] != "", "cb": host._event_stage.bind(String(a["eid"]))})
+		if gs.inside_node and story_fac(a) != "":
+			continue  # 이 이야기는 해당 시설 사람(관아·주막·절…)에게 가서 듣는다
+		entries.append(_story_card(a, host))
 	for pq in RouteQueue.place_offers():
 		var plock := RouteQueue.lock_reason(pq)
-		entries.append({"text": "【동료 영입】 %s" % String(pq["name"]).replace("동료 영입: ", ""), "hint": plock if plock != "" else "이곳에서 맡을지 정합니다",
+		entries.append({"icon": Assets.act_icon("party"), "text": "【동료 영입】 %s" %String(pq["name"]).replace("동료 영입: ", ""), "hint": plock if plock != "" else "이곳 사람에게 말을 걸어 시작합니다",
 			"disabled": plock != "", "cb": func(): GameState.request_dialogue(RouteQueue.offer_scene(pq), func(choice: String):
 				if choice == "accept":
 					RouteQueue.start_quest(pq))})
 	for pm in RouteQueue.pending_minigames():
 		var qid = String(pm["qid"])
 		var mg = String(pm["mg"])
-		entries.append({"text": "【현장 겨루기】 %s" % String(pm["label"]),
+		entries.append({"icon": Assets.act_icon("attack"), "text": "【현장 겨루기】 %s" %String(pm["label"]),
 			"hint": "%s (+%d냥)" % [DataDB.minigame(mg).get("name", mg), int(pm["bonus_money"])],
 			"cb": func(): host._play_field_mg(mg, func(ok): RouteQueue.claim_step_minigame(qid, ok))})
 	for hw in SideSystems.hwacheop_available():
-		entries.append({"text": "【화첩】 「%s」 스냅샷 (%s)" % [hw["scene"]["title"], hw["scene"]["painter"]], "cb": func(): snapshot(host, hw)})
-	if not host.city.visible and TownsfolkSystem.people_here().size() > 0:
-		entries.append({"text": "사람들과 이야기", "cb": host._open_townsfolk, "keep": true})
-	host.open_menu("거점 — %s" % n["name"], entries)
+		entries.append({"icon": Assets.ui_icon("map"), "text": "【화첩】 「%s」 그려 남기기" % hw["scene"]["title"],
+			"hint": "종이·물감 %d냥 · %d시간 (%s)" % [SideSystems.HW_COST, SideSystems.HW_MINUTES / 60, hw["scene"]["painter"]], "cb": func(): snapshot(host, hw)})
+	open_cards(host, "답사록 · 화첩 — %s" % n["name"], entries, intro)
+
+
+## 객주의 [상단 계약·소문]: 송상·만상·내상이 맡긴 납품 계약. 장부 대신 객주에게 직접 묻고 건넨다
+static func _open_rivals(host) -> void:
+	MarketEventSystem.ensure_cycle()
+	var gs = GameState
+	var cards := []
+	var contracts: Dictionary = gs.rival_state.get("contracts", {})
+	for rid in contracts.keys():
+		var c: Dictionary = contracts[rid]
+		var iid := String(c.get("item_id", ""))
+		var qty := int(c.get("qty", 1))
+		var nd := String(c.get("node", ""))
+		var done := bool(c.get("done", false))
+		var base := float(DataDB.get_row(iid).get("base_price", 20))
+		var pay := maxi(20, int(round(base * qty * float(c.get("reward_mult", 1.6)))))
+		var here: bool = gs.current_node == nd
+		var have: bool = gs.has_item(iid, qty)
+		var hint := "완료" if done else ("납품처: %s · 보상 %d냥·명성 +%d" % [DataDB.display_name(nd), pay, int(c.get("rep_bonus", 120))])
+		if not done and here and have:
+			hint = "▶ 지금 납품한다 (+%d냥)" % pay
+		var rname := String(c.get("name", rid))
+		gs.add_hint("상단 소문", "%s이(가) %s ×%d를 구한다. %s에 가져가면 %d냥을 쳐 준다고 한다" % [rname, DataDB.display_name(iid), qty, DataDB.display_name(nd), pay], gs.current_node)
+		cards.append({"icon": Assets.any_icon(iid), "text": "%s\n%s ×%d (보유 %d)" % [rname, DataDB.display_name(iid), qty, gs.count(iid)], "hint": hint,
+			"disabled": done or not (here and have), "keep": true,
+			"cb": func():
+				var err := MarketEventSystem.fulfill_rival(String(rid))
+				if err != "":
+					gs.note(err)
+				_open_rivals(host)})
+	if cards.is_empty():
+		cards.append({"text": "지금은 들어온 계약이 없다", "hint": "장이 한 바퀴 돌면 새 계약이 들어옵니다", "disabled": true, "cb": func(): pass})
+	open_cards(host, "객주 — 상단 계약·소문", cards, "송상·만상·내상 세 상단이 객주에 맡긴 납품 계약입니다. 들은 소문은 [퀘스트 → 단서]에 적어 둡니다.")
+
+
+## 이야기 카드. 맡기 전에는 이름·내용·장소를 드러내지 않고 "말을 걸어 본다"만 보인다. 들은 내용은 퀘스트 장부에 남는다
+static func _story_card(a: Dictionary, host) -> Dictionary:
+	var blocked: bool = String(a["block"]) != ""
+	if a.get("offer", false):
+		var who := String(a.get("stage", {}).get("who", "")).split(":")
+		var nm: String = who[-1] if who.size() >= 3 else "이곳 사람"
+		return {"icon": Assets.act_icon("unknown") if blocked else Assets.ui_icon("quest"), "text": ("？ 이야기가 있는 듯한 %s" % nm) if blocked else "%s에게 말을 걸어 본다" % nm,
+			"hint": String(a["block"]) if blocked else "무슨 이야기를 들려줄지는 들어 봐야 안다", "disabled": blocked, "cb": host._event_stage.bind(String(a["eid"]))}
+	return {"icon": Assets.ui_icon("quest"), "text": "【진행 중】 %s" % EventSystem.definition(a["eid"]).get("name", ""),
+		"hint": String(a["block"]) if blocked else "이어서 이야기한다 (들은 내용은 퀘스트 장부에서 다시 본다)", "disabled": blocked, "cb": host._event_stage.bind(String(a["eid"]))}
+
+
+## 이야기를 내놓는 인물의 역할 → 그 사람이 있는 시설
+const STORY_ROLE_FAC := {"official": ["gwana"], "innkeeper": ["jumak", "restaurant"], "merchant": ["gaekju", "market", "market5"],
+	"monk": ["temple"], "scholar": ["hyanggyo", "bookstore"], "soldier": ["checkpoint", "drill", "yeokcham"], "fisher": ["ferry"]}
+
+
+## 지금 거점에서 이 이야기를 들려줄 시설("" = 특정 시설 없음 → 유산·이야기 목록에 둔다)
+static func story_fac(a: Dictionary) -> String:
+	var parts := String(a.get("stage", {}).get("who", "")).split(":")
+	if parts.size() < 2 or parts[0] != "npc":
+		return ""
+	var here := FacilitySystem.facilities_here()
+	for f in STORY_ROLE_FAC.get(parts[1], []):
+		if f in here:
+			return String(f)
+	for f in ["gwana", "jumak", "market", "market5", "gaekju"]:  # 맞는 시설이 없으면 고을의 중심 시설에서
+		if f in here:
+			return String(f)
+	return ""
+
+
+## 시설의 [대화하기]: 그 시설 사람이 들려주는 이야기(새 이야기·진행 중)와 사람들과의 대화
+static func _open_talk(host, fac: String) -> void:
+	var cards := []
+	for ev in EventSystem.actionable_here():
+		if story_fac(ev) == fac:
+			cards.append(_story_card(ev, host))
+	for r in TownsfolkSystem.people_at(fac):
+		var role: Dictionary = r
+		var done = int(GameState.flags.get("talk:%s:%s" % [GameState.current_node, role["id"]], -1)) == GameState.day()
+		cards.append({"text": String(role["name"]), "hint": "오늘 이야기 들음 — 소문·시세·길 귀띔" if done else "말을 걸면 소문·시세·길을 귀띔해 줍니다",
+			"icon": Assets.portrait("npc_" + String(role["id"])), "cb": func(): TownsfolkSystem.talk(role)})
+	open_cards(host, "%s — 대화하기" % FacilitySystem.name_of(fac), cards, "이곳 사람들과 이야기를 나눕니다.")
+
+
+static func _talk_count(fac: String) -> int:
+	var c := TownsfolkSystem.people_at(fac).size()
+	for ev in EventSystem.actionable_here():
+		if story_fac(ev) == fac:
+			c += 1
+	return c
 
 
 ## 화첩 기록: 이 장면을 처음 남길 때만 큰 발견 연출, 반복 기록은 알림만
@@ -80,7 +174,8 @@ static func snapshot(host, entry: Dictionary) -> void:
 	var sc: Dictionary = entry["scene"]
 	var sid := String(sc.get("id", ""))
 	var first: bool = gs.hwacheop.keys().filter(func(k): return String(k) == sid or String(k).begins_with(sid + "@")).is_empty()
-	SideSystems.take_snapshot(entry)
+	if not SideSystems.take_snapshot(entry):
+		return
 	if not first:
 		return
 	var r: Dictionary = SideSystems._sd().get("hwacheop", {}).get("reward", {})
@@ -101,10 +196,13 @@ static func _open_facility(host, fac: String) -> void:
 	host.fac_current = fac
 	host.city.select(fac)  # 배경·사람을 시설 것으로
 	var cards = []
+	var tc := _talk_count(fac)
+	if tc > 0:  # 이야기와 사람들은 시설 안에서 [대화하기]로 만난다
+		cards.append({"text": "대화하기", "hint": "이야기·사람 %d" % tc, "icon": Assets.act_icon("party"), "cb": func(): _open_talk(host, fac)})
 	for a in FacilitySystem.actions(fac):
 		cards.append({"text": a["text"], "hint": a.get("hint", ""), "disabled": a.get("disabled", false), "icon": action_icon(fac, String(a["id"])),
 			"cb": host._facility_action.bind(fac, String(a["id"]))})
-	open_cards(host, "%s · %s" % [DataDB.display_name(GameState.current_node), FacilitySystem.name_of(fac)], cards)
+	open_cards(host, "%s · %s" % [DataDB.display_name(GameState.current_node), FacilitySystem.name_of(fac)], cards, String(FacilitySystem.DESC.get(fac, "")))
 
 
 ## 행동 아이콘: 행동 id → 그림 (없으면 시설 그림, 그것도 없으면 물음표)
@@ -113,9 +211,13 @@ const ACTION_ICONS := {
 	"inn": "act:sleep", "rumor": "act:search", "save": "ui:codex", "load": "ui:codex", "craft": "ui:craft", "upgrade": "fac:forge",
 	"barracks": "act:party", "outpost": "ui:expedition", "give_gift": "act:gift", "city_perform": "act:perform", "promote": "fac:palace",
 	"heritage_pending": "fac:pagoda", "gwana_doc": "ui:quest", "takbon": "fac:books", "seasonal": "act:special", "retire_cycle": "fac:gate",
-	"caravan_upgrade": "ui:compass", "branch_setup": "fac:shop", "invest": "ui:ledger", "temple_rest": "act:rest", "blessing": "fac:pagoda",
+	"caravan_upgrade": "ui:compass", "caravan_rivals": "ui:ledger","branch_setup": "fac:shop", "invest": "ui:ledger", "temple_rest": "act:rest", "blessing": "fac:pagoda",
 	"haewon": "act:meditate", "swap_horse": "act:rest", "fast_travel": "ui:map", "bath": "act:rest", "hwacheop": "ui:map",
 	"ferry": "ui:compass", "cure_all": "fac:yakbang", "drill": "fac:police", "drill_joint": "fac:police", "investigate": "act:search",
+	"palace_audience": "fac:palace", "palace_pray": "act:meditate", "gyujanggak_study": "fac:books", "gyujanggak_appraise": "act:search",
+	"open_codex": "ui:codex", "podocheong_drill": "fac:police", "podocheong_pardon": "fac:police", "merchant_rates": "ui:ledger",
+	"merchant_dividend": "ui:ledger", "observatory_watch": "ui:compass", "pavilion_banquet": "act:rest", "monument_pilgrim": "act:meditate",
+	"view_illust": "act:search",
 	"hazard_fight": "act:attack", "checkpoint_info": "fac:gate", "hyanggyo_study": "fac:books", "temple_study": "fac:pagoda", "shrine_meditate": "act:meditate",
 }
 
@@ -139,8 +241,8 @@ static func action_icon(fac: String, aid: String) -> Texture2D:
 
 
 ## 행동 카드 격자 (3열). entries = [{text, hint, disabled, icon, cb}]. 못 쓰는 카드는 회색 + 사유
-static func open_cards(host, title: String, entries: Array) -> void:
-	open_menu_shell(host, title)
+static func open_cards(host, title: String, entries: Array, intro := "") -> void:
+	open_menu_shell(host, title, intro)
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 14)
@@ -174,8 +276,8 @@ static func open_cards(host, title: String, entries: Array) -> void:
 
 
 ## 빈 메뉴 틀만 열기(제목 + 비우기)
-static func open_menu_shell(host, title: String) -> void:
-	host.open_menu(title, [{"text": "하고 싶은 일을 고르세요. 회색 카드는 지금은 할 수 없는 일입니다."}])
+static func open_menu_shell(host, title: String, intro := "") -> void:
+	host.open_menu(title, [{"text": (intro + "\n" if intro != "" else "") + "하고 싶은 일을 고르세요. 회색 카드는 지금은 할 수 없는 일입니다."}])
 
 
 static func _facility_action(host, fac: String, aid: String) -> void:
@@ -196,6 +298,7 @@ static func _facility_action(host, fac: String, aid: String) -> void:
 				if not q.is_empty():
 					RouteQueue.start_quest(q)
 			"quest_board": host._open_quest_board(fac)
+			"caravan_rivals": _open_rivals(host)
 			"caravan_upgrade":
 				err = TradeSystem.upgrade_caravan()
 				if err == "":
@@ -252,7 +355,7 @@ static func _facility_action(host, fac: String, aid: String) -> void:
 					snapshot(host, av[0])
 			"investigate":
 				var target = ""
-				for h in DataDB.heritages_at(gs.current_node):  # 아직 답사하지 않은 첫 유산
+				for h in HeritageSystem.status_at(gs.current_node)["open"]:  # 알려졌고 아직 답사하지 않은 첫 유산
 					if not gs.heritage_state.has(h["id"]):
 						target = String(h["id"])
 						break

@@ -44,6 +44,41 @@ static func _build_tutorial_panel(host) -> void:
 	host.tut_panel.hide()
 
 
+## 안내 단계 글("복순: \"...\"")을 대화 장면으로: 안내 인물의 말을 두 문장씩 끊어 보여 주고, 마지막에 해 볼 일을 알린다
+static func _story_scene(st: Dictionary) -> Dictionary:
+	var text := String(st.get("text", ""))
+	var who := "narration"
+	var body := text
+	var re := RegEx.new()
+	re.compile("^([^:\"“]{1,8}):\\s*[\"“](.*)[\"”]\\s*$")
+	var m := re.search(text)
+	if m:
+		who = "npc:guide:" + m.get_string(1)
+		body = m.get_string(2)
+	var sents := PackedStringArray()
+	var sre := RegEx.new()
+	sre.compile("[^.!?]+[.!?]+\\s*|[^.!?]+$")
+	for mm in sre.search_all(body):
+		var s := mm.get_string().strip_edges()
+		if s != "":
+			sents.append(s)
+	var lines := []
+	var i := 0
+	while i < sents.size():
+		var chunk := sents[i]
+		if i + 1 < sents.size() and chunk.length() + sents[i + 1].length() < 90:
+			chunk += " " + sents[i + 1]
+			i += 1
+		lines.append({"who": who, "text": chunk})
+		i += 1
+	if String(st.get("cond", {}).get("type", "")) != "ack" and String(st.get("hint", "")) != "":
+		lines.append({"who": "narration", "text": "【해 보기】 " + String(st["hint"])})
+	var cast := ["hero"]
+	if who != "narration":
+		cast.append(who)
+	return {"bg": GameState.current_node, "cast": cast, "lines": lines, "title": String(st.get("title", "")), "key": "tut:" + String(st.get("id", ""))}
+
+
 static func _tut_next_pressed(host) -> void:
 	TutorialSystem.mark_seen()
 	TutorialSystem.advance()
@@ -80,9 +115,23 @@ static func _refresh_tutorial(host) -> void:
 	if st.is_empty() or not bool(Settings.get_value("tutorial")) or TutorialSystem.seen(st):
 		host.tut_panel.hide()
 		return
-	host.tut_title.text = "안내 %s · %s" % [TutorialSystem.progress_text(), st.get("title", "")]
-	host.tut_body.text = "%s\n\n▶ %s" % [st.get("text", ""), st.get("hint", "")]
 	var ack := String(st.get("cond", {}).get("type", "")) == "ack"
+	# 각 안내는 먼저 안내 인물과의 대화 장면으로 한 번 들려 주고, 그 뒤에는 작은 '지금 할 일' 쪽지로만 남는다
+	if host.dlg != null or not GameState.dialogue_queue.is_empty():
+		host.tut_panel.hide()
+		return
+	var fk := "tutscene:" + String(st.get("id", ""))
+	if not GameState.flags.has(fk) and not host.title_active and not host.in_battle:
+		GameState.flags[fk] = true
+		host.tut_panel.hide()
+		GameState.request_dialogue(_story_scene(st), func(_c):
+			if ack:
+				TutorialSystem.mark_seen()
+				TutorialSystem.advance()
+			host._refresh_tutorial())
+		return
+	host.tut_title.text = "지금 할 일 · %s" % st.get("title", "")
+	host.tut_body.text = "▶ %s" % st.get("hint", "")
 	host.tut_next.visible = ack
 	host.tut_close.visible = not ack
 	host.tut_panel.show()

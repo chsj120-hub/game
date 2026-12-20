@@ -10,7 +10,7 @@ signal command(cmd: String)
 ## 지도 버튼은 Main 이 이 창 오른쪽 끝(x 1612~)에 겹쳐 둔다.
 const ACTIONS := [["camp", "야영", "camp"], ["search", "탐색", "search"], ["gather", "채집", "gather"], ["hunt", "사냥", "hunt"], ["stop", "정지", "stop"], ["ff", "빨리", "fast"]]
 const QUICK := [["bag", "배낭", "bag"], ["quest", "퀘스트", "quest"], ["party", "동료", "party"]]
-const MENU := [["here", "거점"], ["event", "이벤트"], ["ledger", "무역장부"], ["equip", "장착"], ["recipes", "제작법"], ["codex", "도감"], ["knowledge", "지식"], ["help", "도움말"], ["settings", "설정"]]
+const MENU := [["here", "거점"], ["event", "이벤트"], ["ledger", "무역장부"], ["equip", "장착"], ["recipes", "제작법"], ["codex", "도감"], ["knowledge", "지식"], ["help", "도움말"], ["settings", "설정"], ["quit", "종료"]]
 
 var status_box: RichTextLabel
 var title_label: RichTextLabel
@@ -151,8 +151,8 @@ func _build_menu_pop() -> void:
 			menu_pop.hide()
 			command.emit(cmd))
 		buttons.append(b)
-		b.position = Vector2(32 + (i % 3) * 253, 28 + (i / 3) * 99)
-		b.size = Vector2(244, 92)
+		b.position = Vector2(32 + (i % 4) * 193, 28 + (i / 4) * 99)
+		b.size = Vector2(185, 92)
 		menu_pop.add_child(b)
 	menu_pop.hide()
 
@@ -189,6 +189,7 @@ func _on_log(t: String) -> void:
 	var cap := int(Settings.get_value("log_lines"))
 	while log_box.get_paragraph_count() > cap + 1:
 		log_box.remove_paragraph(0)
+	log_box.scroll_to_line.call_deferred(maxi(0, log_box.get_line_count() - 1))  # 늘 가장 새 줄이 보이게
 
 
 func _font(r: RichTextLabel, s: int) -> void:
@@ -258,6 +259,34 @@ func _do_refresh() -> void:
 	refresh()
 
 
+## 숫자 대신 호칭으로 — 정확한 수치는 [도감·퀘스트 장부 → 도별 현황] 같은 상세 창에서 본다
+func _fame_word(prog: Vector2i) -> String:
+	if prog.y <= 0 or prog.x >= prog.y:
+		return "이름 높음"
+	var r := float(prog.x) / float(prog.y)
+	if r < 0.15:
+		return "아직 무명"
+	if r < 0.4:
+		return "이름이 나기 시작"
+	if r < 0.7:
+		return "꽤 알려짐"
+	return "널리 알려짐"
+
+
+func _province_word(pv: Dictionary) -> String:
+	var rep := int(GameState.province_rep.get(String(pv.get("id", "")), 0))
+	var lv := 0
+	for i in range(1, 6):
+		if rep >= Balance.standing_required(pv, i):
+			lv = i
+	return ["낯선 나그네", "안면 익힌 손님", "믿을 만한 손님", "이름난 손님", "고을의 은인", "도의 명사"][clampi(lv, 0, 5)]
+
+
+func _pace_word(speed: float, ap_bonus: int) -> String:
+	var w := "느긋함" if speed < 45.0 else ("보통" if speed < 75.0 else "빠름")
+	return w + ("·기민함" if ap_bonus > 0 else "")
+
+
 func refresh() -> void:
 	var gs := GameState
 	var hs := gs.hero_combat_stats()
@@ -275,9 +304,8 @@ func refresh() -> void:
 		ill.append(String(DataDB.field_buffs.get(sid, DataDB.status_field.get(sid, {})).get("name", sid)))
 	var lines := PackedStringArray()
 	lines.append("엽전 [b]%d냥[/b]" % gs.money)
-	lines.append("이속 [b]%.0f[/b] (%s) · 행동력 [b]%d+%d[/b]" % [SurvivalSystem.speed_now("road"),
-		DataDB.display_name(String(gs.equipped.get("mount", ""))) if gs.mounted() else "도보", base_ap, maxi(0, ap - base_ap)])
-	lines.append("명성 %d / %d%s · %s %d" % [prog.x, prog.y, " [color=#a01010]▲승급[/color]" if gs.promotion_available() else "", pv.get("name", ""), int(gs.province_rep.get(pv.get("id", ""), 0))])
+	lines.append("이동 [b]%s[/b] · 걸음 [b]%s[/b]" % [DataDB.display_name(String(gs.equipped.get("mount", ""))) if gs.mounted() else "도보", _pace_word(SurvivalSystem.speed_now("road"), ap - base_ap)])
+	lines.append("명성 [b]%s[/b]%s · %s [b]%s[/b]" % [_fame_word(prog), " [color=#a01010]▲승급 가능[/color]" if gs.promotion_available() else "", pv.get("name", ""), _province_word(pv)])
 	if ill.size() > 0:
 		lines.append("[color=#a01010]상태: %s[/color]" % ", ".join(ill))
 	if not gs.food_buff.is_empty():

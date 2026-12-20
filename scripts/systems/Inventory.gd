@@ -160,7 +160,25 @@ static func owned_books() -> Array:
 		var sh := DataDB.sheet_of(id)
 		if sh == "15_recipe_books.json:books" or sh == "03_specialties.json:specialty_recipes":
 			out.append(id)
+	for k in GameState.flags.keys():  # 사서 읽어 익힌(서책을 소모해 등록한) 제작법
+		var ks := String(k)
+		if ks.begins_with("learned_book:") and not (ks.substr(13) in out):
+			out.append(ks.substr(13))
 	return out
+
+
+static func book_learned(id: String) -> bool:
+	return GameState.flags.has("learned_book:" + id)
+
+
+## 서책을 읽어 제작법을 익힌다: 서책은 소모되고 제작법이 등록된다
+static func learn_book(id: String) -> void:
+	var gs := GameState
+	if gs.count(id) > 0:
+		gs.remove_item(id, 1)
+	gs.flags["learned_book:" + id] = true
+	var n := int(DataDB.get_row(id).get("unlocks", []).size())
+	gs.note("【제작법 습득】 「%s」을(를) 읽고 익혔습니다.%s" % [DataDB.display_name(id), (" (제작법 %d종)" % n) if n > 0 else ""])
 
 
 static func can_equip(id: String, slot: String = "") -> String:

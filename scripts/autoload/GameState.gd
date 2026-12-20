@@ -243,6 +243,23 @@ func owned_books() -> Array:
 	return Inventory.owned_books()
 
 
+# ================================================================ 단서 기록 (소문·대화로 들은 것 → 퀘스트 장부 [단서])
+func add_hint(kind: String, text: String, node: String = "") -> void:
+	if text.strip_edges() == "":
+		return
+	var log: Array = flags.get("hint_log", [])
+	for h in log:
+		if String(h.get("text", "")) == text:
+			return
+	log.append({"kind": kind, "text": text, "node": node if node != "" else current_node, "day": day()})
+	flags["hint_log"] = log
+	note("【단서 기록】 들은 이야기를 [퀘스트 → 단서]에 적어 두었습니다.")
+
+
+func hint_log() -> Array:
+	return flags.get("hint_log", [])
+
+
 # ================================================================ 엽전 · 명성 · 신분
 func add_money(amount: int) -> void:
 	money += amount

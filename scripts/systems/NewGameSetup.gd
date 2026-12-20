@@ -5,9 +5,10 @@ extends RefCounted
 
 ## 본편 주인공 (직업 → 인물). 시작 도시는 OutpostSystem.START_HOMES
 const HERO_NAMES := {"cls_merchant": "김만덕", "cls_eosa": "박문수", "cls_dosa": "전우치"}
-## 본편 시작 도시. 튜토리얼에 시장·주막·관아·객주·대장간이 다 필요해 시설이 갖춰진 대도시로 둔다
-## (거점 파견소 시작 도시 OutpostSystem.START_HOMES 와는 별개 — 상인은 서귀포가 파견소)
-const START_NODES := {"cls_merchant": "ND_17_CITY_JEJUMOKJEJUEUPSEONG", "cls_eosa": "ND_02_CITY_SUWONHWASEONG", "cls_dosa": "ND_09_CITY_GYEONGJUBU"}
+## 본편 시작 소도시 (소도시에서 오프닝·기초 기능을 익힌 뒤 인근 대도시로 올라가는 2단 1장 흐름)
+## 박문수: 진위현 치소(수원화성 남쪽 20리 직결 소읍) → 수원화성 → 용주사 → 한양
+## 전우치: 영천(경주부 북서쪽 13.7리 직결 소읍) → 경주부 → 불국사 → 석굴암
+const START_NODES := {"cls_merchant": "ND_17_TOWN_SEOGWIPO", "cls_eosa": "ND_02_TOWN_JINWIHYEONCHISOPYEONGTAEK", "cls_dosa": "ND_09_TOWN_YEONGCHEON"}
 
 
 ## 시작하기에서 고른 주인공의 본편 시나리오(튜토리얼·메인 이야기·시작 도시를 묶은 것).
@@ -57,7 +58,9 @@ static func _reset_hero(c: Dictionary, cls: String, scenario: String, sc: Dictio
 	for k in GameState.KNOWLEDGE_KEYS:
 		GameState.knowledge[k] = int(c.get("knowledge", {}).get(k, 0))
 		GameState.knowledge_xp[k] = 0
-	GameState.equipped = {"weapon": "eq_w1_mokgeom", "armor": "eq_a1_cheollik", "shoes": "eq_s1_jipsin", "acc1": "eq_c1_hopae"}
+	GameState.equipped = {}  # 행장은 길 떠나기 전 직접 갖춘다(튜토리얼 [행장 차리기]). 호패는 신분을 얻으면 받는다
+	for gear_id in ["eq_w1_mokgeom", "eq_a1_cheollik", "eq_s1_jipsin"]:
+		GameState.add_item(gear_id, 1)
 	GameState.life_gear = {"nav": "lg_yundo", "carry": "lg_botjim"}
 	GameState.gear_durability = {}
 	for id in GameState.life_gear.values():

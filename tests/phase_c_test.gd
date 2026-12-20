@@ -158,7 +158,8 @@ func _run() -> void:
 
 	main.codex_quest_modal.open_codex("용어 사전")
 	await process_frame
-	check(main.codex_quest_modal.body_box.get_child_count() >= 26, "도감 [용어 사전] 기존 탭 정상 유지")
+	var gfl2 = main.codex_quest_modal.body_box.get_node_or_null("GlossFlow")
+	check(gfl2 != null and gfl2.get_child_count() >= 26, "도감 [용어 사전] 기존 탭 정상 유지")
 	main.codex_quest_modal.close()
 
 	print("[PHASE_C] FAIL=", fail)

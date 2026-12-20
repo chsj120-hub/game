@@ -30,6 +30,7 @@ var _busy := false
 var bar_scroll: ScrollContainer
 var last_boss_cutin: String = ""
 var last_skill_cutin: String = ""
+var _cutin_seen: Dictionary = {}  ## 이번 전투에서 3AP 컷인을 이미 보인 동료
 var _comp_cutin: Control
 ## 한 장에 두 자세가 든 전투 그림 → 컷인에는 기술 자세만 (그림 크기에 대한 비율)
 const CUTIN_CROP := {"cp_bari": Rect2(0.47, 0, 0.53, 1), "cp_c10": Rect2(0.46, 0, 0.54, 1)}
@@ -101,6 +102,7 @@ func start(instance_row: Dictionary, q_id: String = "") -> void:
 	instance = instance_row
 	_bg_tex = _pick_background()
 	quest_id = q_id
+	_cutin_seen = {}
 	used_gimmicks = {}
 	auto_mode = false
 	selected_target = null

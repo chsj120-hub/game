@@ -71,9 +71,10 @@ func _ready() -> void:
 	info_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tool_row.add_child(info_lbl)
 	search_box = LineEdit.new()
-	search_box.placeholder_text = "이름·지역 찾기"
+	search_box.placeholder_text = "🔍 궁금한 이름·말 바로 찾기"
 	search_box.clear_button_enabled = true
-	search_box.custom_minimum_size = Vector2(230, 38)
+	search_box.custom_minimum_size = Vector2(380, 46)
+	search_box.add_theme_font_size_override("font_size", 24)
 	search_box.text_changed.connect(_on_search)
 	for st in [["normal", Color(0.55, 0.4, 0.22, 0.6)], ["focus", Color(0.75, 0.45, 0.1)]]:
 		var sb := StyleBoxFlat.new()
@@ -119,7 +120,7 @@ func open_quests(initial_tab: String = "main") -> void:
 		sub_tab = "region" if initial_tab == "avail" else "main"
 	else:
 		quest_status = "all"
-		sub_tab = initial_tab if initial_tab in ["main", "region", "bond", "trade"] else "main"
+		sub_tab = initial_tab if initial_tab in ["main", "region", "bond", "trade", "hint"] else "main"
 	refresh()
 	show()
 	move_to_front()
@@ -132,6 +133,11 @@ func close() -> void:
 func _on_search(q: String) -> void:
 	if gallery:
 		gallery.filter(q)
+		return
+	var gflow := body_box.get_node_or_null("GlossFlow")
+	if gflow:  # 용어 사전: 이름 버튼을 글자로 거르고, 풀이 속 글자도 찾는다
+		for tb in gflow.get_children():
+			(tb as Control).visible = q == "" or String(tb.text).contains(q) or String(tb.tooltip_text).contains(q)
 		return
 	for row in body_box.get_children():   # 목록형 탭(용어 사전 등)
 		var labels := row.find_children("*", "Label", true, false)
@@ -200,7 +206,7 @@ func refresh() -> void:
 		title_lbl.text = "여정 퀘스트 장부"
 		search_box.hide()
 		show_all_btn.hide()
-		for pair in [["main", "메인"], ["region", "지역·유산"], ["bond", "동료·인연"], ["trade", "무역·의뢰"]]:
+		for pair in [["main", "메인"], ["region", "지역·유산"], ["bond", "동료·인연"], ["trade", "무역·의뢰"], ["hint", "단서 (%d)" % GameState.hint_log().size()]]:
 			var b := Button.new()
 			b.text = pair[1]
 			b.custom_minimum_size = Vector2(140, 38)
@@ -248,9 +254,29 @@ func _build_codex() -> void:
 		info_lbl.text = "쉬운 말 · 조선 용어 사전 %d어 — 대화 중 어려운 말이 나오면 대화창 아래에도 풀이가 표시됩니다." % gl.size()
 		var gkeys := gl.keys()
 		gkeys.sort()
-		var j_icon := Assets.tex("res://assets/icons/common/icon_scroll_jokja.png")
+		# 이름만 늘어놓고, 누르면 풀이가 위에 크게 나온다(마우스를 올리면 툴팁). 한눈에 보이게 스크롤을 줄였다
+		var def_lbl := Label.new()
+		def_lbl.name = "GlossDef"
+		def_lbl.text = "단어를 누르면 풀이가 여기에 나옵니다. 위 검색창에 글자를 넣으면 바로 찾아집니다."
+		def_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		def_lbl.custom_minimum_size = Vector2(1100, 96)
+		def_lbl.add_theme_font_size_override("font_size", 25)
+		def_lbl.add_theme_color_override("font_color", Color(0.25, 0.12, 0.04))
+		body_box.add_child(def_lbl)
+		var flow := HFlowContainer.new()
+		flow.name = "GlossFlow"
+		flow.add_theme_constant_override("h_separation", 8)
+		flow.add_theme_constant_override("v_separation", 8)
+		flow.custom_minimum_size = Vector2(1100, 0)
+		body_box.add_child(flow)
 		for k in gkeys:
-			_add_card("【%s】 %s" % [String(k), String(gl[k])], j_icon)
+			var tb := Button.new()
+			tb.text = String(k)
+			tb.tooltip_text = String(gl[k])
+			tb.custom_minimum_size = Vector2(0, 44)
+			tb.add_theme_font_size_override("font_size", 22)
+			tb.pressed.connect(func(): def_lbl.text = "【%s】 %s" % [String(k), String(gl[k])])
+			flow.add_child(tb)
 		return
 	if sub_tab == "패시브":
 		var nxt := CodexSystem.next_milestone()
@@ -269,6 +295,11 @@ func _build_codex() -> void:
 			_add_card("%s [%d건] %s — %s" % ["✔" if done_m else "☐", int(m["count"]), String(m["title"]), CodexSystem.format_bonuses(m["bonus"])])
 		return
 	if sub_tab == "도별 현황":
+		var vparts := []
+		for vk in DialogueSystem.VALUE_NAMES.keys():
+			vparts.append("%s %d" % [DialogueSystem.VALUE_NAMES[vk], int(gs.flags.get("val_" + String(vk), 0))])
+		_add_card("【나의 성향】 " + " · ".join(PackedStringArray(vparts)) + "\n대화에서 고른 선택이 쌓입니다. 특정 성향이 쌓여야만 열리는 선택지가 있습니다.", Assets.ui_icon("party"))
+		_add_card("【명성 · 신분】 명성 %d — 일정 이상 쌓이면 신분이 오릅니다(퀘스트 완수·유산 봉납·화첩 완성으로 오름).\n【도 명성】 그 도에서 얻은 평판으로, 감영 발전의 요건입니다." % gs.reputation, Assets.ui_icon("codex"))
 		for p in DataDB.overview.get("provinces", []):
 			var lv := int(gs.town_dev.get(String(p["capital"]), 0))
 			_add_card("【%s】 도 명성 %d · 감영 발전 %d/5 (다음 요건 %d)" % [
@@ -386,6 +417,14 @@ func _build_quests() -> void:
 		gs.active_quests.size(), int(cnt_q["region"]), int(cnt_q["max_region"]),
 		int(cnt_q["global"]), int(cnt_q["max_global"]),
 		RouteQueue.active_rumor_count(), RouteQueue.max_rumor_active(), pin_name, gs.completed_quests.size()]
+	if sub_tab == "hint":  # 소문·대화로 들은 단서 모음 — 다시 읽는 곳
+		var log := GameState.hint_log()
+		for i in range(log.size() - 1, -1, -1):
+			var h: Dictionary = log[i]
+			_add_card_row("【%s】 %d일차 · %s\n%s" % [String(h.get("kind", "")), int(h.get("day", 0)), DataDB.display_name(String(h.get("node", ""))), String(h.get("text", ""))], Assets.ui_icon("codex"))
+		if log.is_empty():
+			_add_card("아직 모은 단서가 없습니다. 주막 소문과 사람들과의 이야기에서 들은 것이 여기에 쌓입니다.")
+		return
 	var shown := _quest_cards_ending()
 	shown += _quest_cards_active()
 	shown += _quest_cards_available()
@@ -477,6 +516,7 @@ func _quest_cards_active() -> int:
 func _quest_cards_available() -> int:
 	var gs := GameState
 	var shown := 0
+	var unknown_n := 0
 	if quest_status in ["all", "avail"]:
 		for q2 in RouteQueue.available_quests():
 			var q2_id := String(q2["id"])
@@ -487,10 +527,15 @@ func _quest_cards_available() -> int:
 			var lock := RouteQueue.lock_reason(q2)
 			if hide_locked_quests and lock != "":
 				continue
+			var rt0: Array = q2.get("route", [])
+			var known: bool = gs.unlocked_quests.has(q2_id) or (not rt0.is_empty() and gs.visited_nodes.has(String(rt0[0])))  # 소문으로 들었거나 그 고장을 지나 본 의뢰만
+			if not known:
+				unknown_n += 1
+				continue
 			shown += 1
-			var start_nm := DataDB.display_name(String(q2["route"][0])) if not q2.get("route", []).is_empty() else ""
+			var start_nm := DataDB.display_name(String(rt0[0])) if not rt0.is_empty() else ""
 			var rec_tag := " ★추천(+15%)" if RouteQueue.is_hero_recommended(q2) else ""
-			var p := _add_card_row("[%d등급] %s%s  [출발: %s]\n동선: %s%s" % [int(q2["tier"]), q2["name"], rec_tag, start_nm, RouteQueue.describe(q2["route"]), "" if lock == "" else "\n✕ " + lock], Assets.ui_icon("quest"))
+			var p := _add_card_row("[%d등급] %s%s  [출발: %s]\n동선은 맡은 뒤 이야기로 알게 됩니다%s" % [int(q2["tier"]), q2["name"], rec_tag, start_nm, "" if lock == "" else "\n✕ " + lock], Assets.ui_icon("quest"))
 			if String(q2.get("summary", "")) != "":
 				p.tooltip_text = String(q2["summary"])
 			# 수락은 게시판·시작 장소에서만 한다. 장부는 어디서 받는지 보여 주기만 한다
@@ -502,6 +547,8 @@ func _quest_cards_available() -> int:
 					close()
 					track_on_map.emit(start_id))
 				p.add_child(mb)
+		if unknown_n > 0:
+			_add_card_row("？ 아직 알려지지 않은 의뢰 %d건\n주막 소문이나 사람들의 이야기, 길 위의 발견으로 알게 됩니다" % unknown_n, Assets.act_icon("unknown"))
 	return shown
 
 

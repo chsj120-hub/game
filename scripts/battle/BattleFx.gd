@@ -19,6 +19,19 @@ static func _fighter_center(host, c: Combatant) -> Vector2:
 	return Vector2(cx, host.GROUND_Y)
 
 
+## 전투 초상 컷인은 흐름을 끊으므로 큰 기술에만 쓴다:
+## 각성 기술(sk_awk_*)은 매번, 3AP 특수 기술은 전투당 동료별 첫 한 번. 평범한 기술은 모션과 이펙트만.
+static func _cutin_worthy(host, cid: String, sid: String) -> bool:
+	if sid.begins_with("sk_awk_"):
+		return true
+	if int(host.engine.skill_row(sid).get("ap_cost", 1)) < 3:
+		return false
+	if host._cutin_seen.has(cid):
+		return false
+	host._cutin_seen[cid] = true
+	return true
+
+
 static func _on_action_performed(host, info: Dictionary) -> void:
 	var actor: Combatant = info.get("actor")
 	if actor == null:
@@ -26,7 +39,8 @@ static func _on_action_performed(host, info: Dictionary) -> void:
 	var used = String(info.get("skill_id", ""))
 	if actor.comp_skills.has(used):
 		var act_cid := String(actor.comp_skills[used].get("cid", ""))
-		host._play_skill_cutin(act_cid, String(info.get("skill_name", "")))
+		if _cutin_worthy(host, act_cid, used):
+			host._play_skill_cutin(act_cid, String(info.get("skill_name", "")))
 		if act_cid != "":
 			host._comp_act = {"cid": act_cid, "t": 0.0, "dur": 0.72, "is_spirit": CompanionSystem.is_spirit(act_cid)}
 	var kind = String(info.get("kind", "attack"))

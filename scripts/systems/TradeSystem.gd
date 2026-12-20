@@ -269,7 +269,8 @@ static func shop_list() -> Array:
 		if not ("*" in regs or reg in regs):
 			continue
 		var need4 := int(b.get("min_rank", 1))
-		_push(out, b["id"], bf, "" if gs.rank >= need4 else "Rank %d 필요" % need4)
+		var lock4 := "이미 배운 제작법" if Inventory.book_learned(String(b["id"])) else ("" if gs.rank >= need4 else "Rank %d 필요" % need4)
+		_push(out, b["id"], bf, lock4)
 	if "checkpoint" in fac or "gwana" in fac:
 		_push(out, "item_tonghaengjeung", "gwana", "")
 	if "temple" in fac:  # 사찰 앞 좌판: 약초 두 가지와 염주
@@ -300,6 +301,14 @@ static func _luxury(out: Array) -> void:
 	var dev := int(gs.town_dev.get(gs.current_node, 0))
 	for pair in ShopSupply.rare_stock(gs.current_node):
 		_push(out, pair[0], "luxury", "" if dev >= int(pair[1]) else "도시 발전 %d단계 필요" % int(pair[1]))
+
+
+## 포구(해녀·왜관) 진귀 물산: 그 고을의 귀물(rare_stock) + 이 도의 상품·진상품. 기본 물건은 없다
+static func waegwan_list() -> Array:
+	var out := []
+	_pushed = {}
+	_luxury(out)
+	return out
 
 
 ## 상품·진상품처럼 고급상점에 놓을 만한 특산품인가
@@ -342,6 +351,8 @@ static func buy(entry: Dictionary, qty: int = 1) -> bool:
 		gs.equip(id, "mount")
 		gs.mount_stamina = 100.0
 	gs.note("구매: %s ×%d (−%d냥)" % [entry["name"], qty, total])
+	if DataDB.sheet_of(id) == "15_recipe_books.json:books":
+		Inventory.learn_book(id)  # 사서 바로 읽어 익힌다(서책 소모 → 제작법 등록)
 	AudioManager.play_sfx("coin")
 	gs.bump("buy")
 	return true

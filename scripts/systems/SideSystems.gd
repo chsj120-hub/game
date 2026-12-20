@@ -50,6 +50,18 @@ static func _reveal(skill: String, sp: Dictionary) -> Array:
 	return found
 
 
+## 길 위 행동(탐색·채집·사냥) 결과 — 화면 쪽이 아이콘 팝업으로 보여 준다
+static var last_report: Dictionary = {}
+const FIELD_TIRE := {"search": 3.0, "gather": 6.0, "hunt": 8.0}
+
+
+static func _report(kind: String, items: Array, minutes: int, lines: Array) -> void:
+	var gs := GameState
+	var tire: float = float(FIELD_TIRE.get(kind, 3.0))
+	gs.fatigue = minf(100.0, gs.fatigue + tire)
+	last_report = {"kind": kind, "items": items, "minutes": minutes, "fatigue": tire, "lines": lines}
+
+
 static func search() -> Array:
 	var gs := GameState
 	var sp := _search_params()
@@ -60,6 +72,7 @@ static func search() -> Array:
 	gs.add_knowledge_xp("sa", int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("search_sa", 6)))
 	RouteQueue.try_rumor_quest("field")
 	gs.advance_minutes(int(float(sp["hours"]) * 60))
+	_report("search", [], int(float(sp["hours"]) * 60), ["주변 %.0f리를 샅샅이 살폈다." % radius_li] + (found.map(func(i): return "발견: " + DataDB.display_name(String(i))) if not found.is_empty() else ["특별한 것은 눈에 띄지 않았다."]))
 	if found.is_empty():
 		gs.note("주변 %.0f리를 살폈으나 특별한 것은 없었다." % radius_li)
 		var best := ""
@@ -148,6 +161,7 @@ static func gather() -> Array:
 		got.append(id)
 	gs.add_knowledge_xp("nong", int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("gather_nong", 8)))
 	gs.advance_minutes(int(float(cfg.get("hours", 2)) * 60))
+	_report("gather", got, int(float(cfg.get("hours", 2)) * 60), ["풀숲과 나무 밑을 뒤져 캐고 주웠다." if got.size() > 0 else "한참 뒤졌지만 빈손이다."])
 	gs.note("채집: " + (", ".join(PackedStringArray(got.map(func(x): return DataDB.display_name(String(x))))) if got.size() > 0 else "빈손"))
 	return got
 
@@ -216,6 +230,7 @@ static func hunt_waves() -> Array:
 	if beasts.is_empty() or gs.rng.randf() > float(_fac().get("hunt", {}).get("encounter_beast_chance", 0.6)):
 		var got := _hunt_game()
 		gs.add_item(got)
+		var hunt_items := [got]
 		var hh := []  # 사냥 약재(녹용·우황·사향 등) — 지역 우선, 타지 것도 가능
 		for h3 in DataDB.table("10_herbs.json", "herbs"):
 			if String(h3.get("source", "")) == "hunt" and int(h3["tier"]) <= gs.rank + 1:
@@ -223,9 +238,11 @@ static func hunt_waves() -> Array:
 		if not hh.is_empty() and gs.rng.randf() < 0.12:
 			var hid := _pick_weighted(hh)
 			gs.add_item(hid)
+			hunt_items.append(hid)
 			gs.note("사냥: %s도 얻었다." % DataDB.display_name(hid))
 		gs.add_knowledge_xp("nong", int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("hunt_nong", 12)))
 		gs.note("사냥: %s을(를) 얻었다." % DataDB.display_name(got))
+		_report("hunt", hunt_items, int(float(_fac().get("hunt", {}).get("hours", 3)) * 60), ["짐승의 자취를 따라가 사냥감을 잡았다."])
 		return []
 	return [[beasts[gs.rng.randi_range(0, beasts.size() - 1)]]]
 
@@ -257,7 +274,14 @@ static func hwacheop_available() -> Array:
 	var gs := GameState
 	var n := DataDB.get_row(gs.current_node)
 	var out := []
+	if gs.rank < 2 and int(gs.counters.get("heritage", 0)) < 1:  # 화첩은 신분이 오르거나 첫 답사를 마친 뒤에 열린다
+		return out
+	var hs: Array = DataDB.heritages_at(gs.current_node)
+	if not hs.is_empty() and not hs.any(func(h): return gs.heritage_state.has(String(h["id"]))):
+		return out  # 유산이 있는 곳은 그곳을 답사해 본 뒤에야 화첩에 담을 장면이 눈에 들어온다
 	for sc in _sd().get("hwacheop", {}).get("scenes", []):
+		if not hwacheop_here(sc, gs.current_node):
+			continue
 		var key := String(sc["id"])
 		if sc.get("repeatable_per_node", false):
 			key = "%s@%s" % [sc["id"], gs.current_node]
@@ -278,14 +302,29 @@ static func hwacheop_available() -> Array:
 	return out
 
 
-static func take_snapshot(entry: Dictionary) -> void:
+const HW_COST := 30       ## 화첩 한 장면을 그려 남기는 종이·물감값(냥)
+const HW_MINUTES := 120   ## 그리는 데 드는 시간(분)
+
+
+## 화첩은 전국에 흩어져 있다 — 한 장면은 어느 고을에서나 보이는 게 아니라 정해진 몇몇 거점에서만 그릴 수 있다
+static func hwacheop_here(sc: Dictionary, node_id: String) -> bool:
+	return absi(hash(String(sc.get("id", "")) + "@" + node_id)) % 100 < 14
+
+
+## 그려 남기기. 종이·물감값과 시간이 든다. 못 하면 false
+static func take_snapshot(entry: Dictionary) -> bool:
 	var gs := GameState
 	var hw: Dictionary = _sd().get("hwacheop", {})
+	if gs.money < HW_COST:
+		gs.note("화첩에 옮길 종이와 물감값(%d냥)이 모자랍니다." % HW_COST)
+		return false
+	gs.add_money(-HW_COST)
+	gs.advance_minutes(HW_MINUTES)
 	gs.hwacheop[String(entry["key"])] = gs.day()
 	var r: Dictionary = hw.get("reward", {})
 	for k in r.get("knowledge_xp", {}).keys():
 		gs.add_knowledge_xp(k, int(r["knowledge_xp"][k]))
-	gs.add_reputation(int(r.get("reputation", 0)), gs.current_region, entry["key"].begins_with("_"))
+	# 명성은 화첩을 남긴 것만으로는 오르지 않는다 — 화첩 완성(완결 보너스)이나 퀘스트 보고로만
 	var sc: Dictionary = entry["scene"]
 	if String(DataDB.get_row(gs.current_node).get("type", "")) == "scenic":  # 팔도 절경: 최대 HP 영구 가산
 		var cap := float(DataDB.classes_doc.get("hp_cap", 250))
@@ -303,6 +342,7 @@ static func take_snapshot(entry: Dictionary) -> void:
 		gs.hwacheop["_complete"] = gs.day()
 		gs.add_reputation(int(hw.get("complete_bonus", {}).get("reputation", 0)), gs.current_region)
 		gs.note("화첩 완성! 칭호 「%s」" % hw.get("complete_bonus", {}).get("title", ""))
+	return true
 
 
 # ================================================================ 현상수배
@@ -576,6 +616,7 @@ static func accept_commission(cid: String) -> String:
 			if bool(c.get("accepted", false)):
 				return "이미 수락한 청부입니다."
 			c["accepted"] = true
+			GameState.bump("commission_accept")
 			GameState.note("【게시판 청부 수락】 %s — %s" % [String(c.get("title", "")), String(c.get("desc", ""))])
 			GameState.stats_changed.emit()
 			return ""
@@ -594,6 +635,7 @@ static func complete_commission(cid: String) -> String:
 			if not gs.remove_item(String(c.get("target_id", "")), int(c.get("need", 1))):
 				return "납품 물품이 부족합니다."
 		c["done"] = true
+		gs.bump("commission")
 		var bonus := 1.15 if String(c.get("hero_bonus_class", "")) == gs.class_id else 1.0
 		var rep := gs.add_reputation(int(round(float(c.get("rep", 0)) * bonus)), gs.current_region, true)
 		var mon := int(round(float(c.get("money", 0)) * bonus))

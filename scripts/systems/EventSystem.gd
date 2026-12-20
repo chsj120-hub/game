@@ -184,8 +184,22 @@ static func actionable_here() -> Array:
 		if is_active(eid) and String(current_stage(eid).get("node", "")) == GameState.current_node:
 			out.append({"eid": eid, "stage": current_stage(eid), "block": rank_block(eid)})
 		elif is_offered(eid) and offer_node(eid) == GameState.current_node:
-			out.append({"eid": eid, "stage": {"text": "새 이야기 — 맡을지 정합니다"}, "block": rank_block(eid), "offer": true})
+			var who: String = _first_who(eid)
+			var nm: String = who.split(":")[-1] if who != "" else ""
+			out.append({"eid": eid, "stage": {"who": who, "text": ("%s에게 말을 걸어 새 이야기를 시작한다" % nm) if nm != "" else "말을 걸어 새 이야기를 시작한다"}, "block": rank_block(eid), "offer": true})
 	return out
+
+
+## 이벤트 첫 단계의 말하는 사람(npc:역할:이름). 없으면 ""
+static func _first_who(eid: String) -> String:
+	var d := definition(eid)
+	for ch in d.get("chapters", []):
+		for st in ch.get("stages", []):
+			var w := String(st.get("who", ""))
+			if w.begins_with("npc:"):
+				return w
+		break
+	return ""
 
 
 ## 단계 해결. result: {"ok": bool, "choice": id}

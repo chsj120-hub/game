@@ -73,6 +73,10 @@ func _input(ev: InputEvent) -> void:  # [M9] 보기 버튼에 포커스가 있�
 
 
 func _draw_game() -> void:
+	var brief := String(params.get("_brief", ""))
+	if brief != "":
+		draw_string(font, Vector2(80, 100), brief, HORIZONTAL_ALIGNMENT_LEFT, size.x - 160, 20, Color(0.8, 0.9, 1.0))
+		draw_string(font, Vector2(80, 180), "※ 안내판을 잘 읽으면 풀 수 있습니다. 모르면 주막 소문·서점에서 지식을 쌓은 뒤 다시 오세요.", HORIZONTAL_ALIGNMENT_LEFT, size.x - 160, 18, Color(0.7, 0.7, 0.6))
 	if qi < questions.size():
 		draw_string(font, Vector2(80, 210), "문항 %d — %s" % [qi + 1, questions[qi]["q"]], HORIZONTAL_ALIGNMENT_LEFT, size.x - 160, 26, Color(1, 0.95, 0.8))
 	draw_string(font, Vector2(80, size.y - 40), "정답 %d/%d   %s" % [correct, need, feedback], HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color(0.9, 0.9, 0.6))

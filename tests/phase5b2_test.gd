@@ -65,7 +65,8 @@ func _run() -> void:
 	check(ui_ok and dlg_sb is StyleBoxTexture, "빈 UI·클래스 아이콘 6종 로드 & dialogue 9-패치 스타일 연결")
 	main.codex_quest_modal.open_codex("용어 사전")
 	await process_frame
-	check(main.codex_quest_modal.body_box.get_child_count() >= 26, "도감 [용어 사전] 탭 glossary 26어 이상 표시 (%d)" % main.codex_quest_modal.body_box.get_child_count())
+	var gfl = main.codex_quest_modal.body_box.get_node_or_null("GlossFlow")
+	check(gfl != null and gfl.get_child_count() >= 26, "도감 [용어 사전] 탭 glossary 26어 이상 버튼 표시 (%d)" % (gfl.get_child_count() if gfl else 0))
 	main.codex_quest_modal.close()
 
 	# 3. unlock_requirements & hidden_boss (김만덕 시나리오로 시작)

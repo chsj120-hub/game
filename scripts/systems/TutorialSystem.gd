@@ -29,10 +29,18 @@ static func met(cond: Dictionary) -> bool:
 			return int(gs.counters.get(String(cond["key"]), 0)) >= int(cond.get("n", 1))
 		"visited":
 			return gs.visited_nodes.size() >= int(cond.get("n", 1))
+		"equipped":
+			var worn := 0
+			for sl in ["weapon", "armor", "shoes"]:
+				if String(gs.equipped.get(sl, "")) != "":
+					worn += 1
+			return worn >= int(cond.get("n", 1))
 		"at_node":
 			return gs.current_node == String(cond["node"])
 		"has_item":
 			return gs.count(String(cond["item"])) >= int(cond.get("n", 1))
+		"has_companion":
+			return (gs.party.size() + gs.barracks.size()) >= int(cond.get("n", 1))
 		"event_progress":
 			var st: Dictionary = gs.events_state.get(String(cond["event"]), {})
 			var done := int(st.get("stage", 0))

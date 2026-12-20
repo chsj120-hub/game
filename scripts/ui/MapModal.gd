@@ -171,6 +171,7 @@ func open() -> void:
 	_dirty = true
 	visible = true
 	process_mode = Node.PROCESS_MODE_INHERIT
+	overworld = false  # 열 때는 늘 지금 있는 권역, 주인공 자리가 가운데
 	region_view = GameState.current_region
 	Assets.preload_region(region_view)
 	_center_here()

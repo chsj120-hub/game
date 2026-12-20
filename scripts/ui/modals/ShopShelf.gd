@@ -4,7 +4,7 @@ extends RefCounted
 ## 파는 품목 자체는 바꾸지 않는다. 맞는 시설이 없는 품목은 장터에, 장터도 없으면 모든 가게에 놓는다.
 
 const SELLERS := ["market", "market5", "forge", "forge_basic", "gongbang", "carpenter", "bookstore",
-	"yakbang", "hyeminseo", "yakryeongsi", "restaurant", "yeokcham", "temple", "luxury"]
+	"yakbang", "hyeminseo", "yakryeongsi", "restaurant", "yeokcham", "temple", "luxury", "waegwan", "jumak"]
 const ALIAS := {"market5": "market", "forge_basic": "forge", "hyeminseo": "yakbang", "yakryeongsi": "yakbang"}
 const METAL := ["mat_iron", "mat_steel", "mat_copper", "mat_tin", "mat_bronze", "mat_brass", "mat_charcoal",
 	"mat_saltpeter", "mat_sulfur", "mat_gunpowder", "mat_dokkaebi_shard", "mat_yokai_charcoal"]
@@ -19,6 +19,8 @@ const THEME := {
 		"lines": ["어서 오시오! 없는 것 빼곤 다 있소.", "길 떠날 거면 곡식부터 챙기시구려.", "이 고장 물건, 멀리 가져갈수록 값이 뛴다오.", "덤은 못 드려도 저울은 속이지 않소."], "city_lines": ["도성 물건은 발이 빨라, 망설이면 임자가 바뀌오."], "village_lines": ["장날이 아니라 가짓수는 적어도 다 쓸 만하오."]},
 	"restaurant": {"color": Color(0.72, 0.30, 0.20), "keeper": "식당 주인", "npc": "npc_innkeeper", "bg": "inn",
 		"lines": ["시장하시지요? 방금 솥뚜껑 열었수.", "배가 든든해야 고개도 넘는 법이라오.", "남으면 버리느니 넉넉히 담아 드리리다."], "city_lines": ["이 거리에서 우리 국물 모르면 도성 사람 아니오."], "village_lines": ["반찬은 뒷밭에서 갓 뜯은 것이라오."]},
+	"jumak": {"color": Color(0.55, 0.33, 0.18), "keeper": "주모", "npc": "npc_innkeeper", "bg": "inn",
+		"lines": ["국밥 끓이는 법이라면 이 책이 쉽소.", "한 번 읽어 두면 어디서든 솥을 걸 수 있다오.", "글을 몰라도 그림이 많아 따라 하기 좋수."], "city_lines": ["도성 손님 입맛에 맞춘 책이라오."], "village_lines": ["시골 주막 솜씨를 적은 것이우."]},
 	"forge": {"color": Color(0.35, 0.33, 0.36), "keeper": "대장장이", "npc": "npc_elder", "bg": "forge",
 		"lines": ["쇠는 달았을 때 두드려야지.", "그 날로는 늑대 가죽도 못 뚫겠구먼.", "좋은 쇠를 가져오면 제대로 벼려 주마.", "불 앞에서는 말 걸지 마시오, 데이오."], "city_lines": ["군기시에 대던 솜씨요, 값은 좀 나가오."], "village_lines": ["호미나 벼리던 화덕이지만 칼날도 곧잘 세우지."]},
 	"yakbang": {"color": Color(0.18, 0.45, 0.28), "keeper": "의녀", "npc": "npc_uinyeo", "bg": "yakbang",
@@ -52,6 +54,8 @@ const LUXURY_THEME := {
 static func theme_of(fac: String) -> Dictionary:
 	if fac == "luxury":
 		return LUXURY_THEME.get(ShopSupply.luxury_kind(GameState.current_node), {})
+	if fac == "waegwan":
+		return LUXURY_THEME["gwimul"]
 	return THEME.get(String(ALIAS.get(fac, fac)), {})
 
 
@@ -130,6 +134,9 @@ static func _specialty_shops(id: String) -> Array:
 
 ## fac 가게의 진열 목록. fac 가 비면 거점 전체.
 static func list_at(fac: String) -> Array:
+	if fac == "waegwan":  # 해녀·왜관 포구: 바다 건너온 진귀한 물건만(기본 물건은 장터에)
+		TradeSystem.shop_list()  # 시세·물량 갱신
+		return TradeSystem.waegwan_list()
 	var all := TradeSystem.shop_list()
 	if fac == "":
 		return all

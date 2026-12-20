@@ -9,6 +9,35 @@ const NAMES := {"gwana": "관아", "jumak": "주막", "gaekju": "객주(막사)"
 	"yeokcham": "역참", "temple": "명찰", "bath": "온천탕", "checkpoint": "관문 검문소", "drill": "병영", "bounty": "현상수배 방",
 	"beacon": "봉수대", "luxury": "고급상점", "scenic": "절경", "investigate": "유적 조사", "hazard": "위험 고개", "ferry": "나루터", "rematch": "결전지"}
 
+## 시설을 열었을 때 맨 위에 보이는 한 줄 설명 — 왜 여기 가는지 알려 준다
+const DESC := {
+	"gwana": "고을 관아. 관아 의뢰(퀘스트)를 받고, 현상수배를 확인하고, 신분(품계) 승급을 신청합니다.",
+	"jumak": "주막. 여기서 쉬고(피로·체력 회복), 소문을 듣고, 여정을 기록(저장)합니다.",
+	"gaekju": "객주. 장삿길 거점입니다. 짐을 맡아 나르는 무역 의뢰를 받고, 물건을 사고팝니다.",
+	"restaurant": "식당. 따뜻한 밥을 사 먹어 포만과 기운을 채웁니다.",
+	"market": "상설시장. 식료품·재료를 사고 가진 물건을 팝니다. 특산물은 원산지에서 쌉니다.",
+	"market5": "5일장. 닷새마다 서는 장터. 사고팔기와 지방 특산 구경을 합니다.",
+	"forge": "대장간. 무기·방어구를 사고, 가진 장비를 강화합니다.",
+	"forge_basic": "시골 대장간. 간단한 연장과 장비를 손봅니다.",
+	"gongbang": "공방. 재료를 모아 물건을 만들고(제작) 장비를 다듬는 솜씨 좋은 장인의 일터입니다.",
+	"carpenter": "목공소. 나무 재료로 만드는 물건과 수레·연장을 다룹니다.",
+	"yakbang": "약방. 약재와 상비약을 사고 병든 몸을 치료합니다.",
+	"hyeminseo": "혜민서. 나라에서 세운 의료원. 병을 고치고 약재를 구합니다.",
+	"yakryeongsi": "약령시. 약재 장터. 귀한 약초를 사고팝니다.",
+	"bookstore": "서점·학관. 책을 읽어 지식 경험(학문 숙련)을 쌓습니다.",
+	"hyanggyo": "향교. 유학을 공부하고 유물을 봉납하는 곳입니다.",
+	"ferry": "나루터. 강과 바다를 건너는 배를 탑니다.",
+	"yeokcham": "역참. 말을 바꿔 타고, 이미 가 본 거점으로 빠르게 이동합니다.",
+	"temple": "절. 쉬며 기도하고 공부합니다. 스님들의 이야기도 듣습니다.",
+	"antique": "골동상. 모은 유물을 팔아 돈으로 바꿉니다.",
+	"black_market": "암시장. 구하기 어려운 물건을 은밀히 거래합니다.",
+	"bounty": "현상수배 방. 수배된 무리를 잡는 일거리가 붙어 있습니다.",
+	"drill": "병영. 군사 훈련으로 함께하는 동료를 단련시킵니다.",
+	"checkpoint": "관문 검문소. 지나가는 길목의 사정을 알려 줍니다.",
+	"bath": "온천탕. 몸을 담가 피로를 풉니다.",
+	"luxury": "고급상점. 귀한 진상품과 사치품을 파는 큰 가게입니다.",
+}
+
 const REMATCH_DAYS := 30  ## 보스 재전 간격(일)
 
 
@@ -16,11 +45,39 @@ const REMATCH_DAYS := 30  ## 보스 재전 간격(일)
 static func name_of(fac: String) -> String:
 	if fac == "luxury":
 		return ShopSupply.luxury_name(GameState.current_node)
+	if fac == "waegwan":
+		return "포구 진귀 물산"
 	return String(NAMES.get(fac, fac))
 
 
 static func facilities_here() -> Array:
-	return DataDB.get_row(GameState.current_node).get("facilities", [])
+	var raw: Array = DataDB.get_row(GameState.current_node).get("facilities", [])
+	if not ("rematch" in raw or "investigate" in raw):
+		return raw
+	var out := []
+	for f in raw:
+		if String(f) == "rematch" and not rematch_known():
+			continue  # 맞붙은 적 없는 결전지는 드러나지 않는다
+		if String(f) == "investigate" and not _heritage_known_here():
+			continue  # 소문·지식·퀘스트로 알기 전엔 유적 조사 칸도 없다
+		out.append(f)
+	return out
+
+
+## 이 거점이 끝자리인 결전을 한 번이라도 치렀는가
+static func rematch_known() -> bool:
+	var gs := GameState
+	for inst in DataDB.table("17_instances.json", "instances"):
+		var rt: Array = inst.get("route", [])
+		if inst.has("boss") and not rt.is_empty() and String(rt[-1]) == gs.current_node:
+			if ("q_" + String(inst["id"])) in gs.completed_quests or gs.flags.get("boss_cleared_" + String(inst["id"]), false):
+				return true
+	return false
+
+
+static func _heritage_known_here() -> bool:
+	var st: Dictionary = HeritageSystem.status_at(GameState.current_node)
+	return not (Array(st["open"]).is_empty() and Array(st["done"]).is_empty())
 
 
 ## [{id, text, hint, disabled}]
@@ -82,7 +139,8 @@ static func _actions_city_core(fac: String, gs, out: Array) -> void:
 			var se: String = gs.can_save_here()
 			out.append({"id": "save", "text": "여정 기록(저장)", "disabled": se != "", "hint": se})
 			out.append({"id": "load", "text": "여정 불러오기", "disabled": se != "" or not gs.has_save(), "hint": se})
-			out.append({"id": "craft", "text": "가마솥 조리", "hint": "조리서 필요"})
+			out.append({"id": "shop", "text": "조리서 사기", "hint": "사서 읽어 익히면 제작법이 등록됩니다"})
+			out.append({"id": "craft", "text": "가마솥 조리", "hint": "익힌 조리법으로 요리"})
 			out.append({"id": "give_gift", "text": "동료에게 선물 건네기", "disabled": gs.companions.is_empty(),
 				"hint": "동료가 없습니다" if gs.companions.is_empty() else "선물/특산물로 친밀도 상승 (동료당 일 1회)"})
 			if String(DataDB.get_row(gs.current_node).get("type", "")) == "city":
@@ -102,6 +160,7 @@ static func _actions_trade_craft(fac: String, gs, out: Array) -> void:
 			out.append({"id": "barracks", "text": "객주 막사(동료 보관·파티 편성)", "hint": "%d/%d 슬롯" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
 			out.append({"id": "outpost", "text": "거점 파견소", "hint": OutpostSystem.menu_hint()})
 			out.append({"id": "trade", "text": "무역 의뢰", "hint": ""})
+			out.append({"id": "caravan_rivals", "text": "상단 계약·소문 (송상·만상·내상)", "hint": "납품하면 돈과 명성"})
 			var ct_g := TradeSystem.caravan_tiers()
 			var nxt_g: int = gs.caravan_level + 1
 			if nxt_g < ct_g.size():
@@ -130,7 +189,9 @@ static func _actions_trade_craft(fac: String, gs, out: Array) -> void:
 			out.append({"id": "craft", "text": "도면 선택 → 단조·제작", "hint": "비전서 필요"})
 			if fac in ["forge", "forge_basic"]:
 				out.append({"id": "upgrade", "text": "장비 강화·재제작(+1~+5)", "hint": "현재 최대 +%d강" % CraftingSystem.max_upgrade_here()})
-			out.append({"id": "shop", "text": "무구 구매", "hint": ""})
+			var shop_txt: Array = {"forge": ["무기·갑옷·쇠붙이 구매", "칼·창·갑옷과 쇠 재료"], "forge_basic": ["농기구·무기 구매", "기초 무기와 쇠 재료"],
+				"gongbang": ["공예품·가죽·천 구매", "공예 장식·가죽·천 재료"], "carpenter": ["목재·목제품 구매", "나무 재료와 목제 물건"]}.get(fac, ["구매", ""])
+			out.append({"id": "shop", "text": shop_txt[0], "hint": shop_txt[1]})
 		"bookstore":
 			var bcap := cap_rank("bookstore_max_rank", 5)
 			for k in GameState.KNOWLEDGE_KEYS:
@@ -155,7 +216,8 @@ static func _actions_study_field(fac: String, gs, out: Array) -> void:
 	match fac:
 		"antique", "black_market", "hyanggyo":
 			out.append({"id": "heritage_pending", "text": "유물 봉납" if fac == "hyanggyo" else "유물 매각", "hint": "가진 유물 %d점" % HeritageSystem.pending().size()})
-			out.append({"id": "sell", "text": "물건 팔기", "hint": ""})
+			if fac != "hyanggyo":  # 향교는 유물 봉납과 강독만 — 물건은 장터·골동상에서 판다
+				out.append({"id": "sell", "text": "물건 팔기", "hint": ""})
 			if fac == "hyanggyo":
 				out.append(_curriculum_action(gs.current_region, "hyanggyo", "hyanggyo_study", "경전·사서 강독", "유·사"))
 		"yeokcham":

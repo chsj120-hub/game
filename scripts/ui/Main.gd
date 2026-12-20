@@ -228,7 +228,48 @@ func _menu_back() -> void:
 
 
 # ================================================================ 시작 화면
+var _dev_started := false
+
+
+## 개발·시험용: 실행 인자 `-- --dev-quest=<퀘스트id>` 가 있으면 시작 화면 없이, 그 퀘스트의 첫 장소에서 수락한 상태로 바로 시작한다(실행기: 퀘스트_바로시험.bat)
+func _dev_quick_start() -> bool:
+	if _dev_started:
+		return false
+	var qid := ""
+	for a in OS.get_cmdline_user_args():
+		if String(a).begins_with("--dev-quest="):
+			qid = String(a).substr("--dev-quest=".length())
+	if qid == "":
+		return false
+	_dev_started = true
+	var q := {}
+	for sq in DataDB.story_quests():
+		if String(sq["id"]) == qid:
+			q = sq
+	if q.is_empty():
+		push_warning("dev-quest: 없는 퀘스트 %s" % qid)
+		return false
+	var cls := String(q.get("hero_bias", "cls_merchant"))
+	Settings.data["tutorial"] = false
+	GameState.new_game(cls, NewGameSetup.hero_scenario(cls))
+	var gs := GameState
+	var first := String(q["route"][0])
+	gs.rank = maxi(gs.rank, int(q.get("min_rank", 1)))
+	gs.money = maxi(gs.money, 1000)
+	gs.current_node = first
+	gs.current_region = DataDB.region_of_node(first)
+	gs.visited_nodes[first] = true
+	for k in q.get("avail", {}).get("min_knowledge", {}).keys():
+		gs.knowledge_xp[k] = maxi(int(gs.knowledge_xp.get(k, 0)), 999)
+	gs.unlock_quest(qid)
+	_after_start()
+	RouteQueue.start_quest(q)
+	return true
+
+
 func _title_screen() -> void:
+	if _dev_quick_start():
+		return
 	_close_all_modals()
 	title_active = true
 	AudioManager.play_bgm("title")
@@ -263,7 +304,59 @@ func _watch_intro() -> void:
 func _new_game(cls: String, scenario := "") -> void:
 	GameState.new_game(cls, scenario)
 	SideSystems.refresh_bounties()
+	# 새 게임의 안내는 이전 시험에서 읽었어도 처음부터(1번) 다시 들려 준다
+	if GameState.tutorial_id != "":
+		var seen: Dictionary = Dictionary(Settings.get_value("tutorial_seen")).duplicate()
+		for st in TutorialSystem.steps(GameState.tutorial_id):
+			seen.erase(String(st.get("id", "")))
+		Settings.set_value("tutorial_seen", seen)
+	_play_opening()  # 첫 이야기가 먼저, 안내 인물의 첫 마디가 그 뒤
 	_after_start()
+
+
+## 새 게임 첫 장면: 시나리오 전용 오프닝 대화(opening_dialogue)가 있으면 일러스트·NPC 대화로 바로 재생, 없으면 기본 소개
+func _play_opening() -> void:
+	var gs := GameState
+	if gs.scenario_id == "":
+		return
+	var sc := DataDB.get_row(gs.scenario_id)
+	var main_ev := DataDB.get_row(String(sc.get("main", "")))
+	var op: Dictionary = main_ev.get("opening_dialogue", {})
+	if not op.is_empty() and not Array(op.get("lines", [])).is_empty():
+		var d := op.duplicate(true)
+		d["bg"] = String(d.get("bg", gs.current_node))
+		d["title"] = String(d.get("title", sc.get("name", "")))
+		d["key"] = "opening:" + gs.scenario_id
+		if String(d.get("goal_note", "")) != "":
+			gs.note("【첫 목표】 " + String(d["goal_note"]))
+		gs.request_dialogue(d)
+		return
+	var here := DataDB.display_name(gs.current_node)
+	var hero := gs.hero_name if gs.hero_name != "" else "나그네"
+	var lines := []
+	lines.append({"who": "narration", "text": "【%s】" % String(sc.get("name", ""))})
+	if main_ev.has("era_note"):
+		lines.append({"who": "narration", "text": String(main_ev["era_note"])})
+	elif String(sc.get("desc", "")) != "":
+		lines.append({"who": "narration", "text": String(sc["desc"])})
+	lines.append({"who": "narration", "text": "%s. %s의 이야기가 이곳에서 시작된다." % [here, hero]})
+	lines.append({"who": "narration", "text": "봇짐 맨 위에 집에서 챙겨 온 짚신 한 켤레와 낡은 천릭, 호신용 박달 목검이 얹혀 있다. 길을 떠나기 전에 먼저 이것들부터 차려입자 — [배낭]을 열어 눌러 장착하면 된다. 더 쓸 만한 장비는 길에서 벌거나 구해야 한다."})
+	var goal := ""
+	var chs: Array = main_ev.get("chapters", [])
+	if not chs.is_empty() and not chs[0].get("stages", []).is_empty():
+		var s0: Dictionary = chs[0]["stages"][0]
+		var node := String(s0.get("node", ""))
+		var title := String(chs[0].get("title", ""))
+		if node == gs.current_node:
+			goal = "이곳 %s에서 「%s」의 첫걸음을 뗀다. 왼쪽 시설 가운데 이야기를 들려줄 사람이 있는 곳(관아·주막 등)에 들어가 [대화하기]를 누르자." % [here, title]
+		elif node != "":
+			goal = "「%s」의 첫걸음은 %s에서 시작된다. [지도]를 열어 그곳으로 가자." % [title, DataDB.display_name(node)]
+	if goal != "":
+		lines.append({"who": "hero@resolve", "text": goal})
+		lines.append({"who": "narration", "text": "【첫 목표】 " + goal})
+		gs.note("【첫 목표】 " + goal)
+	gs.request_dialogue({"bg": gs.current_node, "cast": ["hero"], "lines": lines,
+		"title": String(sc.get("name", "")), "key": "opening:" + gs.scenario_id})
 
 
 func _after_start() -> void:
@@ -369,6 +462,9 @@ func _process(_d: float) -> void:
 
 
 func _on_command(cmd: String) -> void:
+	if cmd == "quit":  # 급할 때 바로 끄기: 어느 화면에서도 메뉴의 [종료] 한 번이면 닫는다
+		get_tree().quit()
+		return
 	if (title_active or _mg_active() or dlg != null) and not (cmd in ["help", "settings"]):
 		return
 	if in_battle and not (cmd in ["codex", "knowledge", "help", "settings"]):
@@ -383,26 +479,43 @@ func _on_command(cmd: String) -> void:
 		return
 	match cmd:
 		"map":
+			if map_modal.visible:
+				map_modal.close()
+				return
 			map_modal.open()
 			GameState.bump("open_map")
 		"help": _open_help()
 		"settings": _open_settings()
-		"bag": _open_bag()
+		"bag":
+			if grid_modal.visible and grid_modal.mode == "bag":
+				grid_modal.close()
+				return
+			_open_bag()
 		"equip": _open_equip()
 		"codex": _open_codex()
 		"camp":
 			_open_camp()
 		"search":
+			field.play_action("search")
+			SideSystems.last_report = {}
 			SideSystems.search()
+			FieldReport.show(self, SideSystems.last_report)
 		"gather":
+			field.play_action("gather")
+			SideSystems.last_report = {}
 			SideSystems.gather()
 			GameState.bump("gather")
 			SideSystems.reveal_by_skill("gather")
+			FieldReport.show(self, SideSystems.last_report)
 		"hunt":
+			field.play_action("hunt")
+			SideSystems.last_report = {}
 			SideSystems.reveal_by_skill("hunt")
 			var w := SideSystems.hunt_waves()
 			if not w.is_empty():
 				_begin_battle({"id": "hunt", "name": "사냥", "waves": w}, "")
+			else:
+				FieldReport.show(self, SideSystems.last_report)
 		"here": _open_facilities()
 		"ledger": _open_ledger()
 		"event": _open_events()

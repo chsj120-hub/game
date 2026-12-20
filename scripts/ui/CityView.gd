@@ -68,14 +68,14 @@ func _ready() -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	npc = TextureRect.new()
-	npc.position = Vector2(1380, 40)
-	npc.size = Vector2(520, 680)
+	npc.position = Vector2(1430, 40)
+	npc.size = Vector2(470, 610)
 	npc.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	npc.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	npc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(npc)
 	npc_plate = PanelContainer.new()
-	npc_plate.position = Vector2(1540, 650)
+	npc_plate.position = Vector2(1520, 650)
 	var ps := StyleBoxFlat.new()  # 나무빛 이름표(금테)
 	ps.bg_color = Color("6e2f17")
 	ps.border_color = Color("d9a53a")
@@ -174,7 +174,8 @@ func _process(_d: float) -> void:
 		var wide := false
 		for m in [main.grid_modal, main.ledger_modal, main.codex_quest_modal, main.journal_modal, main.board_modal, main.discovery_modal, main.expedition_modal, main.barracks_modal]:
 			wide = wide or (m != null and m.visible)
-		side_panel.visible = not wide  # 시설·명소를 열어도 항상 고정 (넓은 창이 덮을 때만 숨김)
+		# 시설·명소를 고르면 오른쪽 창을 접어 그 곳 사람(NPC)이 오른쪽 3분의 1에 또렷이 서게 한다. 모달을 닫으면 다시 나온다
+		side_panel.visible = not wide and cur_fac == "" and cur_lm == ""
 	if main != null and main.tut_panel != null:  # 길잡이 창이 오른쪽 명소 창을 가리지 않게 가운데로
 		main.tut_panel.position.x = 530.0 if visible and side_panel.visible else 1030.0
 	var want: bool = GameState.inside_node and not GameState.in_field() and main != null and not main.in_battle \
@@ -184,6 +185,11 @@ func _process(_d: float) -> void:
 		var was := _want
 		_want = want
 		visible = want
+		if want and not main.title_active:  # 길에서 거점으로: 서서히 나타난다
+			modulate.a = 0.0
+			create_tween().tween_property(self, "modulate:a", 1.0, 0.45)
+		elif was and not want and not main.title_active and not main.in_battle:  # 거점에서 길로: 어두운 막이 걷힌다
+			_veil_fade()
 		if want:
 			cur_fac = ""
 			cur_lm = ""
@@ -193,6 +199,23 @@ func _process(_d: float) -> void:
 		elif was and not main.title_active and not main.in_battle:
 			AudioManager.play_field_bgm()
 		_last_node = GameState.current_node
+
+
+## 거점 그림이 사라진 자리에 어두운 막을 두고 걷어, 길 풍경이 갑자기 튀어나오지 않게 한다
+func _veil_fade() -> void:
+	var p := get_parent()
+	if p == null or not is_inside_tree():
+		return
+	var v := ColorRect.new()
+	v.color = Color(0.05, 0.04, 0.03, 0.92)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.z_index = 60
+	p.add_child(v)
+	v.global_position = global_position
+	v.size = size
+	var tw := v.create_tween()
+	tw.tween_property(v, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(v.queue_free)
 
 
 func open_city() -> void:
@@ -245,7 +268,7 @@ func refresh() -> void:
 		for c in box.get_children():
 			box.remove_child(c)
 			c.queue_free()
-	side_panel.visible = true
+	side_panel.visible = cur_fac == "" and cur_lm == ""
 	var lms := LandmarkSystem.visible_landmarks_here()
 	for lm_v in lms:
 		var lm: Dictionary = lm_v
@@ -265,13 +288,8 @@ func refresh() -> void:
 			var q := _btn("아직 모르는 곳", func(): pass, Assets.act_icon("unknown"), side_list)
 			q.disabled = true
 			q.tooltip_text = "소문을 듣거나 답사를 하면 여기에 나타납니다"
-	var cnt := DataDB.heritages_at(GameState.current_node).size() + EventSystem.actionable_here().size() + SideSystems.hwacheop_available().size()
-	var sb := _btn("유산 · 이야기 · 화첩" + (" (%d)" % cnt if cnt > 0 else ""), func(): main._open_node_list(), Assets.ui_icon("codex"), side_list)
-	if EventSystem.actionable_here().size() > 0:
-		sb.modulate = Color(1.2, 1.05, 0.75)  # 진행할 이야기가 있으면 강조
-	var folk := TownsfolkSystem.people_here()
-	if folk.size() > 0:
-		_btn("사람들과 이야기 (%d)" % folk.size(), func(): main._open_townsfolk(), Assets.ui_icon("expedition"), side_list)
+	var cnt: int = Array(HeritageSystem.status_at(GameState.current_node)["open"]).size() + SideSystems.hwacheop_available().size()
+	_btn("답사록 · 화첩" +(" (%d)" % cnt if cnt > 0 else ""), func(): main._open_node_list(), Assets.ui_icon("codex"), side_list)
 	var others := []
 	for f in FacilitySystem.facilities_here():
 		if String(f) == "luxury" and GameState.current_node == ShopSupply.HANYANG:
@@ -285,10 +303,30 @@ func refresh() -> void:
 		for fid in others:
 			_fac_btn(fid, side_list)
 	_btn("성 밖으로 나가기", _leave, Assets.fac_icon("gate"))
+	_fit_list(list, 430.0)
+	_fit_list(side_list, 520.0)
+
+
+## 스크롤 없이 한 화면에 들어가도록 버튼 수에 맞춰 높이·글자를 줄인다
+func _fit_list(box: VBoxContainer, avail: float) -> void:
+	var btns: Array = box.get_children().filter(func(c): return c is Button)
+	var heads: Array = box.get_children().filter(func(c): return c is Label)
+	var n := btns.size()
+	if n == 0:
+		return
+	var sep := 4.0
+	var h := clampf((avail - heads.size() * 34.0 - n * sep) / float(n), 30.0, 58.0)
+	var fs := 22 if h >= 52.0 else (20 if h >= 44.0 else (18 if h >= 38.0 else 16))
+	box.add_theme_constant_override("separation", int(sep))
+	for b in btns:
+		(b as Button).custom_minimum_size = Vector2(326, h)
+		(b as Button).add_theme_font_size_override("font_size", fs)
+		(b as Button).add_theme_constant_override("icon_max_width", int(minf(42.0, h - 8.0)))
 
 
 func _fac_btn(fid: String, parent: Control) -> void:
 	var b := _btn(FacilitySystem.name_of(fid), func(): main._open_facility(fid), Assets.fac_icon(String(FAC_ICON.get(fid, ""))), parent)
+	b.tooltip_text = String(FacilitySystem.DESC.get(fid, b.text))
 	if fid == cur_fac:
 		b.modulate = Color(1.25, 1.1, 0.7)
 

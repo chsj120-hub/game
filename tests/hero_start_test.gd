@@ -37,18 +37,22 @@ func _run() -> void:
 	var PS = load("res://scripts/systems/PeopleSystem.gd")
 
 	var want := {
-		"cls_merchant": ["sc_jeju_mandeok", "tut_jeju", "ev_main_mandeok", "ND_17_CITY_JEJUMOKJEJUEUPSEONG"],
-		"cls_eosa": ["sc_main_eosa", "tut_eosa", "ev_main_eosa", "ND_02_CITY_SUWONHWASEONG"],
-		"cls_dosa": ["sc_main_dosa", "tut_dosa", "ev_main_dosa", "ND_09_CITY_GYEONGJUBU"],
+		"cls_merchant": ["sc_jeju_mandeok", "tut_jeju", "ev_main_mandeok", "ND_17_TOWN_SEOGWIPO"],
+		"cls_eosa": ["sc_main_eosa", "tut_eosa", "ev_main_eosa", "ND_02_TOWN_JINWIHYEONCHISOPYEONGTAEK"],
+		"cls_dosa": ["sc_main_dosa", "tut_dosa", "ev_main_dosa", "ND_09_TOWN_YEONGCHEON"],
 	}
 	for cls in want.keys():
 		var w: Array = want[cls]
 		NG.new_game(cls, NG.hero_scenario(cls))
 		ES.check_triggers()
 		check(gs.scenario_id == w[0] and gs.tutorial_id == w[1], "%s: 시나리오 %s · 튜토리얼 %s" % [cls, gs.scenario_id, gs.tutorial_id])
-		check(TS.steps(w[1]).size() == 13, "%s: 튜토리얼 13단계(%d)" % [cls, TS.steps(w[1]).size()])
+		var want_steps := 18
+		check(TS.steps(w[1]).size() == want_steps, "%s: 튜토리얼 %d단계(%d)" % [cls, want_steps, TS.steps(w[1]).size()])
 		check(gs.current_node == w[3], "%s: 시작 도시 %s" % [cls, gs.current_node])
 		check(gs.events_state.has(w[2]), "%s: 메인 이야기 %s 시작됨" % [cls, w[2]])
+		var op: Dictionary = db.get_row(w[2]).get("opening_dialogue", {})
+		var op_lines: Array = op.get("lines", [])
+		check(op_lines.size() >= 4 and bool(op_lines[0].get("illust", {}).get("needed", false)), "%s: 오프닝 일러스트 대화(%d줄)" % [cls, op_lines.size()])
 		check(gs.home_node != "", "%s: 거점 파견소 시작 도시(%s)" % [cls, gs.home_node])
 		# 직업만 주고 시작해도(옛 경로) 그 주인공의 메인이 열린다
 		NG.new_game(cls)
@@ -96,6 +100,19 @@ func _run() -> void:
 						DS.apply_effects({"flag": [f]})
 	check(found >= 7, "이야기 단계의 흔적 플래그 %d건" % found)
 	check(PS.trace_progress().x == PS.trace_progress().y, "흔적 %d/%d 전부 발견 가능" % [PS.trace_progress().x, PS.trace_progress().y])
+
+	# 신규 튜토리얼 조건 3종 검증(has_companion, donate, commission)
+	NG.new_game("cls_eosa", NG.hero_scenario("cls_eosa"))
+	check(not TS.met({"type": "has_companion", "n": 1}), "has_companion: 동료 0명 미충족")
+	gs.party.append("cp_c43")
+	check(TS.met({"type": "has_companion", "n": 1}), "has_companion: 동료 1명 충족")
+	check(not TS.met({"type": "counter", "key": "donate", "n": 1}), "donate 카운터 초기 미충족")
+	gs.bump("donate")
+	check(TS.met({"type": "counter", "key": "donate", "n": 1}), "donate 카운터 충족")
+	gs.bump("commission")
+	check(TS.met({"type": "counter", "key": "commission", "n": 1}), "commission 카운터 충족")
+	check(not Array(db.get_row("ev_main_eosa")["chapters"][0]["stages"][0].get("dialogue", {}).get("choices", [])).is_empty(), "박문수 1장 선택지 존재")
+	check(not Array(db.get_row("ev_main_dosa")["chapters"][0]["stages"][0].get("dialogue", {}).get("choices", [])).is_empty(), "전우치 1장 선택지 존재")
 
 	print("[HERO] SUMMARY: ", "FAIL" if fail else "ALL PASS")
 	quit(1 if fail else 0)

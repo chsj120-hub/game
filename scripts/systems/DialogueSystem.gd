@@ -9,6 +9,19 @@ extends RefCounted
 ##   battle_dialogue{intro_banter,victory,defeat} · deliver_dialogue{on_hand_over,on_complete}
 ## 화면 표시는 DialogueView, 재생 순서는 GameState.dialogue_queue(요청 → Main 이 전투·미니게임이 아닐 때 재생).
 
+## 이름이 정해진 NPC 전용 초상("역할:이름" → portraits/ 파일 이름). 없으면 역할 기본 초상
+const NAMED_NPC_PORTRAIT := {
+	"official:화성 서리": "npc_seori",
+	"official:승정원 승지": "npc_seungji",
+	"scholar:첨성대 관리": "npc_cheomseong_official",
+	"scholar:경주 첨성대 관측관": "npc_cheomseong_official",
+	"merchant:한양 객주": "npc_hanyang_gakju",
+	"elder:제주 노인": "npc_jeju_elder",
+	"monk:용주사 노승": "npc_yongjusa_monk",
+	"monk:불국사 노승": "npc_bulguk_monk",
+	"monk:불국사 스님": "npc_bulguk_monk",
+}
+
 const NPC_COLOR := {
 	"official": Color(0.35, 0.42, 0.62), "monk": Color(0.55, 0.45, 0.3), "elder": Color(0.5, 0.48, 0.42), "soldier": Color(0.55, 0.3, 0.28),
 	"merchant": Color(0.42, 0.52, 0.35), "shaman": Color(0.65, 0.3, 0.45), "scholar": Color(0.3, 0.45, 0.5), "fisher": Color(0.28, 0.45, 0.58),
@@ -184,7 +197,8 @@ static func speaker(who: String) -> Dictionary:
 		var role := parts[1] if parts.size() > 1 else "elder"
 		var nm2 := parts[2] if parts.size() > 2 else role
 		PeopleSystem.meet_speaker(base, nm2)
-		return {"name": nm2, "portrait": Assets.portrait_expr("npc_" + role, expr), "color": NPC_COLOR.get(role, Color(0.45, 0.45, 0.45)), "role": role, "base": base, "expr": expr}
+		var pid := String(NAMED_NPC_PORTRAIT.get(role + ":" + nm2, "npc_" + role))
+		return {"name": nm2, "portrait": Assets.portrait_expr(pid, expr), "color": NPC_COLOR.get(role, Color(0.45, 0.45, 0.45)), "role": role, "base": base, "expr": expr}
 	if base.begins_with("enemy:"):
 		base = base.substr(6)
 	var row := DataDB.get_row(base)

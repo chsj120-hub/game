@@ -3,6 +3,20 @@ extends RefCounted
 ## 명소·유산 화면 (Main 에서 분리).
 
 
+## 명소 종류별 "여기서 무엇을 얻나" 한 줄
+const USE_BLURB := {
+	"palace": "왕실 참배로 명성 가호를 얻고, 모은 유물을 봉납해 보상을 받습니다.",
+	"gyujanggak": "돈과 시간을 들여 책을 파고들면 학문 숙련(지식 경험)이 오릅니다.",
+	"podocheong": "수배범 정보를 보고 군사 훈련으로 전투력을 올립니다.",
+	"merchant_hq": "전국 시세를 보고 투자 배당을 받고 무역 의뢰를 엽니다.",
+	"observatory": "날씨 예보를 보고 근처 권역의 소문을 알아냅니다.",
+	"pavilion": "시회를 열어 피로를 풀고 소문을 얻습니다.",
+	"master_gongbang": "재료를 아끼고 대성공 확률이 높은 명장 제작을 합니다.",
+	"waegwan": "해상 진귀 물산을 사고 바다 무역과 뱃길을 엽니다.",
+	"monument": "하루 한 번 순례하면 피로가 풀리고 지식이 조금 오릅니다. 내력은 도감에 기록됩니다.",
+}
+
+
 static func _open_landmark(host, lm_id: String) -> void:
 	var lm := DataDB.landmark(lm_id)
 	if lm.is_empty():
@@ -28,16 +42,19 @@ static func _open_landmark_menu(host, lm_id: String) -> void:
 	if lm.is_empty():
 		return
 	var entries := []
-	if String(lm.get("desc", "")) != "":
-		entries.append({"text": String(lm["desc"])})
 	for a in LandmarkSystem.actions(lm_id):
 		entries.append({
 			"text": a["text"],
 			"hint": a.get("hint", ""),
 			"disabled": a.get("disabled", false),
+			"icon": FacilityMenu.action_icon("", String(a["id"])),
 			"cb": host._landmark_action.bind(lm_id, String(a["id"])),
 		})
-	host.open_menu("%s · %s" % [DataDB.display_name(GameState.current_node), String(lm.get("name", lm_id))], entries)
+	var arch := String(lm.get("archetype", "monument"))
+	var intro := String(lm.get("desc", ""))
+	if USE_BLURB.has(arch):
+		intro += ("\n" if intro != "" else "") + "▶ " + String(USE_BLURB[arch])
+	FacilityMenu.open_cards(host, "%s · %s" % [DataDB.display_name(GameState.current_node), String(lm.get("name", lm_id))], entries, intro)
 
 
 static func _landmark_action(host, lm_id: String, aid: String) -> void:
@@ -69,7 +86,7 @@ static func _landmark_action(host, lm_id: String, aid: String) -> void:
 		"trade": host._open_trade()
 		"craft": host._open_craft("landmark")
 		"takbon": host._do_takbon()
-		"shop": host._open_shop("luxury" if lm_id == "lm_hanyang_yukuijeon" else "")
+		"shop": host._open_shop("luxury" if lm_id == "lm_hanyang_yukuijeon" else ("waegwan" if String(DataDB.landmark(lm_id).get("archetype", "")) == "waegwan" else ""))
 		"ferry": host._open_ferry()
 
 

@@ -42,6 +42,9 @@ static func minigame_overrides(her_id: String) -> Dictionary:
 		return {}
 	var o: Dictionary = v.get("params", {}).duplicate()
 	o["_title"] = String(her.get("name", ""))
+	# 문제를 풀 단서: 현장 안내판(이름·지정·소재·설명) — 문항은 이 안내판과 고을 지식에서 나온다
+	var cat := String({"architecture": "건축·석조", "document": "전적·기록", "craft": "공예", "ceramic": "도자·특산", "metal": "금속 공예", "nature": "자연·명승", "ritual": "제례·풍속"}.get(String(her.get("category", "")), her.get("category", "")))
+	o["_brief"] = "【안내판】 %s · %s%s · %s\n%s" % [String(her.get("name", "")), cat, (" · " + String(her["designation"])) if her.has("designation") else "", DataDB.display_name(String(her.get("region", ""))), String(her.get("desc", ""))]
 	return o
 
 
@@ -85,6 +88,57 @@ static func _alt_gate_hint(alt: Dictionary) -> String:
 	return ""
 
 
+## 유물·유산은 가기만 하면 찾아지지 않는다. 1등급 기초 유산은 처음부터 알려져 있고,
+## 그 위 등급은 ①주막 소문·사람들의 귀띔 ②관련 학문(유·불·선·사) 지식 ③진행 중인 퀘스트 길목 중 하나로 알게 된 뒤에야 나타난다.
+static func aff_key(her: Dictionary) -> String:
+	if String(her.get("faction", "")) in ["yu", "bul", "seon"]:
+		return String(her["faction"])
+	return {"temple": "bul", "stupa": "bul", "seowon": "yu", "shrine": "seon", "tomb": "yu"}.get(String(her.get("node_type", "")), "sa")
+
+
+static func revealed(her: Dictionary) -> bool:
+	var gs := GameState
+	var id := String(her["id"])
+	if gs.heritage_state.has(id) or gs.flags.has("her_rev:" + id):
+		return true
+	if int(her.get("tier", 1)) <= 1 and TutorialSystem.active():  # 길잡이 중에는 첫 답사 거리를 바로 알려 준다
+		return true
+	for qid in gs.active_quests.keys():  # 맡은 퀘스트의 길목이면 알려진 것
+		if id in Array(gs.active_quests[qid].get("route", [])):
+			return true
+	return int(gs.party_knowledge().get(aff_key(her), 0)) >= int(her.get("tier", 1)) * 2
+
+
+## 거점의 유산을 상태별로: open(알려졌고 미답사) · done(답사함) · hidden(아직 모름, 개수)
+static func status_at(node_id: String) -> Dictionary:
+	var open := []
+	var done := []
+	var hidden := 0
+	for h in DataDB.heritages_at(node_id):
+		if GameState.heritage_state.has(String(h["id"])):
+			done.append(h)
+		elif revealed(h):
+			open.append(h)
+		else:
+			hidden += 1
+	open.sort_custom(func(a, b): return int(a.get("tier", 1)) < int(b.get("tier", 1)))
+	return {"open": open, "done": done, "hidden": hidden}
+
+
+## 주막 소문: 이 고을에서 아직 모르는 유산 중 가장 낮은 등급 하나를 알게 된다. 없으면 {}
+static func reveal_by_rumor() -> Dictionary:
+	var gs := GameState
+	var best := {}
+	for h in DataDB.heritages_at(gs.current_node):
+		if gs.heritage_state.has(String(h["id"])) or revealed(h):
+			continue
+		if best.is_empty() or int(h.get("tier", 1)) < int(best.get("tier", 1)):
+			best = h
+	if not best.is_empty():
+		gs.flags["her_rev:" + String(best["id"])] = true
+	return best
+
+
 static func can_visit(her_id: String) -> String:
 	var gs := GameState
 	var her := DataDB.get_row(her_id)
@@ -121,10 +175,10 @@ static func visit(her_id: String, ok: bool) -> String:
 	gs.add_item(String(her["reward"]))
 	var disc := Balance.heritage_reward(her, "discover", "", gs.rank, gs.party_knowledge(), gs.rng)
 	disc = int(round(float(disc) * (1.0 + float(gs.buff_totals().get("heritage_rep", 0.0))) * float(gs.class_passive().get("heritage_discover_rep_mult", 1.0))))
-	var dg := gs.add_reputation(disc, String(her["region"]))
+	gs.flags["her_disc:" + her_id] = disc  # 답사만으로는 명성이 오르지 않는다 — 관아·향교에 봉납(보고)할 때 함께 받는다
 	for cid in gs.party:
 		CompanionSystem.add_bond(String(cid), 4, "유산 답사")
-	gs.note("답사 명성 +%d (보상 선택과 무관)" % dg)
+	gs.note("답사 기록을 남겼습니다. 관아나 향교에 보고(봉납)하면 이름이 알려집니다.")
 	var aff: String = {"temple": "bul", "stupa": "bul", "seowon": "yu", "shrine": "seon", "tomb": "yu"}.get(String(her.get("node_type", "")), "sa")
 	if String(her.get("faction", "")) in ["yu", "bul", "seon"]:  # 국가유산 448: 유·불·선 계열
 		aff = String(her["faction"])
@@ -234,8 +288,10 @@ static func resolve(her_id: String, choice: String) -> String:
 				v = int(round(v * 1.5))
 			if int(gs.flags.get("buff_appraisal_until", 0)) >= gs.day():
 				v = int(round(v * 1.15))
+			v += int(gs.flags.get("her_disc:" + her_id, 0))  # 답사 보고분
 			var got := gs.add_reputation(v, String(her["region"]))
-			gs.note("%s 봉납: 명성 +%d" % ["관아" if pv["donate_venue"] == "gwana" else "향교", got])
+			gs.bump("donate")
+			gs.note("%s에 보고·봉납했습니다. 명성이 올랐습니다. (+%d)" % ["관아" if pv["donate_venue"] == "gwana" else "향교", got])
 		"sell", "sell_black":
 			var venue := "black_market" if choice == "sell_black" else "antique"
 			if not DataDB.node_has(gs.current_node, venue):

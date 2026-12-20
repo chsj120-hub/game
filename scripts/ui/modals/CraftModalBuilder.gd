@@ -38,16 +38,45 @@ static func craft_item(main, card: Dictionary) -> void:
 
 
 ## [≡ 메뉴 → 제작법]: 등록된 제작법 보기(여기서는 만들지 않음)
-static func open_recipes(main) -> void:
-	var e := [{"text": "등록된 제작법입니다. 만들기는 제작 시설이나 야영에서 합니다."}]
+const RECIPE_TABS := [["equip", "장비", "forge"], ["food", "음식", "rice"], ["med", "약·약재", "herb"], ["etc", "도구·기타", "bundle"]]
+
+
+static func _recipe_tab(c: Dictionary) -> String:
+	var out_id := String(c.get("output", ""))
+	var sh := DataDB.sheet_of(out_id) if out_id != "" else ""
+	if sh == "02_equipment.json:items":
+		return "equip"
+	if sh == "04_food_staples.json:foods" or sh == "11_food_recipes.json:recipes" or String(c.get("kind", "")) == "food":
+		return "food"
+	if sh == "10_herbs.json:herbs" or sh == "09_herbal_recipes.json:recipes" or String(c.get("kind", "")) in ["herbal", "medicine"]:
+		return "med"
+	return "etc"
+
+
+## [≡ 메뉴 → 제작법]: 배운 제작법을 종류별 탭(장비·음식·약·도구)으로 나눠 아이콘 카드로 본다(여기서는 만들지 않음)
+static func open_recipes(main, tab: String = "") -> void:
+	var all := []
 	for c in CraftingSystem.known_recipes():
-		if c["kind"] == "unpack":
+		if c["kind"] != "unpack":
+			all.append(c)
+	var counts := {}
+	for c in all:
+		var t := _recipe_tab(c)
+		counts[t] = int(counts.get(t, 0)) + 1
+	var cards := []
+	for t in RECIPE_TABS:  # 탭 줄: 누르면 그 종류만
+		cards.append({"text": "%s%s (%d)" % ["▶ " if tab == String(t[0]) else "", String(t[1]), int(counts.get(String(t[0]), 0))],
+			"hint": "탭", "icon": Assets.fac_icon(String(t[2])), "keep": true, "cb": func(): open_recipes(main, String(t[0]))})
+	if tab == "":
+		FacilityMenu.open_cards(main, "제작법", cards, "배운 제작법 %d종 — 종류를 고르세요. 제작법은 서점·주막·대장간 등에서 서책을 사서 익히거나 새 조합이 성공하면 늘어납니다." % all.size())
+		return
+	for c in all:
+		if _recipe_tab(c) != tab:
 			continue
-		e.append({"text": String(c["name"]), "hint": "%s · %s" % [CraftingSystem.place_text(c), CraftingSystem.materials_text(c.get("materials", []))], "disabled": true})
-	if e.size() == 1:
-		e.append({"text": "아직 등록된 제작법이 없습니다."})
-	main.open_menu("제작법", e)
-	main.menu.show()
+		var oid := String(c.get("output", ""))
+		cards.append({"text": String(c["name"]), "hint": "%s · %s" % [CraftingSystem.place_text(c), CraftingSystem.materials_text(c.get("materials", []))],
+			"icon": Assets.item_icon(oid) if oid != "" else Assets.fac_icon("forge"), "keep": true, "cb": func(): pass})
+	FacilityMenu.open_cards(main, "제작법", cards, "만들기는 제작 시설이나 야영에서 합니다.")
 
 
 static func open_upgrade(main) -> void:

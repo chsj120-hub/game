@@ -10,12 +10,14 @@ var weather_rect: ColorRect
 var t := 0.0
 
 const LAYERS := [
-	{"name": "far", "par": 0.14, "y": 330.0, "amp": 120.0, "freq": 0.004, "col": Color(0.42, 0.5, 0.55)},
-	{"name": "mid", "par": 0.42, "y": 430.0, "amp": 90.0, "freq": 0.007, "col": Color(0.3, 0.38, 0.36)},
+	{"name": "far", "par": 0.2, "y": 330.0, "amp": 120.0, "freq": 0.004, "col": Color(0.42, 0.5, 0.55)},
+	{"name": "mid", "par": 0.5, "y": 430.0, "amp": 90.0, "freq": 0.007, "col": Color(0.3, 0.38, 0.36)},
 	{"name": "near", "par": 1.25, "y": 560.0, "amp": 50.0, "freq": 0.012, "col": Color(0.2, 0.26, 0.22)},
 ]
 const WEATHER_IDX := {"clear": 0, "rain": 1, "storm": 2, "snow": 3, "fog": 4}
 const GROUND_Y := 604.0
+const SEAM := 240.0  ## 길 조각 사이 겹쳐 섞는 폭(px)
+const SCROLL_MUL := 1.0  ## 걸은 거리 → 화면 흐름 배율. 걷는 모션에 맞춰 배경이 빨리 흐른다
 var _road := RoadStrip.new()
 const SKY_DIR := "res://assets/parallax/sky/"
 const SHARED_ROAD := "res://assets/parallax/map_02/ground.png"
@@ -32,6 +34,9 @@ var _weather_near: GPUParticles2D
 var _hud_layer: Control
 var _dust: Array = []  ## 발자국 흙먼지/눈가루 입자 [{x, y, vx, vy, life, max_life, size, col}]
 var _dust_acc := 0.0
+var _act := ""        ## 지금 하는 행동 모션(search·gather·hunt)
+var _act_left := 0.0
+var _act_t := 0.0
 var _lightning_flash := 0.0
 var _lightning_cd := 4.0
 
@@ -203,6 +208,14 @@ func _update_weather_particles() -> void:
 				pm.angular_velocity_max = 90.0
 
 
+## 탐색·채집·사냥 도트 모션을 잠깐 보인다
+func play_action(anim: String) -> void:
+	_act = anim
+	_act_left = 1.8
+	_act_t = 0.0
+	_dirty = true
+
+
 func _queue_refresh() -> void:
 	_dirty = true
 	if not _refresh_queued:
@@ -267,6 +280,12 @@ func _process(delta: float) -> void:
 		if is_instance_valid(c) and c.visible:
 			return
 	var moving := traveler != null and traveler.moving
+	if _act_left > 0.0:  # 탐색·채집·사냥 동작
+		_act_left -= delta
+		_act_t += delta
+		if _act_left <= 0.0:
+			_act = ""
+		_dirty = true
 	if _lightning_flash > 0.0:
 		_lightning_flash = maxf(0.0, _lightning_flash - delta * 3.5)
 		_dirty = true
@@ -321,7 +340,7 @@ func _step_dust(delta: float) -> void:
 
 
 func _scroll() -> float:
-	return traveler.walked_total * 0.5 if traveler else 0.0
+	return traveler.walked_total * SCROLL_MUL if traveler else 0.0
 
 
 func _ensure_parallax_cache() -> void:
@@ -444,14 +463,32 @@ func _draw_terrain_road(canvas: Control) -> void:
 ## 지형별 길 조각 잇기. 그림이 아직 없으면 false
 func _draw_road_strip(canvas: Control, terr: String, is_winter: bool) -> bool:
 	var scroll := _scroll()
-	var idx := int(floor(scroll / maxf(size.x, 1.0)))
+	var period := maxf(size.x - SEAM, 1.0)  # 조각끼리 SEAM 만큼 겹쳐 서서히 이어진다
+	var idx := int(floor(scroll / period))
 	var kind := RoadStrip.kind_for(terr, traveler.near_water if traveler else "", String(DataDB.get_row(GameState.current_node).get("type", "")), GameState.season(), GameState.current_region)
 	var first := _road.segment(idx, kind)
 	if first == null:
 		return false
-	var goff := fmod(scroll, size.x)
-	canvas.draw_texture_rect(first, Rect2(-goff, 0, size.x, size.y), false, _layer_tint())
-	canvas.draw_texture_rect(_road.segment(idx + 1, kind), Rect2(size.x - goff, 0, size.x, size.y), false, _layer_tint())
+	var goff := fmod(scroll, period)
+	var tint := _layer_tint()
+	canvas.draw_texture_rect(first, Rect2(-goff, 0, size.x, size.y), false, tint)
+	for k in [1, 2]:  # 다음 조각은 앞머리 SEAM 구간을 투명→불투명으로 깔아 지형이 바뀌어도 이음매가 보이지 않는다
+		var x0: float = period * float(k) - goff
+		if x0 >= size.x:
+			break
+		var seg := _road.segment(idx + k, kind)
+		if seg == null:
+			break
+		var steps := 12
+		var bw := SEAM / steps
+		var tw := float(seg.get_width())
+		var th := float(seg.get_height())
+		for s in steps:  # 앞머리 띠: 한 칸씩 점점 진하게
+			var a := (float(s) + 0.5) / steps
+			var src := Rect2(tw * (bw * s) / size.x, 0, tw * bw / size.x, th)
+			canvas.draw_texture_rect_region(seg, Rect2(x0 + bw * s, 0, bw + 1.0, size.y), src, Color(tint.r, tint.g, tint.b, a))
+		canvas.draw_texture_rect_region(seg, Rect2(x0 + SEAM, 0, size.x - SEAM, size.y), Rect2(tw * SEAM / size.x, 0, tw * (size.x - SEAM) / size.x, th), tint)
+	goff = fmod(scroll, size.x)
 	if is_winter:
 		_draw_snow_cover(canvas, goff)
 	_draw_dust(canvas)
@@ -580,10 +617,17 @@ func _draw_walker() -> void:
 		_draw_party_line(base, moving)
 		draw_colored_polygon(_ellipse(base + Vector2(0, 2), 52.0, 11.0), Color(0, 0, 0, 0.28))  # 접지 그림자
 
-	var sheet := Assets.sprite_sheet("hero_" + gs.class_id, "walk" if moving else "idle")
+	var acting := _act != "" and not moving and boat == ""
+	var sheet := Assets.sprite_sheet("hero_" + gs.class_id, _act if acting else ("walk" if moving else "idle"))
+	if sheet == null and acting:
+		sheet = Assets.sprite_sheet("hero_" + gs.class_id, "idle")
+		acting = false
 	if sheet:  # 128×128 프레임 가로 배열
 		var frames := maxi(1, int(sheet.get_width() / 128))
 		var fi := int(t * 10.0) % frames if moving else 0
+		if acting:
+			fi = int(_act_t * 3.0) % frames
+			bob = 0.0
 		draw_texture_rect_region(sheet, Rect2(base + Vector2(-128, -248 + bob), Vector2(256, 256)), Rect2(fi * 128, 0, 128, 128),
 			Color.WHITE.lerp(_layer_tint(), 0.5))  # 도트 2배, 주인공은 조금 덜 어둡게
 	else:

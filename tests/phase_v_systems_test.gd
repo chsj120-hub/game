@@ -138,6 +138,8 @@ func _run() -> void:
 	# 4. 경제 싱크 검증
 	check(bal.town_dev_cost(0) == 300 and bal.town_dev_cost(4) == 12000, "도시 발전도 tier_costs [300..12000] 적용")
 	gs.new_game("cls_eosa")
+	gs.current_node = "ND_02_CITY_SUWONHWASEONG"  # 소읍(진위현) 시작 개편 후 대도시 기능 검증용 이동
+	gs.current_region = "MAP_02"
 	gs.rank = 5
 	gs.add_money(50000)
 	var base_cap: float = gs.carry_capacity()
@@ -154,6 +156,7 @@ func _run() -> void:
 	for m_id in ["mat_iron", "mat_steel", "mat_meteor_iron"]:
 		gs.add_item(m_id, 20)
 	var w_id := "eq_w1_mokgeom"
+	gs.add_item(w_id, 1)  # 시작 소지품에서 뺐으므로 직접 지급
 	var upg_ok := true
 	for _step in 5:
 		if CS.upgrade_equipment(w_id) != "":

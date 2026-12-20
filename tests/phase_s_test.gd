@@ -118,6 +118,8 @@ func _run() -> void:
 		"패시브 슬롯 교체 장착 및 전투 버프 반영")
 
 	# 5. BattleView 2단 메뉴 UI 검증
+	for gear_id in ["eq_w1_mokgeom", "eq_a1_cheollik", "eq_s1_jipsin"]:  # 행장은 직접 차려입는다
+		gs.equip(gear_id)
 	main._begin_battle({"id": "test_phase_s", "name": "2단 메뉴 검증", "waves": [["en_bandit"]]}, "")
 	await process_frame
 	var btn_texts := []

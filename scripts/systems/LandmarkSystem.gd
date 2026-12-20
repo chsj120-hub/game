@@ -233,9 +233,10 @@ static func actions(lm_id: String) -> Array:
 			out.append({"id": "craft", "text": "명장 공방 제작 (재료 -15% · 대성공 +10%)", "hint": "이 고을 전용 공방 특혜"})
 			out.append({"id": "takbon", "text": "판목 탁본 인출", "hint": SideSystems.takbon_can()})
 		"waegwan":
-			out.append({"id": "shop", "text": "해상 진귀 물산 매입", "hint": ""})
+			out.append({"id": "shop", "text": "해상 진귀 물산 매입", "hint": "바다 건너온 귀한 물건만"})
 			out.append({"id": "trade", "text": "해상 무역 의뢰", "hint": ""})
-			out.append({"id": "ferry", "text": "포구 뱃길 출항", "hint": ""})
+			if not ("ferry" in DataDB.get_row(GameState.current_node).get("facilities", [])):  # 나루터가 이미 있으면 뱃길은 거기서
+				out.append({"id": "ferry", "text": "포구 뱃길 출항", "hint": ""})
 		"monument":
 			var ready_pil := _cd_ready(lm_id, "monument_pilgrim", 1)
 			out.append({

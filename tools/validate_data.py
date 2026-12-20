@@ -578,7 +578,7 @@ TUT = load("23_tutorial.json")
 tut_ids = {st["tutorial"] for st in TUT["steps"]}
 main_ids = {m["id"] for m in S["mains"]}
 COUNTERS = {"open_facilities", "open_map", "buy", "sell", "craft", "unpack", "heritage", "battle_win", "trade_accept", "trade_done",
-            "save", "event_stage", "gather", "camp"}
+            "save", "event_stage", "gather", "camp", "donate", "commission_accept", "commission"}
 for sc in TUT["scenarios"]:
     w = f"23 {sc['id']}"
     ref(sc["class"], w, {"classes"})
@@ -603,7 +603,7 @@ for st in TUT["steps"]:
         ref(c["item"], w)
     elif t == "event_progress" and c["event"] not in main_ids | {e["id"] for e in S["events"]}:
         E(f"{w}: 이벤트 {c['event']} 없음")
-    elif t not in ("ack", "counter", "visited", "at_node", "has_item", "event_progress"):
+    elif t not in ("ack", "counter", "visited", "at_node", "has_item", "event_progress", "equipped", "has_companion"):
         E(f"{w}: 조건 종류 {t}")
 if len({h["id"] for h in TUT["help"]}) != len(TUT["help"]):
     E("23 도움말 id 중복")

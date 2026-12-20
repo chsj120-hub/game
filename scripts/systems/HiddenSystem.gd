@@ -73,6 +73,7 @@ static func add_rumor(nid: String, why: String) -> void:
 	gs.rumors[nid] = rumor_count(nid) + 1
 	sight(nid, why + " ")
 	gs.note("소문 +1 — 「?」 %d/%d" % [rumor_count(nid), int(reqs(nid)["rumors"])])
+	gs.add_hint("소문", "%s 어딘가에 사람들이 모르는 곳이 있다는 이야기를 들었다 (%s)" % [DataDB.display_name(gs.current_region), why.trim_suffix(":")])
 
 
 ## 발견 시도. skill = 지금 쓴 방법(search = 걸어가기). 성공하면 true
@@ -123,6 +124,17 @@ static func hear_rumor() -> String:
 		add_rumor(best, "주막 손님의 이야기:")
 		return ""
 	if qr != "":
+		return ""
+	var hr := HeritageSystem.reveal_by_rumor()  # 숨은 장소 소문이 바닥나면, 주막 손님이 이 고을의 유적을 귀띔한다
+	if not hr.is_empty():
+		var place := String(hr.get("name", ""))
+		var about := String(hr.get("desc", ""))
+		gs.add_hint("소문", "%s에 「%s」이(가) 있다는 소문을 들었다. %s" % [DataDB.display_name(gs.current_node), place, about], gs.current_node)
+		gs.request_dialogue({"bg": gs.current_node, "cast": ["hero", "npc:traveler:주막 손님"], "lines": [
+			{"who": "npc:traveler:주막 손님", "text": "손님, 이 고을 사람이면 다 아는 이야기인데… 「%s」 말이오. %s" % [place, about]},
+			{"who": "hero@think", "text": "「%s」… 그런 곳이 있었군요. 한번 찾아가 봐야겠어요." % place},
+			{"who": "narration", "text": "【소문】 이 고을에서 「%s」을(를) 알게 되었습니다. 거점의 [유산 · 화첩]에서 답사할 수 있습니다." % place},
+		], "title": "주막 소문", "key": "rumor:" + String(hr["id"])})
 		return ""
 	return "이 고을에서 더 들을 만한 소문은 없다."
 
