@@ -321,7 +321,7 @@ static func hero_bias_of(q: Dictionary) -> String:
 		return "cls_merchant"
 	if qtype in ["lore", "lore_comedy", "exploration", "yasa", "intangible_art", "gwana_doc"]:
 		return "cls_eosa"
-	if qtype in ["folktale", "folktale_comedy", "folktale_warm", "daily_custom", "idiom_quest", "bounty"]:
+	if qtype in ["folktale", "folktale_comedy", "folktale_warm", "folktale_homage", "daily_custom", "idiom_quest", "bounty"]:
 		return "cls_dosa"
 	return "cls_eosa"
 
