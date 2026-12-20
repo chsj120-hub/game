@@ -37,7 +37,7 @@ func _run() -> void:
 	var PS = load("res://scripts/systems/PeopleSystem.gd")
 
 	var want := {
-		"cls_merchant": ["sc_jeju_mandeok", "tut_jeju", "ev_main_mandeok", "ND_17_TOWN_SEOGWIPO"],
+		"cls_merchant": ["sc_jeju_mandeok", "tut_jeju", "ev_main_mandeok", "ND_17_TOWN_JOCHEON"],
 		"cls_eosa": ["sc_main_eosa", "tut_eosa", "ev_main_eosa", "ND_02_TOWN_JINWIHYEONCHISOPYEONGTAEK"],
 		"cls_dosa": ["sc_main_dosa", "tut_dosa", "ev_main_dosa", "ND_09_TOWN_YEONGCHEON"],
 	}
@@ -53,7 +53,9 @@ func _run() -> void:
 		var op: Dictionary = db.get_row(w[2]).get("opening_dialogue", {})
 		var op_lines: Array = op.get("lines", [])
 		check(op_lines.size() >= 4 and bool(op_lines[0].get("illust", {}).get("needed", false)), "%s: 오프닝 일러스트 대화(%d줄)" % [cls, op_lines.size()])
-		check(gs.home_node != "", "%s: 거점 파견소 시작 도시(%s)" % [cls, gs.home_node])
+		check(gs.home_node == "", "%s: 거점은 1장 뒤에 세운다(시작엔 없음)" % cls)
+		var ch1: Array = db.get_row(w[2])["chapters"][0]["stages"]
+		check(bool(ch1[-1].get("effects", {}).get("homestead", false)) and String(ch1[-1]["node"]) == String(load("res://scripts/systems/OutpostSystem.gd").start_home(cls)), "%s: 1장 마지막 단계에서 거점 개설(%s)" % [cls, String(ch1[-1]["node"])])
 		# 직업만 주고 시작해도(옛 경로) 그 주인공의 메인이 열린다
 		NG.new_game(cls)
 		ES.check_triggers()

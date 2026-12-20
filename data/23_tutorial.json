@@ -168,7 +168,7 @@
       "name": "제주 객주 김만덕 편",
       "hero_name": "김만덕",
       "class": "cls_merchant",
-      "start_node": "ND_17_TOWN_SEOGWIPO",
+      "start_node": "ND_17_TOWN_JOCHEON",
       "money": 500,
       "tutorial": "tut_jeju",
       "main": "ev_main_mandeok",
@@ -176,7 +176,7 @@
         "food_rice_mal": 3,
         "mat_jang": 1
       },
-      "desc": "서귀포 포구 마을에서 시작합니다. 5일장·주막·나루에서 장사의 기본을 익힌 뒤, 큰 고을 제주목으로 올라가 객주를 열 허락을 구합니다. 안내가 장터·제작·이동·답사·전투·무역·이벤트·저장을 차례로 이끕니다.",
+      "desc": "조천 포구 마을에서 시작합니다. 5일장·주막·나루에서 장사의 기본을 익힌 뒤, 큰 고을 제주목으로 올라가 객주를 열 허락을 구합니다. 안내가 장터·제작·이동·답사·전투·무역·이벤트·저장을 차례로 이끕니다.",
       "portrait": "res://assets/portraits/hero_mandeok.png",
       "costume": "jeju_merchant_woman",
       "prompt_who": "Kim Man-deok (1739-1812), Jeju island merchant and philanthropist who fed the island in the 1795 famine"
@@ -417,8 +417,8 @@
     },
     {
       "id": "tut_jeju_01",
-      "title": "서귀포 포구에서",
-      "text": "복순: \"만덕 언니, 서귀포 포구예요! 작은 고을이지만 5일장·주막·대장간·나루가 다 있어 장사와 여정의 기본을 익히기 좋답니다. 먼저 여기서 몸을 풀고, 큰 고을 제주목 관아로 올라가 객주를 열 허락을 받아야 해요.\"",
+      "title": "조천 포구에서",
+      "text": "복순: \"만덕 언니, 조천 포구예요! 작은 고을이지만 5일장·주막·대장간·나루가 다 있어 장사와 여정의 기본을 익히기 좋답니다. 먼저 여기서 몸을 풀고, 큰 고을 제주목 관아로 올라가 객주를 열 허락을 받아야 해요.\"",
       "hint": "읽었으면 [다음]을 누르세요.",
       "cond": {
         "type": "ack"
@@ -429,24 +429,30 @@
       "id": "tut_jeju_01b",
       "title": "행장 차리기",
       "text": "복순: \"먼저 행장부터 차려요, 언니! 배낭에 목검·천릭·짚신이 들어 있어요. [배낭]을 열어 하나씩 눌러 착용해 보세요.\"",
-      "hint": "[배낭] → 장비를 눌러 착용 (목검·천릭·짚신)",
+      "hint": "왼쪽 아래 주인공 초상(또는 [배낭])을 눌러 장비 착용 (목검·천릭·짚신)",
       "cond": {
         "type": "equipped",
         "n": 3
       },
-      "tutorial": "tut_jeju"
+      "tutorial": "tut_jeju",
+    "guide_imgs": [
+      {"id": "tut_guide_equip1", "text": "화면 왼쪽 아래 주인공 초상(또는 오른쪽 [배낭])을 누르면 장비 창이 열려요."},
+      {"id": "tut_guide_equip2", "text": "무기·신발 칸을 누르고, 나온 장비를 골라 [착용]을 누르면 입어요."}
+    ],
+    "point": ["e:착용", "portrait", "t:배낭"]
     },
     {
       "id": "tut_jeju_02",
       "title": "거점 시설 열기",
-      "text": "복순: \"고을에는 5일장·주막·대장간·나루 같은 시설이 모여 있어요. 먼저 [거점 시설] 버튼을 눌러 서귀포에서 갈 수 있는 곳을 살펴볼까요?\"",
-      "hint": "대시보드 [거점 시설] 버튼",
+      "text": "복순: \"고을에는 5일장·주막·대장간·나루 같은 시설이 모여 있어요. 먼저 화면 왼쪽 시설 목록에서 시설을 눌러 조천에서 갈 수 있는 곳을 살펴볼까요?\"",
+      "hint": "왼쪽 시설 목록에서 시설(예: 5일장)을 누르세요",
       "cond": {
         "type": "counter",
         "key": "open_facilities",
         "n": 1
       },
-      "tutorial": "tut_jeju"
+      "tutorial": "tut_jeju",
+    "point": ["t:5일장"]
     },
     {
       "id": "tut_jeju_03",
@@ -458,7 +464,8 @@
         "key": "buy",
         "n": 1
       },
-      "tutorial": "tut_jeju"
+      "tutorial": "tut_jeju",
+    "point": ["e:사기", "t:물건 사기", "t:5일장"]
     },
     {
       "id": "tut_jeju_04",
@@ -470,19 +477,21 @@
         "key": "craft",
         "n": 1
       },
-      "tutorial": "tut_jeju"
+      "tutorial": "tut_jeju",
+    "point": ["t:주막"]
     },
     {
       "id": "tut_jeju_04b",
       "title": "성 밖 채집과 야영",
-      "text": "복순: \"돈을 아끼려면 성 밖으로 나가 [채집]으로 약초와 나물을 줍고, 지치면 [야영]으로 불을 피워 밥을 먹고 쉬면 돼요! 먼저 서귀포 성 밖에서 채집을 한 번 해 볼까요?\"",
+      "text": "복순: \"돈을 아끼려면 성 밖으로 나가 [채집]으로 약초와 나물을 줍고, 지치면 [야영]으로 불을 피워 밥을 먹고 쉬면 돼요! 먼저 조천 성 밖에서 채집을 한 번 해 볼까요?\"",
       "hint": "[성 밖으로 나가기] → [채집] 1회 (야영으로 쉬기와 밤 활동도 체험해 보세요)",
       "cond": {
         "type": "counter",
         "key": "gather",
         "n": 1
       },
-      "tutorial": "tut_jeju"
+      "tutorial": "tut_jeju",
+    "point": ["t:채집"]
     },
     {
       "id": "tut_jeju_05",
@@ -494,18 +503,20 @@
         "key": "open_map",
         "n": 1
       },
-      "tutorial": "tut_jeju"
+      "tutorial": "tut_jeju",
+    "point": ["t:지도 (M)"]
     },
     {
       "id": "tut_jeju_05b",
       "title": "제주목으로 가기",
-      "text": "복순: \"북쪽의 큰 고을 제주목으로 올라가요. 걷는 동안 피로와 포만이 변하고 식료품은 신선도가 떨어지니, 음식을 넉넉히 챙겨 떠나세요.\"",
+      "text": "복순: \"서쪽의 큰 고을 제주목으로 올라가요. 걷는 동안 피로와 포만이 변하고 식료품은 신선도가 떨어지니, 음식을 넉넉히 챙겨 떠나세요.\"",
       "hint": "[지도]를 열고 제주목을 오른쪽 클릭",
       "cond": {
         "type": "at_node",
         "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG"
       },
-      "tutorial": "tut_jeju"
+      "tutorial": "tut_jeju",
+    "point": ["t:행군 시작", "t:지도 (M)"]
     },
     {
       "id": "tut_jeju_05c",
@@ -522,8 +533,8 @@
     {
       "id": "tut_jeju_06",
       "title": "조천포로 가기",
-      "text": "복순: \"지도 동쪽 포구인 조천으로 걸어가 봐요. 제주목에서 배운 길잡이 감각을 한 번 더 써 보는 거예요.\"",
-      "hint": "[지도]를 열고 오른쪽 위 조천을 오른쪽 클릭",
+      "text": "복순: \"이제 객주 일을 시작할 포구, 조천으로 다시 걸어가 봐요. 지도의 동쪽에 있어요. 제주목에서 배운 길잡이 감각을 한 번 더 써 보는 거예요.\"",
+      "hint": "[지도]를 열고 동쪽 조천을 누른 뒤 [행군 시작 ▶]",
       "cond": {
         "type": "at_node",
         "node": "ND_17_TOWN_JOCHEON"
@@ -638,24 +649,30 @@
       "id": "tut_eosa_01b",
       "title": "행장 차리기",
       "text": "만복: \"출발 전에 행장을 갖추시지요. 짐에 목검과 천릭, 짚신이 들어 있사옵니다. [배낭]에서 눌러 착용하십시오.\"",
-      "hint": "[배낭] → 장비를 눌러 착용 (목검·천릭·짚신)",
+      "hint": "왼쪽 아래 주인공 초상(또는 [배낭])을 눌러 장비 착용 (목검·천릭·짚신)",
       "cond": {
         "type": "equipped",
         "n": 3
       },
-      "tutorial": "tut_eosa"
+      "tutorial": "tut_eosa",
+    "guide_imgs": [
+      {"id": "tut_guide_equip1", "text": "화면 왼쪽 아래 주인공 초상(또는 오른쪽 [배낭])을 누르면 장비 창이 열려요."},
+      {"id": "tut_guide_equip2", "text": "무기·신발 칸을 누르고, 나온 장비를 골라 [착용]을 누르면 입어요."}
+    ],
+    "point": ["e:착용", "portrait", "t:배낭"]
     },
     {
       "id": "tut_eosa_02",
       "title": "거점 시설 열기",
       "text": "만복: \"고을에는 5일장·주막·관아·대장간이 모여 있사옵니다. 먼저 [거점 시설]을 눌러 진위현에서 갈 수 있는 곳을 확인해 보십시오.\"",
-      "hint": "대시보드 [거점 시설] 버튼",
+      "hint": "왼쪽 시설 목록에서 시설(예: 5일장)을 누르세요",
       "cond": {
         "type": "counter",
         "key": "open_facilities",
         "n": 1
       },
-      "tutorial": "tut_eosa"
+      "tutorial": "tut_eosa",
+    "point": ["t:5일장"]
     },
     {
       "id": "tut_eosa_03",
@@ -667,7 +684,8 @@
         "key": "buy",
         "n": 1
       },
-      "tutorial": "tut_eosa"
+      "tutorial": "tut_eosa",
+    "point": ["e:사기", "t:물건 사기", "t:5일장"]
     },
     {
       "id": "tut_eosa_04",
@@ -679,7 +697,8 @@
         "key": "craft",
         "n": 1
       },
-      "tutorial": "tut_eosa"
+      "tutorial": "tut_eosa",
+    "point": ["t:주막"]
     },
     {
       "id": "tut_eosa_04b",
@@ -691,7 +710,8 @@
         "key": "gather",
         "n": 1
       },
-      "tutorial": "tut_eosa"
+      "tutorial": "tut_eosa",
+    "point": ["t:채집"]
     },
     {
       "id": "tut_eosa_05",
@@ -703,7 +723,8 @@
         "key": "open_map",
         "n": 1
       },
-      "tutorial": "tut_eosa"
+      "tutorial": "tut_eosa",
+    "point": ["t:지도 (M)"]
     },
     {
       "id": "tut_eosa_05b",
@@ -714,7 +735,8 @@
         "type": "at_node",
         "node": "ND_02_CITY_SUWONHWASEONG"
       },
-      "tutorial": "tut_eosa"
+      "tutorial": "tut_eosa",
+    "point": ["t:행군 시작", "t:지도 (M)"]
     },
     {
       "id": "tut_eosa_05c",
@@ -846,24 +868,30 @@
       "id": "tut_dosa_01b",
       "title": "행장 차리기",
       "text": "솔이: \"길 떠나기 전에 차림부터 갖춰요! [배낭] 속 목검·천릭·짚신을 눌러 몸에 걸쳐 보세요.\"",
-      "hint": "[배낭] → 장비를 눌러 착용 (목검·천릭·짚신)",
+      "hint": "왼쪽 아래 주인공 초상(또는 [배낭])을 눌러 장비 착용 (목검·천릭·짚신)",
       "cond": {
         "type": "equipped",
         "n": 3
       },
-      "tutorial": "tut_dosa"
+      "tutorial": "tut_dosa",
+    "guide_imgs": [
+      {"id": "tut_guide_equip1", "text": "화면 왼쪽 아래 주인공 초상(또는 오른쪽 [배낭])을 누르면 장비 창이 열려요."},
+      {"id": "tut_guide_equip2", "text": "무기·신발 칸을 누르고, 나온 장비를 골라 [착용]을 누르면 입어요."}
+    ],
+    "point": ["e:착용", "portrait", "t:배낭"]
     },
     {
       "id": "tut_dosa_02",
       "title": "거점 시설 열기",
-      "text": "솔이: \"고을에는 5일장·주막·대장간 같은 시설이 모여 있어요. 먼저 [거점 시설] 버튼을 눌러 영천에서 갈 수 있는 곳을 살펴볼까요?\"",
-      "hint": "대시보드 [거점 시설] 버튼",
+      "text": "솔이: \"고을에는 5일장·주막·대장간 같은 시설이 모여 있어요. 먼저 화면 왼쪽 시설 목록에서 시설을 눌러 영천에서 갈 수 있는 곳을 살펴볼까요?\"",
+      "hint": "왼쪽 시설 목록에서 시설(예: 5일장)을 누르세요",
       "cond": {
         "type": "counter",
         "key": "open_facilities",
         "n": 1
       },
-      "tutorial": "tut_dosa"
+      "tutorial": "tut_dosa",
+    "point": ["t:5일장"]
     },
     {
       "id": "tut_dosa_03",
@@ -875,7 +903,8 @@
         "key": "buy",
         "n": 1
       },
-      "tutorial": "tut_dosa"
+      "tutorial": "tut_dosa",
+    "point": ["e:사기", "t:물건 사기", "t:5일장"]
     },
     {
       "id": "tut_dosa_04",
@@ -887,7 +916,8 @@
         "key": "craft",
         "n": 1
       },
-      "tutorial": "tut_dosa"
+      "tutorial": "tut_dosa",
+    "point": ["t:주막"]
     },
     {
       "id": "tut_dosa_04b",
@@ -899,7 +929,8 @@
         "key": "gather",
         "n": 1
       },
-      "tutorial": "tut_dosa"
+      "tutorial": "tut_dosa",
+    "point": ["t:채집"]
     },
     {
       "id": "tut_dosa_05",
@@ -911,7 +942,8 @@
         "key": "open_map",
         "n": 1
       },
-      "tutorial": "tut_dosa"
+      "tutorial": "tut_dosa",
+    "point": ["t:지도 (M)"]
     },
     {
       "id": "tut_dosa_05b",
@@ -922,7 +954,8 @@
         "type": "at_node",
         "node": "ND_09_CITY_GYEONGJUBU"
       },
-      "tutorial": "tut_dosa"
+      "tutorial": "tut_dosa",
+    "point": ["t:행군 시작", "t:지도 (M)"]
     },
     {
       "id": "tut_dosa_05c",

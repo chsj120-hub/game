@@ -120,19 +120,13 @@ static func _open_bounties(host) -> void:
 	host.open_menu("포도청 현상수배", e)
 
 
-## 거점 파견소 메뉴: 거점 삼기 · 건설/확장 · 파견 현황 · 막사 열기
+## 거점 파견소 메뉴: 건설/확장 · 파견 현황 · 막사 열기
 static func _open_outpost(host, fac: String) -> void:
 	var gs := GameState
 	var es: Array = []
 	es.append({"text": "거점 %s · 파견소 %s · 정원 %d/%d · 보상 ×%.2f\n파견은 7일/30일 동안 묶이고, 거점 밖에서는 편지 요금이 더 듭니다." % [
 		OutpostSystem.home_name(), ("Lv.%d" % OutpostSystem.lv()) if OutpostSystem.lv() > 0 else "미건설",
 		OutpostSystem.active_count(), OutpostSystem.slots(), OutpostSystem.XP_MULT[OutpostSystem.lv()]]})
-	if not OutpostSystem.has_home() and (DataDB.node_has(gs.current_node, "gaekju") or DataDB.node_has(gs.current_node, "jumak")):
-		es.append({"text": "이곳을 거점으로 삼기 (%d냥)" % OutpostSystem.HOME_COST, "hint": "한 번 정하면 바꿀 수 없습니다", "cb": func():
-				var e := OutpostSystem.set_home()
-				if e != "":
-					gs.note(e)
-				host._open_outpost(fac)})
 	if OutpostSystem.at_home() and OutpostSystem.lv() < OutpostSystem.MAX_LV:
 		var nl := OutpostSystem.lv() + 1
 		var blocked := OutpostSystem.upgrade_block()

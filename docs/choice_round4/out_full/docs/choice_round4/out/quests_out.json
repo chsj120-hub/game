@@ -1,0 +1,1873 @@
+[
+  {
+    "quest": "q_jwc_dokkaebi_01",
+    "name": "도깨비 감투와 주막의 투명한 밥상 소동",
+    "tier": 2,
+    "type": "folktale_comedy",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_01_CITY_GAESEONGBU",
+      "ND_01_STATION_IMJINCHAM",
+      "ND_01_TOWN_PAJUMOK"
+    ],
+    "reward": {
+      "money": 24,
+      "knowledge_xp": {
+        "ye": 16
+      },
+      "item": "하회 목각 탈 부적"
+    },
+    "proposed_item": {
+      "name": "도깨비 감투 자투리",
+      "desc": "달빛 아래서만 실루엣이 비치는 낡은 천 조각",
+      "kind": "부적"
+    },
+    "intro": {
+      "bg": "ND_01_CITY_GAESEONGBU",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "장터 주막의 빈 평상 위에서 젓가락이 떨리더니 국밥 고명이 허공으로 사라졌다.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          },
+          "illust": {
+            "needed": true,
+            "illust_id": "ill_dokkaebi_table",
+            "illust_prompt": "달빛이 비치는 조선 주막 평상 위, 공중에 뜬 젓가락과 사라지는 국밥 고명"
+          }
+        },
+        {
+          "who": "npc:innkeeper:장터 주모",
+          "role_type": "npc",
+          "text": "낮부터 국밥이 제 발로 날아가고 엽전 주머니가 가벼워졌소. 도깨비 장난이 분명하오.",
+          "emotion": "surprised",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "귀신이면 찬밥에 손댈 리가 없어요. 감투 냄새부터 쫓아 볼게요.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_01_CITY_GAESEONGBU",
+        "lines": [
+          {
+            "who": "npc:traveler:주막 길손",
+            "role_type": "npc",
+            "text": "장독대 뒤에서 기름진 냄새와 작은 발자국이 흙길로 이어졌소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          },
+          {
+            "who": "hero",
+            "role_type": "hero",
+            "text": "발자국이 끊기기 전에 장독대 곁부터 살펴볼게요.",
+            "emotion": "determined",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            },
+            "hero_variants": {
+              "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+              "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+              "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_01_STATION_IMJINCHAM",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "역참 마당 짚단 틈에서 숨을 고르는 작은 기척이 느껴졌다.",
+            "emotion": "surprised",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          },
+          {
+            "who": "npc:shaman:굶주린 애기 도깨비",
+            "role_type": "npc",
+            "text": "배가 고파서 한 숟가락만 떴다. 감투만 있으면 아무도 못 잡는다.",
+            "emotion": "angry",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_salt",
+            "text": "고춧가루로 재채기를 유도한다",
+            "req": {},
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_jwc_dokkaebi_01:c_salt",
+              "knowledge_xp": {
+                "sa": 10
+              },
+              "note": "매운 향으로 숨은 도깨비를 드러내 주막 소동을 빠르게 가라앉혔다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "숨은 그림자엔 재채기가 약이죠.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "남은 찬밥을 아끼려니 이 방법이 제일 빨라요.",
+                "eosa": "소란을 줄이려면 정체를 먼저 드러내야 하오.",
+                "dosa": "숨바꼭질엔 재채기만 한 신호가 없지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:shaman:굶주린 애기 도깨비",
+                "role_type": "npc",
+                "text": "에취! 콧속이 맵다. 감투가 들켰잖아.",
+                "emotion": "surprised",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "npc:innkeeper:장터 주모",
+                "role_type": "npc",
+                "text": "감투 자투리라도 챙겼으니 오늘 장사는 체면치레를 했구려.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_illusion",
+            "text": "술병 미끼로 유인해 대화한다",
+            "req": {
+              "knowledge": {
+                "seon": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "jayu": 1
+              },
+              "flag": "choice:q_jwc_dokkaebi_01:c_illusion",
+              "knowledge_xp": {
+                "seon": 12
+              },
+              "note": "미끼로 도깨비를 달래 다치지 않고 사연을 끌어냈다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "따뜻한 국밥 한 그릇이면 이야기가 통할 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "밑지는 장사라도 다투지 않고 푸는 편이 낫겠어요.",
+                "eosa": "억지 힘보다 사정을 먼저 듣는 것이 도리에 맞소.",
+                "dosa": "공짜 술내음이면 도깨비도 감투를 벗지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:shaman:굶주린 애기 도깨비",
+                "role_type": "npc",
+                "text": "오, 향이 좋다. 미안하다, 제사가 끊겨서 너무 배고팠다.",
+                "emotion": "sad",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "npc:shaman:굶주린 애기 도깨비",
+                "role_type": "npc",
+                "text": "다음엔 훔치지 말고 장작이라도 패 놓고 밥을 얻어먹겠다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_negotiate",
+            "text": "장작 패기 품앗이를 제안한다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_jwc_dokkaebi_01:c_negotiate",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "도깨비에게 일감을 주어 주막과 공존하는 길을 만들었다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_01_TOWN_PAJUMOK",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "파주목 길가 헛간 앞에 참나무 장작이 가지런히 쌓였다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_01_TOWN_PAJUMOK",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "소동이 가라앉자 주막 마당에 다시 웃음소리가 번졌다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:innkeeper:장터 주모",
+        "role_type": "npc",
+        "text": "고생했소. 감사의 뜻으로 부적과 노자를 챙겨 가시오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_jwc_dokkaebi_02",
+    "name": "혹부리 영감의 장단과 바뀐 노래 주머니",
+    "tier": 2,
+    "type": "folktale_comedy",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_01_TOWN_PAJUMOK",
+      "ND_01_TEMPLE_BOGWANGSA",
+      "ND_01_CITY_GAESEONGBU"
+    ],
+    "reward": {
+      "money": 20,
+      "knowledge_xp": {
+        "ye": 16
+      },
+      "item": "정선 오죽 피리"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_01_TOWN_PAJUMOK",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "달빛 아래 빈 마당에서 도깨비들이 박자를 맞추다 찡그렸다.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "npc:elder:고참 도깨비",
+          "role_type": "npc",
+          "text": "바뀐 노래 주머니가 영 엉망이다. 흥 대신 빚 독촉 소리만 난다.",
+          "emotion": "angry",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "욕심이 섞인 노래는 가락부터 어긋나기 마련이죠.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_01_TEMPLE_BOGWANGSA",
+        "lines": [
+          {
+            "who": "npc:monk:산길 스님",
+            "role_type": "npc",
+            "text": "어젯밤 두 영감이 주머니를 바꿔 든 뒤로 산길이 시끄럽소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_01_CITY_GAESEONGBU",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "멍석 위에서 주머니를 되돌리라는 요구가 쏟아졌다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_new_rhythm",
+            "text": "새 장단으로 흥을 돋운다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jayu": 1
+              },
+              "flag": "choice:q_jwc_dokkaebi_02:c_new_rhythm",
+              "knowledge_xp": {
+                "ye": 12
+              },
+              "note": "새 장단으로 도깨비들의 기분을 풀어 고갯길을 열었다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:고참 도깨비",
+                "role_type": "npc",
+                "text": "오, 이 장단이다. 귀가 뻥 뚫린다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "npc:elder:고참 도깨비",
+                "role_type": "npc",
+                "text": "약조한 대로 밤길 통행은 방해하지 않겠다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_swap_back",
+            "text": "두 영감을 불러 제자리로 돌린다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_jwc_dokkaebi_02:c_swap_back",
+              "knowledge_xp": {
+                "yu": 10
+              },
+              "note": "바뀐 주머니를 원래 주인에게 돌려보내 분쟁을 끝냈다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            }
+          },
+          {
+            "id": "c_trade_tune",
+            "text": "곡조를 적어 주고 답례를 받는다",
+            "req": {
+              "knowledge": {
+                "ye": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_jwc_dokkaebi_02:c_trade_tune",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "장단 채보를 넘기고 산길 안전을 약속받았다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_01_CITY_GAESEONGBU",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "새벽바람이 불자 멍석 위의 소란이 잦아들었다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:고참 도깨비",
+        "role_type": "npc",
+        "text": "기분 좋게 풀었으니 피리와 노자를 가져가라.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_jwc_dokkaebi_03",
+    "name": "도깨비 방망이의 외상 장부",
+    "tier": 2,
+    "type": "lore_comedy",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_02_CITY_HANYANGGYEONGJO",
+      "ND_02_CITY_GWANGJUYUSUBU",
+      "ND_02_CITY_SUWONHWASEONG"
+    ],
+    "reward": {
+      "money": 26,
+      "knowledge_xp": {
+        "sang": 16
+      },
+      "item": "온성 유원변방 도깨비 방망이 민간신앙패 벽사 패물"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "창고 담장 너머에서 주판알 구르는 소리와 투덜거림이 들렸다.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "npc:official:장부 도깨비",
+          "role_type": "npc",
+          "text": "뚝딱할 때마다 이자가 붙는다. 내 뿔이 저당 잡히게 생겼다.",
+          "emotion": "angry",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "공짜로 나오는 금은 없어요. 장부부터 펼쳐 봐야겠어요.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_02_CITY_GWANGJUYUSUBU",
+        "lines": [
+          {
+            "who": "npc:merchant:장터 중개인",
+            "role_type": "npc",
+            "text": "어젯밤 쇠붙이 각인이 찍힌 궤짝이 몰래 빠져나갔소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_02_CITY_SUWONHWASEONG",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "빈 궤짝 옆에 낡은 방망이와 빚 문서가 놓여 있었다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_audit",
+            "text": "각인과 장부를 대조해 밝힌다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_jwc_dokkaebi_03:c_audit",
+              "knowledge_xp": {
+                "sa": 12
+              },
+              "note": "장부 대조로 숨은 비리를 드러내고 외상 다툼을 정리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "자취와 기록을 맞추면 숨은 뜻이 드러나요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "장부 끝자락을 먼저 확인해야 실수가 없어요.",
+                "eosa": "증언과 기록을 대조해 사실부터 가려야 하오.",
+                "dosa": "흔적만 쥐면 실타래는 금방 풀리지."
+              }
+            }
+          },
+          {
+            "id": "c_settle",
+            "text": "현물 대신 품삯으로 빚을 턴다",
+            "req": {
+              "knowledge": {
+                "sang": 6
+              }
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_jwc_dokkaebi_03:c_settle",
+              "knowledge_xp": {
+                "sang": 12
+              },
+              "note": "실속 있는 정산으로 분쟁을 매듭지었다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            }
+          },
+          {
+            "id": "c_forgive",
+            "text": "부당한 이자 문서를 없앤다",
+            "req": {},
+            "effects": {
+              "value": {
+                "uiri": 1
+              },
+              "flag": "choice:q_jwc_dokkaebi_03:c_forgive",
+              "knowledge_xp": {
+                "yu": 10
+              },
+              "note": "무리한 빚 문서를 거두고 마을의 체면을 세웠다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_02_CITY_SUWONHWASEONG",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "장부가 정리되자 고을의 밤공기가 한결 가벼워졌다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:official:장부 도깨비",
+        "role_type": "npc",
+        "text": "이제 뿔 걱정은 덜었다. 패물과 노자를 받아라.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_jwc_dokkaebi_04",
+    "name": "씨름꾼 도깨비와 한밤의 팥죽 내기",
+    "tier": 1,
+    "type": "folktale_comedy",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_04_STATION_ANCHANGYEOKWONJUCHUNGJUYEOKCHAM",
+      "ND_05_CITY_CHUNGJUMOK",
+      "ND_05_TOWN_DANYANG"
+    ],
+    "reward": {
+      "money": 18,
+      "knowledge_xp": {
+        "seon": 14
+      },
+      "item": "붉은 팥·곡식 자루"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_04_STATION_ANCHANGYEOKWONJUCHUNGJUYEOKCHAM",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "고갯길 모래판에서 거대한 그림자가 길을 막아섰다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "npc:soldier:씨름 도깨비",
+          "role_type": "npc",
+          "text": "나를 넘기기 전엔 못 지난다. 한 판 붙자.",
+          "emotion": "angry",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "정면 힘겨루기 대신 다른 내기를 걸어 볼게요.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_05_CITY_CHUNGJUMOK",
+        "lines": [
+          {
+            "who": "npc:traveler:고개 나그네",
+            "role_type": "npc",
+            "text": "저 도깨비, 붉은 음식 얘기만 나와도 뒷걸음질치더구려.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_05_TOWN_DANYANG",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "모래판 위로 찬 바람이 스치고 팥죽 가마의 김이 올랐다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_balance",
+            "text": "발목 균형을 무너뜨려 승부한다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jayu": 1
+              },
+              "flag": "choice:q_jwc_dokkaebi_04:c_balance",
+              "knowledge_xp": {
+                "seon": 10
+              },
+              "note": "힘 대신 균형을 노려 무사히 고갯길을 열었다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "서로 다치지 않고 마음을 푸는 길을 찾아볼게요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "이웃과 정을 나누는 쪽이 결국 살림에도 보탬이 돼요.",
+                "eosa": "원한을 키우기보다 화해와 도리를 세우는 것이 옳소.",
+                "dosa": "마음만 풀리면 밭도 길도 활짝 열리지."
+              }
+            }
+          },
+          {
+            "id": "c_porridge",
+            "text": "뜨거운 팥죽 내기로 물린다",
+            "req": {},
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_jwc_dokkaebi_04:c_porridge",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "팥죽 내기로 충돌을 피하고 길을 확보했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:soldier:씨름 도깨비",
+                "role_type": "npc",
+                "text": "붉은 팥죽이라니, 오늘은 물러난다.",
+                "emotion": "surprised",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_share",
+            "text": "곡식을 나누고 통행을 청한다",
+            "req": {
+              "money": 5
+            },
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_jwc_dokkaebi_04:c_share",
+              "knowledge_xp": {
+                "nong": 10
+              },
+              "note": "나눔으로 긴장을 풀고 안전하게 통과했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_05_TOWN_DANYANG",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "고개 너머로 아침 햇살이 내려앉았다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:traveler:고개 나그네",
+        "role_type": "npc",
+        "text": "무사히 넘었으니 곡식 자루와 노자를 챙기시오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_pms_magpie_01",
+    "name": "울지 않는 까치와 대숲 속 구렁이의 맹세",
+    "tier": 2,
+    "type": "folktale",
+    "hero_bias": "cls_eosa",
+    "route": [
+      "ND_05_CITY_CHUNGJUMOK",
+      "ND_05_TOWN_DANYANG",
+      "ND_05_STUPA_CHUNGJUGOGURYEOBI"
+    ],
+    "reward": {
+      "money": 22,
+      "knowledge_xp": {
+        "yu": 16
+      },
+      "item": "하회 목각 탈 부적"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_05_CITY_CHUNGJUMOK",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "해 질 녘 대숲에서 평소와 달리 까치 울음이 멈췄다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "npc:scholar:지나가는 선비",
+          "role_type": "npc",
+          "text": "낮에 새끼를 구하려다 구렁이를 쏘았소. 밤이 되면 종이 울린다 하오.",
+          "emotion": "sad",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "소문만 믿기엔 이르니 종루부터 함께 살펴볼게요.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_05_TOWN_DANYANG",
+        "lines": [
+          {
+            "who": "npc:elder:대숲 촌로",
+            "role_type": "npc",
+            "text": "옛사람들 말로는 은혜를 입은 짐승이 종을 울려 알린다고들 하오.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_05_STUPA_CHUNGJUGOGURYEOBI",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "종루 기둥을 따라 비늘 자국과 깃털이 엇갈려 있었다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_guard",
+            "text": "종루 앞을 지키며 경위를 확인한다",
+            "req": {},
+            "effects": {
+              "value": {
+                "uiri": 1
+              },
+              "flag": "choice:q_pms_magpie_01:c_guard",
+              "knowledge_xp": {
+                "yu": 12
+              },
+              "note": "현장을 지켜 선비를 보호하고 구렁이의 움직임을 확인했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            }
+          },
+          {
+            "id": "c_trace",
+            "text": "바닥의 흔적을 대조해 사건을 푼다",
+            "req": {
+              "knowledge": {
+                "sa": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "tamgu": 1
+              },
+              "flag": "choice:q_pms_magpie_01:c_trace",
+              "knowledge_xp": {
+                "sa": 12
+              },
+              "note": "흔적을 대조해 낮에 벌어진 다툼의 순서를 바로잡았다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "serious",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            },
+            "outro_lines": [
+              {
+                "who": "npc:scholar:지나가는 선비",
+                "role_type": "npc",
+                "text": "까치가 종을 울려 알렸다는 전설이 오늘에서야 이해되오.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_appease",
+            "text": "새끼의 안부를 전하며 화해를 청한다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_pms_magpie_01:c_appease",
+              "knowledge_xp": {
+                "bul": 10
+              },
+              "note": "생명을 아끼는 뜻으로 밤의 긴장을 누그러뜨렸다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_05_STUPA_CHUNGJUGOGURYEOBI",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "새벽빛이 스며들자 대숲의 정적이 풀렸다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:scholar:지나가는 선비",
+        "role_type": "npc",
+        "text": "은혜를 잊지 않겠소. 부적과 노자를 받으시오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_pms_magpie_02",
+    "name": "객사 종소리 세 번",
+    "tier": 2,
+    "type": "folktale",
+    "hero_bias": "cls_eosa",
+    "route": [
+      "ND_05_TOWN_DANYANG",
+      "ND_05_STUPA_CHUNGJUTAPPYEONGRICHILCHEUNGSEOKTAP",
+      "ND_05_CITY_CHUNGJUMOK"
+    ],
+    "reward": {
+      "money": 24,
+      "knowledge_xp": {
+        "sa": 16
+      },
+      "item": "오색 비단 매듭 노리개"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_05_TOWN_DANYANG",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "빗소리가 잦아든 객사에서 선비가 붓을 놓지 못한 채 떨고 있었다.",
+          "emotion": "sad",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "npc:scholar:과거 선비",
+          "role_type": "npc",
+          "text": "자정 종이 세 번 울리기 전에 무사할지 모르겠소.",
+          "emotion": "surprised",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "종각에 매달린 것이 무엇인지 먼저 확인해 볼게요.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_05_STUPA_CHUNGJUTAPPYEONGRICHILCHEUNGSEOKTAP",
+        "lines": [
+          {
+            "who": "npc:traveler:객사 지기",
+            "role_type": "npc",
+            "text": "첫 종이 울리자 까치 떼가 지붕 위로 몰려들었소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_05_CITY_CHUNGJUMOK",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "등불 아래 젖은 흙길과 종줄이 나란히 드러났다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_climb",
+            "text": "종각에 올라 종줄을 살핀다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_pms_magpie_02:c_climb",
+              "knowledge_xp": {
+                "sa": 12
+              },
+              "note": "직접 확인해 두려움의 실체를 가려냈다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            }
+          },
+          {
+            "id": "c_lantern",
+            "text": "등불을 밝히고 마주 앉는다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_pms_magpie_02:c_lantern",
+              "knowledge_xp": {
+                "yu": 10
+              },
+              "note": "어둠을 걷어 내고 선비의 마음을 다독였다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "서로 다치지 않고 마음을 푸는 길을 찾아볼게요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "이웃과 정을 나누는 쪽이 결국 살림에도 보탬이 돼요.",
+                "eosa": "원한을 키우기보다 화해와 도리를 세우는 것이 옳소.",
+                "dosa": "마음만 풀리면 밭도 길도 활짝 열리지."
+              }
+            }
+          },
+          {
+            "id": "c_record",
+            "text": "목격담을 적어 진위를 가린다",
+            "req": {
+              "knowledge": {
+                "yu": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "tamgu": 1
+              },
+              "flag": "choice:q_pms_magpie_02:c_record",
+              "knowledge_xp": {
+                "yu": 12
+              },
+              "note": "전언을 정리해 괴담의 과장을 걸러냈다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "serious",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_05_CITY_CHUNGJUMOK",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "동이 트자 객사 마당의 먹구름이 걷혔다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:scholar:과거 선비",
+        "role_type": "npc",
+        "text": "목숨을 건졌으니 노리개와 노자를 가져가시오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_kmd_plague_01",
+    "name": "탐라 흉년의 밤, 닫힌 포구와 쌀 구휼선(각색)",
+    "tier": 3,
+    "type": "folktale_warm",
+    "hero_bias": "cls_merchant",
+    "route": [
+      "ND_17_FORT_HWABUKJIN",
+      "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "ND_17_TOWN_JOCHEON"
+    ],
+    "reward": {
+      "money": 32,
+      "knowledge_xp": {
+        "sang": 20
+      },
+      "item": "오곡 곡식 주머니"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_17_FORT_HWABUKJIN",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "안개가 내려앉은 포구에서 굶주린 소식이 잇따랐다.",
+          "emotion": "sad",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "npc:official:제주 아전",
+          "role_type": "npc",
+          "text": "바닷길이 막혀 곡식이 모자라오. 곳간을 열지 않으면 버티기 어렵소.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "곳간 문을 열겠습니다. 사람이 살아야 장사도 이어져요.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+        "lines": [
+          {
+            "who": "npc:merchant:포구 객주",
+            "role_type": "npc",
+            "text": "값만 따지면 배를 띄우기 어렵소. 공문과 안전이 필요하오.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_17_TOWN_JOCHEON",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "조천 포구 앞바다에 쌀을 실은 배의 닻이 흔들렸다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_grain_buy",
+            "text": "엽전으로 쌀을 사서 푼다",
+            "req": {
+              "money": 10
+            },
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_kmd_plague_01:c_grain_buy",
+              "knowledge_xp": {
+                "sang": 14
+              },
+              "note": "사재를 털어 곡식을 구해 흉년의 고비를 넘겼다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "값과 셈을 분명히 해야 뒷말이 없어요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "남는 장사가 되려면 지금 바로 정산하는 편이 나아요.",
+                "eosa": "거래의 몫과 법도를 가려 정산하겠소.",
+                "dosa": "셈만 확실하면 판도 깔끔하게 정리되지."
+              }
+            },
+            "outro_lines": [
+              {
+                "who": "npc:official:제주 아전",
+                "role_type": "npc",
+                "text": "이 나눔은 훗날까지 두고두고 전해질 것이오.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_port_pass",
+            "text": "관아 허가를 받아 배를 들인다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_kmd_plague_01:c_port_pass",
+              "knowledge_xp": {
+                "sang": 12
+              },
+              "note": "절차를 갖추어 안전하게 곡식선을 들여왔다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            }
+          },
+          {
+            "id": "c_share_risk",
+            "text": "상단과 품삯을 나누어 띄운다",
+            "req": {},
+            "effects": {
+              "value": {
+                "uiri": 1
+              },
+              "flag": "choice:q_kmd_plague_01:c_share_risk",
+              "knowledge_xp": {
+                "sang": 12
+              },
+              "note": "위험을 나누어 뱃사람들과 함께 항로를 지켰다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "서로 다치지 않고 마음을 푸는 길을 찾아볼게요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "이웃과 정을 나누는 쪽이 결국 살림에도 보탬이 돼요.",
+                "eosa": "원한을 키우기보다 화해와 도리를 세우는 것이 옳소.",
+                "dosa": "마음만 풀리면 밭도 길도 활짝 열리지."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_17_TOWN_JOCHEON",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "새벽 포구에 밥 짓는 연기가 피어올랐다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:official:제주 아전",
+        "role_type": "npc",
+        "text": "정성에 보답해 곡식 주머니와 노자를 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_folk_lazy_ox_01",
+    "name": "쇠탈 쓴 게으름뱅이와 붉은 무 밭의 마지막 기회",
+    "tier": 2,
+    "type": "folktale",
+    "hero_bias": "cls_any",
+    "route": [
+      "ND_02_TOWN_YEOJU",
+      "ND_02_TOWN_ICHEON",
+      "ND_02_TOWN_ANSEONG"
+    ],
+    "reward": {
+      "money": 20,
+      "knowledge_xp": {
+        "nong": 16
+      },
+      "item": "짚신"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_02_TOWN_YEOJU",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "밭두렁에서 쇠탈을 쓴 사내가 옷자락을 물며 울먹였다.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "npc:elder:밭두렁 노인",
+          "role_type": "npc",
+          "text": "일하기 싫다던 소원이 탈이 되었소. 무를 먹어야 풀린다고들 하오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "무 한 뿌리 건네기 전에 마음부터 다잡아 볼게요.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_02_TOWN_ICHEON",
+        "lines": [
+          {
+            "who": "npc:traveler:장터 농부",
+            "role_type": "npc",
+            "text": "붉은 무 밭은 섣불리 건드리면 주인에게 혼쭐이 나구려.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_02_TOWN_ANSEONG",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "해 질 녘 밭가에 흙 묻은 붉은 무가 보였다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_radish_now",
+            "text": "무 한 뿌리를 건네 풀어 준다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_folk_lazy_ox_01:c_radish_now",
+              "knowledge_xp": {
+                "nong": 10
+              },
+              "note": "무를 건네 사내를 되돌리고 뉘우칠 기회를 주었다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            }
+          },
+          {
+            "id": "c_plow_first",
+            "text": "밭을 한 고랑 갈게 한 뒤 준다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_folk_lazy_ox_01:c_plow_first",
+              "knowledge_xp": {
+                "nong": 12
+              },
+              "note": "땀을 흘린 뒤에 무를 건네 게으름을 다잡았다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "서로 다치지 않고 마음을 푸는 길을 찾아볼게요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "이웃과 정을 나누는 쪽이 결국 살림에도 보탬이 돼요.",
+                "eosa": "원한을 키우기보다 화해와 도리를 세우는 것이 옳소.",
+                "dosa": "마음만 풀리면 밭도 길도 활짝 열리지."
+              }
+            }
+          },
+          {
+            "id": "c_pay_owner",
+            "text": "밭주인에게 값을 치르고 뽑는다",
+            "req": {
+              "money": 8
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_folk_lazy_ox_01:c_pay_owner",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "무 값을 치러 분쟁 없이 일을 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "값과 셈을 분명히 해야 뒷말이 없어요.",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "남는 장사가 되려면 지금 바로 정산하는 편이 나아요.",
+                "eosa": "거래의 몫과 법도를 가려 정산하겠소.",
+                "dosa": "셈만 확실하면 판도 깔끔하게 정리되지."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_02_TOWN_ANSEONG",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "탈이 벗겨지자 사내가 고개를 숙이고 흙을 털었다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:traveler:장터 농부",
+        "role_type": "npc",
+        "text": "고생했소. 짚신과 노자를 챙겨 가시오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  }
+]

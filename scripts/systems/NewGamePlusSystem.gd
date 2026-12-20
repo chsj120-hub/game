@@ -1,8 +1,8 @@
 class_name NewGamePlusSystem
 extends RefCounted
-## 제6장 완결·대도시 여정 마감 + 혼합형 다회차 계승(NG+):
+## 제6장 완결·거점 건물 여정 마감 + 혼합형 다회차 계승(NG+):
 ##  - 추억의 가보("추억의 ○○", legacy_<orig_id>) 생성 (퀘스트 충돌 0)
-##  - 업적·답사·발전도·지점 설립 기반 계승 점수 계산 및 7대 특전 해금
+##  - 업적·답사·발전도·지점 설립 기반 계승 점수 계산 및 8대 특전 해금
 ##  - user://ngplus_meta.json 영구 저장 · 타이틀 화면에서 새 회차 시작
 
 const META_PATH := "user://ngplus_meta.json"
@@ -15,6 +15,7 @@ const FALLBACK_PERKS := [
 	{"id": "ng_bond_charm", "name": "인연의 향낭", "cost": 15, "desc": "동료 친밀도 획득량이 +25% 증가합니다."},
 	{"id": "ng_trade_license", "name": "어용 상권 허가", "cost": 20, "desc": "상점 매입 −5%, 매도 +5% 교역 우대를 받습니다."},
 	{"id": "ng_heirloom_slot", "name": "추억의 가보 계승", "cost": 15, "desc": "이전 회차에서 남긴 '추억의 가보'를 지니고 시작합니다."},
+	{"id": "ng_homestead_deed", "name": "거점 터 인수", "cost": 20, "desc": "1장 끝에 거점을 세울 때 파견소 Lv.3(기와집 단계)으로 시작합니다. 거점은 새 회차마다 처음부터 다시 키웁니다."},
 ]
 
 
@@ -54,8 +55,8 @@ static func can_retire_here() -> String:
 	EventSystem.check_true_ending()
 	if bool(gs.flags.get("ng_retired", false)):
 		return "이미 이번 회차의 계승 정산을 완료했습니다."
-	if String(DataDB.get_row(gs.current_node).get("type", "")) != "city":
-		return "대도시(감영·유수부) 관아·주막에서만 여정을 마감하고 다음 회차로 넘길 수 있습니다."
+	if not OutpostSystem.at_home():
+		return "거점 건물에서만 여정을 마감하고 다음 회차로 넘길 수 있습니다."
 	if not (gs.ending_seen or bool(gs.flags.get("ch6_completed", false))):
 		return "제6장 진엔딩 또는 주요 장정을 완결한 뒤 여정을 마감할 수 있습니다."
 	return ""

@@ -11,6 +11,11 @@ extends RefCounted
 
 ## 이름이 정해진 NPC 전용 초상("역할:이름" → portraits/ 파일 이름). 없으면 역할 기본 초상
 const NAMED_NPC_PORTRAIT := {
+	"guide:만복": "npc_manbok",  # 박문수의 종복 (복순과 다른 얼굴)
+	"guide:솔이": "npc_soli",  # 전우치의 시중드는 소녀
+	"guide_boksun:복순": "npc_guide",  # 거점 상주 안내인(사람들과 이야기)
+	"guide_manbok:만복": "npc_manbok",
+	"guide_soli:솔이": "npc_soli",
 	"official:화성 서리": "npc_seori",
 	"official:승정원 승지": "npc_seungji",
 	"scholar:첨성대 관리": "npc_cheomseong_official",
@@ -287,7 +292,7 @@ static func _as_list(v) -> Array:
 
 
 # ---------------------------------------------------------------- 효과
-## effects 키: bond{동료id|"party":±} · knowledge_xp{} · money(±) · money_mult · give{} · take{} · flag(이름|!이름|[]) · reputation · recruit · rumor
+## effects 키: bond{동료id|"party":±} · knowledge_xp{} · money(±) · money_mult · give{} · take{} · flag(이름|!이름|[]) · reputation · recruit · rumor · homestead(true: 거점 건물 개설)
 ## 반환: {"money_mult": x} (이벤트 보상 배율처럼 호출한 쪽이 쓰는 값)
 static func apply_effects(fx: Dictionary) -> Dictionary:
 	var gs := GameState
@@ -325,6 +330,10 @@ static func apply_effects(fx: Dictionary) -> Dictionary:
 		for cid in ids:
 			if gs.companions.has(String(cid)):
 				CompanionSystem.add_bond(String(cid), int(bd[k]), "선택")
+	if bool(fx.get("homestead", false)):  # 1장 끝: 거점 건물을 세운다(OutpostSystem.open_home)
+		var he := OutpostSystem.open_home()
+		if he != "":
+			gs.note(he)
 	if fx.has("reputation"):
 		gs.note("명성 +%d" % gs.add_reputation(int(fx["reputation"]), gs.current_region))
 	for cid in _as_list(fx.get("recruit", [])):

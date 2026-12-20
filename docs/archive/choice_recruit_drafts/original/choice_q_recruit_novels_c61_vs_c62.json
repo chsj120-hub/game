@@ -1,0 +1,177 @@
+{
+  "event": "q_recruit_novels_c61_vs_c62",
+  "stage_node": "법주사 산길(군담·구운몽 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c61",
+      "role_type": "companion",
+      "text": "의리와 보검으로 역경을 가르는 기개야말로 난세의 방패요.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_sword_draw",
+        "anim": "strike_pose",
+        "follow_up": "유충렬이 검을 살핀다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "산길의 유충렬"
+      },
+      "scene_desc": "법주사",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_c62",
+      "role_type": "companion",
+      "text": "꿈과 지혜로 풍류를 꿰뚫는 안목이 있어야 먼 길도 흔들리지 않소.",
+      "emotion": "humorous",
+      "reaction": {
+        "sfx": "se_chime_bell",
+        "anim": "nod",
+        "follow_up": "양소유가 백유선을 든다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "계단의 양소유"
+      },
+      "scene_desc": "산문",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 분의 기상이 모두 빛나지만, 오늘은 한 분을 먼저 모시겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "미선택 측은 산사 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "주인공"
+      },
+      "scene_desc": "산길",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "고을의 안녕을 살피며 한 분과 먼저 손잡겠습니다.",
+        "eosa": "충절과 지략 중 먼저 받들 길을 정하겠소.",
+        "dosa": "보검이든 꿈결이든 시원한 쪽으로 가 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_yuchungryeol_c61",
+      "text": "유충렬과 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c61",
+        "rumor": "양소유의 구운몽 화두가 서원에 남는다",
+        "flag": "choice_recruit_c61"
+      },
+      "result": "유충렬을 영입하고, 양소유는 서원 화두로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c61",
+          "role_type": "companion",
+          "text": "좋소! 앞길을 열겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_sword_draw",
+            "anim": "nod",
+            "follow_up": "유충렬 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "유충렬"
+          },
+          "scene_desc": "산길",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c62",
+          "role_type": "companion",
+          "text": "서원 소식은 남겨 두었소.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "양소유 배웅."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "양소유"
+          },
+          "scene_desc": "계단",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(홍주목 거점)",
+      "fail_path": "산길이 험해도 능선을 따라 이동한다."
+    },
+    {
+      "id": "c_pick_yangsoyu_c62",
+      "text": "양소유와 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c62",
+        "rumor": "유충렬의 삼거리 전승이 고을에 남는다",
+        "flag": "choice_recruit_c62"
+      },
+      "result": "양소유를 영입하고, 유충렬은 고을 전승으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c62",
+          "role_type": "companion",
+          "text": "잘 고르셨소! 지혜로 풀어 봅시다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "양소유 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "양소유"
+          },
+          "scene_desc": "산길",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c61",
+          "role_type": "companion",
+          "text": "전승은 잊지 않겠소.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_sword_draw",
+            "anim": "nod",
+            "follow_up": "유충렬 인사."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "유충렬"
+          },
+          "scene_desc": "산문",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(충주목)",
+      "fail_path": "안개가 짙어도 법당 등불을 따른다."
+    }
+  ],
+  "summary_table": "c_pick_yuchungryeol_c61(영입 cp_c61, cp_c62 소문) | c_pick_yangsoyu_c62(영입 cp_c62, cp_c61 소문)"
+}

@@ -27,7 +27,7 @@ static func _open_townsfolk(host) -> void:
 	for r in TownsfolkSystem.people_here():
 		var role: Dictionary = r
 		var done = int(GameState.flags.get("talk:%s:%s" % [GameState.current_node, role["id"]], -1)) == GameState.day()
-		e.append({"text": String(role["name"]), "hint": "오늘 이야기 들음" if done else "", "icon": Assets.portrait("npc_" + String(role["id"])),
+		e.append({"text": String(role["name"]), "hint": "오늘 이야기 들음" if done else "", "icon": Assets.portrait(TownsfolkSystem.portrait_id(role)),
 			"cb": func(): TownsfolkSystem.talk(role)})
 	host.open_menu("사람들과 이야기", e)
 
@@ -156,7 +156,7 @@ static func _open_talk(host, fac: String) -> void:
 		var role: Dictionary = r
 		var done = int(GameState.flags.get("talk:%s:%s" % [GameState.current_node, role["id"]], -1)) == GameState.day()
 		cards.append({"text": String(role["name"]), "hint": "오늘 이야기 들음 — 소문·시세·길 귀띔" if done else "말을 걸면 소문·시세·길을 귀띔해 줍니다",
-			"icon": Assets.portrait("npc_" + String(role["id"])), "cb": func(): TownsfolkSystem.talk(role)})
+			"icon": Assets.portrait(TownsfolkSystem.portrait_id(role)), "cb": func(): TownsfolkSystem.talk(role)})
 	open_cards(host, "%s — 대화하기" % FacilitySystem.name_of(fac), cards, "이곳 사람들과 이야기를 나눕니다.")
 
 
@@ -194,6 +194,8 @@ static func snapshot(host, entry: Dictionary) -> void:
 static func _open_facility(host, fac: String) -> void:
 	host.fac_state = host.FacState.FACILITY
 	host.fac_current = fac
+	GameState.counters["open_facilities"] = int(GameState.counters.get("open_facilities", 0)) + 1  # 시설을 열어 본 적 있음(튜토리얼)
+	host._refresh_tutorial.call_deferred()
 	host.city.select(fac)  # 배경·사람을 시설 것으로
 	var cards = []
 	var tc := _talk_count(fac)
@@ -202,7 +204,7 @@ static func _open_facility(host, fac: String) -> void:
 	for a in FacilitySystem.actions(fac):
 		cards.append({"text": a["text"], "hint": a.get("hint", ""), "disabled": a.get("disabled", false), "icon": action_icon(fac, String(a["id"])),
 			"cb": host._facility_action.bind(fac, String(a["id"]))})
-	open_cards(host, "%s · %s" % [DataDB.display_name(GameState.current_node), FacilitySystem.name_of(fac)], cards, String(FacilitySystem.DESC.get(fac, "")))
+	open_cards(host, "%s · %s" % [DataDB.display_name(GameState.current_node), FacilitySystem.name_of(fac)], cards, OutpostSystem.building_desc() if fac == "homestead" else String(FacilitySystem.DESC.get(fac, "")))
 
 
 ## 행동 아이콘: 행동 id → 그림 (없으면 시설 그림, 그것도 없으면 물음표)
@@ -212,7 +214,7 @@ const ACTION_ICONS := {
 	"barracks": "act:party", "outpost": "ui:expedition", "give_gift": "act:gift", "city_perform": "act:perform", "promote": "fac:palace",
 	"heritage_pending": "fac:pagoda", "gwana_doc": "ui:quest", "takbon": "fac:books", "seasonal": "act:special", "retire_cycle": "fac:gate",
 	"caravan_upgrade": "ui:compass", "caravan_rivals": "ui:ledger","branch_setup": "fac:shop", "invest": "ui:ledger", "temple_rest": "act:rest", "blessing": "fac:pagoda",
-	"haewon": "act:meditate", "swap_horse": "act:rest", "fast_travel": "ui:map", "bath": "act:rest", "hwacheop": "ui:map",
+	"haewon": "act:meditate", "swap_horse": "act:rest", "fast_travel": "ui:map", "stash": "ui:ledger", "showcase": "fac:pagoda", "market_buy": "fac:market", "bath": "act:rest", "hwacheop": "ui:map",
 	"ferry": "ui:compass", "cure_all": "fac:yakbang", "drill": "fac:police", "drill_joint": "fac:police", "investigate": "act:search",
 	"palace_audience": "fac:palace", "palace_pray": "act:meditate", "gyujanggak_study": "fac:books", "gyujanggak_appraise": "act:search",
 	"open_codex": "ui:codex", "podocheong_drill": "fac:police", "podocheong_pardon": "fac:police", "merchant_rates": "ui:ledger",
@@ -280,6 +282,52 @@ static func open_menu_shell(host, title: String, intro := "") -> void:
 	host.open_menu(title, [{"text": (intro + "\n" if intro != "" else "") + "하고 싶은 일을 고르세요. 회색 카드는 지금은 할 수 없는 일입니다."}])
 
 
+## 거점 보관함: 맡기기(무게 제한 없음, 착용품 제외) / 꺼내기
+static func _open_stash(host) -> void:
+	var gs = GameState
+	OutpostSystem.stash_age()
+	var e := [{"text": "보관함 %d/%d종 — 맡기면 짐 무게에서 빠집니다. 상하는 음식은 맡겨 둔 날수만큼 신선도가 줄어 0이 되면 버려집니다." % [gs.stash.size(), OutpostSystem.stash_capacity()]}]
+	e.append({"text": "← 거점 건물", "cb": host._open_facility.bind("homestead"), "keep": true})
+	var ids: Array = gs.stash.keys()
+	ids.sort()
+	for id in ids:
+		var fr := "" if not gs.stash_fresh.has(id) else " (신선도 %d%%)" % int(round(float(gs.stash_fresh[id].get("fresh", 100.0))))
+		e.append({"text": "꺼내기 ▸ %s ×%d%s" % [DataDB.display_name(String(id)), int(gs.stash[id]), fr], "cb": _stash_do.bind(host, "take", String(id)), "keep": true})
+	var mine: Array = gs.inventory.keys()
+	mine.sort()
+	for id in mine:
+		var n := OutpostSystem.stashable(String(id))
+		if n > 0:
+			e.append({"text": "맡기기 ▸ %s ×%d" % [DataDB.display_name(String(id)), n], "cb": _stash_do.bind(host, "put", String(id)), "keep": true})
+	host.open_menu("보관함 — " + OutpostSystem.building_name(), e)
+
+
+static func _stash_do(host, kind: String, id: String) -> void:
+	var err: String = OutpostSystem.stash_put(id, 9999) if kind == "put" else OutpostSystem.stash_take(id, 9999)
+	if err != "":
+		GameState.note(err)
+	_open_stash(host)
+
+
+## 거점 진열실: 답사로 얻은 유물을 올린다(3점마다 명성)
+static func _open_showcase(host) -> void:
+	var gs = GameState
+	var e := [{"text": "진열실 %d/%d점 — 답사로 얻은 《답사록》을 올립니다(가방에서 빠지며, 도감·업적에는 영향 없음). 3점째마다 소문이 퍼져 명성을 얻고, 건물이 커지면 칸이 늘어납니다." % [gs.showcase.size(), OutpostSystem.showcase_slots()]}]
+	e.append({"text": "← 거점 건물", "cb": host._open_facility.bind("homestead"), "keep": true})
+	for id in gs.showcase:
+		e.append({"text": "거두기 ▸ %s" % DataDB.display_name(String(id)), "cb": _showcase_do.bind(host, "take", String(id)), "keep": true})
+	for id in OutpostSystem.showcase_candidates():
+		e.append({"text": "진열 ▸ %s" % DataDB.display_name(String(id)), "cb": _showcase_do.bind(host, "put", String(id)), "keep": true})
+	host.open_menu("진열실 — " + OutpostSystem.building_name(), e)
+
+
+static func _showcase_do(host, kind: String, id: String) -> void:
+	var err: String = OutpostSystem.showcase_put(id) if kind == "put" else OutpostSystem.showcase_take(id)
+	if err != "":
+		GameState.note(err)
+	_open_showcase(host)
+
+
 static func _facility_action(host, fac: String, aid: String) -> void:
 	host.fac_state = host.FacState.ACTION
 	var gs = GameState
@@ -319,14 +367,17 @@ static func _facility_action(host, fac: String, aid: String) -> void:
 			"save": gs.save_game()
 			"load":
 				gs.load_game()
-			"craft": host._open_craft(fac)
+			"craft": host._open_craft("jumak" if fac == "homestead" else fac)
+			"stash": _open_stash(host)
+			"showcase": _open_showcase(host)
+			"market_buy": host._open_shop("market")
 			"upgrade": host._open_upgrade()
 			"barracks": host._open_barracks()
 			"outpost": host._open_outpost(fac)
 			"drill_joint": err = FacilitySystem.drill_joint()
 			"trade": host._open_trade()
-			"shop": host._open_shop(fac)
-			"sell": host._open_sell(fac)
+			"shop": host._open_shop("jumak" if fac == "homestead" else fac)
+			"sell": host._open_sell("market" if fac == "homestead" else fac)
 			"invest": TradeSystem.invest_town()
 			"cure_all": gs.cure_field(gs.diseases())
 			"swap_horse": err = FacilitySystem.swap_horse()

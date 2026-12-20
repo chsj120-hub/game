@@ -1,0 +1,204 @@
+{
+  "event": "q_recruit_heroes_c65_vs_namsago",
+  "stage_node": "도성·영남 갈림길(장군·풍수 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c65",
+      "role_type": "companion",
+      "text": "군율과 기개로 난국을 가르는 힘이 있어야 백성이 안심하오.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_drum_hit",
+        "anim": "strike_pose",
+        "follow_up": "홍계월이 선다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "홍계월"
+      },
+      "scene_desc": "갈림길",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_namsago",
+      "role_type": "companion",
+      "text": "산천의 흐름과 때를 읽는 지혜가 있어야 먼 길도 어긋나지 않소.",
+      "emotion": "warm",
+      "reaction": {
+        "sfx": "se_chime_bell",
+        "anim": "nod",
+        "follow_up": "남사고가 선다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "남사고"
+      },
+      "scene_desc": "길목",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 분 다 큰 기둥이지만, 이번 여정에서는 한 분과 먼저 길을 열겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "미선택 측은 고을 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "주인공"
+      },
+      "scene_desc": "갈림길",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "길 위의 안전과 지혜를 살피며 한 분을 모시겠습니다.",
+        "eosa": "기강과 지맥 중 먼저 받들 인연을 가려 택하겠소.",
+        "dosa": "호령이든 비결이든 시원한 쪽으로 가 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_honggyewol_c65",
+      "text": "홍계월과 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c65",
+        "flag": "choice_recruit_c65",
+        "note": "남사고의 지맥 비결이 영남에 남는다"
+      },
+      "result": "홍계월을 영입하고, 남사고는 영남 비결로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c65",
+          "role_type": "companion",
+          "text": "좋소! 앞길을 열겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "nod",
+            "follow_up": "홍계월 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "홍계월"
+          },
+          "scene_desc": "갈림길",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_namsago",
+          "role_type": "companion",
+          "text": "영남 소식은 남겨 두었소.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "남사고 배웅."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "남사고"
+          },
+          "scene_desc": "길목",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(남한산성)",
+      "fail_path": "검문이 길어져도 문서 확인 후 이동한다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    },
+    {
+      "id": "c_pick_namsago",
+      "text": "남사고와 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_namsago",
+        "flag": "choice_recruit_namsago",
+        "note": "홍계월의 원수 전승이 도성에 남는다"
+      },
+      "result": "남사고를 영입하고, 홍계월은 도성 전승으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_namsago",
+          "role_type": "companion",
+          "text": "잘 고르셨소, 길을 짚어 드리리다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "남사고 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "남사고"
+          },
+          "scene_desc": "갈림길",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c65",
+          "role_type": "companion",
+          "text": "전승은 잊지 않겠소.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "nod",
+            "follow_up": "홍계월 인사."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "홍계월"
+          },
+          "scene_desc": "갈림길",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(경주부)",
+      "fail_path": "안개가 짙어도 등불을 따라 이동한다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    }
+  ],
+  "summary_table": "c_pick_honggyewol_c65(영입 cp_c65, cp_namsago 소문) | c_pick_namsago(영입 cp_namsago, cp_c65 소문) | trigger추정:DB미첨부근사치",
+  "trigger": {
+    "kind": "road",
+    "node_types": [
+      "station",
+      "fort",
+      "scenic"
+    ],
+    "regions": [],
+    "nodes": [],
+    "rank_min": 1,
+    "rank_max": 5,
+    "once": false,
+    "cooldown_days": 7,
+    "needs_flag": [],
+    "blocks_flag": []
+  },
+  "pair": {
+    "a": "cp_c65",
+    "b": "cp_namsago",
+    "declined_a_note": "홍계월의 원수 전승이 도성에 남는다",
+    "declined_b_note": "남사고의 지맥 비결이 영남에 남는다",
+    "reason": "대원수 군율과 산천 비결 중 이번 순행에서 먼저 받는 가호"
+  }
+}

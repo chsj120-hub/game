@@ -137,7 +137,7 @@ COSTUME = {
 }
 
 COMPANION_COSTUME = {
-    "착호갑사": "tiger_hunter", "정약용": "scholar", "문익점": "goryeo", "박지원": "scholar", "심마니": "laborer", "정도전": "royal_scholar",
+    "어영담": "military", "나대용": "military", "착호갑사": "tiger_hunter", "정약용": "scholar", "문익점": "goryeo", "박지원": "scholar", "심마니": "laborer", "정도전": "royal_scholar",
     "채제공": "civil_official", "김정희": "scholar", "신숙주": "royal_scholar", "장영실": "civil_official", "이천": "military", "김정호": "scholar",
     "이순신": "military", "남이": "military", "권율": "military", "황진이": "gisaeng", "안견": "scholar", "김홍도": "scholar",
     "신사임당": "noblewoman", "허준": "civil_official", "이제마": "scholar", "채규서": "civil_official", "정약종": "scholar",

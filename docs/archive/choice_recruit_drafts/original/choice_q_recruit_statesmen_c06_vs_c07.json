@@ -1,0 +1,177 @@
+{
+  "event": "q_recruit_statesmen_c06_vs_c07",
+  "stage_node": "도성 육조 거리(제도·통공 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c06",
+      "role_type": "companion",
+      "text": "법도와 기강이 바로 서야 백성이 안심하고 길을 걸을 수 있소.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_paper_rustle",
+        "anim": "nod",
+        "follow_up": "책첩을 정돈하는 정도전"
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "육조 거리 어귀"
+      },
+      "scene_desc": "도성 대로",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_c07",
+      "role_type": "companion",
+      "text": "물길이 트이고 장터가 열려야 나라 살림도 함께 숨을 쉬오.",
+      "emotion": "humorous",
+      "reaction": {
+        "sfx": "se_coin_clink",
+        "anim": "nod",
+        "follow_up": "윤음을 살피는 채제공"
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "시전 거리 입구"
+      },
+      "scene_desc": "도성 시전",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 경륜 모두 크지만, 이번 길에서는 한 분의 뜻을 먼저 받들겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "선택하지 않은 쪽은 도성 서고 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "거리 중앙의 주인공"
+      },
+      "scene_desc": "도성 대로",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "시전과 백성이 함께 살아나는 길, 오늘은 한 분과 먼저 가겠습니다.",
+        "eosa": "기강과 민생 중 먼저 세울 뜻을 가려 한 분을 모시겠소.",
+        "dosa": "규례든 통공이든 백성이 웃는 쪽으로 한 번 열어 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_jeongdojeon",
+      "text": "정도전의 기강과 제도를 따른다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c06",
+        "rumor": "채제공의 시전 통공 기록이 장터에 남는다",
+        "flag": "choice_recruit_c06"
+      },
+      "result": "정도전을 영입하고, 채제공은 장터 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c06",
+          "role_type": "companion",
+          "text": "고맙소. 흔들리지 않는 기강으로 여정을 받치리다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "정도전이 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "단정한 정도전"
+          },
+          "scene_desc": "육조 거리",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c07",
+          "role_type": "companion",
+          "text": "시전 소식은 남겨 두었으니 큰 장터에서 봅시다.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_coin_clink",
+            "anim": "nod",
+            "follow_up": "채제공이 미소 짓는다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "배웅하는 채제공"
+          },
+          "scene_desc": "시전 어귀",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(개성부 옛터)",
+      "fail_path": "검문이 길어져도 관아 문서를 확인한 뒤 안전하게 이동한다."
+    },
+    {
+      "id": "c_pick_chaejaegong",
+      "text": "채제공의 통공과 조율을 따른다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c07",
+        "rumor": "정도전의 경국 구상이 관아 서고에 남는다",
+        "flag": "choice_recruit_c07"
+      },
+      "result": "채제공을 영입하고, 정도전은 서고 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c07",
+          "role_type": "companion",
+          "text": "잘 고르셨소! 막힌 물길과 장터를 함께 풀어 봅시다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_coin_clink",
+            "anim": "nod",
+            "follow_up": "채제공이 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "여유로운 채제공"
+          },
+          "scene_desc": "시전 거리",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c06",
+          "role_type": "companion",
+          "text": "경국의 뜻은 기록에 남겼으니 부디 멀리 가시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "정도전이 목례한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "인사하는 정도전"
+          },
+          "scene_desc": "육조 거리",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(수원화성 거점)",
+      "fail_path": "시세가 흔들려도 객주 장부와 대조해 기본 거래를 이어 간다."
+    }
+  ],
+  "summary_table": "c_pick_jeongdojeon(영입 cp_c06, cp_c07 소문) | c_pick_chaejaegong(영입 cp_c07, cp_c06 소문)"
+}

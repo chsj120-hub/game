@@ -1,0 +1,203 @@
+{
+  "event": "q_recruit_final_c08_vs_c12",
+  "stage_node": "국토 답사 갈림길(금석·지도 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c08",
+      "role_type": "companion",
+      "text": "비바람에 닳은 비석의 글자를 살려야 이 땅의 기억이 이어지오.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_paper_rustle",
+        "anim": "nod",
+        "follow_up": "김정희가 붓을 든다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "김정희"
+      },
+      "scene_desc": "갈림길",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_c12",
+      "role_type": "companion",
+      "text": "산줄기와 물길을 발로 짚어 지도에 옮겨야 먼 길이 열리오.",
+      "emotion": "warm",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "strike_pose",
+        "follow_up": "김정호가 자를 든다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "김정호"
+      },
+      "scene_desc": "길목",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 분의 기록 모두 귀하지만, 오늘은 한 분과 먼저 길을 열겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_paper_rustle",
+        "anim": "sigh",
+        "follow_up": "미선택 측은 답사 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "주인공"
+      },
+      "scene_desc": "갈림길",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "길목과 유산의 가치를 살피며 한 분을 모시겠습니다.",
+        "eosa": "기록과 지리 중 먼저 받들 뜻을 가려 택하겠소.",
+        "dosa": "붓끝이든 지도가든 통쾌한 쪽으로 가 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_kimjeonghui_c08",
+      "text": "김정희와 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c08",
+        "flag": "choice_recruit_c08",
+        "note": "김정호의 대동여지도 소문이 역참에 남는다"
+      },
+      "result": "김정희를 영입하고, 김정호는 역참 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c08",
+          "role_type": "companion",
+          "text": "좋소, 함께 기록합시다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "김정희 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "김정희"
+          },
+          "scene_desc": "갈림길",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c12",
+          "role_type": "companion",
+          "text": "지도 소식은 남겨 두었소.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_foot_step",
+            "anim": "nod",
+            "follow_up": "김정호 배웅."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "김정호"
+          },
+          "scene_desc": "길목",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(대정현 유배지)",
+      "fail_path": "먹이 마르도 여백만 남기고 이동한다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    },
+    {
+      "id": "c_pick_kimjeongho_c12",
+      "text": "김정호와 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c12",
+        "flag": "choice_recruit_c12",
+        "note": "김정희의 세한도 일화가 서원에 남는다"
+      },
+      "result": "김정호를 영입하고, 김정희는 서원 일화로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c12",
+          "role_type": "companion",
+          "text": "잘 고르셨소, 길을 열겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_foot_step",
+            "anim": "nod",
+            "follow_up": "김정호 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "김정호"
+          },
+          "scene_desc": "갈림길",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c08",
+          "role_type": "companion",
+          "text": "일화는 잊지 마시오.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "김정희 인사."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "김정희"
+          },
+          "scene_desc": "갈림길",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(춘천부)",
+      "fail_path": "안개가 짙어도 등불을 따른다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    }
+  ],
+  "summary_table": "c_pick_kimjeonghui_c08(영입 cp_c08, cp_c12 소문) | c_pick_kimjeongho_c12(영입 cp_c12, cp_c08 소문) | trigger추정:DB미첨부근사치",
+  "trigger": {
+    "kind": "road",
+    "node_types": [
+      "station",
+      "fort",
+      "scenic"
+    ],
+    "regions": [],
+    "nodes": [],
+    "rank_min": 1,
+    "rank_max": 5,
+    "once": false,
+    "cooldown_days": 7,
+    "needs_flag": [],
+    "blocks_flag": []
+  },
+  "pair": {
+    "a": "cp_c08",
+    "b": "cp_c12",
+    "declined_a_note": "김정희의 세한도 일화가 서원에 남는다",
+    "declined_b_note": "김정호의 대동여지도 소문이 역참에 남는다"
+  }
+}

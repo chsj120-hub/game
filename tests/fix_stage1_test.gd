@@ -141,11 +141,11 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	var t0: String = main.city.title.text
-	gs.current_node = "ND_17_TOWN_JOCHEON"
+	gs.current_node = "ND_17_CITY_JEJUMOKJEJUEUPSEONG"  # 시작지(조천)가 아닌 곳으로 옮긴다
 	gs.inside_node = true
 	await process_frame
 	await process_frame
-	check(main.city.title.text != t0 and main.city.title.text == db.display_name("ND_17_TOWN_JOCHEON"), "H10 거점 화면 갱신: %s → %s" % [t0, main.city.title.text])
+	check(main.city.title.text != t0 and main.city.title.text == db.display_name("ND_17_CITY_JEJUMOKJEJUEUPSEONG"), "H10 거점 화면 갱신: %s → %s" % [t0, main.city.title.text])
 	check(main.city.get_child(main.city.get_child_count() - 1).get_global_rect().end.y <= 720.5, "H10 왼쪽 패널이 위 화면(720) 안")
 	print("[FIX1] 결과: ", "실패" if fail else "통과")
 	quit(1 if fail else 0)

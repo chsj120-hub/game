@@ -3,12 +3,12 @@ extends RefCounted
 ## 새 게임 초기 상태 (GameState 에서 분리).
 
 
-## 본편 주인공 (직업 → 인물). 시작 도시는 OutpostSystem.START_HOMES
+## 본편 주인공 (직업 → 인물). 시작 마을은 START_NODES, 거점 마을은 OutpostSystem.START_HOMES
 const HERO_NAMES := {"cls_merchant": "김만덕", "cls_eosa": "박문수", "cls_dosa": "전우치"}
 ## 본편 시작 소도시 (소도시에서 오프닝·기초 기능을 익힌 뒤 인근 대도시로 올라가는 2단 1장 흐름)
 ## 박문수: 진위현 치소(수원화성 남쪽 20리 직결 소읍) → 수원화성 → 용주사 → 한양
 ## 전우치: 영천(경주부 북서쪽 13.7리 직결 소읍) → 경주부 → 불국사 → 석굴암
-const START_NODES := {"cls_merchant": "ND_17_TOWN_SEOGWIPO", "cls_eosa": "ND_02_TOWN_JINWIHYEONCHISOPYEONGTAEK", "cls_dosa": "ND_09_TOWN_YEONGCHEON"}
+const START_NODES := {"cls_merchant": "ND_17_TOWN_JOCHEON", "cls_eosa": "ND_02_TOWN_JINWIHYEONCHISOPYEONGTAEK", "cls_dosa": "ND_09_TOWN_YEONGCHEON"}
 
 
 ## 시작하기에서 고른 주인공의 본편 시나리오(튜토리얼·메인 이야기·시작 도시를 묶은 것).
@@ -126,8 +126,11 @@ static func _reset_world(cls: String) -> void:
 	GameState.companion_active_skill = {}
 	GameState.tracked_quest_id = ""
 	GameState.caravan_level = 0
-	GameState.home_node = OutpostSystem.start_home(cls) if GameState.scenario_id == "" or GameState.scenario_id in HERO_SCENARIOS.values() else ""
+	GameState.home_node = ""  # 거점은 1장을 마친 뒤 메인 퀘스트로 세운다(OutpostSystem.open_home)
 	GameState.outpost_lv = 0
+	GameState.stash = {}
+	GameState.stash_fresh = {}
+	GameState.showcase = []
 	GameState.encounter_log = {}
 	GameState.dev_aid = {}
 	GameState.branches = {}

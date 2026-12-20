@@ -27,6 +27,8 @@ static func _fits(role: Dictionary, nid: String) -> bool:
 	var w: Dictionary = role.get("where", {})
 	if w.has("nodes") and not (nid in w["nodes"]):
 		return false
+	if w.has("flag") and not bool(GameState.flags.get(String(w["flag"]), false)):
+		return false  # 이야기가 진행돼야 나타나는 사람(예: 거점 건물이 열린 뒤의 안내인)
 	if w.has("types") and not (String(n.get("type", "")) in w["types"]):
 		return false
 	if w.has("regions") and not (String(n.get("region", "")) in w["regions"]):
@@ -65,6 +67,8 @@ static func people_here(nid: String = "") -> Array:
 static func fac_of(role: Dictionary, nid: String = "") -> String:
 	var n := DataDB.get_row(nid if nid != "" else GameState.current_node)
 	var facs: Array = n.get("facilities", [])
+	if String(role.get("id", "")).begins_with("guide_") and OutpostSystem.has_home() and (nid if nid != "" else GameState.current_node) == GameState.home_node:
+		return "homestead"  # 거점 안내인은 거점 건물 안에 있다
 	for f in role.get("where", {}).get("facilities", []):
 		if f in facs:
 			return String(f)
@@ -76,6 +80,11 @@ static func fac_of(role: Dictionary, nid: String = "") -> String:
 
 static func people_at(fac: String) -> Array:
 	return people_here().filter(func(r): return fac_of(r) == fac)
+
+
+## 목록 아이콘용 초상 id (이름이 정해진 인물은 전용 초상)
+static func portrait_id(role: Dictionary) -> String:
+	return String(DialogueSystem.NAMED_NPC_PORTRAIT.get("%s:%s" % [role["id"], role["name"]], "npc_" + String(role["id"])))
 
 
 static func speaker(role: Dictionary) -> String:

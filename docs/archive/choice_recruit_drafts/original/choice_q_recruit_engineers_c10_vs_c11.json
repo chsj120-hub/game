@@ -1,0 +1,177 @@
+{
+  "event": "q_recruit_engineers_c10_vs_c11",
+  "stage_node": "수원화성 공방 마당(공방 기술자 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c10",
+      "role_type": "companion",
+      "text": "톱니와 물시계 눈금부터 바로잡아야 성곽의 때가 맞소. 정밀한 손길이 필요하오.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_chime_bell",
+        "anim": "nod",
+        "follow_up": "장영실이 혼천의 모형을 들어 보인다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "공방 마당에서 톱니를 살피는 장영실"
+      },
+      "scene_desc": "성곽 아래 공방 뜰",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_c11",
+      "role_type": "companion",
+      "text": "활자 주조와 총통 시험이 먼저 아니겠소. 쇠를 달구는 뚝심이 있어야 성을 지키오.",
+      "emotion": "humorous",
+      "reaction": {
+        "sfx": "se_drum_hit",
+        "anim": "strike_pose",
+        "follow_up": "이천이 활자판을 두드려 보인다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "화로를 등진 이천"
+      },
+      "scene_desc": "대장간 옆 작업대",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 분 모두 나라의 보배지만, 이번 길에서는 한 분을 먼저 모셔야겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_paper_rustle",
+        "anim": "sigh",
+        "follow_up": "선택하지 않은 쪽은 관아 공방 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "공방 마당에서 고심하는 주인공"
+      },
+      "scene_desc": "공방 입구",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "부족한 소견이나마 이웃과 살림을 먼저 챙기겠습니다.",
+        "eosa": "공의와 법도를 세우기 위해 한 치 소홀함 없이 판단하겠소.",
+        "dosa": "얽매이지 말고 바람처럼 통쾌한 쪽으로 걸어 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_jangyeongsil",
+      "text": "장영실을 일행으로 맞는다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c10",
+        "rumor": "이천이 총통 시험 기록을 공방에 남긴다",
+        "flag": "choice_recruit_c10"
+      },
+      "result": "장영실을 영입하고, 이천은 공방 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c10",
+          "role_type": "companion",
+          "text": "고맙소! 별자리와 물길 계산으로 여정을 받쳐 드리겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "장영실이 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "장영실이 합류한다."
+          },
+          "scene_desc": "수원화성 공방 마당(공방 기술자 상성 분기)",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c11",
+          "role_type": "companion",
+          "text": "좋소, 쇠부리 소식은 기별하리다. 부디 잘 다녀오시오.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "shake_head",
+            "follow_up": "이천이 손을 든다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "이천이 손을 든다."
+          },
+          "scene_desc": "수원화성 공방 마당(공방 기술자 상성 분기)",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(한양 경조 공방)",
+      "fail_path": "톱니 조율이 늦어져도 여분의 눈금자로 무사히 길을 나선다."
+    },
+    {
+      "id": "c_pick_icheon",
+      "text": "이천을 일행으로 맞는다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c11",
+        "rumor": "장영실이 혼천의 도면을 관아에 남긴다",
+        "flag": "choice_recruit_c11"
+      },
+      "result": "이천을 영입하고, 장영실은 관아 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c11",
+          "role_type": "companion",
+          "text": "믿어 주셨구려! 활자와 병기 손질은 내게 맡기시오.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "nod",
+            "follow_up": "이천이 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "이천이 합류한다."
+          },
+          "scene_desc": "수원화성 공방 마당(공방 기술자 상성 분기)",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c10",
+          "role_type": "companion",
+          "text": "도면은 서고에 두었으니 필요할 때 찾으시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "장영실이 고개를 끄덕인다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "장영실이 고개를 끄덕인다."
+          },
+          "scene_desc": "수원화성 공방 마당(공방 기술자 상성 분기)",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(덕진진 포구)",
+      "fail_path": "시험 사격이 빗나가도 다음 고을에서 장약을 보완해 이어간다."
+    }
+  ],
+  "summary_table": "c_pick_jangyeongsil(영입 cp_c10, cp_c11 소문) | c_pick_icheon(영입 cp_c11, cp_c10 소문)"
+}

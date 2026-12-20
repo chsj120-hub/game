@@ -1,0 +1,177 @@
+{
+  "event": "q_recruit_spirits_gyeonhwon_vs_doseon",
+  "stage_node": "모악산 산문(호남 영령 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_gyeonhwon",
+      "role_type": "companion",
+      "text": "한을 풀고 나니 이제는 백성을 품는 패왕의 기세로 길을 열 때요.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_drum_hit",
+        "anim": "strike_pose",
+        "follow_up": "견훤의 기세가 산문을 울린다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "산문 앞에서 기세를 보이는 견훤"
+      },
+      "scene_desc": "모악산 산문 앞",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_doseon",
+      "role_type": "companion",
+      "text": "산천의 기맥을 다독여 숨은 길을 여는 지혜 또한 여정의 큰 힘이오.",
+      "emotion": "warm",
+      "reaction": {
+        "sfx": "se_chime_bell",
+        "anim": "nod",
+        "follow_up": "도선국사가 목판을 들어 보인다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "산천비기 목판을 살피는 도선국사"
+      },
+      "scene_desc": "산사 돌계단",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 분 모두 호남의 큰 뜻이지만, 이번 길에서는 한 분의 가호를 먼저 받겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "선택하지 않은 쪽은 산천 전승과 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "산문에서 결심하는 주인공"
+      },
+      "scene_desc": "산문 입구",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "부족한 소견이나마 이웃과 살림을 먼저 챙기겠습니다.",
+        "eosa": "공의와 법도를 세우기 위해 한 치 소홀함 없이 판단하겠소.",
+        "dosa": "얽매이지 말고 바람처럼 통쾌한 쪽으로 걸어 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_gyeonhwon",
+      "text": "견훤의 가호를 받는다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_gyeonhwon",
+        "rumor": "도선국사의 비보풍수 소문이 남도에 남는다",
+        "flag": "choice_recruit_gyeonhwon"
+      },
+      "result": "견훤을 영입하고, 도선국사는 남도 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_gyeonhwon",
+          "role_type": "companion",
+          "text": "좋소! 그 굳센 뜻에 걸맞게 앞길을 지켜 주리다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "nod",
+            "follow_up": "견훤이 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "견훤이 합류한다."
+          },
+          "scene_desc": "모악산 산문(호남 영령 상성 분기)",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_doseon",
+          "role_type": "companion",
+          "text": "땅의 기운은 남도에 두었으니 필요할 때 찾으시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "도선국사가 물러난다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "도선국사가 물러난다."
+          },
+          "scene_desc": "모악산 산문(호남 영령 상성 분기)",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(전주 전라감영)",
+      "fail_path": "기운이 거칠어져도 산문 향로 앞에서 숨을 고른 뒤 이동한다."
+    },
+    {
+      "id": "c_pick_doseon",
+      "text": "도선국사의 가호를 받는다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_doseon",
+        "rumor": "견훤의 완산주 전승이 고을에 전해진다",
+        "flag": "choice_recruit_doseon"
+      },
+      "result": "도선국사를 영입하고, 견훤은 고을 전승으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_doseon",
+          "role_type": "companion",
+          "text": "고맙소. 숨은 길과 산세의 맥을 밝혀 드리겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "도선국사가 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "도선국사가 합류한다."
+          },
+          "scene_desc": "모악산 산문(호남 영령 상성 분기)",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_gyeonhwon",
+          "role_type": "companion",
+          "text": "잘 가시오. 훗날 큰길에서 다시 마주하리다.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "shake_head",
+            "follow_up": "견훤이 미소 짓는다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "견훤이 미소 짓는다."
+          },
+          "scene_desc": "모악산 산문(호남 영령 상성 분기)",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(광양현 치소)",
+      "fail_path": "안개가 짙어도 해탈문 불빛을 따라 안전하게 내려간다."
+    }
+  ],
+  "summary_table": "c_pick_gyeonhwon(영입 cp_gyeonhwon, cp_doseon 소문) | c_pick_doseon(영입 cp_doseon, cp_gyeonhwon 소문)"
+}

@@ -1,0 +1,202 @@
+{
+  "event": "q_recruit_novels_c63_vs_c64",
+  "stage_node": "북방 산사 마당(선도·원혼 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c63",
+      "role_type": "companion",
+      "text": "시련 속에서도 품는 자비와 맑은 기운이 길을 지켜 주어요.",
+      "emotion": "warm",
+      "reaction": {
+        "sfx": "se_chime_bell",
+        "anim": "nod",
+        "follow_up": "숙향이 선다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "숙향"
+      },
+      "scene_desc": "산사",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_c64",
+      "role_type": "companion",
+      "text": "억울함을 밝히고 진실을 세우는 뜻 또한 이 땅의 기억이오.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_wind_chime",
+        "anim": "nod",
+        "follow_up": "장화가 선다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "장화"
+      },
+      "scene_desc": "마당",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 분 다 깊은 사연이 있지만, 오늘은 한 분과 먼저 길을 열겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "미선택 측은 북방 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "주인공"
+      },
+      "scene_desc": "마당",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "고을의 평안을 살피며 한 분과 먼저 손잡겠습니다.",
+        "eosa": "진실과 자비 중 먼저 받들 인연을 고르겠소.",
+        "dosa": "파랑새든 옥가락지든 마음이 가는 쪽으로 가 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_sukhyang_c63",
+      "text": "숙향과 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c63",
+        "flag": "choice_recruit_c63",
+        "note": "장화의 진실 이야기가 철산에 남는다"
+      },
+      "result": "숙향을 영입하고, 장화는 철산 이야기로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c63",
+          "role_type": "companion",
+          "text": "고마워요, 함께 가요.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "숙향 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "숙향"
+          },
+          "scene_desc": "산사",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c64",
+          "role_type": "companion",
+          "text": "철산 소식은 잊지 마시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_wind_chime",
+            "anim": "nod",
+            "follow_up": "장화 배웅."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "장화"
+          },
+          "scene_desc": "마당",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(안변도호부)",
+      "fail_path": "안개가 짙어도 산문 등불을 따른다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    },
+    {
+      "id": "c_pick_janghwa_c64",
+      "text": "장화와 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c64",
+        "flag": "choice_recruit_c64",
+        "note": "숙향의 파랑새 전설이 북청에 남는다"
+      },
+      "result": "장화를 영입하고, 숙향은 북청 전설로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c64",
+          "role_type": "companion",
+          "text": "잘 고르셨소, 함께하겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_wind_chime",
+            "anim": "nod",
+            "follow_up": "장화 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "장화"
+          },
+          "scene_desc": "산사",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c63",
+          "role_type": "companion",
+          "text": "북청의 기도는 남겨 둘게요.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "숙향 인사."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "숙향"
+          },
+          "scene_desc": "마당",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(철산 차련관)",
+      "fail_path": "바람이 불어도 법당 처마에서 정비한다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    }
+  ],
+  "summary_table": "c_pick_sukhyang_c63(영입 cp_c63, cp_c64 소문) | c_pick_janghwa_c64(영입 cp_c64, cp_c63 소문) | trigger추정:DB미첨부근사치",
+  "trigger": {
+    "kind": "node_enter",
+    "node_types": [
+      "shrine",
+      "temple"
+    ],
+    "regions": [],
+    "nodes": [],
+    "rank_min": 1,
+    "rank_max": 5,
+    "once": false,
+    "cooldown_days": 7,
+    "needs_flag": [],
+    "blocks_flag": []
+  },
+  "pair": {
+    "a": "cp_c63",
+    "b": "cp_c64",
+    "declined_a_note": "숙향의 파랑새 전설이 북청에 남는다",
+    "declined_b_note": "장화의 진실 이야기가 철산에 남는다"
+  }
+}

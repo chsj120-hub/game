@@ -27,6 +27,7 @@ var fac_state: int = FacState.CLOSED
 var fac_current: String = ""
 var game_mode: int = GameMode.TITLE
 var in_battle := false
+var tut_pointer: TutorialPointer
 var tut_panel: PanelContainer
 var tut_title: Label
 var tut_body: Label
@@ -47,6 +48,7 @@ var journal_modal: QuestJournalModal
 var board_modal: QuestBoardModal
 var title_view: TitleView
 var intro_view: IntroView
+var opening_seq: OpeningSequence
 var camp_view: CampView
 var map_button: Button        ## 하단 창 오른쪽 끝의 큰 [지도] 버튼
 var top_box: SubViewportContainer
@@ -139,6 +141,8 @@ func _ready() -> void:
 	overlay.add_child(toast_overlay)
 	intro_view = IntroView.new()
 	overlay.add_child(intro_view)
+	opening_seq = OpeningSequence.new()
+	overlay.add_child(opening_seq)
 	traveler = TravelController.new()
 	add_child(traveler)
 	field.traveler = traveler
@@ -327,9 +331,26 @@ func _play_opening() -> void:
 		d["bg"] = String(d.get("bg", gs.current_node))
 		d["title"] = String(d.get("title", sc.get("name", "")))
 		d["key"] = "opening:" + gs.scenario_id
-		if String(d.get("goal_note", "")) != "":
-			gs.note("【첫 목표】 " + String(d["goal_note"]))
-		gs.request_dialogue(d)
+		var goal_note := String(d.get("goal_note", ""))
+		if goal_note != "":
+			gs.note("【첫 목표】 " + goal_note)
+		var pro: Dictionary = main_ev.get("opening_prologue", {})
+		var goal_cb := func(_c = null) -> void:
+			if goal_note != "" and opening_seq != null:
+				var to_node := ""
+				var chs0: Array = main_ev.get("chapters", [])
+				if not chs0.is_empty() and not chs0[0].get("stages", []).is_empty():
+					to_node = String(chs0[0]["stages"][0].get("node", ""))
+				if to_node != "" and to_node != gs.current_node:
+					opening_seq.show_goal(DataDB.display_name(gs.current_node), DataDB.display_name(to_node), goal_note, _refresh_tutorial, gs.current_node, to_node)
+					return
+			_refresh_tutorial()
+		var talk := func() -> void:
+			gs.request_dialogue(d, goal_cb)
+		if not pro.is_empty() and opening_seq != null:
+			opening_seq.play(pro, talk)
+		else:
+			talk.call()
 		return
 	var here := DataDB.display_name(gs.current_node)
 	var hero := gs.hero_name if gs.hero_name != "" else "나그네"

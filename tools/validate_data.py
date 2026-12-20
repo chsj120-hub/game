@@ -577,6 +577,18 @@ for mn in S["mains"]:
 TUT = load("23_tutorial.json")
 tut_ids = {st["tutorial"] for st in TUT["steps"]}
 main_ids = {m["id"] for m in S["mains"]}
+for m in S["mains"]:  # 오프닝 프롤로그: 제목 카드 정보와 삽화·글이 있는 카드 3장
+    pro = m.get("opening_prologue")
+    if pro is None:
+        continue
+    for k in ("era", "place", "name"):
+        if not str(pro.get(k, "")).strip():
+            E(f"20 {m['id']}.opening_prologue.{k} 비어 있음")
+    if len(pro.get("cards", [])) < 1:
+        E(f"20 {m['id']}.opening_prologue 카드 없음")
+    for c in pro.get("cards", []):
+        if not str(c.get("illust", "")).startswith("ill_") or not str(c.get("text", "")).strip():
+            E(f"20 {m['id']}.opening_prologue 카드에 illust(ill_*)·text 필요")
 COUNTERS = {"open_facilities", "open_map", "buy", "sell", "craft", "unpack", "heritage", "battle_win", "trade_accept", "trade_done",
             "save", "event_stage", "gather", "camp", "donate", "commission_accept", "commission"}
 for sc in TUT["scenarios"]:
@@ -683,7 +695,7 @@ REQ_KEYS = {"rank", "money", "items", "knowledge", "party", "class", "flag", "vi
             "landmark_unlocked", "landmark_visited", "not_landmark_visited", "archetype_here", "has_archetype",
             "value", "job", "bond"}   # value=가치관 횟수, job=직능, bond=동료 친밀도
 FX_KEYS = {"knowledge_xp", "money", "money_mult", "give", "take", "flag", "reputation", "recruit", "rumor", "unlock_landmark",
-           "value", "note", "bond"}   # value=가치관 누적, note=알림 한 줄, bond=동료 친밀도(DialogueSystem.apply_effects)
+           "value", "note", "bond", "homestead"}   # value=가치관 누적, note=알림 한 줄, bond=동료 친밀도(DialogueSystem.apply_effects)
 NPC_ROLES = {"official", "monk", "elder", "soldier", "merchant", "shaman", "scholar", "fisher", "innkeeper", "traveler", "sejong_spirit"}
 NPC_ROLES |= {r["id"] for r in TOWNSFOLK.get("roles", []) if "id" in r}
 NPC_ROLES |= {p.stem[4:] for p in (ROOT / "assets" / "portraits").glob("npc_*.png")}

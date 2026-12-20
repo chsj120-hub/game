@@ -16,9 +16,9 @@ const FAC_BG := {
 	"yakbang": "yakbang", "hyeminseo": "yakbang", "yakryeongsi": "yakbang",
 	"temple": "temple",
 	"luxury": "market",
-	"yeokcham": "yeokcham",
+	"yeokcham": "yeokcham", "homestead": "inn",
 }
-const FAC_NPC := {"gwana": "npc_official", "jumak": "npc_innkeeper", "gaekju": "npc_merchant", "restaurant": "npc_innkeeper",
+const FAC_NPC := {"homestead": "npc_guide", "gwana": "npc_official", "jumak": "npc_innkeeper", "gaekju": "npc_merchant", "restaurant": "npc_innkeeper",
 	"market": "npc_merchant", "market5": "npc_merchant", "antique": "npc_merchant", "black_market": "npc_traveler",
 	"ferry": "npc_fisher", "yakbang": "npc_uinyeo", "hyeminseo": "npc_uinyeo", "yakryeongsi": "npc_uinyeo",
 	"temple": "npc_monk", "luxury": "npc_merchant", "bookstore": "npc_scholar", "hyanggyo": "npc_scholar", "yeokcham": "npc_soldier",
@@ -26,11 +26,11 @@ const FAC_NPC := {"gwana": "npc_official", "jumak": "npc_innkeeper", "gaekju": "
 	"gongbang": "npc_elder", "carpenter": "npc_elder", "bath": "npc_granny"}
 
 ## 왼쪽에 늘 두는 곳. 나머지 시설은 오른쪽 "가끔 가는 곳"
-const MAIN_FACS := ["jumak", "gaekju", "restaurant", "market", "market5", "luxury", "forge", "forge_basic", "yakbang", "gwana", "ferry", "yeokcham"]
+const MAIN_FACS := ["homestead", "jumak", "gaekju", "restaurant", "market", "market5", "luxury", "forge", "forge_basic", "yakbang", "gwana", "ferry", "yeokcham"]
 
 ## 목록 버튼 앞 건물 그림(ui/fac/). 없는 시설(나루·역참·목욕탕 등)은 글자만
 const FAC_ICON := {
-	"jumak": "jumak", "gaekju": "jumak", "restaurant": "jumak",
+	"jumak": "jumak", "gaekju": "jumak", "restaurant": "jumak", "homestead": "jumak",
 	"market": "market", "market5": "market",
 	"forge": "forge", "forge_basic": "forge", "gongbang": "forge", "luxury": "shop",
 	"yakbang": "yakbang", "hyeminseo": "yakbang", "yakryeongsi": "yakbang",
@@ -257,6 +257,10 @@ func refresh() -> void:
 			t = Assets.tex("res://assets/scenes/facility/%s.png" % FAC_BG[cur_fac])
 		who = String(FAC_NPC.get(cur_fac, ""))
 		plate_label = FacilitySystem.name_of(cur_fac)
+		if cur_fac == "homestead":  # 거점 건물: 주인공·성장 단계별 그림, 안내인이 맞이
+			var hs := String({"cls_merchant": "merchant", "cls_eosa": "eosa", "cls_dosa": "dosa"}.get(GameState.class_id, "merchant"))
+			t = Assets.tex("res://assets/scenes/facility/homestead_%s_%d.png" % [hs, OutpostSystem.building_stage()])
+			who = String({"merchant": "npc_guide", "eosa": "npc_manbok", "dosa": "npc_soli"}[hs])
 	if t == null:
 		t = DialogueSystem.background(nid)
 	bg.texture = t

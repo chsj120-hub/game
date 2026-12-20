@@ -39,15 +39,70 @@ func _run() -> void:
 	TS_ = load("res://scripts/systems/TradeSystem.gd")
 	main._new_game("cls_merchant")
 	await create_timer(0.3).timeout
-	check(gs.home_node == "ND_17_TOWN_SEOGWIPO", "상인 시작 거점은 서귀포")
+	check(gs.home_node == "", "처음에는 거점이 없다(1장 뒤 메인 퀘스트로 세움)")
 	var home := _find("gaekju")
 	var drill := _find("drill")
 	check(home != "" and drill != "", "객주·병영 노드 존재")
 	gs.money = 100000
+	# 1장 끝: 거점 건물 개설(효과 homestead)
+	gs.scenario_id = "sc_jeju_mandeok"  # 거점은 주인공 본편에서만 세운다
+	load("res://scripts/systems/DialogueSystem.gd").apply_effects({"homestead": true})
+	check(gs.home_node == "ND_17_TOWN_JOCHEON" and OS_.lv() == 1 and bool(gs.flags.get("homestead_open", false)), "homestead 효과: 상인 거점 조천·파견소 Lv.1")
+	gs.current_node = "ND_17_TOWN_JOCHEON"
+	check("homestead" in FS_.facilities_here() and FS_.facilities_here()[0] == "homestead", "거점 건물 시설이 조천 목록에 생김")
+	check(OS_.stash_put("itm_test_none", 1) != "", "없는 물건은 맡길 수 없음")
+	var some_id := ""
+	for k in gs.inventory.keys():
+		if OS_.stashable(String(k)) > 0:
+			some_id = String(k)
+			break
+	if some_id != "":
+		var q0: int = int(gs.inventory[some_id])
+		check(OS_.stash_put(some_id, 1) == "" and int(gs.stash.get(some_id, 0)) == 1, "보관함에 맡기기")
+		check(OS_.stash_take(some_id, 1) == "" and int(gs.inventory.get(some_id, 0)) == q0, "보관함에서 꺼내기")
+	var q: Dictionary = OS_.return_quote()
+	check(String(q["err"]) != "", "거점에 이미 있으면 귀환 불가: " + String(q["err"]))
+	gs.current_node = gs.home_node
+	# 개체 장비를 맡겼다 꺼내도 강화·접두 기록이 남는다
+	gs.inventory["eq_test#9"] = 1
+	gs.item_upgrades["eq_test#9"] = 3
+	check(OS_.stash_put("eq_test#9", 1) == "" and int(gs.item_upgrades.get("eq_test#9", 0)) == 3 and OS_.stash_take("eq_test#9", 1) == "" and int(gs.item_upgrades.get("eq_test#9", 0)) == 3, "보관함: 개체 장비 강화 기록 유지")
+	gs.inventory.erase("eq_test#9")
+	gs.item_upgrades.erase("eq_test#9")
+	gs.stash.erase("eq_test#9")
+	# 상하는 음식은 맡긴 날수만큼 신선도가 준다
+	var perish := ""
+	for it in root.get_node("/root/DataDB").table("04_food_staples.json", "foods"):
+		if bool(it.get("perishable", false)):
+			perish = String(it["id"])
+			break
+	if perish != "":
+			gs.add_item(perish, 2)
+			gs.freshness[perish] = 80.0
+			check(OS_.stash_put(perish, 2) == "" and gs.count(perish) == 0 and absf(OS_.stash_freshness(perish) - 80.0) < 0.1, "보관함: 상하는 음식 신선도 보관")
+			gs.minutes += 24 * 60 * 3
+			check(OS_.stash_freshness(perish) < 70.0, "보관함: 3일 뒤 신선도 감소(%.0f)" % OS_.stash_freshness(perish))
+			gs.minutes += 24 * 60 * 40
+			OS_.stash_age()
+			check(not gs.stash.has(perish), "보관함: 오래 두면 상해서 사라짐")
+	# 본편이 아닌 시나리오에서는 거점을 세울 수 없다
+	var keep_home: String = gs.home_node
+	gs.home_node = ""
+	gs.scenario_id = "sc_other_test"
+	check(OS_.open_home() != "" and gs.home_node == "", "주인공 본편이 아니면 거점을 세울 수 없음")
+	gs.scenario_id = "sc_jeju_mandeok"
+	gs.home_node = keep_home
+	# 여정 마감은 거점 건물에서만
+	gs.flags["ch6_completed"] = true
+	gs.ending_seen = true
+	check(load("res://scripts/systems/NewGamePlusSystem.gd").can_retire_here() == "", "여정 마감: 거점 건물에서 가능")
 	gs.current_node = home
-	check(OS_.set_home() != "" and gs.home_node == "ND_17_TOWN_SEOGWIPO", "거점은 바꿀 수 없음")
-	gs.home_node = ""  # 시작 거점이 없는 경우(시나리오·옛 세이브)
-	check(OS_.set_home() == "" and gs.home_node == home, "거점이 없으면 한 번 정할 수 있음")
+	check(load("res://scripts/systems/NewGamePlusSystem.gd").can_retire_here() != "", "여정 마감: 다른 고을(대도시 포함)에서는 불가")
+	gs.flags.erase("ch6_completed")
+	gs.ending_seen = false
+	gs.outpost_lv = 0
+	gs.flags.erase("homestead_open")
+	gs.home_node = home  # (이하 파견 검증용으로 거점을 객주 고을로 직접 둔다)
 	check(OS_.upgrade() == "" and OS_.lv() == 1, "파견소 Lv.1 건설")
 	# 동료 2명을 막사에
 	gs.companions = {"cp_a": {"star": 1, "dupes": 0, "captured": false, "tier": 2, "bond": 0}, "cp_b": {"star": 1, "dupes": 0, "captured": false, "tier": 2, "bond": 0}}
@@ -103,9 +158,9 @@ func _run() -> void:
 	check(m1 - gs.money == int(round(float(root.get_node("/root/Balance").town_dev_cost(0)) * (1.0 - aid))), "지원이 반영된 금액 지불")
 	check(not gs.dev_aid.has(home), "투자 후 지원 초기화")
 	# 도시별 전용 의뢰: 거점의 것만 열린다
-	for h in ["ND_17_TOWN_SEOGWIPO", "ND_09_CITY_GYEONGJUBU", "ND_02_CITY_SUWONHWASEONG"]:
+	for h in ["ND_17_TOWN_JOCHEON", "ND_09_TOWN_YEONGCHEON", "ND_02_TOWN_JINWIHYEONCHISOPYEONGTAEK", "ND_09_CITY_GYEONGJUBU", "ND_02_CITY_SUWONHWASEONG"]:
 		check(not OS_.city_job(h).is_empty(), "시작 거점 전용 의뢰 존재 " + h)
-	gs.home_node = "ND_17_TOWN_SEOGWIPO"
+	gs.home_node = "ND_17_TOWN_JOCHEON"
 	gs.current_node = gs.home_node
 	gs.barracks = ["cp_a"]
 	gs.party = []

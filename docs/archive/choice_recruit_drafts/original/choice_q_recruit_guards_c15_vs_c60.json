@@ -1,0 +1,177 @@
+{
+  "event": "q_recruit_guards_c15_vs_c60",
+  "stage_node": "성곽 수문 앞(수성·영웅 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c15",
+      "role_type": "companion",
+      "text": "성벽과 진형을 지키는 신중함이 있어야 대군 앞에서도 무너지지 않소.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_drum_hit",
+        "anim": "nod",
+        "follow_up": "권율이 지휘봉을 고쳐 쥔다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "성벽 위의 권율"
+      },
+      "scene_desc": "수문 앞",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_c60",
+      "role_type": "companion",
+      "text": "의리와 칼날로 막힌 길을 뚫어 내는 기개 또한 난세의 등불이오.",
+      "emotion": "humorous",
+      "reaction": {
+        "sfx": "se_sword_draw",
+        "anim": "strike_pose",
+        "follow_up": "조웅이 보검을 살핀다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "수문 앞의 조웅"
+      },
+      "scene_desc": "성문 계단",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 기개 모두 든든하지만, 이번 길에서는 한 분을 먼저 모시겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "선택하지 않은 쪽은 성곽 수비 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "성문 앞에서 결심하는 주인공"
+      },
+      "scene_desc": "성곽 마당",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "백성과 짐을 지키는 그 마음, 오늘은 한 분과 먼저 손잡겠습니다.",
+        "eosa": "군율과 의리 중 어느 하나도 가볍지 않으나, 먼저 받들 길을 정하겠소.",
+        "dosa": "수성이든 돌파든 시원하게 풀릴 쪽으로 한 번 가 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_kwonyul",
+      "text": "권율의 수성 지략을 따른다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c15",
+        "rumor": "조웅의 무예 전승이 북방 봉수에 전해진다",
+        "flag": "choice_recruit_c15"
+      },
+      "result": "권율을 영입하고, 조웅은 북방 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c15",
+          "role_type": "companion",
+          "text": "좋소. 흔들리지 않는 진형으로 일행을 지키리다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "nod",
+            "follow_up": "권율이 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "든든한 권율"
+          },
+          "scene_desc": "성문 앞",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c60",
+          "role_type": "companion",
+          "text": "북방 길목은 내가 지켜 볼 테니 무사히 나아가시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_sword_draw",
+            "anim": "nod",
+            "follow_up": "조웅이 목례한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "배웅하는 조웅"
+          },
+          "scene_desc": "성곽 계단",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(행주산성 거점)",
+      "fail_path": "성문 점검이 길어져도 보초 교대 후 안전하게 이동한다."
+    },
+    {
+      "id": "c_pick_joung",
+      "text": "조웅의 의협 기개를 따른다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c60",
+        "rumor": "권율의 행주 수성 기록이 관아에 남는다",
+        "flag": "choice_recruit_c60"
+      },
+      "result": "조웅을 영입하고, 권율은 관아 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c60",
+          "role_type": "companion",
+          "text": "잘 고르셨소! 앞을 가로막는 것은 내 검으로 열겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_sword_draw",
+            "anim": "nod",
+            "follow_up": "조웅이 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "당당한 조웅"
+          },
+          "scene_desc": "성문 앞",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c15",
+          "role_type": "companion",
+          "text": "수성 기록은 남겨 두었으니 요긴할 때 쓰시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "nod",
+            "follow_up": "권율이 고개를 끄덕인다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "인사하는 권율"
+          },
+          "scene_desc": "성곽 마당",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(철원 삼부연)",
+      "fail_path": "바람이 거세져도 수문 옆 초소에서 숨을 고른 뒤 떠난다."
+    }
+  ],
+  "summary_table": "c_pick_kwonyul(영입 cp_c15, cp_c60 소문) | c_pick_joung(영입 cp_c60, cp_c15 소문)"
+}

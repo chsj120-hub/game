@@ -181,7 +181,7 @@ static func add_companion(cid: String, captured: bool) -> void:
 
 static func can_use_barracks() -> bool:
 	var n := GameState.current_node
-	return DataDB.node_has(n, "gaekju") or DataDB.node_has(n, "jumak") or DataDB.node_has(n, "drill")
+	return OutpostSystem.at_home() or DataDB.node_has(n, "gaekju") or DataDB.node_has(n, "jumak") or DataDB.node_has(n, "drill")
 
 
 ## 파티 ↔ 막사 이동 (객주·주막에서만)

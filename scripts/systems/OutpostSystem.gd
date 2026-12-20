@@ -10,11 +10,10 @@ const SLOTS := [0, 1, 1, 2, 2, 3]                        ## 레벨별 동시 파
 const XP_MULT := [0.0, 1.0, 1.15, 1.3, 1.5, 1.75]        ## 레벨별 경험치·보상 배율
 const LEVEL_DEV := [0, 0, 1, 2, 3, 4]                    ## 목표 레벨에 필요한 거점 도시 발전도 (마을이 커야 파견소도 커진다)
 const CITY_JOB_VALUE := 1.3                              ## 전용 의뢰 물자: 낸 수당의 1.3배 값어치
-const HOME_COST := 200                                   ## 거점 삼기 (시작 거점이 없는 시나리오·옛 세이브만)
 const PERIODS := {7: {"name": "일주일", "mult": 1.0, "fee_mult": 1.0, "bond": 2}, 30: {"name": "한 달", "mult": 1.25, "fee_mult": 0.9, "bond": 6}}
 
-## 클래스별 시작 거점 (파견소는 짓기 전). 상인=서귀포 · 도사=경주 · 어사=수원화성
-const START_HOMES := {"cls_merchant": "ND_17_TOWN_SEOGWIPO", "cls_dosa": "ND_09_CITY_GYEONGJUBU", "cls_eosa": "ND_02_CITY_SUWONHWASEONG"}
+## 클래스별 거점 마을 (1장 뒤 open_home 으로 연다). 상인=조천 · 도사=영천 · 어사=진위현
+const START_HOMES := {"cls_merchant": "ND_17_TOWN_JOCHEON", "cls_dosa": "ND_09_TOWN_YEONGCHEON", "cls_eosa": "ND_02_TOWN_JINWIHYEONCHISOPYEONGTAEK"}
 const AID_PER_DAY := 0.01    ## 발전 지원: 하루당 다음 단계 요건(엽전·도 명성)의 1%를 채움 (7일 7% · 30일 37.5%)
 const AID_FEE_RATE := 0.004   ## 발전 지원 수당: 하루당 다음 단계 엽전 비용의 0.4% (30일 약 11%) — 큰 도시일수록 수당도 커서 후반에 공짜가 되지 않게
 const AID_CAP := 0.5         ## 한 단계에 지원으로 채울 수 있는 상한(절반) — 나머지는 직접 내야 함
@@ -70,7 +69,7 @@ static func active_count() -> int:
 
 static func menu_hint() -> String:
 	if not has_home():
-		return "거점을 삼으면 동료를 파견할 수 있습니다"
+		return "1장을 마치면 거점이 열립니다(주인공 본편 전용)"
 	if lv() <= 0:
 		return "거점 %s · 파견소 미건설" % home_name()
 	return "거점 %s · Lv.%d · 파견 %d/%d" % [home_name(), lv(), active_count(), slots()]
@@ -119,18 +118,246 @@ static func upgrade_block() -> String:
 	return ""
 
 
-# ---------------------------------------------------------------- 거점·건물
-static func set_home() -> String:
+# ---------------------------------------------------------------- 거점 건물(돌아올 집)
+## 1장을 마치면 메인 퀘스트가 open_home() 으로 연다. 시작 고을(START_HOMES)에 고정, 보관함·진열실·귀환·파견소를 한곳에 모은다.
+const BUILDING_NAMES := {"cls_merchant": "만덕 객주", "cls_eosa": "암행어사 처소", "cls_dosa": "도사 암자"}
+const STASH_BASE := 30        ## 보관함 칸(종류 수) — 무게 제한은 없고 파견소 레벨마다 늘어난다
+const STASH_PER_LV := 20
+const SHOWCASE_BASE := 3      ## 진열실 칸 = 3 + 3×건물 단계(1~3)
+const SHOWCASE_MILESTONE_REP := 5  ## 진열 3·6·9·12점째마다 명성 (점수×5)
+
+
+static func building_name() -> String:
+	return String(BUILDING_NAMES.get(GameState.class_id, "거점 건물"))
+
+
+## 건물 그림 단계: 초가(파견소 Lv.0~2) · 기와(3~4) · 큰 건물(5)
+static func building_stage() -> int:
+	var l := lv()
+	return 1 if l <= 2 else (2 if l <= 4 else 3)
+
+
+static func building_desc() -> String:
+	match GameState.class_id:
+		"cls_eosa": return "현청 별채에 차린 어사의 처소. 문서고와 서안이 있고, 마을이 커지면 곡간·마구간·사랑채가 딸려 오가는 길의 보고를 받는다."
+		"cls_dosa": return "산신각 옆 초막에서 시작한 도사의 암자. 부적과 약초 향이 배어 있고, 커지면 사당·약초원·객방이 딸린다."
+	return "포구 곁에 차린 만덕 객주. 창고와 장부가 있고, 커지면 상단 본부로 곳간·마방·객방이 늘어선다."
+
+
+## 메인 퀘스트(1장 끝)로만 거점을 세운다 — 주인공 본편 시나리오에서만(새 주인공이 생기면 그 메인 시나리오에 같은 단계를 넣는다).
+## 이미 있으면 아무 일도 없다. 파견소 Lv.1 은 선물로 지어 주고, 새 회차 특전 '거점 터 인수'가 있으면 Lv.3(기와집)으로 시작한다.
+static func open_home() -> String:
 	var gs := GameState
 	if has_home():
-		return "거점은 바꿀 수 없습니다"
-	if not (DataDB.node_has(gs.current_node, "gaekju") or DataDB.node_has(gs.current_node, "jumak")):
-		return "객주나 주막이 있는 고을에서만 거점을 삼을 수 있습니다"
-	if not gs.spend_money(HOME_COST):
-		return "비용(%d냥) 부족" % HOME_COST
-	gs.home_node = gs.current_node
-	gs.note("【거점 설정】 거점을 %s(으)로 삼았습니다 (-%d냥)" % [home_name(), HOME_COST])
+		return ""
+	if not (gs.scenario_id in NewGameSetup.HERO_SCENARIOS.values()):
+		return "주인공 본편에서만 거점을 세울 수 있습니다"
+	var h := start_home(gs.class_id)
+	if h == "":
+		return "시작 거점을 정할 수 없습니다"
+	gs.home_node = h
+	gs.outpost_lv = maxi(gs.outpost_lv, 3 if "ng_homestead_deed" in gs.ng_perks else 1)
+	gs.flags["homestead_open"] = true
+	gs.note("【%s】 %s에 거점을 세웠습니다. 쉬고·맡기고·파견을 보내는 돌아올 집입니다." % [building_name(), DataDB.display_name(h)])
 	gs.stats_changed.emit()
+	return ""
+
+
+## ---- 보관함 (id -> qty, 장비 포함·무게 없음·종류 수 제한)
+static func stash_capacity() -> int:
+	return STASH_BASE + STASH_PER_LV * lv()
+
+
+static func stashable(id: String) -> int:
+	var gs := GameState
+	var worn: int = gs.equipped.values().count(id)
+	return maxi(0, int(gs.inventory.get(id, 0)) - worn)
+
+
+## 맡긴 동안에도 상하는 물건은 날짜로 상한다: 맡긴 날부터 하루에 신선도가 (노드 이동 1회 감소량)만큼 줄고, 0 이 되면 폐기
+static func _stash_loss_per_day() -> float:
+	var loss := float(DataDB.overview.get("survival", {}).get("freshness_loss_per_node", 5.0))
+	loss *= 1.0 + GameState.life_effect("nong", "freshness_decay") + float(GameState.buff_totals().get("food_decay", 0.0))
+	return maxf(0.5, loss)
+
+
+## 보관함 안 상하는 물건의 지금 신선도를 날짜만큼 깎아 반영한다(열 때·맡길 때·꺼낼 때 호출)
+static func stash_age() -> void:
+	var gs := GameState
+	var today: int = gs.day()
+	for id in gs.stash_fresh.keys():
+		if not gs.stash.has(id):
+			gs.stash_fresh.erase(id)
+			continue
+		var rec: Dictionary = gs.stash_fresh[id]
+		var days: int = today - int(rec.get("day", today))
+		if days <= 0:
+			continue
+		rec["fresh"] = float(rec.get("fresh", 100.0)) - days * _stash_loss_per_day()
+		rec["day"] = today
+		if float(rec["fresh"]) <= 0.0:
+			gs.note("보관함의 %s 이(가) 상해 버렸습니다(신선도 0%%)." % DataDB.display_name(String(id)))
+			gs.stash.erase(id)
+			gs.stash_fresh.erase(id)
+
+
+static func stash_freshness(id: String) -> float:
+	stash_age()
+	return float(GameState.stash_fresh.get(id, {}).get("fresh", 100.0))
+
+
+static func stash_put(id: String, qty: int) -> String:
+	var gs := GameState
+	if not at_home():
+		return "거점 건물에서만 맡길 수 있습니다"
+	stash_age()
+	var n := mini(qty, stashable(id))
+	if n <= 0:
+		return "맡길 수 있는 것이 없습니다(착용 중인 것은 제외)"
+	if not gs.stash.has(id) and gs.stash.size() >= stash_capacity():
+		return "보관함이 가득 찼습니다 (%d/%d종) — 파견소를 키우면 칸이 늘어납니다" % [gs.stash.size(), stash_capacity()]
+	# 강화·접두·품질 기록(개체 장비 포함)은 지우지 않고 그대로 둔 채 수량만 옮긴다
+	var had_stash := int(gs.stash.get(id, 0))
+	if gs._perishable(id):
+		var f_in := float(gs.freshness.get(id, 100.0))
+		var f_old := float(gs.stash_fresh.get(id, {}).get("fresh", 100.0))
+		gs.stash_fresh[id] = {"fresh": (f_old * had_stash + f_in * n) / float(had_stash + n), "day": gs.day()}
+	gs.inventory[id] = int(gs.inventory[id]) - n
+	if int(gs.inventory[id]) <= 0:
+		gs.inventory.erase(id)
+		gs.freshness.erase(id)
+	gs.stash[id] = had_stash + n
+	gs.stats_changed.emit()
+	return ""
+
+
+static func stash_take(id: String, qty: int) -> String:
+	var gs := GameState
+	if not at_home():
+		return "거점 건물에서만 꺼낼 수 있습니다"
+	stash_age()
+	var n := mini(qty, int(gs.stash.get(id, 0)))
+	if n <= 0:
+		return "보관함에 없습니다"
+	var f_out := float(gs.stash_fresh.get(id, {}).get("fresh", 100.0))
+	var had := gs.count(id)
+	gs.stash[id] = int(gs.stash[id]) - n
+	if int(gs.stash[id]) <= 0:
+		gs.stash.erase(id)
+		gs.stash_fresh.erase(id)
+	gs.inventory[id] = had + n
+	if gs._perishable(id):  # 가진 것과 꺼낸 것의 신선도를 수량 가중 평균
+		gs.freshness[id] = (float(gs.freshness.get(id, 100.0)) * had + f_out * n) / float(had + n)
+	gs.stats_changed.emit()
+	return ""
+
+
+## ---- 진열실 (답사로 얻은 《답사록》만 — 진열하면 가방에서 빠지지만 도감·업적·진엔딩 조건에는 영향이 없다)
+static func showcase_slots() -> int:
+	return SHOWCASE_BASE + 3 * building_stage()
+
+
+static func _relic_ids() -> Dictionary:
+	var out := {}
+	for h in DataDB.heritage_list():
+		var r := String(h.get("reward", ""))
+		if r.begins_with("rec_") and DataDB.get_row(r).size() > 0:  # 《답사록》만: 도감은 답사 기록(heritage_state)으로 세므로 영향 없음
+			out[r] = true
+	return out
+
+
+## 지금 진열할 수 있는 유물(가진 것 + 보관함, 이미 진열한 것 제외)
+static func showcase_candidates() -> Array:
+	var gs := GameState
+	var rel := _relic_ids()
+	var out := []
+	for id in rel.keys():
+		if gs.showcase.has(id):
+			continue
+		if int(gs.inventory.get(id, 0)) > 0 or int(gs.stash.get(id, 0)) > 0:
+			out.append(String(id))
+	return out
+
+
+static func showcase_put(id: String) -> String:
+	var gs := GameState
+	if not at_home():
+		return "거점 건물에서만 진열할 수 있습니다"
+	if gs.showcase.has(id):
+		return "이미 진열했습니다"
+	if gs.showcase.size() >= showcase_slots():
+		return "진열실이 가득 찼습니다 (%d/%d) — 건물이 커지면 칸이 늘어납니다" % [gs.showcase.size(), showcase_slots()]
+	if int(gs.inventory.get(id, 0)) > 0 and stashable(id) > 0:
+		gs.remove_item(id, 1)
+	elif int(gs.stash.get(id, 0)) > 0:
+		stash_take(id, 1)
+		gs.remove_item(id, 1)
+	else:
+		return "진열할 유물이 없습니다"
+	gs.showcase.append(id)
+	var n := gs.showcase.size()
+	gs.note("【진열】 %s을(를) 진열실에 놓았습니다 (%d/%d)" % [DataDB.display_name(id), n, showcase_slots()])
+	if n % 3 == 0 and not gs.flags.has("showcase_bonus_%d" % n):
+		gs.flags["showcase_bonus_%d" % n] = true
+		gs.note("진열품이 %d점이 되자 소문이 퍼집니다. 명성 +%d" % [n, gs.add_reputation(SHOWCASE_MILESTONE_REP * n, gs.current_region)])
+	gs.stats_changed.emit()
+	return ""
+
+
+static func showcase_take(id: String) -> String:
+	var gs := GameState
+	if not at_home():
+		return "거점 건물에서만 거둘 수 있습니다"
+	if not gs.showcase.has(id):
+		return "진열하지 않은 유물입니다"
+	gs.showcase.erase(id)
+	gs.add_item(id, 1)
+	gs.stats_changed.emit()
+	return ""
+
+
+## ---- 귀환 (역참 쾌속 이동과 같은 공식: 거리(리)에 비례해 엽전·시간을 쓰고 도착, 경유 이벤트 생략, 뱃길은 불가)
+static func return_quote() -> Dictionary:
+	var gs := GameState
+	if not has_home():
+		return {"err": "아직 거점이 없습니다"}
+	if gs.current_node == gs.home_node and not gs.in_field():
+		return {"err": "이미 거점입니다"}
+	var legs := TravelSystem.find_path(gs.current_node, gs.home_node)
+	if legs.is_empty():
+		return {"err": "거점으로 가는 길을 찾지 못했습니다"}
+	var fare := 0  # 뱃길은 뱃삯을 더 낸다(섬에 거점이 있는 만덕도 돌아올 수 있게). 풍랑 땐 불가
+	for l in legs:
+		if String(l["kind"]) == "ferry":
+			if gs.weather == "storm":
+				return {"err": "풍랑으로 뱃길이 끊겨 귀환할 수 없습니다"}
+			fare += int(l.get("fare", 0))
+	var cfg: Dictionary = DataDB.overview.get("movement", {}).get("station_fast_travel", {})
+	var li := TravelSystem.path_li(legs)
+	var cost := int(ceil(li * float(cfg.get("money_per_li", 0.4)) * maxf(0.2, 1.0 - Balance.dev_benefit("fast_travel_discount", gs.current_node))))
+	cost += fare
+	var minutes := int(TravelSystem.eta_minutes(legs) * float(cfg.get("time_ratio", 0.3)))
+	return {"err": "", "li": li, "cost": cost, "minutes": minutes}
+
+
+static func return_hint() -> String:
+	var q := return_quote()
+	if String(q["err"]) != "":
+		return String(q["err"])
+	return "%.0f리 · %d냥 · 약 %d시간" % [float(q["li"]), int(q["cost"]), int(ceil(float(q["minutes"]) / 60.0))]
+
+
+static func return_home() -> String:
+	var gs := GameState
+	var q := return_quote()
+	if String(q["err"]) != "":
+		return String(q["err"])
+	if not gs.spend_money(int(q["cost"])):
+		return "귀환 노잣돈 부족 (%d냥)" % int(q["cost"])
+	gs.advance_minutes(int(q["minutes"]))
+	gs.fatigue = minf(100.0, gs.fatigue + float(q["li"]) * 0.05)
+	TravelSystem.arrive(gs.home_node, true)
+	gs.note("거점 %s(으)로 귀환했습니다 (%.0f리 · −%d냥)" % [home_name(), float(q["li"]), int(q["cost"])])
 	return ""
 
 

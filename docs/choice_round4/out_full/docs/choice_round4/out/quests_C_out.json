@@ -1,0 +1,3867 @@
+[
+  {
+    "quest": "q_folk_dallaegang",
+    "name": "충주 달래강의 애달픈 남매 전설",
+    "tier": 2,
+    "type": "folktale",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_05_STATION_GAHEUNGYEOK",
+      "ND_05_CITY_CHUNGJUMOK",
+      "ND_05_CITY_CHUNGJUMOK"
+    ],
+    "reward": {
+      "money": 350,
+      "knowledge_xp": {
+        "sa": 20
+      },
+      "item": "food_jocheong"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_05_STATION_GAHEUNGYEOK",
+      "lines": [
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "충주 달래강의 애달픈 남매 전설의 자취를 따라 여정을 시작하겠습니다.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        },
+        {
+          "who": "npc:elder:이야기 전승자",
+          "role_type": "npc",
+          "text": "이 고을 노인들이 입에서 입으로 전해 온 충주 달래강의 애달픈 남매 전설 사연을 들어 보시오. 세월이 흘러도 잊어선 안 될 뜻이 담겨 있구려.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "고장에 깊이 뿌리내린 옛이야기네요. 사람들의 마음을 헤아리며 조심스레 살펴보겠습니다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_05_STATION_GAHEUNGYEOK",
+        "lines": [
+          {
+            "who": "npc:traveler:고을 길손",
+            "role_type": "npc",
+            "text": "가흥역 일대에서 옛이야기의 첫 단서와 사람들의 표정을 살폈소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_05_CITY_CHUNGJUMOK",
+        "lines": [
+          {
+            "who": "npc:elder:이야기 전승자",
+            "role_type": "npc",
+            "text": "충주목에 이르자 사연의 갈래가 또렷해졌소. 이제 뜻을 정할 때요.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_fdl_jabi",
+            "text": "남매의 애달픈 마음을 기리며 강가에 꽃을 띄운다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_folk_dallaegang:c_fdl_jabi",
+              "knowledge_xp": {
+                "bul": 10
+              },
+              "note": "남매의 애달픈 마음을 기리며 강가에 꽃을 띄운다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_fdl_tamgu",
+            "text": "달래강에 얽힌 옛 사연을 차분히 적어 둔다",
+            "req": {
+              "knowledge": {
+                "sa": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "tamgu": 1
+              },
+              "flag": "choice:q_folk_dallaegang:c_fdl_tamgu",
+              "knowledge_xp": {
+                "sa": 10
+              },
+              "note": "달래강에 얽힌 옛 사연을 차분히 적어 둔다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "serious",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_fdl_silri",
+            "text": "답례 대신 강가 조사 사례 엽전을 챙긴다",
+            "req": {
+              "money": 6
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_folk_dallaegang:c_fdl_silri",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "답례 대신 강가 조사 사례 엽전을 챙긴다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_05_CITY_CHUNGJUMOK",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "충주목의 자취를 거치며 이야기의 매듭이 차분히 이어졌다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_05_CITY_CHUNGJUMOK",
+      "lines": [
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "충주 달래강의 애달픈 남매 전설의 교훈과 감동을 가슴에 새겼다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        },
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "마을 어귀 정자 아래에, 여정의 평안을 비는 소박한 감사의 표시가 고요히 놓여 있다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:이야기 전승자",
+        "role_type": "npc",
+        "text": "여정의 수고에 보답해 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_folk_seonnyeo_namhae",
+    "name": "남해 금산 보리암의 원효대사와 해수관음",
+    "tier": 2,
+    "type": "folktale",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_10_CITY_JINJUMOK",
+      "ND_10_FORT_TONGYEONGTONGJEYEONG",
+      "ND_10_FORT_TONGYEONGTONGJEYEONG"
+    ],
+    "reward": {
+      "money": 350,
+      "knowledge_xp": {
+        "sa": 20
+      },
+      "item": "item_caravan_pack"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_10_CITY_JINJUMOK",
+      "lines": [
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "남해 금산 보리암의 원효대사와 해수관음의 자취를 따라 여정을 시작하겠습니다.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        },
+        {
+          "who": "npc:elder:이야기 전승자",
+          "role_type": "npc",
+          "text": "남해 금산 보리암의 원효대사와 해수관음을 둘러싼 이야기가 아직도 사람들 입에 오르내리는 데는 다 까닭이 있지요. 그 자취를 한번 쫓아 보시겠소?",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "오랜 세월을 건너온 이야기라 더욱 각별하게 다가옵니다. 성실히 따라가 볼게요!",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_10_CITY_JINJUMOK",
+        "lines": [
+          {
+            "who": "npc:traveler:고을 길손",
+            "role_type": "npc",
+            "text": "진주목 일대에서 옛이야기의 첫 단서와 사람들의 표정을 살폈소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+        "lines": [
+          {
+            "who": "npc:elder:이야기 전승자",
+            "role_type": "npc",
+            "text": "통영 통제영에 이르자 사연의 갈래가 또렷해졌소. 이제 뜻을 정할 때요.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_fsn_jabi",
+            "text": "바다와 산을 찾는 모든 이의 평안을 빈다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_folk_seonnyeo_namhae:c_fsn_jabi",
+              "knowledge_xp": {
+                "bul": 10
+              },
+              "note": "바다와 산을 찾는 모든 이의 평안을 빈다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_fsn_wonchik",
+            "text": "보리암 전승의 맥을 예의 바르게 정리한다",
+            "req": {
+              "knowledge": {
+                "sa": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_folk_seonnyeo_namhae:c_fsn_wonchik",
+              "knowledge_xp": {
+                "sa": 10
+              },
+              "note": "보리암 전승의 맥을 예의 바르게 정리한다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "serious",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_fsn_silri",
+            "text": "답례 대신 산행 사례로 엽전을 챙긴다",
+            "req": {
+              "money": 6
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_folk_seonnyeo_namhae:c_fsn_silri",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "답례 대신 산행 사례로 엽전을 챙긴다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "통영 통제영의 자취를 거치며 이야기의 매듭이 차분히 이어졌다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+      "lines": [
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "남해 금산 보리암의 원효대사와 해수관음의 교훈과 감동을 가슴에 새겼다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        },
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "마을 어귀 정자 아래에, 여정의 평안을 비는 소박한 감사의 표시가 고요히 놓여 있다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:이야기 전승자",
+        "role_type": "npc",
+        "text": "여정의 수고에 보답해 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_folk_silla_judge",
+    "name": "영일 냉수리 신라비의 재산 판결 야사",
+    "tier": 2,
+    "type": "folktale",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_09_CITY_GYEONGJUBU",
+      "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
+      "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG"
+    ],
+    "reward": {
+      "money": 350,
+      "knowledge_xp": {
+        "sa": 20
+      },
+      "item": "food_honey"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_09_CITY_GYEONGJUBU",
+      "lines": [
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "영일 냉수리 신라비의 재산 판결 야사의 자취를 따라 여정을 시작하겠습니다.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        },
+        {
+          "who": "npc:elder:이야기 전승자",
+          "role_type": "npc",
+          "text": "예부터 영일 냉수리 신라비의 재산 판결 야사 자리에 깃든 마음을 가벼이 여긴 적이 없소. 오늘 그대가 직접 발걸음해 그 이야기를 이어 주시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "선조들의 숨결이 담긴 이야기군요. 현장을 직접 둘러보며 참뜻을 새겨 보겠습니다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_09_CITY_GYEONGJUBU",
+        "lines": [
+          {
+            "who": "npc:traveler:고을 길손",
+            "role_type": "npc",
+            "text": "경주부 일대에서 옛이야기의 첫 단서와 사람들의 표정을 살폈소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
+        "lines": [
+          {
+            "who": "npc:elder:이야기 전승자",
+            "role_type": "npc",
+            "text": "영일현 장기진(포항)에 이르자 사연의 갈래가 또렷해졌소. 이제 뜻을 정할 때요.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_fsj_wonchik",
+            "text": "증언과 기록을 가려 치우침 없이 살핀다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_folk_silla_judge:c_fsj_wonchik",
+              "knowledge_xp": {
+                "sa": 10
+              },
+              "note": "증언과 기록을 가려 치우침 없이 살핀다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "serious",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_fsj_jabi",
+            "text": "다툼 뒤에 남는 상처를 먼저 달래 준다",
+            "req": {
+              "knowledge": {
+                "bul": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_folk_silla_judge:c_fsj_jabi",
+              "knowledge_xp": {
+                "bul": 10
+              },
+              "note": "다툼 뒤에 남는 상처를 먼저 달래 준다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_fsj_silri",
+            "text": "소반 답례 대신 판결 기록 엽전을 받는다",
+            "req": {
+              "money": 6
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_folk_silla_judge:c_fsj_silri",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "소반 답례 대신 판결 기록 엽전을 받는다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "영일현 장기진(포항)의 자취를 거치며 이야기의 매듭이 차분히 이어졌다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
+      "lines": [
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "영일 냉수리 신라비의 재산 판결 야사의 교훈과 감동을 가슴에 새겼다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        },
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "발길을 돌리기 전, 문설주 옆 작은 소반 위에 따뜻한 인사가 담긴 답례가 남겨져 있다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:이야기 전승자",
+        "role_type": "npc",
+        "text": "여정의 수고에 보답해 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_folk_yecheon_wheel",
+    "name": "돌리면 복이 오는 경전 — 예천 용문사 윤장대",
+    "tier": 2,
+    "type": "folktale",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_09_TOWN_YECHEONGUNCHISO",
+      "ND_09_SHRINE_YECHEONYONGMUNSADAEJANGJEONYUNJANGDAE",
+      "ND_09_SHRINE_YECHEONYONGMUNSADAEJANGJEONYUNJANGDAE"
+    ],
+    "reward": {
+      "money": 350,
+      "knowledge_xp": {
+        "sa": 20
+      },
+      "item": "item_scent_pouch"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_09_TOWN_YECHEONGUNCHISO",
+      "lines": [
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "돌리면 복이 오는 경전 — 예천 용문사 윤장대의 자취를 따라 여정을 시작하겠습니다.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        },
+        {
+          "who": "npc:elder:이야기 전승자",
+          "role_type": "npc",
+          "text": "예부터 돌리면 복이 오는 경전 — 예천 용문사 윤장대 자리에 깃든 마음을 가벼이 여긴 적이 없소. 오늘 그대가 직접 발걸음해 그 이야기를 이어 주시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "말로만 전해지던 전설의 실마리를 찾아 직접 발로 뛰어 보겠습니다!",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_09_TOWN_YECHEONGUNCHISO",
+        "lines": [
+          {
+            "who": "npc:traveler:고을 길손",
+            "role_type": "npc",
+            "text": "예천군 치소 일대에서 옛이야기의 첫 단서와 사람들의 표정을 살폈소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_09_SHRINE_YECHEONYONGMUNSADAEJANGJEONYUNJANGDAE",
+        "lines": [
+          {
+            "who": "npc:elder:이야기 전승자",
+            "role_type": "npc",
+            "text": "예천 용문사 대장전 윤장대에 이르자 사연의 갈래가 또렷해졌소. 이제 뜻을 정할 때요.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_fyw_jabi",
+            "text": "두 손 모아 조용히 윤장대를 한 바퀴 돌린다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_folk_yecheon_wheel:c_fyw_jabi",
+              "knowledge_xp": {
+                "bul": 10
+              },
+              "note": "두 손 모아 조용히 윤장대를 한 바퀴 돌린다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_fyw_wonchik",
+            "text": "윤장대의 짜임과 경전 보관 법도를 살핀다",
+            "req": {
+              "knowledge": {
+                "sa": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_folk_yecheon_wheel:c_fyw_wonchik",
+              "knowledge_xp": {
+                "sa": 10
+              },
+              "note": "윤장대의 짜임과 경전 보관 법도를 살핀다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "serious",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_fyw_silri",
+            "text": "답례 대신 산사 답사 엽전을 받는다",
+            "req": {
+              "money": 6
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_folk_yecheon_wheel:c_fyw_silri",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "답례 대신 산사 답사 엽전을 받는다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_09_SHRINE_YECHEONYONGMUNSADAEJANGJEONYUNJANGDAE",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "예천 용문사 대장전 윤장대의 자취를 거치며 이야기의 매듭이 차분히 이어졌다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_09_SHRINE_YECHEONYONGMUNSADAEJANGJEONYUNJANGDAE",
+      "lines": [
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "돌리면 복이 오는 경전 — 예천 용문사 윤장대의 교훈과 감동을 가슴에 새겼다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        },
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "마을 어귀 정자 아래에, 여정의 평안을 비는 소박한 감사의 표시가 고요히 놓여 있다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:이야기 전승자",
+        "role_type": "npc",
+        "text": "여정의 수고에 보답해 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_folk_sungnyemun_fire",
+    "name": "숭례문 세로 현판과 관악산 불기운",
+    "tier": 2,
+    "type": "folktale",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_02_CITY_HANYANGGYEONGJO",
+      "ND_02_CITY_GWANGJUYUSUBU",
+      "ND_02_CITY_GWANGJUYUSUBU"
+    ],
+    "reward": {
+      "money": 350,
+      "knowledge_xp": {
+        "sa": 20
+      },
+      "item": "mat_jade"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "lines": [
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "숭례문 세로 현판과 관악산 불기운의 자취를 따라 여정을 시작하겠습니다.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        },
+        {
+          "who": "npc:elder:이야기 전승자",
+          "role_type": "npc",
+          "text": "숭례문 세로 현판과 관악산 불기운에 얽힌 이야기는 책 속에만 갇힌 옛일이 아니라, 오늘을 사는 우리에게 건네는 산 기억이오. 부디 끝까지 살피시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "옛사람들의 염원과 지혜가 깃든 자취를 놓치지 않고 하나씩 확인하겠습니다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_02_CITY_HANYANGGYEONGJO",
+        "lines": [
+          {
+            "who": "npc:traveler:고을 길손",
+            "role_type": "npc",
+            "text": "한양 경조 일대에서 옛이야기의 첫 단서와 사람들의 표정을 살폈소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_02_CITY_GWANGJUYUSUBU",
+        "lines": [
+          {
+            "who": "npc:elder:이야기 전승자",
+            "role_type": "npc",
+            "text": "광주유수부에 이르자 사연의 갈래가 또렷해졌소. 이제 뜻을 정할 때요.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_fsf_tamgu",
+            "text": "현판의 결와 지세 이야기를 차분히 짚는다",
+            "req": {},
+            "effects": {
+              "value": {
+                "tamgu": 1
+              },
+              "flag": "choice:q_folk_sungnyemun_fire:c_fsf_tamgu",
+              "knowledge_xp": {
+                "sa": 10
+              },
+              "note": "현판의 결와 지세 이야기를 차분히 짚는다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "serious",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_fsf_jayu",
+            "text": "불기운을 탓하기보다 웃음으로 바람을 돌린다",
+            "req": {
+              "knowledge": {
+                "sa": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "jayu": 1
+              },
+              "flag": "choice:q_folk_sungnyemun_fire:c_fsf_jayu",
+              "knowledge_xp": {
+                "sa": 10
+              },
+              "note": "불기운을 탓하기보다 웃음으로 바람을 돌린다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_fsf_silri",
+            "text": "답례 대신 도성 조사 사례 엽전을 챙긴다",
+            "req": {
+              "money": 6
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_folk_sungnyemun_fire:c_fsf_silri",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "답례 대신 도성 조사 사례 엽전을 챙긴다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_02_CITY_GWANGJUYUSUBU",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "광주유수부의 자취를 거치며 이야기의 매듭이 차분히 이어졌다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_02_CITY_GWANGJUYUSUBU",
+      "lines": [
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "숭례문 세로 현판과 관악산 불기운의 교훈과 감동을 가슴에 새겼다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        },
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "이야기를 마친 뒤 툇마루 한켠에, 누군가 조용히 남긴 작은 감사의 흔적이 놓여 있다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:이야기 전승자",
+        "role_type": "npc",
+        "text": "여정의 수고에 보답해 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_folk_eulmil_fairy",
+    "name": "평양 을밀대의 선녀와 시인들의 풍류",
+    "tier": 2,
+    "type": "folktale",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_13_CITY_PYEONGYANGBU",
+      "ND_13_CITY_ANJUMOK",
+      "ND_13_CITY_ANJUMOK"
+    ],
+    "reward": {
+      "money": 350,
+      "knowledge_xp": {
+        "sa": 20
+      },
+      "item": "item_caltrops"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "lines": [
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "평양 을밀대의 선녀와 시인들의 풍류의 자취를 따라 여정을 시작하겠습니다.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        },
+        {
+          "who": "npc:elder:이야기 전승자",
+          "role_type": "npc",
+          "text": "허투루 지나치면 묻히고 말 귀한 흔적이 바로 평양 을밀대의 선녀와 시인들의 풍류에 있소. 마음의 눈을 열고 그 깊은 뜻을 건져 올리시구려.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "옛사람들의 염원과 지혜가 깃든 자취를 놓치지 않고 하나씩 확인하겠습니다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_13_CITY_PYEONGYANGBU",
+        "lines": [
+          {
+            "who": "npc:traveler:고을 길손",
+            "role_type": "npc",
+            "text": "평양부 일대에서 옛이야기의 첫 단서와 사람들의 표정을 살폈소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_13_CITY_ANJUMOK",
+        "lines": [
+          {
+            "who": "npc:elder:이야기 전승자",
+            "role_type": "npc",
+            "text": "안주목에 이르자 사연의 갈래가 또렷해졌소. 이제 뜻을 정할 때요.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_feul_jayu",
+            "text": "을밀대 바람에 맞춰 시 한 수로 화답한다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jayu": 1
+              },
+              "flag": "choice:q_folk_eulmil_fairy:c_feul_jayu",
+              "knowledge_xp": {
+                "sa": 10
+              },
+              "note": "을밀대 바람에 맞춰 시 한 수로 화답한다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_feul_tamgu",
+            "text": "시인들이 남긴 풍류 자취를 꼼꼼히 살핀다",
+            "req": {
+              "knowledge": {
+                "sa": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "tamgu": 1
+              },
+              "flag": "choice:q_folk_eulmil_fairy:c_feul_tamgu",
+              "knowledge_xp": {
+                "sa": 10
+              },
+              "note": "시인들이 남긴 풍류 자취를 꼼꼼히 살핀다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "serious",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_feul_silri",
+            "text": "소반 답례 대신 풍류 답사 엽전을 받는다",
+            "req": {
+              "money": 6
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_folk_eulmil_fairy:c_feul_silri",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "소반 답례 대신 풍류 답사 엽전을 받는다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_13_CITY_ANJUMOK",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "안주목의 자취를 거치며 이야기의 매듭이 차분히 이어졌다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_13_CITY_ANJUMOK",
+      "lines": [
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "평양 을밀대의 선녀와 시인들의 풍류의 교훈과 감동을 가슴에 새겼다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        },
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "발길을 돌리기 전, 문설주 옆 작은 소반 위에 따뜻한 인사가 담긴 답례가 남겨져 있다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:이야기 전승자",
+        "role_type": "npc",
+        "text": "여정의 수고에 보답해 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_folk_27_heungbu_gourd_seed",
+    "name": "제비가 물어 온 박씨 — 흥부와 놀부의 따뜻한 화해",
+    "tier": 2,
+    "type": "folktale",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_07_CITY_NAMWONDOHOBU",
+      "ND_07_TOWN_MUJU",
+      "ND_07_TOWN_MUJU"
+    ],
+    "reward": {
+      "money": 350,
+      "knowledge_xp": {
+        "sa": 20
+      },
+      "item": "food_matsutake"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_07_CITY_NAMWONDOHOBU",
+      "lines": [
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "제비가 물어 온 박씨 — 흥부와 놀부의 따뜻한 화해의 자취를 따라 여정을 시작하겠습니다.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        },
+        {
+          "who": "npc:elder:이야기 전승자",
+          "role_type": "npc",
+          "text": "허투루 지나치면 묻히고 말 귀한 흔적이 바로 제비가 물어 온 박씨 — 흥부와 놀부의 따뜻한 화해에 있소. 마음의 눈을 열고 그 깊은 뜻을 건져 올리시구려.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "고장에 깊이 뿌리내린 옛이야기네요. 사람들의 마음을 헤아리며 조심스레 살펴보겠습니다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_07_CITY_NAMWONDOHOBU",
+        "lines": [
+          {
+            "who": "npc:traveler:고을 길손",
+            "role_type": "npc",
+            "text": "남원도호부 일대에서 옛이야기의 첫 단서와 사람들의 표정을 살폈소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_07_TOWN_MUJU",
+        "lines": [
+          {
+            "who": "npc:elder:이야기 전승자",
+            "role_type": "npc",
+            "text": "무주에 이르자 사연의 갈래가 또렷해졌소. 이제 뜻을 정할 때요.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_f27_jabi",
+            "text": "원망 대신 박씨를 나누며 형제 화해를 권한다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_folk_27_heungbu_gourd_seed:c_f27_jabi",
+              "knowledge_xp": {
+                "bul": 10
+              },
+              "note": "원망 대신 박씨를 나누며 형제 화해를 권한다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_f27_uiri",
+            "text": "어려운 쪽의 곁을 끝까지 지키며 뜻을 잇는다",
+            "req": {
+              "knowledge": {
+                "sa": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "uiri": 1
+              },
+              "flag": "choice:q_folk_27_heungbu_gourd_seed:c_f27_uiri",
+              "knowledge_xp": {
+                "sa": 10
+              },
+              "note": "어려운 쪽의 곁을 끝까지 지키며 뜻을 잇는다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_f27_silri",
+            "text": "소반 답례 대신 구전 채록 엽전을 챙긴다",
+            "req": {
+              "money": 6
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_folk_27_heungbu_gourd_seed:c_f27_silri",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "소반 답례 대신 구전 채록 엽전을 챙긴다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_07_TOWN_MUJU",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "무주의 자취를 거치며 이야기의 매듭이 차분히 이어졌다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_07_TOWN_MUJU",
+      "lines": [
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "제비가 물어 온 박씨 — 흥부와 놀부의 따뜻한 화해의 교훈과 감동을 가슴에 새겼다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+            "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+            "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+          }
+        },
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "발길을 돌리기 전, 문설주 옆 작은 소반 위에 따뜻한 인사가 담긴 답례가 남겨져 있다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:이야기 전승자",
+        "role_type": "npc",
+        "text": "여정의 수고에 보답해 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_idiom_01_josamosa",
+    "name": "【사자성어 · 조삼모사(朝三暮四)】 아침 세 개·저녁 네 개! 원숭이와 밤톨 내기",
+    "tier": 1,
+    "type": "idiom_quest",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_05_TOWN_BOEUN",
+      "ND_05_CITY_CHEONGJUMOK",
+      "ND_05_CITY_CHEONGJUMOK"
+    ],
+    "reward": {
+      "money": 350,
+      "knowledge_xp": {
+        "yu": 25
+      },
+      "item": "flv_toad_lucky_herb"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_05_TOWN_BOEUN",
+      "lines": [
+        {
+          "who": "npc:scholar:이야기 스승",
+          "role_type": "npc",
+          "text": "조삼모사(朝三暮四: 눈앞의 작은 차이에 속아 겉과 속이 같음을 깨닫지 못하는 뜻)를 모티브로, '아침에 밤톨 세 개·저녁에 네 개'냐 '아침에 네 개·저녁에 세 개'냐를 두고 티격태격하다 하루 합계 일곱 개라는 걸 깨닫고 웃음을 터뜨리는 유쾌한 각색!",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "옛말에 담긴 지혜가 이렇게 실감 날 줄은 몰랐어요! 직접 겪어 보며 참뜻을 배워 보겠습니다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "살림과 장터에서도 이치와 마음가짐이 똑같이 쓰여요.",
+            "eosa": "고사의 뜻을 되새기니 고을의 법도와 인정이 함께 서오.",
+            "dosa": "말로만 듣던 옛말이 눈앞에서 살아 움직이는군."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_05_TOWN_BOEUN",
+        "lines": [
+          {
+            "who": "npc:traveler:고을 길손",
+            "role_type": "npc",
+            "text": "보은 일대에서 옛이야기의 첫 단서와 사람들의 표정을 살폈소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_05_CITY_CHEONGJUMOK",
+        "lines": [
+          {
+            "who": "npc:elder:이야기 전승자",
+            "role_type": "npc",
+            "text": "청주목에 이르자 사연의 갈래가 또렷해졌소. 이제 뜻을 정할 때요.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_q_idiom_01_josamosa_tamgu",
+            "text": "기록과 사연의 결을 끝까지 짚어 남긴다",
+            "req": {},
+            "effects": {
+              "value": {
+                "tamgu": 1
+              },
+              "flag": "choice:q_idiom_01_josamosa:c_q_idiom_01_josamosa_tamgu",
+              "knowledge_xp": {
+                "yu": 10
+              },
+              "note": "기록과 사연의 결을 끝까지 짚어 남긴다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "serious",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_q_idiom_01_josamosa_jayu",
+            "text": "웃음과 재담으로 마당의 긴장을 가볍게 푼다",
+            "req": {
+              "knowledge": {
+                "yu": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "jayu": 1
+              },
+              "flag": "choice:q_idiom_01_josamosa:c_q_idiom_01_josamosa_jayu",
+              "knowledge_xp": {
+                "yu": 10
+              },
+              "note": "웃음과 재담으로 마당의 긴장을 가볍게 푼다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_q_idiom_01_josamosa_silri",
+            "text": "답례 소품 대신 채록 품삯으로 엽전을 받는다",
+            "req": {
+              "money": 6
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_idiom_01_josamosa:c_q_idiom_01_josamosa_silri",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "답례 소품 대신 채록 품삯으로 엽전을 받는다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_05_CITY_CHEONGJUMOK",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "청주목의 자취를 거치며 이야기의 매듭이 차분히 이어졌다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_05_CITY_CHEONGJUMOK",
+      "lines": [
+        {
+          "who": "npc:scholar:이야기 스승",
+          "role_type": "npc",
+          "text": "오늘 깨달은 지혜가 먼 길 가는 동안 든든한 길잡이가 되어 줄 걸세.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "작은 일 속에서도 큰 깨달음을 얻었네요. 앞으로 살아가며 꼭 되새기겠습니다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "살림과 장터에서도 이치와 마음가짐이 똑같이 쓰여요.",
+            "eosa": "고사의 뜻을 되새기니 고을의 법도와 인정이 함께 서오.",
+            "dosa": "말로만 듣던 옛말이 눈앞에서 살아 움직이는군."
+          }
+        },
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "쉼터 돌 위에, 누군가 정성껏 접어 둔 한지 책갈피가 놓여 있다. (사자성어 뜻풀이가 적힌 작은 한지 책갈피)",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:이야기 전승자",
+        "role_type": "npc",
+        "text": "여정의 수고에 보답해 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_idiom_04_saehongjima",
+    "name": "【사자성어 · 새옹지마(塞翁之馬)】 잃어버린 갓이 복이 된 제주 해변 바람 소동",
+    "tier": 1,
+    "type": "idiom_quest",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_17_STATION_SAMYANGCHAM",
+      "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "ND_17_CITY_JEJUMOKJEJUEUPSEONG"
+    ],
+    "reward": {
+      "money": 440,
+      "knowledge_xp": {
+        "yu": 25
+      },
+      "item": "flv_josamosa_acorn_pack"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_17_STATION_SAMYANGCHAM",
+      "lines": [
+        {
+          "who": "npc:scholar:이야기 스승",
+          "role_type": "npc",
+          "text": "새옹지마(塞翁之馬: 세상의 좋고 나쁨은 미리 단정 지을 수 없다는 뜻)처럼, 바람에 날아간 갓을 쫓아가다 굶주린 이웃을 돕고 더 큰 기쁨을 만나는 이야기.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "말로만 듣던 고사의 가르침을 현장에서 만날 수 있겠군요. 차근차근 새겨 보겠습니다!",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "살림과 장터에서도 이치와 마음가짐이 똑같이 쓰여요.",
+            "eosa": "고사의 뜻을 되새기니 고을의 법도와 인정이 함께 서오.",
+            "dosa": "말로만 듣던 옛말이 눈앞에서 살아 움직이는군."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_17_STATION_SAMYANGCHAM",
+        "lines": [
+          {
+            "who": "npc:traveler:고을 길손",
+            "role_type": "npc",
+            "text": "삼양참 일대에서 옛이야기의 첫 단서와 사람들의 표정을 살폈소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+        "lines": [
+          {
+            "who": "npc:elder:이야기 전승자",
+            "role_type": "npc",
+            "text": "제주목 제주읍성에 이르자 사연의 갈래가 또렷해졌소. 이제 뜻을 정할 때요.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_q_idiom_04_saehongjima_uiri",
+            "text": "함께 땀 흘린 이웃과 동료의 몫을 먼저 챙긴다",
+            "req": {},
+            "effects": {
+              "value": {
+                "uiri": 1
+              },
+              "flag": "choice:q_idiom_04_saehongjima:c_q_idiom_04_saehongjima_uiri",
+              "knowledge_xp": {
+                "yu": 10
+              },
+              "note": "함께 땀 흘린 이웃과 동료의 몫을 먼저 챙긴다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_q_idiom_04_saehongjima_wonchik",
+            "text": "차례와 법도를 흐트러짐 없이 매듭짓는다",
+            "req": {
+              "knowledge": {
+                "yu": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_idiom_04_saehongjima:c_q_idiom_04_saehongjima_wonchik",
+              "knowledge_xp": {
+                "yu": 10
+              },
+              "note": "차례와 법도를 흐트러짐 없이 매듭짓는다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "serious",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_q_idiom_04_saehongjima_silri",
+            "text": "꾸러미 대신 수고비로 엽전을 챙긴다",
+            "req": {
+              "money": 6
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_idiom_04_saehongjima:c_q_idiom_04_saehongjima_silri",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "꾸러미 대신 수고비로 엽전을 챙긴다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "제주목 제주읍성의 자취를 거치며 이야기의 매듭이 차분히 이어졌다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "lines": [
+        {
+          "who": "npc:scholar:이야기 스승",
+          "role_type": "npc",
+          "text": "직접 겪고 나니 말의 무게가 다르게 느껴지지 않소? 참으로 값진 배움이었소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "작은 일 속에서도 큰 깨달음을 얻었네요. 앞으로 살아가며 꼭 되새기겠습니다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "살림과 장터에서도 이치와 마음가짐이 똑같이 쓰여요.",
+            "eosa": "고사의 뜻을 되새기니 고을의 법도와 인정이 함께 서오.",
+            "dosa": "말로만 듣던 옛말이 눈앞에서 살아 움직이는군."
+          }
+        },
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "쉼터 돌 위에, 누군가 정성껏 접어 둔 한지 책갈피가 놓여 있다. (사자성어 뜻풀이가 적힌 작은 한지 책갈피)",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:이야기 전승자",
+        "role_type": "npc",
+        "text": "여정의 수고에 보답해 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_idiom_06_dongga_honggong",
+    "name": "【사자성어 · 동가홍상(同價紅裳)】 같은 값이면 다홍치마! 장터 고르기 대소동",
+    "tier": 3,
+    "type": "idiom_quest",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_10_CITY_JINJUMOK",
+      "ND_10_TOWN_NAMHAE",
+      "ND_10_TOWN_NAMHAE"
+    ],
+    "reward": {
+      "money": 350,
+      "knowledge_xp": {
+        "yu": 25
+      },
+      "item": "flv_toad_lucky_herb"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_10_CITY_JINJUMOK",
+      "lines": [
+        {
+          "who": "npc:scholar:이야기 스승",
+          "role_type": "npc",
+          "text": "동가홍상(同價紅裳: 같은 값이면 조금이라도 더 마음에 드는 것을 고른다는 뜻)을 유쾌하게 풀어, 같은 곡식과 짚신이라도 정성과 상태가 담긴 물건을 고르는 장터 이야기.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "옛말에 담긴 지혜가 이렇게 실감 날 줄은 몰랐어요! 직접 겪어 보며 참뜻을 배워 보겠습니다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "살림과 장터에서도 이치와 마음가짐이 똑같이 쓰여요.",
+            "eosa": "고사의 뜻을 되새기니 고을의 법도와 인정이 함께 서오.",
+            "dosa": "말로만 듣던 옛말이 눈앞에서 살아 움직이는군."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_10_CITY_JINJUMOK",
+        "lines": [
+          {
+            "who": "npc:traveler:고을 길손",
+            "role_type": "npc",
+            "text": "진주목 일대에서 옛이야기의 첫 단서와 사람들의 표정을 살폈소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_10_TOWN_NAMHAE",
+        "lines": [
+          {
+            "who": "npc:elder:이야기 전승자",
+            "role_type": "npc",
+            "text": "남해에 이르자 사연의 갈래가 또렷해졌소. 이제 뜻을 정할 때요.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_idiom06_silri",
+            "text": "결이 고른 곡식과 짚신을 먼저 가린다",
+            "req": {},
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_idiom_06_dongga_honggong:c_idiom06_silri",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "결이 고른 곡식과 짚신을 먼저 가린다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_idiom06_jabi",
+            "text": "남은 짚신을 어린 길손에게 내어 준다",
+            "req": {
+              "knowledge": {
+                "yu": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_idiom_06_dongga_honggong:c_idiom06_jabi",
+              "knowledge_xp": {
+                "yu": 10
+              },
+              "note": "남은 짚신을 어린 길손에게 내어 준다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_idiom06_wonchik",
+            "text": "되질 기준을 장터 판에 분명히 적는다",
+            "req": {
+              "knowledge": {
+                "yu": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_idiom_06_dongga_honggong:c_idiom06_wonchik",
+              "knowledge_xp": {
+                "yu": 10
+              },
+              "note": "되질 기준을 장터 판에 분명히 적는다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "serious",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_10_TOWN_NAMHAE",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "남해의 자취를 거치며 이야기의 매듭이 차분히 이어졌다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_10_TOWN_NAMHAE",
+      "lines": [
+        {
+          "who": "npc:scholar:이야기 스승",
+          "role_type": "npc",
+          "text": "그대의 맑은 마음 덕분에 옛이야기가 오늘에 되살아난 듯하구려.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "사람들과 부대끼며 배운 뜻이라 평생 잊히지 않을 것 같아요!",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "살림과 장터에서도 이치와 마음가짐이 똑같이 쓰여요.",
+            "eosa": "고사의 뜻을 되새기니 고을의 법도와 인정이 함께 서오.",
+            "dosa": "말로만 듣던 옛말이 눈앞에서 살아 움직이는군."
+          }
+        },
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "쉼터 돌 위에, 누군가 정성껏 접어 둔 한지 책갈피가 놓여 있다. (사자성어 뜻풀이가 적힌 작은 한지 책갈피)",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:이야기 전승자",
+        "role_type": "npc",
+        "text": "여정의 수고에 보답해 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_idiom_07_jeongsim_cheokryeok",
+    "name": "【사자성어 · 적소성대(積少成大)】 작은 좁쌀 한 톨씩 모아 큰 창고를 채우다",
+    "tier": 1,
+    "type": "idiom_quest",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_13_CITY_PYEONGYANGBU",
+      "ND_13_CITY_ANJUMOK",
+      "ND_13_CITY_ANJUMOK"
+    ],
+    "reward": {
+      "money": 380,
+      "knowledge_xp": {
+        "yu": 25
+      },
+      "item": "flv_mask_chin_strap_silk"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "lines": [
+        {
+          "who": "npc:scholar:이야기 스승",
+          "role_type": "npc",
+          "text": "적소성대(積少成大: 작은 것이 모여 큰일을 이룬다는 뜻)를 담아, 날마다 한 줌씩 모은 곡식과 기록이 흉년과 고비를 넘기는 큰 힘이 되는 이야기.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "옛말에 담긴 지혜가 이렇게 실감 날 줄은 몰랐어요! 직접 겪어 보며 참뜻을 배워 보겠습니다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "살림과 장터에서도 이치와 마음가짐이 똑같이 쓰여요.",
+            "eosa": "고사의 뜻을 되새기니 고을의 법도와 인정이 함께 서오.",
+            "dosa": "말로만 듣던 옛말이 눈앞에서 살아 움직이는군."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_13_CITY_PYEONGYANGBU",
+        "lines": [
+          {
+            "who": "npc:traveler:고을 길손",
+            "role_type": "npc",
+            "text": "평양부 일대에서 옛이야기의 첫 단서와 사람들의 표정을 살폈소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_13_CITY_ANJUMOK",
+        "lines": [
+          {
+            "who": "npc:elder:이야기 전승자",
+            "role_type": "npc",
+            "text": "안주목에 이르자 사연의 갈래가 또렷해졌소. 이제 뜻을 정할 때요.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_q_idiom_07_jeongsim_cheokryeok_jabi",
+            "text": "남은 정성을 이웃과 길손에게 고루 돌린다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_idiom_07_jeongsim_cheokryeok:c_q_idiom_07_jeongsim_cheokryeok_jabi",
+              "knowledge_xp": {
+                "yu": 10
+              },
+              "note": "남은 정성을 이웃과 길손에게 고루 돌린다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_q_idiom_07_jeongsim_cheokryeok_tamgu",
+            "text": "전승의 맥과 손끝 비법을 기록으로 남긴다",
+            "req": {
+              "knowledge": {
+                "yu": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "tamgu": 1
+              },
+              "flag": "choice:q_idiom_07_jeongsim_cheokryeok:c_q_idiom_07_jeongsim_cheokryeok_tamgu",
+              "knowledge_xp": {
+                "yu": 10
+              },
+              "note": "전승의 맥과 손끝 비법을 기록으로 남긴다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "serious",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_q_idiom_07_jeongsim_cheokryeok_silri",
+            "text": "답례품 대신 품삯으로 엽전을 받는다",
+            "req": {
+              "money": 6
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_idiom_07_jeongsim_cheokryeok:c_q_idiom_07_jeongsim_cheokryeok_silri",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "답례품 대신 품삯으로 엽전을 받는다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_13_CITY_ANJUMOK",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "안주목의 자취를 거치며 이야기의 매듭이 차분히 이어졌다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_13_CITY_ANJUMOK",
+      "lines": [
+        {
+          "who": "npc:scholar:이야기 스승",
+          "role_type": "npc",
+          "text": "그대의 맑은 마음 덕분에 옛이야기가 오늘에 되살아난 듯하구려.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "겪어 보니 책으로 읽을 때보다 훨씬 깊고 선명하게 마음에 남아요. 고맙습니다!",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "살림과 장터에서도 이치와 마음가짐이 똑같이 쓰여요.",
+            "eosa": "고사의 뜻을 되새기니 고을의 법도와 인정이 함께 서오.",
+            "dosa": "말로만 듣던 옛말이 눈앞에서 살아 움직이는군."
+          }
+        },
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "쉼터 돌 위에, 누군가 정성껏 접어 둔 한지 책갈피가 놓여 있다. (사자성어 뜻풀이가 적힌 작은 한지 책갈피)",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:이야기 전승자",
+        "role_type": "npc",
+        "text": "여정의 수고에 보답해 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_idiom_12_manseong_hwagye",
+    "name": "【사자성어 · 화기애애(和氣靄靄)】 웃음과 화목으로 겨울 추위를 이기는 북관 마을",
+    "tier": 3,
+    "type": "idiom_quest",
+    "hero_bias": "cls_dosa",
+    "route": [
+      "ND_15_CITY_HAMHEUNGBU",
+      "ND_16_CITY_GYEONGSEONGDOHOBU",
+      "ND_16_CITY_GYEONGSEONGDOHOBU"
+    ],
+    "reward": {
+      "money": 380,
+      "knowledge_xp": {
+        "yu": 25
+      },
+      "item": "flv_mask_chin_strap_silk"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "lines": [
+        {
+          "who": "npc:scholar:이야기 스승",
+          "role_type": "npc",
+          "text": "서로 다독이고 웃음을 나누며 추운 겨울과 고된 일을 함께 이겨 내는 북방 고을의 따뜻한 사자성어 여정입니다.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "짧은 한 마디 속에 이렇게 깊은 뜻이 담겨 있었군요. 몸소 부딪히며 느껴 볼게요.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "살림과 장터에서도 이치와 마음가짐이 똑같이 쓰여요.",
+            "eosa": "고사의 뜻을 되새기니 고을의 법도와 인정이 함께 서오.",
+            "dosa": "말로만 듣던 옛말이 눈앞에서 살아 움직이는군."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_15_CITY_HAMHEUNGBU",
+        "lines": [
+          {
+            "who": "npc:traveler:고을 길손",
+            "role_type": "npc",
+            "text": "함흥부 일대에서 옛이야기의 첫 단서와 사람들의 표정을 살폈소.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_16_CITY_GYEONGSEONGDOHOBU",
+        "lines": [
+          {
+            "who": "npc:elder:이야기 전승자",
+            "role_type": "npc",
+            "text": "경성도호부에 이르자 사연의 갈래가 또렷해졌소. 이제 뜻을 정할 때요.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_10_uiri",
+            "text": "돌담 끝까지 동료와 호흡을 맞춘다",
+            "req": {},
+            "effects": {
+              "value": {
+                "uiri": 1
+              },
+              "flag": "choice:q_idiom_12_manseong_hwagye:c_10_uiri",
+              "knowledge_xp": {
+                "yu": 10
+              },
+              "note": "돌담 끝까지 동료와 호흡을 맞춘다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "이 선택이 고을 사람들에게도 오래 남을 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "사람 사는 정과 실속을 함께 챙겨야 뒷탈이 없어요.",
+                "eosa": "전승의 맥락과 정황을 가려야 옳고 그름이 서오.",
+                "dosa": "이야기 속에 숨은 묘수부터 꺼내 봐야지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_10_tamgu",
+            "text": "돌을 쌓은 차례를 기록으로 남긴다",
+            "req": {
+              "knowledge": {
+                "yu": 5
+              }
+            },
+            "effects": {
+              "value": {
+                "tamgu": 1
+              },
+              "flag": "choice:q_idiom_12_manseong_hwagye:c_10_tamgu",
+              "knowledge_xp": {
+                "yu": 10
+              },
+              "note": "돌을 쌓은 차례를 기록으로 남긴다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "차근차근 따져 보고 매듭을 지을게요.",
+              "emotion": "serious",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "놓친 구석이 없는지 끝까지 살피겠습니다.",
+                "eosa": "원칙과 정황을 함께 세워 판단하겠소.",
+                "dosa": "정면으로 부딪혀 봐야 속내가 드러나지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_10_silri",
+            "text": "품삯 대신 노잣돈으로 엽전을 받는다",
+            "req": {
+              "money": 6
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_idiom_12_manseong_hwagye:c_10_silri",
+              "knowledge_xp": {
+                "sang": 10
+              },
+              "note": "품삯 대신 노잣돈으로 엽전을 받는다 쪽으로 뜻을 모아 이야기를 마무리했다."
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "재치 있게 한 번 틀어 보면 길이 보일 거예요.",
+              "emotion": "humorous",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod"
+              },
+              "hero_variants": {
+                "merchant": "판이 깨지지 않게 수지부터 맞춰 볼게요.",
+                "eosa": "웃음으로 기세를 누르되 본질은 놓치지 않겠소.",
+                "dosa": "이 판, 장단 한 번이면 뒤집을 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:이야기 전승자",
+                "role_type": "npc",
+                "text": "그대의 판단이 이 고장의 결을 한층 단단하게 만들었소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "선택의 여운이 깃든 바람이 고을 어귀를 조용히 스쳤다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_16_CITY_GYEONGSEONGDOHOBU",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "경성도호부의 자취를 거치며 이야기의 매듭이 차분히 이어졌다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_16_CITY_GYEONGSEONGDOHOBU",
+      "lines": [
+        {
+          "who": "npc:scholar:이야기 스승",
+          "role_type": "npc",
+          "text": "그대의 맑은 마음 덕분에 옛이야기가 오늘에 되살아난 듯하구려.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "사람들과 부대끼며 배운 뜻이라 평생 잊히지 않을 것 같아요!",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod"
+          },
+          "hero_variants": {
+            "merchant": "살림과 장터에서도 이치와 마음가짐이 똑같이 쓰여요.",
+            "eosa": "고사의 뜻을 되새기니 고을의 법도와 인정이 함께 서오.",
+            "dosa": "말로만 듣던 옛말이 눈앞에서 살아 움직이는군."
+          }
+        },
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "쉼터 돌 위에, 누군가 정성껏 접어 둔 한지 책갈피가 놓여 있다. (사자성어 뜻풀이가 적힌 작은 한지 책갈피)",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod"
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:이야기 전승자",
+        "role_type": "npc",
+        "text": "여정의 수고에 보답해 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,872 @@
+{
+  "steps": [
+    {
+      "id": "tut_eosa_01",
+      "title": "팔달문 앞의 어긋난 셈",
+      "text": "만복: \"박 서방님, 수원 화성 팔달문 앞에 당도하였사옵니다! 아직 암행어사(임금의 비밀 명령을 받아 지방 관리들의 잘못을 살피던 관리)가 아니라 젊은 관리 신분이시니, 성곽 공사 장부의 어긋난 틈부터 몰래 살펴보시지요.\"",
+      "hint": "이야기를 읽었으면 [다음]을 누르세요.",
+      "cond": {
+        "type": "ack"
+      },
+      "tutorial": "tut_eosa"
+    },
+    {
+      "id": "tut_eosa_02",
+      "title": "암행 차림 갖추기",
+      "text": "만복: \"관복 차림으로 성 안을 걸으면 아전들이 금방 입을 다물어 버리옵니다. 봇짐에 넣어 둔 목검과 천릭, 짚신으로 수수하게 갈아입고 나섭시다.\"",
+      "hint": "대시보드 [배낭] → 목검·천릭·짚신을 하나씩 눌러 착용",
+      "cond": {
+        "type": "equipped",
+        "n": 3
+      },
+      "tutorial": "tut_eosa"
+    },
+    {
+      "id": "tut_eosa_03",
+      "title": "화성 안 사정 살피기",
+      "text": "만복: \"수원 화성은 행궁과 관아, 상설시장, 주막, 객주(물건을 사고팔고 머물던 옛 상점·여관), 거중기 공방이 고루 들어선 새 도회지이옵니다. 먼저 어디에 무엇이 있는지 한 바퀴 눈여겨보시지요.\"",
+      "hint": "대시보드 [거점 시설] 버튼을 눌러 수원 화성의 시설을 확인하세요.",
+      "cond": {
+        "type": "counter",
+        "key": "open_facilities",
+        "n": 1
+      },
+      "tutorial": "tut_eosa"
+    },
+    {
+      "id": "tut_eosa_04",
+      "title": "관아 서리에게 묻다",
+      "text": "만복: \"소문만 듣고는 속사정을 알 수 없사옵니다. 관아에 들어가 담당 서리에게 직접 말을 걸어 보시지요. 쌀과 돌 수량이 어긋난 자취가 거기서 나올 터이옵니다.\"",
+      "hint": "[관아] → [대화하기]에서 화성 서리에게 말을 걸어 박문수 1장 시작",
+      "cond": {
+        "type": "event_progress",
+        "event": "ev_main_eosa",
+        "n": 1
+      },
+      "tutorial": "tut_eosa"
+    },
+    {
+      "id": "tut_eosa_05",
+      "title": "장터 물가 기찰",
+      "text": "만복: \"서리가 용주사 부역 명부를 귀띔했으니 곧 남쪽으로 가야겠사옵니다. 그전에 상설시장에 들러 물건 하나를 사 보시지요. 성 안 백성들 장바구니 물가가 얼마나 뛰었는지 직접 겪어야 장부의 거짓이 보이옵니다.\"",
+      "hint": "[거점 시설] → 상설시장 → 물건 사기에서 아무 물건이나 1개 구매",
+      "cond": {
+        "type": "counter",
+        "key": "buy",
+        "n": 1
+      },
+      "tutorial": "tut_eosa"
+    },
+    {
+      "id": "tut_eosa_06",
+      "title": "주막 가마솥의 온기",
+      "text": "만복: \"암행길은 밥때를 놓치기 일쑤이옵니다. 주막에서 주막 국밥 조리서(120냥)를 사서 익혀 두시고, 가마솥에서 국밥 한 그릇 직접 끓여 챙겨 두시지요.\"",
+      "hint": "[거점 시설] → 주막 → 조리서 사기(주막 국밥 조리서 120냥) → 가마솥 조리 → 국밥 제작",
+      "cond": {
+        "type": "counter",
+        "key": "craft",
+        "n": 1
+      },
+      "tutorial": "tut_eosa"
+    },
+    {
+      "id": "tut_eosa_07",
+      "title": "주막 소문과 화성 답사",
+      "text": "만복: \"국밥 끓이는 사이 주막 손님들이 성곽 옛터 이야기를 수군거리더이다. 소문을 들어 드러난 화성의 유산을 직접 답사해 두시지요. 답사를 마쳐야 그 고장의 화첩도 열리옵니다.\"",
+      "hint": "[주막] → 주막 손님에게 소문 듣기 → 오른쪽 [답사록 · 화첩]에서 드러난 유산 답사",
+      "cond": {
+        "type": "counter",
+        "key": "heritage",
+        "n": 1
+      },
+      "tutorial": "tut_eosa"
+    },
+    {
+      "id": "tut_eosa_08",
+      "title": "보부상 행세로 위탁 맡기",
+      "text": "만복: \"나리, 관원 눈을 피하려면 보부상(등짐과 봇짐을 지고 전국 장터를 돌던 옛 상인) 행세를 하는 게 제일 자연스럽사옵니다! 객주나 상설시장에서 남의 짐을 대신 날라 주는 위탁을 하나 맡아 노잣돈도 보태시지요.\"",
+      "hint": "수원 화성 [객주(막사)] 또는 [상설시장] → [무역 의뢰] → [위탁] 의뢰 수락",
+      "cond": {
+        "type": "counter",
+        "key": "trade_accept",
+        "n": 1
+      },
+      "tutorial": "tut_eosa"
+    },
+    {
+      "id": "tut_eosa_09",
+      "title": "출정 전 여정 기록",
+      "text": "만복: \"성 밖으로 나가기 전에 주막에서 지금까지 살핀 일을 기록해 두시지요. 용주사 같은 산사에는 주막이 없으니, 주막이 있는 고을에서 미리 적어 두는 습관이 중요하옵니다.\"",
+      "hint": "[주막] → [여정 기록(저장)]",
+      "cond": {
+        "type": "counter",
+        "key": "save",
+        "n": 1
+      },
+      "tutorial": "tut_eosa"
+    },
+    {
+      "id": "tut_eosa_10",
+      "title": "대동여지도로 남쪽 길 가늠",
+      "text": "만복: \"이제 지도를 펼쳐 남쪽 화산 기슭의 용주사 자리를 살펴보시지요. 걸어가며 피로와 시간을 헤아릴 줄 알아야 기찰도 빈틈이 없사옵니다.\"",
+      "hint": "대시보드 [지도] 또는 M 키 (왼쪽 클릭=길 미리 보기, 오른쪽 클릭=바로 이동)",
+      "cond": {
+        "type": "counter",
+        "key": "open_map",
+        "n": 1
+      },
+      "tutorial": "tut_eosa"
+    },
+    {
+      "id": "tut_eosa_11",
+      "title": "용주사로 향하는 길",
+      "text": "만복: \"지도 남쪽의 용주사로 발걸음을 옮기시지요. 성곽 공사에 불려 나간 일꾼들 명부가 그 절집에 남아 있다는 말이 틀림없을 것이옵니다.\"",
+      "hint": "[지도]에서 남쪽 [용주사]를 오른쪽 클릭해 이동 (이동 중 Space=정지)",
+      "cond": {
+        "type": "at_node",
+        "node": "ND_02_TEMPLE_YONGJUSA"
+      },
+      "tutorial": "tut_eosa"
+    },
+    {
+      "id": "tut_eosa_12",
+      "title": "지워진 부역 명부",
+      "text": "만복: \"화산 소나무 숲 너머 용주사에 당도하였사옵니다. 경내로 들어가 노승께 정중히 말을 걸어 보시지요. 지워진 이름들의 사연을 들을 수 있을 터이옵니다.\"",
+      "hint": "용주사 [명찰] → [대화하기]에서 용주사 노승에게 말을 걸어 박문수 1장 이어 가기",
+      "cond": {
+        "type": "event_progress",
+        "event": "ev_main_eosa",
+        "n": 2
+      },
+      "tutorial": "tut_eosa"
+    },
+    {
+      "id": "tut_eosa_13",
+      "title": "산길의 불청객을 막다",
+      "text": "만복: \"큰일 났사옵니다, 나리! 장부를 캔다는 소문이 새었는지 성 밖 길목에 산짐승과 수상한 무리가 어슬렁거리옵니다. 성 밖으로 나가 호신 무예로 기세를 꺾어 두시지요!\"",
+      "hint": "[성 밖으로 나가기] → 대시보드 [사냥]으로 들판 조우 전투 1회 승리 (이동 중 조우 승리도 인정)",
+      "cond": {
+        "type": "counter",
+        "key": "battle_win",
+        "n": 1
+      },
+      "tutorial": "tut_eosa"
+    },
+    {
+      "id": "tut_eosa_14",
+      "title": "단서 장부와 인물 도감",
+      "text": "만복: \"나리, 그동안 주막과 관아, 절집에서 들은 말은 모두 단서 장부에 적혀 있사옵니다. 만나 본 인물과 답사한 유적, 길 위 전설의 흔적은 도감에 쌓이니 수시로 대조해 보시지요.\"",
+      "hint": "대시보드 [퀘스트 → 단서] 탭과 [도감 → 인물] 탭을 확인한 뒤 [다음]을 누르세요.",
+      "cond": {
+        "type": "ack"
+      },
+      "tutorial": "tut_eosa"
+    },
+    {
+      "id": "tut_eosa_15",
+      "title": "한양 승정원을 향하여",
+      "text": "만복: \"용주사 노승이 말씀하신 대로 이제 북쪽 한양 경조로 올라가 승정원에 이 문서를 올릴 차례이옵니다! 봉서를 받아 들고 팔도 암행길에 오를 날이 멀지 않았사옵니다.\"",
+      "hint": "[다음]으로 안내를 마칩니다. 북쪽 한양 경조 관아에서 1장을 마무리하세요.",
+      "cond": {
+        "type": "ack"
+      },
+      "tutorial": "tut_eosa"
+    }
+  ],
+  "scenes": {
+    "tut_eosa_01": {
+      "bg": "ND_02_CITY_SUWONHWASEONG",
+      "cast": [
+        "hero",
+        "npc:guide:만복"
+      ],
+      "lines": [
+        {
+          "line_id": "ln_01",
+          "who": "narration",
+          "role_type": "narration",
+          "text": "팔달산 능선을 따라 웅장한 돌벽이 둘러선 수원 화성. 아침 공사가 시작되기도 전에 성문 앞에는 일꾼과 수레꾼들의 한숨이 번지고 있었다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_drum_soft",
+            "anim": "nod",
+            "follow_up": "성벽 위 깃발이 서늘한 아침 바람에 펄럭인다."
+          },
+          "scene_desc": "수원 화성 팔달문 앞 이른 아침. 웅장한 석성 아래 인부들이 모여 서 있다.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_02",
+          "who": "npc:guide:만복@think",
+          "role_type": "npc",
+          "text": "박 서방님, 어젯밤 몰래 건네받은 쪽지를 보셨사옵니까? 화성 공사에 쓰인 쌀과 돌 수량이 장부와 맞지 않는다 하옵니다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "gasp",
+            "follow_up": "만복이 품속에서 구겨진 한지 쪽지를 조심히 꺼낸다."
+          },
+          "scene_desc": "성문 곁 그늘에서 낮게 속삭이는 만복과 박문수.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_03",
+          "who": "hero@resolve",
+          "role_type": "hero",
+          "text": "아직 암행어사(임금의 비밀 명령을 받아 지방 관리들의 잘못을 살피던 관리)는 아니나, 백성의 땀이 샌 장부를 보고 지나칠 수는 없네.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "박문수가 또렷한 눈빛으로 화성행궁 쪽을 올려다본다."
+          },
+          "scene_desc": "단호한 표정으로 팔달문 안쪽을 응시하는 젊은 관리 박문수.",
+          "glossary_refs": [
+            "암행어사"
+          ]
+        },
+        {
+          "line_id": "ln_04",
+          "who": "hero@think",
+          "role_type": "hero",
+          "text": "우선 성 안 사정과 관아 장부부터 조용히 살펴보세. 분명 어딘가에 확실한 단서가 남아 있을 것이네.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_footstep_light",
+            "anim": "nod",
+            "follow_up": "화성 장부의 진실을 캐는 첫 기찰이 시작되었다."
+          },
+          "scene_desc": "수원 화성 성문 안으로 발을 내딛는 두 사람.",
+          "glossary_refs": []
+        }
+      ]
+    },
+    "tut_eosa_02": {
+      "bg": "ND_02_CITY_SUWONHWASEONG",
+      "cast": [
+        "hero",
+        "npc:guide:만복"
+      ],
+      "lines": [
+        {
+          "line_id": "ln_01",
+          "who": "npc:guide:만복@surprise",
+          "role_type": "npc",
+          "text": "아이고, 나리! 그 반듯한 옷차림으로 장터와 관아를 기웃거리면 다들 관리인 줄 알아채고 입을 꾹 다물어 버리옵니다!",
+          "emotion": "surprised",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "shake_head",
+            "follow_up": "만복이 서둘러 봇짐을 앞으로 내민다."
+          },
+          "scene_desc": "성문 안쪽 한적한 담벼락 곁, 봇짐을 펼치는 만복.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_02",
+          "who": "npc:guide:만복@joy",
+          "role_type": "npc",
+          "text": "길 떠날 채비로 챙겨 둔 목검과 천릭, 짚신이 배낭 안에 그대로 있사옵니다. 얼른 수수한 행장으로 갈아입으시지요.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_footstep_light",
+            "anim": "nod",
+            "follow_up": "배낭을 열어 목검·천릭·짚신을 모두 착용해야 한다."
+          },
+          "scene_desc": "수수한 천릭과 짚신, 호신용 목검이 가지런히 놓여 있다.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_03",
+          "who": "hero@joy",
+          "role_type": "hero",
+          "text": "자네 말이 옳네. 겉치레를 벗어야 백성들의 속내가 들리는 법이지. 지금 바로 행장을 차리겠네.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "박문수가 웃으며 봇짐에서 천릭을 꺼내 든다."
+          },
+          "scene_desc": "담백한 미소를 띠며 옷을 고쳐 입는 박문수.",
+          "glossary_refs": []
+        }
+      ]
+    },
+    "tut_eosa_03": {
+      "bg": "ND_02_CITY_SUWONHWASEONG",
+      "cast": [
+        "hero",
+        "npc:guide:만복"
+      ],
+      "lines": [
+        {
+          "line_id": "ln_01",
+          "who": "npc:guide:만복@cheer",
+          "role_type": "npc",
+          "text": "허허, 이제 영락없는 젊은 나그네 차림이옵니다! 여기는 새로 세운 큰 성이라 관아와 장터, 주막, 객주(물건을 사고팔고 머물던 옛 상점·여관), 거중기 공방까지 다 모여 있사옵니다.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_footstep_light",
+            "anim": "nod",
+            "follow_up": "만복이 성 안 큰길 양옆을 가리킨다."
+          },
+          "scene_desc": "수원 화성 큰길, 행궁 처마와 시장 지붕들이 정갈하게 늘어서 있다.",
+          "glossary_refs": [
+            "객주"
+          ]
+        },
+        {
+          "line_id": "ln_02",
+          "who": "hero@think",
+          "role_type": "hero",
+          "text": "고을을 살필 땐 먼저 관아와 백성들이 모이는 저잣거리 자리부터 파악해야 하네. 성 안 시설을 쭉 훑어보세.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "거점 시설 목록을 열어 수원 화성의 구성을 살핀다."
+          },
+          "scene_desc": "성 안 배치를 머릿속에 그려 넣는 박문수.",
+          "glossary_refs": []
+        }
+      ]
+    },
+    "tut_eosa_04": {
+      "bg": "res://assets/scenes/facility/gwana.png",
+      "cast": [
+        "hero",
+        "npc:guide:만복"
+      ],
+      "lines": [
+        {
+          "line_id": "ln_01",
+          "who": "npc:guide:만복@think",
+          "role_type": "npc",
+          "text": "나리, 성곽 공사 장부를 쥐고 있는 곳은 저기 관아이옵니다. 겉으로 보기엔 잠잠해 보여도, 안에 들어가 담당 서리에게 말을 걸어 보셔야 속내가 드러나옵니다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "관아 안 [대화하기]로 서리에게 말을 걸어야 이야기가 열린다."
+          },
+          "scene_desc": "수원 화성 관아 대문 앞, 서리들이 두루마리를 안고 분주히 오간다.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_02",
+          "who": "hero@resolve",
+          "role_type": "hero",
+          "text": "좋네. 섣불리 다그치지 않고 공사 장부의 빈칸부터 조용히 짚어 보겠네. 관아 안으로 들어가세.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_footstep_light",
+            "anim": "strike_pose",
+            "follow_up": "박문수가 차분한 걸음으로 관아 대문을 넘는다."
+          },
+          "scene_desc": "단정한 기세로 관아 마당으로 들어서는 박문수.",
+          "glossary_refs": []
+        }
+      ]
+    },
+    "tut_eosa_05": {
+      "bg": "res://assets/scenes/facility/market.png",
+      "cast": [
+        "hero",
+        "npc:guide:만복",
+        "npc:merchant:화성 장꾼"
+      ],
+      "lines": [
+        {
+          "line_id": "ln_01",
+          "who": "hero@think",
+          "role_type": "hero",
+          "text": "화성 서리가 용주사 부역 명부를 귀띔하더군. 남쪽으로 가기 전에 상설시장 물가부터 직접 살피세. 장부 속 곡식 값이 장터 시세와 맞는지 알아야 하지 않겠나.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "박문수가 장터 곡물 좌판 쪽으로 눈길을 돌린다."
+          },
+          "scene_desc": "수원 화성 상설시장, 곡식과 그릇, 생활 물품을 파는 좌판이 줄지어 있다.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_02",
+          "who": "npc:merchant:화성 장꾼@joy",
+          "role_type": "npc",
+          "text": "어서 오시오, 선비님! 요즘 성곽 일꾼들이 많아 장터가 북적이오. 필요한 물건 있으면 골라 보시구려.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_coin",
+            "anim": "nod",
+            "follow_up": "상설시장에서 물건 하나를 사 보며 시세를 확인한다."
+          },
+          "scene_desc": "활기찬 장꾼이 좌판 위 물건을 권하고 있다.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_03",
+          "who": "npc:guide:만복@joy",
+          "role_type": "npc",
+          "text": "물건을 하나 사 보시면 시세 장부에도 기록이 남사옵니다. 나중에 먼 고을과 값을 견주어 볼 때 큰 쓸모가 있사옵니다!",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "만복이 엽전 주머니를 찰랑이며 웃는다."
+          },
+          "scene_desc": "장터 시세를 꼼꼼히 적는 박문수와 만복.",
+          "glossary_refs": []
+        }
+      ]
+    },
+    "tut_eosa_06": {
+      "bg": "res://assets/scenes/facility/inn.png",
+      "cast": [
+        "hero",
+        "npc:guide:만복",
+        "npc:innkeeper:화성 주모"
+      ],
+      "lines": [
+        {
+          "line_id": "ln_01",
+          "who": "npc:guide:만복@cheer",
+          "role_type": "npc",
+          "text": "나리, 기찰도 배가 불러야 눈이 맑은 법이옵니다! 저기 주막에서 국밥 조리서를 백이십 냥에 판다 하니 사서 읽어 두시지요.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_fire",
+            "anim": "nod",
+            "follow_up": "만복이 주막 아궁이 쪽을 가리키며 입맛을 다신다."
+          },
+          "scene_desc": "수원 화성 주막, 구수한 국물 향이 마당까지 퍼진다.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_02",
+          "who": "npc:innkeeper:화성 주모@joy",
+          "role_type": "npc",
+          "text": "조리서를 사서 한 번 읽어 두면 가마솥에서 언제든 국밥을 끓일 수 있소. 먼 길 떠나는 길손들에겐 효자 노릇을 톡톡히 하지요.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "주막에서 조리서를 산 뒤 가마솥 조리로 국밥을 끓인다."
+          },
+          "scene_desc": "주모가 조리서와 국자를 함께 내보인다.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_03",
+          "who": "hero@joy",
+          "role_type": "hero",
+          "text": "길 위에서 남의 신세만 질 수는 없는 법이지. 조리서를 익혀 두고 따뜻한 국밥을 직접 끓여 챙기세.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "박문수가 고개를 끄덕이며 주막 아궁이로 다가간다."
+          },
+          "scene_desc": "따뜻한 불빛 아래 국밥을 준비하는 두 사람.",
+          "glossary_refs": []
+        }
+      ]
+    },
+    "tut_eosa_07": {
+      "bg": "res://assets/scenes/facility/inn.png",
+      "cast": [
+        "hero",
+        "npc:guide:만복"
+      ],
+      "lines": [
+        {
+          "line_id": "ln_01",
+          "who": "npc:guide:만복@think",
+          "role_type": "npc",
+          "text": "나리, 방금 주막 한켠에서 석수 어른들이 화성 성곽의 오래된 자취 이야기를 나누더이다. 주막에서 소문을 들어 두면 숨어 있던 유적이 드러나옵니다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "주막 소문을 들은 뒤 오른쪽 [답사록 · 화첩]에서 답사할 수 있다."
+          },
+          "scene_desc": "주막 마루, 손님들이 성곽과 서장대 이야기를 주고받는다.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_02",
+          "who": "hero@resolve",
+          "role_type": "hero",
+          "text": "성곽의 내력(사연이나 유래)을 알아야 어긋난 공사 장부도 바르게 짚을 수 있네. 소문을 듣고 직접 답사록을 남겨 보세.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "답사를 마친 곳에서는 화첩 기록도 열리고, 관아에 보고하면 이름도 알려진다."
+          },
+          "scene_desc": "붓을 들어 화성 성곽의 자취를 살필 준비를 하는 박문수.",
+          "glossary_refs": [
+            "내력"
+          ]
+        }
+      ]
+    },
+    "tut_eosa_08": {
+      "bg": "res://assets/scenes/facility/inn.png",
+      "cast": [
+        "hero",
+        "npc:guide:만복",
+        "npc:merchant:화성 객주 행수"
+      ],
+      "lines": [
+        {
+          "line_id": "ln_01",
+          "who": "npc:guide:만복@cheer",
+          "role_type": "npc",
+          "text": "나리, 암행길엔 빈손 선비보다 짐 지고 다니는 보부상(등짐과 봇짐을 지고 전국 장터를 돌던 옛 상인) 행세가 훨씬 눈총을 덜 받사옵니다!",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_coin",
+            "anim": "nod",
+            "follow_up": "만복이 객주 마당에 쌓인 위탁 짐짝을 가리킨다."
+          },
+          "scene_desc": "수원 화성 객주 마당, 인근 고을로 나갈 짐꾸러미들이 놓여 있다.",
+          "glossary_refs": [
+            "보부상"
+          ]
+        },
+        {
+          "line_id": "ln_02",
+          "who": "npc:merchant:화성 객주 행수@joy",
+          "role_type": "npc",
+          "text": "마침 남쪽 길로 나가는 나그네시오? 밑천 없이 짐만 안전히 전해 주어도 운임을 두둑이 쳐 주는 위탁 일이 있소이다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "객주나 상설시장 [무역 의뢰]에서 위탁 짐을 맡을 수 있다."
+          },
+          "scene_desc": "행수가 위탁 장부를 펼쳐 보인다.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_03",
+          "who": "hero@joy",
+          "role_type": "hero",
+          "text": "신분도 감추고 노잣돈도 버니 일석이조로군. 맡은 짐은 한 치 흠집 없이 전하겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "박문수가 미소 지으며 위탁 약조를 받아들인다."
+          },
+          "scene_desc": "짐꾸러미의 끈을 단단히 확인하는 박문수.",
+          "glossary_refs": []
+        }
+      ]
+    },
+    "tut_eosa_09": {
+      "bg": "res://assets/scenes/facility/inn.png",
+      "cast": [
+        "hero",
+        "npc:guide:만복"
+      ],
+      "lines": [
+        {
+          "line_id": "ln_01",
+          "who": "npc:guide:만복@think",
+          "role_type": "npc",
+          "text": "나리, 이제 곧 용주사로 떠나셔야 하는데 산사에는 주막이 없사옵니다. 떠나기 전에 여기 화성 주막에서 지금까지의 여정을 기록해 두시지요.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "주막이 있는 거점이라면 대도시든 촌락이든 여정 기록을 남길 수 있다."
+          },
+          "scene_desc": "화성 주막 툇마루, 벼루와 붓이 정갈히 놓여 있다.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_02",
+          "who": "hero@resolve",
+          "role_type": "hero",
+          "text": "맞네. 기찰한 기록은 잃어버리면 그만이니, 먼 길 나서기 전 주막마다 꼭 남겨 두겠네.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "박문수가 붓에 먹을 적셔 여정 기록을 적는다."
+          },
+          "scene_desc": "한지 위에 또박또박 여정을 기록하는 박문수.",
+          "glossary_refs": []
+        }
+      ]
+    },
+    "tut_eosa_10": {
+      "bg": "ND_02_CITY_SUWONHWASEONG",
+      "cast": [
+        "hero",
+        "npc:guide:만복"
+      ],
+      "lines": [
+        {
+          "line_id": "ln_01",
+          "who": "hero@think",
+          "role_type": "hero",
+          "text": "만복아, 대동여지도를 펼쳐 보게. 수원 화성에서 남쪽 용주사까지 몇 리나 되는지 먼저 가늠해야겠네.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "지도를 펼쳐 남쪽 용주사의 위치와 길을 살핀다."
+          },
+          "scene_desc": "팔달문 남쪽 길목에서 지도를 펼치는 두 사람.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_02",
+          "who": "npc:guide:만복@joy",
+          "role_type": "npc",
+          "text": "지도를 펼치면 산길과 큰길이 한눈에 보이옵니다! 남쪽 화산 기슭에 용주사가 또렷이 자리 잡고 있사옵니다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "지도 위 화성과 용주사를 잇는 남쪽 길이 선명하다."
+          },
+          "scene_desc": "경기 남부 지도 위에 용주사가 자리한 화산 자락이 보인다.",
+          "glossary_refs": []
+        }
+      ]
+    },
+    "tut_eosa_11": {
+      "bg": "ND_02_CITY_SUWONHWASEONG",
+      "cast": [
+        "hero",
+        "npc:guide:만복"
+      ],
+      "lines": [
+        {
+          "line_id": "ln_01",
+          "who": "hero@resolve",
+          "role_type": "hero",
+          "text": "지체할 틈이 없네. 해가 기울기 전에 용주사에 닿아 부역 명부의 진위를 확인하세.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_footstep_light",
+            "anim": "strike_pose",
+            "follow_up": "지도에서 남쪽 용주사를 오른쪽 클릭해 걸어간다."
+          },
+          "scene_desc": "팔달문을 나서 남쪽 소나무 숲길로 향하는 박문수와 만복.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_02",
+          "who": "npc:guide:만복@cheer",
+          "role_type": "npc",
+          "text": "예, 나리! 짚신 끈 단단히 매고 따라가겠사옵니다. 용주사로 출발하시지요!",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_wind_chime",
+            "anim": "nod",
+            "follow_up": "만복이 봇짐을 고쳐 메며 뒤를 따른다."
+          },
+          "scene_desc": "화산 자락을 향해 이어지는 맑은 흙길.",
+          "glossary_refs": []
+        }
+      ]
+    },
+    "tut_eosa_12": {
+      "bg": "ND_02_TEMPLE_YONGJUSA",
+      "cast": [
+        "hero",
+        "npc:guide:만복"
+      ],
+      "lines": [
+        {
+          "line_id": "ln_01",
+          "who": "narration",
+          "role_type": "narration",
+          "text": "화산의 울창한 송림을 지나 용주사 일주문에 닿자, 은은한 풍경 소리와 함께 고즈넉한 경내가 펼쳐졌다.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_wind_chime",
+            "anim": "nod",
+            "follow_up": "경내 마당을 쓸던 노승이 두 사람을 조용히 바라본다."
+          },
+          "scene_desc": "화산 기슭 용주사 경내, 오래된 소나무와 단아한 법당 처마.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_02",
+          "who": "npc:guide:만복@think",
+          "role_type": "npc",
+          "text": "나리, 저기 대웅전 곁에 노승 어른이 계시옵니다. 절집으로 들어가 정중히 말을 걸어 부역 명부의 행방을 여쭈어 보시지요.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_footstep_light",
+            "anim": "nod",
+            "follow_up": "용주사 [명찰]의 [대화하기]에서 노승과 대화를 나눈다."
+          },
+          "scene_desc": "노승 쪽을 조심스레 가리키는 만복.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_03",
+          "who": "hero@resolve",
+          "role_type": "hero",
+          "text": "예의를 갖추어 여쭙겠네. 지워진 일꾼들의 이름이 여기서 밝혀지길 바라네.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "박문수가 두 손을 모아 예를 갖추며 경내로 들어선다."
+          },
+          "scene_desc": "진지한 걸음으로 노승에게 다가가는 박문수.",
+          "glossary_refs": []
+        }
+      ]
+    },
+    "tut_eosa_13": {
+      "bg": "ND_02_TEMPLE_YONGJUSA",
+      "cast": [
+        "hero",
+        "npc:guide:만복"
+      ],
+      "lines": [
+        {
+          "line_id": "ln_01",
+          "who": "npc:guide:만복@surprise",
+          "role_type": "npc",
+          "text": "나리, 저기 숲 어귀를 보시옵소서! 성곽 장부를 캔다는 소문이 퍼졌는지 수상한 무리와 들짐승이 길목을 어슬렁거리옵니다!",
+          "emotion": "surprised",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "gasp",
+            "follow_up": "만복이 급히 성 밖 소나무 숲 쪽을 가리킨다."
+          },
+          "scene_desc": "용주사 바깥 소나무 숲길, 수풀 너머로 불길한 기척이 스친다.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_02",
+          "who": "hero@resolve",
+          "role_type": "hero",
+          "text": "이 문서를 한양까지 무사히 올리려면 험한 길목도 뚫고 나갈 담력이 있어야 하네. 성 밖으로 나가 목검으로 앞길을 정리하세!",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_sword_draw",
+            "anim": "strike_pose",
+            "follow_up": "성 밖으로 나가 [사냥]으로 들판 조우 전투에서 1승을 거둔다."
+          },
+          "scene_desc": "목검을 빼어 들고 침착하게 자세를 잡는 박문수.",
+          "glossary_refs": []
+        }
+      ]
+    },
+    "tut_eosa_14": {
+      "bg": "ND_02_TEMPLE_YONGJUSA",
+      "cast": [
+        "hero",
+        "npc:guide:만복"
+      ],
+      "lines": [
+        {
+          "line_id": "ln_01",
+          "who": "npc:guide:만복@joy",
+          "role_type": "npc",
+          "text": "과연 나리시옵니다! 한 치 흔들림 없이 앞길을 뚫으셨구려. 이제 숨을 고르며 단서 장부와 도감부터 정리해 보시지요.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "[퀘스트→단서]와 [도감→인물]에서 모은 기록을 확인할 수 있다."
+          },
+          "scene_desc": "숲길이 잠잠해진 뒤, 수첩을 펼쳐 든 두 사람.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_02",
+          "who": "hero@think",
+          "role_type": "hero",
+          "text": "주막과 관아, 절집에서 들은 말은 단서 장부에 모이고, 만난 사람과 답사한 유적은 도감에 쌓이는군. 하나도 흘리지 않게 잘 살펴 두겠네.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "박문수가 차곡차곡 적힌 단서와 인물 기록을 눈으로 훑는다."
+          },
+          "scene_desc": "단정히 기록된 단서 장부와 인물 도감.",
+          "glossary_refs": []
+        }
+      ]
+    },
+    "tut_eosa_15": {
+      "bg": "ND_02_TEMPLE_YONGJUSA",
+      "cast": [
+        "hero",
+        "npc:guide:만복"
+      ],
+      "lines": [
+        {
+          "line_id": "ln_01",
+          "who": "hero@resolve",
+          "role_type": "hero",
+          "text": "화성 장부의 빈칸과 용주사 부역 명부가 이제 한 줄로 이어졌네. 용주사 노승의 말씀대로 북쪽 한양 경조 승정원으로 올라가 이 문서를 올리세.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_drum_soft",
+            "anim": "strike_pose",
+            "follow_up": "박문수가 명부 사본을 품에 단단히 간수한다."
+          },
+          "scene_desc": "북쪽 한양 하늘을 바라보며 각오를 다지는 박문수.",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "ln_02",
+          "who": "npc:guide:만복@cheer",
+          "role_type": "npc",
+          "text": "예, 나리! 한양에서 봉서를 받으시면 이제 팔도 백성의 억울함을 푸는 암행길이 활짝 열리옵니다. 모시고 따라가겠사옵니다!",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "수원 화성에서 시작된 젊은 관리 박문수의 큰 여정이 막을 올렸다."
+          },
+          "scene_desc": "북쪽 삼남대로를 향해 힘차게 발걸음을 떼는 두 사람.",
+          "glossary_refs": []
+        }
+      ]
+    }
+  },
+  "new_cond_requests": [
+    {
+      "proposed_cond": {
+        "type": "data_prerequisite",
+        "key": "03_specialties.json:trade_quests (from=ND_02_CITY_SUWONHWASEONG, consign=true)",
+        "n": 1
+      },
+      "used_at_step": "tut_eosa_08 (cond: counter.trade_accept=1)",
+      "reason": "현재 data/03_specialties.json에는 수원 화성 출발 보부상 위탁 의뢰(`consign: true`)가 없다. tut_eosa_08을 수원 화성에서 바로 완료하려면 1등급 반복 위탁 의뢰 1건(예: 수원 화성 → 진위현 치소 또는 안성)을 추가해야 한다."
+    },
+    {
+      "proposed_cond": {
+        "type": "counter",
+        "key": "rumor",
+        "n": 1
+      },
+      "used_at_step": "tut_eosa_07 (현재는 counter.heritage=1로 통합)",
+      "reason": "수원 화성의 유산(her_n185 등 3등급 이상)은 주막 [소문 듣기]를 거쳐야 드러나므로, 소문 청취 자체를 별도 단계로 분리하고 싶을 때 유용하다."
+    },
+    {
+      "proposed_cond": {
+        "type": "counter",
+        "key": "open_codex",
+        "n": 1
+      },
+      "used_at_step": "tut_eosa_14 (현재는 ack 사용)",
+      "reason": "[도감] 및 [퀘스트→단서] 열람을 실제 행동 조건으로 검증할 수 있다."
+    }
+  ],
+  "notes": "1장으로 이어지는 첫 메인 퀘스트 한 줄 요약: 아직 암행어사가 아닌 젊은 관리 박문수가 수원 화성 관아와 용주사에서 성곽 공사 장부 및 지워진 부역 명부의 비리를 밝혀내고, 북쪽 한양 경조 승정원으로 올라가 어사 봉서와 마패를 받아 2장 '남행길'(양재역→충주→청주)로 이어진다. | 동선 설계: 수원 화성(장비·시설·관아 대화 1단계·장터 물가 기찰·주막 조리서/국밥·주막 소문→화성 유산 답사·보부상 위장 위탁·주막 저장·지도) → 용주사(노승 대화 2단계·성 밖 첫 전투·단서/도감 확인·한양 승정원 출정 안내). 용주사에는 주막이 없으므로 출발 전 수원 화성 주막에서 저장하도록 동선을 배치해 역주행을 없앴다."
+}

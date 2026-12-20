@@ -226,7 +226,7 @@ static func stock_of(node_id: String) -> Dictionary:
 ## 같은 지역(권역)의 마을(5일장) 몇 곳이 지역 산물을 나눠 판다. 도시 장터는 전부 판다.
 ## 마을 둘마다 한 그룹(최대 3그룹), 물건은 id 해시로 한 그룹에 배정 — 어느 물건이든 지역 안 어딘가에는 늘 있다.
 static func town_carries(node_id: String, region: String, item_id: String) -> bool:
-	if node_id == "ND_17_TOWN_SEOGWIPO":  # 김만덕의 출발지 5일장은 제주 산물을 두루 판다
+	if node_id == "ND_17_TOWN_JOCHEON":  # 김만덕의 출발지 5일장은 제주 산물을 두루 판다
 		return true
 	var key := "towns" + region
 	if not _cache.has(key):

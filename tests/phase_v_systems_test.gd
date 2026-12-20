@@ -176,7 +176,8 @@ func _run() -> void:
 	gs.ending_seen = true
 	for _hi in range(5):
 		gs.discovered["test_hid_%d" % _hi] = true
-	check(NG.can_retire_here() == "", "대도시 여정 마감 가능 조건 충족")
+	gs.home_node = gs.current_node  # 여정 마감은 거점 건물에서만
+	check(NG.can_retire_here() == "", "거점 건물 여정 마감 가능 조건 충족")
 	var meta: Dictionary = NG.retire_to_ngplus(w_id)
 	check(int(meta.get("cycles_cleared", 0)) >= 1 and String(meta.get("heirloom", {}).get("name", "")).begins_with("추억의 "),
 		"여정 마감 시 계승 점수·추억의 가보('%s') 생성" % String(meta.get("heirloom", {}).get("name", "")))

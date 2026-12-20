@@ -1,0 +1,11 @@
+﻿프로젝트 폴더(현재 폴더)의 docs/choice_round4/제미나이_작업지침.md 와 docs/choice_round4/README_제미나이_설화퀘스트_보강요청.md 를 먼저 끝까지 읽고 그대로 따르세요.
+
+이번 할 일: 퀘스트 1건 "{ID}" 를 완성형으로 다시 씁니다.
+- 입력(현재 대사·선택지·route·보상): docs/choice_round4/in/quest_{ID}.json
+- 출력: docs/choice_round4/out/quest_{ID}.json  (퀘스트 객체 1개가 든 배열 [ {...} ], 형식은 요청서의 "출력 형식")
+- 유지: quest id, 원전 줄거리·인물, 보상 종류, route 의 장소들(장소가 2곳뿐이면 3단계로 쓰되 단계 bg 는 같은 장소를 두 번 써도 됩니다. lookup_nodes.csv 의 id 만 사용).
+- 이야기가 얇은 현재 대사를 버리고 새로 풍성하게: 단계마다 4줄 이상, 본문 20줄 이상, 모든 줄에 그 장면의 구체적인 것, 모든 hero 줄에 hero_variants 3종(서로 다른 시선), 선택지 3개(가치관 키 서로 다름)와 선택별 result·result_lines·outro_lines.
+- 지침의 밀도 예시(곶감 호랑이)의 소재·문장은 절대 복사하지 마세요.
+- 쓴 뒤 반드시 검사: python tools/check_gemini_quests.py docs/choice_round4/out/quest_{ID}.json  → "합격 1 / 1" 이 될 때까지 고쳐 쓰세요. 불합격 사유를 고쳤는데도 안 되면 사유를 docs/choice_round4/out/_fix_report.md 에 적으세요.
+- 원전 확인이 필요한 부분(판본 차이·불확실한 설정)은 단정하지 말고 _fix_report.md 에 적으세요.
+- data/ 와 다른 파일은 수정하지 마세요. 위 출력 파일(과 필요시 _fix_report.md)만 쓰세요.

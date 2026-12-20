@@ -1,0 +1,202 @@
+{
+  "event": "q_recruit_guards_c44_vs_c49",
+  "stage_node": "산령 채석장 입구(포수·광부 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c44",
+      "role_type": "companion",
+      "text": "칼바람 속에서도 한 발로 맹수를 막는 화승총 손길이 길을 열오.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_drum_hit",
+        "anim": "strike_pose",
+        "follow_up": "산포수가 화승총을 살핀다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "채석장 앞의 산포수"
+      },
+      "scene_desc": "산령 입구",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_c49",
+      "role_type": "companion",
+      "text": "무너진 바위와 막장을 뚫는 쇠곡괭이 힘이야말로 험지를 버티는 방패요.",
+      "emotion": "warm",
+      "reaction": {
+        "sfx": "se_sword_draw",
+        "anim": "nod",
+        "follow_up": "채석 광부가 곡괭이를 든다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "바위 곁의 광부"
+      },
+      "scene_desc": "막장 입구",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 분 모두 거친 산길의 버팀목이지만, 오늘은 한 분을 먼저 모시겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "미선택 측은 산령 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "입구의 주인공"
+      },
+      "scene_desc": "산령",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "보급과 안전을 함께 살피며 한 분과 먼저 손잡겠습니다.",
+        "eosa": "변방 수비와 채굴의 법도를 생각하며 한 분을 고르겠소.",
+        "dosa": "화약이든 곡괭이든 시원한 쪽으로 한 번 가 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_hunter_c44",
+      "text": "산포수를 일행으로 맞는다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c44",
+        "flag": "choice_recruit_c44",
+        "note": "채석 광부의 막장 보강법이 고을에 남는다"
+      },
+      "result": "산포수를 영입하고, 광부는 고을 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c44",
+          "role_type": "companion",
+          "text": "좋소! 산길 경계는 내게 맡기시오.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "nod",
+            "follow_up": "산포수 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "산포수"
+          },
+          "scene_desc": "입구",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c49",
+          "role_type": "companion",
+          "text": "막장 소식은 남겨 두었으니 언제든 찾으시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_sword_draw",
+            "anim": "nod",
+            "follow_up": "광부 배웅."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "광부"
+          },
+          "scene_desc": "채석장",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(개성부 외곽)",
+      "fail_path": "화약이 젖어도 다음 고을에서 말려 무사히 이동한다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    },
+    {
+      "id": "c_pick_miner_c49",
+      "text": "채석 광부를 일행으로 맞는다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c49",
+        "flag": "choice_recruit_c49",
+        "note": "산포수의 설악 추적 기록이 관아에 남는다"
+      },
+      "result": "채석 광부를 영입하고, 산포수는 관아 기록으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c49",
+          "role_type": "companion",
+          "text": "잘 고르셨소! 바위길과 행군 체력은 내가 받치오.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_sword_draw",
+            "anim": "nod",
+            "follow_up": "광부 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "광부"
+          },
+          "scene_desc": "입구",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c44",
+          "role_type": "companion",
+          "text": "추적 기록은 남겨 두었으니 부디 조심하시오.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "shake_head",
+            "follow_up": "산포수 인사."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "산포수"
+          },
+          "scene_desc": "산길",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(충주목 광산)",
+      "fail_path": "곡괭이가 무뎌져도 다음 장터에서 벼려 쓴다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    }
+  ],
+  "summary_table": "c_pick_hunter_c44(영입 cp_c44, cp_c49 소문) | c_pick_miner_c49(영입 cp_c49, cp_c44 소문) | trigger추정:DB미첨부근사치",
+  "trigger": {
+    "kind": "node_enter",
+    "node_types": [
+      "town",
+      "city"
+    ],
+    "regions": [],
+    "nodes": [],
+    "rank_min": 1,
+    "rank_max": 5,
+    "once": false,
+    "cooldown_days": 7,
+    "needs_flag": [],
+    "blocks_flag": []
+  },
+  "pair": {
+    "a": "cp_c44",
+    "b": "cp_c49",
+    "declined_a_note": "산포수의 설악 추적 기록이 관아에 남는다",
+    "declined_b_note": "채석 광부의 막장 보강법이 고을에 남는다"
+  }
+}

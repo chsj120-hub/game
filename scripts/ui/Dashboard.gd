@@ -61,7 +61,12 @@ func _build_status() -> void:
 	portrait = Control.new()
 	portrait.position = Vector2(30, 32)
 	portrait.size = Vector2(138, 232)
-	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	portrait.mouse_filter = Control.MOUSE_FILTER_STOP
+	portrait.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	portrait.tooltip_text = "주인공 초상을 누르면 장착·능력치 창이 열립니다"
+	portrait.gui_input.connect(func(ev: InputEvent) -> void:
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+			command.emit("equip"))
 	portrait.draw.connect(_draw_portrait)
 	p.add_child(portrait)
 	title_label = RichTextLabel.new()
@@ -287,6 +292,35 @@ func _pace_word(speed: float, ap_bonus: int) -> String:
 	return w + ("·기민함" if ap_bonus > 0 else "")
 
 
+var _weight_stage := -1  ## 0 가벼움·보통 / 1 무거움(70%~) / 2 과적(100%~) — 단계가 오를 때 한 번만 알린다
+
+
+## 짐 줄: 70% 를 넘으면 걸음이 느려지고 100% 를 넘으면 크게 느려진다 → 글자를 붉게 하고 느려지는 정도를 보여 준다
+func _refresh_weight(gs) -> void:
+	var w: float = gs.carry_weight()
+	var cap: float = gs.carry_capacity()
+	var ratio: float = w / maxf(1.0, cap)
+	var stage := 2 if ratio > 1.0 else (1 if ratio > 0.7 else 0)
+	var mult: float = Balance.weight_mult(ratio)
+	var txt := "%.1f / %.0f" % [w, cap]
+	var lbl: Label = bars["weight"][1]
+	if stage == 0:
+		lbl.add_theme_color_override("font_color", Color.WHITE)
+	elif stage == 1:
+		txt += " 무거움 ×%.2f" % mult
+		lbl.add_theme_color_override("font_color", Color(1.0, 0.82, 0.35))
+	else:
+		txt += " 과적! ×%.2f" % mult
+		lbl.add_theme_color_override("font_color", Color(1.0, 0.3, 0.25))
+	_bar("weight", w, cap, txt)
+	if _weight_stage >= 0 and stage > _weight_stage:
+		if stage == 2:
+			gs.note("짐이 한도를 넘었습니다 — 걸음이 크게 느려집니다(×%.2f). 거점 보관함에 맡기거나 팔아서 줄이세요." % mult)
+		else:
+			gs.note("짐이 한도의 70%를 넘어 걸음이 느려지기 시작합니다(×%.2f)." % mult)
+	_weight_stage = stage
+
+
 func refresh() -> void:
 	var gs := GameState
 	var hs := gs.hero_combat_stats()
@@ -294,7 +328,7 @@ func refresh() -> void:
 	var fs := gs.fatigue_stage()
 	_bar("fatigue", gs.fatigue, 100, "%d / 100 %s" % [int(gs.fatigue), ("(" + String(fs["name"]) + ")") if not fs.is_empty() else ""])
 	_bar("satiety", gs.satiety, 100, "%d / 100" % int(gs.satiety))
-	_bar("weight", gs.carry_weight(), gs.carry_capacity(), "%.1f / %.0f" % [gs.carry_weight(), gs.carry_capacity()])
+	_refresh_weight(gs)
 	var ap := Balance.start_ap(float(hs["move_speed"]), int(hs["ap_penalty"]))
 	var base_ap := int(DataDB.overview.get("battle", {}).get("ap", {}).get("start", 3))
 	var prog := gs.next_rank_progress()
@@ -306,6 +340,8 @@ func refresh() -> void:
 	lines.append("엽전 [b]%d냥[/b]" % gs.money)
 	lines.append("이동 [b]%s[/b] · 걸음 [b]%s[/b]" % [DataDB.display_name(String(gs.equipped.get("mount", ""))) if gs.mounted() else "도보", _pace_word(SurvivalSystem.speed_now("road"), ap - base_ap)])
 	lines.append("명성 [b]%s[/b]%s · %s [b]%s[/b]" % [_fame_word(prog), " [color=#a01010]▲승급 가능[/color]" if gs.promotion_available() else "", pv.get("name", ""), _province_word(pv)])
+	if _weight_stage >= 1:
+		lines.append("[color=#a01010]%s 걸음 ×%.2f[/color]" % ["짐이 한도를 넘어 크게 느려짐!" if _weight_stage == 2 else "짐이 무거워 느려짐", Balance.weight_mult(gs.weight_ratio())])
 	if ill.size() > 0:
 		lines.append("[color=#a01010]상태: %s[/color]" % ", ".join(ill))
 	if not gs.food_buff.is_empty():

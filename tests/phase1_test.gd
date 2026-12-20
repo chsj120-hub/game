@@ -124,16 +124,15 @@ func _run() -> void:
 	var used_comp := ""
 	if main.battle.current and main.battle.current.side == "ally":
 		for sid in main.battle.current.skills:
-			if main.battle.current.comp_skills.has(sid) and int(main.battle.engine.skill_row(String(sid)).get("ap_cost", 1)) >= 3:  # 컷인은 3AP 특수 기술부터
+			if main.battle.current.comp_skills.has(sid):
 				used_comp = String(sid)
 				main.battle._do_skill(used_comp)
 				break
 	main.battle._play_skill_cutin("cp_yisunsin", "시험 기술")
 	check(main.battle.last_skill_cutin == "cp_yisunsin", "동료 컷인 연출 동작 (아군 차례까지 %dms · 쓴 기술 %s)" % [waited, used_comp if used_comp != "" else "없음"])
 	var bf = load("res://scripts/battle/BattleFx.gd")
-	main.battle._cutin_seen = {}
-	check(not bf._cutin_worthy(main.battle, "cp_x", "sk_heojun_heal") and bf._cutin_worthy(main.battle, "cp_x", "sk_awk_c24") and bf._cutin_worthy(main.battle, "cp_y", "sk_heojun_group") and not bf._cutin_worthy(main.battle, "cp_y", "sk_heojun_group"),
-		"컷인은 각성·3AP 첫 사용에만 (일반 기술은 모션만)")
+	check(bf._cutin_worthy(main.battle, "sk_awk_c24") and bf._cutin_worthy(main.battle, "sk_heojun_group") and not bf._cutin_worthy(main.battle, "sk_heojun_heal"),
+		"컷인은 각성·3AP 기술에만 (2AP 일반 기술은 모션만)")
 	main._on_battle_finished("fled", {"money": 0, "reputation": 0, "drops": [], "killed": [], "captured": [], "hero_turns": 0})
 
 	# 6. AudioManager 4버스·28_audio.json·무음원 무오류

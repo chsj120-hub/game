@@ -1,0 +1,205 @@
+{
+  "event": "q_recruit_novels_c54_vs_c59",
+  "stage_node": "도성 성문 밖(효심·거상 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c54",
+      "role_type": "companion",
+      "text": "부모와 이웃을 살리려는 지극한 마음이 길의 끝을 밝혀 주어요.",
+      "emotion": "warm",
+      "reaction": {
+        "sfx": "se_chime_bell",
+        "anim": "nod",
+        "follow_up": "심청이 차분히 선다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "성문 앞의 심청"
+      },
+      "scene_desc": "도성 밖",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_c59",
+      "role_type": "companion",
+      "text": "물류를 꿰뚫는 안목과 결단이야말로 큰 위기에서 백성을 살리오.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_coin_clink",
+        "anim": "strike_pose",
+        "follow_up": "허생이 차용증을 살핀다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "길목의 허생"
+      },
+      "scene_desc": "성문 옆",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 분 다 깊은 뜻이 있지만, 이번 여정에서는 한 분과 먼저 길을 열겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "미선택 측은 도성 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "주인공"
+      },
+      "scene_desc": "성문",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "살림과 효심 중 먼저 받들 인연을 가려 한 분과 함께하겠습니다.",
+        "eosa": "도리와 민생의 길에서 한 분을 먼저 모시겠소.",
+        "dosa": "연꽃이든 차용증이든 통쾌한 쪽으로 가 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_simcheong_c54",
+      "text": "심청과 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c54",
+        "flag": "choice_recruit_c54",
+        "note": "허생의 차용증 일화가 시전에 전해진다"
+      },
+      "result": "심청을 영입하고, 허생은 시전 일화로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c54",
+          "role_type": "companion",
+          "text": "함께해 줘서 고마워요.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "심청 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "심청"
+          },
+          "scene_desc": "성문",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c59",
+          "role_type": "companion",
+          "text": "시전 소식은 남겨 두었소.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_coin_clink",
+            "anim": "nod",
+            "follow_up": "허생 배웅."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "허생"
+          },
+          "scene_desc": "길",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(해주목 거점)",
+      "fail_path": "안개가 짙어도 등불을 따라 이동한다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    },
+    {
+      "id": "c_pick_heosaeng_c59",
+      "text": "허생과 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c59",
+        "flag": "choice_recruit_c59",
+        "note": "심청의 인당수 전설이 포구에 남는다"
+      },
+      "result": "허생을 영입하고, 심청은 포구 전설로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c59",
+          "role_type": "companion",
+          "text": "잘 고르셨소! 시세를 움직여 봅시다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_coin_clink",
+            "anim": "nod",
+            "follow_up": "허생 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "허생"
+          },
+          "scene_desc": "성문",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c54",
+          "role_type": "companion",
+          "text": "포구의 기도는 잊지 않을게요.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "심청 인사."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "심청"
+          },
+          "scene_desc": "밖",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(강화유수부)",
+      "fail_path": "물량이 흔들려도 객주와 조율한다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    }
+  ],
+  "summary_table": "c_pick_simcheong_c54(영입 cp_c54, cp_c59 소문) | c_pick_heosaeng_c59(영입 cp_c59, cp_c54 소문) | trigger추정:DB미첨부근사치",
+  "trigger": {
+    "kind": "node_enter",
+    "node_types": [
+      "city",
+      "town",
+      "station",
+      "fort"
+    ],
+    "regions": [],
+    "nodes": [],
+    "rank_min": 1,
+    "rank_max": 5,
+    "once": false,
+    "cooldown_days": 7,
+    "needs_flag": [],
+    "blocks_flag": []
+  },
+  "pair": {
+    "a": "cp_c54",
+    "b": "cp_c59",
+    "declined_a_note": "심청의 인당수 전설이 포구에 남는다",
+    "declined_b_note": "허생의 차용증 일화가 시전에 전해진다",
+    "reason": "효심 기반 도성 인연과 거상 유통 인연 중 이번 여정에서 먼저 잇는 선택"
+  }
+}

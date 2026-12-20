@@ -74,6 +74,11 @@ static func _fill_shop(host) -> void:
 			cur = e
 	if cur.is_empty() and not shown.is_empty():
 		cur = shown[0]
+		var free0: float = GameState.carry_capacity() - GameState.carry_weight()
+		for e in shown:  # 처음엔 짐에 들어가는 물건부터 골라 둔다
+			if String(e["lock"]) == "" and GameState.item_weight(String(e["id"])) <= free0:
+				cur = e
+				break
 		host.sel = String(cur["id"])
 	for e in shown:
 		var sid = String(e["id"])
@@ -87,10 +92,23 @@ static func _fill_shop(host) -> void:
 	var pr = int(cur["price"])
 	var lock = String(cur["lock"])
 	var mx = maxi(1, mini(int(cur["stock"]), floori(float(GameState.money) / maxi(1, pr))))
+	# 짐 한도: 들 수 있는 만큼만 산다(탈것은 짐 한도를 늘려 주므로 예외)
+	var wt: float = GameState.item_weight(String(cur["id"]))
+	var free_w: float = GameState.carry_capacity() - GameState.carry_weight()
+	var by_w: int = 9999
+	if wt > 0.0 and DataDB.sheet_of(String(cur["id"])) != "07_mounts.json:mounts":
+		by_w = maxi(0, floori(free_w / wt + 0.0001))
+	var bag_full: bool = by_w < 1
+	if not bag_full:
+		mx = maxi(1, mini(mx, by_w))
 	host.qty = clampi(host.qty, 1, mx)
 	host._detail_head(String(cur["id"]), String(cur["name"]), "재고 %d · 가진 것 %d" % [int(cur["stock"]), GameState.count(String(cur["id"]))])
 	if lock != "":
 		host._detail_text("✕ " + lock, Color(0.65, 0.15, 0.05))
+		return
+	host._detail_text("짐 %.1f / %.0f (여유 %.1f)" % [GameState.carry_weight(), GameState.carry_capacity(), maxf(0.0, free_w)], Color(0.4, 0.3, 0.15), 19)
+	if bag_full:
+		host._detail_text("✕ 짐이 가득 찼습니다. 먼저 팔거나 내려놓으세요.", Color(0.65, 0.15, 0.05))
 		return
 	host._qty_row(mx)
 	host._detail_text("%d냥" % (pr * host.qty), Color(0.2, 0.1, 0.02), 28)

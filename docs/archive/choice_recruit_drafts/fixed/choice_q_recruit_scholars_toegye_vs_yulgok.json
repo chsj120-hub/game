@@ -1,0 +1,202 @@
+{
+  "event": "q_recruit_scholars_toegye_vs_yulgok",
+  "stage_node": "서원 마당(학문 동행 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_toegye",
+      "role_type": "companion",
+      "text": "마음을 공경히 다스려야 험한 길에서도 흔들리지 않소. 함께 뜻을 세워 봅시다.",
+      "emotion": "warm",
+      "reaction": {
+        "sfx": "se_paper_rustle",
+        "anim": "nod",
+        "follow_up": "퇴계 이황이 책첩을 덮어 보인다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "서원 뜰에서 차분히 말하는 퇴계 이황"
+      },
+      "scene_desc": "매화 향이 감도는 서원 뜰",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_yulgok",
+      "role_type": "companion",
+      "text": "때에 맞춰 살림을 고치는 실천이 먼저요. 백성의 곁에서 뜻을 펴 봅시다.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_chime_bell",
+        "anim": "strike_pose",
+        "follow_up": "율곡 이이가 고갯길 쪽을 바라본다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "서원 마루에서 결의를 보이는 율곡 이이"
+      },
+      "scene_desc": "서원 강당 앞",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 가르침 모두 깊지만, 이번 여정에서는 한 스승의 길을 먼저 따르겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "선택하지 않은 쪽은 서원 강학 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "서원 뜰에서 결심하는 주인공"
+      },
+      "scene_desc": "서원 돌계단",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "부족한 소견이나마 이웃과 살림을 먼저 챙기겠습니다.",
+        "eosa": "공의와 법도를 세우기 위해 한 치 소홀함 없이 판단하겠소.",
+        "dosa": "얽매이지 말고 바람처럼 통쾌한 쪽으로 걸어 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_toegye",
+      "text": "퇴계 이황의 길을 따른다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_toegye",
+        "flag": "choice_recruit_toegye",
+        "note": "율곡 이이의 구휼 문답이 고을 서원에 전해진다"
+      },
+      "result": "퇴계 이황을 영입하고, 율곡 이이는 서원 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_toegye",
+          "role_type": "companion",
+          "text": "고맙소. 차분한 학문과 예의로 여정을 함께하겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "퇴계 이황이 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "퇴계 이황이 합류한다."
+          },
+          "scene_desc": "서원 마당(학문 동행 상성 분기)",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_yulgok",
+          "role_type": "companion",
+          "text": "실천의 기록은 서원에 남겼으니 언제든 살피시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "율곡 이이가 인사를 나눈다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "율곡 이이가 인사를 나눈다."
+          },
+          "scene_desc": "서원 마당(학문 동행 상성 분기)",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(안동 도산서원)",
+      "fail_path": "강학이 길어져도 서원 어른의 배웅을 받으며 다음 길로 떠난다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    },
+    {
+      "id": "c_pick_yulgok",
+      "text": "율곡 이이의 길을 따른다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_yulgok",
+        "flag": "choice_recruit_yulgok",
+        "note": "퇴계 이황의 경(敬)의 가르침이 고을에 퍼진다"
+      },
+      "result": "율곡 이이를 영입하고, 퇴계 이황은 고을 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_yulgok",
+          "role_type": "companion",
+          "text": "잘 오셨소. 백성의 살림을 살피는 길로 함께 갑시다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "율곡 이이가 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "율곡 이이가 합류한다."
+          },
+          "scene_desc": "서원 마당(학문 동행 상성 분기)",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_toegye",
+          "role_type": "companion",
+          "text": "뜻이 같다면 길은 달라도 닿는 곳은 하나일 것이오.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "퇴계 이황이 미소 짓는다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "퇴계 이황이 미소 짓는다."
+          },
+          "scene_desc": "서원 마당(학문 동행 상성 분기)",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(파주목)",
+      "fail_path": "구휼 논의가 늦어져도 마을 장부와 함께 다음 고을로 향한다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    }
+  ],
+  "summary_table": "c_pick_toegye(영입 cp_toegye, cp_yulgok 소문) | c_pick_yulgok(영입 cp_yulgok, cp_toegye 소문) | trigger추정:DB미첨부근사치",
+  "trigger": {
+    "kind": "node_enter",
+    "node_types": [
+      "town",
+      "city"
+    ],
+    "regions": [],
+    "nodes": [],
+    "rank_min": 1,
+    "rank_max": 5,
+    "once": false,
+    "cooldown_days": 7,
+    "needs_flag": [],
+    "blocks_flag": []
+  },
+  "pair": {
+    "a": "cp_toegye",
+    "b": "cp_yulgok",
+    "declined_a_note": "퇴계 이황의 경(敬)의 가르침이 고을에 퍼진다",
+    "declined_b_note": "율곡 이이의 구휼 문답이 고을 서원에 전해진다"
+  }
+}
