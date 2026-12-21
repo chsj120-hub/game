@@ -83,9 +83,25 @@ static func city_job(node: String) -> Dictionary:
 	return {}
 
 
+## 파견 이름은 주인공마다 다르게 보인다(보상은 같다). 전용 의뢰는 29_outpost_jobs.json 이름을 그대로 쓴다.
+const TYPE_NAMES := {
+	"seodang": {"cls_merchant": "상단 셈법 강습", "cls_eosa": "향교 경서 강독", "cls_dosa": "문하 글공부"},
+	"dunjeon": {"cls_merchant": "약초·곡식 수매", "cls_eosa": "둔전 경작 감독", "cls_dosa": "산골 약초 가꾸기"},
+	"forge": {"cls_merchant": "객주 기물 수선", "cls_eosa": "관아 병기 손질", "cls_dosa": "법구·쇠붙이 다듬기"},
+	"bobusang": {"cls_merchant": "5일장 보부상 파견", "cls_eosa": "장터 민심 탐문", "cls_dosa": "팔도 풍문 행상"},
+	"guard": {"cls_merchant": "상단 호위 훈련", "cls_eosa": "포졸 훈련", "cls_dosa": "제자 수련"},
+	"home_aid": {"cls_merchant": "조천 포구 번창 돕기", "cls_eosa": "진위현 고을 부흥", "cls_dosa": "영천 마을 복 돋우기"},
+	"city_aid": {"cls_merchant": "이 고을 상권 지원", "cls_eosa": "이 고을 치적 지원", "cls_dosa": "이 고을 민생 돕기"},
+}
+
+
 static func type_def(dtype: String) -> Dictionary:
 	if TYPES.has(dtype):
-		return TYPES[dtype]
+		var d: Dictionary = TYPES[dtype].duplicate()
+		var nm := String(TYPE_NAMES.get(dtype, {}).get(GameState.class_id, ""))
+		if nm != "":
+			d["name"] = nm
+		return d
 	for j in DataDB.docs.get("29_outpost_jobs.json", {}).get("jobs", []):
 		if String(j["id"]) == dtype:
 			return j
@@ -133,14 +149,17 @@ static func building_name() -> String:
 
 ## 건물 그림 단계: 초가(파견소 Lv.0~2) · 기와(3~4) · 큰 건물(5)
 static func building_stage() -> int:
-	var l := lv()
+	return stage_of_lv(lv())
+
+
+static func stage_of_lv(l: int) -> int:
 	return 1 if l <= 2 else (2 if l <= 4 else 3)
 
 
 ## 건물 단계별 이름(주인공마다 다름)과 자랐을 때의 설명
 const STAGE_NAMES := {
 	"cls_merchant": ["객주 초가", "기와 객주", "상단 본부"],
-	"cls_eosa": ["현청 별채", "관아 처소", "암행 본영"],
+	"cls_eosa": ["현청 별채", "어사 처소", "암행 본영"],
 	"cls_dosa": ["산신각 초막", "도사 암자", "수련 도량"]}
 
 
@@ -149,11 +168,16 @@ static func stage_name(stage: int) -> String:
 	return String(names[clampi(stage, 1, 3) - 1])
 
 
+const UNLOCK_LINES := {
+	"cls_merchant": {2: "기와 곳간이 들어서 팔기·화로 강화·합동 수련이 열렸어요.", 3: "상단 본부가 세워져 사기·병법 수련·+3강 화로가 열렸어요."},
+	"cls_eosa": {2: "사랑채와 화로가 갖춰져 팔기·장비 강화·합동 수련이 열렸소.", 3: "암행 본영이 열려 물건 사기·병법 수련·+3강 화로가 열렸소."},
+	"cls_dosa": {2: "기와 암자에 팔기·화로 강화·길벗 합동 수련이 열렸구나!", 3: "너른 도량이 완성되어 사기·병법 수련·+3강 화로가 열렸네!"},
+}
+
+
 static func stage_unlocks(stage: int) -> String:
-	match stage:
-		2: return "기와가 오르고 별채가 들어섰습니다. 거점에서 물건 팔기·장비 강화(화로)·합동 수련이 열립니다."
-		3: return "곳간과 마구간이 늘어선 큰 거점이 됐습니다. 거점에서 물건 사기·병영 병법 수련이 열립니다."
-	return ""
+	var by_cls: Dictionary = UNLOCK_LINES.get(GameState.class_id, UNLOCK_LINES["cls_merchant"])
+	return String(by_cls.get(stage, ""))
 
 
 static func building_image(stage: int) -> String:
@@ -170,13 +194,13 @@ static func take_growth() -> Array:
 
 static func building_desc() -> String:
 	match GameState.class_id:
-		"cls_eosa": return "현청 별채에 차린 어사의 처소. 문서고와 서안이 있고, 마을이 커지면 곡간·마구간·사랑채가 딸려 오가는 길의 보고를 받는다."
-		"cls_dosa": return "산신각 옆 초막에서 시작한 도사의 암자. 부적과 약초 향이 배어 있고, 커지면 사당·약초원·객방이 딸린다."
-	return "포구 곁에 차린 만덕 객주. 창고와 장부가 있고, 커지면 상단 본부로 곳간·마방·객방이 늘어선다."
+		"cls_eosa": return "진위현 현청 뒤채에 마련한 어사의 처소. 암행 장부를 챙기는 문서고와 서안이 있고, 커질수록 곡간·마구간·사랑채가 딸려 팔도 보고를 받는다."
+		"cls_dosa": return "영천 산신각 옆 초막에서 시작한 도사의 암자. 부적과 약초 향이 배어 있고, 커질수록 약초원·객방·도량이 곁에 들어선다."
+	return "조천 포구 곁에 세운 만덕 객주. 말총과 특산물을 쌓는 창고와 장부가 있고, 커질수록 곳간·마방·객방이 늘어선 상단 본부로 자란다."
 
 
 ## 메인 퀘스트(1장 끝)로만 거점을 세운다 — 주인공 본편 시나리오에서만(새 주인공이 생기면 그 메인 시나리오에 같은 단계를 넣는다).
-## 이미 있으면 아무 일도 없다. 파견소 Lv.1 은 선물로 지어 주고, 새 회차 특전 '거점 터 인수'가 있으면 Lv.3(기와집)으로 시작한다.
+## 이미 있으면 아무 일도 없다. 파견소 Lv.1 은 선물로 지어 주고, 새 회차(NG+)에서는 이 주인공이 전에 키운 거점 단계·발전도를 되살린다.
 static func open_home() -> String:
 	var gs := GameState
 	if has_home():
@@ -187,7 +211,11 @@ static func open_home() -> String:
 	if h == "":
 		return "시작 거점을 정할 수 없습니다"
 	gs.home_node = h
-	gs.outpost_lv = maxi(gs.outpost_lv, 3 if "ng_homestead_deed" in gs.ng_perks else 1)
+	gs.outpost_lv = maxi(gs.outpost_lv, 1)
+	if gs.ng_cycle >= 2:  # 거점은 회차를 넘어 남는다: 전에 키운 단계·발전도 그대로
+		var rec := HomesteadDepot.home_record(gs.class_id)
+		gs.outpost_lv = clampi(maxi(gs.outpost_lv, int(rec.get("lv", 0))), 1, MAX_LV)
+		gs.town_dev[h] = maxi(int(gs.town_dev.get(h, 0)), int(rec.get("dev", 0)))
 	gs.flags["homestead_open"] = true
 	gs.note("【%s】 %s에 거점을 세웠습니다. 쉬고·맡기고·파견을 보내는 돌아올 집입니다." % [building_name(), DataDB.display_name(h)])
 	gs.stats_changed.emit()

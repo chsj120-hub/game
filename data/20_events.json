@@ -7096,42 +7096,95 @@
                 ],
                 "lines": [
                   {
+                    "line_id": "hs_e_01",
                     "who": "npc:guide:만복@joy",
-                    "text": "서방님, 한양 일을 마치고 무사히 돌아오셨사옵니다! 진위 서리께서 현청 별채를 비워 두셨다 하옵니다.",
+                    "role_type": "npc",
+                    "text": "서방님, 한양 승정원에서 큰 명을 받들고 무사히 돌아오셨사옵니다! 진위 서리께서 급히 뵙고자 기다리고 계셨사옵니다.",
                     "emotion": "warm",
                     "reaction": {
-                      "sfx": "se_paper_rustle",
-                      "anim": "nod"
+                      "sfx": "se_chime",
+                      "anim": "nod",
+                      "follow_up": "만복이 반갑게 허리를 숙이며 현청 뒤쪽 별채로 안내한다."
                     },
-                    "scene_desc": "만복이 짐을 내려놓고 반갑게 허리를 숙인다."
+                    "scene_desc": "경기 남부 진위현 현청 앞마당. 해 질 녘 노을 아래 만복과 진위 서리가 돌아온 박문수를 맞이한다."
                   },
                   {
+                    "line_id": "hs_e_02",
                     "who": "npc:official:진위 서리@serious",
-                    "text": "어사 나리, 봉서를 받으셨다니 경하드립니다. 오가며 쉬실 수 있도록 별채를 처소로 내어 드리겠습니다. 문서고도 마음껏 쓰십시오.",
+                    "role_type": "npc",
+                    "text": "어사 나리, 남행 암행을 맡으셨다니 깊이 경하드립니다. 바깥 눈길이 닿지 않는 현청 뒤채를 비워 두었으니 처소로 쓰십시오.",
                     "emotion": "serious",
                     "reaction": {
                       "sfx": "se_paper_rustle",
-                      "anim": "nod"
-                    }
+                      "anim": "nod",
+                      "follow_up": "진위 서리가 별채 열쇠 꾸러미를 두 손으로 공손히 내민다."
+                    },
+                    "scene_desc": "진위 서리가 조용한 현청 별채 대문 앞에서 공손히 고개를 숙인다."
                   },
                   {
-                    "who": "hero@resolve",
-                    "text": "고맙소. 길 위에서 얻은 장부와 증거를 맡길 곳이 있어야 하오. 이곳을 나의 처소로 삼겠소.",
-                    "emotion": "determined",
+                    "line_id": "hs_e_03",
+                    "who": "hero@think",
+                    "role_type": "hero",
+                    "text": "참으로 시의적절하구려. 승지께서도 남쪽 길에는 눈과 귀가 많다 당부하셨소. 모은 장부와 단서를 안전히 맡길 곳이 꼭 필요했소.",
+                    "emotion": "serious",
                     "reaction": {
-                      "sfx": "se_paper_rustle",
-                      "anim": "nod"
-                    }
+                      "sfx": "se_drum_soft",
+                      "anim": "nod",
+                      "follow_up": "박문수가 품속 봉서와 마패의 무게를 가만히 되새긴다."
+                    },
+                    "scene_desc": "박문수가 별채 마루에 올라 안쪽 문서고와 고즈넉한 마당을 차분히 둘러본다."
                   },
                   {
-                    "who": "npc:guide:만복@cheer",
-                    "text": "소인이 문서고를 정리하고 늘 불을 밝혀 두겠사옵니다. 이곳이 서방님께서 돌아오실 집이옵니다!",
-                    "emotion": "humorous",
+                    "line_id": "hs_e_04",
+                    "who": "npc:official:진위 서리@joy",
+                    "role_type": "npc",
+                    "text": "안채에는 문서고와 서안을 갖춰 두었고, 뒤뜰에는 길벗들이 머물 방도 넉넉합니다. 고을 일손도 필요하시면 언제든 돕겠습니다.",
+                    "emotion": "warm",
                     "reaction": {
                       "sfx": "se_paper_rustle",
                       "anim": "nod",
-                      "follow_up": "시설 목록에 [암행어사 처소]가 생겼습니다. 보관·파견·동료·진열을 이곳에서 합니다. 지도의 [거점 귀환]으로 어디서든 돌아올 수 있습니다."
-                    }
+                      "follow_up": "진위 서리가 단정히 치워진 서안과 문서고 쪽을 가리킨다."
+                    },
+                    "scene_desc": "별채 안쪽에 붓통과 벼루가 놓인 서안, 그리고 문서를 보관할 궤짝이 가지런히 보인다."
+                  },
+                  {
+                    "line_id": "hs_e_05",
+                    "who": "npc:guide:만복@cheer",
+                    "role_type": "npc",
+                    "text": "소인이 이곳을 지키며 짐과 답사 기록을 챙기고, 동행하신 분들의 파견 일거리도 정리해 두겠사옵니다. 언제든 쉬어 가십시오!",
+                    "emotion": "humorous",
+                    "reaction": {
+                      "sfx": "se_chime",
+                      "anim": "strike_pose",
+                      "follow_up": "만복이 든든하다는 듯 가슴을 톡톡 두드리며 웃는다."
+                    },
+                    "scene_desc": "만복이 별채 처마 아래 등잔에 불을 붙이며 환하게 미소 짓는다."
+                  },
+                  {
+                    "line_id": "hs_e_06",
+                    "who": "hero@joy",
+                    "role_type": "hero",
+                    "text": "고맙소, 서리. 그리고 만복아, 참으로 든든하구나. 먼 남쪽 고을에 있더라도 역참이나 나루터에서 편히 돌아올 집이 생겼구려.",
+                    "emotion": "warm",
+                    "reaction": {
+                      "sfx": "se_footstep_light",
+                      "anim": "nod",
+                      "follow_up": "박문수가 두 사람에게 따뜻한 눈빛으로 고개를 끄덕인다."
+                    },
+                    "scene_desc": "은은한 등불이 켜진 별채 마당에 잔잔한 저녁 바람이 스친다."
+                  },
+                  {
+                    "line_id": "hs_e_07",
+                    "who": "hero@resolve",
+                    "role_type": "hero",
+                    "text": "좋소, 오늘부터 이곳을 나의 처소로 삼겠소. 백성의 억울함을 살피고 어지러운 장부를 바로잡는 남행길을 열어 가겠소!",
+                    "emotion": "determined",
+                    "reaction": {
+                      "sfx": "se_drum_hit",
+                      "anim": "strike_pose",
+                      "follow_up": "시설 목록에 [암행어사 처소]가 열렸습니다. 휴식·보관·파견·동료·진열을 이곳에서 하며, 다른 고을 역참·나루터의 [★ 거점 귀환]으로 돌아올 수 있습니다."
+                    },
+                    "scene_desc": "진위현 별채 처마 아래 맑은 등불이 빛나고, 박문수가 남쪽 길을 향해 단단히 시선을 둔다."
                   }
                 ]
               }
@@ -7304,15 +7357,15 @@
         "cards": [
           {
             "illust": "ill_opening_jinwi_eosa",
-            "text": "화성 성곽을 쌓는 망치 소리가 남쪽 고을까지 들려오던 때, 젊은 박문수는 진위현 치소 마당에서 곡식 장부를 펼쳤다. 숫자가 어딘가 맞지 않았다."
+            "text": "북쪽 화성에서 성곽을 쌓는 망치 소리가 남쪽 고을까지 울려 퍼지던 무렵, 젊은 박문수는 진위현 관아 마당에서 곡식 장부를 펼쳤다. 숫자가 어딘가 맞지 않았다."
           },
           {
             "illust": "ill_opening_eosa_road",
-            "text": "북쪽 화성으로 가는 곡식 짐은 해가 갈수록 가벼워졌다. 길가에 흘린 낟알 몇 알이 장부의 빈칸보다 먼저 사정을 말해 주고 있었다."
+            "text": "화성으로 올라가는 곡식 짐은 달이 갈수록 가벼워졌다. 길가에 흘린 낟알 몇 알이 장부의 빈칸보다 먼저 억울한 사정을 말해 주고 있었다."
           },
           {
             "illust": "ill_opening_eosa_resolve",
-            "text": "백성의 땀이 새는 길을 모른 척할 수는 없다. 박문수는 장부를 품에 넣고 북쪽 길을 바라보았다. 이 걸음이 훗날 팔도를 도는 어사의 길이 될 줄은 아직 몰랐다."
+            "text": "백성의 땀이 새는 길을 모른 척할 수는 없다. 박문수는 장부를 품에 넣고 북쪽 길을 바라보았다. 이 작은 걸음이 이야기 속 팔도 암행의 첫발이 되려 하고 있었다."
           }
         ]
       },
@@ -7754,42 +7807,95 @@
                 ],
                 "lines": [
                   {
+                    "line_id": "hs_d_01",
                     "who": "npc:guide:솔이@joy",
-                    "text": "도사님, 석굴암 부적을 바로잡고 오셨네요! 영천 산신각 옆 초막이 비어 있어서 제가 쓸고 닦아 놨어요.",
+                    "role_type": "npc",
+                    "text": "도사님, 석굴암 부적을 바로잡고 무사히 돌아오셨네요! 영천 쪽으로 불던 찬바람도 거짓말처럼 잦아들었어요.",
                     "emotion": "warm",
                     "reaction": {
-                      "sfx": "se_paper_rustle",
-                      "anim": "nod"
+                      "sfx": "se_wind_chime",
+                      "anim": "nod",
+                      "follow_up": "솔이가 빗자루를 내려놓고 반갑게 달려온다."
                     },
-                    "scene_desc": "솔이가 빗자루를 든 채 초막 쪽으로 손짓한다."
+                    "scene_desc": "영천 산신각 옆 솔숲 앞. 맑은 햇살 아래 솔이가 빗자루를 들고 돌아온 전우치를 맞는다."
                   },
                   {
-                    "who": "hero@joy",
-                    "text": "허허, 부적 쌓아 둘 곳이 마침 필요했는데 잘됐구나. 길 떠난 길벗들도 쉬어 갈 수 있겠어.",
-                    "emotion": "warm",
+                    "line_id": "hs_d_02",
+                    "who": "hero@think",
+                    "role_type": "hero",
+                    "text": "허허, 경주 기맥은 간신히 살려 놓았다만 이제 시작이구나. 충청이며 팔도 곳곳을 돌자면 부적 한지와 약초가 산더미처럼 들 텐데 말이지.",
+                    "emotion": "serious",
                     "reaction": {
                       "sfx": "se_paper_rustle",
-                      "anim": "nod"
-                    }
+                      "anim": "nod",
+                      "follow_up": "전우치가 품속의 붉은 먹과 부적 꾸러미를 가볍게 흔들어 보인다."
+                    },
+                    "scene_desc": "전우치가 부적 꾸러미를 살피며 팔도 지맥을 이어 갈 먼 여정을 떠올린다."
                   },
                   {
+                    "line_id": "hs_d_03",
                     "who": "npc:guide:솔이@cheer",
-                    "text": "약초 말리는 시렁도 달고 향도 피워 뒀어요. 도사님이 어디를 헤매셔도 돌아오실 수 있는 집이에요!",
+                    "role_type": "npc",
+                    "text": "그래서 제가 산신각 옆 빈 초막을 미리 쓸고 닦아 뒀어요! 처마에 약초 말리는 시렁도 달고, 무거운 짐 보관할 자리도 치워 놨답니다.",
                     "emotion": "humorous",
                     "reaction": {
-                      "sfx": "se_paper_rustle",
-                      "anim": "nod"
-                    }
+                      "sfx": "se_chime",
+                      "anim": "strike_pose",
+                      "follow_up": "솔이가 뿌듯한 얼굴로 말끔히 정돈된 초막 쪽을 가리킨다."
+                    },
+                    "scene_desc": "산신각 옆 아담한 초막 처마에 약초 다발이 정갈히 걸려 있고 마당이 깨끗이 쓸려 있다."
                   },
                   {
-                    "who": "hero@resolve",
-                    "text": "좋다, 이곳을 암자 삼아 팔도를 돌아다니자꾸나. 돌아올 곳이 있으니 마음이 가볍구나.",
-                    "emotion": "determined",
+                    "line_id": "hs_d_04",
+                    "who": "npc:guide:솔이@joy",
+                    "role_type": "npc",
+                    "text": "도사님 길벗들도 여기서 푹 쉬고, 틈틈이 고을 일감을 맡아 엽전과 재료를 모아 올 수 있어요. 답사 기록을 모아 두는 시렁도 만들었어요!",
+                    "emotion": "warm",
                     "reaction": {
                       "sfx": "se_paper_rustle",
+                      "anim": "nod",
+                      "follow_up": "솔이가 초막 안쪽 툇마루와 작은 방을 차례로 보여 준다."
+                    },
+                    "scene_desc": "초막 안쪽 향로에서 은은한 향 연기가 피어오르고 소박한 책 시렁이 놓여 있다."
+                  },
+                  {
+                    "line_id": "hs_d_05",
+                    "who": "hero@joy",
+                    "role_type": "hero",
+                    "text": "야무지기도 하지, 솔아! 바람 따라 떠돌다 지치면 어느 고을 역참이나 나루터에서든 훌쩍 돌아올 집이 생긴 셈이로구나.",
+                    "emotion": "warm",
+                    "reaction": {
+                      "sfx": "se_laugh",
+                      "anim": "nod",
+                      "follow_up": "전우치가 툇마루에 걸터앉아 솔바람을 깊이 들이마신다."
+                    },
+                    "scene_desc": "솔숲 너머로 맑은 바람이 불어오고, 전우치가 호탕하게 웃으며 초막 마당을 둘러본다."
+                  },
+                  {
+                    "line_id": "hs_d_06",
+                    "who": "hero@joy",
+                    "role_type": "hero",
+                    "text": "호화로운 기와집보다 솔향 배어 있는 이 초막이 나한테는 딱 맞네. 잘 돌봐 주어 고맙구나.",
+                    "emotion": "warm",
+                    "reaction": {
+                      "sfx": "se_wind_chime",
+                      "anim": "nod",
+                      "follow_up": "솔이가 환하게 웃으며 고개를 끄덕인다."
+                    },
+                    "scene_desc": "전우치가 따뜻한 눈길로 솔이를 바라보며 소매를 털어 낸다."
+                  },
+                  {
+                    "line_id": "hs_d_07",
+                    "who": "hero@resolve",
+                    "role_type": "hero",
+                    "text": "좋아, 오늘부터 이 초막을 우리 암자로 삼세! 기운을 추스르고 팔도 지맥을 마저 깨우러 나서자꾸나!",
+                    "emotion": "determined",
+                    "reaction": {
+                      "sfx": "se_drum_hit",
                       "anim": "strike_pose",
-                      "follow_up": "시설 목록에 [도사 암자]가 생겼습니다. 보관·파견·동료·진열을 이곳에서 합니다. 지도의 [거점 귀환]으로 어디서든 돌아올 수 있습니다."
-                    }
+                      "follow_up": "시설 목록에 [도사 암자]가 열렸습니다. 휴식·보관·파견·동료·진열을 이곳에서 하며, 다른 고을 역참·나루터의 [★ 거점 귀환]으로 돌아올 수 있습니다."
+                    },
+                    "scene_desc": "영천 초막의 향로에서 맑은 연기가 오르고, 전우치가 북서쪽 산맥 너머를 힘차게 바라본다."
                   }
                 ]
               }
@@ -7986,21 +8092,21 @@
       ],
       "opening_prologue": {
         "era": "조선 시대",
-        "place": "경북 영천",
+        "place": "경상 영천",
         "name": "전우치",
         "flow": "open_dosa",
         "cards": [
           {
             "illust": "ill_opening_yeongcheon_dosa",
-            "text": "안개가 걷히지 않은 영천 마을 어귀. 떠돌이 젊은 도사 전우치는 우물가에서 촌로의 하소연을 들었다."
+            "text": "안개가 걷히지 않은 영천 마을 어귀. 떠돌이 젊은 도사 전우치는 우물가에서 마을 어르신의 하소연을 들었다."
           },
           {
             "illust": "ill_opening_dosa_omen",
-            "text": "며칠째 밤마다 경주 쪽 하늘에서 이상한 빛이 번쩍였고, 마을 우물물은 미지근하게 데워졌다. 땅속 기운이 틀어졌다는 신호였다."
+            "text": "며칠째 밤마다 경주 쪽 하늘에서 이상한 빛이 번쩍였고, 마을 우물물은 미지근하게 데워졌다. 땅속 기운이 틀어졌다는 조짐이었다."
           },
           {
             "illust": "ill_opening_dosa_master",
-            "text": "스승이 남긴 부적은 먹빛이 바래 있었다. 장난기 많은 우치도 이번만은 웃지 않았다. 부적을 바로잡을 곳, 경주부 첨성대로 길을 잡았다."
+            "text": "품에서 꺼낸 스승의 부적 조각도 먹빛이 바래 있었다. 장난기 많은 우치도 이번만은 웃지 않았다. 부적을 바로잡을 곳, 경주부 첨성대로 길을 잡았다."
           }
         ]
       },
@@ -14848,42 +14954,98 @@
                 ],
                 "lines": [
                   {
+                    "line_id": "hs_m_01",
                     "who": "npc:guide:복순@joy",
-                    "text": "언니, 첫 거래가 잘 매듭지어졌어요! 조천 포구에서 객주 노릇을 하려면 이제 앉아 쉴 터가 있어야겠어요.",
+                    "role_type": "npc",
+                    "text": "언니, 방금 육지 장사꾼 앞에서 한 치도 안 밀리시던데요! 그 기세에 아전 핑계 대던 입도 쏙 들어갔어요.",
                     "emotion": "warm",
                     "reaction": {
-                      "sfx": "se_paper_rustle",
-                      "anim": "nod"
+                      "sfx": "se_chime",
+                      "anim": "nod",
+                      "follow_up": "복순이 말총 거래 장부를 꼭 끌어안고 환하게 웃는다."
                     },
-                    "scene_desc": "복순이 장부를 끌어안고 들뜬 얼굴로 포구 곁 빈 창고를 가리킨다."
+                    "scene_desc": "조천 포구 마당. 육지 장사꾼이 물러간 뒤 시원한 바닷바람이 불어오고, 김만덕과 복순이 포구 어귀에 서 있다."
                   },
                   {
+                    "line_id": "hs_m_02",
                     "who": "hero@think",
-                    "text": "그래. 장부를 맡길 곳도 필요하고, 길벗들이 묵어 갈 방도 있어야지. 포구 곁 저 빈 창고를 우리 객주로 쓰자.",
+                    "role_type": "hero",
+                    "text": "첫 거래는 잘 넘겼지만, 앞으로 애월과 서귀포까지 돌며 물건을 모으려면 길 위에서 떠돌기만 해서는 안 되겠어요.",
+                    "emotion": "serious",
+                    "reaction": {
+                      "sfx": "se_wave_soft",
+                      "anim": "nod",
+                      "follow_up": "만덕이 포구 너머로 쌓인 짐꾸러미를 차분히 바라본다."
+                    },
+                    "scene_desc": "김만덕이 장부 모서리를 매만지며 포구 주변의 빈 창고와 배를 번갈아 살핀다."
+                  },
+                  {
+                    "line_id": "hs_m_03",
+                    "who": "hero@serious",
+                    "role_type": "hero",
+                    "text": "섬사람 몫을 지키려면 말총과 특산물을 안전히 쌓아 두고 셈을 정리할 객주(물건을 사고팔고 머물던 옛 상점·여관)가 꼭 필요하지요.",
                     "emotion": "serious",
                     "reaction": {
                       "sfx": "se_paper_rustle",
-                      "anim": "nod"
-                    }
+                      "anim": "nod",
+                      "follow_up": "만덕이 포구 곁에 비어 있는 튼튼한 창고 쪽으로 걸음을 옮긴다."
+                    },
+                    "scene_desc": "조천 포구 곁 빈 창고 앞. 돌담과 기둥이 단단히 서 있어 손보면 장사 터로 쓰기 알맞아 보인다.",
+                    "glossary_refs": [
+                      "객주"
+                    ]
                   },
                   {
+                    "line_id": "hs_m_04",
                     "who": "npc:guide:복순@cheer",
-                    "text": "제가 쓸고 닦고 간판까지 걸어 놓을게요! 이제 여기가 우리가 돌아올 집이에요. 짐도 맡기고, 동료도 쉬게 하고, 일도 보내요.",
+                    "role_type": "npc",
+                    "text": "포구 곁 저 빈 창고가 딱이에요! 제가 쓸고 닦아서 언니 쉬실 방이랑 무거운 짐 맡길 곳간부터 알뜰히 꾸며 놓을게요.",
                     "emotion": "humorous",
                     "reaction": {
-                      "sfx": "se_paper_rustle",
-                      "anim": "nod"
-                    }
+                      "sfx": "se_footstep_light",
+                      "anim": "strike_pose",
+                      "follow_up": "복순이 소매를 걷어붙이며 빈 창고 문을 활짝 열어젖힌다."
+                    },
+                    "scene_desc": "복순이 창고 안쪽 마루를 손짓하자 햇살이 환하게 쏟아져 들어온다."
                   },
                   {
+                    "line_id": "hs_m_05",
+                    "who": "npc:guide:복순@joy",
+                    "role_type": "npc",
+                    "text": "앞으로 만날 길벗들도 여기 머물다 일감을 맡아 다녀오게 할 수 있어요. 답사 기록도 진열해 두면 소문이 금세 퍼질 거예요!",
+                    "emotion": "warm",
+                    "reaction": {
+                      "sfx": "se_chime",
+                      "anim": "nod",
+                      "follow_up": "복순이 손가락을 꼽아 가며 야무지게 살림 계획을 늘어놓는다."
+                    },
+                    "scene_desc": "창고 안 시렁과 작은 마당이 정돈될 모습을 그리며 복순이 들뜬 표정을 짓는다."
+                  },
+                  {
+                    "line_id": "hs_m_06",
+                    "who": "hero@joy",
+                    "role_type": "hero",
+                    "text": "고마워요, 복순아. 멀리 뭍에 나가더라도 역참이나 나루터에서 배와 말을 맞춰 언제든 여기로 돌아올 수 있으니 마음이 놓이네요.",
+                    "emotion": "warm",
+                    "reaction": {
+                      "sfx": "se_wave_soft",
+                      "anim": "nod",
+                      "follow_up": "만덕의 얼굴에 든든한 미소가 번진다."
+                    },
+                    "scene_desc": "조천 앞바다 위로 햇빛이 반짝이고, 김만덕이 숨을 고르며 수평선을 바라본다."
+                  },
+                  {
+                    "line_id": "hs_m_07",
                     "who": "hero@resolve",
-                    "text": "좋아. 어디를 다니든 여기로 돌아오자. 오늘부터 이곳이 만덕 객주다.",
+                    "role_type": "hero",
+                    "text": "좋아요, 오늘부터 이 집을 우리 장사 터로 삼지요. 정직한 저울과 따뜻한 쉼터로 섬과 뭍을 이어 보겠어요!",
                     "emotion": "determined",
                     "reaction": {
-                      "sfx": "se_paper_rustle",
+                      "sfx": "se_drum_hit",
                       "anim": "strike_pose",
-                      "follow_up": "시설 목록에 [만덕 객주]가 생겼습니다. 보관·파견·동료·진열을 이곳에서 합니다. 지도의 [거점 귀환]으로 어디서든 돌아올 수 있습니다."
-                    }
+                      "follow_up": "시설 목록에 [만덕 객주]가 열렸습니다. 휴식·보관·파견·동료·진열을 이곳에서 하며, 다른 고을 역참·나루터의 [★ 거점 귀환]으로 돌아올 수 있습니다."
+                    },
+                    "scene_desc": "조천 포구 창고 처마 아래로 새 아침 햇살이 내리쬐고, 만덕 객주의 문이 열린다."
                   }
                 ]
               }

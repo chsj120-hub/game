@@ -14,9 +14,9 @@ const FALLBACK_PERKS := [
 	{"id": "ng_start_caravan", "name": "선대 행단 인수", "cost": 25, "desc": "시작부터 짐꾼 행렬(행단 1단계 · 적재 +20)을 갖추고 출발합니다."},
 	{"id": "ng_bond_charm", "name": "인연의 향낭", "cost": 15, "desc": "동료 친밀도 획득량이 +25% 증가합니다."},
 	{"id": "ng_trade_license", "name": "어용 상권 허가", "cost": 20, "desc": "상점 매입 −5%, 매도 +5% 교역 우대를 받습니다."},
-	{"id": "ng_heirloom_slot", "name": "추억의 가보 계승", "cost": 15, "desc": "이전 회차에서 남긴 '추억의 가보'를 지니고 시작합니다."},
-	{"id": "ng_homestead_deed", "name": "거점 터 인수", "cost": 20, "desc": "1장 끝에 거점을 세울 때 파견소 Lv.3(기와집 단계)으로 시작합니다. 거점은 새 회차마다 처음부터 다시 키웁니다."},
 ]
+## 추억의 가보(은퇴 때 지정한 장비 1점)는 특전 점수 없이 항상 지니고 시작한다. 거점 단계·발전도는 회차를 넘어 남고(HomesteadDepot),
+## 은퇴 때 남긴 장비는 거점의 택배로 받아온다.
 
 
 static func has_ng_meta() -> bool:
@@ -235,6 +235,8 @@ static func retire_to_ngplus(heirloom_item_id: String = "") -> Dictionary:
 	meta["cleared_heroes"] = cleared
 	if not heirloom.is_empty():
 		meta["heirloom"] = heirloom
+	HomesteadDepot.record_home(meta)
+	HomesteadDepot.store_from_run(meta, heirloom_item_id)
 	gs.flags["ng_retired"] = true
 	if SaveSystem.has_save():
 		var saved = JSON.parse_string(FileAccess.get_file_as_string(GameState.SAVE_PATH))
@@ -273,13 +275,12 @@ static func start_ng_plus(cls: String, scenario: String, chosen_perks: Array) ->
 			gs.knowledge[k] = mini(mx, int(gs.knowledge.get(k, 0)) + 1)
 	if "ng_start_caravan" in gs.ng_perks:
 		gs.caravan_level = maxi(gs.caravan_level, 1)
-	if "ng_heirloom_slot" in gs.ng_perks:
-		var h: Dictionary = sanitize_heirloom(meta.get("heirloom", {}))
-		if not h.is_empty():
-			var hid := String(h["id"])
-			gs.legacy_items[hid] = h.duplicate(true)
-			gs.add_item(hid, 1)
-			gs.note("【가보 계승】 %s" % String(h["name"]))
+	var h: Dictionary = sanitize_heirloom(meta.get("heirloom", {}))
+	if not h.is_empty():  # 은퇴 때 지정한 가보 1점은 점수 없이 가져온다
+		var hid := String(h["id"])
+		gs.legacy_items[hid] = h.duplicate(true)
+		gs.add_item(hid, 1)
+		gs.note("【가보 계승】 %s" % String(h["name"]))
 	gs.note("【제%d회차 여정 시작】 특전 %d종 적용 · 보유 점수 %d점" % [gs.ng_cycle, gs.ng_perks.size(), budget])
 	gs.stats_changed.emit()
 	return ""

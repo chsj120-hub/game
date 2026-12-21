@@ -65,7 +65,6 @@ func start(path: Array) -> void:
 	legs = path
 	leg_i = 0
 	leg_px = 0.0
-	tick_acc = 0.0
 	_tick_from = DataDB.node_pos(String(legs[0]["from"])) if not legs.is_empty() else Vector2(-1, -1)
 	moving = not legs.is_empty()
 	pos = DataDB.node_pos(GameState.current_node)
@@ -230,7 +229,6 @@ func start_free(pts: PackedVector2Array, dest_node: String = "") -> void:
 	free_i = 1
 	free_dest = dest_node
 	pos = pts[0]
-	tick_acc = 0.0
 	moving = true
 	GameState.inside_node = false
 	GameState.field_pos = pos

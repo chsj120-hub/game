@@ -96,7 +96,7 @@ static func _weight_fatigue(ratio: float) -> float:
 	for w in _sv().get("fatigue_mult", {}).get("weight", []):
 		if ratio < float(w["max"]):
 			return float(w["mult"])
-	return 1.6
+	return 2.1
 
 
 ## 10리 1틱 처리. 반환: {"stop": bool, "reason": String}
@@ -107,6 +107,9 @@ static func tick(terrain: String) -> Dictionary:
 	var b := gs.buff_totals()
 	# 피로
 	var f := float(sv.get("fatigue_per_tick", 2.0))
+	var v_base := float(DataDB.overview.get("movement", {}).get("v_base", 80.0))
+	var v_now := maxf(15.0, speed_now(terrain))
+	f *= clampf(sqrt(v_base / v_now), 0.85, 1.5)
 	f *= float(fm.get("terrain", {}).get(terrain, 1.0))
 	f *= float(fm.get("weather", {}).get(gs.weather, 1.0))
 	if gs.is_night():  # 밤길은 훨씬 고되다 (횃불이 있으면 덜)

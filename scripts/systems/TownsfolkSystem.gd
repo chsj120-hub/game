@@ -29,6 +29,8 @@ static func _fits(role: Dictionary, nid: String) -> bool:
 		return false
 	if w.has("flag") and not bool(GameState.flags.get(String(w["flag"]), false)):
 		return false  # 이야기가 진행돼야 나타나는 사람(예: 거점 건물이 열린 뒤의 안내인)
+	if w.has("class") and GameState.class_id != String(w["class"]):
+		return false  # 안내인은 자기 주인공에게만 보인다
 	if w.has("types") and not (String(n.get("type", "")) in w["types"]):
 		return false
 	if w.has("regions") and not (String(n.get("region", "")) in w["regions"]):

@@ -151,8 +151,11 @@ static func _actions_city_core(fac: String, gs, out: Array) -> void:
 				var perf_used := _used_today("city_perform")
 				out.append({"id": "city_perform", "text": "거리·누각 풍류 공연 (일 1회)", "disabled": perf_used,
 					"hint": "오늘 공연 완료" if perf_used else "2시간 · 피로+12 · 엽전·명성·예(藝)+32"})
-			out.append({"id": "barracks", "text": "별채 막사(동료 보관·파티 편성)", "hint": "%d/%d" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
+			out.append({"id": "barracks", "text": "별채 막사(동료 보관·동행 편성)", "hint": "%d/%d" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
 			out.append({"id": "outpost", "text": "거점 파견소", "hint": OutpostSystem.menu_hint()})
+			if HomesteadDepot.trace_class() != "":
+				var tu := HomesteadDepot.trace_used_today()
+				out.append({"id": "home_trace", "text": "선대 거점의 흔적 둘러보기", "disabled": tu, "hint": "오늘 이미 살펴봄" if tu else "하루 한 번 · 곳간 물자"})
 			out.append({"id": "seasonal", "text": "세시풍속 참여 (%s)" % gs.solar_term(), "hint": SideSystems.seasonal_available()})
 
 
@@ -172,19 +175,22 @@ static func _actions_homestead(gs, out: Array) -> void:
 		"hint": "동료가 없습니다" if gs.companions.is_empty() else "선물/특산물로 친밀도 상승 (동료당 일 1회)"})
 	out.append({"id": "home_chat", "text": "동료와 안부 나누기", "disabled": gs.companions.is_empty() or HomesteadLife.chat_open_count() == 0,
 		"hint": "동료가 없습니다" if gs.companions.is_empty() else ("오늘은 모두와 나눴습니다" if HomesteadLife.chat_open_count() == 0 else "하루 한 번 · 동료 %d명 · 친밀도 +2" % HomesteadLife.chat_open_count())})
-	out.append({"id": "barracks", "text": "별채 막사(동료 보관·파티 편성)", "hint": "%d/%d" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
+	out.append({"id": "barracks", "text": "별채 막사(동료 보관·동행 편성)", "hint": "%d/%d" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
 	out.append({"id": "outpost", "text": "파견소(동료를 보내 엽전·재료 벌기)", "hint": OutpostSystem.menu_hint()})
-	out.append({"id": "stash", "text": "보관함(무게 제한 없음)", "hint": "%d/%d종 보관" % [gs.stash.size(), OutpostSystem.stash_capacity()]})
-	out.append({"id": "showcase", "text": "진열실(답사 유물 전시)", "hint": "%d/%d점 · 3점마다 명성" % [gs.showcase.size(), OutpostSystem.showcase_slots()]})
+	out.append({"id": "stash", "text": "보관함(무게 제한 없음)", "hint": "%d/%d종 보관 · 음식은 날이 지나면 상함" % [gs.stash.size(), OutpostSystem.stash_capacity()]})
+	if HomesteadDepot.available():
+		var arr := HomesteadDepot.arrived().size()
+		out.append({"id": "depot", "text": "택배 창고(이전 회차 장비)", "hint": ("도착한 택배 %d건" % arr) if arr > 0 else "남은 장비 %d종 · 주문 %d/%d건" % [HomesteadDepot.depot().size(), HomesteadDepot.parcels().size(), HomesteadDepot.MAX_PENDING]})
+	out.append({"id": "showcase", "text": "진열실(답사록 전시)", "hint": "%d/%d권 · 3권마다 명성" % [gs.showcase.size(), OutpostSystem.showcase_slots()]})
 	if st >= 2:
-		out.append({"id": "sell", "text": "물건 팔기(거점 장터 거래)", "hint": "기와집 단계 편의"})
+		out.append({"id": "sell", "text": "물건 팔기(거점 장터 거래)", "hint": "건물 2단계 편의"})
 		out.append({"id": "upgrade", "text": "장비 강화(거점 화로)", "hint": "현재 최대 +%d강 · 건물이 커지면 더 높이" % CraftingSystem.max_upgrade_here()})
 		var jq := _used_today("drill_joint")
 		var js := joint_stage()
 		out.append({"id": "drill_joint", "text": "[%s] 동행 동료 합동 수련(거점 연무장)" % JOINT_NAMES[js], "disabled": jq or gs.party.is_empty(),
 			"hint": "오늘 합동 수련 완료" if jq else ("동행 동료가 있어야 합니다" if gs.party.is_empty() else "%d냥 · 3시간 · 병법·사+%d · 동행 동료 친밀도+%d" % [joint_cost(js), JOINT_XP[js], JOINT_BOND[js]])})
 	if st >= 3:
-		out.append({"id": "market_buy", "text": "물건 사기(거점 장터 거래)", "hint": "큰 건물 단계 편의"})
+		out.append({"id": "market_buy", "text": "물건 사기(거점 장터 거래)", "hint": "건물 3단계 편의"})
 		out.append(_curriculum_action(gs.current_region, "drill", "drill", "병영 병법·무예 수련(거점 병영)", "병법·사"))
 	out.append({"id": "seasonal", "text": "세시풍속 참여 (%s)" % gs.solar_term(), "hint": SideSystems.seasonal_available()})
 	if bool(gs.flags.get("ch6_completed", false)) or gs.ending_seen:  # 여정 마감은 거점 건물에서만(대도시 관아·주막에서는 하지 않는다)

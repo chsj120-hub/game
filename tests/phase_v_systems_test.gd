@@ -177,11 +177,14 @@ func _run() -> void:
 	for _hi in range(5):
 		gs.discovered["test_hid_%d" % _hi] = true
 	gs.home_node = gs.current_node  # 여정 마감은 거점 건물에서만
+	gs.outpost_lv = 4
+	gs.town_dev[gs.home_node] = 2
+	gs.add_item("eq_w1_birch_fan", 1)  # 택배 창고로 남길 장비
 	check(NG.can_retire_here() == "", "거점 건물 여정 마감 가능 조건 충족")
 	var meta: Dictionary = NG.retire_to_ngplus(w_id)
 	check(int(meta.get("cycles_cleared", 0)) >= 1 and String(meta.get("heirloom", {}).get("name", "")).begins_with("추억의 "),
 		"여정 마감 시 계승 점수·추억의 가보('%s') 생성" % String(meta.get("heirloom", {}).get("name", "")))
-	var ng_err: String = NG.start_ng_plus("cls_merchant", "sc_jeju_mandeok", ["ng_carry_money", "ng_cross_relics", "ng_knowledge_boost", "ng_start_caravan", "ng_heirloom_slot"])
+	var ng_err: String = NG.start_ng_plus("cls_merchant", "sc_jeju_mandeok", ["ng_carry_money", "ng_cross_relics", "ng_knowledge_boost", "ng_start_caravan"])
 	check(ng_err == "" and gs.ng_cycle >= 2 and gs.caravan_level >= 1 and gs.has_item("legacy_" + w_id),
 		"NG+ 2회차 시작 및 특전·추억의 가보 지급 (%s)" % ng_err)
 	# 타 직업 전용 유물 장착 해제 확인
@@ -195,6 +198,24 @@ func _run() -> void:
 		gs.rank = 5
 		gs.add_item(eosa_only_id, 1)
 		check(gs.can_equip(eosa_only_id, gs.slot_for(eosa_only_id)) == "", "NG+ '전용 유물 해방'으로 타 주인공 전용 장비 착용 허용")
+
+	# 거점 계승: 단계·발전도 기록, 장비 택배 창고, 다른 주인공 거점 흔적
+	var HD = load("res://scripts/systems/HomesteadDepot.gd")
+	var rec: Dictionary = HD.home_record("cls_eosa")
+	check(int(rec.get("lv", 0)) == 4 and int(rec.get("dev", 0)) == 2, "은퇴 때 주인공별 거점 단계·발전도 기록 (%s)" % str(rec))
+	check(HD.depot().has("eq_w1_birch_fan") and not HD.depot().has(w_id), "장비는 택배 창고에 남고 가보 지정본은 제외")
+	var OS = load("res://scripts/systems/OutpostSystem.gd")
+	gs.home_node = OS.start_home("cls_merchant")
+	gs.current_node = gs.home_node
+	gs.money = 9000
+	check(HD.available() and HD.order("eq_w1_birch_fan") == "" and HD.parcels().size() == 1 and not gs.has_item("eq_w1_birch_fan"), "택배 주문: 비용 지불·배송 중")
+	check(HD.arrived().is_empty() and HD.collect() == 0, "배송 날짜 전에는 받을 수 없음")
+	gs.minutes += 20 * 1440
+	check(HD.collect() == 1 and gs.has_item("eq_w1_birch_fan") and not HD.depot().has("eq_w1_birch_fan"), "날짜가 지나면 택배 도착·창고에서 빠짐")
+	gs.current_node = OS.start_home("cls_eosa")
+	var food0: int = gs.count("food_barley")
+	check(HD.trace_class() == "cls_eosa" and HD.trace_visit() == "" and gs.count("food_barley") > food0 and HD.trace_visit() != "", "다른 주인공 거점 흔적: 하루 한 번 물자")
+	gs.current_node = gs.home_node
 
 	# 세이브/로드 라운드트립
 	var snap: Dictionary = JSON.parse_string(JSON.stringify(gs.serialize_state()))
