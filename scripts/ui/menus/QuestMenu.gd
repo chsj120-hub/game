@@ -120,6 +120,81 @@ static func _open_bounties(host) -> void:
 	host.open_menu("포도청 현상수배", e)
 
 
+## 거점 건물이 한 단계 자랐을 때의 연출: 이전 그림이 새 그림으로 서서히 바뀌고, 이름과 새로 열린 기능이 뜬다. [계속]으로 닫는다.
+static func play_growth(host, from_stage: int, to_stage: int) -> void:
+	var layer := Control.new()
+	layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.z_index = 200
+	layer.modulate.a = 0.0
+	var black := ColorRect.new()
+	black.color = Color.BLACK
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(black)
+	var old_t := TextureRect.new()
+	var new_t := TextureRect.new()
+	for pair in [[old_t, from_stage], [new_t, to_stage]]:
+		var tr: TextureRect = pair[0]
+		tr.texture = Assets.tex(OutpostSystem.building_image(int(pair[1])))
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		tr.set_anchors_preset(Control.PRESET_FULL_RECT)
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(tr)
+	new_t.modulate.a = 0.0
+	var flash := ColorRect.new()
+	flash.color = Color(1.0, 0.93, 0.7, 0.0)
+	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(flash)
+	var box := PanelContainer.new()
+	box.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	box.position = Vector2(560, 800)
+	box.size = Vector2(800, 220)
+	box.modulate.a = 0.0
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.1, 0.06, 0.03, 0.82)
+	sb.border_color = Color(1.0, 0.86, 0.5)
+	sb.set_border_width_all(3)
+	sb.set_corner_radius_all(12)
+	sb.set_content_margin_all(18)
+	box.add_theme_stylebox_override("panel", sb)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	box.add_child(v)
+	var ttl := Label.new()
+	ttl.text = "거점이 자랐습니다 — %s" % OutpostSystem.stage_name(to_stage)
+	ttl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ttl.add_theme_font_size_override("font_size", 34)
+	ttl.add_theme_color_override("font_color", Color(1.0, 0.9, 0.6))
+	v.add_child(ttl)
+	var dsc := Label.new()
+	dsc.text = OutpostSystem.stage_unlocks(to_stage)
+	dsc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dsc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	dsc.add_theme_font_size_override("font_size", 22)
+	dsc.add_theme_color_override("font_color", Color(1, 0.97, 0.9))
+	v.add_child(dsc)
+	var ok := Button.new()
+	ok.text = "계속"
+	ok.custom_minimum_size = Vector2(160, 46)
+	ok.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	ok.pressed.connect(func():
+		var tw2 := layer.create_tween()
+		tw2.tween_property(layer, "modulate:a", 0.0, 0.4)
+		tw2.tween_callback(layer.queue_free))
+	v.add_child(ok)
+	layer.add_child(box)
+	host.add_child(layer)
+	var tw := layer.create_tween()
+	tw.tween_property(layer, "modulate:a", 1.0, 0.5)
+	tw.tween_interval(0.5)
+	tw.tween_property(flash, "color:a", 0.7, 0.35)  # 번쩍하며 그림이 바뀐다
+	tw.tween_callback(func(): new_t.modulate.a = 1.0)
+	tw.tween_property(flash, "color:a", 0.0, 0.9)
+	tw.tween_property(box, "modulate:a", 1.0, 0.6)
+
+
 ## 거점 파견소 메뉴: 건설/확장 · 파견 현황 · 막사 열기
 static func _open_outpost(host, fac: String) -> void:
 	var gs := GameState
@@ -135,6 +210,9 @@ static func _open_outpost(host, fac: String) -> void:
 				var e2 := OutpostSystem.upgrade()
 				if e2 != "":
 					gs.note(e2)
+				var grown: Array = OutpostSystem.take_growth()
+				if not grown.is_empty():
+					play_growth(host, int(grown[0]), int(grown[1]))
 				host._open_outpost(fac)})
 	if OutpostSystem.at_home() and OutpostSystem.home_dev() < int(DataDB.overview.get("town_dev", {}).get("max", 5)):
 		es.append({"text": "거점 발전기금 투자", "hint": TradeSystem.invest_hint(gs.home_node), "cb": func():

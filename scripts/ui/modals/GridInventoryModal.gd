@@ -56,6 +56,8 @@ var doll: Control           ## 장착 화면의 인물+칸
 var detail: VBoxContainer
 var keeper: Control         ## 상점 주인과 대사
 var keeper_line: int = 0
+var cart_buy: Dictionary = {}   ## 거래창(사기): 물건 id -> 개수. [결제하기]를 눌러야 실제로 산다
+var cart_sell: Dictionary = {}  ## 거래창(팔기)
 
 
 func _ready() -> void:
@@ -155,11 +157,15 @@ func _ready() -> void:
 
 func open_shop(fac: String = "") -> void:
 	shop_fac = fac
+	cart_buy = {}
+	cart_sell = {}
 	_open("shop")
 
 
 func open_sell(fac: String = "") -> void:
 	shop_fac = fac
+	cart_buy = {}
+	cart_sell = {}
 	_open("sell")
 
 
@@ -203,6 +209,8 @@ func open_equip() -> void:
 
 
 func close() -> void:
+	cart_buy = {}
+	cart_sell = {}
 	hide()
 
 
@@ -251,7 +259,7 @@ func _on_extra_action() -> void:
 	if mode == "bag":
 		GameState.auto_eat = not GameState.auto_eat
 		refresh()
-	elif mode == "sell":
+	elif mode == "sell":  # 팔아도 되는 것을 모두 거래창에 담는다(결제는 [판매하기])
 		var worn := GameState.equipped.values() + GameState.life_gear.values()
 		for id in GameState.inventory.keys():
 			var sid := String(id)
@@ -262,7 +270,7 @@ func _on_extra_action() -> void:
 			var r := DataDB.get_row(sid)
 			if r.has("effect") or r.has("satiety"):
 				continue
-			TradeSystem.sell(sid, GameState.count(sid))
+			cart_sell[sid] = GameState.count(sid)
 		refresh()
 
 
@@ -306,6 +314,15 @@ func _build_filters(ids: Array) -> void:
 		filter_row.add_child(b)
 
 
+## 짐이 많을 때 붙이는 경고 꼬리말 (걸음이 느려짐을 알린다)
+func _weight_tag(ratio: float) -> String:
+	if ratio > 1.0:
+		return " · ⚠ 과적! 걸음 ×%.2f" % Balance.weight_mult(ratio)
+	if ratio > 0.7:
+		return " · ⚠ 무거움 걸음 ×%.2f" % Balance.weight_mult(ratio)
+	return ""
+
+
 func refresh() -> void:
 	var gs := GameState
 	_clear(grid)
@@ -316,6 +333,8 @@ func refresh() -> void:
 	var cap := maxf(1.0, gs.carry_capacity())
 	weight_bar.max_value = cap
 	weight_bar.value = minf(cw, cap)
+	var wr := cw / cap
+	weight_bar.self_modulate = Color(1.0, 0.35, 0.3) if wr > 1.0 else (Color(1.0, 0.85, 0.4) if wr > 0.7 else Color(1, 1, 1))
 	var trading := mode in ["shop", "sell"]
 	tab_row.visible = trading
 	buy_tab.visible = shop_fac == "" or shop_fac in ShopShelf.SELLERS
@@ -325,12 +344,14 @@ func refresh() -> void:
 	auto_btn.visible = mode in ["sell", "bag"]
 	doll.visible = mode == "equip"
 	var theme_d: Dictionary = ShopShelf.theme_of(shop_fac) if trading else {}
-	keeper.visible = not theme_d.is_empty()
+	keeper.visible = trading  # 주인이 없는 가게도 거래창은 보인다
 	grid.columns = 4 if mode == "equip" else (5 if keeper.visible else 8)
-	title_lbl.add_theme_color_override("font_color", theme_d["color"].darkened(0.15) if keeper.visible else Color(0.45, 0.2, 0.04))
+	title_lbl.add_theme_color_override("font_color", theme_d["color"].darkened(0.15) if not theme_d.is_empty() else Color(0.45, 0.2, 0.04))
 	_clear(keeper)
 	if keeper.visible:
-		_fill_keeper(theme_d)
+		if not theme_d.is_empty():
+			_fill_keeper(theme_d)
+		InventoryShop._fill_cart(self, 220.0 if not theme_d.is_empty() else 0.0)
 	var place := "%s %s" % [DataDB.display_name(gs.current_node), FacilitySystem.name_of(shop_fac) if shop_fac != "" else "상점"]
 	if shop_fac == "luxury":
 		place = FacilitySystem.name_of(shop_fac)
@@ -339,17 +360,17 @@ func refresh() -> void:
 			title_lbl.text = place
 			var fairs := MarketEventSystem.active_fairs(gs.current_node)
 			var fair_txt := " · 【%s】" % String(fairs[0]["name"]) if not fairs.is_empty() else ""
-			info_lbl.text = "엽전 %d냥 · 짐 %.1f / %.0f%s" % [gs.money, cw, cap, fair_txt]
+			info_lbl.text = "엽전 %d냥 · 짐 %.1f / %.0f%s%s" % [gs.money, cw, cap, fair_txt, _weight_tag(cw / cap)]
 			_fill_shop()
 		"sell":
 			title_lbl.text = place if shop_fac != "" else "%s 매각" % DataDB.display_name(gs.current_node)
-			info_lbl.text = "엽전 %d냥 · 원산지에서 멀수록 비싸게 팔립니다" % gs.money
-			auto_btn.text = "한꺼번에 팔기"
-			auto_btn.tooltip_text = "특산물·먹을 것·착용 중인 것은 남기고 모두 팝니다"
+			info_lbl.text = "엽전 %d냥 · 원산지에서 멀수록 비싸게 팔립니다%s" % [gs.money, _weight_tag(cw / cap)]
+			auto_btn.text = "한꺼번에 담기"
+			auto_btn.tooltip_text = "특산물·먹을 것·착용 중인 것은 남기고 모두 거래창에 담습니다"
 			_fill_sell()
 		"bag":
 			title_lbl.text = "배낭"
-			info_lbl.text = "엽전 %d냥 · 포만 %d · 짐 %.1f / %.0f · 초록 테두리는 바로 쓸 수 있는 것" % [gs.money, int(gs.satiety), cw, cap]
+			info_lbl.text = "엽전 %d냥 · 포만 %d · 짐 %.1f / %.0f%s · 초록 테두리는 바로 쓸 수 있는 것" % [gs.money, int(gs.satiety), cw, cap, _weight_tag(cw / cap)]
 			auto_btn.text = "자동 섭취: " + ("켜짐" if gs.auto_eat else "꺼짐")
 			auto_btn.tooltip_text = ""
 			_fill_bag()

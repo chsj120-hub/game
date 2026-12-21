@@ -256,6 +256,7 @@ static func complete(eid: String) -> void:
 		gs.note("새 탐색 퀘스트 해금: %s" % q)
 	if qtype == "main":
 		gs.events_state[eid]["chapter"] = int(gs.events_state[eid].get("chapter", 0)) + 1
+		HomesteadLife.on_chapter_done(eid, int(gs.events_state[eid]["chapter"]))
 		gs.events_state[eid]["stage"] = 0
 		gs.events_state[eid]["money_mult"] = 1.0
 		if definition(eid).is_empty():

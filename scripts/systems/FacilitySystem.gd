@@ -160,6 +160,8 @@ static func _actions_city_core(fac: String, gs, out: Array) -> void:
 static func _actions_homestead(gs, out: Array) -> void:
 	var st := OutpostSystem.building_stage()
 	out.append({"id": "inn", "text": "방에서 푹 쉬기(피로 완전 회복)", "hint": "여정 자동 기록" if gs.can_save_here() == "" else ""})
+	if HomesteadLife.report_due() > 0:
+		out.insert(0, {"id": "home_report", "text": "★ 거점 보고 (%d장)" % HomesteadLife.report_due(), "hint": "소식을 전하면 명성과 보관함 칸이 늘어납니다"})
 	var se: String = gs.can_save_here()
 	out.append({"id": "save", "text": "여정 기록(저장)", "disabled": se != "", "hint": se})
 	out.append({"id": "load", "text": "여정 불러오기", "disabled": se != "" or not gs.has_save(), "hint": se})
@@ -168,14 +170,22 @@ static func _actions_homestead(gs, out: Array) -> void:
 	out.append({"id": "rumor", "text": "드나드는 손님에게 소문 듣기", "hint": "1시간 · 소문 %d/%d" % [RouteQueue.active_rumor_count(), RouteQueue.max_rumor_active()]})
 	out.append({"id": "give_gift", "text": "동료에게 선물 건네기", "disabled": gs.companions.is_empty(),
 		"hint": "동료가 없습니다" if gs.companions.is_empty() else "선물/특산물로 친밀도 상승 (동료당 일 1회)"})
+	out.append({"id": "home_chat", "text": "동료와 안부 나누기", "disabled": gs.companions.is_empty() or HomesteadLife.chat_open_count() == 0,
+		"hint": "동료가 없습니다" if gs.companions.is_empty() else ("오늘은 모두와 나눴습니다" if HomesteadLife.chat_open_count() == 0 else "하루 한 번 · 동료 %d명 · 친밀도 +2" % HomesteadLife.chat_open_count())})
 	out.append({"id": "barracks", "text": "별채 막사(동료 보관·파티 편성)", "hint": "%d/%d" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
 	out.append({"id": "outpost", "text": "파견소(동료를 보내 엽전·재료 벌기)", "hint": OutpostSystem.menu_hint()})
 	out.append({"id": "stash", "text": "보관함(무게 제한 없음)", "hint": "%d/%d종 보관" % [gs.stash.size(), OutpostSystem.stash_capacity()]})
 	out.append({"id": "showcase", "text": "진열실(답사 유물 전시)", "hint": "%d/%d점 · 3점마다 명성" % [gs.showcase.size(), OutpostSystem.showcase_slots()]})
 	if st >= 2:
 		out.append({"id": "sell", "text": "물건 팔기(거점 장터 거래)", "hint": "기와집 단계 편의"})
+		out.append({"id": "upgrade", "text": "장비 강화(거점 화로)", "hint": "현재 최대 +%d강 · 건물이 커지면 더 높이" % CraftingSystem.max_upgrade_here()})
+		var jq := _used_today("drill_joint")
+		var js := joint_stage()
+		out.append({"id": "drill_joint", "text": "[%s] 동행 동료 합동 수련(거점 연무장)" % JOINT_NAMES[js], "disabled": jq or gs.party.is_empty(),
+			"hint": "오늘 합동 수련 완료" if jq else ("동행 동료가 있어야 합니다" if gs.party.is_empty() else "%d냥 · 3시간 · 병법·사+%d · 동행 동료 친밀도+%d" % [joint_cost(js), JOINT_XP[js], JOINT_BOND[js]])})
 	if st >= 3:
 		out.append({"id": "market_buy", "text": "물건 사기(거점 장터 거래)", "hint": "큰 건물 단계 편의"})
+		out.append(_curriculum_action(gs.current_region, "drill", "drill", "병영 병법·무예 수련(거점 병영)", "병법·사"))
 	out.append({"id": "seasonal", "text": "세시풍속 참여 (%s)" % gs.solar_term(), "hint": SideSystems.seasonal_available()})
 	if bool(gs.flags.get("ch6_completed", false)) or gs.ending_seen:  # 여정 마감은 거점 건물에서만(대도시 관아·주막에서는 하지 않는다)
 		var re_err: String = NewGamePlusSystem.can_retire_here()

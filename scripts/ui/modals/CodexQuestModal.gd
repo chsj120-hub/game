@@ -23,7 +23,7 @@ var detail_pics: GridContainer
 var detail_text: Label
 var detail_map: Button
 
-const CODEX_TABS := ["역사", "설화", "창작", "인물", "적 도감", "세시풍속", "공예·탁본", "패시브", "물산", "도별 현황", "용어 사전"]
+const CODEX_TABS := ["역사", "설화", "창작", "인물", "적 도감", "세시풍속", "공예·탁본", "답사록·화첩", "패시브", "물산", "도별 현황", "용어 사전"]
 
 const STATE_KO := {"pending": "소장", "use": "실사용", "donate": "기증", "sell": "매각", "sell_black": "암시장 매각"}
 
@@ -317,6 +317,7 @@ func _build_gallery() -> void:
 		"적 도감": groups = CodexEntries.enemies(show_all_codex)
 		"세시풍속": groups = CodexEntries.seasons(show_all_codex)
 		"공예·탁본": groups = CodexEntries.crafts(show_all_codex)
+		"답사록·화첩": groups = CodexEntries.records(show_all_codex)
 		_: groups = CodexEntries.lore_tab(sub_tab, show_all_codex)
 	if groups.is_empty():
 		_add_card("아직 [%s] 항목이 등록되지 않았습니다. [전체 보기(힌트)]를 누르거나 답사로 채워 보세요." % sub_tab)

@@ -204,7 +204,7 @@ static func _open_facility(host, fac: String) -> void:
 	for a in FacilitySystem.actions(fac):
 		cards.append({"text": a["text"], "hint": a.get("hint", ""), "disabled": a.get("disabled", false), "icon": action_icon(fac, String(a["id"])),
 			"cb": host._facility_action.bind(fac, String(a["id"]))})
-	open_cards(host, "%s · %s" % [DataDB.display_name(GameState.current_node), FacilitySystem.name_of(fac)], cards, OutpostSystem.building_desc() if fac == "homestead" else String(FacilitySystem.DESC.get(fac, "")))
+	open_cards(host, "%s · %s" % [DataDB.display_name(GameState.current_node), FacilitySystem.name_of(fac)], cards, (OutpostSystem.building_desc() + "\n【그간 소식】 " + HomesteadLife.news_line()) if fac == "homestead" else String(FacilitySystem.DESC.get(fac, "")))
 
 
 ## 행동 아이콘: 행동 id → 그림 (없으면 시설 그림, 그것도 없으면 물음표)
@@ -283,6 +283,21 @@ static func open_menu_shell(host, title: String, intro := "") -> void:
 
 
 ## 거점 보관함: 맡기기(무게 제한 없음, 착용품 제외) / 꺼내기
+static func _open_home_chat(host) -> void:
+	var cards := []
+	for cid in HomesteadLife.chat_candidates():
+		var c := String(cid)
+		var done := HomesteadLife.chatted_today(c)
+		cards.append({"text": DataDB.display_name(c), "hint": "오늘 나눴습니다" if done else "친밀도 %d · 안부 나누기" % CompanionSystem.bond_of(c), "disabled": done,
+			"icon": Assets.act_icon("party"), "cb": func():
+				var e := HomesteadLife.chat(c)
+				if e != "":
+					GameState.note(e)
+				_open_home_chat(host)})
+	cards.append({"text": "← 거점 건물", "cb": host._open_facility.bind("homestead"), "keep": true})
+	open_cards(host, "동료 안부 · 거점 건물", cards, "하루에 한 번, 동료마다 짧은 이야기를 나눕니다. 친밀도 구간(낯섦·익숙·집안)에 따라 말투가 달라집니다.")
+
+
 static func _open_stash(host) -> void:
 	var gs = GameState
 	OutpostSystem.stash_age()
@@ -373,6 +388,11 @@ static func _facility_action(host, fac: String, aid: String) -> void:
 			"market_buy": host._open_shop("market")
 			"upgrade": host._open_upgrade()
 			"barracks": host._open_barracks()
+			"home_chat": _open_home_chat(host)
+			"home_report":
+				err = HomesteadLife.report()
+				if err == "":
+					host._open_facility(fac)
 			"outpost": host._open_outpost(fac)
 			"drill_joint": err = FacilitySystem.drill_joint()
 			"trade": host._open_trade()

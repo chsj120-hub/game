@@ -604,7 +604,15 @@ static func _gain_craft_xp(card: Dictionary, out_id: String) -> void:
 		gs.add_knowledge_xp("gong", int(xps.get("craft_gong", 18)))
 
 
+## 거점 건물 안에서는 건물 단계(기와집 2·큰 건물 3)만큼의 화로를 쓸 수 있다(고을 대장간이 더 높으면 그쪽)
 static func max_upgrade_here() -> int:
+	var home_lv := 0
+	if OutpostSystem.at_home() and OutpostSystem.building_stage() >= 2:
+		home_lv = mini(int(DataDB.overview.get("crafting", {}).get("upgrade_max_level", 5)), OutpostSystem.building_stage())
+	return maxi(home_lv, _max_upgrade_node())
+
+
+static func _max_upgrade_node() -> int:
 	var gs := GameState
 	var mx := int(DataDB.overview.get("crafting", {}).get("upgrade_max_level", 5))
 	if DataDB.node_has_archetype(gs.current_node, "master_gongbang"):

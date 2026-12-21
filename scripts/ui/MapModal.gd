@@ -34,8 +34,6 @@ var t := 0.0
 var region_view := ""
 var filter_mode := "all"   ## all | heritage | quest | market
 var filter_btn: Button
-var home_btn: Button
-var _home_t := 0.0
 var buttons: HBoxContainer
 var info: Label
 var card: PanelContainer      ## 목적지 카드(고르면 오른쪽에 뜸)
@@ -61,7 +59,6 @@ func _ready() -> void:
 	add_child(info)
 	_btn("행군 시작 ▶", _go)
 	_btn("역참 쾌속 이동", _fast)
-	home_btn = _btn("거점 귀환", _return_home)
 	_btn("전국 지도 ↔ 권역 지도", _toggle_ow)
 	filter_btn = _btn("필터: 전체", _cycle_filter)
 	_btn("현 위치로", _center_here)
@@ -290,10 +287,6 @@ func _visible_nodes() -> Array:  # [P4] 매 프레임 필터링 대신 키(권�
 
 func _process(delta: float) -> void:
 	_refresh_card()
-	_home_t -= delta
-	if visible and _home_t <= 0.0:
-		_home_t = 0.5
-		_refresh_home_btn()
 	var need_anim := (not path.is_empty()) or (free_pts.size() >= 2) or (traveler != null and traveler.moving)
 	if need_anim:
 		t += delta
@@ -451,23 +444,6 @@ func _go() -> void:
 		return
 	travel_requested.emit(dest)
 	close()
-
-
-## 거점 귀환: 거리에 비례해 엽전·시간을 쓰고 거점 건물로 돌아간다(뱃길 불가)
-func _return_home() -> void:
-	var err := OutpostSystem.return_home()
-	if err != "":
-		GameState.note(err)
-		return
-	close()
-
-
-func _refresh_home_btn() -> void:
-	if home_btn != null:
-		var has := OutpostSystem.has_home()
-		home_btn.visible = has
-		if has:
-			home_btn.text = "거점 귀환 (%s)" % OutpostSystem.return_hint()
 
 
 func _fast() -> void:

@@ -137,6 +137,37 @@ static func building_stage() -> int:
 	return 1 if l <= 2 else (2 if l <= 4 else 3)
 
 
+## 건물 단계별 이름(주인공마다 다름)과 자랐을 때의 설명
+const STAGE_NAMES := {
+	"cls_merchant": ["객주 초가", "기와 객주", "상단 본부"],
+	"cls_eosa": ["현청 별채", "관아 처소", "암행 본영"],
+	"cls_dosa": ["산신각 초막", "도사 암자", "수련 도량"]}
+
+
+static func stage_name(stage: int) -> String:
+	var names: Array = STAGE_NAMES.get(GameState.class_id, STAGE_NAMES["cls_merchant"])
+	return String(names[clampi(stage, 1, 3) - 1])
+
+
+static func stage_unlocks(stage: int) -> String:
+	match stage:
+		2: return "기와가 오르고 별채가 들어섰습니다. 거점에서 물건 팔기·장비 강화(화로)·합동 수련이 열립니다."
+		3: return "곳간과 마구간이 늘어선 큰 거점이 됐습니다. 거점에서 물건 사기·병영 병법 수련이 열립니다."
+	return ""
+
+
+static func building_image(stage: int) -> String:
+	var hs := String({"cls_merchant": "merchant", "cls_eosa": "eosa", "cls_dosa": "dosa"}.get(GameState.class_id, "merchant"))
+	return "res://assets/scenes/facility/homestead_%s_%d.png" % [hs, clampi(stage, 1, 3)]
+
+
+## 방금 건물이 한 단계 자랐다면 [이전, 이후] 단계를 돌려주고 표시를 지운다(연출용). 아니면 빈 배열
+static func take_growth() -> Array:
+	var f = GameState.flags.get("homestead_grow", null)
+	GameState.flags.erase("homestead_grow")
+	return [int(f["from"]), int(f["to"])] if typeof(f) == TYPE_DICTIONARY else []
+
+
 static func building_desc() -> String:
 	match GameState.class_id:
 		"cls_eosa": return "현청 별채에 차린 어사의 처소. 문서고와 서안이 있고, 마을이 커지면 곡간·마구간·사랑채가 딸려 오가는 길의 보고를 받는다."
@@ -165,7 +196,7 @@ static func open_home() -> String:
 
 ## ---- 보관함 (id -> qty, 장비 포함·무게 없음·종류 수 제한)
 static func stash_capacity() -> int:
-	return STASH_BASE + STASH_PER_LV * lv()
+	return STASH_BASE + STASH_PER_LV * lv() + HomesteadLife.stash_bonus()
 
 
 static func stashable(id: String) -> int:
@@ -316,13 +347,15 @@ static func showcase_take(id: String) -> String:
 	return ""
 
 
-## ---- 귀환 (역참 쾌속 이동과 같은 공식: 거리(리)에 비례해 엽전·시간을 쓰고 도착, 경유 이벤트 생략, 뱃길은 불가)
+## ---- 귀환 (역참·나루터의 이동 목록에서만. 역참 쾌속 이동과 같은 공식: 거리(리)에 비례해 엽전·시간을 쓰고 도착, 경유 이벤트 생략, 뱃길은 불가)
 static func return_quote() -> Dictionary:
 	var gs := GameState
 	if not has_home():
 		return {"err": "아직 거점이 없습니다"}
 	if gs.current_node == gs.home_node and not gs.in_field():
 		return {"err": "이미 거점입니다"}
+	if gs.in_field() or not (DataDB.node_has(gs.current_node, "yeokcham") or DataDB.node_has(gs.current_node, "ferry")):
+		return {"err": "거점 귀환은 역참·나루터에서만 쓸 수 있습니다"}
 	var legs := TravelSystem.find_path(gs.current_node, gs.home_node)
 	if legs.is_empty():
 		return {"err": "거점으로 가는 길을 찾지 못했습니다"}
@@ -375,7 +408,11 @@ static func upgrade() -> String:
 	var cost := upgrade_cost()
 	if not gs.spend_money(cost):
 		return "비용(%d냥) 부족" % cost
+	var stage_before := building_stage()
 	gs.outpost_lv = lv() + 1
+	if building_stage() > stage_before:
+		gs.flags["homestead_grow"] = {"from": stage_before, "to": building_stage()}
+		gs.note("【%s】 거점이 자랐습니다 — %s" % [stage_name(building_stage()), stage_unlocks(building_stage())])
 	gs.note("【파견소 %s】 %d단계 — 정원 %d명 · 보상 ×%.2f" % ["건설" if lv() == 1 else "확장", lv(), slots(), XP_MULT[lv()]])
 	gs.stats_changed.emit()
 	return ""

@@ -76,16 +76,17 @@ static func _price_cat(r: Dictionary) -> String:
 	return "accessory"
 
 
-static func sell_price_at(id: String, reg: String) -> int:
+static func sell_price_at(id: String, reg: String, extra: int = 0) -> int:
 	var r := DataDB.get_row(id)
 	if DataDB.sheet_of(id) != "03_specialties.json:specialties":
 		return sell_price(id)
 	var hops := region_hops(String(r.get("region", reg)), reg)
 	var fresh := float(GameState.freshness.get(id, 100.0)) / 100.0 if r.get("perishable", false) else 1.0
-	return maxi(1, int(round(float(r["base_price"]) * Balance.trade_sell_mult(hops) * fresh * _sang_sell() * seasonal_mult(id) * saturation_mult(id) * MarketEventSystem.price_mult(id, reg, false))))
+	return maxi(1, int(round(float(r["base_price"]) * Balance.trade_sell_mult(hops) * fresh * _sang_sell() * seasonal_mult(id) * saturation_mult(id, extra) * MarketEventSystem.price_mult(id, reg, false))))
 
 
-static func sell_price(id: String) -> int:
+## extra = 이미 같은 물건을 몇 개 더 판 것으로 칠지(포화 미리 계산용)
+static func sell_price(id: String, extra: int = 0) -> int:
 	var r := DataDB.get_row(id)
 	var reg := GameState.current_region
 	if id == "food_rice":
@@ -93,7 +94,7 @@ static func sell_price(id: String) -> int:
 	if r.has("unit_of"):
 		return maxi(1, int(round(sell_price(String(r["unit_of"])) * float(r.get("unit_ratio", 0.1)))))
 	if DataDB.sheet_of(id) == "03_specialties.json:specialties":
-		return sell_price_at(id, reg)
+		return sell_price_at(id, reg, extra)
 	var base := 0
 	if r.has("price") and typeof(r["price"]) != TYPE_STRING:
 		base = int(r["price"])
@@ -356,6 +357,14 @@ static func buy(entry: Dictionary, qty: int = 1) -> bool:
 	AudioManager.play_sfx("coin")
 	gs.bump("buy")
 	return true
+
+
+## 같은 물건 qty 개를 한꺼번에 팔 때 받을 엽전(포화로 개당 값이 내려가는 것까지 포함, 실제 sell()과 같은 계산)
+static func sell_quote(id: String, qty: int) -> int:
+	var t := 0
+	for k in qty:
+		t += sell_price(id, k)
+	return t
 
 
 static func can_sell_here() -> bool:

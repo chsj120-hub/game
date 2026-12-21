@@ -139,6 +139,7 @@ static func menu_back(host) -> void:
 
 static func open_ferry(host) -> void:
 	var e := []
+	_home_entry(host, e)
 	for leg in DataDB.neighbors(GameState.current_node):
 		if String(leg["kind"]) == "ferry":
 			var to := String(leg["to"])
@@ -146,8 +147,23 @@ static func open_ferry(host) -> void:
 	host.open_menu("나루터 뱃길", e)
 
 
+## 거점 귀환 항목(역참·나루터 목록 맨 위에 붙는다). 거점이 없거나 이미 거점이면 아무것도 붙지 않는다
+static func _home_entry(host, e: Array) -> void:
+	if not OutpostSystem.has_home() or GameState.current_node == GameState.home_node:
+		return
+	var q: Dictionary = OutpostSystem.return_quote()
+	var ok: bool = String(q["err"]) == ""
+	e.append({"text": "★ 거점 귀환 — %s" % OutpostSystem.home_name(), "hint": OutpostSystem.return_hint(), "disabled": not ok,
+		"cb": func():
+			var err := OutpostSystem.return_home()
+			if err != "":
+				GameState.note(err)
+			host._close_menu()})
+
+
 static func open_fast_travel(host) -> void:
 	var e := []
+	_home_entry(host, e)
 	for n in DataDB.nodes_in(GameState.current_region) + DataDB.nodes().filter(func(x): return x["region"] in DataDB.adjacent(GameState.current_region)):
 		if "yeokcham" in n.get("facilities", []) and n["id"] != GameState.current_node:
 			e.append({"text": "%s (%s)" % [n["name"], DataDB.display_name(String(n["region"]))], "cb": host._fast_travel.bind(String(n["id"]))})

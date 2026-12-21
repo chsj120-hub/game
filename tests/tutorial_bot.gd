@@ -222,10 +222,15 @@ func _run() -> void:
 			c.pressed.emit()
 			break
 	await frames(3)
+	# 상점은 거래창 방식: [거래창에 담기] → [결제하기]
 	for c in main.grid_modal.detail.get_children():
-		if c is Button and c.text == "사기":
+		if c is Button and c.text == "거래창에 담기":
 			c.pressed.emit()
 			break
+	await frames(3)
+	var pay: Button = find_button("결제하기", main.grid_modal.keeper)
+	if pay != null:
+		pay.pressed.emit()
 	await frames(3)
 	if not await expect_step(4, "콩나물 사기"): return _end()
 

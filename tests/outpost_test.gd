@@ -50,6 +50,20 @@ func _run() -> void:
 	check(gs.home_node == "ND_17_TOWN_JOCHEON" and OS_.lv() == 1 and bool(gs.flags.get("homestead_open", false)), "homestead 효과: 상인 거점 조천·파견소 Lv.1")
 	gs.current_node = "ND_17_TOWN_JOCHEON"
 	check("homestead" in FS_.facilities_here() and FS_.facilities_here()[0] == "homestead", "거점 건물 시설이 조천 목록에 생김")
+	# 건물 단계별 편의(대장간·병영)와 성장 연출 표시
+	var acts1: Array = FS_.actions("homestead").map(func(a): return String(a["id"]))
+	check(not ("upgrade" in acts1) and not ("drill_joint" in acts1), "1단계(초가)에는 화로·연무장 편의가 없다")
+	gs.outpost_lv = 3
+	var acts2: Array = FS_.actions("homestead").map(func(a): return String(a["id"]))
+	check("upgrade" in acts2 and "drill_joint" in acts2 and "sell" in acts2 and not ("market_buy" in acts2), "2단계(기와집): 판매·강화·합동 수련")
+	check(load("res://scripts/systems/CraftingSystem.gd").max_upgrade_here() >= 2, "거점 화로 강화 한도 ≥ 2")
+	gs.outpost_lv = 5
+	var acts3: Array = FS_.actions("homestead").map(func(a): return String(a["id"]))
+	check("market_buy" in acts3 and "drill" in acts3, "3단계(큰 건물): 구매·병영 수련")
+	gs.outpost_lv = 1
+	gs.flags["homestead_grow"] = {"from": 1, "to": 2}
+	check(OS_.take_growth() == [1, 2] and OS_.take_growth().is_empty(), "성장 연출 표시는 한 번만 나온다")
+	check(OS_.stage_name(2) != "" and OS_.stage_unlocks(3) != "", "단계 이름·해금 설명")
 	check(OS_.stash_put("itm_test_none", 1) != "", "없는 물건은 맡길 수 없음")
 	var some_id := ""
 	for k in gs.inventory.keys():
@@ -62,6 +76,21 @@ func _run() -> void:
 		check(OS_.stash_take(some_id, 1) == "" and int(gs.inventory.get(some_id, 0)) == q0, "보관함에서 꺼내기")
 	var q: Dictionary = OS_.return_quote()
 	check(String(q["err"]) != "", "거점에 이미 있으면 귀환 불가: " + String(q["err"]))
+	# 귀환은 역참·나루터에서만: 둘 다 없는 고을에서는 막히고, 역참에서는 목록 항목이 보인다
+	var plain := ""
+	var station := ""
+	var dbn = root.get_node("/root/DataDB")
+	for nd in dbn.nodes():
+		var fl: Array = nd.get("facilities", [])
+		if plain == "" and not ("yeokcham" in fl) and not ("ferry" in fl) and String(nd["id"]) != gs.home_node:
+			plain = String(nd["id"])
+		if station == "" and "yeokcham" in fl and String(nd["id"]) != gs.home_node:
+			station = String(nd["id"])
+	gs.current_node = plain
+	check(String(OS_.return_quote()["err"]).find("역참") >= 0, "역참·나루터가 없는 곳에서는 귀환 불가")
+	gs.current_node = station
+	check(String(OS_.return_quote()["err"]) == "" or String(OS_.return_quote()["err"]).find("풍랑") >= 0 or String(OS_.return_quote()["err"]).find("길을") >= 0, "역참에서는 귀환 견적이 나온다")
+	gs.current_node = gs.home_node
 	gs.current_node = gs.home_node
 	# 개체 장비를 맡겼다 꺼내도 강화·접두 기록이 남는다
 	gs.inventory["eq_test#9"] = 1

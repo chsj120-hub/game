@@ -259,7 +259,7 @@ func refresh() -> void:
 		plate_label = FacilitySystem.name_of(cur_fac)
 		if cur_fac == "homestead":  # 거점 건물: 주인공·성장 단계별 그림, 안내인이 맞이
 			var hs := String({"cls_merchant": "merchant", "cls_eosa": "eosa", "cls_dosa": "dosa"}.get(GameState.class_id, "merchant"))
-			t = Assets.tex("res://assets/scenes/facility/homestead_%s_%d.png" % [hs, OutpostSystem.building_stage()])
+			t = Assets.tex(OutpostSystem.building_image(OutpostSystem.building_stage()))
 			who = String({"merchant": "npc_guide", "eosa": "npc_manbok", "dosa": "npc_soli"}[hs])
 	if t == null:
 		t = DialogueSystem.background(nid)
@@ -294,6 +294,7 @@ func refresh() -> void:
 			q.tooltip_text = "소문을 듣거나 답사를 하면 여기에 나타납니다"
 	var cnt: int = Array(HeritageSystem.status_at(GameState.current_node)["open"]).size() + SideSystems.hwacheop_available().size()
 	_btn("답사록 · 화첩" +(" (%d)" % cnt if cnt > 0 else ""), func(): main._open_node_list(), Assets.ui_icon("codex"), side_list)
+	_btn("답사 도록 (그림 모음)", func(): main._open_codex("답사록·화첩"), Assets.ui_icon("codex"), side_list)
 	var others := []
 	for f in FacilitySystem.facilities_here():
 		if String(f) == "luxury" and GameState.current_node == ShopSupply.HANYANG:

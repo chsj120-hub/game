@@ -746,9 +746,12 @@ func _open_equip() -> void:
 	grid_modal.open_equip()
 
 
-func _open_codex() -> void:
+func _open_codex(tab: String = "") -> void:
 	_close_all_modals()
-	codex_quest_modal.open_codex()
+	if tab != "":
+		codex_quest_modal.open_codex(tab)
+	else:
+		codex_quest_modal.open_codex()
 
 
 func _open_camp() -> void:

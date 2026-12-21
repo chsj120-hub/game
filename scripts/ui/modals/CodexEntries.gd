@@ -241,13 +241,6 @@ static func crafts(show_all: bool) -> Array:
 		sheets.append(_entry("대동여지도 %d첩" % i, "인출" if got else "미인출",
 			"대동여지도 %d첩\n%s" % [i, "탁본을 인출해 보관 중입니다." if got else "봉수대·관아·서점에서 판목을 빌려 인출합니다."],
 			[A + "minigames/takbon/sheet_%02d.png" % i], _scroll_icon(), 0 if got else (1 if show_all else 2)))
-	var scrolls := []
-	for sc in SideSystems._sd().get("hwacheop", {}).get("scenes", []):
-		var sid := String(sc["id"])
-		var got := not GameState.hwacheop.keys().filter(func(k): return String(k) == sid or String(k).begins_with(sid + "@")).is_empty()
-		var nm := String(sc.get("title", sid)) if got or show_all else "???"
-		scrolls.append(_entry(nm, String(sc.get("painter", "")), "%s · %s\n%s" % [nm, sc.get("painter", ""), "화첩에 기록했습니다." if got else "조건이 맞는 곳에서 [화첩 기록]으로 남깁니다."],
-			[A + "codex/hwacheop/%s.png" % sid], _scroll_icon(), 0 if got else (1 if show_all else 2)))
 	var recipes := []
 	for c in CraftingSystem.known_recipes():
 		if String(c.get("kind", "")) in ["unpack", "repair"]:
@@ -257,7 +250,35 @@ static func crafts(show_all: bool) -> Array:
 		recipes.append(_entry(String(c["name"]), CraftingSystem.place_text(c),
 			"%s\n만드는 곳: %s\n재료: %s" % [c["name"], CraftingSystem.place_text(c), CraftingSystem.materials_text(c.get("materials", []))],
 			[], ic if ic != null else _scroll_icon(), 0))
-	return _groups([["제작법", recipes], ["공예품", wares], ["대동여지도 탁본", sheets], ["풍속 화첩", scrolls]])
+	return _groups([["제작법", recipes], ["공예품", wares], ["대동여지도 탁본", sheets]])
+
+
+# ------------------------------------------------------------ 답사록·화첩 (도록)
+## 답사로 모은 《답사록》(rec_*) 과 풍속 화첩 장면을 그림으로 늘어놓는다. 아직 못 모은 것은 흐리게/실루엣
+static func records(show_all: bool) -> Array:
+	var recs := []
+	var gs := GameState
+	for h in DataDB.heritage_list():
+		var hid := String(h["id"])
+		if not String(h.get("reward", "")).begins_with("rec_"):
+			continue
+		var e := heritage(hid)
+		var got: bool = gs.heritage_state.has(hid)
+		e["sub"] = "《답사록》 · " + ("%s" % String(CodexQuestModal.STATE_KO.get(String(gs.heritage_state.get(hid, "")), "답사")) if got else "미수집")
+		if not got and not show_all:  # 못 모은 답사록은 이름도 가린다([전체 보기]로 힌트)
+			e["dim"] = 2
+			e["name"] = "???"
+			e["paths"] = []
+			e["detail"] = "아직 모으지 못한 《답사록》입니다. 유산을 답사해 채워 보세요."
+		recs.append(e)
+	var scrolls := []
+	for sc in SideSystems._sd().get("hwacheop", {}).get("scenes", []):
+		var sid := String(sc["id"])
+		var got := not GameState.hwacheop.keys().filter(func(k): return String(k) == sid or String(k).begins_with(sid + "@")).is_empty()
+		var nm := String(sc.get("title", sid)) if got or show_all else "???"
+		scrolls.append(_entry(nm, String(sc.get("painter", "")), "%s · %s\n%s" % [nm, sc.get("painter", ""), "화첩에 기록했습니다." if got else "조건이 맞는 곳에서 [화첩 기록]으로 남깁니다."],
+			[A + "codex/hwacheop/%s.png" % sid], _scroll_icon(), 0 if got else (1 if show_all else 2)))
+	return _groups([["《답사록》", recs], ["풍속 화첩", scrolls]])
 
 
 static func _groups(pairs: Array) -> Array:
