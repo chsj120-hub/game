@@ -148,7 +148,7 @@ static func play_growth(host, from_stage: int, to_stage: int) -> void:
 	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(flash)
 	var box := PanelContainer.new()
-	box.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	box.set_anchors_preset(Control.PRESET_TOP_LEFT)  # 아래 position·size 는 화면 왼쪽 위 기준 좌표다
 	box.position = Vector2(560, 800)
 	box.size = Vector2(800, 220)
 	box.modulate.a = 0.0
@@ -182,10 +182,17 @@ static func play_growth(host, from_stage: int, to_stage: int) -> void:
 	ok.pressed.connect(func():
 		var tw2 := layer.create_tween()
 		tw2.tween_property(layer, "modulate:a", 0.0, 0.4)
-		tw2.tween_callback(layer.queue_free))
+		tw2.tween_callback(layer.get_parent().queue_free))  # 감싼 CanvasLayer 째로 지운다
 	v.add_child(ok)
 	layer.add_child(box)
-	host.add_child(layer)
+	# Main 의 HUD·메뉴는 CanvasLayer 위에 그려지므로, 연출도 더 높은 CanvasLayer 에 얹어야 화면을 덮는다
+	var cl := CanvasLayer.new()
+	cl.layer = 100
+	host.add_child(cl)
+	cl.add_child(layer)
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)  # 트리에 넣은 뒤 크기를 확정해야 화면을 덮는다
+	for ch in [black, old_t, new_t, flash]:
+		(ch as Control).set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var tw := layer.create_tween()
 	tw.tween_property(layer, "modulate:a", 1.0, 0.5)
 	tw.tween_interval(0.5)

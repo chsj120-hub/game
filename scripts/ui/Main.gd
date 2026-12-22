@@ -845,6 +845,11 @@ func _open_outpost(fac: String) -> void:
 	QuestMenu._open_outpost(self, fac)
 
 
+## 거점 성장 연출 시험용(게임 안에서 바로 불러 볼 수 있다)
+func _play_growth(from_stage: int, to_stage: int) -> void:
+	QuestMenu.play_growth(self, from_stage, to_stage)
+
+
 func _open_party() -> void:
 	_close_all_modals()
 	expedition_modal.open()

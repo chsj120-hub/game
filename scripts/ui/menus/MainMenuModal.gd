@@ -101,7 +101,7 @@ static func _flush_tiles(host, group: Array, title: String) -> void:
 		b.text = String(e["text"]) + ("" if hint == "" else "\n" + hint)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.clip_text = false
-		b.custom_minimum_size = Vector2(300, 150)
+		b.custom_minimum_size = Vector2(300, 170)
 		b.add_theme_font_size_override("font_size", 20)
 		b.theme_type_variation = "TileButton"
 		var ic: Texture2D = e.get("icon")
