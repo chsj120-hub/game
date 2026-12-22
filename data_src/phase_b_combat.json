@@ -1,0 +1,898 @@
+{
+ "_about": "Phase B 전투·스킬 리밸런싱·적 전용 스킬 12종·일반/정예 적 19종 확장 (tools/phase_b_combat.py 가 읽음)",
+ "hero_skill_updates": {
+  "sk_mer_coin": {
+   "power": 1.55,
+   "cooldown": 1,
+   "effects": {
+    "money_cost": 10,
+    "def_ignore": 0.15
+   },
+   "desc": "10냥을 흩뿌려 적의 틈을 파고드는 방어 무시(15%) 일격. (위력 1.55 · 2AP · 대기 1턴)"
+  },
+  "sk_dosa_fire": {
+   "power": 1.45,
+   "cooldown": 1,
+   "element": "fire",
+   "effects": {
+    "status": {
+     "id": "burn",
+     "turns": 2,
+     "chance": 0.45
+    }
+   },
+   "desc": "화룡 부적을 날려 화염 피해와 함께 45% 확률로 2턴간 화상을 입힙니다. (위력 1.45 · 2AP · 대기 1턴)"
+  },
+  "sk_dosa_thunder": {
+   "element": "none",
+   "effects": {
+    "status": {
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.3
+    }
+   },
+   "desc": "오뢰의 벽력을 불러 적 전체를 타격하고 30% 확률로 1턴 기절시킵니다. (위력 0.90 · 3AP · 대기 3턴)"
+  }
+ },
+ "skill_desc_overrides": {
+  "sk_basic_strike": "장착 무기로 적 하나를 베어 내리는 기본 공격. (위력 1.00 · 1AP)",
+  "sk_eosa_strike": "마패의 기세를 실어 적 하나를 정직하게 베어 냅니다. (위력 1.00 · 1AP)",
+  "sk_eosa_double": "양손으로 재빠르게 두 번 베어 높은 피해를 입힙니다. (위력 1.60 · 2AP)",
+  "sk_eosa_focus": "호흡을 가다듬어 3턴간 자신의 공격력을 25% 끌어올립니다. (2AP · 대기 3턴)",
+  "sk_eosa_mapae": "암행어사 출두로 적 전체를 위압해 2턴간 공격력을 15% 낮추고 인간형 적을 기절시킵니다. (위력 0.80 · 3AP · 대기 3턴)",
+  "sk_mer_strike": "단단한 쇠주판으로 적의 급소를 내려칩니다. (위력 1.00 · 1AP)",
+  "sk_mer_bargain": "예리한 언변과 거래술로 적의 빈틈을 찔러 3턴간 방어력을 30% 깎습니다. (위력 0.60 · 2AP · 대기 3턴)",
+  "sk_mer_supply": "비상 보따리를 풀어 아군 한 명의 체력을 30% 회복합니다. (2AP · 대기 2턴)",
+  "sk_dosa_strike": "도력이 깃든 철선으로 적 하나를 가격합니다. (위력 1.00 · 1AP)",
+  "sk_dosa_ward": "사방에 부적을 펼쳐 3턴간 아군 전체의 방어력과 내성을 15%씩 높입니다. (3AP · 대기 3턴)",
+  "sk_act_tiger_banish": "사인검의 벽사 기운을 실어 적의 방어를 25% 관통하는 일격을 가합니다. (위력 2.00 · 3AP · 대기 2턴)",
+  "sk_act_gun_shot": "화승총에 불씨를 당겨 적의 갑옷을 30% 관통하는 화염 사격을 가합니다. (위력 1.65 · 2AP · 대기 1턴)",
+  "sk_act_cannon_blast": "불랑기포 포격을 퍼부어 적 전체의 방어를 20% 무시하고 2턴간 화상을 입힙니다. (위력 1.15 · 3AP · 대기 3턴)",
+  "sk_act_ssangsudo": "긴 쌍수도를 크게 휘둘러 적 전체를 베어 넘깁니다. (위력 1.25 · 3AP · 대기 2턴)",
+  "sk_mt_donkey": "당나귀 등에 짐을 얹어 일행의 최대 적재량을 +15 늘려 주는 필드 상시 특기."
+ },
+ "new_skills": [
+  {
+   "id": "sk_en_tiger_roar",
+   "name": "산군 포효",
+   "owner": "enemy",
+   "target": "enemies",
+   "ap_cost": 2,
+   "power": 0.65,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "debuff": {"atk_pct": -0.15},
+    "buff_turns": 2,
+    "status": {"id": "fear", "turns": 2, "chance": 0.35}
+   },
+   "desc": "산군 호랑이의 우렁찬 포효로 아군 전체의 공격력을 낮추고 공포를 겁니다."
+  },
+  {
+   "id": "sk_en_boar_charge",
+   "name": "저돌 맹진",
+   "owner": "enemy",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.45,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "status": {"id": "stun", "turns": 1, "chance": 0.3}
+   },
+   "desc": "육중한 엄니를 앞세워 돌진해 큰 피해와 함께 기절을 유발합니다."
+  },
+  {
+   "id": "sk_en_club_smash",
+   "name": "방망이 강타",
+   "owner": "enemy",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.3,
+   "element": "wood",
+   "affinity": "seon",
+   "cooldown": 2,
+   "effects": {
+    "gauge_push": 250,
+    "status": {"id": "stun", "turns": 1, "chance": 0.25}
+   },
+   "desc": "도깨비 방망이로 내리쳐 행동 게이지를 250 밀어내고 확률적으로 기절시킵니다."
+  },
+  {
+   "id": "sk_en_pirate_net",
+   "name": "투망 투척",
+   "owner": "enemy",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 0.85,
+   "element": "water",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "debuff": {"speed_pct": -0.25},
+    "buff_turns": 2,
+    "gauge_push": 200
+   },
+   "desc": "질긴 그물을 던져 이동·전투 속도를 25% 늦추고 행동 게이지를 200 밀어냅니다."
+  },
+  {
+   "id": "sk_en_iron_shell",
+   "name": "철갑 응집",
+   "owner": "enemy",
+   "target": "self",
+   "ap_cost": 2,
+   "power": 0.0,
+   "element": "metal",
+   "affinity": "none",
+   "cooldown": 3,
+   "effects": {
+    "buff": {"def_pct": 0.35},
+    "buff_turns": 3
+   },
+   "desc": "무쇠 파편을 몸에 두르며 3턴간 방어력을 35% 끌어올립니다."
+  },
+  {
+   "id": "sk_en_frost_wave",
+   "name": "혹한 파동",
+   "owner": "enemy",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 0.75,
+   "element": "water",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "status": {"id": "frost", "turns": 2, "chance": 0.35}
+   },
+   "desc": "살을 에는 냉기를 흩뿌려 전체 피해와 함께 동상을 유발합니다."
+  },
+  {
+   "id": "sk_en_flame_surge",
+   "name": "화산 열파",
+   "owner": "enemy",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 0.8,
+   "element": "fire",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "status": {"id": "burn", "turns": 2, "chance": 0.4}
+   },
+   "desc": "용암의 뜨거운 열기를 뿜어 아군 전체에게 화상 위험을 안깁니다."
+  },
+  {
+   "id": "sk_en_poison_fang",
+   "name": "독니 물기",
+   "owner": "enemy",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.15,
+   "element": "wood",
+   "affinity": "none",
+   "cooldown": 1,
+   "effects": {
+    "status": {"id": "poison", "turns": 3, "chance": 0.55}
+   },
+   "desc": "독이 묻은 송곳니로 물어 3턴간 지속되는 중독을 입힙니다."
+  },
+  {
+   "id": "sk_en_pickpocket",
+   "name": "소매치기 기습",
+   "owner": "enemy",
+   "target": "enemy",
+   "ap_cost": 1,
+   "power": 1.05,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 1,
+   "effects": {
+    "gauge_push": 200
+   },
+   "desc": "허점을 찔러 잽싸게 치고 빠지며 대상의 행동 게이지를 200 늦춥니다."
+  },
+  {
+   "id": "sk_en_stone_slam",
+   "name": "석인 강타",
+   "owner": "enemy",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.35,
+   "element": "earth",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "def_ignore": 0.2
+   },
+   "desc": "무거운 화강암 주먹으로 갑옷을 20% 뚫는 묵직한 타격을 가합니다."
+  },
+  {
+   "id": "sk_en_cavalry_raid",
+   "name": "기마 돌격",
+   "owner": "enemy",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 0.85,
+   "element": "metal",
+   "affinity": "none",
+   "cooldown": 2,
+   "effects": {
+    "status": {"id": "bleed", "turns": 2, "chance": 0.35}
+   },
+   "desc": "준마를 몰아 아군 진영을 휩쓸며 35% 확률로 출혈을 남깁니다."
+  },
+  {
+   "id": "sk_en_shadow_gaze",
+   "name": "어둑시니 응시",
+   "owner": "enemy",
+   "target": "enemy",
+   "ap_cost": 2,
+   "power": 1.1,
+   "element": "yin",
+   "affinity": "seon",
+   "cooldown": 2,
+   "effects": {
+    "status": {"id": "curse", "turns": 2, "chance": 0.45}
+   },
+   "desc": "거대해지는 어둠의 시선으로 대상을 짓눌러 2턴간 저주를 겁니다."
+  }
+ ],
+ "enemy_skill_updates": {
+  "en_tiger": ["sk_en_bite", "sk_en_tiger_roar"],
+  "en_boar_herd": ["sk_en_bite", "sk_en_boar_charge"],
+  "en_dokkaebi": ["sk_en_bite", "sk_en_club_smash"],
+  "en_cheolgwi": ["sk_en_bleed_slash", "sk_en_iron_shell"],
+  "en_lava_serpent": ["sk_en_burn_breath", "sk_en_flame_surge"]
+ },
+ "new_enemies": [
+  {
+   "id": "en_city_pickpocket",
+   "name": "도성 소매치기",
+   "kind": "human",
+   "yu_bul_seon_type": "none",
+   "tier": 1,
+   "enemy_tier": "NORMAL",
+   "hp": 52,
+   "atk": 13,
+   "def": 5,
+   "speed": 96,
+   "combat_scale": 1.2,
+   "base_ap": 3,
+   "element": "none",
+   "res": {},
+   "flee_rate": 0.95,
+   "capturable": true,
+   "skills": ["sk_en_pickpocket"],
+   "lore_tag": "창작",
+   "drops": [
+    {"id": "mat_hemp", "rate": 0.4},
+    {"id": "food_rice", "rate": 0.3},
+    {"id": "item_smoke_bomb", "rate": 0.15}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_01", "MAP_02"],
+    "terrains": ["road", "village_outskirt"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 6}
+   }
+  },
+  {
+   "id": "en_reed_waterghost",
+   "name": "갈대밭 수귀",
+   "kind": "ghost",
+   "yu_bul_seon_type": "bul",
+   "tier": 2,
+   "enemy_tier": "NORMAL",
+   "hp": 135,
+   "atk": 23,
+   "def": 10,
+   "speed": 94,
+   "combat_scale": 1.3,
+   "base_ap": 3,
+   "element": "water",
+   "res": {"holy": -0.25, "water": 0.2},
+   "flee_rate": 0.9,
+   "capturable": true,
+   "skills": ["sk_en_wail", "sk_en_frost_wave"],
+   "lore_tag": "설화",
+   "drops": [
+    {"id": "mat_ghost_silk", "rate": 0.4},
+    {"id": "herb_ssuk", "rate": 0.35},
+    {"id": "item_salt_pouch", "rate": 0.2}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_01", "MAP_06", "MAP_11"],
+    "terrains": ["water", "road"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 4}
+   }
+  },
+  {
+   "id": "en_salt_smuggler",
+   "name": "소금 밀수꾼",
+   "kind": "human",
+   "yu_bul_seon_type": "none",
+   "tier": 2,
+   "enemy_tier": "NORMAL",
+   "hp": 150,
+   "atk": 24,
+   "def": 14,
+   "speed": 90,
+   "combat_scale": 1.3,
+   "base_ap": 3,
+   "element": "metal",
+   "res": {},
+   "flee_rate": 0.9,
+   "capturable": true,
+   "skills": ["sk_en_bandit_rush", "sk_en_pirate_net"],
+   "lore_tag": "창작",
+   "drops": [
+    {"id": "mat_jayeom", "rate": 0.5},
+    {"id": "mat_rock_salt", "rate": 0.3},
+    {"id": "item_caltrops", "rate": 0.2}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_05", "MAP_06", "MAP_11", "MAP_12"],
+    "terrains": ["road", "water"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 12}
+   }
+  },
+  {
+   "id": "en_eoduksini",
+   "name": "어둑시니",
+   "kind": "yokai",
+   "yu_bul_seon_type": "seon",
+   "tier": 3,
+   "enemy_tier": "NORMAL",
+   "hp": 290,
+   "atk": 38,
+   "def": 24,
+   "speed": 100,
+   "combat_scale": 1.4,
+   "base_ap": 3,
+   "element": "yin",
+   "res": {"holy": -0.3},
+   "flee_rate": 0.85,
+   "capturable": true,
+   "skills": ["sk_en_shadow_gaze", "sk_en_wail"],
+   "lore_tag": "설화",
+   "drops": [
+    {"id": "mat_yokai_charcoal", "rate": 0.45},
+    {"id": "mat_songyeon", "rate": 0.35},
+    {"id": "item_exorcism_talisman", "rate": 0.2}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_01", "MAP_02", "MAP_05", "MAP_11"],
+    "terrains": ["road", "mountain"],
+    "allowed_time": "NIGHT_ONLY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 6}
+   }
+  },
+  {
+   "id": "en_ginseng_poacher",
+   "name": "산삼 도굴패",
+   "kind": "human",
+   "yu_bul_seon_type": "none",
+   "tier": 2,
+   "enemy_tier": "NORMAL",
+   "hp": 145,
+   "atk": 25,
+   "def": 13,
+   "speed": 94,
+   "combat_scale": 1.3,
+   "base_ap": 3,
+   "element": "wood",
+   "res": {},
+   "flee_rate": 0.9,
+   "capturable": true,
+   "skills": ["sk_en_bleed_slash", "sk_en_pickpocket"],
+   "lore_tag": "창작",
+   "drops": [
+    {"id": "herb_insam", "rate": 0.4},
+    {"id": "herb_bakha", "rate": 0.35},
+    {"id": "food_wild_greens", "rate": 0.35}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_03", "MAP_04", "MAP_05"],
+    "terrains": ["mountain"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 10}
+   }
+  },
+  {
+   "id": "en_nakdong_raider",
+   "name": "낙동강 수적",
+   "kind": "human",
+   "yu_bul_seon_type": "none",
+   "tier": 2,
+   "enemy_tier": "NORMAL",
+   "hp": 155,
+   "atk": 24,
+   "def": 14,
+   "speed": 92,
+   "combat_scale": 1.3,
+   "base_ap": 3,
+   "element": "water",
+   "res": {},
+   "flee_rate": 0.88,
+   "capturable": true,
+   "skills": ["sk_en_bandit_rush", "sk_en_pirate_net"],
+   "lore_tag": "창작",
+   "drops": [
+    {"id": "food_fresh_fish", "rate": 0.45},
+    {"id": "mat_copper", "rate": 0.35},
+    {"id": "mat_bamboo", "rate": 0.35}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_09", "MAP_10"],
+    "terrains": ["water", "road"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 10}
+   }
+  },
+  {
+   "id": "en_tomb_guardian",
+   "name": "고분 석인",
+   "kind": "yokai",
+   "yu_bul_seon_type": "bul",
+   "tier": 3,
+   "enemy_tier": "ELITE",
+   "hp": 330,
+   "atk": 38,
+   "def": 42,
+   "speed": 84,
+   "combat_scale": 1.35,
+   "base_ap": 3,
+   "element": "metal",
+   "res": {"fire": 0.15, "water": -0.15},
+   "flee_rate": 0.82,
+   "capturable": true,
+   "skills": ["sk_en_stone_slam", "sk_en_iron_shell"],
+   "lore_tag": "설화",
+   "drops": [
+    {"id": "mat_granite", "rate": 0.5},
+    {"id": "mat_bluestone", "rate": 0.35},
+    {"id": "bk_mar_shield", "rate": 0.12}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_09"],
+    "terrains": ["mountain", "road"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 18}
+   }
+  },
+  {
+   "id": "en_taebaek_snowspirit",
+   "name": "태백 눈설녀",
+   "kind": "ghost",
+   "yu_bul_seon_type": "seon",
+   "tier": 4,
+   "enemy_tier": "NORMAL",
+   "hp": 430,
+   "atk": 50,
+   "def": 34,
+   "speed": 108,
+   "combat_scale": 1.45,
+   "base_ap": 3,
+   "element": "water",
+   "res": {"water": 0.35, "fire": -0.3},
+   "flee_rate": 0.8,
+   "capturable": true,
+   "skills": ["sk_en_frost_wave", "sk_en_wail"],
+   "lore_tag": "설화",
+   "drops": [
+    {"id": "mat_ghost_silk", "rate": 0.45},
+    {"id": "mat_silver", "rate": 0.3},
+    {"id": "herb_cheonma", "rate": 0.25}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_03", "MAP_04"],
+    "terrains": ["mountain"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 8}
+   }
+  },
+  {
+   "id": "en_waegu_scout",
+   "name": "왜구 척후",
+   "kind": "human",
+   "yu_bul_seon_type": "none",
+   "tier": 2,
+   "enemy_tier": "NORMAL",
+   "hp": 140,
+   "atk": 25,
+   "def": 12,
+   "speed": 98,
+   "combat_scale": 1.3,
+   "base_ap": 3,
+   "element": "metal",
+   "res": {},
+   "flee_rate": 0.9,
+   "capturable": true,
+   "skills": ["sk_en_bleed_slash", "sk_en_pickpocket"],
+   "lore_tag": "역사",
+   "drops": [
+    {"id": "mat_iron", "rate": 0.45},
+    {"id": "mat_copper", "rate": 0.35},
+    {"id": "item_fire_arrows", "rate": 0.2}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_08", "MAP_10", "MAP_17"],
+    "terrains": ["water", "road"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 8}
+   }
+  },
+  {
+   "id": "en_waegu_raider",
+   "name": "왜구 쾌선대",
+   "kind": "human",
+   "yu_bul_seon_type": "none",
+   "tier": 3,
+   "enemy_tier": "NORMAL",
+   "hp": 275,
+   "atk": 39,
+   "def": 24,
+   "speed": 104,
+   "combat_scale": 1.4,
+   "base_ap": 3,
+   "element": "metal",
+   "res": {},
+   "flee_rate": 0.85,
+   "capturable": true,
+   "skills": ["sk_en_bleed_slash", "sk_en_pirate_net"],
+   "lore_tag": "역사",
+   "drops": [
+    {"id": "mat_steel", "rate": 0.4},
+    {"id": "mat_silver", "rate": 0.25},
+    {"id": "bk_mar_hwando", "rate": 0.12}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_07", "MAP_08", "MAP_10"],
+    "terrains": ["water"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 10}
+   }
+  },
+  {
+   "id": "en_mudflat_crab",
+   "name": "갯벌 대게괴",
+   "kind": "beast",
+   "yu_bul_seon_type": "none",
+   "tier": 2,
+   "enemy_tier": "NORMAL",
+   "hp": 165,
+   "atk": 22,
+   "def": 22,
+   "speed": 86,
+   "combat_scale": 1.3,
+   "base_ap": 3,
+   "element": "water",
+   "res": {"water": 0.2},
+   "flee_rate": 0.9,
+   "capturable": true,
+   "skills": ["sk_en_bite", "sk_en_iron_shell"],
+   "lore_tag": "창작",
+   "drops": [
+    {"id": "food_fresh_fish", "rate": 0.45},
+    {"id": "food_squid", "rate": 0.3},
+    {"id": "mat_jayeom", "rate": 0.35}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_06", "MAP_07", "MAP_08", "MAP_12"],
+    "terrains": ["water"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 12}
+   }
+  },
+  {
+   "id": "en_oreum_boar",
+   "name": "오름 흑멧돼지",
+   "kind": "beast",
+   "yu_bul_seon_type": "none",
+   "tier": 3,
+   "enemy_tier": "NORMAL",
+   "hp": 295,
+   "atk": 40,
+   "def": 26,
+   "speed": 98,
+   "combat_scale": 1.4,
+   "base_ap": 3,
+   "element": "none",
+   "res": {},
+   "flee_rate": 0.85,
+   "capturable": true,
+   "skills": ["sk_en_boar_charge", "sk_en_bite"],
+   "lore_tag": "창작",
+   "drops": [
+    {"id": "food_boar", "rate": 0.55},
+    {"id": "mat_boar_hide", "rate": 0.55},
+    {"id": "mat_basalt", "rate": 0.3}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_17"],
+    "terrains": ["mountain", "road"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 16}
+   }
+  },
+  {
+   "id": "en_halla_serpent",
+   "name": "한라 뱀신 권속",
+   "kind": "dragon",
+   "yu_bul_seon_type": "seon",
+   "tier": 4,
+   "enemy_tier": "NORMAL",
+   "hp": 450,
+   "atk": 52,
+   "def": 38,
+   "speed": 108,
+   "combat_scale": 1.45,
+   "base_ap": 3,
+   "element": "wood",
+   "res": {"wood": 0.25, "holy": -0.2},
+   "flee_rate": 0.8,
+   "capturable": true,
+   "skills": ["sk_en_poison_fang", "sk_en_imugi_tidal"],
+   "lore_tag": "설화",
+   "drops": [
+    {"id": "mat_imugi_scale", "rate": 0.45},
+    {"id": "herb_dongchunghacho", "rate": 0.25},
+    {"id": "mat_basalt", "rate": 0.35}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_17"],
+    "terrains": ["mountain"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 14}
+   }
+  },
+  {
+   "id": "en_jurchen_rider",
+   "name": "여진 약탈기병",
+   "kind": "human",
+   "yu_bul_seon_type": "none",
+   "tier": 4,
+   "enemy_tier": "NORMAL",
+   "hp": 465,
+   "atk": 54,
+   "def": 40,
+   "speed": 112,
+   "combat_scale": 1.45,
+   "base_ap": 3,
+   "element": "metal",
+   "res": {},
+   "flee_rate": 0.8,
+   "capturable": true,
+   "skills": ["sk_en_cavalry_raid", "sk_en_bleed_slash"],
+   "lore_tag": "역사",
+   "drops": [
+    {"id": "mat_steel", "rate": 0.45},
+    {"id": "mat_black_iron", "rate": 0.3},
+    {"id": "bk_mar_spear", "rate": 0.14}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_13", "MAP_14", "MAP_15", "MAP_16"],
+    "terrains": ["road", "mountain"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 18}
+   }
+  },
+  {
+   "id": "en_amnok_ice_spirit",
+   "name": "압록강 얼음정령",
+   "kind": "ghost",
+   "yu_bul_seon_type": "seon",
+   "tier": 4,
+   "enemy_tier": "NORMAL",
+   "hp": 445,
+   "atk": 51,
+   "def": 36,
+   "speed": 106,
+   "combat_scale": 1.45,
+   "base_ap": 3,
+   "element": "water",
+   "res": {"water": 0.35, "fire": -0.3},
+   "flee_rate": 0.8,
+   "capturable": true,
+   "skills": ["sk_en_frost_wave", "sk_en_shadow_gaze"],
+   "lore_tag": "설화",
+   "drops": [
+    {"id": "mat_jade", "rate": 0.35},
+    {"id": "mat_ghost_silk", "rate": 0.45},
+    {"id": "herb_seokcheong", "rate": 0.3}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_13", "MAP_14"],
+    "terrains": ["water", "mountain"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 10}
+   }
+  },
+  {
+   "id": "en_gaema_leopard",
+   "name": "개마고원 설표",
+   "kind": "beast",
+   "yu_bul_seon_type": "none",
+   "tier": 4,
+   "enemy_tier": "NORMAL",
+   "hp": 440,
+   "atk": 56,
+   "def": 34,
+   "speed": 115,
+   "combat_scale": 1.45,
+   "base_ap": 3,
+   "element": "none",
+   "res": {"water": 0.2},
+   "flee_rate": 0.8,
+   "capturable": true,
+   "skills": ["sk_en_bite", "sk_en_tiger_roar"],
+   "lore_tag": "창작",
+   "drops": [
+    {"id": "mat_tiger_hide", "rate": 0.5},
+    {"id": "food_venison", "rate": 0.45},
+    {"id": "herb_nokyong", "rate": 0.25}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_15", "MAP_16"],
+    "terrains": ["mountain"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 15}
+   }
+  },
+  {
+   "id": "en_baekdu_flame_spirit",
+   "name": "백두산 화정령",
+   "kind": "yokai",
+   "yu_bul_seon_type": "seon",
+   "tier": 5,
+   "enemy_tier": "ELITE",
+   "hp": 620,
+   "atk": 68,
+   "def": 48,
+   "speed": 110,
+   "combat_scale": 1.5,
+   "base_ap": 3,
+   "element": "fire",
+   "res": {"fire": 0.4, "water": -0.3},
+   "flee_rate": 0.78,
+   "capturable": true,
+   "skills": ["sk_en_flame_surge", "sk_en_burn_breath"],
+   "lore_tag": "설화",
+   "drops": [
+    {"id": "mat_sulfur", "rate": 0.5},
+    {"id": "mat_cinnabar", "rate": 0.35},
+    {"id": "mat_meteor_iron", "rate": 0.2}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_16"],
+    "terrains": ["mountain"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 12}
+   }
+  },
+  {
+   "id": "en_ancient_bulgasari",
+   "name": "고대 철갑 불가사리",
+   "kind": "yokai",
+   "yu_bul_seon_type": "bul",
+   "tier": 5,
+   "enemy_tier": "ELITE",
+   "hp": 680,
+   "atk": 64,
+   "def": 60,
+   "speed": 100,
+   "combat_scale": 1.45,
+   "base_ap": 3,
+   "element": "metal",
+   "res": {"fire": 0.25},
+   "flee_rate": 0.78,
+   "capturable": true,
+   "skills": ["sk_en_stone_slam", "sk_en_iron_shell"],
+   "lore_tag": "설화",
+   "drops": [
+    {"id": "mat_black_iron", "rate": 0.5},
+    {"id": "mat_meteor_iron", "rate": 0.25},
+    {"id": "bk_mar_armor", "rate": 0.15}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_14", "MAP_15"],
+    "terrains": ["mountain", "road"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 22}
+   }
+  },
+  {
+   "id": "en_sea_imugi",
+   "name": "동해 광풍 이무기",
+   "kind": "dragon",
+   "yu_bul_seon_type": "seon",
+   "tier": 5,
+   "enemy_tier": "ELITE",
+   "hp": 650,
+   "atk": 70,
+   "def": 52,
+   "speed": 112,
+   "combat_scale": 1.5,
+   "base_ap": 3,
+   "element": "water",
+   "res": {"water": 0.35},
+   "flee_rate": 0.78,
+   "capturable": true,
+   "skills": ["sk_en_imugi_tidal", "sk_en_frost_wave"],
+   "lore_tag": "설화",
+   "drops": [
+    {"id": "mat_dragon_scale", "rate": 0.35},
+    {"id": "mat_imugi_scale", "rate": 0.55},
+    {"id": "mat_sarira_crystal", "rate": 0.18}
+   ],
+   "spawn_conditions": {
+    "regions": ["MAP_03", "MAP_04", "MAP_10", "MAP_17"],
+    "terrains": ["water"],
+    "allowed_time": "ANY"
+   },
+   "capture_profile": {
+    "dupes_to_upgrade": 2,
+    "companion_bonuses": {"knowledge_add": {}, "upkeep": {"type": "wage", "cost": 0}, "carry": 20}
+   }
+  }
+ ]
+}

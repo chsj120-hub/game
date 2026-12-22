@@ -1,0 +1,112 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "main:1:1": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "서원의 가르침을 되새기며, 예법과 외교의 요체를 깨닫도록 노력하겠습니다! 차근차근, 정성을 다해 답하겠습니다.",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "nod",
+       "follow_up": "박문수가 심호흡을 하며 미니게임을 시작할 준비를 한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "박문수가 서원의 정적을 깨며 미니게임에 집중하는 모습."
+      },
+      "scene_desc": "도산서원의 고즈넉한 분위기 속에서 미니게임이 시작된다. 따스한 햇살이 서원의 기와를 비춘다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:도산서원 선비",
+      "role_type": "npc",
+      "text": "훌륭하오! 선비의 자세와 외교적 판단력이 돋보이는 답이오. 평화로운 사절단이 되기 위한 지혜를 얻었구려.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "선비가 박문수에게 칭찬하며 격려한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "선비가 박문수의 어깨를 두드리며 미소 짓는 모습."
+      },
+      "scene_desc": "미니게임 성공 후, 선비의 미소가 따스하게 박문수를 감싼다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:도산서원 선비",
+      "role_type": "npc",
+      "text": "괜찮소. 실수는 누구에게나 있을 수 있소. 다시 한번, 마음을 다잡고 차분히 답하시오. 끈기를 가지는 것이 중요하오.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "shake_head",
+       "follow_up": "선비가 박문수에게 부드럽게 격려하며 다시 시도할 기회를 준다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "선비가 박문수의 어깨에 손을 얹고 조언하는 모습."
+      },
+      "scene_desc": "미니게임 실패 후, 선비의 위로가 박문수의 마음을 다독인다."
+     }
+    ]
+   }
+  },
+  "main:2:1": {
+   "deliver_dialogue": {
+    "on_hand_over": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "예물 보급에 필요한 식량이니, 꼼꼼히 점검하시고 부족한 부분은 바로 보고해 주십시오. 백성들의 기대가 무거울 것입니다.",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "nod",
+       "follow_up": "박문수가 식량 목록을 담은 서찰을 관아 관계자에게 건넨다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "박문수가 서찰을 건네는 장면. 배경은 쌀이 가득 쌓인 창고."
+      },
+      "scene_desc": "경상감영의 쌀 창고, 짐승 쇳소리가 웅성거린다. 늦가을 햇살이 창틈으로 스며든다."
+     }
+    ],
+    "on_complete": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:official:대구 관아 낭관",
+      "role_type": "npc",
+      "text": "문수사공의 염려에 깊이 감사드립니다. 사공께서 보내주신 식량은 백성들의 큰 힘이 되고, 평화의 뜻을 전하는 데 큰 도움이 되겠습니다.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "낭관이 공손하게 허리를 숙여 인사한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "낭관이 박문수에게 감사하는 표정을 짓는 모습."
+      },
+      "scene_desc": "낭관의 얼굴에 미소가 번진다. 창고 안 가득 쌀 냄새가 퍼진다."
+     }
+    ]
+   }
+  }
+ }
+}

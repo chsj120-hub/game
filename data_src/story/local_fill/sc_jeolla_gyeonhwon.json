@@ -1,0 +1,618 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "main:0:1": {
+   "battle_dialogue": {
+    "intro_banter": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_bandit",
+      "role_type": "boss",
+      "text": "흐하! 견훤, 네놈이 감히 내 수확을 탐하려 드는가! 물길을 막고 네 놈의 굶주린 군대를 쫓아내겠소!",
+      "emotion": "angry",
+      "reaction": {
+       "sfx": "se_sword_draw",
+       "anim": "strike_pose",
+       "follow_up": "도적이 흉악한 웃음을 지으며 칼을 쳐 든다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "어둠 속에서 번개처럼 도적이 칼을 휘두르는 모습이 역동적으로 그려진다."
+      },
+      "scene_desc": "벽골제 수문 앞에서 도적들이 험악한 표정으로 주인공을 맞이한다. 빗방울이 쉴 새 없이 떨어진다."
+     }
+    ],
+    "victory": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "물길을 안전하게 확보했으니, 백성들이 안심하고 농사를 지을 수 있겠소. 더 이상의 도발은 용납하지 않겠소!",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "strike_pose",
+       "follow_up": "주인공이 칼을 높이 치켜세우며 도적들을 응시한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공의 강렬한 눈빛과 벽골제의 평화로운 풍경이 대비되어 그려진다."
+      },
+      "scene_desc": "빗방울이 잦아들고, 벽골제의 물길이 다시 고요하게 흐른다."
+     }
+    ],
+    "defeat": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_bandit",
+      "role_type": "boss",
+      "text": "네 놈의 군대는 아직 허약하구려! 물러가서 힘을 비축하고 다시 도전해 보시오! 흐하하!",
+      "emotion": "humorous",
+      "reaction": {
+       "sfx": "se_laugh",
+       "anim": "shake_head",
+       "follow_up": "도적이 비웃으며 물러선다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "도적들의 조롱 섞인 웃음과 주인공의 좌절하는 표정이 대비되어 그려진다."
+      },
+      "scene_desc": "주인공의 군대가 밀려나고, 도적들이 승리를 자축한다."
+     }
+    ]
+   }
+  },
+  "main:1:0": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "미륵불의 계시를 새겨 담아 백성을 구제할 힘을 얻겠습니다. 부디 제가 올바른 길을 걷게 해주소서.",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "견훤이 석탑을 굳게 응시하며 탁본 채취에 집중한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "석탑 앞에 무릎을 꿇고 앉아 탁본 도구를 바라보는 견훤의 뒷모습. 석탑의 웅장함과 늦여름 햇살이 대비되는 풍경."
+      },
+      "scene_desc": "미륵사지 석탑 앞에 놓인 탁본 도구를 바라보며, 긴장한 표정의 견훤의 모습이 보인다. 늦은 오후의 햇살이 석탑에 그림자를 드리운다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:monk:금산사 노승",
+      "role_type": "npc",
+      "text": "훌륭하오! 자비의 뜻을 깨달아 백성을 구제할 힘을 얻었소. 이제 진정한 지도자의 길을 걷게 되리.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_wind_chime",
+       "anim": "nod",
+       "follow_up": "노승이 미소를 지으며 견훤의 어깨를 토닥인다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "탁본이 완료된 모습을 지켜보는 노승의 얼굴에 깃든 평화로운 미소."
+      },
+      "scene_desc": "탁본이 성공적으로 완료되자, 노승의 얼굴에 따뜻한 미소가 번진다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:monk:금산사 노승",
+      "role_type": "npc",
+      "text": "괜찮소. 다시 한번 정성을 다해 새겨 보시오. 백성을 위한 마음이 있다면 반드시 성공할 것이오.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "nod",
+       "follow_up": "노승이 다정한 눈빛으로 견훤을 격려한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "실패에 좌절한 견훤을 위로하는 노승의 따뜻한 시선."
+      },
+      "scene_desc": "탁본 실패 후, 노심초사하는 견훤을 바라보며 노승이 위로의 말을 건넨다."
+     }
+    ]
+   }
+  },
+  "main:2:1": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "영산포 조창에 군량미(군에 필요한 쌀)를 안전하게 비축해야 하오.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "견훤이 굳은 표정으로 곡식 창고를 둘러보는 모습. 땀방울이 이마에 맺혀 있다."
+     },
+     "scene_desc": "영산포 조창의 웅장한 모습이 눈에 들어온다. 늦여름 햇살이 곡식 더미에 부서져 반짝인다."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "serious",
+     "text": "백성들의 고혈육(땀과 피)이 담긴 곡식이니, 헛되이 쓰이지 않도록 주의해야겠소.",
+     "reaction": {
+      "sfx": "se_footstep_light",
+      "anim": "nod",
+      "follow_up": "견훤이 주변을 둘러보며 관리들의 움직임을 살핀다."
+     }
+    },
+    {
+     "line_id": "ln_03",
+     "who": "npc:official:이계",
+     "role_type": "npc",
+     "text": "전하, 백성들의 굶주림을 생각하면 마음이 무겁습니다. 꼼꼼히 살펴보아 조금이라도 손실이 없도록 하겠습니다. 지금이라도 늦지 않소.",
+     "emotion": "serious",
+     "reaction": {
+      "sfx": "se_paper_rustle",
+      "anim": "nod",
+      "follow_up": "이계가 허리를 숙여 예를 올린다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "이계가 벼룩거리는 듯하며, 땀으로 축축한 얼굴을 닦는다."
+     },
+     "scene_desc": "조창 안에서 관리인 이계가 바삐 움직이며 곡식의 상태를 점검한다."
+    },
+    {
+     "line_id": "ln_04",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "이계의 마음은 잘 아오. 하지만 백성들의 고통을 덜어주기 위해서는 더욱 굳건한 의지가 필요하오.",
+     "emotion": "determined",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "미륵불의 부드러운 미소를 담은 그림자가 견훤의 얼굴에 겹쳐 보인다."
+     },
+     "scene_desc": "저녁 노을이 조창의 붉은 벽돌을 비추고, 웅장한 모습이 더욱 빛난다."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "determined",
+     "text": "완산주의 미륵불(고려 시대 완산주 지역에 있던 미륵불)처럼, 백성을 보듬는 마음을 가져야 하오.",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "strike_pose",
+      "follow_up": "견훤이 하늘을 향해 굳게 다짐한다."
+     }
+    }
+   ],
+   "deliver_dialogue": {
+    "on_hand_over": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "이계, 군량미를 안전하게 관리하시오. 백성을 위한 곡식이니, 조금의 소홀함도 용납하지 않소.",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "견훤이 이계에게 짐을 짓는다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "미륵불의 부드러운 미소를 담은 그림자가 견훤의 얼굴에 겹쳐 보인다."
+      },
+      "scene_desc": "저녁 노을이 조창의 붉은 벽돌을 비추고, 웅장한 모습이 더욱 빛난다."
+     }
+    ],
+    "on_complete": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:official:이계",
+      "role_type": "npc",
+      "text": "전하의 신뢰에 어긋나지 않도록 최선을 다하겠습니다. 백성을 위한 마음을 새기며 곡식을 관리하겠습니다.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_wind_chime",
+       "anim": "nod",
+       "follow_up": "이계가 정중하게 고개를 숙인다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "미륵불의 부드러운 미소를 담은 그림자가 견훤의 얼굴에 겹쳐 보인다."
+      },
+      "scene_desc": "저녁 노을이 조창의 붉은 벽돌을 비추고, 웅장한 모습이 더욱 빛난다."
+     }
+    ]
+   }
+  },
+  "main:2:2": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:shaman:도림",
+     "role_type": "npc",
+     "text": "흐르는 강물처럼 세월이 덧없이 흘러가는구나. 이곳은 옛 도갑사(지금은 흔적조차 없지만)의 해탈문 터이니, 묵연(숨겨진)한 기운이 감돌고 있소.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "겨울 산 속, 낡은 해탈문 터를 배경으로 서 있는 노인의 모습. 그의 눈은 깊은 슬픔과 지혜를 담고 있다."
+     },
+     "scene_desc": "영암 월출산 도갑사 옛 해탈문 터. 앙상한 겨울 나무들이 굳게 서 있고, 묵직한 기운이 감돈다."
+    },
+    {
+     "who": "npc:shaman:도림",
+     "role_type": "npc",
+     "emotion": "serious",
+     "text": "짐승의 울음소리조차 들리지 않는 신성한 곳이지요.",
+     "reaction": {
+      "sfx": "se_wind_soft",
+      "anim": "nod",
+      "follow_up": "도림이 해탈문 터를 천천히 둘러보며 나지막이 말한다."
+     }
+    },
+    {
+     "line_id": "ln_03",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "도림 도사, 이곳에 특별한 기운이 흐르는 이유는 무엇입니까?",
+     "emotion": "determined",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "겨울 산 속, 낡은 해탈문 터를 배경으로 도림과 주인공이 대면하는 모습. 주인공의 눈빛은 백성을 향한 염원을 담고 있다."
+     },
+     "scene_desc": "영암 월출산 도갑사 옛 해탈문 터. 앙상한 겨울 나무들이 굳게 서 있고, 묵직한 기운이 감돈다."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "determined",
+     "text": "제가 완산주의 미륵불(고려 시대 완산주 지역에 있던 미륵불)처럼 백성을 보듬는 마음을 갖기 위해 왔소.",
+     "reaction": {
+      "sfx": "se_footstep_light",
+      "anim": "nod",
+      "follow_up": "주인공이 도림에게 다가가 정중하게 질문한다."
+     }
+    },
+    {
+     "line_id": "ln_05",
+     "who": "npc:shaman:도림",
+     "role_type": "npc",
+     "text": "전하의 마음가짐은 높이 사오나, 이 곳에는 도선국사의 비보풍수(땅의 기운을 돋우고 다독이는 지혜) 계책이 숨겨져 있소.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "낡은 해탈문 터 앞에서 도림이 전하에게 중요한 결정을 내려야 함을 암시하는 듯한 표정으로 말한다."
+     },
+     "scene_desc": "영암 월출산 도갑사 옛 해탈문 터. 앙상한 겨울 나무들이 굳게 서 있고, 묵직한 기운이 감돈다.",
+     "glossary_refs": [
+      "비보풍수"
+     ]
+    },
+    {
+     "who": "npc:shaman:도림",
+     "role_type": "npc",
+     "emotion": "serious",
+     "text": "전하의 선택에 따라 백성을 구제하거나, 패왕의 기세를 떨치게 될 것이오.",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "shake_head",
+      "follow_up": "도림이 손을 들어 전하를 가볍게 제지하며 경고한다."
+     }
+    }
+   ]
+  },
+  "main:3:2": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "합천에서 대구로 향하는 길은 험난했지만, 백성들의 고통은 더욱 끔찍하오.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "성은 높고 튼튼하며, 감영 앞에는 깃발이 꽂혀 있다. 백성들은 불안한 눈빛으로 거리를 배회하고 있다. 흐린 날씨에 비가 조금 내린다."
+     },
+     "scene_desc": "성은 높고 튼튼하며, 감영 앞에는 깃발이 꽂혀 있다. 백성들은 불안한 눈빛으로 거리를 배회하고 있다. 흐린 날씨에 비가 조금 내린다."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "serious",
+     "text": "경상감영(대도시) 앞까지 왔으니, 이제 일촉즉발의 위기가 닥쳤소.",
+     "reaction": {
+      "sfx": "se_footstep_heavy",
+      "anim": "shake_head",
+      "follow_up": "견훤이 감영 앞을 둘러보며 낮은 목소리로 중얼거린다."
+     }
+    },
+    {
+     "line_id": "ln_03",
+     "who": "npc:soldier:김득종",
+     "role_type": "npc",
+     "text": "후백제 도적떼, 감영을 짓밟으려 든다니! 대야성의 미륵불(불상)처럼 굳건히 이 성을 지켜, 적들의 야망을 좌절시키겠소!",
+     "emotion": "determined",
+     "reaction": {
+      "sfx": "se_drum_hit",
+      "anim": "strike_pose",
+      "follow_up": "김득종이 칼을 높이 치켜들며 기합을 넣는다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "성은 높고 튼튼하며, 감영 앞에는 깃발이 꽂혀 있다. 백성들은 불안한 눈빛으로 거리를 배회하고 있다. 흐린 날씨에 비가 조금 내린다."
+     },
+     "scene_desc": "성은 높고 튼튼하며, 감영 앞에는 깃발이 꽂혀 있다. 백성들은 불안한 눈빛으로 거리를 배회하고 있다. 흐린 날씨에 비가 조금 내린다."
+    },
+    {
+     "line_id": "ln_04",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "득종아, 무턱대고 성을 치르면 백성들이 피해를 입을 것이오. 먼저 적의 의도를 알아내고, 최소한의 희생으로 해결할 방책을 찾아보겠소.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "se_paper_rustle",
+      "anim": "nod",
+      "follow_up": "견훤이 김득종을 진정시키며 주변을 살핀다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "성은 높고 튼튼하며, 감영 앞에는 깃발이 꽂혀 있다. 백성들은 불안한 눈빛으로 거리를 배회하고 있다. 흐린 날씨에 비가 조금 내린다."
+     },
+     "scene_desc": "성은 높고 튼튼하며, 감영 앞에는 깃발이 꽂혀 있다. 백성들은 불안한 눈빛으로 거리를 배회하고 있다. 흐린 날씨에 비가 조금 내린다."
+    }
+   ],
+   "battle_dialogue": {
+    "intro_banter": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_bandit",
+      "role_type": "boss",
+      "text": "견훤! 네놈의 망령이 여기에도 나타났단 말이냐! 완산주의 미륵불(불상)처럼 굳건한 이 성을 부수고, 후백제를 멸망시키겠소!",
+      "emotion": "angry",
+      "reaction": {
+       "anim": "strike_pose",
+       "follow_up": "적의 우두머리가 흉악한 미소를 지으며 으르렁거린다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "성은 높고 튼튼하며, 감영 앞에는 깃발이 꽂혀 있다. 백성들은 불안한 눈빛으로 거리를 배회하고 있다. 흐린 날씨에 비가 조금 내린다."
+      },
+      "scene_desc": "성은 높고 튼튼하며, 감영 앞에는 깃발이 꽂혀 있다. 백성들은 불안한 눈빛으로 거리를 배회하고 있다. 흐린 날씨에 비가 조금 내린다."
+     }
+    ],
+    "victory": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "백성을 해치는 무리는 어찌되었든, 그 끝은 비참할 뿐이오. 더 이상의 희생은 없도록, 당장 물러서시오!",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "견훤이 칼을 거두고 주변을 둘러본다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "성은 높고 튼튼하며, 감영 앞에는 깃발이 꽂혀 있다. 백성들은 불안한 눈빛으로 거리를 배회하고 있다. 흐린 날씨에 비가 조금 내린다."
+      },
+      "scene_desc": "성은 높고 튼튼하며, 감영 앞에는 깃발이 꽂혀 있다. 백성들은 불안한 눈빛으로 거리를 배회하고 있다. 흐린 날씨에 비가 조금 내린다."
+     }
+    ],
+    "defeat": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "아직 때가 아니었구려. 힘만 쓰면 백성들의 고통은 더욱 깊어질 것이오. 일단 물러서서 다음 기회를 엿보겠소.",
+      "emotion": "sad",
+      "reaction": {
+       "sfx": "se_wind_chime",
+       "anim": "shake_head",
+       "follow_up": "견훤이 깊은 한숨을 내쉬며 물러선다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "성은 높고 튼튼하며, 감영 앞에는 깃발이 꽂혀 있다. 백성들은 불안한 눈빛으로 거리를 배회하고 있다. 흐린 날씨에 비가 조금 내린다."
+      },
+      "scene_desc": "성은 높고 튼튼하며, 감영 앞에는 깃발이 꽂혀 있다. 백성들은 불안한 눈빛으로 거리를 배회하고 있다. 흐린 날씨에 비가 조금 내린다."
+     }
+    ]
+   }
+  },
+  "main:4:1": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:scholar:이석",
+     "role_type": "npc",
+     "text": "견훤 왕, 송악(개성)으로 행차하신 지도 닷새가 되었습니다. 백성들의 고함과 굶주림의 내력(사연이나 유래)을 들으니 마음이 무겁습니다.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "견훤이 어좌에 앉아 백성들의 고함 소리에 고뇌하는 모습. 창밖으로는 늦가을의 황량한 개성부가 펼쳐진다."
+     },
+     "scene_desc": "개성부 웅장한 행정 건물, 늦가을의 찬바람이 실려온다. 백성들의 고함 소리가 멀리서 들려온다.",
+     "glossary_refs": [
+      "내력"
+     ]
+    },
+    {
+     "who": "npc:scholar:이석",
+     "role_type": "npc",
+     "emotion": "serious",
+     "text": "통일의 대의를 어떻게 펼치겠소?",
+     "reaction": {
+      "sfx": "se_paper_rustle",
+      "anim": "nod",
+      "follow_up": "이석이 서책을 내려놓으며 왕을 정중하게 맞이한다."
+     }
+    },
+    {
+     "line_id": "ln_03",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "이석 나리, 백성들의 고통은 제가 가장 잘 알고 있습니다. 후백제는 쇠퇴했지만, 백성을 구휼(굶주린 백성을 돕기)할 의지는 흔들리지 않을 것입니다.",
+     "emotion": "determined",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "결의에 찬 표정의 견훤이 왕좌에 앉아 있는 모습."
+     },
+     "scene_desc": "웅장한 행정 건물 안, 굳은 표정의 견훤이 왕좌에 앉아 있다.",
+     "glossary_refs": [
+      "구휼"
+     ]
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "determined",
+     "text": "반드시 통일의 길을 열겠습니다.",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "strike_pose",
+      "follow_up": "견훤이 굳은 결의로 고개를 끄덕인다."
+     }
+    },
+    {
+     "line_id": "ln_05",
+     "who": "npc:scholar:이석",
+     "role_type": "npc",
+     "text": "왕의 결의는 백성에게 희망을 주오나, 지금은 당파 간의 분열과 잦은 전투로 국고가 바닥났소.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "이석이 걱정스러운 표정으로 견훤을 바라보는 모습."
+     },
+     "scene_desc": "웅장한 행정 건물 안, 이석이 왕에게 조언을 건넨다."
+    },
+    {
+     "who": "npc:scholar:이석",
+     "role_type": "npc",
+     "emotion": "serious",
+     "text": "완산주의 미륵불(금산사 미륵)처럼, 백성을 보듬어 안을 지혜가 필요하오.",
+     "reaction": {
+      "sfx": "se_wind_chime",
+      "anim": "shake_head",
+      "follow_up": "이석이 안타까운 표정으로 왕을 바라본다."
+     }
+    },
+    {
+     "line_id": "ln_07",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "백성을 보듬을 지혜라... 완산주의 미륵불처럼 백성들의 마음을 위로하고, 흩어진 마음을 하나로 모아야겠군요.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "견훤이 깊은 생각에 잠긴 모습."
+     },
+     "scene_desc": "웅장한 행정 건물 안, 견훤이 백성들의 마음을 얻는 방법에 대해 고민한다."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "serious",
+     "text": "어떻게 해야 백성들의 마음을 얻을 수 있을까요?",
+     "reaction": {
+      "sfx": "se_footstep_light",
+      "anim": "nod",
+      "follow_up": "견훤이 고심하며 깊은 생각에 잠긴다."
+     }
+    }
+   ]
+  },
+  "main:4:2": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "미륵불의 눈물이라… 백성들의 고통을 함께 나누고, 그 마음을 어루만져야 하오. 섣부른 판단보다는 깊은 성찰이 필요하겠소.",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "nod",
+       "follow_up": "견훤이 눈을 감고 잠시 명상에 잠긴다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "미륵불의 묵직한 눈빛이 백성을 향하고, 그 눈가에 맺힌 물방울이 신성한 분위기를 더한다."
+      },
+      "scene_desc": "금산사 미륵전 내부, 희미한 불빛 아래 웅장한 미륵불이 자리 잡고 있다. 공중에는 미륵의 눈물처럼 보이는 물방울이 떠다닌다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:이석",
+      "role_type": "npc",
+      "text": "왕께서 백성들의 마음을 헤아리려 노력하신 덕분이오. 미륵불의 가르침을 따르듯, 백성을 보듬고 안아주는 따뜻한 마음을 가지시오.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "이석이 미소를 지으며 견훤을 격려한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "미륵불의 얼굴에서 은은한 빛이 흘러나와 금산사 내부를 비춘다."
+      },
+      "scene_desc": "미륵전 내부, 미니게임 성공 후 주변에 은은한 빛이 감돈다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:이석",
+      "role_type": "npc",
+      "text": "괜찮소. 백성들의 마음은 쉽게 드러나지 않으니, 더욱 깊이 생각하고 또 생각해야 하오. 좌절하지 말고 다시 시도해 보시오.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "shake_head",
+       "follow_up": "이석이 책을 넘기며 견훤에게 조언한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "미륵불의 표정이 더욱 굳어 보이며, 금산사 내부가 어두워진다."
+      },
+      "scene_desc": "미륵전 내부, 미니게임 실패 후 잠시 어두워진다."
+     }
+    ]
+   }
+  }
+ }
+}

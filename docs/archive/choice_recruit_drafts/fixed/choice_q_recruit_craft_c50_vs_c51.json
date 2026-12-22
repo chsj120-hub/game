@@ -1,0 +1,202 @@
+{
+  "event": "q_recruit_craft_c50_vs_c51",
+  "stage_node": "전주·강릉 공예 마당(옻칠·한지 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c50",
+      "role_type": "companion",
+      "text": "천 년을 버티는 옻칠을 올려야 그릇도 병기도 빛을 잃지 않소.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_paper_rustle",
+        "anim": "nod",
+        "follow_up": "옻칠장이 붓을 든다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "공예 마당의 옻칠장"
+      },
+      "scene_desc": "작업대",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_c51",
+      "role_type": "companion",
+      "text": "맑은 물에 뜬 한지 한 장이 기록과 마음을 오래 지켜 주오.",
+      "emotion": "warm",
+      "reaction": {
+        "sfx": "se_chime_bell",
+        "anim": "nod",
+        "follow_up": "한지장이 물질틀을 살핀다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "물가 옆의 한지장"
+      },
+      "scene_desc": "한지소",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 장인의 솜씨 모두 귀하지만, 이번 여정에서는 한 분과 먼저 길을 열겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "미선택 측은 공방 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "마당의 주인공"
+      },
+      "scene_desc": "공예 뜰",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "장터에서 쓰임새를 살피며 한 분의 솜씨부터 모시겠습니다.",
+        "eosa": "기록과 기물 중 먼저 받들 뜻을 가려 한 분을 택하겠소.",
+        "dosa": "칠이든 종이든 장인의 숨결이 담긴 쪽으로 가 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_lacquer_c50",
+      "text": "옻칠장을 일행으로 맞는다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c50",
+        "flag": "choice_recruit_c50",
+        "note": "한지장의 물질틀 비법이 전주 서고에 남는다"
+      },
+      "result": "옻칠장을 영입하고, 한지장은 서고 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c50",
+          "role_type": "companion",
+          "text": "좋소! 매도가와 칠 작업은 내게 맡기시오.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "옻칠장 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "옻칠장"
+          },
+          "scene_desc": "공예 마당",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c51",
+          "role_type": "companion",
+          "text": "한지 비법은 남겨 두었으니 필요할 때 찾으시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "한지장 배웅."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "한지장"
+          },
+          "scene_desc": "한지소",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(원주 강원감영)",
+      "fail_path": "습기가 올라도 그늘에서 말려 작업을 이어 간다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    },
+    {
+      "id": "c_pick_paper_c51",
+      "text": "한지장을 일행으로 맞는다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c51",
+        "flag": "choice_recruit_c51",
+        "note": "옻칠장의 치악산 원액 기록이 장터에 남는다"
+      },
+      "result": "한지장을 영입하고, 옻칠장은 장터 기록으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c51",
+          "role_type": "companion",
+          "text": "잘 고르셨소! 고운 한지와 거래로 길을 받치겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "한지장 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "한지장"
+          },
+          "scene_desc": "공예 마당",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c50",
+          "role_type": "companion",
+          "text": "원액 기록은 남겨 두었으니 부디 잘 쓰시오.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "shake_head",
+            "follow_up": "옻칠장 인사."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "옻칠장"
+          },
+          "scene_desc": "작업대",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(전주 전라감영)",
+      "fail_path": "닥풀 농도가 흔들려도 물결을 고르며 다시 뜬다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    }
+  ],
+  "summary_table": "c_pick_lacquer_c50(영입 cp_c50, cp_c51 소문) | c_pick_paper_c51(영입 cp_c51, cp_c50 소문) | trigger추정:DB미첨부근사치",
+  "trigger": {
+    "kind": "node_enter",
+    "node_types": [
+      "town",
+      "city"
+    ],
+    "regions": [],
+    "nodes": [],
+    "rank_min": 1,
+    "rank_max": 5,
+    "once": false,
+    "cooldown_days": 7,
+    "needs_flag": [],
+    "blocks_flag": []
+  },
+  "pair": {
+    "a": "cp_c50",
+    "b": "cp_c51",
+    "declined_a_note": "옻칠장의 치악산 원액 기록이 장터에 남는다",
+    "declined_b_note": "한지장의 물질틀 비법이 전주 서고에 남는다"
+  }
+}

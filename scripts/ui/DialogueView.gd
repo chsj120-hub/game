@@ -1,0 +1,483 @@
+class_name DialogueView
+extends Control
+## 대화 화면 (1920×1080 전체 오버레이)
+##   배경: 노드 삽화(res://assets/scenes/…) — 없으면 노드 유형 색
+##   인물: 상반신 초상(res://assets/portraits/<id>.png · npc_<역할>.png) 최대 3명, 말하는 사람만 밝게. 초상이 없으면 실루엣+이름
+##   하단 대화창: 이름표 + 타자기 효과 본문. 클릭·Space·Enter 로 넘김
+##   선택지: 화면 가운데. 조건(req) 미충족 선택지는 비활성 + 사유 표시. 숫자키 1~9 로도 선택
+##   확장 줄(docs/대사_작성_지침.md): emotion → 표정 초상 · reaction.sfx 효과음 · reaction.anim 초상 동작 ·
+##   reaction.follow_up 본문 아래 작은 글씨 · illust.needed 하이라이트 일러스트(assets/illust/<id>.png, 없으면 평소 화면)
+## 끝나면 finished(choice_id) — 선택지가 없던 대화는 "".
+
+signal finished(choice_id: String)
+
+const W := 1920.0
+const H := 1080.0
+const BOX_Y := 780.0
+const BOX_H := 290.0
+const CPS := 48.0
+const BUST := Vector2(470, 640)
+
+var d: Dictionary = {}
+var lines: Array = []
+var li := 0
+var shown := 0.0
+var typing := false
+var in_choice := false
+var picked := ""
+var showing_result := false
+var cast: Array = []
+var busts: Dictionary = {}   ## who -> Bust
+var bg_tex: TextureRect
+var bg_col: ColorRect
+var dim: ColorRect
+var box: PanelContainer
+var name_plate: PanelContainer
+var name_lbl: Label
+var title_lbl: Label
+var text_lbl: Label
+var next_mark: Label
+var choice_box: VBoxContainer
+var choice_scroll: ScrollContainer
+var choice_buttons: Array = []
+var cg: TextureRect          ## 하이라이트 일러스트(줄 단위)
+var follow_lbl: Label        ## reaction.follow_up
+var last_line: Dictionary = {}
+
+
+class Bust extends Control:
+	var info: Dictionary = {}
+	var tex: Texture2D
+
+	func _draw() -> void:
+		var r := Rect2(Vector2.ZERO, size)
+		if tex:
+			var ts := tex.get_size()
+			var sc := minf(r.size.x / ts.x, r.size.y / ts.y)
+			var ds := ts * sc
+			draw_texture_rect(tex, Rect2(Vector2((r.size.x - ds.x) / 2.0, r.size.y - ds.y), ds), false)
+			return
+		var col: Color = info.get("color", Color(0.4, 0.4, 0.4))
+		var cx := r.size.x / 2.0
+		var body := PackedVector2Array([Vector2(cx - 190, r.size.y), Vector2(cx - 150, r.size.y - 230), Vector2(cx - 70, r.size.y - 300),
+			Vector2(cx + 70, r.size.y - 300), Vector2(cx + 150, r.size.y - 230), Vector2(cx + 190, r.size.y)])
+		draw_colored_polygon(body, col.darkened(0.35))
+		draw_circle(Vector2(cx, r.size.y - 390), 92, col.darkened(0.15))
+		draw_rect(Rect2(cx - 120, r.size.y - 505, 240, 26), col.darkened(0.55))  # 갓 챙
+		draw_rect(Rect2(cx - 50, r.size.y - 575, 100, 72), col.darkened(0.55))   # 갓 모자
+		var f: Font = Assets.font_ui if Assets.font_ui else ThemeDB.fallback_font
+		var nm := String(info.get("name", ""))
+		var w := f.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
+		draw_string(f, Vector2(cx - w / 2.0, r.size.y - 120), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color(1, 1, 1, 0.85))
+
+
+func _ready() -> void:
+	position = Vector2.ZERO
+	size = Vector2(W, H)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	focus_mode = Control.FOCUS_ALL
+	bg_col = ColorRect.new()
+	bg_col.size = size
+	bg_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg_col)
+	bg_tex = TextureRect.new()
+	bg_tex.size = size
+	bg_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg_tex)
+	cg = TextureRect.new()
+	cg.size = Vector2(W, H)
+	cg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	cg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	cg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cg.hide()
+	box = PanelContainer.new()
+	box.position = Vector2(40, BOX_Y)
+	box.size = Vector2(W - 80, BOX_H)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var scroll_frame: StyleBox = Assets.frame_style("scroll_box", 52, 70, 34)  # 대화창은 남색 족자 테두리
+	if scroll_frame == null:
+		scroll_frame = Assets.panel_style("dialogue", Color(0.08, 0.06, 0.04, 0.93), Color(0.85, 0.68, 0.35))
+	box.add_theme_stylebox_override("panel", scroll_frame)
+	var v := VBoxContainer.new()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(v)
+	title_lbl = Label.new()
+	title_lbl.add_theme_font_size_override("font_size", 23)
+	title_lbl.add_theme_color_override("font_color", Color(0.5, 0.3, 0.12))
+	v.add_child(title_lbl)
+	text_lbl = Label.new()
+	text_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text_lbl.custom_minimum_size = Vector2(W - 240, 110)
+	text_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	text_lbl.add_theme_font_size_override("font_size", 30)
+	text_lbl.add_theme_color_override("font_color", Color(0.2, 0.12, 0.05))  # v2: 한지 대화창 위 짙은 글씨
+	v.add_child(text_lbl)
+	follow_lbl = Label.new()
+	follow_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	follow_lbl.add_theme_font_size_override("font_size", 24)
+	follow_lbl.add_theme_color_override("font_color", Color(0.42, 0.28, 0.12, 0.9))
+	follow_lbl.hide()
+	v.add_child(follow_lbl)
+	next_mark = Label.new()
+	next_mark.text = "▼ 클릭 · Space"
+	next_mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	next_mark.add_theme_font_size_override("font_size", 23)
+	next_mark.add_theme_color_override("font_color", Color(0.5, 0.3, 0.12, 0.8))
+	v.add_child(next_mark)
+	name_plate = PanelContainer.new()
+	name_plate.position = Vector2(80, BOX_Y - 52)
+	name_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	name_lbl = Label.new()
+	name_lbl.add_theme_font_size_override("font_size", 28)
+	Assets.title(name_lbl, 36)
+	name_plate.add_child(name_lbl)
+	var skip := Button.new()
+	skip.text = "건너뛰기 ▶▶"
+	skip.position = Vector2(W - 250, 24)  # 이름표가 오른쪽에도 오므로 위 구석으로
+	var wood := Assets.frame_style("wood_plate", 24, 28, 12)
+	if wood:
+		skip.add_theme_stylebox_override("normal", wood)
+		skip.add_theme_stylebox_override("hover", wood)
+		skip.add_theme_stylebox_override("pressed", wood)
+	skip.pressed.connect(_skip)
+	dim = ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.45)
+	dim.size = Vector2(W, BOX_Y)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dim.hide()
+	choice_box = VBoxContainer.new()
+	choice_box.add_theme_constant_override("separation", 14)
+	choice_box.hide()
+	# 층 순서: 배경 → 인물 → 일러스트 → (dim) → 대화창 → 이름표 → 선택지
+	add_child(cg)
+	add_child(dim)
+	add_child(box)
+	add_child(name_plate)
+	add_child(skip)
+	# [H10] 선택지가 많아도 화면 밖으로 넘치지 않게 스크롤 상자 안에
+	choice_scroll = ScrollContainer.new()
+	choice_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	choice_scroll.hide()
+	add_child(choice_scroll)
+	choice_scroll.add_child(choice_box)
+	grab_focus()
+
+
+## 장면 시작
+func start(scene: Dictionary) -> void:
+	d = scene
+	lines = d.get("lines", [])
+	var bg := String(d.get("bg", GameState.current_node))
+	bg_col.color = DialogueSystem.background_color(bg)
+	bg_tex.texture = DialogueSystem.background(bg)
+	title_lbl.text = String(d.get("title", ""))
+	cast = []
+	for w in d.get("cast", []):
+		var wb := String(DialogueSystem.split_who(String(w))["base"])
+		if wb != "" and wb != "narration" and not (wb in cast):
+			cast.append(wb)
+	for ln in lines:
+		var w2 := String(DialogueSystem.split_who(DialogueSystem.line_who(ln))["base"])
+		if w2 != "" and w2 != "narration" and not (w2 in cast):
+			cast.append(w2)
+	if cast.has("hero"):
+		cast.erase("hero")
+		cast.push_front("hero")
+	cast = cast.slice(0, 3)
+	_build_busts()
+	li = 0
+	if lines.is_empty():
+		_after_lines()
+	else:
+		_show_line()
+
+
+func _build_busts() -> void:
+	for b in busts.values():
+		b.queue_free()
+	busts.clear()
+	var xs: Array = {1: [960.0], 2: [620.0, 1300.0], 3: [470.0, 960.0, 1450.0]}.get(cast.size(), [])
+	for i in cast.size():
+		var b := Bust.new()
+		b.info = DialogueSystem.speaker(String(cast[i]))
+		b.tex = b.info.get("portrait")
+		b.size = BUST
+		b.position = Vector2(float(xs[i]) - BUST.x / 2.0, BOX_Y + 40 - BUST.y)
+		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(b)
+		move_child(b, 2 + i)  # 배경 바로 위
+		busts[String(cast[i])] = b
+
+
+func _focus(who: String) -> void:
+	for w in busts.keys():
+		var on: bool = w == who
+		var b: Control = busts[w]
+		b.modulate = Color(1, 1, 1) if on else Color(0.42, 0.42, 0.48)
+		b.position = Vector2(b.position.x, BOX_Y + 40 - BUST.y - (12.0 if on else 0.0))
+
+
+func _show_line() -> void:
+	var ln: Dictionary = lines[li]
+	last_line = ln
+	var who := DialogueSystem.line_who(ln)
+	var sp := DialogueSystem.speaker(who)
+	var base := String(sp.get("base", who))
+	if busts.has(base):
+		busts[base].tex = sp.get("portrait")
+		busts[base].queue_redraw()
+	_set_name(String(sp.get("name", "")))
+	_place_name(base)
+	_focus(base)
+	var ill := DialogueSystem.illust_tex(ln)
+	var il = ln.get("illust", {})
+	var iid = il.get("illust_id") if typeof(il) == TYPE_DICTIONARY else null  # 비어 있으면 null
+	if iid is String and IntroView.ILLUST_CLIPS.has(iid):
+		IntroView.cutscene(IntroView.ILLUST_CLIPS[iid])  # 진엔딩 영상 뒤에 대사가 이어짐
+	cg.texture = ill
+	cg.visible = ill != null
+	for b in busts.values():
+		b.visible = ill == null
+	var rc := DialogueSystem.reaction(ln)
+	var sfx := DialogueSystem.sfx_key(String(rc.get("sfx", "")))
+	if sfx != "":
+		AudioManager.play_sfx(sfx)
+	if ill != null and String(rc.get("illust_sfx", "")) != "":
+		var isfx := DialogueSystem.sfx_key(String(rc.get("illust_sfx", "")))
+		if isfx != "" and isfx != sfx:
+			AudioManager.play_sfx(isfx)
+	if busts.has(base) and String(rc.get("anim", "")) != "":
+		_anim(busts[base], String(rc["anim"]))
+	follow_lbl.hide()
+	_type(DialogueSystem.line_text(ln))
+
+
+## reaction.anim — 말하는 초상의 짧은 동작(nod 끄덕 · shake_head 도리도리 · gasp 움찔 · strike_pose 앞으로 · sigh 가라앉음)
+func _anim(b: Control, anim: String) -> void:
+	var p0 := b.position
+	var tw := create_tween()
+	match anim:
+		"nod":
+			tw.tween_property(b, "position:y", p0.y + 14, 0.12)
+			tw.tween_property(b, "position:y", p0.y, 0.12)
+			tw.tween_property(b, "position:y", p0.y + 10, 0.1)
+			tw.tween_property(b, "position:y", p0.y, 0.1)
+		"shake_head":
+			for dx in [-14.0, 14.0, -10.0, 10.0, 0.0]:
+				tw.tween_property(b, "position:x", p0.x + dx, 0.06)
+		"gasp":
+			tw.tween_property(b, "position:y", p0.y - 26, 0.08)
+			tw.tween_property(b, "position:y", p0.y, 0.2)
+		"strike_pose":
+			var dir := 1.0 if p0.x + BUST.x / 2.0 < W / 2.0 else -1.0
+			tw.tween_property(b, "position:x", p0.x + 60.0 * dir, 0.1)
+			tw.tween_interval(0.25)
+			tw.tween_property(b, "position:x", p0.x, 0.2)
+		"sigh":
+			tw.tween_property(b, "position:y", p0.y + 18, 0.5)
+			tw.parallel().tween_property(b, "modulate", Color(0.8, 0.8, 0.85), 0.5)
+			tw.tween_property(b, "position:y", p0.y, 0.4)
+			tw.parallel().tween_property(b, "modulate", Color(1, 1, 1), 0.4)
+		_:
+			tw.kill()
+
+
+func _set_name(nm: String) -> void:
+	name_lbl.text = nm
+	name_plate.visible = nm != ""
+	var sb := StyleBoxFlat.new()  # 나무빛 이름표(금테)
+	sb.bg_color = Color("6e2f17")
+	sb.border_color = Color("d9a53a")
+	sb.set_border_width_all(4)
+	sb.set_corner_radius_all(14)
+	sb.content_margin_left = 40
+	sb.content_margin_right = 40
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
+	name_plate.add_theme_stylebox_override("panel", sb)
+	name_lbl.add_theme_color_override("font_color", Color("ffe3a0"))
+
+
+## 이름표는 말하는 사람 쪽(오른쪽에 선 사람이면 오른쪽)에 단다
+func _place_name(who: String) -> void:
+	name_plate.reset_size()
+	var right: bool = busts.has(who) and busts[who].position.x + BUST.x / 2.0 > W / 2.0 + 1.0
+	var pw := name_plate.get_combined_minimum_size().x
+	name_plate.position.x = W - 110.0 - pw if right else 110.0
+
+
+func _type(t: String) -> void:
+	text_lbl.text = t
+	text_lbl.visible_characters = 0
+	shown = 0.0
+	typing = true
+	next_mark.modulate.a = 0.0
+	_fit_box.call_deferred()
+
+
+func _process(delta: float) -> void:
+	if not typing:
+		next_mark.modulate.a = 0.5 + 0.5 * sin(Time.get_ticks_msec() / 250.0)
+		return
+	shown += CPS * delta
+	text_lbl.visible_characters = int(shown)
+	if int(shown) >= text_lbl.text.length():
+		_finish_typing()
+
+
+func _finish_typing() -> void:
+	typing = false
+	text_lbl.visible_characters = -1
+	var fu := String(DialogueSystem.reaction(last_line).get("follow_up", "")) if not showing_result else ""
+	var gl := DialogueSystem.glossary_note(last_line) if not showing_result else ""
+	follow_lbl.text = "
+".join(PackedStringArray(["↳ " + fu] if fu != "" else []) + PackedStringArray([gl] if gl != "" else []))
+	follow_lbl.visible = follow_lbl.text != ""
+	_fit_box.call_deferred()
+
+
+## 긴 대사+덧붙임 글로 창이 커지면 화면 아래로 넘치지 않게 위로 올림(이름표도 함께)
+func _fit_box() -> void:
+	box.size = Vector2(W - 80, BOX_H)  # 내용이 더 크면 최소 크기로 늘어남
+	box.position.y = minf(BOX_Y, H - 6.0 - box.size.y)
+	name_plate.position.y = box.position.y - 52.0
+
+
+func _advance() -> void:
+	if in_choice:
+		return
+	if typing:
+		_finish_typing()
+		return
+	if showing_result:
+		_finish()
+		return
+	if li < lines.size() - 1:
+		li += 1
+		_show_line()
+		return
+	_after_lines()
+
+
+func _after_lines() -> void:
+	if Array(d.get("choices", [])).size() > 0 and picked == "":
+		_show_choices()
+	else:
+		_finish()
+
+
+func _skip() -> void:
+	if in_choice:
+		return
+	_finish_typing()
+	li = maxi(0, lines.size() - 1)
+	if showing_result:
+		_finish()
+	else:
+		_after_lines()
+
+
+# ---------------------------------------------------------------- 선택지 (가운데)
+func _show_choices() -> void:
+	in_choice = true
+	next_mark.modulate.a = 0.0
+	for b in choice_buttons:
+		b.queue_free()
+	choice_buttons.clear()
+	var n := 0
+	var enabled_cnt := 0
+	var choices: Array = d.get("choices", [])
+	if choices.is_empty():  # [H10] 선택지가 비어 있으면 닫기 하나
+		choices = [{"id": "", "text": "닫기"}]
+	for c in choices:
+		var reason := DialogueSystem.check_req(c.get("req", {}))
+		var b := Button.new()
+		n += 1
+		b.text = "%d. %s%s" % [n, String(c.get("text", "")), "" if reason == "" else "   ✕ " + reason]
+		b.disabled = reason != ""
+		if not b.disabled:
+			enabled_cnt += 1
+		b.tooltip_text = reason
+		b.custom_minimum_size = Vector2(760, 58)
+		b.add_theme_font_size_override("font_size", 24)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.pressed.connect(_pick.bind(String(c.get("id", "")), String(c.get("result", ""))))
+		choice_box.add_child(b)
+		choice_buttons.append(b)
+	if enabled_cnt == 0:  # 모든 선택지가 조건 미달일 때 화면 영구 프리징 방지
+		var fb := Button.new()
+		n += 1
+		fb.text = "%d. 지금은 조건이 맞지 않는다 (물러난다)" % n
+		fb.custom_minimum_size = Vector2(760, 58)
+		fb.add_theme_font_size_override("font_size", 24)
+		fb.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		fb.pressed.connect(_pick.bind("", ""))
+		choice_box.add_child(fb)
+		choice_buttons.append(fb)
+	dim.show()
+	choice_box.show()
+	choice_box.size = Vector2(760, 0)
+	var hgt := minf(n * 72.0, BOX_Y - 130.0)
+	choice_scroll.size = Vector2(780, hgt)
+	choice_scroll.position = Vector2(60.0, maxf(60.0, BOX_Y - hgt - 70.0))  # v2: 선택지는 왼쪽 정렬, 많으면 스크롤
+	choice_scroll.show()
+	for b in choice_buttons:
+		if not b.disabled:
+			b.grab_focus()
+			break
+
+
+func _pick(cid: String, result: String) -> void:
+	picked = cid
+	in_choice = false
+	dim.hide()
+	choice_box.hide()
+	choice_scroll.hide()
+	if result == "":
+		_finish()
+		return
+	showing_result = true
+	var nm := ""
+	var body := result
+	var k := result.find(": ")
+	if k > 0 and k < 18:
+		nm = result.substr(0, k)
+		body = result.substr(k + 2)
+	var who := ""
+	for w in busts.keys():
+		if String(busts[w].info.get("name", "")) == nm:
+			who = w
+	_set_name(nm)
+	_place_name(who)
+	_focus(who)
+	_type(body)
+
+
+func _finish() -> void:
+	set_process(false)
+	finished.emit(picked)
+	queue_free()
+
+
+# ---------------------------------------------------------------- 입력
+func _gui_input(ev: InputEvent) -> void:
+	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+		_advance()
+		accept_event()
+
+
+func _input(ev: InputEvent) -> void:
+	if not visible or not (ev is InputEventKey) or not ev.pressed or ev.echo:
+		return
+	if in_choice:
+		var k: int = ev.keycode - KEY_1
+		if k >= 0 and k < choice_buttons.size():
+			if not choice_buttons[k].disabled:
+				choice_buttons[k].emit_signal("pressed")
+			get_viewport().set_input_as_handled()
+		return
+	if ev.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
+		_advance()
+		get_viewport().set_input_as_handled()

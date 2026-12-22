@@ -1,0 +1,177 @@
+{
+  "event": "q_recruit_artisans_c38_vs_c41",
+  "stage_node": "공방 골목(단조·요업 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c38",
+      "role_type": "companion",
+      "text": "쇠를 달궈 날을 세워야 길 위에서 스스로를 지킬 수 있소.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_drum_hit",
+        "anim": "strike_pose",
+        "follow_up": "대장장이가 망치를 고쳐 쥔다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "대장간 앞의 대장장이"
+      },
+      "scene_desc": "공방 골목",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_c41",
+      "role_type": "companion",
+      "text": "숨 쉬는 옹기를 빚어야 곡식과 장이 상하지 않고 먼 길을 버티오.",
+      "emotion": "warm",
+      "reaction": {
+        "sfx": "se_chime_bell",
+        "anim": "nod",
+        "follow_up": "옹기장이가 항아리 결을 살핀다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "가마 옆의 옹기장이"
+      },
+      "scene_desc": "요업 골목",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 솜씨 모두 살림의 기둥이지만, 이번 여정에서는 한 분과 먼저 손잡겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "선택하지 않은 쪽은 공방 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "골목 중앙의 주인공"
+      },
+      "scene_desc": "공방 거리",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "장터 시세와 보급을 함께 살피며, 한 분의 솜씨부터 모시겠습니다.",
+        "eosa": "무기와 살림 중 먼저 받들 연장을 가려 한 분과 함께하겠소.",
+        "dosa": "쇠든 흙이든 명인의 손길이면 못 할 게 없지! 한 분을 골라 봅시다."
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_blacksmith",
+      "text": "대장장이와 함께 길을 나선다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c38",
+        "rumor": "옹기장이의 통기 옹기 비법이 장터에 남는다",
+        "flag": "choice_recruit_c38"
+      },
+      "result": "대장장이를 영입하고, 옹기장이은 장터 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c38",
+          "role_type": "companion",
+          "text": "좋소! 무쇠 날과 매도가를 야무지게 챙겨 드리리다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "nod",
+            "follow_up": "대장장이가 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "든든한 대장장이"
+          },
+          "scene_desc": "공방 골목",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c41",
+          "role_type": "companion",
+          "text": "옹기 비법은 남겨 두었으니 갈무리할 때 쓰시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "옹기장이가 목례한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "배웅하는 옹기장이"
+          },
+          "scene_desc": "요업 골목",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(충주목 공방)",
+      "fail_path": "숯이 모자라도 다음 고을에서 장작을 보태 무사히 이동한다."
+    },
+    {
+      "id": "c_pick_potter",
+      "text": "옹기장이와 함께 길을 나선다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c41",
+        "rumor": "대장장이의 달천 단조 기록이 관아에 남는다",
+        "flag": "choice_recruit_c41"
+      },
+      "result": "옹기장이를 영입하고, 대장장이은 관아 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c41",
+          "role_type": "companion",
+          "text": "잘 고르셨소! 긴 여정에도 음식이 상하지 않게 지켜 드리리다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "옹기장이가 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "온화한 옹기장이"
+          },
+          "scene_desc": "요업 골목",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c38",
+          "role_type": "companion",
+          "text": "단조 기록은 남겨 두었으니 쇠가 필요할 때 찾으시오.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "shake_head",
+            "follow_up": "대장장이가 손을 흔든다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "인사하는 대장장이"
+          },
+          "scene_desc": "공방 골목",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(경성도호부 가마터)",
+      "fail_path": "가마 불이 약해져도 마른 섶을 더해 무사히 여정을 잇는다."
+    }
+  ],
+  "summary_table": "c_pick_blacksmith(영입 cp_c38, cp_c41 소문) | c_pick_potter(영입 cp_c41, cp_c38 소문)"
+}

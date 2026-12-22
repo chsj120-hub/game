@@ -1,0 +1,68 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "event:ev_gyeonggi_hunmin_day:0": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "훈민정음 해례본에 담긴 자모 원리를 풀어야 하오. 초성, 중성, 종성의 원리를 잊지 말고 집중해야겠소.",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "nod",
+       "follow_up": "주인공이 해례본을 정독하며 마음을 다잡는다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "촛불 아래 해례본을 집중해서 보는 주인공의 모습."
+      },
+      "scene_desc": "낡은 서책 냄새가 코를 찌르는 훈민정음 해례본(간송본)이 놓인 책상. 촛불이 희미하게 빛을 발한다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:학자와 서점주",
+      "role_type": "npc",
+      "text": "훌륭하오! 자모의 원리를 정확히 이해하고 있구려. 이제 다음 단계로 나아갈 준비가 되었소.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "학자가 칭찬하는 표정으로 주인공을 바라본다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공의 성공에 기뻐하는 학자의 모습."
+      },
+      "scene_desc": "성공적인 자모 원리 퍼즐 풀이에 학자가 미소를 짓는다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:학자와 서점주",
+      "role_type": "npc",
+      "text": "괜찮소. 훈민정음의 제자(글자를 만든 원리)는 쉽지 않은 법. 다시 한번 천천히 생각하고, 해례본을 참고하오.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "shake_head",
+       "follow_up": "학자가 책상 위에 놓인 해례본을 가리킨다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "실패한 주인공에게 다시 한번 해례본을 살펴보라고 격려하는 학자의 모습."
+      },
+      "scene_desc": "실패 후, 학자는 주인공에게 다시 한번 해례본을 주의 깊게 살펴보라고 조언한다."
+     }
+    ]
+   }
+  }
+ }
+}

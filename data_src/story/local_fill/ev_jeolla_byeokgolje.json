@@ -1,0 +1,68 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "event:ev_jeolla_byeokgolje:2": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "쌍룡을 잠재우는 부적을 그려서 쌍룡을 지키기 위해 그린다고 하셨죠. 잊지 않고 조심스럽게 그려보겠습니다.",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "nod",
+       "follow_up": "주인공이 붓을 짚고 부적을 그리기 위한 자세를 취한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "맑은 햇살 아래 붓을 든 주인공의 모습. 배경에는 벽골제의 평화로운 풍경이 펼쳐져 있다."
+      },
+      "scene_desc": "벽골제의 치소, 늦여름의 햇살이 맑게 쏟아진다. 주인공은 부적을 그릴 장소에 앉아 집중하고 있다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:이현",
+      "role_type": "npc",
+      "text": "훌륭하오! 부적의 결구(짜임새)가 훌륭하오. 쌍룡의 힘이 잠잠해질 것이오.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "이현이 칭찬하며 주인공의 어깨를 토닥인다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "완성된 수호 부적과 함께, 벽골제 주변에 은은하게 빛나는 기운이 감도는 모습."
+      },
+      "scene_desc": "부적을 완성하자, 벽골제 주변에 잔잔한 기운이 감돈다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:이현",
+      "role_type": "npc",
+      "text": "괜찮소. 다시 해 보시오. 쌍룡을 잠재우려면 집중과 정성이 필요하오.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "shake_head",
+       "follow_up": "이현이 격려하며 부적을 다시 그릴 수 있도록 붓을 건넨다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "실수된 부적 그림과, 안타까운 표정으로 격려하는 이현의 모습."
+      },
+      "scene_desc": "주인공의 부적 그림에 작은 실수가 있었다. 이현은 다정하게 격려한다."
+     }
+    ]
+   }
+  }
+ }
+}

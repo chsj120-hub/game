@@ -1,0 +1,202 @@
+{
+  "event": "q_recruit_hosts_c53_vs_c57",
+  "stage_node": "고을 객줏집 앞(의협·인덕 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c53",
+      "role_type": "companion",
+      "text": "부당한 바람 앞에서는 지혜와 기개로 맞서야 집안도 고을도 지킬 수 있소.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_paper_rustle",
+        "anim": "strike_pose",
+        "follow_up": "박씨부인이 옥화선을 펼친다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "객주 앞의 박씨부인"
+      },
+      "scene_desc": "마당",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_c57",
+      "role_type": "companion",
+      "text": "작은 밥상과 선의를 나누는 마음이 모이면 어떤 겨울도 이겨 낼 수 있소.",
+      "emotion": "warm",
+      "reaction": {
+        "sfx": "se_chime_bell",
+        "anim": "nod",
+        "follow_up": "흥부가 박씨를 살핀다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "골목의 흥부"
+      },
+      "scene_desc": "객주 곁",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 분 다 귀한 인연이지만, 이번 여정에서는 한 분과 먼저 길을 열겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "미선택 측은 객주 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "주인공"
+      },
+      "scene_desc": "객주 뜰",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "손님과 이웃을 함께 살피며 한 분과 먼저 손잡겠습니다.",
+        "eosa": "의리와 인덕 중 먼저 받들 뜻을 가려 한 분을 택하겠소.",
+        "dosa": "기개든 인덕이든 가슴 뛰는 쪽으로 한 번 가 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_park_c53",
+      "text": "박씨부인과 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c53",
+        "flag": "choice_recruit_c53",
+        "note": "흥부의 구례 나눔 소문이 장터에 퍼진다"
+      },
+      "result": "박씨부인을 영입하고, 흥부는 장터 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c53",
+          "role_type": "companion",
+          "text": "좋소! 숙박과 여정의 기강은 내게 맡기시오.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "박씨부인 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "박씨부인"
+          },
+          "scene_desc": "마당",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c57",
+          "role_type": "companion",
+          "text": "이웃 소식은 남겨 두었으니 언제든 찾으시오.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "흥부 배웅."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "흥부"
+          },
+          "scene_desc": "골목",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(신천온천 거점)",
+      "fail_path": "객실이 차도 처마 아래서 안전하게 정비한다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    },
+    {
+      "id": "c_pick_heungbu_c57",
+      "text": "흥부와 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c57",
+        "flag": "choice_recruit_c57",
+        "note": "박씨부인의 병자호란 전승이 관아에 남는다"
+      },
+      "result": "흥부를 영입하고, 박씨부인은 관아 전승으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c57",
+          "role_type": "companion",
+          "text": "잘 고르셨소! 정과 쉼터는 내가 챙기겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "흥부 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "흥부"
+          },
+          "scene_desc": "마당",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c53",
+          "role_type": "companion",
+          "text": "전승은 기록에 두었으니 무사히 나아가시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "박씨부인 인사."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "박씨부인"
+          },
+          "scene_desc": "뜰",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(구례현 치소)",
+      "fail_path": "식량이 모자라도 마을 죽을 나누며 이어 간다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    }
+  ],
+  "summary_table": "c_pick_park_c53(영입 cp_c53, cp_c57 소문) | c_pick_heungbu_c57(영입 cp_c57, cp_c53 소문) | trigger추정:DB미첨부근사치",
+  "trigger": {
+    "kind": "node_enter",
+    "node_types": [
+      "town",
+      "city"
+    ],
+    "regions": [],
+    "nodes": [],
+    "rank_min": 1,
+    "rank_max": 5,
+    "once": false,
+    "cooldown_days": 7,
+    "needs_flag": [],
+    "blocks_flag": []
+  },
+  "pair": {
+    "a": "cp_c53",
+    "b": "cp_c57",
+    "declined_a_note": "박씨부인의 병자호란 전승이 관아에 남는다",
+    "declined_b_note": "흥부의 구례 나눔 소문이 장터에 퍼진다"
+  }
+}

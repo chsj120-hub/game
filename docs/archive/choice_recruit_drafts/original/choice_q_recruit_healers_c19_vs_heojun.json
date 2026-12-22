@@ -1,0 +1,177 @@
+{
+  "event": "q_recruit_healers_c19_vs_heojun",
+  "stage_node": "철원 약초 마당(의원 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c19",
+      "role_type": "companion",
+      "text": "초충도를 살피며 마음을 다독이면 지친 일행의 숨도 고르게 돌아오오.",
+      "emotion": "warm",
+      "reaction": {
+        "sfx": "se_chime_bell",
+        "anim": "nod",
+        "follow_up": "신사임당이 자수 병풍 조각을 어루만진다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "약초 마당에서 화첩을 살피는 신사임당"
+      },
+      "scene_desc": "햇살 드는 약방 마당",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_heojun",
+      "role_type": "companion",
+      "text": "탕액과 침술로 기혈을 바로잡아야 험한 고개에서도 쓰러지지 않소.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_paper_rustle",
+        "anim": "nod",
+        "follow_up": "허준이 침통을 들어 보인다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "약재를 달이는 허준"
+      },
+      "scene_desc": "약탕기 옆",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 분 모두 일행의 숨통이지만, 이번 길에서는 한 분을 먼저 모셔야겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "선택하지 않은 쪽은 혜민서 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "마당에서 결심하는 주인공"
+      },
+      "scene_desc": "약방 툇마루",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "부족한 소견이나마 이웃과 살림을 먼저 챙기겠습니다.",
+        "eosa": "공의와 법도를 세우기 위해 한 치 소홀함 없이 판단하겠소.",
+        "dosa": "얽매이지 말고 바람처럼 통쾌한 쪽으로 걸어 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_saimdang",
+      "text": "신사임당을 일행으로 맞는다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c19",
+        "rumor": "허준이 혜민서 처방첩을 남겨 둔다",
+        "flag": "choice_recruit_c19"
+      },
+      "result": "신사임당을 영입하고, 허준은 혜민서 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c19",
+          "role_type": "companion",
+          "text": "고맙소. 작은 풀꽃 하나라도 정성으로 일행을 보살피겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "신사임당이 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "신사임당이 합류한다."
+          },
+          "scene_desc": "철원 약초 마당(의원 상성 분기)",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_heojun",
+          "role_type": "companion",
+          "text": "혜민서 처방은 적어 두었으니 급할 때 쓰시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "허준이 목례한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "허준이 목례한다."
+          },
+          "scene_desc": "철원 약초 마당(의원 상성 분기)",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(강릉대도호부)",
+      "fail_path": "야영 회복이 늦어져도 온천 길목에서 기력을 보충한다."
+    },
+    {
+      "id": "c_pick_heojun",
+      "text": "허준을 일행으로 맞는다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_heojun",
+        "rumor": "신사임당의 초충도 화첩 소문이 고을에 퍼진다",
+        "flag": "choice_recruit_heojun"
+      },
+      "result": "허준을 영입하고, 신사임당은 화첩 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_heojun",
+          "role_type": "companion",
+          "text": "잘 오셨소. 병자와 일행의 기혈은 내가 살피겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "허준이 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "허준이 합류한다."
+          },
+          "scene_desc": "철원 약초 마당(의원 상성 분기)",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c19",
+          "role_type": "companion",
+          "text": "고을의 온기는 화첩에 담아 두겠소. 무사히 다녀오시오.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "신사임당이 배웅한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "신사임당이 배웅한다."
+          },
+          "scene_desc": "철원 약초 마당(의원 상성 분기)",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(파주목)",
+      "fail_path": "약재가 떨어져도 산골 들풀을 달여 응급 처치를 마친다."
+    }
+  ],
+  "summary_table": "c_pick_saimdang(영입 cp_c19, cp_heojun 소문) | c_pick_heojun(영입 cp_heojun, cp_c19 소문)"
+}

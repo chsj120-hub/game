@@ -1,0 +1,485 @@
+{
+ "_schema": "08_포획구. 유(포승·고용: 인간, 고용비 추가)·불(염주·빙의/해원: 원혼)·선(부적·봉인: 요괴)·무(덫·길들이기: 맹수, 먹이 보너스) × 5등급. 빈사(HP≤30%)에서만, 보스 불가. 계통 규칙은 00_overview.capture.methods.",
+ "tools": [
+  {
+   "id": "cap_yu_1",
+   "name": "삼끈 포승",
+   "family": "yu",
+   "kind": "포승",
+   "tier": 1,
+   "target_kind": "human",
+   "base_rate": 0.3,
+   "price": 30,
+   "skill": "sk_cap_yu",
+   "method": "고용",
+   "weight": 0.3,
+   "craft": {
+    "facility": "gongbang",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_hemp",
+      "qty": 1
+     }
+    ]
+   },
+   "desc": "삼베 끈으로 꼰 기본 포승줄. 거친 대상의 움직임을 묶어 제압한다."
+  },
+  {
+   "id": "cap_yu_2",
+   "name": "홍사 포승",
+   "family": "yu",
+   "kind": "포승",
+   "tier": 2,
+   "target_kind": "human",
+   "base_rate": 0.4,
+   "price": 90,
+   "skill": "sk_cap_yu",
+   "method": "고용",
+   "weight": 0.3,
+   "craft": {
+    "facility": "gongbang",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_cotton",
+      "qty": 2
+     }
+    ]
+   },
+   "desc": "붉은 실을 섞어 튼튼히 엮은 홍사 포승. 단단한 매듭으로 길을 막는다."
+  },
+  {
+   "id": "cap_yu_3",
+   "name": "포도청 오랏줄",
+   "family": "yu",
+   "kind": "포승",
+   "tier": 3,
+   "target_kind": "human",
+   "base_rate": 0.5,
+   "price": 250,
+   "skill": "sk_cap_yu",
+   "method": "고용",
+   "weight": 0.3,
+   "craft": {
+    "facility": "gongbang",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_silk_thread",
+      "qty": 3
+     }
+    ]
+   },
+   "desc": "포도청에서 쓰던 굵은 오랏줄. 험한 범법자나 무리를 결박할 때 쓴다."
+  },
+  {
+   "id": "cap_yu_4",
+   "name": "의금부 홍사오랏",
+   "family": "yu",
+   "kind": "포승",
+   "tier": 4,
+   "target_kind": "human",
+   "base_rate": 0.6,
+   "price": 700,
+   "skill": "sk_cap_yu",
+   "method": "고용",
+   "weight": 0.3,
+   "craft": {
+    "facility": "gongbang",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_silk_thread",
+      "qty": 4
+     }
+    ]
+   },
+   "desc": "의금부 법도를 떠올리게 하는 붉은 오랏줄. 강한 기세로 대상을 제압한다."
+  },
+  {
+   "id": "cap_yu_5",
+   "name": "어명 금포승",
+   "family": "yu",
+   "kind": "포승",
+   "tier": 5,
+   "target_kind": "human",
+   "base_rate": 0.7,
+   "price": 1800,
+   "skill": "sk_cap_yu",
+   "method": "고용",
+   "weight": 0.3,
+   "craft": {
+    "facility": "gongbang",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_silk_thread",
+      "qty": 5
+     }
+    ]
+   },
+   "desc": "왕명의 위엄을 담은 금빛 장식 포승. 흔들림 없는 단단함을 지닌 도구다."
+  },
+  {
+   "id": "cap_bul_1",
+   "name": "율무 염주",
+   "family": "bul",
+   "kind": "염주",
+   "tier": 1,
+   "target_kind": "ghost",
+   "base_rate": 0.3,
+   "price": 30,
+   "skill": "sk_cap_bul",
+   "method": "빙의",
+   "weight": 0.3,
+   "craft": {
+    "facility": "temple",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_wood",
+      "qty": 1
+     }
+    ]
+   },
+   "desc": "율무 열매로 엮은 소박한 염주. 마음을 가라앉히며 요기를 다독인다."
+  },
+  {
+   "id": "cap_bul_2",
+   "name": "보리수 염주",
+   "family": "bul",
+   "kind": "염주",
+   "tier": 2,
+   "target_kind": "ghost",
+   "base_rate": 0.4,
+   "price": 90,
+   "skill": "sk_cap_bul",
+   "method": "빙의",
+   "weight": 0.3,
+   "craft": {
+    "facility": "temple",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_wood",
+      "qty": 2
+     }
+    ]
+   },
+   "desc": "보리수 열매로 꿰어 만든 염주. 고요한 기운으로 거친 기세를 누른다."
+  },
+  {
+   "id": "cap_bul_3",
+   "name": "백팔 염주",
+   "family": "bul",
+   "kind": "염주",
+   "tier": 3,
+   "target_kind": "ghost",
+   "base_rate": 0.5,
+   "price": 250,
+   "skill": "sk_cap_bul",
+   "method": "빙의",
+   "weight": 0.3,
+   "craft": {
+    "facility": "temple",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_wood",
+      "qty": 3
+     }
+    ]
+   },
+   "desc": "백팔 번뇌를 상징하는 전통 염주. 맑은 불심으로 어둠을 달랜다."
+  },
+  {
+   "id": "cap_bul_4",
+   "name": "사리 염주",
+   "family": "bul",
+   "kind": "염주",
+   "tier": 4,
+   "target_kind": "ghost",
+   "base_rate": 0.6,
+   "price": 700,
+   "skill": "sk_cap_bul",
+   "method": "빙의",
+   "weight": 0.3,
+   "craft": {
+    "facility": "temple",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_sarira_crystal",
+      "qty": 4
+     }
+    ]
+   },
+   "desc": "사리 기운을 담은 듯 정갈한 염주. 깊은 평안으로 대상을 감싼다."
+  },
+  {
+   "id": "cap_bul_5",
+   "name": "불사리 금강염주",
+   "family": "bul",
+   "kind": "염주",
+   "tier": 5,
+   "target_kind": "ghost",
+   "base_rate": 0.7,
+   "price": 1800,
+   "skill": "sk_cap_bul",
+   "method": "빙의",
+   "weight": 0.3,
+   "craft": {
+    "facility": "temple",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_sarira_crystal",
+      "qty": 5
+     }
+    ]
+   },
+   "desc": "불사리의 빛을 품은 듯 전하는 금강염주. 강한 정화력으로 요괴를 제압한다."
+  },
+  {
+   "id": "cap_seon_1",
+   "name": "황지 부적",
+   "family": "seon",
+   "kind": "부적",
+   "tier": 1,
+   "target_kind": "yokai",
+   "base_rate": 0.3,
+   "price": 30,
+   "skill": "sk_cap_seon",
+   "method": "봉인",
+   "weight": 0.3,
+   "craft": {
+    "facility": "temple",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_mulberry",
+      "qty": 1
+     }
+    ]
+   },
+   "desc": "노란 기운을 띤 기본 부적. 엉뚱한 장난이나 기운을 가라앉힌다."
+  },
+  {
+   "id": "cap_seon_2",
+   "name": "주사 부적",
+   "family": "seon",
+   "kind": "부적",
+   "tier": 2,
+   "target_kind": "yokai",
+   "base_rate": 0.4,
+   "price": 90,
+   "skill": "sk_cap_seon",
+   "method": "봉인",
+   "weight": 0.3,
+   "craft": {
+    "facility": "temple",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_mulberry",
+      "qty": 2
+     }
+    ]
+   },
+   "desc": "붉은 주사로 그린 전통 부적. 사악한 기운을 물리치는 뜻을 담았다."
+  },
+  {
+   "id": "cap_seon_3",
+   "name": "칠성 부적",
+   "family": "seon",
+   "kind": "부적",
+   "tier": 3,
+   "target_kind": "yokai",
+   "base_rate": 0.5,
+   "price": 250,
+   "skill": "sk_cap_seon",
+   "method": "봉인",
+   "weight": 0.3,
+   "craft": {
+    "facility": "temple",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_cinnabar",
+      "qty": 3
+     }
+    ]
+   },
+   "desc": "북두칠성 문양을 새긴 칠성 부적. 밤길의 혼란을 다독이는 데 쓰인다."
+  },
+  {
+   "id": "cap_seon_4",
+   "name": "태을 부적",
+   "family": "seon",
+   "kind": "부적",
+   "tier": 4,
+   "target_kind": "yokai",
+   "base_rate": 0.6,
+   "price": 700,
+   "skill": "sk_cap_seon",
+   "method": "봉인",
+   "weight": 0.3,
+   "craft": {
+    "facility": "temple",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_cinnabar",
+      "qty": 4
+     }
+    ]
+   },
+   "desc": "태을의 신비로운 기운을 담은 부적. 강한 기세로 요괴를 묶어 둔다."
+  },
+  {
+   "id": "cap_seon_5",
+   "name": "옥추 신부",
+   "family": "seon",
+   "kind": "부적",
+   "tier": 5,
+   "target_kind": "yokai",
+   "base_rate": 0.7,
+   "price": 1800,
+   "skill": "sk_cap_seon",
+   "method": "봉인",
+   "weight": 0.3,
+   "craft": {
+    "facility": "temple",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_cinnabar",
+      "qty": 5
+     }
+    ]
+   },
+   "desc": "옥추 전승을 담은 신령한 부적. 깊은 도술 기운으로 대상을 제압한다."
+  },
+  {
+   "id": "cap_mu_1",
+   "name": "올가미",
+   "family": "mu",
+   "kind": "덫",
+   "tier": 1,
+   "target_kind": "beast",
+   "base_rate": 0.3,
+   "price": 30,
+   "skill": "sk_cap_mu",
+   "method": "길들이기",
+   "weight": 0.3,
+   "craft": {
+    "facility": "gongbang",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_hemp",
+      "qty": 1
+     }
+    ]
+   },
+   "desc": "줄을 당겨 조이는 기본 올가미. 산짐승이나 들짐승을 낚아챈다."
+  },
+  {
+   "id": "cap_mu_2",
+   "name": "창애 덫",
+   "family": "mu",
+   "kind": "덫",
+   "tier": 2,
+   "target_kind": "beast",
+   "base_rate": 0.4,
+   "price": 90,
+   "skill": "sk_cap_mu",
+   "method": "길들이기",
+   "weight": 0.3,
+   "craft": {
+    "facility": "forge",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_iron",
+      "qty": 2
+     }
+    ]
+   },
+   "desc": "목재와 쇠로 만든 전통 창애 덫. 산길에서 짐승을 막아 세운다."
+  },
+  {
+   "id": "cap_mu_3",
+   "name": "함정 덫",
+   "family": "mu",
+   "kind": "덫",
+   "tier": 3,
+   "target_kind": "beast",
+   "base_rate": 0.5,
+   "price": 250,
+   "skill": "sk_cap_mu",
+   "method": "길들이기",
+   "weight": 0.3,
+   "craft": {
+    "facility": "carpenter",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_iron",
+      "qty": 3
+     }
+    ]
+   },
+   "desc": "발을 빠뜨려 가두는 함정 덫. 맹수나 도적의 진로를 차단한다."
+  },
+  {
+   "id": "cap_mu_4",
+   "name": "착호 틀덫",
+   "family": "mu",
+   "kind": "덫",
+   "tier": 4,
+   "target_kind": "beast",
+   "base_rate": 0.6,
+   "price": 700,
+   "skill": "sk_cap_mu",
+   "method": "길들이기",
+   "weight": 0.3,
+   "craft": {
+    "facility": "carpenter",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_iron",
+      "qty": 4
+     }
+    ]
+   },
+   "desc": "호랑이 사냥 전승에서 비롯된 착호 틀덫. 거친 맹수도 버티기 어렵다."
+  },
+  {
+   "id": "cap_mu_5",
+   "name": "신궁 그물",
+   "family": "mu",
+   "kind": "덫",
+   "tier": 5,
+   "target_kind": "beast",
+   "base_rate": 0.7,
+   "price": 1800,
+   "skill": "sk_cap_mu",
+   "method": "길들이기",
+   "weight": 0.3,
+   "craft": {
+    "facility": "gongbang",
+    "book": "bk_tool_capture",
+    "materials": [
+     {
+      "id": "mat_meteor_iron",
+      "qty": 5
+     }
+    ]
+   },
+   "desc": "정교하게 엮은 신궁 그물. 넓은 범위로 대상을 덮쳐 움직임을 묶는다."
+  }
+ ]
+}

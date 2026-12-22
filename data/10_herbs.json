@@ -1,0 +1,634 @@
+{
+ "_schema": "10_약초재료. source=yakbang(1~2등급 약방 판매)|gather(심산유곡 채집)|hunt(수렵 부산물). regions=채집 가능 권역.",
+ "herbs": [
+  {
+   "id": "herb_gamcho",
+   "name": "감초",
+   "tier": 1,
+   "source": "yakbang",
+   "price": 8,
+   "weight": 0.2,
+   "perishable": true,
+   "desc": "단맛이 돌며 여러 약재의 조화를 돕는 감초. 한약 처방에 빠지지 않는 기본 약초다."
+  },
+  {
+   "id": "herb_danggwi",
+   "name": "당귀",
+   "tier": 1,
+   "source": "yakbang",
+   "price": 10,
+   "weight": 0.2,
+   "perishable": true,
+   "desc": "혈행과 기운을 보하는 향긋한 당귀. 부인과·보혈 약재로 널리 쓰인다."
+  },
+  {
+   "id": "herb_cheongung",
+   "name": "천궁",
+   "tier": 1,
+   "source": "yakbang",
+   "price": 10,
+   "weight": 0.2,
+   "perishable": true,
+   "desc": "기운을 위로 소통시키고 두통을 다스리는 천궁. 향이 짙은 약초다."
+  },
+  {
+   "id": "herb_jakyak",
+   "name": "작약",
+   "tier": 1,
+   "source": "yakbang",
+   "price": 9,
+   "weight": 0.2,
+   "perishable": true,
+   "desc": "근육과 기혈을 부드럽게 다스리는 작약. 쌍화탕 등 전통 처방에 쓰인다."
+  },
+  {
+   "id": "herb_hwanggi",
+   "name": "황기",
+   "tier": 1,
+   "source": "yakbang",
+   "price": 12,
+   "weight": 0.2,
+   "perishable": true,
+   "desc": "허한 기운을 북돋우고 땀과 기력을 다스리는 황기. 보양 탕약의 단골 약재다."
+  },
+  {
+   "id": "herb_baekchul",
+   "name": "백출",
+   "tier": 1,
+   "source": "yakbang",
+   "price": 10,
+   "weight": 0.2,
+   "perishable": true,
+   "desc": "비위와 소화 기능을 튼튼하게 하는 백출. 습기를 다스리는 데 쓰인다."
+  },
+  {
+   "id": "herb_daechu",
+   "name": "건대추(약재)",
+   "tier": 1,
+   "source": "yakbang",
+   "price": 4,
+   "weight": 0.2,
+   "perishable": true,
+   "note": "약방에서 파는 약재용 마른 대추. 보은 대추(특산)로 대신 쓸 수 있다",
+   "desc": "달콤하고 부드럽게 속을 달래는 약재용 건대추. 약재 맛을 부드럽게 감싼다."
+  },
+  {
+   "id": "herb_saenggang",
+   "name": "생강",
+   "tier": 1,
+   "source": "yakbang",
+   "price": 4,
+   "weight": 0.2,
+   "perishable": true,
+   "desc": "알싸하고 따뜻한 성질의 생강. 추위를 몰아내고 구토·소화 불량을 달랜다."
+  },
+  {
+   "id": "herb_ssuk",
+   "name": "강화 약쑥",
+   "tier": 1,
+   "source": "yakbang",
+   "price": 5,
+   "weight": 0.2,
+   "perishable": true,
+   "desc": "따뜻한 성질과 향을 지닌 강화 약쑥. 뜸과 약재, 명절 음식에 쓰인다."
+  },
+  {
+   "id": "herb_sukjihwang",
+   "name": "숙지황",
+   "tier": 2,
+   "source": "yakbang",
+   "price": 25,
+   "weight": 0.2,
+   "perishable": true,
+   "desc": "지황을 찌고 말려 검게 익힌 숙지황. 진액을 채우고 기력을 보하는 귀한 약재다."
+  },
+  {
+   "id": "herb_bokryeong",
+   "name": "복령",
+   "tier": 2,
+   "source": "yakbang",
+   "price": 22,
+   "weight": 0.2,
+   "perishable": true,
+   "desc": "소나무 뿌리 근처에서 자라는 복령. 마음을 차분히 하고 수분 순환을 돕는다."
+  },
+  {
+   "id": "herb_yukgye",
+   "name": "육계",
+   "tier": 2,
+   "source": "yakbang",
+   "price": 30,
+   "weight": 0.2,
+   "perishable": true,
+   "desc": "따뜻하고 매운 향을 지닌 육계. 차가운 기운을 데우고 순환을 돕는다."
+  },
+  {
+   "id": "herb_geumeunhwa",
+   "name": "금은화",
+   "tier": 2,
+   "source": "yakbang",
+   "price": 20,
+   "weight": 0.2,
+   "perishable": true,
+   "desc": "열과 염증을 식히는 데 쓰이던 금은화 꽃봉오리. 청열 약재로 활용된다."
+  },
+  {
+   "id": "herb_insam",
+   "name": "산양삼(山養蔘)",
+   "tier": 3,
+   "source": "gather",
+   "price": 120,
+   "regions": [
+    "MAP_01",
+    "MAP_04",
+    "MAP_14"
+   ],
+   "weight": 0.2,
+   "perishable": true,
+   "note": "심산에서 반쯤 자연으로 자란 삼. 재배 인삼(개성 인삼 2등급)보다 상등, 백두 산삼(5등급)보다 하등",
+   "desc": "산에서 정성껏 길러 낸 산양삼. 원기를 북돋우는 귀한 인삼 약재다."
+  },
+  {
+   "id": "herb_yeongji",
+   "name": "영지",
+   "tier": 3,
+   "source": "gather",
+   "price": 140,
+   "regions": [
+    "MAP_04",
+    "MAP_10"
+   ],
+   "weight": 0.2,
+   "perishable": true,
+   "desc": "나무 그루터기에서 자라는 영지버섯. 심신을 안정시키고 기력을 돕는 약재다."
+  },
+  {
+   "id": "herb_nokyong",
+   "name": "녹용",
+   "tier": 4,
+   "source": "hunt",
+   "price": 450,
+   "regions": [
+    "MAP_15",
+    "MAP_16"
+   ],
+   "weight": 0.2,
+   "perishable": false,
+   "desc": "사슴의 어린 뿔에서 얻는 녹용. 뼈와 기운을 튼튼히 하는 최고급 보양 약재다.",
+   "craft_trait": {
+    "fx": {
+     "food": {
+      "buff": {
+       "atk_pct": 0.08,
+       "duration_battles": 3
+      },
+      "note": "귀한 기운이 전투 버프로 더해진다"
+     },
+     "medicine": {
+      "buff": {
+       "atk_pct": 0.08,
+       "duration_battles": 3
+      },
+      "note": "귀한 약기운이 전투 버프로 더해진다"
+     }
+    }
+   }
+  },
+  {
+   "id": "herb_uhwang",
+   "name": "우황",
+   "tier": 4,
+   "source": "hunt",
+   "price": 520,
+   "regions": [
+    "*"
+   ],
+   "weight": 0.2,
+   "perishable": false,
+   "desc": "귀하게 여겨지는 우황. 마음을 진정시키는 청심 처방의 핵심 약재다.",
+   "craft_trait": {
+    "fx": {
+     "food": {
+      "buff": {
+       "res_all": 0.08,
+       "duration_battles": 3
+      },
+      "note": "귀한 기운이 전투 버프로 더해진다"
+     },
+     "medicine": {
+      "buff": {
+       "res_all": 0.08,
+       "duration_battles": 3
+      },
+      "note": "귀한 약기운이 전투 버프로 더해진다"
+     }
+    }
+   }
+  },
+  {
+   "id": "herb_sahyang",
+   "name": "사향",
+   "tier": 4,
+   "source": "hunt",
+   "price": 600,
+   "regions": [
+    "MAP_15",
+    "MAP_16"
+   ],
+   "weight": 0.2,
+   "perishable": false,
+   "desc": "향이 짙고 강렬한 사향. 기운을 통하게 하는 진귀한 약재다.",
+   "craft_trait": {
+    "fx": {
+     "food": {
+      "buff": {
+       "crit": 0.05,
+       "duration_battles": 3
+      },
+      "note": "귀한 기운이 전투 버프로 더해진다"
+     },
+     "medicine": {
+      "buff": {
+       "crit": 0.05,
+       "duration_battles": 3
+      },
+      "note": "귀한 약기운이 전투 버프로 더해진다"
+     }
+    }
+   }
+  },
+  {
+   "id": "herb_sansam",
+   "name": "백두 산삼",
+   "tier": 5,
+   "source": "gather",
+   "price": 3000,
+   "regions": [
+    "MAP_16"
+   ],
+   "weight": 0.2,
+   "perishable": false,
+   "desc": "깊은 산속에서 자생한 백두 산삼. 극진한 원기 회복과 신비로운 가치를 지닌다.",
+   "craft_trait": {
+    "fx": {
+     "food": {
+      "buff": {
+       "atk_pct": 0.08,
+       "def_pct": 0.08,
+       "hp_pct": 0.08,
+       "duration_battles": 3
+      },
+      "note": "귀한 기운이 전투 버프로 더해진다"
+     },
+     "medicine": {
+      "buff": {
+       "atk_pct": 0.08,
+       "def_pct": 0.08,
+       "hp_pct": 0.08,
+       "duration_battles": 3
+      },
+      "note": "귀한 약기운이 전투 버프로 더해진다"
+     }
+    }
+   }
+  },
+  {
+   "id": "herb_gilgyeong",
+   "name": "길경(도라지)",
+   "tier": 1,
+   "source": "yakbang",
+   "price": 9,
+   "weight": 0.2,
+   "icon_item": "herb_baekchul",
+   "desc": "폐와 목의 가래·기침을 삭이는 동의보감 대표 약초"
+  },
+  {
+   "id": "herb_bakha",
+   "name": "박하",
+   "tier": 1,
+   "source": "yakbang",
+   "price": 8,
+   "weight": 0.2,
+   "icon_item": "herb_ssuk",
+   "desc": "열을 식히고 머리를 맑게 하는 상쾌한 약초"
+  },
+  {
+   "id": "herb_jinpi",
+   "name": "진피(귤껍질)",
+   "tier": 1,
+   "source": "yakbang",
+   "price": 10,
+   "weight": 0.2,
+   "regions": [
+    "MAP_17",
+    "MAP_08",
+    "MAP_10"
+   ],
+   "icon_item": "sp_jeju_gamgyul",
+   "desc": "기운을 돌게 하고 비위를 편하게 하는 말린 감귤피"
+  },
+  {
+   "id": "herb_omija",
+   "name": "오미자",
+   "tier": 2,
+   "source": "yakbang",
+   "price": 28,
+   "weight": 0.2,
+   "regions": [
+    "MAP_04",
+    "MAP_05",
+    "MAP_09"
+   ],
+   "icon_item": "herb_daechu",
+   "desc": "다섯 맛을 품어 기력을 보하고 진액을 생성하는 열매"
+  },
+  {
+   "id": "herb_hwangnyeon",
+   "name": "황련",
+   "tier": 2,
+   "source": "yakbang",
+   "price": 32,
+   "weight": 0.2,
+   "icon_item": "herb_geumeunhwa",
+   "desc": "쓴맛으로 몸속 화독과 염증을 다스리는 청열 약재"
+  },
+  {
+   "id": "herb_gugija",
+   "name": "구기자",
+   "tier": 2,
+   "source": "yakbang",
+   "price": 24,
+   "weight": 0.2,
+   "regions": [
+    "MAP_06",
+    "MAP_08"
+   ],
+   "icon_item": "herb_daechu",
+   "desc": "눈과 간신(肝腎)을 보하는 자양 강장 열매"
+  },
+  {
+   "id": "herb_maekmundong",
+   "name": "맥문동",
+   "tier": 2,
+   "source": "yakbang",
+   "price": 26,
+   "weight": 0.2,
+   "icon_item": "herb_jakyak",
+   "desc": "마른 기침과 갈증을 눅여 주는 윤폐 약재"
+  },
+  {
+   "id": "herb_cheonma",
+   "name": "천마",
+   "tier": 3,
+   "source": "yakbang",
+   "price": 135,
+   "weight": 0.2,
+   "regions": [
+    "MAP_04",
+    "MAP_05",
+    "MAP_07",
+    "MAP_10"
+   ],
+   "icon_item": "herb_insam",
+   "desc": "어지럼과 풍을 다스리는 깊은 산속 진귀 약재"
+  },
+  {
+   "id": "herb_seokcheong",
+   "name": "석청(바위꿀)",
+   "tier": 3,
+   "source": "gather",
+   "price": 160,
+   "weight": 0.3,
+   "regions": [
+    "MAP_03",
+    "MAP_04",
+    "MAP_10",
+    "MAP_16"
+   ],
+   "icon_item": "herb_yeongji",
+   "desc": "바위틈 야생 벌이 모은 귀한 천연 꿀. 해독·보양 효능이 뛰어나다"
+  },
+  {
+   "id": "herb_ungdam",
+   "name": "웅담",
+   "tier": 4,
+   "source": "drop",
+   "price": 550,
+   "weight": 0.1,
+   "icon_item": "herb_uhwang",
+   "desc": "반달곰에게서 얻는 최고급 청열·해독 명약재",
+   "craft_trait": {
+    "fx": {
+     "food": {
+      "buff": {
+       "def_pct": 0.1,
+       "duration_battles": 3
+      },
+      "note": "귀한 기운이 전투 버프로 더해진다"
+     },
+     "medicine": {
+      "buff": {
+       "def_pct": 0.1,
+       "duration_battles": 3
+      },
+      "note": "귀한 약기운이 전투 버프로 더해진다"
+     }
+    }
+   }
+  },
+  {
+   "id": "herb_yongnoehyang",
+   "name": "용뇌향",
+   "tier": 4,
+   "source": "drop",
+   "price": 580,
+   "weight": 0.1,
+   "icon_item": "herb_sahyang",
+   "desc": "정신을 일깨우고 사악한 기운을 물리치는 고급 향약",
+   "craft_trait": {
+    "fx": {
+     "food": {
+      "buff": {
+       "res_all": 0.1,
+       "duration_battles": 3
+      },
+      "note": "귀한 기운이 전투 버프로 더해진다"
+     },
+     "medicine": {
+      "buff": {
+       "res_all": 0.1,
+       "duration_battles": 3
+      },
+      "note": "귀한 약기운이 전투 버프로 더해진다"
+     }
+    }
+   }
+  },
+  {
+   "id": "herb_dongchunghacho",
+   "name": "동충하초",
+   "tier": 4,
+   "source": "gather",
+   "price": 480,
+   "weight": 0.1,
+   "regions": [
+    "MAP_15",
+    "MAP_16",
+    "MAP_17"
+   ],
+   "icon_item": "herb_sansam",
+   "desc": "겨울에 벌레로, 여름에 풀로 피어나는 고산 보약재",
+   "craft_trait": {
+    "fx": {
+     "food": {
+      "buff": {
+       "atk_pct": 0.1,
+       "duration_battles": 3
+      },
+      "note": "귀한 기운이 전투 버프로 더해진다"
+     },
+     "medicine": {
+      "buff": {
+       "atk_pct": 0.1,
+       "duration_battles": 3
+      },
+      "note": "귀한 약기운이 전투 버프로 더해진다"
+     }
+    }
+   }
+  },
+  {
+   "id": "flv_toad_lucky_herb",
+   "name": "허당 두꺼비가 문 앞에 두고 간 풀잎 약초",
+   "tier": 1,
+   "source": "quest",
+   "regions": [
+    "*"
+   ],
+   "price": 18,
+   "weight": 0.3,
+   "icon_item": "herb_danggwi",
+   "desc": "조약돌과 연잎 사이에 엉뚱하게 섞여 있었지만, 알고 보니 기운을 북돋워 주는 향긋한 약초. (기본 당귀와 동일한 효과)"
+  },
+  {
+   "id": "herb_gwangju_cheongung",
+   "name": "광주 산천궁",
+   "tier": 2,
+   "source": "yakbang",
+   "price": 25,
+   "weight": 0.2,
+   "regions": [
+    "MAP_02",
+    "MAP_01"
+   ],
+   "icon_item": "herb_cheongung",
+   "desc": "경기 남부 산기슭에서 자라는 향기로운 약초. 머리를 맑게 하고 기운을 고르게 한다.",
+   "note": "『동의보감』 천궁 효능 및 경기 산야 약초 전승 참고",
+   "generated": "override"
+  },
+  {
+   "id": "herb_hwanghae_baekha",
+   "name": "황해 들박하",
+   "tier": 2,
+   "source": "yakbang",
+   "price": 24,
+   "weight": 0.2,
+   "regions": [
+    "MAP_11",
+    "MAP_12"
+   ],
+   "icon_item": "herb_bakha",
+   "desc": "황해 들판 바람을 맞고 자란 시원한 박하. 열기를 식히고 답답한 속을 달랜다.",
+   "note": "『동의보감』 박하 효능 및 서해 연안 약초 전승 참고",
+   "generated": "override"
+  },
+  {
+   "id": "herb_pyeongnam_doraji",
+   "name": "평남 산길경",
+   "tier": 2,
+   "source": "yakbang",
+   "price": 26,
+   "weight": 0.3,
+   "regions": [
+    "MAP_13",
+    "MAP_14"
+   ],
+   "icon_item": "herb_gilgyeong",
+   "desc": "평안 남부 언덕에서 자란 굵은 도라지 뿌리. 목과 숨길을 편안하게 다스린다.",
+   "note": "『동의보감』 길경 효능 및 관서 지역 산약초 기록 참고",
+   "generated": "override"
+  },
+  {
+   "id": "herb_seorak_hwanggi",
+   "name": "설악 황기 뿌리",
+   "tier": 4,
+   "source": "gather",
+   "price": 75,
+   "weight": 0.3,
+   "regions": [
+    "MAP_03",
+    "MAP_04",
+    "MAP_15"
+   ],
+   "icon_item": "herb_hwanggi",
+   "desc": "높은 산자락에서 깊게 뻗은 굵은 황기. 허약해진 기운을 북돋우고 몸의 방패가 된다.",
+   "note": "『동의보감』 황기 보익 효능 및 강원·함경 산약초 기록 참고",
+   "craft_trait": {
+    "fx": {
+     "food": {
+      "buff": {
+       "hp_pct": 0.08,
+       "duration_battles": 3
+      },
+      "note": "귀한 기운이 전투 버프로 더해진다"
+     },
+     "medicine": {
+      "buff": {
+       "hp_pct": 0.08,
+       "duration_battles": 3
+      },
+      "note": "귀한 약기운이 전투 버프로 더해진다"
+     }
+    }
+   },
+   "generated": "override"
+  },
+  {
+   "id": "herb_cheongi_seoncho",
+   "name": "천기 선초(仙草)",
+   "tier": 5,
+   "source": "gather",
+   "price": 140,
+   "weight": 0.2,
+   "regions": [
+    "MAP_16",
+    "MAP_17",
+    "MAP_03"
+   ],
+   "icon_item": "herb_yeongji",
+   "desc": "신비로운 산천 기운이 스며든 귀한 영초. 지친 심신을 깊은 안식으로 이끈다.",
+   "note": "『동의보감』 영지·신선초 섭생 설화 참고",
+   "craft_trait": {
+    "fx": {
+     "food": {
+      "buff": {
+       "res_all": 0.08,
+       "spd_bonus": 0.05,
+       "duration_battles": 3
+      },
+      "note": "귀한 기운이 전투 버프로 더해진다"
+     },
+     "medicine": {
+      "buff": {
+       "res_all": 0.08,
+       "spd_bonus": 0.05,
+       "duration_battles": 3
+      },
+      "note": "귀한 약기운이 전투 버프로 더해진다"
+     }
+    }
+   },
+   "generated": "override"
+  }
+ ]
+}

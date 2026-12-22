@@ -1,0 +1,113 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "event:ev_jeolla_jeonjusago_silrok:1": {
+   "deliver_dialogue": {
+    "on_hand_over": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:merchant:이만",
+      "role_type": "npc",
+      "text": "안의 공, 손홍록 공. 정성껏 준비한 전주 한지입니다. 실록을 모시는 일에 조금이나마 보탬이 되길 바라오.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "nod",
+       "follow_up": "이만이 한지를 조심스럽게 안의와 손홍록에게 건넨다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "전주 서점 안, 한지를 건네는 이만과 안의, 손홍록의 모습이 따뜻하게 그려진다."
+      },
+      "scene_desc": "전라감영, 늦여름의 햇살이 서점을 가득 채운다. 훈훈한 기운이 감돈다."
+     }
+    ],
+    "on_complete": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "덕분에 실록을 안전하게 보존할 수 있겠네요. 이만 상인의 도움에 진심으로 감사드립니다.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "주인공이 정중하게 고개를 숙여 감사 인사를 전한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "전주 서점 안, 한지를 받아든 주인공의 얼굴에 희망이 어려있다."
+      },
+      "scene_desc": "전라감영, 늦여름의 햇살이 서점을 가득 채운다. 훈훈한 기운이 감돈다."
+     }
+    ]
+   }
+  },
+  "event:ev_jeolla_jeonjusago_silrok:2": {
+   "battle_dialogue": {
+    "intro_banter": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_bandit",
+      "role_type": "boss",
+      "text": "흐, 풋내기 선비 양반! 감히 우리 앞을 가로막는 게 무슨 짓이오? 실록은 이제 우리 차지요!",
+      "emotion": "angry",
+      "reaction": {
+       "sfx": "se_sword_draw",
+       "anim": "strike_pose",
+       "follow_up": "bandit이 흉악한 웃음을 지으며 칼을 세운다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "어둠이 짙게 드리운 암자 앞길, 횃불 아래 험악한 표정의 약탈대와 결연한 눈빛의 주인공이 서로를 노려보고 있다."
+      },
+      "scene_desc": "내장산 암자 앞 좁은 길, 빗방울이 흩뿌려지는 가운데 약탈대와 주인공 일행이 대치한다."
+     }
+    ],
+    "victory": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:traveler:동행인",
+      "role_type": "npc",
+      "text": "휴, 다행이오! 실록을 안전하게 옮길 수 있겠구려. 덕분에 큰 위기를 넘겼소.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "동료가 안도의 숨을 쉬며 주인공에게 감사를 표하오."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "전투의 흔적이 남아있는 암자 앞길, 주인공과 동료가 실록을 안전한 곳으로 옮기는 모습을 그린다."
+      },
+      "scene_desc": "약탈대 패주 후, 비가 그치고 암자 앞길에 희미한 햇살이 비춘다."
+     }
+    ],
+    "defeat": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_galjae_bandit",
+      "role_type": "boss",
+      "text": "크크큭! 어림도 없구려! 실록은 우리의 것이 될 것이오! 다음에 다시 만날 때까지, 꼼짝 마시오!",
+      "emotion": "angry",
+      "reaction": {
+       "sfx": "se_sword_sheathe",
+       "anim": "shake_head",
+       "follow_up": "galjae_bandit이 비웃으며 도망간다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "어둠 속에서 밧줄에 묶인 주인공 일행의 절망적인 모습을 그린다."
+      },
+      "scene_desc": "약탈대에 포로로 잡힌 주인공 일행, 어둠이 짙게 드리운 내장산 암자."
+     }
+    ]
+   }
+  }
+ }
+}

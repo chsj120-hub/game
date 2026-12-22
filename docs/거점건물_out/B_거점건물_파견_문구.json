@@ -1,0 +1,104 @@
+{
+  "_meta": {
+    "item": "B",
+    "source": "docs/인수인계_거점건물_안티그래비티_2026-12-20.md",
+    "note": "거점 건물 이름·단계 이름·소개, 파견 7종 주인공별 이름, 시작 마을 전용 파견 의뢰 3종(조천·진위현·영천) 검수 초안. Claude가 OutpostSystem.gd 및 data/29_outpost_jobs.json 에 반영."
+  },
+  "building_names": {
+    "cls_merchant": "만덕 객주",
+    "cls_eosa": "암행어사 처소",
+    "cls_dosa": "도사 암자"
+  },
+  "stage_names": {
+    "cls_merchant": [
+      "만덕 객주",
+      "기와 객주",
+      "상단 본부"
+    ],
+    "cls_eosa": [
+      "현청 별채",
+      "암행어사 처소",
+      "암행 본영"
+    ],
+    "cls_dosa": [
+      "산신각 초막",
+      "도사 암자",
+      "도사 사당"
+    ]
+  },
+  "building_desc": {
+    "cls_merchant": "조천 포구 곁에 세운 만덕 객주. 말총과 특산물을 쌓아 두는 창고와 장부가 있고, 커질수록 곳간·마방·객방이 늘어선 상단 본부로 자란다.",
+    "cls_eosa": "진위현 현청 뒤채에 마련한 어사의 처소. 암행 기록을 챙기는 문서고와 서안이 있고, 커질수록 곡간·마구간·사랑채가 갖춰진다.",
+    "cls_dosa": "영천 산신각 옆 초막에서 시작한 도사의 암자. 부적과 약초 향이 은은히 배어 있고, 커질수록 약초원·객방·사당이 곁에 들어선다."
+  },
+  "dispatch_names_by_class": {
+    "seodang": {
+      "default": "서당 훈도",
+      "cls_merchant": "상단 셈법 교육",
+      "cls_eosa": "향교 경서 강독",
+      "cls_dosa": "제자 수련"
+    },
+    "dunjeon": {
+      "default": "둔전 경작",
+      "cls_merchant": "약초·곡식 수매",
+      "cls_eosa": "둔전 경작 감독",
+      "cls_dosa": "약초밭 가꾸기"
+    },
+    "forge": {
+      "default": "대장간 보조",
+      "cls_merchant": "객주 기물 수선",
+      "cls_eosa": "관아 병기 손질",
+      "cls_dosa": "법구·쇠붙이 다듬기"
+    },
+    "bobusang": {
+      "default": "5일장 보부상",
+      "cls_merchant": "5일장 보부상 파견",
+      "cls_eosa": "장터 민심 탐문",
+      "cls_dosa": "팔도 풍문 행상"
+    },
+    "guard": {
+      "default": "병영 교관",
+      "cls_merchant": "상단 호위 훈련",
+      "cls_eosa": "포졸·병영 훈련",
+      "cls_dosa": "산중 무예 수련"
+    },
+    "home_aid": {
+      "default": "거점 발전 지원",
+      "cls_merchant": "조천 포구 번창 돕기",
+      "cls_eosa": "진위현 고을 부흥",
+      "cls_dosa": "영천 마을 복 돋우기"
+    },
+    "city_aid": {
+      "default": "이 도시 발전 지원",
+      "cls_merchant": "이 고을 상권 지원",
+      "cls_eosa": "이 고을 치적 지원",
+      "cls_dosa": "이 고을 민생 돕기"
+    }
+  },
+  "town_jobs_review": [
+    {
+      "id": "job_17_town_jocheon",
+      "node": "ND_17_TOWN_JOCHEON",
+      "name": "포구 물질 뒷일",
+      "desc": "조천 바닷가에서 잠녀들이 건져 올린 해산물을 햇볕에 말리고 포구 창고로 나른다.",
+      "done": "바닷바람에 잘 마른 해산물을 가지런히 챙기니 조천 포구 일손이 한결 수월해졌소.",
+      "review_note": "기존 '물질로 건진' 표현을 '잠녀들이 건져 올린'으로 자연스럽게 다듬음."
+    },
+    {
+      "id": "job_02_town_jinwi",
+      "node": "ND_02_TOWN_JINWIHYEONCHISOPYEONGTAEK",
+      "name": "현청 곡식 장부 거들기",
+      "desc": "진위현청 서리 곁에서 봄에 빌려주고 가을에 거두는 곡식 장부를 베끼고 곡식 섬을 센다.",
+      "done": "장부 셈이 한 치 어긋남 없이 맞으니 진위현 곡간 사정이 환히 보이오.",
+      "review_note": "어려운 용어 '환곡'을 쉬운 말 '봄에 빌려주고 가을에 거두는 곡식'으로 풀어 씀."
+    },
+    {
+      "id": "job_09_town_yeongcheon",
+      "node": "ND_09_TOWN_YEONGCHEON",
+      "name": "약초 말리기·부적 한지 뜨기",
+      "desc": "영천 산자락에서 캔 약초를 그늘에 말리고 부적용 한지 뜨는 일을 거든다.",
+      "done": "향긋하게 마른 약초와 고운 한지가 쌓이니 영천 암자 시렁이 한결 든든하오.",
+      "review_note": "'부적 종이' → '부적용 한지'로 고증감 보강."
+    }
+  ]
+}

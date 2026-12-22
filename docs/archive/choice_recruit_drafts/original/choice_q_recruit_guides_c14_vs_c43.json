@@ -1,0 +1,177 @@
+{
+  "event": "q_recruit_guides_c14_vs_c43",
+  "stage_node": "역참 갈림길(명장·마부 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c14",
+      "role_type": "companion",
+      "text": "북방 바람을 가른 기세와 발걸음이면 어떤 고개도 한숨에 넘소.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_sword_draw",
+        "anim": "strike_pose",
+        "follow_up": "남이가 장검을 고쳐 쥔다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "갈림길의 남이"
+      },
+      "scene_desc": "역참 앞",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_c43",
+      "role_type": "companion",
+      "text": "역마의 호흡과 파발로를 꿰는 손길이야말로 먼 길을 지키는 힘이오.",
+      "emotion": "humorous",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "nod",
+        "follow_up": "역졸이 말채찍을 들어 보인다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "마구간 앞의 역졸"
+      },
+      "scene_desc": "역참 길목",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 분 모두 든든한 길잡이지만, 이번 길에서는 한 분을 먼저 모시겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_paper_rustle",
+        "anim": "sigh",
+        "follow_up": "선택하지 않은 쪽은 역참 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "갈림길의 주인공"
+      },
+      "scene_desc": "역참 마당",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "짐과 시간을 아끼는 길, 오늘은 한 분과 먼저 손잡겠습니다.",
+        "eosa": "기세와 규율 중 먼저 받들 뜻을 가려 한 분을 택하겠소.",
+        "dosa": "바람처럼 달릴지 말발굽으로 뚫을지, 한 번 골라 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_nami",
+      "text": "남이와 함께 북방 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c14",
+        "rumor": "역졸의 역마 조련법이 역참 장부에 남는다",
+        "flag": "choice_recruit_c14"
+      },
+      "result": "남이를 영입하고, 역졸은 역참 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c14",
+          "role_type": "companion",
+          "text": "좋소! 앞길을 가로막는 바람은 내가 가르리다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_sword_draw",
+            "anim": "nod",
+            "follow_up": "남이가 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "당당한 남이"
+          },
+          "scene_desc": "역참 앞",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c43",
+          "role_type": "companion",
+          "text": "역마 장부는 남겨 두었으니 언제든 살피시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_foot_step",
+            "anim": "nod",
+            "follow_up": "역졸이 목례한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "배웅하는 역졸"
+          },
+          "scene_desc": "마구간",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(안주목 거점)",
+      "fail_path": "고갯길 눈보라가 쳐도 능선을 피해 안전하게 이동한다."
+    },
+    {
+      "id": "c_pick_groom",
+      "text": "역졸과 함께 역참 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c43",
+        "rumor": "남이의 변방 전승이 관아에 전해진다",
+        "flag": "choice_recruit_c43"
+      },
+      "result": "역졸을 영입하고, 남이는 관아 전승으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c43",
+          "role_type": "companion",
+          "text": "잘 고르셨소! 물길과 역참을 잇는 발걸음은 내게 맡기시오.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_foot_step",
+            "anim": "nod",
+            "follow_up": "역졸이 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "활기찬 역졸"
+          },
+          "scene_desc": "역참 마당",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c14",
+          "role_type": "companion",
+          "text": "변방의 바람은 기억에 남겼으니 무사히 나아가시오.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "shake_head",
+            "follow_up": "남이가 미소 짓는다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "인사하는 남이"
+          },
+          "scene_desc": "역참 길목",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(양재역 거점)",
+      "fail_path": "말발굽이 닳아도 다음 역참에서 편자를 갈아 끼운다."
+    }
+  ],
+  "summary_table": "c_pick_nami(영입 cp_c14, cp_c43 소문) | c_pick_groom(영입 cp_c43, cp_c14 소문)"
+}

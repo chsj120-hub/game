@@ -1,0 +1,177 @@
+{
+  "event": "q_recruit_boatman_vs_rafter",
+  "stage_node": "남한강 상류 나루(사공 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c28",
+      "role_type": "companion",
+      "text": "큰 강과 포구 물길은 삿대질 한 번이면 충분하오. 내 배에 오르시오.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_water_wave",
+        "anim": "strike_pose",
+        "follow_up": "뱃사공이 강 하구 쪽을 가리킨다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "나루터에서 삿대를 쥔 뱃사공"
+      },
+      "scene_desc": "강 하구와 상류가 만나는 나루",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_c48",
+      "role_type": "companion",
+      "text": "여울과 바위가 겹친 상류는 뗏목 결이 답이오. 목재 나르려면 내 편이 낫소.",
+      "emotion": "humorous",
+      "reaction": {
+        "sfx": "se_drum_hit",
+        "anim": "nod",
+        "follow_up": "뗏목사공이 상류 여울을 살핀다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "상류 뗏목 위에 선 뗏목사공"
+      },
+      "scene_desc": "목재가 쌓인 강가",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 분 다 든든하지만, 이번 여정에서는 한 분과 먼저 손잡아야겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_paper_rustle",
+        "anim": "sigh",
+        "follow_up": "한 쪽을 고르면 다른 쪽은 소문·관아 인연으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "두 사공 사이에서 결심하는 주인공"
+      },
+      "scene_desc": "나루터 갈림길",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "부족한 소견이나마 이웃과 살림을 먼저 챙기겠습니다.",
+        "eosa": "공의와 법도를 세우기 위해 한 치 소홀함 없이 판단하겠소.",
+        "dosa": "얽매이지 말고 바람처럼 통쾌한 쪽으로 걸어 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_boatman",
+      "text": "뱃사공과 함께 포구로 향한다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c28",
+        "rumor": "뗏목사공이 상류 목재 소식을 전한다",
+        "flag": "choice_recruit_boatman"
+      },
+      "result": "뱃사공을 영입하고, 뗏목사공은 상류 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c28",
+          "role_type": "companion",
+          "text": "좋소! 포구 물길은 내가 책임지고 열어 드리리다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_water_wave",
+            "anim": "nod",
+            "follow_up": "뱃사공이 일행에 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "뱃사공이 일행에 합류한다."
+          },
+          "scene_desc": "남한강 상류 나루(사공 상성 분기)",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c48",
+          "role_type": "companion",
+          "text": "허허, 상류 소식은 기별을 띄워 둘 테니 잊지 마시오.",
+          "emotion": "humorous",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "shake_head",
+            "follow_up": "뗏목사공이 손을 흔든다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "뗏목사공이 손을 흔든다."
+          },
+          "scene_desc": "남한강 상류 나루(사공 상성 분기)",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(하류 포구 거점)",
+      "fail_path": "물살이 거세져도 뱃사공의 안내로 안전하게 접안한다."
+    },
+    {
+      "id": "c_pick_rafter",
+      "text": "뗏목사공과 함께 상류로 오른다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c48",
+        "rumor": "뱃사공이 하류 뱃삯 정보를 남긴다",
+        "flag": "choice_recruit_rafter"
+      },
+      "result": "뗏목사공을 영입하고, 뱃사공은 하류 뱃삯 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c48",
+          "role_type": "companion",
+          "text": "잘 고르셨소! 거친 여울도 뗏목이면 건널 수 있소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "nod",
+            "follow_up": "뗏목사공이 일행에 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "뗏목사공이 일행에 합류한다."
+          },
+          "scene_desc": "남한강 상류 나루(사공 상성 분기)",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c28",
+          "role_type": "companion",
+          "text": "하류에 닿으면 기별하시오. 나도 거기서 기다리겠소.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_water_wave",
+            "anim": "nod",
+            "follow_up": "뱃사공이 노를 젓는다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "뱃사공이 노를 젓는다."
+          },
+          "scene_desc": "남한강 상류 나루(사공 상성 분기)",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(상류 목재 거점)",
+      "fail_path": "여울에서 뗏목이 흔들려도 장작 일부만 잃고 다음 나루에 닿는다."
+    }
+  ],
+  "summary_table": "c_pick_boatman(영입 cp_c28, cp_c48 소문) | c_pick_rafter(영입 cp_c48, cp_c28 소문)"
+}

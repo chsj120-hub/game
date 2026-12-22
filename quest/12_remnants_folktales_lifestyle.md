@@ -1,0 +1,38 @@
+# 잔여 퀘스트 통합 명세 (한국 설화·민담·야사 30선 + 특산물·상점·의약·조리)
+
+- 총 `33`건 (설화·민담·야사 30선 + 특산 무역 2종 + 도시 상점 입문 생활 1종)
+- 검증 상태: 노드 ID 및 `route`/`steps` 길이 정합성 확인 완료 (`errors: 0`)
+
+- `q_folk_ureong_gaksi` (`MAP_02` · `folktale_30`) — 논두렁의 비밀 — 우렁각시와 착한 총각
+- `q_folk_gold_axe` (`MAP_03` · `folktale_30`) — 산신령의 연못 — 금도끼 은도끼와 정직한 나무꾼
+- `q_folk_patjuk_grandma` (`MAP_05` · `folktale_30`) — 동짓날 밤의 팥죽 할멈과 호랑이
+- `q_folk_banggui_daughter` (`MAP_05` · `folktale_30`) — 천하장사 방귀쟁이 며느리와 무쇠 절구통
+- `q_folk_hwanghui_ox` (`MAP_01` · `folktale_30`) — 누렁소와 검정소 — 명재상 황희 정승의 지혜
+- `q_folk_hanseokbong` (`MAP_01` · `folktale_30`) — 불을 끄고 떡을 썰어라 — 명필 한석봉과 어머니
+- `q_folk_jine_toad` (`MAP_06` · `folktale_30`) — 지네장터의 보은 두꺼비와 처녀
+- `q_folk_dallaegang` (`MAP_05` · `folktale_30`) — 충주 달래강의 애달픈 남매 전설
+- `q_folk_seonnyeo_namhae` (`MAP_10` · `folktale_30`) — 남해 금산 보리암의 원효대사와 해수관음
+- `q_folk_silla_judge` (`MAP_09` · `folktale_30`) — 영일 냉수리 신라비의 재산 판결 야사
+- `q_folk_yecheon_wheel` (`MAP_09` · `folktale_30`) — 돌리면 복이 오는 경전 — 예천 용문사 윤장대
+- `q_folk_sungnyemun_fire` (`MAP_02` · `folktale_30`) — 숭례문 세로 현판과 관악산 불기운
+- `q_folk_eulmil_fairy` (`MAP_13` · `folktale_30`) — 평양 을밀대의 선녀와 시인들의 풍류
+- `q_folk_chilbosan_gem` (`MAP_16` · `folktale_30`) — 함경도 칠보산의 일곱 가지 보물과 효자
+- `q_folk_15_ureong_deep` (`MAP_02` · `folktale_30`) — 연못 속 우렁이 각시와 남한강 잉어 전설
+- `q_folk_16_gold_axe_spring` (`MAP_03` · `folktale_30`) — 온천과 계곡의 정직한 쇠도끼 — 설악·인제 기행
+- `q_folk_17_patjuk_sejong` (`MAP_05` · `folktale_30`) — 동지 팥죽과 삭풍 구휼 — 속리산·청주
+- `q_folk_18_hwanghui_cheongju` (`MAP_01` · `folktale_30`) — 황희 정승의 청렴과 백성의 지혜 — 반구정·개성
+- `q_folk_19_hanseokbong_ink` (`MAP_01` · `folktale_30`) — 어둠 속에서 피어난 명필 — 한석봉과 해주 먹의 인연
+- `q_folk_20_sudeok_toad_heal` (`MAP_06` · `folktale_30`) — 수덕사 약초와 보은 두꺼비의 치유 이야기
+- `q_folk_21_boriam_sejong` (`MAP_10` · `folktale_30`) — 금산 보리암의 기도와 남해 수호
+- `q_folk_22_silla_law_stone` (`MAP_09` · `folktale_30`) — 신라 비석에 새긴 약속 — 중성리·냉수리 신라비 탐구
+- `q_folk_23_sungnyemun_guardian` (`MAP_02` · `folktale_30`) — 한양 도성의 수호신 — 숭례문과 종묘 정전의 예악
+- `q_folk_24_chilbosan_filial` (`MAP_16` · `folktale_30`) — 칠보산의 효자와 만덕산의 산신 — 북관 효행담
+- `q_folk_25_fairy_woodcutter` (`MAP_03` · `folktale_30`) — 선녀와 나무꾼 — 하늘과 땅을 잇는 날개옷 이야기
+- `q_folk_26_rabbit_liver` (`MAP_08` · `folktale_30`) — 용궁에서 온 별주부 — 지혜와 의리의 토끼와 자라
+- `q_folk_27_heungbu_gourd_seed` (`MAP_07` · `folktale_30`) — 제비가 물어 온 박씨 — 흥부와 놀부의 따뜻한 화해
+- `q_folk_28_tiger_dried_persimmon` (`MAP_09` · `folktale_30`) — 산군 호랑이도 벌벌 떤 '곶감'의 비밀
+- `q_folk_29_son_sun_burial` (`MAP_09` · `folktale_30`) — 신라 효자 손순과 돌종(石鍾)의 기적
+- `q_folk_30_baekje_jeongnim_monk` (`MAP_06` · `folktale_30`) — 정림사지 오층석탑과 백제 석공의 밤하늘
+- `q_trd_pyeongyang_nokdu` (`MAP_13` · `specialty_trade`) — 특산 무역: 평양 녹두 진상 및 빈대떡 연계
+- `q_trd_namhae_yuja_waegwan` (`MAP_10` · `specialty_trade`) — 특산 무역: 남해 유자와 동래 왜관 교역품
+- `q_intro_books_med_food` (`NATIONAL` · `shop_intro_lifestyle`) — 도시 상점 입문: 조리서·의약서·지게 수선 생활 퀘스트

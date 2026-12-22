@@ -1,0 +1,1112 @@
+{
+ "_about": "2026-12-05 Claude: 생성 파일(data/24_story.json)에 직접 들어가 있던 수정(안티그래비티 제주 전설 퀘스트 등)을 소스로 옮김 — 재생성해도 유지",
+ "quests": {
+  "q_rcp_her_121": {
+   "id": "q_rcp_her_121",
+   "name": "비전 전수: 태안 해저 인양 청자",
+   "tier": 4,
+   "type": "recipe",
+   "min_rank": 3,
+   "route": [
+    "ND_02_TOWN_NAMYANG",
+    "ND_06_TOWN_TAEAN",
+    "ND_06_WRECK_TAEANMADOCHIMMOLSEON"
+   ],
+   "reward": {
+    "item": "spr_her_121"
+   },
+   "avail": {
+    "region": "MAP_06",
+    "not_has": "spr_her_121",
+    "heritage_resolved": "her_121"
+   }
+  },
+  "q_lore_sanbang_vein": {
+   "id": "q_lore_sanbang_vein",
+   "name": "【전설】 산방산의 끊어진 용맥과 호종단의 비기",
+   "tier": 4,
+   "type": "lore",
+   "min_rank": 2,
+   "route": [
+    "ND_17_TOWN_DAEJEONGHYEON",
+    "ND_17_FORT_CHAGWIJIN",
+    "her_n016"
+   ],
+   "rules": "lore_quest_rules",
+   "reward": {
+    "heritage_unlock": "her_n016"
+   },
+   "avail": {
+    "region": "MAP_17",
+    "heritage_unvisited": "her_n016"
+   },
+   "legend": {
+    "key": "산방산 호종단",
+    "figure": "호종단·산방산신",
+    "source": "제주 구전 설화 각색"
+   },
+   "generated": "content2"
+  },
+  "q_lore_jeju_dragon": {
+   "id": "q_lore_jeju_dragon",
+   "name": "【전설】 용두암과 한라산 산신령의 옥구슬",
+   "tier": 4,
+   "type": "lore",
+   "min_rank": 3,
+   "route": [
+    "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+    "ND_17_TEMPLE_GWANEUMSA",
+    "her_n011"
+   ],
+   "rules": "lore_quest_rules",
+   "reward": {
+    "heritage_unlock": "her_n011"
+   },
+   "avail": {
+    "region": "MAP_17",
+    "heritage_unvisited": "her_n011"
+   },
+   "legend": {
+    "key": "용두암 옥구슬",
+    "figure": "한라산 산신령·심방 고대정",
+    "source": "용두암·용연 전설 각색"
+   },
+   "generated": "content2"
+  }
+ },
+ "narratives": {
+  "quest:q_cp_c63": {
+   "status": "draft",
+   "title": "동료 영입: 숙향",
+   "intro": {
+    "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+    "lines": [
+     {
+      "who": "npc:official:아전 전씨",
+      "text": "숙향을 찾는다면 먼저 북청도호부에서 수소문해 보시오. 「선녀 환생 굴레와 화재 조난 극복 및 파랑새 인연 맺기」 — 이 일을 해내야 마음을 연다더이다."
+     }
+    ],
+    "cast": [
+     "hero",
+     "npc:official:아전 전씨"
+    ]
+   },
+   "steps": [
+    {
+     "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "lines": [
+      {
+       "who": "npc:official:아전 안씨",
+       "text": "숙향 말이오? 《숙향전》의 주인공. 요즘 안변도호부 치소 쪽에서 보았다는 이가 있소."
+      },
+      {
+       "who": "hero",
+       "text": "(장터 객주들 사이에서 숙향 이야기를 캐묻는다) 고맙소. 안변도호부 치소로 가 보겠소."
+      }
+     ],
+     "cast": [
+      "hero",
+      "npc:official:아전 안씨"
+     ]
+    },
+    {
+     "bg": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+     "lines": [
+      {
+       "who": "npc:elder:촌로 고씨",
+       "text": "저기 계신 분이 바로 숙향, 그분이오."
+      },
+      {
+       "who": "cp_c63",
+       "text": "(숙향 파랑새 깃털을 소중히 품은 채 조심스레 다가온다) 나를 찾아왔다고? 그렇다면 청이 하나 있소 — 「선녀 환생 굴레와 화재 조난 극복 및 파랑새 인연 맺기」. 이 일을 해내면 함께 가겠소."
+      },
+      {
+       "who": "hero",
+       "text": "어떻게 도우면 좋겠소?"
+      }
+     ],
+     "cast": [
+      "hero",
+      "cp_c63",
+      "npc:elder:촌로 고씨"
+     ],
+     "choices": [
+      {
+       "id": "know",
+       "text": "〔선(仙) 2〕 선도의 기운을 읽어 길을 찾는다",
+       "req": {
+        "knowledge": {
+         "seon": 2
+        }
+       },
+       "effects": {
+        "knowledge_xp": {
+         "seon": 25
+        }
+       },
+       "result": "숙향: 역시 보는 눈이 있구려. 그 방법이면 되겠소."
+      },
+      {
+       "id": "pay",
+       "text": "〔엽전 20냥〕 필요한 물자를 넉넉히 사서 돕는다",
+       "req": {
+        "money": 20
+       },
+       "effects": {
+        "money": -20,
+        "knowledge_xp": {
+         "sang": 10
+        },
+        "flag": "paid:cp_c63"
+       },
+       "result": "숙향: 이렇게까지… 신세를 졌소."
+      },
+      {
+       "id": "plain",
+       "text": "직접 발로 뛰어 돕는다",
+       "req": {},
+       "effects": {},
+       "result": "숙향: 땀 흘려 도와준 마음, 잊지 않겠소."
+      }
+     ]
+    }
+   ],
+   "outro": {
+    "bg": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+    "lines": [
+     {
+      "who": "cp_c63",
+      "text": "제 이야기가 여기서 끝나지 않았다면, 함께 가겠습니다. 길 위의 일은 내가 챙길 테니 걱정 마시오."
+     },
+     {
+      "who": "hero",
+      "text": "숙향, 함께 팔도를 누빕시다."
+     }
+    ],
+    "cast": [
+     "hero",
+     "cp_c63"
+    ]
+   }
+  },
+  "quest:promo_cp_c63_2": {
+   "status": "draft",
+   "title": "[숙향] 2등급 승급 — 이야기의 첫 대목",
+   "intro": {
+    "bg": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+    "lines": [
+     {
+      "who": "cp_c63",
+      "text": "안변도호부 치소에 오니 마음이 설레는구려. 처음 받은 신뢰를 시험받는다 — 숙향은 안변도호부 치소에서 숙향 파랑새 깃털을 다시 꺼내 든다. 동행하며 쌓은 신뢰가 첫 시험으로 이어진다."
+     },
+     {
+      "who": "hero",
+      "text": "안변도호부 치소 → 안변 고목 당산 신목 신위 — 함께 가 봅시다."
+     }
+    ],
+    "cast": [
+     "hero",
+     "cp_c63"
+    ]
+   },
+   "steps": [
+    {
+     "bg": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+     "lines": [
+      {
+       "who": "hero",
+       "text": "(마을 어귀 정자나무 아래서 숙향 파랑새 깃털 이야기를 듣는다)"
+      },
+      {
+       "who": "npc:elder:촌로 송씨",
+       "text": "숙향 파랑새 깃털? 그 물건이라면 안변 석왕사 호지문에 아는 이가 있을 게요."
+      },
+      {
+       "who": "cp_c63",
+       "text": "여기까지 온 것도 그대 덕이오. 안변 고목 당산 신목 신위로 갑시다."
+      }
+     ],
+     "cast": [
+      "hero",
+      "cp_c63",
+      "npc:elder:촌로 송씨"
+     ]
+    },
+    {
+     "bg": "ND_15_STUPA_ANBYEONSEOKWANGSAHOJIMUNMITEUNGJINJEON",
+     "lines": [
+      {
+       "who": "npc:shaman:금단 무녀",
+       "text": "숙향의 손에 익은 연장 — 그 시험을 여기서 치르겠다고?"
+      },
+      {
+       "who": "cp_c63",
+       "text": "그렇소. 숙향은 안변도호부 치소에서 숙향 파랑새 깃털을 다시 꺼내 든다. 동행하며 쌓은 신뢰가 첫 시험으로 이어진다."
+      },
+      {
+       "who": "hero",
+       "text": "숙향이 시험을 치르는 동안 무엇을 도울까?"
+      }
+     ],
+     "cast": [
+      "hero",
+      "cp_c63",
+      "npc:shaman:금단 무녀"
+     ],
+     "choices": [
+      {
+       "id": "know",
+       "text": "〔선(仙) 3〕 선(仙)의 지식으로 곁에서 조언한다",
+       "req": {
+        "knowledge": {
+         "seon": 3
+        }
+       },
+       "effects": {
+        "knowledge_xp": {
+         "seon": 50
+        }
+       },
+       "result": "숙향: 그대의 한마디에 막힌 곳이 뚫렸소."
+      },
+      {
+       "id": "pay",
+       "text": "〔엽전 40냥〕 귀한 재료를 구해 건넨다",
+       "req": {
+        "money": 40
+       },
+       "effects": {
+        "money": -40,
+        "knowledge_xp": {
+         "sang": 20
+        },
+        "flag": "paid:promo_cp_c63_2"
+       },
+       "result": "숙향: 이 재료라면 제대로 해낼 수 있겠소."
+      },
+      {
+       "id": "plain",
+       "text": "묵묵히 지켜보며 믿는다",
+       "req": {},
+       "effects": {},
+       "result": "숙향: 믿어 주는 이가 있으니 두렵지 않소."
+      }
+     ]
+    }
+   ],
+   "outro": {
+    "bg": "ND_15_STUPA_ANBYEONSEOKWANGSAHOJIMUNMITEUNGJINJEON",
+    "lines": [
+     {
+      "who": "cp_c63",
+      "text": "(숙향 파랑새 깃털을 높이 들며) 2등급 — 손에 익은 연장! 이제 한층 더 쓸모 있는 동료가 되겠소."
+     },
+     {
+      "who": "hero",
+      "text": "축하하오. 앞으로도 잘 부탁하오."
+     }
+    ],
+    "cast": [
+     "hero",
+     "cp_c63"
+    ]
+   }
+  },
+  "quest:promo_cp_c63_3": {
+   "status": "draft",
+   "title": "[숙향] 3등급 승급 — 강계 인풍루에서 만난 운명",
+   "intro": {
+    "bg": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+    "lines": [
+     {
+      "who": "cp_c63",
+      "text": "안변도호부 치소에 오니 마음이 설레는구려. 옛 인연을 찾아 이웃 고을까지 간다 — 숙향의 사연이 강계 인풍루로 이어진다. 숙향 파랑새 깃털에 얽힌 옛 인연을 찾아 이웃 고을까지 발걸음을 옮긴다."
+     },
+     {
+      "who": "hero",
+      "text": "안변도호부 치소 → 강계 인풍루 → 개마고원 삼수갑산 — 함께 가 봅시다."
+     }
+    ],
+    "cast": [
+     "hero",
+     "cp_c63"
+    ]
+   },
+   "steps": [
+    {
+     "bg": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+     "lines": [
+      {
+       "who": "hero",
+       "text": "(우물가 아낙들이 숙향 파랑새 깃털에 얽힌 소문을 들려준다)"
+      },
+      {
+       "who": "npc:elder:촌로 임씨",
+       "text": "숙향 파랑새 깃털? 그 물건이라면 강계 인풍루에 아는 이가 있을 게요."
+      },
+      {
+       "who": "cp_c63",
+       "text": "옛일이 떠오르는구려. 강계 인풍루에서 매듭을 지어야겠소."
+      }
+     ],
+     "cast": [
+      "hero",
+      "cp_c63",
+      "npc:elder:촌로 임씨"
+     ]
+    },
+    {
+     "bg": "ND_14_SHRINE_GANGGYEINPUNGRU",
+     "lines": [
+      {
+       "who": "hero",
+       "text": "(무녀가 방울을 흔들며 숙향 파랑새 깃털의 행방을 점친다)"
+      },
+      {
+       "who": "npc:shaman:금단 무녀",
+       "text": "숙향 파랑새 깃털? 그 물건이라면 개마고원 삼수갑산에 아는 이가 있을 게요."
+      },
+      {
+       "who": "cp_c63",
+       "text": "여기까지 온 것도 그대 덕이오. 개마고원 삼수갑산으로 갑시다."
+      }
+     ],
+     "cast": [
+      "hero",
+      "cp_c63",
+      "npc:shaman:금단 무녀"
+     ]
+    },
+    {
+     "bg": "ND_15_SCENIC_GAEMAGOWONSAMSUGAPSAN",
+     "lines": [
+      {
+       "who": "npc:traveler:유람객 홍씨",
+       "text": "숙향의 장인의 비법 — 그 시험을 여기서 치르겠다고?"
+      },
+      {
+       "who": "cp_c63",
+       "text": "그렇소. 숙향의 사연이 강계 인풍루로 이어진다. 숙향 파랑새 깃털에 얽힌 옛 인연을 찾아 이웃 고을까지 발걸음을 옮긴…"
+      },
+      {
+       "who": "hero",
+       "text": "숙향이 시험을 치르는 동안 무엇을 도울까?"
+      }
+     ],
+     "cast": [
+      "hero",
+      "cp_c63",
+      "npc:traveler:유람객 홍씨"
+     ],
+     "choices": [
+      {
+       "id": "know",
+       "text": "〔선(仙) 4〕 선(仙)의 지식으로 곁에서 조언한다",
+       "req": {
+        "knowledge": {
+         "seon": 4
+        }
+       },
+       "effects": {
+        "knowledge_xp": {
+         "seon": 75
+        }
+       },
+       "result": "숙향: 그대의 한마디에 막힌 곳이 뚫렸소."
+      },
+      {
+       "id": "pay",
+       "text": "〔엽전 80냥〕 귀한 재료를 구해 건넨다",
+       "req": {
+        "money": 80
+       },
+       "effects": {
+        "money": -80,
+        "knowledge_xp": {
+         "sang": 30
+        },
+        "flag": "paid:promo_cp_c63_3"
+       },
+       "result": "숙향: 이 재료라면 제대로 해낼 수 있겠소."
+      },
+      {
+       "id": "plain",
+       "text": "묵묵히 지켜보며 믿는다",
+       "req": {},
+       "effects": {},
+       "result": "숙향: 믿어 주는 이가 있으니 두렵지 않소."
+      }
+     ]
+    }
+   ],
+   "outro": {
+    "bg": "ND_15_SCENIC_GAEMAGOWONSAMSUGAPSAN",
+    "lines": [
+     {
+      "who": "cp_c63",
+      "text": "(숙향 파랑새 깃털을 높이 들며) 3등급 — 장인의 비법! 이제 한층 더 쓸모 있는 동료가 되겠소."
+     },
+     {
+      "who": "hero",
+      "text": "축하하오. 앞으로도 잘 부탁하오."
+     }
+    ],
+    "cast": [
+     "hero",
+     "cp_c63"
+    ]
+   }
+  },
+  "quest:promo_cp_c63_4": {
+   "status": "draft",
+   "title": "[숙향] 4등급 승급 — 위기와 반전",
+   "intro": {
+    "bg": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+    "lines": [
+     {
+      "who": "cp_c63",
+      "text": "안변도호부 치소에 오니 마음이 설레는구려. 이름이 알려진 만큼 더 큰 시험이 온다 — 이름이 알려진 숙향에게 「선녀의 요지연(瑤池宴) 하례」를 온전히 펼칠 시험이 찾아온다. 묘향산 단군굴·온성 어사 순력기 고문서를 거치며 스스로를"
+     },
+     {
+      "who": "hero",
+      "text": "안변도호부 치소 → 묘향산 단군굴 → 온성 어사 순력기 고문서 — 함께 가 봅시다."
+     }
+    ],
+    "cast": [
+     "hero",
+     "cp_c63"
+    ]
+   },
+   "steps": [
+    {
+     "bg": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+     "lines": [
+      {
+       "who": "hero",
+       "text": "(마을 어귀 정자나무 아래서 숙향 파랑새 깃털 이야기를 듣는다)"
+      },
+      {
+       "who": "npc:elder:촌로 장씨",
+       "text": "숙향 파랑새 깃털? 그 물건이라면 묘향산 단군굴에 아는 이가 있을 게요."
+      },
+      {
+       "who": "cp_c63",
+       "text": "옛일이 떠오르는구려. 묘향산 단군굴에서 매듭을 지어야겠소."
+      }
+     ],
+     "cast": [
+      "hero",
+      "cp_c63",
+      "npc:elder:촌로 장씨"
+     ]
+    },
+    {
+     "bg": "ND_13_SHRINE_MYOHYANGSANDANGUNGUL",
+     "lines": [
+      {
+       "who": "hero",
+       "text": "(당산나무 금줄 아래서 숙향 파랑새 깃털의 이야기를 듣는다)"
+      },
+      {
+       "who": "npc:shaman:연화 만신",
+       "text": "숙향 파랑새 깃털? 그 물건이라면 온성 어사 순력기 고문서에 아는 이가 있을 게요."
+      },
+      {
+       "who": "cp_c63",
+       "text": "여기까지 온 것도 그대 덕이오. 온성 어사 순력기 고문서로 갑시다."
+      }
+     ],
+     "cast": [
+      "hero",
+      "cp_c63",
+      "npc:shaman:연화 만신"
+     ]
+    },
+    {
+     "bg": "ND_16_SCENIC_ONSEONGEOSASUNRYEOKGIGOMUNSEO",
+     "lines": [
+      {
+       "who": "npc:traveler:유람객 박씨",
+       "text": "숙향의 팔도 명인 겨루기 — 그 시험을 여기서 치르겠다고?"
+      },
+      {
+       "who": "cp_c63",
+       "text": "그렇소. 이름이 알려진 숙향에게 「선녀의 요지연(瑤池宴) 하례」를 온전히 펼칠 시험이 찾아온다. 묘향산 단군굴·온성 …"
+      },
+      {
+       "who": "hero",
+       "text": "숙향이 시험을 치르는 동안 무엇을 도울까?"
+      }
+     ],
+     "cast": [
+      "hero",
+      "cp_c63",
+      "npc:traveler:유람객 박씨"
+     ],
+     "choices": [
+      {
+       "id": "know",
+       "text": "〔선(仙) 5〕 선(仙)의 지식으로 곁에서 조언한다",
+       "req": {
+        "knowledge": {
+         "seon": 5
+        }
+       },
+       "effects": {
+        "knowledge_xp": {
+         "seon": 100
+        }
+       },
+       "result": "숙향: 그대의 한마디에 막힌 곳이 뚫렸소."
+      },
+      {
+       "id": "pay",
+       "text": "〔엽전 170냥〕 귀한 재료를 구해 건넨다",
+       "req": {
+        "money": 170
+       },
+       "effects": {
+        "money": -170,
+        "knowledge_xp": {
+         "sang": 40
+        },
+        "flag": "paid:promo_cp_c63_4"
+       },
+       "result": "숙향: 이 재료라면 제대로 해낼 수 있겠소."
+      },
+      {
+       "id": "plain",
+       "text": "묵묵히 지켜보며 믿는다",
+       "req": {},
+       "effects": {},
+       "result": "숙향: 믿어 주는 이가 있으니 두렵지 않소."
+      }
+     ]
+    }
+   ],
+   "outro": {
+    "bg": "ND_16_SCENIC_ONSEONGEOSASUNRYEOKGIGOMUNSEO",
+    "lines": [
+     {
+      "who": "cp_c63",
+      "text": "(숙향 파랑새 깃털을 높이 들며) 4등급 — 팔도 명인 겨루기! 이제 한층 더 쓸모 있는 동료가 되겠소."
+     },
+     {
+      "who": "hero",
+      "text": "축하하오. 앞으로도 잘 부탁하오."
+     }
+    ],
+    "cast": [
+     "hero",
+     "cp_c63"
+    ]
+   }
+  },
+  "quest:promo_cp_c63_5": {
+   "status": "draft",
+   "title": "[숙향] 5등급 승급 — 대단원 — 경주 금관총 금관 및 금제관식",
+   "intro": {
+    "bg": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+    "lines": [
+     {
+      "who": "cp_c63",
+      "text": "안변도호부 치소에 오니 마음이 설레는구려. 팔도를 돌아 서사를 완성한다 — 팔도를 두루 거쳐 경주 금관총 금관 및 금제관식에 이르러야 숙향의 서사가 완성된다. 《숙향전》의 주인공."
+     },
+     {
+      "who": "hero",
+      "text": "안변도호부 치소 → 온성 유원변방 도깨비 방망이 민간신앙패 → 제천 점말동굴 구석기 석기 → 경주 금관총 금관 및 금제관식 — 함께 가 봅시다."
+     }
+    ],
+    "cast": [
+     "hero",
+     "cp_c63"
+    ]
+   },
+   "steps": [
+    {
+     "bg": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+     "lines": [
+      {
+       "who": "hero",
+       "text": "(촌로의 사랑방에서 숙향 파랑새 깃털의 옛일을 묻는다)"
+      },
+      {
+       "who": "npc:elder:촌로 윤씨",
+       "text": "숙향 파랑새 깃털? 그 물건이라면 온성 유원변방 도깨비 방망이 민간신앙패에 아는 이가 있을 게요."
+      },
+      {
+       "who": "cp_c63",
+       "text": "옛일이 떠오르는구려. 온성 유원변방 도깨비 방망이 민간신앙패에서 매듭을 지어야겠소."
+      }
+     ],
+     "cast": [
+      "hero",
+      "cp_c63",
+      "npc:elder:촌로 윤씨"
+     ]
+    },
+    {
+     "bg": "ND_16_SHRINE_ONSEONGYUWONBYEONBANGDOKKAEBIBANGMANGIMINGANSINANGPAE",
+     "lines": [
+      {
+       "who": "hero",
+       "text": "(무녀가 방울을 흔들며 숙향 파랑새 깃털의 행방을 점친다)"
+      },
+      {
+       "who": "npc:shaman:명월 만신",
+       "text": "숙향 파랑새 깃털? 그 물건이라면 제천 점말동굴 구석기 석기에 아는 이가 있을 게요."
+      },
+      {
+       "who": "cp_c63",
+       "text": "숙향 파랑새 깃털을 쥔 손에 힘이 들어가는군. 다음은 제천 점말동굴 구석기 석기요."
+      }
+     ],
+     "cast": [
+      "hero",
+      "cp_c63",
+      "npc:shaman:명월 만신"
+     ]
+    },
+    {
+     "bg": "ND_05_SCENIC_JECHEONJEOMMALDONGGULGUSEOKGISEOKGI",
+     "lines": [
+      {
+       "who": "hero",
+       "text": "(경치를 즐기던 유람객이 숙향 파랑새 깃털 이야기를 들려준다)"
+      },
+      {
+       "who": "npc:traveler:유람객 배씨",
+       "text": "숙향 파랑새 깃털? 그 물건이라면 경주 금관총 금관 및 금제관식에 아는 이가 있을 게요."
+      },
+      {
+       "who": "cp_c63",
+       "text": "숙향 파랑새 깃털을 쥔 손에 힘이 들어가는군. 다음은 경주 금관총 금관 및 금제관식요."
+      }
+     ],
+     "cast": [
+      "hero",
+      "cp_c63",
+      "npc:traveler:유람객 배씨"
+     ]
+    },
+    {
+     "bg": "ND_09_SHRINE_GYEONGJUGEUMGWANCHONGGEUMGWANMITGEUMJEGWANSIK",
+     "lines": [
+      {
+       "who": "npc:shaman:금단 무녀",
+       "text": "숙향의 명장의 칭호 — 그 시험을 여기서 치르겠다고?"
+      },
+      {
+       "who": "cp_c63",
+       "text": "그렇소. 팔도를 두루 거쳐 경주 금관총 금관 및 금제관식에 이르러야 숙향의 서사가 완성된다. 《숙향전》의 주인공."
+      },
+      {
+       "who": "hero",
+       "text": "숙향이 시험을 치르는 동안 무엇을 도울까?"
+      }
+     ],
+     "cast": [
+      "hero",
+      "cp_c63",
+      "npc:shaman:금단 무녀"
+     ],
+     "choices": [
+      {
+       "id": "know",
+       "text": "〔선(仙) 6〕 선(仙)의 지식으로 곁에서 조언한다",
+       "req": {
+        "knowledge": {
+         "seon": 6
+        }
+       },
+       "effects": {
+        "knowledge_xp": {
+         "seon": 125
+        }
+       },
+       "result": "숙향: 그대의 한마디에 막힌 곳이 뚫렸소."
+      },
+      {
+       "id": "pay",
+       "text": "〔엽전 350냥〕 귀한 재료를 구해 건넨다",
+       "req": {
+        "money": 350
+       },
+       "effects": {
+        "money": -350,
+        "knowledge_xp": {
+         "sang": 50
+        },
+        "flag": "paid:promo_cp_c63_5"
+       },
+       "result": "숙향: 이 재료라면 제대로 해낼 수 있겠소."
+      },
+      {
+       "id": "plain",
+       "text": "묵묵히 지켜보며 믿는다",
+       "req": {},
+       "effects": {},
+       "result": "숙향: 믿어 주는 이가 있으니 두렵지 않소."
+      }
+     ]
+    }
+   ],
+   "outro": {
+    "bg": "ND_09_SHRINE_GYEONGJUGEUMGWANCHONGGEUMGWANMITGEUMJEGWANSIK",
+    "lines": [
+     {
+      "who": "cp_c63",
+      "text": "(숙향 파랑새 깃털을 높이 들며) 5등급 — 명장의 칭호! 이제 한층 더 쓸모 있는 동료가 되겠소."
+     },
+     {
+      "who": "hero",
+      "text": "축하하오. 앞으로도 잘 부탁하오."
+     }
+    ],
+    "cast": [
+     "hero",
+     "cp_c63"
+    ]
+   }
+  },
+  "quest:q_rcp_her_121": {
+   "status": "draft",
+   "title": "비전 전수: 태안 해저 인양 청자",
+   "intro": {
+    "bg": "ND_02_TOWN_NAMYANG",
+    "lines": [
+     {
+      "who": "npc:elder:촌로 황씨",
+      "text": "태안 해저 인양 청자 비전서를 잃으셨다고요? 남양 → 태안 → 태안 마도 침몰선 — 그 길 끝에 옛 장인이 산다 합니다."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "bg": "ND_02_TOWN_NAMYANG",
+     "lines": [
+      {
+       "who": "npc:elder:촌로 정씨",
+       "text": "태안 해저 인양 청자 비법이라… 그 집안 장인은 태안으로 옮겨 갔소."
+      },
+      {
+       "who": "hero",
+       "text": "(촌로의 사랑방에서 태안 해저 인양 청자 비법의 옛일을 묻는다) 알겠소."
+      }
+     ],
+     "cast": [
+      "hero",
+      "npc:elder:촌로 정씨"
+     ]
+    },
+    {
+     "bg": "ND_06_TOWN_TAEAN",
+     "lines": [
+      {
+       "who": "npc:elder:촌로 문씨",
+       "text": "비전서가 팔려 나간 뒤로 제대로 만드는 이가 드물지. 태안 마도 침몰선에 한 사람 남았소."
+      },
+      {
+       "who": "hero",
+       "text": "(마을 어귀 정자나무 아래서 태안 해저 인양 청자 비법 이야기를 듣는다) 알겠소."
+      }
+     ],
+     "cast": [
+      "hero",
+      "npc:elder:촌로 문씨"
+     ]
+    },
+    {
+     "bg": "ND_06_WRECK_TAEANMADOCHIMMOLSEON",
+     "lines": [
+      {
+       "who": "npc:merchant:태안 늙은 장인",
+       "text": "비전서를 잃었다고? 허허, 글로 배운 것은 잃어도 손으로 배운 것은 남는 법이지."
+      },
+      {
+       "who": "npc:merchant:태안 늙은 장인",
+       "text": "태안 해저 인양 청자 — 불과 흙, 물때를 한 번에 맞춰야 하네. 어디 자네 솜씨를 보세."
+      }
+     ],
+     "cast": [
+      "hero",
+      "npc:merchant:태안 늙은 장인"
+     ],
+     "choices": [
+      {
+       "id": "know",
+       "text": "〔공(工) 5〕 공(工)의 요령으로 공정의 순서를 짚어 낸다",
+       "req": {
+        "knowledge": {
+         "gong": 5
+        }
+       },
+       "effects": {
+        "knowledge_xp": {
+         "gong": 100
+        }
+       },
+       "result": "장인: 순서를 아는구먼! 나머지는 금방이네."
+      },
+      {
+       "id": "pay",
+       "text": "〔엽전 170냥〕 장인의 공방 수리비를 대고 배운다",
+       "req": {
+        "money": 170
+       },
+       "effects": {
+        "money": -170,
+        "knowledge_xp": {
+         "sang": 40
+        },
+        "flag": "paid:q_rcp_her_121"
+       },
+       "result": "장인: 공방이 되살아나니 나도 신이 나는군."
+      },
+      {
+       "id": "mats",
+       "text": "〔재료 지참〕 청자토·참숯을 직접 가져와 함께 만들어 본다",
+       "req": {
+        "items": {
+         "mat_celadon_clay": 3,
+         "mat_charcoal": 5
+        }
+       },
+       "effects": {
+        "take": {
+         "mat_celadon_clay": 3,
+         "mat_charcoal": 5
+        },
+        "knowledge_xp": {
+         "gong": 120
+        }
+       },
+       "result": "장인: 손이 기억하는 법이지. 이제 비법은 자네 것이네."
+      },
+      {
+       "id": "plain",
+       "text": "밤새 곁에서 허드렛일을 하며 배운다",
+       "req": {},
+       "effects": {},
+       "result": "장인: 땀 흘린 만큼 배운 게야."
+      }
+     ]
+    }
+   ],
+   "outro": {
+    "bg": "ND_06_WRECK_TAEANMADOCHIMMOLSEON",
+    "lines": [
+     {
+      "who": "hero",
+      "text": "【태안 해저 인양 청자 비전】을 손으로 익혔다. 공방에서 다시 만들 수 있다."
+     }
+    ],
+    "cast": [
+     "hero"
+    ]
+   }
+  },
+  "quest:q_lore_sanbang_vein": {
+   "status": "final",
+   "title": "【전설】 산방산의 끊어진 용맥과 호종단의 비기",
+   "intro": {
+    "bg": "ND_17_TOWN_DAEJEONGHYEON",
+    "lines": [
+     {
+      "who": "npc:elder:대정 어르신",
+      "text": "예전 진시황의 명을 받은 풍수 호종단이 산방산 용맥을 베었다 하나, 굴 안쪽 석간수에는 아직 진짜 기운이 남아 있소."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "bg": "ND_17_TOWN_DAEJEONGHYEON",
+     "cast": [
+      "hero",
+      "npc:elder:대정 어르신"
+     ],
+     "lines": [
+      {
+       "who": "npc:elder:대정 어르신",
+       "text": "제주에서 큰 인물이 날 것을 두려워한 호종단이 산방산에서 바다로 뻗은 용의 등을 칼로 베자 산 일대가 붉게 물들고, 산방굴의 여인이 산방산신이 되었다오."
+      },
+      {
+       "who": "hero@resolve",
+       "text": "산방굴의 진짜 맥이 끊기지 않았다는 뜻이군요. 서쪽 차귀 해안 지맥부터 살펴보겠습니다."
+      }
+     ]
+    },
+    {
+     "bg": "ND_17_FORT_CHAGWIJIN",
+     "cast": [
+      "hero",
+      "npc:fisher:차귀포 사공"
+     ],
+     "lines": [
+      {
+       "who": "npc:fisher:차귀포 사공",
+       "text": "호종단이 비기를 품고 돌아가다 차귀도 앞에서 한라산 산신령이 보낸 매에게 당해 가라앉았다는 말이 있지요. 지금 산방산 굴 쪽 물줄기가 세게 울고 있소."
+      }
+     ]
+    },
+    {
+     "bg": "her_n016",
+     "cast": [
+      "hero",
+      "npc:monk:산방굴사 스님"
+     ],
+     "lines": [
+      {
+       "who": "npc:monk:산방굴사 스님",
+       "text": "천연 암굴 천장에서 떨어지는 석간수는 산방덕의 눈물이라 불리오. 어떤 마음으로 이 산방굴의 맥을 기리겠소?"
+      }
+     ],
+     "choices": [
+      {
+       "id": "seon_vein",
+       "text": "선도(仙)의 눈으로 끊어진 용맥과 호종단의 비기를 짚어 낸다",
+       "effects": {
+        "knowledge_xp": {
+         "seon": 40
+        }
+       },
+       "result": "산방굴 석벽 사이로 은은한 영기가 솟아올랐다."
+      },
+      {
+       "id": "sa_vein",
+       "text": "사관(史)의 붓으로 백성들이 지켜 온 구전 설화를 기록한다",
+       "effects": {
+        "knowledge_xp": {
+         "sa": 40
+        }
+       },
+       "result": "스님: 살아 숨 쉬는 전설을 바르게 적으셨구려."
+      },
+      {
+       "id": "plain_vein",
+       "text": "합장하고 석간수 한 모금으로 길의 안녕을 빈다",
+       "effects": {},
+       "result": "맑은 물방울이 석조를 채우며 길이 열렸다."
+      }
+     ]
+    }
+   ],
+   "outro": {
+    "bg": "her_n016",
+    "cast": [
+     "hero"
+    ],
+    "lines": [
+     {
+      "who": "hero",
+      "text": "산방산의 끊어진 줄 알았던 맥은 섬사람의 마음속에 여전히 흐르고 있었다. 이제 산방산 산방굴사 석간수 석조를 답사할 수 있다."
+     }
+    ]
+   },
+   "legend": "호종단이 칼로 베었다는 산방산 용맥과 산방덕의 눈물이 스민 산방굴사 석간수 전설."
+  },
+  "quest:q_lore_jeju_dragon": {
+   "status": "final",
+   "title": "【전설】 용두암과 한라산 산신령의 옥구슬",
+   "intro": {
+    "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+    "lines": [
+     {
+      "who": "npc:shaman:제주 심방",
+      "text": "지난번 들은 용두암 옥구슬의 끝자락이 한라산 백록담 마애명문에 닿아 있소. 이제 산정으로 오를 때가 되었구려."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "cast": [
+      "hero",
+      "npc:shaman:제주 심방"
+     ],
+     "lines": [
+      {
+       "who": "npc:shaman:제주 심방",
+       "text": "용두암 바위가 품었던 산신령의 옥구슬 파편이 용연의 비구름을 타고 한라산 계곡으로 스며들었다고 전해지오."
+      },
+      {
+       "who": "hero@resolve",
+       "text": "초반에 들었던 기우제 설화의 뒷이야기군요. 관음사 길목을 거쳐 산정까지 따라가 보겠습니다."
+      }
+     ]
+    },
+    {
+     "bg": "ND_17_TEMPLE_GWANEUMSA",
+     "cast": [
+      "hero",
+      "npc:monk:관음사 노승"
+     ],
+     "lines": [
+      {
+       "who": "npc:monk:관음사 노승",
+       "text": "백록담으로 오르는 선비와 도인들이 예부터 저 바위에 글을 남겼지. 용의 한이 서린 옥구슬 기운을 거둘 준비가 되었는가?"
+      }
+     ]
+    },
+    {
+     "bg": "her_n011",
+     "cast": [
+      "hero",
+      "npc:elder:한라산 산지기"
+     ],
+     "lines": [
+      {
+       "who": "npc:elder:한라산 산지기",
+       "text": "백록담 구름 너머로 옥구슬 파편의 마지막 빛이 감돌고 있소. 무엇으로 그 기운을 갈무리하겠소?"
+      }
+     ],
+     "choices": [
+      {
+       "id": "seon_jade",
+       "text": "선(仙)의 호흡으로 옥구슬의 남은 영기를 다스린다",
+       "effects": {
+        "knowledge_xp": {
+         "seon": 40
+        }
+       },
+       "result": "구름이 걷히며 백록담 바위 글귀가 또렷이 드러났다."
+      },
+      {
+       "id": "sa_jade",
+       "text": "사(史)의 기록으로 용연 기우제와 백록담 명문을 아울러 적는다",
+       "effects": {
+        "knowledge_xp": {
+         "sa": 40
+        }
+       },
+       "result": "산지기: 옛 전설과 명문이 한 줄기로 이어졌구려."
+      },
+      {
+       "id": "plain_jade",
+       "text": "산 바람 앞에 조용히 머리를 숙이고 명문을 살핀다",
+       "effects": {},
+       "result": "안개가 물러나며 한라산 정상의 비경이 열렸다."
+      }
+     ]
+    }
+   ],
+   "outro": {
+    "bg": "her_n011",
+    "cast": [
+     "hero"
+    ],
+    "lines": [
+     {
+      "who": "hero",
+      "text": "용두암에서 시작된 전설이 한라산 백록담 마애명문에서 하나로 이어졌다."
+     }
+    ]
+   },
+   "legend": "한라산 산신령의 옥구슬을 훔친 용두암 용과 칠년 가뭄을 푼 용연 짚용 기우제 전설."
+  }
+ },
+ "lore_gate": {
+  "her_n016": "q_lore_sanbang_vein",
+  "her_n011": "q_lore_jeju_dragon"
+ }
+}

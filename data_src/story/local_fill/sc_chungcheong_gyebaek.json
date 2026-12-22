@@ -1,0 +1,474 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "main:0:1": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "정림사지 오층석탑의 비문을 탁본으로 새겨 백제의 정신을 후대에 길이 전해야 합니다.",
+      "emotion": "serious",
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "석탑을 배경으로 탁본 도구를 사용하는 주인공의 모습. 굳은 결의가 느껴진다."
+      },
+      "scene_desc": "정림사지 오층석탑 앞에 놓인 탁본 도구. 햇살 아래 석탑의 윤곽이 드러난다."
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "emotion": "serious",
+      "text": "부디 백성들의 안전을 기원하며, 신중하게 시작하도록 하겠습니다.",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "nod",
+       "follow_up": "주인공이 탁본 도구를 정비하며 결의에 찬 눈빛을 보인다."
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:공주 촌로",
+      "role_type": "npc",
+      "text": "훌륭하오! 젊은 영웅의 굳은 의지가 석탑에 새겨진 비문의 정신을 이어받았구려. 백제의 혼이 깃든 문화를 지켜주는구나!",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "촌로가 주인공의 어깨를 두드리며 칭찬한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "성공적으로 탁본을 완성한 주인공과 촌로의 모습. 석탑을 배경으로 환하게 웃고 있다."
+      },
+      "scene_desc": "탁본이 성공적으로 완료된 정림사지. 석탑의 위용이 더욱 돋보인다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "아쉽구려. 하지만 실망할 이유는 없소. 백제의 문화유산을 지키는 일은 결코 포기할 수 없으니, 다시 한번 정성을 다해 탁본을 하겠소.",
+      "emotion": "determined",
+      "reaction": {
+       "sfx": "se_sigh",
+       "anim": "shake_head",
+       "follow_up": "주인공이 깊은 숨을 쉬며 다시 탁본을 시작하려 한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "실패에 좌절하지 않고 다시 탁본을 준비하는 주인공의 뒷모습."
+      },
+      "scene_desc": "실패 후, 주인공의 얼굴에는 굳은 결의가 더욱 짙어진다."
+     }
+    ]
+   }
+  },
+  "main:1:1": {
+   "battle_dialogue": {
+    "intro_banter": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_bandit",
+      "role_type": "boss",
+      "text": "흥, 백제 놈들이 아직도 숨어 지내다니! 어서 썩은 꼴을 당하게나!",
+      "emotion": "angry",
+      "reaction": {
+       "sfx": "se_sword_draw",
+       "anim": "strike_pose",
+       "follow_up": "선봉대의 우두머리가 흉악한 미소를 지으며 칼을 뽑아 든다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "안개 속에서 붉은 눈빛으로 결사대를 노려보는 선봉대의 우두머리."
+      },
+      "scene_desc": "황산벌 입구, 짙은 안개가 덮인 가운데 백제 결사대와 선봉대 사이의 긴장감이 감돈다."
+     }
+    ],
+    "victory": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "백제의 기개는 아직 꺼지지 않았소! 물러가라!",
+      "emotion": "determined",
+      "reaction": {
+       "sfx": "se_sword_sheathe",
+       "anim": "strike_pose",
+       "follow_up": "계백이 흩어진 적들을 바라보며 굳건한 의지를 다진다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "승리의 기쁨과 슬픔이 뒤섞인 계백의 강렬한 눈빛."
+      },
+      "scene_desc": "전투가 끝난 황산벌, 흩어진 적과 쓰러진 전우들을 뒤로하고 계백의 눈빛은 더욱 강렬해진다."
+     }
+    ],
+    "defeat": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "아직 늦지 않았소! 다시 굳게 서리다!",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_heavy_breath",
+       "anim": "shake_head",
+       "follow_up": "계백이 쓰러진 채로 일어나며, 부하들에게 후퇴를 명령한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "패배의 그림자 속에서 다시 일어설 결의를 다지는 계백의 뒷모습."
+      },
+      "scene_desc": "패배의 쓴맛을 느끼며 계백은 잠시 숨을 고르고, 다음을 위한 재정비를 시작한다."
+     }
+    ]
+   }
+  },
+  "main:2:1": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:merchant:최영",
+     "role_type": "npc",
+     "text": "흐음, 어서 오시오! 남원도호부(대도시)는 백제의 마지막 숨결이 어려 있는 곳이지요.",
+     "emotion": "humorous",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "낡은 간판이 드리워진 남원도호부 골목길, 짐을 팔던 최영이 주인공을 반갑게 맞이하는 모습."
+     },
+     "scene_desc": "남원도호부의 좁은 골목길, 낡은 간판과 짐더미가 어지럽게 쌓여 있다. 늦여름의 햇살이 그늘에 겨우 비친다."
+    },
+    {
+     "who": "npc:merchant:최영",
+     "role_type": "npc",
+     "emotion": "humorous",
+     "text": "짐은 이곳에서 물건을 사고팔며, 부흥군의 소식도 엿듣고 있소.",
+     "reaction": {
+      "sfx": "se_coin_jingle",
+      "anim": "nod",
+      "follow_up": "최영이 껄껄 웃으며 주인공을 맞이한다. 그의 눈은 장난스러우면서도 날카롭소."
+     }
+    },
+    {
+     "line_id": "ln_03",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "최영 상인님, 부흥군의 연락을 받기 위해 왔습니다. 짐은 계백이오. 백제의 마지막을 책임질 장군이지요.",
+     "emotion": "serious",
+     "reaction": {
+      "sfx": "se_footstep_light",
+      "anim": "strike_pose",
+      "follow_up": "주인공이 굳은 표정으로 최영을 바라본다. 그의 눈빛은 강렬하고 흔들림이 없다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "굳은 표정의 계백이 최영을 응시하는 모습, 그의 뒤로 남원도호부의 낡은 풍경이 펼쳐진다."
+     },
+     "scene_desc": "골목길은 좁고 복잡하며, 사람들의 웅성거리는 소리가 끊이지 않는다."
+    },
+    {
+     "line_id": "ln_04",
+     "who": "npc:merchant:최영",
+     "role_type": "npc",
+     "text": "아, 계백 장군이시라! 자, 부흥군의 연락책은 관음사(관문) 쪽으로 가는 길에 숨어 있소.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "주인공과 최영이 은밀하게 대화하는 모습, 어둠이 내리고 긴장감이 감도는 남원도호부의 밤거리."
+     },
+     "scene_desc": "주위의 시선이 주인공과 최영에게 쏠리고, 긴장감이 감도는 분위기가 흐른다."
+    },
+    {
+     "who": "npc:merchant:최영",
+     "role_type": "npc",
+     "emotion": "serious",
+     "text": "밤이 되면 나타날 것이니, 그때까지 기다리시오. 조심하게 움직이셔야 하오.",
+     "reaction": {
+      "sfx": "se_wind_chime",
+      "anim": "nod",
+      "follow_up": "최영이 주변을 살피며 조심스럽게 입을 잇는다. 그의 목소리는 낮고 긴장감이 감돌아 있소."
+     }
+    }
+   ]
+  },
+  "main:2:2": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:shaman:해모",
+     "role_type": "npc",
+     "text": "낙화암(가슴 아픈 절벽) 아래 고란사(팔도 절경)에서 백성들의 울음소리가 끊이지 않는구려.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "어두운 하늘 아래 낙화암과 고란사가 보이는 풍경. 절망에 빠진 백성들의 모습이 클로즈업된다."
+     },
+     "scene_desc": "부소산성 아래 낙화암과 고란사가 보이는 풍경. 궂은 날씨에 백성들의 울음소리가 들린다."
+    },
+    {
+     "who": "npc:shaman:해모",
+     "role_type": "npc",
+     "emotion": "serious",
+     "text": "백제의 마지막 숨결을 지키려 애쓰는 백성들을 어떻게 보살피겠소?",
+     "reaction": {
+      "sfx": "se_wind_soft",
+      "anim": "shake_head",
+      "follow_up": "해모는 슬픈 눈으로 백성들을 둘러본다."
+     }
+    },
+    {
+     "line_id": "ln_03",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "백성들의 안전이 최우선이옵니다. 지금 당장 백마강 나루터를 개방하여 피난선을 돌리도록 명령을 내리겠소.",
+     "emotion": "determined",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "계백이 백성들을 위로하며, 백마강 방향을 응시하는 모습이 보인다."
+     },
+     "scene_desc": "계백이 백성들을 둘러보며 안타까운 표정을 짓는다."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "determined",
+     "text": "백성들을 안전한 곳으로 먼저 대피시켜야 할 것이옵니다.",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "nod",
+      "follow_up": "계백은 굳은 표정으로 백성들을 향해 지시를 내린다."
+     }
+    },
+    {
+     "line_id": "ln_05",
+     "who": "npc:shaman:해모",
+     "role_type": "npc",
+     "text": "장군께서 백성을 먼저 생각하시는 마음, 가상하오.",
+     "emotion": "warm",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "해모와 계백의 표정이 교차하며, 복잡한 심경을 드러낸다."
+     },
+     "scene_desc": "해모가 계백을 따뜻한 눈빛으로 바라본다."
+    },
+    {
+     "who": "npc:shaman:해모",
+     "role_type": "npc",
+     "emotion": "warm",
+     "text": "하지만 굳게 다문 입술과 흔들리지 않는 눈빛을 보아, 짐은 장군께서 또 다른 결심을 품고 계심을 알 수 있소.",
+     "reaction": {
+      "sfx": "se_paper_rustle",
+      "anim": "nod",
+      "follow_up": "해모는 계백을 꿰뚫어보는 듯한 시선으로 바라본다."
+     }
+    }
+   ]
+  },
+  "main:3:0": {
+   "deliver_dialogue": {
+    "on_hand_over": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:fisher:태안 뱃사공",
+      "role_type": "npc",
+      "text": "장군, 군량은 튼튼히 묶어 실었으니 염려 없소. 바다 건너 멀리까지 뜻을 전하려는 마음이 닿기를 바라오. 물길은 우리가 잘 살피겠소.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_wave_soft",
+       "anim": "nod",
+       "follow_up": "뱃사공이 땀을 닦으며 짐을 실은 배를 확인한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "궂은 날씨의 태안 포구, 뱃사람들이 배에 짐을 싣는 모습. 주인공 계백이 굳은 표정으로 지켜보고 있다."
+      },
+      "scene_desc": "태안 포구, 궂은 날씨에도 뱃사람들은 분주하게 움직이고 있다. 낡은 배에 군량을 싣는 모습이 보인다."
+     }
+    ],
+    "on_complete": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "덕분에 무사히 군량을 전달할 수 있겠소. 부디 안전하게 목적지까지 운반해 주시오.",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "주인공이 뱃사공에게 감사의 인사를 전한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "궂은 날씨의 태안 포구, 뱃사람들이 배에 짐을 싣는 모습. 주인공 계백이 굳은 표정으로 뱃사공을 바라본다."
+      },
+      "scene_desc": "태안 포구, 궂은 날씨에도 뱃사람들은 분주하게 움직이고 있다. 낡은 배에 군량을 싣는 모습이 보인다."
+     }
+    ]
+   }
+  },
+  "main:3:2": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:merchant:방진",
+     "role_type": "npc",
+     "text": "흐음, 또다시 웅진에서 사비로 향하는 백성들 줄이 장난 아니구려. 당장 개성부로 들어가는 뱃길부터 꽉 찼으니, 서둘르시오!",
+     "emotion": "humorous",
+     "reaction": {
+      "sfx": "se_footstep_light",
+      "anim": "shake_head",
+      "follow_up": "방진이 손뼉을 마주 치며 걱정스러운 표정을 짓는다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "개성부 뱃길 입구의 북적거리는 풍경을 담은 그림. 낡은 배들이 쉴 새 없이 오가고, 백성들이 뱃길을 찾아 발걸음을 재촉한다."
+     },
+     "scene_desc": "개성부 뱃길 입구, 쉴 새 없이 배가 오가는 왁자지껄한 풍경. 뱃김새들이 쉴 새 없이 손짓을 하며 승객을 태운다."
+    },
+    {
+     "line_id": "ln_02",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "백제의 마지막 희망을 짊어지고 가는 길이라, 서둘러야겠소. 지금 상황이 어떠한지 좀 더 자세히 살펴봐야겠소.",
+     "emotion": "serious",
+     "reaction": {
+      "sfx": "se_wave_soft",
+      "anim": "nod",
+      "follow_up": "주인공이 주변을 둘러보며 뱃길 상황을 살핀다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "개성부 뱃길 입구의 북적거리는 풍경을 담은 그림. 낡은 배들이 쉴 새 없이 오가고, 백성들이 뱃길을 찾아 발걸음을 재촉한다."
+     },
+     "scene_desc": "개성부 뱃길 입구, 쉴 새 없이 배가 오가는 왁자지껄한 풍경. 뱃김새들이 쉴 새 없이 손짓을 하며 승객을 태운다."
+    },
+    {
+     "line_id": "ln_03",
+     "who": "npc:merchant:방진",
+     "role_type": "npc",
+     "text": "흠, 웅진은 이미 신라와 당나라 연합군에게 함락되었고, 사비는 거의 포위 상태라 들어왔소.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "개성부 뱃길 입구의 북적거리는 풍경을 담은 그림. 낡은 배들이 쉴 새 없이 오가고, 백성들이 뱃길을 찾아 발걸음을 재촉한다."
+     },
+     "scene_desc": "개성부 뱃길 입구, 쉴 새 없이 배가 오가는 왁자지껄한 풍경. 뱃김새들이 쉴 새 없이 손짓을 하며 승객을 태운다."
+    },
+    {
+     "who": "npc:merchant:방진",
+     "role_type": "npc",
+     "emotion": "serious",
+     "text": "원군을 청하러 가는 길이지만, 길이 쉽지는 않으리다.",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "sigh",
+      "follow_up": "방진이 고개를 숙이며 안타까운 표정을 짓는다."
+     }
+    },
+    {
+     "line_id": "ln_05",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "알겠습니다. 그럼, 지금부터 뱃길을 통해 사비로 향하는 길을 개척해야겠소. 백성을 구하기 위한 마지막 길이 될지도 모르오.",
+     "emotion": "determined",
+     "reaction": {
+      "sfx": "se_drum_hit",
+      "anim": "strike_pose",
+      "follow_up": "주인공이 굳은 표정으로 뱃길을 바라본다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "개성부 뱃길 입구의 북적거리는 풍경을 담은 그림. 낡은 배들이 쉴 새 없이 오가고, 백성들이 뱃길을 찾아 발걸음을 재촉한다."
+     },
+     "scene_desc": "개성부 뱃길 입구, 쉴 새 없이 배가 오가는 왁자지껄한 풍경. 뱃김새들이 쉴 새 없이 손짓을 하며 승객을 태운다."
+    }
+   ]
+  },
+  "main:4:1": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "백제의 혼이 깃든 예술 작품을 찾아, 백성들의 마음을 위로하고 역사를 잊지 않도록 최선을 다해야겠소.",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "nod",
+       "follow_up": "주인공이 연꽃 조각을 쓰다듬으며 결의를 다진다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "해 질 녘 골목길, 연꽃 조각을 바라보는 주인공의 뒷모습. 낡은 기와집과 좁은 통로가 배경."
+      },
+      "scene_desc": "해 질 녘, 한양 경조의 좁은 골목길. 낡은 연꽃 조각이 희미한 불빛을 받으며 빛난다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "narration",
+      "role_type": "narration",
+      "text": "백제의 예술혼과 백성들을 향한 따뜻한 마음이 이어져, 역사의 불꽃은 꺼지지 않으리.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "내레이션이 부드러운 목소리로 격려의 말을 전한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "연꽃 조각에서 빛이 뿜어져 나오는 모습. 주변 배경은 부드럽게 빛난다."
+      },
+      "scene_desc": "미니게임 성공 후, 연꽃 조각에서 희미한 빛이 흘러나온다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "narration",
+      "role_type": "narration",
+      "text": "괜찮소. 백제의 역사는 꺾이지 않으니, 다시 한번 백성들의 마음을 헤아려 보는 것이오.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_wind_chime",
+       "anim": "shake_head",
+       "follow_up": "내레이션이 위로의 말을 건네며 주인공을 격려한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "어두워진 연꽃 조각을 안타깝게 바라보는 내레이션의 모습."
+      },
+      "scene_desc": "미니게임 실패 후, 연꽃 조각이 잠시 어두워진다."
+     }
+    ]
+   }
+  }
+ }
+}

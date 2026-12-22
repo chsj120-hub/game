@@ -1,0 +1,528 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "main:0:1": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "공주님의 말씀을 새겨듣겠소. 굳게 마음을 다잡고, 가야금 소리에 집중하여 제 기량을 시험해 보겠소.",
+      "emotion": "determined",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "온달이 눈을 감고 가야금 소리에 집중하며 심호흡을 한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "의림지에서 가야금 연주를 듣는 온달의 뒷모습. 붉은 노을과 고즈넉한 풍경이 어우러진 아름다운 풍경화."
+      },
+      "scene_desc": "의림지 제방 위, 저녁 노을이 붉게 물든 가운데 가야금 소리가 울려 퍼진다. 따스한 바람이 온달의 얼굴을 스친다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:평강공주",
+      "role_type": "npc",
+      "text": "훌륭하오! 온달의 진심이 가야금 소리에 담겨 울려 퍼지는 듯하오. 그 마음 그대로 굳건히 지켜내시오!",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_wave_soft",
+       "anim": "nod",
+       "follow_up": "공주가 부드럽게 미소 지으며 온달을 격려한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "가야금 연주를 마친 온달에게 격려의 미소를 보내는 공주의 모습."
+      },
+      "scene_desc": "가야금 소리가 멎자, 공주가 따뜻한 미소를 지으며 온달을 바라본다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:평강공주",
+      "role_type": "npc",
+      "text": "괜찮소. 다시 한 번 마음을 다잡고, 공주를 향한 믿음을 담아 연주해 보시오. 포기하지 않는 용기가 중요하오.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_footstep_light",
+       "anim": "nod",
+       "follow_up": "공주가 다가와 온달의 어깨를 토닥이며 용기를 북돋아 준다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "실패한 온달의 어깨를 토닥이며 격려하는 공주의 모습."
+      },
+      "scene_desc": "온달이 미니게임을 실패하자, 공주가 다가와 위로하며 격려한다."
+     }
+    ]
+   }
+  },
+  "main:1:1": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "적성비(石城碑)의 비문을 탁본하는 것은 쉽지 않겠소. 꼼꼼하게 살펴 국경 지형을 파악해야 할 것이오.",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "nod",
+       "follow_up": "온달이 비문에 시선을 고정하며 결의에 찬 표정을 짓는다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "온달이 비문에 집중하며 탁본을 준비하는 모습. 배경은 단양의 아름다운 풍경."
+      },
+      "scene_desc": "단양 적성비 앞에 맑은 하늘 아래 서 있는 온달. 비문의 글자가 햇빛에 반짝인다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:이정",
+      "role_type": "npc",
+      "text": "훌륭하오! 온달 공께서 비문의 내용을 정확히 파악하여 국경 지형을 짚어내셨소. 덕분에 신라의 방위선이 더욱 튼튼해지겠소.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "이정이 칭찬하며 온달의 어깨를 두드린다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "성공적인 탁본 후, 온달과 이정이 미소를 짓고 있는 모습."
+      },
+      "scene_desc": "탁본이 끝난 후, 이정이 만족스러운 표정으로 온달을 바라본다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:scholar:이정",
+      "role_type": "npc",
+      "text": "괜찮소. 처음부터 잘 되는 일은 없소. 다시 한번 신중하게 비문을 살펴보시오. 포기하지 않으면 반드시 성공할 것이오.",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_wind_chime",
+       "anim": "shake_head",
+       "follow_up": "이정이 격려하며 온달에게 다시 한번 비문을 보도록 권한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "온달이 풀이 죽은 표정으로 비문을 바라보는 모습. 배경은 흐린 하늘."
+      },
+      "scene_desc": "실패 후, 온달은 잠시 좌절하지만 이정의 격려에 힘을 얻는다."
+     }
+    ]
+   }
+  },
+  "main:2:1": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:official:원윤",
+     "role_type": "npc",
+     "text": "온달아, 드디어 강원감영에 도착했구려! 백성들의 고통은 직접 눈으로 보아야 마음이 움직인다는 것을 알게 되었소.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "웅장한 강원감영 옥좌를 배경으로 온달이 백성들의 모습을 바라보는 모습."
+     },
+     "scene_desc": "강원감영의 웅장한 옥좌, 백성들의 고된 숨소리가 들려오는 원주 강원감영."
+    },
+    {
+     "who": "npc:official:원윤",
+     "role_type": "npc",
+     "emotion": "serious",
+     "text": "이곳 원주 일대의 상황을 살펴봐야겠소.",
+     "reaction": {
+      "sfx": "se_paper_rustle",
+      "anim": "nod",
+      "follow_up": "원윤이 온달을 옥좌로 안내하며 주변을 둘러보게 한다."
+     }
+    },
+    {
+     "line_id": "ln_03",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "원윤 관아에서 백성들의 어려움을 직접 확인할 수 있겠습니까? 부디 제가 백성들을 돕게 해 주십시오. 그들의 땀과 노력이 헛되지 않도록.",
+     "emotion": "determined",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "nod",
+      "follow_up": "온달이 정중하게 고개를 숙여 허락을 구한다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "온달의 진지한 눈빛이 백성들의 고된 삶을 반영하는 모습."
+     },
+     "scene_desc": "온달의 눈에는 백성들의 고된 삶이 선명하게 들어온다."
+    },
+    {
+     "line_id": "ln_04",
+     "who": "npc:official:원윤",
+     "role_type": "npc",
+     "text": "좋소! 감영 밖 산골 백성들의 삶을 살펴보고, 그들의 어려움을 듣도록 하게. 특히 온달산성 근처 백성들의 이야기는 꼭 들어 보시오.",
+     "emotion": "warm",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "척박한 산골 마을의 풍경과 고된 삶을 살아가는 백성들의 모습."
+     },
+     "scene_desc": "강원감영 밖, 척박한 땅과 고된 삶이 펼쳐진 산골 백성들의 모습이 어른거린다."
+    },
+    {
+     "who": "npc:official:원윤",
+     "role_type": "npc",
+     "emotion": "warm",
+     "text": "그곳은 흉년에도 굶주림을 겪는 곳이라네.",
+     "reaction": {
+      "sfx": "se_wind_chime",
+      "anim": "nod",
+      "follow_up": "원윤이 긍정하며 온달에게 명한다."
+     }
+    },
+    {
+     "line_id": "ln_06",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "온달산성 근처 백성들의 어려움을 직접 듣고, 그들의 땀방울이 헛되지 않도록 돕겠습니다.",
+     "emotion": "determined",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "온달이 백성들을 향해 주먹을 뻗으며 굳은 결의를 다지는 모습."
+     },
+     "scene_desc": "온달의 눈빛은 백성들을 향한 따뜻한 연민으로 가득 차 있다."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "determined",
+     "text": "평강공주와 함께 그들의 이야기를 들으며 위로하고, 도움을 주겠소.",
+     "reaction": {
+      "sfx": "se_footstep_light",
+      "anim": "strike_pose",
+      "follow_up": "온달이 주먹을 꽉 쥐며 굳은 결의를 다진다."
+     }
+    }
+   ]
+  },
+  "main:2:2": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "온달산성 근처 마을에 도착했소. 흉년 때문에 백성들의 표정이 심상치 않구려. 평강공주, 이 백성들의 어려움을 함께 나누도록 하오.",
+     "emotion": "serious",
+     "reaction": {
+      "sfx": "se_footstep_light",
+      "anim": "nod",
+      "follow_up": "주인공이 주변을 둘러보며 백성들의 고통에 마음이 저린다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "주인공과 공주가 온달산성을 배경으로 백성들의 곤궁한 모습을 바라보는 모습."
+     },
+     "scene_desc": "평창 산골 마을의 초가집들이 듬성듬성 보인다. 앙상한 겨울 나무들이 삭막한 풍경을 더한다."
+    },
+    {
+     "line_id": "ln_02",
+     "who": "npc:traveler:동행인",
+     "role_type": "npc",
+     "text": "온달아, 백성들의 눈물겨운 모습에 마음이 아프구나. 우리 함께 힘을 보태어 이 어려움을 이겨낼 수 있도록 돕도록 해요.",
+     "emotion": "sad",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "shake_head",
+      "follow_up": "공주가 걱정스러운 표정으로 백성들을 향해 손을 뻗는다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "주인공과 공주가 온달산성을 배경으로 백성들의 곤궁한 모습을 바라보는 모습."
+     },
+     "scene_desc": "평창 산골 마을의 초가집들이 듬성듬성 보인다. 앙상한 겨울 나무들이 삭막한 풍경을 더한다."
+    },
+    {
+     "line_id": "ln_03",
+     "who": "npc:traveler:김첨지",
+     "role_type": "npc",
+     "text": "흐흐, 젊은 관우와 아름다운 아가씨가 오셨는구려! 허나, 지금은 맹수와 화적패 때문에 더욱 살기 힘든 때라구.",
+     "emotion": "humorous",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "주인공과 공주가 온달산성을 배경으로 백성들의 곤궁한 모습을 바라보는 모습."
+     },
+     "scene_desc": "평창 산골 마을의 초가집들이 듬성듬성 보인다. 앙상한 겨울 나무들이 삭막한 풍경을 더한다."
+    },
+    {
+     "who": "npc:traveler:김첨지",
+     "role_type": "npc",
+     "emotion": "humorous",
+     "text": "굶주린 배를 채우기도 어려울 지경이라구 말이오.",
+     "reaction": {
+      "sfx": "se_drum_hit",
+      "anim": "strike_pose",
+      "follow_up": "김첨지가 껄껄 웃으며 주인공과 공주에게 다가온다."
+     }
+    }
+   ],
+   "battle_dialogue": {
+    "intro_banter": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_bandit",
+      "role_type": "boss",
+      "text": "흥, 풋! 촌뜨기 관우와 며느리가 나타나 쓸데없는 짓을 하려나 보구려! 어서 물러가게나!",
+      "emotion": "angry",
+      "reaction": {
+       "sfx": "se_sword_draw",
+       "anim": "strike_pose",
+       "follow_up": "화적패가 비웃으며 칼을 찬다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "화적패가 칼을 휘두르며 위협하는 모습."
+      },
+      "scene_desc": "화적패들이 험악한 표정으로 주인공과 공주를 막아선다."
+     }
+    ],
+    "victory": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "나라와 백성을 위한 힘은, 어떠한 어려움도 이겨낼 수 있다는 믿음에서 나오는 법이오. 헛되지 않게 힘을 쓰겠소!",
+      "emotion": "determined",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "주인공이 칼을 든 채 힘찬 목소리로 외친다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공이 승리의 미소를 짓고 백성들을 바라보는 모습."
+      },
+      "scene_desc": "화적패들이 쓰러진 채 바닥에 널브러져 있다."
+     }
+    ],
+    "defeat": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "아직은 부족하오. 백성을 지키기 위한 힘을 더욱 단련해야겠소. 다시 일어서서 싸우겠소!",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_wave_soft",
+       "anim": "shake_head",
+       "follow_up": "주인공이 깊은 한숨을 쉬며 재정비한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공이 쓰러진 채 고통스러워하는 모습."
+      },
+      "scene_desc": "주인공은 화적패들의 공격에 고전하고 있다."
+     }
+    ]
+   }
+  },
+  "main:3:2": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "어머니께서 기다리시는 쌀을 개성부(대도시)를 거쳐 평양성으로 바로 가져다 드려야겠소.",
+     "emotion": "determined",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "온달이 짐마차를 끄는 모습, 개성부의 번화한 시장 풍경이 배경으로 펼쳐진다."
+     },
+     "scene_desc": "개성부의 붐비는 짐마차 길. 쌀 포대가 가득 실린 마차가 덜컹거린다."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "determined",
+     "text": "짐마차에 쌀을 싣고, 어머니께 닿을 수 있도록 서둘러야 하겠소.",
+     "reaction": {
+      "sfx": "se_footstep_light",
+      "anim": "nod",
+      "follow_up": "온달이 짐마차에 올라타 끄는 소를 다독이며 나아간다."
+     }
+    },
+    {
+     "line_id": "ln_03",
+     "who": "npc:merchant:김첨지",
+     "role_type": "npc",
+     "text": "에이, 온달아! 짐마차에 쌀이 워낙 많으니 조심해서 가야 한다구. 개성부 관문에서 세금 문제 생길 수도 있으니 미리 대비해야 할 거요.",
+     "emotion": "humorous",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "shake_head",
+      "follow_up": "김첨지가 껄껄 웃으며 온달에게 짐마차 안전을 강조한다."
+     },
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "온달과 김첨지가 짐마차 옆에서 이야기를 나누는 모습."
+     },
+     "scene_desc": "개성부 관문 앞에서 김첨지가 온달에게 조언을 건넨다."
+    },
+    {
+     "line_id": "ln_04",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "김첨지 어른 말씀 잘 새겨듣겠소. 관문에서 세금 문제 발생하면, 융통성을 발휘하여 해결해 보겠소.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "온달의 결의에 찬 표정과 짐마차, 멀리 보이는 평양성의 풍경."
+     },
+     "scene_desc": "온달은 김첨지의 조언에 따라 짐마차를 끌며 관문과 어머니를 생각한다."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "serious",
+     "text": "어머니께 쌀을 드리는 것이 급선무이니까요.",
+     "reaction": {
+      "sfx": "se_paper_rustle",
+      "anim": "nod",
+      "follow_up": "온달이 김첨지의 말을 새기며 짐마차를 다시 끄기 시작한다."
+     }
+    }
+   ],
+   "deliver_dialogue": {
+    "on_hand_over": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "어머니, 제가 챙겨온 쌀을 드렸습니다요. 부족한 쌀이지만, 어머니께서 겨울을 따뜻하게 보내셨으면 좋겠소.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_wave_soft",
+       "anim": "nod",
+       "follow_up": "온달이 어머니께 쌀 포대를 건네며 정성을 다한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "어머니와 온달의 따뜻한 포옹."
+      },
+      "scene_desc": "온달의 어머니가 눈물을 글썽이며 쌀을 받는다."
+     }
+    ],
+    "on_complete": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:traveler:길손",
+      "role_type": "npc",
+      "text": "달아, 네가 이렇게 쌀을 가져다주니 어머니는 정말 고맙구나. 네 몫은 잊지 않고, 튼튼하게 자라주렴 말이오.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "gasp",
+       "follow_up": "어머니는 눈물을 훔치며 온달을 따뜻하게 맞이한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "어머니의 따뜻한 눈빛과 온달의 훈훈한 미소."
+      },
+      "scene_desc": "어머니의 눈물과 따뜻한 미소가 온달을 감싼다."
+     }
+    ]
+   }
+  },
+  "main:4:1": {
+   "battle_dialogue": {
+    "intro_banter": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_yeokcheon_disciple",
+      "role_type": "boss",
+      "text": "흐! 온달! 네 놈의 어리석음 때문에 이곳까지 몰려왔지! 이제 그 솜씨, 똑똑히 보여주마!",
+      "emotion": "angry",
+      "reaction": {
+       "sfx": "se_sword_draw",
+       "anim": "strike_pose",
+       "follow_up": "적 제자가 비웃으며 칼을 벼른다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "위풍당당한 적 제자가 칼을 휘두르며 주인공을 도발하는 모습"
+      },
+      "scene_desc": "적진 깊숙한 곳, 횃불이 타오르는 가운데 긴장감이 감돈다."
+     }
+    ],
+    "victory": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "흐음, 생각보다 만만치 않구려. 평강공주와의 약속, 포기할 수 없소!",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "주인공이 숨을 고르며 다음 전투를 준비한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "승리했지만 지친 표정의 주인공이 밤하늘을 바라본다."
+      },
+      "scene_desc": "전투가 끝난 후, 상처 입은 주인공이 굳은 의지를 다진다."
+     }
+    ],
+    "defeat": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_yeokcheon_disciple",
+      "role_type": "boss",
+      "text": "크하! 어리석은 놈! 네 놈의 노력은 여기까지다!",
+      "emotion": "angry",
+      "reaction": {
+       "sfx": "se_sword_clash",
+       "anim": "shake_head",
+       "follow_up": "적 제자가 조롱하며 덧붙인다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "패배한 주인공이 고개를 떨군 채 어둠 속으로 사라진다."
+      },
+      "scene_desc": "패배 후, 어둠 속에서 주인공의 실망감이 느껴진다."
+     }
+    ]
+   }
+  }
+ }
+}

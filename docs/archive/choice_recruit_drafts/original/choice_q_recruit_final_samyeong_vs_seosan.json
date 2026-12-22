@@ -1,0 +1,177 @@
+{
+  "event": "q_recruit_final_samyeong_vs_seosan",
+  "stage_node": "묘향·해인 산문(호국 성승 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_samyeong",
+      "role_type": "companion",
+      "text": "담판과 결계로 백성을 지켜 내는 원력이 난세를 넘기오.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_chime_bell",
+        "anim": "strike_pose",
+        "follow_up": "사명대사가 가사를 정돈한다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "사명대사"
+      },
+      "scene_desc": "산문",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_seosan",
+      "role_type": "companion",
+      "text": "팔도 승병을 하나로 묶는 큰 뜻이 있어야 산사가 흔들리지 않소.",
+      "emotion": "warm",
+      "reaction": {
+        "sfx": "se_drum_hit",
+        "anim": "nod",
+        "follow_up": "서산대사가 선다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "서산대사"
+      },
+      "scene_desc": "마당",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 큰 스승의 뜻이 모두 깊지만, 오늘은 한 분과 먼저 길을 열겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "미선택 측은 산사 전승으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "주인공"
+      },
+      "scene_desc": "산문",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "고을과 백성의 평안을 빌며 한 분을 모시겠습니다.",
+        "eosa": "호국의 큰 뜻 중 먼저 받들 인연을 고르겠소.",
+        "dosa": "결계든 격문이든 맑은 쪽으로 가 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_samyeong",
+      "text": "사명대사와 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_samyeong",
+        "rumor": "서산대사의 팔도 격문이 북방에 남는다",
+        "flag": "choice_recruit_samyeong"
+      },
+      "result": "사명대사를 영입하고, 서산대사는 북방 전승으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_samyeong",
+          "role_type": "companion",
+          "text": "좋소, 함께 나아갑시다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "사명대사 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "사명대사"
+          },
+          "scene_desc": "산문",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_seosan",
+          "role_type": "companion",
+          "text": "격문은 남겨 두었소.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "nod",
+            "follow_up": "서산대사 배웅."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "서산대사"
+          },
+          "scene_desc": "마당",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(해인사)",
+      "fail_path": "바람이 불어도 법당에서 정비한다."
+    },
+    {
+      "id": "c_pick_seosan",
+      "text": "서산대사와 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_seosan",
+        "rumor": "사명대사의 금란가사 일화가 남도에 남는다",
+        "flag": "choice_recruit_seosan"
+      },
+      "result": "서산대사를 영입하고, 사명대사는 남도 일화로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_seosan",
+          "role_type": "companion",
+          "text": "잘 고르셨소, 길을 지키겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "nod",
+            "follow_up": "서산대사 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "서산대사"
+          },
+          "scene_desc": "산문",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_samyeong",
+          "role_type": "companion",
+          "text": "일화는 잊지 마시오.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "사명대사 인사."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "사명대사"
+          },
+          "scene_desc": "산문",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(묘향산 보현사)",
+      "fail_path": "안개가 짙어도 등불을 따른다."
+    }
+  ],
+  "summary_table": "c_pick_samyeong(영입 cp_samyeong, cp_seosan 소문) | c_pick_seosan(영입 cp_seosan, cp_samyeong 소문)"
+}

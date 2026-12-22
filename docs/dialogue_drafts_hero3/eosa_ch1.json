@@ -1,0 +1,401 @@
+{
+  "event": "ev_main_eosa",
+  "chapter": 1,
+  "opening_dialogue": {
+    "bg": "ND_02_TOWN_JINWIHYEONCHISOPYEONGTAEK",
+    "cast": [
+      "hero",
+      "npc:official:진위 아전"
+    ],
+    "title": "박문수 — 진위현에서 시작하는 암행의 길",
+    "goal_note": "진위현에서 행장·장터·요리·채집을 익힌 뒤 북쪽 수원화성 관아로 올라가 공사 장부를 확인하자.",
+    "lines": [
+      {
+        "who": "npc:official:진위 아전",
+        "text": "박 나리, 진위현 치소까지 오시느라 고생이 많으십니다. 그런데 요사이 북쪽 수원화성 쪽으로 가는 곡식 짐 숫자가 자꾸 비옵니다.",
+        "emotion": "serious",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        },
+        "scene_desc": "경기 남부 진위현 작은 관아 마당. 아전이 낡은 곡식 장부를 펼치며 박문수에게 걱정스레 보고한다.",
+        "illust": {
+          "needed": true,
+          "illust_id": "ill_hero3_eosa_hwaseong_ledger",
+          "illust_prompt": "진위현 작은 관아 앞마당에서 곡식 장부를 펼쳐 살피는 젊은 선비 박문수와 걱정스러운 아전"
+        }
+      },
+      {
+        "who": "hero@think",
+        "text": "음, 고을 백성들이 피땀으로 낸 곡식이 길에서 샌다면 가벼이 넘길 일이 아니오. 나도 그냥 지나칠 수 없구려.",
+        "emotion": "serious",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        },
+        "scene_desc": "박문수가 장부 귀퉁이의 붉은 표시를 손가락으로 짚으며 미간을 좁힌다."
+      },
+      {
+        "who": "npc:official:진위 아전",
+        "text": "화성 공사가 커지며 숫자를 맞추기 어렵다는 말만 들립니다. 소인은 작은 고을 아전이라 더 캐묻기 어렵습니다.",
+        "emotion": "sad",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "shake_head"
+        },
+        "scene_desc": "아전이 난처한 표정으로 주변 눈치를 살피며 한숨을 내쉰다."
+      },
+      {
+        "who": "hero@resolve",
+        "text": "염려 마시오. 아직 큰 벼슬은 없어도 백성의 땀이 헛되이 새는 꼴은 두고 보지 않겠소. 내가 직접 화성으로 올라가 보겠소.",
+        "emotion": "determined",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "strike_pose"
+        },
+        "scene_desc": "박문수가 낡은 장부를 품에 단정히 넣고 맑은 눈으로 북쪽 길을 바라본다."
+      },
+      {
+        "who": "npc:official:진위 아전",
+        "text": "수원화성까지는 북쪽으로 이십 리 길입니다. 출발 전에 행장을 차려입고 장터와 주막에서 노자와 양식을 단단히 챙기십시오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod"
+        },
+        "scene_desc": "아전이 북쪽 큰길 방향을 가리키며 정중히 허리를 숙인다."
+      },
+      {
+        "who": "hero@serious",
+        "text": "고맙소. 먼저 봇짐 속 목검·천릭·짚신을 갖추고, 진위현 장터와 들판 사정을 익힌 뒤 화성으로 떠나겠소.",
+        "emotion": "serious",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "[배낭]을 열어 목검·천릭·짚신을 착용해 보세요."
+        },
+        "scene_desc": "박문수가 옷깃을 여미고 진위현 5일장 거리로 나선다."
+      }
+    ]
+  },
+  "stages": [
+    {
+      "node": "ND_02_CITY_SUWONHWASEONG",
+      "action": "talk",
+      "who": "npc:official:화성 서리",
+      "text": "화성행궁 앞. 성곽 공사 장부를 대조하던 박문수는 쌀과 석재 수량이 맞지 않는 곳을 짚어 낸다. 서리는 땀을 닦으며 '용주사 쪽 부역 명부에 답이 있을 것'이라 귀띔한다.",
+      "illust": {
+        "needed": true,
+        "illust_id": "ill_hero3_eosa_hwaseong_ledger"
+      },
+      "dialogue": {
+        "bg": "res://assets/scenes/facility/gwana.png",
+        "cast": [
+          "hero",
+          "npc:official:화성 서리"
+        ],
+        "lines": [
+          {
+            "who": "hero@think",
+            "text": "서리, 이 공사 장부를 대조해 보니 창고에서 나간 쌀과 석재 수량이 실제 기록과 크게 어긋나 있구려.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            },
+            "scene_desc": "수원 화성 성곽 아래 관아 마루에서 박문수가 두 권의 공사 장부를 펼쳐 꼼꼼히 대조한다."
+          },
+          {
+            "who": "npc:official:화성 서리",
+            "text": "아이고, 나리께서 그 빈틈을 단번에 짚어 내실 줄은 몰랐습니다. 실은 소인도 숫자가 틀려 늘 불안했습니다.",
+            "emotion": "surprised",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "gasp"
+            },
+            "scene_desc": "화성 서리가 깜짝 놀라 소매로 이마의 식은땀을 훔치며 주위를 둘러본다."
+          },
+          {
+            "who": "hero@serious",
+            "text": "공사에 쓰일 쌀과 돌은 모두 백성의 땀에서 나온 것이오. 빈 수량이 어디로 새었는지 바른대로 말하시오.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_drum_soft",
+              "anim": "strike_pose"
+            },
+            "scene_desc": "박문수가 장부의 먹물 자국을 손가락으로 짚으며 단호한 눈빛으로 서리를 바라본다."
+          },
+          {
+            "who": "npc:official:화성 서리",
+            "text": "송구합니다만, 소인은 위에서 내려온 숫자만 옮겨 적을 뿐입니다. 함부로 입을 열면 자리가 위태롭습니다.",
+            "emotion": "sad",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "sigh"
+            },
+            "scene_desc": "서리가 목소리를 한껏 낮추어 박문수 쪽으로 몸을 기울인다."
+          },
+          {
+            "who": "npc:official:화성 서리",
+            "text": "다만 용주사 쪽에 보관된 부역 명부를 꼭 살펴보십시오. 일꾼들의 진짜 기록은 거기에 남아 있을 것입니다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            },
+            "scene_desc": "서리가 아무도 듣지 않는지 문밖을 확인한 뒤 조심스럽게 용주사 쪽을 가리킨다."
+          },
+          {
+            "who": "hero@resolve",
+            "text": "어려운 귀띔을 해 주어 고맙소. 나라의 법도를 바로 세우기 위해 당장 용주사로 가서 명부를 확인하겠소.",
+            "emotion": "determined",
+            "reaction": {
+              "sfx": "se_footstep_light",
+              "anim": "nod",
+              "follow_up": "남쪽 용주사로 향해 부역 명부를 확인하세요."
+            },
+            "scene_desc": "박문수가 장부를 단정히 접어 품에 넣고 일어선다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "eosa_c1_strict",
+            "text": "원칙대로 서리에게 증언 서명을 받는다",
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": [
+                "eosa_ch1_signed"
+              ],
+              "reputation": 15,
+              "note": "화성 서리의 증언 서명을 확보해 장부의 신빙성을 높였다."
+            },
+            "result": "서리가 떨리는 손으로 서명했고, 명성과 원칙의 뜻이 쌓였다.",
+            "result_lines": [
+              {
+                "who": "hero@serious",
+                "text": "뒤탈이 없도록 오늘 본 수량만이라도 사실대로 적고 도장을 찍어 두시오.",
+                "emotion": "serious",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              },
+              {
+                "who": "npc:official:화성 서리",
+                "text": "예… 나리께서 끝까지 밝혀 주시리라 믿고 이름을 남기겠습니다.",
+                "emotion": "determined",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ]
+          },
+          {
+            "id": "eosa_c1_mercy",
+            "text": "서리의 처지를 헤아려 비밀을 지켜 준다",
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": [
+                "eosa_ch1_spared"
+              ],
+              "money": 40,
+              "note": "화성 서리를 배려했고 서리가 노자 40냥을 몰래 챙겨 주었다."
+            },
+            "result": "서리가 깊이 고마워하며 작은 노자 40냥을 건넸다.",
+            "result_lines": [
+              {
+                "who": "hero@warm",
+                "text": "그대 이름은 꺼내지 않겠소. 몸조심하고, 난 그저 진실만 찾으러 가겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              },
+              {
+                "who": "npc:official:화성 서리",
+                "text": "감사합니다, 나리. 가는 길 국밥 값이라도 보태십시오.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node": "ND_02_TEMPLE_YONGJUSA",
+      "action": "talk",
+      "who": "npc:monk:용주사 노승",
+      "text": "용주사 부역 명부에서 이름이 지워진 일꾼들을 찾아낸다. 노승은 '한양 승정원으로 가라'며, 마침 길을 잘 아는 역졸(마부)을 길벗으로 소개해 준다.",
+      "effects": {
+        "knowledge_xp": {
+          "yu": 30
+        },
+        "recruit": [
+          "cp_c43"
+        ]
+      },
+      "dialogue": {
+        "bg": "res://assets/scenes/facility/temple.png",
+        "cast": [
+          "hero",
+          "npc:monk:용주사 노승",
+          "cp_c43"
+        ],
+        "lines": [
+          {
+            "who": "npc:monk:용주사 노승",
+            "text": "바람결에 발걸음이 들리더니 귀한 손님이 오셨군요. 찾으시는 성곽 공사의 부역 명부가 바로 이 책이지요.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_wind_chime",
+              "anim": "nod"
+            },
+            "scene_desc": "고요한 용주사 법당 마루에 앉은 노승이 오래된 궤짝에서 낡은 부역 명부를 꺼내 건넨다."
+          },
+          {
+            "who": "hero@surprise",
+            "text": "아니, 이쪽 줄을 보시오! 공사에 나와 일한 백성들의 이름이 먹물로 지워지고 덧씌워져 있구려.",
+            "emotion": "surprised",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "gasp"
+            },
+            "scene_desc": "박문수가 한지를 넘기다 먹으로 검게 지워진 자국들을 발견하고 눈썹을 치켜올린다."
+          },
+          {
+            "who": "npc:monk:용주사 노승",
+            "text": "일꾼들은 땀 흘려 돌을 날랐지만 정작 품삯을 받지 못했어요. 이름은 지워져도 억울한 흔적은 남는 법이지요.",
+            "emotion": "sad",
+            "reaction": {
+              "sfx": "se_wind_chime",
+              "anim": "sigh"
+            },
+            "scene_desc": "노승이 염주를 천천히 굴리며 처마 끝 풍경 소리를 듣듯 나직이 한숨을 내쉰다."
+          },
+          {
+            "who": "hero@serious",
+            "text": "이건 아래 서리가 혼자 꾸밀 일이 아니오. 위에서 힘 있는 이가 직접 장부에 손을 댄 흔적이 역력하구려.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            },
+            "scene_desc": "박문수가 종이를 햇빛에 비추어 보며 굳은 표정을 짓는다."
+          },
+          {
+            "who": "npc:monk:용주사 노승",
+            "text": "이 고을 안에서는 진실이 묻히기 쉬우니 한양 승정원으로 가세요. 마침 한양 길을 훤히 아는 역졸이 함께 모셔 드릴 거예요.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            },
+            "scene_desc": "노승이 보자기에 싼 명부를 건네며 옆에 서 있던 듬직한 역졸을 가리킨다."
+          },
+          {
+            "who": "cp_c43",
+            "text": "나리, 소인이 한양까지 지름길과 험한 고개를 앞장서 살피겠습니다! 언제든 떠나실 때 불러 주십시오.",
+            "emotion": "determined",
+            "reaction": {
+              "sfx": "se_footstep_light",
+              "anim": "strike_pose",
+              "follow_up": "역졸(마부)이 첫 길벗으로 합류했습니다!"
+            },
+            "scene_desc": "역졸이 행장을 고쳐 메며 든든하게 인사한다."
+          }
+        ]
+      }
+    },
+    {
+      "node": "ND_02_CITY_HANYANGGYEONGJO",
+      "action": "talk",
+      "who": "npc:official:승정원 승지",
+      "text": "한양 승정원. 승지가 비밀 봉서를 건넨다. '남쪽 고을의 장부가 어지럽다. 암행하여 사정을 살피라.' 박문수는 마패를 받아 들고 남행길에 오른다.",
+      "effects": {
+        "flag": [
+          "eosa_bongseo"
+        ]
+      },
+      "dialogue": {
+        "bg": "res://assets/scenes/facility/gwana.png",
+        "cast": [
+          "hero",
+          "npc:official:승정원 승지"
+        ],
+        "lines": [
+          {
+            "who": "npc:official:승정원 승지",
+            "text": "박 나리께서 가져오신 부역 명부를 자세히 살폈습니다. 화성만의 문제가 아니라 남쪽 여러 고을의 장부도 어지럽습니다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            },
+            "scene_desc": "한양 궁궐 승정원 집무실에서 승지가 용주사 부역 명부를 훑어보고 엄숙히 고개를 든다."
+          },
+          {
+            "who": "hero@sad",
+            "text": "장부가 흐트러지면 그 피해는 고스란히 힘없는 백성에게 돌아가는 법이오. 나라의 기강이 심히 걱정되는구려.",
+            "emotion": "sad",
+            "reaction": {
+              "sfx": "se_drum_soft",
+              "anim": "sigh"
+            },
+            "scene_desc": "박문수가 무거운 표정으로 주먹을 쥐며 남쪽 백성들의 처지를 떠올린다."
+          },
+          {
+            "who": "npc:official:승정원 승지",
+            "text": "이에 비밀 봉서와 마패를 내립니다. 신분을 숨긴 채 암행하여 남쪽 고을의 어지러운 사정을 낱낱이 살펴 주십시오.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod"
+            },
+            "scene_desc": "승지가 붉은 도장이 찍힌 비밀 봉서와 마패를 상 위에 가지런히 올려놓는다."
+          },
+          {
+            "who": "hero@serious",
+            "text": "임금님의 뜻과 이 마패의 무게를 결코 가벼이 여기지 않겠소. 법도를 어지럽히는 자들을 반드시 가려내겠소.",
+            "emotion": "determined",
+            "reaction": {
+              "sfx": "se_drum_soft",
+              "anim": "strike_pose"
+            },
+            "scene_desc": "박문수가 두 손으로 비밀 봉서와 마패를 공손히 받아 든다."
+          },
+          {
+            "who": "npc:official:승정원 승지",
+            "text": "남쪽으로 내려가는 길에는 눈과 귀가 많을 것입니다. 부디 몸조심하시고 흔들림 없이 바른 보고를 올려 주십시오.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod"
+            },
+            "scene_desc": "승지가 창밖의 먼 남쪽 하늘을 바라보며 마지막 당부를 전한다."
+          },
+          {
+            "who": "hero@resolve",
+            "text": "염려 마시오, 승지. 이제 남행길에 올라 백성의 어려움을 살피고 어지러운 장부를 바로잡고 돌아오겠소.",
+            "emotion": "determined",
+            "reaction": {
+              "sfx": "se_footstep_light",
+              "anim": "nod",
+              "follow_up": "2장 「남행길」이 준비되었습니다."
+            },
+            "scene_desc": "박문수가 낡은 갓을 고쳐 쓰고 마패를 품속 깊이 감춘다."
+          }
+        ]
+      }
+    }
+  ]
+}

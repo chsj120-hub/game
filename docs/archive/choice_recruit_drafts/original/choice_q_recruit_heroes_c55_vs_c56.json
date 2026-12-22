@@ -1,0 +1,177 @@
+{
+  "event": "q_recruit_heroes_c55_vs_c56",
+  "stage_node": "남원 관아 마당(절개·어사 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_c55",
+      "role_type": "companion",
+      "text": "옥중에서도 꺾이지 않는 절개와 당찬 기개가 있어야 백성의 자존이 서오.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_chime_bell",
+        "anim": "nod",
+        "follow_up": "성춘향이 마당에 선다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "관아 뜰의 성춘향"
+      },
+      "scene_desc": "남원",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_c56",
+      "role_type": "companion",
+      "text": "어사의 마패와 법도로 숨은 비리를 가려 내는 일 또한 고을을 살리는 길이오.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_drum_hit",
+        "anim": "strike_pose",
+        "follow_up": "이몽룡이 마패를 살핀다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "문루 앞의 이몽룡"
+      },
+      "scene_desc": "남원",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 분의 뜻이 모두 깊지만, 이번 여정에서는 한 분과 먼저 뜻을 맞추겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "미선택 측은 남원 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "주인공"
+      },
+      "scene_desc": "관아 마당",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "억울한 백성이 없도록 두 분의 뜻을 새기고 한 분과 가겠습니다.",
+        "eosa": "절개와 법도 중 먼저 받들 인연을 가려 한 분을 택하겠소.",
+        "dosa": "마패든 기개든 통쾌하게 풀릴 쪽으로 가 봅시다!"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_chunhyang_c55",
+      "text": "성춘향과 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c55",
+        "rumor": "이몽룡의 봉고파직 풍문이 삼남에 전해진다",
+        "flag": "choice_recruit_c55"
+      },
+      "result": "성춘향을 영입하고, 이몽룡은 삼남 풍문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c55",
+          "role_type": "companion",
+          "text": "고맙소! 흔들리지 않는 마음으로 함께하겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "성춘향 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "성춘향"
+          },
+          "scene_desc": "마당",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c56",
+          "role_type": "companion",
+          "text": "삼남 소식은 남겨 두었으니 부디 평안하시오.",
+          "emotion": "neutral",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "이몽룡 배웅."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "이몽룡"
+          },
+          "scene_desc": "문루",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(전주 전라감영)",
+      "fail_path": "관아 문이 닫혀도 장터 어른의 도움으로 안전하게 이동한다."
+    },
+    {
+      "id": "c_pick_mongryong_c56",
+      "text": "이몽룡과 길을 연다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_c56",
+        "rumor": "성춘향의 옥중 절개 이야기가 고을에 남는다",
+        "flag": "choice_recruit_c56"
+      },
+      "result": "이몽룡을 영입하고, 성춘향은 고을 이야기로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_c56",
+          "role_type": "companion",
+          "text": "잘 고르셨소! 불의를 살피는 길로 함께 갑시다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "nod",
+            "follow_up": "이몽룡 합류."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "이몽룡"
+          },
+          "scene_desc": "마당",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_c55",
+          "role_type": "companion",
+          "text": "고을의 이야기는 지켜 둘 테니 힘내시오.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "성춘향 인사."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "성춘향"
+          },
+          "scene_desc": "뜰",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(남원도호부)",
+      "fail_path": "기별이 늦어져도 역참에서 재정비 후 이어 간다."
+    }
+  ],
+  "summary_table": "c_pick_chunhyang_c55(영입 cp_c55, cp_c56 소문) | c_pick_mongryong_c56(영입 cp_c56, cp_c55 소문)"
+}

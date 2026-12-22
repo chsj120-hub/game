@@ -1,0 +1,112 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "main:3:0": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "동해의 지도를 꼼꼼히 살펴보고, 옛 선인들의 항해 기록을 따라가 보겠소. 어민들의 이야기도 놓치지 않도록 주의해야겠소!",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "nod",
+       "follow_up": "주인공이 지도를 펼쳐 들고, 고갯 숙여 기록을 확인한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공이 낡은 지도를 펼쳐 들고 고심하는 모습."
+      },
+      "scene_desc": "낡은 어촌의 좁은 골목길, 빗방울이 잦아드는 오후."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:fisher:동해 어민",
+      "role_type": "npc",
+      "text": "오, 용복이! 네 덕분에 잊고 지냈던 옛 지혜를 다시 깨달은 것 같구려. 뱃길에 복이 깃들었소!",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "어민이 주인공의 어깨를 두드리며 미소 짓구려."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "어민과 주인공이 함께 붉은 노을을 바라보는 모습."
+      },
+      "scene_desc": "해 질 녘, 붉게 물든 동해 바다를 배경으로."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:fisher:동해 어민",
+      "role_type": "npc",
+      "text": "괜찮소이다, 용복이. 옛 지도는 찾기 어려우니, 조금만 더 주의 깊게 살펴보면 분명히 해답을 찾을 수 있을 것이오.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_wave_soft",
+       "anim": "shake_head",
+       "follow_up": "어민이 주인공의 어깨를 다독이며 격려하오이다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공이 실망한 표정을 짓고, 어민이 다독이는 모습."
+      },
+      "scene_desc": "잔잔한 파도가 해안가에 부딪히는 소리가 들린다."
+     }
+    ]
+   }
+  },
+  "main:3:1": {
+   "deliver_dialogue": {
+    "on_hand_over": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "이 보급 물자가 작은 보탬이 되길 바랍니다. 서로를 지키는 약속은 말로만 하는 게 아니라, 끝까지 발로 뛰며 지키는 것이지요!",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_wave_soft",
+       "anim": "nod",
+       "follow_up": "주인공이 물품을 건네며 울릉도와 독도의 미래를 다짐한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "빗방울이 맺힌 울릉도 초소 풍경과 주인공이 물품을 건네는 모습."
+      },
+      "scene_desc": "울릉도 초소, 궂은 날씨에도 굳건히 서 있는 어민들의 모습이 눈에 띈다. illust_prompt: 빗방울이 맺힌 울릉도 초소 풍경과 주인공이 물품을 건네는 모습."
+     }
+    ],
+    "on_complete": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:fisher:동해 어민",
+      "role_type": "npc",
+      "text": "진심으로 고맙소! 덕분에 힘내어 이 땅을 더욱 굳건히 지키겠소. 부디 건강하시구려!",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "shake_head",
+       "follow_up": "어민이 감사의 인사를 전하며 굳은 결의를 다진다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "어민의 굳은 결의가 담긴 눈빛을 클로즈업한 모습."
+      },
+      "scene_desc": "어민의 눈빛에서 울릉도와 독도에 대한 뜨거운 애국심이 느껴진다. illust_prompt: 어민의 굳은 결의가 담긴 눈빛을 클로즈업한 모습."
+     }
+    ]
+   }
+  }
+ }
+}

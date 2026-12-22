@@ -1,0 +1,963 @@
+extends Control
+## 메인 씬 — 완전판 11.3 CanvasLayer 분리:
+##   상단 월드/전투 뷰어: SubViewportContainer(1920×720) > SubViewport > FieldView | BattleView
+##   하단 대시보드 HUD : CanvasLayer(layer 1) > Dashboard(1920×360)
+##   모달 오버레이     : CanvasLayer(layer 5) > MapModal · 메뉴/시설 모달 · 도착 분기 · 필드 미니게임
+## 시설 모달은 상태 머신(CLOSED→FACILITY_LIST→FACILITY→ACTION)으로 동작한다.
+
+enum FacState { CLOSED, FACILITY_LIST, FACILITY, ACTION }
+enum GameMode { TITLE, FIELD, CITY, BATTLE, DIALOGUE, MINIGAME }
+signal mode_changed(new_mode: int)
+
+const TOP := Vector2(1920, 720)
+
+var top_vp: SubViewport
+var field: FieldView
+var battle: BattleView
+var hud: CanvasLayer
+var dash: Dashboard
+var overlay: CanvasLayer
+var map_modal: MapModal
+var menu: PanelContainer
+var menu_title: Label
+var menu_list: VBoxContainer
+var mg_host: Control
+var traveler: TravelController
+var fac_state: int = FacState.CLOSED
+var fac_current: String = ""
+var game_mode: int = GameMode.TITLE
+var in_battle := false
+var tut_pointer: TutorialPointer
+var tut_panel: PanelContainer
+var tut_title: Label
+var tut_body: Label
+var tut_next: Button
+var tut_close: Button
+var dlg: DialogueView = null   ## 재생 중인 대화(없으면 null)
+var title_active := false     ## [H8] 시작 화면이 떠 있는 동안 HUD·단축키 막음
+var city: CityView             ## 거점 화면(세일링 에라식 — 왼쪽 시설 메뉴, 시설마다 배경·사람이 바뀜)
+var toast_overlay: ToastOverlay
+var craft_place: String = ""  ## 마지막으로 제작을 연 곳
+var discovery_modal: DiscoveryCardModal
+var grid_modal: GridInventoryModal
+var ledger_modal: TradeLedgerModal
+var expedition_modal: ExpeditionModal
+var barracks_modal: ExpeditionModal
+var codex_quest_modal: CodexQuestModal
+var journal_modal: QuestJournalModal
+var board_modal: QuestBoardModal
+var title_view: TitleView
+var intro_view: IntroView
+var opening_seq: OpeningSequence
+var camp_view: CampView
+var map_button: Button        ## 하단 창 오른쪽 끝의 큰 [지도] 버튼
+var top_box: SubViewportContainer
+
+
+func _ready() -> void:
+	var svc := SubViewportContainer.new()
+	svc.position = Vector2.ZERO
+	svc.size = TOP
+	svc.stretch = true
+	add_child(svc)
+	top_box = svc
+	top_vp = SubViewport.new()
+	top_vp.size = Vector2i(TOP)
+	top_vp.handle_input_locally = true
+	svc.add_child(top_vp)
+	field = FieldView.new()
+	top_vp.add_child(field)
+	field.size = TOP
+	battle = BattleView.new()
+	top_vp.add_child(battle)
+	battle.size = TOP
+	battle.hide()
+	battle.visibility_changed.connect(_layout_for_battle)
+	hud = CanvasLayer.new()
+	hud.layer = 1
+	add_child(hud)
+	dash = Dashboard.new()
+	dash.position = Vector2(0, TOP.y)
+	dash.size = Vector2(1920, 360)
+	hud.add_child(dash)
+	overlay = CanvasLayer.new()
+	overlay.layer = 5
+	add_child(overlay)
+	mg_host = Control.new()
+	mg_host.position = Vector2.ZERO
+	mg_host.size = TOP
+	mg_host.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(mg_host)
+	# 거점 화면이 나중에 추가되므로, 미니게임을 열 때마다 맨 위로(안 그러면 도시에서 가려짐)
+	mg_host.child_entered_tree.connect(func(_c): mg_host.move_to_front.call_deferred())
+	city = CityView.new()
+	city.main = self
+	overlay.add_child(city)  # 메뉴·지도·대화보다 아래
+	_build_map_button()
+	camp_view = CampView.new(self)
+	overlay.add_child(camp_view)  # 지도 버튼·거점 위, 메뉴·대화 아래
+	_build_menu()
+	discovery_modal = DiscoveryCardModal.new()
+	overlay.add_child(discovery_modal)
+	discovery_modal.resolved.connect(_resolve_her)
+	grid_modal = GridInventoryModal.new()
+	overlay.add_child(grid_modal)
+	ledger_modal = TradeLedgerModal.new()
+	overlay.add_child(ledger_modal)
+	expedition_modal = ExpeditionModal.new()  # 동료창(정보)
+	expedition_modal.mode = "info"
+	overlay.add_child(expedition_modal)
+	barracks_modal = ExpeditionModal.new()  # 막사창(편성·파견)
+	barracks_modal.mode = "barracks"
+	overlay.add_child(barracks_modal)
+	expedition_modal.open_barracks_requested.connect(_open_barracks)
+	codex_quest_modal = CodexQuestModal.new()
+	overlay.add_child(codex_quest_modal)
+	codex_quest_modal.track_on_map.connect(func(nid): map_modal.focus_node(nid))
+	codex_quest_modal.start_instance_requested.connect(_start_instance)
+	codex_quest_modal.start_hidden_boss_requested.connect(_start_hidden_boss)
+	board_modal = QuestBoardModal.new()
+	overlay.add_child(board_modal)
+	journal_modal = QuestJournalModal.new()
+	overlay.add_child(journal_modal)
+	journal_modal.track_on_map.connect(func(nid): map_modal.focus_node(nid))
+	journal_modal.start_instance_requested.connect(_start_instance)
+	journal_modal.start_hidden_boss_requested.connect(_start_hidden_boss)
+	journal_modal.open_board_requested.connect(func():
+		journal_modal.close()
+		codex_quest_modal.open_quests("avail"))
+	title_view = TitleView.new()
+	overlay.add_child(title_view)
+	title_view.continue_pressed.connect(_continue_game)
+	title_view.new_game_pressed.connect(_new_game_with_intro)
+	title_view.intro_pressed.connect(_watch_intro)
+	title_view.ngplus_pressed.connect(func(): _open_ngplus_setup())
+	title_view.settings_pressed.connect(_open_settings.bind(true))
+	title_view.help_pressed.connect(_open_help.bind(true))
+	map_modal = MapModal.new()
+	map_modal.size = Vector2(1920, 1080)
+	overlay.add_child(map_modal)
+	toast_overlay = ToastOverlay.new()
+	overlay.add_child(toast_overlay)
+	intro_view = IntroView.new()
+	overlay.add_child(intro_view)
+	opening_seq = OpeningSequence.new()
+	overlay.add_child(opening_seq)
+	traveler = TravelController.new()
+	add_child(traveler)
+	field.traveler = traveler
+	field.covers = [city, map_modal]  # [P4] 거점 화면·지도가 덮으면 들판 리드로우 멈춤
+	map_modal.traveler = traveler
+	traveler.arrived.connect(_on_arrived)
+	traveler.encounter.connect(_on_encounter)
+	traveler.stopped.connect(_on_stopped)
+	map_modal.travel_requested.connect(_start_travel)
+	map_modal.fast_travel_requested.connect(_fast_travel)
+	map_modal.free_travel_requested.connect(_start_free_travel)
+	traveler.arrived_field.connect(func(_p): _pump_dialogue())
+	dash.command.connect(_on_command)
+	battle.battle_finished.connect(_on_battle_finished)
+	GameState.rank_up.connect(func(_r): field.queue_redraw())
+	GameState.log_message.connect(_on_toast_log)
+	_build_tutorial_panel()
+	GameState.stats_changed.connect(_queue_tutorial)
+	GameState.dialogue_requested.connect(_pump_dialogue)
+	GameState.cutscene_requested.connect(func(clips: Array, once: String): IntroView.cutscene(clips, once))
+	Settings.changed.connect(func(_k): _refresh_tutorial())
+	_title_screen()
+
+
+## 전투 중에는 전투 화면이 아래 창 자리까지 전부 쓴다(명령창이 전투 화면 안에 있음)
+func _layout_for_battle() -> void:
+	var on := battle.visible
+	top_box.size = Vector2(TOP.x, 1080.0 if on else TOP.y)
+	if dash:
+		dash.visible = not on
+
+
+## 지도는 수시로 부르므로 도시·이동 화면 어디서나 같은 자리(하단 창 오른쪽 끝)에 크게 둔다
+func _build_map_button() -> void:
+	map_button = Button.new()
+	map_button.text = "지도 (M)"
+	map_button.position = Vector2(1614, 736)
+	map_button.size = Vector2(292, 332)
+	map_button.add_theme_font_size_override("font_size", 32)
+	map_button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	map_button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+	var scroll_frame := Assets.frame_style("scroll_btn", 24, 18, 12)  # 눈에 띄어야 하는 곳은 남색 족자
+	if scroll_frame:
+		var lit := scroll_frame.duplicate() as StyleBoxTexture
+		lit.modulate_color = Color(1.15, 1.08, 0.9)
+		map_button.add_theme_stylebox_override("normal", scroll_frame)
+		map_button.add_theme_stylebox_override("hover", lit)
+		map_button.add_theme_stylebox_override("pressed", lit)
+	var ic := Assets.fac_icon("fmap")
+	if ic == null:
+		ic = Assets.tex("res://assets/ui/icons/map.png")
+	if ic:
+		map_button.icon = ic
+		map_button.expand_icon = true
+		map_button.add_theme_constant_override("icon_max_width", 200)
+	map_button.focus_mode = Control.FOCUS_NONE
+	map_button.pressed.connect(func(): _on_command("map"))
+	overlay.add_child(map_button)
+
+
+# ================================================================ 범용 메뉴(MainMenuModal 위임)
+func _build_menu() -> void:
+	MainMenuModal.build_menu(self)
+
+
+func open_menu(title: String, entries: Array) -> void:
+	MainMenuModal.open_menu(self, title, entries)
+
+
+func _menu_pick(cb: Callable, keep: bool) -> void:
+	AudioManager.play_sfx("ui_click")
+	if not keep:
+		menu.hide()
+	cb.call()
+
+
+func _close_all_modals() -> void:
+	MainMenuModal.close_all_modals(self)
+
+
+func _close_menu() -> void:
+	MainMenuModal.close_menu(self)
+
+
+func _menu_back() -> void:
+	MainMenuModal.menu_back(self)
+
+
+# ================================================================ 시작 화면
+var _dev_started := false
+
+
+## 개발·시험용: 실행 인자 `-- --dev-quest=<퀘스트id>` 가 있으면 시작 화면 없이, 그 퀘스트의 첫 장소에서 수락한 상태로 바로 시작한다(실행기: 퀘스트_바로시험.bat)
+func _dev_quick_start() -> bool:
+	if _dev_started:
+		return false
+	var qid := ""
+	for a in OS.get_cmdline_user_args():
+		if String(a).begins_with("--dev-quest="):
+			qid = String(a).substr("--dev-quest=".length())
+	if qid == "":
+		return false
+	_dev_started = true
+	var q := {}
+	for sq in DataDB.story_quests():
+		if String(sq["id"]) == qid:
+			q = sq
+	if q.is_empty():
+		push_warning("dev-quest: 없는 퀘스트 %s" % qid)
+		return false
+	var cls := String(q.get("hero_bias", "cls_merchant"))
+	Settings.data["tutorial"] = false
+	GameState.new_game(cls, NewGameSetup.hero_scenario(cls))
+	var gs := GameState
+	var first := String(q["route"][0])
+	gs.rank = maxi(gs.rank, int(q.get("min_rank", 1)))
+	gs.money = maxi(gs.money, 1000)
+	gs.current_node = first
+	gs.current_region = DataDB.region_of_node(first)
+	gs.visited_nodes[first] = true
+	for k in q.get("avail", {}).get("min_knowledge", {}).keys():
+		gs.knowledge_xp[k] = maxi(int(gs.knowledge_xp.get(k, 0)), 999)
+	gs.unlock_quest(qid)
+	_after_start()
+	RouteQueue.start_quest(q)
+	return true
+
+
+func _title_screen() -> void:
+	if _dev_quick_start():
+		return
+	_close_all_modals()
+	title_active = true
+	AudioManager.play_bgm("title")
+	title_view.open()
+
+
+func _continue_game() -> void:
+	GameState.load_game()
+	_after_start()
+
+
+## 시작 화면에서 고른 새 게임: 처음 한 번은 인트로 영상을 먼저 보여 준다
+func _new_game_with_intro(cls: String, scenario := "") -> void:
+	if intro_view.visible:
+		return
+	if not bool(Settings.get_value("intro_seen")) and intro_view.play():
+		title_view.hide()  # 뒤에서 배경 영상이 같이 돌지 않게
+		await intro_view.finished
+		Settings.set_value("intro_seen", true)
+	_new_game(cls, scenario)
+
+
+func _watch_intro() -> void:
+	if intro_view.visible or not intro_view.play():
+		return
+	title_view.hide()
+	await intro_view.finished
+	if title_active:
+		title_view.open()
+
+
+func _new_game(cls: String, scenario := "") -> void:
+	GameState.new_game(cls, scenario)
+	SideSystems.refresh_bounties()
+	# 새 게임의 안내는 이전 시험에서 읽었어도 처음부터(1번) 다시 들려 준다
+	if GameState.tutorial_id != "":
+		var seen: Dictionary = Dictionary(Settings.get_value("tutorial_seen")).duplicate()
+		for st in TutorialSystem.steps(GameState.tutorial_id):
+			seen.erase(String(st.get("id", "")))
+		Settings.set_value("tutorial_seen", seen)
+	_play_opening()  # 첫 이야기가 먼저, 안내 인물의 첫 마디가 그 뒤
+	_after_start()
+
+
+## 새 게임 첫 장면: 시나리오 전용 오프닝 대화(opening_dialogue)가 있으면 일러스트·NPC 대화로 바로 재생, 없으면 기본 소개
+func _play_opening() -> void:
+	var gs := GameState
+	if gs.scenario_id == "":
+		return
+	var sc := DataDB.get_row(gs.scenario_id)
+	var main_ev := DataDB.get_row(String(sc.get("main", "")))
+	var op: Dictionary = main_ev.get("opening_dialogue", {})
+	if not op.is_empty() and not Array(op.get("lines", [])).is_empty():
+		var d := op.duplicate(true)
+		d["bg"] = String(d.get("bg", gs.current_node))
+		d["title"] = String(d.get("title", sc.get("name", "")))
+		d["key"] = "opening:" + gs.scenario_id
+		var goal_note := String(d.get("goal_note", ""))
+		if goal_note != "":
+			gs.note("【첫 목표】 " + goal_note)
+		var pro: Dictionary = main_ev.get("opening_prologue", {})
+		var goal_cb := func(_c = null) -> void:
+			if goal_note != "" and opening_seq != null:
+				var to_node := ""
+				var chs0: Array = main_ev.get("chapters", [])
+				if not chs0.is_empty() and not chs0[0].get("stages", []).is_empty():
+					to_node = String(chs0[0]["stages"][0].get("node", ""))
+				if to_node != "" and to_node != gs.current_node:
+					opening_seq.show_goal(DataDB.display_name(gs.current_node), DataDB.display_name(to_node), goal_note, _refresh_tutorial, gs.current_node, to_node)
+					return
+			_refresh_tutorial()
+		var talk := func() -> void:
+			gs.request_dialogue(d, goal_cb)
+		if not pro.is_empty() and opening_seq != null:
+			opening_seq.play(pro, talk)
+		else:
+			talk.call()
+		return
+	var here := DataDB.display_name(gs.current_node)
+	var hero := gs.hero_name if gs.hero_name != "" else "나그네"
+	var lines := []
+	lines.append({"who": "narration", "text": "【%s】" % String(sc.get("name", ""))})
+	if main_ev.has("era_note"):
+		lines.append({"who": "narration", "text": String(main_ev["era_note"])})
+	elif String(sc.get("desc", "")) != "":
+		lines.append({"who": "narration", "text": String(sc["desc"])})
+	lines.append({"who": "narration", "text": "%s. %s의 이야기가 이곳에서 시작된다." % [here, hero]})
+	lines.append({"who": "narration", "text": "봇짐 맨 위에 집에서 챙겨 온 짚신 한 켤레와 낡은 천릭, 호신용 박달 목검이 얹혀 있다. 길을 떠나기 전에 먼저 이것들부터 차려입자 — [배낭]을 열어 눌러 장착하면 된다. 더 쓸 만한 장비는 길에서 벌거나 구해야 한다."})
+	var goal := ""
+	var chs: Array = main_ev.get("chapters", [])
+	if not chs.is_empty() and not chs[0].get("stages", []).is_empty():
+		var s0: Dictionary = chs[0]["stages"][0]
+		var node := String(s0.get("node", ""))
+		var title := String(chs[0].get("title", ""))
+		if node == gs.current_node:
+			goal = "이곳 %s에서 「%s」의 첫걸음을 뗀다. 왼쪽 시설 가운데 이야기를 들려줄 사람이 있는 곳(관아·주막 등)에 들어가 [대화하기]를 누르자." % [here, title]
+		elif node != "":
+			goal = "「%s」의 첫걸음은 %s에서 시작된다. [지도]를 열어 그곳으로 가자." % [title, DataDB.display_name(node)]
+	if goal != "":
+		lines.append({"who": "hero@resolve", "text": goal})
+		lines.append({"who": "narration", "text": "【첫 목표】 " + goal})
+		gs.note("【첫 목표】 " + goal)
+	gs.request_dialogue({"bg": gs.current_node, "cast": ["hero"], "lines": lines,
+		"title": String(sc.get("name", "")), "key": "opening:" + gs.scenario_id})
+
+
+func _after_start() -> void:
+	title_active = false
+	if title_view:
+		title_view.hide()
+	var gs := GameState
+	if gs.scenario_id != "":
+		var sc := DataDB.get_row(gs.scenario_id)
+		gs.note("【%s】 %s에서 %s의 이야기가 시작됩니다." % [sc.get("name", ""), DataDB.display_name(gs.current_node), gs.hero_name])
+		var m := DataDB.get_row(String(sc.get("main", "")))
+		if m.has("era_note"):
+			gs.note("※ " + String(m["era_note"]))
+	else:
+		gs.note("%s에서 %s의 여정이 시작됩니다. [지도]로 목적지를 정하고, [거점 시설]에서 주막·관아·장터를 이용하세요." % [DataDB.display_name(gs.current_node), gs.hero_name if gs.hero_name != "" else "나그네"])
+	gs.note("저장은 주막(온돌방)에서만 가능합니다. 이동 중 Space = 긴급 정지, M = 지도. 막히면 [≡ 메뉴 → 도움말].")
+	EventSystem.check_triggers()
+	field.queue_redraw()
+	_refresh_tutorial()
+	if gs.day() == 1 and gs.scenario_id != "" and gs.visited_nodes.size() <= 1:
+		AudioManager.play_hero_bgm()
+	else:
+		AudioManager.play_city_bgm() if gs.inside_node else AudioManager.play_field_bgm()
+
+
+# ================================================================ 입력
+func _unhandled_input(ev: InputEvent) -> void:
+	if not (ev is InputEventKey) or not ev.pressed or ev.echo:
+		return
+	if ev.keycode == KEY_SPACE and traveler.moving:
+		traveler.stop("user")
+		get_viewport().set_input_as_handled()
+	elif ev.keycode == KEY_ESCAPE:
+		if map_modal.visible:
+			map_modal.close()
+			get_viewport().set_input_as_handled()
+		elif not title_active and dlg == null and not in_battle:
+			if camp_open() and not menu.visible:
+				camp_view.close()
+			else:
+				_close_menu()
+			get_viewport().set_input_as_handled()
+	elif ev.keycode == KEY_M:
+		if map_modal.visible:  # 열린 지도 닫기는 언제나 허용
+			map_modal.close()
+		elif _is_modal_blocked():
+			return
+		else:
+			map_modal.open()
+			GameState.bump("open_map")
+		get_viewport().set_input_as_handled()
+
+
+# ================================================================ 커맨드
+## [H8] 시작 화면·전투·필드 미니게임·대화 중에는 하단 HUD와 전역 단축키를 막는다
+func _mg_active() -> bool:
+	for c in mg_host.get_children():
+		if not c.is_queued_for_deletion():
+			return true
+	return false
+
+
+func _is_modal_blocked() -> bool:
+	return title_active or in_battle or _mg_active() or dlg != null or camp_open() or (intro_view != null and intro_view.visible)
+
+
+func camp_open() -> bool:
+	return camp_view != null and camp_view.visible
+
+
+var _hud_locked := false
+
+
+func _sync_mode() -> void:
+	var nm := GameMode.FIELD
+	if title_active:
+		nm = GameMode.TITLE
+	elif in_battle:
+		nm = GameMode.BATTLE
+	elif _mg_active():
+		nm = GameMode.MINIGAME
+	elif dlg != null:
+		nm = GameMode.DIALOGUE
+	elif city != null and city.visible:
+		nm = GameMode.CITY
+	if nm != game_mode:
+		game_mode = nm
+		mode_changed.emit(nm)
+
+
+func _process(_d: float) -> void:
+	_sync_mode()
+	var lock := _is_modal_blocked()
+	if lock != _hud_locked:
+		_hud_locked = lock
+		dash.set_enabled(not lock)
+	dash.set_context(city != null and city.visible, traveler != null and traveler.moving)
+	if map_button:
+		var covered := menu.visible
+		for m in [map_modal, discovery_modal, grid_modal, ledger_modal, expedition_modal, barracks_modal, codex_quest_modal, journal_modal, board_modal]:
+			covered = covered or (m != null and m.visible)
+		map_button.visible = not (covered or _is_modal_blocked())
+
+
+func _on_command(cmd: String) -> void:
+	if cmd == "quit":  # 급할 때 바로 끄기: 어느 화면에서도 메뉴의 [종료] 한 번이면 닫는다
+		get_tree().quit()
+		return
+	if (title_active or _mg_active() or dlg != null) and not (cmd in ["help", "settings"]):
+		return
+	if in_battle and not (cmd in ["codex", "knowledge", "help", "settings"]):
+		return
+	if camp_open() and not (cmd in ["help", "settings"]):
+		return
+	if traveler.moving and not (cmd in ["stop", "ff", "map", "codex", "knowledge", "bag", "help", "settings"]):
+		GameState.note("행군 중입니다 — 먼저 정지(Space)하세요.")
+		return
+	if city != null and city.visible and cmd in Dashboard.CITY_OFF:
+		GameState.note("거점 안에서는 탐색만 할 수 있습니다. 쉬려면 주막, 그 밖의 일은 성 밖에서 하세요.")
+		return
+	match cmd:
+		"map":
+			if map_modal.visible:
+				map_modal.close()
+				return
+			map_modal.open()
+			GameState.bump("open_map")
+		"help": _open_help()
+		"settings": _open_settings()
+		"bag":
+			if grid_modal.visible and grid_modal.mode == "bag":
+				grid_modal.close()
+				return
+			_open_bag()
+		"equip": _open_equip()
+		"codex": _open_codex()
+		"camp":
+			_open_camp()
+		"search":
+			field.play_action("search")
+			SideSystems.last_report = {}
+			SideSystems.search()
+			FieldReport.show(self, SideSystems.last_report)
+		"gather":
+			field.play_action("gather")
+			SideSystems.last_report = {}
+			SideSystems.gather()
+			GameState.bump("gather")
+			SideSystems.reveal_by_skill("gather")
+			FieldReport.show(self, SideSystems.last_report)
+		"hunt":
+			field.play_action("hunt")
+			SideSystems.last_report = {}
+			SideSystems.reveal_by_skill("hunt")
+			var w := SideSystems.hunt_waves()
+			if not w.is_empty():
+				_begin_battle({"id": "hunt", "name": "사냥", "waves": w}, "")
+			else:
+				FieldReport.show(self, SideSystems.last_report)
+		"here": _open_facilities()
+		"ledger": _open_ledger()
+		"event": _open_events()
+		"quest": _open_quests()
+		"recipes": CraftModalBuilder.open_recipes(self)
+		"party": _open_party()
+		"knowledge": _open_knowledge()
+		"stop": traveler.stop("user")
+		"ff":
+			traveler.fast_forward = float(Settings.get_value("fast_forward")) if traveler.fast_forward < 1.5 else 1.0
+			GameState.note("행군 배속 ×%d" % int(traveler.fast_forward))
+
+
+# ================================================================ 이동
+func _start_travel(dest: String) -> void:
+	var legs := TravelSystem.find_path(GameState.current_node, dest)
+	if legs.is_empty():
+		GameState.note("경로를 찾을 수 없습니다.")
+		return
+	_close_menu()
+	traveler.start(legs)
+
+
+## 자유 이동(지도 오른쪽 클릭)
+func _start_free_travel(pts: PackedVector2Array, dest_node: String) -> void:
+	_close_menu()
+	traveler.start_free(pts, dest_node)
+
+
+func _go_nearest_from_field() -> void:
+	var gs := GameState
+	var near := traveler.nearest_node(gs.field_pos)
+	var pts := FreePath.find(gs.current_region, gs.field_pos, DataDB.node_pos(near))
+	if pts.size() >= 2:
+		traveler.start_free(pts, near)
+
+
+func _fast_travel(dest: String) -> void:
+	var err := TravelSystem.station_fast_travel(dest)
+	if err != "":
+		GameState.note(err)
+
+
+func _on_arrived(node_id: String, is_final: bool) -> void:
+	var n := DataDB.get_row(node_id)
+	var entries := [{"text": "%s [%s] 도착 — %s" % [n["name"], n.get("type_label", ""), "목적지" if is_final else "경유지"]}]
+	entries.append({"text": "거점 진입하기", "cb": _enter_node})
+	if not is_final:
+		entries.append({"text": "외곽 통과 (계속 행군)", "cb": func(): traveler.continue_march()})
+	else:
+		entries.append({"text": "외곽에 머무르기", "cb": func(): pass})
+	open_menu("거점 도달", entries)
+	_pump_dialogue()
+
+
+func _enter_node() -> void:
+	GameState.inside_node = true
+	GameState.stats_changed.emit()
+	_open_facilities()
+
+
+func _on_stopped(reason: String) -> void:
+	_pump_dialogue.call_deferred()
+	match reason:
+		"exhausted":
+			GameState.note("완전 탈진 — 야영하거나 탕약을 복용하기 전에는 움직일 수 없습니다.")
+		"starved":
+			SurvivalSystem.rescue_to_inn()
+		"ferry":
+			pass
+
+
+func _on_encounter(waves: Array, near: String) -> void:
+	GameState.note("%s 부근에서 적과 조우했습니다!" % DataDB.display_name(near))
+	_begin_battle({"id": "encounter", "name": "노상 조우", "waves": waves, "resume_travel": true}, "")
+
+
+# ================================================================ 시설 모달 (상태 머신)
+func _open_facilities() -> void:
+	FacilityMenu._open_facilities(self)
+
+
+## 사람들과 이야기: 오늘 이 거점에 있는 엑스트라(초상 아이콘) → 고르면 대화(인사 + 귀띔)
+func _open_townsfolk() -> void:
+	FacilityMenu._open_townsfolk(self)
+
+
+## 거점 정보·유산·이벤트·화첩 목록(성 밖이면 [거점 진입하기] 포함). 거점 화면의 [유산·이야기] 버튼도 여기로
+func _open_node_list() -> void:
+	FacilityMenu._open_node_list(self)
+
+
+func _open_facility(fac: String) -> void:
+	FacilityMenu._open_facility(self, fac)
+
+
+func _facility_action(fac: String, aid: String) -> void:
+	FacilityMenu._facility_action(self, fac, aid)
+
+
+# ================================================================ 도시 특별 건물 · 명소
+func _open_landmark(lm_id: String) -> void:
+	LandmarkMenu._open_landmark(self, lm_id)
+
+
+func _open_landmark_menu(lm_id: String) -> void:
+	LandmarkMenu._open_landmark_menu(self, lm_id)
+
+
+func _landmark_action(lm_id: String, aid: String) -> void:
+	LandmarkMenu._landmark_action(self, lm_id, aid)
+
+
+# ================================================================ 유산
+func _heritage_node(her_id: String) -> void:
+	LandmarkMenu._heritage_node(self, her_id)
+
+
+## 전설 퀘스트로 잠긴 국보급 유산: 사유 + 바로 수락
+func _lore_locked(her_id: String, reason: String) -> void:
+	LandmarkMenu._lore_locked(self, her_id, reason)
+
+
+func _on_investigate_done(ok: bool, her_id: String) -> void:
+	LandmarkMenu._on_investigate_done(self, ok, her_id)
+
+
+## 발견하면 창을 띄우지 않는다. 유물은 visit() 이 배낭에 넣고 알림도 남긴다.
+func _heritage_found(her_id: String) -> void:
+	LandmarkMenu._heritage_found(self, her_id)
+
+
+func _resolve_her(her_id: String, choice: String) -> void:
+	LandmarkMenu._resolve_her(self, her_id, choice)
+
+
+## 유물 봉납(관아·향교) · 매각(골동상·암시장). fac 가 비면 이 고을에 있는 곳으로.
+func _open_pending(fac: String = "") -> void:
+	LandmarkMenu._open_pending(self, fac)
+
+
+# ================================================================ 필드 미니게임
+func _play_field_mg(mg_id: String, cb: Callable, overrides: Dictionary = {}) -> void:
+	LandmarkMenu._play_field_mg(self, mg_id, cb, overrides)
+
+
+func _on_field_mg_done(ok: bool, cb: Callable) -> void:
+	LandmarkMenu._on_field_mg_done(self, ok, cb)
+
+
+func _do_takbon() -> void:
+	LandmarkMenu._do_takbon(self)
+
+
+# ================================================================ 상점·무역·뱃길·쾌속
+func _open_shop(fac: String = "") -> void:
+	_close_all_modals()
+	grid_modal.open_shop(fac)
+
+
+func _open_sell(fac: String = "") -> void:
+	_close_all_modals()
+	grid_modal.open_sell(fac)
+
+
+func _open_ledger() -> void:
+	_close_all_modals()
+	ledger_modal.open()
+
+
+func _open_trade() -> void:
+	QuestMenu._open_trade(self)
+
+
+func _open_quest_board(fac: String) -> void:
+	QuestMenu._open_quest_board(self, fac)
+
+
+func _open_retire_cycle() -> void:
+	HeroMenu._open_retire_cycle(self)
+
+
+func _open_ngplus_setup(selected_perks: Array = []) -> void:
+	HeroMenu._open_ngplus_setup(self, selected_perks)
+
+
+func _open_ngplus_hero(chosen_perks: Array) -> void:
+	HeroMenu._open_ngplus_hero(self, chosen_perks)
+
+
+func _open_ferry() -> void:
+	MainMenuModal.open_ferry(self)
+
+
+func _open_fast_travel() -> void:
+	MainMenuModal.open_fast_travel(self)
+
+
+# ================================================================ 배낭·장착·도감·지식
+func _open_bag() -> void:
+	_close_all_modals()
+	grid_modal.open_bag()
+
+
+func _open_equip() -> void:
+	_close_all_modals()
+	grid_modal.open_equip()
+
+
+func _open_codex(tab: String = "") -> void:
+	_close_all_modals()
+	if tab != "":
+		codex_quest_modal.open_codex(tab)
+	else:
+		codex_quest_modal.open_codex()
+
+
+func _open_camp() -> void:
+	CampModalBuilder.open_camp(self)
+
+
+func _exec_camp(food_choice: String, activity: String) -> void:
+	CampModalBuilder.exec_camp(food_choice, activity)
+
+
+func _open_gift_menu(from_camp: bool) -> void:
+	CampModalBuilder.open_gift_menu(self, from_camp)
+
+
+func _open_gift_items(cid: String, from_camp: bool) -> void:
+	CampModalBuilder.open_gift_items(self, cid, from_camp)
+
+
+func _open_knowledge() -> void:
+	HeroMenu._open_knowledge(self)
+
+
+func _open_skill_loadout() -> void:
+	HeroMenu._open_skill_loadout(self)
+
+
+func _open_curriculum_log() -> void:
+	HeroMenu._open_curriculum_log(self)
+
+
+# ================================================================ 퀘스트·이벤트·수배·제작·동료
+func _open_quests() -> void:
+	_close_all_modals()
+	journal_modal.open_journal()
+
+
+func _abandon_quest(qid: String) -> void:
+	RouteQueue.fail_quest(qid)
+
+
+func _event_choice(eid: String, choice: String) -> void:
+	EventSystem.resolve_stage(eid, {"ok": true, "choice": choice})
+
+
+func _open_events() -> void:
+	QuestMenu._open_events(self)
+
+
+## 이벤트 단계: 먼저 대화 장면(stage.dialogue 또는 text) → talk 는 진행, choice 는 가운데 선택지(조건 미충족 비활성), 나머지는 행동 실행
+func _event_stage(eid: String) -> void:
+	QuestMenu._event_stage(self, eid)
+
+
+func _event_after_dialogue(choice: String, eid: String) -> void:
+	QuestMenu._event_after_dialogue(self, choice, eid)
+
+
+func _open_bounties() -> void:
+	QuestMenu._open_bounties(self)
+
+
+func _open_craft(place: String = "") -> void:
+	CraftModalBuilder.open_craft(self, place)
+
+
+func _craft(card: Dictionary) -> void:
+	CraftModalBuilder.craft_item(self, card)
+
+
+func _craft_go(card: Dictionary) -> void:
+	MainMenuModal.craft_go(self, card)
+
+
+func _craft_done(ok: bool, card: Dictionary) -> void:
+	CraftingSystem.craft(card, 1.0 if ok else 0.0)
+	_open_craft()
+
+
+func _open_upgrade() -> void:
+	CraftModalBuilder.open_upgrade(self)
+
+
+func _party_cmd(kind: String, cid: String, arg: String) -> void:
+	MainMenuModal.party_cmd(self, kind, cid, arg)
+
+
+## 거점 파견소 메뉴: 거점 삼기 · 건설/확장 · 파견 현황 · 막사 열기
+func _open_outpost(fac: String) -> void:
+	QuestMenu._open_outpost(self, fac)
+
+
+func _open_party() -> void:
+	_close_all_modals()
+	expedition_modal.open()
+
+
+## 막사창: 객주·주막·병영에서만 연다(동행 편성·해고·파견)
+func _open_barracks() -> void:
+	if not CompanionSystem.can_use_barracks():
+		GameState.note("막사는 객주·주막·병영에서만 열 수 있습니다.")
+		return
+	_close_all_modals()
+	barracks_modal.open()
+
+
+func _on_toast_log(t: String) -> void:
+	MainMenuModal.on_toast_log(self, t)
+
+
+# ================================================================ 전투
+func _start_instance(inst_id: String, qid: String) -> void:
+	BattleFlow._start_instance(self, inst_id, qid)
+
+
+## 보스 재전 — 퀘스트를 마친 결전지에서 일정 주기마다. 퀘스트 보상은 없고 재료는 확률로만.
+func _start_rematch(inst_id: String) -> void:
+	BattleFlow._start_rematch(self, inst_id)
+
+
+func _start_hidden_boss(boss: Dictionary, qid: String) -> void:
+	BattleFlow._start_hidden_boss(self, boss, qid)
+
+
+func _begin_battle(inst: Dictionary, qid: String) -> void:
+	BattleFlow._begin_battle(self, inst, qid)
+
+
+func _on_battle_finished(result: String, summary: Dictionary) -> void:
+	BattleFlow._on_battle_finished(self, result, summary)
+
+
+
+# ================================================================ 대화 (MainMenuModal 위임)
+func _pump_dialogue() -> void:
+	MainMenuModal.pump_dialogue(self)
+
+
+func _on_dialogue_done(choice: String, entry: Dictionary) -> void:
+	MainMenuModal.on_dialogue_done(self, choice, entry)
+
+
+# ================================================================ 튜토리얼 안내 창 (23 시트 · TutorialSystem)
+func _build_tutorial_panel() -> void:
+	TutorialPanel._build_tutorial_panel(self)
+
+
+func _tut_next_pressed() -> void:
+	TutorialPanel._tut_next_pressed(self)
+
+
+## 읽었으면 닫기: 이 단계 안내는 다시 뜨지 않는다(조건을 채우면 다음 단계 안내가 한 번 뜸)
+func _tut_close_pressed() -> void:
+	TutorialPanel._tut_close_pressed(self)
+
+
+func _tut_skip_pressed() -> void:
+	TutorialPanel._tut_skip_pressed(self)
+
+
+var _tut_queued := false
+
+
+func _queue_tutorial() -> void:
+	TutorialPanel._queue_tutorial(self)
+
+
+func _do_tutorial() -> void:
+	TutorialPanel._do_tutorial(self)
+
+
+func _refresh_tutorial() -> void:
+	TutorialPanel._refresh_tutorial(self)
+
+
+# ================================================================ 도움말 (23 시트 help)
+func _open_help(from_title := false) -> void:
+	MainMenuModal.open_help(self, from_title)
+
+
+func _show_help(hid: String, from_title := false) -> void:
+	MainMenuModal.show_help(self, hid, from_title)
+
+
+# ================================================================ 설정 (Settings 자동 로드, user://settings.json)
+## 설정: 음량은 막대, 켜고 끄는 것은 스위치, 나머지는 나란한 선택 버튼
+func _open_settings(from_title := false) -> void:
+	SettingsMenu._open_settings(self, from_title)
+
+
+func _setting_row(o: Array, from_title: bool) -> void:
+	SettingsMenu._setting_row(self, o, from_title)
+
+
+func _setting_label(key: String, v) -> String:
+	return SettingsMenu._setting_label(self, key, v)
+
+
+func _setting_style(b: Button, on: bool) -> void:
+	SettingsMenu._setting_style(self, b, on)
+
+
+func _settings_reset(from_title: bool) -> void:
+	SettingsMenu._settings_reset(self, from_title)
+
+
+func _tutorial_restart() -> void:
+	SettingsMenu._tutorial_restart(self)
+
+

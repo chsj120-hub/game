@@ -1,0 +1,277 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "main:0:1": {
+   "deliver_dialogue": {
+    "on_hand_over": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "아버지, 제가 정성껏 준비한 백미 한 말입니다. 맛있게 드시고 건강해지시길 바라옵니다.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "nod",
+       "follow_up": "주인공이 백미를 아버지께 조심스럽게 건넨다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "따뜻한 햇살이 쏟아지는 초가집 풍경. 주인공이 정성껏 준비한 백미를 아버지께 바치고 있다."
+      },
+      "scene_desc": "구월산 치소의 낡은 초가집. 볕이 잘 드는 방 안에는 짚으로 엮은 의자에 앉아 계신 심학규 어르신이 있다."
+     }
+    ],
+    "on_complete": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:심학규",
+      "role_type": "npc",
+      "text": "청아, 네 짐이 많아도 묵묵히 효도하는 마음이 감동스럽구나. 아버지는 눈이 보이지 않아 늘 죄송스럽소.",
+      "emotion": "warm",
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "심학규 어르신이 백미를 받으며 감격에 겨운 표정을 짓고 있다."
+      },
+      "scene_desc": "구월산 치소의 낡은 초가집. 짚으로 엮은 의자에 앉아 계신 심학규 어르신이 백미를 받으며 미소짓는다."
+     },
+     {
+      "who": "npc:elder:심학규",
+      "role_type": "npc",
+      "emotion": "warm",
+      "text": "네 사랑 덕분에 아버지의 마음이 편안해지구려.",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "심학규 어르신이 눈물을 글썽이며 주인공의 손을 꼭 잡는다."
+      }
+     }
+    ]
+   }
+  },
+  "main:1:1": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "아버지의 건강을 위해 춤을 통해 하늘의 축복을 받을 수 있다면, 최선을 다해 춤을 추겠습니다! 아버지, 부디 건강해지소서!",
+      "emotion": "determined",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "strike_pose",
+       "follow_up": "주인공이 깊게 숨을 들이쉬며 춤을 시작할 준비를 한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주인공이 붉은 노을 아래, 봉산 탈춤의 흥겨운 가락에 맞춰 춤을 추는 모습."
+      },
+      "scene_desc": "성황당 마당, 흥겨운 탈춤 가락이 울려 퍼진다. 붉은 노을이 춤추는 주인공을 감싸 안는다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:봉산 마을 이웃",
+      "role_type": "npc",
+      "text": "오, 심청아! 네 춤에 효심이 담겨 하늘이 감동했으니, 구월산의 축복이 네 곁에 깃들 것이오!",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_wave_soft",
+       "anim": "nod",
+       "follow_up": "이웃 노인이 흐뭇한 표정으로 심청을 바라본다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "성황당 마당에 빛이 쏟아지고, 심청의 얼굴에는 은은한 미소가 번진다."
+      },
+      "scene_desc": "성황당 마당, 춤이 끝나고 사람들의 박수갈채가 울려 퍼진다. 구월산에서 은은한 빛이 쏟아져 나온다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:elder:봉산 마을 이웃",
+      "role_type": "npc",
+      "text": "괜찮아, 심청아. 하늘의 뜻은 때로는 예측하기 어렵나니, 다시 한번 용기를 내어 춤을 춰 보시오!",
+      "emotion": "warm",
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "심청이 잠시 숨을 고르며 하늘을 바라보는 모습. 노을빛이 슬픔을 위로하는 듯하다."
+      },
+      "scene_desc": "성황당 마당, 춤이 끝나고 심청은 잠시 숨을 고른다. 노을빛은 여전히 붉게 타오르고 있다."
+     },
+     {
+      "who": "npc:elder:봉산 마을 이웃",
+      "role_type": "npc",
+      "emotion": "warm",
+      "text": "아버지의 사랑은 너를 기다리고 있단다.",
+      "reaction": {
+       "sfx": "se_wind_chime",
+       "anim": "nod",
+       "follow_up": "이웃 노인이 심청의 어깨를 토닥이며 격려한다."
+      }
+     }
+    ]
+   }
+  },
+  "main:2:1": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:innkeeper:박문수",
+     "role_type": "npc",
+     "text": "어허, 젊은이! 강화유수부(강화의 어부)에 오신 것을 환영하오!",
+     "emotion": "warm",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "객주 앞, 낡은 뱃길을 배경으로 활짝 웃는 객주 노인의 모습."
+     },
+     "scene_desc": "강화유수부의 번잡한 뱃길, 낡은 객주 간판이 보인다. 따스한 햇살이 내리쬐는 오후."
+    },
+    {
+     "who": "npc:innkeeper:박문수",
+     "role_type": "npc",
+     "emotion": "warm",
+     "text": "강화는 바다 건너가는 배가 자주 다니는 곳이니, 어디로 가시는지 궁금하구려.",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "nod",
+      "follow_up": "박문수가 쾌활하게 웃으며 주인공에게 다가온다."
+     }
+    },
+    {
+     "line_id": "ln_03",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "감사합니다. 어머니를 구하기 위해 남쪽으로 가는 배를 타야 합니다. 혹시 남쪽으로 가는 배편을 아시는지요?",
+     "emotion": "determined",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "남쪽으로 향하는 배를 찾고 있는 주인공의 굳은 표정."
+     },
+     "scene_desc": "강화유수부의 뱃길, 쉴 새 없이 배들이 오가는 소리가 들린다."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "determined",
+     "text": "어머니께 효도하는 일이라, 서둘러야 할 것이오.",
+     "reaction": {
+      "sfx": "se_wave_soft",
+      "anim": "nod",
+      "follow_up": "주인공이 정중하게 박문수에게 말을 건넨다."
+     }
+    },
+    {
+     "line_id": "ln_05",
+     "who": "npc:innkeeper:박문수",
+     "role_type": "npc",
+     "text": "어머니를 구하신다 하오? 짐승 덩치 같은 놈들을 벌하러 가시는 것과 같구려. 남쪽 물길 가는 배는 오늘 밤에 출발하는 것이오.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "어둠 속에서 남쪽으로 향하는 배를 바라보는 주인공의 뒷모습."
+     },
+     "scene_desc": "강화유수부의 뱃길, 어둠이 서서히 내려앉기 시작한다."
+    },
+    {
+     "who": "npc:innkeeper:박문수",
+     "role_type": "npc",
+     "emotion": "serious",
+     "text": "미리 표를 받아두시는 것이 좋겠소.",
+     "reaction": {
+      "sfx": "se_footstep_light",
+      "anim": "shake_head",
+      "follow_up": "박문수가 안타까운 표정으로 주인공을 바라본다."
+     }
+    }
+   ]
+  },
+  "main:2:2": {
+   "lines": [
+    {
+     "line_id": "ln_01",
+     "who": "npc:innkeeper:박문수",
+     "role_type": "npc",
+     "text": "어허, 젊은이! 완도 청해진에 오신 것을 환영하오! 바다 건너가는 배가 자주 다니는 곳이니, 어디로 가시는지 궁금하구려.",
+     "emotion": "warm",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "낡은 객주 간판 아래, 남녘 바다를 바라보는 주인공의 모습."
+     },
+     "scene_desc": "남해 완도 청해진의 작은 보부(촌락) 풍경. 낡은 객주 간판이 바람에 덜컹거린다. illust_prompt: 낡은 객주 간판 아래, 남녘 바다를 바라보는 주인공의 모습."
+    },
+    {
+     "who": "npc:innkeeper:박문수",
+     "role_type": "npc",
+     "emotion": "warm",
+     "text": "어머니께 효도하는 길이라, 서둘러야 할 텐데 말이오.",
+     "reaction": {
+      "sfx": "se_wave_soft",
+      "anim": "nod",
+      "follow_up": "박문수가 껄껄 웃으며 주인공을 맞이한다."
+     }
+    },
+    {
+     "line_id": "ln_03",
+     "who": "hero",
+     "role_type": "hero",
+     "text": "감사합니다. 어머니를 구하기 위해 남쪽으로 가는 배를 타야 합니다. 혹시 남쪽으로 가는 배편을 아시는지요?",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "어머니를 생각하며 걱정스러운 표정을 짓는 주인공."
+     },
+     "scene_desc": "객주 안, 낡은 나무 탁자 위에 놓인 차 한 잔. illust_prompt: 어머니를 생각하며 걱정스러운 표정을 짓는 주인공."
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "emotion": "serious",
+     "text": "어머니께 효도하는 일이라, 서둘러야 할 것이오.",
+     "reaction": {
+      "sfx": "se_footstep_light",
+      "anim": "nod",
+      "follow_up": "주인공이 박문수에게 정중하게 말을 건넨다."
+     }
+    },
+    {
+     "line_id": "ln_05",
+     "who": "npc:innkeeper:박문수",
+     "role_type": "npc",
+     "text": "어머니를 구하신다 하오? 연꽃의 정기를 받아 용궁으로 향하는 배는 오늘 밤에 떠나는 것이오. 미리 표를 받아두시는 것이 좋을 것이구려.",
+     "emotion": "serious",
+     "illust": {
+      "needed": false,
+      "illust_id": null,
+      "illust_prompt": "촛불 아래, 박문수의 얼굴에 드리운 그림자와 주인공의 긴장된 표정."
+     },
+     "scene_desc": "객주 안, 어둠이 짙어지고 촛불이 흔들린다. illust_prompt: 촛불 아래, 박문수의 얼굴에 드리운 그림자와 주인공의 긴장된 표정."
+    },
+    {
+     "who": "npc:innkeeper:박문수",
+     "role_type": "npc",
+     "emotion": "serious",
+     "text": "하지만, 바다 신령의 뜻이 담긴 배는 쉽게 구할 수 없으니, 부디 염두에 두시구려.",
+     "reaction": {
+      "sfx": "se_chime",
+      "anim": "shake_head",
+      "follow_up": "박문수가 의미심장한 표정으로 말을 잇는다."
+     }
+    }
+   ]
+  }
+ }
+}

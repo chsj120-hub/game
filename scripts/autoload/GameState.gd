@@ -1,0 +1,783 @@
+extends Node
+## 플레이어 진행 상태 + 생존(피로/포만/신선도)·시간·날씨·지식·장비·동료·발견·도감·저장.
+## 규칙 수치는 전부 DataDB.overview / 19 시트에서 읽는다.
+
+signal stats_changed
+signal rank_up(new_rank: int)
+signal log_message(text: String)
+signal node_changed(node_id: String)
+signal day_passed(day: int)
+signal dialogue_requested
+signal cutscene_requested(clips: Array, once: String)
+
+const EQUIP_SLOTS := ["weapon", "armor", "shoes", "mount", "acc1", "acc2", "acc3"]
+const ACC_SLOTS := ["acc1", "acc2", "acc3"]
+const LIFE_SLOTS := ["nav", "carry", "camp", "record"]
+const KNOWLEDGE_KEYS := ["yu", "bul", "seon", "sa", "nong", "gong", "sang", "ye"]
+const MAX_PARTY := 3
+const SAVE_PATH := "user://save.json"
+const WEATHER_KO := {"clear": "맑음", "rain": "비", "storm": "폭풍우", "snow": "눈", "fog": "안개"}
+const SOLAR_TERMS := ["입춘", "우수", "경칩", "춘분", "청명", "곡우", "입하", "소만", "망종", "하지", "소서", "대서",
+	"입추", "처서", "백로", "추분", "한로", "상강", "입동", "소설", "대설", "동지", "소한", "대한"]
+
+var class_id: String = "cls_eosa"
+var reputation: int = 0
+var money: int = 0
+var rank: int = 1
+var hp: float = 100.0
+var fatigue: float = 0.0
+var satiety: float = 80.0
+var permanent_hp: int = 0
+var current_region: String = "MAP_02"
+var current_node: String = ""
+var inside_node: bool = true        ## 거점 진입 상태(외곽 통과 시 false)
+var field_pos: Vector2 = Vector2.INF ## 자유 이동으로 들판에 서 있을 때의 지도 좌표(거점에 있으면 INF)
+var minutes: int = 0                ## 누적 게임 시간(분)
+var weather: String = "clear"
+var inventory: Dictionary = {}      ## id -> qty
+var freshness: Dictionary = {}      ## id -> 0~100 (perishable)
+var equipped: Dictionary = {}       ## EQUIP_SLOTS -> id
+var life_gear: Dictionary = {}      ## LIFE_SLOTS -> id
+var gear_durability: Dictionary = {}
+var mount_stamina: float = 100.0
+var knowledge: Dictionary = {}      ## 본인 지식 랭크
+var knowledge_xp: Dictionary = {}
+var companions: Dictionary = {}     ## id -> {star, dupes, captured, hp}
+var party: Array = []
+var barracks: Array = []            ## 막사 대기 동료 id
+var dispatch: Dictionary = {}       ## id -> {type, node, since}
+var field_statuses: Dictionary = {} ## field status/buff id -> 만료 분
+var discovered: Dictionary = {}     ## 은닉 노드 id -> true
+var sighted: Dictionary = {}        ## 위치만 아는 은닉지(지도 '?') id -> true
+var rumors: Dictionary = {}         ## 은닉지 id -> 모은 소문 수
+var visited_nodes: Dictionary = {}
+var heritage_state: Dictionary = {} ## her id -> pending|use|donate|sell
+var investigate_retry: Dictionary = {} ## heritage id -> 재시도 가능 분
+var town_dev: Dictionary = {}
+var active_quests: Dictionary = {}
+var completed_quests: Array = []
+var mojak_unlocked: Array = []
+var trade_cargo: Dictionary = {}
+var events_state: Dictionary = {}   ## event id -> {stage, started, status, chapter?}
+var bounties: Array = []
+var bounty_refresh_day: int = 0
+var hwacheop: Dictionary = {}       ## scene id -> day
+var takbon: Dictionary = {}         ## "첩번호" -> true
+var seasonal_done: Dictionary = {}  ## "year:term" -> true
+var bestiary: Dictionary = {}       ## 적 도감: enemy id -> {kill, capture}
+var codex: Dictionary = {}          ## entry id -> {cat, day}
+var market_cycle: Dictionary = {}   ## node -> 갱신 주기 번호
+var food_buff: Dictionary = {}
+var walked_edges: Dictionary = {}  ## 지나 본 간선("a|b") — 익숙한 길 배율
+var province_rep: Dictionary = {}  ## 도(道) id -> 도 명성(반복 원천 제외, 도시 발전 요건)
+var ending_seen: bool = false
+var auto_eat: bool = true
+var scenario_id: String = ""            ## 23 시나리오(예: sc_jeju_mandeok). "" = 클래스 기본 시작(한양)
+var hero_name: String = ""              ## 시나리오 주인공 이름(대시보드 표시)
+var tutorial_id: String = ""            ## 23 튜토리얼 묶음
+var tutorial_step: int = 0
+var counters: Dictionary = {}           ## 행동 횟수(튜토리얼 조건·플레이 기록): buy·craft·battle_win·save …
+var substitute_mode: String = "confirm"  ## 상위 재료 대체: off | confirm | auto (00_overview.crafting.substitute_default)
+var last_checkpoint: String = ""
+var flags: Dictionary = {}              ## 대화 선택·서사 분기 플래그(24_story req.flag / effects.flag)
+var price_ledger: Dictionary = {}       ## v3 무역 장부(방문 거점 특산물 시세 기록)
+var market_booms: Array = []            ## v3 시세 변동 이벤트 목록
+var rival_state: Dictionary = {}        ## v3 라이벌 상단 상태
+var banter_seen: Dictionary = {}        ## v3 동료 명소/야영 한마디 기록
+var road_event_cd: int = 0              ## v3 노상 돌발 이벤트 쿨다운(분)
+var unlocked_landmarks: Dictionary = {} ## Phase D 해금된 도시 특별 건물/명소 id -> true
+var visited_landmarks: Dictionary = {}  ## Phase D 최초 방문 완료 명소 id -> true
+var landmark_cooldowns: Dictionary = {} ## Phase D "lm_id:action" -> 마지막 사용 일수
+var item_quality: Dictionary = {}       ## Phase A 요리·탕약·소모품 품질 보너스(0.0~0.55)
+var item_mods: Dictionary = {}          ## Phase A 제작 장비 수식어/부가스탯 {prefix, stats}
+var item_upgrades: Dictionary = {}      ## 장비 개체(id#번호)별 강화 등급(0..5)
+var item_serial: int = 0                ## 장비 개체 번호 발급기(다음 번호 = +1)
+var unlocked_quests: Dictionary = {}    ## Phase Q 소문/발견으로 영구 해금된 퀘스트 id -> true
+var daily_limits: Dictionary = {}       ## Phase Q 일일 1회 제한 키 -> 마지막 사용 일수
+var learned_skills: Array = []          ## Phase R 무형유산·전수 퀘스트로 영구 습득한 주인공 스킬 id 목록
+var completed_lessons: Dictionary = {}  ## Phase S "MAP_XX:track" -> 수료 단계(1 기초, 2 심화)
+var awakened_companions: Dictionary = {} ## Phase S 인연 퀘스트 완료로 전용 유물 각성한 동료 id -> true
+var equipped_active_skills: Array = []  ## Phase S 주인공 장착 액티브 스킬(3~4슬롯, 기본기 제외)
+var learned_passives: Array = []        ## Phase S 습득한 장착형 패시브 id 목록
+var equipped_passive_skills: Array = [] ## Phase S 장착 패시브(3슬롯)
+var companion_active_skill: Dictionary = {} ## Phase S 동료별 선택 협공 스킬 id
+var tracked_quest_id: String = ""       ## Phase V 단일 퀘스트 추적 핀 id
+var home_node: String = ""             ## 거점 도시(파견소가 있는 곳)
+var encounter_log: Dictionary = {}     ## 적 등장 규칙: 정예 간격·직전 원종·역속성
+var dev_aid: Dictionary = {}           ## 파견으로 쌓인 도시 발전 지원 node -> {money, rep} (다음 단계 요건의 일부를 채움)
+var outpost_lv: int = 0                 ## 거점 파견소 단계 (0~5)
+var stash: Dictionary = {}              ## 거점 보관함 id -> qty (무게 제한 없음, 종류 수만 제한)
+var stash_fresh: Dictionary = {}        ## 보관함 안 상하는 물건 신선도 id -> {fresh, day} (날짜로 줄어듦)
+var showcase: Array = []                ## 거점 진열실에 놓은 유물 id (중복 없음)
+var caravan_level: int = 0              ## Phase V 행단 확장 단계 (0~4)
+var branches: Dictionary = {}           ## Phase V 대도시 객주 지점 node_id -> {day, region}
+var ng_cycle: int = 1                   ## Phase V 현재 회차 번호 (1~)
+var ng_perks: Array = []                ## Phase V 다회차 활성 특전 id 목록
+var legacy_items: Dictionary = {}       ## Phase V '추억의 가보' legacy_* 커스텀 아이템 사전
+var visited_trade_hubs: Dictionary = {} ## Phase V 직접 방문해 상권을 확인한 거점 node_id -> true
+var board_commissions: Array = []       ## 게시판 반복 의뢰 8종 목록
+var board_refresh_day: int = 0          ## 게시판 반복 의뢰 마지막 갱신일
+var dialogue_queue: Array = []          ## 재생 대기 대화 [{dialogue, cb}] (저장하지 않음)
+var rng := RandomNumberGenerator.new()
+
+
+func _ready() -> void:
+	rng.randomize()
+	new_game("cls_eosa")
+
+
+## 행동 횟수 +1 (튜토리얼 조건·플레이 기록) → stats_changed 로 튜토리얼 재확인
+func bump(key: String, n := 1) -> void:
+	counters[key] = int(counters.get(key, 0)) + n
+	stats_changed.emit()
+
+
+func note(text: String) -> void:
+	log_message.emit(text)
+
+
+## 대화 장면 재생 요청 — Main 이 전투·미니게임·다른 대화가 끝난 뒤 차례로 보여 준다.
+## cb(choice_id: String) 는 대화가 끝난 뒤 호출(선택지 효과는 DialogueSystem 이 먼저 적용)
+func request_dialogue(d: Dictionary, cb: Callable = Callable()) -> void:
+	dialogue_queue.append({"dialogue": d, "cb": cb})
+	dialogue_requested.emit()
+
+
+# ================================================================ 새 게임
+func new_game(cls: String, scenario := "") -> void:
+	NewGameSetup.new_game(cls, scenario)
+
+
+# ================================================================ 인벤토리 · 무게 · 신선도
+func count(id: String) -> int:
+	return int(inventory.get(id, 0))
+
+
+func has_item(id: String, qty: int = 1) -> bool:
+	return Inventory.has_item(id, qty)
+
+
+func _perishable(id: String) -> bool:
+	return DataDB.get_row(id).get("perishable", false)
+
+
+func _init_fresh(id: String) -> void:
+	if _perishable(id) and not freshness.has(id):
+		freshness[id] = 100.0
+
+
+func add_item(id: String, qty: int = 1) -> void:
+	Inventory.add_item(id, qty)
+
+
+func remove_item(id: String, qty: int = 1) -> bool:
+	return Inventory.remove_item(id, qty)
+
+
+func item_display_name(id: String) -> String:
+	return Inventory.item_display_name(id)
+
+
+## [H3] 매각·기증 등으로 한 개도 남지 않은 아이템이 장착(장비·행장) 칸에 남아 스탯·버프가 유지되지 않게 해제
+## [H6/H7] 새 게임·불러오기 때 이전 판의 휘발성 상태가 남지 않게(들판 좌표·대화 대기열·계산 캐시·런타임 우회로·세시풍속 버프)
+func _reset_transient() -> void:
+	field_pos = Vector2.INF
+	dialogue_queue = []
+	_memo = {}
+	DataDB.clear_runtime_links()
+	DataDB.field_buffs.erase("BUFF_SEASONAL")
+
+
+func unequip_if_depleted(id: String) -> void:
+	Inventory.unequip_if_depleted(id)
+
+
+# ---------------------------------------------------------------- 재료 계획(CraftingPlanner 위임)
+func material_label(m: Dictionary) -> String:
+	return CraftingPlanner.material_label(m)
+
+
+func material_candidates(m: Dictionary) -> Dictionary:
+	return Inventory.material_candidates(m)
+
+
+func material_plan(mats: Array, mult: float = 1.0) -> Dictionary:
+	return Inventory.material_plan(mats, mult)
+
+
+func needs_substitute_confirm(plan: Dictionary) -> bool:
+	return Inventory.needs_substitute_confirm(plan)
+
+
+func has_materials(mats: Array, mult: float = 1.0) -> bool:
+	return Inventory.has_materials(mats, mult)
+
+
+func consume_materials(mats: Array, mult: float = 1.0) -> bool:
+	return Inventory.consume_materials(mats, mult)
+
+
+func item_weight(id: String) -> float:
+	return float(DataDB.get_row(id).get("weight", 0.5))
+
+
+func carry_weight() -> float:
+	return Inventory.carry_weight()
+
+
+func _carry_weight_calc() -> float:
+	return Inventory._carry_weight_calc()
+
+
+func carry_capacity() -> float:
+	return Inventory.carry_capacity()
+
+
+func weight_ratio() -> float:
+	return Inventory.weight_ratio()
+
+
+## 노드 이동 1회: 부패성 물품 신선도 −5%(농 지식 감쇠), 0% 폐기
+func decay_freshness() -> void:
+	Inventory.decay_freshness()
+
+
+func owned_books() -> Array:
+	return Inventory.owned_books()
+
+
+# ================================================================ 단서 기록 (소문·대화로 들은 것 → 퀘스트 장부 [단서])
+func add_hint(kind: String, text: String, node: String = "") -> void:
+	if text.strip_edges() == "":
+		return
+	var log: Array = flags.get("hint_log", [])
+	for h in log:
+		if String(h.get("text", "")) == text:
+			return
+	log.append({"kind": kind, "text": text, "node": node if node != "" else current_node, "day": day()})
+	flags["hint_log"] = log
+	note("【단서 기록】 들은 이야기를 [퀘스트 → 단서]에 적어 두었습니다.")
+
+
+func hint_log() -> Array:
+	return flags.get("hint_log", [])
+
+
+# ================================================================ 엽전 · 명성 · 신분
+func add_money(amount: int) -> void:
+	money += amount
+	stats_changed.emit()
+
+
+func spend_money(amount: int) -> bool:
+	if money < amount:
+		note("엽전이 부족합니다 (필요 %d냥 / 보유 %d냥)" % [amount, money])
+		return false
+	money -= amount
+	stats_changed.emit()
+	return true
+
+
+## region: 명성이 발생한 권역(도 명성 적립). repeatable=true 인 원천(수배·공문·세시·일반 처치·투자)은 전국 명성만.
+func add_reputation(amount: int, region: String = "", repeatable: bool = false) -> int:
+	var palace_bonus := 0.10 if int(flags.get("buff_palace_rep_until", 0)) >= day() else 0.0
+	var gained := int(round(amount * (1.0 + float(buff_totals().get("reputation_gain", 0.0)) + palace_bonus))) if amount > 0 else amount
+	reputation = maxi(0, reputation + gained)
+	if not repeatable and region != "" and gained > 0:
+		var pv := Balance.province_of_region(region)
+		if not pv.is_empty():
+			var pg := int(round(gained * Balance.province_rep_mult(region)))
+			province_rep[pv["id"]] = int(province_rep.get(pv["id"], 0)) + pg
+	if promotion_available():
+		note("명성이 신분 Rank %d 심사 기준에 도달했습니다 — 관아에서 승급 심사를 받으세요." % (rank + 1))
+	stats_changed.emit()
+	return gained
+
+
+func promotion_available() -> bool:
+	return rank < Balance.max_rank() and reputation >= Balance.rank_threshold(rank + 1)
+
+
+## 관아 '신분 승급 심사' (완전판 5장)
+func promote() -> bool:
+	if not promotion_available():
+		return false
+	if not DataDB.node_has(current_node, String(DataDB.overview.get("rank", {}).get("promotion", {}).get("requires_facility", "gwana"))):
+		note("승급 심사는 관아에서만 받을 수 있습니다.")
+		return false
+	rank += 1
+	var gift := Balance.rank_gift_money(rank)
+	money += gift
+	hp = minf(hp + float(DataDB.classes_doc.get("rank_growth", {}).get("hp", 15)), hp_max())
+	note("신분 승급! Rank %d — %s (하사품 %d냥)" % [rank, Balance.rank_title(rank, class_id), gift])
+	AudioManager.play_sfx("rank_up")
+	rank_up.emit(rank)
+	EventSystem.check_triggers()
+	if rank == 2:
+		note("【팔도 풍문】 제주 서남부 대정현·산방산 일대에 호종단 용맥과 황당선 소문이 돕니다. 다시 제주를 찾아볼 때입니다.")
+	elif rank == 3:
+		note("【팔도 풍문】 제주 한라산 백록담과 차귀도 해역에 용두암 옥구슬·침몰선 유물 소문이 퍼지고 있습니다.")
+	stats_changed.emit()
+	return true
+
+
+func next_rank_progress() -> Vector2i:
+	if rank >= Balance.max_rank():
+		return Vector2i(reputation, reputation)
+	return Vector2i(reputation, Balance.rank_threshold(rank + 1))
+
+
+# ================================================================ 지식
+func add_knowledge_xp(k: String, xp: int, max_rank_cap: int = 10) -> bool:
+	if not (k in KNOWLEDGE_KEYS) or xp <= 0:
+		return false
+	var mx := mini(int(DataDB.classes_doc.get("knowledge", {}).get("max", 10)), max_rank_cap)
+	var cur := int(knowledge.get(k, 0))
+	if cur >= mx:
+		return false
+	var xp_mult := 1.0 + float(buff_totals().get("knowledge_xp", 0.0))
+	knowledge_xp[k] = int(knowledge_xp.get(k, 0)) + int(round(float(xp) * xp_mult))
+	while int(knowledge.get(k, 0)) < mx and int(knowledge_xp[k]) >= Balance.knowledge_xp_to_next(maxi(1, int(knowledge.get(k, 0)))):
+		knowledge_xp[k] = int(knowledge_xp[k]) - Balance.knowledge_xp_to_next(maxi(1, int(knowledge.get(k, 0))))
+		knowledge[k] = int(knowledge.get(k, 0)) + 1
+		note("지식 상승: %s %d랭크" % [DataDB.classes_doc.get("knowledge", {}).get("names", {}).get(k, k), knowledge[k]])
+	if int(knowledge.get(k, 0)) >= mx:
+		knowledge_xp[k] = 0
+	stats_changed.emit()
+	return true
+
+
+func unlock_quest(qid: String) -> bool:
+	if qid == "" or unlocked_quests.has(qid):
+		return false
+	unlocked_quests[qid] = true
+	return true
+
+
+func learn_skill(sid: String) -> bool:
+	return SkillSlotService.learn_skill(sid)
+
+
+func active_skill_slots() -> int:
+	return SkillSlotService.active_skill_slots()
+
+
+func passive_skill_slots() -> int:
+	return SkillSlotService.passive_skill_slots()
+
+
+func hero_basic_skill() -> String:
+	return SkillSlotService.hero_basic_skill()
+
+
+func available_active_skills() -> Array:
+	return SkillSlotService.available_active_skills()
+
+
+func equip_active_skill(sid: String, slot_idx: int = -1) -> String:
+	return SkillSlotService.equip_active_skill(sid, slot_idx)
+
+
+func unequip_active_skill(sid: String) -> void:
+	SkillSlotService.unequip_active_skill(sid)
+
+
+func learn_passive(pid: String, notify: bool = true) -> bool:
+	return SkillSlotService.learn_passive(pid, notify)
+
+
+func equip_passive_skill(pid: String, slot_idx: int = -1) -> String:
+	return SkillSlotService.equip_passive_skill(pid, slot_idx)
+
+
+func unequip_passive_skill(pid: String) -> void:
+	SkillSlotService.unequip_passive_skill(pid)
+
+
+func _equip_passive_row(pid: String) -> Dictionary:
+	return SkillSlotService.equip_passive_row(pid)
+
+
+## 파티 지식 = (본인 누적XP + 현재XP + 서책 누적XP + 동행 동료 누적XP) → 랭크 환산 (상한 10)
+## 자주 불리는 합산값(매 프레임 이동 속도·메뉴마다) 메모 — 입력 상태의 해시가 같으면 이전 결과 재사용.
+## 해시는 엔진 내부(C++)에서 계산되어 GDScript 반복보다 훨씬 싸다. 상태가 바뀌면 해시가 달라져 자동으로 다시 계산.
+var _memo: Dictionary = {}
+
+
+func _memo_get(key: String, sig: int):
+	var m = _memo.get(key)
+	if m != null and int(m[0]) == sig:
+		return m[1]
+	return null
+
+
+func _memo_put(key: String, sig: int, v) -> void:
+	_memo[key] = [sig, v]
+
+
+func party_knowledge() -> Dictionary:
+	var sig := hash([knowledge, knowledge_xp, party, equipped, companions])
+	var hit = _memo_get("pk", sig)
+	if hit != null:
+		return hit.duplicate()  # 호출한 쪽이 고쳐도 메모가 오염되지 않도록 얕은 복사
+	var res := BuffAggregator.party_knowledge(self)
+	_memo_put("pk", sig, res)
+	return res.duplicate()
+
+
+func life_effect(k: String, key: String) -> float:
+	return float(DataDB.classes_doc.get("life_effects", {}).get(k, {}).get(key, 0.0)) * int(party_knowledge().get(k, 0))
+
+
+func has_life_passive(pid: String) -> bool:
+	for p in DataDB.classes_doc.get("four_passives", []):
+		if p["id"] == pid:
+			for k in p["req"].keys():
+				if int(party_knowledge().get(k, 0)) < int(p["req"][k]):
+					return false
+			return true
+	return false
+
+
+func class_passive() -> Dictionary:
+	return DataDB.class_row(class_id).get("passive", {}).get("effects", {})
+
+
+# ================================================================ 장비 · 행장 · 탈것 (Inventory 위임)
+func can_equip(id: String, slot: String = "") -> String:
+	return Inventory.can_equip(id, slot)
+
+
+func slot_for(id: String) -> String:
+	return Inventory.slot_for(id)
+
+
+## 장비가 새로 주는 기술은 빈 전투 기술 칸이 있으면 바로 편성하고, 꽉 찼으면 알려 준다.
+func _auto_slot_gear_actives() -> void:
+	for sid in gear_skill_ids("active"):
+		var s := String(sid)
+		if s in equipped_active_skills:
+			continue
+		var nm := String(DataDB.skill(s).get("name", s))
+		if equipped_active_skills.size() < SkillSlotService.active_skill_slots():
+			equipped_active_skills.append(s)
+			note("장비 기술 편성: 「%s」" % nm)
+		else:
+			note("장비가 새 기술 「%s」을 준다 — [전투 편성]에서 교체 장착" % nm)
+
+
+func equip(id: String, slot: String = "") -> bool:
+	return Inventory.equip(id, slot)
+
+
+func unequip(slot: String) -> void:
+	equipped.erase(slot)
+	life_gear.erase(slot)
+	hp = minf(hp, hp_max())
+	stats_changed.emit()
+
+
+func companion_carry() -> float:
+	return Inventory.companion_carry()
+
+
+func mounted() -> bool:
+	return String(equipped.get("mount", "")) != "" and mount_stamina > 0.0
+
+
+## 수계 통과 허가: 수상/비행 탈것 보유
+func has_water_mount() -> bool:
+	for id in inventory.keys():
+		if DataDB.sheet_of(id) == "07_mounts.json:mounts" and String(DataDB.get_row(id).get("terrain", "")) in ["water", "air"]:
+			return true
+	return false
+
+
+## 행장·서책 패시브·음식·필드 버프 전역 합산 (BuffAggregator 위임)
+func buff_totals() -> Dictionary:
+	var sig := hash([life_gear, gear_durability, equipped, food_buff, field_statuses, knowledge, knowledge_xp, party, companions, heritage_state.size(), codex.size(), item_upgrades, item_mods, item_quality, equipped_passive_skills, awakened_companions])
+	var hit = _memo_get("bt", sig)
+	if hit != null:
+		return hit.duplicate()
+	var res := BuffAggregator.buff_totals(self)
+	_memo_put("bt", sig, res)
+	return res.duplicate()
+
+
+func gear_skill_ids(kind: String) -> Array:
+	return BuffAggregator.gear_skill_ids(self, kind)
+
+
+# ================================================================ HP · 전투 스탯 (balance_sim.py hero_stats 미러)
+func hp_max() -> float:
+	var cd := DataDB.classes_doc
+	var c := DataDB.class_row(class_id)
+	var v := float(c.get("base", {}).get("hp", 100)) + (rank - 1) * float(cd.get("rank_growth", {}).get("hp", 15)) + permanent_hp
+	for slot in EQUIP_SLOTS:
+		var eid := String(equipped.get(slot, ""))
+		if eid == "":
+			continue
+		var upg_mult := 1.0 + 0.10 * float(item_upgrades.get(eid, 0))
+		v += float(DataDB.get_row(eid).get("stats", {}).get("hp", 0)) * upg_mult
+		v += float(item_mods.get(eid, {}).get("stats", {}).get("hp", 0))
+	var bt := buff_totals()
+	v += float(bt.get("codex_flat_hp", 0.0))
+	v *= 1.0 + float(bt.get("hp_pct", 0.0))
+	return minf(v, float(cd.get("hp_cap", 250)))
+
+
+func is_night() -> bool:
+	var h := hour()
+	var dh: Array = DataDB.overview.get("time", {}).get("day_hours", [5, 19])
+	return h < int(dh[0]) or h >= int(dh[1])
+
+
+func fatigue_stage() -> Dictionary:
+	for s in DataDB.overview.get("survival", {}).get("fatigue_stages", []):
+		if fatigue >= float(s["min"]) and fatigue <= float(s["max"]):
+			return s
+	return {}
+
+
+func hero_combat_stats() -> Dictionary:
+	return HeroStats.hero_combat_stats()
+
+
+## 동료 통합 전투: 전장에는 주인공 1명. 동행 동료의 스킬을 주인공 목록에 합치고(숙련 보정), 동료 수만큼 AP 상한·충전 가산.
+## 동료가 기여하는 것은 ①스킬 ②지식(party_knowledge) ③짐 무게(companion_carry) 뿐이며 스탯은 합산하지 않는다.
+func party_combat_stats() -> Array:
+	return HeroStats.party_combat_stats()
+
+
+## 전투 종료 후 HP 반영
+func sync_after_battle(engine: CTBEngine) -> void:
+	HeroStats.sync_after_battle(engine)
+
+
+# ================================================================ 음식 도핑
+func apply_food_buff(buff: Dictionary) -> void:
+	food_buff = {"buff": buff.duplicate(), "battles": int(buff.get("duration_battles", 1))}
+	stats_changed.emit()
+
+
+func tick_battle_buffs() -> void:
+	if food_buff.is_empty():
+		return
+	food_buff["battles"] = int(food_buff["battles"]) - 1
+	if int(food_buff["battles"]) <= 0:
+		food_buff = {}
+		note("음식 도핑 효과가 사라졌습니다.")
+	stats_changed.emit()
+
+
+# ================================================================ 시간 · 날씨 · 절기
+func day() -> int:
+	return int(minutes / 1440) + 1
+
+
+func hour() -> int:
+	return int((minutes % 1440) / 60)
+
+
+func clock_text() -> String:
+	return "%d일차 %02d:%02d" % [day(), hour(), minutes % 60]
+
+
+func solar_term_index() -> int:
+	var per := int(DataDB.overview.get("time", {}).get("days_per_term", 15))
+	return int((day() - 1) / per) % 24
+
+
+func solar_term() -> String:
+	return SOLAR_TERMS[solar_term_index()]
+
+
+func season() -> int:  ## 0 봄 1 여름 2 가을 3 겨울 (입춘 시작)
+	return int(solar_term_index() / 6)
+
+
+func year() -> int:
+	var per := int(DataDB.overview.get("time", {}).get("days_per_term", 15))
+	return int((day() - 1) / (per * 24)) + 1
+
+
+## 시간 경과 — 날이 바뀌면 일일 처리(날씨·일급·파견·상태 만료·이벤트 기한 등)
+func advance_minutes(m: int) -> void:
+	var d0 := day()
+	minutes += maxi(0, m)
+	for sid in field_statuses.keys():
+		if int(field_statuses[sid]) <= minutes:
+			field_statuses.erase(sid)
+			note("%s 상태가 풀렸습니다." % DataDB.field_buffs.get(sid, DataDB.status_field.get(sid, {})).get("name", sid))
+	for d in range(d0 + 1, day() + 1):
+		_on_new_day(d)
+	stats_changed.emit()
+
+
+func _on_new_day(d: int) -> void:
+	_roll_weather()
+	CompanionSystem.daily(d)
+	TradeSystem.daily_economy(d)
+	EventSystem.daily(d)
+	SideSystems.daily(d)
+	MarketEventSystem.daily(d)
+	day_passed.emit(d)
+
+
+func _roll_weather() -> void:
+	var clim := String(DataDB.get_row(current_region).get("climate", "temperate"))
+	var table: Array = DataDB.overview.get("weather_table", {}).get(clim, [])
+	if table.is_empty():
+		weather = "clear"
+		return
+	var probs: Dictionary = table[season()]
+	var r := rng.randf()
+	var acc := 0.0
+	weather = "clear"
+	for k in probs.keys():
+		acc += float(probs[k])
+		if r <= acc:
+			weather = String(k)
+			break
+
+
+func add_field_status(sid: String, days: float) -> void:
+	field_statuses[sid] = minutes + int(days * 1440)
+	var r: Dictionary = DataDB.field_buffs.get(sid, DataDB.status_field.get(sid, {}))
+	note("%s 상태 (%.0f일)" % [r.get("name", sid), days])
+	stats_changed.emit()
+
+
+func cure_field(ids: Array) -> void:
+	for sid in ids:
+		if field_statuses.has(sid) and DataDB.status_field.has(sid):
+			field_statuses.erase(sid)
+			note("%s 완치" % DataDB.status_field[sid].get("name", sid))
+	stats_changed.emit()
+
+
+func diseases() -> Array:
+	return field_statuses.keys().filter(func(k): return DataDB.status_field.has(k))
+
+
+# ================================================================ 발견 · 도감
+func node_visible(node_id: String) -> bool:
+	var n := DataDB.get_row(node_id)
+	# v3: 지도 안개 없음(산·강·길은 처음부터 다 보임). 거점은 공개 거점만 바로 보이고 은닉지는 '?' → 발견(HiddenSystem)
+	return not n.get("hidden", false) or discovered.has(node_id)
+
+
+## 지금 서 있는 지도 좌표: 들판이면 field_pos, 아니면 현재 거점 위치
+func here_pos() -> Vector2:
+	return field_pos if field_pos != Vector2.INF else DataDB.node_pos(current_node)
+
+
+func in_field() -> bool:
+	return field_pos != Vector2.INF
+
+
+func discover(node_id: String) -> void:
+	if discovered.has(node_id):
+		return
+	discovered[node_id] = true
+	note("숨은 장소 발견: %s" % DataDB.display_name(node_id))
+	stats_changed.emit()
+
+
+func is_landmark_unlocked(lm_id: String) -> bool:
+	return unlocked_landmarks.has(lm_id)
+
+
+func is_landmark_visited(lm_id: String) -> bool:
+	return visited_landmarks.has(lm_id)
+
+
+func unlock_landmark(lm_id: String, reason: String = "") -> bool:
+	if lm_id == "" or unlocked_landmarks.has(lm_id):
+		return false
+	unlocked_landmarks[lm_id] = true
+	flags["lm_unlocked:" + lm_id] = true
+	var lm := DataDB.landmark(lm_id)
+	var nm := String(lm.get("name", lm_id))
+	if reason != "":
+		note("【명소 해금】 %s — %s" % [nm, reason])
+	else:
+		note("【새 명소 발견】 %s" % nm)
+	stats_changed.emit()
+	return true
+
+
+func visit_landmark(lm_id: String) -> bool:
+	if lm_id == "":
+		return false
+	var first := not visited_landmarks.has(lm_id)
+	unlocked_landmarks[lm_id] = true
+	visited_landmarks[lm_id] = true
+	flags["lm_unlocked:" + lm_id] = true
+	flags["lm_visited:" + lm_id] = true
+	if first:
+		stats_changed.emit()
+	return first
+
+
+## 도감 3중 분류 [역사]/[설화]/[창작]
+func codex_add(entry_id: String, lore: String) -> void:
+	if codex.has(entry_id):
+		return
+	var cat := "역사"
+	if lore == "물산":
+		cat = "물산"
+	elif "설화" in lore:
+		cat = "설화"
+	elif "창작" in lore:
+		cat = "창작"
+	codex[entry_id] = {"cat": cat, "day": day()}
+	note("도감 등록 [%s] %s" % [cat, DataDB.display_name(entry_id)])
+
+
+# ================================================================ 동료 편성(세부는 CompanionSystem)
+func recruit(cid: String, captured := false) -> void:
+	CompanionSystem.add_companion(cid, captured)
+
+
+# ================================================================ 저장/불러오기 (주막 전용)
+func can_save_here() -> String:
+	return SaveSystem.can_save_here()
+
+
+const SAVE_FIELDS := ["encounter_log", "class_id", "reputation", "money", "rank", "hp", "fatigue", "satiety", "permanent_hp", "current_region",
+	"current_node", "inside_node", "minutes", "weather", "inventory", "freshness", "equipped", "life_gear", "gear_durability",
+	"mount_stamina", "knowledge", "knowledge_xp", "companions", "party", "barracks", "dispatch", "field_statuses", "discovered", "sighted", "rumors",
+	"visited_nodes", "heritage_state", "investigate_retry", "town_dev", "active_quests", "completed_quests",
+	"mojak_unlocked", "trade_cargo", "events_state", "bounties", "bounty_refresh_day", "hwacheop", "takbon", "seasonal_done", "bestiary",
+	"codex", "market_cycle", "food_buff", "auto_eat", "substitute_mode", "scenario_id", "hero_name", "tutorial_id", "tutorial_step", "counters", "last_checkpoint", "province_rep", "ending_seen", "walked_edges", "flags",
+	"price_ledger", "market_booms", "rival_state", "banter_seen", "road_event_cd",
+	"unlocked_landmarks", "visited_landmarks", "landmark_cooldowns", "item_quality", "item_mods", "item_upgrades", "item_serial",
+	"unlocked_quests", "daily_limits", "learned_skills",
+	"completed_lessons", "awakened_companions", "equipped_active_skills", "learned_passives", "equipped_passive_skills", "companion_active_skill",
+	"tracked_quest_id", "home_node", "outpost_lv", "stash", "stash_fresh", "showcase", "dev_aid", "caravan_level", "branches", "ng_cycle", "ng_perks", "legacy_items", "visited_trade_hubs",
+	"board_commissions", "board_refresh_day"]
+const INT_FIELDS := ["reputation", "money", "rank", "permanent_hp", "minutes", "bounty_refresh_day", "board_refresh_day", "tutorial_step", "road_event_cd", "caravan_level", "outpost_lv", "ng_cycle", "item_serial"]
+const SAVE_VERSION := 3
+## 세이브 호환: 데이터 개편으로 바뀐 id (옛 세이브 → 새 id)
+const ID_MIGRATION := {"sp_inje_hwangtae": "sp_chuncheon_jat"}
+
+
+func serialize_state(checkpoint := false) -> Dictionary:
+	return SaveSystem.serialize_state(checkpoint)
+
+
+func deserialize_state(d: Dictionary) -> bool:
+	return SaveSystem.deserialize_state(d)
+
+
+func save_game(checkpoint := false) -> bool:
+	return SaveSystem.save_game(checkpoint)
+
+
+func has_save() -> bool:
+	return SaveSystem.has_save()
+
+
+func load_game() -> bool:
+	return SaveSystem.load_game()

@@ -1,0 +1,69 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "event:ev_gyeongsang_manpasikjeok:0": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "만파식적의 소리를 울려 동해의 파도를 잠재우겠습니다. 부디 이 난리가 잦아들길 바라오.",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "주인공이 피리를 입에 대고 숨을 고른다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "붉은 노을 아래 피리를 든 주인공의 뒷모습. 굳게 다문 입술과 불안한 파도가 대비된다."
+      },
+      "scene_desc": "대왕암 해돋이 정자, 붉은 노을이 지는 동해. 파도는 잔잔하지만 어딘가 불안해 보인다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:soldier:수비 관리·군인",
+      "role_type": "npc",
+      "text": "훌륭하오! 만파식적의 울림이 온 세상에 평화를 가져다주길 바라오. 그대의 용기에 감사하오!",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_wave_soft",
+       "anim": "nod",
+       "follow_up": "수비 관리의 얼굴에 미소가 번진다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "피리 소리에 맞춰 잔잔해지는 파도와 미소 짓는 수비 관리의 모습."
+      },
+      "scene_desc": "대왕암 해돋이 정자, 맑은 피리 소리가 울려 퍼진다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:soldier:수비 관리·군인",
+      "role_type": "npc",
+      "text": "괜찮소. 다시 한번 힘을 내시오. 만파식적의 진정한 힘은 마음의 울림이오. 다시 도전해 보시오!",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_footstep_light",
+       "anim": "shake_head",
+       "follow_up": "수비 관리가 주인공의 어깨를 격려하며 다시 시도할 수 있도록 권한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "실패한 듯 풀이 죽은 주인공과 격려하는 수비 관리의 모습."
+      },
+      "scene_desc": "대왕암 해돋이 정자, 주인공은 다시 피리를 입에 대고 숨을 고르고 있다."
+     }
+    ]
+   }
+  }
+ }
+}

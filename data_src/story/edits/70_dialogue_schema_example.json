@@ -1,0 +1,156 @@
+{
+ "_about": "확장 대사 줄 작성 예시(docs/대사_작성_지침.md). 도입(intro)은 사용자 원고 data_src/story/build_out/q_lore_jeju_dragon.json → import_dialogue. 여기는 동선 장면·마무리.",
+ "narratives": {
+  "quest:q_lore_jeju_dragon": {
+   "steps": [
+    {
+     "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "cast": [
+      "hero",
+      "npc:monk:관음사 스님"
+     ],
+     "lines": [
+      {
+       "line_id": "ln_05",
+       "who": "npc:monk:관음사 스님",
+       "role_type": "npc",
+       "text": "한라산 중턱은 하루에도 날씨가 몇 번씩 바뀌오. 안개가 끼면 바위에 새긴 글자를 따라 걸으시오.",
+       "emotion": "warm",
+       "reaction": {
+        "sfx": "se_paper_rustle",
+        "anim": "nod",
+        "follow_up": "스님이 산길을 그린 종이 한 장을 건넨다."
+       },
+       "scene_desc": "제주목 성문 밖 관음사로 가는 산길 입구, 구름이 낮게 깔린 아침."
+      },
+      {
+       "line_id": "ln_06",
+       "who": "hero",
+       "role_type": "hero",
+       "text": "고맙습니다, 스님. 안개가 끼면 글자를 따라가면 되는 거죠? 잘 기억해 둘게요.",
+       "emotion": "warm",
+       "reaction": {
+        "sfx": "se_footstep_light",
+        "anim": "nod",
+        "follow_up": "주인공이 지도를 품에 넣고 산길로 들어선다."
+       }
+      }
+     ]
+    },
+    {
+     "bg": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
+     "cast": [
+      "hero",
+      "npc:shaman:제주 심방"
+     ],
+     "lines": [
+      {
+       "line_id": "ln_07",
+       "who": "hero",
+       "role_type": "hero",
+       "text": "백록담 바위에 옛사람들이 새긴 이름이 빼곡해요. 어, 여기 구슬 모양으로 파인 자리가 있어요!",
+       "emotion": "surprised",
+       "reaction": {
+        "anim": "gasp",
+        "follow_up": "심방이 홈에 손을 얹고 눈을 감는다."
+       },
+       "scene_desc": "한라산 백록담 가장자리 마애명문 바위, 구름이 발아래로 흐른다."
+      },
+      {
+       "line_id": "ln_08",
+       "who": "npc:shaman:제주 심방",
+       "role_type": "npc",
+       "text": "산신령께서 구슬을 쉬게 하던 자리요. 용이 이 자리를 그리워해 바다에서도 고개를 들고 있는 게지요.",
+       "emotion": "serious",
+       "reaction": {
+        "sfx": "se_chime",
+        "anim": "sigh",
+        "follow_up": "바람이 바뀌며 안개가 걷힌다."
+       },
+       "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "Jeju shaman woman and young traveller kneeling at a carved rock rim of Baengnokdam crater lake on Hallasan, clouds below, a faint glowing jade bead shape in the rock"
+       },
+       "scene_desc": "백록담 화구 가장자리, 안개가 걷히며 호수가 드러나는 순간."
+      },
+      {
+       "line_id": "ln_09",
+       "who": "hero",
+       "role_type": "hero",
+       "text": "그럼 용두암에 가서 이 자리를 알려 줄게요. 구슬이 어디로 돌아가야 하는지 말이에요.",
+       "emotion": "determined",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "cast": [
+      "hero",
+      "npc:shaman:제주 심방"
+     ],
+     "lines": [
+      {
+       "line_id": "ln_10",
+       "who": "npc:shaman:제주 심방",
+       "role_type": "npc",
+       "text": "용연 계곡에 걸린 짚으로 엮은 용에게 산 위 이야기를 들려주었더니 바닷바람이 한결 순해졌소. 옛 가뭄 이야기가 괜히 생긴 게 아니었구려.",
+       "emotion": "warm",
+       "reaction": {
+        "sfx": "se_chime",
+        "anim": "nod",
+        "follow_up": "심방이 웃으며 주인공에게 방울 끈 한 가닥을 매어 준다."
+       },
+       "scene_desc": "제주목 북쪽 용연 계곡 어귀, 해 질 녘. 짚으로 엮은 용이 바위에 걸려 있다."
+      },
+      {
+       "line_id": "ln_11",
+       "who": "hero",
+       "role_type": "hero",
+       "text": "산과 바다가 서로 안부를 전한 셈이네요. 이 이야기는 꼭 여행 기록에 남겨 둘게요.",
+       "emotion": "warm",
+       "reaction": {
+        "sfx": "se_paper_rustle",
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   ],
+   "outro": {
+    "bg": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
+    "cast": [
+     "hero",
+     "npc:shaman:제주 심방"
+    ],
+    "lines": [
+     {
+      "line_id": "ln_12",
+      "who": "npc:shaman:제주 심방",
+      "role_type": "npc",
+      "text": "이제 한라산 신령께서도 손님을 반기실 게요. 다음엔 굿판에서 보시오.",
+      "emotion": "humorous",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "심방이 방울을 흔들며 먼저 산을 내려간다."
+      }
+     },
+     {
+      "line_id": "ln_13",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "꼭 갈게요! 용두암과 옥구슬 이야기는 여기서 잘 마무리됐어요.",
+      "emotion": "warm",
+      "reaction": {
+       "anim": "nod"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

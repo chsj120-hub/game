@@ -1,0 +1,3861 @@
+[
+  {
+    "quest": "ev_city_gangwon_hyangyak_clinic",
+    "name": "산골 의원과 약초 달이는 밤",
+    "tier": 3,
+    "type": "folktale_warm",
+    "hero_bias": "cls_eosa",
+    "homage": "허준",
+    "entry_mode": "request_accept",
+    "route": [
+      "ND_03_TOWN_INJE",
+      "ND_03_TEMPLE_BAEKDAMSA",
+      "ND_03_CITY_CHEORWONDOHOBU"
+    ],
+    "reward": {
+      "money": 32,
+      "knowledge_xp": {
+        "nong": 20
+      },
+      "item": "flv_toad_lucky_herb"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_03_TOWN_INJE",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "비에 젖은 산골 초가 앞, 식어 가는 약탕기 위로 어린 아이의 마른 기침 소리가 새어 나왔다.",
+          "emotion": "sad",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "sigh",
+            "follow_up": "아궁이 불씨가 거의 꺼져 간다."
+          }
+        },
+        {
+          "who": "npc:elder:산골 어미",
+          "role_type": "npc",
+          "text": "나그네 양반, 한양 약재가 끊겨서 아이 열이 안 떨어지오. 제발 백담사 골짜기까지 가서 약초 좀 구해 주실 수 있겠소?",
+          "emotion": "sad",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "어미가 빈 삼베 자루를 꼭 쥔다."
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "알겠어요, 제가 다녀올게요. 처방전만 바라보다 밤을 넘길 순 없죠.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "백담사 쪽 산길로 발걸음을 옮긴다."
+          },
+          "hero_variants": {
+            "merchant": "부탁하셨으니 제가 맡을게요. 약값이 치솟아 사람이 앓는다면 산약초부터 찾아볼게요.",
+            "eosa": "청을 받았으니 마다하지 않겠소. 장부보다 먼저 앓는 집의 아궁이부터 살펴보아야 하오.",
+            "dosa": "좋아, 그 부탁 내가 받지. 종이 위 처방만 찾다간 밤새니 풀뿌리부터 캐러 가 보세."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_03_TOWN_INJE",
+        "lines": [
+          {
+            "who": "npc:merchant:산골 약재꾼",
+            "role_type": "npc",
+            "text": "당귀 한 뿌리도 겨울 나기 밑천이오. 공짜로 내놓았다간 내 식구가 굶소.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "shake_head",
+              "follow_up": "약재꾼이 지게 끈을 조여 맨다."
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_03_TEMPLE_BAEKDAMSA",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "안개가 낮게 깔린 계곡 바위 틈에서 젖은 흙내음과 알싸한 향약 냄새가 번졌다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "갈림길 앞에서 선택이 필요하다."
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_clinic_pay",
+            "text": "엽전을 치르고 당귀를 정가로 산다",
+            "req": {
+              "money": 12
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:ev_city_gangwon_hyangyak_clinic:c_clinic_pay",
+              "note": "정가를 치르고 약재를 구했다.",
+              "knowledge_xp": {
+                "sang": 12
+              },
+              "money": -12
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "약재꾼 식구도 살아야죠. 제값을 치르고 당귀를 받아 갈게요.",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "셈이 분명해야 다음에도 급할 때 약재를 구할 수 있어요.",
+                "eosa": "정당한 값을 치러 백성 간 원망이 남지 않게 하겠소.",
+                "dosa": "돈 쓸 때 아끼지 않는 법이지. 어서 약부터 달이러 가세."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:merchant:산골 약재꾼",
+                "role_type": "npc",
+                "text": "고맙소. 이렇게 제값을 쳐 주시니 쑥과 도라지도 조금 더 얹어 드리겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "거래를 마친 약재꾼이 밤길 등불을 들어 주며 마을 어귀까지 따라나섰다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_clinic_herb",
+            "text": "계곡의 야생 향약을 직접 찾아 달인다",
+            "req": {},
+            "effects": {
+              "value": {
+                "tamgu": 1
+              },
+              "flag": "choice:ev_city_gangwon_hyangyak_clinic:c_clinic_herb",
+              "note": "산야초를 직접 캐어 달였다.",
+              "knowledge_xp": {
+                "nong": 14
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "비싼 약재가 없어도 산에 난 풀잎으로 열을 다스릴 길이 있을 거예요.",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "값비싼 물건만 답은 아니에요. 곁에 있는 재료부터 살펴보겠습니다.",
+                "eosa": "향약의 성질을 바로 알면 가난한 백성도 살릴 수 있소.",
+                "dosa": "천지간에 버릴 풀은 없지. 코끝이 알싸한 저 녀석이 답이야."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:산골 어미",
+                "role_type": "npc",
+                "text": "아이고, 이 맑은 향내 좀 보시오. 아이 숨소리가 벌써 고르게 잦아들었소!",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "달인 약 그릇 위로 오른 하얀 김이 젖은 흙바닥의 한기를 천천히 밀어냈다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_clinic_share",
+            "text": "약재꾼과 품앗이 약조를 맺고 나눈다",
+            "req": {
+              "knowledge": {
+                "sa": 6
+              }
+            },
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:ev_city_gangwon_hyangyak_clinic:c_clinic_share",
+              "note": "품앗이 약조로 위기를 넘겼다.",
+              "knowledge_xp": {
+                "yu": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "오늘은 약재를 나누고, 병이 나은 뒤엔 마을이 일손으로 갚게 하면 어떨까요?",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "서로 빚지고 갚으며 이어 가는 게 오래가는 상도의예요.",
+                "eosa": "환난을 함께 견디게 묶는 것이 고을을 살리는 도리이오.",
+                "dosa": "품앗이 한 번이면 약재도 얻고 인심도 얻고, 일석이조구먼."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:merchant:산골 약재꾼",
+                "role_type": "npc",
+                "text": "그 말씀이 맞구려. 내 당장 약탕기 불씨부터 지피겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "초가 마당에 모인 이웃들이 묵은 걱정을 털고 새벽까지 불씨를 함께 지켰다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_03_CITY_CHEORWONDOHOBU",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "동이 튼 철원 길목에서 아이의 열이 내렸다는 기별이 뒤따라 도착했다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "길가에 아침 안개가 걷힌다."
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_03_CITY_CHEORWONDOHOBU",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "빈 툇마루 끝자락에 누군가 흙을 털어 놓은 구운 감자 두 알과 풀잎 묶음이 조용히 놓였다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "보상 전달로 이어진다."
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:산골 어미",
+        "role_type": "npc",
+        "text": "아이가 다시 웃게 되었소. 고마운 마음으로 약초와 노자를 챙겨 가시오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "보상 완료."
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_new_taste_of_relief",
+    "name": "흉년기 구휼죽과 마지막 놋쇠 솥",
+    "tier": 3,
+    "type": "folktale_warm",
+    "hero_bias": "cls_merchant",
+    "homage": "대장금",
+    "entry_mode": "request_accept",
+    "route": [
+      "ND_17_FORT_HWABUKJIN",
+      "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "ND_17_TOWN_JOCHEON"
+    ],
+    "reward": {
+      "money": 36,
+      "knowledge_xp": {
+        "sang": 22
+      },
+      "item": "flv_yuja_sour_tea_pack"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_17_FORT_HWABUKJIN",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "포구 가마터 옆에서 묵은 곡식을 씻는 물소리와 함께 퀴퀴한 냄새가 번졌다.",
+          "emotion": "sad",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "sigh",
+            "follow_up": "아낙들이 자루 앞에서 멈칫한다."
+          }
+        },
+        {
+          "who": "npc:official:포구 아전",
+          "role_type": "npc",
+          "text": "시일이 급하오. 묵은 곡식 자루가 들어왔는데, 죽을 쑤어 줄 분이 꼭 필요하오. 맡아 주겠소?",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "아전이 장부를 두드린다."
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "맡겨 주셨으니 끝까지 해 볼게요. 앓는 분들이 삼킬 수 있게 결부터 바로잡겠습니다.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "제주읍성 구휼소 쪽으로 향한다."
+          },
+          "hero_variants": {
+            "merchant": "부탁하셨으니 제가 맡을게요. 상한 곡식을 섞어 내면 신용도 식량도 함께 잃어요.",
+            "eosa": "청을 받았으니 살피겠소. 구휼미는 양보다 법도와 위생이 먼저이오.",
+            "dosa": "그 솥, 내가 한 번 맡아 보지. 탈 날 죽을 억지로 먹이면 배탈만 나지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+        "lines": [
+          {
+            "who": "npc:merchant:구휼 창고지기",
+            "role_type": "npc",
+            "text": "놋쇠 솥 밑바닥이 얇아져 센 불을 올리면 금세 눌어붙소. 약불로 오래 저어야 하오.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "nod",
+              "follow_up": "주걱 끝이 솥 바닥을 긁는다."
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_17_TOWN_JOCHEON",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "조천 포구 바람이 솥뚜껑을 흔들며 아이들과 노인의 차례를 재촉했다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_drum_hit",
+              "anim": "nod",
+              "follow_up": "구휼상 앞에 세 가지 갈래가 놓인다."
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_relief_sift",
+            "text": "상한 낟알을 골라 맑은 미음부터 쑨다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_new_taste_of_relief:c_relief_sift",
+              "note": "맑은 미음을 먼저 돌렸다.",
+              "knowledge_xp": {
+                "sang": 14
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "한 톨이라도 걸러 내면 앓는 어르신과 아이가 먼저 숨을 돌릴 거예요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "시간이 걸려도 제 결을 살려야 훗날까지 믿음을 얻어요.",
+                "eosa": "원칙대로 가려 내는 것이 결국 가장 빠른 구휼이오.",
+                "dosa": "좋은 맛은 뜸 들이는 데서 나오지. 자, 한 국자씩 돌리세."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:merchant:구휼 창고지기",
+                "role_type": "npc",
+                "text": "기운 없던 아이가 미음을 한 숟가락 넘기고 눈을 떴소!",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "가마솥 옆에 놓인 빈 자루가 헛된 욕심 대신 남은 정성을 말해 주었다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_relief_add_grain",
+            "text": "여분 엽전으로 햇곡식을 더해 양을 맞춘다",
+            "req": {
+              "money": 10
+            },
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_new_taste_of_relief:c_relief_add_grain",
+              "note": "사재로 햇곡식을 보탰다.",
+              "knowledge_xp": {
+                "sang": 12
+              },
+              "money": -10
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "모자란 몫은 제가 낸 엽전으로 햇곡식을 더해 채울게요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "이윤을 조금 접더라도 이웃의 한 끼는 온전해야 해요.",
+                "eosa": "사재를 더해 공백을 메우니 고을의 체면도 서오.",
+                "dosa": "주머니 털어서 솥 배를 채워 주면, 그게 진짜 도술이지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:official:포구 아전",
+                "role_type": "npc",
+                "text": "이리 넉넉히 보태 주시니 굶주린 소리가 밤새 줄어들겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "햇곡식이 섞인 구수한 김이 포구 담장을 넘어 번졌다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_relief_split_batch",
+            "text": "죽과 마른 곡식을 나누어 줄을 정리한다",
+            "req": {
+              "knowledge": {
+                "sang": 6
+              }
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_new_taste_of_relief:c_relief_split_batch",
+              "note": "대상에 따라 배분을 달리했다.",
+              "knowledge_xp": {
+                "sa": 10
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "어르신과 아이에겐 죽을, 힘 있는 일꾼에겐 곡식을 나누면 어떨까요?",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "쓰임에 맞게 나누면 솥도 아끼고 줄도 빨리 줄어요.",
+                "eosa": "대상에 따라 배분을 달리하는 것이 실무의 도리이오.",
+                "dosa": "목구멍 사정대로 나눠 주면 군말이 줄어들지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:merchant:구휼 창고지기",
+                "role_type": "npc",
+                "text": "어지럽던 줄이 금세 정돈되었소. 이리 빠른 셈은 처음이오.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "마지막 한 국자까지 남김없이 돌린 뒤 포구에 온기가 남았다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_17_TOWN_JOCHEON",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "새벽빛이 비치는 포구 마당에서 구휼 장부가 깔끔하게 닫혔다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "보상 전달로 이어진다."
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_17_TOWN_JOCHEON",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "식어 가는 아궁이 옆에 누군가 닦아 둔 놋쇠 국자와 쪽지가 놓여 있었다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "보상 안내."
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:merchant:구휼 창고지기",
+        "role_type": "npc",
+        "text": "정성껏 나누어 준 답례로 차 묶음과 노자를 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "보상 완료."
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_new_water_and_scale",
+    "name": "압록강 저울과 물길의 약속",
+    "tier": 3,
+    "type": "folktale_drama",
+    "hero_bias": "cls_merchant",
+    "homage": "상도",
+    "entry_mode": "reputation_summon",
+    "route": [
+      "ND_14_CITY_UIJUMOK",
+      "ND_13_CITY_ANJUMOK",
+      "ND_13_CITY_PYEONGYANGBU"
+    ],
+    "reward": {
+      "money": 320,
+      "knowledge_xp": {
+        "sang": 22
+      },
+      "item": "item_caravan_pack"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "강바람에 젖은 멍석 위로 추를 매단 저울이 가늘게 흔들렸다. 객주가 나루 어귀를 서성이며 누군가를 기다린다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "현장의 분위기가 가라앉는다."
+          }
+        },
+        {
+          "who": "npc:merchant:국경 객주",
+          "role_type": "npc",
+          "text": "소문을 듣고 찾아왔소? 마침 잘 됐소. 책문 장사꾼들이 값을 후려치려 작정을 해서, 판을 봐 줄 사람이 꼭 필요했소.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "의뢰인이 간청한다."
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "불러 주셨으니 그냥 지나치긴 어렵겠네요. 젖은 무게부터 다시 달아 볼게요.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "여정을 시작한다."
+          },
+          "hero_variants": {
+            "merchant": "제 이름을 믿고 청하셨다면 신용부터 지켜야죠. 저울눈부터 바로잡겠습니다.",
+            "eosa": "풍문을 듣고 왔으니 시비부터 가려야겠소. 추의 흠집부터 살피겠소.",
+            "dosa": "이름값 하라고 불러 낸 거면 판은 제대로 뒤집어 줘야지. 저울추부터 떼어 놓고 봅세."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_14_CITY_UIJUMOK",
+        "lines": [
+          {
+            "who": "npc:merchant:국경 객주",
+            "role_type": "npc",
+            "text": "책문 장사꾼들이 값을 후려치려 작정을 했소. 한 근만 깎여도 상단 체면이 무너지오.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "shake_head",
+              "follow_up": "현장의 갈등이 드러난다."
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_13_CITY_ANJUMOK",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "누각 난간 아래로 돌아온 역관의 발소리가 계단을 울렸다. 상대 상단이 한목소리로 기다리고 있다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_drum_hit",
+              "anim": "nod",
+              "follow_up": "선택의 갈림길이 열린다."
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_scale_honest",
+            "text": "정직한 저울로 무게를 다시 달아 정가로 판다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_new_water_and_scale:c_scale_honest",
+              "note": "정직한 저울로 시비 없이 매듭",
+              "knowledge_xp": {
+                "sang": 14
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "남기는 것보다 속이지 않는 게 먼저예요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "제 몫만 챙겨도 장사는 이어져요.",
+                "eosa": "법도와 무게를 속이지 않는 것이 어사의 길이오.",
+                "dosa": "정직한 저울질이 제일 맵지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:official:역관",
+                "role_type": "npc",
+                "text": "뜻밖이오… 그 배짱이면 뒷말이 나오지 않겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "나루의 깃발이 바람을 타고 곧게 펴졌다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_scale_relief",
+            "text": "수해로 굶주린 이웃에게 물목 일부를 먼저 푼다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_new_water_and_scale:c_scale_relief",
+              "note": "이웃 구휼로 인심을 얻음",
+              "knowledge_xp": {
+                "bul": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "창고가 마르더라도 사람이 먼저 살아야죠.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "이웃의 끼니를 살리는 게 가장 큰 남는 장사예요.",
+                "eosa": "환난 앞에 곳간을 여는 자가 고을을 세우오.",
+                "dosa": "한 자루 풀고 나면 인심이 두 배로 불어나지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:merchant:국경 객주",
+                "role_type": "npc",
+                "text": "그 결단이면 장터 어른들도 고개를 들겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "강변 화롯불가에 모인 사람들의 숨결이 고르게 가라앉았다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_scale_share",
+            "text": "상단끼리 몫을 나누어 동업 약조를 맺는다",
+            "req": {
+              "money": 10
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_new_water_and_scale:c_scale_share",
+              "note": "동업 약조로 상로 유지",
+              "knowledge_xp": {
+                "sa": 12
+              },
+              "money": -10
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "다투기보다 몫을 나누면 길도 열릴 거예요.",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "함께 버틸 규칙을 세워야 다음 겨울도 넘겨요.",
+                "eosa": "공정한 분배라야 분쟁이 다시 일지 않소.",
+                "dosa": "싸움판 접고 떡이나 나누세."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:official:역관",
+                "role_type": "npc",
+                "text": "서로 체면을 살렸으니 다음 행차도 수월하겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "장부 끝에 찍힌 먹도장이 마르며 밤이 깊어 갔다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_13_CITY_PYEONGYANGBU",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "장터 마당의 빗물이 빠지자 놋쇠 저울이 제자리에 멈췄다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "갈등이 수습된다."
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "젖은 짚단 위에 남은 매듭 하나가 다음 여정의 방향을 조용히 가리켰다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "여운이 남는다."
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:의뢰인",
+        "role_type": "npc",
+        "text": "신용을 지켜 준 덕에 상로가 다시 열렸소. 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "보상 완료."
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_new_royal_blueprint",
+    "name": "무너진 배다리 도면과 마지막 먹줄",
+    "tier": 3,
+    "type": "folktale_drama",
+    "hero_bias": "cls_eosa",
+    "homage": "이산·서동요",
+    "entry_mode": "request_accept",
+    "route": [
+      "ND_02_CITY_SUWONHWASEONG",
+      "ND_02_TOWN_NORYANGJIN",
+      "ND_02_CITY_HANYANGGYEONGJO"
+    ],
+    "reward": {
+      "money": 310,
+      "knowledge_xp": {
+        "sa": 22
+      },
+      "item": "item_caravan_pack"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_02_CITY_SUWONHWASEONG",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "대패밥이 흩어진 작업장 평상 위, 붉은 먹으로 그어 놓은 설계 도면 한 귀퉁이가 빗물에 젖어 찢어져 있었다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "현장의 분위기가 가라앉는다."
+          }
+        },
+        {
+          "who": "npc:artisan:수원 도편수",
+          "role_type": "npc",
+          "text": "나그네 양반, 큰일이오. 행차 날은 코앞인데 배다리 이음새를 그린 도면 한 장이 물에 젖어 뭉개졌소. 노량진 나루의 장인에게 치수와 결을 맞춰다 주실 수 있겠소?",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "의뢰인이 간청한다."
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "알겠어요, 제가 다녀올게요. 많은 사람이 건널 다리니 대충 넘길 순 없죠.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "여정을 시작한다."
+          },
+          "hero_variants": {
+            "merchant": "부탁하셨으니 제가 맡을게요. 다리 하나가 튼튼해야 백성도 장삿길도 함께 안심해요.",
+            "eosa": "청을 받았으니 허투루 지나치지 않겠소. 도면이 틀어진 채 공사를 강행하는 건 백성을 위태롭게 하는 일이오.",
+            "dosa": "좋아, 그 심부름 내가 받지. 그림 한 장 잘못 그렸다간 배가 아니라 사람 간담이 내려앉겠는걸."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_02_TOWN_NORYANGJIN",
+        "lines": [
+          {
+            "who": "npc:official:감독 관원",
+            "role_type": "npc",
+            "text": "기한이 사흘뿐이오! 젖은 치수 따위 대충 눈대중으로 맞추고 당장 말뚝부터 박으시오.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "shake_head",
+              "follow_up": "현장의 갈등이 드러난다."
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_02_TOWN_NORYANGJIN",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "나루터 멍석 위에 젖은 도면 조각과 새 한지가 나란히 놓였다. 관원은 발을 구르고, 목수는 먹통을 쥐고 있다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_drum_hit",
+              "anim": "nod",
+              "follow_up": "선택의 갈림길이 열린다."
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_bp_remeasure",
+            "text": "목수의 손을 들어 강물 물때와 치수를 다시 잰다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_new_royal_blueprint:c_bp_remeasure",
+              "note": "치수 재측정으로 안전 확보",
+              "knowledge_xp": {
+                "sa": 14
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "기한이 급해도 안전을 건너뛸 순 없어요. 치수부터 정확히 다시 잴게요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "하루 늦는 손해보다 다리가 무너지는 손해가 백 배는 커요. 제대로 맞춰야 해요.",
+                "eosa": "원칙을 어긴 공사는 결국 백성의 화로 돌아오오. 먹줄부터 다시 튕기시오.",
+                "dosa": "서두르다 물에 빠지면 체면만 구기지. 줄자부터 똑바로 펴 보세."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:artisan:늙은 목수",
+                "role_type": "npc",
+                "text": "고맙소! 어른이 이리 힘 실어 주시니 내 밤을 새워서라도 반듯하게 맞춰 놓겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "먹줄이 팽팽하게 튕기며 젖은 나무 기둥 위에 선명한 검은 선이 남았다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_bp_shift_pay",
+            "text": "관원과 목수 사이에서 밤샘 교대 품삯을 약조한다",
+            "req": {
+              "money": 10
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_new_royal_blueprint:c_bp_shift_pay",
+              "note": "교대 품삯으로 기한·안전 양립",
+              "knowledge_xp": {
+                "sang": 12
+              },
+              "money": -10
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "기한도 지키고 안전도 잡으려면 일손을 둘로 나눠 밤낮없이 맞추는 게 어떨까요?",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "품을 더 들여서라도 기한과 품질을 둘 다 잡는 게 남는 셈법이에요.",
+                "eosa": "공정을 나누고 책임을 분명히 하면 관원도 장인도 명분이 서오.",
+                "dosa": "두 사람이 머리 맞대면 하루 걸릴 일도 반나절이면 끝나지. 품삯만 두둑이 쳐 주시게."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:official:감독 관원",
+                "role_type": "npc",
+                "text": "흠… 밤샘 품삯을 장부에 올릴 수 있다면 내 쪽에서도 말릴 까닭은 없소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "나루터 곳곳에 횃불이 켜지고, 밤새 톱질과 망치 소리가 끊이지 않았다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_bp_restore",
+            "text": "찢어진 도면의 여백을 직접 이어 그려 오해를 푼다",
+            "req": {
+              "knowledge": {
+                "sa": 6
+              }
+            },
+            "effects": {
+              "value": {
+                "tamgu": 1
+              },
+              "flag": "choice:q_new_royal_blueprint:c_bp_restore",
+              "note": "남은 흔적 대조로 도면 복원",
+              "knowledge_xp": {
+                "yu": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "젖어 뭉개진 부분이 어디인지 뜯어 보면, 옛 이음새 흔적이 남아 있을 거예요.",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "버리기 전에 뜯어 살피면 아낄 수 있는 게 꼭 나오기 마련이에요.",
+                "eosa": "남은 자취를 대조하면 빈칸의 답도 자연스레 드러나는 법이오.",
+                "dosa": "종이가 젖었다고 지혜까지 젖겠나. 내 눈썰미로 빈칸을 채워 보지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:artisan:늙은 목수",
+                "role_type": "npc",
+                "text": "허어… 나무 결을 읽는 눈이 예사롭지 않구려! 바로 그 자리가 맞소!",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "새로 덧댄 한지 위로 빗물 자국 대신 또렷한 배다리 이음새가 이어졌다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_02_CITY_HANYANGGYEONGJO",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "도화서 마루 끝에 마른 먹줄과 복원된 도면 한 장이 나란히 놓였다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "갈등이 수습된다."
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "사흘 뒤 행차 소식을 알리는 북소리가 한강 너머로 맑게 울려 퍼졌다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "여운이 남는다."
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:의뢰인",
+        "role_type": "npc",
+        "text": "다리를 무사히 살려 준 고마움으로 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "보상 완료."
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_new_spring_of_loyalty",
+    "name": "꺼지지 않은 봉수대와 마지막 횃불",
+    "tier": 3,
+    "type": "folktale_drama",
+    "hero_bias": "cls_dosa",
+    "homage": "주몽·선덕여왕",
+    "entry_mode": "request_accept",
+    "route": [
+      "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
+      "ND_09_CITY_GYEONGJUBU",
+      "ND_03_STATION_DAEGWALLYEONGCHAM"
+    ],
+    "reward": {
+      "money": 310,
+      "knowledge_xp": {
+        "sa": 20
+      },
+      "item": "item_caravan_pack"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "폭풍 뒤끝이 남은 바닷가. 젖은 밧줄과 검게 그을린 횃대 아래서 늙은 봉수지기가 두 손을 모았다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "현장의 분위기가 가라앉는다."
+          }
+        },
+        {
+          "who": "npc:elder:봉수지기",
+          "role_type": "npc",
+          "text": "나그네, 바람이 잦아들기 전에 연기 신호를 한 번은 올려야 하오. 젖은 장작뿐이라 내 다리로는 고개까지 못 오르겠소. 대신 불씨를 살려 주겠소?",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "의뢰인이 간청한다."
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "알겠어요, 제가 올라가 볼게요. 신호가 끊기면 바닷길 사람들이 헤매겠어요.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "여정을 시작한다."
+          },
+          "hero_variants": {
+            "merchant": "부탁하셨으니 제가 맡을게요. 등불과 봉수가 꺼지면 교역선도 뱃사람도 길을 잃어요.",
+            "eosa": "청을 받았으니 마다하지 않겠소. 관측과 신호는 고을의 안위와 직결된 일이오.",
+            "dosa": "좋아, 그 불씨 내가 살려 보지. 비 맞았다고 연기까지 주저앉을 순 없잖은가."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_09_CITY_GYEONGJUBU",
+        "lines": [
+          {
+            "who": "npc:official:초소 군관",
+            "role_type": "npc",
+            "text": "남쪽 포구에서 아직 연기가 오르지 않았소. 여기서 먼저 올렸다간 헛신호가 될 수도 있소.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "shake_head",
+              "follow_up": "현장의 갈등이 드러난다."
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_09_CITY_GYEONGJUBU",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "바람이 잦아드는 찰나, 화덕 안의 숯불이 붉게 명멸했다. 군관은 망설이고, 주인공의 손끝에 기름병과 부싯돌이 닿는다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_drum_hit",
+              "anim": "nod",
+              "follow_up": "선택의 갈림길이 열린다."
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_beacon_rule",
+            "text": "규정대로 남쪽 기별을 확인한 뒤 정시 신호를 올린다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_new_spring_of_loyalty:c_beacon_rule",
+              "note": "정시 신호로 혼란 방지",
+              "knowledge_xp": {
+                "sa": 14
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "헛신호가 되면 오히려 혼란이 커져요. 기별부터 확인하고 올릴게요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "성급히 움직였다가 뱃길이 엇갈리면 손해가 커요. 차례를 지켜야 해요.",
+                "eosa": "신호는 법도와 시각이 생명이다. 기별을 확인한 뒤에 올리는 것이 옳소.",
+                "dosa": "남쪽 눈치 한 번 보고 불꽃을 쏘아 올려야 제맛이지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:official:초소 군관",
+                "role_type": "npc",
+                "text": "옳은 판단이오. 마침 저 멀리 잿빛 연기가 피어오르기 시작했소!",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "세 줄기 연기가 나란히 하늘로 뻗으며 해안선의 긴장이 풀렸다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_beacon_rescue",
+            "text": "남은 짚단과 기름으로 짧은 불꽃을 띄워 위치를 알린다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_new_spring_of_loyalty:c_beacon_rescue",
+              "note": "조난선 구조 우선",
+              "knowledge_xp": {
+                "bul": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "길 잃은 배가 있다면 작은 불빛이라도 먼저 보여 줘야죠.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "한 척이라도 살릴 수 있다면 이 기름쯤은 아깝지 않아요.",
+                "eosa": "조난자를 살피는 것이 우선이라면 짧은 신호로 위치를 알리겠소.",
+                "dosa": "어둠 속에선 큰 횃불보다 반짝이는 불씨 하나가 더 반갑지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:봉수지기",
+                "role_type": "npc",
+                "text": "고맙소… 저기 작은 어선이 방향을 틀어 포구 쪽으로 들어오고 있소!",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "젖은 모래사장 위로 뱃고동 대신 노 젓는 소리가 가까이 다가왔다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_beacon_draft",
+            "text": "화덕 통풍구와 숯 층을 고쳐 연기를 오래 머금게 한다",
+            "req": {
+              "knowledge": {
+                "sa": 6
+              }
+            },
+            "effects": {
+              "value": {
+                "tamgu": 1
+              },
+              "flag": "choice:q_new_spring_of_loyalty:c_beacon_draft",
+              "note": "통풍구 수리로 신호 유지",
+              "knowledge_xp": {
+                "sang": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "바람길을 다시 내면 젖은 숯으로도 맑은 연기를 뽑아낼 수 있어요.",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "연료 값을 아끼면서도 오래 가게 만드는 게 진짜 살림이죠.",
+                "eosa": "화덕 구조를 바로잡으면 헛수고와 오해를 함께 줄일 수 있소.",
+                "dosa": "숨구멍만 뚫어 주면 흙먼지 속에서도 봉화가 춤을 추지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:official:초소 군관",
+                "role_type": "npc",
+                "text": "허, 돌 틈을 이렇게 다시 쌓으니 연기가 흩어지지 않고 곧게 오르오!",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "바람이 불어도 연기가 끊기지 않고 능선을 따라 길게 이어졌다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_03_STATION_DAEGWALLYEONGCHAM",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "고개 마루 쉼터에 닿자 먼 바다 쪽에서 돌아온 뱃사람들의 환성이 희미하게 들렸다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "갈등이 수습된다."
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_03_STATION_DAEGWALLYEONGCHAM",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "돌난간 위에 마른 관솔 한 토막이 놓여 다음 밤의 불씨를 기다리고 있었다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "여운이 남는다."
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:의뢰인",
+        "role_type": "npc",
+        "text": "불씨를 지켜 준 덕에 바닷길이 무사했소. 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "보상 완료."
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_new_mirror_of_justice",
+    "name": "불탄 장부와 관아의 붓끝",
+    "tier": 3,
+    "type": "folktale_drama",
+    "hero_bias": "cls_eosa",
+    "homage": "정도전·징비록",
+    "entry_mode": "request_accept",
+    "route": [
+      "ND_05_CITY_CHUNGJUMOK",
+      "ND_05_CITY_CHEONGJUMOK",
+      "ND_02_CITY_HANYANGGYEONGJO"
+    ],
+    "reward": {
+      "money": 320,
+      "knowledge_xp": {
+        "sa": 24
+      },
+      "item": "item_caravan_pack"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_05_CITY_CHUNGJUMOK",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "잿가루가 내려앉은 관아 마당. 먹물이 번진 장부 모서리 위로 늙은 서리의 손끝이 떨린다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "현장의 분위기가 가라앉는다."
+          }
+        },
+        {
+          "who": "npc:official:관아 서리",
+          "role_type": "npc",
+          "text": "나그네, 어젯밤 서고 불길에 장부 겉장이 타 버렸소. 이대로 덮으면 억울한 집만 겹으로 울게 되오. 청주목에 남은 사본과 대조해 주겠소?",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "의뢰인이 간청한다."
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "알겠어요, 제가 다녀올게요. 기록이 타 버렸다고 사람 마음까지 덮을 순 없죠.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "여정을 시작한다."
+          },
+          "hero_variants": {
+            "merchant": "부탁하셨으니 제가 맡을게요. 장부 한 장이 흐트러지면 고을 살림도 믿음을 잃어요.",
+            "eosa": "청을 받았으니 허투루 넘기지 않겠소. 불탄 자취라도 대조하면 진실은 남는 법이오.",
+            "dosa": "좋아, 그 재더미 내가 뒤져 보지. 불이 먹어 치운 숫자, 붓끝으로 다시 꺼내 보세."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_05_CITY_CHEONGJUMOK",
+        "lines": [
+          {
+            "who": "npc:official:서고 아전",
+            "role_type": "npc",
+            "text": "위에서 내려온 공문이라 손을 대기가 어렵소. 여기서 덮는 게 편할지도 모르오.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "shake_head",
+              "follow_up": "현장의 갈등이 드러난다."
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_05_CITY_CHEONGJUMOK",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "촛농이 떨어지며 두 장부의 합계란이 선명해진다. 아전은 눈치를 보고, 주인공의 붓끝이 멈춘다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_drum_hit",
+              "anim": "nod",
+              "follow_up": "선택의 갈림길이 열린다."
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_ledger_match",
+            "text": "사본과 마을 부역패를 대조해 누락분을 바로잡는다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_new_mirror_of_justice:c_ledger_match",
+              "note": "사본·부역패 대조로 정정",
+              "knowledge_xp": {
+                "sa": 14
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "지워진 칸이 있더라도 부역패를 맞추면 원래 숫자가 나와요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "장부와 실물이 맞아야 다음 해에도 고을 신용이 서요.",
+                "eosa": "원칙대로 대조해 바로잡는 것이 관기의 본분이오. 숨기지 마시오.",
+                "dosa": "종이는 태워도 마을 사람들 기억까진 못 태우지. 패부터 맞춰 보세."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:official:서고 아전",
+                "role_type": "npc",
+                "text": "…틀린 데가 없구려. 이 대조표라면 뒷말을 막을 수 있겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "붉은 인주가 찍힌 장부 위로 맑은 붓획이 한 줄 더해졌다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_ledger_installment",
+            "text": "겹친 세금 몫을 덜어 내고 다음 해 분납으로 묶는다",
+            "req": {
+              "money": 10
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_new_mirror_of_justice:c_ledger_installment",
+              "note": "분납 조정으로 민생 안정",
+              "knowledge_xp": {
+                "sang": 12
+              },
+              "money": -10
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "한꺼번에 바로잡다 고을이 흔들리면, 덜어 내고 나누는 편이 나을 거예요.",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "당장 무너지지 않게 숨통을 틔워야 다시 거둘 힘도 생겨요.",
+                "eosa": "실정을 참작해 분납으로 정리하되 책임 소재는 남기겠소.",
+                "dosa": "목 조르는 셈법 대신 숨 쉴 틈부터 만들어 주세."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:official:관아 서리",
+                "role_type": "npc",
+                "text": "고맙소. 이리 묶어 두면 굶어 떠나는 집은 줄어들겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "서고 창살 사이로 새벽바람이 들며 잿내가 옅어졌다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_ledger_names",
+            "text": "억울하게 불려 나간 일꾼들의 이름을 먼저 기록한다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_new_mirror_of_justice:c_ledger_names",
+              "note": "일꾼 이름 선기록으로 명예 회복",
+              "knowledge_xp": {
+                "bul": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "숫자보다 먼저, 밤새 불을 끄고 흙을 날랐던 사람들 이름부터 적을게요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "사람을 남기는 기록이라야 장부도 제값을 해요.",
+                "eosa": "공을 세운 백성의 이름을 올리는 것이 곧 정의이오.",
+                "dosa": "벼슬아치 도장보다 땀 흘린 이름 석 자가 훨씬 무겁지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:official:서고 아전",
+                "role_type": "npc",
+                "text": "그 이름들 덕분에 관아 마당이 부끄러움을 알겠구려.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "마른 붓끝이 마지막 획을 맺자 서고 안이 고요해졌다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_02_CITY_HANYANGGYEONGJO",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "대조를 마친 두루마리가 봉투에 담겨 북쪽 길목으로 넘어갔다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "갈등이 수습된다."
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "돌계단 위 벼루 옆에 깨끗이 씻긴 먹 한 자루가 다음 기록을 기다리고 있었다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "여운이 남는다."
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:의뢰인",
+        "role_type": "npc",
+        "text": "기록을 바로잡아 준 고마움으로 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "보상 완료."
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_new_ferryman_of_yeouinaru",
+    "name": "안개 낀 나루터와 엇갈린 뱃삯",
+    "tier": 3,
+    "type": "folktale_drama",
+    "hero_bias": "cls_merchant",
+    "homage": "추노·임꺽정",
+    "entry_mode": "request_accept",
+    "route": [
+      "ND_02_PORT_YANGHWANARU",
+      "ND_02_CITY_GIMPO",
+      "ND_02_CITY_GANGHWAYUSUBU"
+    ],
+    "reward": {
+      "money": 300,
+      "knowledge_xp": {
+        "sang": 20
+      },
+      "item": "item_caravan_pack"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_02_PORT_YANGHWANARU",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "새벽 안개가 낮게 깔린 강가. 부러진 삿대 옆에 주저앉은 늙은 사공이 젖은 엽전 주머니와 나무패를 내민다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "현장의 분위기가 가라앉는다."
+          }
+        },
+        {
+          "who": "npc:boatman:늙은 사공",
+          "role_type": "npc",
+          "text": "나그네, 내가 허리를 삐끗해 노를 젓질 못하오. 밀물이 차기 전에 강화 포구로 가는 짐배에 이 뱃삯 장부와 삿대를 좀 전해 주실 수 있겠소? 아들이 거기서 배를 대고 기다리오.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "의뢰인이 간청한다."
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "알겠어요, 제가 건너가 전해 드릴게요. 밀물 놓치면 밤새 발이 묶이겠어요.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "여정을 시작한다."
+          },
+          "hero_variants": {
+            "merchant": "부탁하셨으니 제가 맡을게요. 약속한 배편이 늦어지면 기다리는 손님도 장사도 함께 무너져요.",
+            "eosa": "청을 받았으니 마다하지 않겠소. 나루터의 질서가 무너지면 백성의 발이 묶이는 법이오.",
+            "dosa": "좋아, 그 삿대 내가 들고 뛰지. 안개 낀 강바람 쐬기에 딱 좋은 심부름이구먼."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_02_CITY_GIMPO",
+        "lines": [
+          {
+            "who": "npc:servant:양반 집 하인",
+            "role_type": "npc",
+            "text": "비키어라! 우리 나리께서 한양 기별을 받고 급히 가셔야 하니, 저 봇짐들 내리고 이 배부터 띄워라!",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "shake_head",
+              "follow_up": "현장의 갈등이 드러난다."
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_02_CITY_GIMPO",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "물살이 점점 거세지며 배의 밧줄이 삐걱거린다. 아들은 삿대를 쥔 채 눈치를 보고, 줄 선 사람들은 숨을 죽인다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_drum_hit",
+              "anim": "nod",
+              "follow_up": "선택의 갈림길이 열린다."
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_ferry_order",
+            "text": "기다린 차례대로 태우고, 급한 행차는 다음 편을 안내한다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_new_ferryman_of_yeouinaru:c_ferry_order",
+              "note": "나루 차례 준수",
+              "knowledge_xp": {
+                "sa": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "배는 먼저 온 사람부터 타는 게 도리예요. 차례를 지켜야 모두 무사히 건너요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "돈 더 낸다고 차례를 깨면 다음부턴 아무도 이 나루를 믿지 않아요.",
+                "eosa": "신분이 높다고 법도를 건너뛸 순 없소. 새벽부터 기다린 백성부터 태우시오.",
+                "dosa": "양반님이라고 물살이 피해 가나? 줄 서는 법부터 다시 배우시게."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:servant:양반 집 하인",
+                "role_type": "npc",
+                "text": "으흠… 어르신이 그리 정색하시니 어쩔 수 없구려. 다음 배를 기다리겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "뱃머리에 오른 아낙이 아이의 뺨을 감싸며 고개를 숙여 인사했다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_ferry_tip",
+            "text": "양반에게 웃돈을 받아 아낙의 뱃삯과 다음 배편을 해결한다",
+            "req": {
+              "money": 8
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_new_ferryman_of_yeouinaru:c_ferry_tip",
+              "note": "웃돈 정산으로 양측 해결",
+              "knowledge_xp": {
+                "sang": 14
+              },
+              "money": 8
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "급하신 행차라면 뱃삯을 넉넉히 치르세요. 그 엽전으로 뒤편 분들 숙박과 다음 배를 챙겨 드릴게요.",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "서로 필요한 걸 내어 주고 손해를 메워 주면 모두가 덜 서운한 법이에요.",
+                "eosa": "피해를 입은 이들에게 정당한 보상을 치르게 한다면 분쟁을 줄일 수 있소.",
+                "dosa": "두둑한 뱃삯이면 화난 마음도 눈 녹듯 풀리지. 자, 셈부터 맞추세."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:servant:양반 집 하인",
+                "role_type": "npc",
+                "text": "그리 셈이 빠르시다면야 못 낼 것 없소. 여기 엽전 꾸러미를 받으시오.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "주막 아궁이 불씨가 살아나며, 다음 배를 기다리는 이들 손에 따뜻한 국밥이 쥐어졌다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_ferry_share",
+            "text": "짐수레를 나누어 싣고 삿대 품앗이로 함께 건넌다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_new_ferryman_of_yeouinaru:c_ferry_share",
+              "note": "짐 분배·품앗이로 동승",
+              "knowledge_xp": {
+                "bul": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "배가 가라앉지 않게 짐만 덜어 나누어 실으면, 급한 분도 아낙도 함께 건널 수 있어요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "무거운 짐은 서로 나누어 들어야 배도 사람도 다치지 않아요.",
+                "eosa": "한정된 배를 함께 쓰는 지혜를 발휘하면 누구도 소외되지 않소.",
+                "dosa": "욕심만 조금 덜어 내면 강물도 흔쾌히 자리를 내주지. 노는 내가 저으마."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:boatman:늙은 사공의 아들",
+                "role_type": "npc",
+                "text": "짐이 고루 실리니 배가 한결 가볍소! 모두 꽉 잡으시오!",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "안개 너머로 맑은 물결이 갈라지며 뱃머리가 나란히 건너편 포구에 닿았다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_02_CITY_GANGHWAYUSUBU",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "포구 돌계단 위에 젖은 삿대와 뱃삯 장부가 나란히 놓였다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "갈등이 수습된다."
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_02_CITY_GANGHWAYUSUBU",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "물때가 바뀐 강 위로 다음 배를 부르는 나팔 소리가 길게 울려 퍼졌다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "여운이 남는다."
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:의뢰인",
+        "role_type": "npc",
+        "text": "나루를 무사히 건너 준 고마움으로 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "보상 완료."
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_new_sound_of_jade",
+    "name": "어긋난 옥피리와 소리를 잃은 악공",
+    "tier": 3,
+    "type": "folktale_drama",
+    "hero_bias": "cls_eosa",
+    "homage": "뿌리깊은 나무·세종대왕",
+    "entry_mode": "request_accept",
+    "route": [
+      "ND_05_TOWN_YEONGDONG",
+      "ND_05_CITY_CHUNGJUMOK",
+      "ND_02_CITY_HANYANGGYEONGJO"
+    ],
+    "reward": {
+      "money": 310,
+      "knowledge_xp": {
+        "sa": 22
+      },
+      "item": "item_caravan_pack"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_05_TOWN_YEONGDONG",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "맑은 물이 흐르는 계곡 돌 위. 늙은 악공이 금이 간 옥돌을 두 손으로 감싸 쥔 채 조심스레 두드려 보지만, 탁한 소리만 짧게 끊겼다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "현장의 분위기가 가라앉는다."
+          }
+        },
+        {
+          "who": "npc:artisan:늙은 악공",
+          "role_type": "npc",
+          "text": "나그네, 제 귀가 예전 같지 않아 맑은 소리를 가려내기 어렵소. 대제 날은 다가오는데 이대로는 악기 조율을 끝낼 수 없소. 충주 길목의 옥돌을 함께 들어 봐 주실 수 있겠소?",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "의뢰인이 간청한다."
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "알겠어요, 제가 함께 가 볼게요. 소리가 어긋나면 잔치도 흥이 깨지잖아요.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "여정을 시작한다."
+          },
+          "hero_variants": {
+            "merchant": "부탁하셨으니 제가 맡을게요. 쓰임에 맞지 않는 물건을 억지로 올리면 장터든 대궐이든 체면이 무너져요.",
+            "eosa": "청을 받았으니 마다하지 않겠소. 예악의 음정이 틀어지면 고을의 기강도 함께 흔들리는 법이오.",
+            "dosa": "좋아, 내 귀로 한 번 들어 보지. 탁한 소리 나는 옥돌쯤이야 한 번 튕겨 보면 단번에 알지."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_05_CITY_CHUNGJUMOK",
+        "lines": [
+          {
+            "who": "npc:official:장악원 관원",
+            "role_type": "npc",
+            "text": "시간이 없소! 겉이 곱고 반듯한 저 옥돌이면 충분하오. 누가 그 미세한 음정 차이까지 알겠소?",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "shake_head",
+              "follow_up": "현장의 갈등이 드러난다."
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_05_CITY_CHUNGJUMOK",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "작업장 안이 조용해지고, 강물 소리만 돌틈을 스쳐 지나갔다. 악공이 나무 망치를 주인공에게 건넨다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_drum_hit",
+              "anim": "nod",
+              "follow_up": "선택의 갈림길이 열린다."
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_jade_pure",
+            "text": "거칠더라도 가장 맑은 소리가 나는 원석을 골라 다듬는다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_new_sound_of_jade:c_jade_pure",
+              "note": "원석의 맑은 음정 고수",
+              "knowledge_xp": {
+                "sa": 14
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "겉모양보다 본래의 소리가 먼저예요. 시간이 좀 걸려도 맑은 돌을 다듬을게요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "좋은 물건은 겉치레보다 속살이 단단해야 오래가요. 제대로 골라야죠.",
+                "eosa": "겉과 속이 다른 것은 예악이 아니오. 본래의 소리를 지키는 것이 옳소.",
+                "dosa": "반짝이는 돌은 장식품이나 하라지. 울림이 살아 있는 놈을 써야지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:artisan:늙은 악공",
+                "role_type": "npc",
+                "text": "아…! 이 맑은 울림이오! 제 귀가 아니라 마음까지 트이는 것 같구려!",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "나무 망치가 스친 옥돌에서 물결처럼 긴 여운이 강 건너까지 퍼졌다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_jade_compare",
+            "text": "관원과 악공을 설득해 겉이 고운 돌과 맑은 돌을 짝지어 시험한다",
+            "req": {},
+            "effects": {
+              "value": {
+                "tamgu": 1
+              },
+              "flag": "choice:q_new_sound_of_jade:c_jade_compare",
+              "note": "비교 청음으로 합의",
+              "knowledge_xp": {
+                "yu": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "두 돌을 나란히 놓고 두드려 보면, 관원님도 왜 다른지 직접 들으실 수 있을 거예요.",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "말로 다투기보다 직접 비교해 보는 게 오해를 푸는 가장 빠른 길이에요.",
+                "eosa": "소리라는 확실한 증거로 시비를 가리면 누구도 뒷말을 못 할 것이오.",
+                "dosa": "귀로 직접 들어 보면 입씨름은 그 자리에서 끝나지. 자, 한 번 쳐 봅세."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:official:장악원 관원",
+                "role_type": "npc",
+                "text": "허어… 나란히 들으니 차이가 이리 뚜렷하단 말이오? 내 생각이 짧았구려.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "관원이 먼저 고개를 끄덕이자 작업장의 긴장이 단숨에 풀렸다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_jade_kids",
+            "text": "깨진 옥돌을 버리지 않고 마을 아이들 장단 패로 다듬어 나눈다",
+            "req": {
+              "knowledge": {
+                "sa": 6
+              }
+            },
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_new_sound_of_jade:c_jade_kids",
+              "note": "잔재 옥돌로 마을 풍류 나눔",
+              "knowledge_xp": {
+                "bul": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "대제에 못 쓰는 돌이라도, 조금 손보면 아이들이 장단 맞추는 놀이패로 쓸 수 있지 않을까요?",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "버릴 물건도 쓰임새를 찾으면 살림이 넉넉해지고 인심도 좋아져요.",
+                "eosa": "귀한 재료가 헛되이 버려지지 않고 백성의 즐거움으로 돌아가니 뜻깊소.",
+                "dosa": "대궐 음악만 음악인가. 아이들 웃음소리 섞인 장단도 훌륭한 풍류지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:artisan:늙은 악공",
+                "role_type": "npc",
+                "text": "참 따뜻한 생각이오. 대제가 끝나면 내가 직접 아이들에게 장단을 가르쳐 주겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "돌가루가 털린 작은 옥조각이 햇빛을 받아 아이들 손에서 반짝였다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_02_CITY_HANYANGGYEONGJO",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "대제를 앞둔 장악원 담장 너머로, 흔들림 없이 맑은 옥피리 소리가 길게 이어졌다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "갈등이 수습된다."
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "돌계단 위 낡은 보자기 안에, 깨끗하게 닦인 나무 망치 하나가 조용히 놓여 있었다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "여운이 남는다."
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:의뢰인",
+        "role_type": "npc",
+        "text": "소리를 살려 준 고마움으로 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "보상 완료."
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_new_loom_of_dawn",
+    "name": "새벽을 짜는 무명베와 찢어진 혼례 보자기",
+    "tier": 3,
+    "type": "folktale_drama",
+    "hero_bias": "cls_merchant",
+    "homage": "서동요·선덕여왕",
+    "entry_mode": "request_accept",
+    "route": [
+      "ND_09_CITY_ANDONGDAEDOHOBU",
+      "ND_09_CITY_YEONGJUPUNGGIDOHOBU",
+      "ND_09_CITY_SANGJUMOK"
+    ],
+    "reward": {
+      "money": 300,
+      "knowledge_xp": {
+        "sang": 22
+      },
+      "item": "item_caravan_pack"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_09_CITY_ANDONGDAEDOHOBU",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "이른 새벽, 베틀의 바디가 멈춘 자리 위로 풀지 못한 실타래가 둥글게 굴렀다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "현장의 분위기가 가라앉는다."
+          }
+        },
+        {
+          "who": "npc:artisan:늙은 베짜기 장인",
+          "role_type": "npc",
+          "text": "나그네, 내 눈이 침침해 올이 겹치는 걸 놓쳤소. 해 뜨기 전에 이 한 필을 다시 매만져야 하는데, 영주 직조소에서 마른 올을 좀 구해다 주실 수 있겠소?",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "의뢰인이 간청한다."
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "알겠어요, 제가 다녀올게요. 올이 엉킨 채로 넘기면 마음이 쓰이잖아요.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "여정을 시작한다."
+          },
+          "hero_variants": {
+            "merchant": "부탁하셨으니 제가 맡을게요. 옷감 한 필이 흐트러지면 삯바느질 신용도 함께 무너져요.",
+            "eosa": "청을 받았으니 허투루 지나치지 않겠소. 맡은 바를 끝까지 바로잡는 것이 도리이오.",
+            "dosa": "좋아, 그 실타래 내가 풀어 보지. 엉킨 올쯤이야 한 번 튕기면 술술 풀릴걸."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_09_CITY_YEONGJUPUNGGIDOHOBU",
+        "lines": [
+          {
+            "who": "npc:merchant:직조소 주인",
+            "role_type": "npc",
+            "text": "안쪽에서 묶어 버리면 겉에선 티도 안 나잖소. 며칠씩 다시 짜 앉았다간 잿값도 못 건지오.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "shake_head",
+              "follow_up": "현장의 갈등이 드러난다."
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_09_CITY_YEONGJUPUNGGIDOHOBU",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "바디 틈으로 새벽빛이 스며들며 굵은 매듭의 그림자가 길게 졌다. 장인은 숨을 고르고, 주인공에게 선택이 넘어온다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_drum_hit",
+              "anim": "nod",
+              "follow_up": "선택의 갈림길이 열린다."
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_loom_reweave",
+            "text": "끊어진 올을 풀고 새 실로 다시 이어 짠다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_new_loom_of_dawn:c_loom_reweave",
+              "note": "재직조로 결을 살림",
+              "knowledge_xp": {
+                "sa": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "숨기기보다 다시 잇는 게 낫겠어요. 시간이 걸려도 바르게 짜 볼게요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "당장 아끼려다 신용을 잃으면 다음 혼삿길도 막혀요. 제대로 이어야죠.",
+                "eosa": "눈속임으로 봉합하는 것은 법도가 아니오. 처음부터 다시 잇는 것이 옳소.",
+                "dosa": "대충 꿰매다 터지면 웃음거리만 되지. 실 한 가닥부터 제대로 묶어 보세."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:artisan:늙은 베짜기 장인",
+                "role_type": "npc",
+                "text": "고맙소… 이 올이 다시 살아나니 내 손끝도 떨리지 않구려.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "바디가 규칙적으로 맞물리며 젖은 무명 위에 고른 결이 피어올랐다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_loom_pay_help",
+            "text": "여분 실타래 값을 대신 치르고 직조소 일손을 빌린다",
+            "req": {
+              "money": 10
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_new_loom_of_dawn:c_loom_pay_help",
+              "note": "실값 정산으로 기한 준수",
+              "knowledge_xp": {
+                "sang": 14
+              },
+              "money": -10
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "모자란 실값은 제가 낼게요. 대신 직조소 솜씨를 빌려 기한 안에 끝내죠.",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "손해를 감수하더라도 기한과 품질을 함께 잡는 게 남는 셈법이에요.",
+                "eosa": "책임과 비용을 분명히 가르면 다툼 없이 일을 마칠 수 있소.",
+                "dosa": "엽전 몇 닢으로 성질 급한 주인 입부터 막아 두세. 얼른 짜자고."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:merchant:직조소 주인",
+                "role_type": "npc",
+                "text": "그리 깔끔하게 셈을 쳐 주시면야 두 말 않고 거들어 드리겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "두 대의 베틀이 나란히 울리며 새벽 공기를 가르고 지나갔다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_loom_scrap_wrap",
+            "text": "남은 자투리 천으로 겹보를 만들어 양가 모두를 달랜다",
+            "req": {
+              "knowledge": {
+                "sang": 6
+              }
+            },
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_new_loom_of_dawn:c_loom_scrap_wrap",
+              "note": "자투리 겹보로 화해",
+              "knowledge_xp": {
+                "bul": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "본필은 정성껏 손보고, 자투리론 겹보를 지어 두 집 모두에 전하면 어떨까요?",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "남는 조각에도 쓰임을 주면 서운한 마음까지 감쌀 수 있어요.",
+                "eosa": "체면과 실속을 함께 살피니 분쟁의 씨앗이 남지 않소.",
+                "dosa": "천 조각 하나에도 정이 묻으면 그게 제일 고운 비단이지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:artisan:늙은 베짜기 장인",
+                "role_type": "npc",
+                "text": "그 마음이 고와서 두 집 어른들도 눈시울을 붉히겠구려.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "단정하게 접힌 무명 필과 작은 보자기가 나란히 묶였다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_09_CITY_SANGJUMOK",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "아침 햇살이 퍼진 주막 평상 위에서 갓 다림질된 무명베가 바람에 잔잔히 흔들렸다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "갈등이 수습된다."
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_09_CITY_SANGJUMOK",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "댓바구니 옆에 가지런히 감긴 실타래 하나가 다음 길의 약속을 남겼다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "여운이 남는다."
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:의뢰인",
+        "role_type": "npc",
+        "text": "혼례길을 지켜 준 고마움으로 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "보상 완료."
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_new_lantern_of_janggok",
+    "name": "꺼진 갯불과 돌아오지 않은 깃발선",
+    "tier": 3,
+    "type": "folktale_drama",
+    "hero_bias": "cls_dosa",
+    "homage": "명량·이순신",
+    "entry_mode": "request_accept",
+    "route": [
+      "ND_07_TOWN_HAENAM",
+      "ND_07_FORT_BYEOKPAJIN",
+      "ND_07_SEA_MYEONGRYANG"
+    ],
+    "reward": {
+      "money": 320,
+      "knowledge_xp": {
+        "sa": 22
+      },
+      "item": "item_caravan_pack"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_07_TOWN_HAENAM",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "먹구름이 내려앉은 해남 포구. 젖은 삼베옷을 입은 사공의 아내가 깨진 호롱불을 꼭 쥔 채 발을 동동 구른다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "현장의 분위기가 가라앉는다."
+          }
+        },
+        {
+          "who": "npc:elder:사공의 아내",
+          "role_type": "npc",
+          "text": "나그네, 남편이 탄 깃발선이 물때를 놓쳐 울돌목 안개 속에 갇혔소. 벽파진 망루 갯불만 다시 켜지면 길을 찾을 수 있소. 제발 가서 불씨 좀 살려 주실 수 있겠소?",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "의뢰인이 간청한다."
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "알겠어요, 제가 다녀올게요. 안개 속에서 불빛마저 꺼지면 막막하잖아요.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "여정을 시작한다."
+          },
+          "hero_variants": {
+            "merchant": "부탁하셨으니 제가 맡을게요. 바다에 나간 사람이 무사히 돌아와야 포구도 장사도 숨을 쉬어요.",
+            "eosa": "청을 받았으니 마다하지 않겠소. 백성의 목숨이 걸린 바다라면 앞뒤 재고 미룰 수 없소.",
+            "dosa": "좋아, 그 갯불 내가 붙여 보지. 바닷바람이 제아무리 매섭다 한들 등불 하나 못 살릴까."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_07_FORT_BYEOKPAJIN",
+        "lines": [
+          {
+            "who": "npc:official:초소 장교",
+            "role_type": "npc",
+            "text": "어둠 속에 불을 크게 밝혔다간 수상한 배들의 표적이 되오! 군령을 어기고 불을 지필 순 없소.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "shake_head",
+              "follow_up": "현장의 갈등이 드러난다."
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_07_SEA_MYEONGRYANG",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "물살이 소용돌이치는 갯바위 위로 안개가 더욱 짙어졌다. 멀리서 길을 잃은 듯한 희미한 북소리가 들려온다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_drum_hit",
+              "anim": "nod",
+              "follow_up": "선택의 갈림길이 열린다."
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_lantern_shield",
+            "text": "망루 위 대신 낮은 갯바위에 가림막을 치고 유도등을 밝힌다",
+            "req": {},
+            "effects": {
+              "value": {
+                "tamgu": 1
+              },
+              "flag": "choice:q_new_lantern_of_janggok:c_lantern_shield",
+              "note": "가림막 유도등으로 안전·안내 양립",
+              "knowledge_xp": {
+                "sa": 14
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "멀리선 안 보이게 가림막을 세우고, 울돌목 안쪽 물길만 비추는 게 어떨까요?",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "위험은 피하면서도 배가 들어올 길은 살리는 알뜰한 셈법이에요.",
+                "eosa": "군령의 취지와 백성의 안전을 함께 지키는 합리적인 방도이오.",
+                "dosa": "불빛을 숨기면서 길만 보여 준다… 꾀 하나만큼은 제대로 먹히겠구먼."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:official:초소 장교",
+                "role_type": "npc",
+                "text": "허어… 위에서는 가리고 물길만 비춘다니, 이 방법이라면 군령에도 어긋나지 않소!",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "돌 틈에 세운 가림막 사이로 좁고 선명한 불빛이 물살 위를 곧게 갈랐다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_lantern_guard",
+            "text": "초소 장교를 설득해 잠시만 큰 갯불을 올리고, 망루 보초를 세운다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_new_lantern_of_janggok:c_lantern_guard",
+              "note": "책임 보초 하에 큰 갯불 점등",
+              "knowledge_xp": {
+                "sa": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "표적이 될까 걱정되신다면 제가 망루를 지킬게요. 지금은 사람부터 살려야 해요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "눈앞의 걱정보다 돌아올 사람들의 목숨을 먼저 챙기는 게 도리예요.",
+                "eosa": "군령도 결국 백성을 지키기 위해 있는 것이오. 책임은 내가 지겠소.",
+                "dosa": "겁먹고 불 끄는 것보단 당당하게 켜 놓고 지키는 게 훨씬 낫지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:official:초소 장교",
+                "role_type": "npc",
+                "text": "…알겠소. 어르신이 그리 책임지신다면 깃발선이 닿을 때까지만 불을 밝히겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "타오르는 갯불이 안개를 걷어 내며 울돌목의 험한 물길을 환하게 비췄다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_lantern_drums",
+            "text": "포구 배들을 묶어 징과 북소리로 물길 방향을 알린다",
+            "req": {
+              "knowledge": {
+                "sa": 6
+              }
+            },
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_new_lantern_of_janggok:c_lantern_drums",
+              "note": "집단 음향 신호로 귀환 유도",
+              "knowledge_xp": {
+                "bul": 14
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "불을 못 켠다면 소리라도 이어서 길잡이가 되어 주죠. 모두가 함께 두드리면 닿을 거예요.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "불빛이 없어도 포구 사람들 마음이 모이면 길이 열리기 마련이에요.",
+                "eosa": "위험을 피하면서 백성의 힘을 모아 길을 여니 이 또한 훌륭한 지혜이오.",
+                "dosa": "안개 속엔 횃불보다 사람 목소리와 북소리가 더 멀리 가지. 자, 크게 울려 보세."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:사공의 아내",
+                "role_type": "npc",
+                "text": "저기… 북소리에 답해서 남편 배에서도 노 젓는 소리가 들리오!",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "짙은 안개를 뚫고 둥둥 울리는 북소리가 포구 전체를 하나의 등대처럼 감쌌다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_07_SEA_MYEONGRYANG",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "새벽빛이 물결 위로 번질 무렵, 젖은 깃발을 매단 배가 무사히 포구 안으로 들어섰다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "갈등이 수습된다."
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_07_SEA_MYEONGRYANG",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "갯바위 위 식어 가는 화덕 옆에, 사공의 아내가 얹어 둔 마른 짚신 한 켤레가 조용히 놓여 있었다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "여운이 남는다."
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:의뢰인",
+        "role_type": "npc",
+        "text": "깃발선을 무사히 돌려보내 준 고마움으로 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "보상 완료."
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_new_echo_of_the_bell",
+    "name": "금 간 범종과 마을의 마지막 약속",
+    "tier": 3,
+    "type": "folktale_drama",
+    "hero_bias": "cls_eosa",
+    "homage": "불멸의 이순신·태조 왕건",
+    "entry_mode": "request_accept",
+    "route": [
+      "ND_09_CITY_GYEONGJUBU",
+      "ND_09_TOWN_YEONGCHEON",
+      "ND_09_CITY_DAEGUGYEONGSANGGAMYEONG"
+    ],
+    "reward": {
+      "money": 310,
+      "knowledge_xp": {
+        "sa": 22
+      },
+      "item": "item_caravan_pack"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_09_CITY_GYEONGJUBU",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "노을이 스민 종각 아래. 늙은 종지기가 밧줄 끝을 매만지며 찌그러진 놋쇠 징과 닳은 당목을 내민다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "현장의 분위기가 가라앉는다."
+          }
+        },
+        {
+          "who": "npc:elder:늙은 종지기",
+          "role_type": "npc",
+          "text": "나그네, 이 종이 한 번만 더 울려야 밤길 장꾼들이 성문 닫히기 전에 들어올 수 있소. 영천 길목에 있는 목수나 장인을 만나서, 무너지지 않게 울릴 길을 좀 찾아 주실 수 있겠소?",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "의뢰인이 간청한다."
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "알겠어요, 제가 다녀올게요. 신호가 끊기면 밤길 사람들이 마음을 놓지 못하잖아요.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "여정을 시작한다."
+          },
+          "hero_variants": {
+            "merchant": "부탁하셨으니 제가 맡을게요. 장날 파하는 종소리가 멈추면 상단도 손님도 갈피를 잃어요.",
+            "eosa": "청을 받았으니 마다하지 않겠소. 고을의 시각과 경보는 법도이자 안전이오.",
+            "dosa": "좋아, 그 종소리 내가 살려 보지. 쇠붙이 늙었다고 목청까지 접을 순 없잖은가."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_09_TOWN_YEONGCHEON",
+        "lines": [
+          {
+            "who": "npc:official:고을 아전",
+            "role_type": "npc",
+            "text": "대들보가 삭았소! 한 번만 잘못 울려도 기와가 쏟아져 사람이 다치오. 당분간은 입을 다물게 하는 게 맞소.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "shake_head",
+              "follow_up": "현장의 갈등이 드러난다."
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_09_CITY_DAEGUGYEONGSANGGAMYEONG",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "해거름 바람이 종각 처마를 스치며 낡은 풍경이 낮게 운다. 아전은 물러서지 않고, 주인공의 손에 밧줄과 작은 북채가 닿는다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_drum_hit",
+              "anim": "nod",
+              "follow_up": "선택의 갈림길이 열린다."
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_bell_gong",
+            "text": "종 대신 낮은 누각에 놋쇠 징을 달아 임시 신호로 쓴다",
+            "req": {},
+            "effects": {
+              "value": {
+                "tamgu": 1
+              },
+              "flag": "choice:q_new_echo_of_the_bell:c_bell_gong",
+              "note": "임시 징 신호로 안전 확보",
+              "knowledge_xp": {
+                "sang": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "큰 종을 무리하게 울리기보다, 낮은 누각에 징을 달아 신호를 대신하면 어떨까요?",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "보수비가 들기 전까지 당장 쓸 수 있는 실속 있는 방도예요.",
+                "eosa": "위험을 피하면서 공적 경보 체계를 유지하는 타당한 대안이오.",
+                "dosa": "종이 쉬는 동안 징이라도 한바탕 울려 주면, 밤길도 끄떡없지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:official:고을 아전",
+                "role_type": "npc",
+                "text": "그리 하시오. 기와를 건드리지 않으면서도 제때 알릴 수 있겠구려.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "낮은 처마 아래서 울린 맑은 징소리가 골목 끝까지 고르게 퍼졌다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_bell_brace",
+            "text": "대들보 버팀목을 먼저 세우고, 약하게 한 번만 울린다",
+            "req": {
+              "money": 8
+            },
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_new_echo_of_the_bell:c_bell_brace",
+              "note": "보강 후 약타로 약속 이행",
+              "knowledge_xp": {
+                "sa": 14
+              },
+              "money": -8
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "받침목을 단단히 세운 뒤 약하게만 울리면, 안전도 지키고 약속도 지킬 수 있어요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "밑동을 보강해야 훗날 더 큰 탈을 막을 수 있어요.",
+                "eosa": "안전 조치를 선행한 뒤 본분을 다하는 것이 원칙이오.",
+                "dosa": "기둥만 제대로 받쳐 놓으면, 살살 달래서 한 번쯤은 울릴 수 있지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:elder:늙은 종지기",
+                "role_type": "npc",
+                "text": "고맙소… 이 소리를 기다리던 사람들 숨소리가 들리는 것 같구려.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "나무 버팀목이 맞물린 뒤 낮고 깊은 울림이 고을 하늘을 한 번 감쌌다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_bell_lanterns",
+            "text": "마을 청년들과 등불 행렬을 꾸려 직접 길목을 밝힌다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_new_echo_of_the_bell:c_bell_lanterns",
+              "note": "등불 행렬로 밤길 안내",
+              "knowledge_xp": {
+                "bul": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "소리가 어렵다면 등불을 든 사람들이 직접 어귀를 지키며 길을 안내하죠.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "사람이 서로를 비춰 주면 쇠붙이보다 더 든든한 울타리가 돼요.",
+                "eosa": "관의 조치에 의지하지 않고 민심이 스스로 질서를 세우니 가상하오.",
+                "dosa": "종소리 대신 웃음과 등불로 밤길을 채워 보는 것도 꽤 멋지지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:official:고을 아전",
+                "role_type": "npc",
+                "text": "이리 한마음으로 나서 주시니 내 마음도 한결 놓이오.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "골목마다 이어진 등불 줄기가 성문 앞까지 따뜻한 길을 만들었다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_09_CITY_DAEGUGYEONGSANGGAMYEONG",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "밤이 깊어 가자 종각 대신 쉼터 처마 아래 걸린 등불이 흔들림 없이 빛났다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "갈등이 수습된다."
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_09_CITY_DAEGUGYEONGSANGGAMYEONG",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "돌의자 위에 늙은 종지기가 정성껏 묶어 둔 삼베 짚신 한 켤레가 조용히 놓여 있었다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "여운이 남는다."
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:의뢰인",
+        "role_type": "npc",
+        "text": "마을의 밤길을 지켜 준 고마움으로 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "보상 완료."
+        }
+      }
+    ]
+  },
+  {
+    "quest": "q_new_letter_from_seohae",
+    "name": "파도에 젖은 봉서와 마지막 뱃길",
+    "tier": 3,
+    "type": "folktale_drama",
+    "hero_bias": "cls_merchant",
+    "homage": "대왕의 꿈·징비록",
+    "entry_mode": "request_accept",
+    "route": [
+      "ND_06_FORT_ANHEUNGJIN",
+      "ND_06_CITY_HONGJUMOK",
+      "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG"
+    ],
+    "reward": {
+      "money": 320,
+      "knowledge_xp": {
+        "sa": 22
+      },
+      "item": "item_caravan_pack"
+    },
+    "proposed_item": null,
+    "intro": {
+      "bg": "ND_06_FORT_ANHEUNGJIN",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "소금기가 섞인 비바람이 부는 포구. 늙은 파발꾼이 젖은 짚신을 고쳐 신으며 기름종이 봉서를 내민다.",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "현장의 분위기가 가라앉는다."
+          }
+        },
+        {
+          "who": "npc:messenger:늙은 파발꾼",
+          "role_type": "npc",
+          "text": "나그네, 벼랑길에서 미끄러져 발목을 접질렀소. 이 봉서가 제때 닿아야 구휼선이 출항할 수 있소. 홍주목 길목을 거쳐 공주 나루까지 대신 전해 주실 수 있겠소?",
+          "emotion": "serious",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "의뢰인이 간청한다."
+          }
+        },
+        {
+          "who": "hero",
+          "role_type": "hero",
+          "text": "알겠어요, 제가 전해 드릴게요. 기별이 끊기면 기다리는 섬 사람들이 애가 타겠어요.",
+          "emotion": "determined",
+          "reaction": {
+            "sfx": "se_paper_rustle",
+            "anim": "nod",
+            "follow_up": "여정을 시작한다."
+          },
+          "hero_variants": {
+            "merchant": "부탁하셨으니 제가 맡을게요. 배차 기별이 어긋나면 물목도 민심도 함께 흔들려요.",
+            "eosa": "청을 받았으니 마다하지 않겠소. 관문의 전갈이 막히는 일은 고을의 안위와 직결되오.",
+            "dosa": "좋아, 그 봉서 내가 품고 뛰지. 비바람쯤 맞았다고 기별까지 주저앉을 순 없잖은가."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "bg": "ND_06_CITY_HONGJUMOK",
+        "lines": [
+          {
+            "who": "npc:official:길목 아전",
+            "role_type": "npc",
+            "text": "관인이 번져 글씨가 뭉개졌소. 이대로 통과시키면 나중에 책임을 물을 수 없소.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_paper_rustle",
+              "anim": "shake_head",
+              "follow_up": "현장의 갈등이 드러난다."
+            }
+          }
+        ]
+      },
+      {
+        "bg": "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "강바람이 불며 닻줄이 팽팽해진다. 사공들은 뱃머리를 잡고, 아전은 장부 덮개를 만지작거린다.",
+            "emotion": "serious",
+            "reaction": {
+              "sfx": "se_drum_hit",
+              "anim": "nod",
+              "follow_up": "선택의 갈림길이 열린다."
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "c_letter_match",
+            "text": "봉서의 일련번호와 파발 장부를 대조해 진위를 확인한다",
+            "req": {},
+            "effects": {
+              "value": {
+                "wonchik": 1
+              },
+              "flag": "choice:q_new_letter_from_seohae:c_letter_match",
+              "note": "대장 대조로 진위 확인",
+              "knowledge_xp": {
+                "sa": 14
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "겉인장이 번졌어도 발송 대장과 번호를 맞추면 진위를 가릴 수 있어요.",
+              "emotion": "determined",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "근거를 세워야 훗날 정산할 때도 뒷말이 남지 않아요.",
+                "eosa": "원칙대로 대조해 확인하는 것이 법도를 지키는 길이오.",
+                "dosa": "도장만 믿지 말고 장부 짝부터 맞춰 보세. 금방 탄로나지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:official:길목 아전",
+                "role_type": "npc",
+                "text": "…대장 끝자락과 딱 맞구려. 이리 확인되었으니 출항을 허락하겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "붉은 먹줄이 그어진 통행패가 사공 손에 넘어가며 포구에 안도가 퍼졌다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_letter_provisional",
+            "text": "임시 출항증을 끊고, 도착 즉시 감영에 정식 보고를 올린다",
+            "req": {
+              "money": 8
+            },
+            "effects": {
+              "value": {
+                "silri": 1
+              },
+              "flag": "choice:q_new_letter_from_seohae:c_letter_provisional",
+              "note": "임시 출항·사후 보고로 물길 확보",
+              "knowledge_xp": {
+                "sang": 12
+              },
+              "money": -8
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "배를 먼저 띄워 굶주림을 막고, 도착하는 대로 감영에 정식 사유서를 올리죠.",
+              "emotion": "neutral",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "물길이 열릴 때 움직여야 헛걸음과 손해를 줄일 수 있어요.",
+                "eosa": "긴급 구휼을 우선하되 책임 소재를 남기는 절충안이오.",
+                "dosa": "배부터 띄우고 서류는 뒤따라 보내면, 둘 다 체면 살지."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:boatman:포구 사공",
+                "role_type": "npc",
+                "text": "고맙소! 물때 놓치지 않고 곧장 닻을 올리겠소!",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "돛이 바람을 받아 부풀어 오르며 어둠 속 물길을 가르었다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          },
+          {
+            "id": "c_letter_split",
+            "text": "여분 곡식 일부를 먼저 싣고, 나머지 물목은 확인 후 잇는다",
+            "req": {},
+            "effects": {
+              "value": {
+                "jabi": 1
+              },
+              "flag": "choice:q_new_letter_from_seohae:c_letter_split",
+              "note": "선적 분할로 구휼 끈 유지",
+              "knowledge_xp": {
+                "bul": 12
+              }
+            },
+            "result": {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "당장 급한 쌀가마만 먼저 싣고, 나머지는 기별이 정리되는 대로 이어 보내면 어떨까요?",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_paper_rustle",
+                "anim": "nod",
+                "follow_up": "선택이 반영된다."
+              },
+              "hero_variants": {
+                "merchant": "한 번에 다 못 보내도 숨통을 틔워 두는 게 살림의 지혜예요.",
+                "eosa": "위험을 줄이면서 구휼의 끈을 놓지 않는 신중한 판단이오.",
+                "dosa": "반쪽이라도 먼저 가면 뱃속이 덜 허전하지. 남은 건 내 몫으로 챙겨 두마."
+              }
+            },
+            "result_lines": [
+              {
+                "who": "npc:messenger:늙은 파발꾼",
+                "role_type": "npc",
+                "text": "그리 나누어 보내 주시면 섬 어른들 한숨이 한결 줄겠소.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_paper_rustle",
+                  "anim": "nod",
+                  "follow_up": "현장의 반응이 바뀐다."
+                }
+              }
+            ],
+            "outro_lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "가마 몇 자루가 뱃머리에 실리자 사공들의 목소리에 힘이 실렸다.",
+                "emotion": "warm",
+                "reaction": {
+                  "sfx": "se_chime",
+                  "anim": "nod",
+                  "follow_up": "여운이 남는다."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "젖은 기름종이 봉서가 건조대 위에서 천천히 마르며 옅은 붓자국을 남겼다.",
+            "emotion": "warm",
+            "reaction": {
+              "sfx": "se_chime",
+              "anim": "nod",
+              "follow_up": "갈등이 수습된다."
+            }
+          }
+        ]
+      }
+    ],
+    "outro": {
+      "bg": "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
+      "lines": [
+        {
+          "who": "narration",
+          "role_type": "narration",
+          "text": "나루 돌계단 옆에 파발꾼이 묶어 둔 마른 삼베 끈 한 토막이 다음 전갈을 기다리고 있었다.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime",
+            "anim": "nod",
+            "follow_up": "여운이 남는다."
+          }
+        }
+      ]
+    },
+    "reward_lines": [
+      {
+        "who": "npc:elder:의뢰인",
+        "role_type": "npc",
+        "text": "기별을 무사히 전해 준 고마움으로 노자와 답례품을 전하오.",
+        "emotion": "warm",
+        "reaction": {
+          "sfx": "se_paper_rustle",
+          "anim": "nod",
+          "follow_up": "보상 완료."
+        }
+      }
+    ]
+  }
+]

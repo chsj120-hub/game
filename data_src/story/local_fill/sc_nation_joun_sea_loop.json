@@ -1,0 +1,177 @@
+{
+ "_about": "로컬 AI 보완 대사 — tools/gemini_master.py 가 Gemini 대사가 빈 칸에만 얹음",
+ "stages": {
+  "main:0:1": {
+   "deliver_dialogue": {
+    "on_hand_over": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "제주목에 필요한 곡식을 안전히 모셨습니다. 칠산바다의 풍랑을 이겨내어, 백성들의 굶주림을 덜 수 있기를 바랍니다.",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_wave_soft",
+       "anim": "nod",
+       "follow_up": "만덕이 곡식을 담은 상자를 차분하게 건넨다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "비바람 속에서 백성들에게 곡식을 나누어주는 김만덕의 모습. 읍성의 웅장함과 백성들의 고단함이 대비되는 풍경."
+      },
+      "scene_desc": "제주목 제주읍성, 궂은 날씨에도 굶주린 백성들의 표정이 어두운 가운데, 만덕이 곡식을 전달한다."
+     }
+    ],
+    "on_complete": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:official:제주목사",
+      "role_type": "npc",
+      "text": "만덕 부사의 헌신에 깊이 감사하오. 백성들의 고통을 덜어주신 덕분에 제주목의 기운이 다시 살아나는 듯하오.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "제주목사가 만덕에게 정중하게 예를 올린다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "제주목사에게 감사 인사를 받는 김만덕. 배경에는 읍성의 번성한 모습이 보인다."
+      },
+      "scene_desc": "제주목, 읍성 내, 만덕에게 감사를 표하는 제주목사의 모습."
+     }
+    ]
+   }
+  },
+  "main:1:1": {
+   "battle_dialogue": {
+    "intro_banter": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_pirate",
+      "role_type": "boss",
+      "text": "흥, 풋내기 상인이 웬일이오? 이 바다는 우리 해적들의 것이외! 물건 내놓고 성가시게 굴지 마시오!",
+      "emotion": "angry",
+      "reaction": {
+       "sfx": "se_sword_draw",
+       "anim": "strike_pose",
+       "follow_up": "해적이 썩은 이를 드러내며 으르렁거린다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "어둠침침한 해적선 갑판 위, 흉악한 표정의 해적이 칼을 겨누고 있다."
+      },
+      "scene_desc": "거친 파도가 해적선의 갑판을 때린다. 낡은 칼을 든 해적들이 험악한 표정을 짓고 있다."
+     }
+    ],
+    "victory": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "뱃길이 안전해야 땀 흘려 잡은 물고기와 곡식이 제 주인을 만날 수 있지요. 다친 곳은 없는지 먼저 살펴봅시다!",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "주인공이 주변을 둘러보며 부상당한 이가 있는지 살핀다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "승리의 미소를 짓는 주인공과 쓰러진 해적들의 대비."
+      },
+      "scene_desc": "해적선 위, 쓰러진 해적들을 바라보는 주인공의 모습이 보인다."
+     }
+    ],
+    "defeat": [
+     {
+      "line_id": "ln_01",
+      "who": "enemy:en_pirate",
+      "role_type": "boss",
+      "text": "크하... 아직 멀었구려. 다음엔 뼈도 못 추리게 해 주겠소! 훗...",
+      "emotion": "angry",
+      "reaction": {
+       "sfx": "se_wave_crash",
+       "anim": "shake_head",
+       "follow_up": "해적이 비웃으며 돛을 올리고 도망간다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "패배한 주인공의 뒷모습과 멀어지는 해적선의 모습."
+      },
+      "scene_desc": "주인공은 돛을 올리고 사라지는 해적선을 바라본다."
+     }
+    ]
+   }
+  },
+  "main:2:1": {
+   "minigame_dialogue": {
+    "before": [
+     {
+      "line_id": "ln_01",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "숫자 하나하나가 누군가의 끼니와 연결되어 있다는 걸 잊지 말아야겠어요. 정확하게 검산해 봅시다! (굳은 표정으로 주판을 바라본다.)",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_paper_rustle",
+       "anim": "strike_pose",
+       "follow_up": "주인공이 주판을 꼼꼼히 확인하며 집중한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "주판을 든 김만덕의 굳은 표정을 클로즈업하여 담아낸다. 배경은 분주한 마포나루 풍경."
+      },
+      "scene_desc": "한강 마포나루 경창 안, 짐을 내리는 상인들과 물건을 옮기는 나루꾼들의 왁자지껄한 소리가 가득하다. 늦은 오후의 햇살이 짐더미에 쏟아진다."
+     }
+    ],
+    "on_success": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:merchant:마포나루 객주",
+      "role_type": "npc",
+      "text": "역시 만덕 어른의 명성 실망시키지 않았구려! 덕분에 세곡 기록에 오류가 없어 다행이오. 고을 백성들 덕에 오늘 하루도 무사하겠구려.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "se_chime",
+       "anim": "nod",
+       "follow_up": "객주가 껄껄 웃으며 주인공의 어깨를 두드린다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "객주와 김만덕이 함께 웃으며 주판을 바라보는 모습."
+      },
+      "scene_desc": "객주의 웃음소리에 나루터의 소란스러움이 잠시 잦아든다."
+     }
+    ],
+    "on_fail": [
+     {
+      "line_id": "ln_01",
+      "who": "npc:merchant:마포나루 객주",
+      "role_type": "npc",
+      "text": "아쉬운 일이구려. 괜찮소, 누구나 실수는 할 수 있으오. 다시 한번 차근차근 검산해 보시오. 백성들의 기대가 만만치 않으니.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_wind_chime",
+       "anim": "shake_head",
+       "follow_up": "객주가 안타까운 표정으로 주인공을 격려한다."
+      },
+      "illust": {
+       "needed": false,
+       "illust_id": null,
+       "illust_prompt": "실수하며 풀이 죽은 김만덕에게 객주가 다정하게 말을 건네는 모습."
+      },
+      "scene_desc": "객주의 말에 주변 상인들의 시선이 쏟아진다."
+     }
+    ]
+   }
+  }
+ }
+}

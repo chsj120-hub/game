@@ -1,0 +1,202 @@
+{
+  "event": "q_recruit_jeju_simbang_vs_bari",
+  "stage_node": "제주 해안 당굿 마당(신령·무속 상성 분기)",
+  "scene_lines": [
+    {
+      "line_id": "ln_01",
+      "who": "cp_jeju_simbang",
+      "role_type": "companion",
+      "text": "바다와 뭍의 바람을 읽는 오곡 축원이 이 섬의 살림을 지킨다오.",
+      "emotion": "warm",
+      "reaction": {
+        "sfx": "se_chime_bell",
+        "anim": "nod",
+        "follow_up": "탐라 심방이 요령을 가볍게 흔든다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "해안 당굿 마당의 심방"
+      },
+      "scene_desc": "현무암 제단 앞",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_02",
+      "who": "cp_bari",
+      "role_type": "companion",
+      "text": "이승과 저승의 응어리를 달래는 노래가 있어야 지친 혼도 돌아오지요.",
+      "emotion": "determined",
+      "reaction": {
+        "sfx": "se_wind_chime",
+        "anim": "nod",
+        "follow_up": "바리공주가 오색 꽃을 들어 보인다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "안개 속의 바리공주"
+      },
+      "scene_desc": "바닷가 돌담",
+      "glossary_refs": []
+    },
+    {
+      "line_id": "ln_03",
+      "who": "hero",
+      "role_type": "hero",
+      "text": "두 축원 모두 깊지만, 이번 여정에서는 한 분의 기도를 먼저 모시겠어요.",
+      "emotion": "serious",
+      "reaction": {
+        "sfx": "se_foot_step",
+        "anim": "sigh",
+        "follow_up": "선택하지 않은 쪽은 당굿 전승과 소문으로 남는다."
+      },
+      "illust": {
+        "needed": false,
+        "illust_id": null,
+        "illust_prompt": "제단 앞에서 결심하는 주인공"
+      },
+      "scene_desc": "당굿 마당 중앙",
+      "glossary_refs": [],
+      "hero_variants": {
+        "merchant": "섬과 백성을 위하는 그 마음, 어느 쪽이든 깊이 새기겠습니다.",
+        "eosa": "두 분의 뜻이 모두 귀하나, 지금은 한 분의 길을 먼저 받들겠소.",
+        "dosa": "바람과 꽃이 함께하네! 오늘은 한 분과 먼저 손잡아 보세."
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "c_pick_jeju_simbang",
+      "text": "탐라 심방의 오곡 축원을 따른다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_jeju_simbang",
+        "flag": "choice_recruit_jeju_simbang",
+        "note": "바리공주의 씻김굿 가락이 남해 포구에 전해진다"
+      },
+      "result": "탐라 심방을 영입하고, 바리공주는 남해 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_jeju_simbang",
+          "role_type": "companion",
+          "text": "고맙다우! 오곡의 기운으로 여정의 발걸음을 지켜 주겠소.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "탐라 심방이 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "미소 짓는 탐라 심방"
+          },
+          "scene_desc": "당굿 마당",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_bari",
+          "role_type": "companion",
+          "text": "남해 포구에 닿으면 내 노래를 떠올리세요. 부디 평안하길.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_wind_chime",
+            "anim": "nod",
+            "follow_up": "바리공주의 기운이 잔잔히 스친다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "배웅하는 바리공주"
+          },
+          "scene_desc": "해안가",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(성산일출봉 해안)",
+      "fail_path": "영등바람이 불어도 제단 불빛을 따라 안전하게 이동한다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    },
+    {
+      "id": "c_pick_bari",
+      "text": "바리공주의 생명수 기도를 따른다",
+      "req": {},
+      "effects": {
+        "recruit": "cp_bari",
+        "flag": "choice_recruit_bari",
+        "note": "탐라 심방의 영등 기원이 제주 읍성에 남는다"
+      },
+      "result": "바리공주를 영입하고, 탐라 심방은 제주 소문으로 남는다.",
+      "result_lines": [
+        {
+          "line_id": "r1",
+          "who": "cp_bari",
+          "role_type": "companion",
+          "text": "함께해 줘서 고마워요. 다친 마음과 몸을 끝까지 지켜 줄게요.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_chime_bell",
+            "anim": "nod",
+            "follow_up": "바리공주가 합류한다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "따뜻한 표정의 바리공주"
+          },
+          "scene_desc": "당굿 마당",
+          "glossary_refs": []
+        },
+        {
+          "line_id": "r2",
+          "who": "cp_jeju_simbang",
+          "role_type": "companion",
+          "text": "제주 읍성 축원은 내가 지켜 둘 테니 뭍에서도 힘내시오.",
+          "emotion": "warm",
+          "reaction": {
+            "sfx": "se_drum_hit",
+            "anim": "nod",
+            "follow_up": "탐라 심방이 축원을 남긴다."
+          },
+          "illust": {
+            "needed": false,
+            "illust_id": null,
+            "illust_prompt": "인사하는 탐라 심방"
+          },
+          "scene_desc": "제단 옆",
+          "glossary_refs": []
+        }
+      ],
+      "next": "이동(남원도호부 산자락)",
+      "fail_path": "물안개가 짙어져도 당굿 장단에 맞춰 무사히 길을 나선다.",
+      "next_kind": "move",
+      "next_node": "ND_02_CITY_HANYANGGYEONGJO"
+    }
+  ],
+  "summary_table": "c_pick_jeju_simbang(영입 cp_jeju_simbang, cp_bari 소문) | c_pick_bari(영입 cp_bari, cp_jeju_simbang 소문) | trigger추정:DB미첨부근사치",
+  "trigger": {
+    "kind": "node_enter",
+    "node_types": [
+      "shrine",
+      "temple"
+    ],
+    "regions": [],
+    "nodes": [],
+    "rank_min": 1,
+    "rank_max": 5,
+    "once": false,
+    "cooldown_days": 7,
+    "needs_flag": [],
+    "blocks_flag": []
+  },
+  "pair": {
+    "a": "cp_jeju_simbang",
+    "b": "cp_bari",
+    "declined_a_note": "탐라 심방의 영등 기원이 제주 읍성에 남는다",
+    "declined_b_note": "바리공주의 씻김굿 가락이 남해 포구에 전해진다"
+  }
+}
