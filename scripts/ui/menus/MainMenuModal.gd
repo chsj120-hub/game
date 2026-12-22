@@ -45,12 +45,19 @@ static func open_menu(host, title: String, entries: Array) -> void:
 		c.queue_free()
 	if entries.is_empty():
 		entries = [{"text": "(항목 없음)"}]
+	var group: Array = []  # 이어지는 선택 항목은 한 묶음의 카드(갤러리)로 보인다
 	for e in entries:
 		var icon: Texture2D = e.get("icon")
 		if not e.has("cb"):
+			_flush_tiles(host, group, title)
 			_add_label_row(host, String(e["text"]), icon)
 			continue
-		_add_button_row(host, e, icon)
+		if String(e["text"]).begins_with("←") or title == "설정":
+			_flush_tiles(host, group, title)
+			_add_button_row(host, e, icon)
+			continue
+		group.append(e)
+	_flush_tiles(host, group, title)
 	host.menu.show()
 	host.menu.move_to_front()
 	if not was_open and not host.title_active:
@@ -59,6 +66,61 @@ static func open_menu(host, title: String, entries: Array) -> void:
 		host.dlg.move_to_front()
 	if host.intro_view != null and host.intro_view.visible:
 		host.intro_view.move_to_front()
+
+
+## 메뉴 제목 낱말 → 기본 그림(항목에 그림이 없을 때)
+const TITLE_ICONS := [["나루터", "fac:ferry"], ["역참", "fac:yeokcham"], ["무역", "ui:ledger"], ["이벤트", "ui:quest"], ["현상", "fac:police"],
+	["파견", "ui:expedition"], ["도움말", "ui:codex"], ["지식", "act:skill"], ["기술", "act:skill"], ["강론", "fac:books"], ["선물", "act:gift"],
+	["대장간", "fac:forge"], ["회차", "fac:gate"], ["NG+", "fac:gate"], ["사람들", "act:party"], ["거점", "fac:gate"], ["상위 재료", "ui:craft"]]
+
+
+static func _fallback_icon(title: String) -> Texture2D:
+	for p in TITLE_ICONS:
+		if String(p[0]) in title:
+			var k := String(p[1]).split(":")
+			match k[0]:
+				"fac": return Assets.fac_icon(k[1])
+				"ui": return Assets.ui_icon(k[1])
+				"act": return Assets.act_icon(k[1])
+	return null
+
+
+## 선택 항목 묶음을 3열 카드로 놓는다(그림 + 이름 + 작은 설명). 항목이 없으면 아무것도 안 한다
+static func _flush_tiles(host, group: Array, title: String) -> void:
+	if group.is_empty():
+		return
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var fb := _fallback_icon(title)
+	for e in group:
+		var b := Button.new()
+		var hint := String(e.get("hint", ""))
+		b.text = String(e["text"]) + ("" if hint == "" else "\n" + hint)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.clip_text = false
+		b.custom_minimum_size = Vector2(300, 150)
+		b.add_theme_font_size_override("font_size", 20)
+		b.theme_type_variation = "TileButton"
+		var ic: Texture2D = e.get("icon")
+		if ic == null:
+			ic = fb
+		if ic:
+			b.icon = ic
+			b.expand_icon = true
+			b.add_theme_constant_override("icon_max_width", 56)
+			b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		var off: bool = e.get("disabled", false)
+		b.disabled = off
+		if off:
+			b.modulate = Color(0.62, 0.62, 0.62)
+		b.pressed.connect(host._menu_pick.bind(e["cb"], e.get("keep", false)))
+		grid.add_child(b)
+	host.menu_list.add_child(grid)
+	group.clear()
 
 
 static func _add_label_row(host, text: String, icon: Texture2D) -> void:

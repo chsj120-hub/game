@@ -28,7 +28,8 @@ const STAT_KO := {"atk": "공격", "def": "방어", "hp": "체력", "spd": "빠�
 const ELEMENT_KO := {"fire": "불", "water": "물", "wood": "나무", "metal": "쇠", "earth": "흙", "thunder": "번개", "holy": "신성", "yin": "음", "wind": "바람"}
 const AFF_KO := {"yu": "유", "bul": "불", "seon": "선"}
 
-var mode: String = "shop"   ## shop | sell | bag | equip | relic | craft
+var mode: String = "shop"   ## shop | sell | bag | equip | relic | craft | stash | showcase | depot
+var panel_side: String = "left"  ## 보관함·진열실에서 고른 칸이 있는 쪽(left 배낭 | right 보관)
 var shop_fac: String = ""   ## 연 가게. 비면 거점 전체
 var qty: int = 1
 var cat_filter: String = "all"
@@ -102,6 +103,8 @@ func _ready() -> void:
 	v.add_child(sub)
 	info_lbl = Label.new()
 	info_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info_lbl.custom_minimum_size = Vector2(400, 0)
 	info_lbl.add_theme_font_size_override("font_size", 21)
 	sub.add_child(info_lbl)
 	weight_bar = ProgressBar.new()
@@ -132,6 +135,8 @@ func _ready() -> void:
 	body.add_child(left)
 	empty_lbl = Label.new()
 	empty_lbl.add_theme_font_size_override("font_size", 22)
+	empty_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	empty_lbl.custom_minimum_size = Vector2(300, 0)
 	left.add_child(empty_lbl)
 	scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -172,6 +177,24 @@ func open_sell(fac: String = "") -> void:
 func open_bag() -> void:
 	shop_fac = ""
 	_open("bag")
+
+
+## 거점 보관함·진열실·택배 창고 (아이콘 칸을 끌어다 옮긴다)
+func open_stash() -> void:
+	shop_fac = ""
+	panel_side = "left"
+	_open("stash")
+
+
+func open_showcase() -> void:
+	shop_fac = ""
+	panel_side = "left"
+	_open("showcase")
+
+
+func open_depot() -> void:
+	shop_fac = ""
+	_open("depot")
 
 
 ## 유물 봉납·매각. fac: gwana | hyanggyo | antique | black_market
@@ -259,6 +282,9 @@ func _on_extra_action() -> void:
 	if mode == "bag":
 		GameState.auto_eat = not GameState.auto_eat
 		refresh()
+	elif mode == "depot":
+		HomesteadDepot.collect()
+		refresh()
 	elif mode == "sell":  # 팔아도 되는 것을 모두 거래창에 담는다(결제는 [판매하기])
 		var worn := GameState.equipped.values() + GameState.life_gear.values()
 		for id in GameState.inventory.keys():
@@ -343,6 +369,8 @@ func refresh() -> void:
 	_mark(sell_tab, mode == "sell")
 	auto_btn.visible = mode in ["sell", "bag"]
 	doll.visible = mode == "equip"
+	doll.custom_minimum_size = Vector2(540, 530)
+	empty_lbl.remove_theme_color_override("font_color")
 	var theme_d: Dictionary = ShopShelf.theme_of(shop_fac) if trading else {}
 	keeper.visible = trading  # 주인이 없는 가게도 거래창은 보인다
 	grid.columns = 4 if mode == "equip" else (5 if keeper.visible else 8)
@@ -391,6 +419,13 @@ func refresh() -> void:
 			filter_row.hide()
 			sort_row.hide()
 			_fill_equip()
+		"stash", "showcase":
+			auto_btn.visible = false
+			empty_lbl.visible = false
+			InventoryStash._fill(self)
+		"depot":
+			empty_lbl.visible = false
+			InventoryStash._fill_depot(self)
 
 
 # ---------------------------------------------------------------- 상점

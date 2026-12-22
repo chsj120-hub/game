@@ -214,8 +214,8 @@ const ACTION_ICONS := {
 	"barracks": "act:party", "outpost": "ui:expedition", "give_gift": "act:gift", "city_perform": "act:perform", "promote": "fac:palace",
 	"heritage_pending": "fac:pagoda", "gwana_doc": "ui:quest", "takbon": "fac:books", "seasonal": "act:special", "retire_cycle": "fac:gate",
 	"caravan_upgrade": "ui:compass", "caravan_rivals": "ui:ledger","branch_setup": "fac:shop", "invest": "ui:ledger", "temple_rest": "act:rest", "blessing": "fac:pagoda",
-	"haewon": "act:meditate", "swap_horse": "act:rest", "fast_travel": "ui:map", "stash": "ui:ledger", "depot": "ui:expedition", "home_trace": "act:search", "showcase": "fac:pagoda", "market_buy": "fac:market", "bath": "act:rest", "hwacheop": "ui:map",
-	"ferry": "ui:compass", "cure_all": "fac:yakbang", "drill": "fac:police", "drill_joint": "fac:police", "investigate": "act:search",
+	"haewon": "act:meditate", "swap_horse": "act:rest", "fast_travel": "fac:yeokcham", "stash": "ui:ledger", "depot": "ui:expedition", "home_trace": "act:search", "showcase": "fac:pagoda", "market_buy": "fac:market", "bath": "act:rest", "hwacheop": "ui:map",
+	"ferry": "fac:ferry", "cure_all": "fac:yakbang", "drill": "fac:police", "drill_joint": "fac:police", "investigate": "act:search",
 	"palace_audience": "fac:palace", "palace_pray": "act:meditate", "gyujanggak_study": "fac:books", "gyujanggak_appraise": "act:search",
 	"open_codex": "ui:codex", "podocheong_drill": "fac:police", "podocheong_pardon": "fac:police", "merchant_rates": "ui:ledger",
 	"merchant_dividend": "ui:ledger", "observatory_watch": "ui:compass", "pavilion_banquet": "act:rest", "monument_pilgrim": "act:meditate",
@@ -282,7 +282,6 @@ static func open_menu_shell(host, title: String, intro := "") -> void:
 	host.open_menu(title, [{"text": (intro + "\n" if intro != "" else "") + "하고 싶은 일을 고르세요. 회색 카드는 지금은 할 수 없는 일입니다."}])
 
 
-## 거점 보관함: 맡기기(무게 제한 없음, 착용품 제외) / 꺼내기
 static func _open_home_chat(host) -> void:
 	var cards := []
 	for cid in HomesteadLife.chat_candidates():
@@ -298,77 +297,20 @@ static func _open_home_chat(host) -> void:
 	open_cards(host, "동료 안부 · 거점 건물", cards, "하루에 한 번, 동료마다 짧은 이야기를 나눕니다. 친밀도 구간(낯섦·익숙·집안)에 따라 말투가 달라집니다.")
 
 
+## 거점 보관함·택배 창고·진열실: 아이콘 칸 모달(배낭에서 끌어다 놓기)
 static func _open_stash(host) -> void:
-	var gs = GameState
-	OutpostSystem.stash_age()
-	var e := [{"text": "보관함 %d/%d종 — 맡기면 짐 무게에서 빠집니다. 상하는 음식은 맡겨 둔 날수만큼 신선도가 줄어 0이 되면 버려집니다." % [gs.stash.size(), OutpostSystem.stash_capacity()]}]
-	e.append({"text": "← 거점 건물", "cb": host._open_facility.bind("homestead"), "keep": true})
-	var ids: Array = gs.stash.keys()
-	ids.sort()
-	for id in ids:
-		var fr := "" if not gs.stash_fresh.has(id) else " (신선도 %d%%)" % int(round(float(gs.stash_fresh[id].get("fresh", 100.0))))
-		e.append({"text": "꺼내기 ▸ %s ×%d%s" % [DataDB.display_name(String(id)), int(gs.stash[id]), fr], "cb": _stash_do.bind(host, "take", String(id)), "keep": true})
-	var mine: Array = gs.inventory.keys()
-	mine.sort()
-	for id in mine:
-		var n := OutpostSystem.stashable(String(id))
-		if n > 0:
-			e.append({"text": "맡기기 ▸ %s ×%d" % [DataDB.display_name(String(id)), n], "cb": _stash_do.bind(host, "put", String(id)), "keep": true})
-	host.open_menu("보관함 — " + OutpostSystem.building_name(), e)
+	host._close_all_modals()
+	host.grid_modal.open_stash()
 
 
-static func _stash_do(host, kind: String, id: String) -> void:
-	var err: String = OutpostSystem.stash_put(id, 9999) if kind == "put" else OutpostSystem.stash_take(id, 9999)
-	if err != "":
-		GameState.note(err)
-	_open_stash(host)
-
-
-## 택배 창고: 이전 회차에 남긴 장비·가보를 택배비·날짜를 내고 받아온다
 static func _open_depot(host) -> void:
-	var gs = GameState
-	var e := [{"text": "이전 회차에서 남긴 장비·가보입니다. 부치면 택배비를 내고 며칠 뒤 이 거점으로 도착합니다(등급이 높을수록 비싸고 오래 걸립니다). 재료·음식은 남지 않습니다. 주문 %d/%d건" % [HomesteadDepot.parcels().size(), HomesteadDepot.MAX_PENDING]}]
-	e.append({"text": "← 거점 건물", "cb": host._open_facility.bind("homestead"), "keep": true})
-	var arr := HomesteadDepot.arrived().size()
-	if arr > 0:
-		e.append({"text": "★ 도착한 택배 %d건 받기" % arr, "cb": func():
-			HomesteadDepot.collect()
-			_open_depot(host), "keep": true})
-	for p in HomesteadDepot.parcels():
-		var left := int(p.get("due", 0)) - gs.day()
-		if left > 0:
-			e.append({"text": "배송 중 ▸ %s (%d일 남음)" % [DataDB.display_name(String(p["id"])), left]})
-	var ids: Array = HomesteadDepot.depot().keys()
-	ids.sort()
-	for id in ids:
-		var sid := String(id)
-		e.append({"text": "부치기 ▸ %s ×%d" % [DataDB.display_name(sid), int(HomesteadDepot.depot()[sid].get("qty", 1))],
-			"hint": "%d냥 · %d일" % [HomesteadDepot.fee_of(sid), HomesteadDepot.days_of(sid)], "icon": Assets.any_icon(sid),
-			"cb": func():
-				var err := HomesteadDepot.order(sid)
-				if err != "":
-					GameState.note(err)
-				_open_depot(host), "keep": true})
-	host.open_menu("택배 창고 — " + OutpostSystem.building_name(), e)
+	host._close_all_modals()
+	host.grid_modal.open_depot()
 
 
-## 거점 진열실: 답사로 얻은 유물을 올린다(3점마다 명성)
 static func _open_showcase(host) -> void:
-	var gs = GameState
-	var e := [{"text": "진열실 %d/%d점 — 답사로 얻은 《답사록》을 올립니다(가방에서 빠지며, 도감·업적에는 영향 없음). 3점째마다 소문이 퍼져 명성을 얻고, 건물이 커지면 칸이 늘어납니다." % [gs.showcase.size(), OutpostSystem.showcase_slots()]}]
-	e.append({"text": "← 거점 건물", "cb": host._open_facility.bind("homestead"), "keep": true})
-	for id in gs.showcase:
-		e.append({"text": "거두기 ▸ %s" % DataDB.display_name(String(id)), "cb": _showcase_do.bind(host, "take", String(id)), "keep": true})
-	for id in OutpostSystem.showcase_candidates():
-		e.append({"text": "진열 ▸ %s" % DataDB.display_name(String(id)), "cb": _showcase_do.bind(host, "put", String(id)), "keep": true})
-	host.open_menu("진열실 — " + OutpostSystem.building_name(), e)
-
-
-static func _showcase_do(host, kind: String, id: String) -> void:
-	var err: String = OutpostSystem.showcase_put(id) if kind == "put" else OutpostSystem.showcase_take(id)
-	if err != "":
-		GameState.note(err)
-	_open_showcase(host)
+	host._close_all_modals()
+	host.grid_modal.open_showcase()
 
 
 static func _facility_action(host, fac: String, aid: String) -> void:
@@ -409,7 +351,8 @@ static func _facility_action(host, fac: String, aid: String) -> void:
 			"rumor": err = HiddenSystem.hear_rumor()
 			"save": gs.save_game()
 			"load":
-				gs.load_game()
+				if not gs.load_game():
+					err = "저장된 여정을 불러오지 못했습니다(기존 기록은 그대로입니다)"
 			"craft": host._open_craft("jumak" if fac == "homestead" else fac)
 			"stash": _open_stash(host)
 			"depot": _open_depot(host)

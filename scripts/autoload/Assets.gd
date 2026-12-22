@@ -305,11 +305,13 @@ func preload_async(path: String) -> void:
 		_pending_loads[path] = true
 
 
-func preload_region(region_id: String) -> void:
+## with_map=false 면 3840×2160 지도는 요청하지 않는다(필드 이동 중엔 안 쓰므로 요청만 쌓여 메모리를 잡는 일을 막는다)
+func preload_region(region_id: String, with_map := true) -> void:
 	var row := DataDB.get_row(region_id)
 	if row.is_empty():
 		return
-	preload_async(String(row.get("map_texture", "")))
+	if with_map:
+		preload_async(String(row.get("map_texture", "")))
 	var pdir := String(row.get("parallax_dir", ""))
 	if pdir != "":
 		if ResourceLoader.exists(pdir + "far_skyfree.png"):

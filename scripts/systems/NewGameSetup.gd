@@ -130,6 +130,7 @@ static func _reset_world(cls: String) -> void:
 	GameState.outpost_lv = 0
 	GameState.stash = {}
 	GameState.stash_fresh = {}
+	GameState.stash_meta = {}
 	GameState.showcase = []
 	GameState.encounter_log = {}
 	GameState.dev_aid = {}

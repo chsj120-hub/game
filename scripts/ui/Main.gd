@@ -281,7 +281,9 @@ func _title_screen() -> void:
 
 
 func _continue_game() -> void:
-	GameState.load_game()
+	if not GameState.load_game():  # 실패하면 새 캐릭터로 시작해 기존 기록을 덮어쓰지 않도록 타이틀에 머문다
+		toast_overlay.show_toast("저장된 여정을 불러오지 못했습니다. 파일이 손상되었을 수 있어 기존 기록은 그대로 두었습니다.", "warn")
+		return
 	_after_start()
 
 

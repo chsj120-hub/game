@@ -779,6 +779,7 @@ static func use_consumable(id: String) -> String:
 		return "" if SurvivalSystem.eat(id) else "먹을 수 없음"
 	var cls_mult := float(gs.class_passive().get("consumable_effect_mult", 1.0))
 	var q_mult := (1.0 + float(gs.item_quality.get(id, 0.0))) * cls_mult
+	var mfx2: Dictionary = gs.item_mods.get(id, {}).get("food_buff", {}).duplicate()  # 마지막 1개면 remove_item 이 기록을 지우므로 먼저 복사
 	if not gs.remove_item(id):
 		return "보유하지 않음"
 	if eff.has("satiety"):
@@ -803,7 +804,6 @@ static func use_consumable(id: String) -> String:
 		if id in DataDB.status_field.get(sid, {}).get("cure_by", []):
 			cured.append(sid)
 	gs.cure_field(cured)
-	var mfx2: Dictionary = gs.item_mods.get(id, {}).get("food_buff", {})
 	if not mfx2.is_empty():
 		eff = eff.duplicate(true)
 		var base_b: Dictionary = eff.get("buff", {}).duplicate()

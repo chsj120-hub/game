@@ -28,7 +28,7 @@ static func open_gift_menu(main, from_camp: bool) -> void:
 		var done := int(gs.daily_limits.get("gift:" + cid, -1)) == gs.day()
 		var pref := CompanionSystem.gift_pref(cid)
 		e.append({"text": "%s (친밀도 %d/100 · %s)" % [DataDB.display_name(cid), CompanionSystem.bond_of(cid), String(pref_ko.get(pref, ""))],
-			"hint": "오늘 선물 완료" if done else "선물 고르기", "disabled": done,
+			"hint": "오늘 선물 완료" if done else "선물 고르기", "disabled": done, "icon": Assets.portrait(cid),
 			"cb": func(): open_gift_items(main, cid, from_camp), "keep": true})
 	if e.is_empty():
 		e.append({"text": "선물을 줄 수 있는 동료가 없습니다."})

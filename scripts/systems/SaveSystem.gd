@@ -39,8 +39,29 @@ static func _type_ok(cur: Variant, val: Variant) -> bool:
 	return false
 
 
-static func deserialize_state(d: Dictionary) -> bool:
+## 세이브 딕셔너리가 쓸 만한지 미리 본다. 비어 있거나 핵심 칸이 없으면 이유를 돌려주고, 정상이면 "".
+## (불러오기 도중 새 게임으로 초기화되기 전에 걸러야 기존 진행을 지키지 않는다)
+static func validate(d: Variant) -> String:
 	if typeof(d) != TYPE_DICTIONARY:
+		return "저장 파일 형식이 올바르지 않습니다."
+	var dd: Dictionary = d
+	if dd.is_empty():
+		return "저장 파일이 비어 있습니다."
+	if typeof(dd.get("class_id", null)) != TYPE_STRING or String(dd["class_id"]) == "":
+		return "저장 파일에 주인공 정보가 없습니다."
+	if typeof(dd.get("save_version", null)) not in [TYPE_INT, TYPE_FLOAT]:
+		return "저장 파일 버전 정보가 없습니다."
+	for k in ["inventory", "equipped", "companions", "flags"]:
+		if dd.has(k) and typeof(dd[k]) != TYPE_DICTIONARY:
+			return "저장 파일의 %s 항목이 손상되었습니다." % k
+	for k in ["party"]:
+		if dd.has(k) and typeof(dd[k]) != TYPE_ARRAY:
+			return "저장 파일의 %s 항목이 손상되었습니다." % k
+	return ""
+
+
+static func deserialize_state(d: Dictionary) -> bool:
+	if validate(d) != "":
 		return false
 	var raw_cls := String(d.get("class_id", "cls_eosa"))
 	if DataDB.class_row(raw_cls).is_empty():
@@ -131,37 +152,80 @@ static func save_game(checkpoint := false) -> bool:
 		GameState.note(err)
 		return false
 	var d := GameState.serialize_state(checkpoint)
-	var tmp_path := GameState.SAVE_PATH + ".tmp"
-	var f := FileAccess.open(tmp_path, FileAccess.WRITE)
-	if f == null:  # [H6] 쓰기 실패(권한·디스크) 시 크래시 대신 안내
-		push_error("save_game failed: %s" % error_string(FileAccess.get_open_error()))
-		GameState.note("저장에 실패했습니다.")
+	var err_w := _write_safely(JSON.stringify(d, "\t"))
+	if err_w != "":
+		push_error("save_game failed: " + err_w)
+		GameState.note("저장에 실패했습니다 — 기존 기록은 그대로 두었습니다. (%s)" % err_w)
 		return false
-	f.store_string(JSON.stringify(d, "\t"))
-	f.close()
-	var ren := DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp_path), ProjectSettings.globalize_path(GameState.SAVE_PATH))
-	if ren != OK:
-		# 폴백 직접 쓰기
-		var f2 := FileAccess.open(GameState.SAVE_PATH, FileAccess.WRITE)
-		if f2 == null:
-			GameState.note("저장에 실패했습니다.")
-			return false
-		f2.store_string(JSON.stringify(d, "\t"))
-		f2.close()
 	GameState.last_checkpoint = GameState.current_node
 	GameState.counters["save"] = int(GameState.counters.get("save", 0)) + 1
 	GameState.note("여정 기록 완료%s" % (" (자동 체크포인트)" if checkpoint else ""))
 	return true
 
 
+static func backup_path() -> String:
+	return GameState.SAVE_PATH + ".bak"
+
+
+## 임시 파일에 쓰고 → 다시 읽어 검증하고 → 기존 저장을 .bak 으로 남긴 뒤 교체한다. 어느 단계든 실패하면 기존 저장은 건드리지 않고 이유를 돌려준다(성공은 "").
+static func _write_safely(text: String) -> String:
+	var tmp_path := GameState.SAVE_PATH + ".tmp"
+	var f := FileAccess.open(tmp_path, FileAccess.WRITE)
+	if f == null:
+		return error_string(FileAccess.get_open_error())
+	var wrote := f.store_string(text)
+	f.flush()
+	f.close()
+	if not wrote:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_path))
+		return "쓰기 실패(디스크 공간 확인)"
+	if validate(_parse_file(tmp_path)) != "":
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_path))
+		return "저장 내용 검증 실패"
+	var real := ProjectSettings.globalize_path(GameState.SAVE_PATH)
+	var bak := ProjectSettings.globalize_path(backup_path())
+	if FileAccess.file_exists(GameState.SAVE_PATH):
+		# 지금 저장이 온전할 때만 백업으로 올린다(손상본으로 좋은 백업을 덮지 않는다)
+		if validate(_parse_file(GameState.SAVE_PATH)) == "":
+			DirAccess.copy_absolute(real, bak)
+	var tmp_real := ProjectSettings.globalize_path(tmp_path)
+	if DirAccess.rename_absolute(tmp_real, real) != OK:
+		if DirAccess.copy_absolute(tmp_real, real) != OK:
+			return "저장 파일 교체 실패"
+		DirAccess.remove_absolute(tmp_real)
+	return ""
+
+
+## 파일을 읽어 JSON 으로 푼다. 깨진 파일이어도 오류 로그 없이 null
+static func _parse_file(path: String) -> Variant:
+	var j := JSON.new()
+	if j.parse(FileAccess.get_file_as_string(path)) != OK:
+		return null
+	return j.data
+
+
 static func has_save() -> bool:
-	return FileAccess.file_exists(GameState.SAVE_PATH)
+	return FileAccess.file_exists(GameState.SAVE_PATH) or FileAccess.file_exists(backup_path())
 
 
+static func _read_valid(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var d = _parse_file(path)
+	if validate(d) != "":
+		return {}
+	return d
+
+
+## 불러오기: 본 파일이 손상됐으면 .bak 으로 복구를 시도한다. 둘 다 안 되면 아무 상태도 바꾸지 않고 false.
 static func load_game() -> bool:
 	if not GameState.has_save():
 		return false
-	var d = JSON.parse_string(FileAccess.get_file_as_string(GameState.SAVE_PATH))
-	if typeof(d) != TYPE_DICTIONARY:
-		return false
+	var d := _read_valid(GameState.SAVE_PATH)
+	if d.is_empty():
+		d = _read_valid(backup_path())
+		if d.is_empty():
+			GameState.note("저장 파일을 읽을 수 없습니다. 파일이 손상되었을 수 있습니다.")
+			return false
+		GameState.note("저장 파일이 손상되어 직전 백업에서 불러옵니다.")
 	return GameState.deserialize_state(d)

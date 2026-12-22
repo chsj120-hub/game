@@ -1052,6 +1052,8 @@ def check_scene(sc, w):
     bg = sc.get("bg", "")
     if bg and not bg.startswith("res://") and bg not in by:
         E(f"{w}: 배경 {bg} 없음")
+    if bg.startswith("res://") and not (ROOT / bg[len("res://"):]).exists():
+        E(f"{w}: 배경 파일 없음 {bg}")
     lines_ = sc.get("lines", [])
     if not lines_ and not sc.get("choices"):
         E(f"{w}: 대사 없음")

@@ -37,6 +37,7 @@ const FAC_ICON := {
 	"bookstore": "books", "hyanggyo": "books", "carpenter": "saw",
 	"antique": "antique", "black_market": "black", "temple": "pagoda",
 	"gwana": "police", "checkpoint": "police", "bounty": "police", "drill": "police",
+	"ferry": "ferry", "yeokcham": "yeokcham", "bath": "bath", "beacon": "beacon", "scenic": "scenic",
 }
 const LM_ICON := {"palace": "palace", "gyujanggak": "books", "podocheong": "police", "merchant_hq": "shop",
 	"master_gongbang": "forge", "waegwan": "shop", "monument": "pagoda"}
@@ -330,7 +331,10 @@ func _fit_list(box: VBoxContainer, avail: float) -> void:
 
 
 func _fac_btn(fid: String, parent: Control) -> void:
-	var b := _btn(FacilitySystem.name_of(fid), func(): main._open_facility(fid), Assets.fac_icon(String(FAC_ICON.get(fid, ""))), parent)
+	var ikey := String(FAC_ICON.get(fid, ""))
+	if fid == "ferry" and String(DataDB.get_row(GameState.current_node).get("type", "")) == "city":
+		ikey = "harbor"  # 대도시 나루는 큰 항구 그림
+	var b := _btn(FacilitySystem.name_of(fid), func(): main._open_facility(fid), Assets.fac_icon(ikey), parent)
 	b.tooltip_text = String(FacilitySystem.DESC.get(fid, b.text))
 	if fid == cur_fac:
 		b.modulate = Color(1.25, 1.1, 0.7)

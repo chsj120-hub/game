@@ -348,7 +348,7 @@ func _ensure_parallax_cache() -> void:
 	if _par_region != gs.current_region:
 		_par_region = gs.current_region
 		_par_tex.clear()
-		Assets.preload_region(gs.current_region)
+		Assets.preload_region(gs.current_region, false)
 		for L in LAYERS:
 			var lname := String(L["name"])
 			_par_tex[lname] = Assets.parallax(gs.current_region, lname)

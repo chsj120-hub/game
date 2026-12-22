@@ -107,7 +107,8 @@ var encounter_log: Dictionary = {}     ## 적 등장 규칙: 정예 간격·직�
 var dev_aid: Dictionary = {}           ## 파견으로 쌓인 도시 발전 지원 node -> {money, rep} (다음 단계 요건의 일부를 채움)
 var outpost_lv: int = 0                 ## 거점 파견소 단계 (0~5)
 var stash: Dictionary = {}              ## 거점 보관함 id -> qty (무게 제한 없음, 종류 수만 제한)
-var stash_fresh: Dictionary = {}        ## 보관함 안 상하는 물건 신선도 id -> {fresh, day} (날짜로 줄어듦)
+var stash_meta: Dictionary = {}         ## 보관함 물건의 품질·귀한 재료 효과 id -> {quality, food_buff} (가방의 같은 id 와 섞이지 않게 따로 보관)
+var stash_fresh: Dictionary = {}      ## 보관함 안 상하는 물건 신선도 id -> {fresh, day} (날짜로 줄어듦)
 var showcase: Array = []                ## 거점 진열실에 놓은 유물 id (중복 없음)
 var caravan_level: int = 0              ## Phase V 행단 확장 단계 (0~4)
 var branches: Dictionary = {}           ## Phase V 대도시 객주 지점 node_id -> {day, region}
@@ -755,7 +756,7 @@ const SAVE_FIELDS := ["encounter_log", "class_id", "reputation", "money", "rank"
 	"unlocked_landmarks", "visited_landmarks", "landmark_cooldowns", "item_quality", "item_mods", "item_upgrades", "item_serial",
 	"unlocked_quests", "daily_limits", "learned_skills",
 	"completed_lessons", "awakened_companions", "equipped_active_skills", "learned_passives", "equipped_passive_skills", "companion_active_skill",
-	"tracked_quest_id", "home_node", "outpost_lv", "stash", "stash_fresh", "showcase", "dev_aid", "caravan_level", "branches", "ng_cycle", "ng_perks", "legacy_items", "visited_trade_hubs",
+	"tracked_quest_id", "home_node", "outpost_lv", "stash", "stash_fresh", "stash_meta","showcase", "dev_aid", "caravan_level", "branches", "ng_cycle", "ng_perks", "legacy_items", "visited_trade_hubs",
 	"board_commissions", "board_refresh_day"]
 const INT_FIELDS := ["reputation", "money", "rank", "permanent_hp", "minutes", "bounty_refresh_day", "board_refresh_day", "tutorial_step", "road_event_cd", "caravan_level", "outpost_lv", "ng_cycle", "item_serial"]
 const SAVE_VERSION := 3

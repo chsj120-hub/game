@@ -195,14 +195,15 @@ static func eat(id: String, sat_mult: float = 1.0, free_consume: bool = false) -
 	var fresh := float(GameState.freshness.get(id, 100.0)) / 100.0  # [M1] 마지막 1개는 remove_item 이 신선도 키를 지우므로 먼저 읽음
 	var q := float(GameState.item_quality.get(id, 0.0))
 	var q_mult := 1.0 + q
+	var mfx: Dictionary = GameState.item_mods.get(id, {}).get("food_buff", {}).duplicate()  # 마지막 1개면 remove_item 이 기록을 지우므로 먼저 복사
+	var disp_name := GameState.item_display_name(id)
 	var c_mult := float(GameState.class_passive().get("consumable_effect_mult", 1.0))
 	var cq_mult := q_mult * c_mult
 	if sat <= 0 or (not free_consume and not GameState.remove_item(id)) or (free_consume and not GameState.has_item(id)):
 		return false
 	GameState.satiety = minf(100.0, GameState.satiety + sat * maxf(0.5, fresh) * q_mult * sat_mult)
-	GameState.note("%s 섭취 — 포만 %.0f%s" % [GameState.item_display_name(id), GameState.satiety, " (절약)" if free_consume else ""])
+	GameState.note("%s 섭취 — 포만 %.0f%s" % [disp_name, GameState.satiety, " (절약)" if free_consume else ""])
 	var eff: Dictionary = r.get("effect", {})
-	var mfx: Dictionary = GameState.item_mods.get(id, {}).get("food_buff", {})
 	if not mfx.is_empty():  # 귀한 재료로 만든 음식·약제의 추가 전투 버프
 		eff = eff.duplicate(true)
 		var base_bb: Dictionary = eff.get("battle_buff", {"duration_battles": 1}).duplicate()

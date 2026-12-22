@@ -244,9 +244,8 @@ static func retire_to_ngplus(heirloom_item_id: String = "") -> Dictionary:
 			var sf: Dictionary = saved.get("flags", {}) if typeof(saved.get("flags", {})) == TYPE_DICTIONARY else {}
 			sf["ng_retired"] = true
 			saved["flags"] = sf
-			var f := FileAccess.open(GameState.SAVE_PATH, FileAccess.WRITE)
-			if f:
-				f.store_string(JSON.stringify(saved, "\t"))
+			if SaveSystem.validate(saved) == "":
+				SaveSystem._write_safely(JSON.stringify(saved, "\t"))
 	save_meta(meta)
 	return meta
 

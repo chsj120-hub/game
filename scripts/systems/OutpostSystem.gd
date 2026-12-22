@@ -229,7 +229,7 @@ static func stash_capacity() -> int:
 
 static func stashable(id: String) -> int:
 	var gs := GameState
-	var worn: int = gs.equipped.values().count(id)
+	var worn: int = gs.equipped.values().count(id) + gs.life_gear.values().count(id)
 	return maxi(0, int(gs.inventory.get(id, 0)) - worn)
 
 
@@ -258,6 +258,7 @@ static func stash_age() -> void:
 			gs.note("보관함의 %s 이(가) 상해 버렸습니다(신선도 0%%)." % DataDB.display_name(String(id)))
 			gs.stash.erase(id)
 			gs.stash_fresh.erase(id)
+			gs.stash_meta.erase(id)
 
 
 static func stash_freshness(id: String) -> float:
@@ -281,10 +282,22 @@ static func stash_put(id: String, qty: int) -> String:
 		var f_in := float(gs.freshness.get(id, 100.0))
 		var f_old := float(gs.stash_fresh.get(id, {}).get("fresh", 100.0))
 		gs.stash_fresh[id] = {"fresh": (f_old * had_stash + f_in * n) / float(had_stash + n), "day": gs.day()}
+	if not ("#" in id):  # 품질·귀한 재료 효과는 id 에 묶여 있어 보관함 몫을 따로 적어 둔다(가방의 같은 id 와 섞이지 않게)
+		var in_q := float(gs.item_quality.get(id, 0.0))
+		var in_fx: Dictionary = gs.item_mods.get(id, {}).get("food_buff", {})
+		var old_meta: Dictionary = gs.stash_meta.get(id, {})
+		var m_q := (float(old_meta.get("quality", 0.0)) * had_stash + in_q * n) / float(had_stash + n)
+		var m_fx: Dictionary = old_meta.get("food_buff", {}) if not old_meta.get("food_buff", {}).is_empty() else in_fx.duplicate()
+		if m_q > 0.0 or not m_fx.is_empty():
+			gs.stash_meta[id] = {"quality": m_q, "food_buff": m_fx}
 	gs.inventory[id] = int(gs.inventory[id]) - n
 	if int(gs.inventory[id]) <= 0:
 		gs.inventory.erase(id)
 		gs.freshness.erase(id)
+		if not ("#" in id):  # 가방에서 다 빠졌으니 남은 기록이 다음 제작품에 얹히지 않게 지운다
+			gs.item_quality.erase(id)
+			if gs.item_mods.get(id, {}).has("food_buff"):
+				gs.item_mods.erase(id)
 	gs.stash[id] = had_stash + n
 	gs.stats_changed.emit()
 	return ""
@@ -300,11 +313,20 @@ static func stash_take(id: String, qty: int) -> String:
 		return "보관함에 없습니다"
 	var f_out := float(gs.stash_fresh.get(id, {}).get("fresh", 100.0))
 	var had := gs.count(id)
+	var meta: Dictionary = gs.stash_meta.get(id, {})
 	gs.stash[id] = int(gs.stash[id]) - n
 	if int(gs.stash[id]) <= 0:
 		gs.stash.erase(id)
 		gs.stash_fresh.erase(id)
+		gs.stash_meta.erase(id)
 	gs.inventory[id] = had + n
+	if not meta.is_empty():  # 맡겼던 품질·효과를 돌려놓는다(가방에 이미 있으면 품질은 수량 가중 평균, 효과는 가방 것 우선)
+		var mq := float(meta.get("quality", 0.0))
+		if mq > 0.0:
+			gs.item_quality[id] = (float(gs.item_quality.get(id, 0.0)) * had + mq * n) / float(had + n)
+		var mfx: Dictionary = meta.get("food_buff", {})
+		if not mfx.is_empty() and not gs.item_mods.get(id, {}).has("food_buff"):
+			gs.item_mods[id] = {"prefix": String(gs.item_mods.get(id, {}).get("prefix", "")), "stats": {}, "food_buff": mfx.duplicate()}
 	if gs._perishable(id):  # 가진 것과 꺼낸 것의 신선도를 수량 가중 평균
 		gs.freshness[id] = (float(gs.freshness.get(id, 100.0)) * had + f_out * n) / float(had + n)
 	gs.stats_changed.emit()

@@ -406,7 +406,15 @@ static func npc_for(node_id: String) -> String:
 ## 배경 텍스처: 노드 전용 삽화 → 공식 노드 삽화 → 노드 유형 배경 → null(색 배경)
 static func background(bg: String) -> Texture2D:
 	if bg.begins_with("res://"):
-		return Assets.tex(bg)
+		var direct := Assets.tex(bg)
+		if direct != null:
+			return direct
+		# 직접 지정한 그림이 없으면 지금 있는 곳의 그림 → 유형 배경으로 대신한다(빈 화면 방지)
+		var cur := GameState.current_node
+		var alt := Assets.tex("res://assets/scenes/nodes/%s.png" % cur)
+		if alt == null:
+			alt = Assets.tex("res://assets/scenes/%s.png" % String(DataDB.get_row(cur).get("type", "town")))
+		return alt
 	var lm := DataDB.landmark(bg)
 	if not lm.is_empty():
 		return Assets.tex(LandmarkSystem.bg_path(lm))
