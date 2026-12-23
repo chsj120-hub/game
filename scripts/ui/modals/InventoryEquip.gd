@@ -23,18 +23,35 @@ static func _doll_label(host, text: String, pos: Vector2, size_: Vector2, fs: in
 static func _fill_equip(host) -> void:
 	var gs := GameState
 	var sc: Dictionary = DataDB.class_row(gs.class_id)
+	var backing := Panel.new()
+	backing.position = Vector2(112, 0)
+	backing.size = Vector2(312, 414)
+	backing.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	backing.add_theme_stylebox_override("panel", host._flat(Color("f9ebca"), Color("b08748"), 2))
+	host.doll.add_child(backing)
 	var art := TextureRect.new()
 	var hero_tex: Texture2D = Assets.mandeok_portrait() if gs.hero_name == "김만덕" else DialogueSystem.speaker("hero").get("portrait")
 	art.texture = hero_tex if hero_tex != null else Assets.tex(String(sc.get("portrait", "res://assets/portraits/hero_%s.png" % gs.class_id)))
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	art.position = Vector2(112, 0)
-	art.size = Vector2(312, 330)
+	art.position = Vector2(112, 6)
+	art.size = Vector2(312, 294)
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	host.doll.add_child(art)
 	var hs := gs.hero_combat_stats()
-	host._doll_label("체력 %d · 공격 %d · 방어 %d\n이동 %d · 짐 %.0f" % [int(hs["hp"]), int(hs["atk"]), int(hs["def"]), int(SurvivalSystem.speed_now("road")), gs.carry_capacity()],
-		Vector2(112, 340), Vector2(312, 60), 19, Color(0.12, 0.3, 0.12), true)
+	var plate: Label = host._small(gs.hero_name, 23)
+	plate.position = Vector2(116, 294)
+	plate.size = Vector2(304, 38)
+	plate.clip_text = true
+	plate.tooltip_text = gs.hero_name
+	plate.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	plate.add_theme_stylebox_override("normal", host._flat(Assets.INDIGO, Assets.BRASS, 1))
+	plate.add_theme_color_override("font_color", Color("fff2d0"))
+	host.doll.add_child(plate)
+	host._doll_label("체력 %d　공격 %d　방어 %d" % [int(hs["hp"]), int(hs["atk"]), int(hs["def"])],
+		Vector2(112, 340), Vector2(312, 32), 21, Assets.INDIGO, true)
+	host._doll_label("이동 %d　짐 %.1f / %.0f" % [int(SurvivalSystem.speed_now("road")), gs.carry_weight(), gs.carry_capacity()],
+		Vector2(112, 374), Vector2(312, 32), 19, Assets.JADE, true)
 	for h in host.SLOT_HEADS:
 		host._doll_label(String(h[0]), h[1], Vector2(220, 22), 17, Color(0.45, 0.2, 0.04))
 	for slot in GameState.EQUIP_SLOTS + GameState.LIFE_SLOTS:
@@ -85,7 +102,7 @@ static func _fill_equip(host) -> void:
 	if host.sel != worn_here and worn_here != "":
 		var cmp = host._compare_text(host.sel, worn_here)
 		if cmp != "":
-			host._detail_text("지금 것과 비교: " + cmp, Color(0.1, 0.25, 0.55), 18)
+			host._detail_text("%s 대비 변화\n%s" % [gs.item_display_name(worn_here), cmp], Assets.INDIGO, 20)
 	if host.sel_slot == "mount" and host.sel == worn_here:
 		host._detail_text("기력 %d" % int(gs.mount_stamina), Color(0.2, 0.1, 0.02))
 	var sid2 = host.sel

@@ -72,11 +72,12 @@ static func _on_action_performed(host, info: Dictionary) -> void:
 			any_dmg = true
 			if crit:
 				any_crit = true
-			tfx["ox"] = dir * (34.0 if not crit else 48.0)
-			tfx["sx"] = 0.86
-			tfx["sy"] = 1.15
+			tfx["trail"] = maxf(tfx.get("trail", 0.0), tfx.get("last_hp", tgt.hp_ratio()))
+			tfx["ox"] = dir * (44.0 if crit else 28.0)
+			tfx["sx"] = 0.93
+			tfx["sy"] = 1.06
 			tfx["flash"] = 1.0
-			tfx["shake"] = 0.24
+			tfx["shake"] = 0.18 if crit else 0.11
 			tfx["pose"] = "hit"  # 맞는 동작(스트립이 없으면 평소 그림)
 			tfx["pose_t"] = 0.4
 			tfx["pose_len"] = 0.4
@@ -87,9 +88,10 @@ static func _on_action_performed(host, info: Dictionary) -> void:
 				host._vfx_list.append({"kind": kind, "elem": elem, "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.32, "col": Color(1.0, 0.75, 0.25) if crit else elem_col})
 			elif crit:
 				BattleSheets.add(host._vfx_list, "crit", feet, tp, false)
-			host._popups.append({"pos": tp + Vector2(randf_range(-16, 16), -45), "vy": -78.0, "text": ("치명! −" if crit else "−") + str(dmg),
-				"col": Color(1.0, 0.86, 0.25) if crit else Color(1.0, 0.42, 0.35), "t": 0.0, "dur": 0.85, "scale": 26 if crit else 20})
+			host._popups.append({"pos": tp + Vector2(-dir * 68, -22), "vy": -138.0, "text": ("치명! −" if crit else "−") + str(dmg),
+				"col": Color("ffdc65") if crit else Color("ff9276"), "t": 0.0, "dur": 0.82, "scale": 36 if crit else 29})
 		elif heal > 0:
+			tfx["trail"] = 0.0
 			if not BattleSheets.add(host._vfx_list, "heal", tp + Vector2(0, 110), tp, false):
 				host._vfx_list.append({"kind": "heal", "elem": "heal", "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.42, "col": Color(0.35, 0.95, 0.52)})
 			host._popups.append({"pos": tp + Vector2(0, -45), "vy": -68.0, "text": "+%d" % heal, "col": Color(0.42, 0.98, 0.55), "t": 0.0, "dur": 0.85, "scale": 21})
@@ -102,6 +104,6 @@ static func _on_action_performed(host, info: Dictionary) -> void:
 		elif bool(info.get("debuff", false)) and tgt.side != actor.side:
 			BattleSheets.add(host._vfx_list, "curse", tp + Vector2(0, 110), tp, false)
 	if DisplayServer.get_name() != "headless" and any_dmg:
-		host._hitstop = 0.055 if any_crit else 0.035
-		host._cam_shake = 8.5 if any_crit else 3.5
+		host._hitstop = 0.08 if any_crit else 0.04
+		host._cam_shake = 6.0 if any_crit else 2.0
 	host.queue_redraw()

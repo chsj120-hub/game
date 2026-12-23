@@ -47,6 +47,7 @@ var _last_shader_key := ""
 var _last_weather_key := ""
 var _par_region := ""
 var _par_tex: Dictionary = {}
+const ROADSIDE := [["bush", 164, 78], ["rock", 1120, 98], ["reeds", 1940, 86], ["bush", 2750, 110], ["rock", 4010, 65]]
 var _rails: Dictionary = {}  ## 배 그림 → 난간 줄
 var _palette_shader: Shader
 var _comp_mats: Dictionary = {}  ## cid -> ShaderMaterial
@@ -65,6 +66,9 @@ func _ready() -> void:
 	_bg_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_bg_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bg_layer.show_behind_parent = true
+	var foliage := ShaderMaterial.new()
+	foliage.shader = preload("res://shaders/season_foliage.gdshader")
+	_bg_layer.material = foliage
 	_bg_layer.draw.connect(_draw_bg_layer)
 	add_child(_bg_layer)
 
@@ -142,7 +146,7 @@ func _particle_tex(kind: String) -> Texture2D:
 
 func _update_weather_particles() -> void:
 	var gs := GameState
-	var wkey := "%s|%d" % [gs.weather, gs.season()]
+	var wkey := "%s|%d|%s" % [gs.weather, gs.season(), gs.season() == 1 and gs.is_night()]
 	if wkey == _last_weather_key:
 		return
 	_last_weather_key = wkey
@@ -159,6 +163,8 @@ func _update_weather_particles() -> void:
 		mode = "snow"
 	elif w == "clear" and s == 0:
 		mode = "sakura"
+	elif w == "clear" and s == 1 and gs.is_night():
+		mode = "firefly"
 	elif w == "clear" and s == 2:
 		mode = "leaf"
 
@@ -173,7 +179,27 @@ func _update_weather_particles() -> void:
 		var is_far := (idx == 0)
 		var p: GPUParticles2D = _weather_far if is_far else _weather_near
 		var pm := p.process_material as ParticleProcessMaterial
+		p.position.y = 510.0 if mode == "firefly" else -20.0
+		pm.emission_box_extents.y = 92.0 if mode == "firefly" else 20.0
+		pm.color_ramp = null
 		match mode:
+			"firefly":
+				p.texture = _particle_tex("snow")
+				p.amount = 24 if is_far else 12
+				p.lifetime = 3.8
+				pm.gravity = Vector3(2, -3, 0)
+				pm.direction = Vector3(-0.6, -0.4, 0)
+				pm.initial_velocity_min = 6.0
+				pm.initial_velocity_max = 20.0
+				pm.angular_velocity_min = 0.0
+				pm.angular_velocity_max = 0.0
+				pm.color = Color("f4ff8c")
+				var glow := GradientTexture1D.new()
+				glow.gradient = Gradient.new()
+				glow.gradient.set_color(0, Color.TRANSPARENT)
+				glow.gradient.set_color(1, Color.TRANSPARENT)
+				glow.gradient.add_point(0.4, Color.WHITE)
+				pm.color_ramp = glow
 			"rain", "storm":
 				var is_storm := (mode == "storm")
 				p.texture = _particle_tex("rain")
@@ -208,6 +234,7 @@ func _update_weather_particles() -> void:
 				pm.color = Color(1.0, 0.76, 0.84, 0.75) if mode == "sakura" else Color(0.88, 0.42, 0.14, 0.82)
 				pm.angular_velocity_min = -90.0
 				pm.angular_velocity_max = 90.0
+		p.restart()
 
 
 ## 탐색·채집·사냥 도트 모션을 잠깐 보인다
@@ -237,6 +264,9 @@ func _refresh() -> void:
 	if skey == _last_shader_key:
 		return
 	_last_shader_key = skey
+	var foliage := _bg_layer.material as ShaderMaterial
+	foliage.set_shader_parameter("season", gs.season())
+	foliage.set_shader_parameter("frost", gs.weather == "snow")
 	var mat := weather_rect.material as ShaderMaterial
 	mat.set_shader_parameter("season", gs.season())
 	mat.set_shader_parameter("weather", int(WEATHER_IDX.get(gs.weather, 0)))
@@ -349,10 +379,15 @@ func _ensure_parallax_cache() -> void:
 	var gs := GameState
 	if _par_region != gs.current_region:
 		_par_region = gs.current_region
+		_road = RoadStrip.new()  # 새 권역의 첫 화면이 이전 권역의 길을 이어받지 않게 한다.
 		_par_tex.clear()
+		for kind in ["bush", "rock", "reeds"]:
+			_par_tex[kind] = Assets.tex("res://assets/parallax/shared/%s.png" % kind)
 		Assets.preload_region(gs.current_region, false)
 		for L in LAYERS:
 			var lname := String(L["name"])
+			if _par_region == "MAP_17" and lname == "mid" and _par_tex.get("far"):
+				continue  # 제주의 원경에 이미 산·중경·민가가 모두 그려져 있다.
 			_par_tex[lname] = Assets.parallax(gs.current_region, lname)
 		_par_tex["ground"] = Assets.parallax(gs.current_region, "ground")  # 도트 길(있는 지역만)
 
@@ -500,7 +535,9 @@ func _draw_road_strip(canvas: Control, terr: String, is_winter: bool) -> bool:
 ## 눈 오는 날: 길에 쌓인 눈과 얼룩
 func _draw_snow_cover(canvas: Control, goff: float) -> void:
 	var tint := _layer_tint()
-	canvas.draw_rect(Rect2(0, 588, size.x, size.y - 588), Color(0.93, 0.95, 1.0, 0.72) * tint)
+	for band in 8:
+		canvas.draw_rect(Rect2(0, 566 + band * 4, size.x, 4), Color(0.93, 0.95, 1.0, band * 0.08) * tint)
+	canvas.draw_rect(Rect2(0, 598, size.x, size.y - 598), Color(0.93, 0.95, 1.0, 0.64) * tint)
 	for i in 60:
 		var x := snappedf(fposmod(float(i * 173) - goff, size.x), 2.0)
 		var y := 580.0 + float((i * 47) % 68) * 2.0
@@ -522,6 +559,39 @@ func _draw_dust(canvas: Control) -> void:
 		canvas.draw_circle(Vector2(float(d["x"]), float(d["y"])), float(d["size"]) * (1.3 - a * 0.4), Color(dc.r, dc.g, dc.b, dc.a * a))
 
 
+## 같은 봉우리 두 개가 한 화면에 잡히지 않도록 제주 원경은 넓혀 왕복 연결한다.
+func _draw_jeju_panorama(tex: Texture2D, distance: float) -> void:
+	# 원화의 오른쪽 끝에는 두 번째 봉우리가 있어 첫 봉우리 주변만 사용한다.
+	var src := Rect2(tex.get_width() * 0.05, 0, tex.get_width() * 0.75, tex.get_height())
+	var width := roundf(size.x * 1.25)
+	if width <= 0:
+		return
+	var index := floori(distance / width)
+	var x := -fposmod(distance, width)
+	var tint := _layer_tint()
+	while x < size.x:
+		var rect := Rect2(roundf(x), -44, width if index % 2 == 0 else -width, size.y + 90)
+		_bg_layer.draw_texture_rect_region(tex, rect, src, tint)
+		x += width
+		index += 1
+
+
+## 길가에 간격이 다른 풀·바위 묶음을 두어 원경과 별개의 주기로 지나가게 한다.
+func _draw_roadside() -> void:
+	var period := 4630.0
+	var shift := _scroll() * 1.12
+	var tint := _layer_tint()
+	for prop in ROADSIDE:
+		var x := fposmod(float(prop[1]) - shift + 130.0, period) - 130.0
+		if x > size.x:
+			continue
+		var tex: Texture2D = _par_tex.get(prop[0])
+		if tex:
+			var width := float(prop[2])
+			var height := roundf(width * tex.get_height() / tex.get_width())
+			_bg_layer.draw_texture_rect(tex, Rect2(roundf(x), 582 - height, width, height), false, tint)
+
+
 func _draw_bg_layer() -> void:
 	_ensure_parallax_cache()
 	_draw_sky_and_celestial(_bg_layer)
@@ -536,7 +606,9 @@ func _draw_bg_layer() -> void:
 			continue  # near 는 캐릭터 앞 전경 층(FieldView._draw)에서 그림
 		var tex: Texture2D = _par_tex.get(lname)
 		var off := fmod(_scroll() * float(L["par"]), size.x)
-		if tex:
+		if tex and lname == "far" and _par_region == "MAP_17":
+			_draw_jeju_panorama(tex, _scroll() * float(L["par"]))
+		elif tex:
 			_bg_layer.draw_texture_rect(tex, Rect2(-off, 0, size.x, size.y), false, _layer_tint())
 			_bg_layer.draw_texture_rect(tex, Rect2(size.x - off, 0, size.x, size.y), false, _layer_tint())
 		elif not has_far:
@@ -547,6 +619,7 @@ func _draw_bg_layer() -> void:
 	else:
 		_draw_terrain_road(_bg_layer)
 		_draw_near(_bg_layer, 0.0, FRONT_Y)
+	_draw_roadside()
 
 
 ## 그리는 순서(뒤 → 앞): 하늘 → 먼 산 → 중경 → 길 → near 윗부분 → [일행·주인공] → near 발밑 띠

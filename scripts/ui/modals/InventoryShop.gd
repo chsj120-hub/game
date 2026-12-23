@@ -224,7 +224,7 @@ static func _fill_cart(host, top: float) -> void:
 	var panel := PanelContainer.new()
 	panel.position = Vector2(0, top)
 	panel.size = Vector2(300, 500.0 - top)
-	var sb = host._flat(Color(1.0, 0.97, 0.88), Color(0.72, 0.55, 0.3), 3)
+	var sb = host._flat(Color("fff5da"), Color("ae8549"), 2)
 	sb.set_content_margin_all(8)
 	panel.add_theme_stylebox_override("panel", sb)
 	host.keeper.add_child(panel)
@@ -232,9 +232,11 @@ static func _fill_cart(host, top: float) -> void:
 	v.add_theme_constant_override("separation", 4)
 	panel.add_child(v)
 	var head := Label.new()
-	head.text = "거래창 · %s" % ("살 것" if buying else "팔 것")
+	head.text = "%s 장부　·　%d종" % ["매입" if buying else "판매", cart.size()]
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	head.add_theme_stylebox_override("normal", host._flat(Assets.INDIGO, Assets.BRASS, 1))
 	head.add_theme_font_size_override("font_size", 21)
-	head.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
+	head.add_theme_color_override("font_color", Color("fff2d0"))
 	v.add_child(head)
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -246,9 +248,10 @@ static func _fill_cart(host, top: float) -> void:
 	sc.add_child(rows)
 	if cart.is_empty():
 		var hint := Label.new()
-		hint.text = "물건을 골라 [거래창에 담기]를 누르세요.\n한꺼번에 %s 수 있습니다." % ("결제할" if buying else "팔")
+		hint.text = "물건과 수량을 고른 뒤\n[거래창에 담기]를 누르세요."
+		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		hint.add_theme_font_size_override("font_size", 16)
+		hint.add_theme_font_size_override("font_size", 18)
 		hint.add_theme_color_override("font_color", Color(0.45, 0.35, 0.2))
 		rows.add_child(hint)
 	for id in cart.keys():
@@ -268,6 +271,7 @@ static func _fill_cart(host, top: float) -> void:
 		nm.text = "%s ×%d\n%d냥" % [GameState.item_display_name(sid) if not buying else DataDB.display_name(sid), q, line_money]
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nm.clip_text = true
+		nm.tooltip_text = nm.text
 		nm.add_theme_font_size_override("font_size", 16)
 		nm.add_theme_color_override("font_color", Color(0.2, 0.1, 0.02))
 		row.add_child(nm)
@@ -291,10 +295,12 @@ static func _fill_cart(host, top: float) -> void:
 		sum.text = "총 +%d냥 (엽전 %d → %d)" % [int(tot["money"]), GameState.money, GameState.money + int(tot["money"])]
 	sum.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sum.add_theme_font_size_override("font_size", 20)
-	sum.add_theme_color_override("font_color", Color(0.55, 0.12, 0.04))
+	sum.add_theme_color_override("font_color", Color("963a22") if buying else Assets.JADE)
+	sum.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(sum)
 	var wl := Label.new()
 	wl.text = "짐 %.1f → %.1f / %.0f" % [GameState.carry_weight(), after_w, GameState.carry_capacity()]
+	wl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	wl.add_theme_font_size_override("font_size", 16)
 	wl.add_theme_color_override("font_color", Color(0.4, 0.3, 0.15))
 	v.add_child(wl)

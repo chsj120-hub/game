@@ -58,6 +58,8 @@ var side_panel: PanelContainer
 var side_list: VBoxContainer
 var _want := false
 var _last_node := ""
+var _arrival: Label
+var _arrival_tween: Tween
 
 
 func _ready() -> void:
@@ -144,14 +146,49 @@ func _ready() -> void:
 	scenery_toggle.pressed.connect(func(): _set_scenery(facility_panel.visible))
 	add_child(scenery_toggle)
 	_set_scenery(false)
+	_arrival = Label.new()
+	_arrival.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_arrival.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_arrival.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_arrival.size = Vector2(580, 96)
+	_arrival.clip_text = true
+	_arrival.add_theme_font_size_override("font_size", 38)
+	if Assets.font_bold:
+		_arrival.add_theme_font_override("font", Assets.font_bold)
+	_arrival.add_theme_color_override("font_color", Assets.INDIGO)
+	var frame := Assets.frame_style("scroll_btn", 24, 20, 10)
+	if frame:
+		_arrival.add_theme_stylebox_override("normal", frame)
+	_arrival.hide()
+	add_child(_arrival)
 	GameState.stats_changed.connect(func(): if visible: _refresh_text())
 	hide()
 
 
 func _set_scenery(view_only: bool) -> void:
+	if view_only:
+		_arrival.hide()
 	facility_panel.visible = not view_only
 	side_panel.visible = not view_only and cur_fac == "" and cur_lm == ""
 	scenery_toggle.text = "시설 보기" if view_only else "풍경 보기"
+
+
+## 실제로 고을에 들어올 때만 지명 족자를 잠깐 펼친다.
+func _announce_arrival() -> void:
+	if main.title_active or main.dlg or main.tut_panel.visible or main.menu.visible:
+		return
+	if _arrival_tween:
+		_arrival_tween.kill()
+	_arrival.text = title.text
+	_arrival.position = Vector2(670, 4)
+	_arrival.modulate.a = 0.0
+	_arrival.show()
+	_arrival_tween = create_tween()
+	_arrival_tween.tween_property(_arrival, "position:y", 30.0, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_arrival_tween.parallel().tween_property(_arrival, "modulate:a", 1.0, 0.28)
+	_arrival_tween.tween_interval(1.45)
+	_arrival_tween.tween_property(_arrival, "modulate:a", 0.0, 0.4)
+	_arrival_tween.tween_callback(_arrival.hide)
 
 
 ## 오른쪽 "명소와 이야기" 창 (시설 사람이 서는 자리라 거점 전경에서만 보인다)
@@ -202,6 +239,8 @@ func _process(_d: float) -> void:
 		var overview := not wide and cur_fac == "" and cur_lm == ""
 		side_panel.visible = overview and facility_panel.visible
 		scenery_toggle.visible = overview and not main.menu.visible and not (main.tut_panel and main.tut_panel.visible)
+		if not scenery_toggle.visible or main.dlg:
+			_arrival.hide()
 		if not scenery_toggle.visible and not facility_panel.visible:
 			_set_scenery(false)
 			side_panel.visible = overview
@@ -224,6 +263,8 @@ func _process(_d: float) -> void:
 			cur_lm = ""
 			refresh()
 			if not main.title_active:
+				if _last_node != GameState.current_node:
+					_announce_arrival()
 				AudioManager.play_city_bgm()
 		elif was and not main.title_active and not main.in_battle:
 			AudioManager.play_field_bgm()
@@ -248,12 +289,16 @@ func _veil_fade() -> void:
 
 
 func open_city() -> void:
+	var entering := not _want or _last_node != GameState.current_node
+	_last_node = GameState.current_node
 	cur_fac = ""
 	cur_lm = ""
 	_want = true
 	show()
 	AudioManager.play_city_bgm()
 	refresh()
+	if entering:
+		_announce_arrival()
 
 
 func select(fac: String) -> void:

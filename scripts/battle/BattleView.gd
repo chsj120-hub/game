@@ -506,13 +506,12 @@ func _slot_rect(c: Combatant) -> Rect2:
 
 
 func _draw() -> void:
-	var cam_off := Vector2.ZERO
-	if _cam_shake > 0.2:
-		cam_off = Vector2(randf_range(-_cam_shake, _cam_shake), randf_range(-_cam_shake * 0.7, _cam_shake * 0.7))
-	draw_set_transform(cam_off, 0.0, Vector2.ONE)
+	# 흔들리는 동안 배경의 가장자리를 고정하고 중앙만 미세하게 당긴다.
+	var kick := roundf(_cam_shake * sin(_cam_shake * 2.8))
 	var bgt := _bg_tex if _bg_tex else Assets.tex("res://assets/battle/bg_%s.png" % GameState.current_region.to_lower())
 	if bgt:
-		draw_texture_rect(bgt, Rect2(Vector2.ZERO, SCENE), false)
+		var overscan := ceilf(_cam_shake)
+		draw_texture_rect(bgt, Rect2(Vector2(kick, 0), SCENE).grow(overscan), false)
 	else:
 		draw_rect(Rect2(Vector2.ZERO, SCENE), Color(0.1, 0.09, 0.12))
 		draw_rect(Rect2(0, 430, SCENE.x, 120), Color(0.16, 0.13, 0.1))
@@ -597,8 +596,6 @@ func _process(delta: float) -> void:
 	for i in range(_popups.size() - 1, -1, -1):
 		var pop: Dictionary = _popups[i]
 		pop["t"] = float(pop["t"]) + delta
-		pop["pos"] = Vector2(pop["pos"]) + Vector2(0.0, float(pop["vy"]) * delta)
-		pop["vy"] = float(pop["vy"]) * 0.94
 		if float(pop["t"]) >= float(pop["dur"]):
 			_popups.remove_at(i)
 	if active_anim:

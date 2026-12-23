@@ -196,10 +196,12 @@ var _bar_cache: Dictionary = {}
 
 
 ## _draw 안에서 그리는 게이지. text 가 있으면 가운데에 흰 글씨(검은 테)
-func draw_bar(ci: CanvasItem, rect: Rect2, ratio: float, color: Color, text := "", fs := 17) -> void:
+func draw_bar(ci: CanvasItem, rect: Rect2, ratio: float, color: Color, text := "", fs := 17, trail := 0.0) -> void:
 	if not _bar_cache.has(color):
 		_bar_cache[color] = bar_styles(color)
 	ci.draw_style_box(_bar_cache[color][0], rect)
+	if trail > ratio:
+		ci.draw_rect(Rect2(rect.position + Vector2(3, 3), Vector2((rect.size.x - 6) * trail, rect.size.y - 6)), BRASS)
 	var w := rect.size.x * clampf(ratio, 0.0, 1.0)
 	if w >= 1.0:
 		ci.draw_style_box(_bar_cache[color][1], Rect2(rect.position, Vector2(maxf(w, 14.0), rect.size.y)))

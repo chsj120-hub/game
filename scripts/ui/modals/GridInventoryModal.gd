@@ -55,6 +55,8 @@ var grid: GridContainer
 var empty_lbl: Label
 var doll: Control           ## 장착 화면의 인물+칸
 var detail: VBoxContainer
+var detail_scroll: ScrollContainer
+var _detail_key := ""
 var keeper: Control         ## 상점 주인과 대사
 var keeper_line: int = 0
 var cart_buy: Dictionary = {}   ## 거래창(사기): 물건 id -> 개수. [결제하기]를 눌러야 실제로 산다
@@ -62,12 +64,12 @@ var cart_sell: Dictionary = {}  ## 거래창(팔기)
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var dim := ColorRect.new()
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0.05, 0.03, 0.02, 0.55)
+	dim.color = Color(0.035, 0.075, 0.12, 0.58)
 	add_child(dim)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var panel := PanelContainer.new()
 	panel.position = Vector2(424, 20)
 	panel.size = Vector2(1476, 684)
@@ -106,6 +108,7 @@ func _ready() -> void:
 	info_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info_lbl.custom_minimum_size = Vector2(400, 0)
 	info_lbl.add_theme_font_size_override("font_size", 21)
+	info_lbl.add_theme_color_override("font_color", Assets.INDIGO)
 	sub.add_child(info_lbl)
 	weight_bar = ProgressBar.new()
 	weight_bar.custom_minimum_size = Vector2(280, 22)
@@ -143,20 +146,27 @@ func _ready() -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	left.add_child(scroll)
 	grid = GridContainer.new()
-	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("h_separation", 6)
 	grid.add_theme_constant_override("v_separation", 8)
 	scroll.add_child(grid)
 
 	var box := PanelContainer.new()
-	box.custom_minimum_size = Vector2(380, 0)
-	var sb := _flat(Color(1.0, 0.96, 0.86), Color(0.72, 0.55, 0.3), 2)
-	sb.set_content_margin_all(14)
+	box.custom_minimum_size = Vector2(390, 0)
+	var sb := _flat(Color("fff5da"), Color("ae8549"), 2)
+	sb.set_content_margin_all(12)
+	sb.border_width_top = 5
 	box.add_theme_stylebox_override("panel", sb)
 	body.add_child(box)
+	detail_scroll = ScrollContainer.new()
+	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	detail_scroll.follow_focus = true
+	box.add_child(detail_scroll)
 	detail = VBoxContainer.new()
+	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	detail.alignment = BoxContainer.ALIGNMENT_CENTER
 	detail.add_theme_constant_override("separation", 5)
-	box.add_child(detail)
+	detail_scroll.add_child(detail)
 	hide()
 
 
@@ -239,6 +249,7 @@ func close() -> void:
 
 func _open(m: String) -> void:
 	mode = m
+	_detail_key = ""
 	cat_filter = ""  # 처음 열 때: 물건이 많으면 첫 종류, 적으면 전체
 	sel = ""
 	qty = 1
@@ -360,7 +371,11 @@ func refresh() -> void:
 	weight_bar.max_value = cap
 	weight_bar.value = minf(cw, cap)
 	var wr := cw / cap
-	weight_bar.self_modulate = Color(1.0, 0.35, 0.3) if wr > 1.0 else (Color(1.0, 0.85, 0.4) if wr > 0.7 else Color(1, 1, 1))
+	var load_color := Color("983d28") if wr > 1.0 else (Color("a66b23") if wr > 0.7 else Assets.JADE)
+	weight_bar.add_theme_stylebox_override("background", _flat(Assets.INDIGO, Color("aa8246"), 2))
+	weight_bar.add_theme_stylebox_override("fill", _flat(load_color, Color("aa8246"), 2))
+	weight_bar.add_theme_color_override("font_color", Color("fff5da"))
+	weight_bar.tooltip_text = "짐 %.1f / %.0f%s" % [cw, cap, _weight_tag(wr)]
 	var trading := mode in ["shop", "sell"]
 	tab_row.visible = trading
 	buy_tab.visible = shop_fac == "" or shop_fac in ShopShelf.SELLERS
@@ -374,7 +389,9 @@ func refresh() -> void:
 	var theme_d: Dictionary = ShopShelf.theme_of(shop_fac) if trading else {}
 	keeper.visible = trading  # 주인이 없는 가게도 거래창은 보인다
 	grid.columns = 4 if mode == "equip" else (5 if keeper.visible else 8)
-	title_lbl.add_theme_color_override("font_color", theme_d["color"].darkened(0.15) if not theme_d.is_empty() else Color(0.45, 0.2, 0.04))
+	grid.add_theme_constant_override("h_separation", 4 if mode == "equip" else 6)
+	detail_scroll.get_parent().custom_minimum_size.x = 370 if mode == "equip" else 390
+	title_lbl.add_theme_color_override("font_color", theme_d["color"].darkened(0.15) if not theme_d.is_empty() else Assets.INDIGO)
 	_clear(keeper)
 	if keeper.visible:
 		if not theme_d.is_empty():
@@ -414,7 +431,7 @@ func refresh() -> void:
 			info_lbl.text = "초록 = 지금 만들 수 있는 것 · [새 조합] = 비전서 없이 재료를 골라 시도"
 			_fill_craft()
 		"equip":
-			title_lbl.text = "장착"
+			title_lbl.text = "인물과 장비"
 			info_lbl.text = "왼쪽 칸을 누르면 그 자리에 쓸 수 있는 장비가 나옵니다"
 			filter_row.hide()
 			sort_row.hide()
@@ -426,6 +443,12 @@ func refresh() -> void:
 		"depot":
 			empty_lbl.visible = false
 			InventoryStash._fill_depot(self)
+
+	# 수량을 바꿀 때는 읽던 위치를 지키고 다른 물건을 고르면 처음부터 보여 준다.
+	var key := "%s|%s|%s|%s" % [mode, sel_slot, panel_side, sel]
+	if key != _detail_key:
+		_detail_key = key
+		detail_scroll.scroll_vertical = 0
 
 
 # ---------------------------------------------------------------- 상점
@@ -600,7 +623,7 @@ func _cell(id: String, label: String, badge: String, tip: String, selected: bool
 		ic.modulate = Color(1, 1, 1, 0.4) if locked else Color(1, 1, 1)
 		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(ic)
-		var nm := _small(label, 15)
+		var nm := _small(label, 17)
 		nm.clip_text = true  # 크기보다 먼저 켜야 긴 이름이 칸 밖으로 안 나간다
 		nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		nm.position = Vector2(5, CELL.y - 34)
@@ -613,12 +636,16 @@ func _cell(id: String, label: String, badge: String, tip: String, selected: bool
 		gl.size = Vector2(100, 28)
 		b.add_child(gl)
 	if badge != "":
-		var bd := _small(badge, 15)
-		bd.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		bd.position = Vector2(4, 2)
-		bd.size = Vector2(94, 20)
-		bd.add_theme_color_override("font_outline_color", Color(1, 0.98, 0.9))
-		bd.add_theme_constant_override("outline_size", 6)
+		var bd := _small(badge, 16)
+		var tag := _flat(Assets.INDIGO, Assets.BRASS, 1)
+		tag.set_content_margin(SIDE_LEFT, 5)
+		tag.set_content_margin(SIDE_RIGHT, 5)
+		bd.add_theme_stylebox_override("normal", tag)
+		bd.add_theme_color_override("font_color", Color("fff5da"))
+		bd.clip_text = true
+		bd.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		bd.size = Vector2(minf(94, bd.get_theme_font("font").get_string_size(badge, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 14), 23)
+		bd.position = Vector2(99 - bd.size.x, 4)
 		b.add_child(bd)
 	return b
 
@@ -639,13 +666,13 @@ func _detail_icon(id: String) -> void:
 	ic.texture = t if t else Assets.act_icon("unknown")
 	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	ic.custom_minimum_size = Vector2(88, 88)
+	ic.custom_minimum_size = Vector2(68, 68) if mode in ["shop", "sell"] else Vector2(88, 88)
 	detail.add_child(ic)
 
 
 func _detail_head(id: String, name_text: String, note: String) -> void:
 	_detail_icon(id)
-	_detail_text(name_text, Color(0.45, 0.2, 0.04), 27)
+	_detail_text(name_text, Assets.INDIGO, 27)
 	var r := DataDB.get_row(id)
 	_detail_text("%d등급 · 무게 %.1f" % [_tier(id), GameState.item_weight(id)], Color(0.4, 0.3, 0.15), 19)
 	var st := _stats_text(id)
@@ -653,7 +680,7 @@ func _detail_head(id: String, name_text: String, note: String) -> void:
 		_detail_text(st, Color(0.12, 0.35, 0.15), 19)
 	var desc := String(r.get("desc", r.get("note", "")))
 	if desc != "":
-		_detail_text(desc.left(90) + ("…" if desc.length() > 90 else ""), Color(0.3, 0.2, 0.1), 17)
+		_detail_text(desc, Assets.UI_INK, 19)
 	if note != "":
 		_detail_text(note, Color(0.4, 0.3, 0.15), 19)
 
@@ -663,7 +690,8 @@ func _detail_text(text: String, color: Color, fs := 20) -> void:
 	l.text = text
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(350, 0)
+	if fs >= 25 and Assets.font_bold:
+		l.add_theme_font_override("font", Assets.font_bold)
 	l.add_theme_font_size_override("font_size", fs)
 	l.add_theme_color_override("font_color", color)
 	detail.add_child(l)
@@ -713,7 +741,12 @@ func _btn(text: String, w: int, cb: Callable) -> Button:
 
 
 func _mark(b: Button, on: bool) -> void:
-	b.modulate = Color(1.2, 1.02, 0.6) if on else Color(1, 1, 1)
+	b.modulate = Color(1.15, 1.0, 0.68) if on else Color.WHITE
+	for key in ["font_color", "font_focus_color", "font_hover_color"]:
+		if on:
+			b.add_theme_color_override(key, Assets.INDIGO)
+		else:
+			b.remove_theme_color_override(key)
 
 
 func _flat(bg: Color, border: Color, w: int) -> StyleBoxFlat:

@@ -324,7 +324,7 @@ func _refresh_weight(gs) -> void:
 		if stage == 2:
 			gs.note("짐이 한도를 넘었습니다 — 걸음이 크게 느려집니다(×%.2f). 거점 보관함에 맡기거나 팔아서 줄이세요." % mult)
 		else:
-			gs.note("짐이 한도의 70%를 넘어 걸음이 느려지기 시작합니다(×%.2f)." % mult)
+			gs.note("짐이 한도의 70%%를 넘어 걸음이 느려지기 시작합니다(×%.2f)." % mult)
 	_weight_stage = stage
 
 

@@ -110,10 +110,12 @@ static func _draw_vfx_and_popups(host) -> void:
 		var prog = clampf(float(pop["t"]) / maxf(0.01, float(pop["dur"])), 0.0, 1.0)
 		var a = 1.0 - maxf(0.0, (prog - 0.55) / 0.45)
 		var col: Color = pop["col"]
-		var pp: Vector2 = pop["pos"]
-		var fsz = int(pop["scale"])
-		host.draw_string_outline(host.font, pp, String(pop["text"]), HORIZONTAL_ALIGNMENT_CENTER, -1, fsz, 5, Color(0.08, 0.04, 0.02, a))
-		host.draw_string(host.font, pp, String(pop["text"]), HORIZONTAL_ALIGNMENT_CENTER, -1, fsz, Color(col.r, col.g, col.b, a))
+		var rise := float(pop["vy"]) * (1.0 - exp(-4.0 * float(pop["t"]))) / 4.0
+		var pp: Vector2 = pop["pos"] + Vector2(-95, rise)
+		var fsz := roundi(float(pop["scale"]) * (1.0 + 0.23 * maxf(0.0, 1.0 - prog * 5.0)))
+		var face: Font = Assets.font_title if Assets.font_title else host.font
+		host.draw_string_outline(face, pp, String(pop["text"]), HORIZONTAL_ALIGNMENT_CENTER, 190, fsz, 8, Color(0.08, 0.04, 0.02, a))
+		host.draw_string(face, pp, String(pop["text"]), HORIZONTAL_ALIGNMENT_CENTER, 190, fsz, Color(col.r, col.g, col.b, a))
 
 
 static func _pixel_x2(host, src: Texture2D) -> Texture2D:
@@ -196,7 +198,7 @@ static func _draw_fighter(host, c: Combatant) -> void:
 	var breath = sin(Time.get_ticks_msec() / 280.0 + float(i) * 1.1) if c.is_alive() else 0.0
 	var sx = float(st["sx"]) * (1.0 - breath * 0.015)
 	var sy = float(st["sy"]) * (1.0 + breath * 0.025)
-	var shake_x = (randf_range(-6.0, 6.0) if float(st["shake"]) > 0.0 else 0.0)
+	var shake_x := roundf(sin(float(st["shake"]) * 66.0) * float(st["shake"]) * 42.0)
 	var pos_foot = base + Vector2(float(st["ox"]) + shake_x, float(st["oy"]))
 	host.draw_ellipse_shadow(Vector2(base.x + float(st["ox"]) * 0.5, host.GROUND_Y), w * (0.3 if pixel else 0.4) * sx)
 	if c == host.selected_target and c.is_alive():
@@ -297,7 +299,14 @@ static func _draw_slot(host, c: Combatant) -> void:
 	while title_size > 12 and title_font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, title_size).x > w:  # 긴 이름은 글자를 줄인다
 		title_size -= 1
 	host.draw_string(title_font, r.position + Vector2(10, 26), title, HORIZONTAL_ALIGNMENT_CENTER, w, title_size, ink)
-	Assets.draw_bar(host, Rect2(r.position + Vector2(10, 33), Vector2(w, 24)), c.hp_ratio(), Color("4a9b3c") if ally else Color("d43d2b"), "%d / %d" % [int(c.hp), int(c.max_hp)], 18)
+	var fx: Dictionary = host._get_fx(c.uid)
+	var hp := c.hp_ratio()
+	fx["last_hp"] = hp
+	var fade := smoothstep(0.04, 0.29, float(fx["pose_t"])) if fx["pose"] == "hit" else 0.0
+	if fade == 0.0:
+		fx["trail"] = 0.0
+	var trail := lerpf(hp, float(fx.get("trail", hp)), fade)
+	Assets.draw_bar(host, Rect2(r.position + Vector2(10, 33), Vector2(w, 24)), hp, Color("4a9b3c") if ally else Color("d43d2b"), "%d / %d" % [int(c.hp), int(c.max_hp)], 18, trail)
 	host.draw_rect(Rect2(r.position + Vector2(12, 60), Vector2((w - 4) * clampf(c.gauge / Balance.gauge_max(), 0, 1), 4)), Color("e09a12"))
 	var shown = mini(c.ap_max, 6)
 	Assets.draw_ap(host, r.position + Vector2(20, 77), mini(c.ap, shown), shown, 18.0, 5.5)

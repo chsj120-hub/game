@@ -36,7 +36,17 @@ func variants(kind: String) -> Array:
 		for i in range(1, 7):
 			var path := DIR + "%s_%d.png" % [kind, i]
 			if ResourceLoader.exists(path):
-				list.append(load(path))
+				var image := load(path) as Texture2D
+				if image == null:
+					continue
+				if kind == "basalt" and i <= 3:
+					# 제주 길 세 장은 양끝에 단색 사각형이 남아 있어 돌이 이어진 부분만 쓴다.
+					var stone := AtlasTexture.new()
+					stone.atlas = image
+					stone.region = Rect2(image.get_width() * 0.24, 0, image.get_width() * 0.59, image.get_height())
+					list.append(stone)
+				else:
+					list.append(image)
 		_variants[kind] = list
 	return _variants[kind]
 
