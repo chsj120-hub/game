@@ -67,10 +67,8 @@ func _ready() -> void:
 	svc.add_child(top_vp)
 	field = FieldView.new()
 	top_vp.add_child(field)
-	field.size = TOP
 	battle = BattleView.new()
 	top_vp.add_child(battle)
-	battle.size = TOP
 	battle.hide()
 	battle.visibility_changed.connect(_layout_for_battle)
 	hud = CanvasLayer.new()

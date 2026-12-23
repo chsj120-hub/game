@@ -51,10 +51,17 @@ static func heritage(hid: String) -> Dictionary:
 	var pd: Dictionary = h.get("public_data", {})
 	var src := "\n출처: %s" % String(pd.get("provider", "")) if String(pd.get("provider", "")) != "" else ""
 	var reward := String(h.get("reward", ""))
-	var detail := "[%s · %d등급 · %s · %s] %s\n%s\n보상: %s %s%s" % [
-		String(h.get("designation", "국가유산")), tier, reg, state, String(h.get("name", hid)), String(h.get("desc", "")),
-		HeritageSystem.reward_type_label(HeritageSystem.reward_type(h)), DataDB.display_name(reward), src + credit]
-	return _entry(String(h.get("name", hid)), "%s · %d등급" % [state, tier], detail, paths, Assets.any_icon(hid), 0, nid)
+	var exhibit := {
+		"meta": "%s · %d등급 · %s · %s" % [h.get("designation", "국가유산"), tier, reg, state],
+		"body": String(h.get("desc", "")),
+		"reward": "보상: %s %s" % [HeritageSystem.reward_type_label(HeritageSystem.reward_type(h)), DataDB.display_name(reward)],
+		"source": (src + credit).strip_edges()
+	}
+	var title := String(h.get("name", hid))
+	var detail := "[%s] %s\n%s\n%s%s" % [exhibit.meta, title, exhibit.body, exhibit.reward, src + credit]
+	var entry := _entry(title, "%s · %d등급" % [state, tier], detail, paths, Assets.any_icon(hid), 0, nid)
+	entry["exhibit"] = exhibit
+	return entry
 
 
 # ------------------------------------------------------------ 역사·설화·창작

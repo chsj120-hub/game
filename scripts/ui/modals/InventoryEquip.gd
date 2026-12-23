@@ -24,7 +24,7 @@ static func _fill_equip(host) -> void:
 	var gs := GameState
 	var sc: Dictionary = DataDB.class_row(gs.class_id)
 	var art := TextureRect.new()
-	var hero_tex: Texture2D = DialogueSystem.speaker("hero").get("portrait")  # 대화창과 같은 주인공 초상(시나리오 주인공 우선)
+	var hero_tex: Texture2D = Assets.mandeok_portrait() if gs.hero_name == "김만덕" else DialogueSystem.speaker("hero").get("portrait")
 	art.texture = hero_tex if hero_tex != null else Assets.tex(String(sc.get("portrait", "res://assets/portraits/hero_%s.png" % gs.class_id)))
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

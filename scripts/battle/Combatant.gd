@@ -5,6 +5,7 @@ extends RefCounted
 var uid: int = 0
 var id: String = ""
 var name: String = ""
+var wave_slot := 0  ## 여러 적이 나온 웨이브에서만 부여하는 표시 번호
 var side: String = "ally"      ## ally | enemy
 var kind: String = "human"     ## human|ghost|yokai|beast|dragon
 var aff: String = "none"       ## 유불선 상성 yu|bul|seon|none

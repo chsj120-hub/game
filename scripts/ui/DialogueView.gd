@@ -55,7 +55,9 @@ class Bust extends Control:
 			var ts := tex.get_size()
 			var sc := minf(r.size.x / ts.x, r.size.y / ts.y)
 			var ds := ts * sc
-			draw_texture_rect(tex, Rect2(Vector2((r.size.x - ds.x) / 2.0, r.size.y - ds.y), ds), false)
+			var area := Rect2(Vector2((r.size.x - ds.x) / 2.0, r.size.y - ds.y), ds)
+			draw_texture_rect(tex, Rect2(area.position + Vector2(6, 5), ds), false, Color(0.08, 0.05, 0.02, 0.19))
+			draw_texture_rect(tex, area, false)
 			return
 		var col: Color = info.get("color", Color(0.4, 0.4, 0.4))
 		var cx := r.size.x / 2.0
@@ -98,16 +100,21 @@ func _ready() -> void:
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var scroll_frame: StyleBox = Assets.frame_style("scroll_box", 52, 70, 34)  # 대화창은 남색 족자 테두리
 	if scroll_frame == null:
-		scroll_frame = Assets.panel_style("dialogue", Color(0.08, 0.06, 0.04, 0.93), Color(0.85, 0.68, 0.35))
+		scroll_frame = Assets.panel_style("dialogue", Assets.PAPER, Assets.BRASS)
 	box.add_theme_stylebox_override("panel", scroll_frame)
 	var v := VBoxContainer.new()
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(v)
 	title_lbl = Label.new()
+	if Assets.font_bold:
+		title_lbl.add_theme_font_override("font", Assets.font_bold)
 	title_lbl.add_theme_font_size_override("font_size", 23)
 	title_lbl.add_theme_color_override("font_color", Color(0.5, 0.3, 0.12))
 	v.add_child(title_lbl)
 	text_lbl = Label.new()
+	if Assets.font_text:
+		text_lbl.add_theme_font_override("font", Assets.font_text)
+	text_lbl.add_theme_constant_override("line_spacing", 6)
 	text_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text_lbl.custom_minimum_size = Vector2(W - 240, 110)
 	text_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -124,14 +131,13 @@ func _ready() -> void:
 	next_mark.text = "▼ 클릭 · Space"
 	next_mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	next_mark.add_theme_font_size_override("font_size", 23)
-	next_mark.add_theme_color_override("font_color", Color(0.5, 0.3, 0.12, 0.8))
+	next_mark.add_theme_color_override("font_color", Assets.INDIGO)
 	v.add_child(next_mark)
 	name_plate = PanelContainer.new()
 	name_plate.position = Vector2(80, BOX_Y - 52)
 	name_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	name_lbl = Label.new()
-	name_lbl.add_theme_font_size_override("font_size", 28)
-	Assets.title(name_lbl, 36)
+	Assets.title(name_lbl, 32)
 	name_plate.add_child(name_lbl)
 	var skip := Button.new()
 	skip.text = "건너뛰기 ▶▶"
@@ -194,15 +200,24 @@ func start(scene: Dictionary) -> void:
 		_show_line()
 
 
+func _bust_portrait(speaker: Dictionary) -> Texture2D:
+	var original: Texture2D = speaker.get("portrait")
+	if speaker.get("base") != "hero" or GameState.hero_name != "김만덕":
+		return original
+	if original and original.resource_path.contains("/expr/hero_mandeok_"):
+		return original
+	return Assets.mandeok_portrait()
+
+
 func _build_busts() -> void:
 	for b in busts.values():
 		b.queue_free()
 	busts.clear()
-	var xs: Array = {1: [960.0], 2: [620.0, 1300.0], 3: [470.0, 960.0, 1450.0]}.get(cast.size(), [])
+	var xs: Array = {1: [510.0], 2: [510.0, 1410.0], 3: [430.0, 960.0, 1490.0]}.get(cast.size(), [])
 	for i in cast.size():
 		var b := Bust.new()
 		b.info = DialogueSystem.speaker(String(cast[i]))
-		b.tex = b.info.get("portrait")
+		b.tex = _bust_portrait(b.info)
 		b.size = BUST
 		b.position = Vector2(float(xs[i]) - BUST.x / 2.0, BOX_Y + 40 - BUST.y)
 		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -226,7 +241,7 @@ func _show_line() -> void:
 	var sp := DialogueSystem.speaker(who)
 	var base := String(sp.get("base", who))
 	if busts.has(base):
-		busts[base].tex = sp.get("portrait")
+		busts[base].tex = _bust_portrait(sp)
 		busts[base].queue_redraw()
 	_set_name(String(sp.get("name", "")))
 	_place_name(base)
@@ -287,17 +302,19 @@ func _anim(b: Control, anim: String) -> void:
 func _set_name(nm: String) -> void:
 	name_lbl.text = nm
 	name_plate.visible = nm != ""
-	var sb := StyleBoxFlat.new()  # 나무빛 이름표(금테)
-	sb.bg_color = Color("6e2f17")
-	sb.border_color = Color("d9a53a")
-	sb.set_border_width_all(4)
-	sb.set_corner_radius_all(14)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Assets.INDIGO
+	sb.border_color = Assets.BRASS
+	sb.set_border_width_all(3)
+	sb.set_corner_radius_all(4)
+	sb.shadow_size = 5
+	sb.shadow_offset = Vector2(1, 3)
 	sb.content_margin_left = 40
 	sb.content_margin_right = 40
 	sb.content_margin_top = 8
 	sb.content_margin_bottom = 8
 	name_plate.add_theme_stylebox_override("panel", sb)
-	name_lbl.add_theme_color_override("font_color", Color("ffe3a0"))
+	name_lbl.add_theme_color_override("font_color", Assets.PAPER)
 
 
 ## 이름표는 말하는 사람 쪽(오른쪽에 선 사람이면 오른쪽)에 단다
@@ -319,7 +336,7 @@ func _type(t: String) -> void:
 
 func _process(delta: float) -> void:
 	if not typing:
-		next_mark.modulate.a = 0.5 + 0.5 * sin(Time.get_ticks_msec() / 250.0)
+		next_mark.modulate.a = 0.85 + 0.15 * sin(Time.get_ticks_msec() / 350.0)
 		return
 	shown += CPS * delta
 	text_lbl.visible_characters = int(shown)

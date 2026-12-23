@@ -19,8 +19,14 @@ var search_box: LineEdit
 var show_all_btn: Button
 var gallery: CodexGallery
 var detail_layer: Control
+var list_panel: PanelContainer
+var picture_scroll: ScrollContainer
+var detail_scroll: ScrollContainer
+var detail_title: Label
+var detail_meta: Label
+var detail_source: Label
 var detail_pics: GridContainer
-var detail_text: Label
+var detail_text: RichTextLabel
 var detail_map: Button
 
 const CODEX_TABS := ["역사", "설화", "창작", "인물", "적 도감", "세시풍속", "공예·탁본", "답사록·화첩", "패시브", "물산", "도별 현황", "용어 사전"]
@@ -29,13 +35,14 @@ const STATE_KO := {"pending": "소장", "use": "실사용", "donate": "기증", 
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var dim := ColorRect.new()
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dim.color = Color(0.05, 0.03, 0.02, 0.55)
 	add_child(dim)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var panel := PanelContainer.new()
+	list_panel = panel
 	panel.position = Vector2(424, 24)
 	panel.size = Vector2(1440, 676)
 	panel.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
@@ -186,6 +193,7 @@ func refresh() -> void:
 	for c in body_box.get_children():
 		c.queue_free()
 	gallery = null
+	list_panel.show()
 	detail_layer.hide()
 	if mode == "codex":
 		title_lbl.text = "팔도 도감 · 유산 앨범"
@@ -332,6 +340,7 @@ func _build_gallery() -> void:
 func _open_detail(e: Dictionary) -> void:
 	AudioManager.play_sfx("page_turn")
 	for c in detail_pics.get_children():
+		detail_pics.remove_child(c)
 		c.queue_free()
 	var paths: Array = e["paths"].filter(func(p): return not String(p).ends_with("/idle.png") or e["paths"].size() == 1)
 	var textures: Array = []
@@ -342,23 +351,41 @@ func _open_detail(e: Dictionary) -> void:
 				break
 	if textures.is_empty() and e["icon"] != null:
 		textures.append(e["icon"])
-	var w := 460.0 if textures.size() == 1 else 300.0
+	var exhibit: Dictionary = e.get("exhibit", {})
+	var single := not exhibit.is_empty() and textures.size() == 1
+	picture_scroll.visible = not textures.is_empty()
+	picture_scroll.custom_minimum_size.x = 550 if single else 620
+	picture_scroll.scroll_vertical = 0
+	detail_scroll.scroll_vertical = 0
+	var w := 536.0 if single else (610.0 if textures.size() == 1 else 300.0)
 	for t in textures:
 		var tr := TextureRect.new()
 		tr.texture = t
 		if int(e["dim"]) == 2:
 			tr.modulate = Color(0.16, 0.13, 0.1, 0.75)
-		tr.custom_minimum_size = Vector2(w, 420 if textures.size() == 1 else 190)
+		tr.custom_minimum_size = Vector2(w, 512 if textures.size() == 1 else 190)
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		if t and t.get_width() <= 128:
 			tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		detail_pics.add_child(tr)
 	detail_pics.columns = 1 if textures.size() == 1 else 2
-	detail_text.text = String(e["detail"])
+	detail_title.text = String(e["name"])
+	detail_meta.text = String(exhibit.get("meta", ""))
+	detail_text.bbcode_enabled = not exhibit.is_empty()
+	if exhibit.is_empty():
+		detail_text.text = String(e["detail"])
+	else:
+		var body := String(exhibit["body"]).replace("[", "[lb]")
+		var reward := String(exhibit["reward"]).replace("[", "[lb]")
+		detail_text.text = "%s\n\n[color=#%s][b]%s[/b][/color]" % [body, Assets.JADE.to_html(false), reward]
+	detail_source.text = String(exhibit.get("source", ""))
+	for label in [detail_title, detail_meta, detail_source]:
+		label.visible = not exhibit.is_empty() and label.text != ""
 	var node := String(e["node"])
 	detail_map.visible = node != ""
 	detail_map.set_meta("node", node)
+	list_panel.hide()
 	detail_layer.show()
 
 
@@ -367,46 +394,95 @@ func _on_detail_map() -> void:
 	track_on_map.emit(String(detail_map.get_meta("node", "")))
 
 
+func _detail_label(parent: VBoxContainer, font_size: int, color: Color) -> Label:
+	var label := Label.new()
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_constant_override("line_spacing", 5)
+	parent.add_child(label)
+	return label
+
+
 func _build_detail_layer() -> void:
 	detail_layer = ColorRect.new()
-	(detail_layer as ColorRect).color = Color(0.05, 0.03, 0.02, 0.6)
-	detail_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	(detail_layer as ColorRect).color = Color(Assets.INDIGO, 0.32)
 	add_child(detail_layer)
+	detail_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var box := PanelContainer.new()
-	box.position = Vector2(560, 80)
-	box.size = Vector2(1160, 540)
+	box.position = Vector2(288, 216)
+	box.size = Vector2(1344, 648)
 	box.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.99, 0.96, 0.89), Color(0.55, 0.36, 0.18)))
 	detail_layer.add_child(box)
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 18)
+	h.add_theme_constant_override("separation", 36)
 	box.add_child(h)
 	detail_pics = GridContainer.new()
-	var psc := ScrollContainer.new()
-	psc.custom_minimum_size = Vector2(620, 480)
-	psc.add_child(detail_pics)
-	h.add_child(psc)
+	picture_scroll = ScrollContainer.new()
+	picture_scroll.custom_minimum_size = Vector2(620, 512)
+	detail_pics.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	detail_pics.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	picture_scroll.add_child(detail_pics)
+	h.add_child(picture_scroll)
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 16)
 	h.add_child(v)
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	v.add_child(sc)
-	detail_text = Label.new()
-	detail_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	detail_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	detail_text.add_theme_font_size_override("font_size", 22)
-	sc.add_child(detail_text)
+	detail_scroll = ScrollContainer.new()
+	detail_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(detail_scroll)
+	var article := VBoxContainer.new()
+	article.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	article.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	article.add_theme_constant_override("separation", 18)
+	detail_scroll.add_child(article)
+	detail_meta = _detail_label(article, 21, Color("81501c"))
+	detail_title = _detail_label(article, 36, Assets.INDIGO)
+	if Assets.font_bold:
+		detail_title.add_theme_font_override("font", Assets.font_bold)
+	detail_text = RichTextLabel.new()
+	detail_text.fit_content = true
+	detail_text.scroll_active = false
+	detail_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	detail_text.add_theme_color_override("default_color", Assets.UI_INK)
+	detail_text.add_theme_font_size_override("normal_font_size", 24)
+	detail_text.add_theme_font_size_override("bold_font_size", 22)
+	detail_text.add_theme_constant_override("line_separation", 5)
+	if Assets.font_text:
+		detail_text.add_theme_font_override("normal_font", Assets.font_text)
+	if Assets.font_bold:
+		detail_text.add_theme_font_override("bold_font", Assets.font_bold)
+	article.add_child(detail_text)
+	detail_source = _detail_label(article, 18, Color("68533b"))
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 14)
+	v.add_child(actions)
 	detail_map = Button.new()
+	actions.add_child(detail_map)
 	detail_map.text = "지도에서 보기"
-	detail_map.custom_minimum_size = Vector2(0, 44)
+	detail_map.custom_minimum_size = Vector2(0, 64)
+	detail_map.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	detail_map.icon = Assets.fac_icon("fmap")
+	detail_map.expand_icon = true
+	detail_map.add_theme_constant_override("icon_max_width", 44)
+	for state in ["normal", "hover", "pressed"]:
+		var frame := detail_map.get_theme_stylebox(state).duplicate() as StyleBoxFlat
+		if frame:
+			frame.bg_color = Assets.INDIGO if state == "normal" else Color("275679")
+			frame.border_color = Assets.BRASS
+			detail_map.add_theme_stylebox_override(state, frame)
+			detail_map.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color", Assets.PAPER)
+	detail_map.add_theme_color_override("font_focus_color", Assets.PAPER)
 	detail_map.pressed.connect(_on_detail_map)
-	v.add_child(detail_map)
 	var back := Button.new()
 	back.text = "돌아가기"
-	back.custom_minimum_size = Vector2(0, 44)
-	back.pressed.connect(func(): detail_layer.hide())
-	v.add_child(back)
+	back.custom_minimum_size = Vector2(0, 64)
+	back.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	back.pressed.connect(func():
+		detail_layer.hide()
+		list_panel.show())
+	actions.add_child(back)
 	detail_layer.hide()
 
 

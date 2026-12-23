@@ -39,7 +39,7 @@ static func split_skills(host) -> Dictionary:
 
 static func show_commands(host) -> void:
 	host._clear_bar()
-	host.info_label.text = "▶ %s 차례 — 행동력 %d/%d (이번 턴 %d 사용 → 다음 턴 지연 %d) · 대상: %s" % [host.current.name, host.current.ap,
+	host.info_label.text = "%s 차례　·　행동력 %d/%d　·　사용 %d / 지연 %d　·　대상 %s" % [host.current.name, host.current.ap,
 		host.current.ap_max, host.current.spent, int(-Balance.restart_gauge(host.current.spent)), host.selected_target.name if host.selected_target else "자동"]
 	var split := split_skills(host)
 	var basic := String(split["basic"])

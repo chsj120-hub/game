@@ -8,7 +8,8 @@ static func hero_combat_stats() -> Dictionary:
 	var c := DataDB.class_row(GameState.class_id)
 	var g: Dictionary = cd.get("rank_growth", {})
 	var lv := GameState.rank - 1
-	var s := {"id": "hero", "name": String(c.get("name", "주인공")), "kind": "human",
+	var hero_name := GameState.hero_name if GameState.hero_name != "" else String(c.get("name", "주인공"))
+	var s := {"id": "hero", "name": hero_name, "kind": "human",
 		"hp": GameState.hp_max(), "hp_now": GameState.hp, "atk": float(c["base"]["atk"]) + lv * float(g.get("atk", 3)),
 		"def": float(c["base"]["def"]) + lv * float(g.get("def", 2)), "res": 0.0, "element": "none",
 		"aff": String(c.get("affinity", "none")), "skills": [GameState.hero_basic_skill()],

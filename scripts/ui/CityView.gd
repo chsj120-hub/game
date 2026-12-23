@@ -52,6 +52,8 @@ var npc_name: Label
 var title: Label
 var sub: Label
 var list: VBoxContainer
+var facility_panel: PanelContainer
+var scenery_toggle: Button
 var side_panel: PanelContainer
 var side_list: VBoxContainer
 var _want := false
@@ -69,7 +71,7 @@ func _ready() -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	npc = TextureRect.new()
-	npc.position = Vector2(1430, 40)
+	npc.position = Vector2(1430, 110)
 	npc.size = Vector2(470, 610)
 	npc.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	npc.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -77,9 +79,9 @@ func _ready() -> void:
 	add_child(npc)
 	npc_plate = PanelContainer.new()
 	npc_plate.position = Vector2(1520, 650)
-	var ps := StyleBoxFlat.new()  # 나무빛 이름표(금테)
-	ps.bg_color = Color("6e2f17")
-	ps.border_color = Color("d9a53a")
+	var ps := StyleBoxFlat.new()
+	ps.bg_color = Assets.INDIGO
+	ps.border_color = Assets.BRASS
 	ps.set_border_width_all(4)
 	ps.set_corner_radius_all(14)
 	ps.content_margin_left = 22
@@ -93,6 +95,7 @@ func _ready() -> void:
 	npc_plate.add_child(npc_name)
 	add_child(npc_plate)
 	var panel := PanelContainer.new()
+	facility_panel = panel
 	panel.position = Vector2(16, 16)
 	panel.custom_minimum_size = Vector2(390, 688)
 	panel.size = Vector2(390, 688)  # [H10] 위 화면(720) 안에 고정 — 아래 대시보드 침범 금지
@@ -106,14 +109,16 @@ func _ready() -> void:
 	v.add_theme_constant_override("separation", 6)
 	panel.add_child(v)
 	title = Label.new()
-	Assets.title(title, 30)
-	title.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
+	if Assets.font_bold:
+		title.add_theme_font_override("font", Assets.font_bold)
+	title.add_theme_font_size_override("font_size", 32)
+	title.add_theme_color_override("font_color", Assets.INDIGO)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.custom_minimum_size = Vector2(340, 0)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(title)
 	sub = Label.new()
-	sub.add_theme_font_size_override("font_size", 19)
+	sub.add_theme_font_size_override("font_size", 20)
 	sub.add_theme_color_override("font_color", Color(0.35, 0.24, 0.12))
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sub.custom_minimum_size = Vector2(340, 0)
@@ -129,8 +134,24 @@ func _ready() -> void:
 	list.add_theme_constant_override("separation", 6)
 	scroll.add_child(list)
 	_build_side()
+	scenery_toggle = Button.new()
+	scenery_toggle.position = Vector2(1280, 18)
+	scenery_toggle.custom_minimum_size = Vector2(214, 58)
+	scenery_toggle.theme_type_variation = "TileButton"
+	scenery_toggle.icon = Assets.fac_icon("scenic")
+	scenery_toggle.expand_icon = true
+	scenery_toggle.add_theme_constant_override("icon_max_width", 38)
+	scenery_toggle.pressed.connect(func(): _set_scenery(facility_panel.visible))
+	add_child(scenery_toggle)
+	_set_scenery(false)
 	GameState.stats_changed.connect(func(): if visible: _refresh_text())
 	hide()
+
+
+func _set_scenery(view_only: bool) -> void:
+	facility_panel.visible = not view_only
+	side_panel.visible = not view_only and cur_fac == "" and cur_lm == ""
+	scenery_toggle.text = "시설 보기" if view_only else "풍경 보기"
 
 
 ## 오른쪽 "명소와 이야기" 창 (시설 사람이 서는 자리라 거점 전경에서만 보인다)
@@ -162,8 +183,10 @@ func _build_side() -> void:
 func _header(text: String) -> Label:
 	var l := Label.new()
 	l.text = text
-	Assets.title(l, 28)
-	l.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
+	if Assets.font_bold:
+		l.add_theme_font_override("font", Assets.font_bold)
+	l.add_theme_font_size_override("font_size", 28)
+	l.add_theme_color_override("font_color", Assets.INDIGO)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.custom_minimum_size = Vector2(326, 0)
 	return l
@@ -176,7 +199,12 @@ func _process(_d: float) -> void:
 		for m in [main.grid_modal, main.ledger_modal, main.codex_quest_modal, main.journal_modal, main.board_modal, main.discovery_modal, main.expedition_modal, main.barracks_modal]:
 			wide = wide or (m != null and m.visible)
 		# 시설·명소를 고르면 오른쪽 창을 접어 그 곳 사람(NPC)이 오른쪽 3분의 1에 또렷이 서게 한다. 모달을 닫으면 다시 나온다
-		side_panel.visible = not wide and cur_fac == "" and cur_lm == ""
+		var overview := not wide and cur_fac == "" and cur_lm == ""
+		side_panel.visible = overview and facility_panel.visible
+		scenery_toggle.visible = overview and not main.menu.visible and not (main.tut_panel and main.tut_panel.visible)
+		if not scenery_toggle.visible and not facility_panel.visible:
+			_set_scenery(false)
+			side_panel.visible = overview
 	if main != null and main.tut_panel != null:  # 길잡이 창이 오른쪽 명소 창을 가리지 않게 가운데로
 		main.tut_panel.position.x = 530.0 if visible and side_panel.visible else 1030.0
 	var want: bool = GameState.inside_node and not GameState.in_field() and main != null and not main.in_battle \
@@ -243,6 +271,7 @@ func select_landmark(lm: Dictionary) -> void:
 
 
 func refresh() -> void:
+	_set_scenery(false)
 	var nid := GameState.current_node
 	LandmarkSystem.check_auto_unlocks_here()
 	var t: Texture2D = null
@@ -322,7 +351,7 @@ func _fit_list(box: VBoxContainer, avail: float) -> void:
 		return
 	var sep := 4.0
 	var h := clampf((avail - heads.size() * 34.0 - n * sep) / float(n), 30.0, 58.0)
-	var fs := 22 if h >= 52.0 else (20 if h >= 44.0 else (18 if h >= 38.0 else 16))
+	var fs := 23 if h >= 44.0 else (21 if h >= 38.0 else 18)
 	box.add_theme_constant_override("separation", int(sep))
 	for b in btns:
 		(b as Button).custom_minimum_size = Vector2(326, h)
@@ -366,6 +395,8 @@ func _btn(text: String, cb: Callable, icon: Texture2D = null, parent: Control = 
 	b.custom_minimum_size = Vector2(326, 58)
 	b.clip_text = true
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	if Assets.font_ui:
+		b.add_theme_font_override("font", Assets.font_ui)
 	b.add_theme_stylebox_override("normal", _row_style(Color("fffaee"), Color("e0a355")))
 	b.add_theme_stylebox_override("hover", _row_style(Color("ffe7b0"), Color("c9781f")))
 	b.add_theme_stylebox_override("pressed", _row_style(Color("f6d28a"), Color("a85f14")))

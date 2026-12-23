@@ -16,12 +16,12 @@ const ILLUST_DIR := "res://assets/illust/"
 const SELECT_CLIP := {"cls_merchant": "select_mandeok", "merchant": "select_mandeok", "cls_eosa": "select_eosa", "cls_dosa": "select_dosa"}
 ## 본편 주인공은 직업마다 인물이 정해져 있다 (이름·초상·시작 도시)
 const HEROES := [
-	{"cls": "cls_merchant", "name": "김만덕", "job": "상인", "portrait": "hero_mandeok", "start": "제주목 제주읍성",
-		"desc": "제주 상단의 여장부. 객주 일을 배우며 육지와 섬을 잇는 장사로 이름을 떨칩니다.\n교역 차익 · 채집 수확 · 음식과 탕약 효율 · 흥정에 강합니다.\n시작: 제주목 제주읍성 — 첫 거래와 첫 뱃길의 이야기가 열립니다."},
-	{"cls": "cls_eosa", "name": "박문수", "job": "어사", "portrait": "hero_cls_eosa", "start": "수원 화성",
-		"desc": "아직 암행어사가 되기 전, 화성에서 뜻을 세운 청년 관리. 한양으로 올라가 어사의 봉서를 받기까지의 길을 걷습니다.\n관아의 신뢰 · 은닉지와 유산 탐색 · 명성 축적에 강합니다.\n시작: 수원 화성 — 한양으로 오르는 이야기가 열립니다."},
-	{"cls": "cls_dosa", "name": "전우치", "job": "도사", "portrait": "hero_cls_dosa", "start": "경주부",
-		"desc": "천년 고도의 신비를 따라 떠도는 도술의 젊은 방사. 요괴와 사령이 깃든 팔도의 지맥을 따라갑니다.\n부적 봉인 · 요괴·사령·신룡 상대 전투 · 단조와 연성 제작에 강합니다.\n시작: 경주부 — 신라의 옛 땅에서 이야기가 열립니다."},
+	{"cls": "cls_merchant", "name": "김만덕", "job": "상인", "portrait": "hero_mandeok", "start": "조천 포구 → 제주목 제주읍성",
+		"desc": "제주 상단의 여장부. 객주 일을 배우며 육지와 섬을 잇는 장사로 이름을 떨칩니다.\n교역 차익 · 채집 수확 · 음식과 탕약 효율 · 흥정에 강합니다.\n조천에서 첫 거래를 하고 제주목에 객주를 열러 갑니다."},
+	{"cls": "cls_eosa", "name": "박문수", "job": "어사", "portrait": "hero_cls_eosa", "start": "진위현 → 수원 화성",
+		"desc": "아직 암행어사가 되기 전, 화성에서 뜻을 세운 청년 관리. 한양으로 올라가 어사의 봉서를 받기까지의 길을 걷습니다.\n관아의 신뢰 · 은닉지와 유산 탐색 · 명성 축적에 강합니다.\n진위현에서 채비를 갖추고 수원 화성의 장부를 살피러 갑니다."},
+	{"cls": "cls_dosa", "name": "전우치", "job": "도사", "portrait": "hero_cls_dosa", "start": "영천 → 경주부",
+		"desc": "천년 고도의 신비를 따라 떠도는 도술의 젊은 방사. 요괴와 사령이 깃든 팔도의 지맥을 따라갑니다.\n부적 봉인 · 요괴·사령·신룡 상대 전투 · 단조와 연성 제작에 강합니다.\n영천을 떠나 스승의 부적에 얽힌 단서를 찾아갑니다."},
 ]
 const ALBUM_PAGE := 15
 
@@ -221,7 +221,7 @@ func _show_hero_select() -> void:
 	for i in HEROES.size():
 		var h: Dictionary = HEROES[i]
 		var b := Button.new()
-		b.text = "%s  ·  %s\n시작 도시: %s" % [h["name"], h["job"], h["start"]]
+		b.text = "%s  ·  %s\n첫 여정　%s" % [h["name"], h["job"], h["start"]]
 		b.custom_minimum_size = Vector2(900, 92)
 		b.add_theme_font_size_override("font_size", 26)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -256,13 +256,13 @@ func _pick_hero(i: int, btns: Array) -> void:
 	for k in btns.size():
 		var b: Button = btns[k]
 		var hh: Dictionary = HEROES[k]
-		b.text = "%s%s  ·  %s\n시작 도시: %s" % ["▶ " if k == i else "", hh["name"], hh["job"], hh["start"]]
+		b.text = "%s%s  ·  %s\n첫 여정　%s" % ["▶ " if k == i else "", hh["name"], hh["job"], hh["start"]]
 	if _detail:
 		_detail.text = String(h["desc"])
 	var go := list_box.find_child("go", true, false)
 	if go is Button:
 		go.disabled = false
-	var t: Texture2D = Assets.portrait(String(h["portrait"]))
+	var t := Assets.mandeok_portrait() if h["portrait"] == "hero_mandeok" else Assets.portrait(String(h["portrait"]))
 	hero_pic.texture = t
 	hero_pic.visible = t != null
 	show_clip(String(SELECT_CLIP.get(String(h["cls"]), _title_clip)))

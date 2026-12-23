@@ -32,6 +32,7 @@ var _bg_layer: Control
 var _weather_far: GPUParticles2D
 var _weather_near: GPUParticles2D
 var _hud_layer: Control
+var _route_frame: StyleBox
 var _dust: Array = []  ## 발자국 흙먼지/눈가루 입자 [{x, y, vx, vy, life, max_life, size, col}]
 var _dust_acc := 0.0
 var _act := ""        ## 지금 하는 행동 모션(search·gather·hunt)
@@ -53,7 +54,7 @@ var _comp_mats: Dictionary = {}  ## cid -> ShaderMaterial
 
 func _ready() -> void:
 	font = (Assets.font_ui if Assets.font_ui else ThemeDB.fallback_font)
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST  # 도트가 흐려지지 않게(자식 층도 따름)
 	if ResourceLoader.exists("res://shaders/palette_tint.gdshader"):
@@ -87,6 +88,7 @@ func _ready() -> void:
 
 	# 5) 상단 정보 띠 (조명 셰이더 위, 항상 선명)
 	_hud_layer = Control.new()
+	_route_frame = Assets.frame_style("scroll_btn", 24, 0, 0)
 	_hud_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_hud_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hud_layer.draw.connect(_draw_strip)
@@ -615,7 +617,8 @@ func _draw_walker() -> void:
 			bob = 0.0
 	else:
 		_draw_party_line(base, moving)
-		draw_colored_polygon(_ellipse(base + Vector2(0, 2), 52.0, 11.0), Color(0, 0, 0, 0.28))  # 접지 그림자
+		draw_colored_polygon(_ellipse(base + Vector2(0, 2), 75.0, 15.0), Color(0.15, 0.08, 0.03, 0.15))
+		draw_colored_polygon(_ellipse(base + Vector2(0, 2), 49.0, 8.0), Color(0.08, 0.04, 0.02, 0.23))
 
 	var acting := _act != "" and not moving and boat == ""
 	var sheet := Assets.sprite_sheet("hero_" + gs.class_id, _act if acting else ("walk" if moving else "idle"))
@@ -752,11 +755,6 @@ func _ellipse(center: Vector2, rx: float, ry: float) -> PackedVector2Array:
 func _draw_strip() -> void:
 	var gs := GameState
 	var walking: bool = traveler != null and traveler.moving
-	_hud_layer.draw_rect(Rect2(0, 0, size.x, 72 if walking else 44), Color(0.05, 0.04, 0.03, 0.65))
-	if walking:  # 둘째 줄: 시속과 느려지는 까닭(지형·날씨·밤·짐·피로)
-		var slow: bool = not SurvivalSystem.speed_factors(traveler.terrain_now).is_empty()
-		_hud_layer.draw_string(font, Vector2(16, 62), SurvivalSystem.speed_note(traveler.terrain_now, traveler.speed_now), HORIZONTAL_ALIGNMENT_LEFT, size.x - 32, 19,
-			Color(1, 0.8, 0.55) if slow else Color(0.8, 0.95, 0.8))
 	var where := DataDB.display_name(gs.current_node)
 	if traveler and traveler.moving and traveler.free_mode:
 		where = "%s 쪽으로 (남은 %.0f리 · %s)" % [DataDB.display_name(traveler.free_dest) if traveler.free_dest != "" else "들판", traveler.remaining_li(), {"road": "평지", "mountain": "산길", "water": "강 건너기", "trail": "오솔길"}.get(traveler.terrain_now, "")]
@@ -767,5 +765,20 @@ func _draw_strip() -> void:
 			DataDB.display_name(String(traveler.legs[-1]["to"])), traveler.remaining_li(), {"road": "관로", "mountain": "산길", "water": "수로", "trail": "오솔길"}.get(traveler.terrain_now, "")]
 	elif not gs.inside_node:
 		where += " (외곽)"
-	_hud_layer.draw_string(font, Vector2(16, 30), "%s · %s │ %s │ %s · %s%s" % [DataDB.display_name(gs.current_region), where, gs.clock_text(),
-		gs.solar_term(), GameState.WEATHER_KO.get(gs.weather, gs.weather), " · 밤" if gs.is_night() else ""], HORIZONTAL_ALIGNMENT_LEFT, size.x - 32, 20, Color(1, 0.93, 0.78))
+	var place := "%s · %s" % [DataDB.display_name(gs.current_region), where]
+	var time := "%s　%s · %s%s" % [gs.clock_text(), gs.solar_term(), GameState.WEATHER_KO.get(gs.weather, gs.weather), " · 밤" if gs.is_night() else ""]
+	var speed := SurvivalSystem.speed_note(traveler.terrain_now, traveler.speed_now) if walking else ""
+	var heading := Assets.font_bold if Assets.font_bold else font
+	var width := maxf(heading.get_string_size(place, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x, font.get_string_size(time, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x)
+	width = minf(size.x - 84, maxf(width, font.get_string_size(speed, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x))
+	var plaque := Rect2(28, 24, width + 40, 118 if walking else 86)
+	_hud_layer.draw_rect(Rect2(plaque.position + Vector2(3, 4), plaque.size), Color(0, 0, 0, 0.18))
+	if _route_frame:
+		_hud_layer.draw_style_box(_route_frame, plaque.grow_individual(17, 11, 17, 11))
+	_hud_layer.draw_rect(plaque, Assets.INDIGO)
+	_hud_layer.draw_string(heading, Vector2(48, 59), place, HORIZONTAL_ALIGNMENT_LEFT, width, 26, Assets.PAPER)
+	_hud_layer.draw_string(font, Vector2(48, 92), time, HORIZONTAL_ALIGNMENT_LEFT, width, 21, Assets.BRASS)
+	if walking:
+		var slow := not SurvivalSystem.speed_factors(traveler.terrain_now).is_empty()
+		_hud_layer.draw_string(font, Vector2(48, 123), speed, HORIZONTAL_ALIGNMENT_LEFT, width, 20,
+			Color("ffcea1") if slow else Color("d4f4da"))

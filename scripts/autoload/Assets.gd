@@ -3,6 +3,10 @@ extends Node
 ## 경로·규격은 README.md '에셋 삽입 사양' 과 assets/ASSET_MANIFEST.json(tools/gen_asset_manifest.py) 참조.
 
 const ROOT := "res://assets/"
+const INDIGO := Color("183954")
+const BRASS := Color("efc06a")
+const JADE := Color("006058")
+const PAPER := Color("fff3d8")
 var _cache: Dictionary = {}
 
 ## 폰트: UI 고운돋움 · 본문/굵게 고운바탕 · 한자 대체 Noto Serif KR (모두 SIL OFL, assets/fonts/OFL_*.txt)
@@ -349,6 +353,13 @@ func tex(path: String) -> Texture2D:
 		_pending_loads.erase(path)
 	if t == null and path != "" and ResourceLoader.exists(path):
 		t = load(path)
+	# 이 세 원화는 y=825부터 검은 띠와 표식이 있다. 거점·상점·명소에서 같은 영역을 쓴다.
+	if t and path.begins_with(ROOT + "scenes/facility/") and path.get_file() in ["inn.png", "market.png", "ferry.png"] and t.get_size() == Vector2(1920, 1080):
+		var clean := AtlasTexture.new()
+		clean.atlas = t
+		clean.region = Rect2(0, 90, 1920, 720)
+		clean.filter_clip = true
+		t = clean
 	_cache[path] = t
 	if t != null and cat != "":
 		var bucket: Array = _big_buckets.get(cat, [])
@@ -397,6 +408,24 @@ func any_icon(id: String) -> Texture2D:
 
 func node_marker(node_type: String) -> Texture2D:
 	return tex(ROOT + "ui/markers/%s.png" % node_type)
+
+
+## 녹색 저고리 기본 표정이 추가되면 결의 자세보다 먼저 쓴다.
+func mandeok_portrait() -> Texture2D:
+	var neutral := portrait("expr/hero_mandeok_neutral")
+	return neutral if neutral else portrait_expr("hero_mandeok", "resolve")
+
+
+func hero_face() -> Texture2D:
+	var scenario := DataDB.get_row(GameState.scenario_id) if GameState.scenario_id != "" else {}
+	var fallback := ROOT + "portraits/hero_%s.png" % GameState.class_id
+	if GameState.hero_name == "김만덕":
+		fallback = ROOT + "portraits/hero_mandeok.png"
+	var path := String(scenario.get("portrait", fallback))
+	var face := tex(path.replace("/portraits/", "/portraits/hud/"))
+	if not face:
+		face = tex(path)
+	return face if face else tex(fallback)
 
 
 func portrait(id: String) -> Texture2D:

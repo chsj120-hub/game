@@ -46,7 +46,7 @@ var _cam_shake := 0.0
 
 func _ready() -> void:
 	font = (Assets.font_ui if Assets.font_ui else ThemeDB.fallback_font)
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	info_label = Label.new()
 	info_label.position = CMD_AREA.position + Vector2(4, 0)
@@ -55,7 +55,7 @@ func _ready() -> void:
 	info_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	info_label.clip_text = true
 	info_label.add_theme_color_override("font_color", Color(1, 0.93, 0.75))
-	info_label.add_theme_font_size_override("font_size", 18)
+	info_label.add_theme_font_size_override("font_size", 21)
 	add_child(info_label)
 	# 명령 버튼은 스크롤 상자 안에 — 기술·물품 목록이 길어도 넘치지 않게
 	bar_scroll = ScrollContainer.new()
@@ -69,10 +69,19 @@ func _ready() -> void:
 	bar.add_theme_constant_override("v_separation", 8)
 	bar_scroll.add_child(bar)
 	log_label = RichTextLabel.new()
-	log_label.position = LOG_PANEL.position + Vector2(34, 32)
-	log_label.size = LOG_PANEL.size - Vector2(64, 62)
+	var log_title := Label.new()
+	log_title.text = "전투 기록"
+	log_title.position = LOG_PANEL.position + Vector2(34, 22)
+	Assets.title(log_title, 24)
+	log_title.add_theme_color_override("font_color", Assets.INDIGO)
+	add_child(log_title)
+	log_label.position = LOG_PANEL.position + Vector2(34, 63)
+	log_label.size = LOG_PANEL.size - Vector2(64, 93)
 	log_label.add_theme_color_override("default_color", Color(0.22, 0.14, 0.06))
 	log_label.scroll_following = true
+	if Assets.font_ui:
+		log_label.add_theme_font_override("normal_font", Assets.font_ui)
+	log_label.add_theme_constant_override("line_separation", 3)
 	log_label.add_theme_font_size_override("normal_font_size", 20)
 	add_child(log_label)
 
@@ -468,7 +477,7 @@ func _gui_input(ev: InputEvent) -> void:
 func _plate_rect(c: Combatant) -> Rect2:
 	var foot := _fighter_center(c)
 	var top := GROUND_Y - _visible_height(c) - PLATE.y - 8.0
-	return Rect2(Vector2(foot.x - PLATE.x / 2.0, clampf(top, 128.0, GROUND_Y - PLATE.y)), PLATE)
+	return Rect2(Vector2(foot.x - PLATE.x / 2.0, clampf(top, 152.0, GROUND_Y - PLATE.y)), PLATE)
 
 
 func _visible_height(c: Combatant) -> float:
@@ -540,7 +549,7 @@ func _draw_party() -> void:
 var _panel_style: StyleBox
 var _order_style: StyleBox
 var _used_top: Dictionary = {}  ## 그림 id -> 위쪽 빈 부분 비율
-const PLATE := Vector2(236, 82)
+const PLATE := Vector2(236, 94)
 var _timeline: Array = []
 var _timeline_dirty := true
 

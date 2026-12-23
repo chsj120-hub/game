@@ -21,23 +21,29 @@ static func _draw_bottom(host) -> void:
 static func _draw_timeline(host) -> void:
 	if host._order_style == null:
 		host._draw_bottom()
-	var ink = Color(0.17, 0.11, 0.05)
 	host.draw_style_box(host._order_style, Rect2(330, 10, 684, 106))
-	host.draw_string(host.font, Vector2(358, 70), "차례", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, ink)
+	host.draw_rect(Rect2(351, 22, 642, 82), Assets.INDIGO)
+	host.draw_string(host.font, Vector2(360, 70), "차례", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Assets.BRASS)
 	if host._timeline_dirty:  # [P1] 행동 순서 시뮬레이션은 턴 상태가 바뀔 때만
 		host._timeline = host.engine.preview(host.TIMELINE_TURNS)
 		host._timeline_dirty = false
-	var x = 440.0
+	var x = 446.0
 	var idx = 0
 	for c in host._timeline:
-		var r = 31.0 if idx == 0 else 25.0
+		var r = 29.0 if idx == 0 else 24.0
 		var at = Vector2(x + idx * 62, 63)
 		host.draw_circle(at, r + 4.0, Color(1.0, 0.82, 0.25) if idx == 0 else Color(0.96, 0.93, 0.85))
-		host.draw_circle(at, r, Color(0.18, 0.42, 0.82) if c.side == "ally" else Color(0.76, 0.22, 0.16))
-		host.draw_string(host.font, at + Vector2(-r, 6), c.name.left(2), HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, 17, Color.WHITE)
+		host.draw_circle(at, r, Color("245981") if c.side == "ally" else Color("893923"))
+		var label: String = "적%d" % c.wave_slot if c.wave_slot > 0 else c.name.left(2)
+		if c.side == "ally":
+			label = c.name if c.name.length() <= 3 else "아군"
+		var fs := 16 if label.length() == 3 else 20
+		host.draw_string(host.font, at + Vector2(-r, 7), label, HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, fs, Color.WHITE)
+		if c == host.selected_target:
+			host.draw_line(at + Vector2(-15, 30), at + Vector2(15, 30), Color("63ebcd"), 4)
 		idx += 1
-	host.draw_string(host.font, Vector2(872, 56), "웨이브 %d/%d" % [host.engine.wave_index + 1, host.engine.waves.size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
-	host.draw_string(host.font, Vector2(872, 86), "내 턴 %d" % host.engine.hero_turns, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color(0.4, 0.28, 0.14))
+	host.draw_string(host.font, Vector2(864, 56), "웨이브 %d/%d" % [host.engine.wave_index + 1, host.engine.waves.size()], HORIZONTAL_ALIGNMENT_LEFT, 124, 20, Assets.PAPER)
+	host.draw_string(host.font, Vector2(864, 86), "내 턴 %d" % host.engine.hero_turns, HORIZONTAL_ALIGNMENT_LEFT, 124, 19, Assets.BRASS)
 
 
 ## 아래 왼쪽: 주인공 상태 + 동행 동료
@@ -47,9 +53,7 @@ static func _draw_party(host) -> void:
 	var hero: Combatant = host.engine.allies[0]
 	var o = host.PARTY_PANEL.position
 	var ink = Color(0.17, 0.11, 0.05)
-	var face = Assets.tex("res://assets/portraits/hud/hero_%s.png" % GameState.class_id)
-	if face == null:
-		face = Assets.tex("res://assets/portraits/hero_%s.png" % GameState.class_id)
+	var face := Assets.hero_face()
 	var box = Rect2(o + Vector2(34, 32), Vector2(78, 78))
 	host.draw_rect(box, Assets.PORTRAIT_BG)
 	if face:
@@ -195,6 +199,11 @@ static func _draw_fighter(host, c: Combatant) -> void:
 	var shake_x = (randf_range(-6.0, 6.0) if float(st["shake"]) > 0.0 else 0.0)
 	var pos_foot = base + Vector2(float(st["ox"]) + shake_x, float(st["oy"]))
 	host.draw_ellipse_shadow(Vector2(base.x + float(st["ox"]) * 0.5, host.GROUND_Y), w * (0.3 if pixel else 0.4) * sx)
+	if c == host.selected_target and c.is_alive():
+		host.draw_set_transform(Vector2(base.x, host.GROUND_Y), 0.0, Vector2(1, 0.24))
+		host.draw_arc(Vector2.ZERO, 102, 0, TAU, 56, Assets.JADE, 15, true)
+		host.draw_arc(Vector2.ZERO, 94, 0, TAU, 56, Assets.PAPER, 7, true)
+		host.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	var dw = w * sx
 	var dh = h * sy
@@ -253,7 +262,7 @@ static func draw_ellipse_shadow(host, center: Vector2, rx: float) -> void:
 	host._shadow_pts.resize(24)
 	for k in 24:
 		host._shadow_pts[k] = center + host._unit_shadow[k] * rx
-	host.draw_colored_polygon(host._shadow_pts, Color(0, 0, 0, 0.25))
+	host.draw_colored_polygon(host._shadow_pts, Color(0.14, 0.07, 0.02, 0.3))
 
 
 ## 캐릭터 머리 위: 크림 이름판 — 이름·속성 / 체력 막대(숫자) / 행동 차례 게이지 / 행동력 구슬·상태
@@ -264,26 +273,34 @@ static func _draw_slot(host, c: Combatant) -> void:
 	if c == host.current:
 		edge = Color("f2a900")
 	elif c == host.selected_target:
-		edge = Color("2e9e4f")
+		edge = Assets.JADE
 	if host._plate_box == null:
 		host._plate_box = StyleBoxFlat.new()
 		host._plate_box.set_corner_radius_all(12)
+		host._plate_box.shadow_size = 5
+		host._plate_box.shadow_offset = Vector2(1, 3)
 	host._plate_box.bg_color = Color("fff3d9") if c.is_alive() else Color("b9b1a2")
 	host._plate_box.border_color = edge
 	host._plate_box.set_border_width_all(5 if c == host.current or c == host.selected_target else 3)
 	host.draw_style_box(host._plate_box, r)
+	if c == host.current or c == host.selected_target:
+		var badge := Rect2(r.get_center().x - 60, r.position.y - 30, 120, 32)
+		var selected: bool = c == host.selected_target
+		host.draw_rect(badge, Assets.JADE if selected else Assets.BRASS)
+		host.draw_string(host.font, badge.position + Vector2(0, 23), "선택 대상" if selected else "현재 차례",
+			HORIZONTAL_ALIGNMENT_CENTER, badge.size.x, 19, Assets.PAPER if selected else Assets.INDIGO)
 	var ink = Color("2e1a0a")
 	var w = r.size.x - 20
 	var title: String = ("【보스】" if c.is_boss() else "") + c.name + " [%s]" % {"yu": "유", "bul": "불", "seon": "선"}.get(c.aff, "무")
 	var title_font: Font = Assets.font_title if Assets.font_title else host.font
-	var title_size = 18
+	var title_size = 21
 	while title_size > 12 and title_font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, title_size).x > w:  # 긴 이름은 글자를 줄인다
 		title_size -= 1
-	host.draw_string(title_font, r.position + Vector2(10, 22), title, HORIZONTAL_ALIGNMENT_CENTER, w, title_size, ink)
-	Assets.draw_bar(host, Rect2(r.position + Vector2(10, 29), Vector2(w, 22)), c.hp_ratio(), Color("4a9b3c") if ally else Color("d43d2b"), "%d / %d" % [int(c.hp), int(c.max_hp)], 15)
-	host.draw_rect(Rect2(r.position + Vector2(12, 53), Vector2((w - 4) * clampf(c.gauge / Balance.gauge_max(), 0, 1), 4)), Color("e09a12"))
+	host.draw_string(title_font, r.position + Vector2(10, 26), title, HORIZONTAL_ALIGNMENT_CENTER, w, title_size, ink)
+	Assets.draw_bar(host, Rect2(r.position + Vector2(10, 33), Vector2(w, 24)), c.hp_ratio(), Color("4a9b3c") if ally else Color("d43d2b"), "%d / %d" % [int(c.hp), int(c.max_hp)], 18)
+	host.draw_rect(Rect2(r.position + Vector2(12, 60), Vector2((w - 4) * clampf(c.gauge / Balance.gauge_max(), 0, 1), 4)), Color("e09a12"))
 	var shown = mini(c.ap_max, 6)
-	Assets.draw_ap(host, r.position + Vector2(20, 69), mini(c.ap, shown), shown, 18.0, 5.5)
+	Assets.draw_ap(host, r.position + Vector2(20, 77), mini(c.ap, shown), shown, 18.0, 5.5)
 	var flags = PackedStringArray()
 	for sid in c.statuses.keys():
 		flags.append(String(DataDB.status_battle.get(sid, {}).get("name", sid)))
@@ -291,6 +308,8 @@ static func _draw_slot(host, c: Combatant) -> void:
 	if c.enraged: flags.append("격노")
 	if c.ward_label() != "": flags.append(c.ward_label())
 	if c.atk_mult < 1.0: flags.append("약화")
-	var extra = " ".join(flags) if flags.size() > 0 else "공 %d 방 %d" % [int(c.atk()), int(c.defense())]
+	var extra := " ".join(flags)
+	if flags.is_empty() and c == host.selected_target:
+		extra = "공 %d 방 %d" % [int(c.atk()), int(c.defense())]
 	var left = 22.0 + shown * 18.0
-	host.draw_string(host.font, r.position + Vector2(left, 75), extra, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - left - 10, 14, Color("a8340f") if flags.size() > 0 else Color("6b5234"))
+	host.draw_string(host.font, r.position + Vector2(left, 83), extra, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - left - 10, 17, Color("a8340f") if flags.size() > 0 else Color("6b5234"))

@@ -84,6 +84,9 @@ func _spawn_wave(idx: int) -> void:
 		a.first_turn = true
 	var names := PackedStringArray()
 	for e in enemies:
+		if enemies.size() > 1:
+			e.wave_slot = names.size() + 1
+			e.name += " %d" % e.wave_slot
 		names.append(e.name)
 	_emit("── 제 %d/%d 웨이브: %s" % [idx + 1, waves.size(), ", ".join(names)])
 	var is_final := idx == waves.size() - 1

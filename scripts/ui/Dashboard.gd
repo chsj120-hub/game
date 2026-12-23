@@ -106,8 +106,11 @@ func _build_status() -> void:
 		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_theme_color_override("font_color", Color.WHITE)
 		v.add_theme_color_override("font_outline_color", Color(0.15, 0.08, 0.03))
-		v.add_theme_constant_override("outline_size", 5)
-		v.add_theme_font_size_override("font_size", 18)
+		if Assets.font_title:
+			v.add_theme_font_override("font", Assets.font_title)
+		v.add_theme_constant_override("outline_size", 6)
+		v.add_theme_font_size_override("font_size", 20)
+		v.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		p.add_child(v)
 		bars[k[0]] = [pb, v]
 		y += 36
@@ -129,7 +132,7 @@ func _build_actions() -> void:
 	log_box.position = Vector2(60, 34)
 	log_box.size = Vector2(678, 90)
 	log_box.scroll_following = true
-	_font(log_box, 19)
+	_font(log_box, 21)
 	p.add_child(log_box)
 
 
@@ -198,6 +201,10 @@ func _on_log(t: String) -> void:
 
 
 func _font(r: RichTextLabel, s: int) -> void:
+	if Assets.font_ui:
+		r.add_theme_font_override("normal_font", Assets.font_ui)
+	if Assets.font_title:
+		r.add_theme_font_override("bold_font", Assets.font_title)
 	r.add_theme_color_override("default_color", Color(0.15, 0.08, 0.03))
 	r.add_theme_font_size_override("normal_font_size", s)
 	r.add_theme_font_size_override("bold_font_size", s + 2)
@@ -358,12 +365,7 @@ func _draw_portrait() -> void:
 	var gs := GameState
 	p.draw_rect(Rect2(Vector2(0, 0), Vector2(p.size.x, p.size.y - 62)), Color(0.45, 0.3, 0.16))
 	p.draw_rect(Rect2(Vector2(4, 4), Vector2(p.size.x - 8, p.size.y - 70)), Assets.PORTRAIT_BG)
-	var sc: Dictionary = DataDB.get_row(gs.scenario_id) if gs.scenario_id != "" else {}
-	var path := String(sc.get("portrait", "res://assets/portraits/hero_%s.png" % gs.class_id))
-	# HUD 는 도트 반신(portraits/hud/), 없으면 대화용 일러스트
-	var tex: Texture2D = Assets.tex(path.replace("/portraits/", "/portraits/hud/"))
-	if tex == null:
-		tex = Assets.tex(path)
+	var tex := Assets.hero_face()
 	if tex:
 		var box := Rect2(Vector2(4, 4), Vector2(p.size.x - 8, p.size.y - 70))
 		var ts := tex.get_size()
