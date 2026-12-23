@@ -1,0 +1,936 @@
+{
+ "events": [
+  {
+   "id": "ev_her_136",
+   "name": "강서 대묘 사신도에 맺힌 물기",
+   "lore": "역사",
+   "type": "event",
+   "tier": 4,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "talk",
+     "who": "npc:traveler:화공 마진수",
+     "text": "평양부 안료전 앞에서 화공 마진수에게 강서 큰 무덤 화강암 벽의 사신도에 물기가 맺히고, 밭지기가 돌문 앞에서 관솔불을 피우려 한다는 사연을 듣는다.",
+     "scene_desc": "평양부 저잣거리 안료전 앞, 먹물이 묻은 소매의 화공이 마른 무명 천을 끌어안고 발을 동동 구르고 있다.",
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:traveler:화공 마진수"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:traveler:화공 마진수",
+        "role_type": "npc",
+        "text": "이보시라요, 나그네 양반! 어데 급한 길 아니시면 내 말 한마디만 들어 보시라요. 지금 강서 큰 무덤에 불이 날 판이디요!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "gasp",
+         "follow_up": "안료 가루가 묻은 손을 흔들며 화공이 다급히 앞을 막아선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "평양부 저잣거리 안료전 앞에서 붓통을 허리에 찬 화공이 다급한 표정으로 나그네를 붙잡는 조선 후기 풍경"
+        },
+        "scene_desc": "평양부 안료전 앞 저잣거리, 아침 해가 처마 끝에 걸려 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:화공 마진수",
+        "role_type": "npc",
+        "text": "지난 장마에 무덤 둔덕 옆 돌문 틈이 벌어져서 들여다봤더니, 회반죽 없이 다듬은 화강암 벽에 사신도가 그려져 있었소. 청룡·백호·주작·현무(거북과 뱀이 얽힌 북쪽 신수)가 돌 위에 바로 살아 숨 쉬는 기세디요.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "화공이 품에서 급히 본뜬 먹선 스케치 한 장을 잠깐 펼쳐 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "화공이 한지에 급히 스케치한 청룡과 거북·뱀 문양을 손가락으로 짚으며 설명하는 장면"
+        },
+        "scene_desc": "안료전 처마 아래, 화공의 눈빛이 사뭇 진지하다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:화공 마진수",
+        "role_type": "npc",
+        "text": "기런데 찬 화강암 벽에 물방울이 줄줄 맺혀 석채(돌을 갈아 만든 물감)가 번지기 시작했소. 게다가 무덤 아래 콩밭 임자 고삼봉이 찬안개를 쫓겠다며 오늘 돌문 앞에 관솔불을 피우겠다지 않소!",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "물방울에 번진 그림이 불길과 연기까지 맞으면 영영 망가진다고 탄식한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안타까운 얼굴로 서쪽 강서 들판 방향을 가리키는 평양 화공의 모습"
+        },
+        "scene_desc": "저잣거리 한쪽, 오가는 장꾼들 사이로 서쪽 강서 길이 뻗어 있다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:traveler:화공 마진수",
+        "role_type": "npc",
+        "text": "회반죽도 없는 돌벽에 관솔 그을음이 앉으면 그 길로 시커멓게 끝장이디요! 난 호미 들고 쫓아오는 통에 물러섰으니, 나그네께서 먼저 강서로 내려가 고삼봉을 좀 말려 주시라요.",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "strike_pose",
+         "follow_up": "화공도 필요한 채반과 기름 등롱을 챙겨 뒤따라 내려가겠다고 덧붙인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "소매를 걷어붙이며 화를 참는 화공과 그 말을 경청하는 주인공"
+        },
+        "scene_desc": "평양부 서문 쪽 길목, 강서로 향하는 황톳길이 보인다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불을 피웠다가는 오래된 벽화가 그을음에 망가지겠군요. 지금 바로 강서로 내려가 고삼봉이라는 밭지기부터 만나 보겠습니다.",
+        "hero_variants": {
+         "merchant": "그 귀한 돌방 그림이 연기 한 번에 시커멓게 타 버릴 순 없지요. 강서로 내려가 밭지기의 속사정부터 차분히 들어 보겠습니다.",
+         "eosa": "옛 무덤 벽에 불을 놓겠다니 가벼이 넘길 일이 아니오. 강서로 내려가 밭지기를 만류하고 실상을 살피겠소.",
+         "dosa": "돌방에 물이 맺히고 찬안개까지 뿜어 나온다니, 영 예사 일 같지가 않구먼! 강서로 내려가 그 밭지기부터 만나 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "강서 마을 콩밭 머리로 발걸음을 서두른다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 결연한 표정으로 서쪽 강서 길을 향해 나서는 장면"
+        },
+        "scene_desc": "평양부 서문 밖 큰길, 강서 들녘으로 이어지는 평탄한 흙길."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TOWN_GANGSEO",
+     "action": "talk",
+     "who": "npc:farmer:강서 밭지기 고삼봉",
+     "text": "강서 밭머리에서 관솔가지를 묶고 있는 고삼봉을 만나 무덤 뒤 막힌 도랑과 찬안개 사정을 듣고, 불 대신 참숯으로 물기를 잡기로 약조한다.",
+     "scene_desc": "강서 읍내 외곽 콩밭 머리, 밭둑 너머로 우뚝 솟은 고분 둔덕이 보이고 농부가 지게에 관솔가지를 묶고 있다.",
+     "dialogue": {
+      "bg": "ND_13_TOWN_GANGSEO",
+      "cast": [
+       "hero",
+       "npc:farmer:강서 밭지기 고삼봉",
+       "npc:traveler:화공 마진수"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "강서 마을 끝 콩밭 머리에서 거친 손마디의 농부가 지게에 마른 관솔가지와 진흙 통을 잔뜩 얹어 묶고 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "뒤따라 도착한 화공 마진수가 숨을 몰아쉬며 밭두렁에 선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "강서 들녘 콩밭 머리에서 지게에 관솔가지와 진흙 통을 챙기는 농부와 멀리 보이는 큰 고분 둔덕"
+        },
+        "scene_desc": "강서 콩밭 가장자리, 아침 안개가 밭이랑 사이로 낮게 깔려 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:강서 밭지기 고삼봉",
+        "role_type": "npc",
+        "text": "어허, 평양 붓쟁이가 이번엔 길손까지 달고 왔구만! 기래, 돌벽에 그린 용이랑 닭이 젖을까 봐 내 콩밭이 물안개에 쩔어 죽게 생겼는데 가만두라우?",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "shake_head",
+         "follow_up": "고삼봉이 코웃음을 치며 지게 작대기를 땅에 짚는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지게 옆에서 작대기를 짚고 능청스럽게 따지는 강서 밭지기 농부의 모습"
+        },
+        "scene_desc": "콩밭 앞 흙길, 농부와 화공이 서로 팔짱을 낀 채 맞서고 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:강서 밭지기 고삼봉",
+        "role_type": "npc",
+        "text": "빈말이 아니웨다. 무덤 둔덕 돌문 틈이 열린 뒤로 새벽마다 얼음장 같은 습기가 밭으로 깔리더니, 어젯밤엔 무덤 뒤 물도랑 쪽에서 돌 긁히는 소리에 물 첨벙대는 소리까지 들렸수다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "nod",
+         "follow_up": "고삼봉이 진지한 눈빛으로 눅눅하게 처진 콩잎을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "물안개에 축 처진 콩밭 이랑을 가리키며 근심하는 강서 농부의 모습"
+        },
+        "scene_desc": "밭둑 너머 큰 무덤 둔덕 쪽에서 서늘한 바람이 불어온다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:traveler:화공 마진수",
+        "role_type": "npc",
+        "text": "기래도 관솔불을 돌방 안에 들이면 기름진 연기가 화강암 돌결에 그대로 달라붙소! 진흙으로 틈을 막아 버려도 안에 고인 물기가 빠져나갈 데가 없어 그림이 다 들뜨고 만디요!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "gasp",
+         "follow_up": "마진수가 손을 저으며 관솔가지 앞으로 막아선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "관솔가지를 막아서며 열변을 토하는 평양 화공과 이를 못마땅하게 보는 농부"
+        },
+        "scene_desc": "강서 밭머리, 두 사람 사이에 팽팽한 긴장이 흐른다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불 대신 연기 없는 참숯을 써서 물기를 빨아들이고, 먼저 무덤 뒤 막힌 물도랑부터 열어 보면 어떨까요?",
+        "hero_variants": {
+         "merchant": "관솔 대신 마른 참숯을 채반에 담아 두면 연기 한 점 없이 습기를 거둘 수 있어요. 값도 크지 않고 콩밭도 벽화도 다 지키는 길입니다.",
+         "eosa": "불로 다스리면 옛 그림이 상하고 그대로 두면 밭이 망가질 터요. 먼저 무덤 뒤 막힌 도랑과 이상한 기척부터 살핀 뒤, 연기 없는 참숯으로 물기를 잡겠소.",
+         "dosa": "돌 긁히는 소리에 찬 물안개라… 도랑에 갇힌 찬 물기운이 단단히 꼬였구려. 불은 접어 두시오, 내가 찬 기운부터 걷어 내고 참숯으로 숨통을 틔우겠네."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "참숯은 평양부나 안주목 장터, 인근 5일장에서 구하거나 평양부 공방에서 만들 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "농부와 화공 사이에서 차분히 해법을 제시하는 주인공의 모습"
+        },
+        "scene_desc": "강서 들녘, 잠시 시끄럽던 실랑이가 잦아든다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:farmer:강서 밭지기 고삼봉",
+        "role_type": "npc",
+        "text": "허, 불도 안 댕긴 숯덩이로 무덤 습기를 잡는다니, 별 재주를 다 보갔구만! 기럼 우선 무덤 뒤 도랑의 찬 기운부터 걷어 내고 참숯 세 덩이를 대어 보시라요. 그때까진 내 부싯돌을 주머니에 꾹 넣어 두갔수다.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "고삼봉이 관솔 지게를 내려놓고 강서 대묘 둔덕 쪽을 턱짓한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지게를 내려놓고 팔짱을 낀 채 고개를 끄덕이는 강서 농부의 모습"
+        },
+        "scene_desc": "강서 읍내 북쪽, 풀이 우거진 강서 대묘 둔덕으로 좁은 밭길이 이어진다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TOMB_GANGSEODAEMYO",
+     "action": "battle",
+     "who": "enemy:en_hyeonmu_tortoise_spirit",
+     "waves": [
+      [
+       "en_ghost_water",
+       "en_reed_waterghost_pale"
+      ],
+      [
+       "en_tomb_guardian_jade",
+       "en_ghost_water"
+      ],
+      [
+       "en_hyeonmu_tortoise_spirit"
+      ]
+     ],
+     "text": "강서 대묘 둔덕 뒤 막힌 물도랑에 깃든 물귀신들과 깨어난 돌방 석인, 거북 영물을 물리치고 막힌 물길을 연다.",
+     "scene_desc": "강서 대묘 둔덕 뒤편, 진흙과 돌덩이에 막힌 배수 도랑에서 시린 물안개가 피어오르고 있다.",
+     "dialogue": {
+      "bg": "ND_13_TOMB_GANGSEODAEMYO",
+      "cast": [
+       "hero",
+       "enemy:en_ghost_water",
+       "enemy:en_hyeonmu_tortoise_spirit"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "강서 대묘 둔덕 뒤편에 이르자 빗물에 밀린 진흙과 돌덩이가 배수 도랑을 틀어막고 있었다. 돌틈을 헤치려 손을 대는 순간, 시린 물안개와 함께 기이한 형체들이 솟아올랐다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_wave_soft",
+         "anim": "gasp",
+         "follow_up": "고인 빗물 위로 얼음장 같은 한기가 사방으로 퍼져 나간다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "강서 대묘 둔덕 뒤 막힌 돌도랑에서 서늘한 물안개가 솟구치며 수살귀와 돌 석인, 거대한 거북 영물이 나타나는 장면"
+        },
+        "scene_desc": "강서 대묘 뒤편 돌도랑, 축축한 이끼와 차가운 안개가 발목을 휘감는다."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_02",
+        "who": "enemy:en_ghost_water",
+        "role_type": "boss",
+        "text": "축축하고 서늘한 돌방이 참 좋구나! 막힌 도랑에 물이 고여야 우리가 머물 수 있는데, 감히 물길을 트려 하느냐!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_monster_growl",
+         "anim": "strike_pose",
+         "follow_up": "젖은 수살귀들이 물보라를 튀기며 앞을 가로막는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "물방울이 뚝뚝 떨어지는 수살귀가 안개 속에서 앞을 가로막는 장면"
+        },
+        "scene_desc": "고분 둔덕 뒤편, 안개가 짙어지며 도랑 물이 출렁인다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "enemy:en_hyeonmu_tortoise_spirit",
+        "role_type": "boss",
+        "text": "천 년을 잠든 돌방의 찬 물기가 깨어났다. 얕은 속셈으로 이 문턱을 넘으려거든 먼저 내 단단한 등갑을 시험해 보아라!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_hit",
+         "anim": "strike_pose",
+         "follow_up": "묵직한 돌기운과 물결을 두른 거북 영물이 모습을 드러낸다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "푸른 이끼와 물안개를 두른 신령한 거북 영물이 고분 돌문 앞을 지키는 위엄 있는 장면"
+        },
+        "scene_desc": "돌방 어귀, 거북 영물의 발걸음에 화강암 바닥이 낮게 울린다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무덤을 해치려는 게 아니에요. 막힌 물길을 열어 사신도 벽의 물기를 빼내려는 겁니다!",
+        "hero_variants": {
+         "merchant": "물길이 막혀 옛 그림도 아래쪽 콩밭도 다 상하게 생겼어요. 길을 비켜 주지 않으면 맞설 수밖에 없습니다!",
+         "eosa": "고인 물에 사특한 기운까지 끼어 옛 무덤을 어지럽히는구나. 이 혼탁한 무리부터 말끔히 물리치겠소!",
+         "dosa": "찬 물기운이 도랑에 갇혀 제풀에 날뛰는구먼! 굳은 등갑부터 두들겨 깨우고 돌방 숨통을 시원하게 열어 주마!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 자세를 낮추고 막힌 물길 앞의 무리에 맞선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "물안개 속에서 결연히 자세를 잡는 주인공의 모습"
+        },
+        "scene_desc": "강서 대묘 둔덕 앞, 찬 바람 속에 싸움이 시작된다."
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_hyeonmu_tortoise_spirit",
+        "role_type": "boss",
+        "text": "…거친 불로 태우지 않고 막힌 물길을 터서 돌방을 지키려는 뜻이구나. 맑은 기개가 있으니 이만 물러나 찬 기운을 거두마.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_monster_faint",
+         "anim": "nod",
+         "follow_up": "거북 영물이 고개를 끄덕이고 맑은 물안개 속으로 스르르 사라진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "거북 영물이 차분히 고개를 숙이며 물안개 속으로 흩어지는 장면"
+        },
+        "scene_desc": "강서 대묘 뒤편, 짙던 안개가 걷히며 도랑 물이 맑게 흘러 나간다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "찬 안개가 걷히면서 뒤쪽 도랑 물이 시원하게 빠지기 시작했어요. 이제 참숯 세 덩이를 들고 돌방 어귀로 가야겠어요.",
+        "hero_variants": {
+         "merchant": "고여 있던 물이 빠지니 공기부터 한결 가벼워졌어요. 장터에서 마련한 마른 참숯 세 덩이를 마진수 화공께 전해 드릴 차례예요.",
+         "eosa": "어지러운 물기운을 흩었으니 도랑이 제 몫을 하겠소. 이제 참숯 세 덩이를 들여 돌방 안 습기를 가라앉히리다.",
+         "dosa": "등갑 한번 묵직하더니 갈 때는 깔끔하구먼! 자, 참숯 세 덩이를 꺼내 돌방 물기까지 마저 잡아 보세."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_sword_sheathe",
+         "anim": "nod",
+         "follow_up": "도랑에서 고여 있던 빗물이 빠지자 돌방 앞 공기가 한층 맑아진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "숨을 고르며 물이 빠지는 돌도랑과 고분 입구를 바라보는 주인공"
+        },
+        "scene_desc": "강서 대묘 둔덕 앞, 구름 사이로 햇살이 내리쬔다."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "찬 물기운과 돌몸의 기세가 만만치 않네요. 강서 주막에서 숨을 고르고 채비를 갖춰 다시 오겠습니다.",
+        "hero_variants": {
+         "merchant": "차가운 안개 속에서 기운이 너무 빠졌어요. 강서에서 따뜻한 음식과 약을 챙겨 다시 도전하겠습니다.",
+         "eosa": "예상보다 맹렬한 기세에 한 수 밀렸소. 강서로 물러나 전열을 정비한 뒤 다시 도랑을 열겠소.",
+         "dosa": "어이쿠, 돌덩이 등갑이 생각보다 단단하군! 강서 주막에서 몸 좀 녹이고 와서 제대로 한 판 다시 붙세."
+        },
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "잠시 강서로 물러나 전열을 가다듬고 다시 도전할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안개 낀 고분 둔덕에서 잠시 물러서며 숨을 고르는 주인공"
+        },
+        "scene_desc": "강서 대묘 아래 밭길, 서늘한 바람이 옷깃을 스친다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TOMB_GANGSEODAEMYO",
+     "action": "deliver",
+     "item": "mat_charcoal",
+     "qty": 3,
+     "who": "npc:traveler:화공 마진수",
+     "text": "강서 대묘 돌방 어귀에서 화공 마진수에게 습기를 빨아들일 마른 참숯 3개를 건넨다.",
+     "scene_desc": "강서 대묘 돌방 입구, 마진수와 고삼봉이 채반과 기름 등롱을 들고 화강암 벽면의 사신도를 살피고 있다.",
+     "dialogue": {
+      "bg": "ND_13_TOMB_GANGSEODAEMYO",
+      "cast": [
+       "hero",
+       "npc:traveler:화공 마진수",
+       "npc:farmer:강서 밭지기 고삼봉"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "물도랑이 트이자 마진수와 고삼봉이 채반과 기름 등롱을 들고 돌문 앞에 다가섰다. 등롱 불빛이 돌방 안을 비추자, 회반죽 없이 다듬은 화강암 네 벽에 힘차게 내달리는 청룡·백호·주작과 북벽의 거북과 뱀이 또렷이 드러났다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "거친 돌결을 매끄럽게 갈아낸 화강암 위에 붉고 푸른 선이 힘차게 뻗어 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "기름 등롱 불빛 아래 회반죽 없는 화강암 돌방 벽면에 청룡·백호·주작·현무 사신도가 드러난 장엄한 고구려 고분 내부"
+        },
+        "scene_desc": "강서 대묘 돌방 안쪽, 부드러운 기름 등롱 빛이 네 벽을 고요히 비춘다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:화공 마진수",
+        "role_type": "npc",
+        "text": "보시라요… 돌결 위에 바로 얹은 붓질이 천 년 세월을 버텼는데, 아직 벽면 군데군데 송골송골 물방울이 맺혀 있소. 구해 오신 마른 참숯을 채반에 깔아 주시겠소?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "마진수가 바닥 가장자리에 대나무 채반들을 가지런히 내려놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "물방울이 맺힌 화강암 벽 아래에 대나무 채반을 늘어놓는 화공의 모습"
+        },
+        "scene_desc": "돌방 바닥 가장자리, 물기 먹은 돌틈 사이로 채반들이 놓여 있다."
+       }
+      ]
+     },
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "물기 없는 마른 참숯 세 덩이를 가져왔습니다. 벽에 닿지 않게 돌바닥 가장자리 채반에 고루 놓아 둘게요.",
+        "hero_variants": {
+         "merchant": "결이 단단하고 바짝 마른 참숯 세 덩이로 골라 왔어요. 돌문 안쪽 채반에 넉넉히 펼쳐 두면 습기를 곧잘 머금을 겁니다.",
+         "eosa": "연기 없이 물기를 거둘 참숯 세 덩이를 가져왔소. 사신도 벽면에서 한 자쯤 띄워 바닥 가장자리에 반듯하게 배치하겠소.",
+         "dosa": "속까지 잘 구워진 참숯 세 덩이일세! 돌방 네 귀퉁이 채반에 골고루 놓아두면 축축한 기운이 쑥 빨려 들어갈 것이야."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "바짝 마른 참숯 세 덩이를 벽에서 띄운 채반 위에 차분히 얹는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 검은 참숯 덩이를 화강암 벽에서 띄운 대나무 채반 위에 정성스레 놓는 장면"
+        },
+        "scene_desc": "강서 대묘 돌방 바닥, 참숯을 담은 채반이 가지런히 놓인다."
+       }
+      ],
+      "on_complete": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:farmer:강서 밭지기 고삼봉",
+        "role_type": "npc",
+        "text": "어허, 진짜로 연기 한 점 안 나는데 채반 곁 공기부터 뽀송해지는 것 같구만! 진작 알았으면 관솔가지 묶느라 팔힘 뺄 일도 없었갔소.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "gasp",
+         "follow_up": "고삼봉이 손바닥으로 참숯 위 공기를 짚어 보며 고개를 끄덕인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "참숯 채반 위로 손을 뻗어 공기를 확인하며 감탄하는 강서 농부의 모습"
+        },
+        "scene_desc": "돌방 어귀, 등롱 불빛이 흔들림 없이 고요하게 타오른다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:화공 마진수",
+        "role_type": "npc",
+        "text": "아직 안심하긴 이르오. 바깥의 더운 바람이 찬 돌방 안으로 한꺼번에 쏟아지면, 화강암 벽에 물방울이 도로 맺히고 마오. 이제 문틈 바람길을 아주 고르게 맞춰야 하오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "shake_head",
+         "follow_up": "마진수가 돌문 틈에 댈 나무 널판을 들어 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "돌문 입구에 바람막이 나무 널판을 대 보며 신중히 살피는 화공의 모습"
+        },
+        "scene_desc": "강서 대묘 돌문 틈, 바깥 바람이 간간이 스며든다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TOMB_GANGSEODAEMYO",
+     "action": "minigame",
+     "minigame": "mg_janggyeong_vent",
+     "who": "npc:traveler:화공 마진수",
+     "text": "돌문 틈에 바람막이 널판을 여닫아 돌방 안 습기를 알맞게 맞추고 화강암 벽의 물기를 가라앉힌다.",
+     "scene_desc": "강서 대묘 돌문 어귀, 나무 널판을 비스듬히 세워 돌방 안팎의 바람과 습기를 고르게 조절한다.",
+     "dialogue": {
+      "bg": "ND_13_TOMB_GANGSEODAEMYO",
+      "cast": [
+       "hero",
+       "npc:traveler:화공 마진수",
+       "npc:farmer:강서 밭지기 고삼봉"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:traveler:화공 마진수",
+        "role_type": "npc",
+        "text": "나무 널판을 돌문 틈에 비스듬히 대어 바람 세기를 조절할 참이오. 너무 습해도 안 되고, 바짝 말라 물감이 들떠도 안 되니 딱 알맞은 숨결을 잡아 주시라요.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "nod",
+         "follow_up": "바람 세기에 따라 돌방 안 습도가 천천히 오르내린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "고분 돌문 틈에 나무 널판을 대고 바람결을 가늠하는 화공과 주인공"
+        },
+        "scene_desc": "강서 대묘 돌문 앞, 들바람이 풀잎을 스치며 지나간다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바람막이 널판을 조금씩 여닫으며 돌방 안 습기를 고르게 맞추겠습니다.",
+        "hero_variants": {
+         "merchant": "비단 곳간에 바람 쐴 때처럼, 너무 습하지도 너무 메마르지도 않게 손끝 감각으로 차분히 조절하겠습니다.",
+         "eosa": "지나치지도 모자라지도 않는 중도를 잡는 일이오. 바람 소리를 들으며 틈새를 정밀하게 맞추겠소.",
+         "dosa": "돌방 안팎의 숨결이 한 박자로 오가게끔, 바람결을 따라 널판을 가볍게 다뤄 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "널판 각도를 조금씩 움직여 알맞은 습도 구간을 유지한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "두 손으로 바람막이 널판을 잡고 집중하는 주인공의 모습"
+        },
+        "scene_desc": "강서 대묘 입구, 바람 소리가 잔잔하게 잦아든다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:traveler:화공 마진수",
+        "role_type": "npc",
+        "text": "됐소, 됐소! 화강암 돌결 위로 번들거리던 물기가 말끔히 가라앉았소! 저 청룡의 힘찬 수염과 주작의 붉은 날개 좀 보시라요, 숨이 턱 막히는구려!",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "strike_pose",
+         "follow_up": "등롱 빛을 받은 사신도의 선명한 필치가 마른 화강암 위에 또렷이 살아난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "물기가 가시고 선명해진 화강암 벽면의 청룡과 주작 벽화를 보며 감격하는 평양 화공"
+        },
+        "scene_desc": "강서 대묘 돌방 내부, 마른 화강암 벽 위로 사신도의 빛깔이 또렷하다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:강서 밭지기 고삼봉",
+        "role_type": "npc",
+        "text": "허, 아까까지 무덤 어귀에 끼어 있던 시린 물안개도 씻은 듯이 걷혔구만! 이만하면 내 콩밭 이랑도 올가을 튼실하게 여물갔소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "고삼봉이 안도한 얼굴로 밭머리 쪽을 내려다본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안개가 걷힌 강서 콩밭을 바라보며 환하게 웃는 농부의 모습"
+        },
+        "scene_desc": "강서 대묘 둔덕 위, 햇볕이 마른 풀밭과 콩밭을 고루 비춘다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:traveler:화공 마진수",
+        "role_type": "npc",
+        "text": "앗, 바깥 바람이 한꺼번에 들이쳐 돌벽이 도로 흐려졌소! 서두르지 말고 널판 각도를 조금 줄여 다시 맞춰 보시라요.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "널판을 다시 세우고 숨을 고른다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "흔들린 바람막이 널판을 다시 바로잡는 화공과 주인공"
+        },
+        "scene_desc": "강서 대묘 돌문 틈, 바람이 다시 잠잠해지기를 기다린다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TOMB_GANGSEODAEMYO",
+     "action": "choice",
+     "who": "npc:traveler:화공 마진수",
+     "text": "물기가 가신 강서 대묘 돌문을 여며 두기 전, 사신도와 주변을 어떻게 갈무리할지 선택한다.",
+     "scene_desc": "강서 대묘 돌방 어귀, 물기가 마른 화강암 사신도를 뒤로하고 마진수와 고삼봉이 주인공을 바라본다.",
+     "dialogue": {
+      "bg": "ND_13_TOMB_GANGSEODAEMYO",
+      "cast": [
+       "hero",
+       "npc:traveler:화공 마진수",
+       "npc:farmer:강서 밭지기 고삼봉"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "물기가 가신 화강암 벽면 위로 청룡·백호·주작과 북벽의 거북과 뱀이 다시 선명한 자태를 드러냈다. 돌문을 도로 여며 두기 전, 마진수와 고삼봉이 주인공을 돌아보았다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "돌방 안은 이제 서늘하되 축축하지 않은 맑은 공기로 차 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "물기가 걷힌 강서 대묘 돌방 앞에서 등롱을 든 화공과 농부, 주인공이 마주 선 장면"
+        },
+        "scene_desc": "강서 대묘 입구, 오후 햇살이 둔덕 풀밭 위로 길게 드리운다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:화공 마진수",
+        "role_type": "npc",
+        "text": "덕분에 관솔 그을음도, 물기 얼룩도 피했소. 이제 무너졌던 돌문 틈을 여며 두어야 할 텐데, 이 돌방과 사신도를 위해 마지막으로 어떤 손을 보태면 좋겠소?",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "마진수가 먹통과 한지 두루마리를 조심스레 챙겨 든다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "두루마리를 안고 감사와 경외의 눈빛으로 묻는 평양 화공"
+        },
+        "scene_desc": "강서 대묘 돌문 앞, 두 사람이 주인공의 판단을 기다린다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:강서 밭지기 고삼봉",
+        "role_type": "npc",
+        "text": "기래, 나그네 양반 손끝이 야무지니 하자는 대로 따르갔수다. 무덤도 살고 내 밭도 사는 쪽이면 두 손 들어 반기갔소.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "고삼봉이 삽과 호미를 어깨에 둘러메며 빙긋 웃는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "삽을 어깨에 걸치고 미소 짓는 강서 밭지기 농부"
+        },
+        "scene_desc": "강서 대묘 둔덕 아래로 완만한 콩밭 이랑이 펼쳐진다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이 그림이 앞으로도 물기 없이 오래 버틸 수 있도록, 제 손에 익은 방식으로 매듭을 짓겠습니다.",
+        "hero_variants": {
+         "merchant": "돌방 그림과 마을 밭이 서로 해치지 않고 오래 가야 진짜 남는 장사지요. 제 방식대로 끝을 여미겠습니다.",
+         "eosa": "천 년을 견딘 돌방의 자취를 허투루 닫을 수 없소. 후대에도 온전히 남도록 제 도리대로 마무리하겠소.",
+         "dosa": "사방 돌벽의 기운이 모처럼 시원하게 트였으니, 뒷마무리까지 내 손맛대로 깔끔하게 매듭짓세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "지식과 성향, 동료에 따라 돌방과 마을을 지키는 여러 갈무리가 열린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "강서 대묘 돌문 앞에서 마지막 마무리를 고르는 주인공의 모습"
+        },
+        "scene_desc": "강서 대묘 둔덕, 서쪽 하늘에 저녁빛이 은은히 번지기 시작한다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "ye_sketch_pigment",
+       "text": "〔예 지식 2〕 마진수와 함께 화강암 위 사신도의 붓선과 빛깔을 그림첩에 본떠, 훗날 빛이 바래도 원래 모습을 알 수 있게 남긴다",
+       "req": {
+        "knowledge": {
+         "ye": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_pn2_ye_sketch",
+         "fl_pn2_1"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "ye": 55,
+         "sa": 20
+        },
+        "give": {
+         "gift_inkstone": 1
+        },
+        "note": "마진수와 사신도의 필치와 빛깔을 그림첩에 옮겨 남겼다. 마진수가 아끼던 송연 벼루와 묵 세트를 건넸다."
+       }
+      },
+      {
+       "id": "gong_stone_drain",
+       "text": "〔공 지식 3〕 둔덕 뒤 돌도랑에 자갈과 참숯 물빠짐층을 짜 넣고 돌홈을 다듬어, 큰비가 와도 돌방에 물이 스미지 않게 손본다",
+       "req": {
+        "knowledge": {
+         "gong": 3
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_pn2_gong_drain",
+         "fl_pn2_1"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "gong": 60,
+         "nong": 15
+        },
+        "give": {
+         "mat_pyeongyang_munsu_stone": 2,
+         "mat_bluestone": 1
+        },
+        "note": "둔덕 뒤 돌도랑을 자갈과 참숯 층으로 단단히 고쳤다. 고삼봉이 밭머리에서 모아 둔 문수석과 청석을 답례로 건넸다."
+       }
+      },
+      {
+       "id": "val_jabi_field",
+       "text": "〔자비 성향 4〕 돌방 물길을 손본 뒤 고삼봉의 콩밭 두렁 배수로까지 함께 파 주어, 무덤과 마을 밭이 서로 해치지 않고 지내게 돕는다",
+       "req": {
+        "value": {
+         "jabi": 4
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_pn2_jabi_field",
+         "fl_pn2_1"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 45,
+        "knowledge_xp": {
+         "nong": 40,
+         "sa": 25
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        },
+        "note": "고삼봉의 콩밭 두렁 배수로까지 함께 파 주었다. 고삼봉이 장마마다 돌방 도랑을 살피겠다고 약속하며 지우산을 건넸다."
+       }
+      },
+      {
+       "id": "any_seon_flow",
+       "text": "〔도사 / 선 지식 3 / 선 계통 동료〕 사방 돌벽의 찬 물기맥을 읽어 돌문 밖에 참숯과 향으로 바람길을 틔우고 물귀신이 다시 못 꼬이게 다독인다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_dosa"
+         },
+         {
+          "knowledge": {
+           "seon": 3
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_pn2_seon_flow",
+         "fl_pn2_1"
+        ],
+        "value": {
+         "jayu": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "seon": 55,
+         "sa": 15
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        },
+        "note": "돌방 안팎의 바람길과 찬 물기맥을 고르게 다독였다. 마진수가 사찰에서 구해 두었던 백단 향낭 주머니를 건넸다."
+       }
+      },
+      {
+       "id": "plain_guard",
+       "text": "참숯 채반을 돌문 안쪽에 가지런히 두고, 마진수와 고삼봉이 철마다 물도랑과 바람길만 함께 살피도록 약조한다",
+       "effects": {
+        "flag": [
+         "fl_pn2_plain_guard",
+         "fl_pn2_1"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 20,
+        "knowledge_xp": {
+         "sa": 25
+        },
+        "note": "마진수와 고삼봉이 철마다 강서 대묘 뒤편 도랑과 참숯 채반을 함께 살피기로 약조했다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "강서 밭지기 고삼봉과 화공 마진수가 끝내 불을 접고 뒤편 물도랑을 쳐 낸 뒤, 참숯을 들여 사신도 벽의 물기를 가라앉혔다."
+   },
+   "codex": "평남 강서에 자리한 고구려 후기 돌방무덤 강서 대묘. 회반죽 없이 다듬은 화강암 벽면에 청룡·백호·주작·현무의 사신도를 힘찬 필치로 직접 그린 벽화와, 찬 돌벽의 물기를 다스린 사연이 전해진다.",
+   "reward": {
+    "item": "eq_her_136",
+    "knowledge_xp": {
+     "ye": 25,
+     "gong": 20,
+     "sa": 15
+    }
+   }
+  }
+ ],
+ "notes": [
+  "[확인필요] 1861년 당시 강서 대묘(강서 삼묘 중 대묘) 내부 석실이 실제로 출입 가능한 상태였는지 여부 — 역사적 공식 발굴은 1912년이나, 유산 설명(01_heritage.json her_136)의 '회반죽 없이 다듬은 화강암 벽면의 사신도'를 1861년 시점 사건으로 풀어내기 위해 장마로 돌문 틈과 뒤편 배수 도랑이 일부 드러났다는 창작 설정을 사용함.",
+  "[가정] 요청서 상단 규격(tier: 4, 4등급: 5~6단계, 전투·미니게임·제출 모두 + 선택지, 전투 2~3웨이브)과 01_heritage.json her_136(4등급)을 우선 적용해 6단계 4등급 이벤트로 작성함(추가 지시의 '2등급' 표기는 단독 연작 메모로 판단; 가치관 누적 선택지도 4등급 기준 value.jabi: 4 적용).",
+  "[가정] 단독 1/1편(pn2)이므로 후속 편 떡밥을 억지로 남기지 않고 강서 대묘 사건 자체를 완결했으며, 마지막 choice 단계의 모든 5개 선택지 effects.flag에 fl_pn2_1을 포함함.",
+  "[기술 참고 - 쉬운 말 사전] dialogue_rules.json 기본 사전의 '현무' 항목은 제주 현무암('검은 돌(현무암)')으로 정의되어 있어, validate_data.py 경고를 피하고 초등 고학년에게 정확한 뜻을 전달하고자 첫 등장에만 '현무(거북과 뱀이 얽힌 북쪽 신수)'로 풀이하고 glossary_refs에는 연결하지 않았으며 이후에는 '북벽의 거북과 뱀'·'사신도'로 지칭함.",
+  "[기술 참고 - 수급 및 ID 확인] 제출 물품 mat_charcoal(참숯 ×3)은 ShopSupply.BASIC 품목으로 MAP_13 대도시(평양부·안주목)·5일장 장터와 평양부 공방(bk_tool_gongbang)에서 상시 수급 가능함. 노드(ND_13_CITY_PYEONGYANGBU, ND_13_TOWN_GANGSEO, ND_13_TOMB_GANGSEODAEMYO), 적(en_ghost_water, en_reed_waterghost_pale, en_tomb_guardian_jade, en_hyeonmu_tortoise_spirit), 미니게임(mg_janggyeong_vent), 보상·선물(eq_her_136, gift_inkstone, mat_pyeongyang_munsu_stone, mat_bluestone, gift_oiled_umbrella, gift_incense_pouch), 효과음(28_audio.json·SFX_ALIAS), NPC 역할(traveler, farmer) 모두 실존 ID·허용 범위 확인 완료."
+ ]
+}

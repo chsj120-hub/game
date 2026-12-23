@@ -1,0 +1,386 @@
+{
+ "events": [
+  {
+   "id": "ev_her_206",
+   "name": "정주성 어귀의 기름종이 짐표",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_14_STATION_CHEONGCHEONYEOK",
+     "action": "talk",
+     "who": "npc:innkeeper:청천역 주모 계화",
+     "text": "청천역 주막에서 쫓기던 사내가 떨어뜨리고 간 사행선 반쪽 짐표 이야기를 듣고 정주목 어귀로 향한다.",
+     "scene_desc": "청천역 주막 앞마당, 북쪽에서 불어오는 찬 바람 속에 의주대로를 오가는 역말과 장꾼들이 분주히 스쳐 간다.",
+     "dialogue": {
+      "bg": "ND_14_STATION_CHEONGCHEONYEOK",
+      "cast": [
+       "hero",
+       "npc:innkeeper:청천역 주모 계화"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:innkeeper:청천역 주모 계화",
+        "role_type": "npc",
+        "text": "어이구, 나그네 양반, 마침 잘 오셨수다! 정주 쪽으로 가실 참이면 이 찢긴 종이 좀 보시구려.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "주모가 치마 주머니에서 기름 먹인 종이 반쪽을 꺼내 평상에 올려놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "청천역 주막 평상 위에서 평안도 주모가 찢긴 기름종이 조각을 나그네에게 내보이는 조선 후기 풍경"
+        },
+        "scene_desc": "청천역 주막 마루 앞, 김이 오르는 국솥 옆에서 주모가 서둘러 손짓한다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:innkeeper:청천역 주모 계화",
+        "role_type": "npc",
+        "text": "새벽녘에 갯내 나는 사내가 국밥을 들이켜더니, 험상궂은 둘이 쫓아오자 짚신 한 짝만 떨구고 내뺐소. 밥값 대신 이 종이만 떨어뜨렸으니 속이 쓰리구려!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "주모가 혀를 차며 북쪽 정주 길목을 손가락으로 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "국자를 든 주모가 어이없다는 표정으로 짚신 한 짝과 북쪽 큰길을 가리키는 장면"
+        },
+        "scene_desc": "주막 처마 아래, 바람에 흔들리는 주막 등롱 밑에서 주모가 투덜거린다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:innkeeper:청천역 주모 계화",
+        "role_type": "npc",
+        "text": "사행선(사신 일행과 교역 짐을 싣던 배) 셋째 칸, 은괴 열두 냥에 붉은 도장 왼쪽 '용' 자만 남아 있소. 그 사내가 도망치며 정주성 어귀 장승 밑에 짝이 있다고 외쳤수다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "괜히 주막에 두었다가 험한 꼴을 당할까 봐 정주에서 임자를 찾아 달라며 건넨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "반으로 찢긴 기름종이 짐표에 먹글씨와 반쪽짜리 붉은 도장이 찍힌 모습을 가까이 비춘 장면"
+        },
+        "scene_desc": "평상 위, 찢긴 기름종이의 붉은 도장 자국이 아침 햇살에 또렷이 드러난다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "국밥값도 못 받으시고 찝찝한 짐표까지 떠안으셨군요. 제가 이 반쪽 종이를 들고 정주목 어귀로 올라가 알아볼게요.",
+        "hero_variants": {
+         "merchant": "국밥값도 못 받으시고 애만 태우셨군요. 사행선 짐표라면 장사꾼들의 밑천이 걸린 물건이니, 정주목 어귀로 올라가 임자를 찾아 드리겠습니다.",
+         "eosa": "사행선 짐표를 쥔 자가 국경 역참에서 쫓기고 있었다니 예사 일이 아니오. 당장 정주목 어귀로 올라가 경위를 살피겠소.",
+         "dosa": "새벽에 두 사내한테 쫓기다 장승 밑을 외치고 내뺐다? 속내가 꽤 구린걸! 이 반쪽 짐표를 들고 정주목 어귀로 가 봅시다."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "기름종이 반쪽을 품에 단단히 갈무리하고 북쪽 정주성 길을 나선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 기름종이 조각을 품에 넣고 청천역 북쪽 의주대로로 발걸음을 옮기는 모습"
+        },
+        "scene_desc": "청천역 북쪽 갈림길, 정주성으로 이어지는 넓은 흙길이 뻗어 있다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_JEONGJU",
+     "action": "talk",
+     "who": "npc:merchant:정주 상인 변흥석",
+     "text": "정주성 어귀 장승과 서낭당 앞에서 다투던 상인과 소리꾼에게 청천역의 반쪽 짐표를 내보인다.",
+     "scene_desc": "정주성 남문 밖 어귀, 수십 년 전 홍경래의 난을 겪고 고쳐 쌓은 성벽이 건너다보이고 나무 장승 두 기와 돌무더기 서낭당 앞에 사람들이 모여 있다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_JEONGJU",
+      "cast": [
+       "hero",
+       "npc:merchant:정주 상인 변흥석",
+       "npc:traveler:서도 소리꾼 탁천보"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "정주목 입구에 들어서자 옛 홍경래의 난 격전지였던 정주성 성벽 아래로 나무 장승과 서낭당이 나타났다. 그 앞에서 주판을 든 상인과 소리꾼이 옥신각신하고 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "상인이 주판알을 탁탁 튕기며 소리꾼을 재촉한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "정주성 성벽이 보이는 읍성 입구, 나무 장승과 돌무더기 서낭당 앞에서 상인과 소리꾼이 마주 서서 실랑이하는 조선 후기 풍경"
+        },
+        "scene_desc": "정주목 입구 장승 앞마당, 오색 천이 매달린 서낭당 옆에서 두 사내가 설전을 벌인다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:merchant:정주 상인 변흥석",
+        "role_type": "npc",
+        "text": "탁 서방, 뜸 좀 그만 들이시오! 새벽에 서낭당 돌 틈에 누가 뭘 찔러 넣었는지 본 이가 당신뿐인데, 장사꾼 애를 언제까지 태울 거요?",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_abacus_click",
+         "anim": "strike_pose",
+         "follow_up": "변흥석이 성벽 쪽을 흘깃 살피며 목소리를 낮춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주판을 옆구리에 낀 깐깐한 인상의 정주 상인이 눈을 부릅뜨며 재촉하는 장면"
+        },
+        "scene_desc": "장승 옆길, 변흥석이 주변 행인들 눈치를 살피며 다급히 손을 흔든다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:서도 소리꾼 탁천보",
+        "role_type": "npc",
+        "text": "허허, 변 행수, 정주 장바닥 셈 빠른 건 팔도가 다 알지만 성미까지 그리 급해서야 쓰겠소? 서도 가락 한 자락 뽑을 틈도 안 주고 돌무더기를 뒤지면 서낭신이 코웃음 치구려.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "shake_head",
+         "follow_up": "탁천보가 부채를 접어 장승 어깨를 툭 치며 능청스럽게 웃는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "삿갓을 비스듬히 쓴 서도 소리꾼이 접은 부채를 들고 여유롭게 웃으며 장승 옆에 기댄 모습"
+        },
+        "scene_desc": "서낭당 돌무더기 앞, 탁천보가 장단을 맞추듯 발끝을 까딱인다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "잠깐만요, 두 분이 찾으시는 게 혹시 붉은 '용' 자 반쪽이 찍힌 이 기름종이 짐표의 짝인가요?",
+        "hero_variants": {
+         "merchant": "말씀 중에 실례지만, 두 분이 찾으시는 물건이 청천역에서 나온 이 기름종이 짐표와 짝이 맞는지 먼저 대조해 보시겠어요?",
+         "eosa": "두 분 다 실랑이를 멈추시오. 청천역에서 거둔 이 사행선 반쪽 짐표와 관련된 일이라면 사정부터 분명히 밝혀야 하오.",
+         "dosa": "어라, 딱 맞춰 왔군! 서낭당 돌 틈에 숨겼다는 물건이 이 반쪽 기름종이랑 짝이 맞는 거 아니오?"
+        },
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "품에서 꺼낸 찢긴 기름종이를 두 사람 앞에 펼쳐 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 다투던 상인과 소리꾼 사이로 다가서며 찢긴 기름종이 짐표를 펼쳐 보이는 장면"
+        },
+        "scene_desc": "정주목 어귀 장승 앞, 세 사람의 시선이 찢긴 기름종이 위로 모인다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:merchant:정주 상인 변흥석",
+        "role_type": "npc",
+        "text": "아니, 셋째 칸 은괴 열두 냥에 붉은 '용' 자 반쪽 도장! 압록강 하구 쪽에서 사행선 한 척이 가라앉았다는 소문이 돌더니, 그 배의 짐 장부 조각이 틀림없소!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "변흥석의 얼굴이 굳어지고, 탁천보도 웃음기를 거둔 채 장승 뒤편을 돌아본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "놀란 얼굴로 기름종이 짐표를 들여다보는 정주 상인과 진지해진 소리꾼의 모습"
+        },
+        "scene_desc": "정주성 성벽 그림자가 드리운 장승 앞, 공기가 단번에 팽팽해진다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_JEONGJU",
+     "action": "talk",
+     "who": "npc:traveler:서도 소리꾼 탁천보",
+     "text": "장승 밑동과 서낭당 돌 틈에서 꺼낸 나머지 조각을 맞춰 '용만' 도장과 선천·신미도 단서를 확인한다.",
+     "scene_desc": "정주성 어귀 나무 장승 뒤편 돌무더기 서낭당, 찢겨 있던 기름종이 두 조각이 나란히 맞물리며 찬 서북 바람이 옷깃을 스친다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_JEONGJU",
+      "cast": [
+       "hero",
+       "npc:merchant:정주 상인 변흥석",
+       "npc:traveler:서도 소리꾼 탁천보"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "탁천보가 장승 밑동과 서낭당 돌 틈에서 꺼낸 기름종이 조각을 청천역 종이에 대어 보자, 찢긴 선과 붉은 도장이 한 치 어긋남 없이 맞물렸다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "page_turn",
+         "anim": "nod",
+         "follow_up": "왼쪽 '용' 자와 오른쪽 '만' 자가 합쳐져 또렷한 두 글자가 드러난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "서낭당 돌 위에서 두 장으로 찢겼던 기름종이 짐표를 맞추자 붉은 용만 도장이 하나로 이어지는 장면"
+        },
+        "scene_desc": "서낭당 평평한 돌 위, 찢긴 기름종이 두 장이 바람에 날리지 않게 손끝으로 눌러져 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:서도 소리꾼 탁천보",
+        "role_type": "npc",
+        "text": "오호, 의주의 옛 이름 '용만' 도장이 또렷이 살아나구려! 오른쪽 끝에는 '선천 어귀 장승 앞, 신미도 뱃길 확인'이라 적혀 있소.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "두 사람이 좁혀 선 사이로 기름종이 위의 먹글씨가 선명하다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "탁천보가 맞춘 짐표의 글씨를 가리키며 놀라워하는 장면"
+        },
+        "scene_desc": "장승 뒤편, 세 사람이 맞춘 기름종이를 내려다보며 고개를 모은다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:merchant:정주 상인 변흥석",
+        "role_type": "npc",
+        "text": "그 배에는 정주 상인들의 밑천과 의주 물산이 한데 실려 있었소. 그런데 배가 가라앉았다는 소문 뒤로 검은 두건을 쓴 사내들이 의주대로를 훑고 다니며 장부를 찾고 있구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "shake_head",
+         "follow_up": "변흥석이 장승 너머 북서쪽 선천 길을 경계 어린 눈으로 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "정주 상인이 심각한 얼굴로 북서쪽 의주대로 방향을 바라보며 사정을 말하는 장면"
+        },
+        "scene_desc": "정주성 성벽 너머로 저녁노을이 번지며 서늘한 바람이 불어온다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:merchant:정주 상인 변흥석",
+        "role_type": "npc",
+        "text": "정주성은 옛 난리에도 끝내 다시 일어선 고장이니, 남의 짐을 어둠에 묻어 둘 순 없소. 선천으로 가실 길에 비바람을 막으시라고 유지(기름 먹인 종이) 한 묶음을 챙겨 드리겠소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "변흥석이 질 좋은 유지 한 묶음과 맞춘 짐표를 정성스레 건넨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "정주 상인이 기름 먹인 유지 묶음을 주인공에게 건네는 정겨우면서도 단단한 장면"
+        },
+        "scene_desc": "장승 앞마당, 변흥석이 봇짐을 풀어 단단히 묶은 유지를 꺼낸다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:traveler:서도 소리꾼 탁천보",
+        "role_type": "npc",
+        "text": "허, 셈 밝은 변 행수가 공짜로 유지를 내놓다니 오늘 압록강 물이 거꾸로 흐르겠소! 나그네 양반, 선천 어귀 장승 앞은 장꾼들 입이 정주보다 더 빠르니 귀를 쫑긋 세워 보시구려.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "탁천보가 서도 가락 한 소절을 흥얼거리며 선천 쪽 큰길을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "서도 소리꾼이 껄껄 웃으며 상인을 놀리고, 선천 쪽으로 이어지는 큰길을 가리키는 모습"
+        },
+        "scene_desc": "장승 옆길, 탁천보의 흥얼거리는 서도 가락이 바람을 타고 퍼진다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "찢어진 도장이 하나로 맞물렸으니, 이제 선천 어귀로 올라가 다음 조각을 찾아야겠어요.",
+        "hero_variants": {
+         "merchant": "정주 장사꾼들의 피땀 어린 짐이 어둠에 묻혀선 안 되지요. 주신 유지는 요긴히 챙기고, 곧장 선천 장승 앞으로 올라가겠습니다.",
+         "eosa": "검은 두건을 쓴 무리가 의주대로를 어지럽히며 사행선 장부를 노린다니, 그대로 둘 수 없소. 선천으로 올라가 뒤를 쫓겠소.",
+         "dosa": "의주의 옛 이름 '용만'을 반으로 갈라 숨길 정도면 꽤 굵직한 사연이겠군! 선천 장승 앞에는 또 어떤 수작이 기다릴지 가 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "strike_pose",
+         "follow_up": "맞춘 짐표를 품에 넣고 선천 어귀를 향해 발걸음을 옮긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "정주성 어귀 장승을 등지고 북서쪽 선천 길을 향해 나서는 주인공의 뒷모습"
+        },
+        "scene_desc": "정주성 서북쪽 큰길, 노을빛 아래 선천으로 이어지는 의주대로가 길게 열려 있다."
+       }
+      ]
+     },
+     "effects": {
+      "flag": [
+       "fl_pb1_1"
+      ],
+      "knowledge_xp": {
+       "sang": 15,
+       "sa": 10
+      },
+      "reputation": 10,
+      "give": {
+       "mat_oil_paper": 1
+      },
+      "note": "정주성 어귀 장승과 서낭당에서 사행선 짐표의 짝을 맞추어 '용만' 도장과 선천·신미도 단서를 확인했다."
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "정주성 어귀 장승 틈에 꽂혔던 기름종이 짐표는 지나가던 장꾼들이 수습해 선천 쪽으로 소식을 넘겼다."
+   },
+   "codex": "홍경래의 난 격전지였던 정주성을 끼고 도는 정주목 입구의 장승과 서낭당. 서도 가락이 흐르고 셈이 빠른 상인들이 의주대로를 따라 오가며 고을 소식과 물산을 나누던 자리다.",
+   "reward": {
+    "item": "rec_her_206",
+    "knowledge_xp": {
+     "sang": 15
+    }
+   }
+  }
+ ],
+ "notes": [
+  "lore는 실재 정주성·홍경래의 난·의주대로 배경 위에 '가라앉은 사행선의 짐 장부' 창작 사건을 얹었으므로 '창작'으로 지정함.",
+  "홍경래의 난(1811~1812)은 1861년 기준 약 50년 전이므로 연도를 단정하지 않고 '수십 년 전 / 옛 난리'로 서술함.",
+  "'용만(龍灣)'은 조선 시대 의주의 별칭으로, 첫 등장 시 '의주의 옛 이름'으로 풀이함. '사행선'과 '유지'도 첫 등장에 괄호 풀이를 병기함.",
+  "다음 편(선천 장승·서낭당 → 신미도 나루 → 동림산성 → 압록강 하구 침몰선) 연결 씨앗: 플래그 fl_pb1_1, 맞춘 기름종이 짐표('사행선 셋째 칸 · 은괴 열두 냥', 붉은 '용만' 도장, '선천 어귀 장승 앞, 신미도 뱃길 확인'), 장부를 쫓는 검은 두건 사내들, 인물 정주 상인 변흥석·서도 소리꾼 탁천보."
+ ]
+}

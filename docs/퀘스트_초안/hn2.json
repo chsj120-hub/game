@@ -1,0 +1,1651 @@
+{
+ "events": [
+  {
+   "id": "ev_her_084",
+   "name": "두 패엽사의 반쪽 연잎 도장",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_12",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_12_TOWN_SINCHEONGUNGUWOLSANCHISO",
+     "action": "talk",
+     "who": "npc:innkeeper:신천 주모 귀덕",
+     "text": "신천군 구월산 치소 주막에서 두 패엽사가 원조를 두고 점잖은 신경전을 벌인다는 사연을 듣는다.",
+     "scene_desc": "신천군 구월산 치소 어귀 주막, 국밥 가마솥 김이 오르는 마당에서 주모 귀덕이 헛웃음을 짓고 있다.",
+     "dialogue": {
+      "bg": "ND_12_TOWN_SINCHEONGUNGUWOLSANCHISO",
+      "cast": [
+       "hero",
+       "npc:innkeeper:신천 주모 귀덕"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:innkeeper:신천 주모 귀덕",
+        "role_type": "npc",
+        "text": "아이고, 나그네 양반! 방금 구월산 산속 패엽사 스님이 아랫기슭 신천 패엽사로 내려갔다오. 두 절이 또 서로 원조라며 점잖게 겨루는 판이구려.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "shake_head",
+         "follow_up": "귀덕이 국자를 쥔 채 구월산 자락 쪽을 턱으로 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "조선 후기 황해도 신천 주막 마당에서 국자를 든 주모가 웃으며 구월산 자락을 가리키는 장면"
+        },
+        "scene_desc": "신천군 구월산 치소 어귀 주막, 아침 장터로 오가는 길손들이 마당 평상에 앉아 수군거린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:innkeeper:신천 주모 귀덕",
+        "role_type": "npc",
+        "text": "절 이름 패엽이 나뭇잎 뜻이라면서, 잎사귀 둘이 나란히 달렸으면 좋으련만 어느 쪽이 먼저 싹텄는지 따지느라 길손들만 헷갈린다잖소.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "nod",
+         "follow_up": "해주 먹과 한지를 싣고 온 짐꾼들도 어느 절로 가야 할지 몰라 주막에서 발만 동동 굴렀다고 덧붙인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주막 평상 옆에 먹과 한지 짐을 내려놓고 머리를 긁적이는 짐꾼들과 혀를 차는 주모의 모습"
+        },
+        "scene_desc": "주막 처마 아래, 구월산 능선 위로 아침 안개가 천천히 걷히고 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:innkeeper:신천 주모 귀덕",
+        "role_type": "npc",
+        "text": "방금 지나간 산속 스님이 아랫절의 오래된 경판(불경을 새긴 나무판)을 확인하겠다며 걸음을 재촉했소. 신천 패엽사에 들러 중재 좀 해 주시구려.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "스님들끼리 합장하며 웃는 얼굴로 버티기 시작하면 해 질 녘까지 끝이 안 난다고 혀를 찬다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주모 귀덕이 손짓하며 구월산 기슭 절로 이어지는 숲길을 일러 주는 장면"
+        },
+        "scene_desc": "주막 마당 너머로 소나무가 우거진 신천 패엽사 어귀 길이 뻗어 있다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이름이 같은 두 절이 경판을 두고 겨룬다니 흥미롭네요. 신천 패엽사로 가서 직접 들어 보겠습니다.",
+        "hero_variants": {
+         "merchant": "먹과 한지를 나르는 짐꾼들까지 헷갈린다니 가만둘 수 없지요. 신천 패엽사에 들러 사정을 살펴 드리겠습니다.",
+         "eosa": "양쪽 말이 엇갈릴수록 제삼자가 차분히 살피는 편이 낫소. 신천 패엽사로 가 두 스님의 뜻을 듣겠소.",
+         "dosa": "웃으면서 겨루는 스님들 신경전이라니, 이거 볼만하겠군! 신천 패엽사로 발걸음을 옮겨 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "구월산 기슭에 자리한 신천 패엽사로 향한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 구월산 기슭 신천 패엽사를 향해 소나무 숲길로 나서는 뒷모습"
+        },
+        "scene_desc": "신천군 구월산 치소 외곽, 완만한 산기슭을 따라 절로 오르는 오솔길이 이어진다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TEMPLE_SINCHEONPAEYEOPSA",
+     "action": "talk",
+     "who": "npc:monk:신천 패엽사 성각 스님",
+     "text": "신천 패엽사에서 성각 스님과 구월산 패엽사 도겸 스님의 점잖은 신경전을 지켜보고, 낡은 경판을 탁본하기로 한다.",
+     "scene_desc": "구월산 기슭 신천 패엽사 마당, 철불을 모신 전각과 경판각 앞에서 두 스님이 두 손을 모은 채 마주 서 있다.",
+     "dialogue": {
+      "bg": "ND_12_TEMPLE_SINCHEONPAEYEOPSA",
+      "cast": [
+       "hero",
+       "npc:monk:신천 패엽사 성각 스님",
+       "npc:monk:구월산 패엽사 도겸 스님"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "신천 패엽사 마당에 들어서자 풍경 소리가 맑게 울렸다. 전각 앞에서는 두 스님이 공손히 합장한 채 팽팽히 마주 서 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "고려와 조선의 세월을 견딘 철불 전각과 경판각이 고요히 마당을 지키고 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "구월산 기슭 고즈넉한 신천 패엽사 마당에서 두 스님이 합장한 채 마주 서 있는 조선 후기 풍경"
+        },
+        "scene_desc": "신천 패엽사 앞마당, 바람에 처마 끝 풍경이 흔들리고 뜰 앞 소나무 그림자가 길게 드리워져 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:신천 패엽사 성각 스님",
+        "role_type": "npc",
+        "text": "먼 산길을 내려오시느라 고생 많으셨소, 도겸 스님. 다만 고려·조선 대부터 철불(무쇠로 만든 부처님 상)과 경판을 지켜 온 이 자리가 서도 불교의 터전임은 온 고을이 다 아오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "성각 스님이 온화한 미소를 지은 채 경판각 쪽을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "온화하지만 단단한 표정의 성각 스님이 오래된 경판각과 철불 전각을 가리키며 말하는 장면"
+        },
+        "scene_desc": "신천 패엽사 전각 앞, 햇살이 처마 밑 낡은 목조 기둥을 비춘다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:monk:구월산 패엽사 도겸 스님",
+        "role_type": "npc",
+        "text": "성각 스님의 정성은 익히 들었소. 그러나 단군을 모신 삼성사 가까이 산 깊은 곳에 자리한 우리 구월산 패엽사의 향불 또한 하루아침에 켜진 것이 아니오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "도겸 스님이 두 손을 가지런히 모으고도 한 치 물러서지 않는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "단정한 승복 차림의 도겸 스님이 반듯한 자세로 합장하며 구월산 능선을 가리키는 장면"
+        },
+        "scene_desc": "마당 뒤편으로 구월산의 깊은 산줄기가 겹겹이 솟아 있다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:monk:구월산 패엽사 도겸 스님",
+        "role_type": "npc",
+        "text": "말로만 세월을 견주면 끝이 없으니, 이 절에서 가장 오래된 경판 끝줄의 도장을 확인해 보려 왔소. 닳아서 맨눈으로는 읽기 어렵다 들었소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "shake_head",
+         "follow_up": "도겸 스님이 품에서 정갈한 서찰을 꺼내 보이며 차분히 말을 맺는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "도겸 스님이 접힌 서찰을 정중히 들어 보이며 경판 확인을 청하는 모습"
+        },
+        "scene_desc": "경판각 앞 뜰, 두 스님 사이에 정중하지만 팽팽한 침묵이 흐른다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:monk:신천 패엽사 성각 스님",
+        "role_type": "npc",
+        "text": "마침 지나가던 길손이 오셨구려. 두 절 사람이 손을 대면 서로 의심할 터이니, 바깥분께서 먹으로 탁본(먹을 두드려 글자를 종이에 떠내는 일)을 떠 주시면 공평하겠소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "nod",
+         "follow_up": "도겸 스님 역시 잠자코 고개를 끄덕이며 동의한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "성각 스님이 주인공을 바라보며 공손히 탁본을 부탁하고 도겸 스님이 곁에서 고개를 끄덕이는 모습"
+        },
+        "scene_desc": "신천 패엽사 경판각 앞, 두 스님이 주인공을 향해 나란히 몸을 돌린다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어느 쪽 편도 들지 않고 글자 그대로 떠내면 되겠지요. 그 오래된 경판을 보여 주시겠어요?",
+        "hero_variants": {
+         "merchant": "두 절의 정성이 모두 귀하니, 종이 위에 있는 그대로 밝히는 편이 가장 공정하겠지요. 제가 돕겠습니다.",
+         "eosa": "치우침 없이 사실을 살피는 일이라면 마다할 까닭이 없소. 그 오래된 경판을 내어 주시오.",
+         "dosa": "두 스님 기세가 은근히 팽팽하시네. 좋습니다, 나무판에 새긴 글자가 무엇이라 말하는지 직접 깨워 봅시다."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "page_turn",
+         "anim": "nod",
+         "follow_up": "성각 스님이 경판각 안쪽에서 삼베 보자기에 싼 낡은 경판을 가져온다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 차분한 얼굴로 경판각 툇마루 앞에 자리를 잡는 장면"
+        },
+        "scene_desc": "경판각 문이 열리며 오래된 나무와 먹 향기가 은은하게 퍼져 나온다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TEMPLE_SINCHEONPAEYEOPSA",
+     "action": "minigame",
+     "minigame": "mg_takbon",
+     "who": "npc:monk:신천 패엽사 성각 스님",
+     "text": "신천 패엽사의 가장 오래된 경판에 한지를 얹고 먹으로 탁본을 떠내어 끝줄의 도장을 확인한다.",
+     "scene_desc": "경판각 앞 툇마루, 삼베 보자기에서 꺼낸 검붉은 오래된 경판 위에 한지와 해주 먹이 놓여 있다.",
+     "dialogue": {
+      "bg": "ND_12_TEMPLE_SINCHEONPAEYEOPSA",
+      "cast": [
+       "hero",
+       "npc:monk:신천 패엽사 성각 스님",
+       "npc:monk:구월산 패엽사 도겸 스님"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "삼베 보자기를 풀자 세월에 검붉게 길든 경판이 드러났다. 글자 끝 모서리에 희미한 문양이 새겨져 있었으나 빛이 바래 윤곽만 겨우 보였다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "성각 스님과 도겸 스님이 나란히 숨을 죽이고 툇마루 곁에 선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "삼베 보자기 위에 놓인 세월 묻은 불교 경판과 그 곁에 가지런히 준비된 한지와 먹방망이"
+        },
+        "scene_desc": "신천 패엽사 경판각 툇마루, 햇빛이 경판의 얕은 양각 글자 위로 비스듬히 떨어진다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한지가 밀리지 않게 꼭 눌러 두고 먹을 고르게 두드려 볼게요. 끝 모서리 문양이 번지지 않도록 조심해야겠어요.",
+        "hero_variants": {
+         "merchant": "질 좋은 한지와 먹이 제 몫을 하도록 손힘을 고르게 실어 보겠습니다.",
+         "eosa": "한 획이라도 흐려지면 시비가 남소. 숨을 고르고 반듯하게 찍어 내겠소.",
+         "dosa": "오랜 나무판이 품은 비밀을 꺼낼 차례로군. 장단 맞추듯 경쾌하게 두드려 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "page_turn",
+         "anim": "nod",
+         "follow_up": "경판 위에 한지를 밀착시키고 먹방망이를 두드려 글자를 떠낸다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 경판 위에 한지를 덮고 먹방망이로 조심스럽게 탁본을 준비하는 모습"
+        },
+        "scene_desc": "경판각 툇마루, 산바람이 잠시 잦아들며 마당이 고요해진다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "글자와 문양이 또렷이 드러났어요! 그런데… 끝 모서리에 찍힌 연잎 모양 도장이 왼쪽 반쪽뿐인데요?",
+        "hero_variants": {
+         "merchant": "선명하게 찍혔어요! 그런데 끝줄 도장이 온전하지 않고, 연잎의 왼쪽 반쪽만 새겨져 있네요.",
+         "eosa": "또렷이 읽히는구려. 허나 이 연잎 도장은 왼쪽 반쪽뿐이고, 옆에 '산 위 짝판과 맞대어 보라'고 적혀 있소!",
+         "dosa": "이야, 기막힌 장난이 숨어 있었구먼! 연잎 도장이 반쪽뿐이라니, 나머지는 대체 어디 있단 말인가?"
+        },
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "gasp",
+         "follow_up": "한지 구석에 연잎 도장의 왼쪽 반쪽과 함께 '산 위 짝판과 맞대어 보라'는 글귀가 선명하다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "먹빛이 선명하게 찍힌 한지 탁본 구석에 연잎 모양 도장의 왼쪽 반쪽이 드러난 장면"
+        },
+        "scene_desc": "경판각 툇마루, 햇살이 갓 떠낸 탁본 종이 위 먹빛을 선명하게 비춘다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "탁본 끝줄에는 연잎 모양 도장의 왼쪽 반쪽과 '산 위 짝판과 맞대어 보라'는 짧은 글귀가 또렷이 찍혀 있었다. 두 스님의 눈이 동시에 커졌다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "어느 한쪽의 이름만 적힌 것이 아니라 두 판을 합쳐야 읽히는 흔적이었다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "반쪽 연잎 도장이 찍힌 탁본을 내려다보며 동시에 놀라는 두 스님의 표정"
+        },
+        "scene_desc": "경판각 앞, 성각 스님과 도겸 스님이 말없이 탁본 모서리로 고개를 숙인다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "먹물이 살짝 번져 끝줄이 흐려졌어요. 새 한지를 얹고 힘 조절을 다시 해야겠네요.",
+        "hero_variants": {
+         "merchant": "손에 힘이 너무 들어갔나 봐요. 종이를 새로 펴고 차분히 다시 두드리겠습니다.",
+         "eosa": "문양이 흐릿해졌소. 서두르지 말고 새 한지로 다시 떠내겠소.",
+         "dosa": "이런, 먹방망이가 미끄러졌군! 새 종이 깔고 다시 깔끔하게 찍어 보세."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "새 한지를 경판 위에 반듯이 펴고 다시 마음을 가다듬는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "먹이 번진 종이를 걷어내고 새 한지를 경판에 다시 얹는 주인공의 손길"
+        },
+        "scene_desc": "경판각 툇마루, 바람을 막아 가며 종이 모서리를 단단히 누른다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TEMPLE_SINCHEONPAEYEOPSA",
+     "action": "choice",
+     "who": "npc:monk:신천 패엽사 성각 스님",
+     "text": "반쪽 연잎 도장이 찍힌 탁본을 두고 두 스님과 이야기를 나누며, 구월산 패엽사로 향하기 전 어떻게 매듭지을지 고른다.",
+     "scene_desc": "신천 패엽사 마당, 탁본을 사이에 두고 성각 스님과 도겸 스님이 놀라움과 은근한 승부욕이 섞인 표정으로 마주 선다.",
+     "dialogue": {
+      "bg": "ND_12_TEMPLE_SINCHEONPAEYEOPSA",
+      "cast": [
+       "hero",
+       "npc:monk:신천 패엽사 성각 스님",
+       "npc:monk:구월산 패엽사 도겸 스님"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:신천 패엽사 성각 스님",
+        "role_type": "npc",
+        "text": "허허, 반쪽 연잎 도장이라니… 경판을 오래 모셨어도 먹으로 곱게 떠 본 것은 처음이라 이런 글귀가 숨은 줄 몰랐소.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "gasp",
+         "follow_up": "성각 스님이 탁본 끝줄을 손끝으로 조심스레 짚는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "성각 스님이 놀란 눈빛으로 탁본의 반쪽 연잎 도장을 가리키는 장면"
+        },
+        "scene_desc": "경판각 앞마당, 바람이 잦아든 고요 속에 풍경만 한 번 울린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:구월산 패엽사 도겸 스님",
+        "role_type": "npc",
+        "text": "사실 우리 구월산 패엽사 경판에도 오른쪽 반쪽만 남은 연잎 문양이 하나 있소. 산 위로 올라와 두 판을 맞대어 보면 어느 쪽이 먼저인지 절로 가려지겠지요.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "도겸 스님이 놀라움을 감추고 다시 점잖은 미소를 되찾는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "도겸 스님이 담담한 미소를 띤 채 구월산 산속 방향을 올려다보는 모습"
+        },
+        "scene_desc": "구월산 높은 능선 너머로 흰 구름이 천천히 흘러간다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:monk:신천 패엽사 성각 스님",
+        "role_type": "npc",
+        "text": "좋소이다. 이 철불 앞 절의 세월도 헛되지 않다는 걸 산 위 도반들께서도 보시게 될 것이오. 길손께서 이 탁본을 챙겨 뒷일을 살펴 주시겠소?",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "두 스님의 시선이 일제히 주인공과 탁본으로 모인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "성각 스님과 도겸 스님이 주인공에게 탁본을 맡기며 은근한 기대를 보내는 장면"
+        },
+        "scene_desc": "신천 패엽사 마당, 철불 전각 처마 아래로 맑은 낮빛이 내려앉는다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "양쪽 도장을 맞대어 봐야 온전한 사연이 풀리겠군요. 구월산 패엽사로 가져가기 전에 이 탁본부터 제대로 챙기겠습니다.",
+        "hero_variants": {
+         "merchant": "두 절의 오랜 묵은 오해가 풀릴 실마리가 나왔네요. 탁본이 상하지 않게 정성껏 갈무리하겠습니다.",
+         "eosa": "반쪽만 보고 단정할 수는 없는 법이오. 산 위 짝판과 대조할 수 있게 이 탁본을 온전히 챙기겠소.",
+         "dosa": "두 스님 신경전이 산 위까지 이어지게 생겼구먼! 구월산 패엽사의 나머지 반쪽이 기다려지니 어서 챙겨 두세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "탁본을 어떻게 갈무리하고 두 스님을 중재할지 마음을 정한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "탁본을 두 손에 들고 생각에 잠긴 주인공과 뒤편 구월산 능선"
+        },
+        "scene_desc": "신천 패엽사 뜰, 산 위로 이어지는 오솔길이 소나무 숲 사이로 보인다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "mend_woodblock_frame",
+       "text": "〔공 지식 2〕 낡은 경판 모서리의 갈라진 틈을 보강하고, 탁본이 구겨지지 않게 대나무 통에 담아 봉한다",
+       "req": {
+        "knowledge": {
+         "gong": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_hn2_1",
+         "fl_hn2_1_mended_block"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "gong": 35,
+         "sa": 10
+        },
+        "give": {
+         "mat_ginkgo": 2,
+         "mat_oil_paper": 1
+        },
+        "note": "경판 모서리를 손질하고 탁본을 단단히 갈무리했다. 성각 스님이 아껴 둔 은행나무 판재와 유지를 건넸다."
+       }
+      },
+      {
+       "id": "copy_seal_calligraphy",
+       "text": "〔예 지식 2〕 반쪽 연잎 도장의 획과 글씨체를 세밀히 베껴 두 절에 한 장씩 나누어 건넨다",
+       "req": {
+        "knowledge": {
+         "ye": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_hn2_1",
+         "fl_hn2_1_art_copy"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "ye": 35
+        },
+        "give": {
+         "gift_inkstone": 1
+        },
+        "note": "반쪽 도장의 글씨체를 곱게 옮겨 두 절에 나누었다. 두 스님이 탄복하며 송연 벼루와 묵 세트를 답례로 건넸다."
+       }
+      },
+      {
+       "id": "compassionate_harmony",
+       "text": "〔자비 2〕 원조를 따져 우열을 가리기보다, 두 패엽사가 함께 경판을 돌보는 화해의 약속을 청한다",
+       "req": {
+        "value": {
+         "jabi": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_hn2_1",
+         "fl_hn2_1_harmony"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 30,
+        "knowledge_xp": {
+         "bul": 30
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        },
+        "note": "두 스님이 미소를 되찾고 산 위 절에서 다시 만나기로 약속했다. 백단 향낭 주머니를 답례로 받았다."
+       }
+      },
+      {
+       "id": "merchant_joint_supply",
+       "text": "〔상업 계통 · 상인 / 상 지식 2 / 상업 동료〕 두 절이 해주 먹과 한지를 함께 조달해 경판 탁본을 나눠 갖도록 중재한다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_merchant"
+         },
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_hn2_1",
+         "fl_hn2_1_joint_supply"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "sang": 30,
+         "bul": 10
+        },
+        "give": {
+         "sp_haeju_meok": 2
+        },
+        "note": "두 절의 먹과 한지 조달을 한데 묶어 중재했다. 감사의 뜻으로 해주 먹 두 자루를 받았다."
+       }
+      },
+      {
+       "id": "carry_rubbing_plain",
+       "text": "탁본을 조심스레 품에 챙기고, 구월산 패엽사의 짝판을 확인하러 가겠다고 답한다",
+       "effects": {
+        "flag": [
+         "fl_hn2_1",
+         "fl_hn2_1_plain"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 15,
+        "knowledge_xp": {
+         "sa": 15
+        },
+        "note": "반쪽 연잎 도장이 찍힌 탁본을 받아 챙겼다. 구월산 패엽사의 짝판과 맞춰 볼 일이 남았다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "두 패엽사 스님들이 마을 사람 입회 아래 경판 끝줄을 확인하고, 산 위 절에서 다시 만나기로 기약을 미루었다."
+   },
+   "codex": "구월산 기슭에 자리해 고려·조선 대에 불교 경판과 철불을 간직했던 황해도 대표 사찰 신천 패엽사. 단군 전승의 삼성사와 가까이 서도 불교의 한 축을 담당했으며, 산속 구월산 패엽사와 나란히 오랜 세월을 품고 있다.",
+   "reward": {
+    "item": "rec_her_084",
+    "knowledge_xp": {
+     "bul": 25,
+     "sa": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_258",
+   "name": "구월산 패엽사의 맞물린 연잎 도장",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_12",
+    "req_flag": "fl_hn2_1"
+   },
+   "stages": [
+    {
+     "node": "ND_12_TOWN_SONGHWA",
+     "action": "talk",
+     "who": "npc:farmer:송화 산밭 농부 학수",
+     "text": "송화 어귀에서 구월산 패엽사로 오르는 계곡 길이 멧돼지 떼에 막혔고, 물안개 때문에 황해 들박하가 필요하다는 소식을 듣는다.",
+     "scene_desc": "구월산 서쪽 자락 송화 어귀. 흙 묻은 괭이를 든 농부 학수 곁에 신천 패엽사 성각 스님이 서서 안개 낀 계곡 위쪽을 바라보고 있다.",
+     "dialogue": {
+      "bg": "ND_12_TOWN_SONGHWA",
+      "cast": [
+       "hero",
+       "npc:farmer:송화 산밭 농부 학수",
+       "npc:monk:신천 패엽사 성각 스님"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "구월산 서쪽 기슭 송화 어귀에 닿자, 괭이를 쥔 농부 곁에서 신천 패엽사 성각 스님이 산 위쪽을 올려다보며 걸음을 멈추고 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "성각 스님이 주인공을 알아보고 합장하며 반긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "구월산 서쪽 송화 마을 어귀에서 괭이를 든 농부와 잿빛 승복의 성각 스님이 안개 낀 산길을 올려다보는 조선 후기 풍경"
+        },
+        "scene_desc": "송화 마을 북쪽 어귀, 구월산 험준한 계곡으로 올라가는 산길이 시작된다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:송화 산밭 농부 학수",
+        "role_type": "npc",
+        "text": "두 절 스님들이 어느 쪽이 원조냐고 점잖게 겨루는 사이에, 구월산 멧돼지 떼가 아예 산비탈 주인 행세를 하고 나섰구려. 내 산밭이랑 절 길목까지 죄다 파헤쳐 놓았소.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "shake_head",
+         "follow_up": "학수가 괭이 자루로 발밑 흙을 툭 치며 기가 막히다는 듯 혀를 찬다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "괭이를 짚고 서서 멧돼지가 파헤친 산비탈을 가리키며 너털웃음을 짓는 송화 농부 학수"
+        },
+        "scene_desc": "송화 산밭 가장자리, 멧돼지 발자국이 어지럽게 찍힌 밭고랑이 눈에 띈다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:monk:신천 패엽사 성각 스님",
+        "role_type": "npc",
+        "req": {
+         "flag": "fl_hn2_1_mended_block"
+        },
+        "text": "마침 오셨구려. 지난번 대나무 통에 곱게 봉해 두신 탁본 덕분에, 산자락을 돌아오면서도 종이 끝 하나 젖지 않았소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "성각 스님이 소매 안에서 반듯한 대나무 통을 잠시 꺼내 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "대나무 통을 조심스레 안고 미소 짓는 성각 스님의 모습"
+        },
+        "scene_desc": "송화 산길 어귀, 아침 바람이 성각 스님의 승복 자락을 스친다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:monk:신천 패엽사 성각 스님",
+        "role_type": "npc",
+        "req": {
+         "flag": "fl_hn2_1_art_copy"
+        },
+        "text": "마침 오셨구려. 지난번 곱게 베껴 주신 반쪽 도장 글씨를 품고 왔더니, 험한 산길 앞에서도 마음이 차분하오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "성각 스님이 품속에 간직한 베낀 종이를 가볍게 매만진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "품속에서 곱게 접은 반쪽 도장 필사본을 매만지며 온화하게 말하는 성각 스님"
+        },
+        "scene_desc": "송화 어귀, 성각 스님의 표정이 한결 편안해 보인다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:monk:신천 패엽사 성각 스님",
+        "role_type": "npc",
+        "req": {
+         "flag": "fl_hn2_1_harmony"
+        },
+        "text": "마침 오셨구려. 지난번 두 절이 함께 경판을 돌보자고 청하신 뜻이 송화까지 걸어오는 내내 마음에 남았소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "성각 스님이 한결 부드러워진 눈매로 산 위쪽을 바라본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "부드러운 미소로 구월산 능선을 올려다보는 성각 스님"
+        },
+        "scene_desc": "구월산 중턱을 향해 흰 안개가 느리게 피어오르고 있다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:monk:신천 패엽사 성각 스님",
+        "role_type": "npc",
+        "req": {
+         "flag": "fl_hn2_1_joint_supply"
+        },
+        "text": "마침 오셨구려. 지난번 먹과 한지 조달을 한데 묶어 주신 뒤로, 두 절을 오가는 짐꾼들도 한결 덜 헤맨다고 하더구려.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "성각 스님이 고마움을 담아 가볍게 고개를 숙인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "두 손을 모으고 정중히 감사를 전하는 성각 스님"
+        },
+        "scene_desc": "송화 길목, 지나가는 보부상 한 사람이 절 쪽을 향해 인사하고 지나간다."
+       },
+       {
+        "line_id": "ln_07",
+        "who": "npc:monk:신천 패엽사 성각 스님",
+        "role_type": "npc",
+        "req": {
+         "flag": "fl_hn2_1_plain"
+        },
+        "text": "마침 오셨구려. 신천에서 챙겨 두신 반쪽 연잎 탁본을 이제 구월산 패엽사 짝판과 맞대어 볼 차례요.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "성각 스님이 안개 덮인 계곡 위쪽을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "구월산 패엽사로 이어지는 산길을 가리키며 차분히 말하는 성각 스님"
+        },
+        "scene_desc": "송화 어귀에서 구월산 계곡으로 올라가는 오솔길이 가파르게 뻗어 있다."
+       },
+       {
+        "line_id": "ln_08",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "멧돼지 떼가 계곡 길을 막았다고요? 산 위 구월산 패엽사 스님들은 별일 없으신가요?",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "주인공이 엉망이 된 산밭 가장자리와 계곡 어귀를 번갈아 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "파헤쳐진 산밭과 안개 낀 구월산 계곡 길을 걱정스레 살피는 주인공"
+        },
+        "scene_desc": "송화 산길 초입, 계곡 쪽에서 이따금 굵은 짐승 소리가 메아리친다."
+       },
+       {
+        "line_id": "ln_09",
+        "who": "npc:farmer:송화 산밭 농부 학수",
+        "role_type": "npc",
+        "text": "길이 막히기 직전에 절 심부름꾼이 내려와 한마디 남기고 갔소. 계곡 물안개가 경판각에 들이쳐 나무판이 눅눅해졌으니, 황해 들박하 두 묶음을 구해다 달라 하더구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "황해 들박하는 해주목이나 연안도호부 약방에서 구할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "손가락 둘을 펼쳐 보이며 구월산 패엽사의 부탁을 전하는 농부 학수"
+        },
+        "scene_desc": "학수가 산 위의 짙은 계곡 안개를 가리키며 말을 잇는다."
+       },
+       {
+        "line_id": "ln_10",
+        "who": "npc:monk:신천 패엽사 성각 스님",
+        "role_type": "npc",
+        "text": "어금니가 바위만 한 큰 멧돼지까지 계곡 어귀를 지킨다니, 내 혼자 힘으로는 도무지 오를 재간이 없소. 들박하를 챙겨 함께 구월산 패엽사로 가 주시겠소?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "nod",
+         "follow_up": "성각 스님이 두 손을 모은 채 정중히 동행을 청한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "근심 어린 눈빛으로 주인공에게 동행을 청하는 성각 스님"
+        },
+        "scene_desc": "송화 어귀, 학수도 밭이 더 망가지기 전에 짐승을 몰아 달라며 고개를 끄덕인다."
+       },
+       {
+        "line_id": "ln_11",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "알겠습니다. 황해 들박하 두 묶음을 챙기고, 계곡 길을 막은 멧돼지 떼부터 몰아낸 뒤 올라가지요.",
+        "hero_variants": {
+         "merchant": "송화 밭도 절 경판도 그대로 둘 수는 없지요. 해주목이나 연안 약방에서 황해 들박하 두 묶음을 마련해 구월산 패엽사로 오르겠습니다.",
+         "eosa": "산짐승에 길목이 끊겨 고을 농부와 절이 함께 곤란을 겪고 있구려. 황해 들박하를 챙겨 계곡 길부터 바로 열겠소.",
+         "dosa": "반쪽 도장 맞추러 가는 길에 멧돼지 행차까지 겹쳤네! 황해 들박하 두 묶음 품에 넣고 구월산 계곡으로 올라가 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "strike_pose",
+         "follow_up": "황해 들박하 2묶음을 준비해 구월산 패엽사로 향할 채비를 갖춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "행장을 단단히 여미고 구월산 계곡 산길을 향해 나서는 주인공과 성각 스님"
+        },
+        "scene_desc": "송화 어귀를 지나 구월산 패엽사로 이어지는 가파른 산길이 열린다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TEMPLE_GUWOLSANPAEYEOPSA",
+     "action": "battle",
+     "who": "enemy:en_boar_iron",
+     "waves": [
+      [
+       "en_boar_herd",
+       "en_boar_red"
+      ],
+      [
+       "en_boar_iron",
+       "en_boar_red"
+      ]
+     ],
+     "text": "구월산 패엽사로 오르는 험준한 계곡 길목을 가로막은 멧돼지 떼와 강철어금니 대멧돼지를 몰아낸다.",
+     "scene_desc": "구월산 패엽사 아래 험준한 계곡 돌길. 안개와 물소리 사이로 부러진 난간과 파헤쳐진 흙더미 너머 멧돼지 무리가 앞을 막아선다.",
+     "dialogue": {
+      "bg": "ND_12_TEMPLE_GUWOLSANPAEYEOPSA",
+      "cast": [
+       "hero",
+       "npc:monk:신천 패엽사 성각 스님",
+       "enemy:en_boar_iron"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "험준한 계곡 위 돌길에 들어서자, 골짜기 물소리 너머로 거친 콧김과 나뭇가지 부러지는 소리가 울렸다. 붉은 갈기를 세운 멧돼지 무리 뒤로 거대한 어금니의 늙은 멧돼지가 좁은 길목을 가로막았다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "gasp",
+         "follow_up": "멧돼지 무리가 돌길을 긁으며 금세라도 들이받을 기세를 세운다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안개 낀 구월산 험준한 계곡 돌길에서 붉은갈기 멧돼지들과 강철어금니 대멧돼지가 앞을 가로막은 긴장된 장면"
+        },
+        "scene_desc": "구월산 패엽사 직전 좁은 계곡 길, 한쪽은 바위 절벽이고 한쪽은 깊은 골짜기다."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_boar_iron",
+        "role_type": "boss",
+        "text": "꾸우욱… 크르르르!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_monster_growl",
+         "anim": "strike_pose",
+         "follow_up": "강철어금니 대멧돼지가 바위를 들이받을 듯 머리를 낮추고 돌진 채비를 한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "거대한 어금니를 번뜩이며 앞발로 흙먼지를 일으키는 강철어금니 대멧돼지"
+        },
+        "scene_desc": "계곡 돌길에 자갈이 튀며 거친 콧김이 안개를 가른다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:신천 패엽사 성각 스님",
+        "role_type": "npc",
+        "text": "조심하시오! 길 폭이 좁으니 계곡 낭떠러지 쪽으로 몰리지 않도록 바위 편에 등을 두시오.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "성각 스님이 지팡이를 쥔 채 소나무 뒤쪽으로 몸을 피한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "바위 옆 소나무 뒤로 물러서며 낭떠러지 쪽을 주의하라고 외치는 성각 스님"
+        },
+        "scene_desc": "계곡 아래에서 서늘한 물안개가 솟아오른다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "스님은 소나무 뒤에 계세요. 저 무리만 숲 안쪽으로 돌려보내면 길은 바로 열립니다.",
+        "hero_variants": {
+         "merchant": "스님, 탁본 상하지 않게 바위 뒤에 계세요. 멧돼지들이 아래 밭으로 내려가지 못하게 산 안쪽으로 몰아내겠습니다!",
+         "eosa": "좁은 계곡 길이라 물러설 틈이 없구려. 스님은 뒤로 비키시오, 이 길목은 내가 열겠소!",
+         "dosa": "바위도 쪼갠다는 어금니가 허풍은 아니구먼! 절벽 아래로 헛디디지 않게 숲 쪽으로 휘몰아 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 바위 쪽에 발을 단단히 디디고 멧돼지 무리에 맞선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "좁은 계곡 돌길에서 자세를 낮추고 멧돼지 무리를 막아서는 주인공"
+        },
+        "scene_desc": "구월산 계곡 바람이 소나무 가지를 세차게 흔든다."
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_boar_iron",
+        "role_type": "boss",
+        "text": "끼이익… 크륵!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "shake_head",
+         "follow_up": "기세가 꺾인 강철어금니 대멧돼지와 무리가 돌길을 비켜 소나무 숲 깊숙이 달아난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "덤불을 헤치며 깊은 소나무 숲 너머로 줄행랑치는 멧돼지 무리"
+        },
+        "scene_desc": "요란하던 발굽 소리가 능선 너머로 잦아든다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:신천 패엽사 성각 스님",
+        "role_type": "npc",
+        "text": "다친 데는 없으시오? 험한 계곡 길이 이제야 트였구려. 저 돌계단 위 안개 너머가 바로 구월산 패엽사요.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "안개 사이로 절 처마와 은은한 풍경 소리가 내려온다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안개 걷히는 계곡 위 돌계단과 구월산 패엽사 지붕을 가리키는 성각 스님"
+        },
+        "scene_desc": "돌계단 너머로 구월산 패엽사의 기와지붕이 모습을 드러낸다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "다행히 숲으로 다 물러났네요. 물안개가 더 짙어지기 전에 황해 들박하를 들고 절 마당으로 올라가시지요.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_sword_sheathe",
+         "anim": "nod",
+         "follow_up": "주인공이 숨을 고르고 성각 스님과 함께 돌계단을 오른다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "숨을 고른 주인공이 성각 스님과 나란히 구월산 패엽사 돌계단을 오르는 뒷모습"
+        },
+        "scene_desc": "구월산 패엽사로 이어지는 돌계단에 계곡 이슬이 촉촉이 맺혀 있다."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "비탈길이 미끄러워 멧돼지 기세에 밀렸어요. 송화로 잠시 내려가 숨을 고르고 다시 올라오겠습니다.",
+        "hero_variants": {
+         "merchant": "돌길이 좁아 짐까지 걸리네요. 송화 주막에서 행장을 정비하고 다시 길목을 뚫겠습니다.",
+         "eosa": "산비탈 발판이 불리해 한 수 밀렸소. 송화로 물러나 채비를 고친 뒤 다시 맞서겠소.",
+         "dosa": "어이쿠, 저 어금니 힘자랑이 보통이 아니네! 송화에서 숨 좀 돌리고 와서 되갚아 주지."
+        },
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "잠시 송화 쪽 산길로 물러나 기력을 추스른 뒤 다시 도전할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "미끄러운 계곡 돌길에서 숨을 고르며 잠시 뒤로 물러서는 주인공"
+        },
+        "scene_desc": "구월산 계곡 바람이 차갑게 불어온다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TEMPLE_GUWOLSANPAEYEOPSA",
+     "action": "deliver",
+     "item": "herb_hwanghae_baekha",
+     "qty": 2,
+     "who": "npc:monk:구월산 패엽사 도겸 스님",
+     "text": "구월산 패엽사 마당에 올라 도겸 스님께 경판각 습기와 좀벌레를 막아 줄 황해 들박하 2묶음을 건넨다.",
+     "scene_desc": "험준한 구월산 계곡 위에 자리 잡은 구월산 패엽사 앞마당. 고려 말 불상을 모신 전각과 짙은 물안개가 감도는 경판각 앞에서 도겸 스님이 일행을 맞는다.",
+     "dialogue": {
+      "bg": "ND_12_TEMPLE_GUWOLSANPAEYEOPSA",
+      "cast": [
+       "hero",
+       "npc:monk:구월산 패엽사 도겸 스님",
+       "npc:monk:신천 패엽사 성각 스님"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "계곡 위 돌계단을 다 오르자 서도 4대 명찰로 꼽히는 구월산 패엽사가 모습을 드러냈다. 고려 말 불상을 모신 법당 곁에는 물안개가 처마까지 감긴 묵직한 경판각이 자리하고 있었다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "도겸 스님이 경판각 문 앞에서 빗자루를 내려놓고 합장한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "험준한 구월산 계곡 절벽 위에 자리한 고즈넉한 구월산 패엽사 법당과 안개 낀 경판각 풍경"
+        },
+        "scene_desc": "구월산 패엽사 앞마당, 골짜기 아래로 겹겹이 뻗은 산줄기가 내려다보인다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:구월산 패엽사 도겸 스님",
+        "role_type": "npc",
+        "text": "멧돼지 소동 속에서도 끝내 올라와 주셨구려, 성각 스님. 그리고 길손께서도 이 가파른 산길에 수고가 많으셨소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "도겸 스님이 두 손을 모아 정중히 인사한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "단정한 승복 차림으로 경판각 앞에서 성각 스님과 주인공을 맞는 도겸 스님"
+        },
+        "scene_desc": "경판각 앞 뜰, 세 사람이 마주 서자 처마 풍경이 맑게 울린다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:monk:신천 패엽사 성각 스님",
+        "role_type": "npc",
+        "text": "약속한 반쪽 탁본을 들고 왔으니 안 오를 수 있겠소. 허나 산 위 경치는 참으로 빼어나다만, 안개가 경판각 문턱까지 찰랑거리는구려.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "성각 스님이 점잖은 어조 속에서도 은근히 경판각 처마의 습기를 짚는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안개 낀 경판각 처마를 올려다보며 점잖게 한마디 건네는 성각 스님"
+        },
+        "scene_desc": "경판각 처마 끝에서 물안개 방울이 또르르 맺혀 떨어진다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:monk:구월산 패엽사 도겸 스님",
+        "role_type": "npc",
+        "text": "그래서 송화로 사람을 내려보냈던 것이오. 밤사이 골짜기 습기가 안쪽까지 스며들어, 가장 오래된 짝판 시렁이 뻑뻑하게 부풀어 버렸소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "도겸 스님이 경판각 안쪽의 묵직한 나무 시렁을 걱정스레 바라본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "경판각 문틈으로 습기 먹은 나무 시렁을 살피며 근심하는 도겸 스님"
+        },
+        "scene_desc": "경판각 안쪽에서 오래된 나무와 젖은 흙 냄새가 은은히 배어 나온다."
+       }
+      ]
+     },
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "스님, 시원한 향이 나는 황해 들박하 두 묶음을 가져왔습니다. 경판각 습기와 좀벌레를 쫓는 데 써 주세요.",
+        "hero_variants": {
+         "merchant": "향기가 맑고 마른 잎이 고운 황해 들박하 두 묶음으로 골라 왔어요. 시렁 사이사이에 두면 습기와 벌레 걱정이 한결 덜할 거예요.",
+         "eosa": "오랜 경판이 계곡 안개에 상해서는 안 될 일이오. 황해 들박하 두 묶음을 마련해 왔으니 곧바로 시렁에 놓으시오.",
+         "dosa": "골짜기 눅눅한 안개쯤은 단번에 흩어 줄 황해 들박하 두 묶음이오! 자, 경판각에 시원한 향부터 불어넣어 봅시다."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "청량한 박하 향이 배어 나오는 꾸러미 두 묶음을 두 손으로 건넨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 향긋한 황해 들박하 두 묶음을 도겸 스님께 두 손으로 건네는 장면"
+        },
+        "scene_desc": "경판각 툇마루에 상쾌한 들박하 향이 퍼져 나간다."
+       }
+      ],
+      "on_complete": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:구월산 패엽사 도겸 스님",
+        "role_type": "npc",
+        "text": "고맙소. 박하 향이 도니 묵은 습기가 한결 가시는구려. 이제 시렁이 부드럽게 열리도록 경판각 통풍창을 알맞게 맞춰 주시겠소?",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "quest_done",
+         "anim": "nod",
+         "follow_up": "도겸 스님이 들박하 묶음을 시렁 양쪽 끝에 가지런히 놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "경판 시렁 곁에 황해 들박하를 얹어 두고 안도하는 도겸 스님"
+        },
+        "scene_desc": "경판각 안쪽 공기가 서서히 맑아지기 시작한다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TEMPLE_GUWOLSANPAEYEOPSA",
+     "action": "minigame",
+     "minigame": "mg_janggyeong_vent",
+     "who": "npc:monk:구월산 패엽사 도겸 스님",
+     "text": "구월산 패엽사 경판각의 통풍창을 조절해 습도를 알맞게 맞춘 뒤, 짝판을 꺼내 반쪽 연잎 도장을 맞대어 본다.",
+     "scene_desc": "구월산 패엽사 경판각 안쪽. 계곡을 마주한 나무 살창 너머로 산바람과 물안개가 번갈아 밀려든다.",
+     "dialogue": {
+      "bg": "ND_12_TEMPLE_GUWOLSANPAEYEOPSA",
+      "cast": [
+       "hero",
+       "npc:monk:구월산 패엽사 도겸 스님",
+       "npc:monk:신천 패엽사 성각 스님"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:구월산 패엽사 도겸 스님",
+        "role_type": "npc",
+        "text": "이 통풍창(바람이 드나드는 창살)을 너무 넓게 열면 찬 산바람에 나무판이 갈라지고, 닫아 두면 안개가 고이오. 습기를 예순 안팎으로 차분히 잡아 주시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "nod",
+         "follow_up": "성각 스님도 숨을 죽이고 경판각 나무 창살 쪽을 지켜본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "경판각 나무 통풍창 앞에서 손짓으로 바람 조절을 설명하는 도겸 스님"
+        },
+        "scene_desc": "경판각 살창 틈으로 구월산 계곡의 바람이 일정치 않게 드나든다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "산바람 세기를 살피면서 창살을 조금씩 여닫아 볼게요. 습기가 알맞게 잡히면 짝판도 무사히 꺼낼 수 있겠지요.",
+        "hero_variants": {
+         "merchant": "귀한 나무판이 뒤틀리지 않게 손끝을 가볍게 놀려 바람길을 맞춰 보겠습니다.",
+         "eosa": "과해도 모자라도 탈이 나는 법이오. 바람과 습기의 균형을 정확히 잡아 내겠소.",
+         "dosa": "계곡 안개랑 산바람을 한 손에 길들이는 셈이구먼! 어디, 기분 좋게 맞춰 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "나무 통풍창 여닫이 손잡이를 잡고 안쪽 습기를 고르게 맞춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "경판각 나무 창살 손잡이를 잡고 바람 세기를 가늠하는 주인공의 옆모습"
+        },
+        "scene_desc": "경판각 안쪽, 들박하 향과 함께 서늘한 산바람이 살창을 스친다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "통풍창 사이로 맑은 바람이 고르게 흐르자, 뻑뻑하게 부풀어 있던 시렁이 스르륵 느슨해졌다. 도겸 스님이 가장 오래된 경판을 꺼내 툇마루에 내려놓았고, 성각 스님이 신천에서 가져온 탁본을 그 모서리에 나란히 맞대었다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "nod",
+         "follow_up": "두 스님이 숨을 멈추고 맞닿은 경판과 탁본 모서리로 고개를 숙인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "경판각 툇마루 위에서 구월산 패엽사 경판 모서리에 신천 패엽사 탁본을 나란히 맞대는 두 스님의 손길"
+        },
+        "scene_desc": "구월산 패엽사 경판각 툇마루, 햇살이 반듯하게 놓인 경판과 한지 위를 비춘다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "왼쪽 반쪽과 오른쪽 반쪽이 맞물리자 온전한 연잎 하나가 완성되었다. 그러자 갈라져 읽히지 않던 가운데 잎줄기의 획들이 하나로 이어지며 뜻밖의 글귀가 드러났다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "연잎 한가운데를 따라 이어진 글귀가 또렷이 눈에 들어온다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "왼쪽과 오른쪽 반쪽이 맞물려 온전한 연잎 도장이 되며 가운데 잎줄기에 글귀가 선명히 이어진 장면"
+        },
+        "scene_desc": "경판각 툇마루, 잠시 바람마저 멎은 듯 고요해진다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어? 가운데 잎줄기에 글자가 숨어 있었어요! '한 줄기 두 잎, 또 누가 먼저라 다투느냐'… 이렇게 읽히는데요?",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "page_turn",
+         "anim": "gasp",
+         "follow_up": "주인공이 맞물린 잎줄기를 손끝으로 짚어 읽어 내자 두 스님이 얼어붙듯 멈춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "맞물린 연잎 도장 가운데 글귀를 손끝으로 짚으며 놀라는 주인공과 멍해진 두 스님"
+        },
+        "scene_desc": "툇마루 위, 두 스님의 시선이 동시에 맞물린 연잎 한가운데로 쏠린다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:monk:구월산 패엽사 도겸 스님",
+        "role_type": "npc",
+        "text": "…어허, '또 누가 먼저라 다투느냐'라니. 옛 어른들께서 두 절이 훗날 앞뒤를 따질 줄 미리 아시고 도장을 반씩 갈라 새겨 두신 모양이구려.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "도겸 스님이 헛기침을 하더니 굳었던 얼굴을 슬며시 푼다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "당황하다가 이내 멋쩍은 웃음을 머금는 도겸 스님의 표정"
+        },
+        "scene_desc": "경판각 앞 뜰, 팽팽하던 공기가 순식간에 풀어진다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:monk:신천 패엽사 성각 스님",
+        "role_type": "npc",
+        "text": "하하, 이거 참 부끄럽고도 우습소! 두 패엽사가 본디 한 스승 밑에서 갈라졌다는 옛 이야기가 빈말은 아니었던가 보오.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "성각 스님이 소리 내어 웃으며 도겸 스님을 바라본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "시원하게 웃으며 도겸 스님에게 고개를 끄덕이는 성각 스님"
+        },
+        "scene_desc": "경판각 처마 위로 맑은 산새 소리가 울려 퍼진다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:monk:구월산 패엽사 도겸 스님",
+        "role_type": "npc",
+        "text": "허허, 아랫절 철불과 산 위 고려 말 불상 앞에서 괜히 점잖은 척 기싸움만 했구려. 패엽이 본래 한 줄기 잎이니, 먼저고 나중이고 따질 까닭이 없었소.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "도겸 스님도 따라 웃으며 성각 스님과 나란히 합장한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "맞물린 연잎 도장 앞에서 마주 보고 웃으며 합장하는 성각 스님과 도겸 스님"
+        },
+        "scene_desc": "두 스님의 웃음소리가 구월산 계곡 바람을 타고 잔잔히 번진다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:구월산 패엽사 도겸 스님",
+        "role_type": "npc",
+        "text": "계곡 바람이 갑자기 세져서 습기가 들쭉날쭉했소. 숨을 고르고 통풍창을 천천히 다시 맞춰 보시오.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "도겸 스님이 흔들리는 창살을 잠깐 잡아 주며 다시 시도하도록 돕는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "창살 곁에서 차분히 주인공을 격려하는 도겸 스님"
+        },
+        "scene_desc": "경판각 살창 틈으로 안개가 잠시 밀려들다 물러간다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TEMPLE_GUWOLSANPAEYEOPSA",
+     "action": "choice",
+     "who": "npc:monk:구월산 패엽사 도겸 스님",
+     "text": "맞물린 연잎 도장 앞에서 화해한 두 패엽사 스님들과 이야기를 나누며, 구월산 패엽사의 매듭을 어떻게 지을지 고른다.",
+     "scene_desc": "안개가 걷힌 구월산 패엽사 앞마당. 험준한 계곡 너머로 맑은 햇살이 비추는 가운데, 성각 스님과 도겸 스님이 나란히 서서 주인공을 바라본다.",
+     "dialogue": {
+      "bg": "ND_12_TEMPLE_GUWOLSANPAEYEOPSA",
+      "cast": [
+       "hero",
+       "npc:monk:구월산 패엽사 도겸 스님",
+       "npc:monk:신천 패엽사 성각 스님"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "경판각 처마에 머물던 안개가 걷히고, 구월산 계곡 너머로 맑은 햇살이 쏟아졌다. 두 스님은 아까의 팽팽한 기색을 말끔히 내려놓은 채 맞물린 연잎 도장을 나란히 들여다보았다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "고려 말 불상을 모신 전각 앞마당에 온화한 볕이 내려앉는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안개가 걷히고 햇살이 비치는 구월산 패엽사 앞마당에서 나란히 서 있는 두 스님과 주인공"
+        },
+        "scene_desc": "구월산 패엽사 마당, 맑게 갠 계곡 건너편 소나무 능선이 뚜렷하다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:신천 패엽사 성각 스님",
+        "role_type": "npc",
+        "text": "아랫마을 신천과 송화 사람들한테도 이 우스운 결말을 들려주어야겠소. 주모 귀덕이 들으면 또 한바탕 웃겠구려.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "성각 스님이 맞물린 탁본을 조심스레 접으며 미소 짓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "탁본을 접으며 부드럽게 웃는 성각 스님의 모습"
+        },
+        "scene_desc": "신천 쪽 산기슭과 송화 들판이 계곡 너머로 아득히 보인다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:monk:구월산 패엽사 도겸 스님",
+        "role_type": "npc",
+        "text": "덕분에 두 절의 묵은 응어리가 말끔히 풀렸소. 고려 말 불상과 경판을 지켜 온 이 절에서, 마지막 매듭을 어찌 지으면 좋겠소?",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "두 스님이 온화한 눈빛으로 주인공의 뜻을 묻는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "온화한 표정으로 주인공에게 마지막 매듭을 묻는 도겸 스님과 성각 스님"
+        },
+        "scene_desc": "구월산 패엽사 마당, 바람이 잔잔히 뜰을 스치고 지나간다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "반쪽 도장이 합쳐져야 온전한 한 잎이 된다는 사연이 오래 기억에 남겠네요. 두 절에 어울리는 방식으로 마무리하겠습니다.",
+        "hero_variants": {
+         "merchant": "이제 신천과 송화 길손들도 두 패엽사 앞에서 헷갈리지 않고 두루 찾아오겠네요. 절과 고을 모두에 보탬이 되도록 갈무리하겠습니다.",
+         "eosa": "시비의 끝이 우열이 아니라 화해로 드러났으니 이보다 분명한 답이 없소. 뒷날 오해가 다시 돋지 않도록 깔끔히 정리하겠소.",
+         "dosa": "옛 어른이 반쪽 도장 하나로 뒷사람들 코를 쓱 눌러 놓으셨구먼! 이 유쾌한 사연, 멋지게 마침표를 찍어 봅시다."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "지식과 성향에 따라 두 패엽사의 화해를 갈무리하는 길이 달라진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "햇살 드는 구월산 패엽사 마당에서 미소 지으며 결정을 내리는 주인공"
+        },
+        "scene_desc": "구월산 패엽사 처마 끝 풍경이 맑게 한 번 울린다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "nong_valley_wind_care",
+       "text": "〔농 지식 2〕 구월산 계곡 물안개가 몰려드는 절기와 바람길을 짚어, 두 패엽사가 경판을 말릴 달력을 짜고 송화 산밭에 들짐승 막을 울타리 자리까지 봐 준다",
+       "req": {
+        "knowledge": {
+         "nong": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_hn2_2",
+         "fl_hn2_2_nong"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "nong": 45,
+         "sa": 15
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        },
+        "note": "구월산 계곡의 바람길과 절기를 살펴 경판 말리는 때와 산밭 울타리 자리를 짚어 주었다. 산비 맞지 말라며 지우산을 답례로 받았다."
+       }
+      },
+      {
+       "id": "sa_twin_seal_chronicle",
+       "text": "〔사 지식 2〕 고려 말 불상과 양쪽 경판의 반쪽 도장이 맞물린 모양을 꼼꼼히 기록해, 신천과 송화 고을 사람 누구나 볼 수 있는 안내 글귀로 남긴다",
+       "req": {
+        "knowledge": {
+         "sa": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_hn2_2",
+         "fl_hn2_2_sa"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "sa": 45,
+         "bul": 15
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        },
+        "note": "두 패엽사의 경판과 맞물린 연잎 도장의 사연을 차분히 기록해 고을 어귀에 걸 글귀를 남겼다. 답례로 청죽 합죽선을 건네받았다."
+       }
+      },
+      {
+       "id": "bul_eosa_joint_covenant",
+       "text": "〔불·유 계통 · 어사 / 불 지식 2 / 불·유 동료〕 고려 말 불상 앞에서 두 패엽사가 번갈아 경판을 점검하는 공동 약속을 세워, 한 뿌리 두 절의 질서를 바로잡는다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_eosa"
+         },
+         {
+          "knowledge": {
+           "bul": 2
+          }
+         },
+         {
+          "kin": [
+           "bul",
+           "yu"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_hn2_2",
+         "fl_hn2_2_covenant"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "bul": 35,
+         "yu": 20
+        },
+        "give": {
+         "gift_sesame_dasik": 1,
+         "mat_mulberry": 2
+        },
+        "note": "고려 말 불상 앞에서 두 패엽사가 번갈아 경판을 돌보는 공동 약속을 세웠다. 두 스님이 깨다식과 닥나무 껍질을 답례로 건넸다."
+       }
+      },
+      {
+       "id": "jayu_two_leaves_tea",
+       "text": "〔자유 성향 3〕 원조니 앞뒤니 하는 무거운 이름은 산바람에 날려 보내고, 두 절 스님과 송화·신천 마을 사람들이 둘러앉아 들박하 차를 나누는 작은 자리를 연다",
+       "req": {
+        "value": {
+         "jayu": 3
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_hn2_2",
+         "fl_hn2_2_jayu"
+        ],
+        "value": {
+         "jayu": 1
+        },
+        "reputation": 45,
+        "knowledge_xp": {
+         "bul": 30,
+         "ye": 25
+        },
+        "give": {
+         "gift_honey_yakgwa": 1,
+         "gift_silk_knot": 1
+        },
+        "note": "앞뒤 다툼을 바람에 날리고 두 패엽사 스님들과 마을 사람들이 모여 들박하 차를 나누었다. 웃음 끝에 꿀 약과 꾸러미와 오색 비단 매듭 노리개를 선물로 받았다."
+       }
+      },
+      {
+       "id": "default_match_and_part",
+       "text": "맞물린 연잎 도장 탁본을 두 스님 사이에 곱게 내려놓고, 웃으며 화해한 두 패엽사를 뒤로한 채 구월산 산길을 내려간다",
+       "effects": {
+        "flag": [
+         "fl_hn2_2",
+         "fl_hn2_2_plain"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "bul": 25,
+         "sa": 15
+        },
+        "note": "반쪽 도장이 하나로 맞물리는 순간 두 스님이 웃음으로 화해했다. 한결 가벼워진 구월산 패엽사 마당을 뒤로하고 산길을 내려왔다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "송화 마을 사람들이 계곡 길목의 멧돼지를 몰아낸 뒤, 두 패엽사 스님이 구월산 경판각에서 반쪽 도장을 맞대어 보고 웃으며 화해했다."
+   },
+   "codex": "황해도 구월산 기슭에 자리한 서도 4대 명찰 구월산 패엽사. 고려 말 불상과 경판을 간직한 채 험준한 계곡 위에서 황해도 불교 신앙의 구심점을 이어 왔으며, 산 아래 신천 패엽사와 맞물리는 반쪽 연잎 도장의 이야기가 전해진다.",
+   "reward": {
+    "item": "rec_her_258",
+    "knowledge_xp": {
+     "bul": 35,
+     "sa": 25
+    }
+   }
+  }
+ ],
+ "notes": [
+  "두 패엽사(신천 패엽사·구월산 패엽사) 중 어느 쪽이 역사적 원조인지 단정하지 않고, 반쪽 연잎 도장이 새겨진 창작 경판 단서로 다음 편(구월산 패엽사)에 이어지도록 구성함.",
+  "신천 주모 귀덕(innkeeper), 신천 패엽사 성각 스님(monk), 구월산 패엽사 도겸 스님(monk)은 기존 인물 목록과 겹치지 않으며 허용된 NPC 종류만 사용함.",
+  "2편(구월산 패엽사)에서 fl_hn2_1 및 분기 플래그(fl_hn2_1_mended_block, fl_hn2_1_art_copy, fl_hn2_1_harmony, fl_hn2_1_joint_supply, fl_hn2_1_plain)와 '오른쪽 반쪽 연잎 도장' 짝판을 이어받아 활용 가능.",
+  "1편(ev_her_084, docs/퀘스트_초안/hn2.json)의 신천 패엽사 성각 스님·구월산 패엽사 도겸 스님·왼쪽 반쪽 연잎 도장 탁본·분기 플래그 5종(fl_hn2_1_mended_block, fl_hn2_1_art_copy, fl_hn2_1_harmony, fl_hn2_1_joint_supply, fl_hn2_1_plain)을 그대로 이어받아 0단계 대사에 반영함.",
+  "어느 패엽사가 역사적 원조인지 단정하지 않았으며, 두 반쪽 도장이 맞물리며 나타나는 '한 줄기 두 잎, 또 누가 먼저라 다투느냐'와 '한 스승 밑에서 갈라졌다는 옛 이야기'는 창작 서사 및 암시 수준으로 처리함.",
+  "신규 인물 '송화 산밭 농부 학수'(npc:farmer)는 이미 쓴 인물 목록과 겹치지 않으며 허용된 NPC 역할(farmer, monk)만 사용함.",
+  "deliver 물품 herb_hwanghae_baekha(황해 들박하 ×2)는 data/10_herbs.json 기준 MAP_12(해주목·연안도호부 약방)에서 신분·도시 발전도 잠금 없이 상시 구매 가능한 물품으로 확인함.",
+  "전투 적은 구월산 산짐승 콘셉트에 맞춰 en_boar_herd, en_boar_red(MAP_12 산악 출현), en_boar_iron(T2 ELITE) 2웨이브로 구성했고, 미니게임은 1편(mg_takbon)과 겹치지 않도록 경판각 습도 조절(mg_janggyeong_vent)을 사용함.",
+  "선택지는 1편(gong/ye/jabi:2/cls_merchant+sang)과 조합이 겹치지 않도록 nong:2, sa:2, 직업·동료 혼합 any(cls_eosa/bul:2/kin bul·yu), 가치관 누적(jayu:3), 조건 없는 기본 선택지 5종으로 구성하고 모든 선택지 effects.flag에 fl_hn2_2를 포함함."
+ ]
+}

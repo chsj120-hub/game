@@ -1,0 +1,3388 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n310",
+   "name": "자산산성 마애불에 묻은 수상한 먹물",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_13_CITY_ANJUMOK",
+     "action": "talk",
+     "who": "npc:merchant:지물장수 명칠",
+     "text": "안주목 장터에서 지물장수 명칠에게 가짜 시판 글씨와 순천 자산산성으로 간 삿갓 사내의 사연을 듣는다.",
+     "scene_desc": "안주목 장터 한켠 지물전 앞, 닥종이 두루마리가 쌓인 평상 곁에서 명칠이 찢어진 족자 조각을 쥐고 분을 삭이고 있다.",
+     "dialogue": {
+      "bg": "ND_13_CITY_ANJUMOK",
+      "cast": [
+       "hero",
+       "npc:merchant:지물장수 명칠"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "안주목 장터 지물전 앞에서 종이 장수 명칠이 찢어진 족자 귀퉁이를 흔들며 연신 혀를 차고 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "shake_head",
+         "follow_up": "평상 위에는 누렇게 물든 종이 조각 하나가 펼쳐져 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안주목 장터 지물전 앞에서 닥종이 장수가 찢어진 족자 귀퉁이를 들고 분해하는 조선 후기 풍경"
+        },
+        "scene_desc": "안주목 아침 장터, 닥종이와 먹을 파는 지물전 앞마당."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:merchant:지물장수 명칠",
+        "role_type": "npc",
+        "text": "어제 삿갓 쓴 사내가 묵은 닥종이 석 장에 송연먹 두 자루를 외상으로 가져갔디오. 순천 자산산성에 볼일이 있다더니만!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "명칠이 외상 장부 귀퉁이를 톡톡 두드린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "평안도 차림의 지물장수 명칠이 외상 장부를 가리키며 억울해하는 모습"
+        },
+        "scene_desc": "지물전 평상 앞, 명칠이 목소리를 높이며 사정을 털어놓는다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:merchant:지물장수 명칠",
+        "role_type": "npc",
+        "text": "기래 오늘 아침엔 어떤 손님이 이 가짜 시판(시를 새겨 거는 나무판) 글씨를 던지고 갔구만. 내 닥종이가 곱긴 허지만 가짜 글씨에 쓰라고 만든 건 아니디오!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "sigh",
+         "follow_up": "명칠이 기막힌 듯 헛웃음을 지으며 찢어진 종이를 내민다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "명칠이 헛웃음을 지으며 누렇게 변색된 가짜 시판 탁본 조각을 내보이는 장면"
+        },
+        "scene_desc": "햇살 아래 놓인 찢어진 종이에서 짭조름한 냄새와 먹 냄새가 함께 풍긴다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "종이 구석에 붉은 솔잎 표식이 찍혀 있네요. 이 글씨가 어째서 가짜라는 건가요?",
+        "hero_variants": {
+         "merchant": "구석에 찍힌 붉은 솔잎 표식 때문에 지물전이 의심받으셨군요. 이 글씨에서 무엇이 이상했던 건가요?",
+         "eosa": "종이 구석의 붉은 솔잎 표식이 이 가게 물건임을 드러내는구려. 손님이 가짜라 한 까닭이 무엇이오?",
+         "dosa": "종이 끝 붉은 솔잎 표식만 보고 여기로 쫓아왔구먼. 그런데 이 글씨, 어디가 가짜라는 거요?"
+        },
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "주인공이 종이 귀퉁이의 작은 붉은 솔잎 표식을 가까이 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 붉은 솔잎 표식이 찍힌 찢어진 닥종이를 눈높이로 들어 확인하는 모습"
+        },
+        "scene_desc": "지물전 앞, 주인공이 찢어진 족자 귀퉁이를 빛에 비춰 본다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:merchant:지물장수 명칠",
+        "role_type": "npc",
+        "text": "간장물로 억지 물들인 데다, 획 사이로 바위 금 간 자국까지 그대로 찍혔소. 순천 자산산성에 올라 그 사내가 무슨 짓을 꾸미는지 좀 봐 주시갔소?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "명칠이 동쪽 순천 산길 방향을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "명칠이 종이의 바위 균열 자국을 손가락으로 짚으며 순천 쪽을 가리키는 장면"
+        },
+        "scene_desc": "안주목 동쪽 길 너머로 순천의 산등성이가 아스라이 보인다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "외상값도 못 받고 억울한 누명까지 쓰시면 안 되죠. 이 찢어진 종이를 들고 순천 자산산성으로 가 볼게요.",
+        "hero_variants": {
+         "merchant": "장사꾼에게 신용이 꺾이면 문 닫을 일이지요. 이 종이 조각을 들고 순천 자산산성으로 바로 올라가겠습니다.",
+         "eosa": "장터에 가짜 글씨가 돌면 속는 백성이 늘어날 뿐이오. 이 조각을 챙겨 순천 자산산성부터 살피겠소.",
+         "dosa": "바위 금 자국까지 베껴 옛 글씨인 척 팔아먹다니, 수법이 기막히군! 순천 자산산성으로 올라가 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "strike_pose",
+         "follow_up": "찢어진 종이 조각을 품에 넣고 순천 자산산성으로 발걸음을 옮긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 찢어진 족자 조각을 품에 갈무리하고 순천 길로 나서는 모습"
+        },
+        "scene_desc": "안주목 성문을 나서 순천으로 이어지는 황톳길이 펼쳐진다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TOWN_SUNCHEON",
+     "action": "battle",
+     "who": "enemy:en_bandit_veteran",
+     "waves": [
+      [
+       "en_bandit_red",
+       "en_bandit_veteran"
+      ]
+     ],
+     "text": "순천 자산산성 돌담길에서 고려 마애불로 가는 길을 막아선 수상한 망보기 패거리를 물리친다.",
+     "scene_desc": "순천 자산산성 돌담길 어귀, 험상궂은 사내 둘이 몽둥이와 칼을 빗겨 들고 바위 쪽 길을 막고 있다.",
+     "dialogue": {
+      "bg": "ND_13_TOWN_SUNCHEON",
+      "cast": [
+       "hero",
+       "enemy:en_bandit_veteran"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "순천 자산산성 돌담길을 따라 고려 마애불(바위 벽에 새긴 부처님) 쪽으로 오르자, 붉은 두건을 두른 사내 둘이 앞을 가로막았다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "gasp",
+         "follow_up": "위쪽 바위 틈에서 갓 바른 먹물 냄새가 산바람에 실려 내려온다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "순천 자산산성의 이끼 낀 돌담길에서 붉은 두건을 쓴 화적 패거리가 길을 막는 장면"
+        },
+        "scene_desc": "순천 자산산성 성벽 안쪽 가파른 돌길, 소나무 사이로 산바람이 불어온다."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_bandit_veteran",
+        "role_type": "boss",
+        "text": "거기 멈춰 서라! 오늘 이 바위 앞은 우리 나으리가 돈 주고 통째로 막아 둔 자리다!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "애꾸눈 화적이 칼자루를 고쳐 잡으며 위협한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "애꾸눈 화적이 돌담길 위에서 칼을 뽑아 들고 앞을 막아서는 모습"
+        },
+        "scene_desc": "돌담길 위, 화적 둘이 바위 쪽으로 올라가는 길목을 틀어막는다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "산성 바위 앞을 돈으로 막다니요? 마애불 곁에서 무슨 짓을 하는지 비키세요!",
+        "hero_variants": {
+         "merchant": "안주 지물전 외상값도 안 갚고 남의 산성 길까지 막다니, 어림없는 말씀입니다!",
+         "eosa": "고을 산성의 바위 앞을 사사로이 막고 행패를 부리다니, 썩 물러서거라!",
+         "dosa": "돌부처 앞을 돈으로 전세 냈다는 소리는 난생처음이군! 길 비키지 않으면 혼쭐을 내 주지."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_bandit_taunt",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 자세를 낮추고 맞선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 산성 돌담길에서 당당히 화적들과 맞서는 장면"
+        },
+        "scene_desc": "자산산성 돌담길, 긴장 속에 바람 소리가 잦아든다."
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_bandit_veteran",
+        "role_type": "boss",
+        "text": "칫, 이쪽은 본을 다 떴으니 더 버틸 것도 없다! 어서 성문 밖으로 빼라!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "shake_head",
+         "follow_up": "화적 패거리가 산성 아래 숲길로 서둘러 달아난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "싸움에 밀린 화적들이 자산산성 돌담 너머로 도망치는 모습"
+        },
+        "scene_desc": "화적들이 흩어지자 바위 앞쪽이 다시 조용해진다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "도망치면서 '본을 다 떴다'고 했어요. 마애불 쪽으로 서둘러 올라가야겠어요.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "먹 냄새가 짙게 풍기는 위쪽 바위를 향해 발걸음을 재촉한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 숨을 고르며 산성 위쪽 마애불 바위를 올려다보는 장면"
+        },
+        "scene_desc": "돌담길 끝자락 너머로 커다란 바위 벽이 모습을 드러낸다."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "좁은 돌담길이라 밀렸네요. 순천 마을로 내려가 숨을 고른 뒤 다시 올라오겠습니다.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "자산산성 아래 순천 마을로 일단 물러난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 돌담길에서 잠시 물러서며 전열을 가다듬는 모습"
+        },
+        "scene_desc": "자산산성 성문 밖, 다시 오를 채비를 갖춘다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TOWN_SUNCHEON",
+     "action": "minigame",
+     "minigame": "mg_takbon",
+     "who": "npc:monk:자산성 암자 승려 법진",
+     "text": "순천 자산산성 고려 마애불 앞에서 승려 법진을 만나고, 바위 곁에 남은 먹 자국을 종이에 떠 안주 족자 조각과 대조한다.",
+     "scene_desc": "순천 자산산성 안쪽 커다란 바위 벽에 온화한 고려 마애불이 새겨져 있고, 그 옆 바위 틈에 젖은 먹 얼룩이 남아 있다.",
+     "dialogue": {
+      "bg": "ND_13_TOWN_SUNCHEON",
+      "cast": [
+       "hero",
+       "npc:monk:자산성 암자 승려 법진"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "바위 벽 앞에 닿자 고려 시대 마애불 곁에서 승려 법진이 젖은 걸레로 검은 먹 얼룩을 조심스레 닦아 내고 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "nod",
+         "follow_up": "오랜 비바람에 깎인 마애불 옆 바위에는 비스듬한 금이 길게 나 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "순천 자산산성 바위 벽의 고려 마애불 앞에서 승려 법진이 먹 얼룩을 닦아 내는 고요한 풍경"
+        },
+        "scene_desc": "자산산성 마애불 앞마당, 바람에 풍경 소리가 멀리서 울린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:자산성 암자 승려 법진",
+        "role_type": "npc",
+        "text": "아까 삿갓 쓴 자가 험한 패거리를 세워 두고 바위 곁에 송연먹을 잔뜩 발라 두었소. 낡은 바위 결을 종이에 떠 가려는 짓이었구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "법진 스님이 먹물이 스민 바위 틈을 안타깝게 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "단정한 승복의 법진 스님이 먹 얼룩이 남은 바위 결을 짚어 보이는 모습"
+        },
+        "scene_desc": "마애불 왼쪽 바위 모서리, 짙은 송연먹이 채 마르지 않았다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "안주에서 가져온 찢어진 종이와 먹 냄새가 똑같아요. 스님, 남은 먹 자국을 깨끗한 종이에 한 번만 떠 봐도 될까요?",
+        "hero_variants": {
+         "merchant": "안주 지물전 명칠 씨가 준 조각과 종이 결이 딱 맞아떨어져요. 남은 먹 자국을 떠서 짝을 맞춰 보겠습니다.",
+         "eosa": "바위 곁의 낡은 금을 베껴 옛 글씨처럼 속인 것이로군. 남은 자국을 떠서 분명한 단서를 잡겠소.",
+         "dosa": "부처님 곁 바위 주름을 빌려 가짜 옛 글씨를 찍어 냈다니! 남은 먹 자국을 떠서 속내를 벗겨 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "주인공이 품에서 안주의 찢어진 종이 조각을 꺼내 바위와 견준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 찢어진 족자 조각을 마애불 옆 바위에 가까이 대어 보는 장면"
+        },
+        "scene_desc": "마애불 앞 바위 아래, 법진 스님이 젖은 걸레를 잠시 거둔다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:monk:자산성 암자 승려 법진",
+        "role_type": "npc",
+        "text": "그러시오. 바위가 더 상하지 않게 손끝에 힘만 빼면, 그자들이 급히 떨구고 간 흔적까지 드러날 것이오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "법진 스님이 한 걸음 물러나 자리를 비워 준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "법진 스님이 차분한 눈빛으로 주인공에게 고개를 끄덕이는 모습"
+        },
+        "scene_desc": "산바람이 잠시 잦아들며 바위 앞이 고요해진다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바위 틈의 먹물이 번지지 않도록 한지를 고르게 눌러 두드려야겠어요.",
+        "hero_variants": {
+         "merchant": "닥종이 결이 상하지 않게 먹방망이를 가볍고 고르게 두드려 보겠습니다.",
+         "eosa": "금 간 줄무늬 하나까지 또렷이 찍혀야 대조가 되오. 차분히 떠내겠소.",
+         "dosa": "바위가 기억하는 자취를 그대로 불러내 볼까? 손끝 박자를 맞춰 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "한지를 바위 옆면에 밀착시키고 먹방망이를 고르게 두드린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 자산산성 바위 옆면에 한지를 대고 조심스레 탁본을 뜨는 모습"
+        },
+        "scene_desc": "마애불 곁 바위 모서리, 한지 위로 먹빛이 천천히 스며든다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "딱 맞아요! 바위 옆 비스듬한 금 자국이 안주에서 가져온 찢어진 종이와 한 치도 안 틀려요!",
+        "hero_variants": {
+         "merchant": "똑같아요! 명칠 씨의 붉은 솔잎 표식이 찍힌 닥종이 위 바위 금 자국과 그대로 겹쳐집니다!",
+         "eosa": "확실하오. 이 바위 곁의 낡은 결을 본떠 시판 글씨인 양 꾸며 판 것이 틀림없구려.",
+         "dosa": "기막히게 맞아떨어지는군! 안주에서 찢겨 나온 종이 금이 바로 이 바위 옆구리였구먼."
+        },
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "strike_pose",
+         "follow_up": "방금 떠낸 종이와 안주 조각을 맞대자 비스듬한 바위 금이 하나로 이어진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "방금 뜬 한지 본과 안주의 찢어진 조각을 맞대어 균열 자국이 일치함을 확인하는 장면"
+        },
+        "scene_desc": "햇살 아래 두 종이 조각의 먹빛 무늬가 선명하게 겹쳐진다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:자산성 암자 승려 법진",
+        "role_type": "npc",
+        "text": "이것도 보시오. 먹 걸레 아래서 쪼개진 회양목 도장 반쪽과 쪽지 조각이 나왔소. '다음 본은 숙천 열파정 시판 셋째 줄 — 비 오기 전 떼어낼 것'이라 적혀 있구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "법진 스님의 손바닥 위에 나무 도장 반쪽과 먹 묻은 쪽지가 놓여 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "법진 스님이 손바닥 위에 쪼개진 회양목 도장 반쪽과 숙천 열파정이 적힌 쪽지를 펼쳐 보이는 장면"
+        },
+        "scene_desc": "마애불 앞마당, 바람에 쪽지 끝이 살랑거린다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "산바람에 종이 끝이 들려 자국이 흐려졌어요. 모서리를 단단히 잡고 다시 두드리겠습니다.",
+        "hero_variants": {
+         "merchant": "종이가 밀려 먹이 뭉쳤네요. 새 한지를 반듯하게 대고 차분히 다시 해 보겠습니다.",
+         "eosa": "흐려진 본으로는 가짜 수법을 밝히기 어렵소. 숨을 고르고 다시 뜨겠소.",
+         "dosa": "바람이 심술을 부리는군! 한지를 바위에 꼭 붙이고 다시 찍어 보세."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "날린 한지를 걷어 내고 새 종이를 바르게 편다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "산바람에 흔들린 한지를 손으로 다시 눌러 고정하는 주인공의 모습"
+        },
+        "scene_desc": "바위 그늘 쪽으로 몸을 돌려 바람을 막는다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TOWN_SUNCHEON",
+     "action": "choice",
+     "who": "npc:monk:자산성 암자 승려 법진",
+     "text": "고려 마애불 곁에서 찾은 탁본과 쪼개진 도장 반쪽, 숙천 열파정 쪽지를 어떻게 정리할지 고른다.",
+     "scene_desc": "순천 자산산성 고려 마애불 앞, 붉은 노을빛 아래 법진 스님과 주인공이 숙천 쪽 능선을 바라본다.",
+     "dialogue": {
+      "bg": "ND_13_TOWN_SUNCHEON",
+      "cast": [
+       "hero",
+       "npc:monk:자산성 암자 승려 법진"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:자산성 암자 승려 법진",
+        "role_type": "npc",
+        "text": "바위 곁을 더럽힌 것도 모자라, 이제는 숙천 열파정 시판까지 노린다니 가만둘 수 없소. 이 도장 반쪽과 본을 어찌 다루면 좋겠소?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "nod",
+         "follow_up": "법진 스님이 도장 반쪽과 쪽지를 주인공 앞에 내민다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "저녁빛이 감도는 자산산성 마애불 앞에서 법진 스님과 주인공이 마주 서서 의논하는 장면"
+        },
+        "scene_desc": "자산산성 마애불 앞, 해가 기울며 성벽 돌틈에 긴 그림자가 진다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "가짜 글씨꾼들이 숙천으로 넘어가기 전에, 여기서부터 매듭을 잘 지어야죠.",
+        "hero_variants": {
+         "merchant": "명칠 씨의 억울함도 풀고, 숙천에서 또 속을 사람들까지 미리 막아야지요.",
+         "eosa": "안주 장터의 피해와 마애불의 상처를 먼저 추스른 뒤, 숙천 열파정으로 뒤를 밟겠소.",
+         "dosa": "한 번 손에 걸린 가짜 도장 반쪽, 그냥 놓아줄 수 없지! 제 방식대로 정리하고 숙천으로 갑시다."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "탁본과 쪼개진 도장 반쪽을 내려다보며 다음 움직임을 정한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 탁본과 도장 조각을 들고 결연히 서쪽 숙천 방향을 바라보는 모습"
+        },
+        "scene_desc": "자산산성 서쪽 너머로 숙천으로 이어지는 길목이 아득히 보인다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "ye_compare_strokes",
+       "text": "〔예 지식 2〕 붓획의 꺾임과 바위 금 번짐을 견주어 가짜 판별표를 그려 명칠에게 보낸다",
+       "req": {
+        "knowledge": {
+         "ye": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_1",
+         "fl_pn1_stroke_guide"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "ye": 35,
+         "sa": 15
+        },
+        "give": {
+         "gift_inkstone": 1
+        },
+        "note": "가짜 글씨의 붓획과 바위 금 자국을 정리한 판별표를 안주 지물전에 보냈다. 명칠이 고마움의 뜻으로 송연 벼루와 묵 세트를 전했다."
+       }
+      },
+      {
+       "id": "gong_clean_stone",
+       "text": "〔공 지식 2〕 젖은 닥종이와 고운 솔로 바위 틈의 먹물을 빼내 마애불 곁을 말끔히 닦아 낸다",
+       "req": {
+        "knowledge": {
+         "gong": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_1",
+         "fl_pn1_stone_cleaned"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "gong": 35,
+         "bul": 15
+        },
+        "give": {
+         "mat_pyeongyang_munsu_stone": 2,
+         "mat_mulberry": 1
+        },
+        "note": "바위 틈 먹물을 말끔히 빼내 고려 마애불 곁을 지켜 냈다. 법진 스님이 문수석 조각과 닥나무 껍질을 건넸다."
+       }
+      },
+      {
+       "id": "wonchik_seal_report",
+       "text": "〔원칙 2〕 쪼개진 도장 반쪽과 쪽지를 고스란히 봉해 안주와 순천 장터에 가짜 글씨 경고를 띄운다",
+       "req": {
+        "value": {
+         "wonchik": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_1",
+         "fl_pn1_public_warning"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 30,
+        "knowledge_xp": {
+         "sa": 30,
+         "yu": 15
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        },
+        "note": "쪼개진 도장 반쪽과 쪽지를 봉해 장터에 경고를 띄웠다. 속을 뻔한 길손들이 안도하며 청죽 합죽선을 전해 주었다."
+       }
+      },
+      {
+       "id": "sang_trace_paper",
+       "text": "〔상업 계통 · 상인 / 상 지식 2 / 상업 동료〕 묵은 한지 유통길과 외상 거래처를 짚어 명칠의 손해를 메우고 숙천 길목을 탐문한다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_merchant"
+         },
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_1",
+         "fl_pn1_paper_trail"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "sang": 35
+        },
+        "give": {
+         "sp_haeju_meok": 2
+        },
+        "note": "한지 유통길을 짚어 명칠의 외상 손해를 메우고 숙천으로 빠진 거래 자취를 잡았다. 명칠이 해주 먹 두 자루를 챙겨 주었다."
+       }
+      },
+      {
+       "id": "keep_clue_head_sukcheon",
+       "text": "쪼개진 도장과 쪽지를 챙겨 들고, 다음 표적인 숙천 열파정으로 발걸음을 돌린다",
+       "effects": {
+        "flag": [
+         "fl_pn1_1",
+         "fl_pn1_direct_chase"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 15,
+        "knowledge_xp": {
+         "sa": 15
+        },
+        "note": "쪼개진 회양목 도장 반쪽과 숙천 열파정 쪽지를 품에 넣고 서쪽 길로 나섰다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "자산성 암자 승려 법진이 바위 곁 먹물을 닦아 내고, 안주 지물장수 명칠에게 가짜 글씨 소식을 전했다."
+   },
+   "codex": "평안도 순천 자산산성 바위 벽에 새겨진 고려 시대 마애불. 바위의 낡은 결을 본떠 시판의 가짜 글씨를 꾸미려던 소동 끝에, 숙천 열파정 시판을 노리는 흔적이 드러났다.",
+   "reward": {
+    "item": "rec_her_n310",
+    "knowledge_xp": {
+     "sa": 25,
+     "ye": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_n313",
+   "name": "숙천 열파정 시판에 겹친 두 붓끝",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "req_flag": "fl_pn1_1"
+   },
+   "stages": [
+    {
+     "node": "ND_13_TOWN_SUKCHEON",
+     "action": "talk",
+     "who": "npc:merchant:붓장수 기탁",
+     "text": "숙천 장터에서 붓장수 기탁에게 가짜 열파정 시판 족자를 판 삿갓 사내의 행적과, 깨진 도장 반쪽을 떨어뜨린 마른 서생 이야기를 듣는다.",
+     "scene_desc": "숙천 5일장 어귀, 붓과 먹·한지가 가지런히 놓인 좌판 앞에서 붓장수 기탁이 손사래를 치며 분통을 터뜨리고 있다.",
+     "dialogue": {
+      "bg": "ND_13_TOWN_SUKCHEON",
+      "cast": [
+       "hero",
+       "npc:merchant:붓장수 기탁"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "순천 자산산성에서 챙긴 쪼개진 도장 반쪽과 숙천 열파정 쪽지를 품고 숙천 5일장에 들어서자, 지필묵 좌판 앞에서 장사꾼 하나가 핏대를 세우고 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "장터 사람들 몇이 발걸음을 멈추고 붓장수의 푸념을 흘끔거린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "평안도 숙천 5일장 붓·먹 좌판 앞에서 팔을 걷어붙이고 투덜대는 붓장수 기탁과 다가서는 주인공"
+        },
+        "scene_desc": "숙천 5일장 지필묵 좌판 앞, 햇살 아래 붓다발과 먹 조각이 가지런히 펼쳐져 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:merchant:붓장수 기탁",
+        "role_type": "npc",
+        "text": "어허, 이거 참 붓 털이 다 빠질 노릇이구려! 어제 삿갓을 푹 눌러쓴 사내가 내 좌판에서 송연먹이랑 찻잎 가루를 사 가더니, 건너 포목전 양반한테 열파정 시판 진본 족자라고 떠넘기고 냅다 튀었소.",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "shake_head",
+         "follow_up": "기탁이 팔뚝을 걷어붙이며 건너편 포목전 지붕을 턱으로 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "억울한 표정으로 건너편 포목전을 가리키며 열변을 토하는 숙천 붓장수 기탁"
+        },
+        "scene_desc": "지필묵 좌판 너머 포목전 앞에서 양반 손님과 장꾼들이 뒤늦게 수군거린다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:merchant:붓장수 기탁",
+        "role_type": "npc",
+        "text": "먹물이 마르기도 전에 백 년 묵은 옛 글씨라 우기니, 그 족자 속 글자들도 민망해서 획이 오그라들겠구려! 덕분에 내 정품 붓만 파리 날리게 생겼소.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "sigh",
+         "follow_up": "기탁이 기가 막힌다는 듯 헛웃음을 치며 붓다발을 툭 털어 낸다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "붓다발을 흔들며 익살스럽게 혀를 차는 붓장수 기탁의 모습"
+        },
+        "scene_desc": "좌판 위 쪽제비털 붓들이 바람에 살랑거리고, 곁을 지나던 장꾼 하나가 피식 웃고 간다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어제 삿갓 사내가 여기 왔었다고요? 안주목 지물장수 명칠 어른한테 들은 가짜 족자 패거리와 같은 사람일지 모르겠네요. 혹시 이 도장 조각도 보신 적 있으십니까?",
+        "hero_variants": {
+         "merchant": "어제 삿갓 사내가 찻잎 가루까지 사 갔다니, 새 종이를 일부러 낡아 보이게 물들였군요! 혹시 이 깨진 도장 반쪽도 낯이 익으신가요?",
+         "eosa": "안주목에서 나돌던 가짜 시판 족자가 숙천 장터까지 번졌구려. 순천 자산산성에서 주운 이 반쪽 도장도 짐작 가는 데가 있소?",
+         "dosa": "마르지도 않은 먹물을 백 년 묵은 글씨로 둔갑시키다니, 재주도 요상하구먼! 이 쪼개진 도장 반쪽이랑 얽힌 놈이 여기 있소?"
+        },
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "주인공이 품에서 비스듬히 쪼개진 나무 도장 반쪽을 꺼내 좌판 위에 올린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 지필묵 좌판 위에 쪼개진 나무 도장 반쪽을 꺼내 보이고 기탁이 고개를 숙여 살피는 장면"
+        },
+        "scene_desc": "한낮 볕이 좌판 위에 놓인 쪼개진 나무 도장 단면을 또렷이 비춘다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:merchant:붓장수 기탁",
+        "role_type": "npc",
+        "text": "어라, 이리 좀 비춰 보시오. 비스듬히 쪼개진 대추나무 결이 영락없구려! 사흘 전에 숙천참 주막 뒤채에 묵는 마른 서생이 외상으로 붓을 고르다가 소매에서 떨어뜨린 도장 조각이랑 똑같소.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "기탁이 눈을 가늘게 뜨고 도장의 깨진 나무결을 손톱으로 톡톡 짚는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "쪼개진 대추나무 도장 반쪽을 바짝 들여다보며 깜짝 놀라는 붓장수 기탁"
+        },
+        "scene_desc": "좌판 주변 소음이 잠시 멀어진 듯 두 사람의 시선이 도장 단면에 모인다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:merchant:붓장수 기탁",
+        "role_type": "npc",
+        "text": "그 서생 붓 잡는 손이 어찌나 곱던지 외상까지 달아 주었는데, 설마 삿갓 사내랑 한패였던 거요? 숙천참 주모 연실한테 물어보면 그 서생 행적을 훤히 알 것이오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "shake_head",
+         "follow_up": "기탁이 서쪽 숙천참으로 이어지는 큰길 쪽을 손가락으로 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "난처하면서도 의아한 눈빛으로 서쪽 숙천참 방향을 가리키는 기탁"
+        },
+        "scene_desc": "숙천 5일장 서쪽 끝으로 평양과 안주를 잇는 역참 길이 길게 뻗어 있다."
+       },
+       {
+        "line_id": "ln_07",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "사흘 전에 같은 나무결 도장 조각을 떨어뜨렸다니 우연이 아니겠어요. 먼저 숙천참으로 가서 주모 연실 어른께 그 서생 사정부터 물어보겠습니다.",
+        "hero_variants": {
+         "merchant": "외상값에 붓까지 걸린 일이라면 서생 쪽 사정도 들어 봐야지요. 곧장 숙천참으로 가서 주모 연실 어른을 뵙겠습니다.",
+         "eosa": "도장 반쪽의 임자가 숙천참에 머물렀다면 단서가 이어진 셈이오. 숙천참으로 가서 주모 연실에게 경위를 묻겠소.",
+         "dosa": "붓장수 외상까지 쥔 마른 서생이라, 사연이 구수하게 깔려 있겠구먼! 숙천참으로 건너가 주모 입담부터 들어 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "도장 반쪽을 다시 품에 챙기고 서쪽 숙천참으로 발걸음을 옮긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "도장 반쪽을 품에 넣고 서쪽 숙천참 길을 향해 나서는 주인공의 뒷모습"
+        },
+        "scene_desc": "숙천 장터를 빠져나가 서쪽 숙천참으로 향하는 황톳길이 트여 있다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_STATION_SUKCHEONCHAM",
+     "action": "talk",
+     "who": "npc:innkeeper:숙천참 주모 연실",
+     "text": "숙천참 주막에서 주모 연실을 만나 가난한 서생 채원표가 빚문서에 묶인 사연과, 그가 숙천 열파정으로 나갔다는 소식을 듣는다.",
+     "scene_desc": "평양과 안주를 잇는 의주로 길목 숙천참 주막 마당. 가마솥에서 구수한 국밥 김이 피어오르고, 역졸과 길손들 사이로 주모 연실이 분주히 오간다.",
+     "dialogue": {
+      "bg": "ND_13_STATION_SUKCHEONCHAM",
+      "cast": [
+       "hero",
+       "npc:innkeeper:숙천참 주모 연실"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "평양과 안주를 오가는 말발굽 소리가 끊이지 않는 숙천참 주막에 닿았다. 주모 연실은 주인공이 꺼낸 쪼개진 도장 반쪽을 보자 국자 쥔 손을 딱 멈추었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "가마솥 김 너머로 연실의 눈매가 단박에 좁아진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "숙천참 역참 주막 가마솥 앞에서 국자를 든 채 주인공이 보인 쪼개진 도장 반쪽을 바라보는 주모 연실"
+        },
+        "scene_desc": "숙천참 주막 앞마당, 마구간 쪽에서 말 울음소리가 간간이 들려온다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:innkeeper:숙천참 주모 연실",
+        "role_type": "npc",
+        "text": "아이고, 저 뒤채 헛간에 세 들어 사는 채원표 서생 일로 오셨소? 닷새 전 밤에 삿갓 쓴 사내랑 헛간 안에서 다투더니, 나무 도막이 똑 부러지는 소리가 나더구려.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "연실이 국자를 솥가에 걸치고 주막 뒤편 허름한 헛간을 흘긋 쳐다본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "뒤채 헛간 쪽을 돌아보며 닷새 전 밤의 다툼을 떠올리는 주모 연실"
+        },
+        "scene_desc": "주막 뒤꼍 담장 아래 비스듬히 기운 작은 헛간 문이 닫혀 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:innkeeper:숙천참 주모 연실",
+        "role_type": "npc",
+        "text": "그 삿갓 사내란 자가 밤마다 얼굴을 푹 가리고 헛간만 들락거리는 꼴이, 생선 훔치러 온 도둑고양이보다 더 수상쩍었소.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "연실이 앞치마에 물기를 닦으며 혀를 끌끌 찬다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "앞치마에 손을 닦으며 못마땅한 얼굴로 삿갓 사내를 흉보는 주모 연실"
+        },
+        "scene_desc": "주막 처마 밑 평상에서 막걸리를 마시던 길손 하나가 고개를 끄덕인다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "채원표 서생이 삿갓 사내와 왜 다투었는지 아십니까? 두 사람이 무슨 일로 얽혀 있었나요?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "주인공이 뒤채 헛간 쪽을 한 번 살피고 연실에게 가까이 다가선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "진지한 표정으로 주모 연실에게 채원표 서생의 사정을 캐묻는 주인공"
+        },
+        "scene_desc": "주막 마당 한켠, 국밥 솥의 잔잔한 끓는 소리 사이로 대화가 이어진다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:innkeeper:숙천참 주모 연실",
+        "role_type": "npc",
+        "text": "딱한 양반이오. 본래 서당에서 아이들 글씨 가르치던 솜씨 좋은 선비인데, 재작년 물난리에 집과 밭을 다 잃었소. 게다가 기침병으로 누운 홀어미 약값에 세곡 빚까지 겹쳐 꼼짝 못 하게 묶였구려.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "연실의 목소리가 한층 낮아지며 안쓰러운 기색이 스친다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안타까운 눈빛으로 채원표 서생의 사정을 털어놓는 주모 연실"
+        },
+        "scene_desc": "헛간 처마 끝에 약 달이던 검은 탕기 하나가 엎어져 말라 있다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:innkeeper:숙천참 주모 연실",
+        "role_type": "npc",
+        "text": "지난달엔가 삿갓 사내가 그 빚문서를 몽땅 사들고 와서는, 밤낮으로 옛 글씨를 베끼게 들볶았소. 어젯밤 다시 들러서는 '열파정 시판 글씨 한 폭만 더 맞춰 놓으면 빚문서를 돌려주마, 나는 먼저 묘향산으로 올라간다'고 을러대고 갔구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "shake_head",
+         "follow_up": "연실이 어젯밤 삿갓 사내가 떠난 북쪽 길을 못마땅하게 노려본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "어젯밤 삿갓 사내가 남긴 협박을 전하며 인상을 찌푸리는 주모 연실"
+        },
+        "scene_desc": "숙천참 마당 너머 멀리 북쪽 산줄기가 옅은 구름에 잠겨 있다."
+       },
+       {
+        "line_id": "ln_07",
+        "who": "npc:innkeeper:숙천참 주모 연실",
+        "role_type": "npc",
+        "text": "채 서생은 오늘 새벽 붓통을 품고 서쪽 물가 숙천 열파정으로 나갔소. 죄짓는 사람 얼굴이 아니라 벼랑 끝에 선 사람 얼굴이었으니, 가서 한 번 살펴봐 주시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "연실이 서쪽 물가 언덕의 열파정 방향을 걱정스럽게 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "서쪽 물가 정자 방향을 가리키며 채원표를 살펴 달라고 당부하는 주모 연실"
+        },
+        "scene_desc": "숙천참 서쪽 들길 너머 물결이 반짝이는 언덕 위에 정자 지붕이 어렴풋이 보인다."
+       },
+       {
+        "line_id": "ln_08",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "물난리에 아픈 어미 약값 빚까지 잡혀 있었군요. 서쪽 물가 숙천 열파정으로 가서 채원표 서생을 직접 만나야겠습니다.",
+        "hero_variants": {
+         "merchant": "빚문서로 사람 붓끝을 묶어 놓고 가짜 장사를 시키다니 너무하네요. 서둘러 숙천 열파정으로 가 채원표 서생을 만나겠습니다.",
+         "eosa": "강압에 몰려 붓을 들었다면 사정을 낱낱이 따져야 할 일이오. 숙천 열파정으로 가서 채원표와 직접 대면하겠소.",
+         "dosa": "도둑고양이 같은 삿갓 사내가 아픈 어미 약값으로 올가미를 씌웠구먼! 열파정으로 당장 가서 채 서생부터 붙들어 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "strike_pose",
+         "follow_up": "숙천참 마당을 나서 서쪽 숙천 열파정으로 발걸음을 재촉한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "굳은 표정으로 숙천참을 나서 서쪽 숙천 열파정으로 향하는 주인공"
+        },
+        "scene_desc": "갈대바람이 스치는 물가 흙길이 숙천 열파정 언덕까지 이어져 있다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_SCENIC_SUKCHEONYEOLPAJEONGSIPAN",
+     "action": "minigame",
+     "minigame": "mg_hanji_sliding",
+     "who": "npc:scholar:대필 서생 채원표",
+     "text": "숙천 열파정 시판 아래에서 채원표가 찢어 숨기려던 한지 초본 조각을 맞춰 처마 위 진짜 시판과 대조한다.",
+     "scene_desc": "물결이 잔잔히 흐르는 언덕 위 숙천 열파정. 처마 아래에는 옛 문인들이 남긴 시판 여러 점이 걸려 있고, 툇마루에 낡은 도포 차림의 채원표가 붓통과 궤짝을 곁에 두고 앉아 있다.",
+     "dialogue": {
+      "bg": "ND_13_SCENIC_SUKCHEONYEOLPAJEONGSIPAN",
+      "cast": [
+       "hero",
+       "npc:scholar:대필 서생 채원표"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "물가 언덕에 자리한 숙천 열파정 처마 아래에는 옛 문인들이 풍경을 읊어 새긴 시판(정자 처마에 시를 새겨 거는 나무판) 여러 점이 바람을 맞고 걸려 있었다. 툇마루에서 붓을 놀리던 사내는 발소리에 화들짝 놀라 한지를 급히 찢어 궤짝에 쑤셔 넣었다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "gasp",
+         "follow_up": "처마 아래 시판들이 강바람에 희미하게 삐걱이며 소리를 낸다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "처마 아래 나무 시판이 여러 점 걸린 숙천 열파정 툇마루에서 놀라 한지를 찢어 궤짝에 숨기는 낡은 도포 차림의 서생 채원표"
+        },
+        "scene_desc": "숙천 열파정 정자 마루, 물바람이 마른 갈대 냄새와 먹물 내음을 함께 실어 온다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:scholar:대필 서생 채원표",
+        "role_type": "npc",
+        "text": "뉘시오? 남의 글 쓰는 자리에 기척도 없이 올라오시다니… 나는 그저 열파정 시판의 옛 시가 좋아 잠깐 본떠 적어 보던 길손일 뿐이오.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "shake_head",
+         "follow_up": "채원표가 먹물 묻은 손끝을 도포 소매 안으로 슬그머니 감춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "먹물 묻은 손을 소매 뒤에 숨기고 경계하며 주인공을 쳐다보는 서생 채원표"
+        },
+        "scene_desc": "정자 툇마루 위, 반쯤 닫힌 나무 궤짝 틈으로 누런 한지 조각이 삐죽 나와 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "채원표 서생이시지요. 닷새 전 숙천참 뒤채에서 삿갓 사내와 다투다 부러진 대추나무 도장 반쪽을 순천 자산산성에서 주워 왔습니다.",
+        "hero_variants": {
+         "merchant": "채원표 서생이시지요. 안주목과 숙천 장터에 나돈 가짜 족자 끝에 찍힌 깨진 도장 반쪽을 제가 가지고 있습니다.",
+         "eosa": "채원표 서생, 숨길 것 없소. 순천 자산산성에서 거둔 이 쪼개진 도장 반쪽이 바로 그대 붓통의 짝일 것이오.",
+         "dosa": "시치미 떼기엔 손끝에 새 먹물이 너무 진하구먼, 채 서생! 순천 자산산성에서 주워 온 이 도장 반쪽, 낯이 익지 않소?"
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 마루 한가운데에 쪼개진 대추나무 도장 반쪽을 탁 올려놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "정자 툇마루 위에 쪼개진 도장 반쪽을 올려놓는 주인공과 굳어 버린 채원표의 표정"
+        },
+        "scene_desc": "정자 마루 위에 팽팽한 침묵이 내려앉고, 아래쪽 물결 소리만 또렷이 들린다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:scholar:대필 서생 채원표",
+        "role_type": "npc",
+        "text": "…순천 자산산성에서 그것이 나왔단 말이오? 하긴, 그 자가 한쪽을 쥐고 달아났으니 어디선가 드러날 날이 올 줄 알았소.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "채원표의 어깨가 맥없이 처지며 궤짝을 막고 있던 손에서 힘이 빠진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "체념한 듯 고개를 숙이며 궤짝 앞에서 손을 떼는 채원표"
+        },
+        "scene_desc": "채원표가 궤짝 옆으로 비켜서자 찢어진 한지 조각들이 마루 위로 흩어져 보인다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "방금 궤짝에 숨기신 찢어진 한지 조각부터 마루에 펼쳐 주시겠습니까? 처마 위 진짜 열파정 시판과 나란히 맞춰 보면 모든 게 분명해지겠지요.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "주인공이 궤짝 안의 한지 조각들을 꺼내 마루 위에 가지런히 늘어놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "열파정 마루 위에 찢어진 한지 초본 조각들을 펼쳐 놓고 처마 위 시판을 올려다보는 주인공"
+        },
+        "scene_desc": "처마 밑 진짜 시판과 마루 위 찢어진 한지 조각이 한눈에 견주어진다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "찢어진 한지 조각의 먹선과 글자 획을 따라 원래 모양대로 맞춰 볼게요. 찻물 자국과 끝줄 도장 자리까지 놓치지 않아야겠어요.",
+        "hero_variants": {
+         "merchant": "한지 결이 상하지 않게 조각을 맞춰서, 처마 위 진짜 시판 글씨와 어느 대목이 다른지 꼼꼼히 따져 보겠습니다.",
+         "eosa": "찢어 감춘 초본이라도 획의 흐름은 거짓말을 못 하는 법이오. 조각을 온전히 맞춰 사실부터 확인하겠소.",
+         "dosa": "찢어 놨다고 속이 안 보일 줄 알았나? 먹선 따라 조각을 딱딱 맞춰서 진짜 시판이랑 견주어 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "바람에 날리지 않게 붓통으로 귀퉁이를 누르고 한지 조각을 맞추기 시작한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "열파정 마루 위에서 먹선이 그려진 한지 조각들을 신중히 밀어 맞추는 주인공의 손길"
+        },
+        "scene_desc": "강바람이 잠시 잦아들고, 마루 위 한지 조각들 사이로 시판 글씨가 서서히 모습을 드러낸다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "흩어진 한지 조각이 원래 자리를 찾자, 처마 위 진짜 열파정 시판과 놀라울 만큼 닮은 수려한 붓글씨가 드러났다. 그러나 찻물로 억지 낡은 빛을 입힌 자국과, 끝줄 귀퉁이에 반쪽만 찍힌 붉은 낙관(글씨 끝에 찍는 도장) 자국이 선명했다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "nod",
+         "follow_up": "처마 위 오래된 나무 시판과 마루 위 찻물 든 초본의 차이가 한눈에 드러난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "완성된 찻물 얼룩 한지 초본 끝줄에 반쪽 붉은 낙관 자국이 선명히 드러난 장면"
+        },
+        "scene_desc": "정자 마루 위, 맞춰진 한지 초본 위로 낮 햇살이 기울어 비춘다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "채원표는 말없이 붓통 바닥에서 나머지 대추나무 도장 반쪽을 꺼내 놓았다. 주인공이 순천 자산산성에서 가져온 반쪽을 맞대자, 비스듬히 쪼개진 금이 한 치 오차도 없이 딱 맞물렸다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "두 동강 났던 대추나무 도장이 하나로 맞춰지며 가짜 낙관 글자가 온전히 드러난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "정자 마루 위에서 양쪽 대추나무 도장 반쪽이 빈틈없이 맞물리는 장면"
+        },
+        "scene_desc": "맞물린 도장 옆으로 채원표의 떨리는 손끝이 멈춰 서 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:scholar:대필 서생 채원표",
+        "role_type": "npc",
+        "text": "보신 그대로이오. 안주목과 숙천 장터에 나돈 가짜 족자들은 모두 빚문서에 묶인 내 손에서 나왔소. 다만 맹세코 처마 위 진짜 시판에 손끝 하나 해를 끼친 적은 없소.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "nod",
+         "follow_up": "채원표가 처마 아래 진짜 열파정 시판을 올려다보며 부끄러운 듯 눈을 감는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "처마 위 진짜 열파정 시판을 올려다보며 고개를 숙이는 채원표"
+        },
+        "scene_desc": "오랜 세월 바람을 견딘 진짜 열파정 시판은 먼지 하나 없이 정갈하게 걸려 있다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:scholar:대필 서생 채원표",
+        "role_type": "npc",
+        "text": "닷새 전 마지막 족자에 가짜 낙관을 찍으라기에 차마 못 하겠다 버티다 도장이 두 동강 났소. 그 자는 어젯밤 내 빚문서를 흔들며, 먼저 묘향산 상원암 노적봉 마애비 쪽으로 올라가 새 판을 벌이겠다고 하더구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "shake_head",
+         "follow_up": "채원표가 북쪽 묘향산 방향을 바라보며 무겁게 숨을 고른다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "북쪽 묘향산 산줄기를 바라보며 삿갓 사내의 행방을 털어놓는 채원표"
+        },
+        "scene_desc": "물가 너머 먼 북쪽 하늘 아래 묘향산 쪽 능선이 짙게 이어진다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "붓 솜씨만큼은 처마 위 옛 시판에 견줄 만큼 빼어난데, 삿갓 사내가 그 재주를 가짜 장사에 묶어 두었군요. 게다가 다음 표적은 묘향산 상원암 노적봉 마애비라니 서둘러야겠습니다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "page_turn",
+         "anim": "nod",
+         "follow_up": "주인공이 맞춰진 한지 초본의 빼어난 필체와 맞물린 깨진 도장을 번갈아 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "맞춰진 한지 초본과 깨진 도장을 내려다보며 깊은 생각에 잠긴 주인공"
+        },
+        "scene_desc": "열파정 처마 밑으로 물결 소리가 잔잔히 밀려든다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "강바람에 종이 조각이 살짝 밀렸네요. 붓통으로 모서리를 눌러 두고 먹선 흐름을 따라 천천히 다시 맞춰야겠습니다.",
+        "hero_variants": {
+         "merchant": "바람이 세서 한지 조각이 어긋났네요. 모서리를 단단히 누르고 글씨 줄에 맞춰 다시 짜 보겠습니다.",
+         "eosa": "조각 순서가 한 칸 어긋났구려. 서두르지 말고 시구 줄거리를 살피며 다시 맞추겠소.",
+         "dosa": "아이쿠, 정자 바람이 종이 장난을 치네! 붓통으로 귀퉁이를 꽉 누르고 다시 맞춰 보세."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "흩어진 한지 조각을 다시 모아 마루 위에 고르게 편다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "강바람에 날린 한지 조각을 다시 눌러 잡는 주인공의 모습"
+        },
+        "scene_desc": "열파정 툇마루, 바람을 등지고 몸으로 한지 조각을 가린다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_SCENIC_SUKCHEONYEOLPAJEONGSIPAN",
+     "action": "choice",
+     "who": "npc:scholar:대필 서생 채원표",
+     "text": "열파정 시판 아래에서 가짜 글씨의 전말을 폭로할지, 빚에 쫓긴 채원표를 거두어 새 길을 열어 줄지 고른다.",
+     "scene_desc": "숙천 열파정 툇마루. 맞물린 깨진 도장과 찻물 든 한지 초본을 사이에 두고 채원표가 붓을 내려놓은 채 주인공의 결정을 기다린다.",
+     "dialogue": {
+      "bg": "ND_13_SCENIC_SUKCHEONYEOLPAJEONGSIPAN",
+      "cast": [
+       "hero",
+       "npc:scholar:대필 서생 채원표"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "맞물린 깨진 도장과 찻물 든 초본을 마루에 둔 채, 채원표가 쥐고 있던 붓을 조용히 내려놓았다. 물가에서 불어온 바람이 처마 아래 진짜 열파정 시판 사이를 스치고 지나갔다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wave_soft",
+         "anim": "nod",
+         "follow_up": "마루 위에 놓인 붓끝에서 마지막 먹물 한 방울이 한지 가장자리에 스민다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "열파정 툇마루에 붓과 깨진 도장을 내려놓고 마주 앉은 채원표와 주인공, 뒤편으로 물결이 흐르는 풍경"
+        },
+        "scene_desc": "숙천 열파정 정자 마루, 물결에 반사된 오후 햇살이 처마 아래 시판을 은은히 비춘다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:scholar:대필 서생 채원표",
+        "role_type": "npc",
+        "text": "아픈 어미 약값과 빚에 눈이 멀어 남의 시와 이름을 빌린 허물은 변명할 길이 없소. 관아에 넘기시든 장터에 알리시든, 그대 처분을 달게 받겠소.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "nod",
+         "follow_up": "채원표가 두 손을 무릎 위에 모으고 담담히 고개를 숙인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "무릎 위에 손을 모으고 조용히 고개를 숙인 대필 서생 채원표"
+        },
+        "scene_desc": "채원표의 낡은 도포 소매 끝에 지워지지 않은 송연먹 자국이 배어 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:scholar:대필 서생 채원표",
+        "role_type": "npc",
+        "text": "다만 삿갓 사내가 묘향산 쪽으로 들고 간 빚문서와 가짜 판본만큼은 꼭 막아 주시오. 나 같은 궁한 글쟁이를 또 끌어들일까 봐 그게 제일 두렵소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "shake_head",
+         "follow_up": "채원표가 애절하지만 흔들림 없는 눈빛으로 주인공을 올려다본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "간절한 눈빛으로 주인공에게 묘향산 쪽 배후를 막아 달라고 부탁하는 채원표"
+        },
+        "scene_desc": "정자 난간 너머로 서늘한 물바람이 불어와 낡은 한지 끝을 살짝 들어 올린다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "속인 잘못도 분명하고, 빚에 몰린 사정과 이 붓 솜씨도 가볍게 넘기기 어렵네요. 가짜 글씨의 전말을 낱낱이 폭로할지, 채원표 서생을 거두어 바른 길로 세울지 정하겠습니다.",
+        "hero_variants": {
+         "merchant": "가짜가 돌면 장터의 믿음이 무너지지만, 빚에 눌린 붓 솜씨를 그대로 꺾어 버리기도 아깝군요. 어느 쪽이 옳은지 신중히 가려 보겠습니다.",
+         "eosa": "속임수를 덮으면 고을 기강이 흐려지고, 사정을 살피지 않으면 빚으로 사람을 얽은 배후만 놓치게 되오. 공의에 비추어 처분을 정하겠소.",
+         "dosa": "진짜 시판은 말짱한데 삿갓 쓴 놈이 가난한 사람 목줄만 쥐고 흔들었구먼. 판을 엎어 만천하에 밝힐지, 이 붓쟁이를 거두어 되칠지 골라 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "가짜를 폭로할지, 쓴 사람을 거둘지에 따라 앞으로의 길과 보상이 갈린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "열파정 처마 아래 진짜 시판과 채원표를 번갈아 보며 결정을 내리는 주인공"
+        },
+        "scene_desc": "숙천 열파정 마루 위, 두 갈래 선택 앞에 고요한 긴장감이 감돈다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "expose_official_record",
+       "text": "〔가짜를 폭로 · 어사 / 유 지식 2 / 유가 동료〕 깨진 도장과 가짜 초본을 숙천 관아에 낱낱이 고발해 가짜 족자 거래를 끊고, 채원표의 강압 빚문서는 법대로 따져 무효를 청한다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_eosa"
+         },
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_2",
+         "fl_pn1_a",
+         "fl_pn1_2_expose_law"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 30,
+        "knowledge_xp": {
+         "yu": 35,
+         "sa": 15
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        },
+        "note": "가짜 시판 족자의 전말을 숙천 관아에 낱낱이 밝혀 거래를 끊었다. 열파정 시판의 이름을 지켜 주었다며 고을 선비가 청죽 합죽선을 건넸다."
+       }
+      },
+      {
+       "id": "expose_market_notice",
+       "text": "〔가짜를 폭로 · 사 지식 2〕 진짜 열파정 시판과 가짜 초본의 획 차이·찻물 흔적을 조목조목 적은 방을 숙천 장터와 숙천참에 내걸어 속임수를 만천하에 밝힌다",
+       "req": {
+        "knowledge": {
+         "sa": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_2",
+         "fl_pn1_a",
+         "fl_pn1_2_expose_notice"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "sa": 40
+        },
+        "give": {
+         "mat_mulberry": 2,
+         "mat_songyeon": 1
+        },
+        "note": "진짜 시판과 가짜 초본의 차이를 낱낱이 적어 숙천 장터와 숙천참에 붙였다. 붓장수 기탁이 속이 후련하다며 닥나무 껍질과 송연을 쥐여 주었다."
+       }
+      },
+      {
+       "id": "expose_merchant_network",
+       "text": "〔가짜를 폭로 · 상인 / 상 지식 2 / 상업 동료〕 안주목 지물장수 명칠과 숙천 장터 상인들에게 가짜 족자 판로를 통째로 알려 삿갓 사내의 돈줄부터 끊어 놓는다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_merchant"
+         },
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_2",
+         "fl_pn1_a",
+         "fl_pn1_2_expose_trade"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "sang": 35,
+         "sa": 10
+        },
+        "give": {
+         "mat_oil_paper": 2,
+         "mat_ginkgo": 1
+        },
+        "note": "안주목 지물장수 명칠과 숙천 장터에 가짜 족자 판로를 폭로해 삿갓 사내의 돈줄을 막았다. 붓장수 기탁이 유지와 은행나무 판재를 답례로 보냈다."
+       }
+      },
+      {
+       "id": "shelter_calligraphy_craft",
+       "text": "〔쓴 사람을 거둔다 · 예 지식 2〕 가짜 초본은 태워 없애되 채원표의 붓 솜씨를 살려, 낡아 가는 열파정 시판의 정식 필사본에 제 이름을 당당히 걸고 빚을 갚게 한다",
+       "req": {
+        "knowledge": {
+         "ye": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_2",
+         "fl_pn1_b",
+         "fl_pn1_2_shelter_art"
+        ],
+        "value": {
+         "jayu": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "ye": 40
+        },
+        "give": {
+         "gift_inkstone": 1
+        },
+        "note": "채원표가 가짜 초본을 태우고 제 이름으로 열파정 시판 필사본을 새로 쓰기로 했다. 아껴 두던 송연 벼루와 묵 세트를 감사의 뜻으로 내놓았다."
+       }
+      },
+      {
+       "id": "shelter_mercy_witness",
+       "text": "〔쓴 사람을 거둔다 · 자비 2〕 아픈 어미 약값에 쫓긴 처지를 헤아려 고발 대신 거두어 주고, 숙천참 주모 연실과 힘을 합쳐 빚을 정리한 뒤 묘향산 배후를 밝힐 증인으로 삼는다",
+       "req": {
+        "value": {
+         "jabi": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_2",
+         "fl_pn1_b",
+         "fl_pn1_2_shelter_jabi"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 30,
+        "knowledge_xp": {
+         "sa": 20,
+         "nong": 20
+        },
+        "give": {
+         "gift_sesame_dasik": 1,
+         "herb_pyeongnam_doraji": 2
+        },
+        "note": "채원표의 딱한 처지를 거두고 빚 정리를 도왔다. 주모 연실이 고맙다며 깨다식과 햇 평남 산길경을 봇짐에 얹어 주었다."
+       }
+      },
+      {
+       "id": "shelter_default_release",
+       "text": "깨진 도장과 가짜 초본만 거두어들이고, 채원표를 고발하지 않은 채 숙천참에서 정직한 대필로 다시 서도록 놓아준다",
+       "effects": {
+        "flag": [
+         "fl_pn1_2",
+         "fl_pn1_b",
+         "fl_pn1_2_shelter_plain"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 15,
+        "knowledge_xp": {
+         "sa": 15
+        },
+        "note": "깨진 도장과 가짜 초본을 거두어들이고 채원표에게 새 출발할 기회를 주었다. 이제 삿갓 사내가 향한 묘향산 쪽이 남았다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "숙천 장터와 숙천참에 가짜 시판 족자 소문이 먼저 퍼지면서 삿갓 사내가 서둘러 자취를 감추었고, 열파정 시판 곁에는 주인 없는 붓통만 남았다."
+   },
+   "codex": "평양과 안주를 잇는 길목 숙천의 열파정 처마 아래 걸린 시판. 오가던 문인과 길손들이 물결을 바라보며 읊은 시를 새겨 남긴 나무판으로, 가짜 족자 소동 속에서도 본래 글씨의 품격을 지켜 냈다.",
+   "reward": {
+    "item": "eq_her_n313",
+    "knowledge_xp": {
+     "ye": 20,
+     "sa": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_n334",
+   "name": "상원암 노적봉에 스친 삿갓 그림자",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "req_flag": "fl_pn1_2"
+   },
+   "stages": [
+    {
+     "node": "ND_13_STATION_HYANGSANYEOKMYOHYANGSANIPGU",
+     "action": "talk",
+     "who": "npc:farmer:향산 나무꾼 황석출",
+     "text": "향산역 어귀에서 나무꾼 황석출을 만나, 산안개를 뚫고 보현사 윗길로 올라간 삿갓 사내와 산짐승 소식을 듣는다.",
+     "scene_desc": "향산역 마방 앞 흙길, 묘향산 능선에서 내려온 하얀 산안개가 처마 끝까지 낮게 깔려 있다.",
+     "dialogue": {
+      "bg": "ND_13_STATION_HYANGSANYEOKMYOHYANGSANIPGU",
+      "cast": [
+       "hero",
+       "npc:farmer:향산 나무꾼 황석출"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "숙천에서 이어진 자취를 따라 묘향산 초입 향산역에 닿자, 산등성이에서 내려온 짙은 안개가 길목을 덮고 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "마방 처마 아래에 지게를 받쳐 둔 나무꾼이 젖은 짚신을 털고 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "짙은 산안개가 드리운 묘향산 입구 향산역 마방 처마 아래, 나무꾼이 지게를 세워 두고 서 있는 조선 후기 풍경"
+        },
+        "scene_desc": "향산역 어귀, 소나무 장작을 묶은 지게가 처마 밑에 기대어 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숙천 관아에 넘겨진 채원표의 진술대로라면, 삿갓 사내가 묘향산 쪽으로 숨어들었을 텐데요.",
+        "hero_variants": {
+         "merchant": "숙천 관아에서 채원표가 밝힌 행선지가 여기였지요. 가짜 족자로 또 누가 속기 전에 발길을 잡아야겠습니다.",
+         "eosa": "숙천 관아에 남긴 채원표의 공초가 사실이라면, 주모자인 삿갓 사내는 필시 이 묘향산 어귀를 지났을 것이오.",
+         "dosa": "관아로 간 채원표가 불어 준 길목이 바로 여기구먼. 삿갓 눌러쓰고 안개 속으로 도망친 꼴이 눈에 선해."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "처마 밑 나무꾼에게 다가가 삿갓을 쓴 나그네를 보았는지 묻는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 안개 낀 묘향산 산자락을 바라보며 숙천에서 들은 행적을 되짚는 모습"
+        },
+        "scene_desc": "향산역 길목, 주인공이 묘향산 초입을 올려다본다.",
+        "req": {
+         "flag": "fl_pn1_a"
+        }
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "새 길을 찾겠다며 채원표가 부쳐 온 편지대로라면, 삿갓 사내는 묘향산 상원암 쪽을 노리고 이 길목을 지났을 겁니다.",
+        "hero_variants": {
+         "merchant": "채원표가 마음을 다잡고 보내 준 편지 덕분에 발길이 빨라졌어요. 더는 헛된 가짜 장사가 번지지 않게 막아야지요.",
+         "eosa": "채원표가 뉘우치며 전한 편지에 상원암 이름이 적혀 있었소. 삿갓 사내가 그곳 바위 글씨에 손을 대기 전에 닿아야 하오.",
+         "dosa": "채원표가 보내 준 편지가 제법 요긴하네. 대필해 줄 사람이 빠지니 삿갓 사내가 직접 산으로 기어올랐단 말이지."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "품에 접어 둔 편지를 만지며 마방 앞 나무꾼에게 말을 건넨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 품에서 접힌 한지 편지를 확인한 뒤 안개 낀 산 입구를 바라보는 모습"
+        },
+        "scene_desc": "향산역 어귀, 찬 바람에 편지 끝이 살랑인다.",
+        "req": {
+         "flag": "fl_pn1_b"
+        }
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:farmer:향산 나무꾼 황석출",
+        "role_type": "npc",
+        "text": "큰 삿갓에 기름종이 통을 멘 사내 말입니까? 어제 해거름에 지게꾼도 안 부리고 혼자 보현사 쪽으로 올라갔수다. 안개가 두부처럼 썰어 팔 만큼 자욱한데, 무거운 나무 상자까지 짊어지고 말이외다.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "황석출이 혀를 차며 지게 작대기로 산 위쪽을 짚는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지게를 옆에 둔 평안도 나무꾼 황석출이 능청스러운 표정으로 안개 낀 묘향산 산길을 가리키는 장면"
+        },
+        "scene_desc": "향산역 마방 앞, 황석출이 소매로 이마의 물기를 훔친다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "보현사를 지나 상원암까지 올라갔을까요? 산길이 꽤 험해 보이는데요?",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "gasp",
+         "follow_up": "안개에 잠긴 잣나무 능선을 올려다본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 자욱한 안개 너머 가파른 묘향산 능선을 살피는 모습"
+        },
+        "scene_desc": "향산역 북쪽 산길 초입, 잣나무 숲이 흰 안개 속으로 사라져 있다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:farmer:향산 나무꾼 황석출",
+        "role_type": "npc",
+        "text": "지금은 가지 마시오! 어젯밤부터 보현사 위쪽 고개에 굶주린 늑대 떼랑 범 울음소리까지 터져서 나도 해 둔 장작을 못 지고 내려왔수다. 그 사내가 흘린 먹물 밴 삼베 노끈 조각 하나만 돌부리에서 주웠소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "shake_head",
+         "follow_up": "황석출이 허리춤에서 검은 먹물이 얼룩진 굵은 삼베 노끈 조각을 꺼내 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "황석출이 먹물이 번진 삼베 노끈 조각을 들어 보이며 산 위쪽 짐승 위험을 경고하는 장면"
+        },
+        "scene_desc": "향산역 마방 처마 아래, 젖은 삼베 노끈에서 옅은 먹 냄새가 난다."
+       },
+       {
+        "line_id": "ln_07",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이 노끈이면 삿갓 사내가 상원암 쪽으로 올라간 게 틀림없네요. 단단히 채비해서 보현사 윗길부터 밟아 보겠습니다.",
+        "hero_variants": {
+         "merchant": "아저씨 장작길도 다시 열려야지요. 산짐승에 대비해 행장을 단단히 챙긴 뒤 보현사 위쪽 길로 올라가겠습니다.",
+         "eosa": "짐승이 도사린 안개 고개라도 자취가 식기 전에 쫓아야 하오. 보현사 윗길부터 살펴보겠소.",
+         "dosa": "안개에 늑대, 범까지 깔아 두다니 산길이 아주 요란하군. 숨 돌릴 틈 없이 보현사 위로 올라가 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "strike_pose",
+         "follow_up": "먹물 묻은 삼베 노끈을 챙기고 묘향산 보현사 방향으로 발걸음을 옮긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 행장을 고쳐 매고 안개 낀 묘향산 보현사 산길로 들어서는 뒷모습"
+        },
+        "scene_desc": "향산역에서 보현사로 이어지는 숲길 어귀."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TEMPLE_MYOHYANGSANBOHYEONSA",
+     "action": "battle",
+     "who": "enemy:en_tiger",
+     "waves": [
+      [
+       "en_wolf_black",
+       "en_wolf_black"
+      ],
+      [
+       "en_tiger"
+      ]
+     ],
+     "text": "묘향산 보현사 위쪽 안개 낀 잣나무 고개에서 길을 막아선 늑대 무리와 호랑이를 물리치고 상원암으로 오르는 길을 연다.",
+     "scene_desc": "묘향산 보현사를 지나 상원암으로 오르는 가파른 돌계단, 짙은 산안개 사이로 짐승의 낮은 으르렁거림이 울린다.",
+     "dialogue": {
+      "bg": "ND_13_TEMPLE_MYOHYANGSANBOHYEONSA",
+      "cast": [
+       "hero"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "보현사 뒤편 잣나무 고개에 올라서자 젖은 짚신 자국과 나뭇가지에 걸린 기름종이 귀퉁이가 눈에 띄었다. 바로 그때, 하얀 안개 속에서 노란 눈빛 여러 쌍이 번뜩였다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_monster_growl",
+         "anim": "gasp",
+         "follow_up": "먹빛 늑대 두 마리 뒤로 커다란 호랑이가 바위 틈에서 몸을 낮춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안개가 자욱한 묘향산 보현사 윗길 잣나무 숲에서 늑대와 호랑이가 모습을 드러내는 긴박한 장면"
+        },
+        "scene_desc": "보현사 위쪽 좁은 돌길, 안개가 발목까지 자욱하다."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "안개를 가르고 튀어나온 늑대들이 낮게 으르렁거리자, 능선 위 호랑이가 숲을 울리는 포효로 앞길을 막아섰다.",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "battle_start",
+         "anim": "gasp",
+         "follow_up": "물러설 틈 없는 비탈길에서 짐승들이 한꺼번에 달려든다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안개 낀 묘향산 비탈에서 늑대 무리와 산군 호랑이가 앞길을 가로막는 모습"
+        },
+        "scene_desc": "보현사 윗길 잣나무 고개, 안개가 바람에 소용돌이친다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "황석출 아저씨 말이 빈말이 아니었네요! 안개에 시야를 빼앗기기 전에 뚫고 지나가야겠어요!",
+        "hero_variants": {
+         "merchant": "짐을 지키며 침착하게 버텨야 합니다. 발밑이 미끄러우니 한 걸음씩 단단히 디디겠습니다!",
+         "eosa": "맹수에 놀라 흔들리면 산길에서 다치오. 숨을 고르고 정면으로 맞서 길을 열겠소!",
+         "dosa": "묘향산 산짐승들이 손님맞이가 거칠구려! 기세에 눌리지 말고 안개째로 가르세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_sword_sheathe",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 비탈길에 발을 단단히 딛고 맞선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안개 속 비탈길에서 주인공이 자세를 낮추고 산짐승에 맞서는 모습"
+        },
+        "scene_desc": "잣나무 고개 돌길, 주인공이 짐승들과 대치한다."
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "거센 기세에 밀린 늑대들이 먼저 흩어졌고, 호랑이도 낮게 울며 안개 낀 골짜기 아래로 물러났다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_monster_faint",
+         "anim": "nod",
+         "follow_up": "고개 너머로 상원암 쪽 돌계단이 어렴풋이 드러난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "산짐승들이 안개 속 깊은 숲으로 물러나고 고요해진 묘향산 산길"
+        },
+        "scene_desc": "보현사 윗길 고개, 거친 숨소리만 잦아든다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "하마터면 큰일 날 뻔했네요. 소나무 가지에 걸린 기름종이 조각에서 먹 냄새가 진한 걸 보니, 바로 위 상원암으로 올라가야겠군요.",
+        "hero_variants": {
+         "merchant": "다행히 다친 곳은 없네요. 기름종이에 묻은 먹이 아직 덜 말랐으니 상원암까지 서둘러 올라가겠습니다.",
+         "eosa": "길이 열렸소. 나뭇가지에 찢겨 걸린 기름종이가 상원암 방향을 가리키니 곧장 뒤를 쫓겠소.",
+         "dosa": "휴, 호랑이 기세가 여간 아니구먼. 아직 먹 냄새가 생생하니 상원암 노적봉으로 단숨에 올라가 보세."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_heavy_breath",
+         "anim": "nod",
+         "follow_up": "찢어진 기름종이 귀퉁이를 챙겨 상원암 쪽 계단을 오른다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 소나무 가지에서 먹 묻은 기름종이 조각을 떼어 들고 위쪽 돌계단을 바라보는 모습"
+        },
+        "scene_desc": "상원암으로 이어지는 가파른 바위 계단 초입."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "안개가 너무 짙고 짐승들이 사납네요. 보현사 아래로 물러나 숨을 고른 뒤 다시 오르겠습니다.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "sigh",
+         "follow_up": "안개 낀 고개에서 잠시 물러나 채비를 다시 갖춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안개 속에서 물러나 보현사 쪽으로 몸을 피하는 주인공의 모습"
+        },
+        "scene_desc": "보현사 아래 산길, 안개가 더욱 짙어진다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_SCENIC_MYOHYANGSANSANGWONAMNOJEOKBONGMAAEBI",
+     "action": "talk",
+     "who": "npc:monk:상원암 스님 소암",
+     "text": "묘향산 상원암 노적봉 마애비 앞에서 스님 소암을 만나, 삿갓 사내가 서둘러 자리를 뜨며 남긴 기름종이 뭉치와 희천 쪽지를 확인한다.",
+     "scene_desc": "구름과 안개가 감도는 노적봉 바위 아래 작은 암자 상원암, 깎아지른 바위 면에 오래된 마애비가 고요히 서 있다.",
+     "dialogue": {
+      "bg": "ND_13_SCENIC_MYOHYANGSANSANGWONAMNOJEOKBONGMAAEBI",
+      "cast": [
+       "hero",
+       "npc:monk:상원암 스님 소암"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "가파른 바위길을 오르자 구름 걸린 상원암 곁으로 노적봉의 거대한 바위 면이 모습을 드러냈다. 세월에 닳은 마애비(바위에 새긴 비문) 앞에 잿빛 승복 차림의 스님이 서 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "nod",
+         "follow_up": "바위 발치에는 젖은 흙발자국과 먹물이 번진 기름종이 뭉치가 남아 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "묘향산 상원암 곁 안개 감도는 노적봉 바위 면의 마애비와 그 앞에 서 있는 스님 소암의 고요한 풍경"
+        },
+        "scene_desc": "묘향산 상원암 노적봉 마애비 앞, 옅어진 안개 사이로 바위 절벽이 우뚝 솟아 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:상원암 스님 소암",
+        "role_type": "npc",
+        "text": "이 험한 안갯길을 뚫고 올라오셨구려. 혹시 새벽녘 이곳 노적봉 마애비 앞에서 서성이던 삿갓 쓴 손님을 쫓아오신 게요?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "소암 스님이 합장한 뒤 바위 아래 먹 얼룩을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "차분한 눈빛의 상원암 스님 소암이 마애비 아래 먹 자국을 가리키며 말하는 모습"
+        },
+        "scene_desc": "상원암 처마 끝 풍경이 산바람에 맑게 울린다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 사내가 새벽에 여기까지 왔었군요! 혹시 마애비에 해를 끼쳤거나 남겨 둔 게 있을까요?",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "마애비 바위 면과 발치에 떨어진 기름종이 뭉치를 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 노적봉 마애비 바위 면과 발치의 흔적을 급히 살피는 모습"
+        },
+        "scene_desc": "노적봉 마애비 앞, 바위 아랫부분에 젖은 먹물이 조금 스쳐 있다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:monk:상원암 스님 소암",
+        "role_type": "npc",
+        "text": "바위에 새긴 옛 글씨는 비바람에 많이 닳아 무슨 뜻이 적혔는지 함부로 단정하기 어렵소. 그런데도 그 사내는 바위 결을 훑으며 획의 힘만 급히 본뜨려 하다가, 내가 목탁을 치며 나오고 아래쪽서 짐승이 울자 나무 상자만 안고 북쪽 희천 능선으로 달아났소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "shake_head",
+         "follow_up": "소암 스님이 바위 틈에서 주워 둔 기름종이 뭉치와 접힌 한지 쪽지를 내민다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "소암 스님이 먹이 묻은 기름종이 뭉치와 접힌 쪽지를 주인공에게 건네는 장면"
+        },
+        "scene_desc": "상원암 마당 끝, 소암 스님의 손에 먹 번진 기름종이가 들려 있다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "기름종이 속에 접힌 쪽지가 들어 있네요. '희천 읍성 진남루, 장날 해 질 녘'… 숙천 관아에서 채원표가 묘사한 그 사내 손끝이 맞네요.",
+        "hero_variants": {
+         "merchant": "'희천 읍성 진남루, 장날 해 질 녘'이라 적혔어요. 숙천에서 손발이 끊기니 이제 희천 장날에 새 거래를 열려는 속셈이군요.",
+         "eosa": "'희천 읍성 진남루, 장날 해 질 녘'… 숙천 관아의 채원표 공초와 필체가 맞아떨어지오. 드디어 주모자가 머물 자리를 짚었소.",
+         "dosa": "호오, '희천 읍성 진남루, 장날 해 질 녘'이라! 도망치면서 다음 약속 쪽지를 떨어뜨리고 가다니, 덜미 잡힐 날이 멀지 않았네."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "기름종이 귀퉁이의 찢긴 자리가 보현사 윗길에서 주운 조각과 꼭 맞아떨어진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 먹물이 번진 한지 쪽지를 펼쳐 희천 읍성 진남루 글귀를 읽는 장면"
+        },
+        "scene_desc": "노적봉 마애비 앞, 쪽지 위 먹글씨가 흐릿하지만 뚜렷이 읽힌다.",
+        "req": {
+         "flag": "fl_pn1_a"
+        }
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "'희천 읍성 진남루, 장날 해 질 녘'… 채원표가 편지에서 귀띔한 대로, 대필할 사람이 사라지니 사내가 직접 바위 획을 서둘러 본뜨려 한 거군요.",
+        "hero_variants": {
+         "merchant": "'희천 읍성 진남루, 장날 해 질 녘'이라 적혀 있어요. 채원표가 손을 떼니 사내가 다급해져 희천 장날까지 무리수를 두는 모양이네요.",
+         "eosa": "'희천 읍성 진남루, 장날 해 질 녘'… 채원표의 편지가 아니었다면 이 산중 자취를 놓칠 뻔했소. 희천에서 끝을 보아야겠소.",
+         "dosa": "'희천 읍성 진남루, 장날 해 질 녘'이라! 채원표 없이 제 손으로 흉내 내려다 산짐승에 혼비백산해 도망친 꼴이구려."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "보현사 고개에서 주운 기름종이 귀퉁이를 대어 보니 찢어진 결이 딱 맞는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 기름종이 뭉치와 쪽지를 맞춰 보며 희천으로 이어진 자취를 확인하는 장면"
+        },
+        "scene_desc": "노적봉 마애비 앞, 안개가 서서히 걷히며 산 아래가 트인다.",
+        "req": {
+         "flag": "fl_pn1_b"
+        }
+       },
+       {
+        "line_id": "ln_07",
+        "who": "npc:monk:상원암 스님 소암",
+        "role_type": "npc",
+        "text": "희천 고개는 아직 안개가 덜 걷혀 발밑이 미끄럽소. 내려가시기 전에 바위 곁 흔적을 어찌 갈무리하고 떠나시겠소?",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "소암 스님이 마애비 아래의 먹 자국과 희천 쪽 능선을 번갈아 바라본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "소암 스님이 차분히 두 손을 모으고 주인공의 결정을 기다리는 모습"
+        },
+        "scene_desc": "상원암 노적봉 앞, 산바람에 안개 자락이 천천히 흘러간다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_SCENIC_MYOHYANGSANSANGWONAMNOJEOKBONGMAAEBI",
+     "action": "choice",
+     "who": "npc:monk:상원암 스님 소암",
+     "text": "노적봉 마애비 곁에 남은 삿갓 사내의 흔적을 어떻게 살피고 마무리한 뒤 희천으로 향할지 고른다.",
+     "scene_desc": "묘향산 상원암 노적봉 마애비 앞, 안개가 걷히기 시작한 능선 너머로 희천 쪽 산자락이 아스라이 보인다.",
+     "dialogue": {
+      "bg": "ND_13_SCENIC_MYOHYANGSANSANGWONAMNOJEOKBONGMAAEBI",
+      "cast": [
+       "hero",
+       "npc:monk:상원암 스님 소암"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:상원암 스님 소암",
+        "role_type": "npc",
+        "text": "어지럽혀진 바위 앞을 두고 그냥 내려가긴 아쉬우실 터. 손님께 맞는 방식으로 매듭짓고 길에 오르시오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "상원암 처마 아래서 맑은 풍경 소리가 한 번 울린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "소암 스님이 노적봉 마애비 옆에서 온화하게 고개를 끄덕이는 모습"
+        },
+        "scene_desc": "노적봉 마애비 앞뜰, 옅은 햇살이 바위 면에 비치기 시작한다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "희천으로 내려가기 전에 제가 잘할 수 있는 일부터 차근히 정리해 두려 합니다.",
+        "hero_variants": {
+         "merchant": "빈손으로 서두르기보다 암자 정리와 단서 챙김을 꼼꼼히 마치고 희천으로 향하겠습니다.",
+         "eosa": "작은 자취 하나도 소홀히 넘길 수 없소. 바위 앞을 살핀 뒤 곧장 희천으로 내려가겠소.",
+         "dosa": "안개 걷히는 틈에 뒷정리부터 깔끔히 해 두지. 그래야 희천 가서도 기세가 살지 않겠소?"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "바위 면과 기름종이 뭉치, 희천 쪽 산길을 차례로 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 결연한 표정으로 노적봉 마애비와 북쪽 희천 능선을 바라보는 모습"
+        },
+        "scene_desc": "묘향산 상원암 노적봉, 북쪽 희천 방향으로 좁은 능선길이 뻗어 있다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "ye_ink_check",
+       "text": "〔예 지식 2〕 기름종이에 묻은 먹 농도와 붓자국을 꼼꼼히 견주어 삿갓 사내의 필체 버릇을 기록한다",
+       "req": {
+        "knowledge": {
+         "ye": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_3",
+         "fl_pn1_3_brush"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "ye": 35,
+         "sa": 15
+        },
+        "give": {
+         "gift_inkstone": 1
+        },
+        "note": "기름종이의 먹 번짐과 붓끝 버릇을 낱낱이 적어 두었다. 소암 스님이 암자에 두었던 송연 벼루와 묵 세트를 건넸다."
+       }
+      },
+      {
+       "id": "nong_mist_trail",
+       "text": "〔농 지식 2〕 안개 낀 비탈의 습기와 꺾인 풀줄기를 읽어 희천으로 빠지는 샛길 방향을 가늠한다",
+       "req": {
+        "knowledge": {
+         "nong": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_3",
+         "fl_pn1_3_trail"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 20,
+        "knowledge_xp": {
+         "nong": 35
+        },
+        "give": {
+         "herb_pyeongnam_doraji": 2,
+         "herb_seokcheong": 1
+        },
+        "note": "바람길과 풀 꺾인 자리를 짚어 희천행 샛길을 파악했다. 비탈 바위 틈에서 산길경과 석청을 챙겼다."
+       }
+      },
+      {
+       "id": "jabi_clean_rock",
+       "text": "〔자비 가치관 2〕 바위 발치의 먹 얼룩을 맑은 물로 씻어 내고, 암자 길목에 짐승 막이 불씨를 남겨 둔다",
+       "req": {
+        "value": {
+         "jabi": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_3",
+         "fl_pn1_3_mercy"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 30,
+        "knowledge_xp": {
+         "bul": 30
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        },
+        "note": "마애비 아래 먹 얼룩을 씻고 산길 어귀에 짐승 막이 불씨를 피워 두었다. 소암 스님이 백단 향낭 주머니를 건넸다."
+       }
+      },
+      {
+       "id": "dosa_seon_ward",
+       "text": "〔선도 계통 · 도사 / 선 지식 2 / 선도 동료〕 노적봉 바위 앞의 어지러운 산기운을 가라앉히고 안개 너머 희천 길목을 살핀다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_dosa"
+         },
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_3",
+         "fl_pn1_3_seon"
+        ],
+        "value": {
+         "jayu": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "seon": 35
+        },
+        "give": {
+         "item_oil_lantern": 1,
+         "herb_yeongji": 1
+        },
+        "note": "노적봉 바위 앞을 고요히 가다듬고 안개 속 산길을 살폈다. 소암 스님이 밤길에 쓰라며 기름 등롱과 영지를 챙겨 주었다."
+       }
+      },
+      {
+       "id": "careful_memorize",
+       "text": "희천 읍성 진남루 쪽지를 품에 챙기고, 소암 스님께 합장한 뒤 산 아래로 내려간다",
+       "effects": {
+        "flag": [
+         "fl_pn1_3",
+         "fl_pn1_3_basic"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 15,
+        "knowledge_xp": {
+         "sa": 15
+        },
+        "note": "희천 읍성 진남루 쪽지를 품에 챙기고 상원암을 나섰다. 삿갓 사내의 자취가 희천으로 이어진다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "안개가 걷힌 뒤 상원암 스님들이 노적봉 마애비 주변의 어지러운 발자국을 정리하고 희천 쪽으로 간 나그네 소식을 전해 두었다."
+   },
+   "codex": "묘향산 깊은 골짜기 상원암 곁 노적봉 바위에 새겨진 마애비. 자욱한 산안개와 험한 비탈 너머로 바위 글씨가 고요히 남아 있으며, 가짜 시판 장사 우두머리의 북쪽 자취가 이곳에서 희천으로 이어졌다.",
+   "reward": {
+    "item": "rec_her_n334",
+    "knowledge_xp": {
+     "sa": 25,
+     "bul": 15
+    }
+   }
+  },
+  {
+   "id": "ev_her_n329",
+   "name": "희천 진남루 처마 밑에 벗겨진 삿갓",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "req_flag": "fl_pn1_3"
+   },
+   "stages": [
+    {
+     "node": "ND_13_TOWN_HUICHEONHYEONCHISO",
+     "action": "talk",
+     "who": "npc:merchant:지물장수 명칠",
+     "text": "희천현 치소 장터에서 안주 지물장수 명칠과 다시 만나, 희천 읍성 진남루 해 질 녘 거래를 꾸미는 삿갓 사내의 움직임과 기름 등롱 준비를 의논한다.",
+     "scene_desc": "청천강 상류 산골 읍치인 희천현 치소 5일장 어귀. 닥종이 꾸러미를 쌓아 둔 좌판 앞에서 안주 지물장수 명칠이 목청을 높이고 있다.",
+     "dialogue": {
+      "bg": "ND_13_TOWN_HUICHEONHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:merchant:지물장수 명칠"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "묘향산 상원암 노적봉에서 주운 '희천 읍성 진남루, 장날 해 질 녘' 쪽지를 품고 청천강 상류 희천현 치소 5일장에 내려섰다. 닥종이 꾸러미를 쌓아 둔 좌판 앞에서 낯익은 평안도 사투리가 들려왔다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "안주목 장터에서 만났던 지물장수 명칠이 붉은 솔잎 표식 닥종이를 만지작거리며 서 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "청천강 상류 산골 마을 희천현 치소 5일장 닥종이 좌판 앞에서 반갑게 손을 드는 안주 지물장수 명칠과 주인공"
+        },
+        "scene_desc": "희천현 치소 5일장 어귀, 산맥 너머로 오후 해가 기울기 시작한다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:merchant:지물장수 명칠",
+        "role_type": "npc",
+        "text": "아이고, 안주에서 만났던 손님 아니시오! 청천강 물길 따라 희천 장터에 닥종이 부리러 올라왔더니만, 글쎄 내 붉은 솔잎 표식 종이가 또 가짜 시판 족자로 나돈다지 않소. 그 삿갓 사내는 내 종이에 꿀이라도 발라 뒀나 보디오!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "shake_head",
+         "follow_up": "명칠이 기막힌 듯 혀를 차며 외상 장부를 허리춤에서 톡톡 두드린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "평안도 차림의 지물장수 명칠이 닥종이 묶음을 짚고 헛웃음을 지으며 하소연하는 모습"
+        },
+        "scene_desc": "닥종이 좌판 앞, 지나던 희천 장꾼 하나가 피식 웃고 걸음을 옮긴다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "안주에서 여기 희천까지 올라오시다니, 명칠 어른도 고집이 대단하시네요. 혹시 그 사내를 어디서 보셨나요?",
+        "hero_variants": {
+         "merchant": "붉은 솔잎 표식이 찍힌 닥종이 신용을 지키려고 여기까지 올라오셨군요. 그 사내 행적을 짚어 두신 데가 있으신가요?",
+         "eosa": "안주목에서 시작된 가짜 족자 소동이 희천 장터까지 번졌구려. 명칠 어른께서 삿갓 사내의 자취를 보셨소?",
+         "dosa": "허허, 안주 지물장수가 청천강 거슬러 희천까지 추격해 왔구먼! 그 삿갓 쓴 양반 꼬리를 어디서 잡았소?"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "주인공이 묘향산에서 주운 희천 진남루 쪽지를 슬쩍 꺼내 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 미소 지으며 명칠에게 삿갓 사내의 행적을 되묻는 장면"
+        },
+        "scene_desc": "희천 5일장 한켠, 닥종이 묶음 위로 선선한 산골 바람이 스친다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:merchant:지물장수 명칠",
+        "role_type": "npc",
+        "text": "올라오는 길에 숙천 붓장수 기탁한테 이 공초(관아에서 죄를 조사하며 받아 적은 진술서) 사본을 건네받았소. 숙천 관아에 넘겨진 대필 서생 채원표가 삿갓 사내 수법이랑 나무 상자 속 빚문서 얘기까지 낱낱이 적어 놓았더구만.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "명칠이 품에서 숙천 관아 직인이 찍힌 채원표의 증언 문서 사본을 꺼내 펼친다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "명칠이 숙천 관아의 직인이 찍힌 채원표의 공초 사본 문서를 펼쳐 보이는 장면"
+        },
+        "scene_desc": "좌판 위 펼쳐진 공초 사본에 가짜 낙관과 거래 방식이 빼곡히 적혀 있다.",
+        "req": {
+         "flag": "fl_pn1_a"
+        }
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어둑한 해 질 녘에 초 한 자루만 켜고 가짜 족자를 넘길 속셈이군요. 이 증언 문서가 있으면 꼼짝 못 하겠어요.",
+        "hero_variants": {
+         "merchant": "숙천 관아 증언 문서에 가짜 종이 물들이는 수법까지 다 적혀 있네요. 이번엔 장터 사람들 앞에서 똑똑히 밝혀야지요.",
+         "eosa": "숙천 관아 공초 사본이 희천까지 닿았으니 더없이 확실하오. 이 문서와 현장 물건을 맞대어 법대로 끝을 보겠소.",
+         "dosa": "관아에 넘긴 채원표 진술이 여기까지 날아와 덫을 깔아 주었구먼! 어둠 속에 숨어 팔아먹을 수작까지 훤히 다 들통났네."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "주인공이 공초 사본을 꼼꼼히 읽고 품에 잘 접어 넣는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 채원표의 공초 사본을 진지하게 살펴보며 고개를 끄덕이는 모습"
+        },
+        "scene_desc": "희천 장터 좌판 앞, 두 사람의 표정이 한층 단단해진다.",
+        "req": {
+         "flag": "fl_pn1_a"
+        }
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:scholar:대필 서생 채원표",
+        "role_type": "npc",
+        "text": "오래간만이오. 숙천 열파정에서 날 거두어 주신 뒤, 내 손으로 쓴 가짜 글씨의 끝은 내가 막아야겠기에 명칠 어른 짐수레를 따라 희천까지 올라왔소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "닥종이 좌판 곁에서 단정히 도포를 여민 채원표가 직접 걸어 나와 인사한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "단정한 도포 차림의 서생 채원표가 명칠 곁에서 걸어 나와 주인공에게 정중히 인사하는 장면"
+        },
+        "scene_desc": "좌판 옆에 서 있던 채원표의 얼굴에는 숙천 때의 초조함 대신 맑은 결심이 어려 있다.",
+        "req": {
+         "flag": "fl_pn1_b"
+        }
+       },
+       {
+        "line_id": "ln_07",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "직접 따라와 주셔서 든든합니다, 채 서생님. 삿갓 사내가 쥔 빚문서까지 오늘 진남루에서 꼭 되찾아요.",
+        "hero_variants": {
+         "merchant": "약속대로 당당히 서 주셔서 정말 고마워요, 채 서생님. 명칠 어른의 누명도 벗기고 빚문서도 깨끗이 되찾겠습니다.",
+         "eosa": "스스로 허물을 바로잡으려 먼 길 올라온 뜻이 가상하오, 채 서생. 오늘 진남루에서 빚문서를 거두고 끝을 맺읍시다.",
+         "dosa": "오호, 채 서생이 직접 칼자루를 쥐러 올라왔구먼! 대필쟁이가 눈앞에 떡 버티고 서면 그 삿갓 사내 낯빛이 볼만하겠어."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "채원표가 붓통 대신 단단히 쥔 주먹을 내리며 고개를 끄덕인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공과 채원표가 서로 눈빛을 맞추며 진남루 쪽을 바라보는 모습"
+        },
+        "scene_desc": "희천 장터 어귀, 세 사람 사이에 묵직한 믿음이 감돈다.",
+        "req": {
+         "flag": "fl_pn1_b"
+        }
+       },
+       {
+        "line_id": "ln_08",
+        "who": "npc:merchant:지물장수 명칠",
+        "role_type": "npc",
+        "text": "어젯밤 보니 무거운 나무 상자를 멘 삿갓 사내가 험상궂은 북방 마적 떼랑 남쪽 읍성 문루(성문 위에 세운 다락집) 진남루 쪽으로 빠지더구만. 해 질 녘 어둠을 틈타 간장물·찻물 자국을 감출 참이니, 산바람에도 안 꺼지는 기름 등롱을 하나 구해 오시갔소?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "nod",
+         "follow_up": "명칠이 남쪽 희천 읍성 진남루의 높은 지붕 윤곽을 손가락으로 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "명칠이 멀리 보이는 희천 읍성 진남루 문루를 가리키며 기름 등롱을 부탁하는 장면"
+        },
+        "scene_desc": "장터 남쪽 너머로 청천강 바람을 맞고 선 희천 읍성 성벽과 진남루 지붕이 보인다."
+       },
+       {
+        "line_id": "ln_09",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "기름 등롱 하나면 진남루 산바람에도 불빛이 안 꺼지겠네요. 장터에서 마련해 곧장 돌아오겠습니다.",
+        "hero_variants": {
+         "merchant": "어둠을 틈탄 가짜 거래에는 환한 불빛이 제격이지요. 바람에 강한 기름 등롱을 챙겨 바로 돌아오겠습니다.",
+         "eosa": "진남루 처마 아래 가짜 글씨의 붉은 표식과 얼룩을 밝히려면 기름 등롱이 꼭 필요하겠소. 곧 마련해 오리다.",
+         "dosa": "어둠 속에 숨어 장난치는 놈은 환하게 불을 들이밀어야 제맛이지! 기름 등롱 하나 챙겨서 금세 돌아오세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "strike_pose",
+         "follow_up": "기름 등롱은 안주목·평양부 장터나 인근 5일장에서 구하거나 공방에서 만들 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 기름 등롱을 마련하러 발걸음을 재촉하는 모습"
+        },
+        "scene_desc": "희천현 치소 장터 길목, 저녁 그림자가 서서히 길어지고 있다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TOWN_HUICHEONHYEONCHISO",
+     "action": "deliver",
+     "item": "item_oil_lantern",
+     "qty": 1,
+     "who": "npc:merchant:지물장수 명칠",
+     "text": "희천현 치소 장터에서 지물장수 명칠에게 진남루 문루 바람을 견디고 가짜 글씨를 환히 비출 기름 등롱 1개를 건넨다.",
+     "scene_desc": "희천현 치소 장터 어귀, 붉은 저녁빛이 성벽 위로 내려앉는 가운데 명칠이 진남루 쪽을 살피며 기다리고 있다.",
+     "dialogue": {
+      "bg": "ND_13_TOWN_HUICHEONHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:merchant:지물장수 명칠"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:merchant:지물장수 명칠",
+        "role_type": "npc",
+        "text": "해가 벌써 산등성이에 걸렸소. 진남루 문루 위 산바람이 여간 매섭지 않으니, 기름 등롱 챙겨 오셨으면 이리 건네주시구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "nod",
+         "follow_up": "명칠이 부싯돌을 꺼내 쥐고 기름 등롱을 기다린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "저녁노을이 번지는 희천 장터에서 부싯돌을 쥔 채 주인공을 맞이하는 지물장수 명칠"
+        },
+        "scene_desc": "희천현 치소 5일장이 파장 무렵을 맞아 하나둘 좌판을 접고 있다."
+       }
+      ]
+     },
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "들기름 먹인 종이를 튼튼히 바른 등롱으로 챙겨 왔습니다. 이 불빛이면 붉은 솔잎 표식도 바로 드러날 거예요.",
+        "hero_variants": {
+         "merchant": "바람이 아무리 세도 심지가 꺼지지 않는 튼튼한 기름 등롱이에요. 명칠 어른 닥종이 결까지 또렷이 비출 겁니다.",
+         "eosa": "진남루 위 어둠을 걷어 낼 기름 등롱을 가져왔소. 이제 속임수가 숨을 그늘은 없을 것이오.",
+         "dosa": "대나무 살에 기름종이 짱짱하게 바른 놈으로 골라 왔네. 이 불빛을 삿갓 코앞에 딱 들이대 보세!"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "주인공이 기름 등롱을 두 손으로 명칠에게 건넨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 들기름 종이를 바른 기름 등롱을 명칠에게 건네는 장면"
+        },
+        "scene_desc": "희천 장터 어귀, 기름 등롱 종이 결이 저녁빛을 받아 은은히 비친다."
+       }
+      ],
+      "on_complete": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:merchant:지물장수 명칠",
+        "role_type": "npc",
+        "text": "허허, 심지에 불을 붙여 흔들어 봐도 끄떡없구만! 이제 해 질 녘에 맞춰 남쪽 희천 읍성 진남루로 올라가 그 삿갓을 홀딱 벗겨 버립시다!",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "quest_done",
+         "anim": "strike_pose",
+         "follow_up": "명칠이 불을 밝힌 기름 등롱을 들어 보이고 남쪽 진남루로 앞장선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "따뜻한 불빛이 켜진 기름 등롱을 높이 들고 진남루 방향으로 발걸음을 옮기는 명칠과 주인공"
+        },
+        "scene_desc": "희천현 치소에서 남쪽 희천 읍성 진남루로 이어지는 성안 길에 어스름이 내린다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_SCENIC_HUICHEONEUPSEONGJINNAMRU",
+     "action": "battle",
+     "who": "enemy:en_majeok_black",
+     "waves": [
+      [
+       "en_majeok",
+       "en_majeok"
+      ],
+      [
+       "en_majeok_black",
+       "en_majeok"
+      ]
+     ],
+     "text": "희천 읍성 진남루 돌계단 아래에서 삿갓 사내의 마지막 거래를 지키려 길을 막아선 북방 마적 패거리를 물리친다.",
+     "scene_desc": "청천강 상류 산골 바람이 스치는 희천 읍성 진남루 돌계단 앞. 높은 문루 처마 아래서 희미한 촛불이 흔들리는 사이, 북방 마적 패거리가 계단을 막아섰다.",
+     "dialogue": {
+      "bg": "ND_13_SCENIC_HUICHEONEUPSEONGJINNAMRU",
+      "cast": [
+       "hero",
+       "enemy:en_majeok_black"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "저녁 그림자가 내려앉은 희천 읍성 진남루 돌계단 아래에 닿았다. 높은 문루 처마 밑에서 검은 나무 상자를 펼친 삿갓 사내가 웅성거리는 사이, 검은 깃발 띠를 두른 북방 마적 패거리가 계단을 가로막고 섰다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "gasp",
+         "follow_up": "문루 위쪽 촛불 옆으로 삿갓 그림자가 황급히 움직인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "노을이 진 희천 읍성 진남루 돌계단 앞에서 검은 띠를 두른 북방 마적 패거리가 칼을 빼 들고 막아서는 긴박한 장면"
+        },
+        "scene_desc": "희천 읍성 남문 진남루 아래, 굵은 돌계단 양옆으로 성벽이 우뚝 솟아 있다."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_majeok_black",
+        "role_type": "boss",
+        "text": "거기 멈춰라! 오늘 해 질 녘 진남루 문루는 삿갓 영감이 삯을 톡톡히 치르고 막아 둔 자리다!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "북방 마적 우두머리가 환도를 비껴 들고 계단 위를 등진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "검은 깃발 띠를 두른 북방 마적이 진남루 계단 위에서 칼을 치켜드는 모습"
+        },
+        "scene_desc": "진남루 돌계단 초입, 산바람이 세차게 불어 횃불 불티가 흩날린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "돈 몇 푼에 가짜 글씨꾼 앞잡이 노릇이라니, 이 계단은 우리가 지나가야겠습니다!",
+        "hero_variants": {
+         "merchant": "속임수 장사를 칼로 감싸다니 어림없습니다. 명칠 어른과 피해 본 장꾼들을 위해서라도 뚫고 올라가겠습니다!",
+         "eosa": "고을 읍성 문루를 마적 떼가 틀어막고 불법을 감싸다니, 어서 칼을 내려놓거라!",
+         "dosa": "가짜 족자 한 상자 지키자고 북방 마적까지 불러 세웠구먼! 삯값도 못 건지게 시원하게 밀어 주지!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "battle_start",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 기름 등롱을 뒤편에 맡기고 계단 위 마적들에게 맞선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 희천 읍성 진남루 돌계단 아래서 마적 패거리에 맞서 자세를 잡는 장면"
+        },
+        "scene_desc": "성벽 아래 돌계단, 칼날이 저녁빛에 번뜩인다."
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_majeok_black",
+        "role_type": "boss",
+        "text": "칫, 삯 몇 냥 받자고 뼈 부러질 일은 없다! 삿갓 영감, 네 목은 네가 챙겨라! 튀어라!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "shake_head",
+         "follow_up": "기세가 꺾인 북방 마적들이 성벽 바깥 어둠 속으로 뿔뿔이 달아난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "패배한 북방 마적들이 희천 읍성 바깥 어둠 속으로 허둥지둥 도망치는 모습"
+        },
+        "scene_desc": "마적들이 흩어지자 진남루 돌계단이 활짝 열리고, 문루 위에서 상자 닫는 소리가 들린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "앞잡이들은 다 도망쳤어요. 문루 위 삿갓 사내가 달아나기 전에 어서 올라가요!",
+        "hero_variants": {
+         "merchant": "마적들이 빠졌으니 이제 도망칠 길도 없어요. 기름 등롱을 들고 진남루 문루 위로 올라가겠습니다!",
+         "eosa": "호위 패거리가 흩어졌소. 삿갓 사내가 상자를 챙겨 달아나기 전에 문루 위를 봉쇄하겠소!",
+         "dosa": "삯꾼들 줄행랑치는 속도가 바람보다 빠르구먼! 자, 기름 등롱 치켜들고 진남루 문루로 올라가 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_sword_sheathe",
+         "anim": "nod",
+         "follow_up": "기름 등롱을 집어 들고 진남루 2층 문루로 빠르게 뛰어오른다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 기름 등롱을 들고 진남루 돌계단을 올라 문루로 향하는 장면"
+        },
+        "scene_desc": "희천 읍성 진남루 계단 위, 문루 처마가 바로 눈앞에 다가온다."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "성문 계단이 좁아 밀리고 말았네요. 희천 장터 주막에서 숨을 고른 뒤 다시 오르겠습니다.",
+        "hero_variants": {
+         "merchant": "마적들 칼솜씨가 만만치 않았어요. 희천 장터에서 약과 식량을 추스른 뒤 다시 올라오겠습니다.",
+         "eosa": "좁은 돌계단에서 수세에 몰렸소. 전열을 가다듬고 다시 진남루를 뚫겠소.",
+         "dosa": "어이쿠, 산골 마적들 맷집이 제법이네! 숨 좀 돌리고 와서 계단 위로 단숨에 몰아붙여 주지."
+        },
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "희천현 치소 쪽으로 물러나 재정비한 뒤 다시 도전할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "숨을 고르며 희천 성안 쪽으로 물러나 전열을 추스르는 주인공"
+        },
+        "scene_desc": "진남루 성벽 아래, 저녁 산바람이 서늘하게 스친다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_SCENIC_HUICHEONEUPSEONGJINNAMRU",
+     "action": "minigame",
+     "minigame": "mg_idiom",
+     "who": "npc:traveler:삿갓 사내",
+     "text": "진남루 문루 위에서 기름 등롱으로 가짜 족자의 표식과 얼룩을 밝히고, 삿갓 사내가 허세로 적어 둔 엉터리 사자성어 글귀를 바로잡아 정체를 벗겨 낸다.",
+     "scene_desc": "희천 읍성 진남루 2층 문루 마루. 처마 아래 옛 시판이 걸려 있고, 기름 등롱 불빛이 검은 나무 상자와 궁지에 몰린 삿갓 사내를 환히 비춘다.",
+     "dialogue": {
+      "bg": "ND_13_SCENIC_HUICHEONEUPSEONGJINNAMRU",
+      "cast": [
+       "hero",
+       "npc:traveler:삿갓 사내"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "진남루 2층 문루 마루에 올라서자, 삿갓 사내가 검은 나무 상자 뚜껑을 황급히 닫으며 난간 쪽으로 물러섰다. 기름 등롱 불빛이 처마 아래 시판과 상자 위 족자들을 환히 비추었다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "바람에 흔들리던 촛불과 달리 기름 등롱 불빛이 마루 구석구석을 낱낱이 드러낸다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "희천 읍성 진남루 문루 위에서 기름 등롱 불빛 아래 검은 나무 상자를 감싸 안고 난간으로 물러서는 삿갓 사내"
+        },
+        "scene_desc": "진남루 문루 마루, 난간 너머로 어둑해진 청천강 상류 산자락이 내려다보인다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:삿갓 사내",
+        "role_type": "npc",
+        "text": "뭐요, 마적 놈들까지 뚫고 올라오다니! 이 상자 속 족자는 내가 옛 시판과 명필 글귀를 발로 뛰어 모은 진품이오. 함부로 손대지 마시오!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "shake_head",
+         "follow_up": "삿갓 사내가 챙을 더욱 깊게 눌러쓰며 검은 나무 상자를 발로 감춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "삿갓 챙을 깊게 눌러쓰고 나무 상자를 가리며 큰소리치는 삿갓 사내"
+        },
+        "scene_desc": "문루 마루 위, 상자 틈새로 먹 묻은 기름종이와 족자 끝이 삐져나와 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "기름 등롱을 바짝 들이대자 족자 귀퉁이에 안주 지물전의 붉은 솔잎 표식과 간장물·찻물 얼룩, 묘향산 노적봉에서 급히 문지른 기름종이 자국까지 고스란히 드러났다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "어둠 속에서는 안 보이던 얼룩과 표식이 환한 등롱 불빛 아래 선명하다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "기름 등롱 불빛에 비친 가짜 족자의 붉은 솔잎 표식과 누런 간장물 얼룩이 뚜렷이 드러나는 장면"
+        },
+        "scene_desc": "등롱 빛이 상자 위 펼쳐진 족자를 환하게 감싼다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숙천 관아에 남은 채원표 서생의 공초 사본입니다. 빚문서로 사람을 묶어 가짜 족자를 쓰게 한 일까지 낱낱이 적혀 있어요.",
+        "hero_variants": {
+         "merchant": "숙천 관아에서 받은 채원표 서생의 증언 문서예요. 안주 닥종이 외상부터 찻물 들인 가짜 족자 판로까지 다 밝혀졌습니다.",
+         "eosa": "이것은 숙천 관아에 기록된 채원표의 공초 사본이오. 빚문서로 대필을 강요하고 두 동강 난 도장을 찍어 판 전말이 다 드러났소.",
+         "dosa": "시치미 떼기엔 숙천 관아 공초 사본이 너무 꼼꼼하구먼! 빚문서로 서생 팔목 비틀어 가짜 족자 찍어 낸 일까지 쫙 적혀 있어."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 숙천 관아 직인이 찍힌 증언 문서를 등롱 불빛 앞으로 들어 올린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 기름 등롱 불빛 아래 숙천 관아 공초 사본을 삿갓 사내에게 들이미는 장면"
+        },
+        "scene_desc": "진남루 문루 위, 삿갓 사내의 어깨가 눈에 띄게 움찔한다.",
+        "req": {
+         "flag": "fl_pn1_a"
+        }
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:traveler:삿갓 사내",
+        "role_type": "npc",
+        "text": "흥, 채원표 그 녀석이 관아에 다 불어 버렸단 말이오? 종이 몇 장 들이민다고 내가 글자도 모르는 사기꾼이 되는 줄 아시오!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "shake_head",
+         "follow_up": "삿갓 사내가 당황을 감추려 목소리를 높이며 족자 여백을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "당황한 기색을 숨기려 거칠게 반박하며 족자 여백을 가리키는 삿갓 사내"
+        },
+        "scene_desc": "문루 마루에 팽팽한 긴장감이 흐른다.",
+        "req": {
+         "flag": "fl_pn1_a"
+        }
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:scholar:대필 서생 채원표",
+        "role_type": "npc",
+        "text": "그만 멈추시오. 대필할 사람이 빠지자 직접 묘향산까지 올라가 베껴 온 족자 꼴이 등롱 불빛 아래 다 드러났소. 이제 당신 빚문서에 끌려다니지 않겠소!",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "strike_pose",
+         "follow_up": "채원표가 마루 위로 걸어 올라와 삿갓 사내 정면에 똑바로 선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "채원표가 진남루 마루 위로 올라와 삿갓 사내와 당당히 마주 서서 꾸짖는 장면"
+        },
+        "scene_desc": "등롱 불빛이 마주 선 채원표와 삿갓 사내 사이를 가른다.",
+        "req": {
+         "flag": "fl_pn1_b"
+        }
+       },
+       {
+        "line_id": "ln_07",
+        "who": "npc:traveler:삿갓 사내",
+        "role_type": "npc",
+        "text": "채… 채 서생, 네가 어찌 희천까지 따라왔느냐! 허나 네 붓 없이도 내가 옛 글귀쯤은 다 읽고 쓸 줄 안다, 함부로 얕보지 마라!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "채원표를 본 삿갓 사내가 뒷걸음질 치다가 허세를 부리며 족자 여백을 짚는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "채원표의 등장을 보고 깜짝 놀라 뒷걸음질 치며 허세를 부리는 삿갓 사내"
+        },
+        "scene_desc": "삿갓 아래서 거친 숨소리가 새어 나온다.",
+        "req": {
+         "flag": "fl_pn1_b"
+        }
+       },
+       {
+        "line_id": "ln_08",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "삿갓 사내가 억지를 부리며 족자 끝줄에 직접 흉내 내 적은 사자성어 여백을 가리켰으나, 획도 뜻도 뒤죽박죽이었다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "page_turn",
+         "anim": "nod",
+         "follow_up": "엉터리로 섞어 적은 네 글자 성어들이 등롱 불빛 아래 또렷이 드러난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "등롱 불빛 아래 족자 여백에 삐뚤빼뚤 잘못 적힌 사자성어 글귀가 보이는 장면"
+        },
+        "scene_desc": "진남루 문루 마루, 산바람이 처마 끝을 스치며 지나간다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "정말 옛 시판 글씨를 아는 분이라면 족자 여백의 엉터리 글귀부터 맞혀 보시지요. 제가 바로잡아 보이겠습니다.",
+        "hero_variants": {
+         "merchant": "진품 족자라 우기시면서 여백에 적은 성어 뜻부터 어긋났네요. 등롱 불빛 아래서 바른 글귀로 바로잡아 보이겠습니다.",
+         "eosa": "옛 시판의 뜻을 아는 문인이라면 네 글자 성어 하나 틀릴 리 없소. 엉터리 글귀를 조목조목 바로잡아 거짓을 깨뜨리겠소.",
+         "dosa": "글귀쯤은 훤하다 큰소리치더니 획마다 엉터리구먼! 자, 네 글자 성어를 딱딱 바로잡아 코를 납작하게 해 주세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "등롱 불빛 아래 족자 여백에 잘못 적힌 사자성어를 바르게 맞혀 나간다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 족자 여백의 잘못된 글귀를 짚어 내며 침착하게 바로잡으려는 모습"
+        },
+        "scene_desc": "진남루 문루 위, 삿갓 사내가 마른침을 삼키며 주인공의 손끝을 바라본다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "족자 여백에 잘못 적힌 사자성어 네 글자씩을 차례로 바로잡아 짚어 내자, 삿갓 사내가 말문이 막혀 문루 바닥에 털썩 주저앉았다. 푹 눌러썼던 삿갓이 굴러떨어지며 햇볕에 그을린 초라한 얼굴이 드러났다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "gasp",
+         "follow_up": "마루 바닥을 데굴데굴 구른 대나무 삿갓이 진남루 기둥 아래 멈춰 선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "진남루 마루에 주저앉은 사내 곁으로 삿갓이 굴러떨어지고, 기름 등롱 불빛이 초라한 얼굴을 비추는 장면"
+        },
+        "scene_desc": "희천 읍성 진남루 문루 마루, 마침내 삿갓 사내의 맨얼굴이 드러났다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "글자 뜻도 헷갈려 적어 놓고 옛 명필 글씨라 우기셨군요. 이제 그 삿갓을 내려놓으세요.",
+        "hero_variants": {
+         "merchant": "끝까지 진품이라 우기셨지만 글자 뜻 앞에서 다 무너졌네요. 안주와 숙천, 희천에서 속인 일들을 이제 내려놓으세요.",
+         "eosa": "거짓은 빛과 이치 앞에서 오래 버티지 못하는 법이오. 삿갓을 벗었으니 이제 사실을 그대로 고하시오.",
+         "dosa": "허풍 치던 삿갓이 마루 바닥에 굴러떨어졌구먼. 자, 속임수 상자 뚜껑을 활짝 열어젖힐 차례요!"
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "주인공이 구른 삿갓 옆에 서서 사내를 내려다본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 주저앉은 사내 앞에서 단호하지만 차분한 눈빛으로 서 있는 모습"
+        },
+        "scene_desc": "진남루 처마 아래 풍경이 바람에 한 번 맑게 울린다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:삿갓 사내",
+        "role_type": "npc",
+        "text": "…다 들통났구려. 나무 상자도, 빚문서도 여기 다 있으니 차라리 내 말이나 한마디 들어 주시오.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "사내가 검은 나무 상자 뚜껑을 스스로 밀어 연다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "고개를 숙인 채 검은 나무 상자 뚜껑을 열어 보이는 사내의 모습"
+        },
+        "scene_desc": "열린 나무 상자 안에서 가짜 족자 뭉치와 접힌 빚문서가 드러난다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "등롱 불빛이 흔들려 글자를 잠깐 헷갈렸네요. 숨을 고르고 사자성어를 차분히 다시 맞혀 볼게요.",
+        "hero_variants": {
+         "merchant": "잠깐 글자가 겹쳐 보였네요. 등롱을 바르게 받쳐 두고 성어 뜻을 차근히 다시 따져 보겠습니다.",
+         "eosa": "서두르다 한 글자를 놓쳤구려. 마음을 가라앉히고 다시 네 글자를 바로잡겠소.",
+         "dosa": "아이쿠, 문루 바람에 등롱 불빛이 춤을 췄구먼! 숨 한 번 돌리고 다시 정확히 짚어 보세."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "기름 등롱을 마루에 단단히 내려놓고 다시 글귀를 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 기름 등롱을 마루에 바로 세우고 족자 글귀를 다시 들여다보는 장면"
+        },
+        "scene_desc": "진남루 문루 마루, 삿갓 사내가 아직 물러서지 못한 채 눈치를 살핀다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_SCENIC_HUICHEONEUPSEONGJINNAMRU",
+     "action": "choice",
+     "who": "npc:traveler:삿갓 사내",
+     "text": "희천 읍성 진남루에서 붙잡은 삿갓 사내의 사정을 듣고, 가짜 족자 상자와 채원표의 빚문서를 어떻게 마무리할지 고른다.",
+     "scene_desc": "붉은 저녁놀 뒤로 어스름이 깊어지는 희천 읍성 진남루 문루. 기름 등롱 불빛 아래 삿갓을 벗은 사내와 열린 나무 상자, 붉은 솔잎 표식 닥종이와 빚문서가 놓여 있다.",
+     "dialogue": {
+      "bg": "ND_13_SCENIC_HUICHEONEUPSEONGJINNAMRU",
+      "cast": [
+       "hero",
+       "npc:traveler:삿갓 사내"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "저녁놀이 희천 읍성 진남루 처마 끝을 붉게 물들였다. 계단을 뒤따라 올라온 명칠이 상자 속 붉은 솔잎 표식 닥종이를 확인하며 숨을 몰아쉬었고, 그 옆에 노적봉 기름종이와 채원표의 빚문서도 함께 놓여 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "처마 위 오래된 진남루 시판이 고요한 저녁바람을 맞고 서 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "저녁놀이 비치는 희천 읍성 진남루 문루 마루에 열린 나무 상자와 가짜 족자, 빚문서가 놓여 있는 장면"
+        },
+        "scene_desc": "희천 읍성 진남루 2층 마루, 기름 등롱 불빛이 사람들 얼굴을 부드럽게 비춘다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:삿갓 사내",
+        "role_type": "npc",
+        "text": "…어릴 적 서당 문턱도 못 밟고 자라, 장터에서 글 한 줄 못 읽는다고 괄시받고 품삯 장부까지 번번이 속아 살았소. 남의 시판 글씨만 그럴듯하게 본떠도 양반들이 고개를 숙이며 돈을 꺼내니, 그 설움 끝에 눈이 멀어 여기까지 온 거요.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "사내가 먹물이 검게 밴 거친 손바닥을 내려다보며 낮게 한숨을 내쉰다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "먹물 묻은 거친 손을 내려다보며 쓸쓸히 지난 설움을 털어놓는 삿갓 벗은 사내"
+        },
+        "scene_desc": "문루 마루에 잠깐 무거운 침묵이 흐른다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:삿갓 사내",
+        "role_type": "npc",
+        "text": "안주 지물전 외상도, 숙천 서생 빚문서로 목줄을 죈 것도 다 내 못난 욕심 탓이오. 이제 달아나지 않을 테니 처분대로 따르겠소.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "사내가 빚문서와 나무 상자 열쇠를 마루 앞으로 밀어 놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "빚문서와 상자 열쇠를 마루 앞으로 밀어 놓고 고개를 숙이는 사내"
+        },
+        "scene_desc": "등롱 불빛 아래 접힌 빚문서가 바람에 살짝 들썩인다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:merchant:지물장수 명칠",
+        "role_type": "npc",
+        "text": "글씨 못 써 설움 받았다고 남의 닥종이 석 장에 송연먹 두 자루를 떼먹고 붉은 솔잎 표식에 먹칠을 허나? 숙천 관아 공초 사본도 여기 있으니, 이제 어찌 매듭지을지 정하시오!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "shake_head",
+         "follow_up": "명칠이 붉은 솔잎 표식이 찍힌 닥종이 뭉치와 숙천 공초 사본을 나란히 쥔다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "명칠이 안주 닥종이 뭉치와 숙천 관아 공초 사본을 들어 보이며 단호하게 말하는 모습"
+        },
+        "scene_desc": "명칠의 눈빛에 억울함을 풀어낸 안도와 단호함이 함께 서려 있다.",
+        "req": {
+         "flag": "fl_pn1_a"
+        }
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "안주에서 순천, 숙천, 묘향산까지 이어진 가짜 글씨 소동도 여기까지네요. 명칠 어른의 누명과 숙천 증언 문서까지 깔끔히 갈무리하겠습니다.",
+        "hero_variants": {
+         "merchant": "안주 장터에서 시작된 가짜 족자 소동이 여기서 끝을 맺네요. 명칠 어른의 신용도 되찾고 상자 속 물건도 바르게 정리하겠습니다.",
+         "eosa": "안주·순천·숙천·묘향산을 거쳐 드디어 희천 진남루에서 우두머리를 잡았소. 숙천 공초 사본과 현장 상자를 바탕으로 처분을 내리겠소.",
+         "dosa": "돌고 돌아 여기 희천 진남루 처마 밑에서 딱 잡혔구먼! 명칠 영감 외상도 털고, 이 헛된 족자 판을 깔끔히 접어 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "숙천에서 폭로한 갈래와 지금까지 쌓은 지식·성향에 따라 결말과 덤 보상이 갈린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "진남루 처마 아래서 명칠과 삿갓 사내를 번갈아 보며 결정을 내리는 주인공"
+        },
+        "scene_desc": "희천 읍성 진남루 문루 위, 별빛이 산맥 위로 하나둘 떠오른다.",
+        "req": {
+         "flag": "fl_pn1_a"
+        }
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:scholar:대필 서생 채원표",
+        "role_type": "npc",
+        "text": "글씨 못 써 받은 설움은 딱하오만, 그렇다고 남의 빚문서를 쥐고 가짜 붓을 들게 한 일까지 덮을 수는 없소. 명칠 어른의 외상 종잇값부터 가리고, 이 빚문서도 여기서 끝내야 하오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "채원표가 마루 위의 빚문서를 집어 들며 단호하면서도 차분히 말한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "채원표가 마루 위의 빚문서를 집어 들고 삿갓 벗은 사내를 똑바로 바라보는 장면"
+        },
+        "scene_desc": "뒤편에 선 명칠도 고개를 끄덕이며 자기 닥종이 묶음을 챙긴다.",
+        "req": {
+         "flag": "fl_pn1_b"
+        }
+       },
+       {
+        "line_id": "ln_07",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "명칠 어른의 종잇값도 가려 내고 채원표 서생의 빚문서도 되찾았네요. 이제 진남루에서 마지막 매듭을 짓겠습니다.",
+        "hero_variants": {
+         "merchant": "명칠 어른의 붉은 솔잎 닥종이도 제자리를 찾았고, 채원표 서생도 빚문서에서 풀려났어요. 이제 모두에게 가장 바른 결말을 고르겠습니다.",
+         "eosa": "명칠의 손해와 채원표의 강압 빚문서가 한자리에서 풀렸소. 희천 진남루의 이름에 부끄럽지 않게 처분을 정하겠소.",
+         "dosa": "명칠 영감 종이도 찾고 채 서생 목줄도 끊었으니 속이 다 후련하구먼! 자, 이 삿갓 사내를 어찌 매듭지을지 정해 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "채원표를 거두어 준 갈래와 지금까지 쌓은 지식·성향에 따라 결말과 덤 보상이 갈린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "진남루 문루 위에서 채원표와 삿갓 벗은 사내 사이에서 결정을 내리는 주인공"
+        },
+        "scene_desc": "희천 읍성 진남루 문루 위, 산바람 속에 맑은 밤공기가 내려앉는다.",
+        "req": {
+         "flag": "fl_pn1_b"
+        }
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "a_gwana_verdict",
+       "text": "〔숙천 폭로의 결말〕 채원표의 숙천 관아 증언 문서와 가짜 족자 상자를 희천 관아에 함께 넘겨, 안주·숙천·희천 세 고을의 가짜 글씨 장사를 법대로 끝맺는다",
+       "req": {
+        "flag": "fl_pn1_a"
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_4",
+         "fl_pn1_4_a_verdict"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "yu": 35,
+         "sa": 25
+        },
+        "give": {
+         "gift_najeon_box": 1
+        },
+        "note": "숙천 관아의 채원표 공초 사본과 가짜 족자 상자를 희천 관아에 넘겨 가짜 글씨 장사를 법대로 매듭지었다. 누명을 벗은 명칠과 고을 선비가 감사의 뜻으로 나전칠기 패물함을 전했다."
+       }
+      },
+      {
+       "id": "b_chaewonpyo_reclaim",
+       "text": "〔거둔 인연의 결말〕 채원표의 빚문서를 그 자리에서 찢어 없애고, 진남루 처마 아래에서 채원표가 제 이름으로 새 시판 초본을 써 명칠의 닥종이 명예를 되살린다",
+       "req": {
+        "flag": "fl_pn1_b"
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_4",
+         "fl_pn1_4_b_reclaim"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "ye": 40,
+         "sa": 20
+        },
+        "give": {
+         "gift_oiled_umbrella": 1,
+         "sp_haeju_songyeonmuk": 1
+        },
+        "note": "채원표의 빚문서를 찢고 진남루 아래서 제 이름으로 당당히 새 필사본을 썼다. 명칠과 채원표가 고마움을 담아 지우산과 해주 송연먹을 건넸다."
+       }
+      },
+      {
+       "id": "gong_restore_signboard",
+       "text": "〔공 지식 2〕 가짜 족자에 쓰려던 먹과 옻칠 재료를 거두어 진남루 처마 시판의 낡은 나무결을 손질하고, 가짜 판별법과 목판 짜임새를 기록으로 남긴다",
+       "req": {
+        "knowledge": {
+         "gong": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_4",
+         "fl_pn1_4_gong"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "gong": 45,
+         "sa": 15
+        },
+        "give": {
+         "mat_lacquer": 2,
+         "mat_ginkgo": 1
+        },
+        "note": "비바람에 낡은 진남루 처마 시판의 나무결을 손질하고 목판 짜임새를 기록했다. 고을 장인이 감사하다며 옻칠과 은행나무 판재를 건넸다."
+       }
+      },
+      {
+       "id": "jabi_teach_letters",
+       "text": "〔자비 성향 3〕 삿갓 사내가 명칠과 피해자들에게 손해를 갚게 하되, 글씨 설움을 딛고 제 이름 석 자부터 배울 수 있게 희천 향교 곁 훈장에게 연줄을 놓아준다",
+       "req": {
+        "value": {
+         "jabi": 3
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_4",
+         "fl_pn1_4_jabi"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "bul": 25,
+         "yu": 25
+        },
+        "give": {
+         "gift_silk_knot": 1,
+         "herb_pyeongnam_doraji": 2
+        },
+        "note": "삿갓 사내가 피해 변제를 치르며 새 삶을 살도록 글방 연줄을 놓아 주었다. 명칠이 속 깊은 처사라며 오색 비단 매듭 노리개와 평남 산길경을 챙겨 주었다."
+       }
+      },
+      {
+       "id": "sang_settle_ledger",
+       "text": "〔상업 계통 · 상인 / 상 지식 3 / 상업 동료〕 나무 상자 속 물건과 장부를 셈해 안주 명칠과 숙천 기탁의 외상 손해를 즉석에서 메우고, 붉은 솔잎 표식을 안주 정품 증표로 띄운다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_merchant"
+         },
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_pn1_4",
+         "fl_pn1_4_sang"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "sang": 45,
+         "sa": 15
+        },
+        "give": {
+         "sp_pyeongyang_chilgi": 1,
+         "mat_songyeon": 2
+        },
+        "note": "상자 속 물건을 셈해 명칠과 기탁의 외상을 깔끔히 정리하고 안주 붉은 솔잎 표식의 신용을 되살렸다. 명칠이 평양 칠기와 송연을 답례로 건넸다."
+       }
+      },
+      {
+       "id": "hand_over_plain",
+       "text": "가짜 족자 상자와 빚문서를 모두 거두어 희천 읍성 군졸에게 넘기고, 저녁놀 내리는 진남루를 뒤로한 채 길을 나선다",
+       "effects": {
+        "flag": [
+         "fl_pn1_4",
+         "fl_pn1_4_plain"
+        ],
+        "value": {
+         "jayu": 1
+        },
+        "reputation": 20,
+        "knowledge_xp": {
+         "sa": 20
+        },
+        "note": "가짜 족자 상자와 빚문서를 희천 읍성 군졸에게 넘기고 진남루를 나섰다. 안주에서 시작된 가짜 글씨 소동이 막을 내렸다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "희천현 치소 장터에 가짜 시판 족자 소문이 퍼지자 읍성 군졸들이 진남루를 수색해 삿갓 사내의 나무 상자를 압수했고, 명칠의 붉은 솔잎 표식 닥종이도 주인을 찾아 돌아갔다."
+   },
+   "codex": "청천강 상류 산골 읍치 희천을 지키던 희천 읍성의 남문 문루 진남루. 안주·순천·숙천·묘향산을 떠돌던 가짜 시판 글씨 장사의 우두머리 삿갓 사내가 이곳 처마 밑에서 붙잡히며 소동이 끝났다.",
+   "reward": {
+    "item": "rec_her_n329",
+    "knowledge_xp": {
+     "sa": 30,
+     "ye": 25
+    }
+   }
+  }
+ ],
+ "notes": [
+  "[확인필요] 순천 자산산성 고려 마애불(her_n310)의 상세 조성 연대·암자 실명·문양 세부 기록은 01_heritage.json 설명에 없으므로 연도·특정 역사 인물을 단정하지 않고 '고려 시대 마애불'과 가상 인물(자산성 암자 승려 법진, 지물장수 명칠)로 구성함. lore는 '창작'으로 지정함.",
+  "[연작 씨앗] 2편(숙천 열파정 시판)으로 이어지는 단서로 '쪼개진 회양목 도장 반쪽', '붉은 솔잎 표식이 찍힌 안주 묵은 닥종이', '다음 본은 숙천 열파정 시판 셋째 줄 — 비 오기 전 떼어낼 것' 쪽지 및 fl_pn1_1 + 선택지별 분기 플래그(fl_pn1_stroke_guide / fl_pn1_stone_cleaned / fl_pn1_public_warning / fl_pn1_paper_trail / fl_pn1_direct_chase)를 심음.",
+  "[규격 확인] 2등급 4단계(talk→battle→minigame→choice), 유산 노드 ND_13_TOWN_SUNCHEON 종료, 모든 선택지 effects.flag에 fl_pn1_1 포함, reward에 금액 미기재, NPC 역할은 허용 목록(merchant, monk)만 사용, 이미 쓴 인물 이름과 중복 없음, 28_audio.json 및 SFX_ALIAS에 존재하는 효과음만 사용함.",
+  "[확인필요] 고증: 《신증동국여지승람》 제55권 평안도 편 등 역사 문헌에서는 열파정(閱波亭)이 평안도 강동현 서강(대동강) 동쪽 언덕의 누정으로 기록되어 있으나, 게임 데이터(01_heritage.json her_n313 및 regions.json ND_13_STATION_SUKCHEONCHAM·ND_13_SCENIC_SUKCHEONYEOLPAJEONGSIPAN)에서는 '숙천 열파정 시판'으로 숙천 일대에 배치되어 있음. 게임 설정을 충실히 따르되 창건 연대나 특정 창건자(예: 송연)를 숙천으로 단정하지 않고 평양~안주 길목 물가 정자의 시판으로만 서술함.",
+  "[가정·연계] 1편(ev_her_n310)의 안주목 지물장수 명칠·삿갓 사내·쪼개진 도장 반쪽·숙천 열파정 쪽지를 이어받아, 닷새 전 숙천참 뒤채에서 가짜 낙관 찍기를 거부하다 실랑이 끝에 대추나무 도장이 두 동강 났고 한쪽을 삿갓 사내가 챙겨 자산산성에 흘린 것으로 시계열을 맞춤. 3편(묘향산 상원암 노적봉 마애비)으로 이어질 복선으로 삿갓 사내가 묘향산 상원암 노적봉 쪽으로 올라갔다는 단서를 배치함.",
+  "[구조·미니게임] 1편(talk→battle→minigame[mg_takbon]→choice)과 구조·소재가 겹치지 않게 2편은 전투 없는 추적·대면 구성(talk[숙천]→talk[숙천참]→minigame[mg_hanji_sliding, 숙천 열파정 시판]→choice[숙천 열파정 시판]) 4단계로 설계함.",
+  "[갈래·선택지] 4단계 6개 선택지 모두 effects.flag에 fl_pn1_2를 포함하고, 앞의 길(가짜를 폭로) 3개에는 fl_pn1_a, 뒤의 길(쓴 사람을 거둔다) 3개에는 fl_pn1_b를 함께 부여함. 조건 없는 기본 선택지(shelter_default_release)는 fl_pn1_b이며 보상이 가장 작음. 특정 지식 2개(sa 2, ye 2), 가치관 누적 1개(jabi 2), 혼합 any 2개(cls_eosa/yu, cls_merchant/sang), 기본 1개로 구성하고 6개 가치관(wonchik·tamgu·silri·jayu·jabi·uiri)이 겹치지 않게 배분함.",
+  "[실제 확인한 ID] 유산 her_n313, 보상 eq_her_n313(《숙천 열파정 시판》 필사본), 노드 ND_13_TOWN_SUKCHEON·ND_13_STATION_SUKCHEONCHAM·ND_13_SCENIC_SUKCHEONYEOLPAJEONGSIPAN, 미니게임 mg_hanji_sliding, 물품 gift_bamboo_fan·mat_mulberry·mat_songyeon·mat_oil_paper·mat_ginkgo·gift_inkstone·gift_sesame_dasik·herb_pyeongnam_doraji, 효과음은 28_audio.json·SFX_ALIAS 등록 키만 사용, NPC 역할 merchant·innkeeper·scholar, 신규 인물명 붓장수 기탁·숙천참 주모 연실·대필 서생 채원표(기사용 인물 목록과 중복 없음).",
+  "비문 내용 미단정: 유산 설명에 노적봉 마애비의 구체적 비문·연대가 없으므로 소암 스님 대사에서 '세월에 닳아 함부로 단정하기 어렵다'고 처리하고 내용을 지어내지 않음.",
+  "앞 편 갈래(fl_pn1_a / fl_pn1_b) 반영: 1단계(향산역)와 3단계(노적봉 마애비) 대사에 req.flag 조건 줄을 배치해 폭로(a: 숙천 관아 채원표 진술)와 거둠(b: 채원표의 편지)이 자연스럽게 갈리도록 구성함.",
+  "다음 편(4/4편 희천 읍성 진남루) 연결: 삿갓 사내는 잡지 않고 희천 읍성 진남루 쪽지 단서만 남겼으며, 4단계 모든 선택지 effects.flag에 fl_pn1_3과 선택별 세부 플래그(fl_pn1_3_brush / fl_pn1_3_trail / fl_pn1_3_mercy / fl_pn1_3_seon / fl_pn1_3_basic)를 함께 기록함.",
+  "[확인필요] 희천 읍성 진남루(her_n329)의 구체적 창건·중수 연대나 처마 시판의 실제 작자·시구는 01_heritage.json 설명에 없으므로 연도·특정 인물을 단정하지 않고 '청천강 상류 읍치 희천 읍성의 남문 문루'와 창작 사건(lore: '창작')으로 구성함.",
+  "[연계·회수] 1편(ev_her_n310)의 안주목 지물장수 명칠·붉은 솔잎 표식 닥종이 석 장·송연먹 두 자루 외상·간장물 얼룩, 2편(ev_her_n313)의 숙천 붓장수 기탁·찻물 얼룩·대필 서생 채원표·빚문서·갈래(fl_pn1_a 폭로 / fl_pn1_b 거둠), 3편(ev_her_n334)의 묘향산 상원암 노적봉 기름종이·검은 나무 상자·'희천 읍성 진남루, 장날 해 질 녘' 쪽지를 모두 이어받아 삿갓 사내를 붙잡고 글씨를 못 써 설움 받던 사정까지 회수함.",
+  "[갈래 회수 구조] DialogueSystem.from_stage()가 stage.dialogue.lines 의 줄별 req 를 거르므로(play_situational 은 미필터), fl_pn1_a(숙천 관아 채원표 공초 사본) 6줄과 fl_pn1_b(대필 서생 채원표 직접 등장) 6줄을 1단계(희천현 치소)·4단계(진남루 미니게임)·5단계(진남루 선택지)의 dialogue.lines 에 배치함. 또한 DialogueView.gd 의 3인 초상 슬라이스(cast.slice(0, 3))를 고려해 각 장면의 조건 분기별 발화 인원이 최대 3명을 넘지 않도록 구성하고, 채원표는 cast 에 고정하지 않아 fl_pn1_a 갈래에서 초상이 잘못 노출되지 않게 함.",
+  "[deliver 수급성 확인] 2단계 deliver 물품 item_oil_lantern(기름 등롱, 05_materials.json, tier 1, 14냥)은 ShopSupply.gd 규칙상 산지 제한이 없는 1등급 item_* 소모품이므로 MAP_13 대도시(ND_13_CITY_PYEONGYANGBU 평양부 · ND_13_CITY_ANJUMOK 안주목) 장터에서 신분 제한 없이 상시 구매 가능하며, bk_tool_gongbang(12공방 칠기서) 제작 및 3편(ev_her_n334) 도사/선도 선택지 보상으로도 획득 가능함.",
+  "[규격·밸런스 확인] 3등급 5단계(talk→deliver[item_oil_lantern×1]→battle[en_majeok×2 / en_majeok_black+en_majeok]→minigame[mg_idiom]→choice), 유산 노드 ND_13_SCENIC_HUICHEONEUPSEONGJINNAMRU 종료, 선택지 6개 모두 effects.flag 에 fl_pn1_4 포함(갈래별 덤 보상 fl_pn1_a·fl_pn1_b 각 1개 + 특정 지식 gong:2 + 3등급 가치관 누적 jabi:3 + 직업·지식·동료 혼합 any[cls_merchant/sang:3/kin:sang] + 조건 없는 기본 선택지 1개, 6대 가치관 wonchik·uiri·tamgu·jabi·silri·jayu 중복 없이 배분). reward 에는 rec_her_n329 와 소량 knowledge_xp 만 기재(엽전 미기재). NPC 역할은 허용 목록(merchant, scholar, traveler)만 사용, 28_audio.json·SFX_ALIAS 등록 효과음만 사용, hanja_to_easy_korean 금지어 미사용."
+ ]
+}
