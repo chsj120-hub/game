@@ -1,0 +1,2352 @@
+{
+ "events": [
+  {
+   "id": "ev_her_231",
+   "name": "창원 조창 앞 장승과 묵직한 쇠짐",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_10_TOWN_GIMHAE",
+     "action": "talk",
+     "who": "npc:traveler:짐꾼 윤석구",
+     "text": "김해 장터 어귀에서 마산포 조창 뱃짐을 나르다 허리를 삐끗한 짐꾼 윤석구의 사연을 듣는다.",
+     "scene_desc": "김해 장터 어귀 돌담 아래, 빈 지게를 내려놓은 짐꾼 윤석구가 허리를 두드리며 툴툴거리고 있다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_GIMHAE",
+      "cast": [
+       "hero",
+       "npc:traveler:짐꾼 윤석구"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:traveler:짐꾼 윤석구",
+        "role_type": "npc",
+        "text": "아이고, 나그네 보소! 통영 나전칠기함이라기에 가벼운 줄 알고 지고 갔다가, 궤짝 무게에 내 주먹밥만 빈대떡이 되었구려.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "윤석구가 허리를 톡톡 두드리며 납작해진 밥보자기를 흔들어 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "김해 장터 어귀에서 지게 옆에 앉은 짐꾼이 허리를 두드리며 납작해진 주먹밥 보자기를 들고 투덜거리는 모습"
+        },
+        "scene_desc": "김해 장터 어귀, 아침 햇살 아래 짐꾼과 장꾼들이 숨을 돌리며 오간다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "옻칠 나무 상자가 그렇게나 무거울 리가 없는데요? 안에 다른 물건이 들었나요?",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "gasp",
+         "follow_up": "주인공이 윤석구 곁으로 다가가 사정을 묻는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 의아한 표정으로 짐꾼에게 다가서며 이야기를 듣는 장면"
+        },
+        "scene_desc": "김해 장터 돌담 앞, 주인공이 짐꾼의 지게를 살펴보며 묻는다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:짐꾼 윤석구",
+        "role_type": "npc",
+        "text": "그러게 말이오! 세금 쌀 실어 보내는 마산포 조창 앞 장승 밑에서 넘어졌는데, 상자 속에서 쇠 부딪치는 소리가 댕그랑 나더구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_heavy_breath",
+         "anim": "shake_head",
+         "follow_up": "윤석구가 목소리를 낮추고 두 손으로 무거운 궤짝 크기를 그려 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "짐꾼이 두 손으로 큰 궤짝 모양을 지으며 심각한 표정으로 속삭이는 모습"
+        },
+        "scene_desc": "장터 한켠, 지나가는 장꾼들의 눈치를 보며 윤석구가 말을 잇는다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:traveler:짐꾼 윤석구",
+        "role_type": "npc",
+        "text": "동래 토기 재현품 상자마다 그러니 영 수상하오. 창원도호부 치소로 가는 길이면 조창 앞 장승 쪽을 단디 살펴보소.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "윤석구가 서쪽 창원도호부 치소로 이어지는 큰길을 손짓한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "짐꾼이 서쪽 창원 고을로 향하는 황톳길을 가리키며 당부하는 풍경"
+        },
+        "scene_desc": "김해 장터 서쪽 갈림길, 창원도호부 치소로 넘어가는 고갯길이 트여 있다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "칠기함 궤짝에서 쇠 소리가 났다니 이상하군요. 창원도호부 치소로 넘어가 직접 확인해야겠어요.",
+        "hero_variants": {
+         "merchant": "칠기함과 토기 상자 무게가 어긋나면 장사꾼 신용이 무너집니다. 창원도호부 치소로 가서 뱃짐 사정을 알아봐야겠어요.",
+         "eosa": "세금 쌀을 모으는 조창 뱃짐에 수상한 물건이 섞였다니 예사 일이 아니오. 곧 창원도호부 치소로 가겠소.",
+         "dosa": "바닷바람 맞는 장승 앞에서 쇠 소리가 울렸다? 옛 물건 냄새가 솔솔 나는군. 창원도호부 치소로 슬슬 넘어가 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "주인공이 창원도호부 치소 어귀의 마산포 조창을 향해 발걸음을 옮긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 결심한 얼굴로 창원도호부 치소 쪽 길을 향해 출발하는 모습"
+        },
+        "scene_desc": "김해 서쪽 길목, 바닷바람이 솔솔 불어오는 고갯길 너머로 창원 땅이 이어진다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_CHANGWONDOHOBUCHISO",
+     "action": "talk",
+     "who": "npc:fisher:조창 일꾼 문배근",
+     "text": "창원도호부 치소 어귀 장승과 서낭당 앞에서 조창 일꾼 문배근과 함께 깨진 궤짝의 흔적을 살핀다.",
+     "scene_desc": "창원도호부 치소 어귀, 마산포 조창으로 내려가는 길목에 선 장승과 돌무더기 서낭당 앞에 부서진 나무 궤짝 조각과 왕겨가 흩어져 있다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_CHANGWONDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:fisher:조창 일꾼 문배근"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "창원도호부 치소 어귀, 마산포 바다 내음이 스미는 장승과 서낭당 앞에 부서진 나무 궤짝과 왕겨가 흩어져 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wave_soft",
+         "anim": "nod",
+         "follow_up": "장승 발치에는 급히 쓸어 담은 듯한 짚부스러기가 바람에 날리고 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "마산포 바다가 멀리 보이는 창원도호부 치소 어귀의 나무 장승과 서낭당, 그 앞에 흩어진 부서진 궤짝과 왕겨 풍경"
+        },
+        "scene_desc": "창원도호부 치소 어귀, 짠 바닷바람이 장승과 서낭당의 오색 천을 흔든다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:fisher:조창 일꾼 문배근",
+        "role_type": "npc",
+        "text": "아이고, 길손 양반. 거기 짚더미 밟지 마시오. 어제 저녁 궤짝이 부서지면서 묵직한 게 굴러떨어져 한바탕 난리가 났소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "shake_head",
+         "follow_up": "새끼줄을 허리에 찬 조창 일꾼 문배근이 나무 조각을 주워 담으며 고개를 젓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "소매를 걷은 조창 일꾼이 장승 앞에서 부서진 나무판자를 치우며 길손에게 손짓하는 모습"
+        },
+        "scene_desc": "서낭당 앞 마당, 문배근이 흩어진 왕겨를 빗자루로 쓸어 모으고 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "윤석구라는 짐꾼한테 들었어요. 통영 나전칠기함이라던 궤짝에서 쇠 소리가 났다던데요?",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "주인공이 깨진 나무판자 틈을 눈여겨보며 묻는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 장승 아래 흩어진 궤짝 잔해를 살피며 조창 일꾼에게 말을 거는 장면"
+        },
+        "scene_desc": "장승 곁, 깨진 궤짝 판자 안쪽에 묵직한 것에 긁힌 자국이 선명하다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:fisher:조창 일꾼 문배근",
+        "role_type": "npc",
+        "text": "그 양반 입도 참 빠르구려. 나전칠기함은 위칸뿐이었고, 밑바닥 짚과 왕겨 속에 푸른 녹 슨 옛 쇠붙이가 숨겨져 있었소.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "문배근이 빗자루를 세워 들고 혀를 끌끌 찬다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "조창 일꾼이 놀랐던 어젯밤 일을 떠올리며 두 손을 벌려 설명하는 모습"
+        },
+        "scene_desc": "창원도호부 치소 어귀, 아래쪽 마산포 선창에서 뱃사람들의 구령 소리가 들려온다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:fisher:조창 일꾼 문배근",
+        "role_type": "npc",
+        "text": "그걸 보자마자 뱃짐 주인이 얼굴이 하얘져서는, 깨진 상자를 통째로 배에 싣고 썰물 타고 서둘러 떠나 버렸소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "문배근이 텅 빈 마산포 포구 앞바다를 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "조창 일꾼이 배가 빠져나간 마산포 바다 쪽을 걱정스레 가리키는 장면"
+        },
+        "scene_desc": "서낭당 너머로 썰물이 빠진 마산포 포구와 뱃길이 한눈에 내려다보인다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "배가 벌써 떠났다고요? 그럼 여기 장승 아래에는 남은 게 아무것도 없나요?",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "gasp",
+         "follow_up": "주인공이 장승 밑동과 서낭당 돌틈 쪽으로 몸을 낮춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 아쉬운 표정으로 장승 발치와 서낭당 돌무더기 사이를 살피는 모습"
+        },
+        "scene_desc": "장승과 서낭당 사이 그늘진 돌틈에 왕겨 부스러기가 수북이 밀려 들어가 있다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_CHANGWONDOHOBUCHISO",
+     "action": "talk",
+     "who": "npc:fisher:조창 일꾼 문배근",
+     "text": "장승 밑 돌틈에서 굴러 들어간 옛 청동 조각을 찾아내고, 쇠붙이가 실려 온 봉림산 옛 절터 단서를 듣는다.",
+     "scene_desc": "창원도호부 치소 어귀 장승 앞, 햇살이 비친 서낭당 돌틈에서 푸른빛을 띤 옛 청동 조각이 드러난다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_CHANGWONDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:fisher:조창 일꾼 문배근",
+       "npc:traveler:짐꾼 윤석구"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "서낭당 돌무더기와 장승 밑동 사이를 살피자, 왕겨에 반쯤 파묻힌 손바닥만 한 푸른빛 청동 조각 하나가 모습을 드러냈다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "두툼한 청동 조각의 꺾인 모서리에는 세월에 닳은 무늬가 남아 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "서낭당 돌틈의 왕겨 속에서 푸른 녹이 슨 옛 청동 조각이 드러난 장면을 가까이 비춘 그림"
+        },
+        "scene_desc": "장승 밑동 곁, 먼지를 털어 낸 청동 조각이 아침 햇살을 받아 은은하게 빛난다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:짐꾼 윤석구",
+        "role_type": "npc",
+        "text": "어허, 어제 굴러떨어진 놈이 거기 숨어 있었구려! 장승 영감이 도둑놈 짐은 못 보내겠다 붙잡아 둔 모양이오.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "strike_pose",
+         "follow_up": "품삯을 받으러 마산포에 다시 들른 윤석구가 지게 작대기를 짚고 다가와 껄껄 웃는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지게 작대기를 짚고 다가온 짐꾼이 장승을 올려다보며 익살맞게 웃는 모습"
+        },
+        "scene_desc": "장승 앞, 뒤늦게 쫓아온 윤석구가 땀을 닦으며 호탕하게 웃는다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:fisher:조창 일꾼 문배근",
+        "role_type": "npc",
+        "text": "가만 보소, 이 청동 테두리에 옛 무늬가 새겨져 있소. 틈새마다 붉은 산흙이랑 마른 솔잎이 끼어 있구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "문배근이 청동 조각을 이리저리 돌려 보며 손끝에 묻은 붉은 흙을 털어 낸다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "조창 일꾼이 손바닥에 올린 청동 조각의 낡은 무늬와 붉은 산흙을 자세히 살피는 장면"
+        },
+        "scene_desc": "서낭당 돌담 앞, 세 사람이 청동 조각을 중심으로 바짝 모여 선다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:fisher:조창 일꾼 문배근",
+        "role_type": "npc",
+        "text": "며칠 전 새벽에 이 궤짝을 실어 온 달구지가 봉림산 옛 절터 쪽에서 내려왔소. 오래된 탑비 근처에서 쇠붙이를 캐낸 듯하오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "문배근이 고을 북쪽 봉림산 능선을 가리키며 눈살을 찌푸린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "조창 일꾼이 창원 고을 뒤편으로 솟은 봉림산 자락을 가리키며 진지하게 말하는 모습"
+        },
+        "scene_desc": "창원도호부 치소 북쪽, 짙은 소나무 숲을 두른 봉림산 자락이 바라다보인다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:traveler:짐꾼 윤석구",
+        "role_type": "npc",
+        "text": "내사 마 허리 때문에 산엔 못 오르니, 이 청동 조각은 나그네가 챙기소. 그 작자들 만나면 내 주먹밥 값도 받아 주시오!",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_coin_jingle",
+         "anim": "nod",
+         "follow_up": "윤석구가 너털웃음을 터뜨리며 청동 조각을 주인공 손에 쥐여 준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "짐꾼이 환하게 웃으며 푸른빛 청동 조각을 주인공에게 건네주는 장면"
+        },
+        "scene_desc": "장승 아래, 문배근도 고개를 끄덕이며 주인공의 길을 배웅한다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조창 뱃짐에 옛 절터 쇠붙이를 섞어 빼돌리다니 가만둘 수 없죠. 청동 조각을 단서 삼아 봉림산 옛 절터로 가 볼게요.",
+        "hero_variants": {
+         "merchant": "정직한 장사 길을 어지럽히며 옛 유물을 숨겨 팔다니 그냥 넘길 수 없어요. 이 청동 조각을 챙겨 봉림산 옛 절터부터 살펴보겠습니다.",
+         "eosa": "나라 뱃길을 몰래 써서 옛 절터 유물을 빼돌리는 무리가 있구려. 이 청동 조각을 단서로 삼아 봉림산 옛 절터를 조사하겠소.",
+         "dosa": "장승 앞까지 흘려 둔 청동 조각이라니, 옛 절터의 기운이 부르는 모양이군. 주먹밥 값까지 톡톡히 받아 내러 봉림산으로 올라가 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "주인공이 청동 조각을 품에 넣고 봉림산 방향을 바라본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 청동 조각을 품에 챙기고 창원 장승 뒤편 봉림산 산길을 올려다보는 모습"
+        },
+        "scene_desc": "창원도호부 치소 어귀, 바닷바람이 잦아들며 북쪽 봉림산 산길이 뚜렷하게 눈에 들어온다."
+       }
+      ]
+     },
+     "effects": {
+      "flag": [
+       "fl_gsn1_1"
+      ],
+      "knowledge_xp": {
+       "sa": 15,
+       "gong": 10
+      },
+      "reputation": 10,
+      "give": {
+       "mat_bronze": 1
+      },
+      "note": "창원도호부 치소 장승 앞에서 옛 청동 조각을 찾았다. 봉림산 옛 절터로 이어지는 단서를 얻었다."
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "마산포 조창 일꾼들이 장승 앞 깨진 궤짝을 치우고, 굴러떨어진 옛 청동 조각을 관아에 넘겼다."
+   },
+   "codex": "마산포 조창과 남해안 길목을 지키며 뱃사람과 길손의 평안을 빌던 창원도호부 치소 어귀의 장승과 서낭당.",
+   "reward": {
+    "item": "rec_her_231",
+    "knowledge_xp": {
+     "sa": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_n066",
+   "name": "봉림사지 진경대사탑비 곁의 쇠짐",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "req_flag": "fl_gsn1_1"
+   },
+   "stages": [
+    {
+     "node": "ND_10_TOWN_CHANGWONDOHOBUCHISO",
+     "action": "talk",
+     "who": "npc:fisher:조창 일꾼 문배근",
+     "text": "창원도호부 치소에서 조창 일꾼 문배근에게 삼랑진 나루로 빠져나간 수상한 쇠짐과 봉림산 옛 절터 소식을 듣는다.",
+     "scene_desc": "창원도호부 치소 어귀 길목, 아침 안개가 걷히며 장꾼과 소달구지가 오가는 가운데 문배근이 숨을 고르며 다가온다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_CHANGWONDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:fisher:조창 일꾼 문배근"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:fisher:조창 일꾼 문배근",
+        "role_type": "npc",
+        "text": "마침 잘 만났소! 어제 장승 밑에서 옛 청동 조각을 찾은 뒤로 마산포 조창 마당을 훑어보았더니, 묵직한 궤짝 둘이 밤새 강길로 빠져나갔더구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "gasp",
+         "follow_up": "문배근이 수건으로 목덜미 땀을 훔치며 목소리를 낮춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "창원도호부 치소 어귀에서 조창 일꾼 문배근이 걱정스러운 얼굴로 주인공에게 소식을 전하는 장면"
+        },
+        "scene_desc": "창원도호부 치소 어귀, 길가 나무 그늘 아래 두 사람이 마주 서 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:fisher:조창 일꾼 문배근",
+        "role_type": "npc",
+        "text": "김해 윤석구는 쌀가마니인 줄 알고 들었다가 쇳덩이에 허리만 내주고 아직도 찜질 신세라 안 하오. 원, 쇠가 사람 허리를 잡는 법도 다 있구려.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "shake_head",
+         "follow_up": "문배근이 헛웃음을 치더니 이내 눈매를 진지하게 가다듬는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "문배근이 허리를 짚는 시늉을 하며 씁쓸하게 웃는 모습"
+        },
+        "scene_desc": "치소 길목, 지나가는 소달구지 바퀴 소리가 삐걱거린다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:fisher:조창 일꾼 문배근",
+        "role_type": "npc",
+        "text": "달구지꾼 입을 열어 보니, 요원역 곁 봉림산 옛 절터에서 캔 쇠붙이를 철물 거간 우찬명이 사 모은다더구려. 이번 궤짝은 삼랑진 역참 나루 쪽으로 뺐다 하오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "문배근이 동북쪽 삼랑진 강길과 요원역 쪽 산자락을 차례로 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "문배근이 삼랑진 강길과 봉림산 산자락 방향을 손으로 짚어 설명하는 장면"
+        },
+        "scene_desc": "창원도호부 외곽, 멀리 봉림산 능선과 강으로 이어지는 길이 보인다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "삼랑진 나루 쪽부터 막아야겠군요. 강길에서 쇠짐을 붙잡은 뒤 바로 요원역으로 가겠습니다.",
+        "hero_variants": {
+         "merchant": "조창 뱃짐에 남몰래 쇠붙이를 섞어 강길로 빼돌리다니, 뒷셈이 단단히 구리군요. 삼랑진 역참에서 짐부터 잡고 요원역으로 가겠습니다.",
+         "eosa": "세곡을 다루는 조창 짐에 옛 절터 쇠붙이를 숨겨 실었다면 법도를 어긴 중죄요. 삼랑진 역참에서 궤짝을 막은 뒤 요원역으로 향하겠소.",
+         "dosa": "옛 절터 흙을 파헤쳐 뱃짐에 숨겨 팔다니, 간도 크구먼! 삼랑진 나루에서 그 패거리부터 잡아 세우고 요원역으로 올라가세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "strike_pose",
+         "follow_up": "문배근이 고개를 끄덕이며 강길 패거리가 꽤 거치니 조심하라고 당부한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 결심한 표정으로 삼랑진 역참 쪽 길을 향해 몸을 돌리는 모습"
+        },
+        "scene_desc": "창원도호부 치소 동쪽 갈림길, 삼랑진 역참으로 이어지는 흙길이 뻗어 있다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_STATION_SAMRANGJINYEOKCHAM",
+     "action": "battle",
+     "waves": [
+      [
+       "en_nakdong_raider",
+       "en_nakdong_raider"
+      ],
+      [
+       "en_nakdong_raider_river",
+       "en_nakdong_raider"
+      ]
+     ],
+     "who": "enemy:en_nakdong_raider",
+     "text": "삼랑진 역참 나루 갈대밭에서 쇠짐 궤짝을 강배로 옮기려던 낙동강 수적 패거리를 물리친다.",
+     "scene_desc": "삼랑진 역참 아래 낙동강 물가, 갈대숲 사이에 거적을 덮은 궤짝 둘과 낮은 강배가 숨겨져 있다.",
+     "dialogue": {
+      "bg": "ND_10_STATION_SAMRANGJINYEOKCHAM",
+      "cast": [
+       "hero",
+       "enemy:en_nakdong_raider"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "삼랑진 역참 아래 갈대밭에 들어서자, 물안개 너머로 거적 덮인 나무 궤짝 둘을 강배에 싣던 사내들이 눈에 띄었다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_wave_soft",
+         "anim": "gasp",
+         "follow_up": "궤짝 모서리에는 창원 조창에서 보았던 굵은 새끼줄 자국이 그대로 남아 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "물안개 낀 삼랑진 낙동강 갈대밭에서 거적 덮인 궤짝을 나룻배로 옮기는 수적들과 이를 지켜보는 주인공"
+        },
+        "scene_desc": "낙동강 나루터 곁 인적 드문 갈대밭, 물결 소리가 잔잔히 들린다."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_nakdong_raider",
+        "role_type": "boss",
+        "text": "어디서 굴러먹던 길손이 남의 뱃짐을 기웃거리냐! 우찬명 나리가 삯을 두둑이 얹어 준 짐이다, 목숨 아깝거든 물러서라!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_bandit_taunt",
+         "anim": "strike_pose",
+         "follow_up": "낙동강 수적들이 삿대와 짧은 칼을 치켜들고 앞을 막아선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "삼랑진 갈대밭 앞에서 칼과 그물을 들고 위협하는 낙동강 수적들"
+        },
+        "scene_desc": "삼랑진 나루 갈대밭, 갈대가 바람에 거세게 흔들린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조창 뱃짐에 옛 쇠붙이를 몰래 끼워 넣은 패거리로군요. 그 궤짝, 그대로 넘겨 보낼 순 없어요!",
+        "hero_variants": {
+         "merchant": "남의 뱃짐에 숨겨 강물로 빼돌리는 거래라면 떳떳할 리 없지요. 궤짝 뚜껑부터 열어 봐야겠습니다!",
+         "eosa": "감히 나라 강길에서 밀매 짐을 옮기며 길손을 위협하느냐! 당장 무기를 내려놓아라!",
+         "dosa": "우찬명한테 삯 몇 푼 받고 갈대밭에서 도둑질이라니, 꼴이 참 볼만하군! 궤짝은 놓고 가거라!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 발을 단단히 디디고 강변 패거리와 맞선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "갈대밭 물가에서 수적들에게 흔들림 없이 맞서는 주인공의 모습"
+        },
+        "scene_desc": "물안개 낀 강변, 수적 패거리가 양옆으로 흩어지며 달려든다."
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_nakdong_raider",
+        "role_type": "boss",
+        "text": "크윽, 삯 몇 냥에 뼈 부러질 순 없지! 우린 배만 옮겨 주기로 했을 뿐이다! 우찬명은 오늘 밤 요원역 곁 봉림산 절터에서 숯꾼한테 남은 쇠짐을 받기로 했다, 우린 간다!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "shake_head",
+         "follow_up": "수적들이 궤짝을 버려둔 채 강가 갈대숲 너머로 허둥지둥 달아난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "기세가 꺾인 낙동강 수적들이 강변 갈대밭 뒤로 달아나는 장면"
+        },
+        "scene_desc": "삼랑진 물가, 궤짝 둘이 갈대 사이에 그대로 남아 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "역시 창원 장승 밑에서 본 것과 같은 푸른빛 청동 조각이네요. 요원역 곁 봉림산 절터로 서둘러 올라가야겠어요.",
+        "hero_variants": {
+         "merchant": "깨진 널빤지 틈으로 푸른 녹이 슨 옛 청동 조각이 묵직하게 들어 있군요. 숯꾼이 억지로 파내고 있는 건 아닌지 요원역으로 빨리 가 봐야겠어요.",
+         "eosa": "장승 밑 돌틈에서 나온 청동 조각과 결이 꼭 같소. 오늘 밤 봉림산 절터에서 또 손을 댄다니 곧장 요원역으로 달려가겠소.",
+         "dosa": "어허, 창원 장승 아래 굴러다니던 그 청동 조각의 한식구로군! 밤이 깊기 전에 요원역 곁 봉림산 절터로 들이닥쳐 보세."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sword_sheathe",
+         "anim": "nod",
+         "follow_up": "갈대밭 궤짝을 역참 쪽에 눈에 띄게 옮겨 두고 요원역으로 발걸음을 재촉한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 궤짝 틈에서 푸른빛 옛 청동 조각을 확인하고 요원역 쪽 산을 바라보는 모습"
+        },
+        "scene_desc": "해가 서쪽으로 기울기 시작한 삼랑진 역참 길목."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "물가에서 싸우려니 발이 미끄럽네요. 역참에서 숨을 고르고 다시 막아서겠습니다.",
+        "hero_variants": {
+         "merchant": "진흙밭이라 발이 자꾸 빠지네요. 역참에서 기운을 추스른 뒤 다시 붙잡겠습니다.",
+         "eosa": "강변 지형이 불리해 한 수 밀렸소. 행장을 다잡고 다시 나루로 돌아오겠소.",
+         "dosa": "아이쿠, 갈대밭 진창에 발이 걸렸구먼! 숨 좀 돌리고 와서 단단히 혼내 주지."
+        },
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "잠시 삼랑진 역참으로 물러나 전열을 가다듬는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 삼랑진 강변에서 물러나 숨을 고르는 모습"
+        },
+        "scene_desc": "물안개 낀 삼랑진 나루 어귀, 강바람이 차갑게 스친다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_STATION_YOWONYEOK",
+     "action": "deliver",
+     "item": "herb_jinpi",
+     "qty": 2,
+     "who": "npc:farmer:숯꾼 곽필성",
+     "text": "요원역 곁 봉림산 옛 절터에서 쇠붙이를 캐던 숯꾼 곽필성의 딱한 사정을 듣고, 홀어머니께 쓸 진피(귤껍질) 2개를 건넨다.",
+     "scene_desc": "요원역 너머 봉림산 기슭의 옛 절터. 이끼 낀 주춧돌과 비바람에 닳은 진경대사탑비가 소나무 사이에 고요히 서 있고, 그 옆 흙둔덕이 파헤쳐져 있다.",
+     "dialogue": {
+      "bg": "ND_10_STATION_YOWONYEOK",
+      "cast": [
+       "hero",
+       "npc:farmer:숯꾼 곽필성"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "요원역에서 산자락을 따라 오르자 소나무 숲 사이로 봉림사 옛 절터가 드러났다. 비바람에 글자가 많이 닳은 진경대사탑비가 묵묵히 서 있고, 그 곁 흙둔덕에서 괭이질 소리가 들렸다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "검댕 묻은 작업복을 입은 사내가 발소리에 놀라 삼베 자루를 끌어안고 멈춰 선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "저녁노을 아래 봉림산 소나무 숲 속 진경대사탑비와 그 옆 파헤쳐진 흙둔덕 앞에서 놀라 굳어 선 숯꾼"
+        },
+        "scene_desc": "봉림산 옛 절터, 붉은 저녁빛이 진경대사탑비 옆면을 비춘다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "아이고, 놀랐구려! 내 맹세코 저 큰 스님 비석에는 손끝도 안 댔소! 탑비에서 한참 떨어진 무너진 흙둔덕만 긁어냈을 뿐이오.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "곽필성이 괭이를 얼른 등 뒤로 감추며 탑비 쪽을 흘끗 돌아본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "얼굴에 숯검댕이 묻은 곽필성이 당황하며 진경대사탑비에서 물러서는 모습"
+        },
+        "scene_desc": "절터 옆 흙둔덕, 삼베 자루 끝으로 녹슨 청동 조각이 조금 비친다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "지난겨울 진눈깨비에 숯가마가 주저앉아 환곡 빚을 못 갚았소. 가마 흙을 파다 옛 쇠붙이가 걸려 나와 팔았더니, 거간 우찬명이 어머니 약값 선돈을 쥐여 주고는 밤마다 더 캐 오라고 닦달하오. 오늘은 탑비 받침돌 밑까지 파 보라는데, 차마 거기엔 괭이를 못 대겠구려…",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "곽필성이 갈라진 손등으로 이마를 짚으며 한숨을 깊게 내쉰다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "흙투성이 손을 내려다보며 고개를 숙인 숯꾼 곽필성과 뒤편의 고요한 탑비"
+        },
+        "scene_desc": "소나무 그림자가 길게 드리운 절터 마당, 저녁 바람이 차갑게 분다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "먼저 어머니께 드릴 진피부터 챙겨 오지요. 급한 약부터 손에 쥐어야 저 거간꾼 앞에서도 기죽지 않을 테니까요.",
+        "hero_variants": {
+         "merchant": "선돈 몇 푼으로 사람 목줄을 쥐는 장사는 장사가 아니에요. 약방에서 어머니 속을 달랠 진피 두 봉지부터 구해 올 테니 괭이는 내려놓으세요.",
+         "eosa": "굶주림과 병구완에 떠밀려 저지른 일이라니 사정이 딱하오. 우선 어머님께 올릴 진피 두 봉지를 마련해 올 테니 여기서 기다리시오.",
+         "dosa": "무너진 숯가마에 병든 어머니까지 둔 사람을 쥐어짜다니, 그 우찬명이란 작자가 더 나쁘구먼! 약방에서 진피 두 봉지부터 챙겨 올 테니 탑비 곁은 건드리지 마시오."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "진피(귤껍질)는 고을 약방이나 대구 약령시에서 쉽게 구할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 곽필성을 진정시키며 약재를 구해 오겠다고 다독이는 장면"
+        },
+        "scene_desc": "봉림산 옛 절터, 곽필성이 믿기지 않는다는 눈으로 고개를 든다."
+       }
+      ]
+     },
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "약방에서 말린 귤껍질인 진피 두 봉지를 구해 왔어요. 우선 이것부터 품에 챙겨 두세요.",
+        "hero_variants": {
+         "merchant": "향도 좋고 속을 편하게 데워 주는 진피 두 봉지예요. 당장 어머니 달여 드릴 것부터 챙기셔야지요.",
+         "eosa": "약방에서 새로 챙겨 온 진피 두 봉지오. 어머님 병구완 걱정부터 덜고 나서 거간꾼 일을 바로잡읍시다.",
+         "dosa": "자, 따끈하게 달여 드릴 진피 두 봉지 받아 두시오! 급한 불부터 끄고 나서 우찬명을 맞이해 보세."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "주인공이 향긋한 말린 귤껍질 꾸러미 둘을 곽필성의 거친 손에 얹어 준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 종이에 싼 진피 두 봉지를 숯꾼 곽필성에게 건네는 따뜻한 장면"
+        },
+        "scene_desc": "진경대사탑비 앞마당, 종이 꾸러미에서 은은한 귤껍질 향이 번진다."
+       }
+      ],
+      "on_complete": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "어이구… 고맙소, 참말로 고맙소. 사실 나도 이상했구려. 빌린 보리와 약값은 몇 냥 안 되는데, 우찬명이 적어 준 셈쪽지를 보면 쇠붙이를 갖다 바칠수록 빚이 되레 불어나 있소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "곽필성이 품에서 구겨진 외상 셈쪽지를 꺼내 내미는 순간, 산길 아래서 등불이 흔들리며 올라온다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "곽필성이 구겨진 셈쪽지를 내미는 가운데 소나무 길 아래로 초롱불이 다가오는 장면"
+        },
+        "scene_desc": "어스름이 내린 봉림산 절터, 발소리와 함께 주판알 달그락거리는 소리가 들려온다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_STATION_YOWONYEOK",
+     "action": "minigame",
+     "minigame": "mg_abacus",
+     "who": "npc:merchant:철물 거간 우찬명",
+     "text": "봉림산 옛 절터에 나타난 철물 거간 우찬명의 장부와 곽필성의 셈쪽지를 주판으로 대조해 눈속임을 밝혀낸다.",
+     "scene_desc": "등불이 켜진 봉림사지 진경대사탑비 앞. 비단 조끼에 작은 주판을 찬 우찬명이 날카로운 눈빛으로 마주 서 있다.",
+     "dialogue": {
+      "bg": "ND_10_STATION_YOWONYEOK",
+      "cast": [
+       "hero",
+       "npc:merchant:철물 거간 우찬명",
+       "npc:farmer:숯꾼 곽필성"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:merchant:철물 거간 우찬명",
+        "role_type": "npc",
+        "text": "삼랑진 배가 늦어 직접 올라와 봤더니 웬 길손이 끼어들었구려. 오해 마시오, 난 곽 서방에게 빌려준 곡식과 돈 대신 묵은 고철을 셈 쳐 받아 가는 것뿐이오.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_abacus_click",
+         "anim": "nod",
+         "follow_up": "우찬명이 허리춤의 작은 주판을 톡톡 튕기며 태연하게 장부를 펼쳐 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "등불 아래 주판과 장부를 들고 능글맞게 웃는 철물 거간 우찬명"
+        },
+        "scene_desc": "진경대사탑비 앞 공터, 등불 빛이 탑비의 낡은 돌결을 길게 비춘다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "거짓말 마시오! 보리 두 말에 약값 몇 냥이었는데, 어째서 여섯 가마니 치 쇠붙이를 캐고도 빚이 남는다 하오?",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_heavy_breath",
+         "anim": "shake_head",
+         "follow_up": "곽필성이 구겨진 셈쪽지를 꽉 쥐며 한 걸음 나선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "억울함에 얼굴이 붉어진 곽필성이 우찬명을 향해 항의하는 모습"
+        },
+        "scene_desc": "등불 주위로 팽팽한 침묵이 감돈다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그렇게 떳떳하시면 그 장부와 곽필성 씨의 셈쪽지를 나란히 놓고 맞춰 보면 되겠군요.",
+        "hero_variants": {
+         "merchant": "장사꾼이 장부 앞에서 물러서면 안 되지요. 말과 되, 냥과 푼을 제 눈앞에서 한 줄씩 맞춰 보십시다.",
+         "eosa": "말이 길어질수록 거짓이 드러나는 법이오. 그 장부와 외상 쪽지를 이리 내놓으시오, 직접 따져 보겠소.",
+         "dosa": "주판알 튕기는 소리가 아주 요란하구먼. 그 장부 속셈이 진짜인지 내가 한 번 들여다봐도 되겠소?"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "우찬명이 잠깐 눈썹을 찡그리더니 에라 모르겠다는 듯 장부를 내민다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 우찬명의 장부와 곽필성의 셈쪽지를 등불 아래 펼쳐 놓는 장면"
+        },
+        "scene_desc": "탑비 앞 평평한 주춧돌 위에 등불과 장부, 주판이 나란히 놓인다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "말과 되, 전과 푼을 한 칸씩 짚어 볼게요. 장부 어디에 눈속임을 숨겼는지 금방 드러날 거예요.",
+        "hero_variants": {
+         "merchant": "셈을 속이는 수법은 저울 눈금만큼이나 뻔하지요. 섬과 말, 냥과 푼부터 꼼꼼히 다시 튕겨 보겠습니다.",
+         "eosa": "허투루 넘기는 숫자 하나 없이 섬과 말, 푼수까지 정밀하게 대조하겠소.",
+         "dosa": "먹글씨 뒤에 숨은 꼼수가 어디로 도망가겠어. 주판알을 시원하게 굴려 낱낱이 까발려 보세!"
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_abacus_click",
+         "anim": "nod",
+         "follow_up": "주인공이 주판알을 잡으며 장부의 곡식과 엽전 기록을 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "등불 아래 주판알을 짚으며 장부를 검산하는 주인공의 손과 진지한 표정"
+        },
+        "scene_desc": "밤바람이 잦아든 절터, 주판알 부딪히는 소리만 또렷이 울린다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "여기 보세요! 곡식 값을 부풀려 빚을 세 곱절이나 늘렸고, 조창 쌀가마니 무게에 청동 쇠짐을 끼워 넣은 자국까지 고스란히 남았어요.",
+        "hero_variants": {
+         "merchant": "어쩜 이렇게 치졸하게 셈을 꼬아 놓았나요! 곽필성 씨 빚을 세 곱절로 부풀린 데다, 조창 뱃짐 무게 칸에 청동 쇠붙이 몫을 감쪽같이 얹어 놓았군요.",
+         "eosa": "명백한 장부 조작이오! 곡식 환산을 속여 백성을 빚으로 묶고, 조창 뱃짐에 절터 청동을 섞어 올린 기록이 여기 찍혀 있소.",
+         "dosa": "하, 들켰구먼! 빚을 세 곱절로 불려 놓은 것도 모자라, 뒷장 구석엔 고령 쪽 큰 손에게 옛 쇠붙이를 넘긴 셈까지 적어 뒀네!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "strike_pose",
+         "follow_up": "장부 뒷장 여백에는 낙동강 위쪽 고령으로 쇠짐을 보낸 표시까지 남아 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 조작된 장부 항목을 손가락으로 짚어 보이고 우찬명이 굳어지는 장면"
+        },
+        "scene_desc": "등불 아래 장부 속 붉은 먹점과 겹쳐 쓴 숫자가 또렷이 드러난다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:merchant:철물 거간 우찬명",
+        "role_type": "npc",
+        "text": "칫… 셈에 밝은 양반을 잘못 만났구려. 뒷장 고령 쪽 표식까지 읽어 낼 줄이야…",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "gasp",
+         "follow_up": "우찬명이 장부를 낚아채려다 말고 슬그머니 손을 거둔다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "여유를 잃고 땀을 흘리는 철물 거간 우찬명의 얼굴"
+        },
+        "scene_desc": "봉림사지 진경대사탑비 앞, 우찬명의 목소리가 처음으로 낮아진다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "주판알이 잠깐 꼬였네요. 섬과 말 단위부터 차분히 다시 짚어 보겠습니다.",
+        "hero_variants": {
+         "merchant": "어두운 등불 아래라 숫자를 한 칸 놓쳤어요. 다시 차분히 맞춰 보겠습니다.",
+         "eosa": "잠시 셈이 어긋났소. 급할 것 없으니 첫 줄부터 다시 검산하겠소.",
+         "dosa": "에이, 주판알이 손가락에서 미끄러졌군! 등불을 바짝 당기고 다시 튕겨 보세."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "우찬명이 콧방귀를 뀌지만 주인공은 다시 장부를 펼쳐 든다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "등불을 가까이 당겨 장부를 다시 살피는 주인공"
+        },
+        "scene_desc": "등불 심지가 흔들리며 장부 위로 그림자가 진다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_STATION_YOWONYEOK",
+     "action": "choice",
+     "who": "npc:merchant:철물 거간 우찬명",
+     "text": "봉림사지 진경대사탑비 앞에서 우찬명을 창원도호부 관아에 고발할지, 먼저 설득해 빚문서와 고령 쪽 단서를 받아 낼지 결정한다.",
+     "scene_desc": "고요한 밤의 봉림사지 진경대사탑비 앞. 장부를 들킨 우찬명과 불안한 눈빛의 곽필성이 주인공의 결정을 기다린다.",
+     "dialogue": {
+      "bg": "ND_10_STATION_YOWONYEOK",
+      "cast": [
+       "hero",
+       "npc:merchant:철물 거간 우찬명",
+       "npc:farmer:숯꾼 곽필성"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:merchant:철물 거간 우찬명",
+        "role_type": "npc",
+        "text": "잠깐 들으시오. 이대로 나를 창원 관아에 넘기면 내 입은 닫힐 뿐이고, 절터를 판 곽 서방도 관아 문턱을 넘겨 문초를 피하지 못할 것이오. 대신 여기서 말로 풀면 빚문서를 태우고, 옛 쇠붙이를 쓸어 가는 고령 쪽 큰 손 이야기도 털어놓겠소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "우찬명이 품에서 곽필성의 빚문서를 반쯤 꺼내 보이며 눈치를 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "우찬명이 빚문서를 손에 쥔 채 주인공에게 거래를 제안하는 긴장된 장면"
+        },
+        "scene_desc": "진경대사탑비 앞, 등불이 세 사람의 그림자를 길게 드리운다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "나그네 양반… 저놈 말을 곧이듣다간 훗날 딴 일꾼을 데려와 저 탑비 밑을 또 팔지도 모르오. 관아에 고발해 아예 발을 끊는 쪽도 맞는 말이니, 내 눈치만 보진 마시오. 다만… 집에 누운 어머니 생각에 발이 떨어지질 않는구려.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "곽필성이 진경대사탑비를 한 번 올려다보고는 주먹을 꼭 쥔다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "갈등하는 표정으로 진경대사탑비를 바라보는 숯꾼 곽필성"
+        },
+        "scene_desc": "밤바람이 소나무 가지를 흔들며 서늘하게 지나간다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "관아에 넘겨 법대로 끝을 볼지, 아니면 먼저 우찬명을 꺾어 곽필성 씨의 빚문서와 고령 쪽 단서부터 받아 낼지… 어느 쪽이든 이 탑비만은 온전히 지켜야 해요.",
+        "hero_variants": {
+         "merchant": "관아에 넘기면 이 터의 출입을 단단히 막을 수 있고, 먼저 설득하면 곽필성 씨의 빚문서와 고령 쪽 뒷배까지 당장 손에 넣을 수 있어요. 신중히 정해야겠어요.",
+         "eosa": "관아에 고발해 법으로 다스리는 길도, 먼저 거간꾼을 눌러 피해 백성과 상선을 살피는 길도 저마다 무게가 있소. 이 탑비 앞에서 바른 길을 택하겠소.",
+         "dosa": "관아에 넘겨 아예 못 박아 둘 수도, 여기서 거간꾼 코를 납작하게 눌러 빚문서랑 고령 놈 이름부터 뜯어낼 수도 있구먼. 자, 어느 쪽으로 매듭지을까!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "관아에 고발하는 길과 장사꾼을 먼저 설득하는 길 사이에서 선택을 내린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "진경대사탑비 앞에서 깊은 생각에 잠긴 주인공의 옆모습"
+        },
+        "scene_desc": "별빛이 드문드문 비치는 봉림산 옛 절터, 비석의 윤곽이 또렷하다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "report_law_eosa",
+       "text": "〔관아에 고발 · 어사 / 유 지식 2 / 유가 동료〕 조작된 장부를 봉인해 창원도호부 관아에 고발하되, 곽필성의 억울한 빚 사정을 함께 적어 선처를 구한다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_eosa"
+         },
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_gsn1_a",
+         "fl_gsn1_2"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "yu": 35,
+         "sa": 15
+        },
+        "give": {
+         "gift_inkstone": 1
+        },
+        "note": "조작된 장부를 봉인해 창원도호부 관아에 고발하고 봉림사지 진경대사탑비 일대의 출입 단속을 세웠다. 곽필성의 딱한 사정도 함께 적어 올렸다."
+       }
+      },
+      {
+       "id": "report_gong_shore",
+       "text": "〔관아에 고발 · 공 지식 2〕 파헤쳐진 탑비 곁 흙과 주춧돌 틈을 먼저 다져 비석이 기울지 않게 받친 뒤, 쇠짐과 장부를 요원역 역졸에게 넘긴다",
+       "req": {
+        "knowledge": {
+         "gong": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_gsn1_a",
+         "fl_gsn1_2"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "gong": 40,
+         "sa": 15
+        },
+        "give": {
+         "mat_bluestone": 2,
+         "mat_bronze": 1
+        },
+        "note": "파헤쳐진 봉림사지 흙둔덕과 주춧돌 틈을 먼저 단단히 메워 진경대사탑비가 기울지 않게 받친 뒤, 쇠짐과 장부를 요원역 관청에 넘겼다."
+       }
+      },
+      {
+       "id": "report_ye_sketch",
+       "text": "〔관아에 고발 · 예 지식 2〕 진경대사탑비와 파헤쳐진 절터 자리를 먹그림으로 또렷이 그려 고발장에 붙여 창원도호부 관아에 올린다",
+       "req": {
+        "knowledge": {
+         "ye": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_gsn1_a",
+         "fl_gsn1_2"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "ye": 40,
+         "sa": 15
+        },
+        "give": {
+         "mat_mulberry": 2,
+         "mat_songyeon": 1
+        },
+        "note": "봉림사지 진경대사탑비와 파헤친 구덩이 자리를 세밀한 먹그림으로 남겨 창원도호부 관아에 고발장을 올렸다."
+       }
+      },
+      {
+       "id": "persuade_sang_leverage",
+       "text": "〔장사꾼 설득 · 상인 / 상 지식 2 / 상업 동료〕 장부 조작의 약점을 쥐고 우찬명을 설득해 빚문서를 태우게 하고, 고령 쪽 큰 거래선의 자취를 캐낸다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_merchant"
+         },
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_gsn1_b",
+         "fl_gsn1_2"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 30,
+        "knowledge_xp": {
+         "sang": 40,
+         "sa": 15
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        },
+        "note": "장부 조작 약점을 들이대 우찬명에게 곽필성의 빚문서를 태우게 하고, 옛 쇠붙이를 사들이는 고령 쪽 큰 거래선 이야기를 끌어냈다."
+       }
+      },
+      {
+       "id": "persuade_jabi_mercy",
+       "text": "〔장사꾼 설득 · 자비 성향 3〕 곽필성의 딱한 사정을 들어 우찬명의 마음을 돌리고, 파헤친 흙을 함께 메운 뒤 숯가마를 새로 세울 정당한 셈을 치르게 한다",
+       "req": {
+        "value": {
+         "jabi": 3
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_gsn1_b",
+         "fl_gsn1_2"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "bul": 35,
+         "nong": 20
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        },
+        "note": "진경대사탑비 앞에서 곽필성의 사정을 들은 우찬명이 고개를 숙이고 빚문서를 거두었다. 곽필성은 파낸 흙을 도로 덮고 숯가마를 다시 세우기로 했다."
+       }
+      },
+      {
+       "id": "persuade_default",
+       "text": "〔장사꾼 설득〕 관아에 알리기 전에 먼저 우찬명을 타일러 절터 채굴을 멈추게 하고, 파헤친 탑비 곁 흙을 도로 덮게 한다",
+       "effects": {
+        "flag": [
+         "fl_gsn1_b",
+         "fl_gsn1_2"
+        ],
+        "value": {
+         "jayu": 1
+        },
+        "reputation": 20,
+        "knowledge_xp": {
+         "sa": 20
+        },
+        "note": "관아에 넘기기 전에 우찬명에게 절터에서 손을 떼겠다는 다짐을 받고, 곽필성과 함께 파헤친 봉림사지 흙둔덕을 도로 메웠다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "창원도호부 관아와 요원역 역졸들이 봉림산 옛 절터의 야간 채굴을 단속하고, 진경대사탑비 일대를 정리했다."
+   },
+   "codex": "창원 봉림산 옛 절터에 남아 있는 진경대사탑비. 오랜 세월 비바람을 견디며 옛 절터의 자취를 전하는 석비다.",
+   "reward": {
+    "item": "rec_her_n066",
+    "knowledge_xp": {
+     "sa": 30,
+     "gong": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_012",
+   "name": "고령 지산동 밤고분과 금동관의 임자",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "req_flag": "fl_gsn1_2"
+   },
+   "stages": [
+    {
+     "node": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+     "action": "talk",
+     "who": "npc:traveler:짐꾼 윤석구",
+     "text": "대구 경상감영 약령시 뒷골목에서 짐꾼 윤석구와 숯꾼 곽필성을 다시 만나, 옛 쇠붙이를 쓸어 모은 큰손 골동상 구자경과 고령 지산동 밤고분 소식을 듣는다.",
+     "scene_desc": "대구 경상감영 약령시 뒷골목, 어스름이 내리는 약재 전방 앞에서 짐꾼 윤석구와 숯꾼 곽필성이 발걸음을 멈추고 주인공을 부른다.",
+     "dialogue": {
+      "bg": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:traveler:짐꾼 윤석구",
+       "npc:farmer:숯꾼 곽필성"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:traveler:짐꾼 윤석구",
+        "role_type": "npc",
+        "text": "아이고, 나그네 양반 여기서 또 뵙는구려! 뜸 뜨고 허리 겨우 펴서 대구 약령시에 짐 부리러 왔다가, 뒷골목 골동상 구자경의 곳간 앞에서 창원 조창과 똑같은 궤짝을 봤소. 내 허리가 저절로 움찔하더구려.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "gasp",
+         "follow_up": "윤석구가 허리에 두른 무명 띠를 툭툭 치며 약령시 안쪽 큰 기와 곳간을 눈짓한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "대구 약령시 뒷골목에서 지게를 세워 둔 윤석구가 반갑고도 놀란 얼굴로 골동상 곳간 쪽을 가리키는 장면"
+        },
+        "scene_desc": "약재 냄새가 은은한 대구 경상감영 약령시 뒷골목, 기와 곳간 대문이 굳게 닫혀 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "통영 나전칠기함으로 위장했던 그 궤짝이라면, 진짜 주인이 여기 대구에 있었군요! 곽필성 씨도 함께 계셨네요.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "주인공이 곽필성에게 다가가 무사한지 안부를 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 대구 뒷골목에서 윤석구와 곽필성을 마주 보고 놀라는 장면"
+        },
+        "scene_desc": "뒷골목 담장 그늘 아래 세 사람이 모여 목소리를 낮춘다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "창원도호부 관아에 넘겨주신 우찬명 장부가 대구 경상감영까지 올라왔소. 내 억울한 빚 사정도 풀려난 뒤, 감영 포졸에게 사실대로 말하러 올라왔다 윤 서방을 만났구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "곽필성이 창원에서 받은 확인 쪽지를 품에 다시 넣으며 숨을 고른다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "단정한 표정의 곽필성이 감영 쪽을 바라보며 창원 고발 뒤의 소식을 전하는 모습"
+        },
+        "scene_desc": "약령시 골목 너머로 대구 경상감영 처마가 보인다.",
+        "req": {
+         "flag": "fl_gsn1_a"
+        }
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:traveler:짐꾼 윤석구",
+        "role_type": "npc",
+        "text": "창원 쪽 뱃길이 관아 단속에 꽉 막히니까, 큰손 구자경이 감영 눈을 피해 아예 오늘 밤 고령 지산동 옛 무덤으로 꾼들을 몰고 빠졌다는구려!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "shake_head",
+         "follow_up": "윤석구가 다급한 손짓으로 서남쪽 고령 방향을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "윤석구가 서남쪽 고령 방향을 가리키며 다급하게 소식을 전하는 장면"
+        },
+        "scene_desc": "닫힌 골동상 곳간 문 앞에 급히 수레를 뺀 바퀴 자국이 선명하다.",
+        "req": {
+         "flag": "fl_gsn1_a"
+        }
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "나그네 덕에 우찬명이 빚문서에서 손을 떼며, 뒤를 대던 대구 골동상 구자경의 이름과 고령 쇠짐 거래 표식을 털어놓았소. 딴 일꾼이 또 얽힐까 싶어 뒤쫓아 올라왔구려.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "곽필성이 우찬명에게서 받아 낸 먹물 표식 쪽지를 조심히 펼쳐 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "곽필성이 작은 거래 표식이 적힌 종이를 펼쳐 주인공에게 보여 주는 모습"
+        },
+        "scene_desc": "종이 위에는 고령 쪽 쇠짐과 마산포 배편을 잇는 기호가 적혀 있다.",
+        "req": {
+         "flag": "fl_gsn1_b"
+        }
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:traveler:짐꾼 윤석구",
+        "role_type": "npc",
+        "text": "우찬명이 발을 빼니 구자경이 급히 산꾼과 밀수꾼들을 긁어모아 오늘 밤 고령 지산동 옛 무덤으로 올라갔다 하오. 여기서 놓치면 영영 남의 배에 실려 나가겠소!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_heavy_breath",
+         "anim": "shake_head",
+         "follow_up": "윤석구가 곳간 앞 젖은 수레바퀴 자국을 발끝으로 짚는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "윤석구가 골동상 곳간 앞의 바퀴 자국을 가리키며 심각하게 말하는 장면"
+        },
+        "scene_desc": "해가 서산 너머로 기울며 뒷골목 그림자가 길어지고 있다.",
+        "req": {
+         "flag": "fl_gsn1_b"
+        }
+       },
+       {
+        "line_id": "ln_07",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "봉림산 절터 쇠붙이는 그저 밑천 삼아 모은 것이었고, 구자경의 진짜 노림수는 고령 지산동 능선의 옛 무덤에 묻힌 금빛 관이라 하오. 어두워지기 전에 성주목 치소를 거쳐 서둘러야 하오.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "곽필성이 굵은 소나무 말뚝과 새끼줄이 든 봇짐을 단단히 고쳐 멘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "봇짐을 고쳐 멘 곽필성이 서남쪽 성주와 고령 방면을 응시하는 모습"
+        },
+        "scene_desc": "대구 성문 서쪽 큰길 너머로 저녁노을이 붉게 물들어 간다."
+       },
+       {
+        "line_id": "ln_08",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "밤중에 옛 무덤까지 파헤치게 둘 순 없지요. 곽필성 씨와 함께 먼저 성주목 치소로 넘어가 밤길 채비를 갖추겠습니다.",
+        "hero_variants": {
+         "merchant": "나전칠기함 뒤에 숨어 옛 무덤 물건까지 빼돌릴 셈이었군요. 곽필성 씨, 성주목 치소로 넘어가 밤길 채비부터 단단히 챙깁시다.",
+         "eosa": "감영 턱밑에서 버젓이 옛 무덤을 노리는 무리가 있었다니 중죄요. 곧 성주목 치소로 넘어가 고령 지산동으로 향하겠소.",
+         "dosa": "김해 주먹밥을 빈대떡으로 만든 쇠짐의 진짜 주인이 대구 골동상이었구먼! 밤무덤에 괭이질하기 전에 성주목 치소로 내달려 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "strike_pose",
+         "follow_up": "윤석구가 주먹밥 값까지 톡톡히 받아 달라며 배웅하고, 두 사람은 성주목 치소로 출발한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공과 곽필성이 해 질 녘 대구 성문을 나서 성주목 치소 쪽 길로 향하는 모습"
+        },
+        "scene_desc": "서쪽 성주목 치소로 이어지는 고갯길에 서늘한 저녁바람이 분다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_SEONGJUMOKCHISO",
+     "action": "deliver",
+     "item": "item_torch",
+     "qty": 2,
+     "who": "npc:farmer:숯꾼 곽필성",
+     "text": "성주목 치소 남쪽 고갯마루에서 고령 지산동 능선으로 오를 채비를 하는 숯꾼 곽필성에게 밤무덤 어둠을 밝힐 관솔 횃불 2개를 건넨다.",
+     "scene_desc": "성주목 치소 남쪽 어귀 고갯마루. 어둠이 짙게 내려앉은 가운데 곽필성이 산자락 흙을 손으로 쥐어 보며 걱정스럽게 기다리고 있다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_SEONGJUMOKCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:숯꾼 곽필성"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "성주목 치소를 지나 고령으로 넘어가는 고갯마루에 닿자 어느새 밤이 깊어 있었다. 발밑 흙에서는 며칠 전 비의 습기가 축축하게 올라왔다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "곽필성이 축축한 흙 한 줌을 쥐었다 놓으며 미간을 찌푸린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "어둑한 성주목 치소 남쪽 고갯마루에서 젖은 산흙을 살피는 곽필성과 주인공"
+        },
+        "scene_desc": "구름 낀 밤하늘 아래 고령 지산동 쪽 능선이 검게 솟아 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "숯가마 흙을 평생 만져 봐서 아오. 비 온 뒤라 고령 지산동 무덤 흙이 잔뜩 물러졌소. 저런 밤에 돌로 쌓은 무덤방인 석곽 옆을 파면 돌벽이 못 버티고 주저앉기 십상이오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "곽필성이 봇짐 속 소나무 버팀목을 확인하며 어두운 능선을 올려다본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "어두운 능선을 바라보며 석곽 붕괴 위험을 경고하는 숯꾼 곽필성"
+        },
+        "scene_desc": "산바람이 세차게 불어 나뭇가지가 거세게 흔들린다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "어둠 속에서 돌틈 금 간 자리까지 살피려면 바람에도 잘 안 꺼지는 관솔 횃불 두 자루가 꼭 필요하오. 장터에서 관솔 횃불 두 개만 챙겨 주시겠소?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "nod",
+         "follow_up": "관솔 횃불은 대구 경상감영 상설시장이나 고을 장터에서 쉽게 구할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "곽필성이 밤산길에 쓸 관솔 횃불을 부탁하는 모습"
+        },
+        "scene_desc": "성주목 치소 남쪽 고갯길, 멀리 남쪽 하늘이 먹구름에 가려 어둡다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "알겠습니다. 젖은 돌벽 틈새까지 또렷이 비출 관솔 횃불 두 자루를 챙겨 오지요.",
+        "hero_variants": {
+         "merchant": "밤길 산행에 불빛부터 든든해야지요. 송진 잘 오른 관솔 횃불 두 자루를 챙겨 오겠습니다.",
+         "eosa": "무너질 위험이 큰 밤고분이라면 밝은 횃불이 먼저요. 관솔 횃불 두 자루를 갖추어 오겠소.",
+         "dosa": "깜깜한 무덤 틈에서 돌벼락 맞으면 큰일이지! 잘 타는 관솔 횃불 두 자루 챙겨 오겠네."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "주인공이 관솔 횃불 두 자루를 마련할 채비를 한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 고개를 끄덕이며 밤산길 채비를 서두르는 장면"
+        },
+        "scene_desc": "성주목 치소 어귀, 밤안개가 천천히 골짜기를 채운다."
+       }
+      ]
+     },
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "관솔 횃불 두 자루를 챙겨 왔어요. 불을 붙여 들고 지산동 능선으로 올라가시지요.",
+        "hero_variants": {
+         "merchant": "바람이 불어도 쉽게 꺼지지 않는 송진 횃불 두 자루예요. 이걸로 석곽 안팎을 꼼꼼히 살피지요.",
+         "eosa": "관솔 횃불 두 자루를 마련해 왔소. 발밑과 돌벽을 환히 비추며 능선으로 오릅시다.",
+         "dosa": "자, 송진 내 진한 관솔 횃불 두 자루 받으시오! 불빛을 치켜들고 밤도굴꾼들 코앞으로 들이닥쳐 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "camp_fire",
+         "anim": "nod",
+         "follow_up": "부싯돌을 쳐 불을 붙이자 붉은 횃불 빛이 어두운 고갯길을 환하게 밝힌다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "불붙은 관솔 횃불 두 자루를 나누어 드는 주인공과 곽필성"
+        },
+        "scene_desc": "타닥거리는 횃불 불꽃이 두 사람의 얼굴을 또렷이 비춘다."
+       }
+      ],
+      "on_complete": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "이제야 앞이 트이는구려! 저 남쪽 고령 지산동 능선 마루를 보시오—희미한 불빛이 흔들리는 걸 보니 구자경 패거리가 벌써 괭이를 댄 모양이오!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "strike_pose",
+         "follow_up": "남쪽 지산동 고분군 능선 너머로 점점이 흔들리는 도굴패의 불빛이 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "어두운 남쪽 고령 지산동 능선 위에 점점이 비치는 불빛을 가리키는 곽필성"
+        },
+        "scene_desc": "성주목 치소 남쪽 산길, 두 사람이 횃불을 들고 고령 지산동 고분군으로 발걸음을 재촉한다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOMB_GORYEONGJISANDONGGOBUNGUN",
+     "action": "battle",
+     "waves": [
+      [
+       "en_salt_smuggler_night",
+       "en_salt_smuggler_night"
+      ],
+      [
+       "en_ginseng_poacher_deep",
+       "en_ginseng_poacher_deep"
+      ]
+     ],
+     "who": "enemy:en_ginseng_poacher_deep",
+     "text": "어두운 밤 고령 지산동 고분군 능선에서 골동상 구자경이 불러 모은 밀수꾼과 산골 도굴패를 물리친다.",
+     "scene_desc": "구름 낀 밤의 고령 지산동 고분군. 둥근 옛 무덤들이 능선을 따라 늘어선 가운데 한 무덤 옆구리가 파헤쳐져 돌벽 틈이 드러나 있다.",
+     "dialogue": {
+      "bg": "ND_10_TOMB_GORYEONGJISANDONGGOBUNGUN",
+      "cast": [
+       "hero",
+       "npc:farmer:숯꾼 곽필성",
+       "npc:merchant:골동상 구자경",
+       "enemy:en_ginseng_poacher_deep"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "고령 지산동 능선에 오르자 둥글게 솟은 옛 무덤들이 어둠 속에 이어져 있었다. 그중 한 무덤 옆구리가 깊게 파헤쳐져 젖은 흙더미와 돌벽 틈이 드러나 있었다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "gasp",
+         "follow_up": "비단 두루마기를 걷어 올린 골동상 구자경이 괭이질하는 꾼들 뒤에서 등롱을 비추고 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "어두운 밤 고령 지산동 고분군 능선에서 파헤쳐진 무덤 옆구리와 등롱을 든 골동상 구자경, 주변을 에워싼 도굴패"
+        },
+        "scene_desc": "지산동 능선 마루, 찬 밤바람 속에 젖은 흙과 쇠 연장 소리가 섞여 들린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:merchant:골동상 구자경",
+        "role_type": "npc",
+        "text": "어허, 창원에서 훼방을 놓았다던 길손이 여기까지 쫓아왔구려. 어차피 땅속에 썩을 쇠붙이요, 제값 쳐 줄 세상으로 꺼내 주는 일에 왜들 이리 기를 쓰시오?",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_mocking_laugh",
+         "anim": "shake_head",
+         "follow_up": "구자경이 등롱을 비스듬히 기울이며 파헤친 돌틈 안쪽을 탐욕스럽게 흘끗거린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "등롱 빛 아래 냉정한 표정으로 주인공을 내려다보는 골동상 구자경"
+        },
+        "scene_desc": "파헤쳐진 석곽 틈새에서 젖은 흙 알갱이가 뚝뚝 떨어지고 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "미친 짓 멈추시오! 비에 불은 흙을 저리 파내면 석곽 돌천장이 금세 주저앉소! 돈 몇 푼에 산 사람까지 묻힐 판이란 말이오!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_heavy_breath",
+         "anim": "strike_pose",
+         "follow_up": "곽필성이 관솔 횃불을 바짝 들이대자 돌벽에 길게 간 금이 드러난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "횃불을 비추어 금이 간 석곽 돌벽을 가리키며 외치는 곽필성"
+        },
+        "scene_desc": "횃불 불빛에 비친 석곽 모서리 돌이 위태롭게 기울어 있다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:merchant:골동상 구자경",
+        "role_type": "npc",
+        "text": "헛소리 마시오. 덮개돌 틈으로 이미 금빛 관테가 비쳤소! 거기 꾼들, 훼방꾼들부터 막아 세우시오. 물건은 내가 챙겨 내려가겠소!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "nod",
+         "follow_up": "구자경이 뒤로 물러서며 밤길 밀수꾼과 산골 도굴패를 앞으로 내몬다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "구자경의 손짓에 따라 어둠 속에서 괭이와 몽둥이를 들고 다가서는 도굴패와 밀수꾼들"
+        },
+        "scene_desc": "능선 비탈 사방에서 밤길 밀수꾼과 산골 도굴패가 앞을 막아선다."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_ginseng_poacher_deep",
+        "role_type": "boss",
+        "text": "구 나리가 오늘 밤 삯만 쳐도 반년 치 몫이라 했다! 어두운 산에서 횃불 들고 설치는 놈들, 목숨 아깝거든 물러서라!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_bandit_taunt",
+         "anim": "strike_pose",
+         "follow_up": "도굴패와 밀수꾼들이 쇠꼬챙이와 단도를 치켜들고 달려든다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "어두운 고분 능선에서 무기를 치켜들고 위협하는 산골 도굴패"
+        },
+        "scene_desc": "관솔 횃불 빛이 흔들리며 고분 비탈에 긴장감이 감돈다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무너지는 옛 무덤 앞에서까지 돈만 쫓다니 어리석군요. 당장 연장부터 내려놓으세요!",
+        "hero_variants": {
+         "merchant": "남의 무덤을 파헤쳐 삯을 받다니 떳떳한 돈이 아니에요. 여기서 막아 세우겠습니다!",
+         "eosa": "감히 밤을 틈타 옛 무덤을 훼손하고 길손에게 칼을 겨누느냐! 당장 제압하겠소!",
+         "dosa": "구자경 푼돈 몇 냥에 돌벼락 맞을 줄도 모르고 덤비네! 정신 번쩍 들게 혼내 주지!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 젖은 비탈에 발을 단단히 디디고 맞선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "고령 지산동 밤고분 앞에서 도굴패에 맞서는 주인공의 모습"
+        },
+        "scene_desc": "밤바람이 횃불 불꽃을 흔들며 싸움이 벌어진다."
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_ginseng_poacher_deep",
+        "role_type": "boss",
+        "text": "으악, 땅이 울린다! 무덤 돌벽이 미끄러지잖아! 삯이고 뭐고 살아서 나가야지, 다들 튀어라!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "gasp",
+         "follow_up": "기세가 꺾인 도굴패와 밀수꾼들이 연장을 버리고 어두운 능선 아래로 흩어진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "흔들리는 무덤 비탈에서 놀라 연장을 버리고 달아나는 도굴패들"
+        },
+        "scene_desc": "도굴패가 도망친 자리에서 둔탁한 돌 긁히는 소리가 울린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "그 순간 파헤쳐진 무덤 옆구리에서 묵직한 돌소리가 울리며 젖은 흙이 와르르 쏟아졌다. 틈새로 손을 뻗던 구자경도 놀라 비탈 아래로 미끄러져 나뒹굴었다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_drum_hit",
+         "anim": "gasp",
+         "follow_up": "비탈 아래 진흙에 구른 구자경이 발목을 붙잡고 신음한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "석곽 돌벽이 흔들리며 흙이 쏟아지고 구자경이 비탈 아래로 미끄러지는 급박한 장면"
+        },
+        "scene_desc": "열린 석곽 위쪽 덮개돌이 위태롭게 한쪽으로 기울어졌다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "큰일이오! 석곽 옆돌이 벌써 기울었소! 덮개돌이 주저앉기 전에 저 틈 안의 옛 관부터 꺼내야 하오, 안 그러면 돌무더기에 산산조각 나겠소!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_heavy_breath",
+         "anim": "gasp",
+         "follow_up": "곽필성이 봇짐에서 소나무 버팀목을 꺼내 석곽 입구로 뛰어든다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "소나무 말뚝을 들고 기울어진 석곽 입구로 달려가는 곽필성"
+        },
+        "scene_desc": "관솔 횃불 불빛 아래 금이 간 덮개돌이 미세하게 떨리고 있다."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "비에 젖은 밤비탈이라 발이 미끄럽네요. 성주목 치소 쪽으로 잠시 물러나 숨을 고른 뒤 다시 올라오겠습니다.",
+        "hero_variants": {
+         "merchant": "진흙 비탈에서 기세가 밀렸어요. 성주목 치소에서 행장을 추스르고 다시 올라오겠습니다.",
+         "eosa": "어두운 능선 지형이 불리해 한 수 밀렸소. 몸을 추스르고 다시 올라와 도굴패를 꺾겠소.",
+         "dosa": "아이쿠, 젖은 흙길에 발이 헛돌았구먼! 숨 좀 돌리고 와서 두 배로 갚아 주지."
+        },
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "주인공이 곽필성과 함께 잠시 산 아래로 물러나 전열을 가다듬는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "어두운 능선에서 잠시 물러나 숨을 고르는 주인공"
+        },
+        "scene_desc": "찬 밤바람이 지산동 고분군 능선을 스쳐 지나간다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOMB_GORYEONGJISANDONGGOBUNGUN",
+     "action": "minigame",
+     "minigame": "mg_tightrope",
+     "who": "npc:farmer:숯꾼 곽필성",
+     "text": "무너져 내리는 밤고분 석곽 틈에서 흔들리는 덮개돌의 균형을 잡으며 대가야 금동관을 조심스럽게 들어 올린다.",
+     "scene_desc": "고령 지산동 고분군의 열린 석곽 앞. 곽필성이 소나무 버팀목으로 기울어진 덮개돌을 버텨 세운 사이, 관솔 불빛이 차가운 돌방 안쪽을 비춘다.",
+     "dialogue": {
+      "bg": "ND_10_TOMB_GORYEONGJISANDONGGOBUNGUN",
+      "cast": [
+       "hero",
+       "npc:farmer:숯꾼 곽필성"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "관솔 횃불을 바짝 들이밀자 차가운 흙내와 젖은 돌벽 사이로 희미한 금빛 윤곽이 보였다. 곽필성이 굵은 소나무 버팀목으로 기울어진 덮개돌 모서리를 간신히 떠받쳤다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "버팀목에서 나무 삐걱거리는 소리가 나며 젖은 흙 알갱이가 조금씩 떨어진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "소나무 버팀목으로 무너지는 석곽 덮개돌을 버텨 선 곽필성과 횃불 빛 속 좁은 석곽 틈"
+        },
+        "scene_desc": "좁은 석곽 입구, 한 번 크게 흔들리면 돌벽이 무너질 듯 아슬아슬하다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "내 어깨로 이 버팀목을 버티고 있겠소! 발을 세게 딛거나 돌벽을 스치면 바로 주저앉으니, 숨을 고르고 균형을 꼭 잡아 꺼내시오!",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_heavy_breath",
+         "anim": "strike_pose",
+         "follow_up": "곽필성이 이를 악물고 소나무 버팀목을 두 팔로 단단히 감아쥔다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "어깨에 힘을 주고 버팀목을 지탱하며 주인공에게 외치는 곽필성"
+        },
+        "scene_desc": "석곽 안쪽은 어둡고 서늘하며 젖은 돌 냄새가 짙게 배어 있다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "돌벽이 미세하게 떨리고 있어요. 숨을 죽이고 발끝과 손끝 균형에 집중해서 금빛 관을 다치지 않게 꺼내 볼게요.",
+        "hero_variants": {
+         "merchant": "어지간한 그릇보다 훨씬 여리고 귀한 물건이에요. 손떨림 없이 균형을 잡아 온전히 안아 올리겠습니다.",
+         "eosa": "조금만 어긋나도 오랜 세월의 자취가 돌 아래 묻히고 마오. 호흡을 가다듬고 흔들림 없이 들어 올리겠소.",
+         "dosa": "돌천장이 숨을 꾹 참고 버티는 꼴이구먼! 발끝에 힘을 빼고 손끝 기운을 고르게 맞춰 사뿐히 빼내 보세."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "주인공이 좁은 석곽 안으로 조심스럽게 두 손을 뻗어 균형을 잡는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "흔들리는 석곽 틈 안으로 두 손을 뻗어 조심스레 균형을 잡는 주인공"
+        },
+        "scene_desc": "횃불 불빛이 석곽 바닥의 금빛 테두리를 은은히 비춘다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "좁은 석곽 틈에서 마침내 금동관을 안아 올리자, 뒤이어 젖은 흙 한 무더기가 빈 석곽 바닥으로 툭 떨어져 내렸다. 관솔 불빛 아래, 서늘하고 얇은 금동 테두리가 손끝에 고스란히 전해졌다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "젖은 흙을 살며시 털어 내자 얇은 금동 조각들이 밤바람에 가늘게 울린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "관솔 횃불 빛 아래 주인공의 두 손에 들린 둥근 관테와 풀꽃 모양 세움장식, 금동 달개가 달린 대가야 금동관"
+        },
+        "scene_desc": "석곽 밖 능선 마루, 구름 사이로 옅은 달빛이 비쳐 든다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "손끝에 닿는 결이 놀라울 만큼 섬세해요… 둥근 관테 위로 풀꽃 모양의 세움장식이 솟아 있고, 작은 금동 달개들이 바람에 부딪쳐 맑게 흔들리고 있어요.",
+        "hero_variants": {
+         "merchant": "세상에, 둥근 관테 위에 풀꽃처럼 피어오른 세움장식마다 작은 금동 달개가 매달려 있어요. 장사치 눈이 아니라 사람 마음으로 봐도 숨이 멎을 만큼 정교하네요.",
+         "eosa": "둥근 관테와 풀꽃 모양 세움장식, 그 끝에 달린 금동 달개의 서늘한 무게… 어느 시절 어느 임금의 것인지는 알 길 없으나, 옛 대가야 왕실의 위엄이 손끝에 고스란히 전해지는구려.",
+         "dosa": "어허, 손끝이 저릴 만큼 맑은 쇠결이군! 둥근 관테 위로 풀꽃 모양 세움장식이 뻗고 작은 금동 달개들이 찰랑거리는 품이, 이 능선에 잠든 옛 대가야의 숨결 같네."
+        },
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "작은 금동 달개들이 관솔 불빛을 받아 별빛처럼 반짝인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "금동관의 풀꽃 모양 세움장식과 흔들리는 달개를 감탄 어린 눈으로 살피는 주인공"
+        },
+        "scene_desc": "고령 지산동 능선, 밤바람이 잦아들며 금동 달개가 맑게 부딪힌다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "휴… 십 년 감수했구려! 내 손은 숯검댕 투성이라 차마 못 만지겠소. 아까 비탈 아래로 구른 구자경이 발목을 삐어 못 달아났으니, 내려가서 마저 매듭지으십시다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "sigh",
+         "follow_up": "곽필성이 땀을 훔치며 비탈 아래 주저앉아 있는 구자경 쪽으로 횃불을 비춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안도의 한숨을 내쉬며 비탈 아래를 가리키는 곽필성"
+        },
+        "scene_desc": "석곽 아래쪽 좁은 산길에 진흙투성이가 된 구자경이 주저앉아 있다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "앗, 흙이 더 흘러내렸소! 잠깐 손을 빼고 숨부터 고르시오. 버팀목은 아직 단단하니 다시 균형을 맞춰 보시오!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "곽필성이 버팀목을 다시 단단히 고쳐 짚고 주인공을 기다린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "버팀목을 다시 단단히 짚으며 숨을 고르라고 외치는 곽필성"
+        },
+        "scene_desc": "석곽 모서리에서 떨어진 흙먼지가 횃불 빛 속에 흩어진다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOMB_GORYEONGJISANDONGGOBUNGUN",
+     "action": "choice",
+     "who": "npc:merchant:골동상 구자경",
+     "text": "고령 지산동 고분군에서 붙잡힌 큰손 골동상 구자경과 되찾은 대가야 금동관의 처리를 결정하며 쇠짐 사건을 마무리한다.",
+     "scene_desc": "고령 지산동 고분군 비탈 아래. 진흙에 주저앉은 골동상 구자경과 곽필성, 그리고 금동관을 품에 안은 주인공이 마주 서 있다.",
+     "dialogue": {
+      "bg": "ND_10_TOMB_GORYEONGJISANDONGGOBUNGUN",
+      "cast": [
+       "hero",
+       "npc:merchant:골동상 구자경",
+       "npc:farmer:숯꾼 곽필성"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "도굴패가 흩어진 산길 아래쪽, 진흙 비탈에 미끄러져 발목을 삔 골동상 구자경이 흙 묻은 비단 두루마기를 털며 횃불 빛을 노려보았다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "nod",
+         "follow_up": "곽필성이 봇짐에서 꺼낸 새끼줄로 구자경의 손목을 단단히 묶는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "진흙 묻은 비단 두루마기 차림으로 비탈에 주저앉아 노려보는 골동상 구자경"
+        },
+        "scene_desc": "동쪽 하늘이 아주 희미하게 밝아 오기 시작한 지산동 능선 아래."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:merchant:골동상 구자경",
+        "role_type": "npc",
+        "text": "쳇… 마산포 조창에서 궤짝 하나 깨지더니 기어이 여기까지 꼬리가 밟혔구려. 그 금동관 하나면 왜관과 한양 큰집에서 평생 쓰고 남을 값이 떨어질 터였는데!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "구자경이 주인공 품의 금동관을 원통한 눈빛으로 쏘아본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "분한 표정으로 금동관을 노려보는 골동상 구자경"
+        },
+        "scene_desc": "구자경의 떨어진 등롱이 흙바닥에서 꺼져 가고 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "헛된 꿈 깨시오, 구자경! 창원도호부 관아에 넘긴 우찬명의 가짜 장부가 벌써 대구 경상감영까지 올라갔소. 날이 밝으면 감영 포졸들이 당신 곳간부터 들이닥칠 것이오!",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "strike_pose",
+         "follow_up": "곽필성이 단호하게 못 박자 구자경의 어깨가 굳어 버린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "단호한 얼굴로 구자경을 꾸짖는 곽필성"
+        },
+        "scene_desc": "새벽바람이 능선 위 풀숲을 스치며 지나간다.",
+        "req": {
+         "flag": "fl_gsn1_a"
+        }
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:merchant:골동상 구자경",
+        "role_type": "npc",
+        "text": "뭐라… 창원 관아에 넘긴 장부 뒷장의 고령 표식까지 감영이 읽어 냈단 말이오? 우찬명 그놈 입만 막으면 될 줄 알았는데, 끝장이구려…",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "구자경이 체념한 듯 고개를 푹 떨군다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "창원 고발이 감영까지 닿았다는 말에 넋을 잃은 구자경"
+        },
+        "scene_desc": "횃불 빛 아래 구자경의 얼굴에서 핏기가 가신다.",
+        "req": {
+         "flag": "fl_gsn1_a"
+        }
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "헛된 꿈 깨시오, 구자경! 창원에서 우찬명이 빚문서에서 손을 뗀 날, 당신이 쓰던 쇠짐 거래 표식과 마산포 배편 장부까지 죄다 우리 손에 들어왔소!",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "strike_pose",
+         "follow_up": "곽필성이 우찬명에게서 받은 거래 표식 쪽지를 구자경 눈앞에 내민다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "거래 표식이 적힌 쪽지를 구자경 앞에 들이미는 곽필성"
+        },
+        "scene_desc": "먹물 표식이 횃불 불빛에 선명히 비친다.",
+        "req": {
+         "flag": "fl_gsn1_b"
+        }
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:merchant:골동상 구자경",
+        "role_type": "npc",
+        "text": "우찬명이 제 손으로 거래 표식을 넘겼단 말이오? 빚으로 묶어 둔 일꾼들도 다 풀려났다니… 판이 통째로 뒤집혔구려…",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "구자경이 허탈한 한숨을 내쉬며 땅바닥에 손을 떨군다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "우찬명의 이탈과 거래 표식 유출을 알고 허탈하게 주저앉은 구자경"
+        },
+        "scene_desc": "어둠이 서서히 걷히며 고령 지산동 능선의 윤곽이 드러난다.",
+        "req": {
+         "flag": "fl_gsn1_b"
+        }
+       },
+       {
+        "line_id": "ln_07",
+        "who": "npc:farmer:숯꾼 곽필성",
+        "role_type": "npc",
+        "text": "구자경은 단단히 묶어 두었으니 날이 밝는 대로 넘기면 되오. 이제 무너진 석곽과 되찾은 이 금동관을 어찌 갈무리할지 나그네가 정해 주시오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "곽필성이 파헤쳐진 무덤 옆구리와 주인공 품의 금동관을 번갈아 바라본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "동트는 지산동 고분군에서 주인공에게 마무리를 맡기는 곽필성"
+        },
+        "scene_desc": "새벽빛이 고령 지산동 고분군 능선 위로 부드럽게 퍼진다."
+       },
+       {
+        "line_id": "ln_08",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "김해 장터의 무거운 궤짝에서 시작해 봉림산 절터를 거쳐 여기 지산동 능선까지 왔군요. 이제 제 손으로 바르게 매듭짓겠습니다.",
+        "hero_variants": {
+         "merchant": "나전칠기함 뒤에 숨겨진 욕심의 끝이 이 밤고분이었군요. 장사치 이름에 부끄럽지 않게, 이 오랜 물건도 제자리를 찾도록 마무리하겠습니다.",
+         "eosa": "조창 뱃짐에서 시작된 탐욕의 고리가 드디어 여기 지산동 능선에서 끊겼소. 법도와 이치에 어긋남 없이 뒤처리를 마치겠소.",
+         "dosa": "주먹밥 빈대떡 사건에서 여기 대가야 금동관까지, 참 길고 험한 한 판이었구먼! 자, 무덤도 사람도 편히 쉬게 깔끔히 매듭지어 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "앞선 선택과 익힌 지식에 따라 사건을 갈무리할 길이 열린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "새벽빛 아래 대가야 금동관을 품에 안고 지산동 능선을 내려다보는 주인공"
+        },
+        "scene_desc": "동트는 하늘 아래 고령 지산동 고분군의 둥근 능선이 고요히 펼쳐진다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "branch_a_gwana_seal",
+       "text": "〔관아 고발의 결실〕 창원도호부 공문과 맞물리게 구자경의 장부와 도굴 연장을 봉인해 대구 경상감영에 넘기고, 지산동 고분군 순찰을 세운다",
+       "req": {
+        "flag": "fl_gsn1_a"
+       },
+       "effects": {
+        "flag": [
+         "fl_gsn1_3",
+         "fl_gsn1_end_gwana"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "yu": 35,
+         "sa": 20
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1,
+         "mat_bluestone": 2
+        },
+        "note": "창원도호부 고발장과 맞물려 구자경의 장부와 도굴 연장을 대구 경상감영에 넘겼다. 지산동 고분군에 관아 순찰이 세워졌고, 수습한 삼한 고동 조각과 청석을 건네받았다."
+       }
+      },
+      {
+       "id": "branch_b_trade_cut",
+       "text": "〔장사꾼 설득의 결실〕 우찬명에게서 얻은 거래 표식으로 구자경의 왜관·조창 납품 줄을 한 번에 끊고, 빚에 묶여 끌려온 일꾼들을 고향으로 돌려보낸다",
+       "req": {
+        "flag": "fl_gsn1_b"
+       },
+       "effects": {
+        "flag": [
+         "fl_gsn1_3",
+         "fl_gsn1_end_trade"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "sang": 35,
+         "sa": 20
+        },
+        "give": {
+         "gift_najeon_box": 1
+        },
+        "note": "우찬명의 거래 표식으로 구자경의 밀거래 줄을 끊고 빚에 묶였던 일꾼들을 풀어 주었다. 윤석구가 고맙다며 진짜 나전칠기 패물함을 구해 전해 주었다."
+       }
+      },
+      {
+       "id": "gong_crown_care",
+       "text": "〔공 지식 2〕 젖은 흙이 끼어 비틀린 금동관의 풀꽃 세움장식과 달개 고리를 손끝으로 정교하게 바로잡고, 무너진 석곽 틈을 청석으로 괴어 둔다",
+       "req": {
+        "knowledge": {
+         "gong": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_gsn1_3",
+         "fl_gsn1_end_gong"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "gong": 45,
+         "sa": 15
+        },
+        "give": {
+         "bk_tool_gongbang": 1
+        },
+        "note": "비틀린 금동관의 풀꽃 세움장식과 달개 고리를 바로잡고 석곽 틈을 단단히 괴어 두었다. 정교한 솜씨를 기려 12공방 칠기서를 건네받았다."
+       }
+      },
+      {
+       "id": "nong_mound_drain",
+       "text": "〔농 지식 2〕 비에 물러진 무덤 흙의 물길을 읽어 고분 둘레에 얕은 물빠짐 도랑을 내고 잔디 떼를 덮어 석곽이 더 무너지지 않게 다스린다",
+       "req": {
+        "knowledge": {
+         "nong": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_gsn1_3",
+         "fl_gsn1_end_nong"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "nong": 45,
+         "sa": 15
+        },
+        "give": {
+         "herb_yeongji": 2,
+         "herb_seokcheong": 1
+        },
+        "note": "지산동 능선의 물길을 돌려 무덤 흙이 더 무너지지 않게 다스렸다. 곽필성이 산자락에서 아껴 둔 영지와 석청을 답례로 건넸다."
+       }
+      },
+      {
+       "id": "seon_tomb_calm",
+       "text": "〔선도 계통 · 도사 / 선 지식 2 / 선도 동료〕 밤도굴로 어지러워진 능선의 음기와 놀란 석곽의 기운을 맑은 향불로 가라앉혀 옛 무덤이 다시 고요히 잠들게 한다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_dosa"
+         },
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_gsn1_3",
+         "fl_gsn1_end_seon"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "seon": 45,
+         "sa": 15
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        },
+        "note": "어지러워진 지산동 능선의 밤기운을 맑은 향불로 가라앉혀 옛 무덤을 다독였다. 감사의 뜻으로 하회 목각 탈 부적을 건네받았다."
+       }
+      },
+      {
+       "id": "default_cover_mound",
+       "text": "파헤쳐진 흙과 돌을 손으로 차분히 덮어 석곽 입구를 가리고, 되찾은 금동관을 품에 안은 채 동트는 산길을 내려간다",
+       "effects": {
+        "flag": [
+         "fl_gsn1_3",
+         "fl_gsn1_end_quiet"
+        ],
+        "value": {
+         "jayu": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "sa": 25
+        },
+        "note": "파헤쳐진 고분 입구를 흙과 돌로 덮어 가리고, 대가야 금동관의 자취를 지킨 채 지산동 능선을 내려왔다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "대구 경상감영 포졸들이 고령 지산동 고분군의 밤도굴 무리를 쫓아내고, 무너진 석곽 곁에서 드러난 대가야 금동관을 거두어 정리했다."
+   },
+   "codex": "고령 지산동 대가야 고분군에서 전해지는 금동관. 둥근 관테 위에 풀꽃 모양 세움장식을 세우고 금동 달개를 달아 옛 대가야 왕실의 권위를 드러낸다.",
+   "reward": {
+    "item": "eq_c3_gaya_crown",
+    "knowledge_xp": {
+     "gong": 25,
+     "sa": 25
+    }
+   }
+  }
+ ],
+ "notes": [
+  "마산포 조창(영조 36년 설치)을 배경으로 1861년 시대 고증을 지키고, 2편(창원 봉림사지 진경대사탑비)으로 자연스럽게 이어지도록 '봉림산 옛 절터와 오래된 탑비' 단서만 심되 구체 연도·인물은 단정하지 않음.",
+  "유산 설명의 통영 나전칠기함·동래 동삼동 패총 융기문토기 재현품 유통을 뱃짐 위장 소재로 삼고, 붉은 도장·가짜 쪽지 대신 궤짝 무게·쇠 소리·돌틈에 떨어진 청동 조각(`mat_bronze` 1개)과 붉은 산흙·솔잎을 물적 단서로 구성함.",
+  "1등급 도입 규격에 맞춰 선택지 없이 talk 3단계로 구성하고, 마지막 단계(`ND_10_TOWN_CHANGWONDOHOBUCHISO`) effects에 `fl_gsn1_1`·`give: {\"mat_bronze\": 1}`·`knowledge_xp`를 배치함.",
+  "[고증 확인] 1861년 당시 창원 봉림사지 진경대사탑비는 봉림산 옛 절터에 자리하고 있었으며(경복궁 이건은 1919년), 요청 지시에 따라 탑비의 실제 비문 내용이나 연도는 지어내지 않고 '비바람에 글자가 많이 닳은 옛 절터 석비'로만 서술함.",
+  "[연작 연계] 1편(ev_her_231)의 윤석구·문배근·장승 밑 옛 청동 조각·봉림산 옛 절터 단서를 이어받되, 3편(고령 지산동 가야 금동관)으로 이어질 '고령 쪽 큰 손' 쇠붙이 거래 단서를 장부 검산과 선택 단계에 심음.",
+  "[갈래 및 선택지 구성] 마지막 단계(ND_10_STATION_YOWONYEOK)의 모든 선택지가 fl_gsn1_2 와 함께 fl_gsn1_a(관아에 고발, 3종) 또는 fl_gsn1_b(장사꾼 설득, 3종)를 남김. 조건 없는 기본 선택지(persuade_default)는 지시대로 b 로 배치함. 직업·동료 혼합 any 선택지 2개(yu/eosa, sang/merchant), 특정 지식 선택지 2개(gong:2, ye:2), 3등급 가치관 누적 선택지 1개(jabi:3), 조건 없는 기본 선택지 1개로 구성하고 6개 가치관(wonchik·tamgu·uiri·silri·jabi·jayu)이 모두 갈리게 배치함.",
+  "[물품·적 수급 및 검증] deliver 물품 herb_jinpi(진피(귤껍질), 10_herbs.json, regions에 MAP_10 포함, T1 약방 10냥)는 MAP_10 내 모든 약방·약령시에서 즉시 구매 가능함. 전투 적 en_nakdong_raider / en_nakdong_raider_river(12_enemies.json, T2 NORMAL, MAP_10 출현)는 2웨이브로 과하지 않게 구성함. 미니게임 mg_abacus(21_minigames.json)는 실제 문항(섬·말·되·냥·전·푼)과 장부 검산 장면이 직접 맞물리도록 설계함.",
+  "[검증 체크] 대화 줄에 glossary_base 11개 한자어(내력·증거·결구·제자·수호·구휼·현무·마애명문·비보풍수·선도·객주)를 쓰지 않아 validate_data.py 경고 없음. 신규 인물명(숯꾼 곽필성, 철물 거간 우찬명)은 이미 쓴 인물 이름 목록과 겹치지 않음. 28_audio.json 및 DialogueSystem.SFX_ALIAS에 등록된 효과음만 사용함.",
+  "[고증 확인] 고령 지산동 대가야 고분군 금동관(her_012)의 실제 묘사(둥근 관테, 풀꽃 모양 세움장식, 금동 달개)만 손끝 감각과 횃불 불빛으로 드러냈으며, 요청 지시에 따라 특정 연대나 대가야 왕 이름은 단정하지 않음. 1861년 당시 대구 경상감영·약령시, 성주목 치소, 동래 왜관의 존재는 시대 배경에 부합함.",
+  "[연작 및 갈래 회수] 1편(ev_her_231)의 짐꾼 윤석구·나전칠기함 위장 궤짝·허리 부상과 2편(ev_her_n066)의 숯꾼 곽필성·우찬명 장부·고령 큰손 단서를 모두 이어받아 큰손 '골동상 구자경'으로 결말을 지음. 앞 갈래 fl_gsn1_a(관아 고발)와 fl_gsn1_b(장사꾼 설득)에 각각 조건부 대사 4줄씩(0단계 2줄 + 4단계 2줄)과 전용 덤 보상 선택지 1개씩(branch_a_gwana_seal, branch_b_trade_cut)을 배치해 두 길 모두 분명히 회수함.",
+  "[선택지 구성] 마지막 단계(ND_10_TOMB_GORYEONGJISANDONGGOBUNGUN)의 선택지 6개 모두 effects.flag에 fl_gsn1_3을 남김. 구성: 갈래별 덤 선택지 2개(fl_gsn1_a, fl_gsn1_b) + 특정 지식 선택지 2개(gong:2 → bk_tool_gongbang, nong:2 → herb_yeongji×2·herb_seokcheong×1) + 직업·지식·동료 혼합 any 선택지 1개(cls_dosa/seon:2/kin:seon → gift_talchum_charm, 2편의 어사·상인 선택지와 중복 없이 변주) + 조건 없는 기본 선택지 1개(보상 최소). 6개 선택지에 6대 가치관(wonchik·uiri·tamgu·silri·jabi·jayu)이 모두 갈리게 배치함.",
+  "[물품·적·미니게임 검증] deliver 물품 item_torch(관솔 횃불, 05_materials.json, T1, 4냥)는 ShopSupply 규칙상 MAP_10 대도시(대구 경상감영 등) 상설시장에서 항상 판매하며 시작 행장에도 포함돼 수급이 보장됨. 전투 적 en_salt_smuggler_night·en_ginseng_poacher_deep(12_enemies.json, 둘 다 T2 NORMAL, MAP_10 출현)는 2웨이브로 3등급 기준 적정 난이도임. 미니게임 mg_tightrope(21_minigames.json, gauge balance, gong 지식 보정)는 고정 문항 없이 무너지는 석곽 속 균형 잡기 상황과 자연스럽게 맞물림.",
+  "[검증 체크] 신규 인물명 '골동상 구자경'은 이미 쓴 인물 이름 목록과 겹치지 않음. 28_audio.json 및 DialogueSystem.SFX_ALIAS에 등록된 효과음만 사용함. 대화 본문(text·hero_variants)에 glossary_base 11개 한자어(내력·증거·결구·제자·수호·구휼·현무·마애명문·비보풍수·선도·객주)와 메타어(연대·퀘스트 등)를 쓰지 않았으며, 받침 조사와 화자별 어조를 점검함."
+ ]
+}

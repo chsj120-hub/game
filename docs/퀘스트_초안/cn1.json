@@ -1,0 +1,872 @@
+{
+ "events": [
+  {
+   "id": "ev_her_116",
+   "name": "칠층석탑 그림자와 어긋난 이정표",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_05",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_05_CITY_CHUNGJUMOK",
+     "action": "talk",
+     "who": "npc:traveler:측량꾼 서만보",
+     "text": "충주목 서문 밖에서 길바닥에 먹줄을 긋고 다투는 측량꾼 서만보와 가흥역 역졸 장쇠를 만나, 어긋난 거리 말뚝과 끊어진 측량줄 사연을 듣는다.",
+     "scene_desc": "충주목 서문 밖 저잣거리 어귀, 흙바닥에 엎드려 먹줄을 긋는 사내 옆에서 역졸이 장부를 흔들며 실랑이를 벌인다.",
+     "dialogue": {
+      "bg": "ND_05_CITY_CHUNGJUMOK",
+      "cast": [
+       "hero",
+       "npc:traveler:측량꾼 서만보",
+       "npc:soldier:가흥역 역졸 장쇠"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:traveler:측량꾼 서만보",
+        "role_type": "npc",
+        "text": "잠깐, 거기 길손! 딱 세 걸음 반만 물러서시오! 지금 먹줄 밟으면 백 보를 처음부터 다시 세야 하오!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "gasp",
+         "follow_up": "허리에 먹통과 다섯 자짜리 대나무 자를 찬 사내가 흙바닥을 가로막는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "충주목 서문 밖 흙바닥에 엎드려 먹줄을 긋다 지나가는 주인공을 급히 막아서는 조선 후기 측량꾼 서만보"
+        },
+        "scene_desc": "충주목 서문 밖 큰길, 오가는 장꾼들 사이로 서만보가 쪼그려 앉아 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:soldier:가흥역 역졸 장쇠",
+        "role_type": "npc",
+        "text": "허참, 이 양반 또 시작이구려. 관아 장부엔 충주목에서 가흥역까지 삼십 리라 적혔는데, 왜 자꾸 삼 리가 안 맞는다고 우기는 거요?",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "가흥역 역졸 장쇠가 짚신 바닥을 툭툭 털며 혀를 찬다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "관아 이정 장부를 펼쳐 들고 어이없어하는 가흥역 역졸 장쇠와 고집스러운 서만보"
+        },
+        "scene_desc": "충주목 성문 앞, 역졸 장쇠가 서만보 옆에 팔짱을 끼고 서 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:측량꾼 서만보",
+        "role_type": "npc",
+        "text": "어림짐작은 쥐약이오! 남한강변 가금면 들판의 일곱 층 석탑이 예로부터 나라 한가운데라 하여 '중앙탑'이라 불린다지 않소. 거길 기준 삼아 고을 길거리 첩을 그리려는데 셈이 영 어긋나오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "서만보가 품에서 빼곡히 숫자를 적은 길거리 첩을 꺼내 흔든다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "숫자와 지도가 빼곡한 길거리 첩을 펼쳐 보이며 진지하게 말하는 측량꾼 서만보"
+        },
+        "scene_desc": "충주목 서문 어귀, 서만보가 남한강 북서쪽 들판 방향을 가리킨다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:traveler:측량꾼 서만보",
+        "role_type": "npc",
+        "text": "게다가 어젯밤 가흥역 들머리에서 정체 모를 패거리가 내 새끼줄 측량줄을 칼로 끊어 가고 말뚝까지 뽑아 던졌소. 한 걸음 틀리면 십 리가 어긋난다오!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "strike_pose",
+         "follow_up": "서만보가 잘린 새끼줄 끝동만 남은 매듭을 억울하게 내민다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "끊어진 낡은 새끼줄 끝을 들어 보이며 분통을 터뜨리는 서만보"
+        },
+        "scene_desc": "서문 밖 길가, 끊긴 새끼줄 끝이 바람에 흩날린다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:soldier:가흥역 역졸 장쇠",
+        "role_type": "npc",
+        "text": "길은 발바닥이 아는 법이오. 가만, 그러고 보니 어젯밤 가흥역 어귀 거리 말뚝 곁에서 수상한 소금짐 패거리가 어슬렁거리긴 했구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "장쇠가 턱을 문지르며 가흥역 쪽 강변길을 돌아본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "가흥역 쪽 북서편 길을 바라보며 생각에 잠긴 역졸 장쇠"
+        },
+        "scene_desc": "충주목에서 가흥역으로 이어지는 북서쪽 큰길 어귀."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "거리 말뚝과 측량줄까지 건드렸다면 단순한 장난은 아니겠네요. 제가 가흥역 들머리로 먼저 가서 그 패거리부터 살펴볼게요.",
+        "hero_variants": {
+         "merchant": "길거리가 삼 리나 어긋나면 강변 짐꾼과 장사꾼들 운임 셈이 다 꼬여 버리잖아요. 제가 가흥역 들머리에 가서 소금짐 패거리부터 확인하겠습니다.",
+         "eosa": "관아 역참의 거리 말뚝에 함부로 손을 대고 길손의 줄까지 끊었다니 묵과할 수 없소. 곧장 가흥역 들머리로 가 그 자들의 속셈을 캐내겠소.",
+         "dosa": "일곱 층 석탑 그림자에 어긋난 삼 리라, 수수께끼 냄새가 솔솔 풍기는구먼! 먼저 가흥역 들머리에서 그 패거리부터 붙잡아 봅시다."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "서만보가 가금면 들판의 칠층석탑 아래서 기다리겠다며 가흥역 쪽을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 결연한 표정으로 가흥역 방향 길을 바라보는 조선 후기 풍경"
+        },
+        "scene_desc": "충주목 서문 밖, 남한강 물길을 따라 가흥역으로 뻗은 흙길이 열려 있다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_STATION_GAHEUNGYEOK",
+     "action": "battle",
+     "waves": [
+      [
+       "en_bandit_red",
+       "en_salt_smuggler"
+      ],
+      [
+       "en_salt_smuggler",
+       "en_salt_smuggler_night"
+      ]
+     ],
+     "who": "enemy:en_salt_smuggler",
+     "text": "가흥역 들머리 강변 갈대숲에서 거리 말뚝을 옮겨 꽂고 소금짐을 숨기던 밀수꾼 무리를 물리친다.",
+     "scene_desc": "남한강 가흥역 어귀 갈대숲, 뽑혀 옮겨진 나무 거리 말뚝 옆에 소금 가마니가 쌓여 있다.",
+     "dialogue": {
+      "bg": "ND_05_STATION_GAHEUNGYEOK",
+      "cast": [
+       "hero",
+       "enemy:en_salt_smuggler"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "가흥역 들머리 갈대숲에 들어서자 뽑혀 나온 거리 말뚝이 엉뚱한 언덕에 박혀 있었고, 그 뒤로 소금 가마니를 나르던 패거리가 우뚝 멈춰 섰다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "gasp",
+         "follow_up": "말뚝 옆 흙바닥에는 어젯밤 잘려 나간 젖은 새끼줄 조각이 흩어져 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "가흥역 강변 갈대숲에서 뽑힌 거리 말뚝과 소금 가마니를 지키고 선 소금 밀수꾼 무리"
+        },
+        "scene_desc": "가흥역 북서쪽 남한강변 갈대숲, 물안개가 낮게 깔려 있다."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_b01",
+        "who": "enemy:en_salt_smuggler",
+        "role_type": "boss",
+        "text": "어젯밤 줄을 긋던 그 얼간이 패거리냐! 말뚝을 삼 리만 뒤로 물려 놓아야 나루 소금짐 삯도 더 챙기고 순라 눈도 피하는 법이다!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_bandit_laugh",
+         "anim": "strike_pose",
+         "follow_up": "소금 밀수꾼이 몽둥이와 그물을 흔들며 앞길을 막는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "갈대숲 앞에서 소금 가마니를 등지고 거칠게 위협하는 소금 밀수꾼"
+        },
+        "scene_desc": "가흥역 들머리, 흙먼지가 일며 밀수꾼들이 에워싼다."
+       },
+       {
+        "line_id": "ln_b02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "거리 말뚝을 멋대로 옮겨 장삿길과 역참을 속였다니 그냥 둘 수 없어요. 말뚝을 제자리에 돌려놓으세요!",
+        "hero_variants": {
+         "merchant": "삼 리를 속여 운임 삯을 가로채고 백성에게 바가지를 씌우려 했다니, 장사 도리에 어긋나요. 물러서지 않겠습니다!",
+         "eosa": "관아의 거리 말뚝을 뽑아 옮기고 밀수까지 일삼다니 죄가 가볍지 않다. 당장 그 자리에 엎드려라!",
+         "dosa": "고작 소금 삯 몇 푼 더 받겠다고 땅 거리를 늘려 놓다니 잔머리가 기가 막히군! 어디 버릇 좀 고쳐 주지!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 자세를 낮추고 밀수꾼 무리에 맞선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "가흥역 강변 갈대숲에서 소금 밀수꾼들과 대치하는 주인공"
+        },
+        "scene_desc": "남한강 강바람이 갈대를 거세게 흔든다."
+       },
+       {
+        "line_id": "ln_b03",
+        "who": "enemy:en_salt_smuggler_night",
+        "role_type": "boss",
+        "text": "입이 무거운 놈은 강물에 던져 버려야 탈이 없지! 갈대숲 쪽 패거리도 다 튀어나와라!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_bandit_taunt",
+         "anim": "strike_pose",
+         "follow_up": "갈대숲 그늘에서 달빛 소금 밀수꾼이 합세한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "갈대숲 어둠 속에서 뛰쳐나와 합류하는 달빛 소금 밀수꾼"
+        },
+        "scene_desc": "가흥역 갈대숲, 숨어 있던 패거리가 한꺼번에 쏟아져 나온다."
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_v01",
+        "who": "enemy:en_salt_smuggler",
+        "role_type": "boss",
+        "text": "으윽, 고작 말뚝 하나 때문에 이토록 매운 꼴을 보게 되다니! 소금짐은 버리고 배 쪽으로 튀어라!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "shake_head",
+         "follow_up": "밀수꾼 무리가 갈대숲 너머 나루 쪽으로 허둥지둥 달아난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "기세가 꺾인 소금 밀수꾼들이 남한강 갈대숲 너머로 뿔뿔이 달아나는 모습"
+        },
+        "scene_desc": "가흥역 들머리, 흙먼지가 가라앉으며 강물 소리만 남는다."
+       },
+       {
+        "line_id": "ln_v02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "거리 말뚝은 이제 제자리에 세울 수 있겠어요. 잘린 새끼줄은 강안개에 젖어 못 쓰게 됐으니, 질긴 삼베 두 필을 구해 칠층석탑 들판으로 가야겠어요.",
+        "hero_variants": {
+         "merchant": "말뚝을 속인 패거리는 쫓아냈어요. 눅눅한 새끼줄 대신 질기고 덜 늘어나는 삼베 두 필을 충주 장터에서 챙겨 칠층석탑 들판으로 가겠습니다.",
+         "eosa": "도적 떼를 쫓았으니 가흥역 역졸에게 말뚝 복구를 맡기면 되겠소. 서만보의 새 측량줄감으로 삼베 두 필을 마련해 칠층석탑으로 향하겠소.",
+         "dosa": "밀수꾼들이 삼 리를 훔쳐 갔구먼! 그런데 젖은 새끼줄은 이미 틀렸으니, 마른 삼베 두 필을 챙겨 칠층석탑으로 가서 진짜 셈을 보세."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_sword_sheathe",
+         "anim": "nod",
+         "follow_up": "삼베는 충주목이나 청주목 등 고을 장터에서 구할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "잘린 젖은 새끼줄 조각을 집어 들고 남한강변 탑평리 들판 쪽을 바라보는 주인공"
+        },
+        "scene_desc": "가흥역 어귀, 멀리 남한강 들판 너머로 우뚝 솟은 석탑 실루엣이 가물거린다."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_d01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "갈대숲 지리를 훤히 아는 자들이라 만만치 않네요. 충주목이나 가흥역 주막에서 숨을 고르고 다시 도전할게요.",
+        "hero_variants": {
+         "merchant": "좁은 갈대숲에서 포위당하니 벅찼어요. 주막에서 기운을 차리고 다시 맞서겠습니다.",
+         "eosa": "적의 기습에 한 수 밀렸소. 행장을 정비한 뒤 반드시 저 불한당을 제압하겠소.",
+         "dosa": "어이쿠, 소금짐 지던 팔힘이 제법 매섭구먼! 잠시 물러나 숨을 고르고 다시 한 판 붙어 보세."
+        },
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "주인공이 갈대숲 밖으로 물러나 전열을 가다듬는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "갈대숲 밖으로 한발 물러나 숨을 고르는 주인공"
+        },
+        "scene_desc": "가흥역 들머리, 강바람이 차갑게 불어온다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_STUPA_CHUNGJUTAPPYEONGRICHILCHEUNGSEOKTAP",
+     "action": "deliver",
+     "item": "mat_hemp",
+     "qty": 2,
+     "who": "npc:traveler:측량꾼 서만보",
+     "text": "충주 탑평리 칠층석탑 들판으로 찾아가 서만보에게 새 측량줄을 꼬아 쓸 삼베 2필을 건넨다.",
+     "scene_desc": "남한강변 충주 가금면 너른 들판 한가운데, 통일신라 유일의 일곱 층 석탑이 장쾌한 비례로 솟아 있다.",
+     "dialogue": {
+      "bg": "ND_05_STUPA_CHUNGJUTAPPYEONGRICHILCHEUNGSEOKTAP",
+      "cast": [
+       "hero",
+       "npc:traveler:측량꾼 서만보"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "남한강이 굽이쳐 흐르는 가금면 너른 들판 한가운데에 일곱 층 화강암 석탑이 우뚝 솟아 있었다. 탑 앞 잔디밭에는 다섯 자짜리 대나무 자가 곧게 꽂혀 있었다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "nod",
+         "follow_up": "서만보가 탑 그림자 끝과 대나무 자 그림자 끝을 번갈아 보며 머리를 긁적인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "남한강변 충주 가금면 너른 들판에 우뚝 선 통일신라 칠층석탑과 탑 그림자 앞에서 대나무 자를 꽂고 고민하는 측량꾼"
+        },
+        "scene_desc": "충주 탑평리 칠층석탑 앞마당, 맑은 한낮 햇살 아래 석탑 그림자가 들판 위로 뻗어 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:측량꾼 서만보",
+        "role_type": "npc",
+        "text": "오, 길손이시구려! 가흥역 장쇠 편에 소식은 들었소. 소금 밀수꾼들이 삼 리를 속여 말뚝을 옮겼다니 기가 찰 노릇이오! 그런데 새 줄감은 구해 오셨소?",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "서만보가 반색하며 빈 손목의 매듭 고리를 들어 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "반가운 얼굴로 주인공을 맞이하며 새 측량줄 재료를 기다리는 서만보"
+        },
+        "scene_desc": "칠층석탑 앞, 강바람이 들풀을 살랑 흔든다."
+       }
+      ]
+     },
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "line_id": "ln_h01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "강안개에 젖어 늘어나는 새끼줄 대신 질긴 삼베 두 필을 가져왔어요. 이걸 단단히 꼬아 마디줄을 만들면 길이가 덜 틀어질 거예요.",
+        "hero_variants": {
+         "merchant": "장터에서 올이 촘촘하고 질긴 삼베 두 필을 골라 왔어요. 습한 강가에서도 새끼줄보다 훨씬 덜 늘어날 겁니다.",
+         "eosa": "역참과 강변을 오가며 써도 쉽게 끊어지지 않을 삼베 두 필을 마련해 왔소. 이걸로 반듯한 마디줄을 엮어 보시오.",
+         "dosa": "자, 물기에 끄떡없는 삼베 두 필이오! 이걸 팽팽히 꼬아 매면 다시는 줄이 제멋대로 고무줄처럼 늘어나진 않을 걸세."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "주인공이 단단한 삼베 두 필을 서만보에게 건넨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 접힌 삼베 두 필을 측량꾼 서만보에게 건네는 장면"
+        },
+        "scene_desc": "칠층석탑 앞 잔디밭, 햇살 아래 삼베 결이 곱게 빛난다."
+       }
+      ],
+      "on_complete": [
+       {
+        "line_id": "ln_c01",
+        "who": "npc:traveler:측량꾼 서만보",
+        "role_type": "npc",
+        "text": "이야, 팽팽하고 질기기가 그만이구려! 자, 당장 강변 들머리부터 여기 탑까지 새 삼베 줄을 쭉 당겨 재 보았소… 그런데 이게 무슨 변괴요?!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "quest_done",
+         "anim": "gasp",
+         "follow_up": "삼베 줄을 팽팽히 당겨 잰 서만보가 갑자기 얼굴이 하얗게 질린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "새 삼베 줄을 들판에 팽팽히 당겨 놓고 숫자를 보다 깜짝 놀라는 서만보"
+        },
+        "scene_desc": "칠층석탑 앞 들판, 팽팽하게 뻗은 삼베 줄 끝에 서만보가 멈춰 서 있다."
+       },
+       {
+        "line_id": "ln_c02",
+        "who": "npc:traveler:측량꾼 서만보",
+        "role_type": "npc",
+        "text": "내 걸음으로 강변길 따라 쟀을 땐 사백 보였는데, 새 삼베 줄로 곧장 당기니 삼백팔십 보가 나오지 않소! 게다가 더 기막힌 건 저 탑 그림자요!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_abacus_click",
+         "anim": "shake_head",
+         "follow_up": "서만보가 길거리 첩과 다섯 자 대나무 자를 번갈아 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "칠층석탑의 긴 그림자와 길거리 첩을 번갈아 보며 당황하는 서만보"
+        },
+        "scene_desc": "칠층석탑 앞, 대나무 자의 짧은 그림자와 석탑의 거대한 그림자가 나란히 놓여 있다."
+       },
+       {
+        "line_id": "ln_c03",
+        "who": "npc:traveler:측량꾼 서만보",
+        "role_type": "npc",
+        "text": "한낮에 내 다섯 자 대나무 자 그림자가 딱 절반인 두 자 반인데, 그 비율대로 탑 그림자를 재서 셈하니 일곱 층 석탑 높이가 닷 층짜리처럼 턱없이 낮게 나오오! 설마 나라 한가운데라 전해 오는 '중앙탑'이라서 귀신이 눈속임을 하는 게요?!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "서만보가 양손으로 머리를 감싸 쥐고 탑 받침돌 앞에 주저앉는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "칠층석탑 넓은 받침돌 앞에 주저앉아 머리를 감싸 쥐고 넋두리하는 측량꾼 서만보"
+        },
+        "scene_desc": "칠층석탑 받침돌 앞, 서만보가 허탈하게 주판을 꺼내 놓는다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_STUPA_CHUNGJUTAPPYEONGRICHILCHEUNGSEOKTAP",
+     "action": "minigame",
+     "minigame": "mg_abacus",
+     "who": "npc:traveler:측량꾼 서만보",
+     "text": "서만보가 적은 걸음 수와 삼베 줄 거리, 탑 그림자 비율을 주판으로 검산해 셈이 어긋난 진짜 까닭을 밝혀낸다.",
+     "scene_desc": "충주 탑평리 칠층석탑 받침돌 앞 평평한 바위 위에 서만보의 길거리 첩과 나무 주판이 놓여 있다.",
+     "dialogue": {
+      "bg": "ND_05_STUPA_CHUNGJUTAPPYEONGRICHILCHEUNGSEOKTAP",
+      "cast": [
+       "hero",
+       "npc:traveler:측량꾼 서만보"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "서만보가 적어 둔 길거리 첩에는 사백 보, 삼백팔십 보, 다섯 자와 두 자 반이라는 숫자가 빼곡했다. 가만히 탑 밑동과 강변길을 번갈아 보니 어딘가 빠진 조각이 눈에 들어왔다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "칠층석탑 아래 넓게 깔린 화강암 받침돌 위로 햇빛이 비스듬히 떨어진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "칠층석탑의 넓은 받침돌과 그 바깥으로 뻗은 그림자, 앞바위 위 주판과 길거리 첩"
+        },
+        "scene_desc": "칠층석탑 앞, 석탑 받침돌 모서리에 서만보가 그어 둔 먹줄 자국이 보인다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_m01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "귀신 장난이 아니에요, 서만보 나리! 주판으로 걸음 수와 줄거리, 탑 그림자 셈부터 차근차근 다시 맞춰 볼게요.",
+        "hero_variants": {
+         "merchant": "장부 셈이 안 맞을 땐 언제나 빠진 항목이 한 줄 숨어 있는 법이지요. 주판알을 튕겨 처음부터 꼼꼼히 따져 보겠습니다.",
+         "eosa": "이치에 어긋나는 일에는 반드시 숨은 까닭이 있소. 주판으로 숫자를 하나씩 검산해 어디서 어긋났는지 밝히겠소.",
+         "dosa": "허허, 석탑이 장난을 칠 리가 있나! 주판알 몇 번 튕겨 보면 서만보 나리가 놓친 속임수가 훤히 드러날 걸세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_abacus_click",
+         "anim": "nod",
+         "follow_up": "나무 주판을 끌어당겨 걸음·줄·그림자 치수를 차분히 검산한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "돌 위에 놓인 나무 주판에 손을 얹고 진지하게 셈을 준비하는 주인공"
+        },
+        "scene_desc": "칠층석탑 앞마당, 바람이 잦아들고 주판알 소리가 또렷이 울린다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_s01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "찾았어요! 걸음과 줄이 스무 보 차이 난 건 강변 굽은 모래길과 들판 곧은 줄의 차이 때문이고, 탑 그림자 셈이 낮게 나온 건 저 넓은 받침돌 때문이에요!",
+        "hero_variants": {
+         "merchant": "셈이 딱 풀렸어요! 굽은 강변길을 걸은 사백 보와 곧장 당긴 삼백팔십 보는 원래 다른 길이고, 탑 그림자는 넓은 받침돌 반쪽 너비를 빼먹고 쟀으니 모자랐던 거예요!",
+         "eosa": "까닭이 분명하오! 강변 굽은 길의 걸음 수와 들판 직선 줄거리가 다른 것은 당연지사요, 탑 높이가 낮게 나온 것은 넓은 받침돌 절반 너비를 셈에서 누락했기 때문이오!",
+         "dosa": "하하, 이제야 속이 뻥 뚫리는구먼! 굽은 강변길과 곧은 줄이 스무 보 다른 데다, 탑 밑 넓은 받침돌 반쪽을 쏙 빼먹고 그림자를 쟀으니 셈이 맞을 턱이 있나!"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 가는 대나무 자와 두꺼운 칠층석탑 받침돌을 나란히 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 칠층석탑의 넓은 받침돌 모서리를 짚어 보이며 어긋난 셈의 까닭을 설명하는 장면"
+        },
+        "scene_desc": "칠층석탑 앞, 석탑 꼭대기에서 내려온 그림자 앞부분이 넓은 받침돌 위에 드리워져 있다."
+       },
+       {
+        "line_id": "ln_s02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "가는 대나무 자는 막대기 밑에서 바로 그림자가 시작하지만, 이 일곱 층 석탑은 받침돌이 넓어서 꼭대기 그림자 앞부분이 받침돌 위에 떨어지거든요. 받침돌 바깥 모서리부터만 쟀으니 받침돌 너비 절반이 통째로 빠진 셈이죠!",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_abacus_click",
+         "anim": "nod",
+         "follow_up": "받침돌 절반 너비를 더해 다시 셈하니 탑 높이와 들판 건너편 나루까지의 거리가 딱 맞아떨어진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "대나무 자와 칠층석탑 받침돌 위 그림자 시작점을 비교해 보이는 장면"
+        },
+        "scene_desc": "칠층석탑 앞 잔디밭, 해 그림자와 주판 눈금이 마침내 정확히 들어맞는다."
+       },
+       {
+        "line_id": "ln_s03",
+        "who": "npc:traveler:측량꾼 서만보",
+        "role_type": "npc",
+        "text": "아이고, 내 이마를 치시오! 어림짐작은 쥐약이라 큰소리쳐 놓고, 정작 눈앞의 커다란 받침돌 반쪽을 쏙 빼먹고 귀신 타령을 했구려! 허허, 창피해서 쥐구멍이라도 재어 들어가고 싶소!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "gasp",
+         "follow_up": "서만보가 자기 이마를 철썩 치며 호쾌하게 웃음을 터뜨린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "자기 이마를 치며 호쾌하게 웃어젖히는 측량꾼 서만보와 미소 짓는 주인공"
+        },
+        "scene_desc": "충주 탑평리 칠층석탑 앞, 웃음소리가 남한강 들판 위로 퍼져 나간다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_f01",
+        "who": "npc:traveler:측량꾼 서만보",
+        "role_type": "npc",
+        "text": "어림짐작은 쥐약이오! 주판알이 한 칸 밀렸구려. 숨 한 번 고르고 앞자리부터 다시 튕겨 봅시다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "서만보가 주판알을 가지런히 털어 내며 다시 검산하자고 재촉한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "나무 주판을 다시 정리해 건네는 측량꾼 서만보"
+        },
+        "scene_desc": "칠층석탑 앞 바위, 주판알이 정갈하게 제자리로 돌아간다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_STUPA_CHUNGJUTAPPYEONGRICHILCHEUNGSEOKTAP",
+     "action": "choice",
+     "who": "npc:traveler:측량꾼 서만보",
+     "text": "완성된 충주 길거리 첩과 칠층석탑 측량 기록을 어떻게 남길지 선택한다. (직업·지식·동행 동료에 따라 선택지가 더 열린다)",
+     "scene_desc": "충주 탑평리 칠층석탑 앞마당, 해가 남한강 서쪽으로 기울며 일곱 층 석탑 그림자가 들판 위로 길게 드리워진다.",
+     "dialogue": {
+      "bg": "ND_05_STUPA_CHUNGJUTAPPYEONGRICHILCHEUNGSEOKTAP",
+      "cast": [
+       "hero",
+       "npc:traveler:측량꾼 서만보"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:traveler:측량꾼 서만보",
+        "role_type": "npc",
+        "text": "보시오, 곧은 줄거리 삼백팔십 보와 굽은 강변길 사백 보, 그리고 받침돌 반쪽을 보탠 탑 그림자 셈까지 첩에 싹 다 적어 넣었소. 이 기록을 어찌 남기면 가장 쓰임이 좋겠소?",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "서만보가 잉크가 막 마른 '충주 길거리 첩'을 두 손으로 펼쳐 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "노을빛이 물든 칠층석탑 앞에서 완성된 충주 길거리 첩을 펼쳐 보이는 서만보"
+        },
+        "scene_desc": "남한강변 가금면 들판, 붉은 오후 햇살이 화강암 석탑의 7층 지붕돌을 따뜻하게 물들인다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:측량꾼 서만보",
+        "role_type": "npc",
+        "text": "충주 들판에서 한 수 제대로 배웠으니, 이제 남쪽 고갯길과 먼 바닷가 고을까지 돌며 팔도 길거리 첩을 마저 채워 볼 참이오. 훗날 어느 낯선 길바닥에 먹줄 긋고 엎드린 놈을 보시거든 또 나인 줄 아시오!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "서만보가 삼베 마디줄을 어깨에 둘러메며 씩 웃는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "삼베 측량줄과 다섯 자 대나무 자를 챙겨 메고 먼 길을 바라보는 서만보"
+        },
+        "scene_desc": "칠층석탑 앞, 남한강 물결 위로 저무는 햇빛이 반짝인다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "오늘 잰 숫자가 헛되지 않게, 제 방식대로 잘 갈무리해 둘게요.",
+        "hero_variants": {
+         "merchant": "걸음과 줄의 차이를 분명히 적어 두면 나루 짐꾼도 장사꾼도 억울할 일이 없겠지요. 제 방식대로 마무리하겠습니다.",
+         "eosa": "관아 장부와 실제 길거리가 어긋나지 않아야 백성이 편한 법이오. 내 방식대로 바르게 정리해 두겠소.",
+         "dosa": "해 그림자와 땅의 결을 제대로 읽었으니 이제 한 수 더 보태 볼 차례구먼! 내 방식대로 멋지게 매듭짓세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "직업과 지식, 동행 동료에 따라 서만보의 길거리 첩을 활용하는 길이 달라진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "노을 아래 칠층석탑을 올려다보며 마무리를 고민하는 주인공"
+        },
+        "scene_desc": "충주 탑평리 칠층석탑 앞마당, 석탑 그림자가 남한강 들판을 길게 가로지른다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "eosa_gwana_record",
+       "text": "〔유가 계통 · 어사 / 유 지식 2 / 유가 동료〕 충주목 관아와 가흥역에 새 이정표를 보고하고, 곧은 거리와 걷는 거리를 나란히 적게 한다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_eosa"
+         },
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_cn1_1",
+         "fl_cn1_record_gwana"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "yu": 35,
+         "sa": 25
+        },
+        "give": {
+         "mat_oil_paper": 2
+        },
+        "note": "충주목 관아와 가흥역 장부에 곧은 거리와 걷는 거리를 함께 올렸다. 서만보가 비 막이용 유지를 건넸다."
+       }
+      },
+      {
+       "id": "merchant_ferry_fare",
+       "text": "〔상업 계통 · 상인 / 상 지식 2 / 상업 동료〕 남한강 나루와 충주 장터 짐꾼들에게 바른 길거리를 알려 억울한 운임 시비를 없앤다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_merchant"
+         },
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_cn1_1",
+         "fl_cn1_fair_fare"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "sang": 35,
+         "sa": 20
+        },
+        "give": {
+         "mat_mulberry": 2
+        },
+        "note": "남한강 나루와 장터에 바른 길거리를 알려 운임 시비를 줄였다. 짐꾼들이 답례로 닥나무 껍질을 건넸다."
+       }
+      },
+      {
+       "id": "dosa_shadow_compass",
+       "text": "〔선도 계통 · 도사 / 선 지식 2 / 선도 동료〕 칠층석탑 한낮 그림자로 정남북 방위를 잡아 서만보의 길거리 첩에 방위표를 덧붙인다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_dosa"
+         },
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_cn1_1",
+         "fl_cn1_north_line"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "seon": 35,
+         "sa": 20
+        },
+        "give": {
+         "mat_songyeon": 2
+        },
+        "note": "석탑 그림자로 정남북 방위를 잡아 길거리 첩에 보탰다. 서만보가 아끼던 송연을 건넸다."
+       }
+      },
+      {
+       "id": "gong_oiled_cord",
+       "text": "〔제작 계통 · 공 지식 2 / 공 계통 동료〕 삼베 측량줄에 기름을 먹여 다음 고을 물가에서도 늘어나지 않게 손질해 준다",
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_cn1_1",
+         "fl_cn1_oiled_cord"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 30,
+        "knowledge_xp": {
+         "gong": 40,
+         "sa": 15
+        },
+        "give": {
+         "mat_bamboo": 2
+        },
+        "note": "물기에 덜 늘어나는 삼베 측량줄로 손질해 주었다. 서만보가 여분 대나무를 건넸다."
+       }
+      },
+      {
+       "id": "plain_step_check",
+       "text": "서만보와 함께 탑 둘레를 한 번 더 걸어 보며, 길거리 첩 끝장에 오늘 잰 수를 적어 둔다",
+       "effects": {
+        "flag": [
+         "fl_cn1_1",
+         "fl_cn1_plain_note"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 20,
+        "knowledge_xp": {
+         "sa": 25
+        },
+        "note": "서만보와 함께 칠층석탑 둘레를 걸으며 오늘 잰 거리를 첩에 남겼다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "충주목 관아와 가흥역 역졸이 직접 나서 어긋난 거리 말뚝을 바로잡고, 측량꾼 서만보도 홀로 칠층석탑 그림자를 다시 재며 셈을 마쳤다."
+   },
+   "codex": "남한강변 충주 가금면 들판에 세워진 통일신라 유일의 7층 석탑. 예로부터 한반도의 중앙에 자리한다고 하여 '중앙탑'이라 불린다는 말이 전해 오며 장쾌한 비례를 자랑한다. 걸음과 줄, 탑 그림자로 길을 재던 측량꾼 서만보와 함께 어긋난 셈의 까닭을 풀어냈다.",
+   "reward": {
+    "item": "eq_her_116",
+    "knowledge_xp": {
+     "sa": 35,
+     "gong": 25
+    }
+   }
+  }
+ ],
+ "notes": [
+  "[고증·가정] 충주 탑평리 칠층석탑(her_116)의 건립 연대와 구체적 실측 치수는 단정하지 않고, 01_heritage.json 설명('남한강변 충주 가금면 들판에 세워진 통일신라 유일의 7층 석탑', '장쾌한 비례') 범위 안에서만 서술함. 한반도 중앙 '중앙탑' 이야기는 지시에 따라 '예로부터 전해 오는 말'로만 처리함.",
+  "[창작 설정] 측량꾼 서만보, 가흥역 역졸 장쇠, 소금 밀수꾼의 거리 말뚝(이정표) 3리 이동 사건, 그리고 걸음(400보)·삼베 직선 줄(380보)·석탑 넓은 받침돌 절반 너비 누락 반전은 대동여지도 시대(1861) 거리 측량의 실감을 살리기 위한 창작 구성임.",
+  "[기술 참고 - deliver 물품 수급성] mat_straw_rope(새끼줄)은 ShopSupply.SPARSE에 속해 충청도 상점에 없을 수 있으므로, ShopSupply.BASIC에 포함되어 8도 모든 고을 장터에서 확실히 구할 수 있고 원문 설명에 '밧줄·의복에 쓰인다'고 명시된 mat_hemp(삼베, qty: 2)를 deliver 품목으로 선정함.",
+  "[기술 참고 - 전투·미니게임·플래그] 3등급(rank_min: 1)에 맞춰 5단계(talk → battle → deliver → minigame → choice)로 구성함. 전투 적은 MAP_05 road/water 출현 적인 en_salt_smuggler(T2) 중심으로 2웨이브(en_bandit_red+en_salt_smuggler / en_salt_smuggler+en_salt_smuggler_night)로 과하지 않게 배치함. 마지막 단계 choice의 5개 선택지 모두 effects.flag에 fl_cn1_1을 포함함.",
+  "[실제 확인한 ID 목록] 유산: her_116 / 보상 장비: eq_her_116(충주 사리장엄구) / 노드(MAP_05): ND_05_CITY_CHUNGJUMOK, ND_05_STATION_GAHEUNGYEOK, ND_05_STUPA_CHUNGJUTAPPYEONGRICHILCHEUNGSEOKTAP / 미니게임: mg_abacus / 적: en_bandit_red, en_salt_smuggler, en_salt_smuggler_night / 물품: mat_hemp(deliver), mat_oil_paper, mat_mulberry, mat_songyeon, mat_bamboo / 효과음(전부 28_audio.json 또는 SFX_ALIAS 존재): se_footstep_light, se_footstep_heavy, se_sigh, se_paper_rustle, se_drum_soft, se_wind_soft, se_bandit_laugh, se_sword_draw, se_bandit_taunt, se_sword_sheathe, discover_gong, quest_done, se_abacus_click, se_scroll_open, mg_ok, mg_fail, se_laugh, se_wind_chime, se_chime"
+ ]
+}

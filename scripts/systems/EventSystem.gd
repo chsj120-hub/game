@@ -232,22 +232,26 @@ static func resolve_stage(eid: String, result: Dictionary) -> void:
 	gs.stats_changed.emit()
 
 
-static func complete(eid: String) -> void:
+## low = true: 기한 안에 마치지 못해 가장 적은 보상(엽전 절반, 물품·지식 보너스 없음)으로 마무리한다(실패해도 이야기와 유산 길은 열린다)
+static func complete(eid: String, low: bool = false) -> void:
 	var gs := GameState
 	var d := definition(eid)
 	var qtype := "main" if String(d.get("type", "")) == "main" else "event"
 	var tier := int(d.get("tier", 1))
 	var mm := float(gs.events_state[eid].get("money_mult", 1.0))
+	if low:
+		mm = 0.5
+		gs.events_state[eid]["low"] = true
 	var stg: Array = d.get("stages", [])
 	var reg := DataDB.region_of_node(String(stg[-1]["node"])) if stg.size() > 0 else gs.current_region
 	var rep := gs.add_reputation(Balance.quest_reward(tier, qtype, "rep"), reg)
 	var mon := int(Balance.quest_reward(tier, qtype, "money") * mm)
 	gs.add_money(mon)
 	var erw: Dictionary = d.get("reward", {}) if typeof(d.get("reward")) == TYPE_DICTIONARY else {}
-	if erw.has("item"):
+	if erw.has("item") and not low:
 		gs.add_item(String(erw["item"]))
 		gs.note("이벤트 보상 획득: %s" % DataDB.display_name(String(erw["item"])))
-	if erw.has("knowledge_xp") and typeof(erw["knowledge_xp"]) == TYPE_DICTIONARY:
+	if erw.has("knowledge_xp") and typeof(erw["knowledge_xp"]) == TYPE_DICTIONARY and not low:
 		for k in erw["knowledge_xp"].keys():
 			gs.add_knowledge_xp(String(k), int(erw["knowledge_xp"][k]))
 	gs.codex_add(eid, String(d.get("lore", "역사")))
@@ -454,6 +458,10 @@ static func daily(d: int) -> void:
 			continue
 		if d - int(gs.events_state[eid].get("started", d)) >= dl:
 			var fs: Dictionary = dd.get("fail_safe", {})
+			if bool(fs.get("low_reward", false)):  # 물품을 못 구하거나 전투에 못 이겨 기한을 넘기면 가장 적은 보상으로 고정해 마무리
+				gs.note("【%s】 기한이 지나 간소하게 마무리되었습니다 — %s" % [dd.get("name", eid), fs.get("text", "")])
+				complete(String(eid), true)
+				continue
 			gs.events_state[eid]["status"] = "resolved_by_court"
 			gs.note("[포고문] %s" % fs.get("text", _fs().get("time_decay_text", "")))
 			if _fs().get("codex_via_proclamation", true):

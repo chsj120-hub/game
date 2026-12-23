@@ -51,16 +51,23 @@ static func minigame_overrides(her_id: String) -> Dictionary:
 ## 전설 퀘스트·대체 경로 잠금 사유("" = 없음)
 static func lore_lock(her_id: String) -> String:
 	var qid := DataDB.lore_gate(her_id)
-	if qid == "" or qid in GameState.completed_quests:
+	if qid == "" or _gate_done(qid):
 		return ""
 	var alt := DataDB.lore_gate_alt(her_id)
 	if not alt.is_empty() and _alt_gate_met(alt):
 		return ""
-	var st := "진행 중" if GameState.active_quests.has(qid) else "[퀘스트]에서 수락"
+	var st := "진행 중" if (GameState.active_quests.has(qid) or EventSystem.is_active(qid)) else ("이야기를 들어 볼 수 있음" if EventSystem.definition(qid).is_empty() == false else "[퀘스트]에서 수락")
 	var alt_hint := _alt_gate_hint(alt) if not alt.is_empty() else ""
 	if alt_hint != "":
 		return "「%s」 전설 완료(%s) 또는 %s" % [DataDB.display_name(qid), st, alt_hint]
 	return "「%s」 전설을 먼저 따라가야 모습을 드러냅니다 — %s" % [DataDB.display_name(qid), st]
+
+
+## 잠금을 푸는 이야기가 끝났는가: 전설 퀘스트(완료 목록) 또는 탐험 이벤트(완료 — 기한을 넘겨 간소하게 마친 것도 포함)
+static func _gate_done(qid: String) -> bool:
+	if qid in GameState.completed_quests:
+		return true
+	return String(GameState.events_state.get(qid, {}).get("status", "")) == "done"
 
 
 static func _alt_gate_met(alt: Dictionary) -> bool:
@@ -102,6 +109,9 @@ static func revealed(her: Dictionary) -> bool:
 	if gs.heritage_state.has(id) or gs.flags.has("her_rev:" + id):
 		return true
 	if int(her.get("tier", 1)) <= 1 and TutorialSystem.active():  # 길잡이 중에는 첫 답사 거리를 바로 알려 준다
+		return true
+	var gate := DataDB.lore_gate(id)  # 잠금을 푸는 탐험 이벤트가 시작됐거나 끝났다면 유산도 알려진 것
+	if gate != "" and gs.events_state.has(gate) and String(gs.events_state[gate].get("status", "")) in ["active", "done"]:
 		return true
 	for qid in gs.active_quests.keys():  # 맡은 퀘스트의 길목이면 알려진 것
 		if id in Array(gs.active_quests[qid].get("route", [])):

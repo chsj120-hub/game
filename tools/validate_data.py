@@ -792,8 +792,8 @@ for q in STORY.get("quests", []):
             cur_c = q_by_id_chk[cur_c].get("avail", {}).get("prereq_quest")
 for hid, qid in STORY.get("lore_gate", {}).items():
     ref(hid, f"24 lore_gate {hid}", {"heritage"})
-    if qid not in qids:
-        E(f"24 lore_gate {hid}: 퀘스트 {qid} 없음")
+    if qid not in qids and qid not in {e_["id"] for e_ in S["events"]}:  # 전설 퀘스트 또는 탐험 이벤트(20)가 유산 잠금을 푼다
+        E(f"24 lore_gate {hid}: 퀘스트·이벤트 {qid} 없음")
 for hid, alt in STORY.get("lore_gate_alt", {}).items():
     wa = f"24 lore_gate_alt {hid}"
     ref(hid, wa, {"heritage"})

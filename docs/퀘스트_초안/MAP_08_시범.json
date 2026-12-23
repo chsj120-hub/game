@@ -1,0 +1,1759 @@
+{
+ "events": [
+  {
+   "id": "ev_her_228",
+   "name": "고흥 어귀의 낡은 장승과 서낭당",
+   "lore": "역사",
+   "type": "event",
+   "tier": 1,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_08_CITY_SUNCHEONDOHOBU",
+     "action": "talk",
+     "who": "npc:merchant:남도 행상",
+     "text": "순천도호부 장터에서 흥양현(고흥) 어귀 장승과 서낭당이 바닷바람에 기울었다는 사연을 듣는다.",
+     "scene_desc": "순천도호부 장터 어귀, 남해 포구로 오가는 봇짐장수들이 발걸음을 멈추고 웅성거린다.",
+     "dialogue": {
+      "bg": "ND_08_CITY_SUNCHEONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:merchant:남도 행상"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:merchant:남도 행상",
+        "role_type": "npc",
+        "text": "이보시오, 나그네 양반! 지난밤 거센 남해 바닷바람에 흥양현 어귀 장승이 기우뚱 넘어갈 뻔했다오.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "gasp",
+         "follow_up": "행상이 봇짐 끈을 고쳐 매며 고흥 쪽 바다를 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "순천 장터 어귀에서 봇짐을 멘 행상이 걱정스러운 표정으로 남쪽 길목을 가리키는 조선 후기 풍경"
+        },
+        "scene_desc": "순천도호부 장터 어귀, 바람에 천막이 펄럭이는 아침 저잣거리."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:merchant:남도 행상",
+        "role_type": "npc",
+        "text": "그곳은 수군 만호진 포구와 고을 읍치로 드나드는 길목이라, 서낭당 지붕까지 상한 채 방치되면 장꾼도 뱃사람도 마음이 편치 않다오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "마을 어른들과 관아 아전의 뜻이 엇갈려 아직 손을 못 댔다고 덧붙인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "행상이 손짓하며 고흥 포구와 읍치 길목의 사정을 설명하는 장면"
+        },
+        "scene_desc": "장터 한켠 평상 앞, 행상이 안타까운 표정으로 말을 잇는다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "오가는 길손을 지켜 주던 어귀가 무너지면 안 되겠네요. 제가 흥양현 치소로 내려가 사정을 살펴볼게요.",
+        "hero_variants": {
+         "merchant": "길손과 뱃사람이 마음을 기대는 어귀를 그대로 둘 수 없지요. 제가 흥양현 치소로 내려가 보탬이 되어 드리겠습니다.",
+         "eosa": "고을 관문과 포구 길목이 어수선하다니 그냥 지나칠 수 없소. 곧 흥양현 치소로 내려가 사정을 살피겠소.",
+         "dosa": "바닷바람에 장승이 삐딱해졌다니, 길손들 걱정이 크겠군! 흥양현 치소로 내려가 시원하게 매듭지어 봅시다."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "고흥반도 흥양현 치소 어귀를 향해 발걸음을 옮긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 결연한 얼굴로 남쪽 고흥반도 길을 바라보는 모습"
+        },
+        "scene_desc": "순천도호부 남문 밖 큰길, 남쪽 고흥반도로 이어지는 황톳길이 뻗어 있다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_HEUNGYANGHYEONCHISOGOHEUNG",
+     "action": "talk",
+     "who": "npc:elder:흥양 촌로",
+     "text": "흥양현 치소 어귀에서 기울어진 장승과 서낭당을 살피고, 촌로와 관아 아전의 엇갈린 의견을 듣는다.",
+     "scene_desc": "흥양현 치소(고흥) 어귀, 오래된 나무 장승 두 기와 돌무더기 서낭당이 바닷바람을 맞고 서 있다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_HEUNGYANGHYEONCHISOGOHEUNG",
+      "cast": [
+       "hero",
+       "npc:elder:흥양 촌로",
+       "npc:official:흥양 아전"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "흥양현 치소 어귀에 들어서자 짠 바닷바람에 비스듬히 기운 나무 장승과 낡은 서낭당이 눈에 들어왔다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "장승 옆 돌무더기에는 빛바랜 오색 천 조각들이 바람에 나부끼고 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "고흥반도 바닷바람이 부는 마을 어귀에 기울어진 나무 장승과 오색 천이 매달린 서낭당 풍경"
+        },
+        "scene_desc": "흥양현 치소 입구 고갯마루, 멀리 남해 바다와 포구가 아스라이 보인다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:elder:흥양 촌로",
+        "role_type": "npc",
+        "text": "옛날부터 만호진 포구로 나가는 뱃사람과 담양 죽물, 영광 굴비를 나르던 장꾼들이 여기다 무사 귀환을 빌었구려.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "촌로가 낡은 장승의 깎인 눈매를 부드럽게 쓰다듬는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "백발의 고흥 촌로가 정겨운 눈빛으로 낡은 장승을 어루만지는 장면"
+        },
+        "scene_desc": "서낭당 앞 마당, 촌로가 정성스레 돌을 하나 올려놓는다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:official:흥양 아전",
+        "role_type": "npc",
+        "text": "어르신 말씀도 맞소만, 썩은 밑동을 그냥 둘 수는 없소. 관아 장부에 고을 경계와 포구 표식을 먼저 적고 새 나무로 반듯하게 세워야 하오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "shake_head",
+         "follow_up": "아전이 품에서 고을 장부를 꺼내 펼친다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "단정한 차림의 흥양현 아전이 두루마리 장부를 펼쳐 들고 진지하게 말하는 모습"
+        },
+        "scene_desc": "서낭당 곁, 아전과 촌로가 서로 다른 걱정을 안고 마주 서 있다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:elder:흥양 촌로",
+        "role_type": "npc",
+        "text": "참, 아까 기운 서낭당 기둥 틈에서 빛바랜 편지 쪽지가 나왔소. 광주 무등산 서석대와 옛 의병 이야기가 적혀 있더구려.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "gasp",
+         "follow_up": "누군가 오래전 남도 고을들을 오가며 남긴 편지인 듯하다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "촌로가 손바닥 위에 낡고 누렇게 바랜 한지 쪽지를 조심스럽게 펼쳐 보이는 장면"
+        },
+        "scene_desc": "서낭당 처마 아래, 낡은 편지 쪽지가 바닷바람에 살랑거린다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_HEUNGYANGHYEONCHISOGOHEUNG",
+     "action": "talk",
+     "who": "npc:elder:흥양 촌로",
+     "text": "촌로와 아전을 거들어 기운 장승과 서낭당을 바로 세우고, 광주목으로 보낼 편지를 받는다.",
+     "scene_desc": "흥양현 치소 어귀, 새 나무 장승이 반듯이 서고 촌로와 아전이 함께 손을 턴다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_HEUNGYANGHYEONCHISOGOHEUNG",
+      "cast": [
+       "hero",
+       "npc:elder:흥양 촌로",
+       "npc:official:흥양 아전"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "주인공이 밧줄을 잡고 거들자 기울었던 장승이 천천히 일어섰다. 촌로는 고사를 올리고, 아전은 고을 장부에 이날을 적어 넣었다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "흥양현 어귀에서 장승을 함께 세우는 마을 사람들"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "흥양현 어귀에서 장승을 함께 세우는 마을 사람들"
+        },
+        "scene_desc": "흥양현 어귀에서 장승을 함께 세우는 마을 사람들"
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:elder:흥양 촌로",
+        "role_type": "npc",
+        "text": "허허, 길손 덕에 어귀가 다시 든든해졌구려. 약소하나 이것을 받으시오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "촌로가 감사의 뜻으로 선물을 내민다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "촌로가 감사의 뜻으로 선물을 내민다"
+        },
+        "scene_desc": "촌로가 감사의 뜻으로 선물을 내민다"
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:official:흥양 아전",
+        "role_type": "npc",
+        "text": "서낭당 기둥 틈에서 나온 편지는 광주목의 유생에게 전해 주시오. 무등산 서석대 돌판 일이라 하니, 그분이 사정을 알 것이오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "아전이 봉한 편지를 건넨다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "아전이 봉한 편지를 건넨다"
+        },
+        "scene_desc": "아전이 봉한 편지를 건넨다"
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "알겠습니다. 이 길을 따라 광주목으로 올라가 보겠습니다.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "주인공이 편지를 품에 넣는다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 편지를 품에 넣는다"
+        },
+        "scene_desc": "주인공이 편지를 품에 넣는다",
+        "hero_variants": {
+         "merchant": "맡겨 주세요. 소식을 나르는 일이라면 제 일이지요. 광주목으로 곧장 가겠습니다.",
+         "eosa": "공문처럼 소중히 전하겠소. 광주목으로 올라가 보리다.",
+         "dosa": "편지 한 통이 길을 이어 주는구먼. 광주목으로 슬슬 올라가 보세."
+        }
+       }
+      ]
+     },
+     "effects": {
+      "flag": [
+       "fl_jn_ep1_done"
+      ],
+      "knowledge_xp": {
+       "sa": 20,
+       "yu": 10
+      },
+      "reputation": 10,
+      "give": {
+       "mat_mulberry": 1
+      },
+      "note": "장승을 함께 세우고 광주목으로 보낼 편지를 받았다. 무등산 서석대의 이야기가 이어진다."
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "text": "흥양현 관아와 마을 주민들이 힘을 합쳐 기울어진 장승과 서낭당을 보수했다."
+   },
+   "codex": "고흥반도 흥양현 치소 어귀에서 수군 만호진 포구와 길손의 안녕을 빌던 장승과 서낭당의 민속 전승. (남도 탐험 연작 1편 — 이어지는 이야기의 시작점)",
+   "reward": {
+    "item": "rec_her_228",
+    "knowledge_xp": {
+     "sa": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_jeolla_07",
+   "name": "무등산 서석대에 깃든 의병의 메아리",
+   "lore": "역사",
+   "type": "event",
+   "tier": 2,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 1,
+    "req_flag": "fl_jn_ep1_done"
+   },
+   "stages": [
+    {
+     "node": "ND_08_CITY_GWANGJUMOK",
+     "action": "talk",
+     "who": "npc:scholar:광주 유생",
+     "text": "광주목에서 흥양현 편지의 단서를 전하고, 무등산 서석대와 입석대에 얽힌 의병장 김덕령 설화를 듣는다.",
+     "scene_desc": "광주목 향교 앞마당, 멀리 우뚝 솟은 무등산 능선이 구름 사이로 보인다.",
+     "dialogue": {
+      "bg": "ND_08_CITY_GWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:scholar:광주 유생"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:scholar:광주 유생",
+        "role_type": "npc",
+        "text": "어서 오시오. 요즘 무등산 서석대와 입석대 아래 오래된 돌판이 이끼에 덮여 글자가 지워져 가고 있다오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "유생이 흥양현에서 온 편지 쪽지를 받아 들고 눈을 크게 뜬다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "광주목 향교 앞마당에서 유생이 낡은 편지를 받아 들고 무등산을 올려다보는 모습"
+        },
+        "scene_desc": "광주목 향교 앞뜰, 선선한 산바람이 마당의 은행나무 잎을 흔든다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:scholar:광주 유생",
+        "role_type": "npc",
+        "text": "흥양현 촌로의 편지를 받았소이다. 서낭당 틈에 숨어 있던 사연이 무등산까지 이어지는구려.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "유생이 편지를 펼쳐 읽는다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "유생이 편지를 펼쳐 읽는다"
+        },
+        "scene_desc": "유생이 편지를 펼쳐 읽는다"
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:scholar:광주 유생",
+        "role_type": "npc",
+        "text": "서석대와 입석대는 임진왜란 의병장 김덕령 장군의 설화가 깃든 신령한 바위요. 산길이 험해 내가 못 오르니, 대신 올라가 돌판의 글을 떠 와 주시겠소?",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "유생이 탁본용 먹과 한지를 정성껏 건넨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "구름 걸린 무등산 정상과 병풍처럼 솟은 서석대를 가리키는 유생의 모습"
+        },
+        "scene_desc": "광주목 북동쪽 무등산 자락으로 산길이 이어져 있다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "잊혀 가는 옛 의병의 발자취라면 꼭 확인해야지요. 바로 무등산 서석대와 입석대로 올라가 보겠습니다.",
+        "hero_variants": {
+         "merchant": "백성을 지키려 나섰던 분들의 흔적이 지워지면 너무 아쉽지요. 무등산으로 올라가 정성껏 글을 떠 오겠습니다.",
+         "eosa": "충장공 김덕령 장군과 의병들의 자취를 밝히는 일은 마땅한 도리요. 무등산으로 올라가 자세히 살피겠소.",
+         "dosa": "무등산 병풍 바위에 서린 옛 의병의 기운이라! 발걸음이 절로 가벼워지는걸. 당장 올라가 봅시다."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "strike_pose",
+         "follow_up": "무등산 정상 아래 서석대와 입석대를 향해 산길을 오른다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 탁본 도구를 챙겨 들고 무등산 산길로 나서는 모습"
+        },
+        "scene_desc": "광주목 외곽, 소나무 숲 사이로 무등산 등산로가 열려 있다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_GWANGJUMUDEUNGSAN",
+     "action": "battle",
+     "who": "enemy:en_galjae_bandit",
+     "waves": [
+      [
+       "en_bandit_veteran",
+       "en_bandit_veteran"
+      ],
+      [
+       "en_galjae_bandit"
+      ]
+     ],
+     "text": "무등산 돌길에서 옛 돌판을 노리고 모여든 화적패를 물리친다.",
+     "scene_desc": "무등산 중턱 돌길, 안개 속에서 화적 무리가 길을 막는다.",
+     "dialogue": {
+      "bg": "ND_08_SCENIC_GWANGJUMUDEUNGSAN",
+      "cast": [
+       "hero",
+       "enemy:en_galjae_bandit"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "서석대로 오르는 돌길 어귀, 안개를 헤치고 거친 사내들이 앞을 막아섰다. 돌판 속 의병의 군자금 소문을 듣고 온 화적패였다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "gasp",
+         "follow_up": "안개 낀 무등산 돌길에서 화적패가 길을 막는 모습"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안개 낀 무등산 돌길에서 화적패가 길을 막는 모습"
+        },
+        "scene_desc": "안개 낀 무등산 돌길에서 화적패가 길을 막는 모습"
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_galjae_bandit",
+        "role_type": "boss",
+        "text": "옛 의병의 군자금이 이 산에 묻혔다더구나! 돌판 앞은 우리 몫이다!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "화적 두목이 칼을 뽑는다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "화적 두목이 칼을 뽑는다"
+        },
+        "scene_desc": "화적 두목이 칼을 뽑는다"
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "의병의 뜻을 재물로만 보는군요. 이 길은 지나가게 해 주시지요.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "주인공이 맞선다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 맞선다"
+        },
+        "scene_desc": "주인공이 맞선다",
+        "hero_variants": {
+         "merchant": "재물 냄새만 쫓는 분들이군요. 의병의 뜻은 값으로 칠 수 없습니다!",
+         "eosa": "나라를 지킨 의병의 자취에 손대려 하다니, 법으로 다스리겠소!",
+         "dosa": "돌판 앞에서 칼부림이라니 산신께서 노하시겠네. 훈수 한 판 두세!"
+        }
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_galjae_bandit",
+        "role_type": "boss",
+        "text": "으윽… 이 산은 정말 임자가 따로 있었군. 물러난다!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "shake_head",
+         "follow_up": "화적패가 산 아래로 흩어진다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "화적패가 산 아래로 흩어진다"
+        },
+        "scene_desc": "화적패가 산 아래로 흩어진다"
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "길이 열렸어요. 이제 서석대 돌판을 살펴볼게요.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "주인공이 숨을 고른다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 숨을 고른다"
+        },
+        "scene_desc": "주인공이 숨을 고른다"
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "산길이 험하고 적이 만만치 않네요. 광주목에서 몸을 추스르고 다시 올라오겠습니다.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "주인공이 물러난다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 물러난다"
+        },
+        "scene_desc": "주인공이 물러난다"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_GWANGJUMUDEUNGSAN",
+     "action": "minigame",
+     "minigame": "mg_takbon",
+     "who": "npc:scholar:광주 유생",
+     "text": "무등산 서석대와 입석대 아래 이끼 낀 옛 돌판에 남은 글자를 탁본으로 떠낸다.",
+     "scene_desc": "광주 무등산 정상 아래, 여섯 모로 갈라진 거대한 돌기둥 서석대와 입석대가 병풍처럼 솟아 있다.",
+     "dialogue": {
+      "bg": "ND_08_SCENIC_GWANGJUMUDEUNGSAN",
+      "cast": [
+       "hero"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "여섯 모로 갈라져 병풍처럼 우뚝 선 서석대와 입석대 아래, 이끼에 반쯤 묻힌 낡은 돌판이 모습을 드러냈다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "돌판 위에는 세월에 닳은 글자들이 희미하게 새겨져 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "운해 위에 병풍처럼 솟은 무등산 서석대와 입석대 육각 돌기둥, 그 아래 이끼 낀 옛 돌판 풍경"
+        },
+        "scene_desc": "무등산 정상 부근, 찬 산바람과 함께 장엄한 돌기둥 절벽이 눈앞에 펼쳐진다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이끼를 조심스레 털어 내고 한지를 얹어 먹으로 두드려 볼게요. 글자가 번지지 않게 차분히 떠내야겠어요.",
+        "hero_variants": {
+         "merchant": "귀한 한지가 찢어지지 않도록 손끝에 힘을 빼고 고르게 먹물을 두드려 보겠습니다.",
+         "eosa": "한 자라도 놓치면 옛 사연이 흐려지오. 숨을 고르고 반듯하게 탁본을 인출하겠소.",
+         "dosa": "바위가 숨겨 둔 옛 글자를 깨우는 솜씨 시험이군! 먹방망이를 리듬 있게 두드려 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "한지를 돌판에 밀착시키고 먹을 고르게 두드려 글자를 드러낸다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 무등산 돌판 위에 한지를 덮고 먹방망이로 탁본을 준비하는 모습"
+        },
+        "scene_desc": "서석대 아래 너른 바위, 바람이 잠시 잦아들며 고요해진다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "해냈어요! 임진왜란 때 무등산에서 뜻을 모은 의병들이 남해 끝 해남 달마산 미황사에 평안을 빌었다는 글이 또렷이 드러났어요!",
+        "hero_variants": {
+         "merchant": "글자가 선명히 살아났어요! 의병 어른들이 백성의 안녕을 빌며 해남 미황사까지 뜻을 이었다는 사연이 담겨 있네요.",
+         "eosa": "또렷이 읽히는구려. 무등산 의병들이 전란의 아픔을 달래며 해남 달마산 미황사에 발원을 맡겼다는 기록이오.",
+         "dosa": "오호, 기가 막히게 찍혔구먼! 무등산 돌기둥의 기운이 멀리 해남 미황사까지 이어져 있었다는 말이렷다."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "strike_pose",
+         "follow_up": "먹빛 아래 '남해 달마산 미황사 대웅보전'이라는 구절이 선명하다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "먹빛이 선명하게 찍힌 한지 탁본을 펼쳐 들고 기뻐하는 주인공과 뒤편 서석대 풍경"
+        },
+        "scene_desc": "서석대 바위 앞, 햇살이 탁본 종이 위 글자를 환하게 비춘다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "산바람에 종이가 살짝 밀렸네요. 한지를 다시 반듯하게 펴서 천천히 다시 해 볼게요.",
+        "hero_variants": {
+         "merchant": "바람이 세서 먹빛이 고르지 못했어요. 종이를 새로 얹고 차분히 다시 두드려 보겠습니다.",
+         "eosa": "바람 탓에 글자가 흐려졌소. 서두르지 말고 종이를 단단히 눌러 다시 시도하겠소.",
+         "dosa": "이런, 산바람이 장난을 쳤군! 한지 모서리를 돌로 눌러 두고 다시 멋지게 찍어 보세."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "종이를 바로잡고 마음을 가다듬는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "산바람에 날린 한지를 손으로 다시 눌러 잡는 주인공의 모습"
+        },
+        "scene_desc": "서석대 아래, 바람을 피해 몸으로 한지를 가린다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_GWANGJUMUDEUNGSAN",
+     "action": "choice",
+     "who": "npc:scholar:광주 유생",
+     "text": "서석대에서 얻은 옛 의병 탁본을 어떤 방식으로 기리고 전할지 고른다. (주인공 직업·지식·동행 동료에 따라 길이 더 열린다)",
+     "scene_desc": "서석대 아래, 탁본을 펼친 유생과 주인공이 마주 선다.",
+     "dialogue": {
+      "bg": "ND_08_SCENIC_GWANGJUMUDEUNGSAN",
+      "cast": [
+       "hero",
+       "npc:scholar:광주 유생"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:scholar:광주 유생",
+        "role_type": "npc",
+        "text": "산 아래까지 소식이 닿아 부리나케 올라와 보았소. 이 귀한 탁본을 어찌 다루면 좋겠소?",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "유생이 탁본을 어루만진다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "유생이 탁본을 어루만진다"
+        },
+        "scene_desc": "유생이 탁본을 어루만진다"
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "제가 잘하는 방식으로, 이 뜻이 오래 남도록 하겠습니다.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "주인공이 탁본을 바라본다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 탁본을 바라본다"
+        },
+        "scene_desc": "주인공이 탁본을 바라본다",
+        "hero_variants": {
+         "merchant": "사람들 손에서 손으로 오가야 오래 남는 법이지요. 제 방식대로 하겠습니다.",
+         "eosa": "기록으로 바로 세워 두는 것이 도리이니, 제 방식대로 하겠소.",
+         "dosa": "산과 바위의 뜻부터 읽어 두는 게 순서지. 내 방식대로 해 보세."
+        }
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "scholar_archive",
+       "text": "〔유가 계통 · 어사 / 유 지식 2 / 유가 동료〕 광주 향교에 탁본을 봉안해 정식 기록으로 남긴다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_eosa"
+         },
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_jn_mudeung_archive",
+         "fl_jn_ep2_done"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "yu": 35
+        },
+        "give": {
+         "mat_songyeon": 2
+        },
+        "note": "광주 향교에 서석대 탁본을 정식 봉안했다. 유생이 송연을 건넸다."
+       }
+      },
+      {
+       "id": "merchant_share",
+       "text": "〔상업 계통 · 상인 / 상 지식 2 / 상업 동료〕 탁본 사본을 장터와 마을에 나눠 의병의 뜻을 퍼뜨린다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_merchant"
+         },
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_jn_mudeung_people",
+         "fl_jn_ep2_done"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "sang": 30,
+         "sa": 15
+        },
+        "give": {
+         "mat_mulberry": 2
+        },
+        "note": "광주 장터와 마을에 탁본 사본을 나누었다. 사람들이 닥나무 껍질을 답례로 건넸다."
+       }
+      },
+      {
+       "id": "seon_pray",
+       "text": "〔선도 계통 · 도사 / 선 지식 2 / 선도 동료〕 서석대 앞에서 산신께 고하고 돌기둥의 기운을 읽는다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_dosa"
+         },
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_jn_mudeung_pilgrim",
+         "fl_jn_ep2_done"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "seon": 35
+        },
+        "give": {
+         "herb_gugija": 1
+        },
+        "note": "서석대 앞에서 산신께 고하고 돌기둥의 기운을 읽었다. 노인이 구기자를 건넸다."
+       }
+      },
+      {
+       "id": "quiet_bow",
+       "text": "서석대 앞에 조용히 절을 올리고 탁본을 간직한 채 내려간다",
+       "effects": {
+        "flag": [
+         "fl_jn_mudeung_quiet",
+         "fl_jn_ep2_done"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 15,
+        "knowledge_xp": {
+         "sa": 15
+        },
+        "note": "서석대 앞에 묵묵히 절을 올리고 탁본을 간직했다."
+       }
+      }
+     ]
+    },
+    {
+     "node": "ND_08_SCENIC_GWANGJUMUDEUNGSAN",
+     "action": "talk",
+     "who": "npc:scholar:광주 유생",
+     "text": "무등산 답사를 마무리하며 남쪽 강진과 해남, 달마산 미황사의 소식을 듣는다.",
+     "scene_desc": "무등산 입석대 앞, 저물어 가는 남쪽 하늘 너머 해남 땅이 아득히 펼쳐진다.",
+     "dialogue": {
+      "bg": "ND_08_SCENIC_GWANGJUMUDEUNGSAN",
+      "cast": [
+       "hero",
+       "npc:scholar:광주 유생"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:scholar:광주 유생",
+        "role_type": "npc",
+        "text": "덕분에 서석대와 입석대에 담긴 의병의 뜻이 다시 숨을 쉬게 되었소. 다만 탁본 끝에 적힌 해남 미황사가 마음에 걸리는구려.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "유생이 남쪽 해남 방향을 바라보며 말을 잇는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "노을빛이 물든 입석대 아래서 남쪽 지평선을 바라보는 유생과 주인공의 뒷모습"
+        },
+        "scene_desc": "무등산 입석대 전망터, 붉은 저녁빛이 돌기둥을 감싼다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:scholar:광주 유생",
+        "role_type": "npc",
+        "text": "최근 남해 바닷가에 해적이 들끓어 해남 미황사 스님들이 걱정이 크다는 풍문이 돌더구려. 강진현 치소 쪽에 내려가시거든 꼭 사정을 살펴봐 주시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "강진현 치소에서 해남 미황사의 소식을 더 들을 수 있을 듯하다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "유생이 정중히 고개를 숙이며 주인공에게 해남 미황사 소식을 부탁하는 모습"
+        },
+        "scene_desc": "해 질 녘 무등산, 멀리 남쪽 들녘에 저녁 연기가 피어오른다."
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "광주 향교 유생들이 탁본 일을 대신 마무리했다."
+   },
+   "codex": "광주 무등산 정상부 아래 병풍처럼 솟은 육각 돌기둥 서석대와 입석대. 옛부터 신령한 기운과 의병장 김덕령 장군 설화가 전해져 온다.",
+   "reward": {
+    "item": "rec_her_jeolla_07",
+    "knowledge_xp": {
+     "sa": 30,
+     "yu": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_n033",
+   "name": "달마산 미황사 대웅보전의 천불과 범종",
+   "lore": "역사",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 2,
+    "req_flag": "fl_jn_ep2_done"
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_GANGJINHYEONCHISO",
+     "action": "talk",
+     "who": "npc:monk:미황사 행자 스님",
+     "text": "강진현 치소에서 미황사 행자 스님을 만나 대웅보전의 습기 피해와 해적 소동을 듣는다.",
+     "scene_desc": "강진현 치소 저잣거리, 잿빛 승복 차림의 행자 스님이 약재 꾸러미를 구하며 분주히 오간다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_GANGJINHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:monk:미황사 행자 스님"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:미황사 행자 스님",
+        "role_type": "npc",
+        "text": "나무아미타불… 남해 바닷바람과 습기 탓에 해남 달마산 미황사 대웅보전의 옛 불경에 좀벌레가 들끓고 있소.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "행자 스님이 합장한 손을 내리며 근심 어린 눈빛을 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "강진 저잣거리에서 잿빛 승복을 입은 행자 스님이 걱정스러운 얼굴로 합장하는 장면"
+        },
+        "scene_desc": "강진현 치소 장터, 바닷바람 냄새가 은은하게 감도는 오후."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:미황사 행자 스님",
+        "role_type": "npc",
+        "text": "게다가 요즘 해남 포구를 털던 해적 무리가 산길 초입까지 기웃거려, 향낭과 약재를 구하러 나온 길도 영 위태롭구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wave_soft",
+         "anim": "shake_head",
+         "follow_up": "대웅보전과 불경을 지키려면 좀벌레를 막아 줄 구충 향낭이 꼭 필요하다고 한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "행자 스님이 남쪽 해남과 달마산 방향을 걱정스럽게 바라보는 모습"
+        },
+        "scene_desc": "강진현 치소 남쪽 어귀, 해남으로 이어지는 바닷가 길이 보인다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:monk:미황사 행자 스님",
+        "role_type": "npc",
+        "text": "광주 장터와 마을에 탁본을 나누셨다는 손님이시구려. 사람들 손에서 손으로 의기가 이어지는 일이라 마음이 놓이오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "행자 스님이 반갑게 합장한다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "행자 스님이 반갑게 합장한다"
+        },
+        "scene_desc": "행자 스님이 반갑게 합장한다",
+        "req": {
+         "flag": "fl_jn_mudeung_people"
+        }
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:monk:미황사 행자 스님",
+        "role_type": "npc",
+        "text": "광주 향교에 서석대 탁본을 남기셨다는 손님이시구려! 우리 미황사 주지 스님도 옛 기록을 꼭 맞추어 보고 싶어 하셨소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "행자 스님이 반갑게 합장한다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "행자 스님이 반갑게 합장한다"
+        },
+        "scene_desc": "행자 스님이 반갑게 합장한다",
+        "req": {
+         "flag": "fl_jn_mudeung_archive"
+        }
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:monk:미황사 행자 스님",
+        "role_type": "npc",
+        "text": "서석대 앞에서 산신께 고하셨다는 분이시구려. 그 맑은 마음이라면 달마산 부처님께서도 반기실 것이오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "행자 스님이 반갑게 합장한다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "행자 스님이 반갑게 합장한다"
+        },
+        "scene_desc": "행자 스님이 반갑게 합장한다",
+        "req": {
+         "flag": "fl_jn_mudeung_pilgrim"
+        }
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:monk:미황사 행자 스님",
+        "role_type": "npc",
+        "text": "무등산 돌기둥 앞에서 고요히 합장하셨다는 분이시구려. 그 마음이면 달마산도 반기실 것이오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "행자 스님이 반갑게 합장한다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "행자 스님이 반갑게 합장한다"
+        },
+        "scene_desc": "행자 스님이 반갑게 합장한다",
+        "req": {
+         "flag": "fl_jn_mudeung_quiet"
+        }
+       },
+       {
+        "line_id": "ln_07",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "먼저 해남으로 내려가 산길을 막는 해적부터 살피고, 구충 향낭도 챙겨 미황사 대웅보전으로 올라갈게요.",
+        "hero_variants": {
+         "merchant": "소중한 불경이 상하고 산길마저 막혀서는 안 되지요. 약방에서 구충 향낭을 챙겨 해남을 거쳐 미황사로 올라가겠습니다.",
+         "eosa": "감히 해적 무리가 산사 길목을 어지럽히다니 용납할 수 없소. 해남에서 적을 물리치고 구충 향낭을 마련해 미황사로 향하겠소.",
+         "dosa": "바닷바람 습기에 해적까지 덤빈다니, 이 몸이 나설 차례구려! 구충 향낭도 챙기고 해남 길목부터 말끔히 뚫어 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "구충 향낭은 전라 남부 대도시 약방에서 동의보감 초록으로 쑥·박하·삼베를 엮어 만들거나 장터에서 구할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 스님과 함께 해남 쪽 해안 도로를 향해 출발하는 모습"
+        },
+        "scene_desc": "강진현 치소에서 서남쪽 해남으로 뻗은 흙길."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_HAENAM",
+     "action": "battle",
+     "waves": [
+      [
+       "en_pirate",
+       "en_pirate"
+      ],
+      [
+       "en_pirate",
+       "en_waegu_scout",
+       "en_waegu_scout"
+      ],
+      [
+       "en_waegu_raider",
+       "en_pirate"
+      ]
+     ],
+     "who": "enemy:en_pirate",
+     "text": "해남에서 달마산으로 오르는 길목을 가로막은 남해 해적과 왜구 무리를 세 번에 걸쳐 물리친다.",
+     "scene_desc": "해남 남쪽 달마산 초입 갈림길, 바닷바람에 갈대가 흔들리는 사이로 해적들이 그물과 칼을 들고 튀어나온다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_HAENAM",
+      "cast": [
+       "hero",
+       "enemy:en_pirate"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "해남 어귀를 지나 달마산으로 오르는 좁은 길목에 들어서자, 짠내를 풍기는 해적 무리가 앞길을 막아섰다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "gasp",
+         "follow_up": "해적들이 미황사 공양물과 옛 물건을 노리고 진을 치고 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "해남 달마산 초입 숲길에서 그물과 환도를 든 해적들이 길목을 가로막은 긴장된 장면"
+        },
+        "scene_desc": "해남에서 달마산으로 이어지는 소나무 숲길 초입."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_pirate",
+        "role_type": "boss",
+        "text": "으하하! 미황사 보물과 시주 곡식은 우리 차지다! 산으로 가고 싶거든 가진 짐이나 내려놓고 꺼져라!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_pirate_laugh",
+         "anim": "strike_pose",
+         "follow_up": "해적이 그물과 칼을 흔들며 위협한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "험악한 얼굴의 남해 해적이 칼을 치켜들고 위협하는 모습"
+        },
+        "scene_desc": "달마산 초입 길목, 흙먼지가 일며 전투가 벌어지려 한다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "절의 물건과 백성의 길을 탐내다니 가만둘 수 없어요. 당장 물러서세요!",
+        "hero_variants": {
+         "merchant": "남의 정성이 담긴 공양물과 고을 길목을 노리다니 옳지 않아요. 물러서지 않겠습니다!",
+         "eosa": "불법을 일삼는 해적 무리가 산사 길목까지 어지럽히는구나. 법의 엄중함을 보여 주겠소!",
+         "dosa": "허풍이 아주 하늘을 찌르는구먼! 바닷바람 맛보다 매운 훈수를 한 번 놓아 주지!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 자세를 낮추고 해적 무리에 맞선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "달마산 숲길에서 해적 무리를 향해 결연히 맞서는 주인공의 모습"
+        },
+        "scene_desc": "해남 달마산 초입, 거센 바람 속에 긴장감이 팽팽하다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "enemy:en_waegu_raider",
+        "role_type": "boss",
+        "text": "해적들만 믿고 있었더니 판이 틀어졌군! 쾌선대가 나설 차례다!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "왜구 쾌선대가 포구 쪽에서 합류한다"
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "왜구 쾌선대가 포구 쪽에서 합류한다"
+        },
+        "scene_desc": "왜구 쾌선대가 포구 쪽에서 합류한다"
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_pirate",
+        "role_type": "boss",
+        "text": "크윽, 얕봤다가 된통 당했군! 오늘은 여기까지다, 배로 튀어라!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "shake_head",
+         "follow_up": "해적 무리가 그물을 버리고 포구 쪽으로 달아난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "기세가 꺾인 해적들이 숲길 아래로 허둥지둥 물러나는 모습"
+        },
+        "scene_desc": "해남 산길, 해적들이 물러나며 다시 고요가 찾아온다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "다행히 산길이 열렸어요. 이제 구충 향낭을 잘 챙겨 해남 미황사 대웅보전으로 올라가 볼게요.",
+        "hero_variants": {
+         "merchant": "무사히 물리쳐서 다행이에요. 스님들이 기다리실 테니 구충 향낭을 품고 미황사로 서둘러 올라가겠습니다.",
+         "eosa": "도적 떼를 흩어 놓았으니 당분간 산길이 평온하겠소. 이제 미황사 대웅보전으로 올라가겠소.",
+         "dosa": "하하, 꽁무니 빼는 꼴이 제법 빠르구먼! 자, 이제 달마산 미황사로 시원하게 올라가 봅시다."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_sword_sheathe",
+         "anim": "nod",
+         "follow_up": "달마산 서쪽 기슭 미황사를 향해 발걸음을 재촉한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "싸움을 마친 주인공이 숨을 고르며 달마산 정상 쪽을 올려다보는 장면"
+        },
+        "scene_desc": "해남 달마산 산길, 소나무 사이로 암봉들이 우뚝 솟아 있다."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "해적들의 기세가 만만치 않네요. 해남 주막에서 몸을 추스르고 다시 길목을 뚫어 볼게요.",
+        "hero_variants": {
+         "merchant": "이번엔 기세가 밀렸어요. 해남에서 약과 식량을 챙겨 다시 도전하겠습니다.",
+         "eosa": "준비 없이 맞서다 한 수 밀렸소. 행장을 정비하고 다시 적을 제압하겠소.",
+         "dosa": "어이쿠, 바닷놈들 맷집이 제법이군! 숨 좀 돌리고 와서 두 배로 갚아 주지."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "잠시 물러나 전열을 가다듬고 다시 도전할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "숨을 고르며 해남 마을 쪽으로 물러나 재정비를 다짐하는 주인공의 모습"
+        },
+        "scene_desc": "해남 갈림길, 바닷바람이 차갑게 불어온다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_STUPA_HAENAMMIHWANGSADAEUNGBOJEON",
+     "action": "deliver",
+     "item": "item_scent_pouch",
+     "qty": 1,
+     "who": "npc:monk:미황사 주지 스님",
+     "text": "해남 미황사 대웅보전에 올라 주지 스님께 습기와 좀벌레를 막아 줄 구충 향낭 1개를 전한다.",
+     "scene_desc": "달마산 바위 능선을 병풍처럼 등진 해남 미황사 대웅보전 앞마당. 단청이 바랜 나무 기둥과 바다 생물이 새겨진 주춧돌이 고즈넉하다.",
+     "dialogue": {
+      "bg": "ND_08_STUPA_HAENAMMIHWANGSADAEUNGBOJEON",
+      "cast": [
+       "hero",
+       "npc:monk:미황사 주지 스님"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "달마산 바위 봉우리 아래 자리한 미황사 대웅보전은 오랜 바닷바람에 단청이 은은히 바랜 채 단단한 나무결을 드러내고 있었다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "기둥 아래 주춧돌에는 게와 거북이 같은 바다 생물 무늬가 정교하게 새겨져 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "달마산 기암절벽을 배경으로 선 해남 미황사 대웅보전과 게·거북이 조각이 있는 주춧돌 풍경"
+        },
+        "scene_desc": "해남 미황사 대웅보전 마당, 처마 풍경 소리가 맑게 울린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:미황사 주지 스님",
+        "role_type": "npc",
+        "text": "먼 길에 해적까지 물리치고 올라와 주셨구려. 신라 옛 시절 돌배에 실려 온 경전을 검은 소가 이곳까지 이끌었다는 이야기가 전해 오는 도량이라오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "주지 스님이 대웅보전 기둥의 낡은 나뭇결과 천장의 천불 그림을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "인자한 미황사 주지 스님이 대웅보전 처마와 주춧돌을 가리키며 이야기하는 모습"
+        },
+        "scene_desc": "대웅보전 툇마루 앞, 따뜻한 햇살이 기둥 사이로 스며든다."
+       }
+      ]
+     },
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "스님, 바닷바람 습기와 좀벌레로부터 불경과 나무 기둥을 지켜 줄 구충 향낭을 가져왔습니다.",
+        "hero_variants": {
+         "merchant": "약초 향이 오래가도록 정성껏 마련한 구충 향낭이에요. 대웅보전의 귀한 불경을 지키는 데 쓰였으면 좋겠습니다.",
+         "eosa": "미황사의 오랜 불경과 전각이 해를 입지 않도록 구충 향낭을 준비해 왔소. 부디 요긴히 쓰시길 바라오.",
+         "dosa": "바닷바람 습기쯤은 거뜬히 쫓아낼 구충 향낭을 가져왔네. 대웅보전 구석구석에 걸어 두면 한결 상쾌할 것이오!"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "약초 향이 은은하게 배어 나오는 구충 향낭을 두 손으로 건넨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 쑥과 박하 향이 나는 구충 향낭을 두 손으로 주지 스님께 올리는 장면"
+        },
+        "scene_desc": "대웅보전 앞, 은은한 약초 향기가 툇마루에 번진다."
+       }
+      ],
+      "on_complete": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:미황사 주지 스님",
+        "role_type": "npc",
+        "text": "허허, 맑은 쑥과 박하 향이 전각 안까지 퍼지는구려. 덕분에 대웅보전 불경과 짜임새가 오래오래 온전하겠소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "quest_done",
+         "anim": "nod",
+         "follow_up": "주지 스님이 향낭을 불경 함 곁에 정성스레 놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "미황사 주지 스님이 구충 향낭을 받아 들고 안도하며 미소 짓는 모습"
+        },
+        "scene_desc": "대웅보전 법당 안, 은은한 향내와 햇살이 고요히 어우러진다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_STUPA_HAENAMMIHWANGSADAEUNGBOJEON",
+     "action": "minigame",
+     "minigame": "mg_bell",
+     "who": "npc:monk:미황사 주지 스님",
+     "text": "해적 소동으로 놀란 마을과 산사의 마음을 달래기 위해 미황사 범종을 울린다.",
+     "scene_desc": "해남 미황사 범종각, 서쪽 남해 바다 위로 노을빛이 퍼져 나간다.",
+     "dialogue": {
+      "bg": "ND_08_STUPA_HAENAMMIHWANGSADAEUNGBOJEON",
+      "cast": [
+       "hero",
+       "npc:monk:미황사 주지 스님"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:미황사 주지 스님",
+        "role_type": "npc",
+        "text": "산 아래 백성들이 해적 소동에 놀랐을 터이니, 그대가 직접 범종을 울려 평안이 돌아왔음을 알려 주시구려.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "주지 스님이 묵직한 범종과 당목을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "남해 바다가 내려다보이는 미황사 범종각과 청동 범종 풍경"
+        },
+        "scene_desc": "미황사 범종각, 바닷바람이 종 아래를 스치며 지나간다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "고흥에서 무등산을 거쳐 여기 해남까지 이어진 마음을 담아, 맑고 깊게 범종을 쳐 보겠습니다.",
+        "hero_variants": {
+         "merchant": "바닷가 이웃들이 안심하고 저녁 밥상을 차릴 수 있게, 정성을 담아 종을 울려 볼게요.",
+         "eosa": "남도 백성의 평안과 옛 의병들의 넋을 기리는 마음으로 흔들림 없이 타종하겠소.",
+         "dosa": "달마산과 남해 바다까지 쩌렁쩌렁 울려 퍼지게, 기운을 모아 힘차게 쳐 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "당목을 두 손으로 잡고 박자에 맞춰 범종을 울릴 준비를 한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 범종각에서 당목을 잡고 숨을 고르는 모습"
+        },
+        "scene_desc": "미황사 범종각, 붉은 노을이 범종 표면에 은은히 비친다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:미황사 주지 스님",
+        "role_type": "npc",
+        "text": "참으로 맑고 깊은 울림이오! 달마산 골짜기와 남해 바다 끝까지 평안의 소리가 번져 나가는구려.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "nod",
+         "follow_up": "장중한 종소리가 산 아래 마을까지 은은하게 퍼져 나간다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "범종 소리가 퍼지는 노을빛 달마산과 평온한 미황사 전경"
+        },
+        "scene_desc": "미황사 앞마당, 종소리의 여운이 바닷바람을 타고 멀리 흐른다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:미황사 주지 스님",
+        "role_type": "npc",
+        "text": "괜찮소, 마음이 앞서면 박자가 어긋나는 법이지요. 숨을 천천히 고르고 다시 한번 쳐 보시오.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "주지 스님이 부드럽게 미소 지으며 다시 도전하도록 이끈다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주지 스님이 차분한 미소로 주인공을 격려하는 모습"
+        },
+        "scene_desc": "미황사 범종각, 당목이 천천히 멈춘다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_STUPA_HAENAMMIHWANGSADAEUNGBOJEON",
+     "action": "choice",
+     "who": "npc:monk:미황사 주지 스님",
+     "text": "미황사 대웅보전 앞에서 지금까지 이어 온 전라 남부의 발자취를 어떻게 마무리할지 선택한다.",
+     "scene_desc": "해남 미황사 대웅보전 앞마당, 노을이 잦아들며 전각 등불이 하나둘 켜진다.",
+     "dialogue": {
+      "bg": "ND_08_STUPA_HAENAMMIHWANGSADAEUNGBOJEON",
+      "cast": [
+       "hero",
+       "npc:monk:미황사 주지 스님"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:미황사 주지 스님",
+        "role_type": "npc",
+        "text": "흥양현 어귀의 장승에서 무등산 서석대, 그리고 여기 미황사 대웅보전까지… 모두 백성의 평안을 바라는 한마음으로 이어져 있었구려.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "주지 스님이 오래 간직한 절의 사적첩을 꺼내 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "등불이 켜진 미황사 대웅보전 앞에서 사적첩을 펼친 주지 스님과 주인공"
+        },
+        "scene_desc": "대웅보전 앞마당, 은은한 등불 아래 고요한 저녁이 내려앉는다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "전라 남부 곳곳에 서린 사람들의 마음이 하나로 이어지는 걸 느꼈어요. 저도 제 방식대로 이 뜻을 남기고 싶습니다.",
+        "hero_variants": {
+         "merchant": "장터와 포구, 산사를 잇는 것은 결국 서로를 아끼는 사람 마음이었어요. 그 정성이 오래 이어지도록 힘을 보태겠습니다.",
+         "eosa": "고을 장승과 의병의 돌판, 산사의 대웅보전까지 모두 나라와 백성을 지탱한 귀한 기록이오. 부끄럽지 않게 뜻을 갈무리하겠소.",
+         "dosa": "고흥 바닷바람에서 무등산 돌기둥, 달마산 종소리까지 기맥이 시원하게 하나로 뚫렸구려! 자, 마지막 매듭을 지어 봅시다."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "지식과 성향, 무등산에서의 선택에 따라 특별한 갈무리와 감사 예물이 열린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "대웅보전 앞에서 깊은 여운을 느끼며 미소 짓는 주인공의 모습"
+        },
+        "scene_desc": "해남 미황사 대웅보전 마당, 별빛이 달마산 능선 위로 떠오른다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "bul_dharma",
+       "text": "〔불교 계통 · 불 지식 2 / 불교 동료〕 대웅보전 주춧돌의 바다 생물 조각과 불경의 뜻을 풀어 스님과 법담을 나눈다",
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 2
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": "fl_jn_mihwangsa_dharma",
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "bul": 45,
+         "sa": 20
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        },
+        "note": "주지 스님과 깊은 법담을 나누었다. 귀한 백단 향낭 주머니를 건네받았다."
+       }
+      },
+      {
+       "id": "merchant_alms",
+       "text": "〔상업 계통 · 상인 / 상 지식 3 / 상업 동료〕 시주 곡식과 포구 물산을 잇는 보시 장터를 열 것을 제안한다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_merchant"
+         },
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": "fl_jn_mihwangsa_alms",
+        "value": {
+         "silri": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "sang": 45,
+         "sa": 15
+        },
+        "give": {
+         "mat_jukyeom": 2
+        },
+        "note": "절의 시주와 포구 물산을 잇는 보시 장터를 제안했다. 스님이 남도 죽염을 건넸다."
+       }
+      },
+      {
+       "id": "eosa_report",
+       "text": "〔유가 계통 · 어사 / 유 지식 3 / 유가 동료〕 사적비와 사적첩을 대조해 해남 관아에 바르게 보고한다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_eosa"
+         },
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": "fl_jn_mihwangsa_report",
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "yu": 45,
+         "sa": 25
+        },
+        "give": {
+         "mat_mulberry": 2
+        },
+        "note": "사적비와 사적첩을 대조해 해남 관아에 보고했다. 스님이 닥나무 껍질을 건넸다."
+       }
+      },
+      {
+       "id": "dosa_geomancy",
+       "text": "〔선도 계통 · 도사 / 선 지식 3 / 선도 동료〕 달마산 지맥과 해무의 기운을 읽어 도량의 흐름을 바로잡는다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_dosa"
+         },
+         {
+          "knowledge": {
+           "seon": 3
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": "fl_jn_mihwangsa_geomancy",
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "seon": 45,
+         "sa": 15
+        },
+        "give": {
+         "herb_gugija": 2
+        },
+        "note": "달마산 지맥과 해무의 기운을 읽어 도량의 흐름을 바로잡았다. 스님이 구기자를 건넸다."
+       }
+      },
+      {
+       "id": "mudeung_link",
+       "text": "〔무등산에서 이어 온 뜻〕 서석대에서 남긴 일을 미황사에 이어 올리고, 남도의 발자취를 한 권으로 엮는다",
+       "req": {
+        "any": [
+         {
+          "flag": "fl_jn_mudeung_archive"
+         },
+         {
+          "flag": "fl_jn_mudeung_people"
+         },
+         {
+          "flag": "fl_jn_mudeung_pilgrim"
+         }
+        ]
+       },
+       "effects": {
+        "flag": "fl_jn_mihwangsa_link",
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "sa": 40
+        },
+        "give": {
+         "mat_jukyeom": 1,
+         "mat_mulberry": 1
+        },
+        "note": "무등산에서 이어 온 뜻을 미황사에 올리고 남도 답사의 발자취를 엮었다."
+       }
+      },
+      {
+       "id": "quiet_prayer",
+       "text": "대웅보전 앞에서 합장하며 고흥에서 해남까지 이어진 남도 백성의 평안을 기원한다",
+       "effects": {
+        "flag": "fl_jn_mihwangsa_peace",
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "bul": 25,
+         "sa": 20
+        },
+        "note": "미황사 대웅보전 앞에서 고요히 합장하며 전라 남부 탐험을 마무리했다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "해남 관아 군관들이 달마산 길목의 해적을 쫓아내고, 미황사 스님들이 대웅보전 불경을 정비했다."
+   },
+   "codex": "전남 해남 달마산 기슭에 자리한 미황사 대웅보전. 신라 옛 시절 돌배와 검은 소에 얽힌 창건 설화, 주춧돌의 바다 생물 조각과 천불 그림으로 이름높다.",
+   "reward": {
+    "item": "rec_her_n033",
+    "knowledge_xp": {
+     "bul": 40,
+     "sa": 30
+    }
+   }
+  }
+ ],
+ "notes": [
+  "[확인필요] 3편(ev_her_n033) 해남 미황사 창건 연대(통상 신라 경덕왕 8년 749년으로 전해지나 사적비 기록 상이 가능성) 및 대웅보전 천불도·주춧돌 게/거북이 조각의 1861년 당시 현존·유래 세부 고증 확인 필요. 본문에서는 연도를 단정하지 않고 '신라 옛 시절부터 전해 오는 이야기'로 서술함.",
+  "[확인필요] 2편(ev_her_jeolla_07) 무등산 서석대 아래 '의병들이 남해 미황사에 발원을 맡겼다'는 돌판 기록은 1→2→3편 유산 탐험을 자연스럽게 잇기 위한 창작 연결 장치임. 김덕령 장군(임진왜란 의병장)과 무등산 서석대·입석대 설화는 01_heritage.json(her_jeolla_07) 설명과 일치하게 유지함.",
+  "[기술 참고 - route_free] 00_overview.json의 route_rules['3']은 인접 2~3권역 3노드를 요구하나, 요청서에 따라 MAP_08 전라 남부 권역 안 경유지(강진→해남→미황사)로 3편을 구성했으므로 validate_data.py 통과를 위해 ev_her_n033에 route_free: true를 설정함. 추후 인접 권역 규칙을 엄격 적용하려면 3편 0단계를 인접 MAP_07(예: ND_07_TOWN_GOCHANG)로 옮겨 route_free를 제거할 수 있음.",
+  "[기술 참고 - 대사 줄 req 필터] 2편(ev_her_jeolla_07) 0단계와 3편(ev_her_n033) 0단계의 dialogue.lines에 앞 편 선택 flag에 따라 분기하는 req 포함 줄을 넣음(validate_data.py LINE_KEYS 규칙 통과). 다만 현재 scripts/systems/DialogueSystem.gd의 play_quest()는 줄별 req를 거르지만 from_stage()에는 해당 필터가 없으므로, 반영 시 from_stage()에도 play_quest()와 동일한 check_req(ln.get('req', {})) 필터 추가를 권장함.",
+  "[기술 참고 - 보상 및 유산 연동] 지침 §6에 따라 엽전 금액은 직접 적지 않고 economy quest 공식에 맡겼으며, reward.item에 01_heritage.json 각 유산의 reward(rec_her_228, rec_her_jeolla_07, rec_her_n033)를 그대로 연결함. 추후 이벤트 완료 시 01_heritage 발견 상태(heritage_state)까지 자동 연동할지 여부는 EventSystem.gd 검토 필요.",
+  "[기술 참고 - deliver 물품 수급성] 3편 deliver 물품 item_scent_pouch(구충 향낭, 05_materials.json)는 MAP_08 대도시(나주목·광주목·순천도호부) 약방에서 누구나 살 수 있는 bk_med_dongui(동의보감 초록, regions:['*'])로 1등급 재료(herb_ssuk + herb_bakha + fiber)를 조합해 제작 가능하며 장터에서도 유통되므로 권역 내 수급이 보장됨.",
+  "[기술 참고 - 미니게임:전투 비율 및 일러스트] 3편 전체 행동 구성은 미니게임 2종(mg_takbon, mg_bell) : 전투 1회(en_pirate×2)로 약 67:33(6:4 지침 부합, 종류 중복 없음). 5등급 전설/동료 영입 외 이벤트이므로 validate_data.py 경고를 피하기 위해 illust.needed는 모두 false로 두되 모든 줄에 scene_desc·illust_prompt·emotion·reaction을 완비함. 3편 주인공별 분기 감각(상인·어사·도사)은 모든 핵심 hero 줄의 hero_variants(merchant/eosa/dosa)로 구현함.",
+  "[실제 확인한 ID 목록 - 유산(01_heritage.json)] her_228, her_jeolla_07, her_n033",
+  "[실제 확인한 ID 목록 - 보상 답사록(01_heritage.json / 06_life_gear.json)] rec_her_228, rec_her_jeolla_07, rec_her_n033",
+  "[실제 확인한 ID 목록 - 노드(regions.json, 전부 MAP_08)] ND_08_CITY_SUNCHEONDOHOBU, ND_08_TOWN_HEUNGYANGHYEONCHISOGOHEUNG, ND_08_CITY_GWANGJUMOK, ND_08_SCENIC_GWANGJUMUDEUNGSAN, ND_08_TOWN_GANGJINHYEONCHISO, ND_08_TOWN_HAENAM, ND_08_STUPA_HAENAMMIHWANGSADAEUNGBOJEON",
+  "[실제 확인한 ID 목록 - 적(12_enemies.json)] en_pirate",
+  "[실제 확인한 ID 목록 - 아이템(05_materials.json / 10_herbs.json)] item_scent_pouch(deliver), mat_mulberry, mat_songyeon, mat_jukyeom, gift_incense_pouch, herb_gugija",
+  "[실제 확인한 ID 목록 - 미니게임(21_minigames.json)] mg_takbon, mg_bell",
+  "[실제 확인한 ID 목록 - 효과음(28_audio.json / DialogueSystem.SFX_ALIAS)] se_wind_blow, se_sigh, se_footstep_light, se_footstep_heavy, se_wind_soft, se_wind_chime, se_paper_rustle, se_scroll_open, se_chime, discover_gong, mg_ok, mg_fail, se_drum_soft, se_wave_soft, se_pirate_laugh, se_sword_draw, se_sword_sheathe, quest_done, se_breath_in",
+  "[실제 확인한 ID 목록 - 지식·성향 키(19_classes_knowledge.json / DialogueSystem.VALUE_NAMES)] 지식: yu, bul, seon, sa, gong / 성향: uiri, wonchik, jabi, tamgu"
+ ]
+}

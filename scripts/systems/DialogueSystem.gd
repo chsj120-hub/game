@@ -221,7 +221,7 @@ static func speaker(who: String) -> Dictionary:
 
 
 # ---------------------------------------------------------------- 조건
-## 조건 사유("" = 충족). req 키: bond{동료id:친밀도} · job(직능id|[]) · rank · money · items{} · knowledge{} · party(id|[]) · class(id|[]) · flag(이름|!이름|[]) · visited(노드|[])
+## 조건 사유("" = 충족). req 키: any[대안 req 묶음, 하나만 맞아도 됨] · kin(동행 동료 계통 유·불·선·주지식키|[]) · bond{동료id:친밀도} · job(직능id|[]) · rank · money · items{} · knowledge{} · party(id|[]) · class(id|[]) · flag(이름|!이름|[]) · visited(노드|[])
 const VALUE_NAMES := {"uiri": "의리", "silri": "실리", "wonchik": "원칙", "jabi": "자비", "jayu": "자유", "tamgu": "탐구"}
 
 
@@ -277,6 +277,28 @@ static func check_req(req: Dictionary) -> String:
 	for nd in _as_list(req.get("visited", [])):
 		if not gs.visited_nodes.has(String(nd)):
 			return "%s 방문 필요" % DataDB.display_name(String(nd))
+	var kin := _as_list(req.get("kin", []))  # 동행 동료 중 같은 계통(계열 유·불·선 또는 주 지식 키)이 한 명이라도 있으면 충족
+	if not kin.is_empty():
+		var kin_ok := false
+		for cid in gs.party:
+			var crow: Dictionary = DataDB.get_row(String(cid))
+			if String(crow.get("family", "")) in kin or String(crow.get("primary_knowledge", "")) in kin:
+				kin_ok = true
+		if not kin_ok:
+			var kn_names: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("names", {})
+			return "%s 계통 동료 필요" % " · ".join(PackedStringArray(kin.map(func(k): return String(kn_names.get(String(k), k)))))
+	var alts := _as_list(req.get("any", []))  # 대안 조건 묶음: 하나라도 충족하면 열린다(직업 전용·지식·동료 혼합용)
+	if not alts.is_empty():
+		var any_ok := false
+		var why := []
+		for alt in alts:
+			var e := check_req(alt) if typeof(alt) == TYPE_DICTIONARY else "조건 오류"
+			if e == "":
+				any_ok = true
+				break
+			why.append(e)
+		if not any_ok:
+			return "다음 중 하나 필요: " + " / ".join(PackedStringArray(why))
 	var lm_err := LandmarkSystem.check_req(req)
 	if lm_err != "":
 		return lm_err
@@ -386,6 +408,11 @@ static func from_stage(eid: String, s: Dictionary) -> Dictionary:
 			d["lines"] = Array(d.get("lines", [])) + situational(s, "minigame_dialogue", "before")
 		"battle", "instance":
 			d["lines"] = Array(d.get("lines", [])) + situational(s, "battle_dialogue", "intro_banter")
+	var shown := []  # 줄에 req 가 있으면 조건이 맞을 때만(앞 이야기에서 고른 선택에 따라 달라지는 줄)
+	for ln in Array(d.get("lines", [])):
+		if typeof(ln) != TYPE_DICTIONARY or check_req(ln.get("req", {})) == "":
+			shown.append(ln)
+	d["lines"] = shown
 	d["title"] = String(EventSystem.definition(eid).get("name", ""))
 	d["key"] = "event:%s:%d" % [eid, int(EventSystem.state(eid).get("stage", 0))]
 	return d

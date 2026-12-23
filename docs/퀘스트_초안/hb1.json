@@ -1,0 +1,3179 @@
+{
+ "events": [
+  {
+   "id": "ev_her_257",
+   "name": "곡산 장승에 걸린 마른 두레박",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_11",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_11_TOWN_GOKSAN",
+     "action": "talk",
+     "who": "npc:traveler:참배 짐꾼 강배",
+     "text": "곡산 주막 어귀에서 봉산 참배를 나르던 짐꾼에게 고갯길이 물싸움으로 막혔다는 이야기를 듣는다.",
+     "scene_desc": "해서와 관동을 잇는 산골 고을 곡산의 주막 앞 평상, 햇볕 아래 배 광주리를 얹은 지게가 세워져 있다.",
+     "dialogue": {
+      "bg": "ND_11_TOWN_GOKSAN",
+      "cast": [
+       "hero",
+       "npc:traveler:참배 짐꾼 강배"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:traveler:참배 짐꾼 강배",
+        "role_type": "npc",
+        "text": "아이고, 다리야! 봉산에서 딴 참배가 시들기 전에 관동으로 넘어가야 하는데 치소 앞 고갯길이 꽉 막혔구먼.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "짐꾼이 땀을 훔치며 지게 위 참배 광주리를 톡톡 두드린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "곡산 주막 앞 평상에서 땀을 닦으며 배 광주리가 실린 지게를 바라보는 조선 후기 짐꾼"
+        },
+        "scene_desc": "곡산 주막 마당, 산악 고갯길로 향하는 흙길 어귀에 오가는 길손들이 주춤거리며 서 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:참배 짐꾼 강배",
+        "role_type": "npc",
+        "text": "글쎄, 곡산군 치소 장승 앞에서 고개 아래 윗골과 아랫골 사람들이 괭이며 두레박을 들고 맞섰지 뭐우. 이 봉산 참배는 단물이 뚝뚝 떨어지는데 정작 논바닥엔 물 한 방울 안 떨어지니 꼴이 영 우습잖수!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "shake_head",
+         "follow_up": "짐꾼이 잘 익은 참배 하나를 들어 보였다가 서둘러 짚으로 덮는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "잘 익은 봉산 참배를 손에 들고 익살스러운 표정으로 고갯길 쪽을 가리키는 짐꾼"
+        },
+        "scene_desc": "마른 산바람이 불어와 주막 앞 버드나무 가지를 흔든다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:참배 짐꾼 강배",
+        "role_type": "npc",
+        "text": "샘물이 사흘째 끊겼다며 서로 멱살 잡을 기세라 나도 지게를 돌려 내려왔수. 나그네도 치소 쪽으로 갈 참이면 단단히 마음먹고 올라가시우.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "짐꾼이 험준한 산등성이 너머 곡산군 치소 방향을 턱으로 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "가파른 황해도 산악 고갯길 너머 곡산군 치소 방향을 바라보는 짐꾼과 나그네"
+        },
+        "scene_desc": "구불구불한 산길이 곡산군 치소 어귀의 가파른 고개로 이어져 있다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "고갯길까지 막힐 지경이면 두 마을 사정이 퍽 급한 모양이네요. 곡산군 치소 장승 앞으로 먼저 올라가 봐야겠어요.",
+        "hero_variants": {
+         "merchant": "봉산 참배며 고을 짐이 오가는 관문이 막히면 장꾼도 농부도 손해가 크지요. 곡산군 치소 어귀로 올라가 사정부터 듣겠습니다.",
+         "eosa": "농사철 관문 어귀에서 마을끼리 맞섰다니 지나칠 수 없소. 곧 곡산군 치소 장승 앞으로 올라가 시비를 살피겠소.",
+         "dosa": "한창 일할 철에 샘물이 뚝 끊겼다고? 산골 물줄기가 이유 없이 숨었을 리 없지. 곡산군 치소 장승 앞에 가서 기운부터 보자고."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "곡산군 치소 어귀의 장승과 서낭당을 향해 가파른 고갯길을 오른다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 결연한 눈빛으로 험준한 곡산군 치소 고갯길을 올려다보는 모습"
+        },
+        "scene_desc": "곡산 장터 북쪽 끝, 산허리를 감아 도는 돌길이 뻗어 있다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_TOWN_GOKSANGUNCHISO",
+     "action": "talk",
+     "who": "npc:farmer:윗골 농부 도섭",
+     "text": "곡산군 치소 어귀 장승 앞에서 마른 바위샘을 두고 맞선 윗골과 아랫골 농부의 이야기를 듣는다.",
+     "scene_desc": "곡산군 치소 어귀 고갯마루, 오래된 나무 장승 두 기와 돌무더기 서낭당 앞에 윗골·아랫골 농부들이 맞서 있다.",
+     "dialogue": {
+      "bg": "ND_11_TOWN_GOKSANGUNCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:윗골 농부 도섭",
+       "npc:farmer:아랫골 농부 금녀"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "곡산군 치소 어귀에 닿자 오래된 나무 장승 목에 흙먼지 앉은 빈 두레박이 매달려 있었다. 그 앞에서 두 농부가 괭이 자루를 움켜쥐고 목청을 높이고 있었다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "gasp",
+         "follow_up": "장승 곁 서낭당 돌무더기 너머로 바싹 마른 흙도랑이 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "조선 후기 산악 관문 읍치 어귀, 빈 두레박이 걸린 나무 장승과 서낭당 앞에서 언쟁하는 두 농부"
+        },
+        "scene_desc": "곡산군 치소 입구, 양옆이 가파른 바위 비탈로 둘러싸인 좁은 고갯마루."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:윗골 농부 도섭",
+        "role_type": "npc",
+        "text": "장승에 걸린 저 빈 두레박 좀 보시우! 사흘 전부터 윗골 바위샘이 뚝 끊겨 모판이 허옇게 갈라졌단 말이우. 아랫골에서 밤중에 물꼬를 돌린 게 아니면 이게 뭐겠수?",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "strike_pose",
+         "follow_up": "도섭이 갈라진 흙덩이를 발로 차며 아랫골 쪽을 노려본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "괭이를 쥔 채 장승에 걸린 빈 두레박을 가리키며 따지는 윗골 농부"
+        },
+        "scene_desc": "서낭당 앞 마당, 흙먼지가 날리는 마른 땅 위에 팽팽한 긴장이 감돈다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "아이고, 생사람 잡을 소리 작작 하시우! 우리 아랫골 조밭이랑 메밀밭도 흙먼지만 풀풀 날리는데, 우리가 무슨 재주로 바위 밑 물을 훔쳐 간답디까?",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "shake_head",
+         "follow_up": "금녀가 흙 묻은 두 손을 펼쳐 보이며 한 걸음도 물러서지 않는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "허리에 손을 얹고 당차게 맞받아치는 황해도 산골 아랫골 여성 농부"
+        },
+        "scene_desc": "두 농부 사이에 길손들이 지나가지 못해 장승 앞 좁은 고갯길이 막혀 있다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "잠깐만요. 윗골 모판도 아랫골 조밭도 함께 말랐다면, 서로 물꼬를 딴 게 아니라 더 위쪽 물줄기가 끊긴 건 아닐까요?",
+        "hero_variants": {
+         "merchant": "두 분 다 밭이 탔다면 어느 한쪽이 물을 빼돌린 셈이 맞지 않네요. 혹시 고개 위쪽에서 물길이 끊긴 건 아닐까요?",
+         "eosa": "양쪽 말이 다 참이라면 아랫골을 탓할 근거가 없소. 바위샘 위쪽 물줄기에 탈이 난 것은 아닌지 따져 보아야 하오.",
+         "dosa": "둘 다 애꿎은 이웃만 잡았네. 윗골과 아랫골이 한날한시에 말랐으면 땅속 물맥이 위쪽에서 틀어진 게 분명하구먼."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "두 농부가 동시에 말을 멈추고 서로의 얼굴을 번갈아 본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "언쟁하는 두 농부 사이에 서서 차분하게 짚어 주는 주인공"
+        },
+        "scene_desc": "시끄럽던 장승 앞이 잠시 조용해지며 마른 나뭇잎 스치는 소리만 들린다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "내 말이 그 말이우! 어제 신계 쪽에서 넘어온 소금 짐꾼이 그러는데, 백련산 관음암의 감로수 돌물통도 며칠 전부터 물이 찔끔찔끔 줄었답디다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "gasp",
+         "follow_up": "금녀가 서낭당 너머 남쪽 신계 산줄기를 손가락으로 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "서낭당 너머 멀리 보이는 신계 백련산 능선을 가리키며 말하는 금녀"
+        },
+        "scene_desc": "곡산군 치소 어귀 너머로 겹겹이 이어진 황해도 산줄기가 아득히 펼쳐져 있다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_TOWN_GOKSANGUNCHISO",
+     "action": "talk",
+     "who": "npc:farmer:아랫골 농부 금녀",
+     "text": "장승 아래 마른 물도랑을 함께 확인해 물싸움을 잠시 진정시키고, 신계 백련산 관음암의 물줄기를 살피러 나서기로 한다.",
+     "scene_desc": "곡산군 치소 어귀 장승 아래, 두 농부가 마른 바위틈을 들여다보고 고갯길이 다시 열린다.",
+     "dialogue": {
+      "bg": "ND_11_TOWN_GOKSANGUNCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:윗골 농부 도섭",
+       "npc:farmer:아랫골 농부 금녀",
+       "npc:traveler:참배 짐꾼 강배"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "장승 아래 서낭당 돌틈을 함께 들여다보니 늘 축축하던 이끼마저 바삭하게 말라 붙어 있었다. 도섭은 그제야 쥐고 있던 괭이 자루를 땅에 내려놓았다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "바위틈의 마른 이끼를 만져 본 두 농부의 표정이 한결 무거워진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "서낭당 아래 바싹 마른 바위틈 이끼를 내려다보는 주인공과 두 농부"
+        },
+        "scene_desc": "곡산군 치소 장승 발치, 물기 없이 하얗게 마른 작은 돌도랑."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:윗골 농부 도섭",
+        "role_type": "npc",
+        "text": "허… 정말 아랫골 탓이 아니었구먼. 그래도 모판이 버틸 날이 딱 사흘뿐이우. 그때도 물이 안 내려오면 그땐 나도 어쩔 수 없수.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "도섭이 굳은 얼굴로 윗골 논배미 쪽을 내려다본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "괭이를 내려놓고 걱정스러운 눈빛으로 고개 아래 논을 바라보는 윗골 농부 도섭"
+        },
+        "scene_desc": "고개 아래로 층층이 놓인 산골 다랑논이 햇볕 아래 메말라 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "에이, 애꿎은 장승 목만 졸랐네. 길손 양반, 신계 쪽 지나가거든 백련산 관음암의 감로수 돌물통이 정말 말랐는지 꼭 좀 살펴봐 주시우.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "금녀가 장승 목에 걸려 있던 빈 두레박을 조심스레 내려 옆구리에 낀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "나무 장승에서 빈 두레박을 내려놓으며 주인공에게 말을 건네는 금녀"
+        },
+        "scene_desc": "두 농부가 길가로 비켜서자 좁은 관문 고갯길이 다시 뚫린다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:traveler:참배 짐꾼 강배",
+        "role_type": "npc",
+        "text": "어이쿠, 드디어 길이 뚫렸구먼! 나그네 덕에 내 짐이 길바닥에서 썩을 뻔한 걸 면했수. 여기 제일 실한 봉산 참배 한 알 얹어 줄 테니 산길 가다 목이라도 축이시우!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "strike_pose",
+         "follow_up": "지게를 지고 올라온 강배가 노랗게 익은 봉산 참배 한 알을 건넨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지게를 멘 짐꾼 강배가 환하게 웃으며 노란 봉산 참배를 주인공에게 건네는 장면"
+        },
+        "scene_desc": "뚫린 고갯길로 봇짐장수와 짐꾼들이 하나둘 숨을 돌리며 지나가기 시작한다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "사흘 안에 까닭을 못 찾으면 또 괭이를 들겠군요. 우선 신계 백련산 관음암으로 올라가 보겠습니다.",
+        "hero_variants": {
+         "merchant": "사흘이면 모판이 버틸 끝선이겠지요. 주신 참배로 목을 축이고 신계 백련산 관음암 물줄기부터 확인하겠습니다.",
+         "eosa": "겨우 사흘짜리 다짐이니 지체할 수 없소. 신계 백련산 관음암으로 가서 물이 줄어든 연유를 분명히 밝히겠소.",
+         "dosa": "사흘 안에 물길을 못 찾으면 또 한바탕 벌어지겠군. 이 봉산 참배 한 입 베어 물고 신계 백련산으로 넘어가 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "quest_done",
+         "anim": "nod",
+         "follow_up": "봉산 참배를 행낭에 챙기고 신계 백련산 쪽 산길을 바라본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "곡산군 치소 장승 앞에서 신계 백련산 산줄기를 바라보는 주인공"
+        },
+        "scene_desc": "곡산군 치소 어귀 장승이 말없이 서 있고, 멀리 신계 쪽 산봉우리 위로 옅은 구름이 걸려 있다."
+       }
+      ]
+     },
+     "effects": {
+      "flag": [
+       "fl_hb1_1"
+      ],
+      "knowledge_xp": {
+       "nong": 20,
+       "sa": 10
+      },
+      "reputation": 10,
+      "give": {
+       "sp_bongsan_bae": 1
+      },
+      "note": "곡산군 치소 장승 앞의 물싸움을 잠시 진정시키고 봉산 참배를 받았다. 사흘 안에 신계 백련산 관음암의 마른 물줄기 까닭을 알아내야 한다."
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "물줄기 소식이 늦어지자 두 마을 사람들은 우선 밭을 추스르며 고갯길을 비웠고, 장승 앞에는 마른 두레박만 덩그러니 남았다."
+   },
+   "codex": "해서와 관동을 잇는 산악 관문 곡산군 치소 어귀의 장승과 서낭당. 가뭄 속에 바위샘이 끊겨 고개 아래 두 마을이 장승 앞에서 맞섰으나, 상류 물길의 이상이 드러나며 신계 백련산 쪽으로 발걸음이 이어졌다.",
+   "reward": {
+    "item": "rec_her_257",
+    "knowledge_xp": {
+     "nong": 15,
+     "sa": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n272",
+   "name": "백련산 관음암 감로수 석조의 막힌 물길",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_11",
+    "req_flag": "fl_hb1_1"
+   },
+   "stages": [
+    {
+     "node": "ND_11_TOWN_SUAN",
+     "action": "talk",
+     "who": "npc:monk:관음암 스님 현오",
+     "text": "수안 장터 어귀 우물에서 물을 긷던 관음암 스님 현오를 만나, 감로수 석조가 마른 사정과 백련산 산길의 소동을 듣는다.",
+     "scene_desc": "수안 장터 어귀의 돌우물 앞, 잿빛 승복 차림의 스님이 나무 물지게에 물통을 얹고 조심스레 두레박을 끌어 올리고 있다.",
+     "dialogue": {
+      "bg": "ND_11_TOWN_SUAN",
+      "cast": [
+       "hero",
+       "npc:monk:관음암 스님 현오"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "수안 어귀의 돌우물 앞에서 잿빛 승복을 입은 스님이 땀을 닦으며 작은 나무 물통 둘에 물을 채우고 있었다. 산속 암자에서 쓰는 바가지와 짚신에 마른 솔잎이 묻어 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "ferry_water",
+         "anim": "nod",
+         "follow_up": "우물 바닥이 얕아 두레박에 흙물이 조금 섞여 올라온다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "조선 후기 황해도 산골 마을 수안의 돌우물 앞에서 나무 물지게에 물을 긷는 잿빛 승복 스님"
+        },
+        "scene_desc": "수안 어귀 돌우물가, 볕이 따가운 아침 바람에 우물가 흙먼지가 얕게 인다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "스님, 혹시 신계 백련산 관음암에서 내려오셨나요? 암자에는 단물이 솟는 감로수 석조가 있다고 들었는데 어째서 여기 우물까지 오셨나요?",
+        "hero_variants": {
+         "merchant": "스님, 짚신에 묻은 솔잎을 보니 백련산 관음암에서 내려오신 듯하네요. 암자에 감로수 석조가 있는데 왜 수안 우물에서 물을 길으시나요?",
+         "eosa": "실례하오, 스님. 신계 백련산 관음암의 스님이시라면 단물이 난다는 감로수 석조가 있을 터인데 어찌 여기까지 내려오셨소?",
+         "dosa": "스님, 가파른 백련산에서 여기 수안까지 물지게를 지고 내려오시다니 고생이 많으시구먼! 암자의 감로수 석조가 정말 말라 버린 게요?"
+        },
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "스님이 물지게 막대를 내려놓고 조용히 합장한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "돌우물 앞에서 물지게를 쥔 스님에게 말을 거는 주인공"
+        },
+        "scene_desc": "우물가 평평한 돌턱 옆, 두 사람이 볕을 피해 서서 마주 본다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:monk:관음암 스님 현오",
+        "role_type": "npc",
+        "text": "관음암의 현오라 하오. 봄 가뭄이 길어지더니 암자 바위틈에서 돌물통으로 흘러드는 감로수가 실낱처럼 가늘어졌구려. 절에 누워 계신 연로한 노스님 약 달일 물이 모자라 수안까지 내려왔소.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "현오 스님이 물통 표면을 덮을 나무 뚜껑을 조심스레 챙긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "차분하지만 근심 어린 표정으로 물통을 챙기는 관음암 스님 현오"
+        },
+        "scene_desc": "수안 어귀 우물가, 물통에 담긴 맑지 않은 물결이 가늘게 흔들린다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "사실 곡산 고개 아래 윗골과 아랫골 바위샘이 사흘째 끊겨 물싸움이 났어요. 감로수 돌물통의 물이 줄었다는 소문을 듣고 살피러 가던 길이었습니다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "사흘째라는 말에 현오 스님의 눈빛이 잠시 흔들린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "곡산 고개 물싸움 사정을 전하는 주인공과 순간 멈칫하는 현오 스님"
+        },
+        "scene_desc": "우물가 느티나무 그늘 아래 잠시 조용한 정적이 흐른다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:monk:관음암 스님 현오",
+        "role_type": "npc",
+        "text": "아… 사흘 전이라 하셨소? 그러고 보니 아까 산길에서 곡산 쪽 남녀 농부 둘이 빈 두레박과 괭이를 들고 암자 쪽으로 올라가는 걸 스쳤소. 게다가 목마른 산멧돼지들이 물기 남은 골짜기를 파헤치고 있어 영 걱정되는구려.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "gasp",
+         "follow_up": "현오 스님이 동북쪽 백련산 능선을 바라보며 서둘러 물지게를 고쳐 멘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "동북쪽 백련산 산줄기를 걱정스럽게 가리키는 현오 스님"
+        },
+        "scene_desc": "수안 마을 너머로 험한 백련산 바위 능선이 맑은 하늘 아래 솟아 있다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "도섭 씨와 금녀 씨가 사흘을 못 기다리고 먼저 올라간 모양이군요. 멧돼지까지 들끓는다니 서둘러 백련산 관음암으로 함께 가시지요.",
+        "hero_variants": {
+         "merchant": "수안까지 물지게를 지고 내려오실 지경이면 암자도 마을도 사정이 다급하네요. 두 분이 멧돼지나 서로에게 다치기 전에 백련산으로 함께 오르겠습니다.",
+         "eosa": "곡산 고개에서 물러났던 두 농부가 기어이 먼저 오른 모양이구려. 산짐승까지 날뛴다니 지체할 수 없소, 곧 백련산 관음암으로 함께 오릅시다.",
+         "dosa": "하하, 사흘을 못 참고 두 양반이 벌써 산을 탔구먼! 멧돼지 코앞에서 또 괭이질하기 전에 얼른 백련산으로 올라가 물맥부터 짚어 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 현오 스님의 물통 하나를 거들어 들고 백련산 관음암 산길로 나선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "현오 스님과 나란히 백련산 관음암 산길을 향해 출발하는 주인공"
+        },
+        "scene_desc": "수안 동쪽 끝, 마른 소나무 숲 사이로 백련산 관음암을 향하는 오솔길이 이어져 있다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_STUPA_SINGYEBAEKRYEONSANGWANEUMAMGAMROSUSEOKJO",
+     "action": "battle",
+     "waves": [
+      [
+       "en_boar_herd",
+       "en_boar_red"
+      ]
+     ],
+     "who": "enemy:en_boar_red",
+     "text": "신계 백련산 관음암 아래 마른 골짜기에서 물 냄새를 쫓아 돌도랑을 파헤치던 멧돼지 무리를 몰아내고 도섭과 금녀를 구한다.",
+     "scene_desc": "백련산 관음암 바로 아래 좁은 바위 골짜기. 이끼만 겨우 축축한 옛 물도랑 옆에서 성난 산멧돼지들이 흙을 파헤치며 두 농부를 위협하고 있다.",
+     "dialogue": {
+      "bg": "ND_11_STUPA_SINGYEBAEKRYEONSANGWANEUMAMGAMROSUSEOKJO",
+      "cast": [
+       "hero",
+       "npc:monk:관음암 스님 현오",
+       "npc:farmer:윗골 농부 도섭",
+       "npc:farmer:아랫골 농부 금녀",
+       "enemy:en_boar_red"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "백련산 관음암 석축 아래 골짜기에 닿자, 마른 덤불 사이로 거친 콧김 소리와 다급한 외침이 울려 퍼졌다. 물기 남은 돌도랑 바닥을 파헤치던 멧돼지들이 도섭과 금녀 쪽으로 고개를 돌린 참이었다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_monster_growl",
+         "anim": "gasp",
+         "follow_up": "붉은 갈기를 곤두세운 큰 멧돼지가 앞발로 마른 도랑 흙을 긁으며 낮게 으르렁거린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "백련산 관음암 아래 좁은 바위 골짜기에서 멧돼지들과 맞닥뜨려 바위 턱으로 물러선 두 농부"
+        },
+        "scene_desc": "관음암 석축 아래 골짜기, 파헤쳐진 돌도랑 흙먼지가 산바람에 흩날린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:윗골 농부 도섭",
+        "role_type": "npc",
+        "text": "어이쿠, 저 놈 어금니 좀 보시우! 물길 좀 보러 올라왔다가 도랑 흙만 뒤집어쓰고 산돼지 밥이 되게 생겼구먼!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_heavy_breath",
+         "anim": "gasp",
+         "follow_up": "도섭이 괭이 자루를 가로로 쥐고 바위 턱 앞을 버텨 선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "괭이를 움켜쥔 채 멧돼지 앞에서 식은땀을 흘리는 윗골 농부 도섭"
+        },
+        "scene_desc": "좁은 돌도랑 옆, 도섭의 발치로 부서진 흙덩이가 굴러 떨어진다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "저리 비키시우, 괭이 휘두르다 멧돼지 성질만 돋우겠수! 아, 저기 곡산 고개에서 본 길손 양반 아니우? 마침 잘 오셨구먼!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "strike_pose",
+         "follow_up": "금녀가 빈 두레박으로 돌을 두드려 짐승의 시선을 돌리려 한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "빈 두레박을 치며 주인공을 반기는 아랫골 농부 금녀"
+        },
+        "scene_desc": "덤불 뒤편에서 멧돼지 무리가 한꺼번에 몸을 낮추고 달려들 기세를 보인다."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "가뭄에 목이 탄 멧돼지 무리가 젖은 흙과 뿌리를 지키려는 듯 거칠게 콧김을 뿜으며 비탈길을 내달렸다.",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_monster_growl",
+         "anim": "gasp",
+         "follow_up": "돌자갈이 사방으로 튀며 멧돼지들이 앞을 향해 돌진한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "가파른 백련산 돌도랑 비탈을 타고 달려드는 붉은갈기 멧돼지와 무리"
+        },
+        "scene_desc": "관음암 아래 돌도랑, 흙먼지가 자욱하게 피어오른다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "산짐승들부터 물러나게 해야 돌도랑도 사람도 무사하겠어요. 두 분은 바위 뒤로 비켜 서세요!",
+        "hero_variants": {
+         "merchant": "멧돼지들이 물도랑마저 다 파헤칠 기세예요! 도섭 씨랑 금녀 씨는 바위 위로 올라서세요, 제가 앞을 막겠습니다!",
+         "eosa": "놀란 산짐승이 이쪽을 겨누고 있소! 두 분과 스님은 뒤로 물러나시오, 내가 앞길을 막아 세우겠소!",
+         "dosa": "목마르다고 남의 산골 물도랑을 쟁기질하듯 파엎다니, 버릇이 없구먼! 두 분은 비켜 서시오, 내가 산속으로 돌려보내 주지!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 좁은 골짜기 길목을 가로막고 자세를 낮춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "농부들과 스님 앞을 막아 서며 멧돼지 무리에 맞서는 주인공"
+        },
+        "scene_desc": "백련산 골짜기, 팽팽한 긴장 속에 싸움이 벌어진다."
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "기세가 꺾인 멧돼지 무리는 흙먼지를 일으키며 깊은 참나무 숲 너머로 줄행랑을 쳤다. 골짜기에는 거친 숨소리와 마른 나뭇잎 바스락거리는 소리만 남았다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_monster_faint",
+         "anim": "nod",
+         "follow_up": "현오 스님이 놀란 가슴을 쓸어내리며 무너진 도랑 가장자리를 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "백련산 참나무 숲 너머로 달아나는 멧돼지 무리와 안도하는 사람들"
+        },
+        "scene_desc": "관음암 아래 돌도랑, 흩어졌던 흙먼지가 서서히 가라앉는다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "후유, 살았수! 그것 보시우, 도섭 양반! 산돼지 놈들은 코로 젖은 흙부터 찾아냈는데, 우리는 고개 아래서 빈 두레박만 흔들다 뒷북을 쳤수!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "shake_head",
+         "follow_up": "금녀가 치맛자락의 흙을 털어 내며 씩씩하게 웃음을 터뜨린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "흙먼지를 털며 익살스럽게 도섭을 놀리는 아랫골 농부 금녀"
+        },
+        "scene_desc": "방금까지 팽팽하던 골짜기에 잠깐 숨 돌릴 여유가 생긴다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:윗골 농부 도섭",
+        "role_type": "npc",
+        "text": "흥, 입담은 여전하구먼. 아무튼 길손 양반 덕에 팔다리 성하게 건졌수. 그런데 스님, 저 위 관음암 돌물통에 정말 물이 말랐수?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "도섭이 괭이를 어깨에 고쳐 메고 석축 위쪽 암자 마당을 올려다본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "관음암 석축 위쪽을 올려다보며 현오 스님에게 묻는 도섭"
+        },
+        "scene_desc": "돌계단 너머로 소박한 관음암 처마와 이끼 낀 바위벽이 보인다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "다행히 다친 사람은 없네요. 이제 감로수 석조 앞으로 올라가 물이 줄어든 까닭을 직접 보지요.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_sword_sheathe",
+         "anim": "nod",
+         "follow_up": "네 사람이 돌계단을 올라 관음암 감로수 석조 앞으로 향한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "돌계단을 따라 관음암 마당으로 올라가는 주인공과 스님, 두 농부"
+        },
+        "scene_desc": "백련산 관음암으로 이어지는 가파른 돌계단에 소나무 그림자가 드리워 있다."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "가파른 산비탈에서 멧돼지 기세가 거세네요. 수안 어귀로 내려가 숨을 고른 뒤 다시 올라오겠습니다.",
+        "hero_variants": {
+         "merchant": "산비탈이 미끄러워 기세가 밀렸어요. 수안 장터에서 숨을 돌리고 약을 챙긴 뒤 다시 올라오겠습니다.",
+         "eosa": "비탈 지형이 험해 한 수 물러섰소. 수안에서 채비를 가다듬고 다시 올라와 산짐승을 몰아내겠소.",
+         "dosa": "어이쿠, 마른 돌자갈에 발이 헛돌았구먼! 수안에서 흙먼지 좀 털고 와서 단단히 혼내 주지."
+        },
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "잠시 비탈 아래로 물러나 행장을 추스른다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "백련산 비탈에서 잠시 물러나 숨을 고르는 주인공"
+        },
+        "scene_desc": "마른 산바람이 골짜기 덤불 사이를 스쳐 지나간다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_STUPA_SINGYEBAEKRYEONSANGWANEUMAMGAMROSUSEOKJO",
+     "action": "minigame",
+     "minigame": "mg_tightrope",
+     "who": "npc:monk:관음암 스님 현오",
+     "text": "관음암 감로수 석조에서 아랫물꼬 마개와 위쪽 바위틈을 막은 솔뿌리를 함께 발견하고, 무거운 덮개돌의 균형을 잡아 물목을 뚫는다.",
+     "scene_desc": "백련산 관음암 마당 한켠 바위 절벽 아래. 화강암을 길게 파내 만든 이끼 낀 감로수 석조에 물이 바닥만 간신히 적시고 있다.",
+     "dialogue": {
+      "bg": "ND_11_STUPA_SINGYEBAEKRYEONSANGWANEUMAMGAMROSUSEOKJO",
+      "cast": [
+       "hero",
+       "npc:monk:관음암 스님 현오",
+       "npc:farmer:윗골 농부 도섭",
+       "npc:farmer:아랫골 농부 금녀"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "관음암 마당 바위벽 아래, 묵직한 화강암을 파내 만든 감로수 석조가 자리하고 있었다. 바위틈 돌홈통에서는 물방울만 똑똑 떨어졌고, 석조 바닥에는 손가락 한 마디만큼의 물만 고여 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "처마 풍경 소리가 고요히 울리는 가운데 도섭이 석조 앞쪽 물넘이 홈으로 몸을 숙인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "백련산 관음암 바위 절벽 아래 놓인 이끼 낀 화강암 감로수 석조와 물방울만 떨어지는 돌홈통"
+        },
+        "scene_desc": "신계 백련산 관음암 앞마당, 오래된 화강암 감로수 석조 위로 햇살이 기울어 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:윗골 농부 도섭",
+        "role_type": "npc",
+        "text": "잠깐! 이거 보시우! 돌물통 앞쪽 물넘이 홈에 소나무 마개랑 찰흙을 꾹 눌러 막아 놓았잖수! 스님, 절에서 아랫물꼬를 틀어막아 둔 거였수?",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "strike_pose",
+         "follow_up": "도섭이 석조 앞쪽에 박힌 젖은 나무 마개를 손가락으로 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "감로수 석조 앞쪽 물넘이 홈의 나무 마개를 발견하고 따지는 윗골 농부 도섭"
+        },
+        "scene_desc": "감로수 석조 앞, 금녀도 얼굴을 굳히고 나무 마개를 들여다본다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:monk:관음암 스님 현오",
+        "role_type": "npc",
+        "text": "부끄럽소만, 사흘 전 내가 막은 것이 맞소. 돌물통 물이 자꾸 빠져 노스님 탕약 달일 물 한 사발도 못 고이기에, 가뭄에 아래 개울은 이미 마른 줄 알고 홈을 메웠소. 그게 곡산 고개 샘까지 끊을 줄은 몰랐구려.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "nod",
+         "follow_up": "현오 스님이 변명 없이 고개를 숙이고 곧장 마개를 뽑으려 손을 뻗는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "감로수 석조 앞에서 미안한 표정으로 고개를 숙이는 현오 스님"
+        },
+        "scene_desc": "마당의 팽팽한 기운이 현오 스님의 솔직한 말에 조금씩 누그러진다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "잠깐만요, 석조 위쪽 바위틈을 보세요. 물이 내려오는 돌홈통 덮개돌 밑으로 굵은 솔뿌리와 흙돌이 꽉 끼어 있어요!",
+        "hero_variants": {
+         "merchant": "스님을 원망할 일이 아니에요. 위쪽 돌홈통 덮개돌 아래를 보니 솔뿌리와 흙자갈이 뭉쳐 애초에 물길이 반쯤 막혀 있었네요!",
+         "eosa": "섣불리 사람을 탓할 일이 아니었소. 저 위 돌홈통 덮개돌 밑을 보시오—겨울 지난 솔뿌리와 흙돌이 물목을 틀어막고 있구려!",
+         "dosa": "허, 애꿎은 스님만 잡을 뻔했네! 위쪽 바위틈을 보시게, 굵은 소나무 뿌리가 흙자갈을 끌어안고 물목 숨통을 꽉 쥐고 있구먼!"
+        },
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "바위틈 위쪽 덮개돌 아래로 얽힌 붉은 솔뿌리와 젖은 자갈이 또렷이 드러난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "감로수 석조 위쪽 돌홈통을 가로막은 굵은 솔뿌리와 흙자갈을 짚어 보이는 주인공"
+        },
+        "scene_desc": "석조 뒤편 바위틈, 해빙기에 쓸려 내려온 흙돌과 솔뿌리가 물목을 꽉 틀어막고 있다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "저런, 봄 해동에 산흙이랑 솔뿌리가 내려앉았구먼! 스님도 노스님 약 달일 물 때문에 수안까지 물지게 지고 다녀오신 판이니 누구를 원망하겠수. 얼른 저 덮개돌부터 들어 올려 뿌리를 걷어 냅시다!",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "금녀가 소매를 걷어 올리고 튼튼한 소나무 장대를 찾아 주인공에게 건넨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "소매를 걷어 올리고 소나무 지렛대를 건네는 금녀와 고개를 끄덕이는 도섭"
+        },
+        "scene_desc": "감로수 석조 위쪽 덮개돌은 이끼가 미끄러워 한쪽으로 쏠리면 석조 모서리를 칠 만큼 무겁다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이끼가 미끄러우니 장대 끝 힘만 고르게 잡으면 되겠어요. 숨을 고르고 덮개돌을 들어 올려 볼게요.",
+        "hero_variants": {
+         "merchant": "오래된 돌물통 모서리가 깨지면 안 되지요. 장대 무게를 양손에 고르게 실어 차분히 들어 올리겠습니다.",
+         "eosa": "한쪽으로만 쏠려도 돌이 미끄러지오. 장대 끝 균형을 흔들림 없이 붙들 테니 틈이 열리거든 뿌리를 뽑으시오.",
+         "dosa": "묵직한 바윗덩이도 힘점만 잡으면 깃털처럼 들리는 법이지! 균형 꽉 잡아 둘 테니 뿌리랑 돌멩이를 싹 걷어 내세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "주인공이 소나무 장대를 바위 턱에 걸고 덮개돌의 균형을 잡는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "소나무 장대로 이끼 낀 덮개돌의 균형을 잡는 주인공과 옆에서 뿌리를 걷어 낼 준비를 하는 도섭·현오 스님"
+        },
+        "scene_desc": "감로수 석조 위 바위틈, 무거운 덮개돌이 삐걱거리며 서서히 들려 올라간다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "덮개돌이 흔들림 없이 들린 틈으로 도섭과 현오 스님이 엉킨 솔뿌리와 자갈 뭉치를 단숨에 훑어 냈다. 곧 바위틈 깊은 곳에서 맑고 찬물이 꿀렁이며 쏟아져 감로수 석조를 채우기 시작했다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "nod",
+         "follow_up": "현오 스님이 석조 앞쪽의 소나무 마개와 찰흙까지 말끔히 뽑아내자 물줄기가 아래 도랑으로 넘쳐흐른다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "솔뿌리가 걷힌 바위틈에서 맑은 감로수가 쏟아져 화강암 석조에 가득 차오르는 시원한 장면"
+        },
+        "scene_desc": "관음암 감로수 석조 위로 햇살을 머금은 맑은 물보라가 일며 시원한 물소리가 울려 퍼진다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "빠졌다! 보세요, 바위틈에서 찬물이 콸콸 내려와 돌물통이 금세 맑게 차오르네요!",
+        "hero_variants": {
+         "merchant": "시원한 물소리가 다시 살아났어요! 마른 돌물통에 맑은 물이 차오르니 숨통이 다 트이네요!",
+         "eosa": "막혔던 물목이 시원하게 트였구려! 바위틈에서 쏟아진 찬물이 돌물통 가득 차오르고 있소.",
+         "dosa": "거 봐, 막힌 숨통만 터 주니 백련산 단물이 콸콸 솟잖아! 돌물통에 맑은 물빛이 금세 돌아왔구먼!"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wave_soft",
+         "anim": "strike_pose",
+         "follow_up": "네 사람이 일제히 감로수 석조에 얼굴을 가까이 대고 시원한 물소리를 듣는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "맑은 물이 차오르는 감로수 석조 앞에서 환하게 웃는 주인공과 스님, 두 농부"
+        },
+        "scene_desc": "감로수 석조에서 넘친 물이 돌도랑을 따라 고개 아래로 흘러가기 시작한다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "아차, 이끼에 장대가 살짝 미끄러졌네요. 돌물통 모서리가 깨지지 않게 발 디딜 자리부터 다시 잡겠습니다.",
+        "hero_variants": {
+         "merchant": "젖은 이끼가 생각보다 미끄럽네요. 돌이 다치지 않게 발을 다시 단단히 딛고 들어 올리겠습니다.",
+         "eosa": "이끼 탓에 장대가 잠시 흔들렸소. 서두르지 말고 발밑부터 고쳐 디딘 뒤 다시 들겠소.",
+         "dosa": "이런, 이끼가 기름칠한 듯 미끄럽군! 장대 끝을 바위 턱에 다시 걸고 제대로 맞춰 보세."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "도섭이 장대 받침돌을 다시 단단히 괴어 준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "미끄러진 소나무 장대를 고쳐 잡으며 숨을 고르는 주인공"
+        },
+        "scene_desc": "바위틈 앞, 젖은 이끼 위로 작은 돌가루가 떨어진다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_STUPA_SINGYEBAEKRYEONSANGWANEUMAMGAMROSUSEOKJO",
+     "action": "choice",
+     "who": "npc:monk:관음암 스님 현오",
+     "text": "되살아난 감로수 석조의 물줄기가 가뭄 탓에 평소의 절반뿐임을 확인하고, 윗골에 먼저 물을 몰아 줄지 두 마을이 나눠 쓸지 정한다.",
+     "scene_desc": "백련산 관음암 감로수 석조 앞. 맑은 물이 넘쳐 아래 도랑으로 흐르지만, 물줄기가 예년보다 가늘어 세 사람이 굳은 얼굴로 물길을 바라보고 있다.",
+     "dialogue": {
+      "bg": "ND_11_STUPA_SINGYEBAEKRYEONSANGWANEUMAMGAMROSUSEOKJO",
+      "cast": [
+       "hero",
+       "npc:monk:관음암 스님 현오",
+       "npc:farmer:윗골 농부 도섭",
+       "npc:farmer:아랫골 농부 금녀"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "돌물통이 가득 차고 앞쪽 홈으로 물이 넘쳐흘렀지만, 기쁨은 오래가지 않았다. 오랜 가뭄 탓에 바위틈에서 솟아나는 물줄기 자체가 평소의 절반 남짓밖에 되지 않았기 때문이다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wave_soft",
+         "anim": "nod",
+         "follow_up": "도섭이 물줄기 굵기를 손바닥으로 가늠해 보더니 낮게 혀를 찬다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "감로수 석조에서 넘치는 가는 물줄기를 근심 어린 표정으로 내려다보는 두 농부와 현오 스님"
+        },
+        "scene_desc": "관음암 앞마당, 감로수 석조 아래 돌도랑이 두 갈래 흙길 쪽으로 뻗어 내려간다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:윗골 농부 도섭",
+        "role_type": "npc",
+        "text": "가뭄이 독하긴 독하구먼… 이 반토막 물줄기를 지금 둘로 갈랐다간 내려가는 길에 마른 흙이 다 빨아먹고 말우. 윗골 모판은 이틀만 더 마르면 끝장이니, 옛 순서대로 우리 윗마을 몫부터 먼저 열어 주시우!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_heavy_breath",
+         "anim": "strike_pose",
+         "follow_up": "도섭이 갈라진 손바닥을 보이며 간절하면서도 단단한 눈빛으로 말한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "모판이 타들어 가는 사정을 절박하게 호소하는 윗골 농부 도섭"
+        },
+        "scene_desc": "산 아래 멀리 윗골 다랑논과 아랫골 밭자락이 햇볕 아래 나란히 펼쳐져 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "윗골 모판 귀한 줄 나도 아우! 그래도 아랫골 물꼬를 며칠씩 아주 막아 두면 우리 조밭 싹이랑 집집의 마실 물독은 어쩌란 말이우? 반토막 물이라도 서로 허리 졸라 나눠 써야 두 마을이 같이 숨 쉬지 않겠수!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "shake_head",
+         "follow_up": "금녀가 빈 두레박을 석조 옆에 탁 내려놓으며 물러서지 않는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "빈 두레박을 내려놓으며 나눠 쓰자고 맞서는 아랫골 농부 금녀"
+        },
+        "scene_desc": "석조 곁 마당에 다시 묵직한 긴장이 감돈다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:monk:관음암 스님 현오",
+        "role_type": "npc",
+        "text": "절은 이 돌물통에 물이 고여 노스님 약 달일 몫만 남으면 족하오. 서쪽 재령 들녘까지 가뭄으로 시끄럽다 하니, 여기 고개에서 물길을 어찌 가르느냐가 멀리까지 입소문으로 전해질 것이오. 물목을 연 그대가 뜻을 정해 주시구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "현오 스님이 두 농부 사이를 조용히 바라보며 주인공에게 결정을 맡긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "감로수 석조 옆에서 합장한 채 주인공의 판단을 기다리는 현오 스님"
+        },
+        "scene_desc": "서쪽 산줄기 너머로 구름 한 점 없는 마른 하늘이 길게 펼쳐져 있다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "물길은 열렸는데 가뭄 탓에 양이 모자라는군요. 윗골 모판을 먼저 살릴지, 두 마을이 당장 나눠 쓸지… 여기서 분명히 정해야겠어요.",
+        "hero_variants": {
+         "merchant": "모판이 타면 한 해 쌀농사가 무너지고, 물을 끊으면 아랫골 살림이 말라 버리네요. 두 마을 모두 덜 다칠 방도를 고르겠습니다.",
+         "eosa": "옛 물길의 순서와 급한 모판을 먼저 세울 것인가, 적은 물이라도 두 마을이 함께 나누게 할 것인가… 치우침 없이 결단을 내리겠소.",
+         "dosa": "하늘이 비를 아끼니 사람 손으로 물길을 가를 수밖에 없구먼. 윗골 모판을 먼저 살릴지, 두 골짜기가 나눠 버틸지 내 뜻대로 매듭지어 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "윗골에 먼저 물을 몰아 줄지, 두 마을이 나눠 쓸지 선택한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "감로수 석조 앞 두 갈래 물꼬를 내려다보며 결정을 내리는 주인공"
+        },
+        "scene_desc": "백련산 관음암 감로수 석조 앞, 맑은 물이 두 갈래 갈림길 직전에 고여 있다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "upper_nong_seedbed",
+       "text": "〔윗마을 몫 · 농 지식 2〕 벼 모판은 이틀을 못 넘기고 조밭은 사흘 버틸 흙기운이 남은 점을 짚어, 윗골에 먼저 물을 대고 가을에 볍씨와 짚으로 갚게 한다",
+       "req": {
+        "knowledge": {
+         "nong": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_hb1_a",
+         "fl_hb1_2"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 30,
+        "knowledge_xp": {
+         "nong": 40,
+         "sa": 15
+        },
+        "give": {
+         "herb_hwanghae_baekha": 2,
+         "food_millet_mal": 1
+        },
+        "note": "모판과 조밭의 물 버팀을 따져 윗골에 먼저 물을 대고, 가을에 아랫골 몫을 갚기로 약조했다. 답례로 황해 들박하와 조 한 말을 받았다."
+       }
+      },
+      {
+       "id": "upper_eosa_custom",
+       "text": "〔윗마을 몫 · 어사 / 유 지식 2 / 유가 동료〕 옛 물길 순서대로 윗골에 이틀 치 몫을 먼저 열되, 사흘째 해 뜰 때 아랫골로 돌리는 약조문을 적어 수결하게 한다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_eosa"
+         },
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_hb1_a",
+         "fl_hb1_2"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "yu": 35,
+         "sa": 15
+        },
+        "give": {
+         "gift_inkstone": 1
+        },
+        "note": "옛 순서대로 윗골에 이틀 치 물길을 먼저 열고, 사흘째 아랫골로 돌린다는 약조문을 남겼다. 현오 스님이 송연 벼루와 묵 세트를 건넸다."
+       }
+      },
+      {
+       "id": "upper_uiri_oath",
+       "text": "〔윗마을 몫 · 의리 성향 2〕 윗골 모판에 먼저 물을 몰아 주되, 윗골 장정들이 당장 물지게로 아랫골 집집의 물독을 채워 주며 두 마을 의리를 묶게 한다",
+       "req": {
+        "value": {
+         "uiri": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_hb1_a",
+         "fl_hb1_2"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "nong": 25,
+         "sa": 20
+        },
+        "give": {
+         "gift_misori": 1
+        },
+        "note": "윗골 모판을 먼저 살리되 윗골 장정들이 아랫골 집집의 물독을 길어 채워 주기로 뜻을 모았다. 도섭이 고맙다며 미투리 한 켤레를 건넸다."
+       }
+      },
+      {
+       "id": "share_gong_sluice",
+       "text": "〔나눠 쓰기 · 공 지식 2〕 소나무 판자와 찰흙으로 두 갈래 물길 가름판을 깎아 끼워, 땅에 스며드는 낭비 없이 윗골과 아랫골로 고르게 흘러들게 한다",
+       "req": {
+        "knowledge": {
+         "gong": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_hb1_b",
+         "fl_hb1_2"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "gong": 40,
+         "sa": 15
+        },
+        "give": {
+         "bk_tool_carpenter": 1
+        },
+        "note": "소나무 가름판과 찰흙으로 새는 물길을 잡아 두 마을에 고르게 나누었다. 솜씨에 감탄한 현오 스님이 절에 보관하던 목수 지게서를 건넸다."
+       }
+      },
+      {
+       "id": "share_bul_turns",
+       "text": "〔나눠 쓰기 · 도사 / 불 지식 2 / 불·선 동료〕 감로수 석조의 물넘이 높이를 맞추어 절의 약 달일 물을 지킨 뒤, 낮에는 윗골, 밤에는 아랫골로 번갈아 흘린다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_dosa"
+         },
+         {
+          "knowledge": {
+           "bul": 2
+          }
+         },
+         {
+          "kin": [
+           "bul",
+           "seon"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_hb1_b",
+         "fl_hb1_2"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "bul": 35,
+         "seon": 15
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        },
+        "note": "감로수 석조의 물넘이 높이를 고르고 낮·밤으로 물때를 나누어 암자와 두 마을이 모두 숨 쉬게 했다. 현오 스님이 백단 향낭 주머니를 건넸다."
+       }
+      },
+      {
+       "id": "share_default_split",
+       "text": "〔나눠 쓰기〕 석조 아래 물꼬에 납작돌을 비스듬히 고여 물줄기를 반으로 갈라, 윗골과 아랫골이 당장 한 바가지씩이라도 나눠 받게 한다",
+       "effects": {
+        "flag": [
+         "fl_hb1_b",
+         "fl_hb1_2"
+        ],
+        "value": {
+         "jayu": 1
+        },
+        "reputation": 20,
+        "knowledge_xp": {
+         "sa": 20
+        },
+        "note": "납작돌로 물꼬를 반으로 갈라 윗골과 아랫골이 당장 물을 나눠 받도록 매듭지었다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "현오 스님과 두 마을 사람들이 힘을 합쳐 돌물통 위 솔뿌리를 걷어 내고, 당장 급한 대로 물을 나눠 쓰기로 합의했다."
+   },
+   "codex": "신계 백련산 관음암 바위벽 아래 자리한 감로수 석조. 가뭄과 솔뿌리에 막힌 물목, 노스님 탕약 물을 지키려던 암자의 사정이 겹쳐 물길이 끊겼으나, 돌물통이 다시 열리며 두 마을의 물길 선택이 내려졌다.",
+   "reward": {
+    "item": "rec_her_n272",
+    "knowledge_xp": {
+     "bul": 20,
+     "nong": 15
+    }
+   }
+  },
+  {
+   "id": "ev_her_n273",
+   "name": "강선루 현판 아래 밀다리 들녘의 셈",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_11",
+    "req_flag": "fl_hb1_2"
+   },
+   "stages": [
+    {
+     "node": "ND_11_CITY_BONGSANGUN",
+     "action": "talk",
+     "who": "npc:farmer:아랫골 농부 금녀",
+     "text": "봉산군 장터 어귀에서 아랫골 농부 금녀를 만나, 백련산 물길 결정 뒤 모가 자란 형편과 재령 밀다리 들녘의 마름·소작 다툼을 듣는다.",
+     "scene_desc": "봉산군 장터 어귀, 곡식 자루를 짊어진 장꾼들 사이로 아랫골 농부 금녀가 땀을 닦으며 서 있다.",
+     "dialogue": {
+      "bg": "ND_11_CITY_BONGSANGUN",
+      "cast": [
+       "hero",
+       "npc:farmer:아랫골 농부 금녀"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "어이구, 관음암에서 물목 뚫어 주시던 그 길손 아니시오? 봉산 장터에서 이렇게 또 마주칠 줄이야!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "gasp",
+         "follow_up": "금녀가 짊어졌던 콩 자루를 평상 모서리에 내려놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "봉산군 장터 어귀 평상 앞에서 아랫골 농부 금녀가 반가운 얼굴로 주인공을 알아보는 조선 후기 풍경"
+        },
+        "scene_desc": "봉산군 장터 어귀, 오가는 행상들 사이로 햇볕이 따갑게 내려앉는다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "윗골에 먼저 물을 몰아 준 덕에 윗논 모는 퍼렇게 허리를 폈소. 우리 아랫골이랑 끝자락 재령 밀다리 들녘은 물이 늦게 닿아 모 끝이 누렇게 탔구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "그래도 도섭이 미안하다며 볏단을 나눠 줘 산골 싸움은 잦아들었다고 덧붙인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "금녀가 물이 늦게 닿아 모 끝이 누렇게 탄 들녘 사정을 손짓하며 전하는 장면"
+        },
+        "scene_desc": "봉산 장터 한켠, 금녀가 서쪽 재령 들녘 방향을 바라보며 한숨을 쉰다.",
+        "req": {
+         "flag": "fl_hb1_a"
+        }
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "두 마을이 절반씩 나눠 쓴 덕에 모가 말라 죽진 않았소. 다만 물이 얕아 키가 한 뼘씩 모자라니, 끝자락 재령 밀다리 들녘까지 시끄럽구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "가뭄에 물이 반밖에 안 내려온 탓이라 누구나 속이 타는 모양이다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "금녀가 한 뼘쯤 모자란 모 키를 손으로 가늠해 보이며 걱정하는 모습"
+        },
+        "scene_desc": "봉산 장터 한켠, 금녀가 손바닥으로 모 키를 재어 보이며 말을 잇는다.",
+        "req": {
+         "flag": "fl_hb1_b"
+        }
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "재령 만석지기 댁 땅을 맡아 보는 마름 엄기봉 영감이 모 자람을 보더니, 가을 논세를 한 말도 못 깎아 준다며 들녘 소작농들을 몰아붙인단 말이오.",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "shake_head",
+         "follow_up": "금녀의 친척 사위인 갑수가 오늘 재령현 치소 앞 논둑에서 마름과 담판을 짓기로 했다고 한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "금녀가 혀를 차며 재령 밀다리 들녘의 마름과 소작농 실랑이를 전하는 장면"
+        },
+        "scene_desc": "장터 나무 그늘 아래, 금녀가 목소리를 높인다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "새벽부터 물꼬 보느라 일꾼들이 새참도 걸렀을 테니, 건량(미숫가루) 두 봉만 챙겨 재령현 치소로 내려가 보시오. 산 위 물 사정을 아는 양반이 나서야 마름도 귀를 열 거요.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "건량(미숫가루)은 장터나 역참에서 쉽게 구할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "금녀가 재령현 치소 쪽 길을 가리키며 주인공에게 당부하는 장면"
+        },
+        "scene_desc": "봉산군 서쪽 어귀, 너른 재령평야로 이어지는 들길이 뻗어 있다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "산골 물줄기 탓에 모가 덜 자랐는데 일꾼들만 다그친다니요. 미숫가루를 챙겨 재령현 치소 들녘으로 내려가겠습니다.",
+        "hero_variants": {
+         "merchant": "빈속에 실랑이부터 벌이면 될 일도 어긋나지요. 미숫가루 두 봉을 마련해 재령현 치소로 가서 양쪽 사정을 찬찬히 들어 보겠습니다.",
+         "eosa": "가뭄으로 물이 줄어든 해에 논세부터 다그치는 건 이치에 맞지 않소. 건량을 챙겨 재령현 치소로 내려가 실정을 살피겠소.",
+         "dosa": "만석지기 들판에서 일꾼들이 굶고 싸운다니 말이나 되나! 미숫가루 챙겨 들고 재령현 치소로 당장 내려가 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "재령현 치소 앞 밀다리 들녘을 향해 발걸음을 옮긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 봇짐을 고쳐 메고 서쪽 재령 들녘으로 향하는 모습"
+        },
+        "scene_desc": "봉산군 장터 밖 황톳길, 바람에 풀잎이 흔들린다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_TOWN_JAERYEONGHYEONCHISO",
+     "action": "deliver",
+     "item": "food_geonryang",
+     "qty": 2,
+     "who": "npc:farmer:밀다리 소작농 갑수",
+     "text": "재령현 치소 앞 밀다리 들녘에서 마름 엄기봉과 소작농 갑수의 실랑이를 보고, 건량(미숫가루) 2봉을 건네 숨을 돌리게 한다.",
+     "scene_desc": "끝없이 펼쳐진 재령평야 밀다리 들녘 논둑. 멀리 강물 위 뱃길과 강선루 누각의 처마가 아스라이 보인다.",
+     "dialogue": {
+      "bg": "ND_11_TOWN_JAERYEONGHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:elder:재령 마름 엄기봉",
+       "npc:farmer:밀다리 소작농 갑수"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "재령현 치소 앞 밀다리 들녘에 닿자, 장부를 쥔 마름과 바짓단을 걷어 올린 소작농이 뙤약볕 논둑에서 맞서고 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "드넓은 논배미 너머 강변 언덕 위에 강선루 누각이 우뚝 서 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "드넓은 재령평야 밀다리 들녘 논둑에서 장부를 든 마름과 삿갓을 쓴 소작농이 실랑이하는 풍경, 멀리 강선루가 보인다"
+        },
+        "scene_desc": "재령현 치소 앞 밀다리 들녘, 뙤약볕 아래 논물이 반짝인다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:elder:재령 마름 엄기봉",
+        "role_type": "npc",
+        "text": "어허, 갑수 자네 이 논배미를 좀 보소! 만석지기 댁 밀다리 쌀이 올해 몇 가마나 비려는지, 내 등골이 다 서늘하오!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "shake_head",
+         "follow_up": "엄기봉이 소작 장부를 펄럭이며 땀에 젖은 이마를 훔친다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "깐깐한 얼굴의 마름 엄기봉이 장부를 펼쳐 흔들며 논을 가리키는 모습"
+        },
+        "scene_desc": "밀다리 논둑 한가운데, 엄기봉이 주판과 장부를 꽉 쥐고 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:밀다리 소작농 갑수",
+        "role_type": "npc",
+        "text": "허허, 마름 어른 등골이 서늘하시다니 잘됐소. 논바닥은 뙤약볕에 펄펄 끓는데, 어른 등 뒤에 바짝 붙어 서면 바람이 절로 불겠구려!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "갑수가 삿갓을 젖히고 능청스럽게 웃자 논둑 구경꾼들 사이에서 쿡쿡 웃음이 터진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "밀다리 소작농 갑수가 삿갓을 밀어 올리며 익살스러운 표정으로 마름을 바라보는 모습"
+        },
+        "scene_desc": "밀다리 들녘 논둑, 갑수가 삽자루에 기대어 능청스레 대꾸한다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:farmer:밀다리 소작농 갑수",
+        "role_type": "npc",
+        "text": "윗마을부터 물이 내려오느라 우리 끝논에 늦게 닿아 모 끝이 좀 탔을 뿐이오. 여름비 한 번이면 쭉쭉 클 모인데 벌써 논세 타령이시오?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wave_soft",
+         "anim": "nod",
+         "follow_up": "갑수가 누렇게 끝이 탄 아랫논 모를 손으로 쓸어 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "갑수가 물이 늦게 닿아 끝이 누렇게 탄 모를 가리키며 설명하는 장면"
+        },
+        "scene_desc": "밀다리 들녘 끝자락 논배미, 모 끝이 군데군데 누르스름하다.",
+        "req": {
+         "flag": "fl_hb1_a"
+        }
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:farmer:밀다리 소작농 갑수",
+        "role_type": "npc",
+        "text": "위아래 마을이 물줄기를 나눠 쓴 덕에 모는 하나도 안 죽었소. 키가 한 뼘 모자란 건 가뭄 탓이지, 우리가 게으름을 피운 게 아니지 않소?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wave_soft",
+         "anim": "nod",
+         "follow_up": "갑수가 고르게 뿌리내린 모 사이로 얕은 논물을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "갑수가 고르게 뿌리내렸지만 키가 조금 작은 모들을 가리키며 말하는 장면"
+        },
+        "scene_desc": "밀다리 들녘 논배미, 모들이 고르게 서 있으나 평소보다 키가 낮다.",
+        "req": {
+         "flag": "fl_hb1_b"
+        }
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:elder:재령 마름 엄기봉",
+        "role_type": "npc",
+        "text": "나라고 자네들 땀을 모르겠소? 주인 영감이 소출 한 섬만 줄어도 마름 자리를 걷어치우겠다는데, 나도 처자식 먹여 살려야 할 몸이오!",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "호통치던 엄기봉의 어깨가 슬쩍 처지며 속사정이 배어 나온다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인 집안과 소작농 사이에 끼어 난처한 표정을 짓는 마름 엄기봉의 모습"
+        },
+        "scene_desc": "논둑 옆 버드나무 그늘, 두 사람 모두 땀과 허기에 지쳐 보인다."
+       }
+      ]
+     },
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "두 분 다 목이 바짝 타 보이네요. 새벽부터 굶으셨다기에 건량(미숫가루) 두 봉을 챙겨 왔으니, 물에 타서 한 모금씩 하시지요.",
+        "hero_variants": {
+         "merchant": "속이 비면 말끝도 거칠어지는 법이지요. 우선 미숫가루 한 사발씩 나누어 드시고, 차분히 살길을 의논해 보시지요.",
+         "eosa": "시비를 가리더라도 굶은 채로 다투어선 안 되오. 가져온 건량을 먼저 나누어 목을 축이시오.",
+         "dosa": "허허, 싸움도 배가 불러야 기운이 나지! 자, 구수한 미숫가루부터 한 사발씩 들이켜시구려."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "주인공이 종이에 싼 미숫가루 두 봉지를 논둑 위에 풀어 놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 논둑 위에서 미숫가루 봉지를 건네며 두 사람을 달래는 장면"
+        },
+        "scene_desc": "버드나무 아래, 구수한 볶은 곡식 냄새가 바람에 살짝 퍼진다."
+       }
+      ],
+      "on_complete": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:farmer:밀다리 소작농 갑수",
+        "role_type": "npc",
+        "text": "아이고, 살았소! 팔도에서 알아주는 밀다리 쌀 논 한복판에서 미숫가루로 목을 축이니, 가을엔 벼 대신 미숫가루 포대가 열리려나 보오!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "갑수가 바가지에 미숫가루를 타서 들이켜고는 엄기봉에게도 한 사발 내민다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "갑수가 바가지에 탄 미숫가루를 마시며 껄껄 웃고 마름에게도 건네는 익살스러운 장면"
+        },
+        "scene_desc": "논둑 그늘, 엄기봉도 슬그머니 바가지를 받아 들고 목을 축인다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:밀다리 소작농 갑수",
+        "role_type": "npc",
+        "text": "마름 어른, 숨 돌리셨으면 옛 약조대로 합시다. 가뭄 해에 물이 줄면 논세를 덜어 준다는 글귀가 강선루 현판 곁 나무판에 적혀 있다 하지 않았소!",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "strike_pose",
+         "follow_up": "갑수가 강변 언덕에 솟은 강선루 누각을 손가락으로 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "갑수가 강변에 세워진 강선루 누각을 가리키며 힘주어 말하는 장면"
+        },
+        "scene_desc": "들녘 너머 강변, 재령 강선루의 처마가 햇빛 아래 또렷이 보인다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:elder:재령 마름 엄기봉",
+        "role_type": "npc",
+        "text": "흥, 강선루 현판 곁에 묵은 판이 걸려 있긴 하오만 강안개에 까맣게 절어 글자가 잘 안 보이오. 게다가 셈이 딱 떨어지지 않으면 주인 댁에 올릴 명분이 없소!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_abacus_click",
+         "anim": "shake_head",
+         "follow_up": "엄기봉이 주판을 챙겨 들며 강선루로 직접 가서 확인하자고 앞장선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "엄기봉이 주판을 옆구리에 끼고 강선루 쪽으로 발걸음을 옮기는 모습"
+        },
+        "scene_desc": "재령현 치소에서 강선루로 이어지는 강변 제방길."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_SHRINE_JAERYEONGGANGSEONRUHYEONPAN",
+     "action": "minigame",
+     "minigame": "mg_abacus",
+     "who": "npc:elder:재령 마름 엄기봉",
+     "text": "재령 강선루에 올라 현판과 곁의 묵은 약조 글귀를 살피고, 마름 엄기봉과 주판으로 가뭄 해 밀다리 쌀 소작 셈을 맞춘다.",
+     "scene_desc": "재령 강물과 너른 밀다리 들녘이 한눈에 내려다보이는 강선루 누각. 처마 아래 묵직한 '강선루' 현판이 걸려 있다.",
+     "dialogue": {
+      "bg": "ND_11_SHRINE_JAERYEONGGANGSEONRUHYEONPAN",
+      "cast": [
+       "hero",
+       "npc:elder:재령 마름 엄기봉",
+       "npc:farmer:밀다리 소작농 갑수"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "강선루 누각에 오르자 강바람이 시원하게 불어왔다. 처마 아래 묵직한 강선루 현판 곁에는 강안개에 빛바랜 작은 나무판이 함께 걸려 있었다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "nod",
+         "follow_up": "마른 천으로 먼지를 닦아 내자 굵은 현판 글씨와 곁의 작은 글귀가 또렷이 드러난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "재령평야와 강물이 내려다보이는 강선루 처마 아래 묵직한 현판과 오래된 나무 약조판이 걸린 풍경"
+        },
+        "scene_desc": "재령 강선루 누각 위, 아래로 밀다리 쌀을 나르는 뱃길과 들녘이 펼쳐진다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:밀다리 소작농 갑수",
+        "role_type": "npc",
+        "text": "보시오, 마름 어른! '가뭄에 물이 반 줄어 모가 제 키를 못 채운 해에는, 곡식 배 띄우기 전에 몫을 다시 헤아린다'고 버젓이 적혀 있지 않소!",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "strike_pose",
+         "follow_up": "갑수가 먼지 닦인 나무판 글귀를 가리키며 환하게 웃는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "갑수가 강선루 현판 곁의 닦아 낸 글귀를 가리키며 기뻐하는 장면"
+        },
+        "scene_desc": "강선루 마루 위, 햇살이 처마 아래 현판 글씨를 비춘다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:elder:재령 마름 엄기봉",
+        "role_type": "npc",
+        "text": "음… 과연 그런 글귀가 있었구려. 허나 주인 영감께 아뢰려면 말과 되, 뱃길 몫까지 빈틈없이 맞아떨어져야 하오. 길손, 자네가 내 주판 셈을 거들어 주겠소?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_abacus_click",
+         "anim": "nod",
+         "follow_up": "엄기봉이 누각 난간 옆 소반에 낡은 나무 주판과 소작 장부를 내려놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "강선루 마루 소반 위에 주판과 장부를 펼쳐 놓고 진지하게 바라보는 엄기봉"
+        },
+        "scene_desc": "강선루 누각 마루, 강바람에 장부 종이가 살랑거린다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한 말 한 되가 어긋나면 양쪽 다 억울해지지요. 주판알을 차근차근 튕겨서 빈틈없이 셈해 볼게요.",
+        "hero_variants": {
+         "merchant": "장부 셈이라면 제 손에 익은 일이지요. 곡식 말수와 차익이 딱 맞아떨어지도록 꼼꼼히 튕겨 드리겠습니다.",
+         "eosa": "공정한 셈이야말로 다툼을 끝내는 가장 단단한 기준이오. 한 푼 오차도 없이 바르게 계산하겠소.",
+         "dosa": "주판알 튀는 소리가 제법 경쾌하겠군! 마름 영감 눈이 휘둥그레지게 말끔히 셈을 뽑아 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_abacus_click",
+         "anim": "nod",
+         "follow_up": "주판 위에 손가락을 얹고 곡식 단위와 몫을 헤아릴 준비를 한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 강선루 마루에 앉아 주판알을 튕기며 셈을 시작하는 모습"
+        },
+        "scene_desc": "강선루 누각 위, 마름과 소작농이 숨을 죽이고 주판을 지켜본다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:elder:재령 마름 엄기봉",
+        "role_type": "npc",
+        "text": "오호, 이 셈을 보소! 가뭄 해 몫을 덜어 주고도 뱃길 잡비를 줄이니 만석지기 댁 장부 구멍이 안 나지 않소! 이만하면 주인 영감도 고개를 끄덕이겠구려.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "nod",
+         "follow_up": "엄기봉이 주판을 어루만지며 비로소 얼굴에 안도하는 빛을 띤다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "맞아떨어진 주판과 장부를 보며 안도하는 엄기봉과 환하게 웃는 갑수"
+        },
+        "scene_desc": "강선루 누각, 강바람이 시원하게 마루를 스친다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:elder:재령 마름 엄기봉",
+        "role_type": "npc",
+        "text": "이런, 말수와 푼수가 살짝 빗나갔소. 서두르면 주판알이 미끄러지는 법이니 숨을 고르고 다시 튕겨 보시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "엄기봉이 주판알을 가지런히 정리해 다시 내민다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주판알을 다시 가지런히 훑어 내리는 엄기봉의 손길"
+        },
+        "scene_desc": "강선루 누각 마루, 장부 종이를 돌로 눌러 두고 다시 셈을 준비한다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_SHRINE_JAERYEONGGANGSEONRUHYEONPAN",
+     "action": "choice",
+     "who": "npc:elder:재령 마름 엄기봉",
+     "text": "강선루 현판 아래에서 정방산 성불사의 옛 물길 기록 소식을 듣고, 오늘의 셈과 들녘 약속을 어떤 방식으로 매듭지을지 고른다.",
+     "scene_desc": "해 기울어 가는 재령 강선루. 노을빛이 강물과 현판 글씨 위에 고즈넉이 내려앉는다.",
+     "dialogue": {
+      "bg": "ND_11_SHRINE_JAERYEONGGANGSEONRUHYEONPAN",
+      "cast": [
+       "hero",
+       "npc:elder:재령 마름 엄기봉",
+       "npc:farmer:밀다리 소작농 갑수"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:elder:재령 마름 엄기봉",
+        "role_type": "npc",
+        "text": "참, 아까 닦아 낸 판 끝자락을 보니 이 약조를 처음 중재한 곳이 정방산 성불사라 적혀 있구려. 옛 물길 경계 문서도 그 절에 맡겨 두었다오.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "gasp",
+         "follow_up": "엄기봉이 현판 곁 나무판 아랫줄에 새겨진 '성불사' 세 글자를 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "엄기봉이 강선루 현판 곁 나무판 끝자락에 적힌 성불사 글귀를 가리키는 모습"
+        },
+        "scene_desc": "재령 강선루 처마 아래, 붉은 석양이 현판과 나무판을 비춘다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:밀다리 소작농 갑수",
+        "role_type": "npc",
+        "text": "맞소, 가뭄이 길어지면 산성 쪽 성불사 아래 물줄기까지 살펴야 들녘이 온전하다 들었소. 정방산성 쪽 길 나시거든 성불사도 꼭 들러 보시구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "갑수가 북쪽 정방산성 능선 너머를 바라본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "갑수가 강선루 난간에 기대어 멀리 북쪽 정방산성과 성불사 방향을 가리키는 풍경"
+        },
+        "scene_desc": "강선루 난간 너머로 들녘과 먼 산능선이 겹겹이 보인다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "성불사 이야기는 꼭 기억해 두겠습니다. 우선 여기 강선루 현판 아래에서 두 분 약속부터 단단히 매듭짓지요.",
+        "hero_variants": {
+         "merchant": "성불사 물길 문서까지 이어진다니 꼭 찾아가야겠네요. 먼저 여기 들녘과 뱃길 약속부터 말끔히 갈무리하겠습니다.",
+         "eosa": "물싸움의 뿌리가 성불사 기록에 닿아 있구려. 우선 이 자리에서 마름과 소작농의 합의를 분명히 세워 두겠소.",
+         "dosa": "허, 물길 사연이 성불사까지 뻗어 있었군! 우선 여기 강선루에서 두 사람 속부터 후련하게 풀어 놓세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "지식과 성향, 동행한 동료에 따라 서로 다른 매듭 방법이 열린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "노을빛 강선루 마루에서 주인공이 마름과 소작농을 번갈아 바라보는 장면"
+        },
+        "scene_desc": "재령 강선루, 저녁 바람이 잔잔한 강물 위로 불어온다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "restore_plaque_calligraphy",
+       "text": "〔예 지식 2〕 바랜 강선루 현판의 먹빛을 붓으로 정성껏 덧살리고, 곁의 들녘 약조 글귀를 한지에 또렷이 옮겨 적는다",
+       "req": {
+        "knowledge": {
+         "ye": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_hb1_3",
+         "fl_hb1_plaque_restored"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "ye": 35,
+         "sa": 10
+        },
+        "give": {
+         "gift_inkstone": 1
+        },
+        "note": "강선루 현판 글씨를 살피고 들녘 약조를 한지에 옮겨 적었다. 엄기봉이 아끼던 송연 벼루와 묵 세트를 답례로 건넸다."
+       }
+      },
+      {
+       "id": "field_water_schedule",
+       "text": "〔농 지식 2〕 밀다리 들녘의 높낮이와 모 자람을 짚어, 물 대는 차례와 가뭄철 김매기 일정을 짜 준다",
+       "req": {
+        "knowledge": {
+         "nong": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_hb1_3",
+         "fl_hb1_field_plan"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "nong": 35
+        },
+        "give": {
+         "food_rice_mal": 2,
+         "herb_hwanghae_baekha": 1
+        },
+        "note": "들녘 높낮이에 맞춰 물 대는 차례를 잡아 주었다. 소작농들이 고마움에 백미와 황해 들박하를 챙겨 주었다."
+       }
+      },
+      {
+       "id": "stand_with_tenants",
+       "text": "〔의리 2〕 마름과 소작농 양쪽의 증인으로 직접 이름을 올려, 가을 추수 때까지 약속을 지키도록 다짐을 받는다",
+       "req": {
+        "value": {
+         "uiri": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_hb1_3",
+         "fl_hb1_oath_witness"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 30,
+        "knowledge_xp": {
+         "sa": 25,
+         "yu": 15
+        },
+        "give": {
+         "gift_misori": 1
+        },
+        "note": "양쪽 증인으로 나서 가을 추수 때까지 약속을 지키기로 다짐을 받았다. 갑수가 손수 엮은 미투리 한 켤레를 건넸다."
+       }
+      },
+      {
+       "id": "bargain_grain_boat",
+       "text": "〔상업 계통 · 상인 / 상 지식 2 / 상업 동료〕 강선루 나루의 뱃길 운임을 아끼는 대신 소작 몫을 넉넉히 남기는 절충 장부를 짠다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_merchant"
+         },
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_hb1_3",
+         "fl_hb1_boat_deal"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "sang": 35
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        },
+        "note": "강선루 나루의 뱃길 운임을 줄여 주인 댁과 소작농 양쪽의 숨통을 틔웠다. 엄기봉이 꿀 약과 꾸러미를 답례로 내놓았다."
+       }
+      },
+      {
+       "id": "mediate_under_plaque",
+       "text": "강선루 현판 아래에서 두 사람이 묵은 약조대로 가을에 다시 셈하기로 합의를 맺게 거든다",
+       "effects": {
+        "flag": [
+         "fl_hb1_3",
+         "fl_hb1_plain_truce"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 15,
+        "knowledge_xp": {
+         "sa": 15,
+         "nong": 10
+        },
+        "note": "강선루 현판 아래에서 마름과 소작농이 가뭄 해 셈법을 따르기로 뜻을 모았다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "재령 들녘 소작농들과 마름이 강선루 아래 모여 가뭄 해 관례대로 가을 셈을 미루기로 겨우 뜻을 모았다."
+   },
+   "codex": "황해도 재령평야와 내륙 수운을 내려다보던 강선루의 현판. 넓은 밀다리 들녘의 풍년과 가뭄, 뱃길과 물길을 둘러싼 고을 사람들의 사연이 서려 있다.",
+   "reward": {
+    "item": "eq_her_n273",
+    "knowledge_xp": {
+     "sa": 25,
+     "nong": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_080",
+   "name": "정방산 성불사의 옛 물길 약조",
+   "lore": "역사",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_11",
+    "req_flag": "fl_hb1_3"
+   },
+   "stages": [
+    {
+     "node": "ND_11_CITY_HWANGJUMOK",
+     "action": "talk",
+     "who": "npc:farmer:윗골 농부 도섭",
+     "text": "황주목 어귀에서 도섭과 금녀를 다시 만나, 정방산성 길목을 막은 마적 소동과 성불사 돌물홈 사정을 듣는다.",
+     "scene_desc": "황주목 남쪽 성문 어귀, 사리원 방면 고갯길과 정방산성으로 이어지는 마른 흙길 곁에 도섭과 금녀가 서 있다.",
+     "dialogue": {
+      "bg": "ND_11_CITY_HWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:farmer:윗골 농부 도섭",
+       "npc:farmer:아랫골 농부 금녀"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "황주목 남쪽 성문 어귀. 사리원 방면 고갯길로 뻗은 흙길 곁에서 낯익은 두 농부가 흙먼지를 털며 발을 구르고 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "윗골 농부 도섭과 아랫골 농부 금녀가 마른 길바닥을 내려다보며 한숨을 쉰다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "황주목 남쪽 성문 어귀 마른 흙길 곁에서 먼지를 털며 서 있는 조선 후기 남녀 농부 두 사람"
+        },
+        "scene_desc": "황주목 남문 밖 갈림길, 멀리 정방산의 바위 능선이 흐릿하게 솟아 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:윗골 농부 도섭",
+        "role_type": "npc",
+        "text": "어허, 저기 걸어오는 분이 백련산에서 우리 구해 준 그 나그네 아니수! 마침 딱 잘 만났구먼.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "gasp",
+         "follow_up": "도섭이 투박한 손을 크게 흔들며 반갑게 다가온다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "황주목 어귀에서 주인공을 알아보고 반갑게 손을 흔드는 윗골 농부 도섭"
+        },
+        "scene_desc": "황주목 남문 앞, 흙먼지 묻은 삼베 적삼 차림의 도섭이 걸음을 재촉한다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "세상에, 황주목에서 또 뵐 줄이야! 재령 강선루에서 들은 성불사 옛 물길 문서 찾으러 왔다가 길목이 막혀 발이 묶였지라우.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "금녀가 낡은 보따리를 고쳐 매며 정방산 쪽을 턱으로 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "보따리를 안고 반갑게 인사하며 정방산 방향을 가리키는 아랫골 농부 금녀"
+        },
+        "scene_desc": "성문 어귀 쉼터 바위 옆, 금녀가 먼 길에 지친 숨을 고른다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:farmer:윗골 농부 도섭",
+        "role_type": "npc",
+        "text": "그때 백련산에서 우리 윗골 물꼬부터 터 준 덕에 모판은 살렸수다만… 아랫골 논바닥 갈라진 걸 보니 내 속도 영 편치 않았수다.",
+        "req": {
+         "flag": "fl_hb1_a"
+        },
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "도섭이 머쓱한 듯 목덜미를 긁으며 금녀 쪽을 슬쩍 본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "미안한 기색으로 목덜미를 긁으며 아랫골 사정을 꺼내는 윗골 농부 도섭"
+        },
+        "scene_desc": "황주목 어귀, 도섭의 목소리가 평소보다 한결 낮아진다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "흥, 윗골 논만 푸릇할 때 아랫골엔 개구리도 목이 쉬었지라우! 그래도 영감이 제 발로 여기까지 따라온 걸 보니 속내는 안 말랐구먼요.",
+        "req": {
+         "flag": "fl_hb1_a"
+        },
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "shake_head",
+         "follow_up": "금녀가 눈을 흘기면서도 입가에 슬쩍 웃음을 비친다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "도섭을 흘겨보면서도 살짝 웃어 보이는 익살스러운 표정의 금녀"
+        },
+        "scene_desc": "황주목 길가, 팽팽하던 두 농부 사이에 옅은 웃음기가 감돈다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "백련산 물줄기를 둘로 나눠 쓴 덕에 두 마을 다 모는 간신히 건졌지요. 헌데 물힘이 약해 논 끝자락엔 닿기도 전에 땅이 다 삼켜 버립디다.",
+        "req": {
+         "flag": "fl_hb1_b"
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "nod",
+         "follow_up": "금녀가 갈라진 논바닥을 떠올리듯 손바닥을 펴 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "진지한 표정으로 말라 가는 논 끝자락 사정을 설명하는 금녀"
+        },
+        "scene_desc": "황주목 길가, 뜨거운 바람이 마른 흙먼지를 일으킨다."
+       },
+       {
+        "line_id": "ln_07",
+        "who": "npc:farmer:윗골 농부 도섭",
+        "role_type": "npc",
+        "text": "허허, 그래도 그날 나눠 쓰자 한 덕에 아지매랑 나랑 괭이 안 들고 나란히 황주까지 걸어왔잖수! 물이 반 토막이어도 사람 사이 안 끊긴 게 어디오.",
+        "req": {
+         "flag": "fl_hb1_b"
+        },
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "도섭이 호탕하게 웃으며 금녀 옆에서 어깨를 으쓱한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "털털하게 웃으며 금녀 곁에 나란히 선 윗골 농부 도섭"
+        },
+        "scene_desc": "황주목 남문 어귀, 예전과 달리 두 농부가 같은 편처럼 나란히 서 있다."
+       },
+       {
+        "line_id": "ln_08",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "길목이 막혔다니, 정방산성 쪽에 무슨 일이 생긴 건가요?",
+        "hero_variants": {
+         "merchant": "황주목에서 정방산성까지는 지척일 텐데, 산길에 무슨 사단이라도 났나요?",
+         "eosa": "관방 요충인 정방산성 길목이 막혔다 하니 예사 일이 아니구려. 무슨 연유요?",
+         "dosa": "정방산성 올라가는 길이 막혔다? 산짐승인가, 아니면 또 엉뚱한 훼방꾼이 꼈소?"
+        },
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "주인공이 정방산성 능선 쪽을 바라보며 되묻는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "정방산성 방향을 바라보며 두 농부에게 사정을 묻는 주인공"
+        },
+        "scene_desc": "황주목 성문 밖, 동남쪽 정방산 암벽 위로 옅은 구름이 지나간다."
+       },
+       {
+        "line_id": "ln_09",
+        "who": "npc:farmer:윗골 농부 도섭",
+        "role_type": "npc",
+        "text": "가뭄에 굶주린 북방 마적 패거리가 정방산성 바윗길에 진을 치고, 성불사 오르는 길손마다 보따리를 털고 있수다. 괭이 하나론 어림도 없구먼.",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "shake_head",
+         "follow_up": "도섭이 분한 듯 흙바닥을 발끝으로 툭 찬다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "성난 표정으로 정방산성 길목의 마적 소동을 알리는 윗골 농부 도섭"
+        },
+        "scene_desc": "황주목 어귀, 도섭의 눈매가 날카롭게 굳는다."
+       },
+       {
+        "line_id": "ln_10",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "게다가 산에서 내려온 나무꾼 말로는, 성불사 뒤편 바위 물길 홈도 가뭄에 쩍쩍 갈라져 해주 수록 찰흙 두 덩이가 급히 필요하다더군요.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "성불사 스님이 백 년 묵은 물길 문서를 꺼내 주려면 산길과 갈라진 돌물홈부터 손봐야 할 듯하다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "성불사 뒤편 갈라진 물길 홈과 찰흙 사정을 차분히 전하는 금녀"
+        },
+        "scene_desc": "황주목 성문 앞, 두 농부가 기대 어린 눈으로 주인공을 바라본다."
+       },
+       {
+        "line_id": "ln_11",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "알겠습니다. 황주목 장터에서 해주 수록 찰흙 두 덩이부터 챙기고, 정방산성으로 올라가 마적들을 몰아내겠습니다.",
+        "hero_variants": {
+         "merchant": "장터에 들러 해주 수록 찰흙 두 덩이를 넉넉히 구해 두지요. 두 분 살림이 걸린 길목인데, 제가 앞장서서 열어 드리겠습니다.",
+         "eosa": "백성의 가뭄을 틈타 산성 길목에서 노략질이라니 용서할 수 없소. 해주 수록 찰흙 두 덩이를 갖추어 정방산성으로 올라가겠소.",
+         "dosa": "물길 막은 것도 모자라 사람 길까지 막아? 황주목 장터에서 찰흙 두 덩이 챙겨 들고, 정방산성 마적 놈들부터 시원하게 치워 주세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "strike_pose",
+         "follow_up": "해주 수록 찰흙은 황주목이나 봉산군 장터에서 살 수 있으며, 황해 일대 들판에서 채집할 수도 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "단호한 표정으로 정방산성을 향해 채비하는 주인공과 안도하는 도섭·금녀"
+        },
+        "scene_desc": "황주목 남문 밖, 정방산성으로 이어지는 오르막길이 또렷이 열려 있다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_FORT_JEONGBANGSANSEONG",
+     "action": "battle",
+     "who": "enemy:en_majeok_black",
+     "waves": [
+      [
+       "en_bandit_red",
+       "en_bandit_veteran"
+      ],
+      [
+       "en_majeok_black"
+      ]
+     ],
+     "text": "정방산성 가파른 암벽 길목을 가로막고 통행세를 뜯던 화적과 북방 마적을 물리친다.",
+     "scene_desc": "천연 암벽을 방패 삼아 쌓은 정방산성 어귀 좁은 바윗길. 돌무더기 너머로 화적과 검은 망토 차림의 북방 마적이 앞을 막아선다.",
+     "dialogue": {
+      "bg": "ND_11_FORT_JEONGBANGSANSEONG",
+      "cast": [
+       "hero",
+       "enemy:en_bandit_veteran",
+       "enemy:en_majeok_black"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "가파른 암벽을 방패 삼아 쌓은 정방산성 어귀. 좁은 바윗길 한가운데 돌무더기가 쌓여 있고, 붉은 두건을 쓴 화적들과 검은 망토를 걸친 북방 마적이 앞을 가로막았다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "gasp",
+         "follow_up": "도섭과 금녀는 아래쪽 바위 뒤에 몸을 숨기고 길목이 열리기를 기다린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "정방산성 천연 암벽 사이 좁은 돌길에 돌무더기를 쌓고 길목을 막은 화적과 흑기 북방 마적"
+        },
+        "scene_desc": "정방산성 외성 암벽 길목, 메마른 산바람이 성벽 사이를 훑고 지나간다."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_bandit_veteran",
+        "role_type": "boss",
+        "text": "어이쿠, 저기 또 먹잇감이 올라오네! 절에 올릴 쌀이든 엽전이든 죄다 풀고 지나가거라!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_bandit_laugh",
+         "anim": "strike_pose",
+         "follow_up": "애꾸눈 화적이 녹슨 칼등으로 바위를 탕탕 두드린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "바위 위에서 험악하게 웃으며 칼을 들어 보이는 애꾸눈 화적"
+        },
+        "scene_desc": "정방산성 좁은 바윗길, 화적들이 좌우 암벽 사이에서 튀어나온다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "enemy:en_majeok_black",
+        "role_type": "boss",
+        "text": "가뭄에 들녘이 다 말라붙었으니 산성 길목에서 통행세라도 걷어야 먹고살지. 성불사로 가고 싶거든 내 칼부터 넘어 보아라!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "검은 망토를 두른 북방 마적이 긴 칼을 뽑아 들며 앞을 막는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "검은 망토를 휘날리며 성벽 아래 돌길에서 칼을 겨누는 흑기 북방 마적"
+        },
+        "scene_desc": "정방산성 성문 앞, 팽팽한 긴장 속에 모래바람이 일어난다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "가뭄에 지친 사람들 길목을 막고 빼앗다니, 그대로 둘 수 없어요. 지금 당장 비켜서세요!",
+        "hero_variants": {
+         "merchant": "어려울수록 서로 나누어도 모자랄 판에, 남의 보따리를 탐내다니 옳지 않습니다!",
+         "eosa": "관방 산성 길목에서 백성을 위협하는 도적 떼는 법도로 다스릴 뿐이오. 덤비거라!",
+         "dosa": "가뭄 핑계 대며 농부들 주머니나 노리는 꼴이 참 볼썽사납군. 산 아래까지 단숨에 날려 주마!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_sword_clash",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 자세를 낮추고 바윗길을 막은 무리에 맞선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "정방산성 암벽 길목에서 마적 무리를 향해 결연히 맞서는 주인공"
+        },
+        "scene_desc": "정방산성 좁은 돌길, 두 패가 마주 서며 전투가 벌어진다."
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_majeok_black",
+        "role_type": "boss",
+        "text": "크윽… 평범한 나그네가 아니었군! 헛힘 빼지 말고 북쪽 능선으로 물러나라!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "shake_head",
+         "follow_up": "북방 마적과 화적들이 돌무더기를 넘겨 두고 능선 너머로 달아난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "기세가 꺾여 정방산성 북쪽 능선 너머로 황급히 달아나는 마적 무리"
+        },
+        "scene_desc": "정방산성 어귀, 요란하던 발소리가 멀어지고 산바람만 남는다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "길목이 트였네요. 아래에서 기다리던 도섭 어르신과 금녀 님께 손짓하고 성불사로 들어가야겠어요.",
+        "hero_variants": {
+         "merchant": "다행히 아무도 안 다치고 길이 열렸어요. 도섭 어르신과 금녀 님을 불러 성불사로 올라가겠습니다.",
+         "eosa": "산성 길목을 어지럽히던 무리를 흩어 놓았소. 두 사람을 이끌고 성불사로 들겠소.",
+         "dosa": "후련하게 뚫렸구먼! 자, 바위 뒤에 숨은 두 분도 어서 나와 성불사로 같이 오르세!"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_sword_sheathe",
+         "anim": "nod",
+         "follow_up": "정방산성 안쪽 솔숲 너머로 성불사 지붕이 보이기 시작한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "무기를 거두고 정방산성 안쪽 성불사 길을 향해 손짓하는 주인공"
+        },
+        "scene_desc": "정방산성 성문 안쪽, 푸른 소나무 사이로 고즈넉한 산사 지붕이 드러난다."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바윗길이 가팔라 만만치 않군요. 황주목이나 봉산군으로 내려가 숨을 고르고 다시 올라오겠습니다.",
+        "hero_variants": {
+         "merchant": "가파른 길목에서 한 수 밀렸어요. 황주목에 내려가 탕약과 행장을 챙긴 뒤 다시 뚫어 보겠습니다.",
+         "eosa": "험한 산성 지형에 발이 묶여 물러나게 되었소. 행장을 추스른 뒤 다시 적을 제압하겠소.",
+         "dosa": "어이쿠, 돌부리에 걸려 삐끗했구먼! 황주목 주막에서 국밥 한 그릇 비우고 와서 두 배로 갚아 주지."
+        },
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "잠시 산 아래로 물러나 전열을 가다듬고 다시 도전할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "숨을 고르며 정방산성 아래로 물러나 재정비를 다짐하는 주인공"
+        },
+        "scene_desc": "정방산성 외성 비탈길, 흙먼지가 바람에 흩어진다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_TEMPLE_SEONGBULSA",
+     "action": "deliver",
+     "item": "mat_haeju_surok_clay",
+     "qty": 2,
+     "who": "npc:monk:성불사 노승 무진",
+     "text": "정방산성 안 성불사에서 무진 스님을 만나, 가뭄에 갈라진 극락전 뒤편 돌물홈을 메울 해주 수록 찰흙 2덩이를 전한다.",
+     "scene_desc": "정방산성 안쪽 고요한 성불사 경내. 주심포 계통의 극락전과 응진전이 단단한 목조 짜임새를 드러내며 서 있고, 뒤편 바위 밑에 금이 간 돌물홈이 보인다.",
+     "dialogue": {
+      "bg": "ND_11_TEMPLE_SEONGBULSA",
+      "cast": [
+       "hero",
+       "npc:monk:성불사 노승 무진",
+       "npc:farmer:윗골 농부 도섭",
+       "npc:farmer:아랫골 농부 금녀"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "정방산성 안쪽 솔숲을 지나자 고려 말 나옹선사가 다시 일으킨 명찰 성불사가 고요히 모습을 드러냈다. 기둥 머리 위에만 받침목을 얹은 극락전과 응진전의 소박하고 힘찬 결구(짜임새나 맞물림)가 눈길을 사로잡았다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "바랜 나무 기둥과 정갈한 처마 끝으로 정방산 솔바람이 스쳐 지나간다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "정방산성 안 솔숲에 둘러싸인 성불사 극락전과 응진전의 고려 후기 주심포 목조 건축 전경"
+        },
+        "scene_desc": "정방산 성불사 앞마당, 극락전과 응진전의 소박한 맞배·팔작 지붕선이 암벽과 어우러진다.",
+        "glossary_refs": [
+         "결구"
+        ]
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:성불사 노승 무진",
+        "role_type": "npc",
+        "text": "산성 어귀가 잠잠해졌다 했더니, 그대들이 거친 이들을 물리치고 올라와 주었구려. 나는 이 절을 지키는 무진이라 하오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "잿빛 승복 차림의 노승 무진이 두 손을 모아 반갑게 맞는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "성불사 극락전 앞마당에서 합장하며 일행을 맞이하는 인자한 노승 무진"
+        },
+        "scene_desc": "성불사 극락전 툇마루 앞, 햇살이 마당 잔자갈을 비춘다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:monk:성불사 노승 무진",
+        "role_type": "npc",
+        "text": "옛 물길 기록을 찾으러 온 사정은 나무꾼 편에 얼핏 들었소. 헌데 문서보다 먼저 볼 곳이 있소. 이쪽 극락전 뒤편 바위 밑을 보시구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "무진 스님이 극락전 뒤쪽 암반 아래 돌로 짠 물길 홈으로 일행을 안내한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "극락전 뒤편 바위 아래 말라 갈라진 돌물홈을 가리키는 노승 무진"
+        },
+        "scene_desc": "성불사 극락전 뒤편 암반 기슭, 이끼가 말라붙은 옛 돌물홈이 드러나 있다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:farmer:윗골 농부 도섭",
+        "role_type": "npc",
+        "text": "아니, 바위 틈에서 맑은 물이 방울방울 새어 나오는데… 돌물홈 이음새가 죄다 갈라져 물이 땅속으로 몽땅 빠져 버리는구먼!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "gasp",
+         "follow_up": "도섭이 쪼그려 앉아 갈라진 돌 틈에 손가락을 대 보고 놀란다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "갈라진 돌물홈 틈으로 물이 스며드는 것을 보고 놀라는 도섭과 금녀"
+        },
+        "scene_desc": "극락전 뒤편 돌물홈, 바위 틈에서 맺힌 찬 물방울이 마른 자갈 밑으로 자꾸 스며든다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:monk:성불사 노승 무진",
+        "role_type": "npc",
+        "text": "긴 가뭄에 돌 사이 진흙이 바싹 말라 떨어져 나갔소. 혹시 산 아래에서 찰지고 고운 해주 수록 찰흙 두 덩이를 구해 오셨소?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "무진 스님이 해주 수록 찰흙으로 틈을 메우면 물줄기를 모을 수 있다고 일러 준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "돌물홈 옆에서 주인공에게 찰흙을 구해 왔는지 묻는 노승 무진"
+        },
+        "scene_desc": "극락전 뒤편 바위 밑, 솔잎 몇 장이 마른 돌홈 위에 놓여 있다."
+       }
+      ]
+     },
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "여기 해주 수록 찰흙 두 덩이 가져왔습니다. 틈이 더 벌어지기 전에 같이 메워 볼게요.",
+        "hero_variants": {
+         "merchant": "황해 땅에서 나는 찰흙이라 물에 잘 안 풀린다고 하더군요. 정성껏 챙겨 왔으니 어서 틈을 메워 드리겠습니다.",
+         "eosa": "해주 수록 찰흙 두 덩이를 마련해 왔소. 한 방울의 산수도 헛되이 새지 않도록 단단히 다져 넣겠소.",
+         "dosa": "찰기 좋은 해주 수록 찰흙 두 덩이 대령이오! 돌 틈마다 야무지게 발라 물길 숨통부터 틔워 봅시다."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "삼베 보자기에 싼 찰진 해주 수록 찰흙 두 덩이를 무진 스님 앞에 내려놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 보자기에 싼 해주 수록 찰흙 두 덩이를 무진 스님께 건네는 장면"
+        },
+        "scene_desc": "극락전 뒤편 돌물홈 앞, 보자기를 풀자 검붉고 고운 찰흙이 드러난다."
+       }
+      ],
+      "on_complete": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:성불사 노승 무진",
+        "role_type": "npc",
+        "text": "고맙소. 손에 쩍쩍 달라붙는 걸 보니 돌 틈을 단단히 물어 주겠구려. 자, 다 함께 바위 홈을 메워 보세.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "무진 스님이 바가지로 바위 샘물을 조금 떠 찰흙을 이긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "바가지 물을 부어 찰흙을 개는 노승 무진과 옆에 둘러앉은 일행"
+        },
+        "scene_desc": "극락전 뒤편 바위 밑, 찰흙을 치대는 소리가 차분히 울린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "도섭 영감, 그 두툼한 손바닥이 괭이질 말고 찰흙 치대는 데도 딱이구먼요! 옆에서 구경만 말고 어서 이쪽 홈도 꾹꾹 눌러 주시지라우.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "금녀가 찰흙 덩어리 하나를 도섭 손에 툭 얹어 준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "웃으며 도섭 손에 찰흙 반죽을 건네는 아랫골 농부 금녀"
+        },
+        "scene_desc": "극락전 뒤편 돌물홈 곁, 두 농부가 나란히 소매를 걷어붙인다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:윗골 농부 도섭",
+        "role_type": "npc",
+        "text": "허, 아지매 입담은 백 년 가뭄에도 안 마르는구먼! 자, 반죽이나 이리 내놓수다. 물 한 방울 안 새게 꼭꼭 눌러 바를 테니!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "strike_pose",
+         "follow_up": "도섭이 투덜대면서도 누구보다 꼼꼼하게 돌 틈을 메워 나간다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "소매를 걷고 찰흙으로 돌물홈 틈을 야무지게 메우는 도섭과 금녀"
+        },
+        "scene_desc": "돌물홈을 따라 네 사람이 나란히 앉아 갈라진 이음새를 메운다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "네 사람이 달라붙어 갈라진 돌물홈 틈을 찰흙으로 꼼꼼히 메우자, 바위 밑에서 스며 나오던 찬 샘물이 곧 맑게 고여 졸졸 흐르기 시작했다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "ferry_water",
+         "anim": "nod",
+         "follow_up": "돌물홈 끝에 차가운 물줄기가 반짝이며 모이기 시작한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "찰흙으로 보수된 성불사 돌물홈을 따라 맑은 바위 샘물이 졸졸 흐르기 시작하는 모습"
+        },
+        "scene_desc": "성불사 극락전 뒤편, 맑은 물소리가 마른 솔숲에 생기를 불어넣는다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_TEMPLE_SEONGBULSA",
+     "action": "minigame",
+     "minigame": "mg_takbon",
+     "who": "npc:monk:성불사 노승 무진",
+     "text": "성불사 응진전에 보관된 백 년 전 물길 경계 목판을 탁본으로 떠내 가뭄 해법을 밝혀낸다.",
+     "scene_desc": "성불사 응진전 안, 바람이 잘 통하는 들보 아래 궤짝에서 꺼낸 묵직한 옛 물길 경계 목판이 나무 탁자 위에 놓여 있다.",
+     "dialogue": {
+      "bg": "ND_11_TEMPLE_SEONGBULSA",
+      "cast": [
+       "hero",
+       "npc:monk:성불사 노승 무진",
+       "npc:farmer:윗골 농부 도섭",
+       "npc:farmer:아랫골 농부 금녀"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:성불사 노승 무진",
+        "role_type": "npc",
+        "text": "물줄기가 살아났으니 이제 응진전 안으로 드시오. 백 년 전 큰 가뭄 때 두 고을 어른들이 새겨 맡긴 옛 물길 경계 목판을 꺼내 오겠소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "무진 스님이 소박한 기둥이 줄지어 선 응진전 문을 조심스레 연다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "성불사 응진전 문 앞에서 일행을 안으로 안내하는 노승 무진"
+        },
+        "scene_desc": "성불사 응진전 앞마루, 마른 햇살이 문살 사이로 길게 스며든다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "응진전 들보 아래 바람이 잘 통하는 나무 궤짝에서 묵직한 옛 목판 하나가 나왔다. 종이 문서는 세월에 삭아 버렸으나, 단단한 나무판에 새긴 물길 그림과 글씨는 그대로 남아 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "거무스름하게 익은 목판 위에 정방산 골짜기와 두 마을 물길 선이 흐릿하게 새겨져 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "응진전 안 나무 탁자 위에 놓인 백 년 묵은 물길 경계 목판과 붓·한지 도구"
+        },
+        "scene_desc": "성불사 응진전 내부, 은은한 나무 향기 속에 고요가 흐른다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:윗골 농부 도섭",
+        "role_type": "npc",
+        "text": "이게 백 년 전 약조라는데… 나무 색이 까맣게 바래서 맨눈으론 획이 잘 안 보이는구먼. 나그네, 종이에 먹으로 떠내 줄 수 있수?",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "도섭이 목판 가까이 고개를 들이밀고 눈을 가늘게 뜬다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "어두워진 목판 글씨를 들여다보며 주인공에게 탁본을 청하는 도섭"
+        },
+        "scene_desc": "응진전 탁자 곁, 도섭과 금녀가 숨을 죽이고 목판을 들여다본다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:monk:성불사 노승 무진",
+        "role_type": "npc",
+        "text": "한지와 먹방망이를 내어 드리리다. 판목 결이 상하지 않게 천천히 두드려 옛 글씨를 살려 주시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "무진 스님이 고운 한지와 먹물을 탁자 곁에 가지런히 놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "탁본용 한지와 먹방망이를 정갈하게 건네는 노승 무진"
+        },
+        "scene_desc": "응진전 안, 창살 너머로 솔바람이 부드럽게 스친다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한지가 밀리지 않게 꼭 눌러 두고 먹을 고르게 두드리겠습니다. 백 년 전 어른들이 남긴 해법이 곧 드러나겠지요.",
+        "hero_variants": {
+         "merchant": "판목의 작은 선 하나까지 번지지 않게 정성껏 두드려야겠어요. 두 마을 살림을 살릴 귀한 약조니까요.",
+         "eosa": "옛 물길 경계와 약조를 한 자도 빠짐없이 밝혀야 하오. 숨을 고르고 정갈하게 탁본을 떠내겠소.",
+         "dosa": "백 년 묵은 나무판에 잠든 글자를 깨워 볼 차례군! 손목에 힘 빼고 가볍게 두드려 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "한지를 목판 위에 밀착시키고 먹방망이로 두드릴 채비를 갖춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "응진전 탁자 위 목판에 한지를 덮고 신중히 탁본을 시작하는 주인공"
+        },
+        "scene_desc": "성불사 응진전, 숨소리마저 잦아들며 먹방망이 두드리는 준비가 끝난다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "먹빛이 스민 한지를 들어 올리자, 정방산 돌물홈에서 윗골과 아랫골로 뻗은 두 물길 그림과 굵직한 약조 글귀가 또렷이 살아났다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "gasp",
+         "follow_up": "검은 먹 바탕 위로 하얀 물길 선과 글씨가 선명하게 떠오른다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "정방산 물길 그림과 약조 글귀가 선명하게 찍힌 한지 탁본을 펼쳐 든 모습"
+        },
+        "scene_desc": "응진전 창가 햇살 아래 선명한 탁본 한 장이 펼쳐진다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:성불사 노승 무진",
+        "role_type": "npc",
+        "text": "여기 적혔소. '큰 가뭄에 물이 반으로 줄거든 둘로 갈라 흘리지 말고, 돌물홈을 찰흙으로 메운 뒤 윗골과 아랫골이 사흘씩 번갈아 물꼬를 통째로 터라.'",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "무진 스님이 탁본 아래 적힌 옛 물때 규정을 한 자씩 짚어 읽는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "탁본 글귀를 손가락으로 짚으며 또렷이 읽어 주는 노승 무진"
+        },
+        "scene_desc": "응진전 안, 도섭과 금녀가 숨을 멈추고 한 마디 한 마디에 귀를 기울인다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "아이고, 어쩐지! 물줄기를 반씩 갈라 놓으니 힘없이 흐르다 논에 닿기도 전에 마른 땅에 다 스며들었던 거구먼요! 사흘씩 몰아 대면 논 끝까지 넉넉히 닿겠지라우!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "금녀가 무릎을 탁 치며 환하게 얼굴을 편다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "무릎을 탁 치며 백 년 묵은 가뭄의 해법을 깨닫고 환히 웃는 금녀"
+        },
+        "scene_desc": "응진전 안, 답답하던 두 농부의 얼굴에 비로소 빛이 돈다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "백 년 전에도 똑같은 가뭄을 겪고, 돌물홈 보수와 사흘 교대 물대기로 이겨 냈던 거군요.",
+        "hero_variants": {
+         "merchant": "새는 틈을 막고 사흘씩 몰아 대면 물 손실이 뚝 줄겠네요. 정말 알뜰하고 실속 있는 셈법이에요.",
+         "eosa": "서로 절반만 붙들다 둘 다 마르는 대신, 차례를 정해 온전히 채워 주는 이치로구려. 참으로 명쾌하오.",
+         "dosa": "흐름이 약할 땐 모아 쳐야 끝까지 닿는 법이지! 백 년 전 산골 어른들 눈썰미가 기가 막히구먼."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "주인공이 먹물이 마른 탁본을 조심스레 챙겨 마당으로 나선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "탁본을 들고 밝은 표정으로 응진전 문밖을 나서는 주인공과 일행"
+        },
+        "scene_desc": "성불사 응진전 툇마루, 바깥마당에서 졸졸 흐르는 물소리가 한결 선명하다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:성불사 노승 무진",
+        "role_type": "npc",
+        "text": "괜찮소. 먹이 너무 진하거나 손이 급하면 오래된 나무결이 번지기 쉽소. 새 한지를 얹고 차분히 다시 두드려 보시오.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "무진 스님이 새 한지 한 장을 부드럽게 건네며 격려한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "차분한 미소로 새 한지를 건네며 다시 시도하도록 돕는 노승 무진"
+        },
+        "scene_desc": "응진전 탁자 앞, 마음을 가라앉히고 먹방망이를 다시 쥔다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_TEMPLE_SEONGBULSA",
+     "action": "choice",
+     "who": "npc:monk:성불사 노승 무진",
+     "text": "성불사 극락전과 응진전 앞에서 두 마을의 옛 물길 약조를 어떤 방식으로 매듭지을지 정한다.",
+     "scene_desc": "정방산 성불사 앞마당. 따스한 오후 햇살 아래 새로 메운 돌물홈에서 맑은 산샘물이 흐르고, 무진 스님과 도섭·금녀가 탁본을 둘러싸고 서 있다.",
+     "dialogue": {
+      "bg": "ND_11_TEMPLE_SEONGBULSA",
+      "cast": [
+       "hero",
+       "npc:monk:성불사 노승 무진",
+       "npc:farmer:윗골 농부 도섭",
+       "npc:farmer:아랫골 농부 금녀"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "극락전과 응진전 앞마당에 따스한 오후 햇살이 내려앉았다. 방금 메운 돌물홈에서는 맑은 산샘물이 제법 힘차게 흘러내리는 소리가 들렸다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "마당 끝 물받이 돌 아래로 맑은 물줄기가 햇빛에 반짝인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "따스한 오후 햇살이 내리는 성불사 극락전·응진전 앞마당과 맑은 물이 흐르는 돌물홈"
+        },
+        "scene_desc": "정방산 성불사 경내, 솔향과 물소리가 마당을 부드럽게 채운다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:성불사 노승 무진",
+        "role_type": "npc",
+        "text": "곡산 장승 앞 마른 두레박에서 시작해 백련산과 재령 들녘을 돌아 여기 정방산 성불사까지… 물줄기가 막혔던 게 아니라, 함께 돌보는 법을 잠시 잊고 있었을 뿐이오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "무진 스님이 도섭과 금녀를 번갈아 보며 온화하게 고개를 끄덕인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "극락전 앞에서 온화한 미소로 도섭과 금녀를 바라보는 노승 무진"
+        },
+        "scene_desc": "성불사 앞마당, 바람에 풍경이 맑게 한 번 울린다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:farmer:윗골 농부 도섭",
+        "role_type": "npc",
+        "text": "아지매, 백련산에서 우리 윗골이 먼저 물을 받아 모를 세웠잖수. 이번에 터지는 첫 사흘 물때는 아랫골부터 대시오. 윗골 장정들 데려와 도랑 풀도 내가 앞장서 쳐 주리다.",
+        "req": {
+         "flag": "fl_hb1_a"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "도섭이 투박한 손으로 가슴을 툭 치며 호쾌하게 양보를 선언하자 금녀 눈가가 누그러진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "당당하고 따뜻한 표정으로 첫 사흘 물때를 아랫골에 양보하겠다고 말하는 윗골 농부 도섭"
+        },
+        "scene_desc": "성불사 마당, 도섭의 솔직한 말에 금녀가 옅게 웃으며 고개를 끄덕인다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "그때 백련산에서 반씩 나누며 버틴 정이 헛되지 않았수다. 이제 사흘씩 번갈아 물꼬를 트면 윗골도 아랫골도 논 끝까지 찰 테니, 올가을엔 두 마을이 떡 시루나 같이 쪄 먹읍시다!",
+        "req": {
+         "flag": "fl_hb1_b"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "금녀의 밝은 말에 도섭도 껄껄 웃으며 손뼉을 마주친다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "가을 떡 시루 이야기를 꺼내며 환하게 웃는 금녀와 따라 웃는 도섭"
+        },
+        "scene_desc": "성불사 앞마당, 두 농부의 웃음소리가 고요한 산사에 따뜻하게 퍼진다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:farmer:아랫골 농부 금녀",
+        "role_type": "npc",
+        "text": "나그네, 여기까지 오느라 고생 많으셨지요. 이 백 년 묵은 물길 약조를 어떤 식으로 매듭지으면 두 마을이 오래오래 웃으며 살 수 있을까요?",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "도섭과 금녀, 무진 스님이 모두 주인공의 마지막 제안을 기다린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "탁본을 앞에 두고 주인공에게 마무리를 묻는 금녀와 도섭, 노승 무진"
+        },
+        "scene_desc": "극락전 앞, 따스한 햇살이 탁본 위 먹글씨를 환하게 비춘다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "두 분 마음만 맞으면 어떤 가뭄도 이겨 낼 수 있어요. 오늘 이 자리에서 가장 든든한 방식으로 약속을 굳혀 두지요.",
+        "hero_variants": {
+         "merchant": "물이 흐르고 사람 마음까지 통했으니 이제 걱정이 없네요. 두 마을 살림에 가장 보탬이 될 매듭을 지어 드리겠습니다.",
+         "eosa": "옛 약조가 다시 빛을 보았고 두 마을도 뜻을 모았소. 뒷날 시비가 일지 않도록 바르게 매듭짓겠소.",
+         "dosa": "막혔던 정방산 물맥도, 굳어 있던 두 분 얼굴도 활짝 풀렸구먼! 자, 마지막 마무리를 멋지게 지어 봅시다."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "백련산에서의 선택과 지식·성향에 따라 두 마을의 물길 약조를 마무리할 길이 열린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "따뜻하고 단단한 표정으로 두 농부와 노승을 바라보는 주인공"
+        },
+        "scene_desc": "정방산 성불사 앞마당, 맑은 물소리와 솔바람 속에 마지막 갈무리의 순간이 찾아온다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "branch_a_return_favor",
+       "text": "〔윗마을 먼저 선택의 매듭〕 첫 사흘 물때를 아랫골에 넘기겠다는 도섭의 약조를 탁본 끝에 적고, 두 마을이 함께 도랑을 치기로 맺는다",
+       "req": {
+        "flag": "fl_hb1_a"
+       },
+       "effects": {
+        "flag": [
+         "fl_hb1_4",
+         "fl_hb1_end_a"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "nong": 35,
+         "sa": 20
+        },
+        "give": {
+         "gift_misori": 1,
+         "sp_bongsan_bae": 2
+        },
+        "note": "백련산에서 먼저 물을 받은 윗골이 첫 사흘 물때를 아랫골에 양보하기로 맺었다. 도섭이 감사하다며 손수 삼은 미투리와 봉산 참배를 건넸다."
+       }
+      },
+      {
+       "id": "branch_b_water_guild",
+       "text": "〔나눠 쓰기 선택의 매듭〕 끝내 손을 놓지 않은 두 마을이 해마다 돌물홈을 함께 손보는 '물길 계'를 꾸리도록 탁본에 이름을 나란히 올린다",
+       "req": {
+        "flag": "fl_hb1_b"
+       },
+       "effects": {
+        "flag": [
+         "fl_hb1_4",
+         "fl_hb1_end_b"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "nong": 30,
+         "bul": 25
+        },
+        "give": {
+         "gift_sesame_dasik": 1,
+         "herb_hwanghae_baekha": 2
+        },
+        "note": "나눠 쓰며 버텨 온 두 마을이 성불사 돌물홈을 함께 지키는 물길 계를 세웠다. 금녀가 고맙다며 깨다식과 황해 들박하를 안겨 주었다."
+       }
+      },
+      {
+       "id": "gong_sluice_gate",
+       "text": "〔공 지식 2〕 극락전과 응진전의 목조 짜임새를 본떠, 돌물홈 갈림목에 쐐기형 나무 물문을 깎아 끼워 사흘마다 손쉽게 물길을 바꾸게 만든다",
+       "req": {
+        "knowledge": {
+         "gong": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_hb1_4",
+         "fl_hb1_end_gong"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "gong": 45,
+         "nong": 15
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        },
+        "note": "성불사 목조 짜임새를 응용해 쐐기형 나무 물문을 깎아 달았다. 무진 스님이 비 오는 날 길 위에서 쓰라며 지우산을 선물했다."
+       }
+      },
+      {
+       "id": "wonchik_sealed_pact",
+       "text": "〔원칙 성향 3〕 탁본을 한 장 더 떠 두 마을 대표의 손도장과 날짜를 똑같이 찍고, 원본은 성불사 응진전에 보관해 백 년 뒤에도 다툼이 없게 못 박는다",
+       "req": {
+        "value": {
+         "wonchik": 3
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_hb1_4",
+         "fl_hb1_end_wonchik"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 45,
+        "knowledge_xp": {
+         "sa": 40,
+         "yu": 20
+        },
+        "give": {
+         "gift_inkstone": 1
+        },
+        "note": "두 마을 손도장과 날짜를 나란히 박은 물길 약조를 응진전에 봉안했다. 무진 스님이 공평한 뜻을 기려 송연 벼루와 묵 세트를 건넸다."
+       }
+      },
+      {
+       "id": "merchant_harvest_link",
+       "text": "〔상업 계통 · 상인 / 상 지식 2 / 상업 동료〕 물길이 트인 두 마을이 올가을 곡식과 배를 한데 묶어 황주·봉산 장터로 내다 팔 판로까지 이어 준다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_merchant"
+         },
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_hb1_4",
+         "fl_hb1_end_sang"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "sang": 40,
+         "nong": 15
+        },
+        "give": {
+         "gift_silk_knot": 1,
+         "sp_bongsan_bae": 2
+        },
+        "note": "두 마을이 가을 수확물을 함께 황주·봉산 장터로 내는 길을 터 주었다. 도섭과 금녀가 고마움을 담아 오색 비단 매듭 노리개와 봉산 참배를 건넸다."
+       }
+      },
+      {
+       "id": "default_shared_stream",
+       "text": "탁본을 도섭과 금녀 손에 고루 건네고, 성불사 돌물홈에서 다시 흐르기 시작한 맑은 물소리를 함께 들으며 산사를 내려온다",
+       "effects": {
+        "flag": [
+         "fl_hb1_4",
+         "fl_hb1_end_quiet"
+        ],
+        "value": {
+         "jayu": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "bul": 20,
+         "sa": 20
+        },
+        "note": "도섭과 금녀에게 백 년 전 물길 약조 탁본을 나누어 주고, 물이 다시 흐르는 정방산 성불사를 따뜻한 마음으로 내려왔다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "황주목 군관들이 정방산성 길목의 마적을 쫓아낸 뒤, 성불사 무진 스님이 도섭과 금녀를 불러 옛 물길 약조를 전하고 갈라진 돌물홈을 손보았다."
+   },
+   "codex": "황주 정방산성 안에 고려 말 나옹선사가 중창한 명찰 성불사. 주심포 계통의 극락전과 응진전은 고려 후기 목조 건축의 소박하면서도 힘찬 짜임새를 보여 준다.",
+   "reward": {
+    "item": "rec_her_080",
+    "knowledge_xp": {
+     "bul": 35,
+     "sa": 25
+    }
+   }
+  }
+ ],
+ "notes": [
+  "고증·창작 구분: 곡산군 치소의 산악 관문 지리 및 봉산 참배 소재는 유산 설명(her_257)을 따랐으며, 윗골·아랫골 바위샘 갈등과 등장인물 3명(참배 짐꾼 강배, 윗골 농부 도섭, 아랫골 농부 금녀)은 연작 도입용 창작이다.",
+  "연계 플래그 및 보상: 1등급 도입 규격에 맞춰 talk 3단계(선택지 없음)로 구성했고, 마지막 단계(ND_11_TOWN_GOKSANGUNCHISO) effects에 fl_hb1_1, sp_bongsan_bae 1개, knowledge_xp(nong/sa)를 배치했다.",
+  "후속 편 복선: 2편(신계 백련산 관음암 감로수 석조)으로 이어지도록 감로수 돌물통의 수량 감소와 두 마을의 '사흘' 기한을 분명히 심었다.",
+  "[확인필요] 신계 백련산 관음암 감로수 석조(her_n272)는 01_heritage.json 설명이 권역 공통 문구뿐이므로, 특정 창건 연대나 역사 인물을 단정하지 않고 '화강암을 파내 만든 이끼 낀 감로수 석조'로만 묘사했다. 세부 형태·유래 고증 확인 필요.",
+  "연작 연계 및 갈래 설계: 1편(ev_her_257)의 fl_hb1_1, 사흘 기한, 윗골 모판(도섭)·아랫골 조밭(금녀) 설정과 말맛을 이어받되, 수안 우물 도입과 백련산 멧돼지 조우·덮개돌 균형잡기로 사건 구조를 달리했다. 마지막 단계(ND_11_STUPA_SINGYEBAEKRYEONSANGWANEUMAMGAMROSUSEOKJO)의 모든 선택지가 fl_hb1_2와 갈래 플래그(fl_hb1_a 윗마을 몫 3종 / fl_hb1_b 나눠 쓰기 3종, 조건 없는 기본 선택지는 b)를 남긴다. 현오 스님 대사에 서쪽 재령 들녘 가뭄 소문을 짧게 심어 3편(재령 강선루 현판)으로 이어질 여지를 두었다.",
+  "자연·사람 사정 균형: 물이 끊긴 까닭을 봄 가뭄과 해동 솔뿌리·흙돌 막힘(자연), 그리고 연로한 노스님 탕약 물을 지키려 아랫물꼬를 막은 현오 스님의 사정(사람)이 겹친 결과로 구성해 악당 없는 갈등을 유지했다.",
+  "실재 ID 확인: 노드(ND_11_TOWN_SUAN, ND_11_STUPA_SINGYEBAEKRYEONSANGWANEUMAMGAMROSUSEOKJO), 적(en_boar_herd, en_boar_red), 미니게임(mg_tightrope), 보상·지급품(rec_her_n272, herb_hwanghae_baekha, food_millet_mal, gift_inkstone, gift_misori, bk_tool_carpenter, gift_incense_pouch), NPC 역할(monk, farmer — 허용 목록 준수, 신규 이름 '관음암 스님 현오' 중복 없음), 효과음(28_audio.json·SFX_ALIAS 실재 키만 사용).",
+  "[확인필요] 재령 강선루(降仙樓) 현판의 구체적 건립·필적 연대와 '강선루 현판 곁 가뭄 해 약조판' 및 '정방산 성불사 물길 경계 문서 중재' 설정은 regions.json(ND_11_TOWN_JAERYEONGHYEONCHISO: '재령평야 쌀과 내륙 수운 강선루 누각의 읍치')과 연작 4편(성불사) 연결을 위해 지은 창작 서사임. 연대·실존 인물 필적은 단정하지 않았으며, 재령 밀다리(나무리벌) 쌀과 만석지기·마름 전승의 세부 지명 표기 고증은 추가 확인 권장.",
+  "[연계·분기 확인] 앞 편(ev_her_n272) 갈래 플래그 fl_hb1_a(윗마을 먼저) / fl_hb1_b(나눠 쓰기)를 0단계(봉산군 금녀 대사)와 1단계(재령현 치소 갑수 대사)의 줄별 req.flag로 분기해 모 자람의 차이를 드러냄. 3단계(choice)의 모든 선택지(5개)에 fl_hb1_3을 포함해 4편(성불사)으로 이어지게 함.",
+  "[규격·수급 확인] 2등급 4단계(talk→deliver→minigame→choice), 유산 노드 ND_11_SHRINE_JAERYEONGGANGSEONRUHYEONPAN에서 종료. deliver 품목 food_geonryang(×2)은 MAP_11 내 모든 역참·장터에서 수급 가능하며 변질되지 않음. 미니게임은 mg_abacus(조선 산학 주판 계산), 보상 item은 eq_her_n273(금액 미기재).",
+  "[선택지·NPC 확인] 특정 지식 2개(ye:2→gift_inkstone, nong:2→food_rice_mal×2+herb_hwanghae_baekha×1), 가치관 누적 1개(uiri:2→gift_misori), 직업·지식·동료 혼합 any 1개(cls_merchant/sang:2/kin:sang→gift_honey_yakgwa), 조건 없는 기본 1개로 구성하고 5개 선택지에 서로 다른 가치관(tamgu·jabi·uiri·silri·wonchik)을 배정함. NPC 역할은 farmer·elder만 사용했고 신규 인물명(엄기봉, 갑수)은 기존 명단과 중복 없음.",
+  "[확인필요·고증] 정방산 성불사의 고려 말 나옹선사 중창 및 주심포 계통 극락전·응진전 서술은 data/01_heritage.json(her_080) 설명을 그대로 따랐으며, 확인되지 않은 연도·세부 연혁은 단정하지 않음.",
+  "[창작 설정] 성불사 응진전에 보관된 '백 년 전 물길 경계 목판', 극락전 뒤편 '돌물홈' 보수, '사흘 교대 물대기' 해법은 1~3편의 물싸움 갈등을 마무리하기 위한 창작 연결 장치이며, 성불사 노승 무진은 신규 인물(기존 인물 목록과 중복 없음).",
+  "[갈래 회수 확인] 2편(ev_her_n272) 갈래 fl_hb1_a(윗마을 몫) / fl_hb1_b(나눠 쓰기)에 따라 req 조건부 대사 줄을 각각 3줄(0단계 각 2줄, 4단계 각 1줄) 배치하고, 4단계 선택지에도 갈래별 덤 보상 선택지(branch_a_return_favor, branch_b_water_guild)와 조건 없는 기본 선택지(default_shared_stream)를 함께 구성함. 6개 선택지 모두 effects.flag에 fl_hb1_4를 포함함.",
+  "[deliver 수급 확인] 2단계 물품 제출 mat_haeju_surok_clay(해주 수록 찰흙, qty: 2)는 05_materials.json 기준 tier 2·regions=['MAP_11','MAP_12'] 품목으로, TradeSystem.gd / ShopSupply.gd 로직상 MAP_11 대도시(황주목·봉산군) 장터에서 조건 없이 상시 구매 가능하며 권역 채집으로도 얻을 수 있음.",
+  "[실제 확인 ID] 노드: ND_11_CITY_HWANGJUMOK, ND_11_FORT_JEONGBANGSANSEONG, ND_11_TEMPLE_SEONGBULSA / 적(전부 MAP_11 출현): en_bandit_red, en_bandit_veteran, en_majeok_black / 미니게임: mg_takbon(2편 mg_tightrope·3편 mg_abacus와 비중복) / 물품·보상: rec_her_080, mat_haeju_surok_clay, gift_misori, sp_bongsan_bae, gift_sesame_dasik, herb_hwanghae_baekha, gift_oiled_umbrella, gift_inkstone, gift_silk_knot / 효과음: 전부 28_audio.json 및 DialogueSystem.SFX_ALIAS 등록 키만 사용."
+ ]
+}

@@ -1,0 +1,1016 @@
+{
+ "events": [
+  {
+   "id": "ev_her_gangwon_02",
+   "name": "오대산 상원사의 울지 않는 종",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_04",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_04_TOWN_PYEONGCHANG",
+     "action": "talk",
+     "who": "npc:elder:주물장 배덕보",
+     "text": "평창 장터 대장간 앞에서 상원사 동종을 고치는 방법을 두고 다투는 주물장 배덕보와 원각 스님의 사연을 듣는다.",
+     "scene_desc": "평창 장터 한켠 대장간 앞, 숯불 연기가 피어오르는 가운데 쇠망치를 쥔 노인과 승복 차림의 스님이 마주 서서 언성을 높이고 있다.",
+     "dialogue": {
+      "bg": "ND_04_TOWN_PYEONGCHANG",
+      "cast": [
+       "hero",
+       "npc:elder:주물장 배덕보",
+       "npc:monk:원각 스님"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "평창 장터 대장간 앞에서 숯검댕이 묻은 노인과 스님이 굵은 나무 토막과 쇠망치를 사이에 두고 목소리를 높이고 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "gasp",
+         "follow_up": "장꾼들이 구경하듯 발걸음을 멈추고 두 사람을 힐끔거린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "조선 후기 평창 장터 대장간 앞에서 쇠망치를 든 주물장 노인과 스님이 마주 서서 다투는 장면"
+        },
+        "scene_desc": "평창 장터 대장간 앞, 화로에서 붉은 불티가 튀며 아침 공기가 소란스럽다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:elder:주물장 배덕보",
+        "role_type": "npc",
+        "text": "똑, 똑… 들어 보시오! 상원사 동종이 닷새째 턱 하고 먹먹히기만 한다는데, 들보 쇠걸쇠가 녹슬어 비틀렸기 때문이오. 쇠는 거짓말을 안 하오!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "hit",
+         "anim": "strike_pose",
+         "follow_up": "배덕보가 주먹 마디로 청동 솥전을 똑똑 두드리며 소리를 들려준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "숯검댕이 묻은 손으로 청동 솥전을 두드리며 열변을 토하는 주물장 배덕보"
+        },
+        "scene_desc": "대장간 처마 아래, 배덕보가 쇠망치를 들며 기세를 올린다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:monk:원각 스님",
+        "role_type": "npc",
+        "text": "망치부터 집어넣으시오! 신라 성덕왕 스물네 해에 부어 만든 가장 오래된 동종이오. 천 년 비천상에 쇠붙이 댈 생각은 꿈도 꾸지 마시오!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "원각 스님이 나무 지팡이로 앞을 가로막듯 세우며 단호히 맞선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "단호한 얼굴로 지팡이를 세워 주물장의 망치를 막아서는 상원사 원각 스님"
+        },
+        "scene_desc": "대장간 앞마당, 스님의 잿빛 승복 자락이 산바람에 나부낀다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:monk:원각 스님",
+        "role_type": "npc",
+        "text": "오대산 안개에 젖어 속이 갈라진 당목(종을 치는 나무) 탓이오. 잘 마른 느티나무 판재 두 장만 새로 깎아 달면 맑은 소리가 돌아올 거요.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "스님이 품에서 젖어 부서진 옛 당목 조각을 꺼내 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "원각 스님이 손바닥 위에 습기 먹고 갈라진 옛 당목 나무 조각을 펼쳐 보이는 모습"
+        },
+        "scene_desc": "장터 한켠, 갈라진 나무 결 사이로 습기 얼룩이 선명하다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:elder:주물장 배덕보",
+        "role_type": "npc",
+        "text": "허, 나무만 바꾼다고 목이 멘 쇠가 울겠소? 이보시오 나그네, 마침 잘 만났구려. 월정사를 지나 상원사까지 함께 올라가 누구 말이 맞는지 가려 주시오!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "strike_pose",
+         "follow_up": "배덕보가 집게와 숯 자루를 어깨에 둘러메며 주인공을 끌어당긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "숯 자루와 집게를 챙겨 들고 주인공에게 동행을 재촉하는 주물장 배덕보"
+        },
+        "scene_desc": "대장간 앞, 배덕보가 벌써 산길 채비를 서두르고 있다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:monk:원각 스님",
+        "role_type": "npc",
+        "text": "그건 나도 찬성이오. 저 영감이 종 몸통의 푸른 녹을 함부로 긁어내지 못하게 지켜봐 주시오. 평창 장터에서 느티나무 판재 두 장도 함께 구해 오면 좋겠구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "느티나무 판재는 평창이나 인근 강원 고을 장터에서 구할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "원각 스님이 눈을 가늘게 뜨고 배덕보를 견제하며 주인공에게 부탁하는 모습"
+        },
+        "scene_desc": "평창 장터 어귀, 북동쪽 오대산 능선 위로 하얀 구름이 걸쳐 있다."
+       },
+       {
+        "line_id": "ln_07",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "두 분 다 동종을 아끼는 마음은 같으신 것 같아요. 느티나무 판재 두 장을 챙겨 월정사 길목으로 함께 올라가 볼게요.",
+        "hero_variants": {
+         "merchant": "나무 습기와 쇠걸쇠 마모 둘 다 따져 봐야 헛수고를 줄이지요. 장터에서 결 좋은 느티나무 판재 두 장을 골라 상원사로 올라가겠습니다.",
+         "eosa": "천 년 넘은 동종을 두고 억측만 앞세울 수는 없소. 느티나무 판재 두 장을 챙겨 상원사로 올라가 두 눈으로 직접 살피겠소.",
+         "dosa": "천 년 묵은 쇠가 닷새나 입을 다물었다니, 사연이 재미있구먼! 느티나무 판재 두 장 챙겨서 월정사 너머 상원사로 올라가 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "티격태격하는 두 사람과 함께 오대산 월정사 길목으로 발걸음을 옮긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "다투는 주물장과 스님 사이에서 차분히 웃으며 오대산 길로 나서는 주인공"
+        },
+        "scene_desc": "평창 고을 밖 산길 초입, 오대산으로 이어지는 소나무 숲길이 뻗어 있다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TEMPLE_WOLJEONGSA",
+     "action": "battle",
+     "who": "enemy:en_ginseng_poacher_deep",
+     "waves": [
+      [
+       "en_ginseng_poacher",
+       "en_ginseng_poacher"
+      ],
+      [
+       "en_ginseng_poacher_deep",
+       "en_ginseng_poacher"
+      ]
+     ],
+     "text": "월정사를 지나 상원사로 오르는 전나무 숲길에서, 종소리가 멎은 틈을 타 골짜기에 숨어든 산삼 도굴패를 물리친다.",
+     "scene_desc": "오대산 월정사 너머 울창한 전나무 숲길, 안개가 깔린 개울가 바위 뒤에서 괭이와 몽둥이를 든 도굴패가 튀어나온다.",
+     "dialogue": {
+      "bg": "ND_04_TEMPLE_WOLJEONGSA",
+      "cast": [
+       "hero",
+       "enemy:en_ginseng_poacher_deep"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "월정사를 지나 오대산 상원사로 오르는 전나무 숲길, 배덕보와 원각 스님이 옥신각신 걷던 찰나 짙은 수풀 사이로 거친 사내들이 앞길을 막아섰다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "gasp",
+         "follow_up": "산삼을 캐던 도굴패가 괭이와 몽둥이를 치켜들며 길을 가로막는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "오대산 월정사 너머 전나무 숲길에서 산삼 도굴패가 일행의 앞을 막아선 긴장된 장면"
+        },
+        "scene_desc": "월정사 북쪽 오대산 숲길, 하늘을 가린 전나무 사이로 안개가 흐른다."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_ginseng_poacher_deep",
+        "role_type": "boss",
+        "text": "닷새째 상원사 종소리도 안 들리길래 산 위가 텅 빈 줄 알았더니, 웬 숯검댕이 영감이랑 스님이 시끄럽게 올라오느냐!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_bandit_laugh",
+         "anim": "strike_pose",
+         "follow_up": "도굴패 우두머리가 심마니 지팡이를 빙빙 돌리며 길을 막는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "험악한 인상의 심산 산삼 도굴패가 산길 한가운데서 비웃으며 위협하는 모습"
+        },
+        "scene_desc": "오대산 좁은 계곡길, 흙먼지와 솔잎이 흩날린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "enemy:en_ginseng_poacher",
+        "role_type": "boss",
+        "text": "이 골짜기 산삼은 우리가 먼저 찜했다! 산길 지나가고 싶으면 짐이랑 쇠붙이 다 내려놓고 썩 꺼져라!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "도굴패 무리가 배덕보의 연장 자루를 노리며 달려든다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "도굴패 졸개들이 몽둥이와 단도를 들고 달려드는 모습"
+        },
+        "scene_desc": "전나무 숲길, 양쪽 바위 틈에서 도굴패가 에워싼다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "종소리가 멎은 틈을 타 골짜기를 파헤치고 있었군요. 어서 길을 비켜 주세요!",
+        "hero_variants": {
+         "merchant": "남의 산길목을 막고 연장과 물건까지 빼앗으려 들다니 옳지 않아요. 물러서지 않겠습니다!",
+         "eosa": "고요한 산사 길목에서 산삼을 도굴하며 행인을 위협하는구나. 법의 엄중함을 보여 주겠소!",
+         "dosa": "종이 잠깐 쉬었다고 골짜기 주인 노릇을 하려 드네? 콧대를 단단히 꺾어 주지!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "battle_start",
+         "anim": "strike_pose",
+         "follow_up": "배덕보와 스님을 뒤로 물리고 도굴패 앞에 나선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "전나무 숲길에서 주물장과 스님을 감싸고 도굴패에 맞서는 주인공"
+        },
+        "scene_desc": "오대산 숲길, 찬 바람 속에 싸움이 시작된다."
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_ginseng_poacher_deep",
+        "role_type": "boss",
+        "text": "크윽, 종이나 고치러 가는 늙은이들인 줄 알았더니 만만찮군! 연장 챙겨서 산 아래로 달아나라!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "shake_head",
+         "follow_up": "도굴패가 자루를 떨어뜨린 채 수풀 아래로 허둥지둥 달아난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "기세가 꺾인 산삼 도굴패가 오대산 숲길 아래로 흩어져 달아나는 장면"
+        },
+        "scene_desc": "월정사 너머 계곡길, 소란이 잦아들며 개울물 소리가 다시 들린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:elder:주물장 배덕보",
+        "role_type": "npc",
+        "text": "쯧, 종소리가 끊기니 산짐승보다 못된 도굴패까지 골짜기로 기어오르지 않소! 어서 상원사로 올라갑시다!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "nod",
+         "follow_up": "배덕보가 숯 자루를 고쳐 메며 산 위를 올려다본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "숯 자루를 고쳐 메고 상원사 쪽 산길을 바라보는 주물장 배덕보"
+        },
+        "scene_desc": "전나무 숲길, 햇살이 나뭇가지 사이로 비쳐 든다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:monk:원각 스님",
+        "role_type": "npc",
+        "text": "험한 꼴을 막아 주어 고맙소. 저런 무리가 다시 산을 넘보지 못하게라도 상원사 동종을 온전히 되살려야겠소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_sword_sheathe",
+         "anim": "nod",
+         "follow_up": "두 사람의 언성이 한결 누그러진 채 상원사를 향해 길을 재촉한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공에게 감사를 표하며 상원사 방향 산길을 가리키는 원각 스님"
+        },
+        "scene_desc": "오대산 계곡길, 멀리 상원사 처마 끝이 숲 너머로 보이기 시작한다."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "산길이 좁고 도굴패가 제법 거세네요. 월정사 쪽으로 잠시 물러나 숨을 고른 뒤 다시 올라가겠습니다.",
+        "hero_variants": {
+         "merchant": "짐이 무거워 발이 꼬였어요. 월정사 근처에서 약과 식량을 챙긴 뒤 다시 맞서겠습니다.",
+         "eosa": "좁은 산길 지형을 미처 살피지 못했소. 행장을 정비하고 다시 길을 열겠소.",
+         "dosa": "어이쿠, 산골 도굴꾼들 팔 힘이 만만치 않네! 숨 좀 돌리고 와서 되갚아 주지."
+        },
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "잠시 물러나 전열을 가다듬고 다시 도전할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "숨을 고르며 월정사 쪽으로 물러나 재정비를 다짐하는 주인공"
+        },
+        "scene_desc": "월정사 숲길 초입, 서늘한 산바람이 옷깃을 스친다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TEMPLE_PYEONGCHANGSANGWONSA",
+     "action": "deliver",
+     "item": "mat_wood",
+     "qty": 2,
+     "who": "npc:monk:원각 스님",
+     "text": "평창 오대산 상원사 동종을 직접 살핀 뒤, 새 당목을 깎을 느티나무 판재 2장을 원각 스님께 전한다.",
+     "scene_desc": "오대산 깊은 자락 상원사 종각, 푸른빛이 감도는 신라 동종과 그 아래 젖은 낙엽이 쌓인 울림 구덩이가 보인다.",
+     "dialogue": {
+      "bg": "ND_04_TEMPLE_PYEONGCHANGSANGWONSA",
+      "cast": [
+       "hero",
+       "npc:elder:주물장 배덕보",
+       "npc:monk:원각 스님"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "오대산 깊은 품에 자리한 상원사 종각에 다다랐다. 조선 세조가 문수동자를 만났다는 설화가 전해 오는 도량 한가운데, 신라 성덕왕 24년(725)에 주조된 동종이 고요히 매달려 있었다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "종 허리에는 구름결 위로 날아오르는 비천상이 돋을새김으로 정교하게 새겨져 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "오대산 숲을 배경으로 선 상원사 종각과 비천상 돋을새김이 선명한 신라 청동 범종"
+        },
+        "scene_desc": "상원사 종각 안, 은은한 산빛이 청동 표면에 비쳐 푸른 윤기가 감돈다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "원각 스님이 조심스레 당목을 밀어 종을 치자 맑은 여운 대신 젖은 옹기를 두드린 듯 둔탁한 소리만 짧게 끊겼다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "gasp",
+         "follow_up": "배덕보가 곧장 나무 사다리를 놓고 들보 쪽으로 올라간다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "당목이 동종에 닿았으나 먹먹한 소리만 나자 고개를 갸웃하는 스님과 사다리를 오르는 배덕보"
+        },
+        "scene_desc": "종각 천장 들보 아래, 동종이 미동도 없이 묵직하게 걸려 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:elder:주물장 배덕보",
+        "role_type": "npc",
+        "text": "잠깐, 종 몸통에는 손끝도 안 대겠소! 저 위 들보를 보시오. 용 모양 종고리를 문 쇠걸쇠가 녹이 슬어 비스듬히 박혔소. 쇠가 흔들릴 틈이 없으니 소리가 목에서 막히지!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "hit",
+         "anim": "strike_pose",
+         "follow_up": "배덕보가 들보 위 붉게 녹슨 쇠걸쇠를 손가락으로 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "사다리 위에서 녹슬어 비틀린 들보 쇠걸쇠를 가리키며 소리치는 주물장 배덕보"
+        },
+        "scene_desc": "종각 들보 밑, 녹슨 쇠걸쇠가 종 꼭대기 고리를 비스듬히 짓누르고 있다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:monk:원각 스님",
+        "role_type": "npc",
+        "text": "흠… 정말 쇠걸쇠가 한쪽으로 꽉 물려 있구려. 하지만 이쪽도 보시오. 당목은 습기를 먹어 속이 갈라졌고, 종 아래 울림 구덩이에는 젖은 낙엽이 수북하오!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "gasp",
+         "follow_up": "두 사람이 서로의 얼굴을 번갈아 보며 잠시 말을 잃는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "갈라진 당목과 젖은 낙엽이 가득 찬 종 아래 울림 구덩이를 살펴보는 원각 스님"
+        },
+        "scene_desc": "동종 바로 아래, 돌로 둘러싼 울림 구덩이에 젖은 솔잎과 낙엽이 차 있다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:elder:주물장 배덕보",
+        "role_type": "npc",
+        "text": "쳇… 종의 푸른 녹은 건드릴 필요도 없었군. 들보 쇠걸쇠만 빼서 내가 마당 화로에 새로 두드리겠소. 나그네, 스님께 느티나무 판재 두 장을 건네 당목부터 깎게 하시오!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "nod",
+         "follow_up": "배덕보가 투덜거리면서도 종 몸통을 조심스레 피해 사다리에서 내려온다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "머쓱한 표정으로 사다리에서 내려오며 마당 화로를 가리키는 배덕보"
+        },
+        "scene_desc": "상원사 종각 앞마당, 두 고집쟁이가 비로소 각자 할 일을 나누어 맡는다."
+       }
+      ]
+     },
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "스님, 평창에서 구해 온 잘 마른 느티나무 판재 두 장입니다. 새 당목을 깎는 데 써 주세요.",
+        "hero_variants": {
+         "merchant": "결이 촘촘하고 바싹 마른 느티나무 판재로 골라 왔어요. 습기를 덜 먹으니 오래 쓰실 수 있을 겁니다.",
+         "eosa": "두 분 말씀이 모두 절반씩 옳았구려. 이 단단한 느티나무 판재로 새 당목을 마련해 주시오.",
+         "dosa": "똑똑 두드리니 벌써 소리가 맑구먼! 자, 이 느티나무 판재로 새 당목을 멋지게 깎아 보시오."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "잘 마른 느티나무 판재 두 장을 종각 툇마루에 내려놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 결이 고운 느티나무 판재 두 장을 원각 스님께 건네는 장면"
+        },
+        "scene_desc": "상원사 종각 앞, 햇살 아래 느티나무 판재의 단단한 결이 드러난다."
+       }
+      ],
+      "on_complete": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:원각 스님",
+        "role_type": "npc",
+        "text": "손끝에 닿는 나무결이 짱짱하고 묵직하구려. 이걸로 당목을 다듬고, 종 아래 울림 구덩이의 젖은 낙엽도 말끔히 치워 두겠소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "quest_done",
+         "anim": "nod",
+         "follow_up": "원각 스님이 대패와 빗자루를 챙겨 들고 분주히 움직인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "느티나무 판재를 어루만지며 안도하는 원각 스님"
+        },
+        "scene_desc": "상원사 마당, 나무 깎는 준비가 한창이다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:elder:주물장 배덕보",
+        "role_type": "npc",
+        "text": "똑, 똑… 허, 나무 고르는 눈이 예사롭지 않군. 그럼 나도 녹슨 쇠걸쇠를 얼른 빼내서 마당 화로에 반듯하게 다시 벼려 오겠소!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "strike_pose",
+         "follow_up": "배덕보가 마당 한켠에 숯불을 지피며 팔을 걷어붙인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "느티나무 판재를 주먹 마디로 두드려 본 뒤 웃으며 숯불을 지피는 배덕보"
+        },
+        "scene_desc": "상원사 앞마당 한켠, 붉은 숯불이 타오르며 쇠 벼릴 채비가 끝난다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TEMPLE_PYEONGCHANGSANGWONSA",
+     "action": "minigame",
+     "minigame": "mg_bell",
+     "who": "npc:elder:주물장 배덕보",
+     "text": "새 쇠걸쇠와 느티나무 당목으로 손질을 마친 상원사 동종을 직접 울려 소리가 되살아났는지 확인한다.",
+     "scene_desc": "노을빛이 스며드는 오대산 상원사 종각, 새로 걸린 동종과 매끈하게 깎인 느티나무 당목이 나란히 놓여 있다.",
+     "dialogue": {
+      "bg": "ND_04_TEMPLE_PYEONGCHANGSANGWONSA",
+      "cast": [
+       "hero",
+       "npc:elder:주물장 배덕보",
+       "npc:monk:원각 스님"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "해가 기우는 동안 마당에는 쇠 두드리는 소리와 대패질 소리가 나란히 울렸다. 새로 벼린 쇠걸쇠에 동종을 바로 걸고 새 느티나무 당목까지 매달자, 동종이 비로소 허공에 가볍게 떴다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_sword_clash",
+         "anim": "nod",
+         "follow_up": "울림 구덩이도 말끔히 비워져 서늘한 바람이 종 아래를 스친다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "노을 아래 새로 벼린 쇠걸쇠와 느티나무 당목이 달린 상원사 동종 종각 풍경"
+        },
+        "scene_desc": "해 질 녘 상원사 종각, 붉은 저녁빛이 청동 비천상 위로 내려앉는다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:elder:주물장 배덕보",
+        "role_type": "npc",
+        "text": "자, 쇠걸쇠가 한 치도 걸리지 않고 넉넉히 물렸소! 내가 한 번 쳐서 쇳소리가 살아났는지 확인하겠소.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "hit",
+         "anim": "strike_pose",
+         "follow_up": "배덕보가 당목 줄에 손을 뻗자 스님이 얼른 앞을 가로막는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "당목 줄을 잡으려는 배덕보를 막아서는 원각 스님의 익살스러운 실랑이"
+        },
+        "scene_desc": "상원사 종각 안, 다 고쳐 놓고도 두 사람의 신경전이 이어진다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:monk:원각 스님",
+        "role_type": "npc",
+        "text": "어허, 망치 잡던 힘으로 치면 천 년 동종이 놀라오! 당목 줄은 내게 넘기시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "원각 스님이 당목 줄을 붙들고 물러서지 않는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "당목 줄을 꼭 붙잡고 배덕보를 눈 흘기는 원각 스님"
+        },
+        "scene_desc": "종각 마루, 당목이 두 사람 사이에서 흔들린다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:elder:주물장 배덕보",
+        "role_type": "npc",
+        "text": "또 시작이구려! 에라, 우리 둘이 치면 서로 핑계만 댈 테니 나그네가 직접 첫 종을 쳐 보시오. 귀가 밝은 사람이 판정해야 뒤탈이 없지!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "두 사람이 동시에 당목 줄을 주인공 손에 쥐여 준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주물장과 스님이 한목소리로 주인공에게 당목 줄을 건네는 장면"
+        },
+        "scene_desc": "상원사 종각, 두 사람이 숨을 죽이고 한 발 물러선다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "새 당목 줄을 잡으니 나무의 묵직한 무게가 전해져요. 박자에 맞춰 천천히, 비천상이 새겨진 종 허리를 울려 볼게요.",
+        "hero_variants": {
+         "merchant": "힘으로 밀지 않고 나무 무게만 실어 쳐야 제 소리가 나겠지요. 마음을 가라앉히고 쳐 보겠습니다.",
+         "eosa": "쇠걸쇠와 당목이 알맞은 자리를 찾았으니 이제 소리만 들으면 되오. 흔들림 없이 타종해 보겠소.",
+         "dosa": "천 년 묵은 쇠가 숨을 트는 순간이구먼! 산바람 박자에 맞춰 시원하게 한 번 울려 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "숨을 고르고 느티나무 당목을 천천히 뒤로 당긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "상원사 종각에서 당목 줄을 잡고 동종을 바라보며 숨을 고르는 주인공"
+        },
+        "scene_desc": "상원사 종각, 산바람마저 잠시 멎은 듯 고요해진다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "당목이 청동 자리에 닿자마자 묵직하고 맑은 울림이 터져 나왔다. 길게 떨리는 종소리가 울림 구덩이를 타고 오대산 골짜기 너머까지 물결처럼 번져 나갔다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "푸른 청동 비천상 위로 저녁 햇살과 맑은 여운이 길게 맴돈다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "맑은 종소리가 퍼져 나가는 노을빛 오대산 상원사 종각과 울리는 신라 동종"
+        },
+        "scene_desc": "오대산 상원사 전경, 깊고 긴 종소리가 전나무 숲 위로 멀리 흐른다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:elder:주물장 배덕보",
+        "role_type": "npc",
+        "text": "허! 들었소? 쇠가 숨을 쉬며 길게 떨리는 저 울림! 역시 들보 쇠걸쇠를 바로 잡으니 쇠가 거짓말을 안 하지 않소!",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "strike_pose",
+         "follow_up": "배덕보가 귀를 기울인 채 감격스러운 듯 무릎을 탁 친다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "종소리의 여운을 들으며 활짝 웃어 무릎을 치는 주물장 배덕보"
+        },
+        "scene_desc": "상원사 종각 앞, 배덕보의 숯검댕이 얼굴에 환한 미소가 번진다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:monk:원각 스님",
+        "role_type": "npc",
+        "text": "허허… 맑은 느티나무 당목이 쇠의 본소리를 깨워 준 덕이오. 어찌 되었든 천 년 비천상에 흠집 하나 없이 소리가 살아났으니, 그걸로 족하구려.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "두 사람이 서로 슬쩍 눈치를 보다가 동시에 피식 웃고 만다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "서로 공을 주장하다가 결국 마주 보고 웃는 원각 스님과 배덕보"
+        },
+        "scene_desc": "상원사 종각, 아직도 은은한 종소리의 잔향이 마당에 남아 있다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:elder:주물장 배덕보",
+        "role_type": "npc",
+        "text": "아이고, 박자가 조금 빨라서 앞 울림과 뒷소리가 부딪쳤소! 쇠가 숨을 고를 틈을 주고 다시 쳐 보시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "배덕보가 손으로 느긋한 박자를 짚어 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "박자를 천천히 맞추라고 손짓으로 알려 주는 주물장 배덕보"
+        },
+        "scene_desc": "상원사 종각, 당목이 천천히 멈춘다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:원각 스님",
+        "role_type": "npc",
+        "text": "서두르지 마시오. 당목이 천천히 흔들려 돌아올 때 힘을 빼고 밀어 넣으면 맑게 울릴 거요.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "호흡을 가다듬고 다시 타종에 도전할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "차분히 숨을 고르도록 권하는 원각 스님"
+        },
+        "scene_desc": "상원사 종각, 저녁 산바람이 잔잔히 불어온다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TEMPLE_PYEONGCHANGSANGWONSA",
+     "action": "choice",
+     "who": "npc:monk:원각 스님",
+     "text": "되살아난 상원사 동종을 앞으로 어떻게 돌보며 두 사람의 고집을 맞출지 방도를 정한다.",
+     "scene_desc": "어스름이 내린 오대산 상원사 종각 앞, 등불 아래 배덕보와 원각 스님이 주인공의 말을 기다리고 있다.",
+     "dialogue": {
+      "bg": "ND_04_TEMPLE_PYEONGCHANGSANGWONSA",
+      "cast": [
+       "hero",
+       "npc:elder:주물장 배덕보",
+       "npc:monk:원각 스님"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:elder:주물장 배덕보",
+        "role_type": "npc",
+        "text": "종소리는 되살렸소만, 오대산 겨울 습기와 눈보라는 해마다 돌아오오. 내년 봄에 쇠걸쇠가 또 녹슬어 막히면 어쩔 셈이오?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "배덕보가 손에 묻은 숯검댕을 털며 진지하게 묻는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "어스름한 상원사 종각 앞에서 들보 쪽을 올려다보며 걱정하는 배덕보"
+        },
+        "scene_desc": "상원사 종각 앞마당, 저녁 등불이 하나둘 켜지며 고요해진다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:원각 스님",
+        "role_type": "npc",
+        "text": "맞소. 당목도 해마다 말려 살펴야 하고, 종 아래 울림 구덩이도 물기가 고이지 않게 돌봐야 하오. 우리 둘이 또 고집을 부리기 전에, 나그네가 앞으로의 손질 방도를 하나 정해 주시오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "두 사람이 서로의 공을 인정한 듯 주인공을 향해 고개를 끄덕인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "등불 아래 나란히 서서 주인공의 제안을 기다리는 원각 스님과 배덕보"
+        },
+        "scene_desc": "상원사 종각 앞, 청동 종 표면에 따뜻한 등불 빛이 어른거린다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "두 분 고집이 부딪힌 덕분에 쇠와 나무를 둘 다 바로잡을 수 있었어요. 앞으로도 이 종소리가 끊기지 않게 방도를 하나 정해 볼게요.",
+        "hero_variants": {
+         "merchant": "좋은 쇠와 좋은 나무가 제때 이어져야 오래가는 법이지요. 두 분이 다투지 않고 꾸려 갈 방도를 제안해 보겠습니다.",
+         "eosa": "천 년 동종을 지키는 일에는 분명한 질서와 약속이 필요하오. 두 분이 모두 고개를 끄덕일 방도를 정해 두겠소.",
+         "dosa": "쇠 고집 영감이랑 나무 고집 스님이 짝이 제법 잘 맞구먼! 내년 봄에도 이 맑은 소리가 나도록 한 수 놓아 드리지."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "주인공의 직업·지식·동행 동료에 따라 저마다 다른 관리 방도를 제안할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "등불이 켜진 상원사 동종 앞에서 미소 지으며 두 사람을 바라보는 주인공"
+        },
+        "scene_desc": "오대산 상원사, 밤하늘 별빛 아래 전나무 숲이 잔잔히 흔들린다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "eosa_pact",
+       "text": "〔유가 계통 · 어사 / 유 지식 2 / 유가 동료〕 들보 쇠걸쇠는 주물장이, 종 몸통과 당목은 절에서 맡되 서로 영역을 넘지 않는 약조를 적어 둔다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_eosa"
+         },
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_gw1_1",
+         "fl_gw1_pact"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "yu": 35,
+         "gong": 20
+        },
+        "give": {
+         "mat_iron": 2
+        },
+        "note": "배덕보와 원각 스님이 쇠걸쇠와 당목을 나눠 돌보는 약조를 남겼다. 배덕보가 남은 무쇠를 건넸다."
+       }
+      },
+      {
+       "id": "merchant_supply",
+       "text": "〔상업 계통 · 상인 / 상 지식 2 / 상업 동료〕 평창 장터에서 해마다 마른 느티나무와 참숯을 제때 대 주도록 절과 주물장을 이어 준다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_merchant"
+         },
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_gw1_1",
+         "fl_gw1_supply"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "sang": 35,
+         "gong": 20
+        },
+        "give": {
+         "mat_charcoal": 3
+        },
+        "note": "평창 장터와 상원사를 잇는 자재 조달 길을 마련했다. 배덕보가 질 좋은 참숯을 답례로 건넸다."
+       }
+      },
+      {
+       "id": "dosa_sound",
+       "text": "〔선도·공예 계통 · 도사 / 선·공 지식 2 / 선도·공예 동료〕 종 아래 울림 구덩이의 바람길과 쇳소리의 떨림을 짚어, 계절마다 습기를 빼는 요령을 일러 준다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_dosa"
+         },
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "seon",
+           "gong"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_gw1_1",
+         "fl_gw1_sound"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "seon": 30,
+         "gong": 25
+        },
+        "give": {
+         "mat_wood": 2
+        },
+        "note": "울림 구덩이의 바람길과 습기 다스리는 법을 일러 주었다. 원각 스님이 잘 마른 느티나무 판재를 나누어 주었다."
+       }
+      },
+      {
+       "id": "bul_rite",
+       "text": "〔불교 계통 · 불 지식 2 / 불교 동료〕 비천상 돋을새김을 살피고, 세조와 문수동자 설화가 깃든 도량에 맞춰 타종 예법을 정돈한다",
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 2
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_gw1_1",
+         "fl_gw1_rite"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "bul": 40,
+         "sa": 15
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        },
+        "note": "상원사 동종의 타종 예법을 함께 정돈했다. 원각 스님이 백단 향낭 주머니를 건넸다."
+       }
+      },
+      {
+       "id": "spring_accord",
+       "text": "두 사람이 해마다 봄이면 상원사 종각에 모여 함께 종소리를 들으며 쇠와 나무를 살피기로 약속하게 한다",
+       "effects": {
+        "flag": [
+         "fl_gw1_1",
+         "fl_gw1_accord"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 20,
+        "knowledge_xp": {
+         "sa": 20,
+         "gong": 15
+        },
+        "note": "고집 센 주물장과 스님이 해마다 봄에 함께 종소리를 확인하기로 약속했다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "배덕보와 원각 스님이 반나절을 더 다툰 끝에 서로 한 발씩 물러나, 쇠걸쇠를 갈아 끼우고 새 당목을 달아 상원사 동종의 소리를 되살렸다."
+   },
+   "codex": "평창 오대산 상원사에 걸린 동종. 신라 성덕왕 24년(725)에 주조된 현존 한국 최고(最古)의 동종으로, 종 허리에 돋을새김한 비천상과 맑은 종소리, 그리고 조선 세조가 문수동자를 만났다는 설화가 전해 온다.",
+   "reward": {
+    "item": "rec_her_gangwon_02",
+    "knowledge_xp": {
+     "gong": 30,
+     "bul": 25
+    }
+   }
+  }
+ ],
+ "notes": [
+  "[고증 확인] 상원사 동종의 주조 연대(신라 성덕왕 24년, 725년), 현존 한국 최고(最古)의 동종, 비천상 양각(돋을새김), 조선 세조가 문수동자를 만났다는 설화는 01_heritage.json(her_gangwon_02) 설명을 그대로 따랐으며, 설화는 '전해 온다'로 서술함.",
+  "[창작·물리 연출 가정] '울지 않는 종' 소동과 주물장 배덕보·원각 스님의 갈등은 단독 편 창작 서사임. 한국 범종의 음향 구조(들보 쇠걸쇠의 자유 진동, 당목 재질·건조 상태, 종 아래 울림 구덩이)를 갈등과 해결의 실감 있는 물리 소재로 삼았고, 범인 찾기 구도를 배제함.",
+  "[deliver 물품 수급 검증] 2단계 물품 제출로 사용한 mat_wood(느티나무 판재 ×2)는 05_materials.json 1등급 기본 재료(ShopSupply.BASIC)여서 rank_min: 1 조건에서도 MAP_04 강원 고을 장터에서 무리 없이 구할 수 있음.",
+  "[전투 난이도 및 연결] 1단계 전투(en_ginseng_poacher ×2 / en_ginseng_poacher_deep + en_ginseng_poacher, 모두 T2 NORMAL)는 범종 훼손 범인이 아니라 '닷새째 종소리가 끊겨 절이 빈 줄 알고' 오대산 골짜기에 숨어든 산삼 도굴패로 설정해 본 갈등(고집 충돌)과 충돌하지 않게 연결함.",
+  "[기술·검증 확인] 마지막 단계(choice) 모든 5개 선택지의 effects.flag에 fl_gw1_1을 포함함. 직업·지식·동료 혼합 선택지(any: class/knowledge/kin) 4개와 조건 없는 기본 선택지 1개를 배치함. 모든 sfx는 28_audio.json 및 DialogueSystem.SFX_ALIAS에 실존하는 키만 사용했고, illust.needed는 3등급 이벤트 기준에 따라 모두 false로 설정함."
+ ]
+}

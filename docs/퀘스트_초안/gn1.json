@@ -1,0 +1,2375 @@
+{
+ "events": [
+  {
+   "id": "ev_her_146",
+   "name": "장단 장승 앞의 벼락 도끼돌",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_01",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_01_TOWN_MUNSANPOGU",
+     "action": "talk",
+     "who": "npc:fisher:뱃사공 배덕삼",
+     "text": "문산포구 나루터에서 조운선 뱃사공 배덕삼이 장단 장승 앞 붉은 콩주머니 대신 괴상한 '벼락 도끼돌'이 놓여 있었다며 출항을 미루는 사연을 듣는다.",
+     "scene_desc": "이른 아침 문산포구 나루터, 임진강 물안개 너머로 곡식 가마니를 실은 거룻배가 닻줄에 묶인 채 출렁인다.",
+     "dialogue": {
+      "bg": "ND_01_TOWN_MUNSANPOGU",
+      "cast": [
+       "hero",
+       "npc:fisher:뱃사공 배덕삼"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "여보시오, 길손, 이 물살 보소! 어제 새벽 장단 들머리 장승에 매달아 둔 내 붉은 콩주머니가 감쪽같이 사라졌소!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "ferry_water",
+         "anim": "gasp",
+         "follow_up": "배덕삼이 닻줄을 쥔 채 안절부절못하며 허리춤에서 무명 천에 싼 묵직한 돌을 꺼낸다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "임진강 물안개가 낀 문산포구 나루터에서 뱃사공 배덕삼이 무명 천에 싼 돌을 꺼내며 당황하는 조선 후기 풍경"
+        },
+        "scene_desc": "문산포구 나루터, 거룻배 곁에서 배덕삼이 닻줄을 풀지 못한 채 서성인다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "고랑포 나루로 나라 곡식을 나르는 조운선 뱃사람이 햇장단콩을 올린 건데, 콩 대신 이 벼락 도끼돌만 떡하니 놓여 있더구려!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "shake_head",
+         "follow_up": "주먹만 한 시커먼 돌의 양쪽 모서리가 도끼날처럼 깨져 각이 서 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "뱃사공의 거친 손바닥 위에 놓인 주먹만 한 시커먼 돌, 양쪽 모서리가 도끼날처럼 깨져 각이 선 모습"
+        },
+        "scene_desc": "나루터 말뚝 앞, 배덕삼이 무명 천을 펼쳐 기이한 돌을 보이며 진땀을 뺀다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "난 오후 물때까지 이 배를 지켜야 하오. 임진참에 간 콩장수 최막순을 만나 어제 장단에서 무슨 일이 있었는지 물어봐 주겠소?",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "배덕삼이 돌을 다시 천에 감싸 허리에 차며 강 상류 임진참 쪽을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "문산포구에서 임진강 상류 임진참 쪽 강변 길을 가리키며 부탁하는 뱃사공 배덕삼"
+        },
+        "scene_desc": "문산포구 나루터, 곡식 가마니가 실린 배 너머로 임진강 상류 물길이 이어진다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "콩주머니 대신 도끼날처럼 깨진 돌이 놓였다니 묘하네요. 제가 임진참으로 가서 최막순 아주머니께 여쭤볼게요.",
+        "hero_variants": {
+         "merchant": "배가 묶여 있으면 포구 뱃사람도 장단 농부들도 손해가 크지요. 임진참으로 가서 최막순 아주머니께 사정을 알아보겠습니다.",
+         "eosa": "조운선 뱃길을 앞둔 터에 기이한 돌로 소동이 났다니 사실부터 가려야겠소. 곧 임진참으로 향해 최막순을 만나 보겠소.",
+         "dosa": "장승이 고소한 장단콩을 마다하고 벼락 도끼돌을 내밀었을 리가 있나! 임진참으로 가서 누가 장난을 쳤는지 짚어 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "임진강 강변 길을 따라 임진참으로 발걸음을 옮긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 뱃사공에게 고개를 끄덕이고 임진참 방면 강변 길로 나서는 모습"
+        },
+        "scene_desc": "문산포구 들머리, 임진나루 쪽으로 뻗은 흙길에 아침 햇살이 퍼진다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_STATION_IMJINCHAM",
+     "action": "talk",
+     "who": "npc:merchant:콩장수 최막순",
+     "text": "임진참 장터에서 콩장수 최막순을 만나 장단 장승 앞 까치 소동의 전말과, 벼락 도끼돌을 두고 달아난 수상한 사내 이야기를 듣는다.",
+     "scene_desc": "임진강 나루가 내려다보이는 임진참 역참 어귀, 최막순이 나무 되박으로 굵은 장단콩을 퍼 담고 있다.",
+     "dialogue": {
+      "bg": "ND_01_STATION_IMJINCHAM",
+      "cast": [
+       "hero",
+       "npc:merchant:콩장수 최막순"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:merchant:콩장수 최막순",
+        "role_type": "npc",
+        "text": "아이고, 배 서방 또 물살 타는 소리 하구려! 장승이 벼락돌을 둔 게 아니라, 매듭이 헐거워 까치 세 마리가 쪼아 터뜨린 거요!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "shake_head",
+         "follow_up": "최막순이 되박에 수북한 장단콩을 톡톡 털며 시원하게 웃음을 터뜨린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "임진참 장터 평상 앞에서 나무 되박에 굵은 콩을 담아 들고 호탕하게 웃는 조선 콩장수 최막순"
+        },
+        "scene_desc": "임진참 역참 앞마당, 길손들이 오가는 가운데 최막순이 콩자루를 정리한다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:merchant:콩장수 최막순",
+        "role_type": "npc",
+        "text": "헌데 도끼날 같은 돌이라면 얘기가 다르오. 내가 까치를 쫓던 참에 강 상류에서 온 흙투성이 사내가 서낭당 앞에 그 돌을 내려놓았소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "최막순이 목소리를 낮추며 강 건너 장단 들머리 쪽을 곁눈질한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "최막순이 목소리를 낮춰 어제 새벽 장단 서낭당 앞에서 본 흙투성이 사내 이야기를 전하는 장면"
+        },
+        "scene_desc": "임진참 나루터 언덕, 강바람이 최막순의 행주치마 자락을 흔든다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:merchant:콩장수 최막순",
+        "role_type": "npc",
+        "text": "그 사내가 절하려다 까치가 상투 끝을 툭 치자 기겁을 하더구려. 보광사 쪽으로 간다며 헐레벌떡 뛰어가느라 돌을 두고 간 모양이오.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "gasp",
+         "follow_up": "최막순이 콩자루 입구를 단단히 묶으며 허리춤의 붉은 빈 주머니를 톡톡 두드린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "최막순이 까치에 놀라 허둥지둥 달아난 사내 흉내를 내며 익살스럽게 말하는 모습"
+        },
+        "scene_desc": "임진참 장터 귀퉁이, 나무 위로 까치 한 마리가 깍깍 울며 날아오른다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:merchant:콩장수 최막순",
+        "role_type": "npc",
+        "text": "난 콩 한 홉도 덜지 않는 장사치라 배 서방 붉은 주머니만 챙겨 두었소. 지금 장단으로 건너가 오해도 풀고 그 돌을 함께 보시오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "최막순이 임진나루 배를 가리키며 장단 들머리로 앞장선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "콩자루를 챙기고 붉은 주머니를 허리춤에 낀 최막순이 임진나루 쪽으로 앞장서는 모습"
+        },
+        "scene_desc": "임진참 나루 어귀, 강 북안 장단으로 건너는 나룻배가 막 닿아 있다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장승이 노한 게 아니라 까치 소동이었군요! 장단으로 건너가 배덕삼 사공께 사정을 전하고 그 돌을 자세히 살펴볼게요.",
+        "hero_variants": {
+         "merchant": "까치 소동이었다니 다행이네요. 배덕삼 사공이 안심하고 배를 띄울 수 있게 장단으로 건너가 말씀드리겠습니다.",
+         "eosa": "오해는 풀렸으나, 상류에서 온 사내가 흘린 돌과 보광사 행적이 걸리는구려. 장단으로 건너가 그 돌을 직접 확인하겠소.",
+         "dosa": "까치 한 마리가 장승 오해와 기이한 돌을 한꺼번에 엮어 놓았군! 장단으로 건너가 그 벼락 도끼돌을 두 눈으로 확인해 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "임진나루 나룻배를 타고 강 북안 장단으로 건너간다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 임진나루 나룻배에 올라 강 북안 장단 들판을 바라보는 모습"
+        },
+        "scene_desc": "임진강 물결 위로 나룻배가 천천히 북안 장단 기슭으로 미끄러진다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TOWN_JANGDAN",
+     "action": "talk",
+     "who": "npc:merchant:콩장수 최막순",
+     "text": "장단 들머리 장승과 서낭당에서 배덕삼의 오해를 풀고, 사람 손으로 깬 듯한 벼락 도끼돌을 받아 보광사로 향한다.",
+     "scene_desc": "임진강 북안 장단군 치소 들머리, 굵은 나무 장승 두 기와 오색 천이 매달린 돌무더기 서낭당 뒤로 너른 콩밭이 펼쳐져 있다.",
+     "dialogue": {
+      "bg": "ND_01_TOWN_JANGDAN",
+      "cast": [
+       "hero",
+       "npc:merchant:콩장수 최막순",
+       "npc:fisher:뱃사공 배덕삼"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "장단 들머리에 닿자 기별을 받은 배덕삼이 이웃 사공에게 배를 맡기고 달려와 있었다. 최막순이 빈 붉은 주머니를 내밀자 배덕삼이 멋쩍게 웃었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "바람에 서낭당 오색 천이 나부끼며 들녘의 구수한 콩 내음이 실려 온다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "임진강 북안 장단 마을 들머리, 굵은 나무 장승 두 기와 돌무더기 서낭당 앞에 모인 배덕삼과 최막순, 너른 장단콩 밭 풍경"
+        },
+        "scene_desc": "장단군 치소 들머리, 오래된 장승 두 기와 돌무더기 서낭당이 나루 길목을 마주 보고 서 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "허허, 까치 세 마리한테 당한 줄도 모르고 애먼 장승님 탓을 했구려! 이번엔 닻줄 매듯 꽁꽁 묶었으니 고랑포 물길도 끄떡없겠소.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "shake_head",
+         "follow_up": "배덕삼이 새 콩을 담은 붉은 주머니를 장승 허리에 단단히 동여맨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "배덕삼이 환하게 웃으며 장단 장승 허리에 붉은 콩주머니를 닻줄 매듯 단단히 묶는 장면"
+        },
+        "scene_desc": "장승 앞 마당, 배덕삼이 두 손을 털며 멋쩍게 웃는다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:merchant:콩장수 최막순",
+        "role_type": "npc",
+        "text": "웃을 일은 끝났고, 이 돌 좀 보시오. 벼락이 만든 게 아니라 누군가 돌 양쪽을 깨뜨려 한 손에 쥐기 좋게 날을 세운 모양이오!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "최막순이 배덕삼의 천에서 꺼낸 시커먼 돌을 햇빛에 비추며 손바닥에 쥐어 본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "서낭당 앞에서 양쪽 날이 깨져 손에 쥐기 좋게 다듬어진 시커먼 주먹도끼 모양 돌을 햇빛에 비춰 보는 장면"
+        },
+        "scene_desc": "서낭당 돌무더기 곁, 세 사람이 햇빛 아래 드러난 시커먼 돌의 깨진 결을 들여다본다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "에구, 배에 싣기엔 영 찝찝한 도끼돌이니 길손이 가져가시오. 사내가 보광사로 갔다니, 보광사 스님께 누구 것인지 여쭤봐 주구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "배덕삼이 무명 천에 싼 벼락 도끼돌을 주인공 손에 조심스럽게 얹어 준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "배덕삼이 무명 천에 싼 벼락 도끼돌을 주인공에게 건네며 남쪽 산길 방향을 가리키는 장면"
+        },
+        "scene_desc": "장단 들머리 길목, 멀리 남쪽 산자락 너머로 보광사 가는 길이 이어진다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:merchant:콩장수 최막순",
+        "role_type": "npc",
+        "text": "한 홉도 덜지 않은 햇장단콩 한 봉지 챙겨 가시오. 보광사 가는 길에 볶아 드시면 고소하고 든든할 거요!",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "quest_done",
+         "anim": "nod",
+         "follow_up": "최막순이 굵은 장단콩이 든 작은 삼베 봉지를 건네며 환하게 웃는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "최막순이 굵은 장단콩이 담긴 작은 삼베 봉지를 주인공에게 내미는 정겨운 모습"
+        },
+        "scene_desc": "장단 들머리 길목, 장승 너머로 고랑포 나루 쪽 강물이 반짝인다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "고맙습니다. 사람 손이 닿은 듯한 이 벼락 도끼돌의 주인이 누구인지, 보광사로 들고 가 알아볼게요.",
+        "hero_variants": {
+         "merchant": "정성스레 챙겨 주신 장단콩 감사합니다. 주인이 애타게 찾을지 모르니 이 도끼돌을 보광사로 들고 가 수소문해 보겠습니다.",
+         "eosa": "장승 앞 소동은 풀렸으나, 상류에서 온 사내가 흘린 돌의 정체가 궁금하오. 이 벼락 도끼돌을 들고 보광사로 가 확인하겠소.",
+         "dosa": "벼락이 깎았는지 옛 사람 손이 깎았는지, 쥐어 보니 손맛이 예사롭지 않군! 이 도끼돌을 들고 보광사로 올라가 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "strike_pose",
+         "follow_up": "무명 천에 싼 벼락 도끼돌을 품에 넣고 보광사 방면 길로 발걸음을 옮긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "벼락 도끼돌과 장단콩 봉지를 챙긴 주인공이 장단 장승을 지나 보광사 방면 길로 나서는 모습"
+        },
+        "scene_desc": "장단 들머리 큰길, 햇살 아래 보광사 쪽 산줄기가 또렷이 보인다."
+       }
+      ]
+     },
+     "effects": {
+      "flag": [
+       "fl_gn1_1"
+      ],
+      "knowledge_xp": {
+       "sa": 20,
+       "nong": 10
+      },
+      "reputation": 10,
+      "give": {
+       "food_bean": 1
+      },
+      "note": "장단 장승·서낭당의 까치 소동을 풀고, 양쪽 날이 깨진 '벼락 도끼돌'을 받아 보광사로 향하게 되었다."
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "콩장수 최막순이 까치에게 찢긴 배덕삼의 붉은 주머니를 챙겨 장단 장승에 새로 매어 두고, 서낭당 곁에 남은 벼락 도끼돌은 보광사 편에 보내기로 했다."
+   },
+   "codex": "임진강 북안 장단군 치소 들머리에서 마을을 지켜 주던 장승과 서낭당. 고랑포 나루를 오가는 조운선 뱃사람과 장단콩 농부들이 물길의 평안과 풍년을 빌던 길목이다.",
+   "reward": {
+    "item": "rec_her_146",
+    "knowledge_xp": {
+     "sa": 20,
+     "nong": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_026",
+   "name": "보광사 종소리와 벼락 도끼돌의 주인",
+   "lore": "역사",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_01",
+    "req_flag": "fl_gn1_1"
+   },
+   "stages": [
+    {
+     "node": "ND_01_TOWN_PAJUMOK",
+     "action": "talk",
+     "who": "npc:traveler:석수 조돌쇠",
+     "text": "파주목 장터 석물전 앞에서 보자기 속 벼락 도끼돌을 보고 도망치려던 흙투성이 석수 조돌쇠를 붙잡아, 고령산 보광사로 향한다.",
+     "scene_desc": "파주목 오일장 석물전 앞, 쇠망치와 정이 늘어선 좌판 옆으로 고령산 자락을 넘어온 바람이 불어온다.",
+     "dialogue": {
+      "bg": "ND_01_TOWN_PAJUMOK",
+      "cast": [
+       "hero",
+       "npc:traveler:석수 조돌쇠"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "장단에서 받아 온 벼락 도끼돌을 보자기에 싸 들고 파주목 장터를 지나던 길이었다. 석물전 앞에서 쇠정을 고르던 흙투성이 사내가 보자기 틈으로 비친 뾰족한 돌날을 보더니 화들짝 굳어졌다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "사내가 쥐고 있던 쇠망치를 발등에 떨어뜨릴 뻔하며 뒷걸음질한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "파주목 장터 석물전 앞에서 보자기 틈으로 삐져나온 뾰족한 돌날을 보고 깜짝 놀라는 흙투성이 석수의 모습"
+        },
+        "scene_desc": "파주목 오일장 석물전 앞, 돌가루 묻은 작업복 차림의 사내가 쇠정을 쥔 채 멈칫한다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "아이고, 돌 깨질 노릇이구려! 그, 그 뾰족한 돌을 어찌 나그네가 들고 있소? 난 장단 장승 앞에서 콩 몇 알 주워 먹은 것뿐이오!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "조돌쇠가 자기도 모르게 속내를 뱉어 놓고 입을 틀어막는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "당황해 입을 손으로 틀어막으며 뒷걸음치는 흙투성이 석수 조돌쇠"
+        },
+        "scene_desc": "석물전 좌판 옆, 오가는 장꾼들 사이로 조돌쇠가 눈치를 살핀다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "잠깐만요! 최막순 아주머니가 말한 흙투성이 사내가 바로 아저씨였군요. 장단 서낭당에 이 벼락 도끼돌을 두고 왜 달아나신 건가요?",
+        "hero_variants": {
+         "merchant": "잠깐 멈추세요! 이 돌 때문에 문산포구 배덕삼 사공이 배도 못 띄우고 애를 먹었지요. 장단 장승 앞에서 무슨 일이 있었는지 똑바로 들려주세요.",
+         "eosa": "거기 서시오! 벼락돌이라면 사람들이 놀랄 물건이오. 장단 서낭당에 이 돌을 흘리고 도망친 까닭을 분명히 밝히시오.",
+         "dosa": "어허, 도망갈 생각 마시오! 장단콩 몇 알 집어먹었다고 그리 줄행랑을 쳤을 리는 없잖소. 이 괴상한 돌이 어디서 났는지부터 털어놓으시오!"
+        },
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 앞을 막아서자 흙투성이 사내가 땀을 뻘뻘 흘리며 주위를 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "달아나려는 석수의 앞을 막아선 주인공과 진땀을 흘리는 조돌쇠"
+        },
+        "scene_desc": "파주목 장터 골목 어귀, 주인공과 조돌쇠가 마주 선다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "쉬잇, 목소리 좀 낮추시오! 난 고령산 보광사 대웅보전 뒤쪽 돌축대를 고치는 석수 조돌쇠요. 파주목 장터에 소문나면 일감이 통째로 날아가오!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "조돌쇠가 흙 묻은 소매로 이마를 훔치며 고령산 쪽을 흘끗거린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주위를 살피며 손가락을 입에 대고 고령산 쪽을 가리키는 석수 조돌쇠"
+        },
+        "scene_desc": "파주목 장터 한켠, 멀리 남동쪽 고령산 능선이 시야에 들어온다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "내 정과 망치에 맹세코 그건 벼락 맞은 돌이 아니오! 어서 보광사로 같이 올라가십시다. 거기서 상류 강가에서 주운 사연을 남김없이 말하겠소.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "조돌쇠가 공구 자루를 둘러메고 서둘러 고령산 보광사 길로 앞장선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "정과 망치가 든 공구 자루를 어깨에 메고 고령산 산길로 앞장서는 조돌쇠"
+        },
+        "scene_desc": "파주목 동남쪽 들머리, 고령산 보광사로 이어지는 완만한 산길이 열려 있다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "알겠습니다. 보광사로 올라가서 이 돌이 어디서 난 물건인지 끝까지 들어 볼게요.",
+        "hero_variants": {
+         "merchant": "좋습니다. 포구 사람들 걱정도 덜고 조 석수 일감도 지킬 겸, 보광사로 함께 올라가 사정을 들어 보겠습니다.",
+         "eosa": "좋소. 숨길 일이 없다면 보광사에 올라가 절 스님들 앞에서도 한 점 거짓 없이 밝히시오.",
+         "dosa": "벼락이 아니라면 도대체 누가 만든 돌이란 말인가. 흥미롭구먼, 어서 보광사로 올라가 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "조돌쇠의 뒤를 따라 파주 고령산 기슭의 보광사로 발걸음을 옮긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "보자기에 싼 도끼돌을 품고 고령산 보광사 길을 오르는 주인공과 조돌쇠"
+        },
+        "scene_desc": "고령산 산기슭 오솔길, 솔바람 사이로 절 지붕이 아득히 보이기 시작한다.",
+        "glossary_refs": []
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TEMPLE_BOGWANGSA",
+     "action": "talk",
+     "who": "npc:monk:원주 스님 혜명",
+     "text": "보광사 대웅보전 앞마당에서 조돌쇠의 사연을 듣던 중, 원주 스님 혜명이 원찰에 벼락돌 소문이 번질 것을 우려해 막아선다.",
+     "scene_desc": "파주 고령산 기슭 보광사 대웅보전 앞마당, 웅장한 전각 처마 아래로 맑은 산바람이 스치고 뒤편 축대에는 석수의 정과 망치가 놓여 있다.",
+     "dialogue": {
+      "bg": "ND_01_TEMPLE_BOGWANGSA",
+      "cast": [
+       "hero",
+       "npc:traveler:석수 조돌쇠",
+       "npc:monk:원주 스님 혜명"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "고령산 숲길을 올라 보광사에 닿자 웅장한 대웅보전이 산기슭에 고즈넉이 자리하고 있었다. 조돌쇠는 마당 구석 돌축대 옆에서 숨을 돌리며 보자기 속 도끼돌을 가리켰다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "풍경 소리가 은은히 울리는 가운데 조돌쇠가 낮은 목소리로 입을 연다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "고령산 숲에 둘러싸인 파주 보광사의 웅장한 대웅보전 앞마당과 돌축대 옆에 선 주인공과 석수 조돌쇠"
+        },
+        "scene_desc": "보광사 대웅보전 앞마당, 단정한 기와지붕과 산자락 숲이 고요하게 어우러진다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "대웅보전 축대에 쓸 좋은 돌을 찾으러 임진강 상류 연천 쪽 강가에 갔었소. 비에 깎인 붉은 흙벼랑 밑에서 양쪽 날을 깎아 낸 듯한 그 돌을 주웠구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "조돌쇠가 주먹보다 조금 큰 잿빛 돌의 뾰족한 양쪽 모서리를 손가락으로 짚는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주먹보다 조금 큰 잿빛 돌의 양쪽 날을 손가락으로 가리키며 열성적으로 설명하는 석수 조돌쇠"
+        },
+        "scene_desc": "대웅보전 옆 돌축대 앞, 펼쳐진 보자기 위에 뾰족한 잿빛 도끼돌이 놓여 있다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "돌로 돌을 쳐 낸 솜씨가 신기해 품고 내려오다 장단 장승 앞에서 잠시 쉬었소. 까치가 쪼아 터뜨린 콩을 몇 알 집어먹다 들킬 뻔해 뛰는 바람에 그만 돌을 흘렸구려.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "조돌쇠가 민망한 듯 뒷머리를 긁적이며 한숨을 쉰다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "뒷머리를 긁적이며 민망한 웃음을 짓는 흙투성이 석수 조돌쇠"
+        },
+        "scene_desc": "보광사 마당 구석, 돌을 두고 벌어진 어처구니없는 전말이 드러난다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:monk:원주 스님 혜명",
+        "role_type": "npc",
+        "text": "흐흠, 원찰 도량에서 지금 무슨 소리를 하는 것이오! 조 석수, 대웅보전 축대를 고치라 불렀더니 벼락 맞았다는 흉한 돌을 절 안까지 들였소?",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "shake_head",
+         "follow_up": "절 살림을 맡은 원주 스님 혜명이 대웅보전 계단을 내려오며 엄한 눈빛으로 앞을 막아선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "잿빛 승복 차림의 보광사 원주 스님 혜명이 대웅보전 계단을 내려와 엄하게 꾸짖는 장면"
+        },
+        "scene_desc": "대웅보전 앞 계단 아래, 마당에 긴장감이 흐른다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:monk:원주 스님 혜명",
+        "role_type": "npc",
+        "text": "여기는 신라 도선국사가 세우고, 영조 임금 때 생모 숙빈 최씨의 명복을 비는 원찰로 다시 크게 일으킨 절이오. 출처 모를 벼락돌 소문이 관아 귀에라도 들어가면 도량이 어찌 되겠소?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "혜명 스님이 보자기 속 뾰족한 돌을 경계 어린 시선으로 내려다본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "웅장한 대웅보전을 등지고 서서 원찰의 위신을 걱정하는 원주 스님 혜명"
+        },
+        "scene_desc": "대웅보전 처마 아래, 혜명 스님의 시선이 보자기 위 도끼돌에 머문다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "아이고, 돌 깨질 소리 마시오, 스님! 내 정과 망치에 맹세코 벼락이 친 돌이 아니오. 가까이 보시오, 누군가 단단한 돌을 여러 번 쳐서 날을 세운 결이 분명하오!",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "strike_pose",
+         "follow_up": "조돌쇠가 물러서지 않고 돌의 깨진 면을 스님 쪽으로 들어 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "도끼돌을 들어 보이며 벼락돌이 아니라고 단호히 맞서는 석수 조돌쇠"
+        },
+        "scene_desc": "대웅보전 앞마당, 조돌쇠와 혜명 스님이 돌을 사이에 두고 팽팽히 맞선다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_07",
+        "who": "npc:monk:원주 스님 혜명",
+        "role_type": "npc",
+        "text": "쇠도 없이 돌을 그리 깎았다니 믿기 어렵구려. 허나 불가에서 함부로 단정함은 경계하는 법이니, 종각의 오래된 동종을 울려 어수선한 마음부터 가라앉힌 뒤 차분히 살펴보십시다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "혜명 스님이 대웅보전 옆 종각에 걸린 오래된 동종을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "혜명 스님이 마음을 가라앉히며 보광사 종각 쪽을 손짓하는 장면"
+        },
+        "scene_desc": "대웅보전 옆마당, 나무 기둥 아래 푸른빛이 감도는 동종이 걸린 종각이 보인다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_08",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "원찰의 사정을 잘 알겠습니다. 제가 종각에 올라 동종을 맑게 울린 뒤, 스님과 함께 돌의 자취를 살펴볼게요.",
+        "hero_variants": {
+         "merchant": "헛소문이 번지면 절을 찾는 신도도, 돌을 다듬는 조 석수 일감도 다 상하지요. 제가 종각에 올라 종을 치며 마음을 가라앉혀 보겠습니다.",
+         "eosa": "숙빈 최씨의 원찰이니 예법과 조심이 마땅하오. 종을 울려 소란을 가라앉힌 뒤, 소문이 아니라 돌에 남은 자취로 시비를 가리겠소.",
+         "dosa": "벼락 기운인지 옛사람 손맛인지야 맑은 동종 소리 한 번 울려 보면 금세 드러나겠구먼! 내 종각에 올라 솜씨껏 쳐 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "주인공이 혜명 스님의 안내를 받아 보광사 종각으로 걸음을 옮긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "혜명 스님을 따라 보광사 종각 계단을 오르는 주인공의 모습"
+        },
+        "scene_desc": "보광사 종각 어귀, 저녁 산바람에 풍경이 잔잔히 흔들린다.",
+        "glossary_refs": []
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TEMPLE_BOGWANGSA",
+     "action": "minigame",
+     "minigame": "mg_bell",
+     "who": "npc:monk:원주 스님 혜명",
+     "text": "보광사 종각에서 숭정 7년명 동종을 울려 도량의 어수선한 마음을 가라앉히고, 벼락 도끼돌의 결을 살핀다.",
+     "scene_desc": "보광사 종각 안, 오랜 세월 푸른빛이 감도는 숭정 7년명 동종이 묵직하게 걸려 있고 당목이 고요히 매달려 있다.",
+     "dialogue": {
+      "bg": "ND_01_TEMPLE_BOGWANGSA",
+      "cast": [
+       "hero",
+       "npc:monk:원주 스님 혜명",
+       "npc:traveler:석수 조돌쇠"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "종각에 오르자 '숭정 7년'이라 새겨진 오래된 동종이 묵직한 자태를 드러냈다. 당목 옆에 선 혜명 스님이 차분히 합장했다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "고령산 능선 너머로 저녁 햇살이 기울며 종각이 고요해진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "보광사 종각에 걸린 숭정 7년명 동종과 저녁 햇살 아래 합장한 혜명 스님"
+        },
+        "scene_desc": "보광사 종각 내부, 붉은 노을빛이 오래된 동종의 표면을 은은히 비춘다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:원주 스님 혜명",
+        "role_type": "npc",
+        "text": "이 동종은 오래전부터 고령산 자락을 지켜 온 절의 보배요. 마음을 비우고 박자에 맞춰 세 번 맑게 울려 주시오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "혜명 스님이 당목을 잡고 타종할 자리를 내어 준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "당목 곁에서 차분히 자리를 내어 주는 원주 스님 혜명"
+        },
+        "scene_desc": "종각 마루 위, 동종을 치는 당목이 고요히 멈춰 서 있다.",
+        "glossary_refs": []
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숭정 7년이라 새겨진 오래된 동종이네요. 숨을 고르고 박자에 맞춰 맑은 소리가 울리게 쳐 볼게요.",
+        "hero_variants": {
+         "merchant": "귀한 옛 동종이니 서두르면 소리가 깨지겠지요. 마음을 차분히 모으고 정성껏 당목을 밀어 보겠습니다.",
+         "eosa": "원찰을 지켜 온 오래된 동종이오. 흐트러짐 없이 박자를 맞춰 고령산 자락에 맑은 울림을 세우겠소.",
+         "dosa": "오호, 쇠빛이 묵직한 게 울림이 예사롭지 않겠구먼! 고령산 골짜기가 쩌렁쩌렁 울리게 한 번 제대로 쳐 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "당목을 두 손으로 쥐고 호흡을 가다듬어 동종을 친다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "보광사 종각에서 당목을 두 손으로 잡고 숭정 7년명 동종을 타종하려는 주인공"
+        },
+        "scene_desc": "종각 안, 고령산 산바람이 잠시 멎으며 고요한 정적이 흐른다.",
+        "glossary_refs": []
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "맑은 종소리가 산자락까지 멀리 퍼졌어요. 이제 마음이 차분해졌으니 스님께서도 이 돌의 날을 가까이 살펴봐 주세요.",
+        "hero_variants": {
+         "merchant": "종소리가 맑게 울리니 마당의 어수선한 기운이 싹 가라앉았네요. 이제 서로 성내지 말고 이 돌이 무슨 물건인지 차근히 보시지요.",
+         "eosa": "울림이 맑아 한 점 흐림이 없소. 이제 헛소문은 접고, 이 돌의 모서리가 벼락 자국인지 사람의 솜씨인지 바로 확인하십시다.",
+         "dosa": "보시오, 삿된 벼락돌이었다면 이 맑은 종소리에 먼저 켕겼을 것이오! 가까이 보니 돌결에 사람 손힘이 고스란히 배어 있구려."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "nod",
+         "follow_up": "긴 여운이 감도는 가운데 혜명 스님이 천천히 도끼돌을 받아 든다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "동종 여운이 퍼지는 종각 앞에서 도끼돌을 건네받는 혜명 스님과 주인공"
+        },
+        "scene_desc": "보광사 종각 앞, 깊고 맑은 종소리가 고령산 능선 너머로 길게 이어진다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:원주 스님 혜명",
+        "role_type": "npc",
+        "text": "허어… 과연 벼락에 그을린 자국이 아니구려. 돌 양면을 일정하게 쳐서 떼어 낸 결이 또렷하니, 옛사람이 손에 쥐고 쓰려 깎은 물건 같소.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "혜명 스님이 엄지손가락으로 돌의 깎인 면을 조심스레 쓸어 보며 고개를 끄덕인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주먹보다 조금 큰 잿빛 도끼돌의 깨진 결을 놀란 눈빛으로 살펴보는 혜명 스님"
+        },
+        "scene_desc": "종각 처마 아래, 저녁 햇살에 돌의 깎인 모서리가 선명하게 드러난다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "거 보시오, 내 정과 망치에 맹세코 벼락돌이 아니라 했지 않소! 게다가 연천 상류 강가의 붉은 흙벼랑 밑에는 이런 돌이 한두 개가 아니었구려!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "strike_pose",
+         "follow_up": "조돌쇠가 억울함을 풀었다는 듯 어깨를 으쓱하며 웃는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "억울함을 풀고 어깨를 으쓱이며 웃음 짓는 석수 조돌쇠"
+        },
+        "scene_desc": "종각 앞마당, 조돌쇠의 밝은 웃음에 무겁던 공기가 한결 누그러진다.",
+        "glossary_refs": []
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "손힘이 조금 급해서 종소리가 끊겼네요. 호흡을 고르고 다시 박자를 맞춰 쳐 볼게요.",
+        "hero_variants": {
+         "merchant": "서두르다 박자를 놓쳤어요. 장사도 타종도 급하면 그르치는 법이니 숨을 고르고 다시 해 보겠습니다.",
+         "eosa": "박자가 어긋나 울림이 탁했소. 마음을 다잡고 반듯하게 다시 울리겠소.",
+         "dosa": "이런, 내 팔힘이 종 박자보다 한 발 앞섰구먼! 숨 한 번 크게 들이쉬고 다시 맞춰 보세."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "당목을 다시 고쳐 쥐고 박자를 맞출 준비를 한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "종각에서 당목을 고쳐 쥐며 숨을 고르는 주인공의 모습"
+        },
+        "scene_desc": "보광사 종각 안, 흔들리던 당목이 다시 제자리를 찾는다.",
+        "glossary_refs": []
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TEMPLE_BOGWANGSA",
+     "action": "choice",
+     "who": "npc:monk:원주 스님 혜명",
+     "text": "고령산까지 따라 올라온 뱃사공 배덕삼과 원주 스님 혜명 사이에서 벼락 도끼돌을 어디에 둘지 정하고, 연천 상류 강가의 단서를 얻는다.",
+     "scene_desc": "보광사 대웅보전 앞마당, 종소리 여운이 남은 저녁녘에 문산포구 뱃사공 배덕삼이 숨을 헐떡이며 계단을 뛰어 올라온다.",
+     "dialogue": {
+      "bg": "ND_01_TEMPLE_BOGWANGSA",
+      "cast": [
+       "hero",
+       "npc:monk:원주 스님 혜명",
+       "npc:traveler:석수 조돌쇠",
+       "npc:fisher:뱃사공 배덕삼"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "허억, 허억… 여보시오, 나그네! 고랑포 배 대자마자 돌 소식이 궁금해 뛰어왔소. 마당에 계신 저 흙투성이 양반이 혹시 장단 장승 앞에 돌을 두고 간 사람이오?",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_pant",
+         "anim": "gasp",
+         "follow_up": "배덕삼이 숨을 몰아쉬며 대웅보전 마당에 선 조돌쇠를 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "보광사 계단을 뛰어 올라와 숨을 몰아쉬며 조돌쇠를 가리키는 뱃사공 배덕삼"
+        },
+        "scene_desc": "보광사 대웅보전 앞마당, 붉은 노을 속에 배덕삼이 땀을 닦으며 들어선다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "아이고, 돌 깨질 노릇이구려! 까치가 쪼아 놓은 콩 몇 알 먹은 건 미안하오만, 스님도 보셨듯 벼락돌이 아니라 연천 상류 강가에서 주운 옛사람의 돌이오!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "조돌쇠가 두 손을 모으며 황급히 사정을 설명한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "두 손을 모으고 배덕삼에게 황급히 해명하는 흙투성이 석수 조돌쇠"
+        },
+        "scene_desc": "대웅보전 앞마당, 배덕삼과 조돌쇠가 마주 서서 옥신각신한다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:monk:원주 스님 혜명",
+        "role_type": "npc",
+        "text": "흐흠, 흉한 벼락돌은 아니니 마음 놓으시오. 허나 원찰에 출처 모를 물건을 오래 두기엔 여전히 조심스럽구려. 헛소문을 막으려 절 서고에 조용히 맡아 둘 수도, 사공 댁에 보관할 수도 있으니 나그네가 정해 주시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "혜명 스님이 원찰의 도리와 헛소문 사이에서 신중한 표정을 짓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "도끼돌을 보자기에 싸 들고 신중한 표정으로 주인공에게 판단을 맡기는 원주 스님 혜명"
+        },
+        "scene_desc": "대웅보전 계단 앞, 혜명 스님이 도끼돌을 정리해 보자기에 싼다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "하하, 절에서 부담스러우시면 내 집에 두시구려! 내 붉은 콩주머니 자리에 앉아 있던 돌이니, 닻줄 묶듯 단단히 챙겨 두고 기다리겠소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "배덕삼이 넉살 좋게 웃으며 가슴을 두드린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "호탕하게 웃으며 자기 가슴을 두드리는 뱃사공 배덕삼의 모습"
+        },
+        "scene_desc": "보광사 앞마당, 배덕삼의 호탕한 웃음소리가 저녁 공기에 번진다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "어디에 두시든 진짜 정체는 이 돌 하나만 봐선 모르오. 마전역을 지나 연천 상류 강가의 붉은 흙벼랑 밑에 가 보시오! 거기 박힌 비슷한 돌들을 직접 보면 누가 깬 돌인지 풀릴 것이오.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "조돌쇠가 북동쪽 연천 강가 방향을 손으로 짚으며 단서를 전한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "북동쪽 연천 강가 방면을 손으로 가리키며 단서를 일러 주는 석수 조돌쇠"
+        },
+        "scene_desc": "고령산 산마루 너머로 임진강 상류 연천 방면의 저녁 구름이 붉게 물든다.",
+        "glossary_refs": []
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "연천 강가 붉은 흙벼랑에 가서 직접 확인해야겠네요. 떠나기 전에 이 돌을 보광사에 맡길지, 배덕삼 사공 집에 둘지부터 정할게요.",
+        "hero_variants": {
+         "merchant": "연천 강가까지 다녀오는 사이 이 돌이 또 소문거리가 되면 곤란하지요. 절과 사공 댁 가운데 어디가 덜 부담스럽고 안전할지 따져 보겠습니다.",
+         "eosa": "연천 강가의 흙벼랑을 살피기 전에 이 물건의 보관처부터 분명히 해야 하오. 원찰의 도리와 사공의 사정을 두루 헤아려 정하겠소.",
+         "dosa": "연천 강가 붉은 흙벼랑에 이런 돌이 여럿 박혀 있다니, 당장 달려가 보고 싶구먼! 그전에 이 묵직한 돌을 절에 맡길지 사공 집에 둘지부터 정해 두세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "보광사에 맡길지, 배덕삼 사공의 집에 둘지 결정할 때다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "노을빛이 드리운 보광사 대웅보전 앞에서 돌을 어디에 맡길지 고심하는 주인공"
+        },
+        "scene_desc": "해 질 녘 보광사 대웅보전 앞마당, 혜명 스님과 배덕삼, 조돌쇠가 주인공의 결정을 기다린다.",
+        "glossary_refs": []
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "temple_eosa_record",
+       "text": "〔유가 계통 · 어사 / 유 지식 2 / 유가 동료〕 출처와 모양을 적은 문서를 붙여 원찰 예법에 맞게 보광사 서고에 맡긴다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_eosa"
+         },
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_gn1_a",
+         "fl_gn1_2"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "yu": 30,
+         "bul": 15
+        },
+        "give": {
+         "mat_songyeon": 1
+        },
+        "note": "출처와 생김새를 문서로 남겨 벼락 도끼돌을 보광사 서고에 맡겼다. 이제 마전역을 지나 연천 상류 강가의 붉은 흙벼랑을 찾을 차례다."
+       }
+      },
+      {
+       "id": "temple_bul_dosa",
+       "text": "〔불교·선도 계통 · 도사 / 불·선 지식 2 / 불·선 동료〕 동종의 맑은 울림이 닿는 보광사에 돌을 맡겨 헛소문을 잠재운다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_dosa"
+         },
+         {
+          "knowledge": {
+           "bul": 2
+          }
+         },
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "kin": [
+           "bul",
+           "seon"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_gn1_a",
+         "fl_gn1_2"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "bul": 30,
+         "seon": 15
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        },
+        "note": "숭정 7년명 동종이 울리는 보광사에 벼락 도끼돌을 맡겨 헛소문을 잠재웠다. 이제 마전역을 지나 연천 상류 강가의 붉은 흙벼랑을 찾을 차례다."
+       }
+      },
+      {
+       "id": "temple_merchant_pact",
+       "text": "〔상업 계통 · 상인 / 상 지식 2 / 상업 동료〕 대웅보전 축대 보수 시주를 보태기로 약조하고, 헛소문이 퍼지지 않게 절에 돌을 맡긴다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_merchant"
+         },
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_gn1_a",
+         "fl_gn1_2"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "sang": 25,
+         "bul": 15
+        },
+        "give": {
+         "mat_mulberry": 2
+        },
+        "note": "대웅보전 축대 보수를 돕기로 약조하고 벼락 도끼돌을 보광사에 맡겼다. 이제 마전역을 지나 연천 상류 강가의 붉은 흙벼랑을 찾을 차례다."
+       }
+      },
+      {
+       "id": "boatman_sa_gong",
+       "text": "〔관찰·제작 계통 · 사·공 지식 2 / 사·공 동료〕 조돌쇠와 돌의 깨진 결을 본떠 기록하고, 원찰 부담을 덜어 배덕삼 사공 집에 둔다",
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "sa",
+           "gong"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_gn1_b",
+         "fl_gn1_2"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "sa": 25,
+         "gong": 20
+        },
+        "give": {
+         "sp_paju_jangdan_kong": 1
+        },
+        "note": "조돌쇠와 돌의 깨진 결을 기록해 둔 뒤, 원찰의 부담을 덜어 배덕삼 사공 집에 돌을 두었다. 이제 마전역을 지나 연천 상류 강가로 향할 차례다."
+       }
+      },
+      {
+       "id": "boatman_default",
+       "text": "원찰에 폐를 끼치지 않도록 배덕삼 사공 집에 돌을 맡겨 두고 연천 강가로 향한다",
+       "effects": {
+        "flag": [
+         "fl_gn1_b",
+         "fl_gn1_2"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 15,
+        "knowledge_xp": {
+         "sa": 20
+        },
+        "note": "보광사에 폐를 끼치지 않기 위해 배덕삼 사공 집에 벼락 도끼돌을 맡겨 두고 연천 상류 강가로 향하기로 했다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "원주 스님 혜명이 저녁 타종을 마친 뒤 조돌쇠에게 연천 강가 소문을 적어 두고, 벼락 도끼돌은 배덕삼 사공이 집으로 챙겨 내려갔다."
+   },
+   "codex": "파주 고령산 기슭에 통일신라 도선국사가 세우고 조선 영조 때 생모 숙빈 최씨의 원찰로 크게 다시 일으킨 사찰. 웅장한 대웅보전과 숭정 7년명 동종이 전한다.",
+   "reward": {
+    "item": "rec_her_026",
+    "knowledge_xp": {
+     "bul": 25,
+     "sa": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_n230",
+   "name": "연천 붉은 벼랑과 옛사람의 도끼돌",
+   "lore": "역사",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_01",
+    "req_flag": "fl_gn1_2"
+   },
+   "stages": [
+    {
+     "node": "ND_01_STATION_MAJEONYEOK",
+     "action": "talk",
+     "who": "npc:traveler:석수 조돌쇠",
+     "text": "마전역 어귀에서 다시 만난 조돌쇠와 배덕삼에게, 도굴패가 연천 임진강 상류 붉은 흙벼랑을 파헤치러 갔다는 소식을 듣는다.",
+     "scene_desc": "임진강 상류로 이어지는 마전역 마당 어귀, 강안개가 옅게 깔린 길목에서 배덕삼과 조돌쇠가 마주 서서 실랑이를 벌이고 있다.",
+     "dialogue": {
+      "bg": "ND_01_STATION_MAJEONYEOK",
+      "cast": [
+       "hero",
+       "npc:traveler:석수 조돌쇠",
+       "npc:fisher:뱃사공 배덕삼"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "마전역 마당 어귀에서 익숙한 목소리가 쩌렁쩌렁 울렸다. 뱃사공 배덕삼과 흙묻은 소매의 석수 조돌쇠가 서로 손가락질을 하며 실랑이를 벌이고 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "말을 매어 둔 마전역 울타리 너머로 두 사람이 주인공을 알아본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "임진강 상류 마전역 앞마당에서 뱃사공 배덕삼과 석수 조돌쇠가 티격태격하다 주인공을 보고 반가워하는 장면"
+        },
+        "scene_desc": "마전역 역참 마당, 말구유 곁에서 두 사람이 땀을 뻘뻘 흘리며 서 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "어이, 길손 양반 마침 잘 왔소! 보광사 혜명 스님께 첫 벼락 도끼돌을 고이 맡기고 내려왔더니, 이 석수 양반이 며칠 새 또 일을 저질렀소!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "배덕삼이 허리에 손을 얹고 조돌쇠를 못마땅하게 노려본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "배덕삼이 억울하다는 듯 팔을 저으며 옆에 선 조돌쇠를 타박하는 모습"
+        },
+        "scene_desc": "마전역 어귀, 배덕삼이 목소리를 높이며 조돌쇠의 어깨를 툭 친다.",
+        "req": {
+         "flag": "fl_gn1_a"
+        }
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "아, 나도 돌이 절에 들어갔으니 이제 잠잠해지리라 여겼소! 주막에서 연천 붉은 벼랑 이야기를 한마디 흘렸다가 이렇게 번질 줄 누가 알았겠소!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "조돌쇠가 굳은살 박인 손으로 뒷목을 긁적이며 발을 동동 구른다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "당황한 석수 조돌쇠가 굳은살 박인 손으로 뒷목을 긁적이며 변명하는 장면"
+        },
+        "scene_desc": "마전역 울타리 앞, 조돌쇠가 억울한 얼굴로 고개를 젓는다.",
+        "req": {
+         "flag": "fl_gn1_a"
+        }
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "어이, 길손 양반 마침 잘 왔소! 내 집 시렁에 첫 벼락 도끼돌을 모셔 두었더니 마누라가 번개 탈 난다고 성화라 끝장을 보러 왔는데, 이 석수 양반이 일을 더 키웠소!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "배덕삼이 혀를 차며 이웃들이 담 너머로 기웃거리던 일을 투덜거린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "배덕삼이 난감한 얼굴로 집안 사정을 투덜거리며 조돌쇠를 가리키는 장면"
+        },
+        "scene_desc": "마전역 어귀, 배덕삼이 한숨을 내쉬며 조돌쇠를 흘겨본다.",
+        "req": {
+         "flag": "fl_gn1_b"
+        }
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "아이고, 그 돌은 댁 시렁 위에서 탈 낼 물건이 아니라니까 그러오! 그보다 내가 주막에서 연천 붉은 벼랑 이야기를 흘렸다가 더 큰 사달이 났구려!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "조돌쇠가 굳은살 박인 손으로 이마를 짚으며 한숨을 쉰다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "석수 조돌쇠가 이마를 짚고 다급한 표정으로 사정을 털어놓는 모습"
+        },
+        "scene_desc": "마전역 울타리 앞, 조돌쇠가 안절부절못하며 목소리를 낮춘다.",
+        "req": {
+         "flag": "fl_gn1_b"
+        }
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "오늘 아침 산삼 도굴패 패거리가 곡괭이랑 자루를 메고 마전역을 지나갔소. 연천 임진강 상류 붉은 흙벼랑에 벼락돌이 박혔다는 소문을 듣고 파헤치러 간 거요!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "조돌쇠가 북쪽 연천 방면 강줄기를 다급하게 손가락으로 짚는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "조돌쇠가 북동쪽 연천 상류 방향을 가리키며 도굴패가 지나갔다고 전하는 장면"
+        },
+        "scene_desc": "마전역 북쪽 길목, 임진강 상류로 이어지는 좁은 흙길이 굽이쳐 있다."
+       },
+       {
+        "line_id": "ln_07",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "저놈들이 비에 무른 강변 벼랑을 마구 헐어 내면 붉은 흙이 강물로 쏟아져 뱃길도 길목도 막히오. 게다가 돌을 벼락 부적이라 속여 팔아먹을 속셈이 분명하구려!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "ferry_water",
+         "anim": "strike_pose",
+         "follow_up": "배덕삼이 소매를 걷어붙이며 임진강 상류를 매섭게 바라본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "소매를 걷어붙인 뱃사공 배덕삼이 임진강 상류 쪽을 노려보는 모습"
+        },
+        "scene_desc": "마전역 언덕 아래로 임진강 상류 물결이 짙은 빛을 띠며 흐른다."
+       },
+       {
+        "line_id": "ln_08",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "그 돌은 벼락이 깨뜨린 게 아니오, 돌결을 만져 본 내 손끝이 아오! 우선 연천으로 올라가 강바람에 안 꺼질 기름 등롱부터 챙겨 벼랑으로 달려갑시다!",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "nod",
+         "follow_up": "붉은 흙벼랑 밑은 그늘지고 강바람이 세서 관솔불이 자꾸 꺼진다고 덧붙인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "석수 조돌쇠가 주먹을 쥐며 연천 장터로 서둘러 출발하자고 재촉하는 장면"
+        },
+        "scene_desc": "마전역 마당, 강바람이 흙먼지를 일으키며 연천 쪽으로 불어 간다."
+       },
+       {
+        "line_id": "ln_09",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "도굴패가 벼랑을 무너뜨리기 전에 막아야겠네요. 연천에서 채비를 갖춘 뒤 곧장 붉은 흙벼랑으로 올라갈게요.",
+        "hero_variants": {
+         "merchant": "가짜 벼락돌로 장터 사람들을 속이려 하다니 그냥 둘 수 없지요. 연천에 들러 기름 등롱부터 챙긴 뒤 벼랑으로 올라가겠습니다.",
+         "eosa": "무단으로 강변 벼랑을 파헤쳐 뱃길까지 위태롭게 만들다니 용서할 수 없소. 연천에서 채비를 갖춰 당장 붉은 흙벼랑으로 향하겠소.",
+         "dosa": "하하, 벼락돌 장사꾼이라니 참 별난 꾼들이 다 있구먼! 연천에서 기름 등롱 하나 꿰차고 올라가 그 돌결이 뭔지 구경 좀 해 봅시다."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "조돌쇠와 배덕삼을 따라 임진강 상류 연천으로 발걸음을 재촉한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 조돌쇠·배덕삼과 함께 연천 방면 강변 길로 나서는 모습"
+        },
+        "scene_desc": "마전역에서 연천으로 이어지는 강변 오솔길에 낮구름이 드리운다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TOWN_YEONCHEON",
+     "action": "deliver",
+     "item": "item_oil_lantern",
+     "qty": 1,
+     "who": "npc:traveler:석수 조돌쇠",
+     "text": "연천 장터 들머리에서 강바람에 꺼지지 않는 기름 등롱 1개를 조돌쇠에게 건네 붉은 흙벼랑에 오를 채비를 마친다.",
+     "scene_desc": "연천 읍내 5일장 들머리, 장꾼들이 수군거리는 가운데 조돌쇠와 배덕삼이 빈손으로 발을 구르고 있다.",
+     "dialogue": {
+      "bg": "ND_01_TOWN_YEONCHEON",
+      "cast": [
+       "hero",
+       "npc:traveler:석수 조돌쇠",
+       "npc:fisher:뱃사공 배덕삼"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "연천 나루꾼한테 물으니 소금 밀수꾼 거룻배 한 척이 아까 상류 물굽이로 올라갔다오! 도굴패랑 짜고 돌을 배에 실어 나를 셈이오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "ferry_water",
+         "anim": "gasp",
+         "follow_up": "배덕삼이 강 건너 붉은 흙벼랑 방향을 눈여겨본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "연천 장터 어귀에서 배덕삼이 상류 물굽이 쪽을 가리키며 급한 소식을 전하는 장면"
+        },
+        "scene_desc": "연천 5일장 어귀, 저물녘 강바람에 난전 천막이 펄럭인다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "아, 큰일이오! 장터 잡화점을 다 뒤졌는데 저놈들이 관솔이랑 기름을 싹 쓸어 가 버렸구려. 바람 막아 줄 기름 등롱 하나 없이 벼랑 밑 그늘에 들어가면 돌결을 도통 못 살피오.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "조돌쇠가 빈 짚망태를 흔들며 안타깝게 한숨을 내쉰다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "빈 짚망태를 든 석수 조돌쇠가 장터 앞에서 난감해하는 모습"
+        },
+        "scene_desc": "연천 장터 귀퉁이, 팔릴 만한 등불 자리가 텅 비어 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바람에 꺼지지 않는 기름 등롱을 마련해 드릴게요. 가까운 큰 고을 장터나 공방에서 챙겨 곧바로 가져오겠습니다.",
+        "hero_variants": {
+         "merchant": "장터에 기름이 동났다면 제가 따로 구해 오지요. 개성부나 강화유수부 장터와 공방을 살피면 튼튼한 기름 등롱을 꼭 마련할 수 있어요.",
+         "eosa": "어둑한 벼랑을 제대로 살피려면 밝고 흔들림 없는 불빛이 필수요. 가까운 장터나 공방에서 기름 등롱을 구해 지체 없이 돌아오겠소.",
+         "dosa": "강바람에 휙 꺼지는 관솔불로는 어림도 없지. 바람도 못 건드리는 기름 등롱 하나 척 구해 올 테니 잠시만 기다리시오!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "기름 등롱은 개성부·강화유수부 장터나 인근 5일장에서 사거나, 공방에서 들기름·유지·대나무로 만들 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 기름 등롱을 구해 오겠다고 말하며 행장을 살피는 모습"
+        },
+        "scene_desc": "연천 읍내 들머리, 해가 기울며 강가 쪽으로 서늘한 바람이 분다."
+       }
+      ]
+     },
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "여기 기름 등롱을 가져왔어요. 들기름 먹인 종이가 팽팽해서 강바람에도 불빛이 흔들리지 않을 거예요.",
+        "hero_variants": {
+         "merchant": "들기름이 고루 배고 대나무 살도 짱짱한 기름 등롱으로 골라 왔어요. 벼랑 바람 앞에서도 오래 버틸 겁니다.",
+         "eosa": "약속한 기름 등롱을 가져왔소. 이제 어둠을 핑계로 진실을 놓칠 일은 없으니 곧장 벼랑으로 올라갑시다.",
+         "dosa": "자, 바람도 혀를 내두를 기름 등롱 대령이오! 등불 하나 얻었으니 이제 붉은 벼랑 구경하러 슬슬 올라가 보세."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "반듯하게 짠 기름 등롱을 조돌쇠 손에 건넨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 기름 먹인 종이를 바른 등롱을 조돌쇠에게 건네는 장면"
+        },
+        "scene_desc": "연천 장터 앞, 등롱의 기름종이가 늦은 오후 햇살에 은은히 비친다."
+       }
+      ],
+      "on_complete": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "어이쿠, 참 튼튼한 등롱이구려! 이만하면 어둑한 벼랑 밑에서도 돌결 하나 놓치지 않겠소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "quest_done",
+         "anim": "nod",
+         "follow_up": "조돌쇠가 등롱 심지와 손잡이를 꼼꼼히 살피고 허리춤에 챈다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "기름 등롱을 받아 들고 환하게 웃는 석수 조돌쇠의 모습"
+        },
+        "scene_desc": "연천 읍내 어귀, 조돌쇠가 먹과 한지 꾸러미까지 마저 동여맨다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "채비 끝났으면 지체할 새 없소! 상류 물굽이 붉은 흙벼랑으로 당장 뛰어갑시다!",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "strike_pose",
+         "follow_up": "배덕삼이 상류 강변 붉은 흙벼랑으로 앞장서 달려간다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "배덕삼이 앞장서서 연천 상류 강변 길로 뛰어가는 모습"
+        },
+        "scene_desc": "연천 북쪽 강변 길, 멀리 붉은빛이 감도는 높은 흙벼랑이 보인다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_SCENIC_YEONCHEONJEONGOKRIASYULRIANHYEONGJUMEOKDOKKI",
+     "action": "battle",
+     "waves": [
+      [
+       "en_ginseng_poacher",
+       "en_bandit_axe"
+      ],
+      [
+       "en_ginseng_poacher_deep",
+       "en_salt_smuggler"
+      ]
+     ],
+     "who": "enemy:en_ginseng_poacher_deep",
+     "text": "연천 임진강 상류 붉은 흙벼랑을 곡괭이로 파헤치며 깎인 돌을 자루에 담던 도굴패와 밀수꾼을 물리친다.",
+     "scene_desc": "검은 바위 위로 붉은 찰흙 벼랑이 가파르게 솟은 임진강 상류 물굽이. 벼랑 아래에서 거친 사내들이 곡괭이를 휘두르며 돌을 캐고 있다.",
+     "dialogue": {
+      "bg": "ND_01_SCENIC_YEONCHEONJEONGOKRIASYULRIANHYEONGJUMEOKDOKKI",
+      "cast": [
+       "hero",
+       "npc:traveler:석수 조돌쇠",
+       "npc:fisher:뱃사공 배덕삼",
+       "enemy:en_ginseng_poacher_deep",
+       "enemy:en_salt_smuggler"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "임진강 상류 물굽이를 돌아서자 붉은 찰흙이 두껍게 층을 이룬 벼랑이 나타났다. 그 아래에서 거친 사내들이 곡괭이를 내리찍으며 흙벽에 박힌 깎인 돌들을 삼베 자루에 쑤셔 넣고 있었다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "gasp",
+         "follow_up": "곡괭이질마다 마른 붉은 흙덩이가 후드득 강변으로 쏟아져 내린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "임진강 상류 붉은 흙벼랑 아래에서 곡괭이를 든 도굴패와 강가에 거룻배를 댄 밀수꾼이 돌을 캐내는 긴박한 장면"
+        },
+        "scene_desc": "연천 임진강 상류 붉은 흙벼랑 아래, 흙먼지와 강안개가 어지럽게 뒤섞인다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "이 미련한 양반들아, 당장 곡괭이 내려놓으시오! 비 먹은 붉은 흙벼랑을 그렇게 쑤시면 돌도 사람도 한꺼번에 묻히오!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_drum_hit",
+         "anim": "strike_pose",
+         "follow_up": "조돌쇠가 부서진 흙더미를 가리키며 목청껏 소리친다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "석수 조돌쇠가 무너지는 붉은 흙벽을 가리키며 도굴패에게 호통치는 모습"
+        },
+        "scene_desc": "붉은 흙벼랑 밑, 조돌쇠가 깨져 나간 흙덩이 앞에 멈춰 선다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "쯧, 저 강가에 댄 거룻배 좀 보소! 문산 밑에서 몰래 소금 나르던 밀수꾼 배 아니오! 이젠 벼랑 돌까지 훔쳐 실으려 드는구려!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "ferry_water",
+         "anim": "shake_head",
+         "follow_up": "배덕삼이 강가에 매어 둔 낮은 거룻배와 돌 자루를 손가락으로 짚는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "강변에 댄 밀수꾼 거룻배와 묵직한 삼베 자루를 가리키며 분노하는 배덕삼"
+        },
+        "scene_desc": "붉은 흙벼랑 아래 강기슭, 돌 자루 두 개가 뱃머리에 실려 있다."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_ginseng_poacher_deep",
+        "role_type": "boss",
+        "text": "시끄럽다! 벼락 맞은 도끼돌 한 점이면 개성 장터에서 열 냥은 거뜬히 받는다! 먼저 캔 놈이 임자니 방해 말고 꺼져라!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_bandit_taunt",
+         "anim": "strike_pose",
+         "follow_up": "도굴패 우두머리가 흙 묻은 곡괭이를 치켜들며 달려든다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "붉은 흙먼지 속에서 곡괭이를 치켜들고 위협하는 산삼 도굴패 우두머리"
+        },
+        "scene_desc": "붉은 흙벼랑 앞 좁은 자갈밭, 도굴패가 길을 에워싼다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "enemy:en_salt_smuggler",
+        "role_type": "boss",
+        "text": "배에 자루만 마저 실으면 끝이다! 괜히 코 들이밀다 강물에 처박히기 전에 물러나라!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "밀수꾼이 삿대와 단도를 쥐고 뱃머리에서 뛰어내린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "거룻배에서 뛰어내려 삿대와 칼을 겨누는 소금 밀수꾼"
+        },
+        "scene_desc": "강변 자갈밭, 물보라가 튀며 싸움이 시작되려 한다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무너질 벼랑을 파헤치고 거짓 소문으로 장사하려 하다니, 당장 멈추세요!",
+        "hero_variants": {
+         "merchant": "남의 두려움을 틈타 돌멩이를 열 냥씩 속여 팔다니, 장사치 이름을 더럽히는 짓이에요. 어서 곡괭이 놓으세요!",
+         "eosa": "강변 벼랑을 헐고 밀수선으로 장물을 실어 나르다니 중죄로다! 꼼짝 말고 관아의 법을 받으라!",
+         "dosa": "어허, 벼락도끼라 우기며 남의 벼랑을 쑤셔 대다니 벼락 맞을 놈들은 너희로군! 훈수 맛부터 보고 가거라!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_sword_clash",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 붉은 흙벼랑 앞을 막아서며 도굴패와 맞선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "붉은 흙벼랑을 등지고 도굴패와 밀수꾼에게 맞서는 주인공의 모습"
+        },
+        "scene_desc": "임진강 상류 붉은 흙벼랑 아래, 강바람 속에 긴장감이 팽팽하다."
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_ginseng_poacher_deep",
+        "role_type": "boss",
+        "text": "크윽, 돌 몇 덩이 캐려다 뼈만 상하겠군! 자루고 곡괭이고 다 버리고 튀어라!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "shake_head",
+         "follow_up": "도굴패가 곡괭이를 내팽개치고 강변 수풀로 달아난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "도굴패가 자루를 버리고 강변 풀숲으로 허둥지둥 달아나는 장면"
+        },
+        "scene_desc": "붉은 흙벼랑 아래, 흩어진 곡괭이와 삼베 자루만 남는다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "enemy:en_salt_smuggler",
+        "role_type": "boss",
+        "text": "낭패로군, 닻줄 끊고 배부터 밀어라! 여긴 틀렸다!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "ferry_water",
+         "anim": "gasp",
+         "follow_up": "밀수꾼이 빈 거룻배를 밀어 물살을 타고 황급히 내려간다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "밀수꾼이 빈 거룻배를 서둘러 저어 강 아래로 도망치는 모습"
+        },
+        "scene_desc": "임진강 물결 위로 빈 거룻배가 어지럽게 멀어져 간다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "허허, 꽁무니 빼며 노 젓는 꼴 보소! 제 물길도 아닌 데서 설쳐 대더니 꼴좋구려!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "배덕삼이 강물에 떠내려가는 밀수선을 보며 껄껄 웃는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "도망치는 밀수꾼 배를 보며 허리에 손을 얹고 웃는 뱃사공 배덕삼"
+        },
+        "scene_desc": "붉은 흙벼랑 강변, 소란이 잦아들며 다시 물소리만 들린다."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "도굴패의 기세가 거세네요. 연천 주막에서 숨을 고르고 채비를 다듬어 다시 올라올게요.",
+        "hero_variants": {
+         "merchant": "곡괭이를 들고 달려드니 만만치 않네요. 연천 주막에서 약과 먹거리를 챙긴 뒤 다시 맞서겠습니다.",
+         "eosa": "적의 수가 예상보다 거칠었소. 연천에서 전열을 가다듬고 다시 올라와 기필코 제압하겠소.",
+         "dosa": "어이쿠, 땅 파던 놈들이라 팔힘이 꽤 세구먼! 주막에서 국밥 한 그릇 비우고 와서 단숨에 몰아내 주지."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "연천으로 물러나 숨을 돌린 뒤 다시 도전할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 강변 길목에서 한 걸음 물러나 재정비를 다짐하는 모습"
+        },
+        "scene_desc": "붉은 흙벼랑 어귀, 서늘한 강바람이 불어온다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_SCENIC_YEONCHEONJEONGOKRIASYULRIANHYEONGJUMEOKDOKKI",
+     "action": "minigame",
+     "minigame": "mg_takbon",
+     "who": "npc:traveler:석수 조돌쇠",
+     "text": "기름 등롱 불빛 아래 붉은 흙벼랑에서 나온 도끼돌의 양면 타격 결을 먹으로 탁본해 사람 손의 흔적을 확인한다.",
+     "scene_desc": "해 질 녘 연천 임진강 상류 붉은 흙벼랑 아래, 기름 등롱의 따뜻한 불빛이 붉은 흙벽과 깎인 돌들의 거친 결을 환히 비춘다.",
+     "dialogue": {
+      "bg": "ND_01_SCENIC_YEONCHEONJEONGOKRIASYULRIANHYEONGJUMEOKDOKKI",
+      "cast": [
+       "hero",
+       "npc:traveler:석수 조돌쇠",
+       "npc:fisher:뱃사공 배덕삼"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "도굴패가 달아난 벼랑 아래로 어스름과 찬 강바람이 몰려들었다. 조돌쇠가 연천에서 건네받은 기름 등롱에 불을 밝히자, 패인 붉은 흙벽에 박힌 크고 작은 깎인 돌 여럿이 모습을 드러냈다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "camp_fire",
+         "anim": "gasp",
+         "follow_up": "강바람에도 흔들리지 않는 등롱 불빛이 붉은 흙 속 돌들을 환히 비춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "기름 등롱 불빛 아래 붉은 찰흙 벼랑에 반쯤 박힌 주먹만 한 깎인 돌들이 드러난 신비로운 저녁 풍경"
+        },
+        "scene_desc": "연천 붉은 흙벼랑 아래, 기름 등롱 빛이 붉은 흙벽에 길게 드리운다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "세상에, 똑 닮은 도끼돌이 한 벼랑에 이렇게 여럿 박혀 있구려. 설마 옛날에 벼락이 여기로만 열 번 스무 번 내리쳤단 말이오?",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "gasp",
+         "follow_up": "배덕삼이 도굴패가 버리고 간 자루에서 흙 묻은 돌 하나를 꺼내 눈을 껌벅인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "배덕삼이 흙 묻은 깎인 돌을 손에 들고 놀란 눈으로 흙벽을 번갈아 보는 모습"
+        },
+        "scene_desc": "붉은 흙벼랑 밑, 자루에서 굴러 나온 깎인 돌들이 등불 아래 놓여 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "물에 굴러 깎인 강돌은 사방이 둥글고, 벼락 맞아 터진 바위는 금이 제멋대로요. 이 돌 좀 보시오—양쪽 면을 번갈아 쳐서 끝을 뾰족하게 모으고, 손에 쥐는 밑동은 둥글게 남겨 두었소!",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "strike_pose",
+         "follow_up": "조돌쇠가 엄지손가락으로 돌 양면의 날카로운 깨짐 자국을 따라 짚는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "석수 조돌쇠가 등롱 빛 가까이 돌을 들어 올리며 양면의 깨진 결을 손가락으로 가리키는 장면"
+        },
+        "scene_desc": "붉은 흙벼랑 앞 너른 바위, 조돌쇠가 가장 온전한 도끼돌의 흙을 솔로 털어 낸다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "말로만 해서는 사공 양반이 안 믿을 테니, 종이를 얹어 먹으로 결을 떠 보십시다. 등롱은 내가 바짝 들어 비출 테니, 길손께서 솜씨를 발휘해 주시오!",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "조돌쇠가 품에서 한지와 먹방망이를 꺼내 평평한 바위 위에 펼쳐 놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "조돌쇠가 기름 등롱을 바짝 들고 바위 위 도끼돌에 한지를 얹어 준비하는 장면"
+        },
+        "scene_desc": "붉은 흙벼랑 앞 바위, 기름 등롱 불빛이 한지와 먹방망이를 밝힌다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "기름 등롱 불빛에 비친 돌결이 번지지 않게, 종이를 꼭 눌러 차분히 먹방망이를 두드려 볼게요.",
+        "hero_variants": {
+         "merchant": "먹물이 번지면 귀한 종이도 아깝고 결도 흐려지지요. 손끝에 힘을 고르게 나눠 또렷하게 떠 보겠습니다.",
+         "eosa": "헛소문을 잠재우려면 눈으로 확인할 분명한 기록이 필요하오. 숨을 고르고 돌의 깨진 면을 한 치 오차 없이 떠내겠소.",
+         "dosa": "돌 속에 숨은 옛 손자국을 먹물로 불러내는 솜씨 겨루기로군! 어디 신명 나게 두드려 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "깎인 돌 위에 한지를 밀착시키고 먹방망이로 고르게 두드릴 준비를 한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "등롱 불빛 아래 주인공이 도끼돌 위에 한지를 얹고 먹방망이를 잡는 모습"
+        },
+        "scene_desc": "붉은 흙벼랑 앞 바위, 임진강 물소리가 차분히 깔린다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "보시오, 배 사공! 종이 위에 찍힌 저 어긋물려 꺾인 날 좀 보시오! 저게 사람 손이 돌로 돌을 때려 낸 자국이 아니면 무엇이겠소!",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "strike_pose",
+         "follow_up": "조돌쇠가 먹빛 선명한 탁본 종이를 등롱 불빛에 바짝 비추어 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "양면 타격 결이 먹빛으로 선명히 찍힌 한지 탁본을 들어 올리며 기뻐하는 조돌쇠"
+        },
+        "scene_desc": "등롱 빛 아래 탁본 종이의 양면 날 자국이 또렷이 드러난다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "정말이네요! 양쪽 날이 맞물리게 쳐 낸 자국이 또렷이 찍혔어요. 우연히 깨진 돌이 아니에요!",
+        "hero_variants": {
+         "merchant": "종이 위로 솟아오른 결을 보니 저도 알겠어요. 솜씨 좋은 장인이 쓰기 편하게 손잡이까지 맞춰 깬 물건이네요.",
+         "eosa": "양쪽 면의 깨진 자국이 이토록 고르니 의심할 여지가 없소. 벼락돌 소문은 완전히 거짓으로 밝혀졌구려.",
+         "dosa": "허허, 번개 신령이 돌을 이리 얌전히 깎아 놓았을 리가 없지! 쇠칼도 없던 시절 옛사람 손재주가 참 대단하구먼!"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "nod",
+         "follow_up": "세 사람 사이에 잠시 놀라움과 묵직한 정적이 감돈다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "먹빛 탁본과 도끼돌을 번갈아 보며 감탄하는 주인공의 모습"
+        },
+        "scene_desc": "붉은 흙벼랑 아래, 강물 너머로 저녁 별빛이 하나둘 돋아난다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "아이고, 강바람에 종이 끝이 들썩였구려. 내가 등롱 옆에서 종이 모서리를 꽉 눌러 잡을 테니 숨 고르고 다시 떠 보시오!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "조돌쇠가 돌멩이로 종이 귀퉁이를 눌러 바람을 막아 준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "강바람에 날린 한지 모서리를 조돌쇠가 손으로 꾹 눌러 잡아 주는 모습"
+        },
+        "scene_desc": "붉은 흙벼랑 앞 바위, 바람이 잠시 잦아들길 기다린다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_SCENIC_YEONCHEONJEONGOKRIASYULRIANHYEONGJUMEOKDOKKI",
+     "action": "choice",
+     "who": "npc:fisher:뱃사공 배덕삼",
+     "text": "붉은 흙벼랑에서 먼 옛사람의 손자취를 손으로 느낀 뒤, 이곳의 돌과 탁본을 어떻게 갈무리할지 고른다.",
+     "scene_desc": "어스름이 깔린 연천 임진강 상류 붉은 흙벼랑 앞, 기름 등롱 불빛을 에워싸고 세 사람이 깎인 도끼돌을 번갈아 쥐어 본다.",
+     "dialogue": {
+      "bg": "ND_01_SCENIC_YEONCHEONJEONGOKRIASYULRIANHYEONGJUMEOKDOKKI",
+      "cast": [
+       "hero",
+       "npc:traveler:석수 조돌쇠",
+       "npc:fisher:뱃사공 배덕삼"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "탁본 종이 위로 양면을 번갈아 깨뜨려 날을 세운 자국이 또렷이 드러났다. 배덕삼이 조심스레 깎인 돌을 받아 들어 제 거친 손바닥에 올려 보았다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "배덕삼의 굳은살 박인 손아귀 안으로 돌의 둥근 밑동이 꼭 들어맞는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "거친 뱃사공 배덕삼의 손바닥 안에 둥근 밑동이 꼭 맞게 쥐어진 주먹도끼와 따뜻한 등롱 불빛"
+        },
+        "scene_desc": "붉은 흙벼랑 앞 바위, 배덕삼이 말없이 돌을 쥐었다 폈다 해 본다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "…허, 이 묵직한 밑동이 내 손아귀에 딱 감기는구려. 쇠 정 자국도 없고 글자 한 자 없는데, 분명 누군가 쥐고 쓰던 연장 맞소!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "늘 큰소리치던 배덕삼이 모처럼 목소리를 낮추고 돌을 매만진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "놀라움과 경외가 섞인 표정으로 손안의 도끼돌을 내려다보는 배덕삼"
+        },
+        "scene_desc": "붉은 흙벼랑 아래, 배덕삼이 등불에 돌의 뾰족한 끝을 천천히 돌려 본다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "그렇소! 쇠도 붓도 없던 아득한 옛적에, 우리랑 똑같은 손크기를 가진 누군가가 돌로 돌을 깨어 빚은 거요. 누구 것인지는 끝내 알 길 없어도 손끝이 기억하구려.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "조돌쇠가 붉은 흙벽에 아직 박혀 있는 다른 돌들을 조심스레 바라본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "석수 조돌쇠가 경건하면서도 잔잔한 미소로 붉은 흙벽에 박힌 돌들을 바라보는 장면"
+        },
+        "scene_desc": "연천 붉은 흙벼랑, 강바람이 잠잠해지며 강물 소리가 고요히 흐른다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "보광사 혜명 스님께 맡겨 둔 첫 도끼돌도 여기 벼랑 돌들과 한 가지 솜씨구려. 이 탁본을 보여 드리면 스님도 원찰에 벼락돌 소문이 돌까 염려하시던 마음을 놓으시겠소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "조돌쇠가 고령산 보광사 쪽 남서 하늘을 돌아본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "조돌쇠가 탁본을 조심스레 말며 고령산 보광사 방향을 바라보는 장면"
+        },
+        "scene_desc": "붉은 흙벼랑 앞, 조돌쇠가 안도하는 표정으로 숨을 돌린다.",
+        "req": {
+         "flag": "fl_gn1_a"
+        }
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "허허, 보광사 법당 곁에 둔 그 돌이 번개 탈이 아니라 옛사람 연장이라니 스님도 놀라시겠구려. 애초에 절에 맡겨 두길 잘했소.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "배덕삼이 껄껄 웃으며 조돌쇠의 어깨를 두드린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "배덕삼이 호탕하게 웃으며 조돌쇠의 어깨를 두드리는 모습"
+        },
+        "scene_desc": "붉은 흙벼랑 강변, 두 사람의 표정에서 묵은 근심이 씻긴다.",
+        "req": {
+         "flag": "fl_gn1_a"
+        }
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:fisher:뱃사공 배덕삼",
+        "role_type": "npc",
+        "text": "허허, 집에 돌아가면 시렁 위 첫 도끼돌을 두고 마누라한테 큰소리 좀 쳐야겠소! 번개 탈 날 돌이 아니라 까마득한 옛사람 손때 묻은 연장이라고 말이오!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "strike_pose",
+         "follow_up": "배덕삼이 후련한 웃음을 터뜨리며 문산포구 쪽 강 하류를 바라본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "후련하게 웃으며 문산포구 쪽 강 하류를 바라보는 뱃사공 배덕삼"
+        },
+        "scene_desc": "붉은 흙벼랑 강변, 배덕삼이 등롱 불빛 아래 환하게 웃는다.",
+        "req": {
+         "flag": "fl_gn1_b"
+        }
+       },
+       {
+        "line_id": "ln_07",
+        "who": "npc:traveler:석수 조돌쇠",
+        "role_type": "npc",
+        "text": "댁 시렁에 누워 있는 그 돌이 여기 붉은 벼랑 식구였구려! 이 탁본이랑 나란히 놓아 두면 포구 뱃사람들도 더는 헛소문에 안 떨겠소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "조돌쇠가 고개를 끄덕이며 탁본을 정성스레 접어 둔다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "조돌쇠가 미소 지으며 탁본 종이를 소중히 챙기는 장면"
+        },
+        "scene_desc": "붉은 흙벼랑 앞, 등롱 불빛이 두 사람의 얼굴을 따뜻하게 비춘다.",
+        "req": {
+         "flag": "fl_gn1_b"
+        }
+       },
+       {
+        "line_id": "ln_08",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이름이 남지 않은 먼 옛사람의 손자취를 이 붉은 흙벼랑에서 마주했네요. 이제 이곳과 탁본을 어떻게 갈무리할지 정해 볼게요.",
+        "hero_variants": {
+         "merchant": "장단 장승에서 시작된 소동이 이렇게 먼 옛사람의 도구로 이어질 줄 몰랐어요. 이곳이 더는 속임수에 쓰이지 않게 매듭짓겠습니다.",
+         "eosa": "누구의 것인지 끝내 알 수 없으나, 함부로 훼손되어서는 안 될 귀한 자취임은 분명하오. 이 벼랑과 기록을 바르게 갈무리하겠소.",
+         "dosa": "이름도 나라도 남지 않았는데 손바닥에 감기는 감촉만 살아 있다니, 참 기막힌 여운이로군! 자, 우리 방식대로 마지막 매듭을 지어 보세."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "지식과 직업, 앞서 첫 도끼돌을 맡겨 둔 길에 따라 서로 다른 갈무리가 열린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "붉은 흙벼랑과 임진강 물결을 바라보며 깊은 여운에 잠긴 주인공의 모습"
+        },
+        "scene_desc": "연천 임진강 상류 붉은 흙벼랑, 기름 등롱 불빛이 강물에 은은히 비친다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "eosa_ban",
+       "text": "〔유가 계통 · 어사 / 유 지식 3 / 유가 동료〕 연천 관아에 도굴 소동과 붉은 흙벼랑의 깎인 돌을 보고해 함부로 파헤치지 못하게 막는다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_eosa"
+         },
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_gn1_3",
+         "fl_gn1_cliff_ban"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "yu": 35,
+         "sa": 25
+        },
+        "give": {
+         "mat_songyeon": 2
+        },
+        "note": "연천 관아에 탁본과 도굴 사정을 보고해 붉은 흙벼랑을 지키게 했다. 조돌쇠가 탁본에 쓰고 남은 송연을 건넸다."
+       }
+      },
+      {
+       "id": "merchant_warn",
+       "text": "〔상업 계통 · 상인 / 상 지식 3 / 상업 동료〕 연천 장터와 임진강 포구에 가짜 벼락돌 장사 수법을 널리 알려 도굴패가 다시 발붙이지 못하게 한다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_merchant"
+         },
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_gn1_3",
+         "fl_gn1_cliff_warn"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "sang": 35,
+         "sa": 20
+        },
+        "give": {
+         "mat_oil_paper": 2
+        },
+        "note": "연천 장터와 임진강 포구에 가짜 벼락돌 속임수를 널리 알렸다. 배덕삼이 짐 덮개용 유지를 답례로 건넸다."
+       }
+      },
+      {
+       "id": "dosa_sense",
+       "text": "〔선도 계통 · 도사 / 선 지식 3 / 선도 동료〕 붉은 흙벼랑과 임진강 물굽이의 땅결을 살피며, 까마득한 옛사람의 손자취를 고요히 기린다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_dosa"
+         },
+         {
+          "knowledge": {
+           "seon": 3
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_gn1_3",
+         "fl_gn1_cliff_sense"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "seon": 35,
+         "gong": 20
+        },
+        "give": {
+         "herb_ssuk": 2
+        },
+        "note": "붉은 흙벼랑과 물굽이의 결을 짚으며 먼 옛사람의 손자취를 기렸다. 조돌쇠가 강가에서 캔 강화 약쑥을 건넸다."
+       }
+      },
+      {
+       "id": "branch_temple",
+       "text": "〔보광사에 맡긴 길〕 벼랑 돌의 탁본을 조돌쇠 편에 보광사 혜명 스님께 보내, 절에 둔 첫 도끼돌과 나란히 살피게 한다",
+       "req": {
+        "flag": "fl_gn1_a"
+       },
+       "effects": {
+        "flag": [
+         "fl_gn1_3",
+         "fl_gn1_payoff_a"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "bul": 35,
+         "sa": 25
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        },
+        "note": "탁본을 보광사 혜명 스님께 보내 첫 도끼돌의 사연을 매듭지었다. 조돌쇠가 절을 나설 때 스님께 받아 둔 백단 향낭 주머니를 감사의 뜻으로 건넸다."
+       }
+      },
+      {
+       "id": "branch_boatman",
+       "text": "〔사공 집에 둔 길〕 벼랑 돌의 탁본을 배덕삼에게 건네 집 시렁 위 첫 도끼돌 곁에 두게 하고, 포구 뱃사람들의 걱정을 덜어 준다",
+       "req": {
+        "flag": "fl_gn1_b"
+       },
+       "effects": {
+        "flag": [
+         "fl_gn1_3",
+         "fl_gn1_payoff_b"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "sa": 30,
+         "nong": 25
+        },
+        "give": {
+         "mat_jayeom": 2,
+         "food_bean": 2
+        },
+        "note": "탁본을 배덕삼에게 건네 집 시렁 위 첫 도끼돌의 오해를 말끔히 풀었다. 배덕삼이 짐꾸러미에 챙겨 온 자염과 메주콩을 넉넉히 나누어 주었다."
+       }
+      },
+      {
+       "id": "leave_quiet",
+       "text": "붉은 흙벼랑에 박힌 돌들을 건드리지 않고 흙으로 살짝 덮어 둔 채, 이름 모를 옛사람의 손자국을 마음속에 새기고 내려온다",
+       "effects": {
+        "flag": [
+         "fl_gn1_3",
+         "fl_gn1_cliff_quiet"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 15,
+        "knowledge_xp": {
+         "sa": 15,
+         "gong": 10
+        },
+        "note": "붉은 흙벼랑의 깎인 돌들을 조용히 흙으로 덮어 둔 채 발길을 돌렸다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "연천 관아 포졸과 임진강 뱃사람들이 붉은 흙벼랑의 도굴패를 쫓아내고, 무너진 흙더미 사이로 드러난 깎인 돌들을 덮어 두었다."
+   },
+   "codex": "연천 임진강 상류 붉은 흙벼랑에서 나온 주먹도끼 유적. 양쪽 면을 번갈아 깨뜨려 날을 세우고 한 손에 감기게 다듬은 옛 돌도구로, 아주 먼 옛사람의 손길이 남아 있다.",
+   "reward": {
+    "item": "rec_her_n230",
+    "knowledge_xp": {
+     "sa": 30,
+     "gong": 25
+    }
+   }
+  }
+ ],
+ "notes": [
+  "[고증/시대 반영] 1861년 당시에는 구석기 주먹도끼 개념이 없으므로, 조선 민간에서 선사시대 석기를 부르던 관습(벼락도끼)에 맞춰 '벼락 도끼돌'로 부르되, 3단계에서 양쪽을 깨뜨려 손에 쥐기 좋게 날을 세운 모양임을 관찰로만 제시해 3편(연천 전곡리 아슐리안형 주먹도끼)과 자연스럽게 이어지게 구성함.",
+  "[확인필요] 고랑포 나루 조운선 뱃사람들이 장단 들머리 장승·서낭당에 콩주머니를 매다는 의례와 '벼락 도끼돌'을 떨어뜨린 상류 출신 사내의 설정은 연작 도입을 위한 창작 요소임(lore: '창작').",
+  "[연계 설계] 도장 찍힌 물길 쪽지는 완전히 제거하고 '벼락 도끼돌'에 초점을 맞췄으며, 마지막 단계(ND_01_TOWN_JANGDAN) 완료 시 fl_gn1_1을 남겨 2편(보광사, ND_01_TEMPLE_BOGWANGSA)으로 그 돌을 들고 이어가도록 마감함.",
+  "[사용한 실제 ID] 이벤트: ev_her_146 / 유산 보상: rec_her_146 / 노드: ND_01_TOWN_MUNSANPOGU, ND_01_STATION_IMJINCHAM, ND_01_TOWN_JANGDAN / 소품: food_bean(1개) / 지식: sa, nong / 효과음(28_audio.json 등재 키만 사용): ferry_water, se_drum_soft, se_sigh, se_footstep_light, se_laugh, se_breath_in, se_wind_soft, se_wind_chime, quest_done, discover_gong.",
+  "[확인필요] 보광사(her_026)의 통일신라 도선국사 창건, 영조 때 생모 숙빈 최씨 원찰 중창, 대웅보전, 숭정 7년명 동종은 data/01_heritage.json 설명 범위 안에서만 사실로 서술하였으며, 설명에 없는 창건·중창 연도나 왕실 관련 일화는 단정하지 않음. 1861년 당시 원찰 사찰의 관아 보고 및 외물 보관 관행 세부 고증은 추가 확인 필요.",
+  "[가정 - 창작 서사] 1편에서 벼락 도끼돌을 흘리고 달아난 흙투성이 사내를 보광사 대웅보전 축대 보수 석수 조돌쇠로 설정하고, 보광사 살림을 맡은 원주 스님 혜명을 중심 갈등 인물로 배치함. 1861년 시대 고증을 지키기 위해 '아슐리안형 주먹도끼'·'전곡리 구석기 유적' 등 후대 학명은 쓰지 않고 '양쪽 날을 쳐서 떼어 낸 옛사람의 돌'과 '연천 상류 강가의 붉은 흙벼랑'으로 표현하여 3편(연천 전곡리)으로 자연스럽게 이어지게 함.",
+  "[기술 참고 - 갈래 및 선택지 구성] 2등급 4단계(talk→talk→minigame→choice)로 구성하고 마지막 단계를 유산 노드 ND_01_TEMPLE_BOGWANGSA에서 마침. 선택지 5개 모두 fl_gn1_2와 함께 갈래 플래그 fl_gn1_a(절에 맡긴다: 유가/불교·선도/상업 혼합 조건 3종) 또는 fl_gn1_b(사공 집에 둔다: 관찰·제작 혼합 조건 1종 + 조건 없는 기본 선택지 1종)를 남겨, 상인·어사·도사 어느 주인공으로 진행해도 양쪽 갈래를 선택할 수 있으며 조건 없는 기본 선택지는 b로 고정함.",
+  "[기술 참고 - 미니게임 및 보상] 보광사의 핵심 유물인 숭정 7년명 동종을 mg_bell(범종 타종, hits=3)과 직접 연결함. reward 및 effects에 금액은 적지 않고 economy quest 공식에 맡김.",
+  "[실제 확인한 ID 목록] 유산: her_026 / 보상: rec_her_026 / 노드(MAP_01): ND_01_TOWN_PAJUMOK, ND_01_TEMPLE_BOGWANGSA / 미니게임: mg_bell / 물품: mat_songyeon, gift_incense_pouch, mat_mulberry, sp_paju_jangdan_kong / 지식: yu, bul, seon, sang, sa, gong / 성향: wonchik, tamgu, silri, uiri / 효과음(28_audio.json·SFX_ALIAS): se_footstep_light, se_footstep_heavy, se_breath_in, se_sigh, se_wind_chime, se_wind_soft, se_drum_soft, se_chime, mg_ok, mg_fail, discover_gong, se_laugh, se_pant.",
+  "[확인필요 - 1861년 고증] 연천 전곡리 아슐리안형 주먹도끼(her_n230)는 현대(1978년)에 학술적으로 알려진 구석기 유적이므로, 1861년 작중 인물 대사에서는 '구석기·아슐리안·석기시대' 등 후대 용어를 일절 쓰지 않고 조선 민간의 '벼락 도끼돌(뇌부)' 인식과 석수의 돌결 관찰을 통해 '아주 먼 옛사람이 돌로 돌을 깨어 손에 맞게 만든 연장'이라는 감각까지만 도달하도록 구성함. 1861년 당시 연천 상류 강변 붉은 흙벼랑 일대의 세부 향토 지명 및 민간 전승은 추가 확인 필요.",
+  "[가정 - 앞선 편 연속성] 요청서의 1·2편 요약을 바탕으로 뱃사공 배덕삼, 석수 조돌쇠, 보광사 원주 스님 혜명, 첫 '벼락 도끼돌'의 보관 갈래(fl_gn1_a=보광사 보관 / fl_gn1_b=배덕삼 집 보관)를 반영함. 2편(ev_her_026) 원문과 충돌하지 않도록 2편의 구체적 사건 세부나 왕실 원찰 연혁은 임의로 단정하지 않았음.",
+  "[기술 참고 - 갈래 회수 및 줄 req] 0단계(마전역)에 fl_gn1_a 2줄·fl_gn1_b 2줄, 4단계(붉은 흙벼랑)에 fl_gn1_a 2줄·fl_gn1_b 2줄(각 총 4줄)을 배치해 갈래 회수를 구현하고, 마지막 선택지 단계에 갈래별 덤 보상 선택지(branch_temple·branch_boatman), 직업·지식·동료 혼합 선택지 3종(eosa_ban·merchant_warn·dosa_sense), 조건 없는 기본 선택지(leave_quiet, 최소 보상)를 두었으며 모든 6개 선택지 effects.flag에 fl_gn1_3을 포함함. DialogueSystem.from_stage()가 줄별 req 필터를 지원하지 않는다면 반영 시 play_quest()와 동일한 check_req 필터 적용 필요.",
+  "[기술 참고 - 물품 수급·전투·미니게임] deliver 물품 item_oil_lantern(기름 등롱, 05_materials.json, tier 1)은 ShopSupply.gd 규칙상 MAP_01 양대 도시(개성부·강화유수부) 장터에서 상시 판매되고 5일장 및 공방(bk_tool_gongbang) 제작으로도 수급 가능함. 전투는 3등급 대비 과하지 않은 2웨이브(en_ginseng_poacher·en_bandit_axe → en_ginseng_poacher_deep·en_salt_smuggler), 미니게임은 2편(mg_bell)과 중복되지 않는 mg_takbon(탁본 인출)을 배치함.",
+  "[실제 확인한 ID 목록] 유산: her_n230 / 보상: rec_her_n230 / 노드(MAP_01): ND_01_STATION_MAJEONYEOK, ND_01_TOWN_YEONCHEON, ND_01_SCENIC_YEONCHEONJEONGOKRIASYULRIANHYEONGJUMEOKDOKKI / 미니게임: mg_takbon / 적(12_enemies.json): en_ginseng_poacher, en_bandit_axe, en_ginseng_poacher_deep, en_salt_smuggler / 물품(05_materials.json·04_food_staples.json·10_herbs.json): item_oil_lantern(deliver), mat_songyeon, mat_oil_paper, herb_ssuk, gift_incense_pouch, mat_jayeom, food_bean / 지식(19_classes_knowledge.json): yu, bul, seon, sa, nong, gong, sang / 성향(DialogueSystem.VALUE_NAMES): wonchik, silri, tamgu, jabi, uiri / 효과음(28_audio.json·SFX_ALIAS): se_footstep_light, se_sigh, se_breath_in, se_drum_soft, ferry_water, se_wind_blow, se_paper_rustle, quest_done, se_footstep_heavy, se_drum_hit, se_bandit_taunt, se_sword_draw, se_sword_clash, se_laugh, camp_fire, se_wind_soft, mg_ok, discover_gong, mg_fail, se_chime, se_scroll_open, se_wind_chime."
+ ]
+}

@@ -1,0 +1,4508 @@
+{
+ "events": [
+  {
+   "id": "ev_her_227",
+   "name": "탐진강 장승 아래 반쪽 목판",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_08_STATION_BYEOLJINYEOKGANGJINTAMJINYEOKCHAM",
+     "action": "talk",
+     "who": "npc:merchant:책장수 허두칠",
+     "text": "별진역(강진 탐진역참)에서 책장수 허두칠을 만나 장흥도호부 치소 장승 앞에서 잃어버린 목판 조각 사연을 듣는다.",
+     "scene_desc": "별진역 처마 밑, 비에 젖은 책보따리를 펼쳐 놓은 책장수 허두칠이 끊어진 짐끈을 붙들고 안절부절못하고 있다.",
+     "dialogue": {
+      "bg": "ND_08_STATION_BYEOLJINYEOKGANGJINTAMJINYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:merchant:책장수 허두칠"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:merchant:책장수 허두칠",
+        "role_type": "npc",
+        "text": "어이구, 나그네 양반! 여기 잠깐만 서 보시오. 내가 어제 장흥도호부 치소 어귀 장승 앞에서 귀한 목판 조각을 흘렸다오.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "gasp",
+         "follow_up": "책장수 허두칠이 젖은 책보따리를 뒤적이며 급히 말을 건다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "별진역 처마 밑에서 젖은 책보따리를 펼친 책장수가 지나가는 나그네를 다급히 붙잡는 조선 후기 풍경"
+        },
+        "scene_desc": "별진역 마당 한켠, 비 갠 아침 햇살 아래 책보따리들이 널려 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:merchant:책장수 허두칠",
+        "role_type": "npc",
+        "text": "소나기를 피해 쉬다 영광 굴비와 담양 대바구니를 실은 달구지에 짐이 치였지 뭐요. 어부 임봉구 양반이 주워 갔다는데, 굴비 도마로 쓸까 봐 등골이 서늘하구려!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "허두칠이 끊어진 말 짐끈을 들어 보이며 발을 동동 구른다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "끊어진 짐끈을 들고 당황해 발을 구르는 책장수 허두칠의 익살스러운 모습"
+        },
+        "scene_desc": "별진역 마구간 앞, 젖은 가죽 짐끈이 땅에 늘어져 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "목판을 도마로 쓰면 큰일이네요. 어떤 모양의 목판이길래 그렇게 찾으시는 건가요?",
+        "hero_variants": {
+         "merchant": "책장수 짐에서 빠진 물건이면 그냥 넘어갈 수 없지요. 어떻게 생긴 목판인지 먼저 일러 주시겠어요?",
+         "eosa": "장터 길목에서 목판을 잃어버렸다니 사정이 급하구려. 어떤 물건인지 생김새부터 말해 보시오.",
+         "dosa": "글자 새긴 목판에 굴비를 얹다니, 그것 참 볼만하겠군! 대체 어떤 나무판이길래 그렇게 호들갑이오?"
+        },
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "허두칠이 두 손바닥을 나란히 펼쳐 크기를 가늠해 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 책장수의 사연을 호기심 어린 눈빛으로 되묻는 장면"
+        },
+        "scene_desc": "별진역 처마 아래, 나그네와 책장수가 마주 서서 이야기를 나눈다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:merchant:책장수 허두칠",
+        "role_type": "npc",
+        "text": "손바닥 두 개 나란히 댄 만한 시커먼 나무판인데, 세로로 반쯤 갈라져 있고 글자가 거꾸로 촘촘히 새겨져 있소. 난 짐끈부터 고쳐야 하니, 장흥 장승 앞 임봉구 양반부터 먼저 만나 주시겠소?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "장흥도호부 치소 어귀 탐진강가 장승으로 가면 어부 임봉구를 만날 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "책장수가 손바닥으로 목판 크기를 가늠하며 동쪽 장흥 길목을 가리키는 모습"
+        },
+        "scene_desc": "별진역 어귀, 탐진강 쪽으로 이어진 황톳길이 훤히 보인다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "알겠습니다. 도마가 되기 전에 장흥도호부 치소 장승으로 먼저 가 보겠습니다.",
+        "hero_variants": {
+         "merchant": "걱정 마세요. 강가 물기에 상하기 전에 제가 먼저 장흥 장승으로 내려가 받아 두겠습니다.",
+         "eosa": "반으로 갈라진 옛 목판이라니 예사 물건은 아닌 듯하오. 곧 장흥도호부 치소로 내려가 확인하겠소.",
+         "dosa": "길도 가까우니 내가 먼저 다녀오지. 어부 양반 칼질 시작하기 전에 장흥 장승으로 냅다 가 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "탐진강 물길을 따라 장흥도호부 치소 어귀로 발걸음을 옮긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 탐진강 들녘을 향해 장흥도호부 치소 길로 나서는 모습"
+        },
+        "scene_desc": "별진역 밖 들길, 탐진강 유역의 논밭 너머로 장흥 고을이 보인다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_JANGHEUNGDOHOBUCHISO",
+     "action": "talk",
+     "who": "npc:fisher:탐진 어부 임봉구",
+     "text": "장흥도호부 치소 어귀 장승과 서낭당에서 어부 임봉구에게 반쪽 목판을 받아 글자를 읽고, 삿갓 쓴 사내 이야기를 듣는다.",
+     "scene_desc": "탐진강 물소리가 들려오는 장흥도호부 치소 어귀, 나무 장승 두 기와 돌 서낭당 옆에서 어부 임봉구가 강그물을 깁고 있다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_JANGHEUNGDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:fisher:탐진 어부 임봉구"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "탐진강 물소리가 들려오는 장흥도호부 치소 어귀에 닿자, 넉넉한 얼굴의 나무 장승 두 기와 돌 서낭당이 나란히 서 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "ferry_water",
+         "anim": "nod",
+         "follow_up": "장승 그늘 아래서 어부 한 사람이 담양 대바구니를 옆에 두고 강그물을 깁고 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "탐진강이 흐르는 장흥도호부 치소 어귀에 나무 장승 두 기와 돌 서낭당이 서 있고 어부가 그물을 깁는 조선 후기 풍경"
+        },
+        "scene_desc": "장흥도호부 치소 입구, 탐진강 강바람이 서낭당 앞 고목 가지를 흔든다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:fisher:탐진 어부 임봉구",
+        "role_type": "npc",
+        "text": "워메, 그 시커먼 나무판 찾으러 오셨구먼! 도마 삼을까 하다 먹물이 시커멓길래 굴비에 까만 물 들까 봐 관두고 서낭당 처마 밑 마른 돌 위에 얹어 뒀소.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "어부 임봉구가 껄껄 웃으며 서낭당 처마 아래에서 목판 조각을 꺼내 건넨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "탐진강 어부 임봉구가 웃으며 서낭당 처마 아래 마른 돌 위에서 시커먼 목판 조각을 집어 드는 모습"
+        },
+        "scene_desc": "서낭당 처마 밑, 비를 피한 마른 돌 위에 먹물 밴 나무 조각이 놓여 있었다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "세로로 반쯤 갈라진 나무판에 먹빛이 깊이 배어 있었다. 거꾸로 새겨진 글자들을 찬찬히 따라 읽자 뜻밖의 이름이 눈에 들어왔다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "gasp",
+         "follow_up": "먹물 사이로 또렷하게 살아 있는 글자들이 드러난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "세로로 반쯤 갈라진 먹빛 목판 조각에 거꾸로 새겨진 한문 글자와 쪽수가 보이는 근접 장면"
+        },
+        "scene_desc": "장승 앞 마당, 햇살이 반쪽 목판의 깊은 음각 글자를 비춘다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이건 임진왜란 때 광주 의병을 일으켰다가 억울하게 옥에서 숨진 김덕령 장군님 문집 목판이에요. 아래쪽에 마흔두 번째 장이라고 새겨져 있군요.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "예사 헌책 묶음에 끼어 있을 만한 평범한 글판이 아니다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 반쪽 목판의 글자를 조심스레 읽으며 놀라는 표정"
+        },
+        "scene_desc": "장흥도호부 치소 어귀, 목판을 들여다보는 주인공의 얼굴이 진지해진다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무등산 서석대 돌판에서 뵈었던 바로 그 의병장님이네요. 산 바위에 이어 문집 목판까지 여기서 마주치다니 예사 일이 아니에요.",
+        "hero_variants": {
+         "merchant": "무등산 서석대에서 뜻을 기렸던 김덕령 장군님 이름이 여기 또 적혀 있네요. 산에서 강가까지 이야기가 이어지고 있었어요.",
+         "eosa": "무등산 서석대에 자취를 남긴 김덕령 장군의 문집 목판이로구나. 어째서 그 기록의 한 조각이 이 강가까지 흘러온 것인가.",
+         "dosa": "어라, 무등산 돌기둥에서 기운을 짚었던 김덕령 장군님이잖은가! 이번엔 바위가 아니라 문집 목판 조각으로 다시 불러 세우시네."
+        },
+        "req": {
+         "flag": "fl_jn_ep2_done"
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "무등산 서석대에서 탁본을 떴던 기억이 스쳐 지나간다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "목판 조각을 바라보며 무등산 서석대의 기억을 떠올리는 주인공"
+        },
+        "scene_desc": "장승 앞, 북쪽 먼 산자락에서 불어온 바람이 옷깃을 스친다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:fisher:탐진 어부 임봉구",
+        "role_type": "npc",
+        "text": "김덕령 장군이라 했소? 허어, 아까 책장수가 떠난 뒤에 삿갓을 푹 눌러쓴 사내가 장승 뒤에서 나와선 어제 달구지가 지나간 바닥을 샅샅이 뒤지더구먼.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "shake_head",
+         "follow_up": "임봉구가 눈살을 찌푸리며 북쪽 큰길을 턱짓한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "어부 임봉구가 진지한 표정으로 장승 뒤편과 북쪽 길목을 가리키며 말하는 장면"
+        },
+        "scene_desc": "서낭당 옆, 어부가 그물바늘을 멈추고 기억을 더듬는다."
+       },
+       {
+        "line_id": "ln_07",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "삿갓을 쓴 사내요? 따로 말을 걸지는 않았나요?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "임봉구가 낮게 목소리를 깔고 뒤이야기를 잇는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "수상한 사내 이야기를 듣고 되묻는 주인공의 모습"
+        },
+        "scene_desc": "장승 그늘 아래, 잠시 강물 소리만 낮게 흐른다."
+       },
+       {
+        "line_id": "ln_08",
+        "who": "npc:fisher:탐진 어부 임봉구",
+        "role_type": "npc",
+        "text": "내가 뭘 찾느냐고 물으니 대꾸도 없이 서낭당 처마에 얹힌 그 목판만 힐끗 보더구먼. 마침 관아 순라꾼 발소리가 들리니까 말없이 북쪽 광주 길로 휙 빠져나가 버렸소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "nod",
+         "follow_up": "목판 조각을 노리고 뒤따라온 사람이 따로 있었던 모양이다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "삿갓을 눌러쓴 낯선 사내가 장승 뒤에서 북쪽 길로 사라지는 회상 풍경"
+        },
+        "scene_desc": "장흥도호부 치소 북문 쪽 큰길이 멀리 이어져 있다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_JANGHEUNGDOHOBUCHISO",
+     "action": "talk",
+     "who": "npc:merchant:책장수 허두칠",
+     "text": "뒤쫓아 온 책장수 허두칠에게서 광주 충장사 목판 소문을 듣고, 반쪽 목판 조각과 기름 먹인 유지를 받는다.",
+     "scene_desc": "장흥도호부 치소 어귀 장승 앞, 숨을 몰아쉬며 달려온 허두칠과 어부 임봉구, 주인공이 한자리에 모인다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_JANGHEUNGDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:merchant:책장수 허두칠",
+       "npc:fisher:탐진 어부 임봉구"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "얼마 지나지 않아 별진역에서 뒤쫓아 온 책장수 허두칠이 숨을 몰아쉬며 장승 앞으로 달려왔다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "허두칠이 주인공의 손에 들린 목판 조각을 보고 안도의 한숨을 내쉰다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "짐을 고쳐 멘 책장수 허두칠이 땀을 닦으며 장흥 장승 앞으로 달려오는 장면"
+        },
+        "scene_desc": "장흥도호부 치소 어귀, 햇살이 장승 그림자를 길게 드리운다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:merchant:책장수 허두칠",
+        "role_type": "npc",
+        "text": "아이고, 무사했구려! 헌데 방금 김덕령 장군 문집이라 하셨소? 나야 광주 장터에서 헌책 묶음에 끼어 온 걸 대충 넘겨받느라 글자를 거꾸로 끝까지 못 읽어 봤소이다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "gasp",
+         "follow_up": "허두칠이 목판의 갈라진 결을 손가락으로 조심스레 쓸어 본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "책장수 허두칠이 목판의 갈라진 모서리를 가까이 들여다보며 놀라는 모습"
+        },
+        "scene_desc": "서낭당 앞, 세 사람이 목판 조각을 사이에 두고 고개를 맞댄다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:merchant:책장수 허두칠",
+        "role_type": "npc",
+        "text": "게다가 이 쪼개진 자리를 보시오. 썩어 부러진 게 아니라 누가 억지로 떼어 낸 자국이오. 광주 충장사에 모아 둔 문집 목판 가운데 딱 한 장이 비어 있다는 소문을 들은 적이 있소!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "마흔두 번째 장이라는 쪽수와 광주 충장사 소문이 하나로 맞물린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "허두칠이 목판의 날카롭게 쪼개진 단면을 가리키며 심각하게 설명하는 장면"
+        },
+        "scene_desc": "장승 앞 마당, 목판 단면의 뚜렷한 결이 햇빛에 드러난다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:fisher:탐진 어부 임봉구",
+        "role_type": "npc",
+        "text": "어쩐지 삿갓 쓴 사내가 서낭당 뒤를 기웃거릴 때부터 영 구린내가 나더라니. 굴비 비린내보다 훨씬 수상한 냄새였구먼.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "shake_head",
+         "follow_up": "임봉구가 대바구니 속 은어를 뒤적이며 혀를 찬다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "어부 임봉구가 담양 대바구니 옆에서 능청스럽게 혀를 차는 모습"
+        },
+        "scene_desc": "탐진강가 장승 아래, 대바구니 속 강은어가 햇볕에 마르고 있다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:merchant:책장수 허두칠",
+        "role_type": "npc",
+        "text": "내 책보따리에 품고 다니기엔 사연이 너무 무겁소. 광주로 올라가실 길이면 이 목판 조각을 충장사에 전해서 빠진 장이 맞는지 맞춰 보시오. 이건 빗물에 책이 젖지 않게 싸 두던 기름 먹인 유지인데, 고마운 뜻으로 받으시오.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "page_turn",
+         "anim": "nod",
+         "follow_up": "허두칠이 반쪽짜리 목판 조각과 함께 기름 먹인 유지 한 장을 건넨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "책장수 허두칠이 노란빛 기름 먹인 유지와 목판 조각을 주인공에게 정중히 건네는 장면"
+        },
+        "scene_desc": "장흥도호부 치소 어귀, 허두칠이 보따리에서 반듯하게 접은 유지를 꺼낸다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "잘 간직해 가겠습니다. 광주 충장사에 가서 빠진 장이 맞는지 꼭 확인해 봐야겠네요.",
+        "hero_variants": {
+         "merchant": "임자를 찾아 본래 자리에 돌려놓는 게 장사꾼의 첫째 신용이지요. 젖지 않게 유지에 잘 싸서 광주 충장사로 가져가겠습니다.",
+         "eosa": "억울하게 스러진 의병장의 기록이 어찌 반으로 쪼개져 여기까지 흘러왔는지 밝혀야 하오. 곧 광주 충장사로 올라가 사실부터 살피겠소.",
+         "dosa": "삿갓 쓴 손님에 반쪽짜리 목판이라, 심상치 않은 냄새가 솔솔 나는군! 바람 쐴 겸 광주 충장사로 올라가 나머지 반쪽을 찾아보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "quest_done",
+         "anim": "strike_pose",
+         "follow_up": "탐진강 장승 앞에서 찾은 반쪽 목판의 실마리가 북쪽 광주 충장사로 이어진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "유지에 싼 목판 조각을 품에 넣고 북쪽 광주 길을 바라보는 주인공의 뒷모습"
+        },
+        "scene_desc": "장흥도호부 치소 어귀, 탐진강 바람이 북쪽 길목을 향해 불어간다."
+       }
+      ]
+     },
+     "effects": {
+      "flag": [
+       "fl_jn2_1"
+      ],
+      "knowledge_xp": {
+       "sa": 20,
+       "yu": 10
+      },
+      "reputation": 10,
+      "give": {
+       "mat_oil_paper": 1
+      },
+      "note": "장흥 탐진강 장승 앞에서 김덕령 문집 목판의 갈라진 조각을 찾고 기름 먹인 유지를 받았다. 광주 충장사로 이어지는 단서가 생겼다."
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "책장수 허두칠이 뒤늦게 장흥 장승 앞에 들러 어부 임봉구에게서 갈라진 목판 조각을 돌려받고 광주 쪽으로 길을 잡았다."
+   },
+   "codex": "탐진강 유역의 농경과 어로 거점이자 담양 죽물과 영광 굴비 상인이 오가던 장흥도호부 치소 어귀의 장승과 서낭당. 길손과 강가 사람들이 평안을 빌던 자리에서 김덕령 문집 목판의 갈라진 한 조각이 모습을 드러냈다.",
+   "reward": {
+    "item": "rec_her_227",
+    "knowledge_xp": {
+     "sa": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_n070",
+   "name": "충장사 목판의 빈 마흔두 번째 장",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "req_flag": "fl_jn2_1"
+   },
+   "stages": [
+    {
+     "node": "ND_08_CITY_GWANGJUMOK",
+     "action": "talk",
+     "who": "npc:elder:각수 오창근",
+     "text": "광주목 목판방에서 각수 오창근에게 장흥에서 가져온 반쪽 목판을 보이고, 충장사 목판고의 빈 자리와 삿갓 쓴 사내의 소식을 듣는다.",
+     "scene_desc": "광주목 저잣거리 안쪽 목판방 처마 밑. 나무 부스러기와 먹 냄새가 배어 있는 작업대 앞에서 각수 오창근이 끌을 내려놓고 손님을 맞는다.",
+     "dialogue": {
+      "bg": "ND_08_CITY_GWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:각수 오창근"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "광주목 목판방 처마 밑에서 주인공이 기름 먹인 유지에 싸 둔 반쪽 목판을 꺼내 각수 오창근에게 내밀었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "오창근이 돋보기 너머로 먹물 밴 나무판을 바짝 당겨 들여다본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "광주목 목판방 처마 아래서 주인공이 노란 유지에 싼 반쪽 목판을 펼쳐 노장 각수 오창근에게 건네는 조선 후기 풍경"
+        },
+        "scene_desc": "광주목 목판방 앞 작업대, 햇살 아래 나무판의 갈라진 결이 또렷이 드러난다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "어허, 썩어 쪼개진 게 아니라 납작끌로 가운데를 억지로 갈라 냈구먼. 장흥에서 굴비 도마 될 뻔했다니, 평생 먹물만 먹던 판목이 하마터면 생선 비린내까지 맡을 뻔했구려.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "shake_head",
+         "follow_up": "오창근이 손톱으로 갈라진 나무 결을 톡톡 두드리며 혀를 찬다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "먹물 묻은 손가락으로 목판의 갈라진 모서리를 짚어 보며 너털웃음을 짓는 각수 오창근"
+        },
+        "scene_desc": "목판방 작업대 위, 끌과 칼 사이로 시커먼 반쪽 목판이 놓여 있다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "테두리 모서리 칼금을 보니 내 스승이 손봤던 광주 충장사 김덕령 장군 문집 목판이 틀림없소. 오래전부터 거기서 딱 빠졌다는 마흔두 번째 장이 바로 이거구먼.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "nod",
+         "follow_up": "오창근의 눈빛이 금세 진지해지며 판목 모서리의 미세한 칼금을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "진지한 표정으로 목판 테두리의 미세한 칼금을 짚어 보이는 각수 오창근"
+        },
+        "scene_desc": "광주목 목판방, 바람에 작업대 위 한지 자투리가 살랑거린다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그런데 어쩌다 충장사 목판이 반으로 갈라진 채 광주 장터 헌책 묶음에 섞였을까요? 장흥 장승 앞에서 이 조각을 뒤지던 삿갓 쓴 사내도 광주 쪽으로 빠졌거든요.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "장흥 탐진강 장승 앞에서 들었던 수상한 사내 이야기를 함께 전한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "고개를 갸웃하며 장흥에서 들은 삿갓 사내 이야기를 꺼내는 주인공의 모습"
+        },
+        "scene_desc": "목판방 처마 아래, 주인공과 오창근이 마주 서서 낮게 말을 나눈다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "뭐라, 삿갓을 푹 눌러쓴 사내라 했소? 어젯밤 충장사 담장 너머에서 낯선 그림자가 얼쩡거렸다는 말이 돌았는데 바로 그자인 모양이구려. 마침 문중 후손 김재윤 나리가 목판고에 올라가 계시오.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "gasp",
+         "follow_up": "오창근이 서둘러 앞치마를 풀고 먹과 한지 꾸러미를 챙긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "놀란 얼굴로 앞치마를 풀며 충장사 방향을 가리키는 각수 오창근"
+        },
+        "scene_desc": "광주목 외곽, 동쪽 산자락 충장사로 오르는 길이 멀리 보인다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "아 참, 향교 쪽에서 무등산 서석대 돌판 글을 떠 온 나그네 이야기를 들었는데 바로 그대구먼! 산 바위에 이어 충장사 목판까지 살펴 주니 한결 든든하오.",
+        "req": {
+         "flag": "fl_jn_ep2_done"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "오창근이 무등산 서석대 탁본 일을 떠올리며 반갑게 고개를 끄덕인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "무등산 능선을 힐끗 올려다보며 주인공에게 미소 짓는 각수 오창근"
+        },
+        "scene_desc": "광주목 골목 끝, 멀리 무등산 능선 위로 흰 구름이 천천히 흐른다."
+       },
+       {
+        "line_id": "ln_07",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "더 늦기 전에 서둘러야겠네요. 지금 바로 충장사로 올라가 반쪽 목판을 맞춰 보겠습니다.",
+        "hero_variants": {
+         "merchant": "주인 잃은 물건이 또 험한 손에 넘어가면 안 되지요. 유지에 잘 싸 둔 반쪽을 들고 충장사로 올라가 원래 자리를 맞춰 보겠습니다.",
+         "eosa": "누가 일부러 판목을 가르고 사당 담장까지 기웃거렸는지 가려야 하오. 당장 충장사로 올라가 자초지종을 살피겠소.",
+         "dosa": "삿갓 쓴 손님이 먼저 와서 맴돌았다니 속사정이 영 심상치 않군! 충장사로 올라가 숨은 속내를 들여다보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "오창근과 함께 광주 충장사 목판고로 향한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "유지에 싼 반쪽 목판을 품에 안고 각수 오창근과 함께 충장사로 발걸음을 옮기는 주인공"
+        },
+        "scene_desc": "광주목 북동쪽 어귀, 대숲과 소나무가 어우러진 충장사 길목이 열린다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_GWANGJUCHUNGJANGSAMOKPAN",
+     "action": "minigame",
+     "minigame": "mg_takbon",
+     "who": "npc:scholar:충장사 후손 김재윤",
+     "text": "광주 충장사 목판고에서 후손 김재윤을 만나 비어 있는 마흔두 번째 자리를 확인하고, 반쪽 목판을 한지에 찍어 내어 글자를 읽는다.",
+     "scene_desc": "광주 충장사 뒤편 서늘한 목판고. 먹물 밴 판목들이 나무 시렁에 가지런히 꽂혀 있고, 마흔한 번째와 마흔세 번째 장 사이만 텅 비어 있다.",
+     "dialogue": {
+      "bg": "ND_08_SCENIC_GWANGJUCHUNGJANGSAMOKPAN",
+      "cast": [
+       "hero",
+       "npc:scholar:충장사 후손 김재윤",
+       "npc:elder:각수 오창근"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "광주 충장사 뒤편 서늘한 목판고에 들어서자, 시커멓게 먹물이 밴 판목들이 시렁 위에 가지런히 꽂혀 있었다. 마흔한 번째와 마흔세 번째 장 사이만 먼지가 앉은 채 텅 비어 있었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "단정한 도포 차림의 문중 후손 김재윤이 빈 시렁 앞을 살피고 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "광주 충장사 목판고 내부의 나무 시렁에 문집 목판들이 꽂혀 있고 가운데 한 칸만 비어 있는 고즈넉한 장면"
+        },
+        "scene_desc": "충장사 목판고 안, 문틈으로 들어온 햇살에 잔먼지가 고요히 떠다닌다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:scholar:충장사 후손 김재윤",
+        "role_type": "npc",
+        "text": "오창근 각수가 급히 사람을 데려온다기에 기다렸소. 장흥에서 가져오셨다는 반쪽 목판을 잠시 뵈어도 되겠소?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "김재윤이 옷소매를 여미며 두 손을 공손히 내민다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "단정한 조선 선비 차림의 충장사 후손 김재윤이 신중한 표정으로 반쪽 목판을 기다리는 모습"
+        },
+        "scene_desc": "목판고 안 서안 앞, 김재윤이 반듯한 자세로 마주 선다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "책장수 허두칠 씨가 유지에 싸서 맡긴 조각이에요. 마흔한 번째와 마흔세 번째 판목 사이에 대어 보니 나무 두께와 테두리가 딱 맞군요.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "반쪽 목판의 테두리 선과 아래쪽 마흔두 번째 쪽수가 양옆 판목과 정확히 이어진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 서안 위에 반쪽 목판을 양옆 판목과 나란히 대어 두께와 테두리를 맞추는 장면"
+        },
+        "scene_desc": "목판고 서안 위, 마흔한 번째·마흔두 번째 반쪽·마흔세 번째 판목이 나란히 놓인다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:scholar:충장사 후손 김재윤",
+        "role_type": "npc",
+        "text": "정말로 오래전 사라진 마흔두 번째 장의 반쪽이오! 헌데 글자가 거꾸로 새겨진 데다 먹때가 두꺼워 눈으로만 읽어 내기가 어렵구려.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "gasp",
+         "follow_up": "오창근이 챙겨 온 한지와 먹방망이를 서안 옆에 조심스레 올려놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "거꾸로 새겨진 검은 반쪽 목판을 가까이 들여다보며 놀라는 김재윤과 한지를 펼치는 오창근"
+        },
+        "scene_desc": "목판고 서안, 맑은 한지 한 장과 먹방망이가 가지런히 준비된다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "거꾸로 새긴 글자를 잘못 읽으면 안 되니까요. 먹과 한지가 준비되었으니 반쪽 목판을 깨끗이 찍어 내 볼게요.",
+        "hero_variants": {
+         "merchant": "오래된 판목에 흠이 가거나 귀한 한지가 찢어지지 않게, 손끝에 힘을 빼고 먹물을 고르게 두드려 보겠습니다.",
+         "eosa": "글자 한 획이라도 뭉개지면 본뜻을 그르치오. 먹빛이 고르게 배도록 숨을 고르고 반듯하게 탁본을 뜨겠소.",
+         "dosa": "시커먼 나무판이 입을 꾹 다물고 있던 반쪽 말을 꺼낼 차례군. 먹방망이 장단을 고르게 맞춰 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "반쪽 목판 위에 한지를 얹고 먹방망이로 고르게 두드려 글자를 찍어 낸다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 반쪽 목판 위에 한지를 밀착시키고 먹방망이로 조심스럽게 탁본을 뜨는 모습"
+        },
+        "scene_desc": "충장사 목판고 서안, 고요한 숨소리 속에 탁본 작업이 시작된다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "글자가 또렷이 찍혔어요! 그런데 문장이 세로 한가운데서 뚝 끊겨 있네요. 남쪽 바닷가 진영 벼슬 끝자락과 이름 첫 글자들만 남아 있어요.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "gasp",
+         "follow_up": "찍어 낸 한지 위에는 잘린 문장과 낯선 성씨 앞부분만 선명하게 드러나 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "먹빛으로 또렷이 찍힌 반쪽 탁본 한지를 들어 올리자 세로 한가운데서 글줄이 뚝 끊긴 모습이 보이는 장면"
+        },
+        "scene_desc": "목판고 서안 위, 갓 찍어 낸 한지에서 은은한 먹 냄새가 번진다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:scholar:충장사 후손 김재윤",
+        "role_type": "npc",
+        "text": "임진왜란 때 광주에서 의병을 일으켰다가 억울하게 옥사하신 선조의 문집 끝자락이오. 집안에 전해 내려오는 손으로 베껴 둔 글 조각과 맞추면 잘린 줄을 되살릴 수 있을 것이오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "page_turn",
+         "anim": "nod",
+         "follow_up": "김재윤이 탁본 종이 끝의 잘린 글자를 조심스레 짚는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "탁본의 끊어진 글줄을 손끝으로 짚으며 안타까워하는 충장사 후손 김재윤"
+        },
+        "scene_desc": "서안 곁, 김재윤의 눈길이 텅 빈 마흔두 번째 판목 자리에 머문다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "잠깐이오, 나리! 절반이 뚝 날아간 글에 낡은 베낌 글을 얹어 새기는 건 위험하오. 틀린 글자 하나만 들어가도 영 딴 사연이 되어 버리오.",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "shake_head",
+         "follow_up": "오창근이 서안 끝을 짚으며 단호하게 고개를 젓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "단호한 얼굴로 고개를 저으며 김재윤의 의견에 맞서는 각수 오창근"
+        },
+        "scene_desc": "목판고 안, 후손과 각수 사이에 팽팽한 기운이 흐른다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "두 사람의 목소리가 높아지던 찰나, 목판고 뒤편 대숲 쪽에서 마른 대나무 가지가 뚝 부러지는 소리가 울렸다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "gasp",
+         "follow_up": "세 사람의 시선이 일제히 뒤쪽 회랑 창문 너머로 쏠린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "목판고 뒤편 격자창 너머 흔들리는 대숲과 스쳐 지나가는 검은 삿갓 그림자"
+        },
+        "scene_desc": "충장사 목판고 뒤창 밖, 대나무 잎이 거칠게 흔들린다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "쪼개진 모서리에 먹이 뭉쳐 글자가 번졌구려. 한지를 새로 얹고 가운데서 바깥쪽으로 손힘을 고르게 빼 보시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "오창근이 마른 천으로 판목 모서리의 뭉친 먹을 살짝 닦아 준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "각수 오창근이 반쪽 목판 모서리의 뭉친 먹을 닦아 주며 요령을 일러 주는 모습"
+        },
+        "scene_desc": "목판고 서안, 새 한지를 반듯하게 펴고 다시 탁본을 준비한다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_GWANGJUCHUNGJANGSAMOKPAN",
+     "action": "talk",
+     "who": "npc:traveler:삿갓 사내",
+     "text": "목판고 뒤편 대숲에서 말을 엿듣던 삿갓 사내와 마주쳐 짧은 속사정을 듣고, 달아나며 떨어뜨린 진도 남도진성 나루 쪽지를 줍는다.",
+     "scene_desc": "광주 충장사 뒤편 회랑과 대숲 사이 좁은 돌마당. 낡은 삿갓을 눈썹까지 눌러쓴 사내가 도포 자락을 여민 채 경계하는 눈빛으로 서 있다.",
+     "dialogue": {
+      "bg": "ND_08_SCENIC_GWANGJUCHUNGJANGSAMOKPAN",
+      "cast": [
+       "hero",
+       "npc:traveler:삿갓 사내",
+       "npc:elder:각수 오창근",
+       "npc:scholar:충장사 후손 김재윤"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "거기 누구오! 대숲 뒤에 숨어 남의 말을 엿듣는 자가 누구요!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "strike_pose",
+         "follow_up": "오창근이 목판고 뒷문을 밀치고 회랑 모퉁이로 뛰어 나간다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "목판고 뒷문을 열고 대숲 쪽을 향해 소리치며 달려 나가는 각수 오창근"
+        },
+        "scene_desc": "충장사 뒤편 회랑, 대숲 그림자가 돌마당에 길게 드리워져 있다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "회랑 모퉁이를 돌아서자, 낡은 삿갓을 눈썹 밑까지 푹 눌러쓴 마른 사내가 대나무 그늘 아래서 발걸음을 멈추었다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "gasp",
+         "follow_up": "사내의 시선이 곧장 주인공 손에 들린 갓 찍어 낸 탁본 종이에 꽂힌다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "대나무 숲 그늘 아래 낡은 삿갓을 깊게 눌러쓰고 굳은 채 서 있는 마른 사내"
+        },
+        "scene_desc": "대숲 앞 돌마당, 팽팽한 정적 속에 대나무 잎 스치는 소리만 들린다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:삿갓 사내",
+        "role_type": "npc",
+        "text": "벌써 먹을 묻혀 찍어 냈구려. 반쪽만 남은 이름 끝자락을 보고 또 남의 집안을 함부로 입에 올릴 셈이오?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "shake_head",
+         "follow_up": "삿갓 챙 아래로 낮고 잠긴 목소리가 흘러나온다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "삿갓 챙을 손으로 누른 채 주인공의 탁본 종이를 날카롭게 응시하는 삿갓 사내"
+        },
+        "scene_desc": "충장사 뒤마당, 사내가 뒷걸음치지 않은 채 낮게 경계한다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장흥 장승 앞에서도 이 목판을 찾으셨죠? 몰래 훔쳐 팔 속셈이 아니라면 왜 밤중에 사당 담장까지 엿보신 건가요?",
+        "hero_variants": {
+         "merchant": "사정이 있다면 대낮에 문중을 찾아 말씀하시면 될 일 아닌가요? 장흥에서 여기까지 숨어 따라온 이유가 무엇인가요?",
+         "eosa": "장흥 장승에서 이 판목을 뒤지더니 이제는 사당 회랑까지 숨어들었구려. 성명과 까닭을 바른대로 밝히시오.",
+         "dosa": "눈빛을 보니 엽전 몇 푼 노린 좀도둑은 아니구먼. 그 삿갓 아래 숨겨 둔 속사정이 대체 무엇이오?"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "주인공이 한 걸음 앞으로 나서며 삿갓 사내의 대답을 기다린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "탁본 종이를 든 채 삿갓 사내를 똑바로 바라보며 캐묻는 주인공의 모습"
+        },
+        "scene_desc": "대숲 앞 돌마당, 주인공과 삿갓 사내가 몇 걸음 사이를 두고 마주 선다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:traveler:삿갓 사내",
+        "role_type": "npc",
+        "text": "팔아먹을 생각이었다면 장흥 장터에서 진작 끝냈을 거요. 그 마흔두 번째 장 끝에 걸린 이름은 내 집안 윗대가 평생 입을 다물고 품어 온 오래된 사연이오.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "사내의 쥔 주먹이 도포 자락 아래서 미세하게 떨린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "고개를 살짝 숙인 채 삿갓 그늘 속에서 억눌린 목소리로 말하는 사내의 옆모습"
+        },
+        "scene_desc": "충장사 뒤편 회랑, 구름이 해를 가리며 마당에 서늘한 그늘이 진다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:traveler:삿갓 사내",
+        "role_type": "npc",
+        "text": "나머지 반쪽까지 엉뚱한 손에 돌아다니기 전에 내가 먼저 거두려 했을 뿐이오. 더는 묻지 마시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "shake_head",
+         "follow_up": "사내가 몸을 돌려 낮은 돌담 쪽으로 발을 뗀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "몸을 돌려 낮은 돌담 너머 대숲길로 빠져나가려는 삿갓 사내"
+        },
+        "scene_desc": "충장사 뒤담 어귀, 대숲 사이로 좁은 산길이 나 있다."
+       },
+       {
+        "line_id": "ln_07",
+        "who": "npc:scholar:충장사 후손 김재윤",
+        "role_type": "npc",
+        "text": "잠깐 서시오! 그렇다면 사라진 나머지 반쪽이 어디 있는지 알고 있단 말이오?",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "gasp",
+         "follow_up": "김재윤이 급히 손을 뻗지만 사내는 이미 돌담을 훌쩍 넘어선 뒤다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "달아나는 삿갓 사내를 향해 다급히 소리치며 나서는 충장사 후손 김재윤"
+        },
+        "scene_desc": "충장사 뒤담 앞, 대나무 숲이 거칠게 흔들린다."
+       },
+       {
+        "line_id": "ln_08",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "사내는 대꾸 없이 소매를 뿌리치고 낮은 돌담 너머 대숲길로 몸을 날렸다. 그때 걸쇠에 스친 도포 자락에서 소금기에 뻣뻣해진 종이 쪽지 한 장이 마당에 떨어졌다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "gasp",
+         "follow_up": "누렇게 바랜 작은 쪽지가 돌마당 위로 팔랑이며 내려앉는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "대숲 쪽 담장 걸쇠 아래 소금기 절은 접힌 종이 쪽지가 돌마당에 떨어져 있는 근접 장면"
+        },
+        "scene_desc": "돌담 아래, 삿갓 사내의 발소리가 대숲 너머로 빠르게 멀어진다."
+       },
+       {
+        "line_id": "ln_09",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "도망치면서 소매에서 쪽지를 떨어뜨렸어요! '진도 남도진성 앞 나루, 물때 맞춰 확인'이라고 적혀 있군요.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "쪽지 모서리에는 바닷바람에 절은 희뿌연 소금기가 묻어 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 떨어뜨린 소금기 절은 나루 표쪽지를 펼쳐 글씨를 확인하는 장면"
+        },
+        "scene_desc": "충장사 뒤마당, 세 사람이 쪽지를 둘러싸고 고개를 모은다."
+       },
+       {
+        "line_id": "ln_10",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "진도 남도진성이라… 옛날부터 남해 바닷길을 지키던 수군 진영 아니오? 아까 찍어 낸 반쪽 목판에도 바닷가 진영 끝자락 글자가 있었소. 나머지 반쪽은 그쪽에 걸려 있는 모양이구먼.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "탁본 속 잘린 벼슬 글자와 쪽지의 진도 남도진성이 하나로 이어진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "나루 표쪽지와 탁본 종이를 번갈아 가리키며 짚어 내는 각수 오창근"
+        },
+        "scene_desc": "충장사 마당, 삿갓 사내가 남긴 단서가 남쪽 바닷가 진도로 향한다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_GWANGJUCHUNGJANGSAMOKPAN",
+     "action": "choice",
+     "who": "npc:scholar:충장사 후손 김재윤",
+     "text": "충장사 목판고에서 빠진 마흔두 번째 장을 지금 복원할지, 나머지 반쪽을 찾을 때까지 빈 채로 둘지 결정한다.",
+     "scene_desc": "해가 서쪽으로 기우는 광주 충장사 목판고 안. 반쪽 목판과 탁본 한지를 사이에 두고 후손 김재윤과 각수 오창근이 서로 물러서지 않은 채 주인공을 바라본다.",
+     "dialogue": {
+      "bg": "ND_08_SCENIC_GWANGJUCHUNGJANGSAMOKPAN",
+      "cast": [
+       "hero",
+       "npc:scholar:충장사 후손 김재윤",
+       "npc:elder:각수 오창근"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:scholar:충장사 후손 김재윤",
+        "role_type": "npc",
+        "text": "저 사내가 달아난 마당에 나머지 반쪽이 언제 돌아올지 기약이 없소. 문집 한가운데가 마흔두 번째 장만 텅 빈 채 남으면, 뒷사람들이 글보다 억측부터 읽게 될 것이오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "nod",
+         "follow_up": "김재윤이 텅 빈 마흔두 번째 판목 자리를 가리키며 절박하게 말한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "노을빛이 스미는 충장사 목판고에서 빈 시렁을 가리키며 복원을 주장하는 김재윤"
+        },
+        "scene_desc": "충장사 목판고 안, 비스듬히 들어온 저녁 빛이 판목 시렁을 비춘다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:scholar:충장사 후손 김재윤",
+        "role_type": "npc",
+        "text": "남은 반쪽과 집안에 전해 오는 베낌 글 조각을 맞춰 새 판을 보태 두는 편이 옳소. 끊어진 자리를 그대로 두어선 안 되오.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "김재윤이 품에서 낡은 종이 묶음을 꺼내 서안 위에 올려놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "문중에 전해 온 낡은 베낌 글 묶음을 서안 위에 내려놓는 김재윤"
+        },
+        "scene_desc": "목판고 서안 위, 반쪽 목판 옆에 누렇게 바랜 베낌 글 조각이 놓인다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "나리, 붓글씨야 틀리면 종이 찢어 버리면 그만이지만 나무판은 다르오. 한 번 칼을 대면 확인 안 된 말도 백 장 천 장 진짜처럼 찍혀 나오오. 빈자리는 빈 채로 두고 남은 반쪽만 지켜야 훗날 진짜 짝을 맞출 수 있소!",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_drum_hit",
+         "anim": "shake_head",
+         "follow_up": "오창근이 반쪽 목판의 갈라진 모서리를 손바닥으로 감싸며 물러서지 않는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "단단한 눈빛으로 반쪽 목판을 감싸 쥐며 빈 채로 두어야 한다고 맞서는 각수 오창근"
+        },
+        "scene_desc": "목판고 서안 양쪽, 후손과 각수의 엇갈린 시선이 주인공에게 모인다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "두 분 말씀 모두 쉬이 넘길 일이 아니네요. 진도 쪽 단서를 쫓기 전에, 이 마흔두 번째 장을 어떻게 남길지 제 뜻대로 정하겠습니다.",
+        "hero_variants": {
+         "merchant": "읽는 사람이 믿고 펼칠 수 있어야 책이지요. 빈칸을 메울지 비워 둘지, 뒷사람에게 더 정직한 쪽을 골라 매듭짓겠습니다.",
+         "eosa": "확인되지 않은 글을 보태면 기록이 흐려지고, 비워 두면 억측이 남겠구려. 공의에 비추어 부끄럽지 않게 결정하겠소.",
+         "dosa": "문중 사정도 각수 고집도 다 알겠네만, 진짜 무게는 나무가 아니라 사람 마음에 달린 법이지. 내 방식대로 갈피를 잡겠소."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "빠진 마흔두 번째 장을 복원할지 빈 채로 둘지에 따라 이어질 여정의 향방이 갈린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "노을이 물든 충장사 목판고에서 반쪽 목판과 베낌 글을 번갈아 바라보며 결심하는 주인공"
+        },
+        "scene_desc": "광주 충장사 목판고, 저녁 종소리 같은 바람이 대숲을 스치고 지나간다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "restore_calligraphy_ye",
+       "text": "〔예 지식 2 · 빠진 글 복원〕 남은 반쪽의 필획과 먹빛을 붓으로 본떠, 문중의 베낌 글과 이어지는 줄을 한 자씩 복원한다",
+       "req": {
+        "knowledge": {
+         "ye": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_2",
+         "fl_jn2_a"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "ye": 40,
+         "sa": 15
+        },
+        "give": {
+         "gift_inkstone": 1
+        },
+        "note": "남은 반쪽의 필획을 본떠 문중의 베낌 글과 이어지는 마흔두 번째 장을 복원했다. 후손 김재윤이 감사하며 송연 벼루와 묵 세트를 건넸다."
+       }
+      },
+      {
+       "id": "restore_annotation_any",
+       "text": "〔유·상 계통 · 어사·상인 / 유·상 지식 2 / 관련 동료 · 빠진 글 복원〕 문중의 베낌 글로 빈 줄을 잇되, 끝에 '후대에 보완함'이라 밝혀 새겨 둔다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_eosa"
+         },
+         {
+          "class": "cls_merchant"
+         },
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "yu",
+           "sang"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_2",
+         "fl_jn2_a"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "yu": 30,
+         "sang": 20
+        },
+        "give": {
+         "mat_songyeon": 2,
+         "mat_mulberry": 1
+        },
+        "note": "후대 보완 표시를 붙여 마흔두 번째 장을 복원하기로 했다. 문중에서 판목 인쇄에 쓰던 송연과 닥나무 껍질을 건넸다."
+       }
+      },
+      {
+       "id": "leave_blank_gong",
+       "text": "〔공 지식 2 · 빈 채로 두기〕 갈라진 판목 모서리에 옻칠과 버팀목만 대어 뒤틀림을 막고, 빠진 반쪽 자리는 훗날 맞추도록 비워 둔다",
+       "req": {
+        "knowledge": {
+         "gong": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_2",
+         "fl_jn2_b"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "gong": 40,
+         "sa": 15
+        },
+        "give": {
+         "mat_lacquer": 2,
+         "mat_wood": 1
+        },
+        "note": "갈라진 모서리만 옻칠과 버팀목으로 보강하고 마흔두 번째 장의 빈자리를 남겨 두었다. 각수 오창근이 고개를 끄덕이며 옻칠과 느티나무 판재를 건넸다."
+       }
+      },
+      {
+       "id": "leave_blank_jabi",
+       "text": "〔자비 성향 2 · 빈 채로 두기〕 이름 끝자락만 남은 이들과 삿갓 사내의 사연까지 함부로 단정하지 않고, 진짜 반쪽을 찾을 때까지 빈자리를 지켜 둔다",
+       "req": {
+        "value": {
+         "jabi": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_2",
+         "fl_jn2_b"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 30,
+        "knowledge_xp": {
+         "sa": 25,
+         "yu": 25
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        },
+        "note": "잘린 이름 뒤의 사연을 함부로 단정하지 않고 빈자리를 지켜 두기로 했다. 두 사람 모두 마음을 가라앉히며 청죽 합죽선을 건넸다."
+       }
+      },
+      {
+       "id": "leave_blank_default",
+       "text": "〔빈 채로 두기〕 어느 한쪽 뜻으로 서둘러 못 박지 않고, 가져온 반쪽 목판만 고이 보관한 채 빈자리를 열어 둔다",
+       "effects": {
+        "flag": [
+         "fl_jn2_2",
+         "fl_jn2_b"
+        ],
+        "value": {
+         "jayu": 1
+        },
+        "reputation": 15,
+        "knowledge_xp": {
+         "sa": 15
+        },
+        "note": "마흔두 번째 장의 빈자리를 그대로 열어 두고, 가져온 반쪽 목판만 충장사 목판고에 보관했다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "기한이 지나자 광주 충장사 문중과 각수 오창근이 의논 끝에 마흔두 번째 장의 빈자리를 그대로 둔 채, 장흥에서 온 반쪽 목판만 목판고에 보관하기로 정리했다."
+   },
+   "codex": "임진왜란 의병장 김덕령을 기리는 광주 충장사에 전해 오는 문집 목판. 장흥 탐진강에서 찾은 마흔두 번째 장의 세로 반쪽을 맞춰 본 자리에서, 빠진 글을 복원할지 빈 채로 둘지를 두고 문중 후손과 각수의 뜻이 엇갈렸다.",
+   "reward": {
+    "item": "eq_her_n070",
+    "knowledge_xp": {
+     "yu": 25,
+     "sa": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_n031",
+   "name": "남도진성 해풍 속 붉은 인장",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "req_flag": "fl_jn2_2"
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_BYEOKPAJIN",
+     "action": "talk",
+     "who": "npc:fisher:벽파진 사공 노기남",
+     "text": "벽파진 나루에서 사공 노기남에게 물때와 해풍 사정을 듣고, 삿갓 사내가 진도 남도진성 쪽으로 건너갔다는 소식을 얻는다.",
+     "scene_desc": "진도로 건너가는 벽파진 나루터, 거센 남해 해풍에 배 닻줄이 팽팽하게 흔들리고 파도가 돌계단을 때린다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_BYEOKPAJIN",
+      "cast": [
+       "hero",
+       "npc:fisher:벽파진 사공 노기남"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:fisher:벽파진 사공 노기남",
+        "role_type": "npc",
+        "text": "어이쿠, 손님! 이 짠 바닷바람에 갓끈 날아갈라! 물때가 턱밑까지 찼는데 지금 진도로 건너가시게요?",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "nod",
+         "follow_up": "사공 노기남이 젖은 닻줄을 어깨에 둘러메며 너털웃음을 짓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "파도가 치는 벽파진 나루터에서 구릿빛 얼굴의 진도 사공이 닻줄을 쥔 채 길손을 향해 웃는 조선 후기 풍경"
+        },
+        "scene_desc": "벽파진 선착장, 갯바람이 나룻배 돛을 세차게 흔드는 오전."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:fisher:벽파진 사공 노기남",
+        "role_type": "npc",
+        "text": "아, 무등산 서석대 돌판 일로 광주 바닥을 누볐다던 그 길손이시구먼? 뭍에서 바위 타던 솜씨랑 여기 울돌목 물살은 또 다른 법이여!",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "노기남이 무등산 소문이 바닷가 나루까지 돌았다며 반색한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "노기남이 손바닥을 짝 치며 반가운 표정으로 주인공을 알아보는 장면"
+        },
+        "scene_desc": "벽파진 나루 평상 곁, 뱃사람들이 그물을 손질하며 오간다.",
+        "req": {
+         "flag": "fl_jn_ep2_done"
+        }
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "광주 충장사에서 마흔두 번째 장을 새로 복원하기로 뜻을 모으고 내려왔어요. 혹시 삿갓을 깊게 쓴 손님이 이 나루를 지나갔나요?",
+        "hero_variants": {
+         "merchant": "충장사 목판의 빈자리를 새로 메우기로 정리하고 왔습니다. 그 자리에서 달아난 삿갓 손님이 혹시 이 나루에서 배를 탔을까요?",
+         "eosa": "광주 충장사의 빠진 목판 장을 복원하기로 매듭짓고 뒤를 밟아 왔소. 조금 전 삿갓을 눌러쓴 사내가 진도로 건넜소?",
+         "dosa": "충장사 빈 목판은 새로 깎기로 가닥을 잡았는데, 삿갓 쓴 양반 발걸음이 영 마음에 걸려서 말이오. 여기 나루를 지났소?"
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "주인공이 대숲에서 주운 진도 남도진성 나루 쪽지를 꺼내 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 품에서 남도진성 나루 쪽지를 꺼내 벽파진 사공에게 묻는 모습"
+        },
+        "scene_desc": "벽파진 선착장 어귀, 바람결에 종이 끝이 펄럭인다.",
+        "req": {
+         "flag": "fl_jn2_a"
+        }
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "충장사 목판고의 마흔두 번째 자리는 아직 비워 두고 내려왔어요. 혹시 삿갓을 깊게 쓴 손님이 이 나루를 지나갔나요?",
+        "hero_variants": {
+         "merchant": "나머지 반쪽 사연을 찾을 때까지 충장사 목판 자리를 비워 두기로 했습니다. 혹시 삿갓 쓴 손님이 여기로 건너갔을까요?",
+         "eosa": "충장사 마흔두 번째 자리는 반쪽 판을 찾을 때까지 비워 두었소. 그 사연을 쥔 삿갓 사내가 진도로 건넜는지 알고 싶소.",
+         "dosa": "충장사 목판 빈자리는 아직 열어 둔 채 내려왔네. 삿갓 푹 눌러쓴 양반이 이 나루에서 배를 탔는가?"
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "주인공이 대숲에서 주운 진도 남도진성 나루 쪽지를 꺼내 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 품에서 남도진성 나루 쪽지를 꺼내 벽파진 사공에게 묻는 모습"
+        },
+        "scene_desc": "벽파진 선착장 어귀, 바람결에 종이 끝이 펄럭인다.",
+        "req": {
+         "flag": "fl_jn2_b"
+        }
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:fisher:벽파진 사공 노기남",
+        "role_type": "npc",
+        "text": "아따, 그 양반! 썰물 끝자락이라 물살이 소용돌이치는데도 남도진성 갈 배를 대라면서 안달복달하더구려. 갯게도 놀라 구멍으로 숨을 기세였소!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_wave_soft",
+         "anim": "shake_head",
+         "follow_up": "노기남이 진도 남쪽 바닷길 쪽을 턱으로 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "노기남이 진도 바다 건너편을 가리키며 익살스러운 몸짓으로 이야기하는 장면"
+        },
+        "scene_desc": "벽파진 해협 너머로 진도 해안 능선이 해무 속에 보인다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:fisher:벽파진 사공 노기남",
+        "role_type": "npc",
+        "text": "헌데 걱정이 하나 있소. 요즘 해풍이 거셀 때마다 진도 포구 샛목에 소금 밀수꾼이랑 해적 패거리가 진을 친다오. 삿갓 손님이 낡은 보따리를 꼭 껴안고 내달리니 놈들이 보물인 줄 알고 뒤쫓는 눈치였소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "gasp",
+         "follow_up": "들물이 더 차기 전에 진도로 건너가 포구 샛목부터 살펴야 할 듯하다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "표정이 굳어진 노기남이 진도 포구 샛목의 위험을 경고하는 장면"
+        },
+        "scene_desc": "벽파진 나루, 해풍이 한층 세지며 물보라가 튄다."
+       },
+       {
+        "line_id": "ln_07",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 사내가 해적들 손에 붙들리면 큰일이에요. 들물이 길을 막기 전에 서둘러 진도로 건너가겠습니다.",
+        "hero_variants": {
+         "merchant": "빈손으로 쫓기던 사람인데 해적까지 덮치면 큰일이지요. 지금 바로 진도로 건너가 샛목 사정을 살피겠습니다.",
+         "eosa": "진도 길목에 밀수꾼과 해적이 버티고 있다니 그대로 둘 수 없소. 곧 진도로 건너가 길을 열겠소.",
+         "dosa": "해적 놈들이 엉뚱한 보따리에 눈이 멀었구먼! 물때 닫히기 전에 진도로 건너가 한바탕 혼쭐을 내 줍시다."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "strike_pose",
+         "follow_up": "나룻배에 올라 진도 해안을 향해 바다를 건넌다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 결연한 눈빛으로 진도행 나룻배에 발을 딛는 모습"
+        },
+        "scene_desc": "벽파진 선착장, 닻을 올린 나룻배가 물살을 가르며 출발한다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_JINDO",
+     "action": "battle",
+     "who": "enemy:en_pirate_captain",
+     "waves": [
+      [
+       "en_salt_smuggler",
+       "en_salt_smuggler_night"
+      ],
+      [
+       "en_pirate_harpoon",
+       "en_pirate_captain"
+      ]
+     ],
+     "text": "진도에서 남도진성으로 내려가는 갯바람 길목에서 삿갓 사내를 뒤쫓던 소금 밀수꾼과 해적 패거리를 물리친다.",
+     "scene_desc": "진도 남쪽 바닷가 갯길, 밀물이 발목 가까이 들이치고 해풍에 갈대가 눕는 사이로 밀수꾼과 해적이 몰려 나온다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_JINDO",
+      "cast": [
+       "hero",
+       "enemy:en_pirate_captain"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "진도 포구를 지나 남도진성으로 뻗은 갯길에 들어서자, 소금 가마니를 숨겨 둔 바위 뒤에서 험상궂은 사내들이 앞을 가로막았다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_wave_crash",
+         "anim": "gasp",
+         "follow_up": "거센 바닷바람 사이로 삿갓 사내의 발자국이 남도진성 성문 쪽으로 이어져 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "해풍이 몰아치는 진도 바닷가 갯길에서 소금 밀수꾼과 작살을 든 해적들이 길목을 막아선 장면"
+        },
+        "scene_desc": "진도 해안 갈림길, 바닷물 거품이 바위 발치까지 차오른다."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_pirate_captain",
+        "role_type": "boss",
+        "text": "야, 방금 남도진성 쪽으로 내뺀 삿갓 놈 한패냐? 옛 수군 진성 놋쇠 패물이라도 캐려는 모양인데, 네 보따리부터 내려놓고 지나가라!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_pirate_laugh",
+         "anim": "strike_pose",
+         "follow_up": "외눈 해적 두령이 녹슨 칼을 치켜들고 갯길을 막는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안대를 쓴 해적 두령이 칼을 빼 들고 바닷바람 속에서 위협하는 모습"
+        },
+        "scene_desc": "진도 바닷가 갯길, 파도 소리와 함께 싸움이 시작되려 한다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 사람은 보물을 훔치러 온 게 아니에요. 죄 없는 행인을 가로막지 말고 당장 길을 비키세요!",
+        "hero_variants": {
+         "merchant": "진도 백성들이 오가는 바닷길에 패거리를 세우다니 지나칩니다. 물러서지 않겠습니다!",
+         "eosa": "감히 수군 진성 어귀에서 밀수와 약탈을 일삼느냐! 지금 당장 법의 무게를 보여 주겠소!",
+         "dosa": "보물 냄새는 무슨, 헛다리 제대로 짚었구먼! 바닷바람에 정신 좀 번쩍 들게 해 주지!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 젖은 돌길에 발을 단단히 딛고 맞선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "해풍 속에서 해적 두령을 향해 결연히 맞서는 주인공의 모습"
+        },
+        "scene_desc": "진도 갯길, 짠 물보라가 바람에 날린다."
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_pirate_captain",
+        "role_type": "boss",
+        "text": "크윽, 들물도 차오르고 판이 틀어졌군! 오늘은 여기까지다, 배로 빠져라!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "shake_head",
+         "follow_up": "밀수꾼과 해적 패거리가 썰물 바위 너머 포구로 흩어진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "기세가 꺾인 해적들이 물보라를 튀기며 포구 쪽으로 달아나는 모습"
+        },
+        "scene_desc": "진도 갯길, 싸움이 끝나고 파도 소리만 남는다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "후우, 길목이 열렸네요. 삿갓 사내가 뛰어 들어간 남도진성으로 바로 가야겠어요.",
+        "hero_variants": {
+         "merchant": "무사히 쫓아냈으니 다행이에요. 그분이 성문 앞에서 곤욕을 치르기 전에 남도진성으로 서두르겠습니다.",
+         "eosa": "불한당을 흩어 놓았으니 이제 남도진성으로 들어가 전후 사정을 따져 보겠소.",
+         "dosa": "꽁무니 빠지는 꼴이 물때보다 빠르구먼! 자, 삿갓 양반 뒤를 따라 남도진성으로 가 보세."
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sword_sheathe",
+         "anim": "nod",
+         "follow_up": "성벽이 바다를 등지고 선 남도진성 성문을 향해 걸음을 재촉한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "숨을 고른 주인공이 멀리 보이는 남도진성 돌성벽을 바라보는 장면"
+        },
+        "scene_desc": "진도 남쪽 해안길, 묵직한 돌성벽이 해풍 속에 모습을 드러낸다."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바닷바람에 발이 미끄러져 밀렸네요. 진도 마을에서 숨을 돌리고 다시 길목을 뚫겠습니다.",
+        "hero_variants": {
+         "merchant": "무리하게 밀어붙이다 한 수 뒤졌어요. 진도 주막에서 행장을 추스르고 다시 나서겠습니다.",
+         "eosa": "갯길 지형과 해적의 기세를 얕보았소. 전열을 가다듬고 다시 제압하겠소.",
+         "dosa": "어이쿠, 소금기 머금은 바위가 제법 미끄럽군! 잠시 숨을 돌리고 와서 되갚아 주지."
+        },
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "진도 마을로 물러나 재정비를 다짐한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "갯바람을 맞으며 진도 마을 쪽으로 물러나는 주인공의 모습"
+        },
+        "scene_desc": "진도 해안길, 밀물이 서서히 바위를 적신다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_JINDONAMDOJINSEONGMANHOINJANG",
+     "action": "deliver",
+     "item": "mat_charcoal",
+     "qty": 2,
+     "who": "npc:soldier:남도진성 군교 하경보",
+     "text": "진도 남도진성에서 삿갓 사내의 집안 사연을 듣고, 녹슨 만호인장함 경첩을 달구어 열 참숯 2개를 군교 하경보에게 전한다.",
+     "scene_desc": "진도 남도진성 성벽 안 옛 수군 진영 마당. 거센 해풍 속에 늙은 수군 군교 하경보가 창을 비스듬히 들고 삿갓 사내와 마주 서 있다.",
+     "dialogue": {
+      "bg": "ND_08_SCENIC_JINDONAMDOJINSEONGMANHOINJANG",
+      "cast": [
+       "hero",
+       "npc:soldier:남도진성 군교 하경보",
+       "npc:traveler:삿갓 사내"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:soldier:남도진성 군교 하경보",
+        "role_type": "npc",
+        "text": "거기 서시오! 여기는 옛 수군 만호(바다를 지키던 장수)의 인장함을 모셔 둔 진영이오. 외지인이 함부로 창고 문고리에 손대면 바로 포박하겠소!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "strike_pose",
+         "follow_up": "군교 하경보가 창자루를 바닥에 쿵 내려찍으며 삿갓 사내를 막아선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "돌성벽으로 둘러싸인 진도 남도진성 마당에서 수군 군교가 삿갓 사내를 가로막는 긴장된 장면"
+        },
+        "scene_desc": "남도진성 옛 수군 청사 앞마당, 바람에 창 깃발이 날린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:삿갓 사내",
+        "role_type": "npc",
+        "text": "훔치러 온 게 아니오! 내 이름은 안도형이오. 광주 충장사에서 날 쫓아온 길손까지 왔으니 이제 숨길 것도 없구려. 이 낡은 패지(심부름 쪽지)를 좀 보시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "gasp",
+         "follow_up": "삿갓 사내가 갓을 살짝 들어 올리고 품에서 누렇게 바랜 반쪽 종이를 꺼낸다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "삿갓을 살짝 치켜 올린 안도형이 붉은 도장 모서리가 찍힌 낡은 반쪽 종이를 내보이는 장면"
+        },
+        "scene_desc": "남도진성 마당, 낡은 종이 구석에 희미한 붉은 인장 테두리 반쪽이 보인다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:삿갓 사내",
+        "role_type": "npc",
+        "text": "임진왜란 때 우리 윗대 어른이 호남 의병과 남해 수군 사이 연락 배를 저었다는 집안 입말과 함께 이 종이만 내려왔소. 구석에 찍힌 붉은 모서리가 바로 이 진성의 만호인장 자국이라 하더구려.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "nod",
+         "follow_up": "충장사 문집 목판에서 빠진 마흔두 번째 장과 이 인장이 맞물려야 '도망친 부역꾼 집안'이라는 누명을 벗을 수 있다고 털어놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "서러운 눈빛의 안도형이 낡은 패지의 찢어진 도장 자리를 손가락으로 짚는 장면"
+        },
+        "scene_desc": "남도진성 처마 아래, 해풍이 잔잔히 스치며 잠시 정적이 흐른다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:soldier:남도진성 군교 하경보",
+        "role_type": "npc",
+        "text": "사정은 딱하오만, 함부로 인장함을 열 수는 없소. 더구나 짠 해풍에 쇠경첩이 녹슬어 꽉 들러붙었고, 놋쇠 인장 바닥에도 푸른 녹이 끼어 지금 찍으면 글자만 상하오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "shake_head",
+         "follow_up": "하경보가 진영 창고 구석의 녹슨 쇠장식 인장함을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "바닷바람 습기에 푸른 녹이 슨 놋쇠 자물쇠와 인장함을 가리키는 하경보의 모습"
+        },
+        "scene_desc": "남도진성 진영 창고 앞, 녹슨 쇠경첩이 단단히 굳어 있다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:soldier:남도진성 군교 하경보",
+        "role_type": "npc",
+        "text": "정말로 인장을 상하지 않게 살피겠다면, 쇠 녹을 말리고 경첩을 살짝 달굴 참숯 2개부터 구해 오시오. 숯불이 마련되면 내 눈앞에서 손질해 보시구려.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "참숯은 장터에서 구하거나 공방에서 장작을 구워 마련할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "팔짱을 낀 하경보가 화로 쪽을 가리키며 조건을 내거는 장면"
+        },
+        "scene_desc": "남도진성 청사 툇마루, 식은 화로에 잿가루만 남아 있다."
+       }
+      ]
+     },
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "군교 어른, 단단하게 잘 구워진 참숯 2개를 가져왔습니다. 짠 해풍이 들이치지 않게 화로에 불씨부터 지피지요.",
+        "hero_variants": {
+         "merchant": "물기 없이 마른 참숯 2개를 골라 왔습니다. 화력이 고르니 오래된 놋쇠 인장함에 무리가 덜 갈 거예요.",
+         "eosa": "질 좋은 참숯 2개를 구해 왔소. 인장과 함이 한 치도 상하지 않게 신중히 손질하겠소.",
+         "dosa": "연기 적고 불심 좋은 참숯 2개 대령이오! 자, 녹슨 쇠경첩 입을 슬슬 열어 봅시다."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "camp_fire",
+         "anim": "nod",
+         "follow_up": "검은 참숯을 화로에 올리자 은은한 열기가 눅눅한 바닷바람을 밀어낸다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 참숯을 건네고 하경보가 화로에 불을 붙이는 장면"
+        },
+        "scene_desc": "남도진성 마당 한켠 화로, 붉은 숯불이 천천히 피어오른다."
+       }
+      ],
+      "on_complete": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:soldier:남도진성 군교 하경보",
+        "role_type": "npc",
+        "text": "불심이 제법 고르구려. 녹슨 경첩과 휜 인장 손잡이 고리를 달궈 가볍게 두드리면 열릴 것이오. 망치질이 거칠면 안 되니 신중히 다루시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "quest_done",
+         "anim": "nod",
+         "follow_up": "하경보가 인장함과 작은 쇠망치를 화로 옆 모루 위에 내려놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "하경보가 화로 곁 모루 위에 녹슨 만호인장함과 작은 망치를 올려놓는 장면"
+        },
+        "scene_desc": "남도진성 마당 화로 앞, 안도형이 숨을 죽인 채 곁을 지켜본다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_JINDONAMDOJINSEONGMANHOINJANG",
+     "action": "minigame",
+     "minigame": "mg_forge",
+     "who": "npc:soldier:남도진성 군교 하경보",
+     "text": "참숯 화로 앞에서 녹슨 만호인장함 쇠경첩과 휜 인장 손잡이를 망치로 정교하게 두드려 바로잡고, 붉은 인영을 안도형의 패지와 대조한다.",
+     "scene_desc": "남도진성 진영 앞 화로가, 붉은 숯불빛이 낡은 놋쇠 인장함 위에 어른거리고 바닷바람이 성벽 너머로 불어간다.",
+     "dialogue": {
+      "bg": "ND_08_SCENIC_JINDONAMDOJINSEONGMANHOINJANG",
+      "cast": [
+       "hero",
+       "npc:soldier:남도진성 군교 하경보",
+       "npc:traveler:삿갓 사내"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "숯불 열기에 녹슨 경첩이 조금씩 느슨해졌다. 이제 박자에 맞춰 망치로 고르게 두드려 함을 열고, 인장 손잡이의 휜 자리를 바로잡을 차례였다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "camp_fire",
+         "anim": "nod",
+         "follow_up": "안도형과 하경보가 모두 숨을 죽이고 주인공의 손끝을 바라본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "숯불 화로 옆에서 작은 망치를 쥐고 녹슨 놋쇠 인장함을 살피는 주인공과 지켜보는 두 사람"
+        },
+        "scene_desc": "남도진성 마당 화로 앞, 쇠 달구는 열기와 찬 해풍이 교차한다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "힘이 지나치면 오래된 놋쇠 글자가 다칠 테니, 숨을 고르고 정확히 두드려 보겠습니다.",
+        "hero_variants": {
+         "merchant": "귀한 물건일수록 손끝이 부드러워야지요. 결에 맞춰 차분히 두드려 보겠습니다.",
+         "eosa": "옛 수군의 기품이 담긴 인장이니 흠집 하나 없이 반듯하게 바로잡겠소.",
+         "dosa": "달궈진 쇠가 제 소리를 낼 때 딱 치는 게 맛이지! 손맛 살려 가 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "작은 쇠망치를 고쳐 쥐고 박자를 맞춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 모루 위 쇠경첩을 겨누며 집중하는 모습"
+        },
+        "scene_desc": "남도진성 마당 화로 앞, 바람이 잠시 잦아든다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "경첩이 찰칵 열리며 푸른 녹을 털어 낸 묵직한 놋쇠 만호인장이 모습을 드러냈다. 붉은 인주를 찍어 안도형의 낡은 패지 모서리에 대어 보니, 테두리의 미세한 이 빠진 자리까지 한 치 어긋남 없이 맞물렸다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "수백 년 묵은 두 반쪽 인영이 종이 위에서 온전한 네모로 이어졌다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "녹을 털어 낸 묵직한 놋쇠 만호인장과 한지 위에서 정확히 맞물린 붉은 도장 자국"
+        },
+        "scene_desc": "남도진성 마당 평상 위, 붉은 인주 자국이 햇살 아래 선명하다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:삿갓 사내",
+        "role_type": "npc",
+        "text": "맞았소… 모서리 흠집까지 똑같소! 우리 윗대 어른이 정말로 남해 물길을 누비며 의병과 수군 사이를 이었던 것이구려!",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "nod",
+         "follow_up": "안도형이 떨리는 손으로 낡은 패지를 뒤집어 희미한 뒷면 먹글씨를 보여 준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "삿갓 아래 눈시울이 붉어진 안도형이 맞물린 도장 자국을 바라보며 감격하는 장면"
+        },
+        "scene_desc": "남도진성 마당, 안도형이 그동안 숨겨 온 패지 뒷면을 펼친다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:삿갓 사내",
+        "role_type": "npc",
+        "text": "길손, 솔직히 털어놓겠소. 패지 뒷면에 '나머지 반쪽 목판은 동쪽 여수 흥국사 승려에게 맡긴다'는 구절이 희미하게 남아 있소. 여기 도장을 확인하기 전엔 감히 입 밖에 못 냈구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "빠진 마흔두 번째 장의 나머지 반쪽이 여수 흥국사 쪽과 이어져 있음이 드러났다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안도형이 패지 뒷면의 희미한 먹글씨를 주인공에게 가리켜 보이는 장면"
+        },
+        "scene_desc": "남도진성 마당, 멀리 동쪽 남해 바다 위로 갈매기가 날아오른다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:soldier:남도진성 군교 하경보",
+        "role_type": "npc",
+        "text": "해풍에 불씨가 흔들려 손끝이 빗나갔구려. 다행히 인장은 무사하니 숨을 고르고 다시 두드려 보시오.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "하경보가 화로 불씨를 부채로 살짝 되살리며 다시 시도하도록 권한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "하경보가 차분한 얼굴로 화로 불씨를 고르며 주인공을 바라보는 모습"
+        },
+        "scene_desc": "남도진성 마당 화로 앞, 숯불이 다시 고르게 달아오른다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_JINDONAMDOJINSEONGMANHOINJANG",
+     "action": "choice",
+     "who": "npc:soldier:남도진성 군교 하경보",
+     "text": "만호인장과 안도형의 패지가 맞물린 뒤, 인장 보존과 집안 누명 확인을 어떤 방식으로 매듭지을지 선택한다.",
+     "scene_desc": "진도 남도진성 마당, 저녁 물때가 바뀌며 해풍이 잦아드는 가운데 세 사람이 놋쇠 만호인장 앞에 마주 선다.",
+     "dialogue": {
+      "bg": "ND_08_SCENIC_JINDONAMDOJINSEONGMANHOINJANG",
+      "cast": [
+       "hero",
+       "npc:soldier:남도진성 군교 하경보",
+       "npc:traveler:삿갓 사내"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:soldier:남도진성 군교 하경보",
+        "role_type": "npc",
+        "text": "두 자국이 맞물린 것은 내 두 눈으로 똑똑히 보았소. 허나 만호인장은 수군 진영의 공용 물건이라 사사로운 집안 증서에 새로 찍어 줄 수는 없소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "shake_head",
+         "follow_up": "하경보가 놋쇠 인장을 마른 천으로 닦으며 원칙을 분명히 한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "단호한 표정의 하경보가 만호인장을 닦아 함 옆에 놓는 장면"
+        },
+        "scene_desc": "남도진성 청사 앞, 석양빛이 돌성벽을 붉게 물들인다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:삿갓 사내",
+        "role_type": "npc",
+        "text": "나도 큰 벼슬이나 재물을 바라는 게 아니오. 다만 여수 흥국사로 가 나머지 반쪽 목판을 찾을 때, 우리 윗대 어른이 떳떳했다는 말만은 헛소리가 아니라고 보일 방도가 있으면 좋겠소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "nod",
+         "follow_up": "안도형이 주인공을 바라보며 조용히 답을 기다린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안도형이 낡은 패지를 가슴에 안고 주인공의 판단을 기다리는 모습"
+        },
+        "scene_desc": "남도진성 마당, 썰물 빠진 갯벌 너머로 붉은 노을이 내려앉는다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "진영의 법도도 해치지 않고 안도형 님의 억울함도 풀 길이 있을 거예요. 제가 할 수 있는 방식으로 정리해 보겠습니다.",
+        "hero_variants": {
+         "merchant": "두 분 다 지키려는 마음이 가볍지 않군요. 서로 손해 보지 않고 뒷탈도 없을 방도를 찾아보겠습니다.",
+         "eosa": "공용 인장의 격식을 지키면서도 억울한 집안의 사연을 가릴 방도는 분명 있소. 이치에 맞게 매듭짓겠소.",
+         "dosa": "도장 하나 놓고 두 양반이 다 답답할 필요 없지! 법도도 살리고 사람 숨통도 트이게 깔끔히 풀어 봅시다."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "지식과 성향, 직분에 따라 서로 다른 매듭과 보상이 열린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "노을빛 남도진성 마당에서 두 사람 사이에 서서 결심을 굳히는 주인공의 모습"
+        },
+        "scene_desc": "남도진성 마당, 바닷바람이 잦아들며 고요한 저녁이 온다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "gong_seal_care",
+       "text": "〔공 지식 2〕 녹슨 놋쇠 인장과 함 경첩을 기름으로 말끔히 보수해 주고, 수리 내역서에 시험 인영 대조 사실을 함께 적어 건넨다",
+       "req": {
+        "knowledge": {
+         "gong": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_3",
+         "fl_jn2_3_gong"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "gong": 45,
+         "sa": 15
+        },
+        "give": {
+         "mat_brass": 2,
+         "mat_oil_paper": 1
+        },
+        "note": "만호인장과 함을 말끔히 손질하고 수리 기록에 대조 사실을 남겼다. 하경보가 여분의 백동과 유지를 건넸다."
+       }
+      },
+      {
+       "id": "ye_rubbing_scroll",
+       "text": "〔예 지식 2〕 인장을 새로 찍지 않고, 붉은 시험 인영과 패지 모서리를 고운 먹과 붓으로 정교하게 본떠 두루마리에 옮겨 준다",
+       "req": {
+        "knowledge": {
+         "ye": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_3",
+         "fl_jn2_3_ye"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "ye": 45,
+         "sa": 15
+        },
+        "give": {
+         "gift_inkstone": 1
+        },
+        "note": "만호인장의 글자 획과 패지 모서리를 세밀한 붓질로 본떠 주었다. 안도형이 집안의 벼루와 묵 세트를 답례로 건넸다."
+       }
+      },
+      {
+       "id": "uiri_vouch",
+       "text": "〔의리 성향 3〕 그동안 쌓아 온 신의를 걸고 직접 보증을 서, 진성 열람 일지에 안도형 집안 패지의 일치 사실을 또렷이 올리게 한다",
+       "req": {
+        "value": {
+         "uiri": 3
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_3",
+         "fl_jn2_3_uiri"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 45,
+        "knowledge_xp": {
+         "sa": 35,
+         "yu": 20
+        },
+        "give": {
+         "gift_silk_knot": 1
+        },
+        "note": "신의로 보증을 서 진성 열람 일지에 패지 대조 결과를 남겼다. 안도형이 고맙다며 오색 비단 매듭 노리개를 건넸다."
+       }
+      },
+      {
+       "id": "eosa_official_note",
+       "text": "〔유가 계통 · 어사 / 유 지식 3 / 유가 동료〕 수군 진영 문서 절차를 짚어, 인장을 사사로이 쓰지 않고도 공문 사본에 대조 확인을 남기는 방안을 제시한다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_eosa"
+         },
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_3",
+         "fl_jn2_3_official"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 40,
+        "knowledge_xp": {
+         "yu": 40,
+         "sa": 20
+        },
+        "give": {
+         "mat_bronze": 2
+        },
+        "note": "격식에 맞는 공문 사본 대조 확인을 이끌어 냈다. 하경보가 창고의 청동을 답례로 내어 주었다."
+       }
+      },
+      {
+       "id": "plain_witness",
+       "text": "시험 삼아 찍은 종이를 하경보 앞에 돌려주되, 두 사람이 함께 본 사실을 증언해 주기로 약속하고 여수 흥국사 길을 기약한다",
+       "effects": {
+        "flag": [
+         "fl_jn2_3",
+         "fl_jn2_3_witness"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 25,
+        "knowledge_xp": {
+         "sa": 25
+        },
+        "note": "시험 인영 종이는 진성에 남기고, 안도형의 여수 흥국사 걸음에 증인이 되어 주기로 약속했다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "남도진성 군교 하경보가 녹슨 만호인장함을 손질해 두었고, 삿갓 사내는 여수 흥국사 쪽으로 발길을 옮겼다는 소식이 전해졌다."
+   },
+   "codex": "전남 진도 남도진성에 전해 오는 옛 수군 만호의 놋쇠 인장. 거센 남해 바닷바람과 물때를 지키던 수군 진영의 자취와 함께, 문서를 맞추어 신분을 가늠하던 옛 관행이 담겨 있다.",
+   "reward": {
+    "item": "eq_her_n031",
+    "knowledge_xp": {
+     "gong": 25,
+     "sa": 25
+    }
+   }
+  },
+  {
+   "id": "ev_her_n049",
+   "name": "흥국사 대웅전 처마 밑 반쪽 목판",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "req_flag": "fl_jn2_3"
+   },
+   "stages": [
+    {
+     "node": "ND_08_CITY_SUNCHEONDOHOBU",
+     "action": "talk",
+     "who": "npc:traveler:안도형",
+     "text": "순천도호부 목물전 앞에서 안도형과 다시 만나 여수 흥국사 대웅전에 맡겨진 나머지 반쪽 목판과 스님의 사정을 듣는다.",
+     "scene_desc": "순천도호부 남문 밖 목물전 앞, 새로 켠 소나무와 느티나무 판재가 쌓인 장터 어귀에 삿갓을 옆구리에 낀 안도형이 서 있다.",
+     "dialogue": {
+      "bg": "ND_08_CITY_SUNCHEONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:traveler:안도형",
+       "npc:merchant:목재꾼 신태복"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "순천도호부 남문 밖 목물전 앞, 삿갓을 벗어 옆구리에 낀 안도형이 목재꾼과 이야기를 나누다 걸음을 멈추었다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "진도에서 보았을 때보다 한결 차분해진 얼굴이다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "순천도호부 목물전 앞에서 삿갓을 옆구리에 낀 안도형과 목재꾼이 주인공을 돌아보는 아침 장터 풍경"
+        },
+        "scene_desc": "순천도호부 남문 밖 목물전 앞, 대팻밥 냄새가 은은한 장터 길목."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:안도형",
+        "role_type": "npc",
+        "text": "다시 뵈오. 진도 남도진성에서 맞춘 패지 끝줄에 여수 흥국사 이름이 적혀 있어 먼저 와 보았더니, 일이 만만치 않구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "안도형이 품에서 낡은 패지를 살짝 꺼내 보였다가 도로 넣는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안도형이 품속 패지를 매만지며 진지하게 사정을 전하는 모습"
+        },
+        "scene_desc": "목물전 처마 아래, 안도형이 목소리를 낮추어 말을 잇는다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:안도형",
+        "role_type": "npc",
+        "text": "참, 광주 무등산 서석대 돌판 탁본을 뜨셨다는 소문도 들었소. 그때 돌판에 남았던 옛 의병들의 뜻이 여기 바닷가 절까지 닿아 있는 모양이오.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_jn_ep2_done"
+        },
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "무등산 서석대에서 남긴 발자취가 바닷가 흥국사 이야기와 자연스레 겹친다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안도형이 무등산 쪽 북쪽 하늘을 잠시 떠올리며 고개를 끄덕이는 모습"
+        },
+        "scene_desc": "순천도호부 장터 어귀, 산바람이 느티나무 판재 사이를 스쳐 지나간다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:merchant:목재꾼 신태복",
+        "role_type": "npc",
+        "text": "허허, 흥국사 지묵 스님 고집이 마른 참나무 옹이보다 단단하구려. 막상 대웅전 문지방과 판고 선반은 바닷바람에 삭아 밟을 때마다 앓는 소리를 내는데 말이오!",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "shake_head",
+         "follow_up": "신태복이 톱밥 묻은 손을 털며 여수 쪽 길을 손가락으로 짚는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "소매를 걷은 목재꾼 신태복이 익살스러운 표정으로 판재를 두드리며 웃는 장면"
+        },
+        "scene_desc": "목물전 앞, 신태복이 새로 켠 느티나무 판재 위에 걸터앉아 있다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:traveler:안도형",
+        "role_type": "npc",
+        "text": "마흔두 번째 장의 나머지 반쪽을 선대 스님께 물려받으신 분이라오. 마침 보수용 나무를 알아보러 여수 좌수영 포구로 내려가셨다 하니, 함께 가 보시겠소?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "nod",
+         "follow_up": "여수 좌수영에서 지묵 스님을 만나면 절 사정을 직접 들을 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안도형이 여수 방향 남쪽 길을 바라보며 동행을 청하는 모습"
+        },
+        "scene_desc": "순천도호부 남문 밖 큰길, 여수로 내려가는 길이 뻗어 있다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "절 살림이 빠듯해 보수할 나무도 급한 데다 옛 사연까지 얽혀 있군요. 느티나무 판재 2개를 챙겨 여수 좌수영으로 내려가 보겠습니다.",
+        "hero_variants": {
+         "merchant": "빈손으로 청하기보다 당장 급한 느티나무 판재 2개부터 챙겨 가면 스님 마음도 누그러지겠지요. 순천 장터에서 물건을 구해 여수 좌수영으로 내려가겠습니다.",
+         "eosa": "선대부터 지켜 온 물건을 쉽게 내놓지 않는 까닭이 있을 것이오. 느티나무 판재 2개를 마련해 여수 좌수영에서 지묵 스님의 사정을 듣겠소.",
+         "dosa": "고집 센 스님 앞에서는 말보다 쓸모 있는 판재 두 장이 낫지! 느티나무 판재 2개를 챙겨 여수 좌수영으로 내려가 보세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "느티나무 판재는 순천도호부 장터나 고을 목공방에서 구할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 결심한 표정으로 안도형과 함께 여수 좌수영 길로 나서는 장면"
+        },
+        "scene_desc": "순천도호부 남문 밖, 두 사람이 행장을 챙겨 여수 쪽으로 발길을 옮긴다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_FORT_YEOSUJWASUYEONG",
+     "action": "deliver",
+     "item": "mat_wood",
+     "qty": 2,
+     "who": "npc:monk:흥국사 지묵 스님",
+     "text": "여수 좌수영 포구 목재 터에서 흥국사 지묵 스님을 만나 사연을 듣고, 대웅전 보수용 느티나무 판재 2개를 전한다.",
+     "scene_desc": "여수 좌수영 포구 곁 목재 터, 짠 바닷바람에 물든 나무 기둥 옆에서 잿빛 승복의 지묵 스님이 판재를 살피고 있다.",
+     "dialogue": {
+      "bg": "ND_08_FORT_YEOSUJWASUYEONG",
+      "cast": [
+       "hero",
+       "npc:monk:흥국사 지묵 스님",
+       "npc:traveler:안도형"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "여수 좌수영 포구 곁 목재 터, 짠 바닷바람을 맞으며 잿빛 승복 자락을 여민 지묵 스님이 나무 값을 묻다 고개를 돌렸다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wave_soft",
+         "anim": "nod",
+         "follow_up": "스님의 눈빛이 안도형을 보자마자 단단히 굳어진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "여수 좌수영 포구 옆 목재 터에서 잿빛 승복을 입은 지묵 스님이 안도형을 경계하는 모습"
+        },
+        "scene_desc": "여수 좌수영 포구 곁, 갈매기 소리와 파도 소리가 어우러지는 목재 터."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:흥국사 지묵 스님",
+        "role_type": "npc",
+        "text": "또 그 반쪽 목판 이야기요? 대웅전 마루와 서까래 손볼 나무도 못 구해 애를 태우는 판에, 세속 문중의 해묵은 시비까지 절에 들일 수 없소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "지묵 스님이 소매를 여미며 단호하게 선을 긋는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지묵 스님이 고개를 저으며 차분하지만 단단하게 거절하는 장면"
+        },
+        "scene_desc": "여수 좌수영 목재 터, 바닷바람에 스님의 장삼 자락이 흔들린다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:안도형",
+        "role_type": "npc",
+        "text": "스님, 집안의 누명을 가리려는 것뿐이오. 진도에서 맞춘 인영도 여기 있소. 목판을 해치려는 뜻은 추호도 없소이다.",
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "안도형이 진도 남도진성에서 대조한 붉은 인영 패지를 펼쳐 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안도형이 붉은 도장이 찍힌 낡은 패지를 두 손으로 펼쳐 보이며 간청하는 모습"
+        },
+        "scene_desc": "포구 곁 평상 앞, 붉은 인영이 찍힌 종이가 햇빛을 받는다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:monk:흥국사 지묵 스님",
+        "role_type": "npc",
+        "text": "그 함은 옛 난리 때 이곳 좌수영 수군을 거들었다고 전해지는 승병들의 기억이 담긴 물건이오. 살림이 쪼들린다고 함부로 꺼내 보일 것이 아니오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "shake_head",
+         "follow_up": "스님에게는 절 살림과 옛 수군 승병의 기억 둘 다 가벼운 일이 아니다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지묵 스님이 좌수영 성벽 너머 바다를 바라보며 옛 승병의 기억을 담담히 말하는 모습"
+        },
+        "scene_desc": "여수 좌수영 앞바다, 잔물결 너머로 영취산 자락이 보인다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "스님 걱정이 어떤 마음인지 알겠습니다. 목판 이야기는 잠시 접어 두고, 먼저 대웅전 보수에 쓰실 느티나무 판재부터 받아 주시겠습니까?",
+        "hero_variants": {
+         "merchant": "전각 보수가 발등의 불이시잖아요. 값 치를 걱정 마시고 제가 마련해 온 느티나무 판재 2개부터 대웅전에 보태 주세요.",
+         "eosa": "옛 수군 승병의 기억을 지키려는 스님의 뜻이 갸륵하오. 우선 대웅전 보수에 쓰일 느티나무 판재 2개부터 올리겠소.",
+         "dosa": "속 사정 따지기 전에 삐걱거리는 문지방부터 고쳐야지! 여기 가져온 느티나무 판재 2개부터 받아 두시구려."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "주인공이 잘 말린 느티나무 판재 두 장을 스님 앞에 내려놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 공손하게 느티나무 판재 두 장을 지묵 스님께 건네는 장면"
+        },
+        "scene_desc": "여수 좌수영 목재 터, 따뜻한 햇살이 판재의 고운 나뭇결을 비춘다."
+       }
+      ]
+     },
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "결이 단단하고 바짝 말린 느티나무 판재 두 장입니다. 바닷바람이 거센 대웅전 문지방과 판고 선반에 쓰기 좋을 겁니다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "지묵 스님이 손바닥으로 판재의 결과 마른 정도를 꼼꼼히 만져 본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지묵 스님이 건네받은 느티나무 판재의 결을 손으로 짚어 보는 모습"
+        },
+        "scene_desc": "여수 좌수영 목재 터, 나무 향이 짠 바닷바람 사이로 은은히 퍼진다."
+       }
+      ],
+      "on_complete": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:흥국사 지묵 스님",
+        "role_type": "npc",
+        "text": "흠… 판재 결이 참 곧고 실하구려. 대가도 없이 절 살림부터 헤아려 주시니, 내가 지나치게 날을 세웠소.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "quest_done",
+         "anim": "nod",
+         "follow_up": "지묵 스님의 굳었던 미간이 조금 풀린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지묵 스님이 고개를 끄덕이며 마음을 여는 모습"
+        },
+        "scene_desc": "여수 좌수영 목재 터, 스님이 잠시 숨을 고르고 목소리를 낮춘다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:흥국사 지묵 스님",
+        "role_type": "npc",
+        "text": "솔직히 말씀드리겠소. 반쪽 목판이 든 쇠장식 함을 흥국사 뒤편 낡은 헛간에 치워 두었는데, 며칠 전부터 그 안쪽이 이상하게 어둡고 쇠 긁는 소리가 들려 나도 못 들어가고 있소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "sigh",
+         "follow_up": "대웅전 뒤편 낡은 헛간에 사람이 아닌 무언가가 깃든 눈치다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지묵 스님이 영취산 흥국사 방향을 바라보며 걱정스럽게 속사정을 털어놓는 모습"
+        },
+        "scene_desc": "여수 좌수영 포구 뒤편, 영취산 능선 위로 해무가 서서히 낀다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쇠 긁는 소리라니, 사람이 아니라 괴이일 수도 있겠네요. 저희가 함께 여수 흥국사 대웅전으로 올라가 뒤편 헛간을 살피겠습니다.",
+        "hero_variants": {
+         "merchant": "어두운 헛간에서 쇠 긁는 소리라니 스님 혼자 들어가시면 위험해요. 여수 흥국사 대웅전으로 함께 올라가겠습니다.",
+         "eosa": "도량 뒤편에 괴이한 기운이 깃들었다면 그대로 둘 수 없소. 곧장 여수 흥국사 대웅전으로 올라가 확인하겠소.",
+         "dosa": "어둠에 쇠 긁는 소리라? 딱 낡은 쇠붙이에 엉긴 괴이 냄새구먼! 여수 흥국사 대웅전으로 앞장서시게."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "strike_pose",
+         "follow_up": "지묵 스님, 안도형과 함께 여수 흥국사 대웅전으로 향한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "세 사람이 느티나무 판재를 챙겨 들고 흥국사 산길로 출발하는 장면"
+        },
+        "scene_desc": "여수 좌수영을 벗어나 영취산 흥국사로 이어지는 숲길 어귀."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_STUPA_YEOSUHEUNGGUKSADAEUNGJEON",
+     "action": "battle",
+     "who": "enemy:en_cheolgwi_crimson",
+     "waves": [
+      [
+       "en_eoduksini"
+      ],
+      [
+       "en_cheolgwi_crimson"
+      ]
+     ],
+     "text": "여수 흥국사 대웅전 뒤편 낡은 헛간에서 쇠장식 함을 에워싼 어둑시니와 붉은 녹슨 철귀를 물리친다.",
+     "scene_desc": "여수 흥국사 대웅전 뒤꼍, 바닷안개가 스며든 낡은 헛간 안에서 어둠과 붉은 녹 기운이 뭉쳐 꿈틀거린다.",
+     "dialogue": {
+      "bg": "ND_08_STUPA_YEOSUHEUNGGUKSADAEUNGJEON",
+      "cast": [
+       "hero",
+       "npc:monk:흥국사 지묵 스님",
+       "npc:traveler:안도형",
+       "enemy:en_eoduksini",
+       "enemy:en_cheolgwi_crimson"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "여수 흥국사 대웅전 뒤꼍, 바닷안개가 고인 낡은 헛간 문짝을 밀어 열자 퀴퀴한 녹 냄새와 함께 짙은 그림자가 천장까지 부풀어 올랐다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_monster_growl",
+         "anim": "gasp",
+         "follow_up": "헛간 구석에 쌓인 낡은 쇠붙이 더미에서 붉은 기운이 피어오른다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "흥국사 대웅전 뒤편 어두운 헛간에서 거대한 그림자 어둑시니와 붉은 녹 기운이 솟아오르는 긴장된 장면"
+        },
+        "scene_desc": "흥국사 대웅전 뒤편 낡은 헛간, 삐걱거리는 나무 문 너머로 어둠이 짙다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:흥국사 지묵 스님",
+        "role_type": "npc",
+        "text": "저 구석에 쌓아 둔 낡은 솥과 옛 수군 시절 쇠붙이 조각들 사이로… 그림자가 움직이고 있소!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "반쪽 목판이 든 쇠장식 함이 괴이들 발치에 놓여 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지묵 스님이 놀란 얼굴로 헛간 구석의 쇠붙이 더미와 나무 함을 가리키는 모습"
+        },
+        "scene_desc": "헛간 문턱 앞, 안도형과 지묵 스님이 반 걸음 물러선다."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_eoduksini",
+        "role_type": "boss",
+        "text": "어두운 구석을 왜 들추느냐! 올려다볼수록 커지는 그림자 맛을 보아라!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_monster_laugh",
+         "anim": "strike_pose",
+         "follow_up": "어둑시니가 서까래 밑까지 몸을 부풀리며 덮쳐 온다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "어두운 헛간 천장까지 뻗어 오르며 위협하는 어둑시니"
+        },
+        "scene_desc": "흥국사 뒤편 헛간, 그림자가 바닥을 훑으며 밀려온다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "enemy:en_cheolgwi_crimson",
+        "role_type": "boss",
+        "text": "붉은 녹이 밴 쇠붙이와 쇠장식 함은 전부 내 먹이다! 누구도 못 가져간다!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_monster_growl",
+         "anim": "strike_pose",
+         "follow_up": "붉은 녹슨 철귀가 쇠 긁는 소리를 내며 함 앞을 가로막는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "붉은 녹이 뒤덮인 쇠붙이 갑각의 철귀가 쇠장식 함 앞에서 웅크린 모습"
+        },
+        "scene_desc": "헛간 구석, 녹슨 쇳조각들이 허공에서 덜그럭거린다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "스님과 안도형 님은 뒤로 물러서 계세요. 이 괴이들은 제가 막아 내겠습니다!",
+        "hero_variants": {
+         "merchant": "함 속 목판이 상하기 전에 몰아내야 해요. 두 분은 문 밖에서 기다리세요!",
+         "eosa": "사람도 아닌 요사스러운 것들이 산사 뒤편을 어지럽히는구나. 물러서지 않겠소!",
+         "dosa": "녹슨 쇠나 갉아먹던 것들이 큰소리치네! 어둠이고 쇠붙이고 한 번에 쓸어 주지!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 헛간 어귀에 버티고 서서 괴이들을 맞받아친다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "헛간 문턱에서 괴이들을 향해 자세를 낮추고 맞서는 주인공의 모습"
+        },
+        "scene_desc": "흥국사 대웅전 뒤꼍, 찬 안개 속에 전투가 시작된다."
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_cheolgwi_crimson",
+        "role_type": "boss",
+        "text": "끼이익… 쇠 기운이 흩어진다… 어둠 속으로 물러난다!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_monster_faint",
+         "anim": "shake_head",
+         "follow_up": "붉은 녹 가루와 검은 그림자가 흩어지며 헛간이 다시 조용해진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "붉은 녹슨 철귀와 어둑시니의 기운이 안개처럼 흩어져 사라지는 장면"
+        },
+        "scene_desc": "흥국사 뒤편 헛간, 창틈으로 맑은 낮빛이 다시 들어온다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:안도형",
+        "role_type": "npc",
+        "text": "해내셨구려! 구석 쇠장식 함도 무사하오. 자, 어서 꺼내어 대웅전 쪽으로 옮깁시다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "안도형이 조심스레 쇠장식 함을 두 손으로 들어 올린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안도형이 먼지 쌓인 쇠장식 나무 함을 조심스럽게 안아 드는 모습"
+        },
+        "scene_desc": "헛간 구석, 녹슨 경첩이 달린 오래된 나무 함이 드러났다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "잠깐만요, 함 틈으로 바닷바람 습기가 잔뜩 배어 들어 목판이 눅눅해요. 이대로 햇볕에 내놓으면 나무가 갈라지겠어요.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "shake_head",
+         "follow_up": "함에서 꺼낸 반쪽 목판은 대웅전 옆 판고에서 천천히 습기를 빼야 한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 눅눅해진 쇠장식 함 틈을 살피며 대웅전 판고 쪽을 바라보는 모습"
+        },
+        "scene_desc": "흥국사 대웅전 뒤꼍, 바람결에 짠 습기가 느껴진다."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어둠 속에서 쇠붙이 기운이 만만치 않군요. 대웅전 앞마당으로 물러나 숨을 고른 뒤 다시 맞서야겠습니다.",
+        "hero_variants": {
+         "merchant": "생각보다 거칠어요. 행장과 약을 챙겨서 다시 들어가겠습니다.",
+         "eosa": "잠시 밀렸구려. 몸을 추스르고 다시 요기를 몰아내겠소.",
+         "dosa": "어이쿠, 붉은 녹이 제법 따갑구먼. 숨 좀 돌리고 다시 한판 붙어 보세."
+        },
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "대웅전 앞마당에서 정비한 뒤 다시 헛간에 도전할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 숨을 고르며 헛간 밖으로 잠시 물러나는 모습"
+        },
+        "scene_desc": "흥국사 대웅전 앞마당, 바람이 잦아들며 숨을 고를 틈이 생긴다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_STUPA_YEOSUHEUNGGUKSADAEUNGJEON",
+     "action": "minigame",
+     "minigame": "mg_janggyeong_vent",
+     "who": "npc:monk:흥국사 지묵 스님",
+     "text": "흥국사 대웅전 옆 판고에서 통풍창을 여닫아 습도를 맞추며 습기 먹은 반쪽 목판을 안전하게 말리고 글자를 맞춘다.",
+     "scene_desc": "여수 흥국사 대웅전 옆 판고, 처마 아래 격자 통풍창 너머로 영취산 산바람과 남해 바닷바람이 번갈아 불어온다.",
+     "dialogue": {
+      "bg": "ND_08_STUPA_YEOSUHEUNGGUKSADAEUNGJEON",
+      "cast": [
+       "hero",
+       "npc:monk:흥국사 지묵 스님",
+       "npc:traveler:안도형"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "대웅전 옆 판고로 쇠장식 함을 옮겨 열자, 세로로 반쯤 갈라진 낡은 목판 한 조각이 눅눅한 종이에 싸인 채 모습을 드러냈다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "오래전 장흥에서 찾았던 왼쪽 반쪽과 짝을 이루는 오른쪽 반쪽이다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "흥국사 대웅전 옆 판고 마루 위, 열린 쇠장식 함 안에서 세로로 갈라진 반쪽 목판이 드러난 장면"
+        },
+        "scene_desc": "흥국사 대웅전 옆 판고, 단청이 바랜 나무 기둥 사이로 부드러운 빛이 스민다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:흥국사 지묵 스님",
+        "role_type": "npc",
+        "text": "바닷바람 습기를 너무 먹었소. 통풍창을 알맞게 여닫아 바람길을 맞추지 않으면 마르면서 글자면이 뒤틀릴 것이오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "지묵 스님이 판고 벽면의 격자 통풍창을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지묵 스님이 판고의 격자 통풍창을 가리키며 바람길 조절을 당부하는 모습"
+        },
+        "scene_desc": "대웅전 옆 판고, 통풍창 너머로 눅눅한 바닷바람이 불어든다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:안도형",
+        "role_type": "npc",
+        "text": "장흥에서 찾았던 왼쪽 반쪽과 결이 똑같소! 부디 글자가 상하지 않게 습도부터 잡아 주시오.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "안도형이 충장사에서 찍어 둔 왼쪽 반쪽 탁본을 곁에 조심스레 펼쳐 둔다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안도형이 왼쪽 반쪽 탁본을 바닥에 펴 두고 간절히 지켜보는 모습"
+        },
+        "scene_desc": "판고 안 마루, 왼쪽 반쪽 탁본과 오른쪽 목판이 나란히 놓였다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "판고 통풍창을 조금씩 여닫아 습도를 알맞게 맞춰 볼게요. 바람이 세지면 곧바로 틈을 줄여야겠어요.",
+        "hero_variants": {
+         "merchant": "목판이 뒤틀리면 여태 걸어온 보람이 헛되지요. 바닷바람 세기를 살피며 차분히 창을 조절하겠습니다.",
+         "eosa": "오랜 세월 버텨 온 나무판이 마지막에 상해서는 안 되오. 한 치 방심 없이 바람길을 맞추겠소.",
+         "dosa": "산바람과 바닷바람이 만나는 자리라 숨결이 까다롭네. 창살 틈을 딱 맞게 열어 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "통풍창을 여닫아 습도가 알맞은 범위에 머물도록 맞춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 판고 격자 통풍창에 손을 얹고 바람의 습기를 가늠하는 모습"
+        },
+        "scene_desc": "흥국사 대웅전 판고, 창살 사이로 산들바람이 드나든다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "판고 안의 눅눅한 기운이 서서히 빠지자 목판 표면의 물기가 고르게 걷혔다. 왼쪽 반쪽 탁본과 나란히 대어 보니 갈라진 나뭇결이 한 치 어긋남 없이 맞물렸다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "nod",
+         "follow_up": "비어 있던 마흔두 번째 장의 전체 글줄이 비로소 이어졌다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "잘 마른 오른쪽 목판과 왼쪽 반쪽 탁본이 나란히 맞물려 온전한 글줄을 이루는 장면"
+        },
+        "scene_desc": "대웅전 판고 마루, 오후 햇살이 맞물린 목판의 새김 글자를 비춘다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:안도형",
+        "role_type": "npc",
+        "text": "보시오… 내 선조의 이름이 죄인 자리가 아니라, 난리 때 바닷가 승병과 의병 사이에 식량과 서신을 나른 이들 목록에 나란히 적혀 있소!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "gasp",
+         "follow_up": "안도형의 목소리가 미세하게 떨린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "맞물린 글자를 손끝으로 따라 읽으며 벅찬 표정을 짓는 안도형"
+        },
+        "scene_desc": "판고 마루, 안도형이 오래 품어 온 무게를 내려놓듯 깊이 숨을 내쉰다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:monk:흥국사 지묵 스님",
+        "role_type": "npc",
+        "text": "그러했구려… 끝줄 여백에 작은 먹글씨로 '마지막 원본 부본은 지리산 화엄사에 전한다'고도 적혀 있소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "오른쪽 목판 끝 여백에 지리산 화엄사로 이어지는 먹글씨가 선명하다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지묵 스님이 목판 끝 여백의 작은 먹글씨를 가리키며 잔잔히 미소 짓는 모습"
+        },
+        "scene_desc": "대웅전 판고, 처마 풍경 소리가 고요하게 울린다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "두 반쪽이 맞물리니 감춰졌던 사연이 환히 드러났네요. 마지막 자취는 지리산 화엄사로 이어지는군요.",
+        "hero_variants": {
+         "merchant": "식량과 서신을 나르던 이름이 죄로 오해받았다니 얼마나 억울하셨을까요. 이제 지리산 화엄사만 확인하면 되겠어요.",
+         "eosa": "마흔두 번째 장이 왜 둘로 나뉘어 숨겨졌는지 비로소 이치가 닿는구려. 남은 확인은 지리산 화엄사에서 매듭지어야겠소.",
+         "dosa": "하하, 갈라졌던 나무결이 딱 맞아떨어지니 속이 다 후련하네! 다음 길은 지리산 화엄사로구나."
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "마흔두 번째 장의 진실과 지리산 화엄사의 단서가 함께 밝혀졌다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "세 사람이 맞물린 목판 앞에서 안도하는 표정으로 마주 보는 장면"
+        },
+        "scene_desc": "흥국사 대웅전 판고, 맑은 바람이 창살 너머로 스쳐 간다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:흥국사 지묵 스님",
+        "role_type": "npc",
+        "text": "바닷바람이 갑자기 들이쳐 습도가 흔들렸소. 숨을 고르고 통풍창을 다시 천천히 조절해 보시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "바람이 잦아들기를 기다려 다시 통풍창을 여닫을 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지묵 스님이 차분하게 통풍창 손잡이를 바로잡아 주는 모습"
+        },
+        "scene_desc": "대웅전 판고, 잠시 바람을 막고 숨을 고른다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_STUPA_YEOSUHEUNGGUKSADAEUNGJEON",
+     "action": "choice",
+     "who": "npc:monk:흥국사 지묵 스님",
+     "text": "흥국사 대웅전 앞에서 반쪽 목판과 절 살림, 옛 수군 승병의 기억을 어떤 방식으로 매듭지을지 선택한다.",
+     "scene_desc": "여수 흥국사 대웅전 앞마당, 바랜 단청 처마 아래로 노을빛이 길게 내려앉는다.",
+     "dialogue": {
+      "bg": "ND_08_STUPA_YEOSUHEUNGGUKSADAEUNGJEON",
+      "cast": [
+       "hero",
+       "npc:monk:흥국사 지묵 스님",
+       "npc:traveler:안도형"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:monk:흥국사 지묵 스님",
+        "role_type": "npc",
+        "text": "괴이도 물리치고 목판의 사연도 밝혔으니 이제 마음을 놓겠소. 다만 대웅전 살림과 이 반쪽 목판을 앞으로 어떻게 다루면 좋겠소?",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "지묵 스님이 정갈히 닦아 둔 반쪽 목판을 두 손으로 받쳐 든다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "노을빛이 물든 흥국사 대웅전 앞마당에서 반쪽 목판을 받쳐 든 지묵 스님"
+        },
+        "scene_desc": "흥국사 대웅전 앞마당, 저녁 바람에 처마 풍경이 맑게 울린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:안도형",
+        "role_type": "npc",
+        "text": "내 욕심만 챙길 수 없소. 지리산 화엄사로 떠나기 전에, 이 절과 스님께도 합당한 방식으로 매듭을 짓고 싶소이다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "안도형이 지묵 스님께 정중히 고개를 숙인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안도형이 대웅전 앞에서 지묵 스님께 합장하며 예의를 표하는 모습"
+        },
+        "scene_desc": "대웅전 돌계단 앞, 세 사람이 나란히 마주 선다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "스님과 안도형 님, 두 분 다 마음 놓으실 길로 마무리하겠습니다.",
+        "hero_variants": {
+         "merchant": "절 살림도 지키고 옛 사연도 온전히 남길 방법이 있을 거예요. 제가 할 수 있는 몫을 다하겠습니다.",
+         "eosa": "옛 수군 승병의 기억도, 집안의 억울함도 어느 쪽으로 기울지 않게 바르게 매듭짓겠소.",
+         "dosa": "여기까지 와서 어정쩡하게 끝낼 순 없지! 흥국사 대웅전과 목판 둘 다 살리는 쪽으로 손을 쓰세."
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "지식과 성향, 직업과 동행에 따라 대웅전과 목판을 돕는 다양한 길이 열린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "대웅전 처마 아래서 차분하게 결정을 내리는 주인공의 모습"
+        },
+        "scene_desc": "여수 흥국사 대웅전 앞마당, 영취산 너머로 저녁노을이 번진다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "gong_reinforce_frame",
+       "text": "〔공 지식 2〕 반쪽 목판의 갈라진 모서리를 마구리 나무로 보강하고 대웅전 판고 선반에 방습 턱을 짠다",
+       "req": {
+        "knowledge": {
+         "gong": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_4_gong_repair",
+         "fl_jn2_4"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "gong": 45,
+         "sa": 15
+        },
+        "give": {
+         "mat_lacquer": 2,
+         "mat_ginkgo": 1
+        },
+        "note": "목판 마구리를 보강하고 대웅전 판고 선반에 방습 턱을 짰다. 지묵 스님이 옻칠과 은행나무 판재를 건넸다."
+       }
+      },
+      {
+       "id": "ye_copy_calligraphy",
+       "text": "〔예 지식 2〕 수군 승병의 기억과 반쪽 목판의 글씨를 고운 필치로 옮겨 적어 대웅전 안에 봉안한다",
+       "req": {
+        "knowledge": {
+         "ye": 2
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_4_ye_scroll",
+         "fl_jn2_4"
+        ],
+        "value": {
+         "jayu": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "ye": 45,
+         "bul": 15
+        },
+        "give": {
+         "gift_inkstone": 1
+        },
+        "note": "반쪽 목판의 글씨와 승병의 사연을 정갈히 옮겨 적어 대웅전에 봉안했다. 지묵 스님이 송연 벼루와 묵 세트를 답례로 주었다."
+       }
+      },
+      {
+       "id": "jabi_support_temple",
+       "text": "〔자비 3〕 목판을 서둘러 챙기지 않고 대웅전 보수가 끝날 때까지 절 살림에 보탬이 될 시주 길을 먼저 닦아 준다",
+       "req": {
+        "value": {
+         "jabi": 3
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_4_jabi_temple",
+         "fl_jn2_4"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 45,
+        "knowledge_xp": {
+         "bul": 40,
+         "sa": 20
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        },
+        "note": "대웅전 살림부터 헤아린 마음에 지묵 스님이 깊이 고마워하며 백단 향낭 주머니를 건넸다."
+       }
+      },
+      {
+       "id": "sang_temple_ledger",
+       "text": "〔상업 계통 · 상인 / 상 지식 2 / 상업 동료〕 순천 장터와 좌수영 포구를 잇는 흥국사 거래 장부를 짜 주어 절 살림의 숨통을 틔운다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_merchant"
+         },
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_4_sang_ledger",
+         "fl_jn2_4"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 35,
+        "knowledge_xp": {
+         "sang": 40,
+         "sa": 15
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        },
+        "note": "순천 장터와 좌수영을 잇는 거래 장부를 짜 주어 절 살림에 보탬이 되었다. 지묵 스님이 지우산을 건넸다."
+       }
+      },
+      {
+       "id": "basic_pledge_return",
+       "text": "안도형과 함께 본뜬 글씨만 챙기고, 반쪽 목판 원본은 화엄사 확인이 끝난 뒤에도 대웅전에 온전히 두기로 약조한다",
+       "effects": {
+        "flag": [
+         "fl_jn2_4_pledge",
+         "fl_jn2_4"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 20,
+        "knowledge_xp": {
+         "sa": 20,
+         "bul": 15
+        },
+        "note": "반쪽 목판 원본을 흥국사 대웅전에 온전히 두기로 약조하고, 본뜬 글씨와 지리산 화엄사 단서를 품에 챙겼다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "흥국사 지묵 스님이 순천 목재꾼의 손을 빌려 대웅전 판고를 손보고, 반쪽 목판의 글씨만 베껴 안도형에게 전하였다."
+   },
+   "codex": "대동여지도 제20첩 순천·여수·광양 권역의 대표 역사 유적 및 공인 문화유산인 여수 흥국사 대웅전. 바닷바람을 견디며 세워진 전각 아래, 옛 난리 시절 수군을 도왔다고 전해지는 승병들의 기억과 절 살림을 지켜 온 스님들의 발자취가 서려 있다.",
+   "reward": {
+    "item": "rec_her_n049",
+    "knowledge_xp": {
+     "bul": 35,
+     "sa": 25
+    }
+   }
+  },
+  {
+   "id": "ev_her_062",
+   "name": "화엄사 각황전의 마지막 부본",
+   "lore": "창작",
+   "type": "event",
+   "tier": 4,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "req_flag": "fl_jn2_4"
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_GURYEHYEONCHISO",
+     "action": "talk",
+     "who": "npc:innkeeper:구례 주모 순심",
+     "text": "구례현 치소 주막에서 안도형·각수 오창근·후손 김재윤과 한자리에 모여 여수 흥국사 소식을 전하고, 눈보라에 막힌 지리산 화엄사 산길 사정을 듣는다.",
+     "scene_desc": "지리산 노고단 자락 아래 구례현 치소 주막 마당. 매서운 눈구름이 산등성이를 덮는 가운데 광주에서 내려온 각수 오창근과 충장사 후손 김재윤이 주인공과 안도형을 맞는다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_GURYEHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:innkeeper:구례 주모 순심",
+       "npc:traveler:안도형",
+       "npc:elder:각수 오창근",
+       "npc:scholar:충장사 후손 김재윤"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "구례현 치소 주막에 들어서자, 순천에서 띄운 기별을 받고 광주에서 내려와 있던 각수 오창근과 충장사 후손 김재윤이 평상에서 일어섰다.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "멀리 지리산 노고단 능선 위로 짙은 눈구름이 빠르게 번지고 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지리산 노고단이 올려다보이는 구례현 치소 주막 마당에서 안도형, 오창근, 김재윤과 주인공이 마주 서는 조선 후기 겨울 풍경"
+        },
+        "scene_desc": "구례현 치소 주막 앞마당, 찬 산바람에 깃발과 처마 발이 흔들린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "어허, 충장사 대숲에서 휙 달아나던 삿갓 양반이 맨얼굴로 나란히 왔구먼! 여수 흥국사에 숨어 있던 오른쪽 반쪽 글씨가 맞소?",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "gasp",
+         "follow_up": "오창근이 안도형과 주인공 손에 들린 기름종이 꾸러미를 번갈아 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "삿갓을 벗은 안도형을 바라보며 놀란 표정을 짓는 노장 각수 오창근"
+        },
+        "scene_desc": "주막 평상 앞, 오창근이 짐끈을 풀던 손을 멈추고 다가선다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:안도형",
+        "role_type": "npc",
+        "text": "그때 말없이 사라져 송구했소. 내 이름은 안도형이오. 진도 만호인장과 여수 흥국사 반쪽을 맞춰 보니, 우리 윗대 어른은 도망친 부역꾼이 아니라 의병과 승병 사이에 양식과 서신을 나른 분이었소이다.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "nod",
+         "follow_up": "안도형이 진도 패지와 흥국사에서 본뜬 오른쪽 글씨를 평상 위에 펼친다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "차분한 얼굴의 안도형이 평상 위에 붉은 인영 패지와 오른쪽 반쪽 필사본을 정중히 펼치는 모습"
+        },
+        "scene_desc": "구례 주막 평상 위, 두 장의 종이가 바람에 날리지 않게 돌로 모서리를 눌렀다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:scholar:충장사 후손 김재윤",
+        "role_type": "npc",
+        "text": "그토록 깊은 사정이 있었구려… 반쪽만 보고 섣불리 의심했던 내가 부끄럽소. 헌데 끝 여백에 지리산 화엄사 원본 부본이라 적혀 있었다니, 두 눈으로 직접 확인해야겠소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "김재윤이 옷깃을 여미며 안도형에게 정중히 고개를 숙인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "충장사 후손 김재윤이 반쪽 글씨 끝 여백을 확인하며 안도형에게 고개를 숙여 사과하는 장면"
+        },
+        "scene_desc": "주막 마당, 오래 엇갈렸던 두 사람 사이로 잔잔한 화해의 기운이 돈다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:scholar:충장사 후손 김재윤",
+        "role_type": "npc",
+        "text": "충장사에서 새로 복원해 둔 마흔두 번째 장 인출본도 품에 챙겨 왔소. 화엄사 원본 부본과 글자가 한 자라도 어긋나진 않았는지 바로 대조해 봐야 마음이 놓이겠소.",
+        "req": {
+         "flag": "fl_jn2_a"
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "page_turn",
+         "anim": "nod",
+         "follow_up": "김재윤이 도포 안쪽에 소중히 접어 둔 복원판 인출본을 감싸 쥔다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "김재윤이 품속의 충장사 복원판 인출본을 어루만지며 화엄사 쪽을 바라보는 모습"
+        },
+        "scene_desc": "주막 처마 아래, 김재윤의 표정에 기대와 긴장이 함께 어린다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "흥, 베낌 글 보고 새 판에 칼 댄 날부터 내 손등이 영 개운치 않았소. 오늘 화엄사 원본 부본을 펴 보면 내 걱정이 헛수고였는지 딱 판가름 날 거요!",
+        "req": {
+         "flag": "fl_jn2_a"
+        },
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "shake_head",
+         "follow_up": "오창근이 투박한 오른손 손등을 문지르며 툴툴거린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "팔짱을 끼고 미간을 좁힌 채 손등을 문지르는 각수 오창근"
+        },
+        "scene_desc": "주막 마당, 오창근이 노고단 산자락을 향해 턱짓한다."
+       },
+       {
+        "line_id": "ln_07",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "그때 충장사에서 섣불리 칼을 안 대고 마흔두 번째 자리를 비워 두길 백 번 잘했구먼! 화엄사 원본 부본만 확인하면 그 빈자리를 어찌할지 딱 가닥이 잡힐 것이오.",
+        "req": {
+         "flag": "fl_jn2_b"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "오창근이 허리춤을 두드리며 만족스럽게 고개를 끄덕인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "자신감 있는 표정으로 고개를 끄덕이는 각수 오창근의 모습"
+        },
+        "scene_desc": "주막 마당, 오창근의 목소리에 오랜 장인의 자부심이 배어난다."
+       },
+       {
+        "line_id": "ln_08",
+        "who": "npc:scholar:충장사 후손 김재윤",
+        "role_type": "npc",
+        "text": "솔직히 마흔두 번째 빈자리를 볼 때마다 선조께 면목이 없어 밤잠을 설쳤소만… 오늘 화엄사 원본 부본에서 그 빈자리의 뜻을 찾게 되기를 바랄 뿐이오.",
+        "req": {
+         "flag": "fl_jn2_b"
+        },
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "김재윤이 조용히 한숨을 내쉬며 지리산 능선을 올려다본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "근심과 기대가 섞인 눈빛으로 노고단 능선을 올려다보는 김재윤"
+        },
+        "scene_desc": "주막 처마 아래, 찬 바람이 김재윤의 도포 자락을 스친다."
+       },
+       {
+        "line_id": "ln_09",
+        "who": "npc:scholar:충장사 후손 김재윤",
+        "role_type": "npc",
+        "text": "무등산 서석대 돌판 글을 밝힌 데 이어 여기 지리산 자락까지 함께 걸어 주시는구려. 남쪽 큰 산 두 곳을 잇는 자취가 비로소 하나로 모이는 듯하오.",
+        "req": {
+         "flag": "fl_jn_ep2_done"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "무등산 서석대의 탁본 기억이 지리산 앞마당에서 자연스레 겹친다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "김재윤이 감회 어린 눈빛으로 주인공을 바라보며 인사하는 장면"
+        },
+        "scene_desc": "구례현 치소 마당, 멀리 산바람이 솔잎 냄새를 실어 온다."
+       },
+       {
+        "line_id": "ln_10",
+        "who": "npc:innkeeper:구례 주모 순심",
+        "role_type": "npc",
+        "text": "아따, 어른들 이야기 끊어서 미안하오만 지금 맨몸으론 화엄사 못 올라가오! 노고단 골짜기에 눈발이 어찌나 퍼붓는지 산토끼도 추워서 주막 아궁이 곁으로 기어들 판이구먼.",
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "shake_head",
+         "follow_up": "주모 순심이 국자를 휘두르며 눈보라 치는 산길을 가리킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "행주치마를 두른 구례 주모 순심이 국자를 든 채 익살스럽게 손짓하며 눈 쌓인 노고단을 가리키는 모습"
+        },
+        "scene_desc": "구례 주막 가마솥 앞, 하얀 김이 찬 공기 속으로 피어오른다."
+       },
+       {
+        "line_id": "ln_11",
+        "who": "npc:innkeeper:구례 주모 순심",
+        "role_type": "npc",
+        "text": "눈보라에 쫓긴 반달곰이랑 백호가 고갯길로 내려오고, 백발 늙은 곰이 산령처럼 길목을 틀어막았다는 말까지 도오. 송진 짙은 관솔 횃불 세 자루는 챙겨야 화엄사까지 오르실 거요!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "gasp",
+         "follow_up": "주모의 말끝에 맞춰 노고단 쪽에서 매서운 눈바람이 불어 내려온다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "표정이 진지해진 순심이 눈보라 휘몰아치는 지리산 산길의 위험을 경고하는 장면"
+        },
+        "scene_desc": "구례현 치소 어귀, 화엄사로 오르는 산길 입구에 하얀 눈발이 날리기 시작한다."
+       },
+       {
+        "line_id": "ln_12",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "여기까지 와서 눈보라 때문에 발을 돌릴 수는 없지요. 관솔 횃불 세 자루를 구해 일행께 나누어 드리겠습니다.",
+        "hero_variants": {
+         "merchant": "먼 길 걸어 모인 분들이 눈길에 다치시면 안 되지요. 바람에도 잘 안 꺼질 관솔 횃불 세 자루부터 챙기겠습니다.",
+         "eosa": "마흔두 번째 장의 마지막 진실이 지리산 너머에 있소. 관솔 횃불 세 자루를 마련해 곧장 산길을 열겠소.",
+         "dosa": "눈보라에 반달곰, 백발 산령 곰까지 반겨 준다는데 맨손으로 갈 순 없지! 관솔 횃불 세 자루 챙겨 오세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "관솔 횃불은 전라도 여러 고을 장터에서 손쉽게 구할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 결연한 표정으로 구례 장터 쪽으로 발걸음을 돌리는 모습"
+        },
+        "scene_desc": "구례현 치소 큰길, 장터 지붕 위로 눈발이 흩날린다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_GURYEHYEONCHISO",
+     "action": "deliver",
+     "item": "item_torch",
+     "qty": 3,
+     "who": "npc:elder:각수 오창근",
+     "text": "눈보라와 산짐승이 버틴 지리산 화엄사 고갯길을 오르기 위해 관솔 횃불 3개를 마련해 각수 오창근과 일행에게 전한다.",
+     "scene_desc": "구례현 치소 북쪽 화엄사 산길 어귀. 짚신 끈을 동여맨 안도형과 오창근, 김재윤이 눈발을 맞으며 산행 채비를 마치고 기다린다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_GURYEHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:elder:각수 오창근",
+       "npc:traveler:안도형",
+       "npc:scholar:충장사 후손 김재윤"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "찬 바람이 벌써 귓불을 에는구려. 내 몸이야 튼튼하오만, 귀한 종이를 품은 김 나리와 안 서방이 눈길에서 발을 헛디디면 큰일이오. 관솔 횃불 세 자루는 구하셨소?",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "nod",
+         "follow_up": "오창근이 소매를 털며 산길 쪽을 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "눈발이 흩날리는 구례 산길 어귀에서 짚신 끈을 고쳐 매며 주인공을 기다리는 세 사람"
+        },
+        "scene_desc": "구례현 치소 북문 밖, 지리산 화엄사로 이어지는 오르막길 초입."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:안도형",
+        "role_type": "npc",
+        "text": "흥국사에서 본뜬 오른쪽 글씨와 패지는 기름종이에 두 겹으로 단단히 싸 두었소. 불씨만 든든하면 내가 앞장서 길을 살피겠소이다.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "안도형이 가슴 앞 보따리를 단단히 여며 맨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안도형이 기름종이에 싼 꾸러미를 품에 단단히 여미며 앞길을 바라보는 모습"
+        },
+        "scene_desc": "산길 어귀, 안도형과 김재윤이 나란히 서서 불씨를 기다린다."
+       }
+      ]
+     },
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "송진이 넉넉히 밴 관솔 횃불 세 자루를 구해 왔어요. 한 자루씩 들고 바람을 등진 채 천천히 올라갑시다.",
+        "hero_variants": {
+         "merchant": "물기 없고 송진이 실한 관솔 횃불 세 자루로 골랐어요. 일행 모두 몸 녹여 가며 올라가시지요.",
+         "eosa": "질 좋은 관솔 횃불 세 자루를 갖추었소. 서로 눈길에서 흩어지지 말고 화엄사로 오르겠소.",
+         "dosa": "송진 냄새 펄펄 나는 관솔 횃불 세 자루 대령이오! 눈보라쯤 확 뚫고 앞장서시게!"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "camp_fire",
+         "anim": "nod",
+         "follow_up": "관솔 횃불에 불을 붙이자 따뜻한 송진 향과 붉은 불빛이 눈발을 밀어낸다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 불붙인 관솔 횃불을 오창근과 안도형, 김재윤에게 나누어 주는 장면"
+        },
+        "scene_desc": "구례 산길 어귀, 세 자루의 횃불이 흰 눈발 속에 선명히 타오른다."
+       }
+      ],
+      "on_complete": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "오호, 불심이 아주 쨍하구먼! 이 불빛이면 노고단 눈발 속에서도 발밑과 산짐승 기척을 놓치지 않겠소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "quest_done",
+         "anim": "nod",
+         "follow_up": "오창근이 횃불을 높이 들며 든든하게 웃는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "횃불을 치켜들고 고개를 끄덕이는 각수 오창근"
+        },
+        "scene_desc": "산길 어귀, 붉은 횃불 빛이 눈 쌓인 솔밭을 비춘다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:scholar:충장사 후손 김재윤",
+        "role_type": "npc",
+        "text": "채비가 끝났으니 지리산 화엄사로 오릅시다. 각황전 처마가 보일 때까지 서로 떨어지지 마시오.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_footstep_heavy",
+         "anim": "nod",
+         "follow_up": "네 사람이 횃불을 들고 지리산 화엄사 오르막길에 발을 디딘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "횃불을 든 네 사람이 눈 덮인 지리산 화엄사 소나무 숲길로 오르는 뒷모습"
+        },
+        "scene_desc": "구례에서 지리산 화엄사로 오르는 눈 덮인 산길."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TEMPLE_HWAEOMSA",
+     "action": "battle",
+     "who": "enemy:en_bear_elder",
+     "waves": [
+      [
+       "en_seol_season_gwi",
+       "en_seol_season_gwi"
+      ],
+      [
+       "en_bear",
+       "en_tiger_white"
+      ],
+      [
+       "en_bear_elder"
+      ]
+     ],
+     "text": "화엄사로 오르는 지리산 노고단 눈길에서 성에귀와 반달곰·백호, 산령의 기운을 품은 백발 늙은 곰을 차례로 물리친다.",
+     "scene_desc": "화엄사 일주문 아래 눈 쌓인 지리산 노고단 숲길. 휘몰아치는 눈보라 사이로 푸른 서리 기운과 거친 산짐승들의 포효가 울려 퍼진다.",
+     "dialogue": {
+      "bg": "ND_08_TEMPLE_HWAEOMSA",
+      "cast": [
+       "hero",
+       "npc:traveler:안도형",
+       "enemy:en_seol_season_gwi",
+       "enemy:en_bear_elder"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "노고단 아래 소나무 숲길에 들어서자 매서운 눈보라가 시야를 가렸다. 휜 나뭇가지 사이로 차가운 서리 기운과 묵직한 짐승 발자국이 한꺼번에 덮쳐 왔다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_wind_blow",
+         "anim": "gasp",
+         "follow_up": "눈안개 너머로 성에귀와 산짐승들의 번득이는 눈빛이 드러난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "눈보라 치는 지리산 화엄사 앞 소나무 숲길에서 성에귀와 거대한 산짐승들이 일행을 가로막는 긴박한 장면"
+        },
+        "scene_desc": "지리산 화엄사 초입 눈길, 횃불 불꽃이 거센 바람에 크게 흔들린다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:안도형",
+        "role_type": "npc",
+        "text": "조심하시오! 서리 귀신들 뒤로 반달곰과 백호, 그리고 바위처럼 큰 백발 곰이 산문을 막아섰소!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_monster_growl",
+         "anim": "gasp",
+         "follow_up": "안도형이 김재윤과 오창근을 바위 뒤로 감싸 세운다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "횃불을 고쳐 쥐며 김재윤과 오창근을 보호하는 안도형과 앞길을 가로막은 백발 늙은 곰"
+        },
+        "scene_desc": "화엄사 숲길 바위 모퉁이, 눈바람 속에서 긴장이 팽팽해진다."
+       }
+      ]
+     },
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_seol_season_gwi",
+        "role_type": "boss",
+        "text": "눈보라가 닫아 건 산길에 불씨를 들고 기어오르느냐! 발끝부터 서리로 얼려 주마!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_monster_laugh",
+         "anim": "strike_pose",
+         "follow_up": "초겨울 성에귀들이 서늘한 눈보라를 일으키며 달려든다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "차가운 서리 안개를 흩뿌리며 눈길로 날아드는 성에귀들"
+        },
+        "scene_desc": "눈 덮인 지리산 솔밭, 차가운 한기가 바닥을 훑고 지나간다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "enemy:en_bear_elder",
+        "role_type": "boss",
+        "text": "노고단 산령의 골짜기를 함부로 밟는 인간들이로구나. 가벼운 욕심으로 절문을 넘으려거든 당장 돌아가라!",
+        "emotion": "angry",
+        "reaction": {
+         "sfx": "se_monster_growl",
+         "anim": "strike_pose",
+         "follow_up": "백발 성성한 늙은 곰이 앞발로 눈밭을 쿵 내리찍어 산울림을 일으킨다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "눈보라 속에서 거대한 앞발을 들어 올리며 포효하는 백발 성성한 지리산 늙은 곰"
+        },
+        "scene_desc": "화엄사 산문 아래, 산울림에 소나무 가지의 눈이 쏟아져 내린다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "욕심 때문에 오른 길이 아니에요. 수백 년 묶여 있던 억울한 사연을 밝히러 왔으니, 물러서지 않겠습니다!",
+        "hero_variants": {
+         "merchant": "한 집안이 평생 품어 온 억울함을 풀러 왔어요. 눈보라든 산짐승이든 이 길은 꼭 지나야 해요!",
+         "eosa": "탐욕으로 산을 어지럽히러 온 것이 아니다. 바른 기록을 바로 세우러 왔으니 길을 막지 마라!",
+         "dosa": "노고단 산령 곰 어른, 시험이라면 기꺼이 받아 주지! 헛된 욕심인지 아닌지 부딪쳐 보고 비켜 서거라!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_sword_draw",
+         "anim": "strike_pose",
+         "follow_up": "주인공이 눈길에 발을 단단히 딛고 세 차례의 관문에 맞선다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "눈보라 속에서 횃불 빛을 등지고 지리산의 시련에 당당히 맞서는 주인공"
+        },
+        "scene_desc": "지리산 화엄사 초입, 눈바람 속에 전투가 시작된다."
+       }
+      ],
+      "victory": [
+       {
+        "line_id": "ln_01",
+        "who": "enemy:en_bear_elder",
+        "role_type": "boss",
+        "text": "크르릉… 눈보라와 발톱 앞에서도 물러서지 않는구나. 가벼운 걸음이 아님을 보았으니 길을 비켜 주마!",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_monster_faint",
+         "anim": "nod",
+         "follow_up": "백발 늙은 곰이 낮게 울고 반달곰·백호와 함께 깊은 숲 너머로 물러난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "백발 늙은 곰이 고개를 끄덕이고 눈 덮인 지리산 숲속으로 조용히 물러나는 장면"
+        },
+        "scene_desc": "화엄사 숲길, 사납던 산짐승들이 물러나며 바람 소리가 잦아든다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "거세던 눈발이 거짓말처럼 잦아들자, 하얀 소나무 가지 너머로 화엄사 각황전의 장대한 이층 지붕이 모습을 드러냈다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "구름 사이로 비친 햇살이 눈 덮인 절집 처마를 환하게 비춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "눈보라가 걷히며 소나무 숲 너머로 웅장한 화엄사 각황전 이층 지붕이 모습을 드러내는 절경"
+        },
+        "scene_desc": "화엄사 입구, 맑은 처마 풍경 소리가 고요히 울려 퍼진다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "다행히 모두 무사하시네요. 눈발이 걷히고 있어요—저 앞이 화엄사 각황전인가 봐요.",
+        "hero_variants": {
+         "merchant": "아무도 안 다치고 올라와서 정말 다행이에요. 저 웅장한 각황전까지 조금만 더 걸으면 되겠어요.",
+         "eosa": "지리산의 험한 관문을 무사히 넘었구려. 저 앞 화엄사 각황전 지붕이 뚜렷이 보이는구려.",
+         "dosa": "허허, 백발 곰 어른도 우리 배짱을 알아봤구먼! 눈 걷히니 각황전 자태가 아주 시원하게 드러났구먼!"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_sword_sheathe",
+         "anim": "nod",
+         "follow_up": "일행이 숨을 고르며 화엄사 각황전 마당으로 발걸음을 옮긴다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "숨을 고르며 화엄사 각황전 쪽을 향해 걷는 주인공과 세 일행"
+        },
+        "scene_desc": "화엄사 경내 초입, 눈 덮인 돌계단이 각황전 앞마당으로 이어진다."
+       }
+      ],
+      "defeat": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "지리산 눈보라와 짐승들 기세가 만만치 않군요. 구례현 치소로 내려가 몸을 녹이고 다시 올라와야겠어요.",
+        "hero_variants": {
+         "merchant": "추위 속에서 무리하다 밀렸어요. 구례 주막에서 약과 몸을 추스르고 다시 오겠습니다.",
+         "eosa": "노고단 산길의 한기와 짐승 기세를 얕보았소. 전열을 정비해 다시 오르겠소.",
+         "dosa": "어이쿠, 지리산 백발 곰 주먹이 제법 묵직하군! 숨 좀 돌리고 와서 다시 붙어 보세."
+        },
+        "emotion": "sad",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "sigh",
+         "follow_up": "구례현 치소로 잠시 물러나 정비한 뒤 다시 도전할 수 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "눈보라를 헤치며 잠시 산 아래로 물러나 숨을 고르는 주인공의 모습"
+        },
+        "scene_desc": "지리산 숲길, 찬 눈바람이 소나무 숲을 흔든다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TEMPLE_HWAEOMSA",
+     "action": "talk",
+     "who": "npc:monk:화엄사 노승 일관",
+     "text": "화엄사 각황전에서 노승 일관을 만나 흥국사 반쪽 글씨와 진도 패지를 보이고, 서고에 봉해 둔 원본 부본함을 받아 낸다.",
+     "scene_desc": "지리산 노고단 아래 화엄사 각황전 앞마당. 웅장한 이층 전각 처마에 눈이 소복이 쌓였고, 위쪽 언덕의 사사자 삼층석탑이 도량을 고요히 내려다본다.",
+     "dialogue": {
+      "bg": "ND_08_TEMPLE_HWAEOMSA",
+      "cast": [
+       "hero",
+       "npc:monk:화엄사 노승 일관",
+       "npc:traveler:안도형",
+       "npc:elder:각수 오창근",
+       "npc:scholar:충장사 후손 김재윤"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "통일신라 옛 시절부터 지리산 노고단 아래 자리를 지켜 온 화엄종 큰 도량 화엄사. 웅장한 각황전 이층 지붕과 언덕 위 사사자 삼층석탑이 눈 그친 겨울 하늘 아래 호쾌한 기상을 드러냈다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "잿빛 가사를 여민 화엄사 노승 일관이 각황전 툇마루에서 합장하며 일행을 맞는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "지리산 노고단 설경을 등진 웅장한 화엄사 각황전 이층 전각과 언덕 위 사사자 삼층석탑, 툇마루에 선 노승 일관"
+        },
+        "scene_desc": "화엄사 각황전 앞마당, 맑은 겨울 공기와 은은한 향내가 감돈다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:화엄사 노승 일관",
+        "role_type": "npc",
+        "text": "매서운 노고단 눈길을 뚫고 각황전 마당까지 오르셨구려. 여수 흥국사 지묵 스님의 기별이 먼저 닿아 기다리고 있었소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "노승 일관이 잔잔한 눈빛으로 네 사람의 얼굴을 차례로 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "화엄사 노승 일관이 각황전 툇마루 앞에서 온화하게 합장하며 일행을 맞는 모습"
+        },
+        "scene_desc": "각황전 앞 돌계단, 눈 녹은 물방울이 처마 끝에서 간간이 떨어진다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:traveler:안도형",
+        "role_type": "npc",
+        "text": "스님, 장흥과 광주에서 찾은 왼쪽 반쪽 탁본, 진도 남도진성 패지, 그리고 흥국사에서 본뜬 오른쪽 반쪽 글씨를 모두 모셔 왔소이다. 끝 여백에 화엄사 원본 부본이라 적혀 있었소.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "안도형이 기름종이에서 세 가지 기록을 꺼내 두 손으로 들어 보인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "안도형이 왼쪽 탁본, 붉은 인영 패지, 오른쪽 필사본을 정중히 노승 일관에게 보이는 장면"
+        },
+        "scene_desc": "각황전 툇마루 앞, 네 사람의 시선이 펼쳐진 종이 위로 모인다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:monk:화엄사 노승 일관",
+        "role_type": "npc",
+        "text": "선대 스님들께서 '갈라진 두 반쪽이 제 짝을 찾아오거든 그제야 봉인을 풀라'며 각황전 뒤편 서고에 맡겨 두신 함이 있소. 세월이 참 오래 흘렀구려.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_footstep_light",
+         "anim": "nod",
+         "follow_up": "일관 스님이 각황전 뒤편 서고로 들어가 묵직한 오동나무 함을 안고 나온다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "화엄사 노승 일관이 각황전 뒤편 서고에서 봉인된 오동나무 함을 두 손으로 안고 나오는 모습"
+        },
+        "scene_desc": "각황전 툇마루, 오래된 오동나무 함에 누런 봉인 종이가 붙어 있다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "봉인을 풀고 함을 열자 김덕령 문집의 오래된 원본 부본이 모습을 드러냈다. 다만 마흔두 번째 장만 오래 접힌 자국이 삭아 여러 조각으로 갈라진 채 흩어져 있었다.",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "세월의 무게가 배어 있는 낡은 한지 조각들 위로 선명한 먹글씨가 남아 있다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "열린 오동나무 함 안에서 여러 조각으로 갈라진 낡은 한지 원본 부본 조각들이 드러난 근접 장면"
+        },
+        "scene_desc": "각황전 마루 위, 겨울 햇살이 낡은 한지 조각의 먹빛을 은은히 비춘다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:scholar:충장사 후손 김재윤",
+        "role_type": "npc",
+        "text": "아… 저 흩어진 종이 조각을 바르게 맞추면 내가 충장사에서 복원한 판목 인출본과 한 줄씩 대조할 수 있겠구려. 손끝이 다 떨리오.",
+        "req": {
+         "flag": "fl_jn2_a"
+        },
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "gasp",
+         "follow_up": "김재윤이 품속의 충장사 복원판 인출본을 꺼내 곁에 가지런히 놓는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "김재윤이 충장사 복원판 인출본을 옆에 두고 떨리는 눈빛으로 원본 부본 조각을 바라보는 장면"
+        },
+        "scene_desc": "각황전 툇마루, 충장사 복원 인출본과 화엄사 원본 부본 조각이 나란히 놓인다."
+       },
+       {
+        "line_id": "ln_07",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "하, 종이 조각이 여러 조각으로 나뉘어 있구먼! 충장사 빈자리를 함부로 메우지 않고 기다린 보람이 이제야 제 모습을 드러내겠소.",
+        "req": {
+         "flag": "fl_jn2_b"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "오창근이 돋보기를 고쳐 쓰며 낡은 한지의 먹선 테두리를 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "돋보기 너머로 원본 부본 조각의 테두리 먹선을 살펴보는 각수 오창근"
+        },
+        "scene_desc": "각황전 툇마루, 오창근이 한지 조각 옆에 무릎을 꿇고 앉는다."
+       },
+       {
+        "line_id": "ln_08",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "오래 접혀 있던 종이가 더 찢어지지 않게 조심해야겠어요. 각황전 마루에서 흩어진 원본 부본 조각부터 바르게 맞춰 보지요.",
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "page_turn",
+         "anim": "nod",
+         "follow_up": "바람이 들지 않게 각황전 툇마루 안쪽에 자리를 펴고 조각을 살핀다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 각황전 마루 위에 앉아 흩어진 한지 부본 조각을 정돈하는 모습"
+        },
+        "scene_desc": "화엄사 각황전 툇마루, 고요한 정적 속에 원본 부본 맞추기가 준비된다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TEMPLE_HWAEOMSA",
+     "action": "minigame",
+     "minigame": "mg_hanji_sliding",
+     "who": "npc:monk:화엄사 노승 일관",
+     "text": "화엄사 각황전 마루에서 흩어진 원본 부본 조각을 바른 순서로 맞추어 마흔두 번째 장의 온전한 글줄을 확인한다.",
+     "scene_desc": "화엄사 각황전 툇마루. 겨울 햇살이 드는 마루 위에서 흩어진 낡은 한지 부본 조각을 먹선과 글줄 간격에 따라 바르게 맞추는 자리.",
+     "dialogue": {
+      "bg": "ND_08_TEMPLE_HWAEOMSA",
+      "cast": [
+       "hero",
+       "npc:monk:화엄사 노승 일관",
+       "npc:traveler:안도형",
+       "npc:elder:각수 오창근",
+       "npc:scholar:충장사 후손 김재윤"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "종이 가장자리 먹선과 행 간격을 잘 보시오. 테두리 굵기가 조금만 어긋나도 위아래 글줄이 뒤바뀌어 전혀 딴말이 되오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "오창근이 테두리 먹선의 굵은 쪽과 가는 쪽을 손가락으로 짚어 준다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "오창근이 한지 조각 모서리의 먹선 굵기를 가리키며 설명하는 모습"
+        },
+        "scene_desc": "각황전 마루 위, 조각난 한지들이 반듯한 나무판 위에 놓였다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:monk:화엄사 노승 일관",
+        "role_type": "npc",
+        "text": "서두르면 낡은 한지가 상하오. 숨을 고르고 먹결이 자연스레 이어지는 자리를 찾아보시오.",
+        "emotion": "neutral",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "일관 스님과 안도형, 김재윤이 숨을 죽이고 지켜본다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "각황전 마루 둘레에 둘러앉아 조용히 지켜보는 일관 스님, 안도형, 김재윤"
+        },
+        "scene_desc": "화엄사 각황전 툇마루, 바람이 잠시 멎어 종이 스치는 소리만 들린다."
+       }
+      ]
+     },
+     "minigame_dialogue": {
+      "before": [
+       {
+        "line_id": "ln_01",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "먹선과 글줄 간격을 따라 흩어진 원본 부본을 한 장으로 맞춰 볼게요.",
+        "hero_variants": {
+         "merchant": "세월을 견뎌 온 귀한 한지가 찢어지지 않게, 가장자리 먹선부터 차근히 잇겠습니다.",
+         "eosa": "한 자의 순서도 뒤바뀌면 진실이 흐려지오. 행 간격과 테두리를 살펴 바르게 맞추겠소.",
+         "dosa": "장흥에서 여기 지리산까지 돌고 돌아 모인 조각이렷다. 먹결 따라 단숨에 제자리를 찾아 보세!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_breath_in",
+         "anim": "nod",
+         "follow_up": "흩어진 한지 조각을 하나씩 밀어 온전한 한 장으로 맞춘다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "주인공이 집중한 얼굴로 한지 원본 부본 조각을 조심스레 맞추는 모습"
+        },
+        "scene_desc": "각황전 툇마루, 햇살이 한지 위 먹글씨를 또렷이 비춘다."
+       }
+      ],
+      "on_success": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "여러 조각이던 낡은 한지가 각황전 마루 위에서 빈틈없이 맞물렸다. 장흥의 왼쪽 반쪽과 여수의 오른쪽 반쪽을 하나로 잇는 마흔두 번째 장의 전문이 마침내 모습을 드러냈다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "mg_ok",
+         "anim": "nod",
+         "follow_up": "오래 흩어져 있던 글줄이 한눈에 읽히는 온전한 한 장으로 이어졌다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "각황전 마루 위에서 빈틈없이 맞물려 온전한 글줄을 드러낸 마흔두 번째 장 원본 부본"
+        },
+        "scene_desc": "화엄사 각황전 툇마루, 맞물린 한지 위 먹빛이 선명하게 살아난다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:traveler:안도형",
+        "role_type": "npc",
+        "text": "여기… 분명히 적혀 있소. 임진왜란 때 의병과 남해 수군, 승병 사이에서 양식과 기별을 나르던 고을 사람들 명단에 우리 선조 안 씨 어른 이름이 또렷이 남아 있소이다!",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_scroll_open",
+         "anim": "gasp",
+         "follow_up": "안도형이 눈시울을 붉힌 채 오랫동안 그 이름 위에서 시선을 떼지 못한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "맞물린 원본 부본에서 선조의 이름을 확인하고 북받친 표정을 짓는 안도형"
+        },
+        "scene_desc": "각황전 툇마루, 안도형이 품고 다니던 진도 패지를 그 이름 곁에 조용히 내려놓는다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:scholar:충장사 후손 김재윤",
+        "role_type": "npc",
+        "text": "그리고 맨 끝줄 부록(뒤에 덧붙인 기록)을 보시오… '전란 속에 몸을 숨기고 도운 이들이 많으니, 이름을 못 적었거나 화를 피하려 떼어 낸 자리가 있거든 탓하지 말고 여백으로 기릴지니라' 하였구려!",
+        "emotion": "surprised",
+        "reaction": {
+         "sfx": "discover_gong",
+         "anim": "gasp",
+         "follow_up": "문집을 엮은 옛사람들이 끝줄에 남겨 둔 간곡한 당부가 드러난다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "김재윤이 원본 부본 끝줄의 작은 먹글씨 부록을 손끝으로 짚으며 감탄하는 장면"
+        },
+        "scene_desc": "각황전 마루 위, 김재윤과 오창근이 끝 구절을 한 번 더 소리 내어 읽는다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "허어… 전란 뒤 억울한 화가 번질까 봐, 윗대 누군가가 아예 판목을 세로로 갈라 반쪽씩 흩어 숨기고 온전한 부본만 화엄사에 맡겨 둔 것이었구먼! 칼날은 거짓말을 못 하더니만, 판목 결이 말해 준 그대로였소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "오창근이 깊은 숨을 내쉬며 고개를 크게 끄덕인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "모든 수수께끼가 풀려 후련한 미소를 짓는 각수 오창근"
+        },
+        "scene_desc": "각황전 툇마루, 네 사람 사이에 길었던 의혹이 말끔히 걷힌다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:monk:화엄사 노승 일관",
+        "role_type": "npc",
+        "text": "나무판은 둘로 나뉘어 바다와 강을 떠돌았으나, 그 속의 진심은 지리산 각황전 아래서 다시 하나로 만났소.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "노승 일관이 맞물린 원본 부본을 향해 고요히 합장한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "온화한 표정으로 합장하는 화엄사 노승 일관과 뒤편의 웅장한 각황전 기둥"
+        },
+        "scene_desc": "화엄사 각황전 마루, 처마 풍경 소리가 맑게 울린다."
+       }
+      ],
+      "on_fail": [
+       {
+        "line_id": "ln_01",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "먹선 줄기가 살짝 엇갈렸구려. 괜찮소, 테두리 모서리부터 자리를 잡고 다시 차분히 밀어 맞춰 보시오.",
+        "emotion": "serious",
+        "reaction": {
+         "sfx": "mg_fail",
+         "anim": "shake_head",
+         "follow_up": "오창근이 흩어진 한지 모서리를 가지런히 밀어 주며 다시 시도하도록 돕는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "각수 오창근이 한지 조각 모서리를 가리키며 차분히 조언하는 모습"
+        },
+        "scene_desc": "각황전 툇마루, 숨을 고르고 다시 한지 조각을 정돈한다."
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TEMPLE_HWAEOMSA",
+     "action": "choice",
+     "who": "npc:monk:화엄사 노승 일관",
+     "text": "화엄사 각황전에서 원본 부본과 마흔두 번째 장의 전모를 확인한 뒤, 충장사의 선택을 이어받아 어떻게 매듭지을지 결정한다.",
+     "scene_desc": "눈 그친 지리산 노고단 아래 화엄사 각황전 앞마당. 맑은 겨울 햇살 속에 안도형, 각수 오창근, 충장사 후손 김재윤, 노승 일관이 맞물린 원본 부본 앞에 마주 선다.",
+     "dialogue": {
+      "bg": "ND_08_TEMPLE_HWAEOMSA",
+      "cast": [
+       "hero",
+       "npc:monk:화엄사 노승 일관",
+       "npc:traveler:안도형",
+       "npc:elder:각수 오창근",
+       "npc:scholar:충장사 후손 김재윤"
+      ],
+      "lines": [
+       {
+        "line_id": "ln_01",
+        "who": "narration",
+        "role_type": "narration",
+        "text": "눈 그친 노고단 능선 위로 맑은 겨울 햇살이 쏟아지며 각황전 처마 끝의 고드름이 반짝였다. 맞물린 원본 부본을 사이에 두고 모인 사람들의 얼굴에서 오랜 긴장이 걷혔다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_soft",
+         "anim": "nod",
+         "follow_up": "각황전 마당 위로 잔잔한 겨울 햇빛이 넓게 퍼진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "맑은 겨울 햇살이 비치는 화엄사 각황전 앞마당에 모인 다섯 사람의 평온한 풍경"
+        },
+        "scene_desc": "화엄사 각황전 앞마당, 설경 너머로 맑은 파란 하늘이 열렸다."
+       },
+       {
+        "line_id": "ln_02",
+        "who": "npc:scholar:충장사 후손 김재윤",
+        "role_type": "npc",
+        "text": "충장사 복원판 인출본과 나란히 놓아 보니 집안 베낌 글에 어긋났던 두어 자와 빠진 끝 구절이 한눈에 보이오! 이제 원본 부본대로 바로잡으면 마흔두 번째 장이 비로소 거짓 없이 완성되겠구려.",
+        "req": {
+         "flag": "fl_jn2_a"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_paper_rustle",
+         "anim": "nod",
+         "follow_up": "김재윤이 충장사 복원판 인출본과 화엄사 원본 부본을 나란히 짚으며 환하게 웃는다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "충장사 복원 인출본과 화엄사 원본 부본을 나란히 대조하며 기뻐하는 김재윤"
+        },
+        "scene_desc": "각황전 툇마루, 두 종이 위에서 어긋났던 글자 자리가 정확히 확인된다."
+       },
+       {
+        "line_id": "ln_03",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "허허, 나리! 그러니 내 말대로 원본 보기 전엔 섣불리 칼 대는 게 아니었소! 그래도 진짜 원본 부본이 나왔으니, 광주로 돌아가 내 손으로 두어 자와 끝 구절까지 말끔히 고쳐 완성해 드리리다!",
+        "req": {
+         "flag": "fl_jn2_a"
+        },
+        "emotion": "humorous",
+        "reaction": {
+         "sfx": "se_laugh",
+         "anim": "nod",
+         "follow_up": "오창근이 호탕하게 웃으며 비로소 손등의 묵은 걱정을 털어 낸다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "마음이 놓여 호탕하게 웃으며 김재윤을 바라보는 각수 오창근"
+        },
+        "scene_desc": "각황전 앞마당, 김재윤과 오창근의 오랜 실랑이가 웃음으로 풀린다."
+       },
+       {
+        "line_id": "ln_04",
+        "who": "npc:scholar:충장사 후손 김재윤",
+        "role_type": "npc",
+        "text": "마흔두 번째 자리를 비워 두고도 내내 마음이 무거웠는데… '이름을 못 남긴 이들을 여백으로 기리라'는 끝 구절을 읽으니 비로소 알겠소. 우리가 지켜 둔 빈자리는 흠이 아니라 뜻이었구려!",
+        "req": {
+         "flag": "fl_jn2_b"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "김재윤이 오래 짊어져 온 죄송스러움을 내려놓고 안도한다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "깊은 깨달음과 안도의 표정으로 원본 부본을 바라보는 충장사 후손 김재윤"
+        },
+        "scene_desc": "각황전 툇마루, 김재윤의 표정이 한결 밝아진다."
+       },
+       {
+        "line_id": "ln_05",
+        "who": "npc:elder:각수 오창근",
+        "role_type": "npc",
+        "text": "보시오, 나리! 빈 채로 둔 자리가 이리 깊어질 줄 누가 알았겠소. 칼을 멈출 줄 아는 것도 각수의 솜씨라더니, 충장사 마흔두 번째 빈자리는 이제 누구도 함부로 못 건드릴 살아 있는 여백이 되었구먼!",
+        "req": {
+         "flag": "fl_jn2_b"
+        },
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_drum_soft",
+         "anim": "nod",
+         "follow_up": "오창근이 껄껄 웃으며 김재윤의 어깨를 가볍게 두드린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "흐뭇한 얼굴로 김재윤과 마주 보고 고개를 끄덕이는 각수 오창근"
+        },
+        "scene_desc": "각황전 앞마당, 두 사람이 빈자리의 뜻을 두고 마침내 한마음이 된다."
+       },
+       {
+        "line_id": "ln_06",
+        "who": "npc:traveler:안도형",
+        "role_type": "npc",
+        "text": "김 나리, 오 각수 어른, 그리고 화엄사 스님께 고개 숙여 감사드리오. 집안 윗대가 평생 삼켜 온 한이 오늘 이 각황전 앞에서 비로소 풀렸소이다.",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_sigh",
+         "anim": "nod",
+         "follow_up": "안도형이 모인 이들 모두에게 깊이 허리를 숙인다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "가벼워진 얼굴로 각황전 앞에서 모인 이들에게 깊이 절하는 안도형"
+        },
+        "scene_desc": "화엄사 각황전 앞마당, 안도형의 얼굴에서 오래된 그늘이 사라졌다."
+       },
+       {
+        "line_id": "ln_07",
+        "who": "npc:monk:화엄사 노승 일관",
+        "role_type": "npc",
+        "text": "장흥 강가에서 시작해 광주와 진도, 여수를 거쳐 여기 지리산 화엄사까지 길손께서 먼 길을 이어 주셨소. 이제 이 마흔두 번째 장과 원본 부본의 매듭을 어떻게 지으시겠소?",
+        "emotion": "warm",
+        "reaction": {
+         "sfx": "se_wind_chime",
+         "anim": "nod",
+         "follow_up": "일관 스님이 합장한 채 주인공의 마지막 결정을 기다린다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "화엄사 노승 일관이 주인공을 향해 온화하게 물으며 매듭을 청하는 모습"
+        },
+        "scene_desc": "각황전 앞마당, 네 사람의 시선이 주인공에게 모인다."
+       },
+       {
+        "line_id": "ln_08",
+        "who": "hero",
+        "role_type": "hero",
+        "text": "다섯 고을의 사람들이 각자 지켜 온 조각이 여기 각황전에서 하나가 되었네요. 이 긴 걸음에 어울리는 방식으로 마지막 매듭을 짓겠습니다.",
+        "hero_variants": {
+         "merchant": "장흥 어부부터 화엄사 스님까지, 남의 물건과 사연을 함부로 대하지 않은 마음이 오늘을 만들었어요. 그 정성이 오래 이어지게 힘을 보태겠습니다.",
+         "eosa": "잘려 나갔던 기록이 바로 서고 억울한 집안의 누명도 벗겨졌소. 공의와 사실이 함께 서도록 마지막을 바르게 매듭짓겠소.",
+         "dosa": "강가 장승에서 지리산 눈길까지 굽이굽이 돌았더니 속이 다 시원하군! 묶여 있던 사연을 말끔히 풀어 내며 끝내 봅시다!"
+        },
+        "emotion": "determined",
+        "reaction": {
+         "sfx": "se_chime",
+         "anim": "nod",
+         "follow_up": "충장사에서의 선택과 쌓아 온 지식·성향에 따라 마지막 매듭과 보상이 달라진다."
+        },
+        "illust": {
+         "needed": false,
+         "illust_id": null,
+         "illust_prompt": "화엄사 각황전 앞마당에서 잔잔한 미소로 마지막 매듭을 결심하는 주인공"
+        },
+        "scene_desc": "지리산 화엄사 각황전 앞마당, 노고단 산바람이 고요히 스쳐 지나간다."
+       }
+      ]
+     },
+     "choices": [
+      {
+       "id": "branch_a_complete_block",
+       "text": "〔복원한 마흔두 번째 장〕 원본 부본과 대조해 충장사 복원판의 어긋난 두어 자와 빠진 끝 구절을 바로잡아, 마흔두 번째 장을 온전히 완성한다",
+       "req": {
+        "flag": "fl_jn2_a"
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_5",
+         "fl_jn2_5_restored"
+        ],
+        "value": {
+         "wonchik": 1
+        },
+        "reputation": 50,
+        "knowledge_xp": {
+         "yu": 40,
+         "sa": 30
+        },
+        "give": {
+         "gift_najeon_box": 1
+        },
+        "note": "원본 부본과 대조해 충장사 복원판의 어긋난 글자와 끝 구절을 바로잡아 마흔두 번째 장을 온전히 완성했다. 김재윤과 오창근이 나전칠기 패물함을 답례로 건넸다."
+       }
+      },
+      {
+       "id": "branch_b_honor_blank",
+       "text": "〔비워 둔 마흔두 번째 자리〕 충장사의 빈 마흔두 번째 자리를 '이름 없는 이들을 기리는 여백'으로 정하고, 화엄사 원본 부본의 뜻을 곁에 모셔 밝힌다",
+       "req": {
+        "flag": "fl_jn2_b"
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_5",
+         "fl_jn2_5_blank_honored"
+        ],
+        "value": {
+         "jabi": 1
+        },
+        "reputation": 50,
+        "knowledge_xp": {
+         "bul": 40,
+         "sa": 30
+        },
+        "give": {
+         "mat_sarira_crystal": 1
+        },
+        "note": "충장사의 빈자리를 이름 없는 이들을 기리는 여백으로 정하고 화엄사 원본 부본을 곁에 모셨다. 노승 일관이 맑은 사리 수정을 건넸다."
+       }
+      },
+      {
+       "id": "sa_full_chronicle",
+       "text": "〔사 지식 3〕 장흥·광주·진도·여수·화엄사까지 다섯 곳의 판목 결·인영·원본 부본 대조 기록을 두 권으로 엮어 각황전 서고와 충장사에 남긴다",
+       "req": {
+        "knowledge": {
+         "sa": 3
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_5",
+         "fl_jn2_5_chronicle"
+        ],
+        "value": {
+         "uiri": 1
+        },
+        "reputation": 50,
+        "knowledge_xp": {
+         "sa": 55,
+         "yu": 20
+        },
+        "give": {
+         "mat_rosewood": 1,
+         "sp_jeonju_hanji": 2
+        },
+        "note": "다섯 고을의 판목·인영·원본 부본 대조 기록을 두 권으로 엮어 화엄사와 충장사에 남겼다. 자단목과 전주 한지를 답례로 받았다."
+       }
+      },
+      {
+       "id": "tamgu_deep_truth",
+       "text": "〔탐구 성향 4〕 원본 부본의 종이결과 여백 필체까지 끝까지 살펴, 목판을 세로로 갈라 여러 절과 진영에 나누어 숨긴 까닭을 밝혀 기록한다",
+       "req": {
+        "value": {
+         "tamgu": 4
+        }
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_5",
+         "fl_jn2_5_truth"
+        ],
+        "value": {
+         "tamgu": 1
+        },
+        "reputation": 55,
+        "knowledge_xp": {
+         "sa": 45,
+         "gong": 30
+        },
+        "give": {
+         "mat_cinnabar": 1,
+         "sp_jeonju_hanji": 2
+        },
+        "note": "원본 부본의 종이결과 필체까지 추적해 목판이 나뉘어 숨겨진 까닭을 밝혀냈다. 화엄사 서고에서 경면주사와 전주 한지를 건네받았다."
+       }
+      },
+      {
+       "id": "seon_bul_memorial_any",
+       "text": "〔선·불 계통 · 도사 / 선·불 지식 3 / 선·불 동료〕 각황전 마당에서 지리산 산기운을 다독이고, 전란 속 이름 없이 애쓴 이들을 기리는 추모 의식을 함께 올린다",
+       "req": {
+        "any": [
+         {
+          "class": "cls_dosa"
+         },
+         {
+          "knowledge": {
+           "seon": 3
+          }
+         },
+         {
+          "knowledge": {
+           "bul": 3
+          }
+         },
+         {
+          "kin": [
+           "seon",
+           "bul"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flag": [
+         "fl_jn2_5",
+         "fl_jn2_5_memorial"
+        ],
+        "value": {
+         "jayu": 1
+        },
+        "reputation": 50,
+        "knowledge_xp": {
+         "bul": 35,
+         "seon": 35
+        },
+        "give": {
+         "gift_incense_pouch": 1,
+         "sp_hadong_jakseol": 2
+        },
+        "note": "각황전 마당에서 지리산 산기운을 다독이고 전란 속 이름 없는 이들을 기렸다. 노승 일관이 백단 향낭 주머니와 하동 작설차를 건넸다."
+       }
+      },
+      {
+       "id": "default_farewell_share",
+       "text": "원본 부본을 각황전 서고에 고이 봉안하고, 안도형이 집안의 누명을 벗을 대조 확인서 한 통을 챙겨 내려가도록 돕는다",
+       "effects": {
+        "flag": [
+         "fl_jn2_5",
+         "fl_jn2_5_quiet"
+        ],
+        "value": {
+         "silri": 1
+        },
+        "reputation": 30,
+        "knowledge_xp": {
+         "sa": 25,
+         "bul": 20
+        },
+        "note": "원본 부본을 화엄사 각황전 서고에 봉안하고, 안도형이 집안 누명을 풀 대조 확인서를 챙기도록 도우며 여정을 마무리했다."
+       }
+      }
+     ]
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "눈보라가 잦아든 뒤 화엄사 노승 일관이 각황전 서고의 원본 부본을 꺼내어, 안도형과 김재윤·오창근이 마흔두 번째 장의 사연을 함께 확인했다."
+   },
+   "codex": "지리산 노고단 아래 자리한 통일신라 화엄종 십찰의 으뜸 사찰 화엄사. 웅장한 각황전과 사사자 삼층석탑이 내려다보는 도량에서, 장흥·광주·진도·여수를 거쳐 이어진 김덕령 문집 마흔두 번째 장의 원본 부본이 비로소 모습을 드러냈다.",
+   "reward": {
+    "item": "rec_her_062",
+    "knowledge_xp": {
+     "bul": 40,
+     "sa": 30
+    }
+   }
+  }
+ ],
+ "notes": [
+  "창작 설정: 김덕령 문집 목판 중 '마흔두 번째 장'이 세로로 갈라진 반쪽 조각, 책장수 허두칠, 탐진 어부 임봉구, 서낭당 뒤를 맴돈 삿갓 쓴 사내는 연작 도입을 위한 창작 요소입니다.",
+  "역사 고증: 김덕령 장군은 임진왜란 때 광주에서 의병을 일으켰다가 억울하게 옥사했다는 사실만 대사에 반영했고, 구체적 연도나 미확인 행적은 넣지 않았습니다.",
+  "시범 퀘스트 연결: 2단계 ln_05에 req.flag='fl_jn_ep2_done'을 두어 무등산 서석대(ev_her_jeolla_07) 완료 플레이어에게 추가 반응 대사가 나오도록 했으며, 미완료 상태에서도 앞뒤 문맥이 자연스럽게 이어집니다.",
+  "다음 편 연결 씨앗: 3단계 완료 시 fl_jn2_1 플래그를 남기고, '마흔두 번째 장' 반쪽 목판 조각과 북쪽 광주 길로 사라진 삿갓 쓴 사내, 광주 충장사 목판 소문을 2편(광주 충장사 목판)으로 넘겼습니다.",
+  "역사 고증: 김덕령 장군은 임진왜란 때 광주에서 의병을 일으켰다가 억울하게 옥사했다는 사실과 광주 충장사에 문집 목판이 전해 온다는 배경만 반영했고, 지어낸 행적·어록·연도는 넣지 않았습니다.",
+  "창작 설정: 마흔두 번째 장이 세로로 갈라진 반쪽 목판, 각수 오창근, 충장사 후손 김재윤, 대숲 뒤에서 마주친 삿갓 사내의 짧은 집안 사연과 진도 남도진성 나루 표쪽지는 연작 전개를 위한 창작 요소입니다. 이미 쓰인 인물 이름(광주 유생, 광주 충장사 유생 등)과 겹치지 않게 새 인물을 지었습니다.",
+  "앞선 편 및 시범 퀘스트 연결: 1편(ev_her_227)의 '유지에 싼 마흔두 번째 장 반쪽 목판', '책장수 허두칠', '장흥 장승에서 광주 쪽으로 빠진 삿갓 사내'를 그대로 이어받았습니다. 0단계 ln_06에 req.flag='fl_jn_ep2_done'을 두어 시범 무등산 서석대(ev_her_jeolla_07) 완료 시 연결 대사가 나오도록 했으며 미완료 시에도 앞뒤 문맥이 자연스럽게 이어집니다.",
+  "갈래 및 다음 편 씨앗: 3단계(choice)의 5개 선택지 모두 fl_jn2_2를 남기며, 복원 갈래(fl_jn2_a) 2개와 빈 채로 두기 갈래(fl_jn2_b) 3개(조건 없는 기본 선택지는 fl_jn2_b)로 나뉩니다. 탁본에 남은 '남쪽 바닷가 진영' 벼슬 끝자락과 삿갓 사내가 떨어뜨린 '진도 남도진성 앞 나루' 쪽지가 3편(진도 남도진성 만호인장)으로 이어집니다.",
+  "실제 확인한 ID: 노드(ND_08_CITY_GWANGJUMOK, ND_08_SCENIC_GWANGJUCHUNGJANGSAMOKPAN), 유산·보상(her_n070, eq_her_n070), 미니게임(mg_takbon), 보상 물품(gift_inkstone, mat_songyeon, mat_mulberry, mat_lacquer, mat_wood, gift_bamboo_fan), 지식(ye, yu, sang, gong, sa), 가치관(tamgu, uiri, wonchik, jabi, jayu), 효과음(전부 data/28_audio.json 또는 DialogueSystem.SFX_ALIAS 등록 키).",
+  "[확인필요] 진도 남도진성(전남 진도군 임회면 남동리)과 수군 만호(종4품 수군 진영 지휘관) 배치 자체는 역사적 배경에 맞으나, 본 편의 '안도형 집안의 찢긴 패지 모서리와 만호인장의 이 빠진 테두리가 맞물린다'는 사건 및 김덕령 문집 목판 마흔두 번째 장과의 연결은 연작 전개를 위한 창작 설정임(lore='창작').",
+  "[확인필요] 김덕령 장군이나 임진왜란 의병·수군 연락과 관련해 검증되지 않은 연도·어록·인물 행적은 단정하지 않고 안도형 집안의 구전으로만 서술함.",
+  "[기술 참고 - 앞 편 및 시범 편 연결] Stage 0(벽파진) 대사에 2편 갈래 플래그(fl_jn2_a 복원 / fl_jn2_b 빈 채로) 분기 줄과 시범 무등산 플래그(fl_jn_ep2_done) 연결 줄을 살짝 배치함. 마지막 단계(Stage 4 choice)의 5개 선택지 모두 effects.flag에 fl_jn2_3을 포함해 4편(여수 흥국사 대웅전)으로 이어지며, 대사에서도 패지 뒷면 단서로 여수 흥국사를 자연스럽게 예고함.",
+  "[기술 참고 - deliver 물품 및 미니게임] deliver 품목 mat_charcoal(참숯 2개)은 1등급 기본 자재(05_materials.json, 권역 제한 없음, 장터 구매 및 공방 제작 가능)로 MAP_08 내 수급이 보장됨. 미니게임은 metal 유산 특성과 맞고 2편(mg_takbon)과 겹치지 않는 mg_forge(대장간 망치 단조)를 선정함(mg_salvage는 requires_water_mount=true 제약이 있어 배제).",
+  "[기술 참고 - 선택지 구성] Stage 4에 특정 지식 2종(gong 2, ye 2), 가치관 누적 1종(uiri 3 — 3등급 기준), 직업·동료 혼합 any 1종(cls_eosa / yu 3 / kin yu), 조건 없는 기본 선택지 1종 등 총 5종을 배치하고 가치관(silri, tamgu, uiri, wonchik, jabi)이 서로 갈리게 설계함.",
+  "[실제 확인한 ID 목록] 노드: ND_08_TOWN_BYEOKPAJIN, ND_08_TOWN_JINDO, ND_08_SCENIC_JINDONAMDOJINSEONGMANHOINJANG / 적: en_salt_smuggler, en_salt_smuggler_night, en_pirate_harpoon, en_pirate_captain / 미니게임: mg_forge / 아이템: mat_charcoal, mat_brass, mat_oil_paper, gift_inkstone, gift_silk_knot, mat_bronze, eq_her_n031 / 효과음(28_audio.json·SFX_ALIAS): se_wind_blow, se_laugh, se_paper_rustle, se_wave_soft, se_footstep_light, se_wave_crash, se_pirate_laugh, se_sword_draw, se_footstep_heavy, se_sword_sheathe, se_sigh, se_drum_soft, se_scroll_open, camp_fire, quest_done, se_breath_in, discover_gong, mg_ok, mg_fail, se_wind_soft, se_chime.",
+  "[확인필요] 여수 흥국사의 임진왜란 의승 수군 관련 전승 및 대웅전 중창·보수 시기는 본문에서 특정 연도나 실존 승려 행적을 단정하지 않고 '옛 난리 때 좌수영 수군을 거들었다고 전해지는 승병들의 기억'으로 서술함. 마흔두 번째 목판의 오른쪽 반쪽과 '지리산 화엄사 원본 부본' 먹글씨는 1~5편 연작 연결을 위한 창작 설정임.",
+  "[가정 - 앞 편 연결] 3편(ev_her_n031)에서 밝혀진 안도형과 진도 남도진성 만호인장·패지 대조 결과를 자연스럽게 이어받았으며, 1단계(순천도호부)에 시범 무등산 서석대 완료 플래그(fl_jn_ep2_done) 조건부 대사 1줄을 배치함.",
+  "[구성 차별화] 3편(talk→battle→deliver→minigame→choice, 해적·밀수꾼 전투, 참숯, 망치 단조)과 겹치지 않도록 talk(순천도호부)→deliver(여수 좌수영, mat_wood 2개)→battle(흥국사 대웅전 뒤편 헛간, 비인간 괴이 en_eoduksini·en_cheolgwi_crimson)→minigame(mg_janggyeong_vent 통풍창 습도 조절)→choice(흥국사 대웅전) 순으로 구성함.",
+  "[선택지·플래그 확인] 특정 지식 2종(gong 2, ye 2), 가치관 누적 1종(jabi 3, 3등급 기준), 직업·지식·동료 혼합 any 1종(cls_merchant/sang 2/kin sang), 조건 없는 기본 선택지 1종 등 5개 선택지를 배치하고 5종 모두 서로 다른 가치관(tamgu·jayu·jabi·silri·uiri)과 필수 완료 플래그 fl_jn2_4 를 부여함.",
+  "[신규 인물명 중복 점검] 신규 등장인물 '목재꾼 신태복', '흥국사 지묵 스님'은 기사용 인물 목록에 없음을 확인함. '안도형'은 3편 재등장 인물임.",
+  "[확인필요] 화엄사(her_062)는 01_heritage.json 설명('지리산 노고단 아래 통일신라 화엄종 십찰의 으뜸 사찰. 웅장한 각황전과 그 앞 거대 석등, 사사자 삼층석탑') 범위 안에서만 서술했고, 미확인 창건·중창 연대나 김덕령 장군의 가공 어록·행적은 넣지 않았음. 마흔두 번째 장 원본 부본과 끝줄 부록은 1~5편 연작 완결을 위한 창작 설정임(lore='창작').",
+  "[석등 보호 준수] 지시('석등은 건드리지 말 것')에 따라 각황전 앞 거대 석등(별도 유산 her_n091)은 사건·소품·대사·지문 어디에서도 건드리거나 언급하지 않고, 각황전·노고단 눈길·사사자 삼층석탑(배경 묘사)만 사용함.",
+  "[갈래 회수 점검] 2편(ev_her_n070) 갈래인 fl_jn2_a(빠진 글 복원)와 fl_jn2_b(빈 채로 둔다)를 각각 대사 5줄씩(0단계 2줄, 3단계 1줄, 5단계 2줄)으로 회수했고, 5단계(choice)에 갈래별 덤 보상 선택지(branch_a_complete_block, branch_b_honor_blank)를 하나씩 배치함. 시범 무등산(ev_her_jeolla_07) 연결 플래그 fl_jn_ep2_done 대사도 0단계 ln_09에 배치함.",
+  "[앞선 편 일관성] 4편(ev_her_n049)에서 어떤 선택을 했더라도 모순이 없도록, 흥국사에서 챙겨 온 것은 '본뜬 오른쪽 반쪽 글씨'로 통일했고, 안도형·각수 오창근·충장사 후손 김재윤은 2~4편과 동일한 화자 ID 및 말투를 유지함.",
+  "[전투 밸런스 참고] 지리산 위기(눈·산짐승·산신 기운)를 담아 3웨이브([en_seol_season_gwi×2], [en_bear, en_tiger_white], [en_bear_elder])로 구성함. en_jirisan_sanshin은 12_enemies.json 기준 boss_tier=4(HP 2360, 도주 0%, WAVE_004 전용 보스)라 1회 이벤트 전투로 과도할 수 있어 배제하고, '백 년을 살아 사람 말을 알아듣는다는 영험한 늙은 곰' 설정의 en_bear_elder(T3 ELITE)를 산령의 시험 관문으로 배치함.",
+  "[deliver 수급성 및 미니게임] deliver 물품 item_torch(관솔 횃불 3개)는 1등급 기본 소모품으로 ShopSupply 규칙상 MAP_08 모든 대도시(순천도호부·광주목·나주목) 장터와 마을 5일장에서 상시 수급 가능함. 미니게임은 1~4편과 겹치지 않는 mg_hanji_sliding(한지 수묵 슬라이딩 퍼즐)을 선정함.",
+  "[선택지·플래그 점검] 5단계 choice에 6종 선택지(복원 갈래 전용, 빈 채 갈래 전용, 특정 지식 sa 3, 가치관 누적 tamgu 4, 직업·지식·동료 혼합 any[cls_dosa/seon 3/bul 3/kin seon·bul], 조건 없는 기본 선택지)를 배치했고, 6종 모두 서로 다른 가치관(wonchik·jabi·uiri·tamgu·jayu·silri)과 필수 완료 플래그 fl_jn2_5를 남김.",
+  "[신규 인물명 중복 점검] 신규 NPC '구례 주모 순심', '화엄사 노승 일관'은 기사용 인물 목록에 없음을 확인함('화엄사 승려' 회피). 재등장 인물 '안도형', '각수 오창근', '충장사 후손 김재윤'은 연작 기존 화자 그대로 이어받음.",
+  "[실제 확인한 ID 목록] 유산·보상: her_062, rec_her_062 / 노드: ND_08_TOWN_GURYEHYEONCHISO, ND_08_TEMPLE_HWAEOMSA / 적: en_seol_season_gwi, en_bear, en_tiger_white, en_bear_elder / 미니게임: mg_hanji_sliding / 물품: item_torch, gift_najeon_box, mat_sarira_crystal, mat_rosewood, sp_jeonju_hanji, mat_cinnabar, gift_incense_pouch, sp_hadong_jakseol / 효과음(28_audio.json·SFX_ALIAS): se_footstep_light, se_wind_soft, se_scroll_open, se_paper_rustle, page_turn, se_sigh, se_drum_soft, se_wind_chime, se_laugh, se_wind_blow, camp_fire, quest_done, se_footstep_heavy, se_monster_growl, se_monster_laugh, se_sword_draw, se_monster_faint, se_sword_sheathe, se_chime, discover_gong, se_breath_in, mg_ok, mg_fail."
+ ]
+}
