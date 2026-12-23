@@ -14,6 +14,7 @@ signal finished(choice_id: String)
 const W := 1920.0
 const H := 1080.0
 const BOX_Y := 780.0
+const CHOICE_W := 1100.0
 const BOX_H := 290.0
 const CPS := 48.0
 const BUST := Vector2(470, 640)
@@ -167,7 +168,9 @@ func _ready() -> void:
 	choice_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	choice_scroll.hide()
 	add_child(choice_scroll)
+	choice_scroll.follow_focus = true
 	choice_scroll.add_child(choice_box)
+	choice_box.minimum_size_changed.connect(_layout_choices)
 	grab_focus()
 
 
@@ -417,7 +420,8 @@ func _show_choices() -> void:
 		if not b.disabled:
 			enabled_cnt += 1
 		b.tooltip_text = reason
-		b.custom_minimum_size = Vector2(760, 58)
+		b.custom_minimum_size = Vector2(CHOICE_W, 58)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # 긴 선택지와 ✕ 조건이 화면 밖으로 안 나가게
 		b.add_theme_font_size_override("font_size", 24)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.pressed.connect(_pick.bind(String(c.get("id", "")), String(c.get("result", ""))))
@@ -427,7 +431,7 @@ func _show_choices() -> void:
 		var fb := Button.new()
 		n += 1
 		fb.text = "%d. 지금은 조건이 맞지 않는다 (물러난다)" % n
-		fb.custom_minimum_size = Vector2(760, 58)
+		fb.custom_minimum_size = Vector2(CHOICE_W, 58)
 		fb.add_theme_font_size_override("font_size", 24)
 		fb.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		fb.pressed.connect(_pick.bind("", ""))
@@ -435,15 +439,20 @@ func _show_choices() -> void:
 		choice_buttons.append(fb)
 	dim.show()
 	choice_box.show()
-	choice_box.size = Vector2(760, 0)
-	var hgt := minf(n * 72.0, BOX_Y - 130.0)
-	choice_scroll.size = Vector2(780, hgt)
-	choice_scroll.position = Vector2(60.0, maxf(60.0, BOX_Y - hgt - 70.0))  # v2: 선택지는 왼쪽 정렬, 많으면 스크롤
+	choice_box.size = Vector2(CHOICE_W, 0)
+	_layout_choices()
 	choice_scroll.show()
 	for b in choice_buttons:
 		if not b.disabled:
 			b.grab_focus()
 			break
+
+
+## 줄바꿈된 버튼의 실제 높이에 맞춰 선택지 상자를 놓는다
+func _layout_choices() -> void:
+	var hgt := minf(choice_box.get_combined_minimum_size().y, BOX_Y - 130.0)
+	choice_scroll.size = Vector2(CHOICE_W + 20.0, hgt)
+	choice_scroll.position = Vector2(60.0, maxf(60.0, BOX_Y - hgt - 70.0))  # v2: 선택지는 왼쪽 정렬, 많으면 스크롤
 
 
 func _pick(cid: String, result: String) -> void:

@@ -21,6 +21,7 @@ var font_title: Font
 
 
 func _ready() -> void:
+	set_process(false)
 	_apply_fonts()
 
 
@@ -309,23 +310,41 @@ func preload_async(path: String) -> void:
 		return
 	if ResourceLoader.load_threaded_request(path, "Texture2D") == OK:
 		_pending_loads[path] = true
+		set_process(true)
 
 
-## with_map=false 면 3840×2160 지도는 요청하지 않는다(필드 이동 중엔 안 쓰므로 요청만 쌓여 메모리를 잡는 일을 막는다)
+## 지도를 그리기 전에 닫아도 완료된 요청은 한 번씩 회수한다.
+func _process(_delta: float) -> void:
+	for path in _pending_loads.keys():
+		if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			tex(path)
+	set_process(not _pending_loads.is_empty())
+
+
+func _exit_tree() -> void:
+	for path in _pending_loads.keys():
+		ResourceLoader.load_threaded_get(path)
+	_pending_loads.clear()
+
+
+## 지도와 필드는 서로 쓰지 않는 대형 그림을 요청하지 않는다.
 func preload_region(region_id: String, with_map := true) -> void:
 	var row := DataDB.get_row(region_id)
 	if row.is_empty():
 		return
 	if with_map:
 		preload_async(String(row.get("map_texture", "")))
+		return
 	var pdir := String(row.get("parallax_dir", ""))
 	if pdir != "":
 		if ResourceLoader.exists(pdir + "far_skyfree.png"):
 			preload_async(pdir + "far_skyfree.png")
 		else:
 			preload_async(pdir + "far.png")
-		for layer in ["mid", "near"]:
-			preload_async(pdir + layer + ".png")
+		# 제주 원경에 중경까지 포함된다. 원경이 없으면 FieldView에서 필요한 그림을 직접 읽는다.
+		if region_id != "MAP_17":
+			preload_async(pdir + "mid.png")
+		preload_async(pdir + "near.png")
 
 
 func _sync_big_alias() -> void:
@@ -347,11 +366,8 @@ func tex(path: String) -> Texture2D:
 		return _cache[path]
 	var t: Texture2D = null
 	if _pending_loads.has(path):
-		var st := ResourceLoader.load_threaded_get_status(path)
-		if st == ResourceLoader.THREAD_LOAD_LOADED:
-			t = ResourceLoader.load_threaded_get(path) as Texture2D
-		elif st == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			t = ResourceLoader.load_threaded_get(path) as Texture2D
+		# 실패한 요청도 get 호출이 있어야 Godot가 요청을 해제한다.
+		t = ResourceLoader.load_threaded_get(path) as Texture2D
 		_pending_loads.erase(path)
 	if t == null and path != "" and ResourceLoader.exists(path):
 		t = load(path)

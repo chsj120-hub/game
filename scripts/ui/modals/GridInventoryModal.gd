@@ -65,11 +65,7 @@ var cart_sell: Dictionary = {}  ## 거래창(팔기)
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	mouse_filter = Control.MOUSE_FILTER_STOP
-	var dim := ColorRect.new()
-	dim.color = Color(0.035, 0.075, 0.12, 0.58)
-	add_child(dim)
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE  # 창 바깥의 시설·아래 버튼은 그대로 눌린다(뒤를 어둡게 덮지 않는다)
 	var panel := PanelContainer.new()
 	panel.position = Vector2(424, 20)
 	panel.size = Vector2(1476, 684)
@@ -679,7 +675,19 @@ func _detail_head(id: String, name_text: String, note: String) -> void:
 	if st != "":
 		_detail_text(st, Color(0.12, 0.35, 0.15), 19)
 	var desc := String(r.get("desc", r.get("note", "")))
-	if desc != "":
+	if desc.length() > 45:  # 긴 설명은 남는 자리에서만 스크롤해 아래 결정 버튼이 가려지지 않게 한다
+		if detail.get_child(0) is TextureRect:  # 설명이 길면 물건 그림을 줄여 자리를 낸다
+			(detail.get_child(0) as TextureRect).custom_minimum_size = Vector2(34, 34)
+		var sc := ScrollContainer.new()
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		sc.custom_minimum_size = Vector2(0, 55)
+		detail.add_child(sc)
+		_detail_text(desc, Assets.UI_INK, 19)
+		var body_lbl: Label = detail.get_child(detail.get_child_count() - 1)
+		body_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		body_lbl.reparent(sc, false)
+	elif desc != "":
 		_detail_text(desc, Assets.UI_INK, 19)
 	if note != "":
 		_detail_text(note, Color(0.4, 0.3, 0.15), 19)
