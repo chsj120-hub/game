@@ -51,7 +51,7 @@ out += table(["필드", "뜻 / 가능한 값"], [
     ["res", "원소 저항. 음수 = 약점. 예 {\"fire\": -0.2}"],
     ["hp / atk / def / speed", "아래 등급별 기준 참고"],
     ["skills", "§5 의 id 에서 1~3개 (새 기술이 필요하면 new_skill_idea 에 글로 설명)"],
-    ["gimmicks", "싸우지 않고 제압: persuade · bribe · lure · purify · riddle · debate (없어도 됨)"],
+    ["gimmicks", "싸우지 않고 물리치는 방법, 하나 이상: persuade(min_rank) · bribe(money) · lure/ward(item·qty·clue) · purify/riddle/debate(minigame). 모두 note(전승 한 줄)를 쓴다. docs/적_등장_규칙.md 10번"],
     ["terrains", " · ".join(TERR)],
     ["allowed_time", "ANY · NIGHT_ONLY"],
     ["regions", "§3 의 MAP_ id 목록, 전국이면 [\"*\"]"],
@@ -109,7 +109,8 @@ example = {"new_enemies": [{
     "id": "en_example", "name": "수식어가 붙은 이름", "desc": "한두 문장 설명(생김새·성격을 꾸미는 말과 함께)",
     "look": "English visual description for sprite generation (body shape, colors, weapon; say 'on four legs' for animals)",
     "source": "설화·문헌 근거", "kind": "beast", "tier": 2, "enemy_tier": "NORMAL", "element": "none", "yu_bul_seon_type": "none",
-    "hp": 160, "atk": 25, "def": 14, "speed": 90, "res": {}, "skills": ["sk_en_bite"], "gimmicks": [],
+    "hp": 160, "atk": 25, "def": 14, "speed": 90, "res": {}, "skills": ["sk_en_bite"],
+    "gimmicks": [{"type": "lure", "item": "item_bait", "qty": 4, "clue": "먹이 냄새", "note": "이 물건이 통하는 까닭을 전승에 맞춰 한 줄로"}],
     "drops": [{"id": drops[0], "rate": 0.3}], "regions": ["MAP_03"], "terrains": ["mountain"], "allowed_time": "ANY", "new_skill_idea": ""}],
     "variants": [{"id": "en_tiger_example", "base": "en_tiger", "name": "수식어가 붙은 이름", "grade": "sim 또는 elite",
                   "regions": ["MAP_14"], "look": "what changes: fur/clothes color, weapon", "desc": "한두 문장 설명", "extra_skill": "elite 만, §5 의 id"}]}

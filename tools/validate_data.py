@@ -429,11 +429,30 @@ for e in S["enemies"]:
             E(f"{w}: 보스 도주 0%·포획 불가")
     elif not fl0 <= e["flee_rate"] <= fl1:
         E(f"{w}: 도주율 {e['flee_rate']}")
+    # 특수 행동(SpecialSystem): 모든 적에게 방법이 하나는 있고, 방법마다 비용·전승 한 줄이 있다
+    if not e.get("gimmicks"):
+        E(f"{w}: 특수 행동 방법이 없음")
+    gkeys = [g_["type"] + ":" + g_.get("item", "") for g_ in e.get("gimmicks", [])]
+    if len(gkeys) != len(set(gkeys)):
+        E(f"{w}: 특수 행동 중복 {gkeys}")
     for g_ in e.get("gimmicks", []):
-        if g_["type"] not in ("persuade", "bribe", "lure", "purify", "riddle", "debate"):
-            E(f"{w}: 기믹 {g_['type']}")
-        if "item" in g_:
-            ref(g_["item"], w)
+        gt = g_["type"]
+        if gt not in ("persuade", "bribe", "lure", "ward", "purify", "riddle", "debate"):
+            E(f"{w}: 특수 행동 종류 {gt}")
+        if not g_.get("note"):
+            E(f"{w}: {gt} 전승 한 줄(note) 없음")
+        if gt in ("lure", "ward"):
+            if int(g_.get("qty", 0)) < 1 or not g_.get("clue"):
+                E(f"{w}: {gt} qty·clue 필요")
+            ref(g_.get("item", ""), w)
+        if gt == "bribe" and int(g_.get("money", 0)) <= 0:
+            E(f"{w}: 뇌물 액수 없음")
+        if gt == "persuade" and not 1 <= int(g_.get("min_rank", 0)) <= 5:
+            E(f"{w}: 설득 신분 {g_.get('min_rank')}")
+        if gt in ("purify", "riddle", "debate") and not g_.get("minigame"):
+            E(f"{w}: {gt} 미니게임 없음")
+        if "boss" in g_ and not (e.get("boss_tier") and set(g_["boss"]) <= {"atk_pct", "def_pct"} and all(-0.5 <= v < 0 for v in g_["boss"].values())):
+            E(f"{w}: 보스 약화 값 {g_['boss']}")
         if "requires_item" in g_:
             ref(g_["requires_item"], w)
         mg = g_.get("minigame")
