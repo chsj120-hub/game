@@ -221,6 +221,10 @@ static func try_discover(nid: String, skill: String, quiet := false) -> bool:
 static func hear_rumor() -> String:
 	var gs := GameState
 	var cfg: Dictionary = DataDB.overview.get("movement", {}).get("hidden_unlock", {})
+	var lore := SpecialSystem.hear_daily()  # 하루 한 번, 이 고장 적의 약점 하나를 곁들여 듣는다
+	if not lore.is_empty():
+		var guest := "npc:traveler:주막 손님"
+		gs.request_dialogue({"bg": gs.current_node, "cast": ["hero", guest], "lines": SpecialSystem.hear_lines(lore, guest), "title": "주막 소문"})
 	var lm := LandmarkSystem.unlock_rumor_here()
 	if not lm.is_empty():
 		gs.advance_minutes(int(float(cfg.get("rumor_hours", 1)) * 60))
@@ -257,7 +261,7 @@ static func hear_rumor() -> String:
 			{"who": "narration", "text": "【소문】 이 고을에서 「%s」을(를) 알게 되었습니다. 거점의 [유산 · 화첩]에서 답사할 수 있습니다." % place},
 		], "title": "주막 소문", "key": "rumor:" + String(hr["id"])})
 		return ""
-	return "이 고을에서 더 들을 만한 소문은 없다."
+	return "이 고을에서 더 들을 만한 소문은 없다." if lore.is_empty() else ""
 
 
 ## 서점 강독서/고문서 → 현재 권역(없으면 인접 권역) 미발견 은닉지 소문 +1

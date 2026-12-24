@@ -194,6 +194,7 @@ static func _actions_homestead(gs, out: Array) -> void:
 	if st >= 3:
 		out.append({"id": "market_buy", "text": "물건 사기(거점 장터 거래)", "hint": "건물 3단계 편의"})
 		out.append(_curriculum_action(gs.current_region, "drill", "drill", "병영 병법·무예 수련(거점 병영)", "병법·사"))
+		out.append(SpecialSystem.barracks_action())
 	out.append({"id": "seasonal", "text": "세시풍속 참여 (%s)" % gs.solar_term(), "hint": SideSystems.seasonal_available()})
 	if bool(gs.flags.get("ch6_completed", false)) or gs.ending_seen:  # 여정 마감은 거점 건물에서만(대도시 관아·주막에서는 하지 않는다)
 		var re_err: String = NewGamePlusSystem.can_retire_here()
@@ -304,6 +305,7 @@ static func _actions_study_field(fac: String, gs, out: Array) -> void:
 			out.append({"id": "checkpoint_info", "text": "검문 조건 확인", "hint": TravelSystem.checkpoint_block(gs.current_node) if TravelSystem.checkpoint_block(gs.current_node) != "" else "통과 가능"})
 		"drill":
 			out.append(_curriculum_action(gs.current_region, "drill", "drill", "병영 병법·무예 수련", "병법·사"))
+			out.append(SpecialSystem.barracks_action())
 			var js := joint_stage()
 			var jq := _used_today("drill_joint")
 			out.append({"id": "drill_joint", "text": "[%s] 동행 동료 합동 수련" % JOINT_NAMES[js], "disabled": jq or gs.party.is_empty(),

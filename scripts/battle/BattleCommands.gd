@@ -1,6 +1,6 @@
 class_name BattleCommands
 extends RefCounted
-## 전투 하단 명령 패널 · 기술/협공/물품/포획/기믹 메뉴 구성 (BattleView.gd 에서 분리).
+## 전투 하단 명령 패널 · 기술/협공/물품/포획 메뉴 구성 (BattleView.gd 에서 분리). 특수 행동 창은 BattleSpecial.gd
 
 
 static func skill_btn_label(host, sid: String) -> Dictionary:
@@ -60,16 +60,13 @@ static func show_commands(host) -> void:
 	var items_btn: Button = host._add_btn("물품\n[1AP]", host._open_items.bind(false), host.BIG_BTN, 24)
 	Assets.make_tile(items_btn, "item", 58, false)
 	items_btn.disabled = host.current.ap < 1
-	var sp_btn: Button = host._add_btn("특수 행동", host._open_special, host.SMALL_BTN, 21)
-	Assets.make_tile(sp_btn, "special", 36, false)
-	sp_btn.tooltip_text = "기믹(설득·뇌물·유인·제령)·포획"
-	sp_btn.disabled = host.current.ap < 1
 	var guard_btn: Button = host._add_btn("방어", host._cmd.bind("defend"), host.SMALL_BTN, 21)
 	guard_btn.tooltip_text = "방어하고 턴을 마칩니다"
 	Assets.make_tile(guard_btn, "guard", 36, false)
-	Assets.make_tile(host._add_btn("도주", host._cmd.bind("flee"), host.SMALL_BTN, 21), "flee", 36, false)
+	flee_button(host, host.LIST_BTN)
 	Assets.make_tile(host._add_btn("자동 전투", host._cmd.bind("auto"), host.SMALL_BTN, 21), "auto", 36, false)
-	var end_btn: Button = host._add_btn("턴 종료", host._cmd.bind("end_turn"), Vector2(878, 56), 24)
+	BattleSpecial.main_button(host, Vector2(656, 56))
+	var end_btn: Button = host._add_btn("턴 종료", host._cmd.bind("end_turn"), host.SMALL_BTN, 22)
 	Assets.make_tile(end_btn, "endturn", 36, false)
 	end_btn.disabled = host.current.spent == 0
 
@@ -98,14 +95,15 @@ static func open_comp_skills(host) -> void:
 	host._add_btn("← 뒤로", host._show_commands)
 
 
-static func open_special(host) -> void:
-	host._clear_bar()
-	host.info_label.text = "🎯 특수 행동 (AP %d/%d)" % [host.current.ap, host.current.ap_max]
-	var gm_btn: Button = host._add_btn("기믹 (설득·뇌물·유인·제령) [1AP]", host._open_gimmicks)
-	gm_btn.disabled = host.current.ap < 1
-	var cap_btn: Button = host._add_btn("포획 [2AP]", host._open_capture)
-	cap_btn.disabled = host.current.ap < 2
-	host._add_btn("← 뒤로", host._show_commands)
+## 도주: 성공률과 잃는 것을 단추에 적는다
+static func flee_button(host, size: Vector2) -> Button:
+	var pct := int(round(host.engine.flee_chance() * 100.0))
+	var lose := SpecialSystem.flee_text(host.instance)
+	var b: Button = host._add_btn("도주 불가 — 우두머리" if pct <= 0 else "도주 %d%%%s" % [pct, " (%s)" % lose if lose != "" else ""], host._cmd.bind("flee"), size, 21)
+	Assets.make_tile(b, "flee", 36, false)
+	b.tooltip_text = "실패하면 이번 턴이 끝납니다. 연막통을 쓰면 아무것도 잃지 않고 빠져나갑니다"
+	b.disabled = pct <= 0
+	return b
 
 
 static func battle_items(host) -> Array:
@@ -144,26 +142,3 @@ static func open_capture(host) -> void:
 		var chance := Balance.capture_chance(r, t.row, t.hp_ratio(), CompanionSystem.capture_bonus(r))
 		host._add_btn("%s(%s) ×%d — %.0f%%" % [r["name"], r.get("method", ""), GameState.count(id), chance * 100], host._capture.bind(String(id), t))
 	host._add_btn("← 뒤로", host._open_special)
-
-
-static func open_gimmicks(host) -> void:
-	host._clear_bar()
-	host.info_label.text = "비전투 제압/약화 (적마다 1회)"
-	for e in host.engine.living(host.engine.enemies):
-		for g in e.row.get("gimmicks", []):
-			var key := "%d:%s" % [e.uid, g["type"]]
-			if host.used_gimmicks.has(key):
-				continue
-			host._add_btn("%s — %s" % [e.name, gimmick_label(g)], host._gimmick.bind(e, g, key))
-	host._add_btn("← 뒤로", host._open_special)
-
-
-static func gimmick_label(g: Dictionary) -> String:
-	match String(g["type"]):
-		"bribe": return "뇌물 %d냥" % int(int(g["money"]) * float(GameState.class_passive().get("bribe_mult", 1.0)))
-		"persuade": return "설득 (Rank %d)" % int(g.get("min_rank", 1))
-		"lure": return "먹이 유인 (%s ×%d)" % [DataDB.display_name(String(g["item"])), int(g.get("qty", 1))]
-		"purify": return "제령 (리듬)"
-		"riddle": return "수수께끼 문답"
-		"debate": return "삼도 문답"
-	return String(g["type"])

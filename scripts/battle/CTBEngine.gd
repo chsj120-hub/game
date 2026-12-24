@@ -2,7 +2,7 @@ class_name CTBEngine
 extends RefCounted
 ## CTB v2 전투 엔진(UI 비의존). tools/balance_sim.py Engine 과 1:1 미러.
 ##  게이지 0→1000 / AP(시작 3+속도 보너스, 턴당 +2, 최대 5) / AP 소모별 게이지 재시작
-##  3~5 웨이브 연전 + 웨이브 간 정비 / 미니게임·기믹 / 도주(보스 0%) / 포획
+##  3~5 웨이브 연전 + 웨이브 간 정비 / 미니게임·특수 행동 / 도주(보스 0%) / 포획
 
 signal event(text: String)
 signal action_performed(info: Dictionary)
@@ -19,6 +19,8 @@ var defeated: Array = []     ## 격파·제압한 적 전투 스탯(보상 계�
 var captured: Array = []     ## 포획한 적 id
 var items: Dictionary = {}   ## 전투 중 소모품 잔량 (id -> qty) — 종료 후 GameState 에 반영
 var money_spent: int = 0
+var met: Dictionary = {}     ## 이 싸움에서 마주친 적 id (도감: 싸운 횟수)
+var escape: String = ""      ## 어떻게 빠져나왔나: flee 도주 · retreat 웨이브 사이 물러남 · smoke 연막통(벌칙 없음)
 var minigame_effects: Dictionary = {}
 var minigame_applies_to: String = "final_wave"
 var minigame_boss_scale: float = 1.0
@@ -84,6 +86,7 @@ func _spawn_wave(idx: int) -> void:
 		_uid += 1
 		c.uid = _uid
 		enemies.append(c)
+		met[c.id] = true
 	for a in allies:  # 웨이브 시작: 게이지·AP 초기화, HP 이월
 		a.gauge = 0.0
 		a.first_turn = true
@@ -147,42 +150,21 @@ func _apply_minigame() -> void:
 	_check_end()
 
 
-# ------------------------------------------------------------ 비전투 기믹
-func apply_gimmick(target: Combatant, g: Dictionary, context: Dictionary) -> String:
-	match String(g.get("type", "")):
-		"bribe":
-			if int(context.get("money", 0)) < int(g.get("money", 0)):
-				return "뇌물 엽전 부족"
-		"persuade":
-			var req_rank := int(g.get("min_rank", 1))
-			if float(context.get("persuade_bonus", GameState.buff_totals().get("persuade_bonus", 0.0))) > 0.0:
-				req_rank = maxi(1, req_rank - 1)
-			if int(context.get("rank", 1)) < req_rank and not context.get("persuade_any_rank", false):
-				return "신분이 낮아 설득 불가 (Rank %d 필요)" % req_rank
-		"lure":
-			if int(context.get("item_count", 0)) < int(g.get("qty", 1)):
-				return "유인 먹이(%s) 부족" % DataDB.display_name(String(g.get("item", "")))
-		"purify", "riddle", "debate":
-			if g.has("requires_item") and not context.get("has_required_item", false):
-				return "%s 필요" % DataDB.display_name(String(g["requires_item"]))
-			if not context.get("minigame_success", false):
-				return "미니게임 실패"
-	if String(g.get("result", "")) == "surrender":
-		if target.is_boss():
-			target.hp = maxf(1.0, target.hp - target.max_hp * 0.5)
-			_emit("%s 의 기세가 꺾였다! HP 50%% 감소" % target.name)
-		else:
-			target.hp = 0.0
-			defeated.append(target.row)
-			_emit("%s 제압 성공 (비전투)" % target.name)
+# ------------------------------------------------------------ 특수 행동(SpecialSystem)
+## 방법이 통했다. 고른 적 하나에게만 걸린다: 보통 적은 물러나고(보상은 이긴 것과 같다), 보스는 몇 턴 약해진다.
+## 조건·비용은 부르는 쪽(BattleSpecial)이 SpecialSystem.check()/pay() 로 이미 치렀다
+func apply_special(target: Combatant, g: Dictionary) -> void:
+	if target.is_boss():
+		var d := SpecialSystem.boss_debuff(g)
+		target.buffs = target.buffs.filter(func(b): return String(b.get("src", "")) != SpecialSystem.BUFF_TAG)  # 겹치지 않고 새로 건다
+		for stat in d.keys():
+			target.add_buff(String(stat), float(d[stat]), SpecialSystem.boss_turns(), SpecialSystem.BUFF_TAG)
+		_emit("%s의 기세가 흔들린다 — %s" % [target.name, SpecialSystem.effect_text(g, target.row)])
 	else:
-		if g.has("atk_mult"):
-			target.atk_mult *= float(g["atk_mult"])
-		if g.has("def_mult"):
-			target.base_def *= float(g["def_mult"])
-		_emit("%s 약화 성공" % target.name)
+		target.hp = 0.0
+		defeated.append(target.row)
+		_emit("%s 물러남 (싸우지 않고 물리침)" % target.name)
 	_check_end()
-	return ""
 
 
 # ------------------------------------------------------------ 타임라인
@@ -504,6 +486,7 @@ func use_item(actor: Combatant, item_id: String, target: Combatant, free: bool =
 				break
 		if not boss:
 			items[item_id] = int(items.get(item_id, 0)) - 1
+			escape = "smoke"
 			state = State.FLED
 			_emit("%s — 연막 속에 안전하게 이탈했습니다!" % row.get("name", item_id))
 			return
@@ -565,14 +548,16 @@ func defend(actor: Combatant) -> void:
 	_finish(actor)
 
 
+func flee_chance() -> float:
+	return Balance.flee_chance(living(enemies).map(func(e): return e.row))
+
+
 func try_flee(actor: Combatant) -> bool:
-	var rows := []
-	for e in living(enemies):
-		rows.append(e.row)
-	var chance := Balance.flee_chance(rows)
+	var chance := flee_chance()
 	if rng.randf() < chance:
+		escape = "flee"
 		state = State.FLED
-		_emit("도주 성공 (%.0f%%) — 안전하게 복귀합니다." % (chance * 100))
+		_emit("도주 성공 (%.0f%%)" % (chance * 100))
 		return true
 	_emit("도주 실패 (%.0f%%) — 턴 종료" % (chance * 100))
 	actor.spent += 1

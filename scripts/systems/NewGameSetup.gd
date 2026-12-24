@@ -98,6 +98,7 @@ static func _reset_world(cls: String) -> void:
 	GameState.takbon = {}
 	GameState.seasonal_done = {}
 	GameState.bestiary = {}
+	GameState.enemy_lore = {}
 	GameState.codex = {}
 	GameState.substitute_mode = String(Settings.get_value("confirm_substitute"))
 	GameState.auto_eat = bool(Settings.get_value("auto_eat"))

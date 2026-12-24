@@ -215,7 +215,7 @@ const ACTION_ICONS := {
 	"heritage_pending": "fac:pagoda", "gwana_doc": "ui:quest", "takbon": "fac:books", "seasonal": "act:special", "retire_cycle": "fac:gate",
 	"caravan_upgrade": "ui:compass", "caravan_rivals": "ui:ledger","branch_setup": "fac:shop", "invest": "ui:ledger", "temple_rest": "act:rest", "blessing": "fac:pagoda",
 	"haewon": "act:meditate", "swap_horse": "act:rest", "fast_travel": "fac:yeokcham", "stash": "ui:ledger", "depot": "ui:expedition", "home_trace": "act:search", "showcase": "fac:pagoda", "market_buy": "fac:market", "bath": "act:rest", "hwacheop": "ui:map",
-	"ferry": "fac:ferry", "cure_all": "fac:yakbang", "drill": "fac:police", "drill_joint": "fac:police", "investigate": "act:search",
+	"ferry": "fac:ferry", "cure_all": "fac:yakbang", "drill": "fac:police", "drill_joint": "fac:police", "enemy_lore": "act:special", "investigate": "act:search",
 	"palace_audience": "fac:palace", "palace_pray": "act:meditate", "gyujanggak_study": "fac:books", "gyujanggak_appraise": "act:search",
 	"open_codex": "ui:codex", "podocheong_drill": "fac:police", "podocheong_pardon": "fac:police", "merchant_rates": "ui:ledger",
 	"merchant_dividend": "ui:ledger", "observatory_watch": "ui:compass", "pavilion_banquet": "act:rest", "monument_pilgrim": "act:meditate",
@@ -398,6 +398,11 @@ static func _facility_action(host, fac: String, aid: String) -> void:
 				host._play_field_mg(perf_mg, func(ok): FacilitySystem.city_perform_done(ok))
 			"checkpoint_info": pass
 			"drill": err = FacilitySystem.drill()
+			"enemy_lore":
+				var told := SpecialSystem.ask_barracks()
+				err = String(told["err"])
+				if err == "":
+					host.open_menu("군관의 이야기", [{"text": String(told["tip"]) + "\n\n적 도감에 적어 두었습니다."}, {"text": "← 돌아가기", "cb": host._open_facility.bind(fac), "keep": true}])
 			"hwacheop":
 				var av = SideSystems.hwacheop_available()
 				if av.is_empty():
@@ -418,6 +423,6 @@ static func _facility_action(host, fac: String, aid: String) -> void:
 			"hazard_fight":
 				var w = TravelSystem.roll_encounter("mountain", gs.current_node)
 				if not w.is_empty():
-					host._begin_battle({"id": "hazard", "name": "고개 돌파", "waves": w, "enemy_scale": TravelSystem.early_enemy_scale(Vector2.INF, "mountain")}, "")
+					host._begin_battle({"id": "hazard", "name": "고개 돌파", "waves": w, "terrain": "mountain","enemy_scale": TravelSystem.early_enemy_scale(Vector2.INF, "mountain")}, "")
 	if err != "":
 		gs.note(err)

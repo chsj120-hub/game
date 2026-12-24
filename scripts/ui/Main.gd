@@ -614,7 +614,7 @@ func _on_encounter(waves: Array, near: String) -> void:
 	var pid: String = traveler.pass_now()
 	var rule := TravelSystem.early_rule(traveler.pos, traveler.terrain_now) if pid == "" else PassSystem.fight_rule(pid)
 	GameState.note("%s 부근에서 적과 조우했습니다!" % DataDB.display_name(near) if pid == "" else "%s 길목을 지키던 무리가 앞을 막아섭니다!" % PassSystem.title(pid))
-	_begin_battle({"id": "encounter", "name": "노상 조우" if pid == "" else PassSystem.title(pid), "waves": waves, "resume_travel": true, "pass": pid,
+	_begin_battle({"id": "encounter", "name": "노상 조우" if pid == "" else PassSystem.title(pid), "waves": waves, "resume_travel": true, "pass": pid, "terrain": traveler.terrain_now,
 		"enemy_scale": float(rule.get("enemy_scale", 1.0)), "loot_chance": float(rule.get("loot_chance", 0.0))}, "")
 
 

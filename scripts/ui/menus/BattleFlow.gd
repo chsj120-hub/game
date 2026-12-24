@@ -126,6 +126,8 @@ static func _on_battle_finished(host, result: String, summary: Dictionary) -> vo
 				EventSystem.resolve_stage(String(inst["event"]), {"ok": false})
 		_:
 			gs.note("전장에서 이탈했습니다.")
+			if String(summary.get("escape", "")) in ["flee", "retreat"]:  # 연막통으로 빠져나오면 벌칙 없음
+				SpecialSystem.apply_flee(inst)
 			if String(inst.get("pass", "")) != "":  # 도망쳐서는 고개를 넘지 못한다
 				host.traveler.retreat()
 			elif inst.get("resume_travel", false):

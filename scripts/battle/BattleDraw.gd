@@ -291,6 +291,16 @@ static func _draw_slot(host, c: Combatant) -> void:
 		host.draw_rect(badge, Assets.JADE if selected else Assets.BRASS)
 		host.draw_string(host.font, badge.position + Vector2(0, 23), "선택 대상" if selected else "현재 차례",
 			HORIZONTAL_ALIGNMENT_CENTER, badge.size.x, 19, Assets.PAPER if selected else Assets.INDIGO)
+	var tag: Dictionary = BattleSpecial.plate_tag(host, c)
+	if not tag.is_empty():  # 통하는 방법을 아는 적: 금색 = 지금 쓸 수 있음, 붉은색 = 아직 모자람
+		var ty: float = r.position.y - (62.0 if c == host.current or c == host.selected_target else 32.0)
+		var tr := Rect2(r.position.x, ty, r.size.x, 30)
+		host.draw_rect(tr, Color("ffd873") if tag["ready"] else Color("6b2a1c"))
+		host.draw_rect(tr, Color("b5480a"), false, 2.0)
+		var ts := 19
+		while ts > 13 and host.font.get_string_size(String(tag["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, ts).x > tr.size.x - 12:
+			ts -= 1
+		host.draw_string(host.font, tr.position + Vector2(6, 21), String(tag["text"]), HORIZONTAL_ALIGNMENT_CENTER, tr.size.x - 12, ts, Color("5a1c05") if tag["ready"] else Color("ffd9c9"))
 	var ink = Color("2e1a0a")
 	var w = r.size.x - 20
 	var title: String = ("【보스】" if c.is_boss() else "") + c.name + " [%s]" % {"yu": "유", "bul": "불", "seon": "선"}.get(c.aff, "무")
@@ -317,6 +327,8 @@ static func _draw_slot(host, c: Combatant) -> void:
 	if c.enraged: flags.append("격노")
 	if c.ward_label() != "": flags.append(c.ward_label())
 	if c.atk_mult < 1.0: flags.append("약화")
+	var dull := SpecialSystem.debuff_turns(c)
+	if dull > 0: flags.append("기세 꺾임 %d턴" % dull)
 	var extra := " ".join(flags)
 	if flags.is_empty() and c == host.selected_target:
 		extra = "공 %d 방 %d" % [int(c.atk()), int(c.defense())]

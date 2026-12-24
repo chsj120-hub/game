@@ -231,6 +231,10 @@ static func shop_list() -> Array:
 		var dev_lv := int(gs.town_dev.get(gs.current_node, 0))
 		for f in DataDB.table("04_food_staples.json", "foods"):
 			var fregs: Array = f.get("regions", [])
+			if f.has("sold_regions"):  # 들에서 캐는 산지(regions)와 따로, 장터에 나오는 고장이 정해진 식재(메밀)
+				if ("*" in f["sold_regions"] or reg in f["sold_regions"]) and ("market" in fac or ShopSupply.town_carries(gs.current_node, reg, String(f["id"]))):
+					_push(out, f["id"], "market", "")
+				continue
 			if not fregs.is_empty() and not (reg in fregs):
 				continue
 			if not fregs.is_empty() and not ("market" in fac) and not ShopSupply.town_carries(gs.current_node, reg, String(f["id"])):

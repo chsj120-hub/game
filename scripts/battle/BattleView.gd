@@ -25,7 +25,8 @@ var bar: HFlowContainer
 var info_label: Label
 var log_label: RichTextLabel
 var intermission_left := 0
-var used_gimmicks: Dictionary = {}
+var used_gimmicks: Dictionary = {}  ## 이 싸움에서 이미 쓴 특수 행동 "uid:방법"
+var sub_menu := ""  ## "special" 이면 다른 적을 눌러도 특수 행동 창에 머문다
 var _busy := false
 var bar_scroll: ScrollContainer
 var last_boss_cutin: String = ""
@@ -238,6 +239,7 @@ func _continue_turn() -> void:
 
 
 func _show_commands() -> void:
+	sub_menu = ""
 	BattleCommands.show_commands(self)
 
 
@@ -250,7 +252,7 @@ func _open_comp_skills() -> void:
 
 
 func _open_special() -> void:
-	BattleCommands.open_special(self)
+	BattleSpecial.open(self)
 
 
 var _cutin_busy := false
@@ -277,6 +279,7 @@ func _cmd(kind: String) -> void:
 			await _maybe_boss_cutin()
 			_cutin_busy = false
 		"retreat":
+			engine.escape = "retreat"
 			engine.state = CTBEngine.State.FLED
 			_show_result()
 			return
@@ -362,49 +365,6 @@ func _capture(id: String, t: Combatant) -> void:
 	_continue_turn()
 
 
-func _open_gimmicks() -> void:
-	BattleCommands.open_gimmicks(self)
-
-
-func _gimmick(e: Combatant, g: Dictionary, key: String) -> void:
-	used_gimmicks[key] = true
-	var mg_id := String(g.get("minigame", ""))
-	if g["type"] in ["purify", "riddle", "debate"]:
-		var mg: MinigameBase
-		if mg_id == "rhythm" or mg_id == "":
-			mg = MinigameBase.create("rhythm", DataDB.battle_minigames.get("rhythm", {}), "제령")
-		else:
-			mg = MinigameBase.create_from_catalog(mg_id)
-		if mg:
-			add_child(mg)
-			mg.finished.connect(_do_gimmick.bind(e, g))
-			return
-	_do_gimmick(false, e, g)
-
-
-func _do_gimmick(mg_ok: bool, e: Combatant, g: Dictionary) -> void:
-	var gs := GameState
-	var bribe := int(int(g.get("money", 0)) * float(gs.class_passive().get("bribe_mult", 1.0)))
-	var ctx := {"money": gs.money - engine.money_spent, "rank": gs.rank, "item_count": gs.count(String(g.get("item", ""))),
-		"minigame_success": mg_ok, "has_required_item": gs.has_item(String(g.get("requires_item", ""))),
-		"persuade_any_rank": gs.class_passive().get("persuade_any_rank", false),
-		"persuade_bonus": float(gs.buff_totals().get("persuade_bonus", 0.0))}
-	var gg := g.duplicate()
-	gg["money"] = bribe
-	var err := engine.apply_gimmick(e, gg, ctx)
-	if err != "":
-		log_label.append_text("기믹 실패: " + err + "\n")
-		_show_commands()
-		return
-	if g["type"] == "bribe":
-		engine.money_spent += bribe
-	elif g["type"] == "lure":
-		gs.remove_item(String(g["item"]), int(g.get("qty", 1)))
-	current.ap -= 1  # 기믹 1AP, 턴은 계속
-	current.spent += 1
-	_continue_turn()
-
-
 # ------------------------------------------------------------ 정비 · 결과
 func _show_intermission() -> void:
 	_clear_bar()
@@ -415,12 +375,13 @@ func _show_intermission() -> void:
 	if intermission_left > 0:
 		_add_btn("한방약/음식 복용", _open_items.bind(true))
 	_add_btn("다음 웨이브 ▶", _cmd.bind("next_wave"))
-	_add_btn("도주(안전 복귀)", _cmd.bind("retreat"))
+	var lose := SpecialSystem.flee_text(instance)
+	_add_btn("물러나기%s" % (" (%s)" % lose if lose != "" else ""), _cmd.bind("retreat"))
 
 
 func _show_result() -> void:
 	_clear_bar()
-	var summary := {"money": 0, "reputation": 0, "drops": [], "killed": [], "captured": engine.captured.duplicate(), "hero_turns": engine.hero_turns}
+	var summary := {"money": 0, "reputation": 0, "drops": [], "killed": [], "captured": engine.captured.duplicate(), "hero_turns": engine.hero_turns, "escape": engine.escape}
 	var result := "fled"
 	for row in engine.defeated:
 		CodexSystem.record_enemy(String(row.get("id", "")), "kill")
@@ -460,6 +421,8 @@ func _show_result() -> void:
 	elif engine.state == CTBEngine.State.DEFEAT:
 		result = "defeat"
 	GameState.sync_after_battle(engine)
+	if result != "fled":
+		SpecialSystem.note_fights(engine.met.keys())
 	info_label.text = {"victory": "승리! 명성 +%d · 엽전 +%d냥 · 전리품 %d · 포획 %d (주인공 %d턴)" % [int(summary["reputation"]) + int(summary.get("rep_boss", 0)), summary["money"], summary["drops"].size(), summary["captured"].size(), engine.hero_turns],
 		"defeat": "패배… 가까운 주막으로 후송됩니다", "fled": "무사히 빠져나왔습니다."}[result]
 	_add_btn("필드로 돌아가기", func(): battle_finished.emit(result, summary))
@@ -474,7 +437,10 @@ func _gui_input(ev: InputEvent) -> void:
 		if c.is_alive() and _slot_rect(c).has_point(ev.position):
 			selected_target = c
 			if current and current.side == "ally" and engine.state == CTBEngine.State.RUNNING and not _busy:
-				_show_commands()
+				if sub_menu == "special" and c.side == "enemy":
+					_open_special()
+				else:
+					_show_commands()
 			_refresh_state()
 			return
 
@@ -560,8 +526,12 @@ var _timeline_dirty := true
 
 
 ## 턴 상태가 바뀜 → 타임라인 다시 계산 + 다시 그리기
+var _tag_cache: Dictionary = {}  ## 적 이름판 위 특수 행동 꼬리표(BattleSpecial.plate_tag)
+
+
 func _refresh_state() -> void:
 	_timeline_dirty = true
+	_tag_cache.clear()
 	queue_redraw()
 
 

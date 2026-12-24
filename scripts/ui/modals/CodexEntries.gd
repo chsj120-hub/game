@@ -216,13 +216,16 @@ static func enemies(show_all: bool) -> Array:
 			var id := String(r["id"])
 			var rec: Dictionary = GameState.bestiary.get(id, {})
 			var met := not rec.is_empty()
-			var nm := String(r.get("name", id)) if met or show_all else "???"
+			var heard := not SpecialSystem.known(id).is_empty() or SpecialSystem.fights(id) > 0  # 약점만 전해 들은 적: 이름은 알지만 아직 물리치지는 못함
+			var nm := String(r.get("name", id)) if met or show_all or heard else "???"
 			var detail := "아직 물리치거나 사로잡지 못했습니다."
 			if met:
 				detail = "%s (%d등급 · %s)\n%s\n격파 %d · 포획 %d" % [nm, int(r.get("tier", 1)), kind[1], r.get("desc", ""), int(rec.get("kill", 0)), int(rec.get("capture", 0))]
-			elif show_all:
+			elif show_all or heard:
 				detail = "%s (%d등급 · %s)\n아직 물리치거나 사로잡지 못했습니다." % [nm, int(r.get("tier", 1)), kind[1]]
-			out.append(_entry(nm, "%d등급" % int(r.get("tier", 1)), detail, enemy_paths(id), null, 0 if met else 2))
+			if (met or heard) and not SpecialSystem.methods(id).is_empty():
+				detail += "\n\n【특수 행동】\n" + "\n".join(SpecialSystem.codex_lines(id))
+			out.append(_entry(nm, "%d등급" % int(r.get("tier", 1)), detail, enemy_paths(id), null, 0 if met else (1 if heard else 2)))
 		groups.append([kind[1], out])
 	return _groups(groups)
 

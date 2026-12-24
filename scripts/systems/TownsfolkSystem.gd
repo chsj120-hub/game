@@ -102,15 +102,17 @@ static func talk(role: Dictionary) -> void:
 	var greet := String(lines[abs(hash("%s%d%d" % [role["id"], gs.day(), gs.minutes / 60])) % lines.size()])
 	var key := "talk:%s:%s" % [nid, role["id"]]
 	var hint := ""
+	var lore := {}
 	if int(gs.flags.get(key, -1)) == gs.day():
 		hint = "오늘은 더 해 줄 이야기가 없구려. 내일 또 들르시오."
 	else:
 		hint = _hint(role)
 		gs.flags[key] = gs.day()
 		gs.add_hint("들은 말", "%s (%s): %s" % [String(role.get("name", "")), DataDB.display_name(nid), hint])
+		lore = SpecialSystem.hear_daily()
 	gs.advance_minutes(int(_doc().get("talk_minutes", 20)))
 	var d := {"bg": nid, "title": "%s · 사람들과 이야기" % DataDB.display_name(nid), "cast": ["hero", who],
-		"lines": [{"who": who, "text": greet}, {"who": who, "text": hint}]}
+		"lines": [{"who": who, "text": greet}, {"who": who, "text": hint}] + (SpecialSystem.hear_lines(lore, who) if not lore.is_empty() else [])}
 	gs.dialogue_queue.append({"dialogue": d})
 	gs.dialogue_requested.emit()
 
