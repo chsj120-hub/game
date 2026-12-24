@@ -1,0 +1,356 @@
+{
+ "events": [
+  {
+   "id": "ev_her_143",
+   "name": "구멍의 깊이",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "req_flag": "fl_q92_1"
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_SEOGWIPO",
+     "action": "talk",
+     "who": "npc:scholar:유배객의 손자 송 도령",
+     "text": "서귀포에서 긴 노끈을 사는 송 도령을 만난다.",
+     "scene_desc": "도령이 노끈 끝에 돌멩이를 매달아 본다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_SEOGWIPO",
+      "cast": [
+       "hero",
+       "npc:scholar:유배객의 손자 송 도령"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:유배객의 손자 송 도령",
+        "role_type": "npc",
+        "text": "삼성혈을 글에 담으려는데, 구멍이 얼마나 깊은지 적지 못하면 빈 글이 됩니다.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:유배객의 손자 송 도령",
+        "role_type": "npc",
+        "text": "영등 짚배에 한 줌씩 실었다지요. 그것도 적어 두었습니다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q92_share"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:유배객의 손자 송 도령",
+        "role_type": "npc",
+        "text": "아이들 조개가 짚배에 탔다지요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q92_child"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:scholar:유배객의 손자 송 도령",
+        "role_type": "npc",
+        "text": "곡식을 아픈 집에 돌렸다 들었습니다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q92_sick"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:scholar:유배객의 손자 송 도령",
+        "role_type": "npc",
+        "text": "심방의 새 구절, 저도 외웠습니다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q92_word"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "같이 가서 여쭤 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "노끈 값보다 비싼 일이 될지도 모르오.",
+         "eosa": "재기 전에 허락부터 받으시오.",
+         "dosa": "구멍이 도령보다 입이 무거울 게요."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SHRINE_SAMSEONGHYEOL",
+     "action": "talk",
+     "who": "npc:granny:삼성혈 지키는 할망",
+     "text": "삼성혈에서 지키는 할망을 만난다.",
+     "scene_desc": "나무들이 구멍 쪽으로 몸을 굽혔다. 영등바람에 돌담 한쪽이 무너졌고 가지에 늦눈이 얹혔다.",
+     "dialogue": {
+      "bg": "ND_17_SHRINE_SAMSEONGHYEOL",
+      "cast": [
+       "hero",
+       "npc:granny:삼성혈 지키는 할망",
+       "npc:scholar:유배객의 손자 송 도령"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:삼성혈 지키는 할망",
+        "role_type": "npc",
+        "text": "세 신인이 솟은 자리라 전허는디 노끈을 드리워? 아니 되어.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:유배객의 손자 송 도령",
+        "role_type": "npc",
+        "text": "보지 않은 것을 본 듯 적을 수는 없습니다.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SHRINE_SAMSEONGHYEOL",
+     "action": "deliver",
+     "who": "npc:granny:삼성혈 지키는 할망",
+     "text": "무너진 돌담 곁에 임시로 두를 나무를 마련한다.",
+     "scene_desc": "마소가 드나들 틈이 났다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "튼튼한 것으로 샀소.",
+         "eosa": "먼저 자리를 지킵시다.",
+         "dosa": "마소도 삼가라 하겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:granny:삼성혈 지키는 할망",
+        "role_type": "npc",
+        "text": "고맙수다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_SHRINE_SAMSEONGHYEOL",
+      "cast": [
+       "hero",
+       "npc:granny:삼성혈 지키는 할망"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:삼성혈 지키는 할망",
+        "role_type": "npc",
+        "text": "두 짐이면 막아져.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SHRINE_SAMSEONGHYEOL",
+     "action": "minigame",
+     "who": "npc:granny:삼성혈 지키는 할망",
+     "text": "할망이 내는 옛 수수께끼를 푼다.",
+     "scene_desc": "할망이 담을 다 세우고 돌에 걸터앉는다.",
+     "minigame": "mg_dokkaebi_riddle",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "들려주십시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "맞히면 한 말씀만 청하겠소.",
+         "eosa": "삼가 듣겠소.",
+         "dosa": "도깨비보다 어렵진 않겠지요."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "마지막 답에 할망이 무릎을 친다. 그러고는 도령더러 곁에 앉으라 한다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:granny:삼성혈 지키는 할망",
+        "role_type": "npc",
+        "text": "그추룩 급허게 말고. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_SHRINE_SAMSEONGHYEOL",
+      "cast": [
+       "hero",
+       "npc:granny:삼성혈 지키는 할망"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:삼성혈 지키는 할망",
+        "role_type": "npc",
+        "text": "내 말귀를 알아듣는 사람이면 말 섞어 주주.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SHRINE_SAMSEONGHYEOL",
+     "action": "choice",
+     "who": "npc:granny:삼성혈 지키는 할망",
+     "text": "구멍을 어떻게 적을지 정한다.",
+     "scene_desc": "도령이 노끈을 손에 감았다 풀었다 한다.",
+     "choices": [
+      {
+       "id": "heard",
+       "text": "재지 말고 할망에게 들은 그대로 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_q92_done",
+         "fl_q92_heard"
+        ],
+        "reputation": 95,
+        "note": "도령은 ‘깊이는 재지 않았다’로 시작했다. 할망이 그 첫 줄을 마음에 들어 했다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "seen",
+       "text": "눈에 보이는 담과 나무와 눈 쌓임만 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_q92_done",
+         "fl_q92_seen"
+        ],
+        "reputation": 90,
+        "note": "글이 짧아졌다. 도령은 아쉬워하면서도 한 글자도 보태지 않았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "ask",
+       "text": "제 올리는 날 어른들에게 여쭈어 허락을 받고 정하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q92_done",
+         "fl_q92_ask"
+        ],
+        "reputation": 95,
+        "note": "어른들은 한나절을 의논하고 ‘두라’ 하였다. 도령은 그 의논까지 적었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 전해 오는 말과 제 눈으로 본 것을 줄을 갈라 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_q92_done",
+         "fl_q92_split"
+        ],
+        "reputation": 115,
+        "note": "윗줄은 ‘전하기를’, 아랫줄은 ‘내가 보니’였다. 아랫줄에는 눈이 적혔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 80
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_SHRINE_SAMSEONGHYEOL",
+      "cast": [
+       "hero",
+       "npc:scholar:유배객의 손자 송 도령"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:유배객의 손자 송 도령",
+        "role_type": "npc",
+        "text": "할머니 말씀대로면 저는 무엇을 적어야 합니까.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "담은 허물어진 채였고 도령은 빈 종이를 들고 돌아갔다."
+   },
+   "codex": "삼성혈은 고·양·부 세 신인이 솟아났다고 전하는 자리다.",
+   "reward": {
+    "item": "eq_her_143",
+    "knowledge_xp": {
+     "sa": 40,
+     "seon": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

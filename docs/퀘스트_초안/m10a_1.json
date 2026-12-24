@@ -1,0 +1,150 @@
+{
+ "events": [
+  {
+   "id": "ev_her_229",
+   "name": "장승이 쓴 탈",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_10_TOWN_CHANGWONDOHOBUCHISO",
+     "action": "talk",
+     "who": "npc:traveler:통영 탈광대 판쇠",
+     "text": "창원 장터에서 빈 탈 주머니를 뒤집어 보는 광대를 만난다.",
+     "scene_desc": "장터 끝 멍석에 북이 엎어져 있다. 다리를 절름거리는 사내가 주머니를 세 번째 털고 있다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_CHANGWONDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:traveler:통영 탈광대 판쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:통영 탈광대 판쇠",
+        "role_type": "npc",
+        "text": "말뚝이가 없어졌다 아이가. 거제서 배 타고 나올 때까지는 분명히 있었는데.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "탈 말입니까? 마지막으로 보신 곳이 어딥니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "잃은 데를 알아야 찾는 값을 정하지요. 어디서 셈이 맞았습니까?",
+         "eosa": "잃은 것이오, 누가 가져간 것이오? 본 대로 말해 보시오.",
+         "dosa": "말뚝이가 제 발로 마실 갔나 보오. 어느 쪽 길을 좋아합디까?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:traveler:통영 탈광대 판쇠",
+        "role_type": "npc",
+        "text": "거제 객사 앞에서 술 한잔했지. 모레가 진주 감영 잔치라. 말뚝이 없으면 판이 안 선다.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:traveler:통영 탈광대 판쇠",
+        "role_type": "npc",
+        "text": "내 무릎이 이래서 배를 또 타기가… 좀 가 봐 주이소.",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_GEOJEHYEONGISEONGGWAN",
+     "action": "talk",
+     "who": "npc:fisher:거제 갯마을 아지매",
+     "text": "거제 객사 앞 장승에서 사라진 탈을 찾아낸다.",
+     "scene_desc": "장승 하나가 탈을 쓰고 서 있다. 아지매들이 그 앞에 절을 할까 말까 망설인다.",
+     "effects": {
+      "flag": [
+       "fl_m10a_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "ye": 15
+      },
+      "give": {
+       "gift_bamboo_fan": 1
+      },
+      "note": "칼에 갈라진 말뚝이 탈을 싸 들고 진주로 가기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_10_TOWN_GEOJEHYEONGISEONGGWAN",
+      "cast": [
+       "hero",
+       "npc:fisher:거제 갯마을 아지매"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:거제 갯마을 아지매",
+        "role_type": "npc",
+        "text": "아침에 나와 보이 장승이 얼굴을 바꿔 달았다 아인교. 우리는 동티 난 줄 알았지.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:거제 갯마을 아지매",
+        "role_type": "npc",
+        "text": "벗겨 보이소. 근데 우째 이래 반듯하게 갈라졌노.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "탈은 이마에서 턱까지 한 번에 갈라져 있었다. 떨어뜨려 깨진 자국이 아니라 날이 지나간 자국이다.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "칼을 다뤄 본 손입니다. 게다가 갈라진 두 쪽을 끈으로 가지런히 묶어 두었군요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "부수려던 사람이 이렇게 곱게 묶어 두지는 않지요. 값을 아는 손입니다.",
+         "eosa": "해치려 한 것치고는 뒤처리가 지나치게 공손하오.",
+         "dosa": "베어 놓고 매어 두다니, 미운 정인지 고운 원수인지."
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:fisher:거제 갯마을 아지매",
+        "role_type": "npc",
+        "text": "칼춤 추는 데라 카모 진주 교방 아이가. 거기서도 모레 잔치에 나온다 카더라.",
+        "emotion": "neutral",
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "광대는 빌린 탈을 쓰고 배에 올랐다."
+   },
+   "codex": "오광대는 경상도 남쪽 고을에서 전해 온 탈놀이로, 말뚝이가 양반을 놀리는 대목이 널리 알려져 있다.",
+   "reward": {
+    "item": "rec_her_229",
+    "knowledge_xp": {
+     "ye": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

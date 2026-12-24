@@ -1,0 +1,251 @@
+{
+ "events": [
+  {
+   "id": "ev_her_226",
+   "name": "하나를 올렸는데",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_17_STATION_SAMYANGCHAM",
+     "action": "talk",
+     "who": "npc:fisher:하도 잠녀 오 어멍",
+     "text": "삼양에서 봉수를 잘못 올린 방군이 매를 맞게 됐다는 말을 듣는다.",
+     "scene_desc": "테왁을 말리던 잠녀가 동쪽을 가리킨다.",
+     "dialogue": {
+      "bg": "ND_17_STATION_SAMYANGCHAM",
+      "cast": [
+       "hero",
+       "npc:fisher:하도 잠녀 오 어멍"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:하도 잠녀 오 어멍",
+        "role_type": "npc",
+        "text": "그끄저께 밤에 온 섬이 뒤집혔주. 도적 떼 온댄. 헌디 아무것도 안 왔수다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "누가 처음 불을 올렸답니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "헛불 한 번에 장작과 잠이 얼마나 날아갔습니까?",
+         "eosa": "봉수를 그릇 올렸다면 가볍지 않은 일이오.",
+         "dosa": "불이 저 혼자 신이 났던 모양이오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:하도 잠녀 오 어멍",
+        "role_type": "npc",
+        "text": "별방진 부 서방이 뒤집어썼수다. 그 집 아이가 셋이주.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_FORT_BYEOLBANGJINSEONGJI",
+     "action": "talk",
+     "who": "npc:soldier:별방진 방군 부 서방",
+     "text": "별방진에서 방군에게 그날 올린 불의 수를 듣는다.",
+     "scene_desc": "돌성 위 봉대에 검게 탄 자국이 있다.",
+     "dialogue": {
+      "bg": "ND_17_FORT_BYEOLBANGJINSEONGJI",
+      "cast": [
+       "hero",
+       "npc:soldier:별방진 방군 부 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:별방진 방군 부 서방",
+        "role_type": "npc",
+        "text": "난 하나 올렸수다. 아무 일 없댄 하나. 헌디 성산서 셋이 올랐댄.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "하나와 셋이 어디서 갈렸는지 따라가 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장작 셈부터 맞춰 봅시다. 탄 만큼이 올린 만큼입니다.",
+         "eosa": "각 봉대의 기록을 대조하겠소.",
+         "dosa": "불은 거짓말을 해도 재는 못 하오."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_FORT_BYEOLBANGJINSEONGJI",
+     "action": "minigame",
+     "who": "npc:soldier:별방진 방군 부 서방",
+     "text": "남은 장작과 재를 셈해 올린 불의 수를 밝힌다.",
+     "scene_desc": "장작가리가 반듯하게 쌓였다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한 단씩 세어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "들어온 것에서 남은 것을 빼면 쓴 것이지요.",
+         "eosa": "있는 대로 적겠소.",
+         "dosa": "장작이 세다가 타 버리기 전에 셉시다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:soldier:별방진 방군 부 서방",
+        "role_type": "npc",
+        "text": "일곱 단! 딱 한 거우다.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:별방진 방군 부 서방",
+        "role_type": "npc",
+        "text": "셈이 틀렸수다. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_FORT_BYEOLBANGJINSEONGJI",
+      "cast": [
+       "hero",
+       "npc:soldier:별방진 방군 부 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:별방진 방군 부 서방",
+        "role_type": "npc",
+        "text": "한 거에 일곱 단이우다. 세어 봅서.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_FORT_BYEOLBANGJINSEONGJI",
+     "action": "choice",
+     "who": "npc:soldier:별방진 방군 부 서방",
+     "text": "성산에 가기 전에 무엇을 챙길지 정한다.",
+     "scene_desc": "아이들이 성문 틈으로 내다본다.",
+     "choices": [
+      {
+       "id": "seal",
+       "text": "셈한 것을 적어 진의 도장을 받아 간다",
+       "effects": {
+        "flag": [
+         "fl_m17e_1",
+         "fl_m17e_seal"
+        ],
+        "reputation": 30,
+        "note": "진의 서기가 마지못해 도장을 찍었다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "with",
+       "text": "부 서방을 데리고 함께 간다",
+       "effects": {
+        "flag": [
+         "fl_m17e_1",
+         "fl_m17e_with"
+        ],
+        "reputation": 30,
+        "note": "부 서방이 아이들 머리를 한 번씩 쓰다듬었다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 2〕 봉수 거수의 법을 먼저 짚어 둔다",
+       "effects": {
+        "flag": [
+         "fl_m17e_1",
+         "fl_m17e_law"
+        ],
+        "reputation": 45,
+        "note": "셋은 ‘적이 가까이 온다’는 불이었다. 아무나 올릴 수 없는 불이다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 30
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_FORT_BYEOLBANGJINSEONGJI",
+      "cast": [
+       "hero",
+       "npc:soldier:별방진 방군 부 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:별방진 방군 부 서방",
+        "role_type": "npc",
+        "text": "닷새 안에 못 밝히면 볼기 쉰 대우다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "부 서방은 매를 맞고 누웠다."
+   },
+   "codex": "별방진은 제주 동북쪽 바닷가를 지키던 돌성이다.",
+   "reward": {
+    "item": "rec_her_226",
+    "knowledge_xp": {
+     "sa": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

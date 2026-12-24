@@ -1,0 +1,294 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n335",
+   "name": "바다에 들어간 신상",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_YEONGHEUNG",
+     "action": "talk",
+     "who": "npc:shaman:풍어당 당지기 오복 어멈",
+     "text": "영흥에서 풍어당 목각신상이 없어졌다는 당지기를 만난다.",
+     "scene_desc": "여인이 새 무명 한 필을 끌어안고 있다. 신상에 입힐 옷이다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_YEONGHEUNG",
+      "cast": [
+       "hero",
+       "npc:shaman:풍어당 당지기 오복 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:풍어당 당지기 오복 어멈",
+        "role_type": "npc",
+        "text": "제가 며칠 안 남았는데 어른이 자리에 안 계심둥. 빈 당에 무슨 절을 하오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "마지막으로 본 것이 언제입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그 나무 어른을 탐낼 사람이 있습니까?",
+         "eosa": "당집에 누가 드나들었는지 일러 주시오.",
+         "dosa": "바람 쐬러 나가신 건 아니겠지요."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:shaman:풍어당 당지기 오복 어멈",
+        "role_type": "npc",
+        "text": "보리쇠가 올해 그물이 내내 비었소. 어른 탓을 하더니…",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_HONGWONHYEONPOGU",
+     "action": "talk",
+     "who": "npc:fisher:고기 안 잡힌 젊은 어부 보리쇠",
+     "text": "홍원 포구에서 젊은 어부를 만난다.",
+     "scene_desc": "갯바위에 앉은 사내가 돌을 던진다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_HONGWONHYEONPOGU",
+      "cast": [
+       "hero",
+       "npc:fisher:고기 안 잡힌 젊은 어부 보리쇠",
+       "npc:fisher:선주 곽 뱃장"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:고기 안 잡힌 젊은 어부 보리쇠",
+        "role_type": "npc",
+        "text": "절해 봐야 고기가 아이 드는데 무슨 소용이오. 바다에 던졌소.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:선주 곽 뱃장",
+        "role_type": "npc",
+        "text": "이놈아! 그 어른은 네 아비가 깎은 거다!",
+        "emotion": "surprised",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:고기 안 잡힌 젊은 어부 보리쇠",
+        "role_type": "npc",
+        "text": "…아바이가?",
+        "emotion": "surprised",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "아직 멀리 가지 않았을 겁니다. 건져 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "나무는 뜹니다. 더 흘러가기 전에 갑시다.",
+         "eosa": "죄를 묻기 전에 먼저 찾읍시다.",
+         "dosa": "어른께서 헤엄을 잘 치시면 좋겠소."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_HONGWONHYEONPOGU",
+     "action": "minigame",
+     "who": "npc:fisher:선주 곽 뱃장",
+     "text": "물길을 따라 갈고리를 내려 신상을 건진다.",
+     "scene_desc": "뱃머리에 갈고리 줄이 풀린다.",
+     "minigame": "mg_salvage",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "줄을 천천히 내려 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 번 놓치면 다시 못 사는 물건이군요.",
+         "eosa": "반드시 건지겠소.",
+         "dosa": "어른, 이 갈고리를 잡으시오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "미역 줄기에 감긴 나무 어른이 올라온다. 등 밑에 서툰 칼질로 ‘보리쇠 무탈’ 넉 자가 새겨져 있다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:선주 곽 뱃장",
+        "role_type": "npc",
+        "text": "미역만 한 아름이네. 다시.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TOWN_HONGWONHYEONPOGU",
+      "cast": [
+       "hero",
+       "npc:fisher:선주 곽 뱃장"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:선주 곽 뱃장",
+        "role_type": "npc",
+        "text": "물살이 동으로 도네. 거기 내리게.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_HONGWONHYEONPOGU",
+     "action": "choice",
+     "who": "npc:fisher:고기 안 잡힌 젊은 어부 보리쇠",
+     "text": "신상을 던진 일을 어떻게 풀지 정한다.",
+     "scene_desc": "보리쇠가 젖은 글자를 손가락으로 더듬는다.",
+     "choices": [
+      {
+       "id": "own",
+       "text": "보리쇠가 마을 앞에서 스스로 말하게 곁에 선다",
+       "effects": {
+        "flag": [
+         "fl_u19_done",
+         "fl_u19_confess"
+        ],
+        "reputation": 65,
+        "note": "뱃장이 먼저 욕을 하고 먼저 술을 따랐다. 보리쇠는 이듬해에도 배를 탔다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "quiet",
+       "text": "조용히 모셔 두고 보리쇠에게 당 청소를 맡긴다",
+       "effects": {
+        "flag": [
+         "fl_u19_done",
+         "fl_u19_quiet"
+        ],
+        "reputation": 55,
+        "note": "제날 신상은 새 옷을 입고 앉아 있었다. 당 마루가 유난히 반들거렸다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "sea",
+       "text": "고기 떼가 옮겨 간 물길을 뱃장과 함께 다시 찾아 준다",
+       "effects": {
+        "flag": [
+         "fl_u19_done",
+         "fl_u19_route"
+        ],
+        "reputation": 60,
+        "note": "찬물이 북으로 물러나 있었다. 그물이 차자 보리쇠는 신상 앞에 제일 큰 놈을 놓았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 2〕 철과 물빛으로 고기 드는 때를 적어 두는 법을 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_u19_done",
+         "fl_u19_calendar"
+        ],
+        "reputation": 70,
+        "note": "당 기둥에 달마다 잡힌 고기를 적는 널이 걸렸다. 어른이 그걸 내려다본다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 45
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 2
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_TOWN_HONGWONHYEONPOGU",
+      "cast": [
+       "hero",
+       "npc:shaman:풍어당 당지기 오복 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:풍어당 당지기 오복 어멈",
+        "role_type": "npc",
+        "text": "마을이 알면 저 아이는 배를 못 타오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "당은 비었고 보리쇠는 마을을 떠났다."
+   },
+   "codex": "바닷가 마을에는 풍어당을 두고 고기잡이의 무사와 만선을 비는 풍습이 있었다.",
+   "reward": {
+    "item": "eq_her_n335",
+    "knowledge_xp": {
+     "nong": 10,
+     "ye": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

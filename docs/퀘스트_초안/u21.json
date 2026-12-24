@@ -1,0 +1,279 @@
+{
+ "events": [
+  {
+   "id": "ev_her_098",
+   "name": "누각에서 묻는 자",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_BURYEONG",
+     "action": "talk",
+     "who": "npc:soldier:번 서기 싫은 군졸 개똥",
+     "text": "부령에서 누각 번을 피해 달아난 군졸을 만난다.",
+     "scene_desc": "사내가 건초 더미에 머리만 박고 숨어 있다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_BURYEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:번 서기 싫은 군졸 개똥"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:번 서기 싫은 군졸 개똥",
+        "role_type": "npc",
+        "text": "해청문 다락에 밤마다 뭐가 있슴! 답을 못 하면 신발을 가져감메!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그래서 맨발이오?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "신발 몇 켤레가 나갔습니까?",
+         "eosa": "번을 버리면 벌이 무겁소. 함께 돌아갑시다.",
+         "dosa": "답을 하면 신발을 주긴 하오?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:번 서기 싫은 군졸 개똥",
+        "role_type": "npc",
+        "text": "벌써 병영에 짚신이 씨가 말랐지비.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GYEONGSEONGDOHOBU",
+     "action": "talk",
+     "who": "npc:soldier:북병영 수문장 마 초관",
+     "text": "경성 북병영에서 수문장의 부탁을 받는다.",
+     "scene_desc": "군졸들이 맨발로 언 땅을 콩콩 뛴다.",
+     "dialogue": {
+      "bg": "ND_16_CITY_GYEONGSEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:soldier:북병영 수문장 마 초관"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:북병영 수문장 마 초관",
+        "role_type": "npc",
+        "text": "귀신이든 사람이든 잡아야 번이 서오. 오랑캐보다 무섭다니 원.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "오늘 밤 제가 올라가 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "신발 값은 잡아서 물립시다.",
+         "eosa": "정체를 밝히겠소.",
+         "dosa": "신발 끈부터 단단히 매고 가겠소."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GYEONGSEONGDOHOBU",
+     "action": "minigame",
+     "who": "npc:traveler:누각의 수상한 영감",
+     "text": "다락의 영감이 내는 수수께끼에 답한다.",
+     "scene_desc": "삼경. 난간에 앉은 영감 곁에 짚신이 산더미다.",
+     "minigame": "mg_dokkaebi_riddle",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "말해 보시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "맞히면 무엇을 내놓겠소?",
+         "eosa": "내가 맞히면 정체를 대시오.",
+         "dosa": "내 신은 냄새가 고약하니 맞히는 게 서로 좋소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:traveler:누각의 수상한 영감",
+        "role_type": "npc",
+        "text": "허어, 막혔다! 평생 처음이야!",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:traveler:누각의 수상한 영감",
+        "role_type": "npc",
+        "text": "틀렸지! 신 내놔라!",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_CITY_GYEONGSEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:traveler:누각의 수상한 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:누각의 수상한 영감",
+        "role_type": "npc",
+        "text": "손이 왔구나. 틀리면 신 한 짝!",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GYEONGSEONGDOHOBU",
+     "action": "choice",
+     "who": "npc:traveler:누각의 수상한 영감",
+     "text": "영감의 사정을 듣고 처분을 정한다.",
+     "scene_desc": "영감이 짚신 더미에 주저앉는다. 그림자는 있다. 사람이다.",
+     "choices": [
+      {
+       "id": "job",
+       "text": "군졸들 신 고치는 일을 맡기고 병영에서 밥을 먹게 한다",
+       "effects": {
+        "flag": [
+         "fl_u21_done",
+         "fl_u21_job"
+        ],
+        "reputation": 65,
+        "note": "영감은 낮에는 짚을 만지고 밤에는 수수께끼를 냈다. 번 서겠다는 군졸이 늘었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "food_rice_mal": 1
+        }
+       }
+      },
+      {
+       "id": "law",
+       "text": "군졸을 놀라게 한 벌은 받게 하되 신은 모두 돌려주게 한다",
+       "effects": {
+        "flag": [
+         "fl_u21_done",
+         "fl_u21_law"
+        ],
+        "reputation": 55,
+        "note": "볼기 대신 짚신 백 켤레가 벌이 되었다. 영감은 신이 났다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "food_geonryang": 2
+        }
+       }
+      },
+      {
+       "id": "game",
+       "text": "한 문제 더 내라 청해 밤을 함께 새운다",
+       "effects": {
+        "flag": [
+         "fl_u21_done",
+         "fl_u21_night"
+        ],
+        "reputation": 55,
+        "note": "먼동이 틀 때까지 열두 문제를 풀었다. 영감은 신 한 켤레를 새로 삼아 내밀었다. 조금 삐뚤었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 2〕 눈으로 못 보아도 손이 기억하는 일을 이어 가게 말을 건넨다",
+       "effects": {
+        "flag": [
+         "fl_u21_done",
+         "fl_u21_hands"
+        ],
+        "reputation": 75,
+        "note": "영감은 눈을 감고 짚을 잡았다. 다 삼고 보니 평생 제일 고른 신이었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 45
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_CITY_GYEONGSEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:traveler:누각의 수상한 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:누각의 수상한 영감",
+        "role_type": "npc",
+        "text": "평생 짚신 삼던 사람이오. 눈이 갔다고 아무도 일을 안 맡기더이다. 손도 심심하고 말동무도 그리웠소. 신은 다 고쳐 놨소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "북병영 다락 번은 아무도 서지 않게 되었다."
+   },
+   "codex": "경성에는 함경북도 병마를 다스리던 북병영이 있었다.",
+   "reward": {
+    "item": "rec_her_098",
+    "knowledge_xp": {
+     "seon": 10,
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

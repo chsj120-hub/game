@@ -1,0 +1,279 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n191",
+   "name": "열지 않는 값",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_06",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_06_TOWN_MYEONCHEONGUNCHISODANGJIN",
+     "action": "talk",
+     "who": "npc:artisan:옹기 지게꾼 탁 서방",
+     "text": "면천 길목에서 옹기 지게를 받쳐 놓은 사내를 만난다.",
+     "scene_desc": "사내가 사방을 살피고 빈 독 속에서 작은 함을 꺼냈다가 도로 넣는다.",
+     "dialogue": {
+      "bg": "ND_06_TOWN_MYEONCHEONGUNCHISODANGJIN",
+      "cast": [
+       "hero",
+       "npc:artisan:옹기 지게꾼 탁 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:옹기 지게꾼 탁 서방",
+        "role_type": "npc",
+        "text": "신리 은행댁한테 갈 물건이유. 뭔지는 묻지 말어. 나도 안 열어 봤슈.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어째서 내게 말합니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "맡는 삯이 있습니까?",
+         "eosa": "관에 걸릴 물건이면 말해 두어야 하오.",
+         "dosa": "묻지 말라니 더 궁금하구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:옹기 지게꾼 탁 서방",
+        "role_type": "npc",
+        "text": "포졸이 내 얼굴을 알어. 낯선 사람 손이 낫지.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_MYEONCHEONGUNCHISODANGJIN",
+     "action": "battle",
+     "who": "enemy:en_bandit_red",
+     "text": "함에 금붙이가 들었다고 넘겨짚은 무리를 물리친다.",
+     "scene_desc": "갈대밭 사이에서 사내들이 지게를 에워싼다.",
+     "waves": [
+      [
+       "en_bandit",
+       "en_bandit"
+      ],
+      [
+       "en_bandit_red",
+       "en_bandit_veteran"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:artisan:옹기 지게꾼 탁 서방",
+        "role_type": "npc",
+        "text": "독은 깨도 함은 못 줘!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:artisan:옹기 지게꾼 탁 서방",
+        "role_type": "npc",
+        "text": "독 두 개 나갔네. 함은 멀쩡해유.",
+        "emotion": "neutral"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "갈대에 가려 놓쳤어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "지게를 등 뒤에 두고 다시.",
+         "eosa": "길 위로 끌어내고 다시.",
+         "dosa": "독 뒤에 숨은 건 나였소. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_SHRINE_DANGJINSINRISEONGJIDABEULRWIJUGYOYUPUM",
+     "action": "talk",
+     "who": "npc:granny:갯마을 은행댁",
+     "text": "신리 갯마을에서 함을 받을 사람을 만난다.",
+     "scene_desc": "할머니가 문을 손가락 한 마디만 열고 오래 본다.",
+     "dialogue": {
+      "bg": "ND_06_SHRINE_DANGJINSINRISEONGJIDABEULRWIJUGYOYUPUM",
+      "cast": [
+       "hero",
+       "npc:granny:갯마을 은행댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:갯마을 은행댁",
+        "role_type": "npc",
+        "text": "들어오슈. 물부터 마시고.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:granny:갯마을 은행댁",
+        "role_type": "npc",
+        "text": "이 마을에서 조용히 살던 이가 남긴 거여. 열면 이름 적힌 것이 나올 수 있고, 이름은 사람 목숨이여.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "열지 않고 전하겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "보관할 값보다 지키는 값이 크겠군요.",
+         "eosa": "사람 목숨이 걸렸다면 따져 묻지 않겠소.",
+         "dosa": "내 입은 옹기 뚜껑보다 무겁소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_SHRINE_DANGJINSINRISEONGJIDABEULRWIJUGYOYUPUM",
+     "action": "choice",
+     "who": "npc:granny:갯마을 은행댁",
+     "text": "맡은 함을 어찌할지 할머니와 정한다.",
+     "scene_desc": "등잔불 아래 함이 놓였다. 자물쇠는 녹이 슬었다.",
+     "choices": [
+      {
+       "id": "bury",
+       "text": "열지 않은 채 마을 사람 몇만 아는 자리에 묻게 한다",
+       "effects": {
+        "flag": [
+         "fl_q29_done",
+         "fl_q29_bury"
+        ],
+        "reputation": 80,
+        "note": "묻은 자리에 감나무를 심었다. 까닭을 아는 이는 셋이었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "pass",
+       "text": "뒤를 이을 사람을 할머니가 직접 고르게 한다",
+       "effects": {
+        "flag": [
+         "fl_q29_done",
+         "fl_q29_heir"
+        ],
+        "reputation": 75,
+        "note": "할머니는 지게꾼을 골랐다. 탁 서방은 한참 말이 없었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "burn",
+       "text": "할머니 혼자 열어 이름 적힌 종이만 태우고 함은 남기게 한다",
+       "effects": {
+        "flag": [
+         "fl_q29_done",
+         "fl_q29_ash"
+        ],
+        "reputation": 75,
+        "note": "연기를 보며 할머니는 이름들을 입속으로만 불렀다. 빈 함은 선반에 올랐다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔유 지식 3〕 이름 없이도 기일을 기억하는 법을 함께 마련해 드린다",
+       "effects": {
+        "flag": [
+         "fl_q29_done",
+         "fl_q29_day"
+        ],
+        "reputation": 100,
+        "note": "달력 대신 물때로 날을 외었다. 종이 한 장 남지 않았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 60
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_06_SHRINE_DANGJINSINRISEONGJIDABEULRWIJUGYOYUPUM",
+      "cast": [
+       "hero",
+       "npc:granny:갯마을 은행댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:갯마을 은행댁",
+        "role_type": "npc",
+        "text": "내가 늙어 오래 못 지켜. 어찌하면 좋겠수.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "지게꾼은 함을 안고 며칠을 더 떠돌았다."
+   },
+   "codex": "당진 신리는 박해 때 천주교인들이 숨어 살던 마을로 알려져 있다.",
+   "reward": {
+    "item": "eq_her_n191",
+    "knowledge_xp": {
+     "sa": 25,
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

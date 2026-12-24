@@ -1,0 +1,358 @@
+{
+ "events": [
+  {
+   "id": "ev_her_national_dokdo",
+   "name": "본 대로 적기",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_04",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_04_STATION_PYEONGHAEYEOK",
+     "action": "talk",
+     "who": "npc:official:평해 주 서리",
+     "text": "평해에서 섬에서 낯선 배를 보았다는 말에 머리를 싸맨 아전을 만난다.",
+     "scene_desc": "역 마루에서 아전이 종이를 구기고 또 편다.",
+     "dialogue": {
+      "bg": "ND_04_STATION_PYEONGHAEYEOK",
+      "cast": [
+       "hero",
+       "npc:official:평해 주 서리"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:평해 주 서리",
+        "role_type": "npc",
+        "text": "늙은 어부가 울릉도에서 왜인 배를 봤다는데, 올릴 때마다 말이 다르오. 그대로 올리면 내가 혼나고.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "직접 섬에 가서 들어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "말이 다른 것인지 묻는 것이 다른 것인지 보아야지요.",
+         "eosa": "바다 일은 빠짐없이 올려야 하오.",
+         "dosa": "종이가 벌써 섬만큼 쌓였소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:official:평해 주 서리",
+        "role_type": "npc",
+        "text": "섬에 사람 사는 건 금한 지 오래라, 그 노인이 거기 있었다는 것부터가 골치요.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_ISLAND_ULLEUNGDOKDO",
+     "action": "talk",
+     "who": "npc:fisher:늙은 어부 배 선장",
+     "text": "울릉도 바닷가에서 어부를 만난다.",
+     "scene_desc": "검은 바위에 파도가 부서진다. 맑은 날이라 멀리 돌섬 하나가 보인다.",
+     "dialogue": {
+      "bg": "ND_04_ISLAND_ULLEUNGDOKDO",
+      "cast": [
+       "hero",
+       "npc:fisher:늙은 어부 배 선장",
+       "npc:child_girl:어부의 손녀 소율"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:늙은 어부 배 선장",
+        "role_type": "npc",
+        "text": "저기 보이지? 맑은 날에만 보여. 우산도라고, 우리 할배도 그리 불렀어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:늙은 어부 배 선장",
+        "role_type": "npc",
+        "text": "내가 미역 따러 온 걸 적으면 나는 곤장이야. 그래서 말이 오락가락하지.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_girl:어부의 손녀 소율",
+        "role_type": "npc",
+        "text": "할아버지는 배 모양은 한 번도 안 틀렸어요.",
+        "emotion": "determined",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어르신 죄와 본 것을 나눠 적을 길을 찾겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "틀리지 않은 대목부터 값을 매깁시다.",
+         "eosa": "예전 안용복도 죄를 무릅쓰고 바다 일을 알렸다 전하오.",
+         "dosa": "곤장 값까지 쳐서 증언을 사겠다는 이는 없나."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_ISLAND_ULLEUNGDOKDO",
+     "action": "minigame",
+     "who": "npc:child_girl:어부의 손녀 소율",
+     "text": "손녀가 기억하는 것과 노인의 말을 차례대로 맞춘다.",
+     "scene_desc": "모래 위에 조약돌을 놓아 날을 센다.",
+     "minigame": "mg_history_timeline",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "하루씩 놓아 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "미역 널은 날은 속일 수 없지요.",
+         "eosa": "본 것과 들은 것을 갈라 적겠소.",
+         "dosa": "조약돌이 아전보다 낫구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "배를 본 날이 비 갠 이튿날로 선다. 돛 둘, 뱃머리에 흰 칠, 섬에서 벤 나무를 싣고 있었다. 노인은 한 번도 더하지 않는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:child_girl:어부의 손녀 소율",
+        "role_type": "npc",
+        "text": "순서가 바뀌었어요. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_ISLAND_ULLEUNGDOKDO",
+      "cast": [
+       "hero",
+       "npc:child_girl:어부의 손녀 소율"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:어부의 손녀 소율",
+        "role_type": "npc",
+        "text": "미역 두 번 널고, 비 온 날 다음이었어요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_ISLAND_ULLEUNGDOKDO",
+     "action": "battle",
+     "who": "enemy:en_pirate",
+     "text": "나무를 더 실으러 온 낯선 배의 사내들이 뭍에 오른다.",
+     "scene_desc": "흰 뱃머리가 곶을 돌아 나타난다.",
+     "waves": [
+      [
+       "en_pirate",
+       "en_pirate"
+      ],
+      [
+       "en_pirate_harpoon",
+       "en_pirate_captain"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:fisher:늙은 어부 배 선장",
+        "role_type": "npc",
+        "text": "내 섬 나무 내려놔라!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:child_girl:어부의 손녀 소율",
+        "role_type": "npc",
+        "text": "도망가요! 도끼를 두고 갔어요.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바위에 몰렸어. 높은 데서 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "아이를 숨기고 다시.",
+         "eosa": "한 놈이라도 내 앞을 지나게 할 수 없소. 다시.",
+         "dosa": "파도까지 저쪽 편이었소. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_ISLAND_ULLEUNGDOKDO",
+      "cast": [
+       "hero",
+       "npc:fisher:늙은 어부 배 선장"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:늙은 어부 배 선장",
+        "role_type": "npc",
+        "text": "저 배요! 저 배!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_ISLAND_ULLEUNGDOKDO",
+     "action": "choice",
+     "who": "npc:fisher:늙은 어부 배 선장",
+     "text": "증언을 어떻게 올릴지 정한다.",
+     "scene_desc": "노인이 두고 간 도끼를 무릎에 놓고 있다.",
+     "choices": [
+      {
+       "id": "all",
+       "text": "섬에 온 까닭까지 있는 대로 적고 감형을 청하는 글을 붙인다",
+       "effects": {
+        "flag": [
+         "fl_q21_done",
+         "fl_q21_all"
+        ],
+        "reputation": 90,
+        "note": "노인은 볼기 몇 대를 맞았다. 이듬해 섬을 살피는 관원이 배를 띄웠다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "name",
+       "text": "본 것만 적고 누가 보았는지는 내 이름으로 올린다",
+       "effects": {
+        "flag": [
+         "fl_q21_done",
+         "fl_q21_mine"
+        ],
+        "reputation": 90,
+        "note": "아전이 적힌 이름을 두 번 읽었다. ‘나중에 말 바꾸지 마시오.’",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "draw",
+       "text": "배 모양과 도끼를 그림으로 남겨 말 대신 물건이 말하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q21_done",
+         "fl_q21_draw"
+        ],
+        "reputation": 85,
+        "note": "소율이 그린 뱃머리가 문서 첫 장이 되었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 4〕 옛날 이 바다를 두고 따진 전례를 들어 증언에 힘을 싣는다",
+       "effects": {
+        "flag": [
+         "fl_q21_done",
+         "fl_q21_precedent"
+        ],
+        "reputation": 120,
+        "note": "주 서리의 구겨진 종이가 처음으로 반듯하게 접혔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 80
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 4
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_04_ISLAND_ULLEUNGDOKDO",
+      "cast": [
+       "hero",
+       "npc:fisher:늙은 어부 배 선장"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:늙은 어부 배 선장",
+        "role_type": "npc",
+        "text": "적게. 곤장 맞을 놈은 맞고, 배는 알려야지.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "증언은 올라가지 않았고 흰 뱃머리는 다시 왔다."
+   },
+   "codex": "울릉도는 조선 때 백성의 거주를 막고 관원을 보내 살피던 섬이다. 숙종 때 안용복이 일본에 가서 울릉도와 우산도를 따졌다고 전한다.",
+   "reward": {
+    "item": "rec_her_national_dokdo",
+    "knowledge_xp": {
+     "sa": 40,
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

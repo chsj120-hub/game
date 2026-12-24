@@ -1,0 +1,319 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n234",
+   "name": "바위에 그은 붉은 획",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_03",
+    "req_flag": "fl_m3b_1"
+   },
+   "stages": [
+    {
+     "node": "ND_03_TOWN_HWACHEON",
+     "action": "talk",
+     "who": "npc:shaman:비수구미 산신 당골 솔할미",
+     "text": "산신각 뒤 바위의 부적을 지키는 당골을 만난다.",
+     "scene_desc": "집채만 한 바위에 붉은 획이 흘러내렸다. 반은 비에 씻겼다.",
+     "dialogue": {
+      "bg": "ND_03_TOWN_HWACHEON",
+      "cast": [
+       "hero",
+       "npc:shaman:비수구미 산신 당골 솔할미",
+       "npc:merchant:산판꾼 우두머리 배 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:비수구미 산신 당골 솔할미",
+        "role_type": "npc",
+        "text": "큰물 지던 해에 새긴 거야. 물 올라오지 말라고. 획이 지워지면 사람들이 잊고, 잊으면 깨지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:산판꾼 우두머리 배 서방",
+        "role_type": "npc",
+        "text": "글씨 몇 줄 때문에 뗏목 서른 바리가 산에서 썩소. 내 일꾼 서른이 겨울에 뭘 먹고.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "양쪽 다 겨울 걱정이군요. 먼저 바위를 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "서른 명 품삯과 아랫밭 소출을 함께 놓아 봐야 셈이 섭니다.",
+         "eosa": "먹고사는 일이라 해도 남의 밭을 잠기게 할 수는 없소.",
+         "dosa": "바위가 겨울 걱정까지 지고 있었구려. 무겁겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TOWN_HWACHEON",
+     "action": "minigame",
+     "who": "npc:shaman:비수구미 산신 당골 솔할미",
+     "text": "씻긴 획을 되살려 본래 새긴 뜻을 읽어 낸다.",
+     "scene_desc": "당골이 붉은 흙을 개어 내민다.",
+     "minigame": "mg_talisman_stroke",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "홈을 따라 한 획씩 긋겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빗나가면 흙값이 아니라 마을 값이 나가겠군요.",
+         "eosa": "없는 획을 보태지는 않겠소.",
+         "dosa": "귀신아, 글씨가 서툴러도 알아보거라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:shaman:비수구미 산신 당골 솔할미",
+        "role_type": "npc",
+        "text": "…물 수 자 셋. 그리고 ‘여기까지’. 물이 올라온 자리를 적어 둔 게야.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:shaman:비수구미 산신 당골 솔할미",
+        "role_type": "npc",
+        "text": "그 획은 거기가 아니야. 씻고 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TOWN_HWACHEON",
+      "cast": [
+       "hero",
+       "npc:shaman:비수구미 산신 당골 솔할미"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:비수구미 산신 당골 솔할미",
+        "role_type": "npc",
+        "text": "멋대로 긋지 마. 파인 홈을 손끝으로 따라가.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TOWN_HWACHEON",
+     "action": "battle",
+     "who": "enemy:en_boar_red",
+     "text": "바위 밑을 들쑤신 소리에 놀란 멧돼지 떼가 산판을 덮친다.",
+     "scene_desc": "쇠지렛대 소리가 멎고 덤불이 갈라진다.",
+     "waves": [
+      [
+       "en_boar_herd",
+       "en_boar_herd"
+      ],
+      [
+       "en_boar_red"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:산지기 억보",
+        "role_type": "npc",
+        "text": "바위 위로 몰지 말고 물가로 돌려!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:merchant:산판꾼 우두머리 배 서방",
+        "role_type": "npc",
+        "text": "…손님 아니었으면 일꾼 반은 다쳤겠소.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "비탈에서 밀렸어. 바위를 등지고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "솥은 버리고 사람부터 챙겨 다시.",
+         "eosa": "일꾼들을 물린 뒤 다시 맞서겠소.",
+         "dosa": "저 붉은 갈기는 산신 댁 문지기인가. 다시 인사합시다."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TOWN_HWACHEON",
+      "cast": [
+       "hero",
+       "npc:merchant:산판꾼 우두머리 배 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:산판꾼 우두머리 배 서방",
+        "role_type": "npc",
+        "text": "아이고, 내 솥단지!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TOWN_HWACHEON",
+     "action": "choice",
+     "who": "npc:merchant:산판꾼 우두머리 배 서방",
+     "text": "바위와 뗏목 길을 어찌할지 정한다.",
+     "scene_desc": "배 서방이 도끼를 무릎에 놓고 바위를 올려다본다.",
+     "choices": [
+      {
+       "id": "keep",
+       "text": "바위를 그대로 두고, 뗏목은 다른 골짜기로 돌리게 한다",
+       "effects": {
+        "flag": [
+         "fl_m3b_done",
+         "fl_m3b_keep"
+        ],
+        "reputation": 55,
+        "note": "길이 이틀 늘었다. 분이가 잣 한 말을 품삯에 보탰다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "mark",
+       "text": "바위는 남기고 물길만 옆으로 파되, 뗏목터와 움막은 획보다 높은 데 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_m3b_done",
+         "fl_m3b_mark"
+        ],
+        "reputation": 55,
+        "note": "움막이 모두 획 위로 올라갔다. 당골이 처음으로 밥을 차렸다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "gong": 40
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 2〕 옛 물 높이를 밭 임자들에게 알려 둑부터 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_m3b_done",
+         "fl_m3b_bank"
+        ],
+        "reputation": 65,
+        "note": "그해 여름 큰비에 둑이 한 뼘 차이로 버텼다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 50
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 2
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "vow",
+       "text": "산판패가 해마다 획에 붉은 칠을 올리겠다고 약속하게 한다",
+       "effects": {
+        "flag": [
+         "fl_m3b_done",
+         "fl_m3b_paint"
+        ],
+        "reputation": 50,
+        "note": "배 서방이 손수 붓을 들었다. 삐뚤었지만 당골은 그냥 두었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_03_TOWN_HWACHEON",
+      "cast": [
+       "hero",
+       "npc:merchant:산판꾼 우두머리 배 서방",
+       "npc:shaman:비수구미 산신 당골 솔할미"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:산판꾼 우두머리 배 서방",
+        "role_type": "npc",
+        "text": "저 ‘여기까지’가 참말이면 내 뗏목터도 잠긴다는 소리 아니오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:shaman:비수구미 산신 당골 솔할미",
+        "role_type": "npc",
+        "text": "이제야 읽을 줄 아는구먼.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "바위는 두 조각이 났고 이듬해 여름 잣밭에 물이 들었다."
+   },
+   "codex": "산골 마을은 큰물이 오른 자리를 바위에 새기거나 당집에 빌며 기억했다.",
+   "reward": {
+    "item": "eq_her_n234",
+    "knowledge_xp": {
+     "nong": 20,
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

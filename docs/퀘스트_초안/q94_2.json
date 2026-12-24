@@ -1,0 +1,355 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n006",
+   "name": "본을 뜨는 획",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "req_flag": "fl_q94_1"
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_SEOGWIPO",
+     "action": "talk",
+     "who": "npc:child_boy:서당 아이 칠손",
+     "text": "서귀포에서 먹을 사러 온 서당 아이를 만난다.",
+     "scene_desc": "아이 손가락이 새까맣다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_SEOGWIPO",
+      "cast": [
+       "hero",
+       "npc:child_boy:서당 아이 칠손"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:서당 아이 칠손",
+        "role_type": "npc",
+        "text": "향교 곁채 문패를 우리가 새로 쓰랜 햄수다. 훈장님은 할망 아들 글씨를 본으로 삼으랜.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_boy:서당 아이 칠손",
+        "role_type": "npc",
+        "text": "할망 방 문턱에 앉앙 보고 왐수다. 다리가 저리우다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q94_home"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_boy:서당 아이 칠손",
+        "role_type": "npc",
+        "text": "훈장님이 베낀 건 삐뚤어서 다들 웃었수다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q94_copy"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:child_boy:서당 아이 칠손",
+        "role_type": "npc",
+        "text": "본 끝에 이름이 있수다. 그 이름 먼저 읽고 씁주.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q94_name"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:child_boy:서당 아이 칠손",
+        "role_type": "npc",
+        "text": "훈장님이 곁에 붙인 글을 먼저 외우랜 햄수다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q94_word"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "향교에 함께 가자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "먹값이 만만치 않겠구나.",
+         "eosa": "정성껏 쓰면 된다.",
+         "dosa": "손가락으로 먼저 썼구나."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_DAEJEONGHYEON",
+     "action": "talk",
+     "who": "npc:scholar:대정 서당 훈장",
+     "text": "대정향교에서 훈장을 만난다.",
+     "scene_desc": "대성전 지붕에 바람이 운다. 곁채 문 위가 비어 있다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_DAEJEONGHYEON",
+      "cast": [
+       "hero",
+       "npc:scholar:대정 서당 훈장"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:대정 서당 훈장",
+        "role_type": "npc",
+        "text": "대성전은 손댈 것이 없고, 배우는 아이들 드나드는 곁채에 이름 하나 걸려 하오.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:대정 서당 훈장",
+        "role_type": "npc",
+        "text": "본은 할망께 말씀드리고 하루 빌려 왔소.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_DAEJEONGHYEON",
+     "action": "deliver",
+     "who": "npc:scholar:대정 서당 훈장",
+     "text": "문패로 다듬을 나무를 마련한다.",
+     "scene_desc": "섬에는 곧은 널이 귀하다.",
+     "item": "mat_wood",
+     "qty": 1,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "결 고운 것으로 샀소.",
+         "eosa": "곧게 다듬읍시다.",
+         "dosa": "세 번 망치면 어쩌지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:scholar:대정 서당 훈장",
+        "role_type": "npc",
+        "text": "좋은 널이오.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_DAEJEONGHYEON",
+      "cast": [
+       "hero",
+       "npc:scholar:대정 서당 훈장"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:대정 서당 훈장",
+        "role_type": "npc",
+        "text": "한 짐이면 두 번 망쳐도 남소.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_DAEJEONGHYEON",
+     "action": "minigame",
+     "who": "npc:child_boy:서당 아이 칠손",
+     "text": "아이 손을 잡고 본의 획을 따라 긋는다.",
+     "scene_desc": "아이가 혀를 내밀고 붓을 든다.",
+     "minigame": "mg_talisman_stroke",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "같이 그어 보자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 번에 긋자.",
+         "eosa": "바르게 긋자.",
+         "dosa": "혀는 넣고 긋자."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "마지막 삐침이 시원하게 나간다. 아이가 제 글씨를 보고 입을 다물지 못한다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:대정 서당 훈장",
+        "role_type": "npc",
+        "text": "획이 떨렸소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_DAEJEONGHYEON",
+      "cast": [
+       "hero",
+       "npc:child_boy:서당 아이 칠손"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:서당 아이 칠손",
+        "role_type": "npc",
+        "text": "삼춘, 손 잡아 줍서.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_DAEJEONGHYEON",
+     "action": "choice",
+     "who": "npc:scholar:대정 서당 훈장",
+     "text": "문패에 누구의 글씨를 새길지 정한다.",
+     "scene_desc": "널 위에 아이 글씨와 옛 본이 나란히 놓였다.",
+     "choices": [
+      {
+       "id": "child",
+       "text": "서툴러도 아이 글씨를 새기게 한다",
+       "effects": {
+        "flag": [
+         "fl_q94_done",
+         "fl_q94_child"
+        ],
+        "reputation": 95,
+        "note": "‘배울 학’의 아랫부분이 컸다. 칠손은 지날 때마다 올려다보았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "model",
+       "text": "본을 그대로 새겨 글씨의 바름을 보이게 한다",
+       "effects": {
+        "flag": [
+         "fl_q94_done",
+         "fl_q94_model"
+        ],
+        "reputation": 95,
+        "note": "본의 획이 널에 앉았다. 할망이 문 앞까지 걸어와 오래 서 있었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "both",
+       "text": "본의 글자를 크게 새기고 아이 글씨를 그 아래 작게 새기게 한다",
+       "effects": {
+        "flag": [
+         "fl_q94_done",
+         "fl_q94_half"
+        ],
+        "reputation": 90,
+        "note": "큰 글자는 반듯하고 아래 작은 글자는 씩씩했다. 훈장이 두 번 보고 걸었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 바닷바람에 트지 않게 널을 말려 기름을 먹인 뒤 새긴다",
+       "effects": {
+        "flag": [
+         "fl_q94_done",
+         "fl_q94_oil"
+        ],
+        "reputation": 115,
+        "note": "열흘 늦게 걸렸다. 겨울이 지나도 획이 갈라지지 않았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 80
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_TOWN_DAEJEONGHYEON",
+      "cast": [
+       "hero",
+       "npc:scholar:대정 서당 훈장"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:대정 서당 훈장",
+        "role_type": "npc",
+        "text": "본이 낫긴 하오. 헌데 드나들 아이들은 저 아이의 동무들이오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "문 위는 봄까지 비어 있었다."
+   },
+   "codex": "대정향교는 대정현의 배움터로, 대성전에 성현을 모신다.",
+   "reward": {
+    "item": "rec_her_n006",
+    "knowledge_xp": {
+     "yu": 35,
+     "ye": 30
+    }
+   }
+  }
+ ],
+ "notes": []
+}

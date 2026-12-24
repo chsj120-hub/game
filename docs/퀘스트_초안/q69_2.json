@@ -1,0 +1,367 @@
+{
+ "events": [
+  {
+   "id": "ev_her_092",
+   "name": "강 건너를 보는 밤",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_q69_1"
+   },
+   "stages": [
+    {
+     "node": "ND_14_BEACON_UIJUBONGSU",
+     "action": "talk",
+     "who": "npc:child_girl:번졸의 누이 을순",
+     "text": "의주 봉수 길에서 솜옷 보따리를 안은 아이를 만난다.",
+     "scene_desc": "아이의 코끝이 빨갛다.",
+     "dialogue": {
+      "bg": "ND_14_BEACON_UIJUBONGSU",
+      "cast": [
+       "hero",
+       "npc:child_girl:번졸의 누이 을순"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:번졸의 누이 을순",
+        "role_type": "npc",
+        "text": "오라비가 통군정 번을 서요. 솜옷이 얇아서 손이 얼었대요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_girl:번졸의 누이 을순",
+        "role_type": "npc",
+        "text": "빈 획 남긴 어른이라면서요? 오라비가 그 판 얘기를 했어요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q69_gap"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_girl:번졸의 누이 을순",
+        "role_type": "npc",
+        "text": "장부 보고 열 사람 새긴 어른이지요?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q69_ten"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:child_girl:번졸의 누이 을순",
+        "role_type": "npc",
+        "text": "우리 할배 마부한테 물어보러 온 어른이네요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q69_ask"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:child_girl:번졸의 누이 을순",
+        "role_type": "npc",
+        "text": "다음 장에서 남은 사람 찾은 어른이라면서요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q69_method"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "솜옷을 더 지어 함께 가자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "솜값이 요새 올랐는데.",
+         "eosa": "국경을 지키는 이를 얼게 둘 수 없소.",
+         "dosa": "손이 얼면 활도 춥다 하겠다."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "deliver",
+     "who": "npc:child_girl:번졸의 누이 을순",
+     "text": "솜옷을 지을 무명을 마련한다.",
+     "scene_desc": "읍내 바느질집 문 앞이다.",
+     "item": "mat_cotton",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두툼한 것으로 골랐소.",
+         "eosa": "두 벌 다 넉넉히 지읍시다.",
+         "dosa": "무명이 봄을 품었소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:child_girl:번졸의 누이 을순",
+        "role_type": "npc",
+        "text": "바늘은 내가 들래요.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "cast": [
+       "hero",
+       "npc:child_girl:번졸의 누이 을순"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:번졸의 누이 을순",
+        "role_type": "npc",
+        "text": "두 필이면 두 벌이래요. 같이 서는 아재 것도요.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "talk",
+     "who": "npc:soldier:을순 오라비",
+     "text": "압록강을 굽어보는 통군정에서 번졸을 만난다.",
+     "scene_desc": "을순이 새 솜옷을 오라비에게 입힌다. 바람이 누각을 흔들고 강 건너 벌판이 흐리다.",
+     "dialogue": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "cast": [
+       "hero",
+       "npc:soldier:을순 오라비"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:을순 오라비",
+        "role_type": "npc",
+        "text": "옛날 임금이 난리 때 이 누각에서 강 건너를 보며 시를 읊었다 전하디. 우리는 그 자리에서 밤새 눈을 씻소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:을순 오라비",
+        "role_type": "npc",
+        "text": "손이 곱아 신호살을 당길 수가 없었소.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "오늘 밤은 함께 서겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "교대 품이 있으면 사 보겠소.",
+         "eosa": "번을 비우지 않게 돕겠소.",
+         "dosa": "강바람과 씨름해 봅시다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "minigame",
+     "who": "npc:soldier:을순 오라비",
+     "text": "어둠 속 강가 표적에 신호살을 쏘아 다음 초소에 알린다.",
+     "scene_desc": "얼음 위에 검은 그림자가 움직인다.",
+     "minigame": "mg_pyeonjeon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "겨눠 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "살 한 대 값도 아끼리다.",
+         "eosa": "숨을 고르고 쏘겠소.",
+         "dosa": "바람아, 한 번만 비켜라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "불살이 말뚝에 꽂히자 강 아래 초소에서 불이 답한다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:을순 오라비",
+        "role_type": "npc",
+        "text": "바람에 흘렀소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "cast": [
+       "hero",
+       "npc:soldier:을순 오라비"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:을순 오라비",
+        "role_type": "npc",
+        "text": "불 붙인 편전이오. 저 말뚝을 맞추면 저쪽이 알아보디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "choice",
+     "who": "npc:soldier:을순 오라비",
+     "text": "눈길을 오가는 아이의 일을 정한다.",
+     "scene_desc": "동틀 무렵 보니 그림자는 우리를 나온 소 떼였다. 임자가 소를 찾아가고, 을순이 돌아갈 채비를 한다.",
+     "choices": [
+      {
+       "id": "true",
+       "text": "밤에 본 것을 그대로 적고 얼음 위에 말뚝을 더 박게 한다",
+       "effects": {
+        "flag": [
+         "fl_q69_2",
+         "fl_q69_true"
+        ],
+        "reputation": 95,
+        "note": "말뚝이 늘자 아이가 오는 길도 환해졌다. 덜 미끄럽다고 했다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "cow",
+       "text": "소 임자가 사례로 겨울 밤참을 대게 한다",
+       "effects": {
+        "flag": [
+         "fl_q69_2",
+         "fl_q69_supper"
+        ],
+        "reputation": 95,
+        "note": "임자는 겨우내 메밀묵을 날랐다. 아이 몫은 낮에 따로 보냈다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "kin",
+       "text": "옷과 소식은 역참 편에 주고받게 한다",
+       "effects": {
+        "flag": [
+         "fl_q69_2",
+         "fl_q69_stand"
+        ],
+        "reputation": 90,
+        "note": "역졸이 솜버선과 편지를 날랐다. 아이의 글씨가 점점 반듯해졌다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 얼음이 어는 때와 짐승 다니는 길을 적어 초소에 걸게 한다",
+       "effects": {
+        "flag": [
+         "fl_q69_2",
+         "fl_q69_map"
+        ],
+        "reputation": 115,
+        "note": "그 뒤로 소 그림자에는 아무도 살을 쏘지 않았다. 임자는 소를 일찍 들였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 70
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "cast": [
+       "hero",
+       "npc:soldier:을순 오라비"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:을순 오라비",
+        "role_type": "npc",
+        "text": "헌데 저 아이가 눈길을 또 오겠다 하오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "솜옷은 지어지지 않았고 번졸은 손이 얼었다."
+   },
+   "codex": "의주 통군정은 압록강을 내려다보는 국경의 누정이다. 난리 때 임금이 올라 시를 지었다고 전한다.",
+   "reward": {
+    "item": "rec_her_092",
+    "knowledge_xp": {
+     "sa": 40,
+     "ye": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

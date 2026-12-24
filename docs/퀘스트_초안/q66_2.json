@@ -1,0 +1,368 @@
+{
+ "events": [
+  {
+   "id": "ev_her_088",
+   "name": "내기 시 한 수",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "req_flag": "fl_q66_1"
+   },
+   "stages": [
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "talk",
+     "who": "npc:innkeeper:문루 아래 국밥집 오마니",
+     "text": "국밥집에서 내기 걸린 소식을 듣는다.",
+     "scene_desc": "오마니가 국자를 내려놓고 손님 자리를 가리킨다.",
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:innkeeper:문루 아래 국밥집 오마니"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:문루 아래 국밥집 오마니",
+        "role_type": "npc",
+        "text": "물길 약조 적어 준 분이라고 소문이 났디. 이번 것도 적어 주시라.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q66_pact"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:innkeeper:문루 아래 국밥집 오마니",
+        "role_type": "npc",
+        "text": "단골들이 물 지고 넘어진 얘기를 아직도 하오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q66_self"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:innkeeper:문루 아래 국밥집 오마니",
+        "role_type": "npc",
+        "text": "석쇠 살 오른 것 좀 보시라. 당신 때문이오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q66_soup"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:innkeeper:문루 아래 국밥집 오마니",
+        "role_type": "npc",
+        "text": "약초로 석쇠를 이레에 세운 분이 왔네.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q66_heal"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:innkeeper:문루 아래 국밥집 오마니",
+        "role_type": "npc",
+        "text": "발 나은 석쇠가 홍 생원하고 시 내기를 했디. 지면 지게를 내놓고, 이기면 생원이 한 해 국밥값을 낸대.",
+        "emotion": "surprised",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "을밀대로 가 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "국밥 한 해 값이면 큰 판이군요.",
+         "eosa": "글 모르는 이에게 건 내기라면 바르지 않소.",
+         "dosa": "물장수가 시를 다 짓소?"
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "talk",
+     "who": "npc:scholar:시 내기 좋아하는 홍 생원",
+     "text": "금수산 마루 을밀대에서 홍 생원을 만난다.",
+     "scene_desc": "누각 아래로 대동강과 능라도가 한눈에 든다.",
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:scholar:시 내기 좋아하는 홍 생원",
+       "npc:porter:대동문 물장수 석쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:시 내기 좋아하는 홍 생원",
+        "role_type": "npc",
+        "text": "해 지기 전에 이 경치로 한 수씩이다. 판정은 지나는 길손이 하디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:porter:대동문 물장수 석쇠",
+        "role_type": "npc",
+        "text": "글자는 몰라도 눈은 있시다. 서른 지게 나르며 본 강이오.",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "석쇠의 말을 글로 받아 적겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "내기 조건부터 다시 적읍시다.",
+         "eosa": "말로 지은 것도 시요.",
+         "dosa": "강이 누구 편인지 보겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "deliver",
+     "who": "npc:scholar:시 내기 좋아하는 홍 생원",
+     "text": "바람 센 누각에서 먹이 얼지 않게 숯을 마련한다.",
+     "scene_desc": "벼루의 물이 언다.",
+     "item": "mat_charcoal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "불이 오래가는 것으로 샀소.",
+         "eosa": "공평하게 양쪽에 놓읍시다.",
+         "dosa": "시보다 손이 먼저 녹아야지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:scholar:시 내기 좋아하는 홍 생원",
+        "role_type": "npc",
+        "text": "좋다. 시작하자.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:scholar:시 내기 좋아하는 홍 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:시 내기 좋아하는 홍 생원",
+        "role_type": "npc",
+        "text": "숯 두 섬이면 화로를 지피디.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "minigame",
+     "who": "npc:porter:대동문 물장수 석쇠",
+     "text": "석쇠의 말에 맞는 글귀를 골라 적는다.",
+     "scene_desc": "석쇠가 강을 가리키며 더듬더듬 말한다.",
+     "minigame": "mg_idiom",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "맞는 글귀를 찾아 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "뜻을 깎지 않고 옮기겠소.",
+         "eosa": "말한 대로만 적겠소.",
+         "dosa": "강에게 한 글자 빌리리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "석쇠의 말이 네 줄이 된다. 홍 생원이 제 종이를 들었다가 슬그머니 내려놓는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:porter:대동문 물장수 석쇠",
+        "role_type": "npc",
+        "text": "그건 내 말이 아니오. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:porter:대동문 물장수 석쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:porter:대동문 물장수 석쇠",
+        "role_type": "npc",
+        "text": "얼음 밑에 물은 흐르고… 그걸 뭐라 적소?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "choice",
+     "who": "npc:scholar:시 내기 좋아하는 홍 생원",
+     "text": "내기의 승패와 뒤끝을 정한다.",
+     "scene_desc": "지나던 나무꾼이 석쇠 것이 낫다 한다. 생원 얼굴이 붉다.",
+     "choices": [
+      {
+       "id": "full",
+       "text": "약조대로 국밥값을 내게 한다",
+       "effects": {
+        "flag": [
+         "fl_q66_done",
+         "fl_q66_bet"
+        ],
+        "reputation": 95,
+        "note": "생원은 책 두 권을 팔아 값을 냈다. 국밥집에 와서 책 대신 석쇠 말을 들었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "teach",
+       "text": "값 대신 생원이 석쇠에게 언문을 가르치게 한다",
+       "effects": {
+        "flag": [
+         "fl_q66_done",
+         "fl_q66_letters"
+        ],
+        "reputation": 95,
+        "note": "석 달 뒤 석쇠가 제 시를 제 손으로 적었다. 받침이 반은 틀렸다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "tie",
+       "text": "두 시를 나란히 누각에 걸고 내기를 없던 일로 한다",
+       "effects": {
+        "flag": [
+         "fl_q66_done",
+         "fl_q66_hang"
+        ],
+        "reputation": 90,
+        "note": "길손들이 두 장을 번갈아 읽었다. 석쇠 것 앞에 더 오래 섰다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 3〕 두 시의 좋은 줄을 짚어 함께 한 수로 잇게 한다",
+       "effects": {
+        "flag": [
+         "fl_q66_done",
+         "fl_q66_join"
+        ],
+        "reputation": 115,
+        "note": "첫 두 줄은 석쇠, 뒤 두 줄은 생원이었다. 둘이 국밥을 반씩 냈다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 80
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 3
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:scholar:시 내기 좋아하는 홍 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:시 내기 좋아하는 홍 생원",
+        "role_type": "npc",
+        "text": "졌디. 헌데 국밥 한 해 값은 내 책값이오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "석쇠는 내기 날 누각에 오지 못했다."
+   },
+   "codex": "을밀대는 평양 금수산 마루의 누정으로, 대동강과 능라도를 내려다보는 경치로 이름났다.",
+   "reward": {
+    "item": "rec_her_088",
+    "knowledge_xp": {
+     "ye": 45,
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

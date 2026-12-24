@@ -1,0 +1,144 @@
+{
+ "events": [
+  {
+   "id": "ev_her_278",
+   "name": "건너지 못한 궤짝",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_HAENAM",
+     "action": "talk",
+     "who": "npc:traveler:고수 만석",
+     "text": "해남 나루에서 배를 놓친 고수의 사정을 듣는다.",
+     "scene_desc": "바람에 돛배들이 묶여 있다. 북을 멘 젊은이가 빈 지게 옆에서 발을 구른다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_HAENAM",
+      "cast": [
+       "hero",
+       "npc:traveler:고수 만석"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:고수 만석",
+        "role_type": "npc",
+        "text": "궤짝만 먼저 배에 실어 보냈는디, 나는 뒷간 갔다가 배를 놓쳤어라.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "궤짝에 무엇이 들었기에 그리 애가 타는가?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "짐값이 큰 물건입니까? 늦으면 누가 손해를 봅니까?",
+         "eosa": "급한 물건이면 사공에게 사정을 말했어야지. 무엇이 들었소?",
+         "dosa": "뒷간이 사람 팔자를 바꾸는구려. 궤짝엔 뭐가 들었소?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:traveler:고수 만석",
+        "role_type": "npc",
+        "text": "울 어매가 당골이여라. 씻김굿에 쓸 무구요. 보름에 갯골댁 서방 넋을 건져 드려야 한디.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:traveler:고수 만석",
+        "role_type": "npc",
+        "text": "바람 자면 첫 배로 가실 거지라? 먼저 건너거든 벽파진 장승 밑을 봐 주시오. 사공들이 짐을 거기 부려 놓응께.",
+        "emotion": "warm",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_BYEOKPAJIN",
+     "action": "talk",
+     "who": "npc:fisher:갯골댁",
+     "text": "벽파진 장승 아래에서 무구 궤짝을 찾아 갯골댁과 마주한다.",
+     "scene_desc": "장승 발치에 옻칠 벗겨진 궤짝이 놓였다. 흰 수건을 쓴 아낙이 그 곁을 떠나지 않는다.",
+     "effects": {
+      "flag": [
+       "fl_m8a_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "seon": 15
+      },
+      "give": {
+       "gift_oiled_umbrella": 1
+      },
+      "note": "젖은 무구 궤짝을 읍내 당골에게 가져가기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_BYEOKPAJIN",
+      "cast": [
+       "hero",
+       "npc:fisher:갯골댁",
+       "npc:fisher:벽파진 늙은 사공"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:갯골댁",
+        "role_type": "npc",
+        "text": "손대지 마씨요. 이것 없으면 우리 양반이 물속에서 한 해를 더 있어야 혀.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "만석이가 부탁해서 왔소. 궤짝은 성합니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "고수가 보내서 왔습니다. 젖었는지 열어 보지 않아도 되겠습니까?",
+         "eosa": "당골네 아들의 청을 받고 살피러 왔소.",
+         "dosa": "북 치는 총각 심부름이오. 귀신 심부름은 아니니 놀라지 마시오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:벽파진 늙은 사공",
+        "role_type": "npc",
+        "text": "밑바닥에 물이 배었구먼. 넋종이가 떡이 됐겄어. 얼른 읍내 당골한테 져다 주소.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:갯골댁",
+        "role_type": "npc",
+        "text": "그란디 보름이면… 읍내 여자들이 강강술래 뛰는 날 아니오. 남의 흥 난 날에 곡소리를 어찌 낸다요.",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "궤짝은 다음 배를 탄 고수가 직접 져 갔다."
+   },
+   "codex": "벽파진은 진도의 큰 나루로, 뭍과 섬을 오가는 배가 닿던 길목이다.",
+   "reward": {
+    "item": "rec_her_278",
+    "knowledge_xp": {
+     "seon": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

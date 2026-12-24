@@ -1,0 +1,604 @@
+{
+ "events": [
+  {
+   "id": "ev_her_215",
+   "name": "소금 섬에 섞인 모래",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_MUNCHEON",
+     "action": "talk",
+     "who": "npc:farmer:천내 염부 고막금",
+     "text": "문천 초입에서 소금값을 떼인 염부 고막금의 하소연을 듣는다.",
+     "scene_desc": "장승 발치에 소금 섬이 터져 있다. 흰 소금 속에 누런 것이 섞였다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_MUNCHEON",
+      "cast": [
+       "hero",
+       "npc:farmer:천내 염부 고막금"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:천내 염부 고막금",
+        "role_type": "npc",
+        "text": "내가 구운 소금에 모래를 섞었다고 값을 반만 준답네다. 내 평생 모래 섞을 기운이 있으면 불을 더 때갔소.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "섞인 모래가 고르지 않군요. 위쪽에만 몰려 있습니다.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "아래는 멀쩡한데 위만 버렸군요. 넘긴 뒤에 누가 손댄 물건입니다.",
+         "eosa": "굽는 이가 섞었다면 고루 섞였을 것이오. 중간을 의심해야겠소.",
+         "dosa": "모래가 섬 꼭대기에만 소풍을 왔네."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:천내 염부 고막금",
+        "role_type": "npc",
+        "text": "원산포 장사꾼한테 가는 길에 여기 객줏집에서 하룻밤 재웠디요. 도선달 것들이 밤에 드나들었소.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_MUNCHEON",
+     "action": "talk",
+     "who": "npc:farmer:천내 염부 고막금",
+     "text": "터진 섬을 다시 여미고 원산포로 가져갈 증거를 챙긴다.",
+     "scene_desc": "고막금이 모래 섞인 소금 한 줌을 헝겊에 싼다.",
+     "effects": {
+      "flag": [
+       "fl_hs2_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sang": 15
+      },
+      "give": {
+       "mat_jayeom": 1
+      },
+      "note": "모래 섞인 소금을 증거로 챙겼다. 원산포 객주 도선달의 사람들이 의심스럽다."
+     },
+     "dialogue": {
+      "bg": "ND_15_TOWN_MUNCHEON",
+      "cast": [
+       "hero",
+       "npc:farmer:천내 염부 고막금"
+      ],
+      "lines": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이 한 줌과 섬 밑바닥 소금을 나란히 보이면 말이 달라질 겁니다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "이 한 줌과 섬 밑바닥 소금을 나란히 보이면 말이 달라질 겁니다.",
+         "eosa": "이 한 줌과 섬 밑바닥 소금을 나란히 보이면 말이 달라질 겁니다.",
+         "dosa": "이 한 줌과 섬 밑바닥 소금을 나란히 보이면 말이 달라질 겁니다."
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:천내 염부 고막금",
+        "role_type": "npc",
+        "text": "내 몫으로 남긴 구운 소금이우. 길에서 국에라도 치시라요.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "고막금은 반값을 받고 돌아가 그해 겨울 가마에 불을 넣지 못했다."
+   },
+   "codex": "천내의 염전에서 구운 소금은 문천을 거쳐 원산포로 모였다.",
+   "reward": {
+    "item": "rec_her_215",
+    "knowledge_xp": {
+     "sang": 15
+    }
+   }
+  },
+  {
+   "id": "ev_her_260",
+   "name": "원산포의 두 저울",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "req_flag": "fl_hs2_1"
+   },
+   "stages": [
+    {
+     "node": "ND_15_CITY_DEOKWONDOHOBUWONSANPO",
+     "action": "talk",
+     "who": "npc:merchant:원산포 객주 도선달",
+     "text": "원산포 객주 도선달에게 모래 섞인 소금을 내보인다.",
+     "scene_desc": "북어 두름이 처마마다 걸린 포구. 객주 마루에 저울이 두 개다.",
+     "dialogue": {
+      "bg": "ND_15_CITY_DEOKWONDOHOBUWONSANPO",
+      "cast": [
+       "hero",
+       "npc:merchant:원산포 객주 도선달"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:원산포 객주 도선달",
+        "role_type": "npc",
+        "text": "허허, 모래는 바다에서 왔갔지. 바다가 섞은 걸 내게 따지시면 쓰나.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "저울이 왜 두 개입니까?",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "살 때 저울과 팔 때 저울이 다르군요. 장사 그렇게 하면 오래 못 갑니다.",
+         "eosa": "한 점포에 저울이 둘이라. 관의 낙인을 확인하겠소.",
+         "dosa": "저울도 쌍둥이를 낳았소?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:원산포 객주 도선달",
+        "role_type": "npc",
+        "text": "…하나는 손주 장난감이오.",
+        "emotion": "surprised",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_DEOKWONDOHOBUWONSANPO",
+     "action": "minigame",
+     "who": "npc:merchant:원산포 객주 도선달",
+     "text": "두 저울의 눈금 차를 주판으로 따져 떼인 값을 밝힌다.",
+     "scene_desc": "구경꾼이 늘어선다. 고막금의 섬을 두 저울에 번갈아 올린다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한 섬마다 몇 되씩 사라졌는지 세어 보지요.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "한 섬마다 몇 되씩 사라졌는지 세어 보지요.",
+         "eosa": "한 섬마다 몇 되씩 사라졌는지 세어 보지요.",
+         "dosa": "한 섬마다 몇 되씩 사라졌는지 세어 보지요."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:farmer:천내 염부 고막금",
+        "role_type": "npc",
+        "text": "다섯 되! 섬마다 다섯 되씩이면 내 겨울 땔감이 통째로 저 저울 속에 있구만!",
+        "emotion": "angry"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:원산포 객주 도선달",
+        "role_type": "npc",
+        "text": "셈이 틀렸소! 다시 하든가 가든가.",
+        "emotion": "warm"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_DEOKWONDOHOBUWONSANPO",
+     "action": "battle",
+     "who": "enemy:en_salt_smuggler",
+     "text": "장부를 챙겨 달아나려는 객주의 일꾼들을 막는다.",
+     "scene_desc": "뒷문 선창. 소금 배에 궤짝을 싣는 손들이 바쁘다.",
+     "waves": [
+      [
+       "en_salt_smuggler",
+       "en_salt_smuggler"
+      ],
+      [
+       "en_pirate",
+       "en_salt_smuggler"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_salt_smuggler",
+        "role_type": "boss",
+        "text": "장부는 물에 던지면 그만이야. 물은 글을 못 읽거든.",
+        "emotion": "humorous"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_salt_smuggler",
+        "role_type": "boss",
+        "text": "선달이 정평 관평루에서 큰 거래를 한댔어. 올겨울 소금을 통째로 묶는다고.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "선창 널판이 미끄러워 밀렸어. 다시 채비하자.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "선창 널판이 미끄러워 밀렸어. 다시 채비하자.",
+         "eosa": "선창 널판이 미끄러워 밀렸어. 다시 채비하자.",
+         "dosa": "선창 널판이 미끄러워 밀렸어. 다시 채비하자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_DEOKWONDOHOBUWONSANPO",
+     "action": "choice",
+     "who": "npc:farmer:천내 염부 고막금",
+     "text": "객주의 저울과 장부를 어떻게 할지 정한다.",
+     "scene_desc": "고막금이 작은 쪽 저울을 끌어안고 놓지 않는다.",
+     "choices": [
+      {
+       "id": "gong_scale",
+       "text": "〔공 지식 1〕 추를 갈라 납을 덜어 낸 자리를 구경꾼 앞에서 보인다",
+       "effects": {
+        "flag": [
+         "fl_hs2_gong",
+         "fl_hs2_2"
+        ],
+        "reputation": 20,
+        "note": "추 속의 빈 곳이 드러나자 구경꾼들이 저마다 제 떼인 몫을 셈하기 시작했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 30
+        },
+        "give": {
+         "mat_brass": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 1
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "jabi_back",
+       "text": "객주를 몰아세우기 전에 염부들 떼인 몫부터 돌려받는다",
+       "effects": {
+        "flag": [
+         "fl_hs2_back",
+         "fl_hs2_2"
+        ],
+        "reputation": 25,
+        "note": "염부들의 몫부터 받아 냈다. 고막금이 소금 한 자루를 내밀었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "mat_jayeom": 2
+        }
+       }
+      },
+      {
+       "id": "plain",
+       "text": "저울을 봉해 관아에 넘긴다",
+       "effects": {
+        "flag": [
+         "fl_hs2_2"
+        ],
+        "reputation": 25,
+        "note": "저울과 장부를 관에 넘겼다. 도선달은 손주 핑계를 끝까지 댔다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_CITY_DEOKWONDOHOBUWONSANPO",
+      "cast": [
+       "hero",
+       "npc:farmer:천내 염부 고막금"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:천내 염부 고막금",
+        "role_type": "npc",
+        "text": "이놈의 것을 부숴 버리까, 관에 들고 가까?",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "도선달의 저울은 그대로였고 염부들은 다른 포구를 찾아 나섰다."
+   },
+   "codex": "원산포는 동해안의 좋은 항구로 북관 어물과 내륙 물산이 모이던 곳이다.",
+   "reward": {
+    "item": "rec_her_260",
+    "knowledge_xp": {
+     "sang": 25,
+     "gong": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n311",
+   "name": "관평루의 소금 흥정",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "req_flag": "fl_hs2_2"
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_JEONGPYEONGDOHOBUCHISO",
+     "action": "talk",
+     "who": "npc:soldier:정평 문루지기 박억만",
+     "text": "정평 관평루 아래에서 겨울 소금을 묶으려는 흥정 소식을 듣는다.",
+     "scene_desc": "들판을 내려다보는 누각. 문루지기가 소금 수레를 손가락으로 센다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_JEONGPYEONGDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:soldier:정평 문루지기 박억만"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:정평 문루지기 박억만",
+        "role_type": "npc",
+        "text": "수레 열일곱. 김장철에 저게 다 곳간으로 들어가면 배추가 울갔디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:정평 문루지기 박억만",
+        "role_type": "npc",
+        "text": "곳간 주인이 도선달 사촌이오. 사촌이 참 부지런해.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "값이 오르기 전에 소금이 장에 풀려야겠군요.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "값이 오르기 전에 소금이 장에 풀려야겠군요.",
+         "eosa": "값이 오르기 전에 소금이 장에 풀려야겠군요.",
+         "dosa": "값이 오르기 전에 소금이 장에 풀려야겠군요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_JEONGPYEONGDOHOBUCHISO",
+     "action": "minigame",
+     "who": "npc:farmer:천내 염부 고막금",
+     "text": "염부들의 소금을 제값에 직접 팔 수 있도록 장 여는 날짜를 맞춘다.",
+     "scene_desc": "누각 마루에 장날과 물때, 김장 날이 적힌 쪽지들이 깔린다.",
+     "minigame": "mg_history_timeline",
+     "minigame_dialogue": {
+      "on_success": [
+       {
+        "who": "npc:farmer:천내 염부 고막금",
+        "role_type": "npc",
+        "text": "됐소! 김장 이틀 전 장에 우리 소금이 먼저 깔리갔소.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:천내 염부 고막금",
+        "role_type": "npc",
+        "text": "그날은 물때가 아니디. 다시 놓아 보시라요.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TOWN_JEONGPYEONGDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:천내 염부 고막금"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:천내 염부 고막금",
+        "role_type": "npc",
+        "text": "장날이 하루만 늦어도 곳간 놈들이 먼저 팔아 먹소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_JEONGPYEONGDOHOBUCHISO",
+     "action": "choice",
+     "who": "npc:farmer:천내 염부 고막금",
+     "text": "염부들의 직접 장을 어떻게 꾸릴지 정한다.",
+     "scene_desc": "누각 아래에 염부 여남은 명이 섬을 내려놓는다.",
+     "choices": [
+      {
+       "id": "sang_share",
+       "text": "〔상 지식 2〕 섬마다 구운 이 표를 달고, 판 값은 그날로 나누는 장부를 짜 준다",
+       "effects": {
+        "flag": [
+         "fl_hs2_ledger",
+         "fl_hs2_3"
+        ],
+        "reputation": 35,
+        "note": "표 달린 소금은 반나절에 다 팔렸다. 염부들이 첫 이문으로 나전 함을 사 왔다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "sang": 45
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "nong_kimchi",
+       "text": "〔농 지식 2〕 소금을 적게 쓰고도 무르지 않는 김장법을 아낙들에게 알려 준다",
+       "effects": {
+        "flag": [
+         "fl_hs2_kimchi",
+         "fl_hs2_3"
+        ],
+        "reputation": 35,
+        "note": "올겨울 정평 김치는 싱거워도 아삭하다는 소문이 났다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "nong": 45
+        },
+        "give": {
+         "food_honey": 2
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 2
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "plain",
+       "text": "저울 하나를 마을 공용으로 걸어 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_hs2_3"
+        ],
+        "reputation": 25,
+        "note": "문루 기둥에 공용 저울이 걸렸다. 억만이 저울지기를 겸하게 됐다며 투덜거렸다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_TOWN_JEONGPYEONGDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:천내 염부 고막금"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:천내 염부 고막금",
+        "role_type": "npc",
+        "text": "우리는 굽기만 해 봤디 팔아 보디는 않았소. 한 말씀 하시라요.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "팔 때 속지 않는 법 하나는 정해 두고 갑시다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "팔 때 속지 않는 법 하나는 정해 두고 갑시다.",
+         "eosa": "팔 때 속지 않는 법 하나는 정해 두고 갑시다.",
+         "dosa": "팔 때 속지 않는 법 하나는 정해 두고 갑시다."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "곳간의 소금은 값이 두 배가 된 뒤에야 풀렸다."
+   },
+   "codex": "정평의 누각은 들과 길을 내려다보던 자리다. 오가는 짐수레가 한눈에 들어왔다.",
+   "reward": {
+    "item": "rec_her_n311",
+    "knowledge_xp": {
+     "sang": 25,
+     "nong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

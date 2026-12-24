@@ -1,0 +1,1015 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n437",
+   "name": "답장 없는 장계",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_ONSEONG",
+     "action": "talk",
+     "who": "npc:soldier:온성 전령 길막쇠",
+     "text": "온성에서 전령 길막쇠의 사정을 듣는다.",
+     "scene_desc": "동헌 앞. 전령이 발싸개를 갈며 투덜댄다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_ONSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:온성 전령 길막쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:온성 전령 길막쇠",
+        "role_type": "npc",
+        "text": "수구진 초소에 사흘째 소식이 없소. 강이 얼면 저쪽에서 걸어 건너오는데.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "마지막 소식은 무엇이었습니까?",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "마지막 소식은 무엇이었습니까?",
+         "eosa": "마지막 소식은 무엇이었습니까?",
+         "dosa": "마지막 소식은 무엇이었습니까?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:온성 전령 길막쇠",
+        "role_type": "npc",
+        "text": "‘별이 이상하다’. 그게 다요. 내가 별을 알아야 말이디.",
+        "emotion": "humorous",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_ONSEONGGWANADONGHEONHYEONPANMITOKIN",
+     "action": "talk",
+     "who": "npc:soldier:온성 전령 길막쇠",
+     "text": "동헌의 옥인이 찍힌 마지막 장계를 확인한다.",
+     "scene_desc": "현판 아래 문갑. 얇은 장계 한 장.",
+     "effects": {
+      "flag": [
+       "fl_h4_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sa": 15
+      },
+      "give": {
+       "item_torch": 1
+      },
+      "note": "수구진의 마지막 장계에서 일곱 점 표시를 찾았다."
+     },
+     "dialogue": {
+      "bg": "ND_16_SCENIC_ONSEONGGWANADONGHEONHYEONPANMITOKIN",
+      "cast": [
+       "hero"
+      ],
+      "lines": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "도장 옆에 일곱 점을 찍어 놓았군요. 산신각 칠성도를 가리키는 것 같습니다.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "도장 옆에 일곱 점을 찍어 놓았군요. 산신각 칠성도를 가리키는 것 같습니다.",
+         "eosa": "도장 옆에 일곱 점을 찍어 놓았군요. 산신각 칠성도를 가리키는 것 같습니다.",
+         "dosa": "도장 옆에 일곱 점을 찍어 놓았군요. 산신각 칠성도를 가리키는 것 같습니다."
+        },
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "장계는 묵은 서류 밑에 깔렸다."
+   },
+   "codex": "동헌의 현판과 관인은 고을 행정의 자취다.",
+   "reward": {
+    "item": "eq_her_n437",
+    "knowledge_xp": {
+     "sa": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n440",
+   "name": "바위의 일곱 별",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h4_1"
+   },
+   "stages": [
+    {
+     "node": "ND_16_SEOWON_ONSEONGSANSINGAKMAAECHILSEONGDO",
+     "action": "talk",
+     "who": "npc:soldier:온성 전령 길막쇠",
+     "text": "산신각 마애칠성도에서 일곱 점의 뜻을 읽는다.",
+     "scene_desc": "바위에 새긴 별들. 그중 하나에만 새 숯 자국이 있다.",
+     "dialogue": {
+      "bg": "ND_16_SEOWON_ONSEONGSANSINGAKMAAECHILSEONGDO",
+      "cast": [
+       "hero",
+       "npc:soldier:온성 전령 길막쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:온성 전령 길막쇠",
+        "role_type": "npc",
+        "text": "여섯째 별에 누가 검정을 칠했디. 여섯째면… 종성 호국사 쪽이오.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "초소 사람이 눈에 안 띄게 길을 남긴 모양입니다.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "초소 사람이 눈에 안 띄게 길을 남긴 모양입니다.",
+         "eosa": "초소 사람이 눈에 안 띄게 길을 남긴 모양입니다.",
+         "dosa": "초소 사람이 눈에 안 띄게 길을 남긴 모양입니다."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SEOWON_ONSEONGSANSINGAKMAAECHILSEONGDO",
+     "action": "talk",
+     "who": "npc:soldier:온성 전령 길막쇠",
+     "text": "호국사로 향할 채비를 한다.",
+     "scene_desc": "해가 짧아진다.",
+     "effects": {
+      "flag": [
+       "fl_h4_2"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "seon": 15
+      },
+      "give": {
+       "gift_misori": 1
+      },
+      "note": "칠성도의 여섯째 별이 종성 호국사를 가리켰다."
+     },
+     "dialogue": {
+      "bg": "ND_16_SEOWON_ONSEONGSANSINGAKMAAECHILSEONGDO",
+      "cast": [
+       "hero",
+       "npc:soldier:온성 전령 길막쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:온성 전령 길막쇠",
+        "role_type": "npc",
+        "text": "내 짚신은 다 닳았소. 댁이 먼저 가시라, 여벌은 드리리다.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "숯 자국은 눈비에 씻겼다."
+   },
+   "codex": "마애칠성도는 북두의 별에 무사를 빌던 자취다.",
+   "reward": {
+    "item": "eq_her_n440",
+    "knowledge_xp": {
+     "seon": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n442",
+   "name": "부처 발치의 쪽지",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h4_2"
+   },
+   "stages": [
+    {
+     "node": "ND_16_STUPA_JONGSEONGHOGUKSACHALGEUMDONGYEORAEIPSANG",
+     "action": "talk",
+     "who": "npc:monk:호국사 노승 혜산",
+     "text": "호국사 노승에게 맡겨진 쪽지를 받는다.",
+     "scene_desc": "작은 금동불 앞. 노승이 귀가 어두워 손나팔을 만든다.",
+     "dialogue": {
+      "bg": "ND_16_STUPA_JONGSEONGHOGUKSACHALGEUMDONGYEORAEIPSANG",
+      "cast": [
+       "hero",
+       "npc:monk:호국사 노승 혜산"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:호국사 노승 혜산",
+        "role_type": "npc",
+        "text": "뭐라? 국수? 아, 수구진! 그 젊은이가 다녀갔디.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:호국사 노승 혜산",
+        "role_type": "npc",
+        "text": "강 건너 말 장수와 말을 섞었다가 첩자로 몰릴까 숨었다 하오.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숨은 까닭이 있었군요. 어디로 갔습니까?",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "숨은 까닭이 있었군요. 어디로 갔습니까?",
+         "eosa": "숨은 까닭이 있었군요. 어디로 갔습니까?",
+         "dosa": "숨은 까닭이 있었군요. 어디로 갔습니까?"
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_STUPA_JONGSEONGHOGUKSACHALGEUMDONGYEORAEIPSANG",
+     "action": "talk",
+     "who": "npc:monk:호국사 노승 혜산",
+     "text": "쪽지의 내용을 확인한다.",
+     "scene_desc": "향 연기 사이로 접힌 종이.",
+     "effects": {
+      "flag": [
+       "fl_h4_3"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "bul": 15
+      },
+      "give": {
+       "gift_incense_pouch": 1
+      },
+      "note": "수구진 군졸이 첩자로 몰릴까 숨었다는 것을 알았다. 종성 장승에서 만나자고 한다."
+     },
+     "dialogue": {
+      "bg": "ND_16_STUPA_JONGSEONGHOGUKSACHALGEUMDONGYEORAEIPSANG",
+      "cast": [
+       "hero",
+       "npc:monk:호국사 노승 혜산"
+      ],
+      "lines": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "‘얼음이 잡히기 전 종성 장승에서.’ 서둘러야겠습니다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "‘얼음이 잡히기 전 종성 장승에서.’ 서둘러야겠습니다.",
+         "eosa": "‘얼음이 잡히기 전 종성 장승에서.’ 서둘러야겠습니다.",
+         "dosa": "‘얼음이 잡히기 전 종성 장승에서.’ 서둘러야겠습니다."
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:호국사 노승 혜산",
+        "role_type": "npc",
+        "text": "가는 길에 향이나 품고 가시라.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "노승은 쪽지를 불쏘시개로 썼다."
+   },
+   "codex": "국경의 사찰은 군사와 백성이 함께 무사를 빌던 곳이다.",
+   "reward": {
+    "item": "eq_her_n442",
+    "knowledge_xp": {
+     "bul": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_218",
+   "name": "장승 아래 두 사람",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h4_3"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_JONGSEONG",
+     "action": "talk",
+     "who": "npc:merchant:강 건너 말 장수 아두",
+     "text": "종성 어귀에서 강 건너 말 장수 아두를 만난다.",
+     "scene_desc": "두만강 굽이. 털모자를 쓴 사내가 말고삐를 쥐고 섰다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_JONGSEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:강 건너 말 장수 아두",
+       "npc:soldier:온성 전령 길막쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:강 건너 말 장수 아두",
+        "role_type": "npc",
+        "text": "당신네 군졸, 내 천막에서 죽 먹는다. 안 죽었다. 많이 먹는다.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:강 건너 말 장수 아두",
+        "role_type": "npc",
+        "text": "우리 쪽 젊은 것들이 얼음 얼면 건너온다. 곡식 없다. 나는 싸움 싫다. 말 못 판다.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:온성 전령 길막쇠",
+        "role_type": "npc",
+        "text": "저 말을 어찌 믿소? 초소를 늘려야 하오.",
+        "emotion": "angry",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:온성 전령 길막쇠",
+        "role_type": "npc",
+        "text": "죽 먹였다는 말로 창을 내리면 내가 먼저 첩자 소리를 듣소.",
+        "emotion": "serious",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:merchant:강 건너 말 장수 아두",
+        "role_type": "npc",
+        "text": "너 창 무겁다. 내려라. 팔 아프다.",
+        "emotion": "humorous",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "우선 그 군졸이 제 발로 돌아올 수 있게 하는 것부터 생각합시다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "말 한 필 팔 때도 상대 사정부터 듣습니다. 죽 값이 진짜인지 보지요.",
+         "eosa": "첩자인지 아닌지는 본인 입으로 들어야 하오.",
+         "dosa": "죽 잘 얻어먹는 첩자라, 그런 벼슬이면 나도 하겠네."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_JONGSEONG",
+     "action": "choice",
+     "who": "npc:merchant:강 건너 말 장수 아두",
+     "text": "두 사람 앞에서 길을 정한다.",
+     "scene_desc": "강가에 살얼음이 잡히기 시작한다.",
+     "choices": [
+      {
+       "id": "talk",
+       "text": "아두를 통해 곡식과 말을 바꾸는 말을 먼저 건네 보자고 한다",
+       "effects": {
+        "flag": [
+         "fl_h4_a",
+         "fl_h4_4"
+        ],
+        "reputation": 25,
+        "note": "강 건너와 말을 트기로 했다. 막쇠는 창을 놓지 않았다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "guard",
+       "text": "말은 듣되 초소의 번부터 곱절로 늘리자고 한다",
+       "effects": {
+        "flag": [
+         "fl_h4_b",
+         "fl_h4_4"
+        ],
+        "reputation": 25,
+        "note": "경계를 먼저 늘리기로 했다. 아두는 어깨를 으쓱했다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 1〕 말 한 필에 곡식 몇 섬인지 값부터 세워, 뺏는 것보다 바꾸는 게 싸다는 셈을 보인다",
+       "effects": {
+        "flag": [
+         "fl_h4_a",
+         "fl_h4_4"
+        ],
+        "reputation": 25,
+        "note": "아두가 셈에 고개를 크게 끄덕였다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "sang": 30
+        },
+        "give": {
+         "mat_straw_rope": 2
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 1
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TOWN_JONGSEONG",
+      "cast": [
+       "hero"
+      ],
+      "lines": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "얼음이 두꺼워지기 전에 정해야 합니다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "얼음이 두꺼워지기 전에 정해야 합니다.",
+         "eosa": "얼음이 두꺼워지기 전에 정해야 합니다.",
+         "dosa": "얼음이 두꺼워지기 전에 정해야 합니다."
+        },
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "두 사람은 한참 노려보다 각자 돌아갔다."
+   },
+   "codex": "종성은 6진의 하나로 강 굽이를 지키던 고을이다.",
+   "reward": {
+    "item": "rec_her_218",
+    "knowledge_xp": {
+     "sa": 10,
+     "sang": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n428",
+   "name": "인장 없는 통행",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h4_4"
+   },
+   "stages": [
+    {
+     "node": "ND_16_SCENIC_JONGSEONGSUJINGWANCHEOKGYEONGINJANG",
+     "action": "talk",
+     "who": "npc:soldier:수구진 초장 현덕수",
+     "text": "수진관에서 돌아온 초장 현덕수에게 사정을 듣는다.",
+     "scene_desc": "척경인장이 놓인 상. 초장이 죽 살이 올라 있다.",
+     "dialogue": {
+      "bg": "ND_16_SCENIC_JONGSEONGSUJINGWANCHEOKGYEONGINJANG",
+      "cast": [
+       "hero",
+       "npc:soldier:수구진 초장 현덕수"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:수구진 초장 현덕수",
+        "role_type": "npc",
+        "text": "죽을 세 끼 얻어먹고 첩자가 안 됐다고 누가 믿갔소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:수구진 초장 현덕수",
+        "role_type": "npc",
+        "text": "건너와 흥정하려면 표가 있어야 하디. 인장 찍은 표.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_h4_a"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:수구진 초장 현덕수",
+        "role_type": "npc",
+        "text": "번을 늘리려면 병력을 옮기는 표가 있어야 하디. 인장 찍은 표.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_h4_b"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "먼저 첩자 누명부터 벗겨야겠습니다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "먼저 첩자 누명부터 벗겨야겠습니다.",
+         "eosa": "먼저 첩자 누명부터 벗겨야겠습니다.",
+         "dosa": "먼저 첩자 누명부터 벗겨야겠습니다."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_JONGSEONGSUJINGWANCHEOKGYEONGINJANG",
+     "action": "minigame",
+     "who": "npc:soldier:수구진 초장 현덕수",
+     "text": "초장의 사흘 행적을 차례로 맞춰 누명을 벗긴다.",
+     "scene_desc": "장계, 쪽지, 숯 자국이 상 위에 놓인다.",
+     "minigame": "mg_history_timeline",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "npc:soldier:수구진 초장 현덕수",
+        "role_type": "npc",
+        "text": "별, 절, 장승. 차례가 맞으면 도망이 아니라 연락이디.",
+        "emotion": "serious"
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:soldier:온성 전령 길막쇠",
+        "role_type": "npc",
+        "text": "맞구만. 도망치는 놈이 장계에 별을 찍갔소?",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:수구진 초장 현덕수",
+        "role_type": "npc",
+        "text": "그날 난 이미 죽 먹고 있었소. 다시.",
+        "emotion": "humorous"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_JONGSEONGSUJINGWANCHEOKGYEONGINJANG",
+     "action": "choice",
+     "who": "npc:soldier:수구진 초장 현덕수",
+     "text": "표에 무엇을 적을지 정한다.",
+     "scene_desc": "인주 뚜껑이 열린다.",
+     "choices": [
+      {
+       "id": "yu",
+       "text": "〔유 지식 2〕 오고 갈 날과 곳, 지닐 수 있는 물건을 조목으로 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_h4_rule",
+         "fl_h4_5"
+        ],
+        "reputation": 30,
+        "note": "조목 다섯 줄의 표가 만들어졌다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "yu": 45
+        },
+        "give": {
+         "mat_songyeon": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "trust",
+       "text": "초장의 보증을 이름 석 자로 적고 책임지게 한다",
+       "effects": {
+        "flag": [
+         "fl_h4_vouch",
+         "fl_h4_5"
+        ],
+        "reputation": 30,
+        "note": "현덕수가 제 이름을 걸었다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "plain",
+       "text": "날짜만 적고 나머지는 형편에 맡긴다",
+       "effects": {
+        "flag": [
+         "fl_h4_5"
+        ],
+        "reputation": 20,
+        "note": "표는 짧고 빨랐다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SCENIC_JONGSEONGSUJINGWANCHEOKGYEONGINJANG",
+      "cast": [
+       "hero",
+       "npc:soldier:수구진 초장 현덕수"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:수구진 초장 현덕수",
+        "role_type": "npc",
+        "text": "인장은 여기 있소. 헛것을 적고 찍으면 내 목이 두 번 달아나디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "초장은 첩자 혐의를 벗지 못하고 번에서 빠졌다."
+   },
+   "codex": "수진관의 인장은 넓힌 변경을 다스리던 관의 자취다.",
+   "reward": {
+    "item": "eq_her_n428",
+    "knowledge_xp": {
+     "sa": 15,
+     "yu": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n427",
+   "name": "얼음이 잡힌 밤",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h4_5"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_ONSEONG",
+     "action": "talk",
+     "who": "npc:soldier:온성 전령 길막쇠",
+     "text": "강이 얼었다는 급보를 받는다.",
+     "scene_desc": "막쇠가 눈썹에 성에를 달고 뛰어든다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_ONSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:온성 전령 길막쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:온성 전령 길막쇠",
+        "role_type": "npc",
+        "text": "얼었소! 사람 무게를 견디오. 내가 밟아 봤디… 한 번 빠지고.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:온성 전령 길막쇠",
+        "role_type": "npc",
+        "text": "아두 영감이 새벽에 혼자 건너와서 일러 주었소. 제 조카 놈이 앞장선다고.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "일러 준 사람 얼굴을 보아서라도 크게 번지지 않게 막아야겠습니다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "일러 준 사람 얼굴을 보아서라도 크게 번지지 않게 막아야겠습니다.",
+         "eosa": "일러 준 사람 얼굴을 보아서라도 크게 번지지 않게 막아야겠습니다.",
+         "dosa": "일러 준 사람 얼굴을 보아서라도 크게 번지지 않게 막아야겠습니다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_ONSEONGDUMANGANGSUGUJINCHOSO",
+     "action": "battle",
+     "who": "enemy:en_jurchen_rider",
+     "text": "약속을 깨고 건너온 패를 초소에서 막는다.",
+     "scene_desc": "달빛이 얼음에 번뜩인다.",
+     "waves": [
+      [
+       "en_majeok",
+       "en_wolf_black"
+      ],
+      [
+       "en_majeok",
+       "en_jurchen_rider"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_jurchen_rider",
+        "role_type": "boss",
+        "text": "아두 영감 말은 배부른 자의 말이다!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:merchant:강 건너 말 장수 아두",
+        "role_type": "npc",
+        "text": "저 놈 내 조카다. 때려라. 많이 때려라.",
+        "emotion": "serious"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "얼음 위에서는 발이 미끄러져. 둑으로 물러났다 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "얼음 위에서는 발이 미끄러져. 둑으로 물러났다 다시.",
+         "eosa": "얼음 위에서는 발이 미끄러져. 둑으로 물러났다 다시.",
+         "dosa": "얼음 위에서는 발이 미끄러져. 둑으로 물러났다 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_ONSEONGDUMANGANGSUGUJINCHOSO",
+     "action": "minigame",
+     "who": "npc:soldier:수구진 초장 현덕수",
+     "text": "초소의 봉수 구멍 바람을 맞춰 불을 살린다.",
+     "scene_desc": "젖은 섶이 연기만 낸다.",
+     "minigame": "mg_janggyeong_vent",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "npc:soldier:수구진 초장 현덕수",
+        "role_type": "npc",
+        "text": "불이 살아야 온성에서 알디.",
+        "emotion": "serious"
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:soldier:수구진 초장 현덕수",
+        "role_type": "npc",
+        "text": "붙었소! 저 고을에서도 올리오!",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:수구진 초장 현덕수",
+        "role_type": "npc",
+        "text": "연기가 내 코로만 오오. 다시.",
+        "emotion": "humorous"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_ONSEONGDUMANGANGSUGUJINCHOSO",
+     "action": "deliver",
+     "who": "npc:soldier:수구진 초장 현덕수",
+     "text": "밤을 새울 초소에 관솔 횃불을 채운다.",
+     "scene_desc": "횃불꽂이가 비어 있다.",
+     "item": "item_torch",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "횃불 셋입니다. 강 쪽에 두 개, 뒤에 하나.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "횃불 셋입니다. 강 쪽에 두 개, 뒤에 하나.",
+         "eosa": "횃불 셋입니다. 강 쪽에 두 개, 뒤에 하나.",
+         "dosa": "횃불 셋입니다. 강 쪽에 두 개, 뒤에 하나."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:온성 전령 길막쇠",
+        "role_type": "npc",
+        "text": "이제 별 말고 횃불로 말하갔소.",
+        "emotion": "warm"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_ONSEONGDUMANGANGSUGUJINCHOSO",
+     "action": "choice",
+     "who": "npc:soldier:수구진 초장 현덕수",
+     "text": "붙잡힌 이들과 강 건너의 앞일을 정한다.",
+     "scene_desc": "새벽, 붙잡힌 청년들이 떨고 있다.",
+     "choices": [
+      {
+       "id": "trade",
+       "text": "죽을 먹여 보내고 봄부터 낮 흥정을 열게 한다",
+       "effects": {
+        "flag": [
+         "fl_h4_market",
+         "fl_h4_6"
+        ],
+        "reputation": 45,
+        "note": "죽 솥이 걸렸다. 아두가 질긴 고삐 줄을 두고 갔다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "mat_straw_rope": 3
+        }
+       },
+       "req": {
+        "flag": "fl_h4_a"
+       }
+      },
+      {
+       "id": "post",
+       "text": "붙잡은 이를 볼모로 두고 겨울 번을 단단히 짜게 한다",
+       "effects": {
+        "flag": [
+         "fl_h4_post",
+         "fl_h4_6"
+        ],
+        "reputation": 45,
+        "note": "겨울이 조용히 지났다. 초장이 상으로 받은 노리개를 건넸다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "flag": "fl_h4_b"
+       }
+      },
+      {
+       "id": "value",
+       "text": "〔탐구 성향 3〕 왜 강 건너에 곡식이 끊겼는지 캐물어 장계에 함께 올린다",
+       "effects": {
+        "flag": [
+         "fl_h4_why",
+         "fl_h4_6"
+        ],
+        "reputation": 50,
+        "note": "저쪽의 흉년이 처음으로 장계에 올랐다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 45
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "value": {
+         "tamgu": 3
+        }
+       }
+      },
+      {
+       "id": "plain",
+       "text": "초장의 처분에 맡긴다",
+       "effects": {
+        "flag": [
+         "fl_h4_6"
+        ],
+        "reputation": 30,
+        "note": "초장은 죽을 먹이고 묶었다. 순서가 중요하다고 했다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SCENIC_ONSEONGDUMANGANGSUGUJINCHOSO",
+      "cast": [
+       "hero",
+       "npc:merchant:강 건너 말 장수 아두"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:강 건너 말 장수 아두",
+        "role_type": "npc",
+        "text": "배고파서 왔다. 나쁜 놈이고 내 조카다. 둘 다다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "초소의 불은 끝내 오르지 않았고 마을 두 곳이 털렸다."
+   },
+   "codex": "두만강 가 초소는 강이 어는 겨울에 가장 긴장했다.",
+   "reward": {
+    "item": "rec_her_n427",
+    "knowledge_xp": {
+     "sa": 20,
+     "sang": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

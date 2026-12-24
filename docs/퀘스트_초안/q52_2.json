@@ -1,0 +1,368 @@
+{
+ "events": [
+  {
+   "id": "ev_her_129",
+   "name": "마주 보는 두 고기",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "req_flag": "fl_q52_1"
+   },
+   "stages": [
+    {
+     "node": "ND_10_STATION_HWANGSANYEOK",
+     "action": "talk",
+     "who": "npc:artisan:단청장 덕수",
+     "text": "황산역에서 안료 보따리를 진 단청장을 만난다.",
+     "scene_desc": "사내의 손톱마다 빛깔이 다르다.",
+     "dialogue": {
+      "bg": "ND_10_STATION_HWANGSANYEOK",
+      "cast": [
+       "hero",
+       "npc:artisan:단청장 덕수",
+       "npc:child_girl:거북 노래 하는 수련"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:단청장 덕수",
+        "role_type": "npc",
+        "text": "수로왕릉 정문의 물고기 두 마리를 새로 올려야 하는데, 눈이 어데를 보는지 사람마다 말이 달라.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "아재, 이 어른이 옛말은 옛말대로 두라 캤심더.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q52_old"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "아재, 물고기한테도 새 줄 하나 지어 줄까예? 나 잘합니더.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q52_new"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "아재, 물고기도 다 같이 밟고 노래하면 나올 낍니더.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q52_round"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "아재, 이 어른 걸음 박자 가르쳐 줬어예. 셋에 한 마디!",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q52_step"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "옛 흔적부터 살펴봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "칠 값과 품삯은 정해졌습니까?",
+         "eosa": "능의 것은 함부로 고치면 안 되오.",
+         "dosa": "물고기 눈치를 봐야겠구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_GIMHAE",
+     "action": "talk",
+     "who": "npc:artisan:단청장 덕수",
+     "text": "덕수를 따라 김해 수로왕릉 정문 앞에 선다.",
+     "scene_desc": "바랜 문짝에 물고기 두 마리의 윤곽만 흐릿하다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_GIMHAE",
+      "cast": [
+       "hero",
+       "npc:artisan:단청장 덕수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:단청장 덕수",
+        "role_type": "npc",
+        "text": "옛 물고기는 비늘이 다 지워졌고, 내 스승이 그린 본은 눈이 서로를 보고.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:단청장 덕수",
+        "role_type": "npc",
+        "text": "동네 어른들은 밖을 지켜야 하니 바깥을 본다 카고.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바랜 선을 떠서 확인합시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두 벌 그려서 견줘 봅시다.",
+         "eosa": "기록이 있는 대로 따라야 하오.",
+         "dosa": "물고기 본인께 여쭙기는 어렵겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_GIMHAE",
+     "action": "deliver",
+     "who": "npc:artisan:단청장 덕수",
+     "text": "바랜 선을 비추어 뜰 기름종이를 마련한다.",
+     "scene_desc": "해가 기울면 선이 더 잘 보인다.",
+     "item": "mat_oil_paper",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "기름종이를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "비침 좋은 것으로 골랐습니다.",
+         "eosa": "문에 상하지 않게 대시오.",
+         "dosa": "물고기 그물 대신이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:단청장 덕수",
+        "role_type": "npc",
+        "text": "좋다. 잡고 있어라.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_TOWN_GIMHAE",
+      "cast": [
+       "hero",
+       "npc:artisan:단청장 덕수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:단청장 덕수",
+        "role_type": "npc",
+        "text": "비치는 걸로 석 장.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_GIMHAE",
+     "action": "minigame",
+     "who": "npc:artisan:단청장 덕수",
+     "text": "떠낸 선 조각을 맞춰 옛 모습을 되살린다.",
+     "scene_desc": "종이 조각이 마루에 흩어진다.",
+     "minigame": "mg_hanji_sliding",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조각을 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 장도 버리지 않겠소.",
+         "eosa": "있는 선만 잇겠소.",
+         "dosa": "물고기가 가고 싶은 데로 두리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "선이 이어지고 두 마리가 다시 마주 선다. 덕수가 한참 말이 없다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:단청장 덕수",
+        "role_type": "npc",
+        "text": "꼬리가 머리에 붙었다. 다시.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_TOWN_GIMHAE",
+      "cast": [
+       "hero",
+       "npc:artisan:단청장 덕수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:단청장 덕수",
+        "role_type": "npc",
+        "text": "지느러미 하나라도 거꾸로 가면 헤엄을 못 친다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_GIMHAE",
+     "action": "choice",
+     "who": "npc:artisan:단청장 덕수",
+     "text": "새 물고기를 어떻게 올릴지 정한다.",
+     "scene_desc": "붓에 첫 빛깔이 올라간다.",
+     "choices": [
+      {
+       "id": "trace",
+       "text": "바랜 선에 남은 대로 그리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q52_2",
+         "fl_q52_trace"
+        ],
+        "reputation": 95,
+        "note": "마주 선 두 마리가 곁눈질하듯 문밖을 본다. 참봉이 옳다 했다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "master",
+       "text": "스승의 본대로 그리되 그 사정을 적어 둔다",
+       "effects": {
+        "flag": [
+         "fl_q52_2",
+         "fl_q52_teacher"
+        ],
+        "reputation": 95,
+        "note": "덕수는 끝에 스승 이름을 적고 한참 앉아 있었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "own",
+       "text": "덕수가 본 대로 제 눈을 넣어 그리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q52_2",
+         "fl_q52_own"
+        ],
+        "reputation": 90,
+        "note": "덕수의 물고기는 눈이 둥글었다. 아이가 거북이 눈 같다고 했다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 남은 안료 알갱이를 살펴 옛 빛깔의 차례를 가려 낸다",
+       "effects": {
+        "flag": [
+         "fl_q52_2",
+         "fl_q52_color"
+        ],
+        "reputation": 115,
+        "note": "붉음 밑에 푸름이 있었다. 그 차례로 올리니 비늘이 살아났다. 눈은 뜬 선대로 밖을 보게 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 70
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_TOWN_GIMHAE",
+      "cast": [
+       "hero",
+       "npc:artisan:단청장 덕수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:단청장 덕수",
+        "role_type": "npc",
+        "text": "스승 본은 서로를 보고, 뜬 선은 밖을 흘끔 본다. 나는 누구 말을 따르노.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "문짝은 바랜 채 장마를 맞았다."
+   },
+   "codex": "김해 수로왕릉 정문에는 물고기 두 마리를 마주 새긴 문양이 있다.",
+   "reward": {
+    "item": "eq_her_129",
+    "knowledge_xp": {
+     "gong": 35,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

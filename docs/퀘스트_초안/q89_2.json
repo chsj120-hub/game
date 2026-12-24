@@ -1,0 +1,348 @@
+{
+ "events": [
+  {
+   "id": "ev_her_269",
+   "name": "나한전으로 드는 바람",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_q89_1"
+   },
+   "stages": [
+    {
+     "node": "ND_16_SCENIC_CHILBOSAN",
+     "action": "talk",
+     "who": "npc:monk:개심사 주지",
+     "text": "칠보산 골에서 널감을 살피는 주지를 만난다.",
+     "scene_desc": "주지가 나무를 손뼘으로 잰다.",
+     "dialogue": {
+      "bg": "ND_16_SCENIC_CHILBOSAN",
+      "cast": [
+       "hero",
+       "npc:monk:개심사 주지"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:개심사 주지",
+        "role_type": "npc",
+        "text": "불을 켜 놓으면 자꾸 꺼지오. 나한전 뒷문이 틀어져 바람이 마당을 쓸고 가오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:개심사 주지",
+        "role_type": "npc",
+        "text": "그 아이가 이제 불 켜는 데는 선수요. 켜면 꺼져서 울상이지만.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q89_boy"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:monk:개심사 주지",
+        "role_type": "npc",
+        "text": "보살이 일어났소. 일어나자마자 석등부터 보았지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q89_rest"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:monk:개심사 주지",
+        "role_type": "npc",
+        "text": "내 눈썹은 다시 났소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q89_monks"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:monk:개심사 주지",
+        "role_type": "npc",
+        "text": "보살이 요새 아이 마음이 켠다 하며 구경만 하오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q89_heart"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "문을 함께 고치겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "목수 품값이 만만치 않지요.",
+         "eosa": "절의 전각을 상한 채 둘 수 없소.",
+         "dosa": "바람도 참배를 오나 보오."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TEMPLE_GAESIMSA",
+     "action": "talk",
+     "who": "npc:monk:개심사 주지",
+     "text": "개심사 나한전에서 틀어진 문을 살핀다.",
+     "scene_desc": "작은 나한상들이 줄지어 앉아 찬 바람을 맞는다.",
+     "dialogue": {
+      "bg": "ND_16_TEMPLE_GAESIMSA",
+      "cast": [
+       "hero",
+       "npc:monk:개심사 주지"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:개심사 주지",
+        "role_type": "npc",
+        "text": "신라 때 연 절이라 전하오. 기둥 하나 갈 때도 조심스럽소.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TEMPLE_GAESIMSA",
+     "action": "deliver",
+     "who": "npc:monk:개심사 주지",
+     "text": "문틀을 새로 짤 나무를 마련한다.",
+     "scene_desc": "문설주가 벌어져 있다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "잘 마른 것으로 골랐소.",
+         "eosa": "옛 결을 따라 짭시다.",
+         "dosa": "문에게 새 다리요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:개심사 주지",
+        "role_type": "npc",
+        "text": "고맙소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TEMPLE_GAESIMSA",
+      "cast": [
+       "hero",
+       "npc:monk:개심사 주지"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:개심사 주지",
+        "role_type": "npc",
+        "text": "널 석 짐이면 되겠소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TEMPLE_GAESIMSA",
+     "action": "minigame",
+     "who": "npc:monk:개심사 주지",
+     "text": "향 연기를 피워 바람이 드는 길을 찾는다.",
+     "scene_desc": "문을 고치기 전에 바람길부터 알아야 한다.",
+     "minigame": "mg_janggyeong_vent",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바람길을 찾아보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "틈 하나도 놓치지 않겠소.",
+         "eosa": "차근차근 살피겠소.",
+         "dosa": "바람아, 어디로 드느냐."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "뒷문 틈에서 마당까지 연기가 한 줄로 눕는다. 그 끝에 석등이 섰다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:개심사 주지",
+        "role_type": "npc",
+        "text": "연기가 흩어졌소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TEMPLE_GAESIMSA",
+      "cast": [
+       "hero",
+       "npc:monk:개심사 주지"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:개심사 주지",
+        "role_type": "npc",
+        "text": "틈이 여럿이오. 어디가 큰 구멍인지 찾아 주오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TEMPLE_GAESIMSA",
+     "action": "choice",
+     "who": "npc:monk:개심사 주지",
+     "text": "바람 드는 뒷문을 어찌 고칠지 정한다.",
+     "scene_desc": "새 문틀이 옛 벽에 기대 있다.",
+     "choices": [
+      {
+       "id": "same",
+       "text": "옛 모양 그대로 짜 맞춰 달게 한다",
+       "effects": {
+        "flag": [
+         "fl_q89_2",
+         "fl_q89_old"
+        ],
+        "reputation": 95,
+        "note": "새 문이 옛 문처럼 삐걱였다. 주지가 흐뭇해했다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "shut",
+       "text": "겨울에만 닫는 덧문을 하나 더 달게 한다",
+       "effects": {
+        "flag": [
+         "fl_q89_2",
+         "fl_q89_shut"
+        ],
+        "reputation": 90,
+        "note": "덧문을 닫으니 나한전이 아늑했다. 봄에는 떼어 처마에 걸었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "ask",
+       "text": "산 아래 마을 사람들과 함께 달고 이름을 문 안쪽에 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_q89_2",
+         "fl_q89_names"
+        ],
+        "reputation": 95,
+        "note": "문 안쪽에 이름 열셋이 적혔다. 동자승은 제 이름을 두 번 적었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 바람이 위로 빠지게 살창을 내어 습기도 막게 한다",
+       "effects": {
+        "flag": [
+         "fl_q89_2",
+         "fl_q89_lattice"
+        ],
+        "reputation": 115,
+        "note": "바람은 지붕 밑으로 빠지고 마당의 불은 곧게 섰다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 80
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TEMPLE_GAESIMSA",
+      "cast": [
+       "hero",
+       "npc:monk:개심사 주지"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:개심사 주지",
+        "role_type": "npc",
+        "text": "막으면 따뜻하고 트면 마르오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "문은 틀어진 채였고 나한상에 서리가 앉았다."
+   },
+   "codex": "칠보산 개심사는 신라 때 세웠다고 전하며 대웅전과 나한전이 남아 있다.",
+   "reward": {
+    "item": "rec_her_269",
+    "knowledge_xp": {
+     "bul": 35,
+     "ye": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

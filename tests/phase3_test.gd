@@ -67,6 +67,8 @@ func _run() -> void:
 		her_id = String(h["id"])
 		break
 	var HS = load("res://scripts/systems/HeritageSystem.gd")
+	if HS.lore_lock(her_id) != "":  # 유산에 이야기가 붙어 있으면 마친 것으로 두고 답사 흐름만 본다
+		gs.events_state["ev_" + her_id] = {"status": "done"}
 	HS.visit(her_id, true)
 	main._heritage_found(her_id)
 	await process_frame

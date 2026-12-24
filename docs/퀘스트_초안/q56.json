@@ -1,0 +1,342 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n089",
+   "name": "소나무 외상값",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_10_STATION_YUCHEONYEOKMILYANGDAEGUYEOKCHAM",
+     "action": "talk",
+     "who": "npc:innkeeper:술도가 춘심 어멈",
+     "text": "유천 역참에서 외상 장부를 두드리는 술도가 어멈을 만난다.",
+     "scene_desc": "어멈이 장부의 ‘소나무’라는 칸을 손가락으로 친다.",
+     "dialogue": {
+      "bg": "ND_10_STATION_YUCHEONYEOKMILYANGDAEGUYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:innkeeper:술도가 춘심 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:술도가 춘심 어멈",
+        "role_type": "npc",
+        "text": "운문사 처진 소나무가 봄마다 막걸리를 묵는다. 손님 중에 제일 큰 외상이 소나무라 카이.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:innkeeper:술도가 춘심 어멈",
+        "role_type": "npc",
+        "text": "세 해치를 못 받았다. 올해는 술밥 앉힐 쌀도 없고.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "절에 함께 가서 말씀드려 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "세 해면 얼마입니까?",
+         "eosa": "절에 올린 것이라면 장부가 있을 것이오.",
+         "dosa": "소나무가 취해서 처진 모양이구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_CHEONGDOGUNCHISO",
+     "action": "talk",
+     "who": "npc:monk:운문사 분순 스님",
+     "text": "청도 읍내에 비석 탁본 일로 나온 스님을 만난다.",
+     "scene_desc": "스님이 세 동강 난 비의 탁본을 펴 보고 있다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_CHEONGDOGUNCHISO",
+      "cast": [
+       "hero",
+       "npc:monk:운문사 분순 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:운문사 분순 스님",
+        "role_type": "npc",
+        "text": "원응국사 비가 세 동강이오. 절 살림도 그만큼 갈라졌지요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:운문사 분순 스님",
+        "role_type": "npc",
+        "text": "소나무 공양은 끊을 수 없소. 값은 밀렸고.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "갚을 길을 함께 셈해 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "시주와 외상을 나눠 적읍시다.",
+         "eosa": "빚은 빚대로 밝혀야 하오.",
+         "dosa": "소나무에게 일을 시킬 수도 없고."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_CHEONGDOGUNCHISO",
+     "action": "deliver",
+     "who": "npc:innkeeper:술도가 춘심 어멈",
+     "text": "올봄 술을 안칠 쌀을 마련한다.",
+     "scene_desc": "스님과 함께 춘심 어멈의 술도가로 왔다. 술독이 비어 울린다.",
+     "item": "food_rice_mal",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "쌀값은 받지 않겠습니다.",
+         "eosa": "깨끗이 씻어 안칩시다.",
+         "dosa": "소나무가 입맛 다시겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:innkeeper:술도가 춘심 어멈",
+        "role_type": "npc",
+        "text": "좋다. 누룩은 내 거 쓴다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_TOWN_CHEONGDOGUNCHISO",
+      "cast": [
+       "hero",
+       "npc:innkeeper:술도가 춘심 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:술도가 춘심 어멈",
+        "role_type": "npc",
+        "text": "쌀 석 말이면 소나무 한 철 술이 나온다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_CHEONGDOGUNCHISO",
+     "action": "minigame",
+     "who": "npc:innkeeper:술도가 춘심 어멈",
+     "text": "술밥 찌는 불을 고르게 지킨다.",
+     "scene_desc": "시루에서 김이 오른다.",
+     "minigame": "mg_herbal_fire",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불을 지켜보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 톨도 태우지 않겠소.",
+         "eosa": "한결같이 때겠소.",
+         "dosa": "소나무 입맛에 맞춰 보리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "고두밥이 알알이 선다. 어멈이 한 입 떠 보고 스님에게도 내민다. 스님은 밥만 받는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:innkeeper:술도가 춘심 어멈",
+        "role_type": "npc",
+        "text": "눌었다. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_TOWN_CHEONGDOGUNCHISO",
+      "cast": [
+       "hero",
+       "npc:innkeeper:술도가 춘심 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:술도가 춘심 어멈",
+        "role_type": "npc",
+        "text": "불이 세면 누룽지, 약하면 설익는다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_CHEONGDOGUNCHISO",
+     "action": "choice",
+     "who": "npc:monk:운문사 분순 스님",
+     "text": "밀린 세 해치 값을 어찌할지 정한다.",
+     "scene_desc": "술동이 하나가 상 가운데 놓였다.",
+     "choices": [
+      {
+       "id": "work",
+       "text": "절의 솔잎과 산나물을 값 대신 대게 한다",
+       "effects": {
+        "flag": [
+         "fl_q56_done",
+         "fl_q56_barter"
+        ],
+        "reputation": 95,
+        "note": "어멈은 솔잎술을 새로 냈다. 외상보다 많이 팔렸다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       }
+      },
+      {
+       "id": "part",
+       "text": "한 해치는 갚고 두 해치는 어멈의 공양으로 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_q56_done",
+         "fl_q56_gift"
+        ],
+        "reputation": 95,
+        "note": "비석 탁본 곁에 어멈 이름이 올랐다. 어멈이 세 번 읽어 달라 했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       }
+      },
+      {
+       "id": "full",
+       "text": "시일이 걸려도 모두 갚기로 문서를 쓰게 한다",
+       "effects": {
+        "flag": [
+         "fl_q56_done",
+         "fl_q56_debt"
+        ],
+        "reputation": 90,
+        "note": "첫 달 갚은 돈은 다섯 푼이었다. 어멈은 받고 다섯 푼짜리 안주를 냈다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 3〕 소나무 술이라는 이름을 걸어 절 아래에서 팔고 이문을 나눈다",
+       "effects": {
+        "flag": [
+         "fl_q56_done",
+         "fl_q56_brand"
+        ],
+        "reputation": 115,
+        "note": "그 이문으로 밀린 값을 지워 나갔다. 첫 장날에 동이가 났다. 소나무 몫은 따로 먼저 떠 두었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sang": 70
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_TOWN_CHEONGDOGUNCHISO",
+      "cast": [
+       "hero",
+       "npc:monk:운문사 분순 스님",
+       "npc:innkeeper:술도가 춘심 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:운문사 분순 스님",
+        "role_type": "npc",
+        "text": "비에도 국사를 따르던 이들 이름이 있다 전하오. 빚도 이름도 적어야 남지요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:innkeeper:술도가 춘심 어멈",
+        "role_type": "npc",
+        "text": "돈은 안 바랄란다 카면 거짓말이고.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "올봄 소나무는 맹물을 받았다."
+   },
+   "codex": "청도 운문사에는 원응국사의 비와 가지를 낮게 드리운 소나무가 있다.",
+   "reward": {
+    "item": "rec_her_n089",
+    "knowledge_xp": {
+     "sang": 25,
+     "bul": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

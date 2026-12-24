@@ -1,0 +1,707 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n331",
+   "name": "비어 있던 봉수 통",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_14_TOWN_TAECHEONHYEONNEUNGHANSANSEONG",
+     "action": "talk",
+     "who": "npc:soldier:봉수지기 노필구",
+     "text": "태천 능한산성 봉수대에서 곤장 날을 받아 둔 봉수지기의 사정을 듣는다.",
+     "scene_desc": "능한산성 마루의 돌 연대. 다섯 연조 가운데 하나만 그을음이 없이 말갛다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_TAECHEONHYEONNEUNGHANSANSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:봉수지기 노필구"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:봉수지기 노필구",
+        "role_type": "npc",
+        "text": "그믐밤에 영변 쪽으로 불 두 개가 올라갔어야 했다는데, 내래 분명히 쑥이랑 이리 똥을 재 놨디요. 기런데 아침에 보니 통이 텅 비었수다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "도둑이 재료만 가져갔다는 말입니까? 그날 밤 산성에 누가 올라왔지요?",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "이리 똥까지 훔치는 도둑이라, 팔 데가 있을 물건은 아닌데요. 그날 밤 누가 올라왔습니까?",
+         "eosa": "봉수가 끊기면 변방 소식이 끊기는 일이오. 그날 밤 산성에 오른 자를 빠짐없이 말하시오.",
+         "dosa": "똥 도둑이라니 별난 손이군. 그날 밤 발소리 들은 건 없소?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:봉수지기 노필구",
+        "role_type": "npc",
+        "text": "소금 짐꾼 덕배가 비 긋고 가겠다고 하룻밤 잤디. 코 고는 소리가 봉수보다 크던 놈이오.",
+        "emotion": "humorous",
+        "reaction": {
+         "anim": "nod"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:봉수지기 노필구",
+        "role_type": "npc",
+        "text": "열흘 안에 까닭을 못 대면 곤장 팔십이라. 내 엉치가 이제 환갑인데…",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_STATION_CHEONGCHEONYEOK",
+     "action": "talk",
+     "who": "npc:merchant:소금 짐꾼 차덕배",
+     "text": "청천역에서 소금 짐꾼 차덕배를 찾아 그믐밤 일을 묻는다.",
+     "scene_desc": "청천역 마방 앞. 덩치 큰 짐꾼이 소금 섬을 베고 누워 있다가 이름을 부르자 벌떡 일어난다.",
+     "dialogue": {
+      "bg": "ND_14_STATION_CHEONGCHEONYEOK",
+      "cast": [
+       "hero",
+       "npc:merchant:소금 짐꾼 차덕배"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:소금 짐꾼 차덕배",
+        "role_type": "npc",
+        "text": "아, 그 통! 비가 새서 내 소금이 다 녹갔기에 통 안에 든 걸 쏟고 소금을 넣었디요. 마른 통이 그것밖에 없었으니까니.",
+        "emotion": "surprised",
+        "reaction": {
+         "anim": "gasp"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쏟아 낸 쑥과 똥은 어디에 버렸습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "쏟아 낸 쑥과 똥은 어디에 버렸습니까?",
+         "eosa": "쏟아 낸 쑥과 똥은 어디에 버렸습니까?",
+         "dosa": "봉수 재료를 쏟고 소금을 쟁였다? 배포 한번 크군. 쏟은 건 어디 갔소?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:소금 짐꾼 차덕배",
+        "role_type": "npc",
+        "text": "성벽 밑에 버렸는데… 새벽에 내려다보니 늑대 놈들이 거기서 뒹굴고 있더만. 제 냄새인 줄 알았던 모양이야.",
+        "emotion": "humorous",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:merchant:소금 짐꾼 차덕배",
+        "role_type": "npc",
+        "text": "말해 주면 내래 관아에 끌려갑네까? 처자식이 다섯이오.",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_TAECHEONHYEONNEUNGHANSANSEONG",
+     "action": "battle",
+     "who": "enemy:en_wolf",
+     "text": "성벽 밑에 눌러앉은 늑대 떼를 몰아내고 봉수 재료 터를 되찾는다.",
+     "scene_desc": "흩어진 마른 쑥 위에 늑대들이 배를 깔고 있다. 해가 기울며 눈빛이 하나씩 켜진다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf"
+      ],
+      [
+       "en_wolf_black",
+       "en_wolf"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:봉수지기 노필구",
+        "role_type": "npc",
+        "text": "불 피울 거리를 깔고 자빠졌구만! 한 놈도 봉수대 위로 올리디 말라요!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:soldier:봉수지기 노필구",
+        "role_type": "npc",
+        "text": "갔다, 갔어. 쑥은 반이나 성하오. 젖은 건 널어 말리면 되디.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바람을 등지고 덤비네. 횃불을 챙겨 다시 올라가야겠어.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "바람을 등지고 덤비네. 횃불을 챙겨 다시 올라가야겠어.",
+         "eosa": "바람을 등지고 덤비네. 횃불을 챙겨 다시 올라가야겠어.",
+         "dosa": "바람을 등지고 덤비네. 횃불을 챙겨 다시 올라가야겠어."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_TAECHEONHYEONNEUNGHANSANSEONG",
+     "action": "choice",
+     "who": "npc:soldier:봉수지기 노필구",
+     "text": "관아에 올릴 경위를 어떻게 적을지 정한다.",
+     "scene_desc": "노필구가 무딘 붓과 누런 종이를 내민다. 덕배는 소금 섬 뒤에 반쯤 숨어 있다.",
+     "choices": [
+      {
+       "id": "sa_log",
+       "text": "〔사 지식 1〕 날짜·비·통의 상태를 일지처럼 적고, 연대에 덮개가 없던 것을 원인으로 밝힌다",
+       "effects": {
+        "flag": [
+         "fl_pb3_sa",
+         "fl_pb3_1"
+        ],
+        "reputation": 20,
+        "note": "그믐밤 일을 일지로 정리했다. 관아는 곤장 대신 연대 덮개를 내려보내겠다고 답했다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sa": 30
+        },
+        "give": {
+         "mat_songyeon": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 1
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "sang_salt",
+       "text": "〔상 지식 1〕 덕배의 소금 몇 되를 팔아 새 쑥과 통 값을 물게 셈을 맞춰 준다",
+       "effects": {
+        "flag": [
+         "fl_pb3_sang",
+         "fl_pb3_1"
+        ],
+        "reputation": 20,
+        "note": "소금값으로 봉수 재료를 다시 채웠다. 덕배는 속이 쓰리다며 남은 구운 소금을 쥐여 주었다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "sang": 30
+        },
+        "give": {
+         "mat_jayeom": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 1
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "jabi_omit",
+       "text": "덕배의 이름은 빼고, 빗물에 재료가 상해 버렸다고 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_pb3_hide",
+         "fl_pb3_1"
+        ],
+        "reputation": 20,
+        "note": "덕배의 이름을 빼고 적었다. 노필구는 덕배에게 장마 전까지 쑥을 져 나르게 했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "food_geonryang": 2
+        }
+       }
+      },
+      {
+       "id": "truth",
+       "text": "덕배와 함께 관아에 가서 있는 그대로 아뢴다",
+       "effects": {
+        "flag": [
+         "fl_pb3_truth",
+         "fl_pb3_1"
+        ],
+        "reputation": 25,
+        "note": "덕배가 제 입으로 아뢰고 벌로 봉수 땔감을 지기로 했다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_TOWN_TAECHEONHYEONNEUNGHANSANSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:봉수지기 노필구"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:봉수지기 노필구",
+        "role_type": "npc",
+        "text": "글이 짧아 내 손으론 못 쓰갔소. 뭐라고 적어야 내 엉치도, 저 곰 같은 놈도 살갔소?",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "일어난 차례대로 적되, 어디에 무게를 둘지는 정해야겠습니다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "일어난 차례대로 적되, 어디에 무게를 둘지는 정해야겠습니다.",
+         "eosa": "일어난 차례대로 적되, 어디에 무게를 둘지는 정해야겠습니다.",
+         "dosa": "일어난 차례대로 적되, 어디에 무게를 둘지는 정해야겠습니다."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "노필구가 덕배를 끌고 내려가 관아에 사정을 아뢰었고, 봉수 통은 다시 채워졌다."
+   },
+   "codex": "봉수는 낮에는 연기, 밤에는 불로 변방의 형편을 알리던 통신이다. 연조에 넣는 땔감이 젖거나 떨어지면 소식이 그 자리에서 끊겼다.",
+   "reward": {
+    "item": "rec_her_n331",
+    "knowledge_xp": {
+     "sa": 20,
+     "gong": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n328",
+   "name": "보내지 않은 봉화를 받은 밤",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_pb3_1"
+   },
+   "stages": [
+    {
+     "node": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+     "action": "talk",
+     "who": "npc:scholar:영변부 병방 서리 윤치겸",
+     "text": "영변대도호부에서 병방 서리 윤치겸에게 끊긴 봉화의 뒷일을 듣는다.",
+     "scene_desc": "영변 객사 곁 행랑. 서리가 봉화 장부를 무릎에 펴 놓고 손가락에 먹을 묻혀 가며 날짜를 센다.",
+     "dialogue": {
+      "bg": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:scholar:영변부 병방 서리 윤치겸"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:영변부 병방 서리 윤치겸",
+        "role_type": "npc",
+        "text": "태천에서 불이 안 온 밤 말이외다. 그런데 이상하디요. 그다음 고을 장부에는 그 밤에 불 두 개를 ‘받았다’고 적혀 있소.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "보내지 않은 불을 받았다니, 중간에서 누가 대신 올렸다는 뜻이군요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "주지 않은 물건의 영수증이 나온 격이군요. 중간에 누가 있었겠습니다.",
+         "eosa": "거짓 봉화라면 큰 죄요. 장부의 필적과 그 밤의 연대를 함께 보아야겠소.",
+         "dosa": "안 올린 불을 받았다? 누가 솜씨 좋게 도깨비 장난을 쳤군."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:영변부 병방 서리 윤치겸",
+        "role_type": "npc",
+        "text": "그 밤에 연대가 될 만한 높은 데라면 철옹산성 십자각뿐이오. 요새 거기서 밤마다 불빛이 보인다고 군졸들이 근무를 바꾸자고 아우성이외다.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:scholar:영변부 병방 서리 윤치겸",
+        "role_type": "npc",
+        "text": "귀신이면 귀신이라고 적으면 그만인데, 귀신은 장부에 올릴 칸이 없어서리.",
+        "emotion": "humorous",
+        "reaction": {
+         "anim": "shake_head"
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_YEONGBYEONCHEOLONGSANSEONGSIPJAGAK",
+     "action": "battle",
+     "who": "enemy:en_dokkaebi",
+     "text": "철옹산성 십자각에 눌러앉은 헛불의 정체를 가려내고 몰아낸다.",
+     "scene_desc": "열십자로 뻗은 누각 지붕 아래, 푸른 불 여러 점이 북 치듯 깜박인다.",
+     "waves": [
+      [
+       "en_dokkaebi_small_blue",
+       "en_dokkaebi_small_fire"
+      ],
+      [
+       "en_dokkaebi",
+       "en_eoduksini"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_dokkaebi",
+        "role_type": "boss",
+        "text": "불이 안 올라와서 심심하길래 우리가 올려 줬다! 고맙단 말은 못 할망정!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_dokkaebi",
+        "role_type": "boss",
+        "text": "두 개면 ‘적이 보인다’라며? 진짜 보였으니 올린 거다. 압록 쪽에 불 안 켠 배들이 있었다고.",
+        "emotion": "serious"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불빛이 진짜와 섞여 눈이 속아. 내려가 채비를 고치고 다시 오자.",
+        "emotion": "sad",
+        "hero_variants": {
+         "merchant": "불빛이 진짜와 섞여 눈이 속아. 내려가 채비를 고치고 다시 오자.",
+         "eosa": "불빛이 진짜와 섞여 눈이 속아. 내려가 채비를 고치고 다시 오자.",
+         "dosa": "불빛이 진짜와 섞여 눈이 속아. 내려가 채비를 고치고 다시 오자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_YEONGBYEONCHEOLONGSANSEONGSIPJAGAK",
+     "action": "minigame",
+     "who": "npc:scholar:영변부 병방 서리 윤치겸",
+     "text": "장부의 날짜와 불 수를 차례로 맞춰 그 밤에 일어난 일을 가려낸다.",
+     "scene_desc": "십자각 마루에 장부 세 권과 조약돌이 펼쳐진다. 돌 하나가 불 하나다.",
+     "minigame": "mg_history_timeline",
+     "minigame_dialogue": {
+      "on_success": [
+       {
+        "who": "npc:scholar:영변부 병방 서리 윤치겸",
+        "role_type": "npc",
+        "text": "맞소. 그믐, 압록 하류, 불 두 개. 헛불이 아니라 때맞춘 불이었소… 장부에 뭐라 적어야 하나, 이거.",
+        "emotion": "surprised",
+        "reaction": {
+         "anim": "gasp"
+        }
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:영변부 병방 서리 윤치겸",
+        "role_type": "npc",
+        "text": "하루가 밀리면 밀수선이 낮에 다닌 꼴이 되오. 다시 놓아 보시라요.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_SCENIC_YEONGBYEONCHEOLONGSANSEONGSIPJAGAK",
+      "cast": [
+       "hero",
+       "npc:scholar:영변부 병방 서리 윤치겸"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:영변부 병방 서리 윤치겸",
+        "role_type": "npc",
+        "text": "도깨비 말이 참이라면, 배가 보인 날과 장부의 날이 맞아떨어져야 하오. 차례를 세워 봅시다.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_YEONGBYEONCHEOLONGSANSEONGSIPJAGAK",
+     "action": "deliver",
+     "who": "npc:soldier:봉수지기 노필구",
+     "text": "태천에서 올라온 노필구와 함께 불씨 단지에 비 막는 덮개를 짜도록 판재를 건넨다.",
+     "scene_desc": "노필구가 숨을 헐떡이며 누각 계단을 올라온다. 등에는 덮개 틀이 지워져 있다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "판재 두 장입니다. 덮개를 짜면 그믐밤 비에도 속은 마를 겁니다.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "판재 두 장입니다. 덮개를 짜면 그믐밤 비에도 속은 마를 겁니다.",
+         "eosa": "판재 두 장입니다. 덮개를 짜면 그믐밤 비에도 속은 마를 겁니다.",
+         "dosa": "판재 두 장입니다. 덮개를 짜면 그믐밤 비에도 속은 마를 겁니다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:봉수지기 노필구",
+        "role_type": "npc",
+        "text": "내 평생 봉수를 지켰어도 덮개 생각은 처음이오. 곤장 맞을 뻔해야 머리가 돌아가누만.",
+        "emotion": "humorous",
+        "reaction": {
+         "anim": "nod"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_YEONGBYEONCHEOLONGSANSEONGSIPJAGAK",
+     "action": "choice",
+     "who": "npc:scholar:영변부 병방 서리 윤치겸",
+     "text": "도깨비가 올린 불을 장부에 어떻게 남길지 정한다.",
+     "scene_desc": "아침 안개가 십자각 네 귀를 감싼다. 윤치겸이 붓끝에 먹을 적신 채 한참 멈춰 있다.",
+     "choices": [
+      {
+       "id": "sa_two_books",
+       "text": "〔사 지식 2〕 장부에는 불과 배만 적고, 곁에 ‘올린 이 미상’의 별지를 달아 두 기록을 나눠 남긴다",
+       "effects": {
+        "flag": [
+         "fl_pb3_record",
+         "fl_pb3_2"
+        ],
+        "reputation": 35,
+        "note": "본장에는 확인된 일만, 별지에는 들은 말을 남겼다. 윤치겸이 쓰던 송연 먹을 나눠 주었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sa": 45
+        },
+        "give": {
+         "mat_songyeon": 2
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "nong_weather",
+       "text": "〔농 지식 2〕 그믐 전후의 안개와 바람을 정리해, 불이 묻히는 밤에는 말 탄 파발을 함께 보내게 한다",
+       "effects": {
+        "flag": [
+         "fl_pb3_weather",
+         "fl_pb3_2"
+        ],
+        "reputation": 35,
+        "note": "흐린 밤에는 파발을 겹쳐 보내는 방안을 올렸다. 병방에서 마른 약재를 답례로 내주었다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "nong": 45
+        },
+        "give": {
+         "herb_yeongji": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 2
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "value_tamgu",
+       "text": "〔탐구 성향 3〕 다음 그믐에 십자각에서 밤을 새워 헛불이 다시 오르는지 직접 지켜본다",
+       "effects": {
+        "flag": [
+         "fl_pb3_watch",
+         "fl_pb3_2"
+        ],
+        "reputation": 40,
+        "note": "밤을 새워 지켜보았다. 새벽녘 푸른 불 하나가 고개를 끄덕이듯 흔들리고 꺼졌다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 30,
+         "sa": 20
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       },
+       "req": {
+        "value": {
+         "tamgu": 3
+        }
+       }
+      },
+      {
+       "id": "pil_credit",
+       "text": "장부에는 노필구의 덮개 단 연대가 불을 지켰다고 적어 그의 허물을 씻어 준다",
+       "effects": {
+        "flag": [
+         "fl_pb3_clear",
+         "fl_pb3_2"
+        ],
+        "reputation": 30,
+        "note": "노필구의 곤장은 없던 일이 되었다. 필구는 거짓 공이 낯간지럽다면서도 종이를 고이 접었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       }
+      },
+      {
+       "id": "plain",
+       "text": "들은 그대로 적고, 믿고 말고는 읽는 이에게 맡긴다",
+       "effects": {
+        "flag": [
+         "fl_pb3_2"
+        ],
+        "reputation": 25,
+        "note": "장부 한 귀퉁이에 ‘도깨비가 올렸다 함’ 여섯 글자가 남았다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_SCENIC_YEONGBYEONCHEOLONGSANSEONGSIPJAGAK",
+      "cast": [
+       "hero",
+       "npc:scholar:영변부 병방 서리 윤치겸",
+       "npc:soldier:봉수지기 노필구"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:영변부 병방 서리 윤치겸",
+        "role_type": "npc",
+        "text": "참말을 적으면 내가 실성했다 할 것이고, 안 적으면 그 배들이 온 일까지 없던 일이 되오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:봉수지기 노필구",
+        "role_type": "npc",
+        "text": "불은 올라갔고 배는 있었디. 누가 올렸는가가 그리 대수요?",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "남길 말을 고릅시다. 다음에 이 장부를 펴는 사람이 헷갈리지 않게요.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "남길 말을 고릅시다. 다음에 이 장부를 펴는 사람이 헷갈리지 않게요.",
+         "eosa": "남길 말을 고릅시다. 다음에 이 장부를 펴는 사람이 헷갈리지 않게요.",
+         "dosa": "남길 말을 고릅시다. 다음에 이 장부를 펴는 사람이 헷갈리지 않게요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "영변 병방은 거짓 봉화 소동을 비에 젖은 장부 탓으로 돌리고, 연대마다 덮개를 달게 했다."
+   },
+   "codex": "영변의 철옹산성은 약산의 험한 지세를 두른 서북의 요해처다. 사방을 살필 수 있는 누각은 성 안팎의 신호를 주고받기에 좋은 자리였다.",
+   "reward": {
+    "item": "rec_her_n328",
+    "knowledge_xp": {
+     "sa": 30,
+     "nong": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

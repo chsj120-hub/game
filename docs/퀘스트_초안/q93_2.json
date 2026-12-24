@@ -1,0 +1,363 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n013",
+   "name": "조개더미의 초록 구슬",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "req_flag": "fl_q93_1"
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_JOCHEON",
+     "action": "talk",
+     "who": "npc:child_boy:갑생네 막내 보말",
+     "text": "외할망 댁에 다니러 온 조천 갯가에서 울먹이는 아이를 만난다.",
+     "scene_desc": "아이 손에 조개껍데기 부스러기가 묻었다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_JOCHEON",
+      "cast": [
+       "hero",
+       "npc:child_boy:갑생네 막내 보말"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:갑생네 막내 보말",
+        "role_type": "npc",
+        "text": "애월서 외할망 댁에 도망 와수다. 아궁이 흙 파다가 조개 무더기에서 초록 구슬이 나왔는디, 잠녀 삼춘들이 자기네 거랜.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_boy:갑생네 막내 보말",
+        "role_type": "npc",
+        "text": "요샌 삼춘들이 우리 불에서 몸 녹이는디 이것 땜에 또 말이 없수다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q93_hearth"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_boy:갑생네 막내 보말",
+        "role_type": "npc",
+        "text": "낭 가르듯 구슬도 가르라 허민 어떵허꽈.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q93_split"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:child_boy:갑생네 막내 보말",
+        "role_type": "npc",
+        "text": "아방은 구슬도 소금하고 바꾸랜.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q93_barter"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:child_boy:갑생네 막내 보말",
+        "role_type": "npc",
+        "text": "아궁이 고치는 흙 파다가 나온 거우다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q93_stove"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "구슬부터 보자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값이 나가게 생겼느냐?",
+         "eosa": "누구 것인지는 천천히 가리자.",
+         "dosa": "조개가 품고 있던 걸 뺏어 왔구나."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_AEWOL",
+     "action": "talk",
+     "who": "npc:fisher:잠녀 을생 어멍",
+     "text": "애월 곽지 조개더미에서 을생 어멍을 만난다.",
+     "scene_desc": "허연 조개껍데기가 층층이 쌓였다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_AEWOL",
+      "cast": [
+       "hero",
+       "npc:fisher:잠녀 을생 어멍",
+       "npc:farmer:소금 굽는 갑생 아방"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:잠녀 을생 어멍",
+        "role_type": "npc",
+        "text": "여긴 우리 윗대 잠녀들이 까먹고 버린 자리라. 거기서 난 건 잠녀 거주.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:소금 굽는 갑생 아방",
+        "role_type": "npc",
+        "text": "우리가 파니까 나온 거주.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "두 사람이 구슬을 서로 잡아당기자 아이가 울음을 터뜨린다.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_AEWOL",
+     "action": "deliver",
+     "who": "npc:farmer:소금 굽는 갑생 아방",
+     "text": "파낸 조개더미가 무너지지 않게 괼 나무를 마련한다.",
+     "scene_desc": "파낸 벽에서 껍데기가 우수수 떨어진다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "급한 값에 샀소.",
+         "eosa": "더 무너지기 전에 괍시다.",
+         "dosa": "조개들이 쏟아지기 전에 왔소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:child_boy:갑생네 막내 보말",
+        "role_type": "npc",
+        "text": "안 무너졈수다!",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_AEWOL",
+      "cast": [
+       "hero",
+       "npc:farmer:소금 굽는 갑생 아방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:소금 굽는 갑생 아방",
+        "role_type": "npc",
+        "text": "두 짐이면 괴어져.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_AEWOL",
+     "action": "minigame",
+     "who": "npc:fisher:잠녀 을생 어멍",
+     "text": "두 집의 말을 차례로 듣고 임자를 가려 본다.",
+     "scene_desc": "갑생 아방과 을생 어멍이 조개더미를 사이에 두고 앉았다.",
+     "minigame": "mg_amhaeng_trial",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차례로 말씀하십시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값 얘기는 빼고 들읍시다.",
+         "eosa": "드러난 것을 두고 따지겠소.",
+         "dosa": "조개도 증인으로 부를까요."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "두 쪽 말이 다 그럴듯하지만 어느 쪽도 제 것이라고 보일 표는 못 댄다. 구슬은 굽은 초록 옥이고 구멍 하나가 뚫려 있다. 오래전 누가 목에 걸었을 것이다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:잠녀 을생 어멍",
+        "role_type": "npc",
+        "text": "말이 엇갈렴저. 다시 들어 보라.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_AEWOL",
+      "cast": [
+       "hero",
+       "npc:fisher:잠녀 을생 어멍"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:잠녀 을생 어멍",
+        "role_type": "npc",
+        "text": "어디 들어 보고 말허라게.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_AEWOL",
+     "action": "choice",
+     "who": "npc:child_boy:갑생네 막내 보말",
+     "text": "구슬을 어찌할지 정한다.",
+     "scene_desc": "모두가 아이의 손바닥을 들여다본다.",
+     "choices": [
+      {
+       "id": "back",
+       "text": "나온 자리에 도로 묻고 조개더미는 파지 않게 한다",
+       "effects": {
+        "flag": [
+         "fl_q93_done",
+         "fl_q93_bury"
+        ],
+        "reputation": 95,
+        "note": "아이가 제 손으로 묻었다. 아궁이 흙은 다른 데서 퍼 왔다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "shrine",
+       "text": "마을 당에 두어 두 집이 다 보러 오게 한다",
+       "effects": {
+        "flag": [
+         "fl_q93_done",
+         "fl_q93_shrine"
+        ],
+        "reputation": 95,
+        "note": "당 선반에 구슬이 놓였다. 갑생 아방과 을생 어멍이 같은 날 와서 서로 모른 척했다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "office",
+       "text": "관에 알려 맡기고 받은 값을 두 집이 나누게 한다",
+       "effects": {
+        "flag": [
+         "fl_q93_done",
+         "fl_q93_office"
+        ],
+        "reputation": 90,
+        "note": "값은 생각보다 적었다. 무명 두 필을 한 필씩 갈랐다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 옛사람의 장신구임을 일러 섬이 바다 건너와 오가던 이야기를 들려준다",
+       "effects": {
+        "flag": [
+         "fl_q93_done",
+         "fl_q93_story"
+        ],
+        "reputation": 115,
+        "note": "아이가 ‘바다를 어떵 건너?’ 하고 물었고 두 어른이 저마다 아는 뱃길을 댔다. 구슬은 아이가 당에 가져다 두었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 80
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_TOWN_AEWOL",
+      "cast": [
+       "hero",
+       "npc:child_boy:갑생네 막내 보말"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:갑생네 막내 보말",
+        "role_type": "npc",
+        "text": "이거 임자는 옛날 사람 아니우꽈?",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "구슬은 들물에 쓸려 갔다."
+   },
+   "codex": "애월 곽지리 조개더미는 옛사람이 살던 자취로, 옥 장신구가 났다고 전한다.",
+   "reward": {
+    "item": "eq_her_n013",
+    "knowledge_xp": {
+     "sa": 40,
+     "sang": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

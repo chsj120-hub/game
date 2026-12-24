@@ -1,0 +1,360 @@
+{
+ "events": [
+  {
+   "id": "ev_her_139",
+   "name": "잡귀가 먼저 온 보름",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_HONGWONHYEONPOGU",
+     "action": "talk",
+     "who": "npc:child_girl:마당 쓰는 귀분",
+     "text": "홍원 포구에서 북어를 사 가는 아이를 만난다.",
+     "scene_desc": "아이가 제 키만 한 북어 두름을 끌고 간다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_HONGWONHYEONPOGU",
+      "cast": [
+       "hero",
+       "npc:child_girl:마당 쓰는 귀분"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:마당 쓰는 귀분",
+        "role_type": "npc",
+        "text": "보름에 사자가 마당에 들 거임메. 북어는 사자한테 올릴 상이오.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_girl:마당 쓰는 귀분",
+        "role_type": "npc",
+        "text": "앞뒤 바꿔 뛰게 한 분이지비? 곰치 아재가 앞을 잘 보게 됐다오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u17_swap"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_girl:마당 쓰는 귀분",
+        "role_type": "npc",
+        "text": "허리띠 두 번 당기는 약속, 그거 당신이 정해 줬다지비?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u17_sign"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:child_girl:마당 쓰는 귀분",
+        "role_type": "npc",
+        "text": "마 노인한테 옛 발 맞추던 얘기 청해 들은 분이지비?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u17_story"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:child_girl:마당 쓰는 귀분",
+        "role_type": "npc",
+        "text": "사자 절부터 가르친 분이 왔소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u17_bow"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "마당까지 함께 가자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "북어 값이 요새 올랐지?",
+         "eosa": "보름 놀음은 거르는 법이 아니오.",
+         "dosa": "사자가 북어를 뼈째 먹겠구나."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "action": "talk",
+     "who": "npc:elder:퉁소 부는 마 노인",
+     "text": "북청 사자놀음 마당에서 마 노인을 만난다.",
+     "scene_desc": "눈 덮인 마당에 발자국이 어지럽다. 노인이 퉁소를 무릎에 놓고 있다.",
+     "dialogue": {
+      "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:퉁소 부는 마 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:퉁소 부는 마 노인",
+        "role_type": "npc",
+        "text": "보름 전인데 밤마다 마당에 푸른 것이 어른거림메. 사자가 나서기 전에 잡귀가 먼저 온 게지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:퉁소 부는 마 노인",
+        "role_type": "npc",
+        "text": "아이들이 겁을 먹고 마당에 안 나옴메.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "마당을 먼저 치워 두겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "놀음이 서면 고을 장사도 서지요.",
+         "eosa": "잡것에게 마당을 내줄 수 없소.",
+         "dosa": "사자 선보는 날이 당겨졌구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "action": "deliver",
+     "who": "npc:elder:퉁소 부는 마 노인",
+     "text": "마당을 밝힐 홰를 마련한다.",
+     "scene_desc": "보름달만으로는 구석이 어둡다.",
+     "item": "item_torch",
+     "qty": 4,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "홰를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "오래 타는 것으로 골랐소.",
+         "eosa": "네 귀퉁이에 세웁시다.",
+         "dosa": "마당에 달이 넷 더 떴소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:child_girl:마당 쓰는 귀분",
+        "role_type": "npc",
+        "text": "환함메!",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:퉁소 부는 마 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:퉁소 부는 마 노인",
+        "role_type": "npc",
+        "text": "홰 네 자루면 네 귀를 밝히오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "action": "battle",
+     "who": "enemy:en_ghost",
+     "text": "마당에 몰려든 잡귀를 몰아낸다.",
+     "scene_desc": "퉁소 소리에 푸른 불이 담을 넘어온다.",
+     "waves": [
+      [
+       "en_dokkaebi_small",
+       "en_dokkaebi_small"
+      ],
+      [
+       "en_ghost",
+       "en_ghost"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:elder:퉁소 부는 마 노인",
+        "role_type": "npc",
+        "text": "퉁소는 안 멈추오! 가락에 맞춰 치시우!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:child_girl:마당 쓰는 귀분",
+        "role_type": "npc",
+        "text": "다 갔슴메! 마당이 비었소.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "담 밑에 몰렸어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "홰가 꺼졌소. 다시.",
+         "eosa": "아이를 뒤에 두고 다시.",
+         "dosa": "사자 흉내가 모자랐나 보오. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "action": "choice",
+     "who": "npc:elder:퉁소 부는 마 노인",
+     "text": "놀음 첫 마당을 누구 집에서 열지 정한다.",
+     "scene_desc": "마당이 비었다. 마 노인이 마을 쪽을 바라본다.",
+     "choices": [
+      {
+       "id": "sick",
+       "text": "앓는 이가 있는 집부터 들게 한다",
+       "effects": {
+        "flag": [
+         "fl_q73_1",
+         "fl_q73_sick"
+        ],
+        "reputation": 65,
+        "note": "사자가 누운 할매 방 문지방에서 고개를 세 번 숙였다. 할매가 웃었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "old",
+       "text": "옛 차례대로 하되 빈손 집도 거르지 않게 한다",
+       "effects": {
+        "flag": [
+         "fl_q73_1",
+         "fl_q73_every"
+        ],
+        "reputation": 65,
+        "note": "마흔 집을 다 돌고 나니 동이 텄다. 사자 다리가 풀렸다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "kids",
+       "text": "겁먹었던 아이들 집 앞에서 먼저 놀게 한다",
+       "effects": {
+        "flag": [
+         "fl_q73_1",
+         "fl_q73_kids"
+        ],
+        "reputation": 60,
+        "note": "아이들이 사자 꼬리를 잡고 따라나섰다. 귀분이 맨 앞이었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 2〕 마당마다 다른 가락을 골라 사자가 지치지 않게 한다",
+       "effects": {
+        "flag": [
+         "fl_q73_1",
+         "fl_q73_tune"
+        ],
+        "reputation": 90,
+        "note": "느린 가락에서 사자가 숨을 돌렸다. 마지막 집에서도 훌쩍 뛰었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 60
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 2
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:퉁소 부는 마 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:퉁소 부는 마 노인",
+        "role_type": "npc",
+        "text": "예전엔 쌀 많이 내는 집부터 들었슴메. 올해도 그리할지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "올해 보름은 사자 없이 지나갔다."
+   },
+   "codex": "북청 사자놀음은 정월 보름에 사자탈을 쓰고 마을을 돌며 잡귀를 쫓고 복을 비는 놀이다.",
+   "reward": {
+    "item": "eq_her_139",
+    "knowledge_xp": {
+     "ye": 30,
+     "seon": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

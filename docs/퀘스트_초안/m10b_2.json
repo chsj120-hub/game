@@ -1,0 +1,320 @@
+{
+ "events": [
+  {
+   "id": "ev_her_072",
+   "name": "바뀐 약첩",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "req_flag": "fl_m10b_1"
+   },
+   "stages": [
+    {
+     "node": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+     "action": "talk",
+     "who": "npc:merchant:약전 주인 현 주부",
+     "text": "경상감영 앞 약령 장에서 약전 주인에게 약첩을 보인다.",
+     "scene_desc": "팔도 약재 냄새가 뒤섞였다. 주부가 약첩을 코에 대고 눈썹을 찌푸린다.",
+     "dialogue": {
+      "bg": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:약전 주인 현 주부",
+       "npc:merchant:약 심부름꾼 덕칠"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:약전 주인 현 주부",
+        "role_type": "npc",
+        "text": "이건 배앓이 약이 아이라 해수 약이오. 그라모 아 약은 배 영감한테 갔다는 말인데.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:약 심부름꾼 덕칠",
+        "role_type": "npc",
+        "text": "배 영감은 어제 장에 나오셨심더. 아직 안 다렸으면 좋겠는데…",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장을 뒤져서라도 영감을 먼저 찾읍시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "영감 약값까지 물리기 전에 바꿔 놓아야 합니다.",
+         "eosa": "두 집 다 위태롭소. 서둘러 찾겠소.",
+         "dosa": "해수 앓는 분이니 기침 소리를 따라가면 되겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+     "action": "battle",
+     "who": "enemy:en_city_pickpocket_boss",
+     "text": "붐비는 장터에서 덕칠의 약 보따리를 낚아챈 소매치기 패를 쫓는다.",
+     "scene_desc": "인파 사이로 보따리가 손에서 손으로 넘어간다. 삼 냄새를 맡은 손들이다.",
+     "waves": [
+      [
+       "en_city_pickpocket",
+       "en_city_pickpocket_swift"
+      ],
+      [
+       "en_city_pickpocket_boss",
+       "en_city_pickpocket"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:merchant:약 심부름꾼 덕칠",
+        "role_type": "npc",
+        "text": "그거 산삼 아이라 감초라 카이! 내놔라!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_city_pickpocket_boss",
+        "role_type": "boss",
+        "text": "…감초? 감초 때문에 이래 뛰었나.",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "인파에 막혀 놓쳤어. 골목을 먼저 막고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값을 모르는 놈들이 아무거나 채 갔군. 다시.",
+         "eosa": "구경꾼을 물리고 다시 쫓겠소.",
+         "dosa": "저놈 다리는 무슨 약을 먹었나. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+      "cast": [
+       "hero",
+       "enemy:en_city_pickpocket_boss"
+      ],
+      "lines": [
+       {
+        "who": "enemy:en_city_pickpocket_boss",
+        "role_type": "boss",
+        "text": "약령 장 보따리는 열에 하나가 산삼이라 카더라.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+     "action": "minigame",
+     "who": "npc:merchant:약전 주인 현 주부",
+     "text": "번진 봉지 글자를 되살려 임자를 가린다.",
+     "scene_desc": "주부가 되찾은 봉지들을 볕에 널어 놓는다.",
+     "minigame": "mg_hangul_jamo",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "남은 획부터 차례로 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장부의 주문 순서와 함께 맞춰 보지요.",
+         "eosa": "확실하지 않은 것은 확실하지 않다 하겠소.",
+         "dosa": "글자가 비를 맞고 흩어졌으니 모아 드립시다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:elder:해수병 앓는 배 영감",
+        "role_type": "npc",
+        "text": "그기 내 이름 맞다. 아직 안 다리길 잘했네. 콜록.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:약전 주인 현 주부",
+        "role_type": "npc",
+        "text": "그 이름은 주문한 적이 없소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:약전 주인 현 주부"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:약전 주인 현 주부",
+        "role_type": "npc",
+        "text": "남은 획으로 이름을 맞춰 보이소. 틀리모 차라리 새로 짓는 기 낫소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+     "action": "choice",
+     "who": "npc:merchant:약전 주인 현 주부",
+     "text": "약이 뒤바뀐 일의 뒷마무리를 정한다.",
+     "scene_desc": "덕칠이 약전 문턱에 무릎을 꿇었다. 지게는 옆에 세워 두었다.",
+     "choices": [
+      {
+       "id": "keep",
+       "text": "내보내지 말고, 비 오는 날은 기름 먹인 보자기에 싸게 한다",
+       "effects": {
+        "flag": [
+         "fl_m10b_done",
+         "fl_m10b_keep"
+        ],
+        "reputation": 55,
+        "note": "덕칠은 그 뒤로 보자기를 두 겹 쌌다. 맑은 날에도 쌌다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "mark",
+       "text": "봉지마다 글씨 대신 집집의 표를 실로 매달게 한다",
+       "effects": {
+        "flag": [
+         "fl_m10b_done",
+         "fl_m10b_mark"
+        ],
+        "reputation": 60,
+        "note": "글 모르는 손님들이 제 실 빛깔을 먼저 찾았다. 다른 약전도 따라 했다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "gong": 45
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "write",
+       "text": "〔유 지식 2〕 지은 약과 받은 사람을 두 벌로 적는 장부를 만들게 한다",
+       "effects": {
+        "flag": [
+         "fl_m10b_done",
+         "fl_m10b_book"
+        ],
+        "reputation": 65,
+        "note": "현 주부가 장부 첫 줄에 덕칠의 이름을 적게 했다. 덕칠은 그 글자부터 배웠다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "yu": 50
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "visit",
+       "text": "덕칠이 두 집을 직접 찾아가 사과하게 한다",
+       "effects": {
+        "flag": [
+         "fl_m10b_done",
+         "fl_m10b_sorry"
+        ],
+        "reputation": 50,
+        "note": "성산댁은 화를 내다가 밥을 차려 주었다. 배 영감은 기침하며 웃었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:약전 주인 현 주부",
+       "npc:merchant:약 심부름꾼 덕칠"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:약전 주인 현 주부",
+        "role_type": "npc",
+        "text": "이 놈을 내보내야 약전 이름이 서겠는데.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:약 심부름꾼 덕칠",
+        "role_type": "npc",
+        "text": "내 이거 말고는 밥 묵을 데가 없심더.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "두 약첩은 끝내 바뀐 채 달여졌고, 약전 문은 한동안 닫혔다."
+   },
+   "codex": "대구에는 경상감영이 있었고, 봄가을로 큰 약재 장인 약령시가 섰다.",
+   "reward": {
+    "item": "rec_her_072",
+    "knowledge_xp": {
+     "gong": 20,
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

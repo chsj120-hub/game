@@ -1,0 +1,255 @@
+{
+ "events": [
+  {
+   "id": "ev_her_079",
+   "name": "춤으로 갚는 셈",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_11",
+    "req_flag": "fl_m11a_1"
+   },
+   "stages": [
+    {
+     "node": "ND_11_CITY_BONGSANGUN",
+     "action": "talk",
+     "who": "npc:traveler:먹중 덕보",
+     "text": "봉산 놀이마당에서 덕보를 찾아 장부를 내민다.",
+     "scene_desc": "빈 마당에 탈들이 볕을 쬐고 있다. 덕보가 장부를 보자마자 탈 뒤로 숨는다.",
+     "dialogue": {
+      "bg": "ND_11_CITY_BONGSANGUN",
+      "cast": [
+       "hero",
+       "npc:traveler:먹중 덕보",
+       "npc:elder:늙은 미얄 광대 곱단"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:먹중 덕보",
+        "role_type": "npc",
+        "text": "난 덕보 아니우. 덕보는 아까 죽었시다.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "죽은 사람 장부치고는 먹이 덜 말랐구려.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그럼 상속은 누가 받습니까? 빚까지 말입니다.",
+         "eosa": "산 사람 행세를 한 죄부터 묻겠소.",
+         "dosa": "귀신이 탈을 쓰면 그게 탈놀이오, 곡소리요?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:traveler:먹중 덕보",
+        "role_type": "npc",
+        "text": "…찾아 줘서 고맙긴 한데, 겁이 나서 그러우. 스승이 남긴 장부요. 열두 해 동안 반도 못 갚았어.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:elder:늙은 미얄 광대 곱단",
+        "role_type": "npc",
+        "text": "이 녀석이 술만 먹으면 빚쟁이 꿈을 꾸지. 받겠다는 사람은 하나도 없는데.",
+        "emotion": "neutral",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_CITY_BONGSANGUN",
+     "action": "minigame",
+     "who": "npc:traveler:먹중 덕보",
+     "text": "장부의 곡식과 춤 판수를 맞춰 남은 몫을 셈한다.",
+     "scene_desc": "덕보가 먹을 갈고, 곱단 할미가 옛 일을 하나씩 떠올린다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한 줄씩 부르시오. 갚은 것과 남은 것을 가르겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "춤 한 판을 좁쌀 몇 되로 칠지부터 정합시다.",
+         "eosa": "기억과 글이 다르면 둘 다 적어 두겠소.",
+         "dosa": "춤 반 판은 어떻게 셈하는지 그것도 일러 주시오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:traveler:먹중 덕보",
+        "role_type": "npc",
+        "text": "남은 게 일곱 판? 일곱 판이라고! 난 일흔 판인 줄 알았시다!",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:traveler:먹중 덕보",
+        "role_type": "npc",
+        "text": "셈이 안 맞아. 오 서방네를 두 번 지웠수.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_11_CITY_BONGSANGUN",
+      "cast": [
+       "hero",
+       "npc:elder:늙은 미얄 광대 곱단"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:늙은 미얄 광대 곱단",
+        "role_type": "npc",
+        "text": "그 줄은 내가 알아. 두 해 전 오 서방네 환갑에서 춤췄어. 그건 지워.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_CITY_BONGSANGUN",
+     "action": "choice",
+     "who": "npc:traveler:먹중 덕보",
+     "text": "남은 일곱 판을 어떻게 갚을지 정한다.",
+     "scene_desc": "마당 울타리 너머로 아이들이 기웃거린다.",
+     "choices": [
+      {
+       "id": "all",
+       "text": "떠난 집까지 찾아가 한 판씩 다 추게 한다",
+       "effects": {
+        "flag": [
+         "fl_m11a_a",
+         "fl_m11a_2"
+        ],
+        "reputation": 35,
+        "note": "덕보는 신발을 두 켤레 꺼냈다. 한 켤레는 춤출 때 신는다고 했다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "big",
+       "text": "남은 몫을 모아 봉산 마당에서 크게 한 판 벌이게 한다",
+       "effects": {
+        "flag": [
+         "fl_m11a_b",
+         "fl_m11a_2"
+        ],
+        "reputation": 35,
+        "note": "받을 사람을 부르는 소문이 장터를 돌았다. 곱단 할미가 옷을 꺼냈다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "ye": 20
+        }
+       }
+      },
+      {
+       "id": "dead",
+       "text": "〔예 지식 1〕 돌아간 이의 몫은 제삿날 사립문 앞에서 추는 것으로 갚게 한다",
+       "effects": {
+        "flag": [
+         "fl_m11a_a",
+         "fl_m11a_grave",
+         "fl_m11a_2"
+        ],
+        "reputation": 45,
+        "note": "덕보가 한참 울었다. 그 집 주인은 스승에게 첫 좁쌀을 준 사람이었다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "ye": 35
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 1
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "free",
+       "text": "아무도 달라지 않는 빚이면 마음에서 내려놓아도 된다고 한다",
+       "effects": {
+        "flag": [
+         "fl_m11a_b",
+         "fl_m11a_2"
+        ],
+        "reputation": 30,
+        "note": "덕보는 고개를 끄덕이고도 장부를 품에 넣었다. ‘그래도 추긴 출 거우.’",
+        "value": {
+         "jayu": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_11_CITY_BONGSANGUN",
+      "cast": [
+       "hero",
+       "npc:traveler:먹중 덕보",
+       "npc:farmer:재령 벼 짐꾼 차 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:먹중 덕보",
+        "role_type": "npc",
+        "text": "그런데 일곱 집 가운데 셋은 이사를 갔고, 하나는 주인이 죽었수다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:재령 벼 짐꾼 차 서방",
+        "role_type": "npc",
+        "text": "난 안 받는다니까 그러네.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "덕보는 장부를 덮고 다른 고을로 떠났다."
+   },
+   "codex": "봉산 탈춤은 황해도 봉산에 전해 온 탈놀이로, 먹중과 사자, 미얄 할미가 나오는 마당이 알려져 있다.",
+   "reward": {
+    "item": "rec_her_079",
+    "knowledge_xp": {
+     "ye": 20,
+     "sang": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

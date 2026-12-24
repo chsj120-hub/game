@@ -1,0 +1,336 @@
+{
+ "events": [
+  {
+   "id": "ev_her_140",
+   "name": "돌아갈 수 없는 고을",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "req_flag": "fl_h7_2"
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_IWONHYEONMAUNRYEONGCHISO",
+     "action": "talk",
+     "who": "npc:farmer:감자 밭 임자 두만네",
+     "text": "이원 마운령 길에서 소금을 지고 고원으로 가는 아낙을 만난다.",
+     "scene_desc": "아낙이 소금 자루를 지게 위에 높이 쌓았다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_IWONHYEONMAUNRYEONGCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:감자 밭 임자 두만네"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:감자 밭 임자 두만네",
+        "role_type": "npc",
+        "text": "삼수갑산 올라가는 소금임메. 우리 밭머리에 귀양 온 선비가 사는데 굶어 죽게 생겼소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:감자 밭 임자 두만네",
+        "role_type": "npc",
+        "text": "윤도하라는 젊은 선비가 지나가며, 할아바이처럼 귀양 온 이를 보거든 살펴 달라 합데.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:감자 밭 임자 두만네",
+        "role_type": "npc",
+        "text": "그이가 찢긴 책을 다시 꿰어 준 손님 얘기도 합데. 당신이지비?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_h7_bind"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "소금 짐을 나눠 지고 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "소금 값이 고원에선 갑절이지요.",
+         "eosa": "죄인도 굶겨선 안 되오.",
+         "dosa": "삼수갑산이라, 말로만 듣던 데요."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_SCENIC_GAEMAGOWONSAMSUGAPSAN",
+     "action": "talk",
+     "who": "npc:scholar:삼수로 귀양 온 늙은 선비",
+     "text": "개마고원 골짜기의 너와집에서 선비를 만난다.",
+     "scene_desc": "사방이 고개뿐이다. 선비가 언 먹을 입김으로 녹인다.",
+     "dialogue": {
+      "bg": "ND_15_SCENIC_GAEMAGOWONSAMSUGAPSAN",
+      "cast": [
+       "hero",
+       "npc:scholar:삼수로 귀양 온 늙은 선비"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:삼수로 귀양 온 늙은 선비",
+        "role_type": "npc",
+        "text": "여기선 글이 소용없더이다. 감자 한 알 심는 법도 몰라 두만네가 먹여 살렸소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:삼수로 귀양 온 늙은 선비",
+        "role_type": "npc",
+        "text": "상소 한 장 잘못 쓴 값이오.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "겨울 날 일부터 돕겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "살림 장부부터 따져 봅시다.",
+         "eosa": "뜻이 바른 글이었다면 때가 올 것이오.",
+         "dosa": "감자가 선비를 가르치겠구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_SCENIC_GAEMAGOWONSAMSUGAPSAN",
+     "action": "deliver",
+     "who": "npc:farmer:감자 밭 임자 두만네",
+     "text": "너와집 겨울 화로에 넣을 숯을 마련한다.",
+     "scene_desc": "화로가 식었다.",
+     "item": "mat_charcoal",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "오래 타는 것으로 샀소.",
+         "eosa": "방부터 덥힙시다.",
+         "dosa": "먹이 녹겠구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:scholar:삼수로 귀양 온 늙은 선비",
+        "role_type": "npc",
+        "text": "손이 펴지오.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_SCENIC_GAEMAGOWONSAMSUGAPSAN",
+      "cast": [
+       "hero",
+       "npc:farmer:감자 밭 임자 두만네"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:감자 밭 임자 두만네",
+        "role_type": "npc",
+        "text": "세 섬이면 봄까지 비빌 언덕이 되지비.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_SCENIC_GAEMAGOWONSAMSUGAPSAN",
+     "action": "battle",
+     "who": "enemy:en_tiger",
+     "text": "두만네 누렁소를 노리고 내려온 짐승을 몰아낸다.",
+     "scene_desc": "밤중에 외양간에서 누렁소가 운다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf_black"
+      ],
+      [
+       "en_tiger"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:farmer:감자 밭 임자 두만네",
+        "role_type": "npc",
+        "text": "우리 누렁이는 안 된다! 저리 가라!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:scholar:삼수로 귀양 온 늙은 선비",
+        "role_type": "npc",
+        "text": "내가 부지깽이를 들 줄은 몰랐소.",
+        "emotion": "humorous"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "눈에 빠졌어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "숯을 지키다 늦었소. 다시.",
+         "eosa": "두 분을 안에 두고 다시.",
+         "dosa": "선비의 부지깽이가 모자랐소. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_SCENIC_GAEMAGOWONSAMSUGAPSAN",
+     "action": "choice",
+     "who": "npc:scholar:삼수로 귀양 온 늙은 선비",
+     "text": "선비가 고원에서 살 길을 정한다.",
+     "scene_desc": "선비가 흙 묻은 손을 들여다본다.",
+     "choices": [
+      {
+       "id": "teach",
+       "text": "글을 가르치고 양식을 받게 한다",
+       "effects": {
+        "flag": [
+         "fl_q78_1",
+         "fl_q78_school"
+        ],
+        "reputation": 95,
+        "note": "아이 셋이 감자 한 광주리를 들고 왔다. 선비는 감자 셈부터 가르쳤다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "farm",
+       "text": "두만네에게 밭일을 배워 제 손으로 심게 한다",
+       "effects": {
+        "flag": [
+         "fl_q78_1",
+         "fl_q78_farm"
+        ],
+        "reputation": 95,
+        "note": "첫 밭은 반이 얼었다. 선비는 남은 반을 오래 들여다보았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "write",
+       "text": "고원의 살림과 사람을 적어 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q78_1",
+         "fl_q78_record"
+        ],
+        "reputation": 90,
+        "note": "첫 장은 ‘두만네의 감자 갈무리’였다. 두만네가 틀린 데를 두 군데 짚었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 3〕 고원의 짧은 여름에 맞는 씨와 때를 함께 가려 준다",
+       "effects": {
+        "flag": [
+         "fl_q78_1",
+         "fl_q78_seed"
+        ],
+        "reputation": 115,
+        "note": "귀리와 감자를 섞어 심으니 서리 전에 거두었다. 선비가 그 날짜를 벽에 새겼다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 80
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 3
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_SCENIC_GAEMAGOWONSAMSUGAPSAN",
+      "cast": [
+       "hero",
+       "npc:scholar:삼수로 귀양 온 늙은 선비"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:삼수로 귀양 온 늙은 선비",
+        "role_type": "npc",
+        "text": "풀려날 기약이 없소. 여기서 무엇으로 살겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "너와집 화로는 겨울 가운데 식었다."
+   },
+   "codex": "삼수와 갑산은 개마고원의 깊은 고을로, 귀양지로 이름났다.",
+   "reward": {
+    "item": "rec_her_140",
+    "knowledge_xp": {
+     "sa": 30,
+     "nong": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

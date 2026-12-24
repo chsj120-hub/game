@@ -1,0 +1,395 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n063",
+   "name": "쇠가 모자란 봄",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_DAMYANG",
+     "action": "talk",
+     "who": "npc:artisan:대장장이 무길",
+     "text": "담양 장에서 쇠를 구하러 다니는 대장장이를 만난다.",
+     "scene_desc": "사내가 이 빠진 보습을 자루째 메고 있다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_DAMYANG",
+      "cast": [
+       "hero",
+       "npc:artisan:대장장이 무길"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:대장장이 무길",
+        "role_type": "npc",
+        "text": "보습이 죄다 나갔는디 쇳덩이가 없어라. 증심사 쇠부처 녹이자는 말이 돌아.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:대장장이 무길",
+        "role_type": "npc",
+        "text": "내가 낸 말은 아니여. …말리지도 않았제만.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "절에 가서 함께 이야기해 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "쇠 값이 그렇게 올랐습니까?",
+         "eosa": "절의 것을 함부로 말할 일이 아니오.",
+         "dosa": "부처님께 먼저 여쭤는 보았소?"
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_GWANGJUMOK",
+     "action": "talk",
+     "who": "npc:monk:증심사 지선 스님",
+     "text": "증심사 쇠부처를 지키는 스님을 만난다.",
+     "scene_desc": "어둑한 전각에 검은 쇠부처가 손가락을 감싸 쥐고 앉았다.",
+     "dialogue": {
+      "bg": "ND_08_CITY_GWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:monk:증심사 지선 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:증심사 지선 스님",
+        "role_type": "npc",
+        "text": "마을에서 쇠가 급한 줄 아오. 그러나 천 해 가까이 앉으신 분이오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:증심사 지선 스님",
+        "role_type": "npc",
+        "text": "미황사에서 법담을 나눈 분이라 들었소. 이 일도 법으로 풀 수 있겠소?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_jn_mihwangsa_dharma"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:monk:증심사 지선 스님",
+        "role_type": "npc",
+        "text": "미황사에 보시 장터를 열었다던 분이오? 여기는 곡식 말고 쇠가 급하오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_jn_mihwangsa_alms"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:monk:증심사 지선 스님",
+        "role_type": "npc",
+        "text": "미황사 일을 관아에 바르게 알린 분이라지요. 관에서 이 말을 알면 어찌 되겠소?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_jn_mihwangsa_report"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:monk:증심사 지선 스님",
+        "role_type": "npc",
+        "text": "미황사에서 땅의 기운을 읽었다던 분이오? 저 어른 앉은 자리는 건드리지 마시오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_jn_mihwangsa_geomancy"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:monk:증심사 지선 스님",
+        "role_type": "npc",
+        "text": "무등산에서 미황사까지 뜻을 이었다던 분이 산자락으로 돌아오셨구려.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_jn_mihwangsa_link"
+        },
+        "line_id": "ln_06"
+       },
+       {
+        "who": "npc:monk:증심사 지선 스님",
+        "role_type": "npc",
+        "text": "미황사에서 백성의 평안을 빌었다 들었소. 백성의 보습도 평안에 들겠지요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_jn_mihwangsa_peace"
+        },
+        "line_id": "ln_07"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "부처님 말고 쇠를 구할 길을 찾겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "모자란 쇠가 몇 근인지부터 셉시다.",
+         "eosa": "마을과 절이 마주 앉게 해야 하오.",
+         "dosa": "저 어른은 녹기 싫은 얼굴이시오."
+        },
+        "line_id": "ln_08"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_GWANGJUMOK",
+     "action": "deliver",
+     "who": "npc:artisan:대장장이 무길",
+     "text": "부처 대신 녹일 쇠를 마련한다.",
+     "scene_desc": "대장간 화덕이 식어 있다.",
+     "item": "mat_iron",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쇠를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "흥정에 반나절이 걸렸습니다.",
+         "eosa": "이 쇠로 먼저 급한 집부터 하시오.",
+         "dosa": "부처님 대신 오신 쇠요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:대장장이 무길",
+        "role_type": "npc",
+        "text": "살았다. 불 지펴!",
+        "emotion": "determined"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_CITY_GWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:artisan:대장장이 무길"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:대장장이 무길",
+        "role_type": "npc",
+        "text": "생쇠 석 덩이면 급한 보습부터 때울 수 있어라.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_GWANGJUMOK",
+     "action": "minigame",
+     "who": "npc:artisan:대장장이 무길",
+     "text": "화덕 앞에서 보습을 벼린다.",
+     "scene_desc": "지선 스님이 소매를 걷고 풀무를 잡는다.",
+     "minigame": "mg_forge",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "달았을 때 치겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 번 치는 것도 아껴 치지요.",
+         "eosa": "고르게 두드리겠소.",
+         "dosa": "염불에 맞춰 치리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "보습 여덟 자루가 나란히 식는다. 마을 사람들이 제 것을 찾아 들고는 전각 쪽을 흘끔 본다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:대장장이 무길",
+        "role_type": "npc",
+        "text": "식어 부렀어. 다시 달궈.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_CITY_GWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:artisan:대장장이 무길",
+       "npc:monk:증심사 지선 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:대장장이 무길",
+        "role_type": "npc",
+        "text": "스님, 풀무질은 염불 박자로 허씨요.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:증심사 지선 스님",
+        "role_type": "npc",
+        "text": "…나무아미, 타불.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_GWANGJUMOK",
+     "action": "choice",
+     "who": "npc:monk:증심사 지선 스님",
+     "text": "다음에 또 쇠가 모자랄 때를 어찌할지 정한다.",
+     "scene_desc": "마을 어른들이 마당에 모였다.",
+     "choices": [
+      {
+       "id": "fund",
+       "text": "가을마다 집집이 헌 쇠를 모아 두는 곳간을 만들게 한다",
+       "effects": {
+        "flag": [
+         "fl_q35_done",
+         "fl_q35_store"
+        ],
+        "reputation": 95,
+        "note": "첫가을에 모인 것은 솥뚜껑 둘과 못 한 줌, 그리고 누군가의 숟가락이었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "oath",
+       "text": "어떤 흉년에도 쇠부처는 녹이지 않는다는 다짐을 함께 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_q35_done",
+         "fl_q35_vow"
+        ],
+        "reputation": 90,
+        "note": "무길이 맨 먼저 손도장을 찍었다. 검댕 도장이었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "open",
+       "text": "절이 화덕 자리를 내주어 대장간 일을 거들게 한다",
+       "effects": {
+        "flag": [
+         "fl_q35_done",
+         "fl_q35_forge"
+        ],
+        "reputation": 90,
+        "note": "새벽 예불 뒤에 망치 소리가 났다. 처음엔 다들 놀랐다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 3〕 살림을 살리는 것도 공양이라는 말씀을 풀어 헌 쇠를 공양으로 받게 한다",
+       "effects": {
+        "flag": [
+         "fl_q35_done",
+         "fl_q35_offer"
+        ],
+        "reputation": 115,
+        "note": "공양 그릇에 부러진 낫이 쌓였다. 스님은 하나씩 절을 하고 대장간에 넘겼다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "bul": 70
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 3
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_CITY_GWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:monk:증심사 지선 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:증심사 지선 스님",
+        "role_type": "npc",
+        "text": "올봄은 넘겼소. 다음 봄에도 저 어른을 쳐다보지 않겠소?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "마을은 비싼 쇠를 빚내어 샀고 말은 한동안 남았다."
+   },
+   "codex": "광주 증심사에는 신라 말에 만든 것으로 보는 쇠 비로자나불이 있다. 본디 다른 곳에 있던 것을 뒷날 옮겨 왔다고 전한다.",
+   "reward": {
+    "item": "eq_her_n063",
+    "knowledge_xp": {
+     "bul": 40,
+     "gong": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

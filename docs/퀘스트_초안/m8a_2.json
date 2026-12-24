@@ -1,0 +1,306 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n035",
+   "name": "길 닦는 흰 베",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "req_flag": "fl_m8a_1"
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_JINDO",
+     "action": "talk",
+     "who": "npc:shaman:당골 판심 어매",
+     "text": "당골 어매에게 궤짝을 건네고 상한 무구를 살핀다.",
+     "scene_desc": "마당에 멍석을 펴고 젖은 것들을 하나씩 늘어놓는다. 놋방울이 뎅 하고 운다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_JINDO",
+      "cast": [
+       "hero",
+       "npc:shaman:당골 판심 어매",
+       "npc:traveler:고수 만석"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:당골 판심 어매",
+        "role_type": "npc",
+        "text": "방울은 울고, 정주도 성하고. 넋전이 문제로구나. 망자 옷 입힐 종이가 한 덩어리여.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:shaman:당골 판심 어매",
+        "role_type": "npc",
+        "text": "길 닦을 질베는 곰팡이가 슬었고. 더러운 길로 사람을 보낼 수는 없제.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:traveler:고수 만석",
+        "role_type": "npc",
+        "text": "어매, 보름까지 나흘이여라.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:shaman:당골 판심 어매",
+        "role_type": "npc",
+        "text": "나흘이면 손님이 베를 구해 오고 종이를 살리고도 남는다. 네 발이 문제지.",
+        "emotion": "humorous",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_JINDO",
+     "action": "minigame",
+     "who": "npc:shaman:당골 판심 어매",
+     "text": "엉겨 붙은 넋전을 한 장씩 떼어 모양을 되살린다.",
+     "scene_desc": "당골 어매가 아랫목에 종이를 펴고 물을 뿜는다.",
+     "minigame": "mg_hanji_sliding",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "찢어지지 않게 가장자리부터 떼어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 장이라도 버리면 손해지요. 가장자리부터 천천히 갑니다.",
+         "eosa": "남의 가장이 걸린 일이오. 서두르지 않겠소.",
+         "dosa": "귀하신 분 옷 벗기듯 살살 해 보리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:shaman:당골 판심 어매",
+        "role_type": "npc",
+        "text": "옳지, 사람 꼴이 나왔다. 손끝이 당골 밥 먹겄어.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:shaman:당골 판심 어매",
+        "role_type": "npc",
+        "text": "팔이 떨어졌네. 괜찮혀, 새로 오리면 되제. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_JINDO",
+      "cast": [
+       "hero",
+       "npc:fisher:갯골댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:갯골댁",
+        "role_type": "npc",
+        "text": "저 작은 것이 우리 양반이라 생각하니께 손이 떨려 못 만지겄소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_JINDO",
+     "action": "deliver",
+     "who": "npc:shaman:당골 판심 어매",
+     "text": "망자의 길을 닦을 새 무명을 당골에게 건넨다.",
+     "scene_desc": "갯골댁이 치마 속주머니를 뒤지다 빈손을 내보인다.",
+     "item": "mat_cotton",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명 두 필입니다. 값은 급한 일부터 치르고 이야기하지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "가을 외상으로 달아 두지요. 이자는 갯것 한 바구니입니다.",
+         "eosa": "무명 두 필이오. 갚는 일로 마음 쓰지 마시오.",
+         "dosa": "저승길 닦는 베에 이자 붙였다간 내 길이 험해지겠소. 그냥 받으시오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:shaman:당골 판심 어매",
+        "role_type": "npc",
+        "text": "곱다. 이 길이면 물에 젖은 발도 안 미끄러지겄다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_JINDO",
+      "cast": [
+       "hero",
+       "npc:fisher:갯골댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:갯골댁",
+        "role_type": "npc",
+        "text": "베 값은 내가 가을에 갚으면 안 되겄소?",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_JINDO",
+     "action": "choice",
+     "who": "npc:farmer:선소리꾼 순임",
+     "text": "보름밤 강강술래와 겹친 굿 날을 어찌할지 정한다.",
+     "scene_desc": "동네 선소리꾼이 팔짱을 끼고 사립문에 섰다. 갯골댁은 고개를 들지 못한다.",
+     "choices": [
+      {
+       "id": "together",
+       "text": "굿을 먼저 하고, 끝난 마당에서 그대로 강강술래를 돌자고 한다",
+       "effects": {
+        "flag": [
+         "fl_m8a_a",
+         "fl_m8a_2"
+        ],
+        "reputation": 40,
+        "note": "순임이 한참 생각하다 말했다. ‘보내는 소리 끝에 노는 소리라… 울 할매 적엔 그랬다등만.’",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "seon": 30
+        }
+       }
+      },
+      {
+       "id": "apart",
+       "text": "굿은 갯가에서, 놀이는 윗마당에서 열어 서로 들리되 섞이지 않게 한다",
+       "effects": {
+        "flag": [
+         "fl_m8a_b",
+         "fl_m8a_2"
+        ],
+        "reputation": 35,
+        "note": "갯가에 자리를 잡았다. 순임은 첫 바퀴를 바다 쪽으로 돌겠다고 했다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "ask",
+       "text": "〔예 지식 1〕 상을 당한 집도 둥근 줄에 들던 옛 풍습을 마을 어른들께 여쭈어 모은다",
+       "effects": {
+        "flag": [
+         "fl_m8a_a",
+         "fl_m8a_old",
+         "fl_m8a_2"
+        ],
+        "reputation": 45,
+        "note": "어른 셋이 저마다 옛일을 꺼냈다. 순임이 더는 아무 말 안 하고 갯골댁 손을 잡았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 40
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 1
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "keep",
+       "text": "날은 물릴 수 없다고 당골의 말에 힘을 싣는다",
+       "effects": {
+        "flag": [
+         "fl_m8a_b",
+         "fl_m8a_2"
+        ],
+        "reputation": 30,
+        "note": "순임은 입을 삐죽이며 돌아갔다. 그래도 사립문은 닫지 않았다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_TOWN_JINDO",
+      "cast": [
+       "hero",
+       "npc:farmer:선소리꾼 순임",
+       "npc:fisher:갯골댁",
+       "npc:shaman:당골 판심 어매"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:선소리꾼 순임",
+        "role_type": "npc",
+        "text": "일 년에 한 번 노는 밤이여. 옆집에서 곡을 하면 누가 발을 떼겄소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:갯골댁",
+        "role_type": "npc",
+        "text": "내가 날을 물리제라. 남한테 궂은 소리 듣기 싫응께.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:shaman:당골 판심 어매",
+        "role_type": "npc",
+        "text": "넋 건지는 날은 물때가 정한 것이여. 물리면 한 해를 기다린다.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "갯골댁은 날을 물리고 한 해를 더 기다렸다."
+   },
+   "codex": "진도 씻김굿은 죽은 이의 맺힌 것을 씻어 보내는 굿이다. 긴 무명 베를 펼쳐 저승길을 닦는 대목이 있다.",
+   "reward": {
+    "item": "eq_her_n035",
+    "knowledge_xp": {
+     "seon": 20,
+     "ye": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

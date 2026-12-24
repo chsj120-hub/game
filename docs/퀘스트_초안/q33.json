@@ -1,0 +1,374 @@
+{
+ "events": [
+  {
+   "id": "ev_her_237",
+   "name": "솥 바닥 셈",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_07",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_07_TOWN_JEONGEUP",
+     "action": "talk",
+     "who": "npc:farmer:세 그릇 점백이 아재",
+     "text": "정읍 길에서 모자를 세 개 챙기는 사내를 만난다.",
+     "scene_desc": "사내가 패랭이를 벗고 삿갓을 쓰더니 수건까지 두른다.",
+     "dialogue": {
+      "bg": "ND_07_TOWN_JEONGEUP",
+      "cast": [
+       "hero",
+       "npc:farmer:세 그릇 점백이 아재"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:세 그릇 점백이 아재",
+        "role_type": "npc",
+        "text": "금산사 죽은 한 사람에 한 그릇이라, 사람이 셋이면 세 그릇 아니겄소.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:세 그릇 점백이 아재",
+        "role_type": "npc",
+        "text": "둑에 쌀 먼저 내려보낸 게 당신이라매? 배고픈 사정은 알겄구먼.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m7a_dike"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:세 그릇 점백이 아재",
+        "role_type": "npc",
+        "text": "감사한테까지 적어 올린 양반이라매? …나 적지는 마씨요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m7a_law"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:세 그릇 점백이 아재",
+        "role_type": "npc",
+        "text": "열 섬으로 둑을 막았다는 셈쟁이가 당신이오? 죽 셈도 되겄네.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m7a_smart"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:farmer:세 그릇 점백이 아재",
+        "role_type": "npc",
+        "text": "장터 쌀을 되사게 한 사람이라매? 내 세 그릇은 되사지 마씨요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m7a_buyback"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "세 그릇을 먹는 사정이 있습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "모자 값이면 죽을 사 먹겠소.",
+         "eosa": "남의 몫이 줄어드는 일이오.",
+         "dosa": "삿갓 쓴 그대는 처음 뵙는 분이구려."
+        },
+        "line_id": "ln_06"
+       },
+       {
+        "who": "npc:farmer:세 그릇 점백이 아재",
+        "role_type": "npc",
+        "text": "…두 그릇은 안 먹어라. 가져가제.",
+        "emotion": "sad",
+        "line_id": "ln_07"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_TEMPLE_GEUMSANSA",
+     "action": "talk",
+     "who": "npc:monk:죽 쑤는 설담 스님",
+     "text": "미륵전 앞 큰 솥에서 죽 쑤는 스님을 만난다.",
+     "scene_desc": "솥이 사람 하나 들어앉을 만하다. 줄이 일주문 밖까지 섰다.",
+     "dialogue": {
+      "bg": "ND_07_TEMPLE_GEUMSANSA",
+      "cast": [
+       "hero",
+       "npc:monk:죽 쑤는 설담 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:죽 쑤는 설담 스님",
+        "role_type": "npc",
+        "text": "저 사람 모자 셋인 것은 절 개도 아오. 그래도 말 안 하였소.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:죽 쑤는 설담 스님",
+        "role_type": "npc",
+        "text": "문제는 햇보리까지 스무 날인데 곳간이 열흘 치라는 것이오.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "솥에 들어가는 것부터 세어 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "들고 나는 것을 장부에 적으셨습니까?",
+         "eosa": "모자란 만큼 관에 청할 길을 찾아봅시다.",
+         "dosa": "솥이 저리 크니 도깨비도 줄을 서겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_TEMPLE_GEUMSANSA",
+     "action": "deliver",
+     "who": "npc:monk:죽 쑤는 설담 스님",
+     "text": "당장 오늘 저녁 솥에 넣을 쌀을 보탠다.",
+     "scene_desc": "주걱이 솥 바닥을 긁는 소리가 난다.",
+     "item": "food_rice_mal",
+     "qty": 4,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "싼 집을 세 군데 돌았습니다.",
+         "eosa": "먼저 선 차례대로 나눕시다.",
+         "dosa": "솥이 입맛을 다시는구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:죽 쑤는 설담 스님",
+        "role_type": "npc",
+        "text": "고맙소. 물을 한 동이 더 붓겠소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_07_TEMPLE_GEUMSANSA",
+      "cast": [
+       "hero",
+       "npc:monk:죽 쑤는 설담 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:죽 쑤는 설담 스님",
+        "role_type": "npc",
+        "text": "넉 말이면 오늘 줄은 돌려보내지 않아도 되오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_TEMPLE_GEUMSANSA",
+     "action": "minigame",
+     "who": "npc:monk:죽 쑤는 설담 스님",
+     "text": "그릇 수와 남은 곡식을 주판으로 맞춘다.",
+     "scene_desc": "스님이 손때 묻은 주판을 무릎에 올린다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차근히 놓아 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 알도 헛놓지 않겠소.",
+         "eosa": "있는 대로만 셈하겠소.",
+         "dosa": "귀신 몫은 빼고 놓으리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "시래기를 섞고 아침 그릇을 조금 줄이면 열여드레. 이틀이 모자란다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:죽 쑤는 설담 스님",
+        "role_type": "npc",
+        "text": "그 셈이면 모레에 솥이 비오.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_07_TEMPLE_GEUMSANSA",
+      "cast": [
+       "hero",
+       "npc:monk:죽 쑤는 설담 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:죽 쑤는 설담 스님",
+        "role_type": "npc",
+        "text": "하루 몇 그릇을 어떤 묽기로 쑤면 스무 날이 되겠소?",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_TEMPLE_GEUMSANSA",
+     "action": "choice",
+     "who": "npc:monk:죽 쑤는 설담 스님",
+     "text": "모자란 이틀과 세 그릇 손님을 어찌할지 정한다.",
+     "scene_desc": "점백이 수건을 벗어 손에 쥐고 있다.",
+     "choices": [
+      {
+       "id": "carry",
+       "text": "못 오는 집 몫은 이름을 적고 당당히 떠 가게 한다",
+       "effects": {
+        "flag": [
+         "fl_q33_done",
+         "fl_q33_list"
+        ],
+        "reputation": 95,
+        "note": "적고 보니 그런 집이 열둘이었다. 점백이 열두 집 죽을 지고 다니며 보리쌀을 한 줌씩 얻어 와 이틀을 메웠다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "work",
+       "text": "죽을 받는 이가 돌아가며 시래기를 모아 오게 한다",
+       "effects": {
+        "flag": [
+         "fl_q33_done",
+         "fl_q33_greens"
+        ],
+        "reputation": 95,
+        "note": "담장마다 널린 무청이 사라졌다. 이틀이 메워졌다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "one",
+       "text": "누구든 한 그릇으로 고르게 하고 남는 날까지 버티게 한다",
+       "effects": {
+        "flag": [
+         "fl_q33_done",
+         "fl_q33_even"
+        ],
+        "reputation": 85,
+        "note": "죽을 묽게 쑤어 스무 날을 채웠다. 점백은 모자 둘을 절 마당에 벗어 두고 갔다. 그날 저녁 스님이 몰래 뒤따랐다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 3〕 산나물과 소나무 속껍질을 가려 죽에 더하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q33_done",
+         "fl_q33_acorn"
+        ],
+        "reputation": 115,
+        "note": "이틀이 메워지고 사흘이 남았다. 떫다는 말은 사흘째에 그쳤다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 70
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 3
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_07_TEMPLE_GEUMSANSA",
+      "cast": [
+       "hero",
+       "npc:farmer:세 그릇 점백이 아재"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:세 그릇 점백이 아재",
+        "role_type": "npc",
+        "text": "집에 누운 노모랑 아우가 있어라. 걸어오들 못혀.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "솥은 햇보리를 열흘 앞두고 식었다."
+   },
+   "codex": "모악산 금산사는 미륵 신앙으로 이름난 절이다. 미륵전 둘레에는 무쇠솥에 얽힌 이야기가 전한다.",
+   "reward": {
+    "item": "rec_her_237",
+    "knowledge_xp": {
+     "bul": 25,
+     "nong": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

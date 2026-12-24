@@ -388,7 +388,9 @@ static func grant(reward: Dictionary, tier: int, qtype: String, region: String =
 	if reward.has("companion_tier"):
 		CompanionSystem.promote(String(reward["companion_tier"]["id"]), int(reward["companion_tier"]["tier"]))
 	if reward.has("heritage_unlock"):
-		gs.note("【전설 해금】 %s — 이제 답사할 수 있습니다." % DataDB.display_name(String(reward["heritage_unlock"])))
+		# unlock_notice: 동선 끝 유산과 실제 잠금이 풀리는 유산(lore_gate)이 다를 때 안내에 보일 유산
+		var shown := String(reward.get("unlock_notice", reward["heritage_unlock"]))
+		gs.note("【전설 해금】 %s — 이제 답사할 수 있습니다." % DataDB.display_name(shown))
 	if reward.has("secondary_unlock"):
 		var sec = reward["secondary_unlock"]
 		var sec_list: Array = sec if typeof(sec) == TYPE_ARRAY else [sec]

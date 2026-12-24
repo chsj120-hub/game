@@ -1,0 +1,398 @@
+{
+ "events": [
+  {
+   "id": "ev_her_250",
+   "name": "봉분의 억새",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_02_STATION_NOWONYEOKUIJEONGBUPOCHEONYEOKCHAM",
+     "action": "talk",
+     "who": "npc:elder:억새 베는 반 영감",
+     "text": "노원역에서 낫을 빼앗겼다는 노인을 만난다.",
+     "scene_desc": "노인이 빈 낫자루만 들고 마루에 앉아 있다.",
+     "dialogue": {
+      "bg": "ND_02_STATION_NOWONYEOKUIJEONGBUPOCHEONYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:elder:억새 베는 반 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:억새 베는 반 영감",
+        "role_type": "npc",
+        "text": "한 해 한 번, 한식에만 베는 풀이여. 새 참봉이 그걸 뽑고 잔디를 깔겠대.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "왜 하필 억새입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "잔디를 까는 품은 누가 냅니까?",
+         "eosa": "능의 법도는 함부로 바꿀 것이 아니오.",
+         "dosa": "낫은 돌려받으셔야 풀이든 잔디든 베지요."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:억새 베는 반 영감",
+        "role_type": "npc",
+        "text": "태조께서 고향 함흥 풀을 덮어 달라 하셨다고, 대대로 그리 들었어.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOMB_GURIDONGGUREUNGTAEJOGEONWONREUNG",
+     "action": "talk",
+     "who": "npc:official:건원릉 제갈 참봉",
+     "text": "건원릉에서 새 참봉의 말을 듣는다.",
+     "scene_desc": "다른 능은 잔디가 매끈한데 한 봉분만 억새가 사람 키로 흔들린다.",
+     "dialogue": {
+      "bg": "ND_02_TOMB_GURIDONGGUREUNGTAEJOGEONWONREUNG",
+      "cast": [
+       "hero",
+       "npc:official:건원릉 제갈 참봉",
+       "npc:elder:억새 베는 반 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:건원릉 제갈 참봉",
+        "role_type": "npc",
+        "text": "윗분이 순시를 오시오. 저 꼴을 보면 내가 풀 한 번 안 벤 게으름뱅이가 되오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:억새 베는 반 영감",
+        "role_type": "npc",
+        "text": "게으른 게 아니라 안 베는 거여. 안 베는 게 일이여.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "전해 오는 일의 앞뒤를 먼저 짚어 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "바꾸기 전에 바꾸는 값부터 따져 보지요.",
+         "eosa": "전례를 살피지 않고 고칠 수는 없소.",
+         "dosa": "억새 앞에서 두 분 머리도 억새가 되었소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOMB_GURIDONGGUREUNGTAEJOGEONWONREUNG",
+     "action": "minigame",
+     "who": "npc:elder:억새 베는 반 영감",
+     "text": "전해 오는 일들을 차례로 놓아 억새의 내력을 더듬는다.",
+     "scene_desc": "노인이 외는 말을 참봉이 마지못해 받아 적는다.",
+     "minigame": "mg_history_timeline",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차례대로 놓아 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "앞뒤가 서면 말에 값이 생기지요.",
+         "eosa": "들은 것과 적힌 것을 나눠 놓겠소.",
+         "dosa": "영감님 말씀이 끝이 없구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "‘그래서 그다음은?’ 받아 적던 참봉이 어느새 먼저 묻는다. 반 영감이 낫자루를 내려놓고 자리를 고쳐 앉는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:억새 베는 반 영감",
+        "role_type": "npc",
+        "text": "거꾸로 놨어. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TOMB_GURIDONGGUREUNGTAEJOGEONWONREUNG",
+      "cast": [
+       "hero",
+       "npc:elder:억새 베는 반 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:억새 베는 반 영감",
+        "role_type": "npc",
+        "text": "내가 아는 건 차례뿐이여. 누가 먼저 말했고, 누가 이어 했고.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOMB_GURIDONGGUREUNGTAEJOGEONWONREUNG",
+     "action": "battle",
+     "who": "enemy:en_tiger",
+     "text": "키 큰 억새 속에 든 범이 능 어귀의 일꾼을 노린다.",
+     "scene_desc": "바람도 없는데 억새 한 줄이 갈라진다.",
+     "waves": [
+      [
+       "en_wolf_black",
+       "en_wolf"
+      ],
+      [
+       "en_tiger"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:elder:억새 베는 반 영감",
+        "role_type": "npc",
+        "text": "불은 놓지 마! 봉분이여!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:official:건원릉 제갈 참봉",
+        "role_type": "npc",
+        "text": "…풀 속에 저런 게 있었으니 베자 할 만도 하지 않소.",
+        "emotion": "neutral"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "풀에 가려 못 봤어. 낮게 살피고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "일꾼부터 빼고 다시.",
+         "eosa": "능역을 상하지 않게 다시.",
+         "dosa": "억새가 저것까지 품는 줄 몰랐소. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TOMB_GURIDONGGUREUNGTAEJOGEONWONREUNG",
+      "cast": [
+       "hero",
+       "npc:official:건원릉 제갈 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:건원릉 제갈 참봉",
+        "role_type": "npc",
+        "text": "저, 저것 보시오!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOMB_GURIDONGGUREUNGTAEJOGEONWONREUNG",
+     "action": "deliver",
+     "who": "npc:elder:억새 베는 반 영감",
+     "text": "베어 낸 억새를 묶을 새끼줄을 마련한다.",
+     "scene_desc": "한식까지 기다릴 것 없이 쓰러진 것부터 거둔다.",
+     "item": "mat_straw_rope",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "새끼줄을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "넉넉히 샀습니다.",
+         "eosa": "조심히 거두시오.",
+         "dosa": "참봉 나리도 한 단 묶어 보시오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:official:건원릉 제갈 참봉",
+        "role_type": "npc",
+        "text": "…내가 묶겠소.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TOMB_GURIDONGGUREUNGTAEJOGEONWONREUNG",
+      "cast": [
+       "hero",
+       "npc:elder:억새 베는 반 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:억새 베는 반 영감",
+        "role_type": "npc",
+        "text": "밟혀 누운 건 묶어 거둬야 봉분이 숨을 쉬어. 새끼 두 타래.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOMB_GURIDONGGUREUNGTAEJOGEONWONREUNG",
+     "action": "choice",
+     "who": "npc:official:건원릉 제갈 참봉",
+     "text": "순시 앞에서 억새를 어찌 보일지 정한다.",
+     "scene_desc": "참봉이 거둔 억새 단을 안고 서 있다.",
+     "choices": [
+      {
+       "id": "keep",
+       "text": "내력을 적은 글을 재실에 붙이고 순시에게 그대로 보인다",
+       "effects": {
+        "flag": [
+         "fl_q12_done",
+         "fl_q12_keep"
+        ],
+        "reputation": 90,
+        "note": "순시 나온 이는 글을 읽고 억새를 한참 보았다. 꾸지람은 없었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "path",
+       "text": "봉분의 억새는 두고 일꾼 다니는 길만 넓게 베어 범이 숨지 못하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q12_done",
+         "fl_q12_path"
+        ],
+        "reputation": 85,
+        "note": "참봉이 낫을 돌려주며 말했다. ‘길은 영감이 정하시오.’",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "heir",
+       "text": "반 영감의 말을 수호군 아이들이 외워 잇게 한다",
+       "effects": {
+        "flag": [
+         "fl_q12_done",
+         "fl_q12_heir"
+        ],
+        "reputation": 90,
+        "note": "아이들은 억새를 ‘함흥 풀’이라 불렀다. 참봉도 어느새 그리 불렀다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 4〕 선왕의 뜻을 따르는 것이 겉모양의 가지런함보다 앞선다는 도리를 펴 준다",
+       "effects": {
+        "flag": [
+         "fl_q12_done",
+         "fl_q12_rite"
+        ],
+        "reputation": 115,
+        "note": "참봉은 순시 앞에서 그 말을 제 말처럼 했다. 반 영감은 모른 척해 주었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 80
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 4
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_TOMB_GURIDONGGUREUNGTAEJOGEONWONREUNG",
+      "cast": [
+       "hero",
+       "npc:official:건원릉 제갈 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:건원릉 제갈 참봉",
+        "role_type": "npc",
+        "text": "그대로 두면 내가 혼나고, 뽑으면 영감이 눕겠지.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "억새는 뽑혔고 봉분에는 잔디가 듬성듬성 앉았다."
+   },
+   "codex": "동구릉의 건원릉은 태조의 능으로, 잔디 대신 억새를 덮었다. 고향 함흥의 억새를 옮겨 왔다는 이야기가 전한다.",
+   "reward": {
+    "item": "eq_her_250",
+    "knowledge_xp": {
+     "sa": 40,
+     "ye": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

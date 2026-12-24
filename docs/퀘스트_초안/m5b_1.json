@@ -1,0 +1,267 @@
+{
+ "events": [
+  {
+   "id": "ev_her_043",
+   "name": "끊어진 열두째 줄",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_05",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_05_STATION_GAHEUNGYEOK",
+     "action": "talk",
+     "who": "npc:merchant:가흥창 조운 객 문 서방",
+     "text": "가흥참 나루에서 목사 잔치의 악공이 줄을 잃었다는 말을 듣는다.",
+     "scene_desc": "세곡선이 줄지어 선 강가. 객이 짐을 부리며 혀를 찬다.",
+     "dialogue": {
+      "bg": "ND_05_STATION_GAHEUNGYEOK",
+      "cast": [
+       "hero",
+       "npc:merchant:가흥창 조운 객 문 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:가흥창 조운 객 문 서방",
+        "role_type": "npc",
+        "text": "충주 목사 잔치에 탄금대 가락을 올린다는디, 늙은 악공 가야금 줄이 하룻밤에 끊겼대유.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "저절로 끊긴 것입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "새 줄 값이 만만치 않을 텐데요.",
+         "eosa": "누가 손댄 흔적이 있소?",
+         "dosa": "줄도 잔치 자리는 부담스러웠나 보오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:가흥창 조운 객 문 서방",
+        "role_type": "npc",
+        "text": "손녀 말로는 칼자국이랍디다.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_CITY_CHUNGJUMOK",
+     "action": "talk",
+     "who": "npc:farmer:안 노인의 손녀 달래",
+     "text": "충주목 객사 뒤에서 손녀에게 끊어진 줄을 본다.",
+     "scene_desc": "가야금을 무릎에 뉜 노인이 빈 자리를 더듬는다. 줄 끝이 반듯하게 잘렸다.",
+     "dialogue": {
+      "bg": "ND_05_CITY_CHUNGJUMOK",
+      "cast": [
+       "hero",
+       "npc:farmer:안 노인의 손녀 달래",
+       "npc:scholar:눈 어두운 악공 안 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:안 노인의 손녀 달래",
+        "role_type": "npc",
+        "text": "보셔유. 해어진 게 아니라 벤 거여유.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:눈 어두운 악공 안 노인",
+        "role_type": "npc",
+        "text": "열한 줄로도 뜯을 수는 있네. 다만 그 가락 끝이 열두째 줄에서 맺히지.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "줄을 구하는 일과 벤 사람을 찾는 일을 함께 해야겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "어디서 구할 수 있습니까? 그리고 누가 덕을 봅니까?",
+         "eosa": "벤 자를 찾겠소. 잔치에서 빠지면 누가 들어가오?",
+         "dosa": "가야금 열두 줄에 원수가 하나 끼었구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_CITY_CHUNGJUMOK",
+     "action": "minigame",
+     "who": "npc:scholar:눈 어두운 악공 안 노인",
+     "text": "남은 열한 줄로 가락을 맞춰 본다.",
+     "scene_desc": "노인이 빈 줄 자리를 건너뛰어 뜯는다.",
+     "minigame": "mg_jeonggan",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "천천히 짚어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "비는 자리를 알아야 줄값이 헛되지 않지요.",
+         "eosa": "고르게 치겠소.",
+         "dosa": "한 줄 모자란 장단이라니, 운치는 있구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:scholar:눈 어두운 악공 안 노인",
+        "role_type": "npc",
+        "text": "끝머리 한 곳뿐이로구먼. 거기만 열두째 줄이 있어야 해.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:안 노인의 손녀 달래",
+        "role_type": "npc",
+        "text": "장단이 앞서 갔어유. 다시유.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_05_CITY_CHUNGJUMOK",
+      "cast": [
+       "hero",
+       "npc:scholar:눈 어두운 악공 안 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:눈 어두운 악공 안 노인",
+        "role_type": "npc",
+        "text": "장단을 잡아 주게. 어디서 소리가 비는지 들어야겠네.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_CITY_CHUNGJUMOK",
+     "action": "choice",
+     "who": "npc:scholar:눈 어두운 악공 안 노인",
+     "text": "잔치까지 무엇을 먼저 할지 정한다.",
+     "scene_desc": "노인이 줄 빈 자리에 손가락을 얹고 소리 없이 뜯는다.",
+     "choices": [
+      {
+       "id": "string",
+       "text": "먼저 새 줄 꼴 사람을 수소문한다",
+       "effects": {
+        "flag": [
+         "fl_m5b_1",
+         "fl_m5b_string"
+        ],
+        "reputation": 30,
+        "note": "탄금대 아래 누에 치는 집에서 묵은 명주실을 내주었다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "watch",
+       "text": "밤에 객사를 지켜 범인을 기다린다",
+       "effects": {
+        "flag": [
+         "fl_m5b_1",
+         "fl_m5b_watch"
+        ],
+        "reputation": 30,
+        "note": "삼경에 담을 넘은 그림자는 줄 거간의 심부름꾼이었다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "ear",
+       "text": "〔예 지식 2〕 소리를 듣고 남은 줄의 조율을 옮겨 가락을 잇는 법을 찾는다",
+       "effects": {
+        "flag": [
+         "fl_m5b_1",
+         "fl_m5b_tune"
+        ],
+        "reputation": 45,
+        "note": "노인의 마른 입가가 풀렸다. ‘그 손, 어디서 배웠나.’",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 30
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 2
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_05_CITY_CHUNGJUMOK",
+      "cast": [
+       "hero",
+       "npc:scholar:눈 어두운 악공 안 노인",
+       "npc:farmer:안 노인의 손녀 달래"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:눈 어두운 악공 안 노인",
+        "role_type": "npc",
+        "text": "벤 놈을 잡아도 줄은 안 붙네.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:안 노인의 손녀 달래",
+        "role_type": "npc",
+        "text": "안 잡으면 또 베유.",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "노인은 잔치 자리에 나가지 못했다."
+   },
+   "codex": "충주는 남한강 뱃길과 새재 고갯길이 만나는 고을이었다.",
+   "reward": {
+    "item": "rec_her_043",
+    "knowledge_xp": {
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

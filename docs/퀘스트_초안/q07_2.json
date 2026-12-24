@@ -1,0 +1,310 @@
+{
+ "events": [
+  {
+   "id": "ev_her_national_gyujanggak",
+   "name": "장마 뒤의 서고",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "req_flag": "fl_q07_1"
+   },
+   "stages": [
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "talk",
+     "who": "npc:scholar:규장각 검서 남궁 생",
+     "text": "한양에서 베낀 법책을 맞춰 보려는 검서를 찾는다.",
+     "scene_desc": "장마가 갠 아침. 관복 소매를 걷은 선비가 책을 마당에 널고 있다.",
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:scholar:규장각 검서 남궁 생"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:규장각 검서 남궁 생",
+        "role_type": "npc",
+        "text": "법해 스님이 대조를 부탁하신 조계사 책 말씀이오? 맞춰 드리고 싶으나 지금은 우리 책이 먼저 죽어 가오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:규장각 검서 남궁 생",
+        "role_type": "npc",
+        "text": "품삯을 반씩 진 일이 장터에 돌더이다. 법책이 쓸모 있었구려.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_q07_half"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:규장각 검서 남궁 생",
+        "role_type": "npc",
+        "text": "짐꾼들이 떼로 가서 이겼다지요. 책보다 사람이 셉디다.",
+        "emotion": "humorous",
+        "req": {
+         "flag": "fl_q07_full"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:scholar:규장각 검서 남궁 생",
+        "role_type": "npc",
+        "text": "첨지가 옹기를 얹어 줬다니, 내 처음 듣는 판결이오.",
+        "emotion": "surprised",
+        "req": {
+         "flag": "fl_q07_heart"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "책부터 살립시다. 무엇을 하면 됩니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "마르는 값이 다시 베끼는 값보다 싸지요.",
+         "eosa": "나라 책이 상하게 둘 수는 없소.",
+         "dosa": "책들이 볕 쬐는 모양이 빨래 같소."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "deliver",
+     "who": "npc:official:서고 사령 차돌",
+     "text": "서고 바닥의 습기를 잡을 숯을 마련한다.",
+     "scene_desc": "마루 밑에서 물비린내가 올라온다.",
+     "item": "mat_charcoal",
+     "qty": 5,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "좋은 숯으로 골랐습니다.",
+         "eosa": "어서 까시오.",
+         "dosa": "책이 숯불구이가 되지 않게 조심합시다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:official:서고 사령 차돌",
+        "role_type": "npc",
+        "text": "불은 안 붙입니다요!",
+        "emotion": "surprised"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:official:서고 사령 차돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:서고 사령 차돌",
+        "role_type": "npc",
+        "text": "숯을 깔아야 눅눅한 게 빠집니다요. 다섯 덩이.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "minigame",
+     "who": "npc:scholar:규장각 검서 남궁 생",
+     "text": "바람길을 내어 서고 안의 눅눅한 기운을 뺀다.",
+     "scene_desc": "살창마다 열고 닫는 법이 다르다.",
+     "minigame": "mg_janggyeong_vent",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "들고 나는 길을 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "바람은 품삯이 없어 좋군요.",
+         "eosa": "한 칸도 소홀히 않겠소.",
+         "dosa": "바람 도령, 이쪽으로 모시겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "책장 사이로 마른 바람이 지나간다. 차돌이 코를 킁킁대다 고개를 끄덕인다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:규장각 검서 남궁 생",
+        "role_type": "npc",
+        "text": "눅눅한 내가 그대로요. 창을 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:scholar:규장각 검서 남궁 생"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:규장각 검서 남궁 생",
+        "role_type": "npc",
+        "text": "앞문만 열면 젖은 바람이 고이오. 나갈 길을 먼저 내야지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "choice",
+     "who": "npc:scholar:규장각 검서 남궁 생",
+     "text": "절에서 베낀 책의 주석을 어찌할지 정한다.",
+     "scene_desc": "검서가 두 책을 나란히 편다. 붙어 있던 두 장이 마르며 떨어지자 여백의 작은 글씨가 드러난다.",
+     "choices": [
+      {
+       "id": "mark",
+       "text": "원문과 구별되게 ‘누군가의 덧글’이라 밝혀 함께 남긴다",
+       "effects": {
+        "flag": [
+         "fl_q07_2",
+         "fl_q07_note"
+        ],
+        "reputation": 60,
+        "note": "붉은 먹으로 경계가 그어졌다. 덧글은 덧글로 살아남았다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "study",
+       "text": "누가 언제 적었는지부터 찾아보자고 한다",
+       "effects": {
+        "flag": [
+         "fl_q07_2",
+         "fl_q07_trace"
+        ],
+        "reputation": 60,
+        "note": "검서는 종이 결과 먹빛을 들여다보느라 해가 지는 줄 몰랐다.",
+        "value": {
+         "tamgu": 1
+        }
+       }
+      },
+      {
+       "id": "return",
+       "text": "절의 책은 절에 온전히 돌려주고 원문만 대조해 둔다",
+       "effects": {
+        "flag": [
+         "fl_q07_2",
+         "fl_q07_back"
+        ],
+        "reputation": 55,
+        "note": "법해 스님은 덧글 위에 손을 얹고 오래 있었다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 3〕 옛 책에 주를 다는 법도를 들어 편지 한 통을 붙여 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q07_2",
+         "fl_q07_letter"
+        ],
+        "reputation": 80,
+        "note": "책갑에 긴 글이 하나 더해졌다. 첫 줄은 ‘뒤에 읽는 이에게’였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 60
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 3
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:scholar:규장각 검서 남궁 생"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:규장각 검서 남궁 생",
+        "role_type": "npc",
+        "text": "붙었던 장을 떼니 여백에 ‘품 판 이의 몫을 먼저 셈하라’ 적혀 있소. 원문에는 없는 말이오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:규장각 검서 남궁 생",
+        "role_type": "npc",
+        "text": "없는 말을 적어 두면 뒷사람이 법인 줄 알 것이오. 지우자니 아깝고.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "장마를 넘긴 책 몇 권은 글자가 번져 읽을 수 없게 되었다."
+   },
+   "codex": "규장각은 정조 때 창덕궁 후원에 세운 왕실 도서관이다. 책을 볕과 바람에 말리는 일을 포쇄라 했다.",
+   "reward": {
+    "item": "eq_her_national_gyujanggak",
+    "knowledge_xp": {
+     "yu": 30,
+     "sa": 30
+    }
+   }
+  }
+ ],
+ "notes": []
+}

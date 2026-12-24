@@ -1,0 +1,352 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n347",
+   "name": "녹슨 창고의 문",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_q69_2"
+   },
+   "stages": [
+    {
+     "node": "ND_14_TEMPLE_BAEKMASANSA",
+     "action": "talk",
+     "who": "npc:monk:백마산사 젊은 중",
+     "text": "백마산사에서 산성의 소식을 듣는다.",
+     "scene_desc": "젊은 중이 절 마당의 눈을 쓸다 만다.",
+     "dialogue": {
+      "bg": "ND_14_TEMPLE_BAEKMASANSA",
+      "cast": [
+       "hero",
+       "npc:monk:백마산사 젊은 중"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백마산사 젊은 중",
+        "role_type": "npc",
+        "text": "산성 무기고 쪽에서 밤마다 쇠 긁는 소리가 납네다. 별장 나리는 도적이라 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:백마산사 젊은 중",
+        "role_type": "npc",
+        "text": "통군정 얼음길에 말뚝 더 박게 한 분이구만요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q69_true"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:monk:백마산사 젊은 중",
+        "role_type": "npc",
+        "text": "소 임자가 메밀묵을 절에도 가져왔소. 당신 덕이라디.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q69_supper"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:monk:백마산사 젊은 중",
+        "role_type": "npc",
+        "text": "을순 오라비가가 당신 얘기를 합네다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q69_stand"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:monk:백마산사 젊은 중",
+        "role_type": "npc",
+        "text": "초소에 걸린 짐승 길 그림, 잘 보고 있소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q69_map"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "산성에 올라 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "창고 물목은 누가 지킵니까?",
+         "eosa": "군기를 함부로 두어선 안 되오.",
+         "dosa": "쇠가 쇠를 긁나 보오."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "talk",
+     "who": "npc:soldier:백마산성 무기고 별장",
+     "text": "의주 백마산성 성벽 아래에서 별장을 만난다.",
+     "scene_desc": "성벽 한 모서리가 내려앉아 무기고 지붕에 기대 있다.",
+     "dialogue": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "cast": [
+       "hero",
+       "npc:soldier:백마산성 무기고 별장"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:백마산성 무기고 별장",
+        "role_type": "npc",
+        "text": "창과 살촉이 녹슬어도 고칠 쇠가 없디. 헌데 문 긁는 소리까지 나니.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "문과 성벽부터 살핍시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "고치는 값을 먼저 셈합시다.",
+         "eosa": "지키는 곳은 바로 세워야 하오.",
+         "dosa": "문이 간지럽다 하는 게요."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "deliver",
+     "who": "npc:soldier:백마산성 무기고 별장",
+     "text": "무기고 문을 댈 쇠를 마련한다.",
+     "scene_desc": "경첩이 삭았다.",
+     "item": "mat_iron",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쇠를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "녹 없는 것으로 샀소.",
+         "eosa": "단단히 답시다.",
+         "dosa": "문에게 새 팔을 달아 줍니다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:백마산성 무기고 별장",
+        "role_type": "npc",
+        "text": "좋다. 밤에 지키며 달자.",
+        "emotion": "determined"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "cast": [
+       "hero",
+       "npc:soldier:백마산성 무기고 별장"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:백마산성 무기고 별장",
+        "role_type": "npc",
+        "text": "쇠 두 덩이면 문을 다시 달갔소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "battle",
+     "who": "enemy:en_bear",
+     "text": "무기고에 겨울잠 자리를 튼 곰을 몰아낸다.",
+     "scene_desc": "무너진 모서리로 늑대가 먼저 들이친다. 어둠 속에서 문짝이 안에서부터 밀린다. 긁던 것은 곰이었다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf_black"
+      ],
+      [
+       "en_bear"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:백마산성 무기고 별장",
+        "role_type": "npc",
+        "text": "살촉 상자를 넘어뜨리지 말라!",
+        "emotion": "serious"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:soldier:백마산성 무기고 별장",
+        "role_type": "npc",
+        "text": "갔다. 곰이 창고지기를 할 뻔했네.",
+        "emotion": "humorous"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "문에 끼였어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "상자부터 지키다 밀렸소. 다시.",
+         "eosa": "뒷문을 먼저 열고 다시.",
+         "dosa": "손님이 잠이 깊구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "choice",
+     "who": "npc:soldier:백마산성 무기고 별장",
+     "text": "무너진 모서리와 녹슨 병기를 어찌할지 정한다.",
+     "scene_desc": "내려앉은 성벽 틈으로 새벽빛이 든다.",
+     "choices": [
+      {
+       "id": "wall",
+       "text": "마을 사람들에게 품삯을 주어 성벽부터 메운다",
+       "effects": {
+        "flag": [
+         "fl_q69_done",
+         "fl_q69_wall"
+        ],
+        "reputation": 95,
+        "note": "모서리가 섰다. 곰은 다른 골에서 잠들었다고 나무꾼이 일렀다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       }
+      },
+      {
+       "id": "list",
+       "text": "병기 물목을 새로 적어 조정에 있는 그대로 아뢴다",
+       "effects": {
+        "flag": [
+         "fl_q69_done",
+         "fl_q69_list"
+        ],
+        "reputation": 95,
+        "note": "물목에는 ‘녹’ 자가 마흔 번 나왔다. 성벽은 그사이 군졸들이 메웠다. 답은 반 해 뒤에 왔고 쇠가 함께 왔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "temple",
+       "text": "백마산사와 함께 번을 정해 성벽을 살피게 한다",
+       "effects": {
+        "flag": [
+         "fl_q69_done",
+         "fl_q69_monk"
+        ],
+        "reputation": 90,
+        "note": "젊은 중이 눈 쓸던 비를 들고 올라왔다. 성벽 틈은 봄에 함께 메웠다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 4〕 녹을 벗기고 기름을 먹이는 법을 일러 병기를 되살린다",
+       "effects": {
+        "flag": [
+         "fl_q69_done",
+         "fl_q69_oil"
+        ],
+        "reputation": 115,
+        "note": "살촉이 다시 빛났다. 별장이 제 손으로 성벽 첫 돌을 올렸다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 80
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 4
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "cast": [
+       "hero",
+       "npc:soldier:백마산성 무기고 별장"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:백마산성 무기고 별장",
+        "role_type": "npc",
+        "text": "조정에 청하면 반 해요, 내버려 두면 곰이 또 오디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "무기고 문은 안에서부터 부서졌다."
+   },
+   "codex": "의주 백마산성은 국경을 지키던 산성으로, 병기를 두던 창고가 있었다.",
+   "reward": {
+    "item": "rec_her_n347",
+    "knowledge_xp": {
+     "sa": 25,
+     "gong": 30
+    }
+   }
+  }
+ ],
+ "notes": []
+}

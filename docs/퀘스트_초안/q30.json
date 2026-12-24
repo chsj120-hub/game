@@ -1,0 +1,342 @@
+{
+ "events": [
+  {
+   "id": "ev_her_117",
+   "name": "도읍이 온다",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_06",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_06_STATION_GWANGJEONGYEOK",
+     "action": "talk",
+     "who": "npc:farmer:땅 산 머슴 무쇠",
+     "text": "광정역에서 땅문서를 자랑하는 머슴을 만난다.",
+     "scene_desc": "청년이 기름 먹인 종이를 햇볕에 비춰 본다.",
+     "dialogue": {
+      "bg": "ND_06_STATION_GWANGJEONGYEOK",
+      "cast": [
+       "hero",
+       "npc:farmer:땅 산 머슴 무쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:땅 산 머슴 무쇠",
+        "role_type": "npc",
+        "text": "십 년 새경 다 주고 신도안 땅 샀슈. 도읍이 오면 그 자리가 육조 거리래유.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 자리를 직접 보았습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그 값이면 논 두 마지기는 샀겠소.",
+         "eosa": "누가 도읍이 온다 했소?",
+         "dosa": "육조 거리에서 소 먹이게 생겼구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:땅 산 머슴 무쇠",
+        "role_type": "npc",
+        "text": "처사님이 꿈에 봤대유. 두 번이나.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_SHRINE_GYERYONGSANSINDOAN",
+     "action": "talk",
+     "who": "npc:elder:주춧돌 곁 지 노인",
+     "text": "옛 주춧돌이 놓인 분지에서 노인을 만난다.",
+     "scene_desc": "풀 사이에 다듬다 만 큰 돌들이 드문드문하다. 곳곳에 말뚝이 박혔다.",
+     "dialogue": {
+      "bg": "ND_06_SHRINE_GYERYONGSANSINDOAN",
+      "cast": [
+       "hero",
+       "npc:elder:주춧돌 곁 지 노인",
+       "npc:merchant:새 도읍 땅문서 장수 구 처사"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:주춧돌 곁 지 노인",
+        "role_type": "npc",
+        "text": "태조 임금이 여기 도읍을 닦다 그만두셨다지. 돌은 그때 것이라 전해.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:주춧돌 곁 지 노인",
+        "role_type": "npc",
+        "text": "그 뒤로 ‘다시 온다’는 말만 몇백 년을 왔다 갔다 해. 올 때마다 말뚝이 늘고.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:새 도읍 땅문서 장수 구 처사",
+        "role_type": "npc",
+        "text": "그 말씀은 천기를 모르는 소리요. 땅값은 내일이면 배가 되오.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "말뚝부터 세어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "같은 땅에 문서가 몇 장인지 맞춰 봅시다.",
+         "eosa": "천기를 팔아 돈을 받았다면 죄가 되오.",
+         "dosa": "내일 배가 된다니 오늘은 왜 파시오?"
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_SHRINE_GYERYONGSANSINDOAN",
+     "action": "deliver",
+     "who": "npc:elder:주춧돌 곁 지 노인",
+     "text": "산 사람들을 불러 모아 저녁을 먹일 쌀을 마련한다.",
+     "scene_desc": "땅을 판 사람도 산 사람도 점심을 굶고 말뚝을 지킨다.",
+     "item": "food_rice_mal",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "밥값이 말값보다 쌉니다.",
+         "eosa": "다 같이 앉게 합시다.",
+         "dosa": "천기보다 밥 냄새가 더 영험하구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:땅 산 머슴 무쇠",
+        "role_type": "npc",
+        "text": "어… 저 사람도 내 땅 옆이 아니라 내 땅을 샀다는디?",
+        "emotion": "surprised"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_06_SHRINE_GYERYONGSANSINDOAN",
+      "cast": [
+       "hero",
+       "npc:elder:주춧돌 곁 지 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:주춧돌 곁 지 노인",
+        "role_type": "npc",
+        "text": "배고픈 사람한테는 옳은 말도 시비로 들려. 쌀 석 말만 풀어.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_SHRINE_GYERYONGSANSINDOAN",
+     "action": "battle",
+     "who": "enemy:en_majeok",
+     "text": "들통난 처사가 부른 패거리가 돈궤를 빼 가려 한다.",
+     "scene_desc": "밥상이 엎어지고 말뚝이 뽑혀 날아온다.",
+     "waves": [
+      [
+       "en_bandit_axe",
+       "en_bandit_red"
+      ],
+      [
+       "en_majeok"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:farmer:땅 산 머슴 무쇠",
+        "role_type": "npc",
+        "text": "내 십 년 새경 내놔!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:farmer:땅 산 머슴 무쇠",
+        "role_type": "npc",
+        "text": "돈궤 잡았슈. 반은 비었구먼.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "사람들이 엉켜 놓쳤어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "돈궤 길목부터 막고 다시.",
+         "eosa": "죄 없는 이를 먼저 물리고 다시.",
+         "dosa": "말뚝에 걸려 넘어졌소. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_SHRINE_GYERYONGSANSINDOAN",
+     "action": "choice",
+     "who": "npc:elder:주춧돌 곁 지 노인",
+     "text": "남은 돈과 말뚝 박힌 땅을 어찌할지 정한다.",
+     "scene_desc": "돈궤 앞에 문서 든 사람들이 줄을 선다. 낸 돈을 다 채우기엔 모자란다.",
+     "choices": [
+      {
+       "id": "share",
+       "text": "낸 돈에 맞춰 고루 나눠 돌려주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q30_done",
+         "fl_q30_ratio"
+        ],
+        "reputation": 90,
+        "note": "무쇠는 오 년치 새경을 돌려받았다. 나머지 오 년은 배운 값이라 했다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "poor",
+       "text": "가장 딱한 이부터 채워 주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q30_done",
+         "fl_q30_poor"
+        ],
+        "reputation": 90,
+        "note": "넉넉한 이 몇이 투덜대다 말았다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "field",
+       "text": "말뚝을 뽑고 남은 사람끼리 분지를 함께 일구게 한다",
+       "effects": {
+        "flag": [
+         "fl_q30_done",
+         "fl_q30_farm"
+        ],
+        "reputation": 90,
+        "note": "도읍 대신 콩밭이 섰다. 주춧돌은 새참 먹는 자리가 되었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 4〕 산세와 물길을 함께 짚어 보이고 도읍 자리로는 물이 모자람을 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q30_done",
+         "fl_q30_water"
+        ],
+        "reputation": 115,
+        "note": "우물을 세어 본 사람들이 고개를 끄덕였다. 남은 돈을 나눠 갖고 저마다 말뚝을 뽑았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 70
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 4
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_06_SHRINE_GYERYONGSANSINDOAN",
+      "cast": [
+       "hero",
+       "npc:farmer:땅 산 머슴 무쇠",
+       "npc:elder:주춧돌 곁 지 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:땅 산 머슴 무쇠",
+        "role_type": "npc",
+        "text": "처사는 주춧돌에 묶어 놨슈. 꿈에서나 풀려나라지.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:주춧돌 곁 지 노인",
+        "role_type": "npc",
+        "text": "어찌 나눠도 울 사람은 있어.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "처사는 밤에 달아났고 말뚝만 남았다."
+   },
+   "codex": "계룡산 남쪽 신도안은 조선 태조가 새 도읍으로 살폈다가 그만둔 곳이다. 뒷날에도 도읍이 온다는 말이 오래 돌았다.",
+   "reward": {
+    "item": "eq_her_117",
+    "knowledge_xp": {
+     "seon": 30,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

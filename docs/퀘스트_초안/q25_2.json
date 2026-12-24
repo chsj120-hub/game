@@ -1,0 +1,382 @@
+{
+ "events": [
+  {
+   "id": "ev_her_115",
+   "name": "불 때는 사흘",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_05",
+    "req_flag": "fl_q25_1"
+   },
+   "stages": [
+    {
+     "node": "ND_05_STATION_DANSEONGYEOKCHAMJUKRYEONGYEOK",
+     "action": "talk",
+     "who": "npc:merchant:나루 주막 새롬",
+     "text": "죽령 아래 역참에서 주막 주인이 도움을 청한다.",
+     "scene_desc": "새롬이 깨진 항아리 조각을 보자기에 싸 왔다.",
+     "dialogue": {
+      "bg": "ND_05_STATION_DANSEONGYEOKCHAMJUKRYEONGYEOK",
+      "cast": [
+       "hero",
+       "npc:merchant:나루 주막 새롬"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:나루 주막 새롬",
+        "role_type": "npc",
+        "text": "술독이 다 금 갔어. 수벌 골에 옛 가마 자리 곁에서 먹돌 영감이 혼자 굽는다는데 불 때 줄 사람이 없대유.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:나루 주막 새롬",
+        "role_type": "npc",
+        "text": "구룡이는 밥때는 지켜. 그것만도 어디야.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q25_home"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:나루 주막 새롬",
+        "role_type": "npc",
+        "text": "구룡이는 밤에 밭 지키고 낮에 자. 얼굴 볼 새가 없어.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q25_guard"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:merchant:나루 주막 새롬",
+        "role_type": "npc",
+        "text": "그 ‘밥 먹었소’, 부뚜막 위에 붙여 놨어. 암말 말아유.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q25_letter"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:merchant:나루 주막 새롬",
+        "role_type": "npc",
+        "text": "구룡이가 밀린 짐을 다 날랐대. 딴사람 같아.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q25_duty"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "가마에 가 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "술독 값은 선금으로 치렀습니까?",
+         "eosa": "늙은 장인 혼자 불을 지키는 건 위험하오.",
+         "dosa": "술독이 새면 큰일 중의 큰일이지."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_RUIN_DANYANGSUBEOLGORYEOGAMATEO",
+     "action": "talk",
+     "who": "npc:artisan:옹기장 먹돌 영감",
+     "text": "옛 가마터 곁에서 옹기장을 만난다.",
+     "scene_desc": "무너진 옛 가마 흙더미 옆에 새로 올린 작은 가마에서 연기가 난다.",
+     "dialogue": {
+      "bg": "ND_05_RUIN_DANYANGSUBEOLGORYEOGAMATEO",
+      "cast": [
+       "hero",
+       "npc:artisan:옹기장 먹돌 영감",
+       "npc:porter:온달 되겠다는 짐꾼 구룡"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:옹기장 먹돌 영감",
+        "role_type": "npc",
+        "text": "여기 흙은 옛사람들이 먼저 알아본 흙이여. 나는 그 곁방살이 하는 거고.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:porter:온달 되겠다는 짐꾼 구룡",
+        "role_type": "npc",
+        "text": "영감, 나 왔슈. 불 때는 건 바보도 하쥬?",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:옹기장 먹돌 영감",
+        "role_type": "npc",
+        "text": "바보는 못 혀. 졸면 독이 다 터져.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "번갈아 지키면 되겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장작과 숯이 얼마나 듭니까?",
+         "eosa": "졸지 않게 차례를 정합시다.",
+         "dosa": "터지는 소리에 깨면 늦겠구려."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_RUIN_DANYANGSUBEOLGORYEOGAMATEO",
+     "action": "deliver",
+     "who": "npc:artisan:옹기장 먹돌 영감",
+     "text": "마지막 센 불에 넣을 숯을 마련한다.",
+     "scene_desc": "장작더미가 바닥을 보인다.",
+     "item": "mat_charcoal",
+     "qty": 4,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "잘 마른 것으로 값을 치렀습니다.",
+         "eosa": "어서 넣으시오.",
+         "dosa": "시커먼 손님이 되었소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:옹기장 먹돌 영감",
+        "role_type": "npc",
+        "text": "좋은 숯이여. 탁탁 소리가 곱구먼.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_05_RUIN_DANYANGSUBEOLGORYEOGAMATEO",
+      "cast": [
+       "hero",
+       "npc:artisan:옹기장 먹돌 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:옹기장 먹돌 영감",
+        "role_type": "npc",
+        "text": "끝불은 숯이 있어야 고루 달아. 넉 섬은 있어야 혀.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_RUIN_DANYANGSUBEOLGORYEOGAMATEO",
+     "action": "minigame",
+     "who": "npc:artisan:옹기장 먹돌 영감",
+     "text": "불구멍 색을 보며 불길을 고르게 맞춘다.",
+     "scene_desc": "새벽녘 불구멍 속이 붉다 못해 희어진다.",
+     "minigame": "mg_herbal_fire",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "눈을 떼지 않겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "살구값보다 살구빛이 귀하군요.",
+         "eosa": "한순간도 늦추지 않겠소.",
+         "dosa": "살구빛이라니 배가 고파지오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "사흘째 아침에 구멍을 막는다. 곁에서 코를 골던 구룡이 벌떡 일어나 ‘안 잤슈’ 한다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:옹기장 먹돌 영감",
+        "role_type": "npc",
+        "text": "확 달았어. 아궁이를 줄여.",
+        "emotion": "surprised"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_05_RUIN_DANYANGSUBEOLGORYEOGAMATEO",
+      "cast": [
+       "hero",
+       "npc:artisan:옹기장 먹돌 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:옹기장 먹돌 영감",
+        "role_type": "npc",
+        "text": "붉으면 모자라고 하야면 넘쳐. 그 사이 살구빛이여.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_RUIN_DANYANGSUBEOLGORYEOGAMATEO",
+     "action": "choice",
+     "who": "npc:artisan:옹기장 먹돌 영감",
+     "text": "구워 낸 독과 가마의 앞날을 정한다.",
+     "scene_desc": "식은 가마에서 독이 하나씩 나온다. 열에 일곱이 성하다.",
+     "choices": [
+      {
+       "id": "heir",
+       "text": "구룡이 겨울 동안 불 때는 법을 배우게 한다",
+       "effects": {
+        "flag": [
+         "fl_q25_done",
+         "fl_q25_pupil"
+        ],
+        "reputation": 90,
+        "note": "첫날 구룡은 또 졸았고 영감은 부지깽이를 들었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "share",
+       "text": "성한 독을 마을 집집에 나눠 먼저 쓰게 한다",
+       "effects": {
+        "flag": [
+         "fl_q25_done",
+         "fl_q25_give"
+        ],
+        "reputation": 90,
+        "note": "장 담그는 집마다 영감 몫의 된장 한 사발이 남겨졌다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "sell",
+       "text": "강배에 실어 팔아 영감의 겨울을 마련하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q25_done",
+         "fl_q25_boat"
+        ],
+        "reputation": 80,
+        "note": "뱃사공이 독 열두 개를 싣고 충주로 내려갔다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 4〕 불길이 고루 도는 칸막이 쌓는 법을 함께 그려 남긴다",
+       "effects": {
+        "flag": [
+         "fl_q25_done",
+         "fl_q25_plan"
+        ],
+        "reputation": 115,
+        "note": "다음 가마에서는 열에 아홉이 성했다. 영감이 그림을 벽에 붙였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 70
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 4
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_05_RUIN_DANYANGSUBEOLGORYEOGAMATEO",
+      "cast": [
+       "hero",
+       "npc:artisan:옹기장 먹돌 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:옹기장 먹돌 영감",
+        "role_type": "npc",
+        "text": "새롬네 술독 셋은 먼저 지게에 얹어 놨어.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:옹기장 먹돌 영감",
+        "role_type": "npc",
+        "text": "내 눈이 흐려 이게 마지막 가마일지도 몰러.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "끝불이 모자라 독은 반이 설익었다."
+   },
+   "codex": "단양 수벌 골에는 고려 때 그릇을 굽던 가마터가 있다. 남한강 물길은 짐을 나르는 길이었다.",
+   "reward": {
+    "item": "spr_her_115",
+    "knowledge_xp": {
+     "gong": 35,
+     "nong": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

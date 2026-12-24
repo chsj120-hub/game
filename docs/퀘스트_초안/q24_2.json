@@ -1,0 +1,383 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n152",
+   "name": "먹이 마른 자리",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_05",
+    "req_flag": "fl_q24_1"
+   },
+   "stages": [
+    {
+     "node": "ND_05_STATION_JEUNGYAKYEOK",
+     "action": "talk",
+     "who": "npc:artisan:석수 갑돌",
+     "text": "증약역에서 탁본을 품은 석수를 다시 만난다.",
+     "scene_desc": "갑돌이 탁본을 기름종이에 싸서 저고리 안에 넣고 있다.",
+     "dialogue": {
+      "bg": "ND_05_STATION_JEUNGYAKYEOK",
+      "cast": [
+       "hero",
+       "npc:artisan:석수 갑돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:석수 갑돌",
+        "role_type": "npc",
+        "text": "옥천 이지당에 조헌 나리 글씨가 있대유. 따라간 사람 이름이 적혀 있나 보려고.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:석수 갑돌",
+        "role_type": "npc",
+        "text": "돌은 제자리에 잘 있슈. 내가 얹었으니 백 년은 가유.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q24_back"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:석수 갑돌",
+        "role_type": "npc",
+        "text": "요샌 애들이 돌 앞에서 ‘막손아’ 하고 불러유. 버릇없게.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q24_show"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:artisan:석수 갑돌",
+        "role_type": "npc",
+        "text": "돌은 마루 밑에 모셨슈. 어머니가 물 떠 놓으시더라고.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q24_home"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:artisan:석수 갑돌",
+        "role_type": "npc",
+        "text": "감독이 요새 나만 보면 물길 얘기를 해유. 내가 한 것도 아닌데.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q24_drain"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함께 가서 청해 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빈손으로 가긴 그렇고, 무엇을 들고 갈까요?",
+         "eosa": "남의 집 귀한 글이니 예를 갖춥시다.",
+         "dosa": "저고리 속에서 땀에 절기 전에 갑시다."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_TOWN_OKCHEON",
+     "action": "talk",
+     "who": "npc:scholar:이지당 지키는 연 초시",
+     "text": "옥천 이지당에서 글씨를 맡은 선비를 만난다.",
+     "scene_desc": "개울가 긴 누마루. 선비가 젖은 궤 뚜껑을 열어 놓고 한숨짓는다.",
+     "dialogue": {
+      "bg": "ND_05_TOWN_OKCHEON",
+      "cast": [
+       "hero",
+       "npc:scholar:이지당 지키는 연 초시",
+       "npc:granny:서당 밥 짓는 달막 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:이지당 지키는 연 초시",
+        "role_type": "npc",
+        "text": "글씨를 보여 드리고 싶어도 지난 장마에 궤 속이 눅었소. 말리기 전엔 펼 수가 없어요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:granny:서당 밥 짓는 달막 할멈",
+        "role_type": "npc",
+        "text": "초시 나리가 밤새 부채질하다가 코 골았다우.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "말리는 일을 거들겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "배접할 종이와 풀은 어디서 구합니까?",
+         "eosa": "귀한 것일수록 서두르지 맙시다.",
+         "dosa": "부채질은 코 안 고는 사람이 합시다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_TOWN_OKCHEON",
+     "action": "deliver",
+     "who": "npc:scholar:이지당 지키는 연 초시",
+     "text": "눅은 궤에 새로 깔 기름종이를 마련한다.",
+     "scene_desc": "궤 바닥에 퍼런 곰팡이가 돋았다.",
+     "item": "mat_oil_paper",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "기름종이를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두껍게 먹인 것으로 골랐습니다.",
+         "eosa": "곰팡이부터 닦고 깝시다.",
+         "dosa": "곰팡이한테는 미안하게 됐소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:scholar:이지당 지키는 연 초시",
+        "role_type": "npc",
+        "text": "됐소. 이제 볕 안 드는 마루에 폅시다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_05_TOWN_OKCHEON",
+      "cast": [
+       "hero",
+       "npc:scholar:이지당 지키는 연 초시"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:이지당 지키는 연 초시",
+        "role_type": "npc",
+        "text": "바닥에 기름종이를 두 겹 깔아야 다시는 안 눅소. 석 장만.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_TOWN_OKCHEON",
+     "action": "minigame",
+     "who": "npc:granny:서당 밥 짓는 달막 할멈",
+     "text": "눅은 종이 사이에 바람이 드나들게 자리를 잡는다.",
+     "scene_desc": "마루 문을 어디를 열고 어디를 닫을지 할멈이 손가락에 침을 발라 본다.",
+     "minigame": "mg_janggyeong_vent",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바람길을 잡아 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "문 하나 여는 것도 셈이군요.",
+         "eosa": "차근차근 맞추겠소.",
+         "dosa": "바람 신령께 여쭤 보리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "종이가 한 장씩 바스락 소리를 되찾는다. 해가 기울 무렵에는 맨 아래 장까지 상하지 않고 펴진다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:granny:서당 밥 짓는 달막 할멈",
+        "role_type": "npc",
+        "text": "바람이 한쪽만 들었수. 문을 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_05_TOWN_OKCHEON",
+      "cast": [
+       "hero",
+       "npc:granny:서당 밥 짓는 달막 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:서당 밥 짓는 달막 할멈",
+        "role_type": "npc",
+        "text": "바람도 길이 있어야 지나가지. 다 열어 놓으면 글씨가 날아가우.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_TOWN_OKCHEON",
+     "action": "choice",
+     "who": "npc:scholar:이지당 지키는 연 초시",
+     "text": "되찾은 이름을 어찌 전할지 정한다.",
+     "scene_desc": "갑돌이 탁본과 종이의 글씨를 번갈아 본다.",
+     "choices": [
+      {
+       "id": "note",
+       "text": "‘같은 사람으로 보이나 확인하지 못함’이라 곁에 적어 함께 둔다",
+       "effects": {
+        "flag": [
+         "fl_q24_done",
+         "fl_q24_note"
+        ],
+        "reputation": 90,
+        "note": "초시는 작은 종이를 끼워 넣었다. 갑돌은 그 한 줄을 외워 갔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "rite",
+       "text": "따지지 말고 제삿날에 이름을 함께 불러 드린다",
+       "effects": {
+        "flag": [
+         "fl_q24_done",
+         "fl_q24_rite"
+        ],
+        "reputation": 90,
+        "note": "그 가을 이지당 마루에서 이름이 하나 더 불렸다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "copy",
+       "text": "갑돌이 손수 베껴 집에 가져가게 한다",
+       "effects": {
+        "flag": [
+         "fl_q24_done",
+         "fl_q24_copy"
+        ],
+        "reputation": 85,
+        "note": "석수의 글씨는 삐뚤었으나 획수는 다 맞았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 의병 명단을 적는 옛 차례를 짚어 두 글자가 가리키는 자리를 가려 준다",
+       "effects": {
+        "flag": [
+         "fl_q24_done",
+         "fl_q24_order"
+        ],
+        "reputation": 115,
+        "note": "‘석수’로 묶인 줄은 모두 성 안쪽에서 일한 이들이었다. 초시가 무릎을 쳤다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 70
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_05_TOWN_OKCHEON",
+      "cast": [
+       "hero",
+       "npc:scholar:이지당 지키는 연 초시",
+       "npc:artisan:석수 갑돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:이지당 지키는 연 초시",
+        "role_type": "npc",
+        "text": "마른 장 끝머리에 ‘석수 막손’이라 적혔소. 뒤의 한 글자는 곰팡이에 먹혔고.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:석수 갑돌",
+        "role_type": "npc",
+        "text": "같은 막손인지, 다른 막손인지… 지는 모르겄슈.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:이지당 지키는 연 초시",
+        "role_type": "npc",
+        "text": "글만으로는 단정할 수 없소. 허나 아니라고 할 까닭도 없고.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "궤는 닫힌 채 다음 장마를 맞았다."
+   },
+   "codex": "옥천 이지당은 조헌과 인연이 깊은 서당으로 전한다. 조헌은 임진왜란 때 의병을 일으켜 금산에서 싸우다 숨졌다.",
+   "reward": {
+    "item": "eq_her_n152",
+    "knowledge_xp": {
+     "sa": 30,
+     "yu": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

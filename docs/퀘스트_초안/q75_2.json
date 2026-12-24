@@ -1,0 +1,355 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n312",
+   "name": "소리가 갈라진 종",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "req_flag": "fl_q75_1"
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_MUNCHEON",
+     "action": "talk",
+     "who": "npc:soldier:낙민루 종지기 칠득",
+     "text": "문천 장에서 귀를 싸맨 종지기를 만난다.",
+     "scene_desc": "사내가 솜으로 귀를 막고 손짓으로 값을 묻는다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_MUNCHEON",
+      "cast": [
+       "hero",
+       "npc:soldier:낙민루 종지기 칠득"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:낙민루 종지기 칠득",
+        "role_type": "npc",
+        "text": "낙민루 종이 금이 갔는지 소리가 갈라짐메. 하루 두 번 치는 내 귀가 먼저 상하겠소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:낙민루 종지기 칠득",
+        "role_type": "npc",
+        "text": "다리 난간 검은 칸, 당신 생각이라지비?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q75_rail"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:낙민루 종지기 칠득",
+        "role_type": "npc",
+        "text": "아이들이 말뚝 도끼 자국 세는 걸 누각에서 보고 있소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q75_show"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:낙민루 종지기 칠득",
+        "role_type": "npc",
+        "text": "채 노인이 마루에서 낮잠만 잠메. 당신 덕이라지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q75_home"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:soldier:낙민루 종지기 칠득",
+        "role_type": "npc",
+        "text": "억복이 새 다릿발 법을 장부에 적었다 하던데, 당신이 일러 줬다지비.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q75_method"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "종을 함께 살펴봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "새로 부으면 값이 만만치 않을 텐데.",
+         "eosa": "고을의 때를 알리는 종이니 소홀히 할 수 없소.",
+         "dosa": "귀부터 고쳐야겠소."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "talk",
+     "who": "npc:soldier:낙민루 종지기 칠득",
+     "text": "함흥 낙민루 종각에서 종을 살핀다.",
+     "scene_desc": "누각 아래 다리가 내려다보이고 종 어깨에 실금이 보인다.",
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:soldier:낙민루 종지기 칠득"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:낙민루 종지기 칠득",
+        "role_type": "npc",
+        "text": "겨울마다 금이 손톱만큼씩 자람메.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:낙민루 종지기 칠득",
+        "role_type": "npc",
+        "text": "감영에 새 종을 청하면 두 해는 걸리오.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "deliver",
+     "who": "npc:soldier:낙민루 종지기 칠득",
+     "text": "종을 받칠 쇠고리를 벼릴 쇠를 마련한다.",
+     "scene_desc": "종 고리가 닳아 종이 비뚤게 매달렸다.",
+     "item": "mat_iron",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쇠를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "좋은 것으로 샀소.",
+         "eosa": "튼튼히 걸어 주시오.",
+         "dosa": "종이 새 귀걸이를 했소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:낙민루 종지기 칠득",
+        "role_type": "npc",
+        "text": "바로 섰소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:soldier:낙민루 종지기 칠득"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:낙민루 종지기 칠득",
+        "role_type": "npc",
+        "text": "쇠 두 덩이면 고리를 새로 하오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "minigame",
+     "who": "npc:soldier:낙민루 종지기 칠득",
+     "text": "금 간 데를 피해 종 치는 자리와 차례를 찾는다.",
+     "scene_desc": "당목을 쥔 손이 언다.",
+     "minigame": "mg_bell",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차례를 맞춰 쳐 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "헛치지 않겠소.",
+         "eosa": "바르게 치겠소.",
+         "dosa": "종아, 화 풀어라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "아랫배를 치자 갈라진 소리가 가라앉고 긴 울림이 다리 너머까지 간다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:낙민루 종지기 칠득",
+        "role_type": "npc",
+        "text": "아야, 귀야. 다시.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:soldier:낙민루 종지기 칠득"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:낙민루 종지기 칠득",
+        "role_type": "npc",
+        "text": "자리에 따라 소리가 다름메.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "choice",
+     "who": "npc:soldier:낙민루 종지기 칠득",
+     "text": "금 간 종을 앞으로 어찌할지 정한다.",
+     "scene_desc": "칠득이 솜을 귀에서 뺀다.",
+     "choices": [
+      {
+       "id": "spot",
+       "text": "찾은 자리만 치고 금을 달마다 살피게 한다",
+       "effects": {
+        "flag": [
+         "fl_q75_done",
+         "fl_q75_spot"
+        ],
+        "reputation": 95,
+        "note": "종에 동그라미 하나가 그려졌다. 칠득은 달마다 금 끝에 먹점을 찍었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "new",
+       "text": "감영에 새 종을 청하고 그동안 북으로 때를 알리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q75_done",
+         "fl_q75_drum"
+        ],
+        "reputation": 95,
+        "note": "북소리에 사람들이 며칠 헛갈렸다. 종은 비단에 싸여 쉬었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "folk",
+       "text": "고을 사람들이 놋을 모아 새 종을 붓고 옛 종은 곁에 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q75_done",
+         "fl_q75_alms"
+        ],
+        "reputation": 90,
+        "note": "숟가락과 헌 대야가 모였다. 새 종이 누각에 걸리고 옛 종은 그 곁에 받침을 얻었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 금 끝에 작은 구멍을 뚫어 번지는 길을 끊는다",
+       "effects": {
+        "flag": [
+         "fl_q75_done",
+         "fl_q75_drill"
+        ],
+        "reputation": 115,
+        "note": "구멍 하나를 낸 뒤 겨울이 지나도록 금은 그 자리였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 80
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:soldier:낙민루 종지기 칠득"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:낙민루 종지기 칠득",
+        "role_type": "npc",
+        "text": "그 자리면 들을 만함메. 헌데 금이 번지면.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "종은 갈라진 채 울리다 어느 아침 멎었다."
+   },
+   "codex": "함흥 낙민루는 성천강 가의 누각이다. 종각의 종은 고을에 때를 알렸다고 전한다.",
+   "reward": {
+    "item": "eq_her_n312",
+    "knowledge_xp": {
+     "gong": 35,
+     "ye": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

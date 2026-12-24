@@ -1,0 +1,327 @@
+{
+ "events": [
+  {
+   "id": "ev_her_hwanghae_01",
+   "name": "세 분의 자리",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_12",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_12_TOWN_SINCHEONGUNGUWOLSANCHISO",
+     "action": "talk",
+     "who": "npc:scholar:구월산 제향 문 유생",
+     "text": "신천 읍에서 제향 축문을 쓰다 만 유생을 만난다.",
+     "scene_desc": "먹이 말라붙은 붓을 들고 앉았다.",
+     "dialogue": {
+      "bg": "ND_12_TOWN_SINCHEONGUNGUWOLSANCHISO",
+      "cast": [
+       "hero",
+       "npc:scholar:구월산 제향 문 유생"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:구월산 제향 문 유생",
+        "role_type": "npc",
+        "text": "구월산 제향 축문을 맡았는데, 환인·환웅·단군 세 분 순서를 고을마다 달리 말하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "성소를 지키는 분께 먼저 여쭙시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "글값은 받으셨습니까?",
+         "eosa": "예에는 순서가 있는 법이오.",
+         "dosa": "세 분께서 다투시진 않겠지요."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+     "action": "talk",
+     "who": "npc:elder:성소 지키는 말숙 할멈",
+     "text": "구월산 성소에서 할멈을 만난다.",
+     "scene_desc": "산 아래 작은 터에 돌 제단이 셋 있다.",
+     "dialogue": {
+      "bg": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+      "cast": [
+       "hero",
+       "npc:elder:성소 지키는 말숙 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:성소 지키는 말숙 할멈",
+        "role_type": "npc",
+        "text": "하늘에서 내려온 분이 환웅이고, 그 아버님이 환인, 아드님이 단군이라 전하디.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:성소 지키는 말숙 할멈",
+        "role_type": "npc",
+        "text": "우리는 단군께 먼저 올려 왔디. 글은 몰라도 쌀 올리는 순서는 안다.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "할머니 말씀대로 적어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "제물 값은 누가 냅니까?",
+         "eosa": "전해 온 바를 바르게 적어야 하오.",
+         "dosa": "글보다 쌀이 먼저구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+     "action": "deliver",
+     "who": "npc:elder:성소 지키는 말숙 할멈",
+     "text": "올릴 메를 지을 쌀을 마련한다.",
+     "scene_desc": "쌀독에 박 바가지 바닥이 보인다.",
+     "item": "food_rice_mal",
+     "qty": 1,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "햇것은 아니나 좋은 것으로 샀소.",
+         "eosa": "정성껏 올립시다.",
+         "dosa": "세 분 몫에 누룽지까지 되겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:성소 지키는 말숙 할멈",
+        "role_type": "npc",
+        "text": "곱다. 씻자.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+      "cast": [
+       "hero",
+       "npc:elder:성소 지키는 말숙 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:성소 지키는 말숙 할멈",
+        "role_type": "npc",
+        "text": "한 말이면 세 분 메가 나온다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+     "action": "minigame",
+     "who": "npc:scholar:구월산 제향 문 유생",
+     "text": "옛 기록의 앞뒤를 가려 축문을 바로잡는다.",
+     "scene_desc": "유생이 책 몇 권을 펼친다.",
+     "minigame": "mg_history_timeline",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차례를 살펴보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빠진 것 없이 따지겠소.",
+         "eosa": "기록이 이르는 대로 따르겠소.",
+         "dosa": "책에게 먼저 길을 묻겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "책마다 말은 다르나 큰 차례는 맞는다. 유생이 붓을 적신다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:구월산 제향 문 유생",
+        "role_type": "npc",
+        "text": "앞뒤가 바뀌었소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+      "cast": [
+       "hero",
+       "npc:scholar:구월산 제향 문 유생"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:구월산 제향 문 유생",
+        "role_type": "npc",
+        "text": "순서를 맞춰 주시오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+     "action": "choice",
+     "who": "npc:elder:성소 지키는 말숙 할멈",
+     "text": "축문에 담을 것을 정한다.",
+     "scene_desc": "제단 앞에 향이 오른다.",
+     "choices": [
+      {
+       "id": "book",
+       "text": "기록을 따르고 할멈의 말은 곁에 덧붙인다",
+       "effects": {
+        "flag": [
+         "fl_q64_1",
+         "fl_q64_book"
+        ],
+        "reputation": 65,
+        "note": "축문 끝에 작은 글씨 한 줄이 늘었다. 할멈이 손가락으로 짚어 보았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "old",
+       "text": "해마다 올려 온 할멈의 차례를 그대로 따른다",
+       "effects": {
+        "flag": [
+         "fl_q64_1",
+         "fl_q64_old"
+        ],
+        "reputation": 65,
+        "note": "유생은 조금 망설이다 할멈의 순서로 읽었다. 읽고 나서 편안해졌다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "all",
+       "text": "세 분의 자리를 나란히 두고 함께 절한다",
+       "effects": {
+        "flag": [
+         "fl_q64_1",
+         "fl_q64_side"
+        ],
+        "reputation": 60,
+        "note": "제단 셋에 메가 한 그릇씩 놓였다. 절은 한 번씩 더 했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 2〕 제향의 뜻은 차례보다 잊지 않음에 있다고 축문을 고쳐 쓴다",
+       "effects": {
+        "flag": [
+         "fl_q64_1",
+         "fl_q64_mind"
+        ],
+        "reputation": 90,
+        "note": "짧아진 축문을 할멈이 외웠다. 글을 모르는 할멈이 처음으로 축문을 읊었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 60
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+      "cast": [
+       "hero",
+       "npc:scholar:구월산 제향 문 유생"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:구월산 제향 문 유생",
+        "role_type": "npc",
+        "text": "책은 환인께 먼저 올리라 하오. 할멈 차례와 다르니 어느 것을 따르리까?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "제향은 축문 없이 지나갔다."
+   },
+   "codex": "구월산에는 환인·환웅·단군을 모신 삼성사가 있어 제향을 올렸다고 전한다.",
+   "reward": {
+    "item": "rec_her_hwanghae_01",
+    "knowledge_xp": {
+     "sa": 20,
+     "yu": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

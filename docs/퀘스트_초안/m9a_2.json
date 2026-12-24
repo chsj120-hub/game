@@ -1,0 +1,315 @@
+{
+ "events": [
+  {
+   "id": "ev_her_067",
+   "name": "긁어낸 오십",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_09",
+    "req_flag": "fl_m9a_1"
+   },
+   "stages": [
+    {
+     "node": "ND_09_CITY_SANGJUMOK",
+     "action": "talk",
+     "who": "npc:scholar:상주 관아 호방 유 서원",
+     "text": "상주 관아에서 곶감 상납 문서를 청한다.",
+     "scene_desc": "호방이 화롯불에 곶감을 구워 먹고 있다.",
+     "dialogue": {
+      "bg": "ND_09_CITY_SANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:scholar:상주 관아 호방 유 서원",
+       "npc:farmer:감골댁 손녀 분옥"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:상주 관아 호방 유 서원",
+        "role_type": "npc",
+        "text": "문서에 ‘백 접’이라 적혔네. 눈이 있으면 보게.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:감골댁 손녀 분옥",
+        "role_type": "npc",
+        "text": "아저씨 입에 문 거 우리 곶감이제?",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "원래 문서를 함께 보여 주십시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "내려온 것과 내려보낸 것을 나란히 놓아야 셈이 됩니다.",
+         "eosa": "감영에서 온 본문서를 내놓으시오.",
+         "dosa": "곶감 씨가 문서에도 박혔는지 봅시다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_CITY_SANGJUMOK",
+     "action": "battle",
+     "who": "enemy:en_boar_red",
+     "text": "곶감 곳간 냄새를 맡고 내려온 멧돼지들을 몰아낸다.",
+     "scene_desc": "관아 뒤 곳간 문이 부서지고 감 꼬치가 쏟아진다.",
+     "waves": [
+      [
+       "en_boar_herd"
+      ],
+      [
+       "en_boar_red",
+       "en_boar_herd"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:farmer:감골댁 손녀 분옥",
+        "role_type": "npc",
+        "text": "저놈 코를 치라! 할매가 그캤다!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:scholar:상주 관아 호방 유 서원",
+        "role_type": "npc",
+        "text": "…곳간에 감이 왜 이리 많으냐고 묻지는 말게.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "감 꼬치에 발이 미끄러졌어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "곳간 물건이 증거인데 다 먹히겠군. 다시.",
+         "eosa": "아이를 물리고 다시 맞서겠소.",
+         "dosa": "멧돼지도 상납을 받으러 왔나 보오. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_09_CITY_SANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:scholar:상주 관아 호방 유 서원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:상주 관아 호방 유 서원",
+        "role_type": "npc",
+        "text": "곳간! 내 곳간!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_CITY_SANGJUMOK",
+     "action": "minigame",
+     "who": "npc:farmer:감골댁 손녀 분옥",
+     "text": "문서의 글자를 견주어 긁고 덧쓴 자리를 찾는다.",
+     "scene_desc": "아이가 두 장을 햇빛에 비춰 든다.",
+     "minigame": "mg_idiom",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "글자를 하나씩 맞춰 보겠다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장부에서 글자 하나는 돈 한 꿰미다.",
+         "eosa": "덧쓴 흔적을 가려내겠소.",
+         "dosa": "글자에 혹이 났구나."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:farmer:감골댁 손녀 분옥",
+        "role_type": "npc",
+        "text": "‘五十’을 긁어내고 ‘百’을 덧썼네! 밑에 ‘十’ 자 자국이 남았다. 나도 ‘십’ 자는 안다.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:감골댁 손녀 분옥",
+        "role_type": "npc",
+        "text": "거기 아이다. 다시 보이소.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_09_CITY_SANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:farmer:감골댁 손녀 분옥"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:감골댁 손녀 분옥",
+        "role_type": "npc",
+        "text": "이 글자 위에만 먹이 반들반들해.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_CITY_SANGJUMOK",
+     "action": "choice",
+     "who": "npc:scholar:상주 관아 호방 유 서원",
+     "text": "고친 문서와 남는 쉰 접을 어찌할지 정한다.",
+     "scene_desc": "호방이 구운 곶감을 슬며시 내려놓는다.",
+     "choices": [
+      {
+       "id": "return",
+       "text": "더 걷은 곶감을 모두 돌려주게 한다",
+       "effects": {
+        "flag": [
+         "fl_m9a_done",
+         "fl_m9a_return"
+        ],
+        "reputation": 55,
+        "note": "감골댁은 지게 가득 도로 지고 갔다. 무겁다고 투덜거리며 웃었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "food_geonryang": 2
+        }
+       }
+      },
+      {
+       "id": "pay",
+       "text": "호방 사정은 감사에게 따로 올리고, 곶감은 제값을 치르게 한다",
+       "effects": {
+        "flag": [
+         "fl_m9a_done",
+         "fl_m9a_pay"
+        ],
+        "reputation": 60,
+        "note": "석 달 품삯이 내려왔다. 감골댁은 난생처음 곶감값을 받았다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       }
+      },
+      {
+       "id": "teach",
+       "text": "〔유 지식 2〕 마을 사람들이 숫자만은 읽게 하고, 문서를 두 벌 만들게 한다",
+       "effects": {
+        "flag": [
+         "fl_m9a_done",
+         "fl_m9a_read"
+        ],
+        "reputation": 70,
+        "note": "감골댁이 ‘오십’을 장승 옆에 크게 써 붙였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 55
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "punish",
+       "text": "어린아이 앞에서 호방이 제 잘못을 말하게 한다",
+       "effects": {
+        "flag": [
+         "fl_m9a_done",
+         "fl_m9a_sorry"
+        ],
+        "reputation": 45,
+        "note": "호방이 더듬더듬 말했다. 분옥은 곶감 하나를 돌려 달라고 했다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_09_CITY_SANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:scholar:상주 관아 호방 유 서원",
+       "npc:farmer:곶감 깎는 감골댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:상주 관아 호방 유 서원",
+        "role_type": "npc",
+        "text": "아랫것들 품삯이 석 달째 안 나왔네. 그걸로 때우려 했어.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:곶감 깎는 감골댁",
+        "role_type": "npc",
+        "text": "손녀 편에 기별 듣고 왔다. 내 손이 그 품삯이가?",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "감골댁은 백 접을 채우느라 겨울을 앓았다."
+   },
+   "codex": "상납은 관청에 정해진 물건을 바치는 일로, 중간에서 수를 불려 걷는 폐단이 있었다.",
+   "reward": {
+    "item": "rec_her_067",
+    "knowledge_xp": {
+     "yu": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

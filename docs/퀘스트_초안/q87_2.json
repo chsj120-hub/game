@@ -1,0 +1,356 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n408",
+   "name": "씨 구덩이 밑의 화덕",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_q87_1"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_BURYEONG",
+     "action": "talk",
+     "who": "npc:elder:항아리 집 늙은 아바이",
+     "text": "부령 장에서 삽을 고르는 아바이를 다시 만난다.",
+     "scene_desc": "아바이가 삽날을 두드려 본다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_BURYEONG",
+      "cast": [
+       "hero",
+       "npc:elder:항아리 집 늙은 아바이"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:항아리 집 늙은 아바이",
+        "role_type": "npc",
+        "text": "씨 구덩이를 팠더니 밑에서 돌을 둥글게 두른 화덕이 나왔다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:항아리 집 늙은 아바이",
+        "role_type": "npc",
+        "text": "항아리는 광에서 잘 있다. 구덩이는 감자 둘 데였어.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q87_jar"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:항아리 집 늙은 아바이",
+        "role_type": "npc",
+        "text": "씨를 나눠 두랬지. 그래서 구덩이를 하나 더 파던 참이다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q87_split"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:elder:항아리 집 늙은 아바이",
+        "role_type": "npc",
+        "text": "꾸어 온 씨를 갚으려면 더 뿌려야 해서 팠다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q87_borrow"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:elder:항아리 집 늙은 아바이",
+        "role_type": "npc",
+        "text": "골라 놓은 씨가 하도 실해서 따로 둘 데를 팠다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q87_sort"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함께 살펴보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "삽부터 내려놓으시지요.",
+         "eosa": "함부로 파헤치기 전에 살펴야 하오.",
+         "dosa": "아바이 밑에 더 늙은 아바이가 살았구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+     "action": "talk",
+     "who": "npc:farmer:항아리 집 아낙 보배 어멈",
+     "text": "무산 오진리 터에서 아낙을 만난다.",
+     "scene_desc": "둥근 화덕 돌 곁에 빗금 무늬 그릇 조각이 흩어져 있다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+      "cast": [
+       "hero",
+       "npc:farmer:항아리 집 아낙 보배 어멈",
+       "npc:elder:항아리 집 늙은 아바이"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:항아리 집 아낙 보배 어멈",
+        "role_type": "npc",
+        "text": "쇠돌 캐던 사내들이 조각을 발로 차 가우. 아이들은 하나씩 주워 가고.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:항아리 집 늙은 아바이",
+        "role_type": "npc",
+        "text": "여기서도 누가 밥을 지었구나.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+     "action": "deliver",
+     "who": "npc:farmer:항아리 집 아낙 보배 어멈",
+     "text": "터를 덮어 둘 삼 거적을 엮을 삼을 마련한다.",
+     "scene_desc": "서리가 내리면 흙이 터진다.",
+     "item": "mat_hemp",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "삼을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "질긴 것으로 샀소.",
+         "eosa": "서리 전에 덮읍시다.",
+         "dosa": "옛 화덕에 이불이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:항아리 집 아낙 보배 어멈",
+        "role_type": "npc",
+        "text": "바로 엮겠수.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+      "cast": [
+       "hero",
+       "npc:farmer:항아리 집 아낙 보배 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:항아리 집 아낙 보배 어멈",
+        "role_type": "npc",
+        "text": "삼 석 단.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+     "action": "minigame",
+     "who": "npc:elder:항아리 집 늙은 아바이",
+     "text": "조각의 빗금 무늬를 종이에 떠 둔다.",
+     "scene_desc": "흙을 턴 조각에 비스듬한 금이 가지런하다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "떠 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "먹을 아끼지 않겠소.",
+         "eosa": "본 그대로 뜨겠소.",
+         "dosa": "빗 가진 이가 그렸나 보오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "생선 뼈 같은 금들이 종이에 또렷이 오른다. 누가 언제 그었는지는 아무도 모른다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:항아리 집 늙은 아바이",
+        "role_type": "npc",
+        "text": "번졌다. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+      "cast": [
+       "hero",
+       "npc:elder:항아리 집 늙은 아바이"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:항아리 집 늙은 아바이",
+        "role_type": "npc",
+        "text": "뜨는 동안 조각을 눌러 다오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+     "action": "choice",
+     "who": "npc:elder:항아리 집 늙은 아바이",
+     "text": "화덕 터와 조각을 어찌할지 정한다.",
+     "scene_desc": "아바이가 조각 하나를 손바닥에 올린다.",
+     "choices": [
+      {
+       "id": "cover",
+       "text": "조각을 제자리에 두고 흙을 덮은 뒤 구덩이는 옆에 파게 한다",
+       "effects": {
+        "flag": [
+         "fl_q87_done",
+         "fl_q87_cover"
+        ],
+        "reputation": 95,
+        "note": "덮은 자리에 돌 하나를 올렸다. 아바이는 그 옆에 새 구덩이를 팠다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "show",
+       "text": "조각을 관에 알리고 뜬 종이를 함께 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q87_done",
+         "fl_q87_report"
+        ],
+        "reputation": 90,
+        "note": "관에서는 ‘덮어 두라’ 했다. 터를 덮고 씨 구덩이는 스무 걸음 떨어진 데 새로 팠다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "child",
+       "text": "아이들이 주워 간 조각을 도로 모아 한자리에 묻게 한다",
+       "effects": {
+        "flag": [
+         "fl_q87_done",
+         "fl_q87_return"
+        ],
+        "reputation": 95,
+        "note": "아이들이 주머니를 뒤집었다. 돌멩이와 닭 뼈 사이에서 조각 아홉이 나왔다. 씨 구덩이는 마당 쪽으로 옮겨 팠다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 화덕 자리와 조각이 놓인 모양을 그려 뒷사람이 짚어 볼 수 있게 남긴다",
+       "effects": {
+        "flag": [
+         "fl_q87_done",
+         "fl_q87_draw"
+        ],
+        "reputation": 115,
+        "note": "걸음으로 잰 그림 한 장이 남았다. 새 씨 구덩이 자리도 따로 표시하고 끝에 ‘언제인지는 모름’이라 적었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 80
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+      "cast": [
+       "hero",
+       "npc:elder:항아리 집 늙은 아바이"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:항아리 집 늙은 아바이",
+        "role_type": "npc",
+        "text": "내 구덩이를 팔 것이냐, 이이 부엌을 둘 것이냐.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "터는 겨우내 드러난 채 부서졌다."
+   },
+   "codex": "무산 오진리에는 빗살무늬토기가 나온 옛 살림터가 전한다.",
+   "reward": {
+    "item": "spr_her_n408",
+    "knowledge_xp": {
+     "sa": 45,
+     "nong": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,334 @@
+{
+ "events": [
+  {
+   "id": "ev_her_022",
+   "name": "동편과 서편",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_15_BEACON_HAMHEUNGBONGSU",
+     "action": "talk",
+     "who": "npc:official:본궁 서편 젊은 참봉",
+     "text": "함흥 봉수 아래에서 제기를 잔뜩 진 젊은 참봉을 만난다.",
+     "scene_desc": "참봉이 놋그릇 보따리를 내려놓고 허리를 편다.",
+     "dialogue": {
+      "bg": "ND_15_BEACON_HAMHEUNGBONGSU",
+      "cast": [
+       "hero",
+       "npc:official:본궁 서편 젊은 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:본궁 서편 젊은 참봉",
+        "role_type": "npc",
+        "text": "본궁 제향이 모레인데 동편 참봉 어른이 법식에 없는 그릇 하나를 해마다 더 올리시오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:본궁 서편 젊은 참봉",
+        "role_type": "npc",
+        "text": "놋그릇만 닦다가 사흘이 갔소.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함께 가서 어느 쪽이 맞는지 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "놋그릇 닦는 품은 누가 셈합니까?",
+         "eosa": "제향의 법식은 하나여야 하오.",
+         "dosa": "그릇들이 눈이 부셔 못 보겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "talk",
+     "who": "npc:official:본궁 동편 늙은 참봉",
+     "text": "함흥 본궁에서 늙은 참봉을 만난다.",
+     "scene_desc": "오래된 사당 앞에 소나무 그늘이 깊다.",
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:official:본궁 동편 늙은 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:본궁 동편 늙은 참봉",
+        "role_type": "npc",
+        "text": "태조께서 여기 손수 솔을 심으셨다 전하오. 그 솔 아래서 사십 년 제향을 올렸소.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:본궁 동편 늙은 참봉",
+        "role_type": "npc",
+        "text": "젊은이가 책에서 본 것과 내가 본 것이 다르다 하니.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "두 분 말씀을 다 차려 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "차림표를 적어 견주어 봅시다.",
+         "eosa": "오랜 전례도 근거를 살펴야 하오.",
+         "dosa": "솔은 어느 편을 드는지 모르겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "deliver",
+     "who": "npc:official:본궁 동편 늙은 참봉",
+     "text": "제향에 올릴 메 쌀을 마련한다.",
+     "scene_desc": "광의 쌀이 모자란다.",
+     "item": "food_rice_mal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "좋은 쌀로 골랐소.",
+         "eosa": "정성껏 올립시다.",
+         "dosa": "두 분 몫을 따로 사 올 걸 그랬소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:official:본궁 서편 젊은 참봉",
+        "role_type": "npc",
+        "text": "씻어 두겠소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:official:본궁 동편 늙은 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:본궁 동편 늙은 참봉",
+        "role_type": "npc",
+        "text": "두 말이면 족하오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "minigame",
+     "who": "npc:official:본궁 서편 젊은 참봉",
+     "text": "두 사람의 말을 따라 상을 차려 견준다.",
+     "scene_desc": "상 두 개가 나란히 놓인다.",
+     "minigame": "mg_jesa_table",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차려 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "하나도 빠뜨리지 않겠소.",
+         "eosa": "법도를 따라 놓겠소.",
+         "dosa": "두 분 눈치를 번갈아 보리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "두 상이 나란히 차려진다. 다른 것은 정말 그 한 그릇뿐이다. 늙은 참봉은 태조께서 즐기셨다 전하는 것이라 한다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:official:본궁 동편 늙은 참봉",
+        "role_type": "npc",
+        "text": "자리가 틀렸소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:official:본궁 동편 늙은 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:본궁 동편 늙은 참봉",
+        "role_type": "npc",
+        "text": "어느 상이든 빠지면 안 되오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "choice",
+     "who": "npc:official:본궁 동편 늙은 참봉",
+     "text": "올해 제향 상을 어떻게 차릴지 정한다.",
+     "scene_desc": "늙은 참봉이 그 한 그릇을 두 손으로 들고 있다.",
+     "choices": [
+      {
+       "id": "book",
+       "text": "법식대로 올리고 그 한 그릇은 제향 뒤 솔 아래에 따로 놓게 한다",
+       "effects": {
+        "flag": [
+         "fl_q74_1",
+         "fl_q74_after"
+        ],
+        "reputation": 95,
+        "note": "제향이 끝나고 늙은 참봉이 솔 밑에 그릇을 놓았다. 젊은 참봉이 곁에 앉았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "old",
+       "text": "올해까지는 늙은 참봉이 해 온 대로 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q74_1",
+         "fl_q74_old"
+        ],
+        "reputation": 95,
+        "note": "젊은 참봉은 잠자코 그릇 자리를 비워 두었다. 노인이 오래 고맙다 했다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "ask",
+       "text": "예를 맡은 관에 물어 답이 오면 고치게 한다",
+       "effects": {
+        "flag": [
+         "fl_q74_1",
+         "fl_q74_ask"
+        ],
+        "reputation": 90,
+        "note": "답은 봄에야 왔다. 그사이 두 사람은 같은 화로를 썼다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 정성이 지나쳐도 법을 넘지 않게 고축에 그 뜻을 담는 글을 짓는다",
+       "effects": {
+        "flag": [
+         "fl_q74_1",
+         "fl_q74_text"
+        ],
+        "reputation": 115,
+        "note": "젊은 참봉이 축을 읽다 목이 메었다. 늙은 참봉은 그릇을 올리지 않고도 웃었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 80
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:official:본궁 동편 늙은 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:본궁 동편 늙은 참봉",
+        "role_type": "npc",
+        "text": "법식에는 없소. 나도 아오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "제향은 두 참봉이 말을 섞지 않은 채 끝났다."
+   },
+   "codex": "함흥 본궁은 태조 이성계의 윗대를 모신 왕실 사당이다. 태조가 손수 심었다는 소나무 이야기가 전한다.",
+   "reward": {
+    "item": "rec_bongung",
+    "knowledge_xp": {
+     "yu": 40,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,367 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n227",
+   "name": "바다 보는 터",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_03",
+    "req_flag": "fl_q18_1"
+   },
+   "stages": [
+    {
+     "node": "ND_03_TOWN_GOSEONGGUNSAMILPO",
+     "action": "talk",
+     "who": "npc:fisher:낙산 앞바다 어부 너울이",
+     "text": "불탄 절을 다시 세운다는데 배를 낼 수 없다는 어부를 만난다.",
+     "scene_desc": "사내가 그물을 깁다가 남쪽 하늘을 본다.",
+     "dialogue": {
+      "bg": "ND_03_TOWN_GOSEONGGUNSAMILPO",
+      "cast": [
+       "hero",
+       "npc:fisher:낙산 앞바다 어부 너울이"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:낙산 앞바다 어부 너울이",
+        "role_type": "npc",
+        "text": "밤에 돌아올 때 절 불빛 보고 뱃머리 잡았드래요. 불탄 뒤론 캄캄해서 여기까지 올라와 배를 대지.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:낙산 앞바다 어부 너울이",
+        "role_type": "npc",
+        "text": "들보가 먼저 왔다 합디다. 고맙지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q18_burnt"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:낙산 앞바다 어부 너울이",
+        "role_type": "npc",
+        "text": "들보감은 아직 산에서 찾는 중이라 하고.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q18_order"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:낙산 앞바다 어부 너울이",
+        "role_type": "npc",
+        "text": "들보 켠 자국이 반듯하다고 소문이 났소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q18_split"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:fisher:낙산 앞바다 어부 너울이",
+        "role_type": "npc",
+        "text": "작은 나무를 엮어 들보를 만든다니 별일이오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q18_joint"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "절이 서기 전에 불부터 올릴 길을 찾겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "불빛 하나에 드는 값을 셈해 봅시다.",
+         "eosa": "뱃사람의 목숨이 걸린 일이면 급하오.",
+         "dosa": "부처님이 등대지기 노릇도 하셨구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TOWN_YANGYANGDOHOBUNAKSANSA",
+     "action": "talk",
+     "who": "npc:monk:낙산사 화주 운담",
+     "text": "낙산사 화주에게 사정을 전한다.",
+     "scene_desc": "그을린 언덕에 칠층 돌탑만 섰다. 아래로 바다가 넓다.",
+     "dialogue": {
+      "bg": "ND_03_TOWN_YANGYANGDOHOBUNAKSANSA",
+      "cast": [
+       "hero",
+       "npc:monk:낙산사 화주 운담"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:낙산사 화주 운담",
+        "role_type": "npc",
+        "text": "법당보다 사람 살 방이 먼저, 방보다 불빛이 먼저라… 순서를 어부가 정해 주는구려.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:낙산사 화주 운담",
+        "role_type": "npc",
+        "text": "옛 의상 스님이 이 바닷가 굴에서 관음을 뵈었다 전하오. 그 굴 위에 등을 달면 되겠소.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "등 달 자리를 만들겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "기름과 나무는 누가 대겠소?",
+         "eosa": "탑과 터를 상하지 않게 합시다.",
+         "dosa": "관음께서 심지를 돋워 주시면 더 좋고."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TOWN_YANGYANGDOHOBUNAKSANSA",
+     "action": "deliver",
+     "who": "npc:monk:낙산사 화주 운담",
+     "text": "벼랑 끝에 밤새 태울 홰를 마련한다.",
+     "scene_desc": "바람이 세어 작은 등은 꺼진다.",
+     "item": "item_torch",
+     "qty": 6,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "홰를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "밤새 갈 만큼 샀습니다.",
+         "eosa": "어서 올리시오.",
+         "dosa": "도깨비불로 알고 도망가진 않겠지."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:fisher:낙산 앞바다 어부 너울이",
+        "role_type": "npc",
+        "text": "저 불이면 알아보지.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TOWN_YANGYANGDOHOBUNAKSANSA",
+      "cast": [
+       "hero",
+       "npc:monk:낙산사 화주 운담"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:낙산사 화주 운담",
+        "role_type": "npc",
+        "text": "오늘 밤 배가 셋 나가 있다 하오. 홰 여섯 자루.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TOWN_YANGYANGDOHOBUNAKSANSA",
+     "action": "minigame",
+     "who": "npc:monk:낙산사 화주 운담",
+     "text": "불탄 터에서 건진 작은 종을 쳐 안개 속의 배를 부른다.",
+     "scene_desc": "밤안개가 벼랑을 덮는다. 불빛이 흐려진다.",
+     "minigame": "mg_bell",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "박자를 맞춰 치겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 번도 헛치면 안 되겠지요.",
+         "eosa": "어김없이 울리겠소.",
+         "dosa": "팔이 먼저 울겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "안개 속에서 노 젓는 소리가 하나, 둘, 셋 들려온다. 화주가 채를 쥔 손을 떨군다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:낙산사 화주 운담",
+        "role_type": "npc",
+        "text": "박자가 엉켰소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TOWN_YANGYANGDOHOBUNAKSANSA",
+      "cast": [
+       "hero",
+       "npc:monk:낙산사 화주 운담"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:낙산사 화주 운담",
+        "role_type": "npc",
+        "text": "길게 세 번, 짧게 두 번. 이 바닷가 뱃사람은 다 아는 소리요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TOWN_YANGYANGDOHOBUNAKSANSA",
+     "action": "choice",
+     "who": "npc:monk:낙산사 화주 운담",
+     "text": "이 불을 앞으로 누가 지킬지 정한다.",
+     "scene_desc": "동이 트고 배 세 척이 모래에 올라 있다.",
+     "choices": [
+      {
+       "id": "boats",
+       "text": "배마다 기름을 조금씩 내고 절이 불을 지킨다",
+       "effects": {
+        "flag": [
+         "fl_q18_done",
+         "fl_q18_oil"
+        ],
+        "reputation": 85,
+        "note": "만선인 날은 기름이 넘쳤고 빈 배인 날은 생선 한 마리가 왔다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "vow",
+       "text": "불 지키는 일을 절의 첫째 소임으로 새겨 둔다",
+       "effects": {
+        "flag": [
+         "fl_q18_done",
+         "fl_q18_vow"
+        ],
+        "reputation": 85,
+        "note": "새 법당 기둥에 제일 먼저 그 글이 걸렸다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "turns",
+       "text": "어부 식구들이 돌아가며 불 당번을 선다",
+       "effects": {
+        "flag": [
+         "fl_q18_done",
+         "fl_q18_watch"
+        ],
+        "reputation": 85,
+        "note": "당번 아낙들이 모이면서 벼랑에 웃음소리가 났다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 3〕 별자리와 물때를 함께 보아 안개 짙은 밤을 미리 가리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q18_done",
+         "fl_q18_sky"
+        ],
+        "reputation": 105,
+        "note": "너울이가 별 이름을 외우느라 사흘 밤을 새웠다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 70
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 3
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_03_TOWN_YANGYANGDOHOBUNAKSANSA",
+      "cast": [
+       "hero",
+       "npc:fisher:낙산 앞바다 어부 너울이"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:낙산 앞바다 어부 너울이",
+        "role_type": "npc",
+        "text": "절이 다 서면 또 잊지 않겠소?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "벼랑은 캄캄했고 배들은 먼 포구로 돌아다녔다."
+   },
+   "codex": "양양 낙산사는 바닷가 언덕의 절로, 의상이 관음을 만났다는 이야기와 칠층 석탑이 전한다.",
+   "reward": {
+    "item": "rec_her_n227",
+    "knowledge_xp": {
+     "bul": 30,
+     "seon": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

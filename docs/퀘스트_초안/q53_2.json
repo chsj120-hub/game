@@ -1,0 +1,367 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n048",
+   "name": "남쪽 끝의 별",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "req_flag": "fl_q53_1"
+   },
+   "stages": [
+    {
+     "node": "ND_10_TOWN_NAMHAE",
+     "action": "talk",
+     "who": "npc:fisher:갯가 어미 갑순",
+     "text": "갑순이 금산에 오르겠다고 짐을 싸고 있다.",
+     "scene_desc": "여인이 주먹밥과 미역 한 오리를 보자기에 싼다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_NAMHAE",
+      "cast": [
+       "hero",
+       "npc:fisher:갯가 어미 갑순"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:갯가 어미 갑순",
+        "role_type": "npc",
+        "text": "편지는 갔을 끼다. 답은 안 왔고. 글 모르는 놈이 답을 우찌 쓰노.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q53_letter"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:갯가 어미 갑순",
+        "role_type": "npc",
+        "text": "빚은 덜었다. 이제 마을에 갚을 빚이 생겼제.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q53_fund"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:갯가 어미 갑순",
+        "role_type": "npc",
+        "text": "이웃 영감이 오늘 밤 불을 맡았다. 졸지 말라 캤는데.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q53_fire"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:갯가 어미 갑순",
+        "role_type": "npc",
+        "text": "군포를 나눠 내게 됐다 아이가. 반이라도 그게 어데고.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q53_terms"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:fisher:갯가 어미 갑순",
+        "role_type": "npc",
+        "text": "금산 바위 부처 앞에서 남쪽 끝 별을 보면 오래 산다 카더라. 아들 몫으로 볼라꼬.",
+        "emotion": "determined",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "길을 함께 오르겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "가마를 쓰시면 삯이 듭니다.",
+         "eosa": "밤길이 험하니 낮에 오릅시다.",
+         "dosa": "별도 부지런한 사람에게 뵈는 법이오."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TEMPLE_NAMHAEGEUMSANBORIAM",
+     "action": "talk",
+     "who": "npc:monk:보리암 순길 스님",
+     "text": "금산 보리암에서 스님을 만난다.",
+     "scene_desc": "가파른 돌길 끝에 바다가 한눈에 열린다. 바위에 부처가 새겨져 있다.",
+     "dialogue": {
+      "bg": "ND_10_TEMPLE_NAMHAEGEUMSANBORIAM",
+      "cast": [
+       "hero",
+       "npc:monk:보리암 순길 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:보리암 순길 스님",
+        "role_type": "npc",
+        "text": "남극성 말씀이군요. 가을 새벽, 바다 끝이 맑을 때 잠깐 뜨지요.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:보리암 순길 스님",
+        "role_type": "npc",
+        "text": "보고 싶다고 다 뵈는 별은 아닙니다.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "기다려 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "며칠 묵는 값은 얼마입니까?",
+         "eosa": "헛된 기대를 주지는 말아야 하오.",
+         "dosa": "별 보는 눈이라면 자신 있소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TEMPLE_NAMHAEGEUMSANBORIAM",
+     "action": "deliver",
+     "who": "npc:monk:보리암 순길 스님",
+     "text": "산에서 며칠 묵을 양식을 보탠다.",
+     "scene_desc": "암자 쌀독이 얕다.",
+     "item": "food_rice_mal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "오르는 품삯까지 쳤습니다.",
+         "eosa": "암자에 폐를 덜겠소.",
+         "dosa": "별님 몫은 뺐소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:fisher:갯가 어미 갑순",
+        "role_type": "npc",
+        "text": "밥은 내가 짓는다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_TEMPLE_NAMHAEGEUMSANBORIAM",
+      "cast": [
+       "hero",
+       "npc:monk:보리암 순길 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:보리암 순길 스님",
+        "role_type": "npc",
+        "text": "두 말이면 사흘은 함께 기다릴 수 있습니다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TEMPLE_NAMHAEGEUMSANBORIAM",
+     "action": "minigame",
+     "who": "npc:monk:보리암 순길 스님",
+     "text": "새벽 하늘의 별자리를 짚어 남쪽 끝 별을 찾는다.",
+     "scene_desc": "셋째 새벽, 바다 위 구름이 걷힌다.",
+     "minigame": "mg_chilseong",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차례대로 짚어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 개도 빼지 않고 세겠소.",
+         "eosa": "본 것만 말하겠소.",
+         "dosa": "칠성님께 길을 묻겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "수평선 가까이 붉은 별 하나가 잠깐 선다. 갑순이 눈을 비비고, 그 사이에 구름이 덮는다. ‘봤다. 봤제?’",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:보리암 순길 스님",
+        "role_type": "npc",
+        "text": "구름이 먼저였습니다. 다시 기다리지요.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_TEMPLE_NAMHAEGEUMSANBORIAM",
+      "cast": [
+       "hero",
+       "npc:monk:보리암 순길 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:보리암 순길 스님",
+        "role_type": "npc",
+        "text": "북두를 등지고 아래를 보십시오. 수평선 바로 위입니다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TEMPLE_NAMHAEGEUMSANBORIAM",
+     "action": "choice",
+     "who": "npc:fisher:갯가 어미 갑순",
+     "text": "바위 부처 앞에서 무엇을 빌고 내려갈지 정한다.",
+     "scene_desc": "동이 튼다. 먼 바다에 돛 하나가 보이나 누구 배인지는 모른다.",
+     "choices": [
+      {
+       "id": "son",
+       "text": "아들이 아프지 않게만 해 달라고 빌게 한다",
+       "effects": {
+        "flag": [
+         "fl_q53_done",
+         "fl_q53_health"
+        ],
+        "reputation": 95,
+        "note": "여인은 한 줄만 빌고 일어났다. 무릎이 아프다고 했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "self",
+       "text": "아들 몫 말고 어미 자신의 것도 하나 빌게 한다",
+       "effects": {
+        "flag": [
+         "fl_q53_done",
+         "fl_q53_mother"
+        ],
+        "reputation": 95,
+        "note": "한참 만에 ‘나도 좀 자자’ 하였다. 스님이 방을 내주었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "others",
+       "text": "갯가에서 누군가 기다리는 모든 집을 위해 빌게 한다",
+       "effects": {
+        "flag": [
+         "fl_q53_done",
+         "fl_q53_shore"
+        ],
+        "reputation": 90,
+        "note": "이름을 아는 집부터 하나씩 불렀다. 해가 다 올라왔다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 3〕 별을 본 방위로 돛이 오는 물길과 때를 가늠해 준다",
+       "effects": {
+        "flag": [
+         "fl_q53_done",
+         "fl_q53_tide"
+        ],
+        "reputation": 115,
+        "note": "바람이 남으로 바뀌는 날을 짚었다. 아들은 그 무렵 왔다. 마른 몸으로.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 70
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 3
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_TEMPLE_NAMHAEGEUMSANBORIAM",
+      "cast": [
+       "hero",
+       "npc:fisher:갯가 어미 갑순"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:갯가 어미 갑순",
+        "role_type": "npc",
+        "text": "별은 봤는데 뭘 더 빌어야 하노.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "구름이 이레를 덮어 그냥 내려왔다."
+   },
+   "codex": "남해 금산 보리암에는 바위에 새긴 불상이 있다. 남쪽 끝 별을 보면 오래 산다는 말이 전한다.",
+   "reward": {
+    "item": "rec_her_n048",
+    "knowledge_xp": {
+     "bul": 30,
+     "seon": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,371 @@
+{
+ "events": [
+  {
+   "id": "ev_her_252",
+   "name": "들보 하나",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_03",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_03_SPRING_CHEOKSANONCHEONSOKCHOSOWONJEONG",
+     "action": "talk",
+     "who": "npc:artisan:대목 마 편수",
+     "text": "온천에서 뻣뻣한 허리를 지지는 대목을 만난다.",
+     "scene_desc": "김 속에서 노인이 끙 소리를 낸다. 곁에 먹통과 자가 놓였다.",
+     "dialogue": {
+      "bg": "ND_03_SPRING_CHEOKSANONCHEONSOKCHOSOWONJEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:대목 마 편수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:대목 마 편수",
+        "role_type": "npc",
+        "text": "올봄 산불에 낙산사가 탔지 않소. 그쪽에서 설악 들보감을 달라고 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:대목 마 편수",
+        "role_type": "npc",
+        "text": "헌데 신흥사도 그 나무로 누각을 고치려 했거든. 내가 두 절 일을 다 맡았지 뭐요.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:대목 마 편수",
+        "role_type": "npc",
+        "text": "다른 나무를 구해 보려 했소. 헌데 화천 뗏목이 딴 골로 돌아가느라 재목 값만 뛰었소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m3b_keep"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:artisan:대목 마 편수",
+        "role_type": "npc",
+        "text": "화천 물길이 열렸대도 뗏목은 다 한양으로 내려가오. 영 넘어 올 나무는 없소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m3b_mark"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:artisan:대목 마 편수",
+        "role_type": "npc",
+        "text": "화천은 둑부터 쌓느라 올해 뗏목이 늦소. 다른 나무는 기약이 없지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m3b_bank"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:artisan:대목 마 편수",
+        "role_type": "npc",
+        "text": "화천 산판패가 뗏목을 띄운대도 다 한양으로 가오. 영 넘어 올 나무는 없소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m3b_paint"
+        },
+        "line_id": "ln_06"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "두 절에 있는 대로 말씀은 하셨습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "일을 두 군데서 받으신 게 먼저 탈이군요.",
+         "eosa": "불탄 곳이 급하다는 것은 분명하오.",
+         "dosa": "허리가 먼저 두 동강 나겠소."
+        },
+        "line_id": "ln_07"
+       },
+       {
+        "who": "npc:artisan:대목 마 편수",
+        "role_type": "npc",
+        "text": "말 못 했소. 그래서 여기 숨어 있지.",
+        "emotion": "humorous",
+        "line_id": "ln_08"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_SEOLAKSANSINHEUNGSA",
+     "action": "talk",
+     "who": "npc:artisan:대목 마 편수",
+     "text": "신흥사에 올라가 베어 둔 나무를 본다.",
+     "scene_desc": "울산바위 그늘 마당에 아름드리 소나무 한 그루가 누워 있다.",
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_SEOLAKSANSINHEUNGSA",
+      "cast": [
+       "hero",
+       "npc:artisan:대목 마 편수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:대목 마 편수",
+        "role_type": "npc",
+        "text": "이놈이오. 삼 년 말렸소. 이만한 건 이 골에 다시 없어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "저쪽 절 사정부터 알리고 상의합시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 그루를 두 곳이 쓰는 셈법을 찾아봅시다.",
+         "eosa": "숨기지 말고 두 절에 알리시오.",
+         "dosa": "나무는 하나고 부처는 여럿이구려."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_SEOLAKSANSINHEUNGSA",
+     "action": "deliver",
+     "who": "npc:artisan:대목 마 편수",
+     "text": "누워 있는 들보감을 비에서 가릴 무명을 마련한다.",
+     "scene_desc": "먹구름이 울산바위를 덮는다.",
+     "item": "mat_cotton",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두 절 몫을 반씩 셈하면 되겠군요.",
+         "eosa": "어서 덮으시오.",
+         "dosa": "나무가 이불을 덮는구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:대목 마 편수",
+        "role_type": "npc",
+        "text": "이제 며칠은 번 셈이오.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_SEOLAKSANSINHEUNGSA",
+      "cast": [
+       "hero",
+       "npc:artisan:대목 마 편수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:대목 마 편수",
+        "role_type": "npc",
+        "text": "어느 절로 가든 젖으면 갈라지오. 덮을 것부터. 무명 석 필.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_SEOLAKSANSINHEUNGSA",
+     "action": "battle",
+     "who": "enemy:en_majeok",
+     "text": "불탄 뒤 재목 값이 뛰자 떼도둑이 들보를 노리고 온다.",
+     "scene_desc": "통나무에 밧줄을 거는 사내들이 보인다.",
+     "waves": [
+      [
+       "en_bandit_axe",
+       "en_bandit"
+      ],
+      [
+       "en_majeok",
+       "en_bandit_red"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:artisan:대목 마 편수",
+        "role_type": "npc",
+        "text": "먹줄 맛 좀 봐라!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:artisan:대목 마 편수",
+        "role_type": "npc",
+        "text": "들보에 흠 하나 안 났군.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "통나무에 가려 못 봤어. 양쪽을 막고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "밧줄부터 끊고 다시.",
+         "eosa": "절 마당을 비우고 다시.",
+         "dosa": "허리 아픈 양반은 뒤에 계시오. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_SEOLAKSANSINHEUNGSA",
+      "cast": [
+       "hero",
+       "npc:artisan:대목 마 편수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:대목 마 편수",
+        "role_type": "npc",
+        "text": "내 삼 년을!",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_SEOLAKSANSINHEUNGSA",
+     "action": "choice",
+     "who": "npc:artisan:대목 마 편수",
+     "text": "들보를 어느 절에 먼저 보낼지 정한다.",
+     "scene_desc": "편수가 먹통을 만지작거린다.",
+     "choices": [
+      {
+       "id": "burnt",
+       "text": "불탄 낙산사에 먼저 보내고 신흥사 누각은 덧대어 버틴다",
+       "effects": {
+        "flag": [
+         "fl_q18_1",
+         "fl_q18_burnt"
+        ],
+        "reputation": 60,
+        "note": "신흥사 스님은 긴 염불 끝에 ‘가져가시오’ 했다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "order",
+       "text": "먼저 약속한 신흥사에 쓰고 낙산사 감은 함께 찾아 준다",
+       "effects": {
+        "flag": [
+         "fl_q18_1",
+         "fl_q18_order"
+        ],
+        "reputation": 60,
+        "note": "편수는 약속을 지켰고 그날부터 산을 헤맸다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "split",
+       "text": "들보는 낙산사에, 켜고 남는 널은 누각에 쓴다",
+       "effects": {
+        "flag": [
+         "fl_q18_1",
+         "fl_q18_split"
+        ],
+        "reputation": 60,
+        "note": "자투리 하나까지 먹줄이 그어졌다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 작은 나무를 겹쳐 긴 들보 노릇을 하게 하는 법을 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q18_1",
+         "fl_q18_joint"
+        ],
+        "reputation": 80,
+        "note": "편수가 허리 아픈 것도 잊고 벌떡 일어났다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 60
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_SEOLAKSANSINHEUNGSA",
+      "cast": [
+       "hero",
+       "npc:artisan:대목 마 편수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:대목 마 편수",
+        "role_type": "npc",
+        "text": "내일이면 두 절 스님이 다 오오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "들보는 마당에서 비를 맞다 갈라졌다."
+   },
+   "codex": "설악산 신흥사는 신라 때 창건하고 조선 인조 때 지금 자리에 다시 지은 절로 전한다.",
+   "reward": {
+    "item": "rec_her_252",
+    "knowledge_xp": {
+     "gong": 30,
+     "bul": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

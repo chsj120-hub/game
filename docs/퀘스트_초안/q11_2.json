@@ -1,0 +1,370 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n186",
+   "name": "벽돌 한 켜",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "req_flag": "fl_q11_1"
+   },
+   "stages": [
+    {
+     "node": "ND_02_TOWN_ICHEON",
+     "action": "talk",
+     "who": "npc:artisan:벽돌장이 여 편수",
+     "text": "이천에서 탑 벽돌을 새로 굽기를 꺼리는 편수를 만난다.",
+     "scene_desc": "가마 앞에서 노인이 벽돌 하나를 두드려 소리를 듣는다.",
+     "dialogue": {
+      "bg": "ND_02_TOWN_ICHEON",
+      "cast": [
+       "hero",
+       "npc:artisan:벽돌장이 여 편수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:벽돌장이 여 편수",
+        "role_type": "npc",
+        "text": "옛 벽돌은 크기가 제각각이야. 새것을 반듯하게 구우면 옛것 틈에서 겉돌지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:벽돌장이 여 편수",
+        "role_type": "npc",
+        "text": "노 사공이 요샌 반만 싣는다며? 그 덕에 내 벽돌도 성히 갈 것 같네.",
+        "emotion": "humorous",
+        "req": {
+         "flag": "fl_q11_labor"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:벽돌장이 여 편수",
+        "role_type": "npc",
+        "text": "뱃삯 돌려받은 사공이 내 땔감을 거저 날라 주더군.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_q11_forgive"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:artisan:벽돌장이 여 편수",
+        "role_type": "npc",
+        "text": "깨진 벽돌을 이름째 모아 뒀다며? 채움감은 넉넉하겠구먼.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q11_fill"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:artisan:벽돌장이 여 편수",
+        "role_type": "npc",
+        "text": "나루에 짐 한도 판자가 걸렸더군. 새 벽돌도 나눠 싣겠지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q11_pact"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "옛것에 맞춰 구우면 되지 않겠습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "틀을 여러 벌 짜면 품이 더 들겠지요.",
+         "eosa": "고쳐도 옛 모습을 해치지 않아야 하오.",
+         "dosa": "벽돌도 낯을 가리는구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_SINREUKSA",
+     "action": "talk",
+     "who": "npc:artisan:편수의 제자 복남",
+     "text": "탑에 비계를 매던 제자가 다투는 것을 본다.",
+     "scene_desc": "벽돌로 층층이 쌓은 탑. 윗단이 배가 불렀다.",
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_SINREUKSA",
+      "cast": [
+       "hero",
+       "npc:artisan:편수의 제자 복남",
+       "npc:artisan:벽돌장이 여 편수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:편수의 제자 복남",
+        "role_type": "npc",
+        "text": "윗단을 헐고 새로 쌓아야 해요. 스승님은 그냥 메우자 하시고.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:벽돌장이 여 편수",
+        "role_type": "npc",
+        "text": "헐면 옛 사람 손맛이 다 날아가.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:편수의 제자 복남",
+        "role_type": "npc",
+        "text": "빗물이 스민 것 같아요. 어디로 드는지만 찾으면 돼요.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "올라가서 속을 보고 정합시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "헐 때와 메울 때의 품을 직접 견주어 보지요.",
+         "eosa": "무너질 위험부터 살펴야 하오.",
+         "dosa": "두 분 다 내려와서 싸우시오."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_SINREUKSA",
+     "action": "deliver",
+     "who": "npc:artisan:벽돌장이 여 편수",
+     "text": "비계를 새로 맬 나무를 마련한다.",
+     "scene_desc": "삭은 널판이 삐걱거린다.",
+     "item": "mat_wood",
+     "qty": 5,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "곧은 것으로 샀습니다.",
+         "eosa": "튼튼히 매 주시오.",
+         "dosa": "내가 올라갈 널이라 골라 왔소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:벽돌장이 여 편수",
+        "role_type": "npc",
+        "text": "자네도 눈이 있구먼.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_SINREUKSA",
+      "cast": [
+       "hero",
+       "npc:artisan:벽돌장이 여 편수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:벽돌장이 여 편수",
+        "role_type": "npc",
+        "text": "벽돌은 속을 보고 구울 일이야. 먼저 비계부터 성히 매세. 나무 다섯 짐.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_SINREUKSA",
+     "action": "minigame",
+     "who": "npc:artisan:편수의 제자 복남",
+     "text": "비계 널을 건너 빗물이 스민 자리를 찾는다.",
+     "scene_desc": "널판 하나가 바람에 출렁인다.",
+     "minigame": "mg_tightrope",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조심해 건너겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "떨어지면 약값이 더 들지요.",
+         "eosa": "천천히 살피겠소.",
+         "dosa": "광대가 될 줄은 몰랐소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "배부른 곳의 벽돌 한 장을 빼 본다. 속 흙이 젖어 있고, 물길 하나가 위에서 곧게 내려왔다. 복남의 말이 맞았다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:편수의 제자 복남",
+        "role_type": "npc",
+        "text": "널에서 내려오세요. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_SINREUKSA",
+      "cast": [
+       "hero",
+       "npc:artisan:편수의 제자 복남"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:편수의 제자 복남",
+        "role_type": "npc",
+        "text": "아래 보지 마세요. 벽돌만 보세요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_SINREUKSA",
+     "action": "choice",
+     "who": "npc:artisan:벽돌장이 여 편수",
+     "text": "윗단을 어떻게 고칠지 정한다.",
+     "scene_desc": "편수와 제자가 빗물 길을 사이에 두고 말이 없다.",
+     "choices": [
+      {
+       "id": "patch",
+       "text": "빗물 길을 막고 헐지 않고 지켜본다",
+       "effects": {
+        "flag": [
+         "fl_q11_2",
+         "fl_q11_patch"
+        ],
+        "reputation": 65,
+        "note": "편수는 해마다 올라가 손뼘으로 배를 재기로 했다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "rebuild",
+       "text": "윗단만 번호를 매겨 헐고 같은 자리에 다시 쌓는다",
+       "effects": {
+        "flag": [
+         "fl_q11_2",
+         "fl_q11_number"
+        ],
+        "reputation": 65,
+        "note": "벽돌마다 먹으로 번호가 붙었다. 복남이 하나도 틀리지 않았다.",
+        "value": {
+         "tamgu": 1
+        }
+       }
+      },
+      {
+       "id": "pupil",
+       "text": "이번 수리를 제자에게 맡기고 편수가 아래에서 본다",
+       "effects": {
+        "flag": [
+         "fl_q11_2",
+         "fl_q11_pupil"
+        ],
+        "reputation": 65,
+        "note": "편수는 아래에서 열두 번 소리를 질렀고 열세 번째에는 가만있었다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 4〕 물 빠질 구멍을 따로 두는 쌓기를 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q11_2",
+         "fl_q11_drain"
+        ],
+        "reputation": 85,
+        "note": "이듬해 장마에 탑 옆구리로 물 한 줄기가 곱게 흘러나왔다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "gong": 70
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 4
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_SINREUKSA",
+      "cast": [
+       "hero",
+       "npc:artisan:편수의 제자 복남",
+       "npc:artisan:벽돌장이 여 편수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:편수의 제자 복남",
+        "role_type": "npc",
+        "text": "길만 막으면 되겠네요. 그래도 배부른 건 그대로예요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:벽돌장이 여 편수",
+        "role_type": "npc",
+        "text": "이 녀석 말도 틀리진 않아.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "비계만 삭은 채 윗단은 더 불룩해졌다."
+   },
+   "codex": "신륵사 다층전탑은 벽돌을 쌓아 올린 탑으로, 강가 언덕 위에 서 있다.",
+   "reward": {
+    "item": "rec_her_n186",
+    "knowledge_xp": {
+     "gong": 40
+    }
+   }
+  }
+ ],
+ "notes": []
+}

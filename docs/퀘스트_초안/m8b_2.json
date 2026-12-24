@@ -1,0 +1,319 @@
+{
+ "events": [
+  {
+   "id": "ev_her_059",
+   "name": "속에 납을 채운 저울추",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "req_flag": "fl_m8b_1"
+   },
+   "stages": [
+    {
+     "node": "ND_08_CITY_SUNCHEONDOHOBU",
+     "action": "talk",
+     "who": "npc:merchant:순천 약재 객주 탁 영감",
+     "text": "순천 객주 마당에서 저울을 견주자고 청한다.",
+     "scene_desc": "약재 냄새가 진동한다. 객주 영감이 누런 놋추를 반질반질 닦는다.",
+     "dialogue": {
+      "bg": "ND_08_CITY_SUNCHEONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:merchant:순천 약재 객주 탁 영감",
+       "npc:merchant:구례 지게꾼 도 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:순천 약재 객주 탁 영감",
+        "role_type": "npc",
+        "text": "산 저울은 습기 먹은 저울이제. 말린 근수가 진짜여.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:구례 지게꾼 도 서방",
+        "role_type": "npc",
+        "text": "나가 하루 만에 말랐단 말이요? 땀은 내가 흘렸는디.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "마른 탓인지 추 탓인지 함께 달아 보면 압니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "같은 물건을 두 저울에 올려 봅시다. 장사는 그게 먼저요.",
+         "eosa": "관의 말로 다시 되어 보겠소.",
+         "dosa": "영감 추는 참 곱게도 늙었소. 속도 그리 고운지 봅시다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_SUNCHEONDOHOBU",
+     "action": "minigame",
+     "who": "npc:scholar:관아 의생 윤 의원",
+     "text": "의생과 함께 약재를 달고 말려 무게가 줄 수 있는 만큼을 가린다.",
+     "scene_desc": "약방 화로에 약한 불이 지펴진다.",
+     "minigame": "mg_herbal_fire",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불을 약하게 지켜 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "태우면 값이 날아가지요. 살살 갑니다.",
+         "eosa": "본 대로 무게를 적겠소.",
+         "dosa": "부채질은 내가 하리다. 도술은 아니오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:scholar:관아 의생 윤 의원",
+        "role_type": "npc",
+        "text": "바싹 말려도 열여덟 근. 열네 근은 어림없소.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:관아 의생 윤 의원",
+        "role_type": "npc",
+        "text": "탔소. 탄 것은 셈에 못 넣지. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_CITY_SUNCHEONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:scholar:관아 의생 윤 의원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:관아 의생 윤 의원",
+        "role_type": "npc",
+        "text": "하룻길에 마를 수 있는 건 열에 하나를 넘지 않소. 해 보면 알지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_SUNCHEONDOHOBU",
+     "action": "battle",
+     "who": "enemy:en_city_pickpocket_boss",
+     "text": "추를 빼앗아 강에 던지려는 객주의 일꾼들을 막는다.",
+     "scene_desc": "말순이 추를 치마폭에 감싼다. 몽둥이 셋이 다가선다.",
+     "waves": [
+      [
+       "en_city_pickpocket",
+       "en_city_pickpocket_swift"
+      ],
+      [
+       "en_city_pickpocket_boss",
+       "en_bandit_red"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:farmer:지리산 약초꾼 말순",
+        "role_type": "npc",
+        "text": "산에서 멧돼지도 쫓은 몸이여!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:merchant:순천 약재 객주 탁 영감",
+        "role_type": "npc",
+        "text": "아이고, 추는 건드리지 말어라. 속이… 아니다.",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "약 더미에 걸려 넘어졌어. 넓은 데로 나가 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "추를 먼저 챙겨야 셈이 남지. 다시.",
+         "eosa": "노인을 뒤에 두고 다시 맞서겠소.",
+         "dosa": "감초 밟고 미끄러졌소. 달게 넘어졌네. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_CITY_SUNCHEONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:merchant:순천 약재 객주 탁 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:순천 약재 객주 탁 영감",
+        "role_type": "npc",
+        "text": "얘들아, 노인네 물건 좀 받아 드려라.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_SUNCHEONDOHOBU",
+     "action": "choice",
+     "who": "npc:farmer:지리산 약초꾼 말순",
+     "text": "속에 납을 채운 저울추가 드러난 객주를 어찌할지 정한다.",
+     "scene_desc": "추 바닥의 마개가 빠지자 납덩이가 툭 굴러 나온다.",
+     "choices": [
+      {
+       "id": "repay",
+       "text": "그동안 덜 준 값을 산마을마다 물어 주게 한다",
+       "effects": {
+        "flag": [
+         "fl_m8b_done",
+         "fl_m8b_repay"
+        ],
+        "reputation": 55,
+        "note": "객주는 장부를 거꾸로 넘겼다. 말순의 손자가 약을 먹었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       }
+      },
+      {
+       "id": "law",
+       "text": "저울과 추를 관아에 바치게 한다",
+       "effects": {
+        "flag": [
+         "fl_m8b_done",
+         "fl_m8b_law"
+        ],
+        "reputation": 55,
+        "note": "순천 장의 추를 모두 다시 달았다. 납 채운 것이 셋 더 나왔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "common",
+       "text": "〔상 지식 2〕 장마당에 모두가 쓰는 저울을 하나 걸게 한다",
+       "effects": {
+        "flag": [
+         "fl_m8b_done",
+         "fl_m8b_common"
+        ],
+        "reputation": 70,
+        "note": "장날마다 줄이 섰다. 객주들이 제일 먼저 싫어했고 제일 먼저 익숙해졌다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sang": 55
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "self",
+       "text": "약초꾼들이 뭉쳐 직접 팔 수 있게 셈법을 가르쳐 준다",
+       "effects": {
+        "flag": [
+         "fl_m8b_done",
+         "fl_m8b_coop"
+        ],
+        "reputation": 55,
+        "note": "말순이 근 읽는 법을 배웠다. 다음 장에는 객주를 거치지 않았다.",
+        "value": {
+         "jayu": 1
+        },
+        "knowledge_xp": {
+         "sang": 30
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_CITY_SUNCHEONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:merchant:순천 약재 객주 탁 영감",
+       "npc:farmer:지리산 약초꾼 말순"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:순천 약재 객주 탁 영감",
+        "role_type": "npc",
+        "text": "다들 그리 혀. 안 그러면 약재 장사 못 혀.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:지리산 약초꾼 말순",
+        "role_type": "npc",
+        "text": "내 돈도 돈이지만, 나 같은 사람이 몇이겄어.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "납 채운 추는 강바닥에 가라앉았고 셈표는 그대로였다."
+   },
+   "codex": "순천은 전라도 남쪽의 큰 고을로, 산과 바다의 물자가 모였다.",
+   "reward": {
+    "item": "rec_her_059",
+    "knowledge_xp": {
+     "sang": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

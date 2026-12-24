@@ -1,0 +1,129 @@
+{
+ "events": [
+  {
+   "id": "ev_her_267",
+   "name": "밤마다 나가는 곡괭이",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_15_STATION_MAUNRYEONGYEOKCHAM",
+     "action": "talk",
+     "who": "npc:innkeeper:마운령 역참 할아범",
+     "text": "마운령 고갯마루에서 밤중에 고개를 넘는 사내 이야기를 듣는다.",
+     "scene_desc": "화롯가의 노인이 감자를 뒤집는다.",
+     "dialogue": {
+      "bg": "ND_15_STATION_MAUNRYEONGYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:innkeeper:마운령 역참 할아범"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:마운령 역참 할아범",
+        "role_type": "npc",
+        "text": "밤마다 곡괭이 멘 사람이 고개를 넘지비. 새벽에 빈손으로 돌아오구.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어디로 가는지 아십니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빈손으로 오면서 밤마다 간다면 기대하는 것이 큰 모양입니다.",
+         "eosa": "밤에 몰래 다니는 까닭이 있을 터요.",
+         "dosa": "곡괭이가 혼자 나들이를 가는 건 아니겠지요."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:innkeeper:마운령 역참 할아범",
+        "role_type": "npc",
+        "text": "이원 장승 앞에서 그 집 딸아이가 울더꼬마. 가 보오.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_IWONHYEONMAUNRYEONGCHISO",
+     "action": "talk",
+     "who": "npc:farmer:광꾼의 딸 언년",
+     "text": "이원 장승 앞에서 아이에게 아버지의 일을 듣는다.",
+     "scene_desc": "아이가 장승 밑에 주먹밥을 묻고 있다. 아버지가 지나가면 가져가라는 것이다.",
+     "effects": {
+      "flag": [
+       "fl_m15a_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "bul": 15
+      },
+      "give": {
+       "gift_honey_yakgwa": 1
+      },
+      "note": "아이의 아버지를 말리러 단천 절터로 가기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_15_TOWN_IWONHYEONMAUNRYEONGCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:광꾼의 딸 언년"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:광꾼의 딸 언년",
+        "role_type": "npc",
+        "text": "아바이가 탑 밑에 은이 있다구 함다. 그거 캐면 빚 다 갚는다구.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "탑 밑을 파면 탑이 기웁니다. 아버지도 그 밑에 계시게 되지요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "빚 갚으려다 더 큰 빚을 집니다. 탑이 무너지면 사람이 먼저 깔립니다.",
+         "eosa": "옛 탑을 허는 일은 막아야 하오. 무엇보다 사람이 위태롭소.",
+         "dosa": "은보다 돌이 먼저 내려앉을 게요. 돌은 흥정을 안 하오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:광꾼의 딸 언년",
+        "role_type": "npc",
+        "text": "그럼 아바이 좀 말려 주시오. 단천 만덕사 터에 있슴다.",
+        "emotion": "warm",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "사내는 밤마다 더 깊이 파 들어갔다."
+   },
+   "codex": "마운령은 신라 진흥왕의 순수비가 세워졌던 고개로 알려져 있다.",
+   "reward": {
+    "item": "rec_her_267",
+    "knowledge_xp": {
+     "sa": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

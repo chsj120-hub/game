@@ -1,0 +1,356 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n009",
+   "name": "바람이 새는 담",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_JOCHEON",
+     "action": "talk",
+     "who": "npc:farmer:돌담 쌓는 강 하르방",
+     "text": "조천에서 정을 벼리러 온 강 하르방을 만난다.",
+     "scene_desc": "하르방의 손에 돌가루가 하얗다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_JOCHEON",
+      "cast": [
+       "hero",
+       "npc:farmer:돌담 쌓는 강 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "새로 온 원님이 연희각 앞 담을 헐고 흙담을 반듯하게 친댄 햄저.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "탁본 당집에 건 삼춘 아니라? 그거 여태 잘 걸려 이서.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17a_village"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "탁본 진에 올린 삼춘이주? 관이 지키긴 지킴서.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17a_office"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "본 것하고 전하는 말 갈라 적은 삼춘이구나.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17a_note"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "다신 안 판댄 약속 받은 삼춘 아니라?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17a_vow"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "원님께 함께 가 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "새 담 값은 누가 냅니까?",
+         "eosa": "고을을 아는 말은 원도 들어야 하오.",
+         "dosa": "돌담이 원님 눈에 삐뚤었던 모양이오."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_JEONGUIHYEON",
+     "action": "talk",
+     "who": "npc:official:정의현 새 현감",
+     "text": "정의현 연희각에서 새 현감을 만난다.",
+     "scene_desc": "검은 돌담에 구멍이 숭숭하다. 바람이 지나며 휘파람 소리를 낸다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_JEONGUIHYEON",
+      "cast": [
+       "hero",
+       "npc:official:정의현 새 현감",
+       "npc:farmer:돌담 쌓는 강 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:정의현 새 현감",
+        "role_type": "npc",
+        "text": "담이 구멍투성이라 보기에도 허술하고 언제 무너질지 모르겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "구멍이 있어사 안 무너집주.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_JEONGUIHYEON",
+     "action": "deliver",
+     "who": "npc:farmer:돌담 쌓는 강 하르방",
+     "text": "흔들리는 돌을 다시 앉힐 정을 벼릴 쇠를 마련한다.",
+     "scene_desc": "정 끝이 뭉툭하다.",
+     "item": "mat_iron",
+     "qty": 1,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쇠를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "단단한 것으로 샀소.",
+         "eosa": "말보다 담으로 보입시다.",
+         "dosa": "돌한테 이가 새로 나겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "좋은 쇠라.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_JEONGUIHYEON",
+      "cast": [
+       "hero",
+       "npc:farmer:돌담 쌓는 강 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "쇠 한 덩이면 되어.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_JEONGUIHYEON",
+     "action": "minigame",
+     "who": "npc:farmer:돌담 쌓는 강 하르방",
+     "text": "연기를 피워 담이 바람을 어떻게 흘려보내는지 보인다.",
+     "scene_desc": "현감이 팔짱을 끼고 선다.",
+     "minigame": "mg_janggyeong_vent",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "구멍을 살펴 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "틈 하나도 셈에 넣겠소.",
+         "eosa": "눈으로 보게 해 드리겠소.",
+         "dosa": "바람 나리, 이 길로 지나시오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "연기가 구멍마다 갈라져 빠진다. 시험 삼아 거적으로 구멍을 막자 거적이 배불리 부풀어 돌이 들썩인다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "바람길이 막혔저. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_JEONGUIHYEON",
+      "cast": [
+       "hero",
+       "npc:farmer:돌담 쌓는 강 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "어디를 막고 어디를 터야 허는지 보여 드리라.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_JEONGUIHYEON",
+     "action": "choice",
+     "who": "npc:official:정의현 새 현감",
+     "text": "담을 어찌할지 정한다.",
+     "scene_desc": "현감이 들썩이던 돌에 손을 얹는다.",
+     "choices": [
+      {
+       "id": "keep",
+       "text": "담은 그대로 두고 흔들리는 데만 다시 앉히게 한다",
+       "effects": {
+        "flag": [
+         "fl_q97_done",
+         "fl_q97_mend"
+        ],
+        "reputation": 95,
+        "note": "하르방이 사흘 만에 고쳤다. 현감은 헐라던 말을 고쳐 적어 돌렸다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "teach",
+       "text": "현감이 직접 돌 하나를 놓아 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_q97_done",
+         "fl_q97_hand"
+        ],
+        "reputation": 90,
+        "note": "현감의 돌은 두 번 굴러떨어졌다. 세 번째에 앉자 현감은 그 자리에서 헐라던 말을 거두었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "folk",
+       "text": "마을 사람들이 담 쌓는 날을 정해 함께 손보게 한다",
+       "effects": {
+        "flag": [
+         "fl_q97_done",
+         "fl_q97_village"
+        ],
+        "reputation": 95,
+        "note": "현감은 담 헐 일을 없던 것으로 하고 점심에 보리밥을 냈다. 저녁까지 담 서른 걸음이 단단해졌다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 아랫돌은 크게 윗돌은 엇물리게 놓는 까닭을 그림으로 남겨 뒤에 오는 원도 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_q97_done",
+         "fl_q97_draw"
+        ],
+        "reputation": 115,
+        "note": "그림 한 장이 연희각 벽에 붙었다. 현감이 끝에 ‘헐지 말 것’이라 손수 적었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 80
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_TOWN_JEONGUIHYEON",
+      "cast": [
+       "hero",
+       "npc:official:정의현 새 현감"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:정의현 새 현감",
+        "role_type": "npc",
+        "text": "내가 뭍의 담만 보았구려. 헌데 헐겠다고 이미 말을 냈으니.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "담은 헐렸고 첫 바람에 흙담 귀퉁이가 떨어졌다."
+   },
+   "codex": "정의현 성안의 연희각은 고을 일을 보던 관아 건물이다.",
+   "reward": {
+    "item": "rec_her_n009",
+    "knowledge_xp": {
+     "gong": 40,
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

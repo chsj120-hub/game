@@ -1,0 +1,367 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n309",
+   "name": "물 밑의 묵은 말뚝",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_YEONGHEUNG",
+     "action": "talk",
+     "who": "npc:artisan:다리 놓는 도편수 억복",
+     "text": "영흥 장에서 큰 끌을 벼리는 도편수를 만난다.",
+     "scene_desc": "도편수가 끌 날을 손톱에 대 본다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_YEONGHEUNG",
+      "cast": [
+       "hero",
+       "npc:artisan:다리 놓는 도편수 억복"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:다리 놓는 도편수 억복",
+        "role_type": "npc",
+        "text": "만세교 새 다릿발을 박다가 물 밑에서 옛 말뚝에 걸렸소. 뽑자니 아깝고 두자니 걸리고.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:다리 놓는 도편수 억복",
+        "role_type": "npc",
+        "text": "장정 없는 집 몫을 밥으로 받게 한 분이라지비? 그 밥 잘 먹고 있소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u18_kind"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:다리 놓는 도편수 억복",
+        "role_type": "npc",
+        "text": "건넌 만큼 내게 몫 짠 분이구만. 셈이 말은 많아도 돌아가오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u18_use"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:artisan:다리 놓는 도편수 억복",
+        "role_type": "npc",
+        "text": "두 마을이 스스로 정하게 한 뒤로 날마다 싸우면서도 다리는 놓이오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u18_own"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:artisan:다리 놓는 도편수 억복",
+        "role_type": "npc",
+        "text": "장꾼한테 걷는 밑천, 그거 당신 꾀라지비?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u18_fund"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "말뚝을 함께 보러 갑시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "뽑는 품과 두는 품을 견주어 봅시다.",
+         "eosa": "옛것을 함부로 버릴 일이 아니오.",
+         "dosa": "말뚝이 버티기 선수구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "talk",
+     "who": "npc:elder:강 건너 마을 존위 채 노인",
+     "text": "함흥 만세교 목조교각비 곁에서 채 노인을 만난다.",
+     "scene_desc": "비석 곁으로 강물이 얼음 조각을 밀고 간다.",
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:elder:강 건너 마을 존위 채 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:강 건너 마을 존위 채 노인",
+        "role_type": "npc",
+        "text": "이 다리 다릿발을 세운 일을 비에 새겼슴메. 물 밑 말뚝은 그보다 앞선 것일 게요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:강 건너 마을 존위 채 노인",
+        "role_type": "npc",
+        "text": "우리 할아바이가 그 말뚝을 박았다고 자랑하곤 했소.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "건져 보고 정하겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "건지는 값을 셈해 봅시다.",
+         "eosa": "비에 적힌 일과 맞는지 살펴야 하오.",
+         "dosa": "할아바이 솜씨를 구경합시다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "deliver",
+     "who": "npc:artisan:다리 놓는 도편수 억복",
+     "text": "말뚝을 끌어올릴 삼 동아줄을 마련한다.",
+     "scene_desc": "손으로는 꿈쩍도 않는다.",
+     "item": "mat_hemp",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "삼을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "질긴 것으로 골랐소.",
+         "eosa": "단단히 매 주시오.",
+         "dosa": "말뚝에게 목도리를 둘러 줍니다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:다리 놓는 도편수 억복",
+        "role_type": "npc",
+        "text": "당겨 보자!",
+        "emotion": "determined"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:artisan:다리 놓는 도편수 억복"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:다리 놓는 도편수 억복",
+        "role_type": "npc",
+        "text": "삼 석 단이면 꼬아 씀메.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "minigame",
+     "who": "npc:artisan:다리 놓는 도편수 억복",
+     "text": "얼음물에서 묵은 말뚝을 건져 올린다.",
+     "scene_desc": "강바닥의 말뚝이 검게 비친다.",
+     "minigame": "mg_salvage",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "천천히 당기겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 토막도 잃지 않겠소.",
+         "eosa": "살펴 가며 당기겠소.",
+         "dosa": "말뚝아, 마실 가자."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "검은 말뚝이 통째로 올라온다. 속은 아직 단단하고 끝에는 도끼 자국이 선명하다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:다리 놓는 도편수 억복",
+        "role_type": "npc",
+        "text": "줄이 미끄러졌소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:artisan:다리 놓는 도편수 억복"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:다리 놓는 도편수 억복",
+        "role_type": "npc",
+        "text": "한꺼번에 당기면 부러지오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "choice",
+     "who": "npc:elder:강 건너 마을 존위 채 노인",
+     "text": "건진 말뚝을 어찌할지 정한다.",
+     "scene_desc": "노인이 도끼 자국을 엄지로 쓸어 본다.",
+     "choices": [
+      {
+       "id": "bridge",
+       "text": "성한 가운데 토막을 새 다리 난간에 쓰게 한다",
+       "effects": {
+        "flag": [
+         "fl_q75_1",
+         "fl_q75_rail"
+        ],
+        "reputation": 65,
+        "note": "난간 한 칸이 유난히 검다. 건너는 이들이 거기를 잡고 간다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "stele",
+       "text": "비각 곁에 눕혀 두고 도끼 자국을 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_q75_1",
+         "fl_q75_show"
+        ],
+        "reputation": 65,
+        "note": "아이들이 말뚝에 걸터앉아 도끼 자국을 셌다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "home",
+       "text": "노인 집 마루 귀틀로 가져가게 한다",
+       "effects": {
+        "flag": [
+         "fl_q75_1",
+         "fl_q75_home"
+        ],
+        "reputation": 60,
+        "note": "마루가 된 말뚝 위에 노인이 누워 낮잠을 잤다. 다리 소리가 들린다고 했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 2〕 나무 결을 살펴 물속 말뚝이 오래 가는 까닭을 새 다릿발에 옮긴다",
+       "effects": {
+        "flag": [
+         "fl_q75_1",
+         "fl_q75_method"
+        ],
+        "reputation": 90,
+        "note": "새 다릿발도 껍질을 벗겨 밑동부터 박았다. 억복이 그 법을 장부 첫 줄에 적었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 60
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:elder:강 건너 마을 존위 채 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:강 건너 마을 존위 채 노인",
+        "role_type": "npc",
+        "text": "이 나무가 백 년을 물에 있었을 게요.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "말뚝은 강바닥에 그대로 남았다."
+   },
+   "codex": "함흥 만세교는 성천강을 건너던 긴 다리로, 다릿발을 세운 일을 적은 비가 전한다.",
+   "reward": {
+    "item": "rec_her_n309",
+    "knowledge_xp": {
+     "gong": 30,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

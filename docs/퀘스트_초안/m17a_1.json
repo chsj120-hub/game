@@ -1,0 +1,143 @@
+{
+ "events": [
+  {
+   "id": "ev_her_225",
+   "name": "빠진 돌 다섯 개",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_JEONGUIHYEON",
+     "action": "talk",
+     "who": "npc:fisher:해녀 고 삼춘",
+     "text": "정의 고을 장터에서 방사탑 돌을 빼 간 사람을 보았다는 해녀를 만난다.",
+     "scene_desc": "테왁을 말리던 해녀가 전복 값은 제쳐 두고 열을 올린다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_JEONGUIHYEON",
+      "cast": [
+       "hero",
+       "npc:fisher:해녀 고 삼춘"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:해녀 고 삼춘",
+        "role_type": "npc",
+        "text": "뭍에서 온 장사치가 서귀포 탑 돌을 지게에 져 날랐수다. 다섯 개나!",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "돌을 무엇에 쓰려고 가져갔답니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "제주에서 돌은 흔한데 굳이 탑 돌을 가져갔습니까? 품삯을 아끼려고?",
+         "eosa": "마을이 쌓은 것을 함부로 헐었다는 말이오?",
+         "dosa": "돌 귀한 줄 모르는 섬에 와서 돌을 훔치다니, 별난 도둑이오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:해녀 고 삼춘",
+        "role_type": "npc",
+        "text": "폭포 밑에 사다리를 괴려고 했댄. 절벽에 글씨 있는 거 알지예? 그걸 박아다 팔 거랜 마씸.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:해녀 고 삼춘",
+        "role_type": "npc",
+        "text": "탑 쌓은 강 하르방이 사흘째 밥을 안 먹어. 가서 말벗이나 해 줍서.",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_SEOGWIPO",
+     "action": "talk",
+     "who": "npc:farmer:돌담 쌓는 강 하르방",
+     "text": "허물어진 방사탑 앞에서 하르방과 남은 흔적을 살핀다.",
+     "scene_desc": "허리 높이가 비어 버린 돌탑. 바람이 그 구멍으로 지나며 휘이 소리를 낸다.",
+     "effects": {
+      "flag": [
+       "fl_m17a_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sa": 15
+      },
+      "give": {
+       "gift_misori": 1
+      },
+      "note": "가짜 같은 허가증의 도장을 서귀진에 확인하러 가기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_SEOGWIPO",
+      "cast": [
+       "hero",
+       "npc:farmer:돌담 쌓는 강 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "바당 궂은 것 들어오지 말랜 쌓은 탑이우다. 구멍 났으니 다 들어올 거라.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "탑 밑에 종이가 한 장 끼어 있다. 먹물 번진 글자 위에 붉은 도장이 찍혔다. ‘탁본을 허락함.’",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "허락을 받았다는 문서입니다. 도장이 진짜인지 따져 봐야겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "허가증까지 챙긴 장사치라. 그 도장 값이 얼마였을지 궁금합니다.",
+         "eosa": "이 고을에 그런 허락을 낼 관원이 있었는지 확인하겠소.",
+         "dosa": "도장이 참 붉기도 하오. 인주를 듬뿍 먹은 걸 보니 켕기는 게 있나 보오."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "그 도장, 옛날 수군 조방장 것하고 닮았저. 진지에 가서 물어봅서.",
+        "emotion": "serious",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "마을 사람들이 다른 돌을 주워다 탑의 구멍을 메웠다."
+   },
+   "codex": "방사탑은 마을의 허한 쪽에 돌을 쌓아 액을 막던 제주의 탑이다.",
+   "reward": {
+    "item": "rec_her_225",
+    "knowledge_xp": {
+     "sa": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

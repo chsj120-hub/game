@@ -1,0 +1,360 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n253",
+   "name": "고개 숙인 돌사람",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_12",
+    "req_flag": "fl_q62_1"
+   },
+   "stages": [
+    {
+     "node": "ND_12_TOWN_BAECHEON",
+     "action": "talk",
+     "who": "npc:elder:묘지기 표 영감",
+     "text": "배천 장에서 지게에 돌 머리를 감싼 영감을 만난다.",
+     "scene_desc": "짚에 싼 둥근 것이 지게 위에서 흔들린다.",
+     "dialogue": {
+      "bg": "ND_12_TOWN_BAECHEON",
+      "cast": [
+       "hero",
+       "npc:elder:묘지기 표 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:묘지기 표 영감",
+        "role_type": "npc",
+        "text": "비석에 빈 칸을 남긴 양반이구만. 우리 묘 돌사람도 코가 빈 칸이디.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q62_blank"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:묘지기 표 영감",
+        "role_type": "npc",
+        "text": "숟가락에서 글자 찾은 분이라며? 눈이 좋은 게야.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q62_match"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:묘지기 표 영감",
+        "role_type": "npc",
+        "text": "비석 마당에 아이들이 붙었더구만. 우리 묘도 쓸 아이 하나 보내 줄라우?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q62_sweep"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:elder:묘지기 표 영감",
+        "role_type": "npc",
+        "text": "옛 명단까지 뒤진 분이오? 우리 돌 사정도 봐 주시라.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q62_roster"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:elder:묘지기 표 영감",
+        "role_type": "npc",
+        "text": "연릉군 묘 돌사람 하나가 넘어져 머리가 떨어졌디. 늑대들이 무덤가를 파헤쳐서.",
+        "emotion": "sad",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함께 세우러 갑시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "석수는 불렀습니까?",
+         "eosa": "무덤의 돌은 가벼이 다룰 수 없소.",
+         "dosa": "돌사람이 무척 무거운 머리를 가졌구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_CITY_YEONANDOHOBU",
+     "action": "talk",
+     "who": "npc:elder:묘지기 표 영감",
+     "text": "연안 연릉군 묘역에서 넘어진 석인상을 살핀다.",
+     "scene_desc": "풀밭에 돌사람이 엎드려 있다. 곁의 다른 하나는 고개를 조금 숙이고 섰다.",
+     "dialogue": {
+      "bg": "ND_12_CITY_YEONANDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:묘지기 표 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:묘지기 표 영감",
+        "role_type": "npc",
+        "text": "내 평생 저 둘 사이 풀을 깎았다. 한 놈이 누우니 남은 놈이 쳐다보는 것 같디.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:묘지기 표 영감",
+        "role_type": "npc",
+        "text": "밤이면 늑대가 또 온다.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "밤을 지키고 세웁시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "굴린 데 상한 곳부터 살핍시다.",
+         "eosa": "예를 갖춰 다시 세웁시다.",
+         "dosa": "돌사람 곁에 사람 둘이 더 서겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_CITY_YEONANDOHOBU",
+     "action": "deliver",
+     "who": "npc:elder:묘지기 표 영감",
+     "text": "돌을 들어 올릴 받침 나무를 마련한다.",
+     "scene_desc": "맨손으로는 들 수 없다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "휘지 않는 것으로 골랐소.",
+         "eosa": "조심히 받칩시다.",
+         "dosa": "돌사람을 위한 지렛대요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:묘지기 표 영감",
+        "role_type": "npc",
+        "text": "됐다. 해 뜨면 든다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_12_CITY_YEONANDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:묘지기 표 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:묘지기 표 영감",
+        "role_type": "npc",
+        "text": "굵은 것 석 짐.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_CITY_YEONANDOHOBU",
+     "action": "battle",
+     "who": "enemy:en_wolf_black",
+     "text": "밤에 묘역을 파헤치는 늑대를 쫓는다.",
+     "scene_desc": "풀숲에 파란 눈이 여럿 켜진다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf"
+      ],
+      [
+       "en_wolf_black",
+       "en_wolf"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:elder:묘지기 표 영감",
+        "role_type": "npc",
+        "text": "내 할애비 묘도 아닌데 내가 왜 이리 화가 나는고!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:elder:묘지기 표 영감",
+        "role_type": "npc",
+        "text": "갔다. 아침엔 땅부터 메우세.",
+        "emotion": "neutral"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "등 뒤를 잡혔어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "나무만 지키다 늦었소. 다시.",
+         "eosa": "영감을 안쪽에 두고 다시.",
+         "dosa": "늑대도 묘를 구경 왔나 보오. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_CITY_YEONANDOHOBU",
+     "action": "choice",
+     "who": "npc:elder:묘지기 표 영감",
+     "text": "머리를 붙이고 선 돌사람을 두고 뒷일을 정한다.",
+     "scene_desc": "회를 개어 머리를 붙이니 금이 한 줄 남았다.",
+     "choices": [
+      {
+       "id": "seam",
+       "text": "금을 남긴 채 그대로 세워 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q62_done",
+         "fl_q62_seam"
+        ],
+        "reputation": 95,
+        "note": "돌사람은 목에 줄 하나를 두르고 섰다. 영감은 목도리라 불렀다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       }
+      },
+      {
+       "id": "kin",
+       "text": "묘의 후손에게 알려 함께 정하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q62_done",
+         "fl_q62_kin"
+        ],
+        "reputation": 95,
+        "note": "멀리 사는 후손이 와서 금을 손으로 쓸어 보고 그대로 두자 했다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "heir",
+       "text": "석수 일을 배우겠다는 마을 젊은이에게 손질을 맡겨 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_q62_done",
+         "fl_q62_young"
+        ],
+        "reputation": 90,
+        "note": "젊은이의 회칠은 서툴렀다. 영감은 두 번 고쳐 주고 세 번째는 참았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 돌 속에 쇠 촉을 박아 머리가 다시 떨어지지 않게 잇는다",
+       "effects": {
+        "flag": [
+         "fl_q62_done",
+         "fl_q62_pin"
+        ],
+        "reputation": 115,
+        "note": "촉을 박고 나서 영감이 세게 흔들어 보았다. 꿈쩍하지 않았다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "gong": 80
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_12_CITY_YEONANDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:묘지기 표 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:묘지기 표 영감",
+        "role_type": "npc",
+        "text": "금은 남는구만. 새 돌을 깎아 갈까, 이대로 둘까.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "돌사람은 겨울 내내 엎드려 있었다."
+   },
+   "codex": "연안에는 연릉군의 묘역이 있고, 무덤 앞에 석인상이 서 있다.",
+   "reward": {
+    "item": "rec_her_n253",
+    "knowledge_xp": {
+     "sa": 25,
+     "gong": 30
+    }
+   }
+  }
+ ],
+ "notes": []
+}

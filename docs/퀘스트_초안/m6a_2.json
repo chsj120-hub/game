@@ -1,0 +1,296 @@
+{
+ "events": [
+  {
+   "id": "ev_her_048",
+   "name": "무너진 구간의 임자",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_06",
+    "req_flag": "fl_m6a_1"
+   },
+   "stages": [
+    {
+     "node": "ND_06_CITY_HONGJUMOK",
+     "action": "talk",
+     "who": "npc:scholar:홍주 이방 조 주부",
+     "text": "성 고치는 일을 맡은 주부에게 돌의 처분을 묻는다.",
+     "scene_desc": "무너진 성벽 앞에 돌무더기가 산처럼 쌓였다. 정 소리가 요란하다.",
+     "dialogue": {
+      "bg": "ND_06_CITY_HONGJUMOK",
+      "cast": [
+       "hero",
+       "npc:scholar:홍주 이방 조 주부",
+       "npc:elder:성 밑 사는 노인 금 첨지"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:홍주 이방 조 주부",
+        "role_type": "npc",
+        "text": "글자 있는 돌이 쉰 개가 넘어. 일일이 골라낼 손이 없네. 열흘 안에 쌓아야 해.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:성 밑 사는 노인 금 첨지",
+        "role_type": "npc",
+        "text": "저 돌 임자들 자손이 성 밑에 여태 살어. 깨면 조상 낯을 깨는 겨.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "골라낼 손이라면 자손들이 있습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "품삯 대신 이름을 돌려주면 일손이 저절로 옵니다.",
+         "eosa": "백성의 이름을 함부로 깨는 것은 온당치 않소.",
+         "dosa": "돌 쉰 개에 자손은 쉰 곱절일 게요. 손이 남겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_CITY_HONGJUMOK",
+     "action": "deliver",
+     "who": "npc:scholar:홍주 이방 조 주부",
+     "text": "골라낸 돌을 받쳐 옮길 받침목을 건넨다.",
+     "scene_desc": "돌이가 돌마다 손바닥을 대 본다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "받침목 세 토막입니다. 돌마다 괴어 옮기지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "세 토막 가져왔습니다. 모자라면 더 사 오리다.",
+         "eosa": "세 토막이오. 돌의 글자는 주부께서 확인해 주시오.",
+         "dosa": "세 토막이오. 돌 어른들 편히 누우시게 괴어 드립시다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:scholar:홍주 이방 조 주부",
+        "role_type": "npc",
+        "text": "허, 일이 되긴 되는군.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_06_CITY_HONGJUMOK",
+      "cast": [
+       "hero",
+       "npc:farmer:석수 손자 돌이"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:석수 손자 돌이",
+        "role_type": "npc",
+        "text": "이거유! 이 돌이 우리 할아부지유!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_CITY_HONGJUMOK",
+     "action": "minigame",
+     "who": "npc:elder:성 밑 사는 노인 금 첨지",
+     "text": "돌에 새긴 연대와 이름을 맞춰 쌓은 차례를 세운다.",
+     "scene_desc": "노인이 지팡이로 땅에 금을 긋는다.",
+     "minigame": "mg_history_timeline",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "새긴 해를 차례로 놓아 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장부 맞추듯 해를 먼저, 이름을 다음에 놓지요.",
+         "eosa": "어긋남이 없도록 두 번 살피겠소.",
+         "dosa": "돌한테 나이를 묻는 일이구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:scholar:홍주 이방 조 주부",
+        "role_type": "npc",
+        "text": "차례가 맞는군. 무너진 곳은 늘 같은 구간이었어. 물길 탓일세.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:성 밑 사는 노인 금 첨지",
+        "role_type": "npc",
+        "text": "그건 뒤 시대 돌이여. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_06_CITY_HONGJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:성 밑 사는 노인 금 첨지"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:성 밑 사는 노인 금 첨지",
+        "role_type": "npc",
+        "text": "큰물 지던 해에 여길 먼저 쌓았다고 들었어. 그 앞뒤를 잘 봐.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_CITY_HONGJUMOK",
+     "action": "choice",
+     "who": "npc:scholar:홍주 이방 조 주부",
+     "text": "이름 새긴 돌을 어찌 다시 쓸지 정한다.",
+     "scene_desc": "해가 기운다. 자손들이 제 돌 곁에 하나씩 섰다.",
+     "choices": [
+      {
+       "id": "face",
+       "text": "글자가 바깥으로 보이게 다시 쌓는다",
+       "effects": {
+        "flag": [
+         "fl_m6a_done",
+         "fl_m6a_face"
+        ],
+        "reputation": 55,
+        "note": "장 보러 가는 길에 사람들이 제 조상 이름을 한 번씩 만졌다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "sa": 40
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "fast",
+       "text": "튼튼한 쌓기를 앞세우고, 이름은 따로 적어 남긴다",
+       "effects": {
+        "flag": [
+         "fl_m6a_done",
+         "fl_m6a_list"
+        ],
+        "reputation": 50,
+        "note": "성은 열흘에 섰다. 쉰세 이름이 적힌 종이는 주부의 궤에 들어갔다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 2〕 무너지던 구간에 물 빠지는 구멍을 내어 다시 쌓게 한다",
+       "effects": {
+        "flag": [
+         "fl_m6a_done",
+         "fl_m6a_drain"
+        ],
+        "reputation": 65,
+        "note": "장마가 지나도 그 구간은 꿈쩍하지 않았다. 돌이가 석수 일을 배우기 시작했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 50
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "new",
+       "text": "돌이에게 제 이름을 새 돌에 직접 새기게 한다",
+       "effects": {
+        "flag": [
+         "fl_m6a_done",
+         "fl_m6a_carve"
+        ],
+        "reputation": 50,
+        "note": "획 하나가 삐뚤었다. 할아버지 돌의 획도 똑같이 삐뚤었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_06_CITY_HONGJUMOK",
+      "cast": [
+       "hero",
+       "npc:scholar:홍주 이방 조 주부"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:홍주 이방 조 주부",
+        "role_type": "npc",
+        "text": "어디에 어떻게 놓을지 손님 말을 들어 보세.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "글자 있는 돌은 뒤집혀 성 속에 묻혔다."
+   },
+   "codex": "홍주성은 내포 지역을 지키던 읍성으로, 여러 차례 고쳐 쌓았다.",
+   "reward": {
+    "item": "rec_her_048",
+    "knowledge_xp": {
+     "sa": 20,
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

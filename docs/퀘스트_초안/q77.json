@@ -1,0 +1,334 @@
+{
+ "events": [
+  {
+   "id": "ev_her_263",
+   "name": "꿈을 사 주시오",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+     "action": "talk",
+     "who": "npc:merchant:꿈 장수 삼순",
+     "text": "안변 장에서 꿈을 판다는 여인을 만난다.",
+     "scene_desc": "좌판에 물건은 없고 방석 하나뿐이다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_ANBYEONDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:merchant:꿈 장수 삼순"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:꿈 장수 삼순",
+        "role_type": "npc",
+        "text": "좋은 꿈 팔고 나쁜 꿈 삽메. 석왕사 아래에서 판 꿈은 값이 두 배지.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:꿈 장수 삼순",
+        "role_type": "npc",
+        "text": "태조께서 여기서 서까래 셋 지는 꿈을 풀고 임금이 되셨다 안 하오.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 꿈 장사를 구경해 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "꿈 한 자루에 얼마요?",
+         "eosa": "꿈으로 사람을 속여선 안 되오.",
+         "dosa": "어젯밤 떡 먹는 꿈도 사 주오?"
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TEMPLE_SEOKWANGSA",
+     "action": "talk",
+     "who": "npc:monk:석왕사 지객승",
+     "text": "설봉산 석왕사에서 지객승을 만난다.",
+     "scene_desc": "호지문 너머 전각이 계곡을 따라 늘어섰다. 문 앞에 과거 보러 가는 서생들이 줄을 섰다.",
+     "dialogue": {
+      "bg": "ND_15_TEMPLE_SEOKWANGSA",
+      "cast": [
+       "hero",
+       "npc:monk:석왕사 지객승"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:석왕사 지객승",
+        "role_type": "npc",
+        "text": "무학대사께서 태조의 꿈을 풀었다 전하는 절이지요. 요새는 삼순 어멈이 문 앞에서 그 흉내를 냅니다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:석왕사 지객승",
+        "role_type": "npc",
+        "text": "서생 하나가 노자를 다 주고 ‘장원 꿈’을 샀답니다.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "삼순을 만나 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "노자 전부라니 비싼 꿈이군요.",
+         "eosa": "속은 것이 있다면 돌려줘야 하오.",
+         "dosa": "장원 꿈은 깨면 어디로 가오?"
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TEMPLE_SEOKWANGSA",
+     "action": "deliver",
+     "who": "npc:monk:석왕사 지객승",
+     "text": "밤새 서생을 재울 방의 불 땔 숯을 마련한다.",
+     "scene_desc": "노자를 날린 서생이 잘 곳이 없다.",
+     "item": "mat_charcoal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "참숯으로 샀소.",
+         "eosa": "따뜻하게 재워 주시오.",
+         "dosa": "좋은 꿈 꾸라고 때 드리오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:석왕사 지객승",
+        "role_type": "npc",
+        "text": "방을 덥히지요.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TEMPLE_SEOKWANGSA",
+      "cast": [
+       "hero",
+       "npc:monk:석왕사 지객승"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:석왕사 지객승",
+        "role_type": "npc",
+        "text": "숯 두 섬이면 객방이 따뜻합니다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TEMPLE_SEOKWANGSA",
+     "action": "minigame",
+     "who": "npc:merchant:꿈 장수 삼순",
+     "text": "삼순과 꿈풀이 수수께끼를 겨룬다.",
+     "scene_desc": "삼순이 방석 위에 책상다리를 하고 앉는다.",
+     "minigame": "mg_dokkaebi_riddle",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "내 보시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "내기라면 마다않겠소.",
+         "eosa": "이치를 따져 풀겠소.",
+         "dosa": "꿈속에서 풀어 올까요?"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "세 수를 다 맞히자 삼순이 방석 밑에서 엽전 꾸러미를 꺼낸다. 반이 비었다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:꿈 장수 삼순",
+        "role_type": "npc",
+        "text": "틀렸지비. 다시.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TEMPLE_SEOKWANGSA",
+      "cast": [
+       "hero",
+       "npc:merchant:꿈 장수 삼순"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:꿈 장수 삼순",
+        "role_type": "npc",
+        "text": "내 풀이를 꺾으면 값을 돌려주지비.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TEMPLE_SEOKWANGSA",
+     "action": "choice",
+     "who": "npc:merchant:꿈 장수 삼순",
+     "text": "남은 돈과 꿈 장사를 어찌할지 정한다.",
+     "scene_desc": "삼순이 빈 꾸러미 반을 내려다본다.",
+     "choices": [
+      {
+       "id": "back",
+       "text": "남은 반을 돌려주고 모자란 것은 다달이 갚게 한다",
+       "effects": {
+        "flag": [
+         "fl_q77_done",
+         "fl_q77_debt"
+        ],
+        "reputation": 95,
+        "note": "서생은 반을 받고 떠났다. 삼순은 달마다 지객승에게 동전을 맡겼다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "story",
+       "text": "꿈값은 받지 말고 옛이야기를 들려주고 시주를 받게 한다",
+       "effects": {
+        "flag": [
+         "fl_q77_done",
+         "fl_q77_tale"
+        ],
+        "reputation": 95,
+        "note": "이야기는 값이 낮았으나 손님이 늘었다. 남은 돈은 서생에게 갔고 모자란 노자는 첫 시주로 채웠다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "kind",
+       "text": "약값은 탕감해 주고 서생에게는 절에서 노자를 보태게 한다",
+       "effects": {
+        "flag": [
+         "fl_q77_done",
+         "fl_q77_alms"
+        ],
+        "reputation": 90,
+        "note": "지객승이 쌀을 팔아 노자를 맞췄다. 삼순은 그날로 방석을 접었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 3〕 꿈은 꾼 이가 푸는 것이라 일러 서생 스스로 제 꿈을 되찾게 한다",
+       "effects": {
+        "flag": [
+         "fl_q77_done",
+         "fl_q77_own"
+        ],
+        "reputation": 115,
+        "note": "서생은 꿈을 샀다는 말을 거두었다. 남은 돈만 받고, 모자란 것은 글씨를 써 벌겠다 했다.",
+        "value": {
+         "jayu": 1
+        },
+        "knowledge_xp": {
+         "seon": 70
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 3
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_TEMPLE_SEOKWANGSA",
+      "cast": [
+       "hero",
+       "npc:merchant:꿈 장수 삼순"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:꿈 장수 삼순",
+        "role_type": "npc",
+        "text": "반은 벌써 아들 약첩이 됐소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "서생은 빈 노자로 돌아갔고 방석은 다음 날도 깔렸다."
+   },
+   "codex": "안변 석왕사에는 태조의 꿈을 무학대사가 풀었다는 이야기가 전한다.",
+   "reward": {
+    "item": "rec_her_263",
+    "knowledge_xp": {
+     "sa": 25,
+     "seon": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,344 @@
+{
+ "events": [
+  {
+   "id": "ev_her_113",
+   "name": "벼루 물려주기",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_04",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_04_STATION_DAEGWANRYEONGCHAM",
+     "action": "talk",
+     "who": "npc:merchant:작은손자 허 동수",
+     "text": "대관령을 넘어오는 장꾼 청년을 만난다.",
+     "scene_desc": "고갯마루 주막에서 청년이 감자전을 뒤적인다.",
+     "dialogue": {
+      "bg": "ND_04_STATION_DAEGWANRYEONGCHAM",
+      "cast": [
+       "hero",
+       "npc:merchant:작은손자 허 동수"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:작은손자 허 동수",
+        "role_type": "npc",
+        "text": "할아버지가 벼루를 누구 줄지 열흘 안에 정한대요. 누이는 글을 하고 나는 장사를 하니 뻔하지.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:작은손자 허 동수",
+        "role_type": "npc",
+        "text": "단오 탈 일에 끼었던 분 아니래요? 말 없는 탈도 풀었으면 말 많은 우리 집도 좀.",
+        "emotion": "humorous",
+        "req": {
+         "flag": "fl_m4c_done"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "벼루가 탐이 납니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "벼루 말고 함께 물려받는 것은 없습니까?",
+         "eosa": "어른의 뜻을 먼저 들어야 하오.",
+         "dosa": "벼루로 떡을 썰 것도 아니고."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:merchant:작은손자 허 동수",
+        "role_type": "npc",
+        "text": "탐이 아니라… 한 번은 나도 후보였으면 해서.",
+        "emotion": "serious",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+     "action": "talk",
+     "who": "npc:elder:벼루 임자 허 영감",
+     "text": "강릉 검은 대숲 곁 집에서 노인을 만난다.",
+     "scene_desc": "마루에 벼루 하나. 노인이 먹을 갈지 않고 쓰다듬기만 한다.",
+     "dialogue": {
+      "bg": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:벼루 임자 허 영감",
+       "npc:scholar:맏손녀 허 난이"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:벼루 임자 허 영감",
+        "role_type": "npc",
+        "text": "오죽헌 율곡 선생 벼루에는 임금이 글을 새겨 주었다 전하우. 우리 건 그런 거 없소. 내 아버지 손때뿐이지.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:맏손녀 허 난이",
+        "role_type": "npc",
+        "text": "저는 안 받아도 돼요. 동수가 서운해하는 게 싫어요.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "두 사람이 각자 무엇을 하는지부터 보여 드리면 어떻겠습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "하나를 둘로 못 나누면 쓰는 날을 나누는 길도 있지요.",
+         "eosa": "장자 장손만을 법으로 삼을 일은 아니오.",
+         "dosa": "벼루가 둘이면 될 것을, 하나라서 탈이구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+     "action": "deliver",
+     "who": "npc:elder:벼루 임자 허 영감",
+     "text": "두 손주의 글을 함께 담을 새 벼루집 나무를 마련한다.",
+     "scene_desc": "낡은 벼루집은 모서리가 벌어졌다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "결 고운 것으로 골랐습니다.",
+         "eosa": "두 사람 글이 다 들어가게 짜시오.",
+         "dosa": "집이 벼루보다 커지지는 않게 하시오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:scholar:맏손녀 허 난이",
+        "role_type": "npc",
+        "text": "대패밥에서 좋은 냄새가 나요.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:벼루 임자 허 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:벼루 임자 허 영감",
+        "role_type": "npc",
+        "text": "누가 받든 둘의 글이 함께 들어갈 집을 짜야겠소. 나무 두 짐.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+     "action": "minigame",
+     "who": "npc:merchant:작은손자 허 동수",
+     "text": "동수 장부에 쓰던 글씨로 편지를 짓도록 함께 돕는다.",
+     "scene_desc": "청년이 붓을 몽둥이처럼 쥔다.",
+     "minigame": "mg_hangul_jamo",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한 자씩 같이 골라 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장부 글씨도 훌륭한 글씨요.",
+         "eosa": "뜻이 바르면 글이 되오.",
+         "dosa": "‘소금’ 말고 다른 말도 써 봅시다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "‘할아버지 고갯길에서 감자전 냄새가 나면 집 생각이 납니다.’ 노인이 그 줄을 두 번 읽고 코를 훔친다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:작은손자 허 동수",
+        "role_type": "npc",
+        "text": "획이 도망갔어요. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:merchant:작은손자 허 동수"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:작은손자 허 동수",
+        "role_type": "npc",
+        "text": "나는 ‘소금 두 섬 받음’밖에 안 써 봤어요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+     "action": "choice",
+     "who": "npc:elder:벼루 임자 허 영감",
+     "text": "벼루의 앞날을 정한다.",
+     "scene_desc": "대나무 그림자가 마루를 쓴다. 세 사람이 벼루를 가운데 두고 앉았다.",
+     "choices": [
+      {
+       "id": "write",
+       "text": "글을 이어 갈 손녀에게 주고 손자의 편지는 벼루집에 넣게 한다",
+       "effects": {
+        "flag": [
+         "fl_q19_done",
+         "fl_q19_girl"
+        ],
+        "reputation": 90,
+        "note": "난이는 벼루집을 열 때마다 동생의 삐뚠 글씨를 먼저 본다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       }
+      },
+      {
+       "id": "season",
+       "text": "봄가을로 번갈아 지니게 한다",
+       "effects": {
+        "flag": [
+         "fl_q19_done",
+         "fl_q19_share"
+        ],
+        "reputation": 85,
+        "note": "동수는 벼루를 지고 장에 다녔다. 셈이 빨라졌다는 소문이 났다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "after",
+       "text": "살아 계신 동안은 정하지 말고 함께 쓰게 한다",
+       "effects": {
+        "flag": [
+         "fl_q19_done",
+         "fl_q19_together"
+        ],
+        "reputation": 90,
+        "note": "저녁마다 셋이 마루에 앉았다. 먹은 빨리 닳았다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 물려줄 것은 돌이 아니라 배우는 마음이라는 뜻을 풀어 드린다",
+       "effects": {
+        "flag": [
+         "fl_q19_done",
+         "fl_q19_heart"
+        ],
+        "reputation": 110,
+        "note": "노인은 그날 장에 가서 동수의 붓을 사 왔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 70
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:벼루 임자 허 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:벼루 임자 허 영감",
+        "role_type": "npc",
+        "text": "손님 말을 듣고 정하겠소. 남 말이니 덜 아프겠지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "노인은 정하지 못했고 벼루는 먼지를 뒤집어썼다."
+   },
+   "codex": "강릉 오죽헌은 신사임당과 율곡 이이가 태어난 집이다. 율곡이 쓰던 벼루에 정조가 글을 새기게 했다고 전한다.",
+   "reward": {
+    "item": "eq_her_113",
+    "knowledge_xp": {
+     "yu": 40
+    }
+   }
+  }
+ ],
+ "notes": []
+}

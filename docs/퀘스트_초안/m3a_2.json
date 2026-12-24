@@ -1,0 +1,320 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n233",
+   "name": "열지 않은 함",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_03",
+    "req_flag": "fl_m3a_1"
+   },
+   "stages": [
+    {
+     "node": "ND_03_TEMPLE_GEONBONGSA",
+     "action": "talk",
+     "who": "npc:monk:건봉사 어린 사미 동자",
+     "text": "건봉사 어귀에서 함을 노리는 거간과 마주친다.",
+     "scene_desc": "일주문 돌기둥 곁. 비단 두루마기가 웃으며 길을 막고 선다.",
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_GEONBONGSA",
+      "cast": [
+       "hero",
+       "npc:merchant:보물 거간 마 첨지",
+       "npc:monk:건봉사 어린 사미 동자"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:보물 거간 마 첨지",
+        "role_type": "npc",
+        "text": "그 보자기, 내 열 배를 치르리다. 절에 가져가 봐야 탑 속에 넣고 끝 아니오.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:건봉사 어린 사미 동자",
+        "role_type": "npc",
+        "text": "손님! 저 어른이 아까부터 솔밭에 사람을 숨겨 두었어요!",
+        "emotion": "surprised",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "맡은 물건은 팔지 않습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "남의 것을 팔면 다음 손님이 없습니다. 안 팝니다.",
+         "eosa": "주인 있는 물건을 흥정하는 것부터 죄요.",
+         "dosa": "열 배라니, 열 번 다시 태어나도 물어 줄 업이겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_GEONBONGSA",
+     "action": "battle",
+     "who": "enemy:en_tiger",
+     "text": "솔밭에서 거간의 패거리가 덮치고, 소란에 범까지 내려온다.",
+     "scene_desc": "산그늘이 빠르게 짙어진다. 솔잎이 우수수 떨어진다.",
+     "waves": [
+      [
+       "en_bandit_axe",
+       "en_bandit_veteran"
+      ],
+      [
+       "en_tiger"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:monk:건봉사 어린 사미 동자",
+        "role_type": "npc",
+        "text": "종을 칠게요! 소리 들으면 스님들 나오셔요!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:merchant:보물 거간 마 첨지",
+        "role_type": "npc",
+        "text": "범이… 범이 내 쪽만 본다! 사람 살려!",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함을 감싸느라 손이 묶였어. 함을 맡기고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값나가는 걸 지고 싸우니 손해지. 내려놓을 자리를 잡고 다시.",
+         "eosa": "아이부터 물리고 다시 맞서겠소.",
+         "dosa": "범도 사리 구경을 왔나 보오. 순서를 지키라 이르고 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_GEONBONGSA",
+      "cast": [
+       "hero",
+       "npc:merchant:보물 거간 마 첨지"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:보물 거간 마 첨지",
+        "role_type": "npc",
+        "text": "산에서 생긴 일은 산이 아는 게지.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_GEONBONGSA",
+     "action": "minigame",
+     "who": "npc:monk:건봉사 어린 사미 동자",
+     "text": "주지를 부르는 범종을 때에 맞춰 친다.",
+     "scene_desc": "동자가 당목 줄을 손에 쥐여 준다. 자기는 키가 모자란다.",
+     "minigame": "mg_bell",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숨을 고르고 쳐 보겠다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "박자 셈부터 하고 치지요.",
+         "eosa": "알리는 종이니 바르게 치겠소.",
+         "dosa": "귀 막아라, 도깨비 깨울 소리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:monk:건봉사 어린 사미 동자",
+        "role_type": "npc",
+        "text": "주지 스님이 신발도 못 신고 나오셨어요!",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:건봉사 어린 사미 동자",
+        "role_type": "npc",
+        "text": "그건 점심 공양 종이에요. 다시요.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_GEONBONGSA",
+      "cast": [
+       "hero",
+       "npc:monk:건봉사 어린 사미 동자"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:건봉사 어린 사미 동자",
+        "role_type": "npc",
+        "text": "길게 한 번, 쉬고, 또 길게예요. 급하면 불난 줄 알아요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_GEONBONGSA",
+     "action": "choice",
+     "who": "npc:monk:건봉사 주지 월파",
+     "text": "함을 받은 주지와 함께 뒷일을 정한다.",
+     "scene_desc": "법당 마루. 주지가 함 앞에 향을 피우고 아직 열지 않는다.",
+     "choices": [
+      {
+       "id": "shut",
+       "text": "맡긴 이의 말대로 열지 말고 모셔 달라 한다",
+       "effects": {
+        "flag": [
+         "fl_m3a_done",
+         "fl_m3a_shut"
+        ],
+        "reputation": 55,
+        "note": "함은 열리지 않은 채 탑 곁에 모셔졌다. 거간은 사흘 동안 마당을 쓸었다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "bul": 40
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "open",
+       "text": "뒷사람이 다투지 않게 여러 눈 앞에서 열어 적어 두자고 한다",
+       "effects": {
+        "flag": [
+         "fl_m3a_done",
+         "fl_m3a_open"
+        ],
+        "reputation": 55,
+        "note": "함 안의 것과 본 사람 이름이 한 장에 올랐다. 주지가 그 종이도 함께 모셨다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 40
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 3〕 모시는 마음이 먼저라는 옛 문답을 들어, 노승을 절로 모셔 오게 한다",
+       "effects": {
+        "flag": [
+         "fl_m3a_done",
+         "fl_m3a_monk"
+        ],
+        "reputation": 75,
+        "note": "들것이 고개를 넘었다. 노승은 함 앞에서 한 번만 절하고 오래 잤다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "bul": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 3
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "leave",
+       "text": "맡은 일은 끝났으니 절에 맡기고 내려간다",
+       "effects": {
+        "flag": [
+         "fl_m3a_done"
+        ],
+        "reputation": 40,
+        "note": "동자가 일주문까지 따라와 주먹밥을 쥐여 주었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "food_geonryang": 2
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_GEONBONGSA",
+      "cast": [
+       "hero",
+       "npc:monk:건봉사 주지 월파",
+       "npc:merchant:보물 거간 마 첨지"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:건봉사 주지 월파",
+        "role_type": "npc",
+        "text": "열어 확인하는 이도 있고, 열지 않는 것을 공경이라 하는 이도 있소. 가져온 이의 뜻은 어떠하오?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:보물 거간 마 첨지",
+        "role_type": "npc",
+        "text": "…살려 주신 값은 하겠소.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "함은 거간의 손을 거쳐 어디론가 팔려 갔다는 소문만 남았다."
+   },
+   "codex": "고성 건봉사는 임진왜란 때 잃었던 부처의 치아 사리를 사명당이 되찾아 모셨다고 전하는 절이다.",
+   "reward": {
+    "item": "rec_her_n233",
+    "knowledge_xp": {
+     "bul": 30
+    }
+   }
+  }
+ ],
+ "notes": []
+}

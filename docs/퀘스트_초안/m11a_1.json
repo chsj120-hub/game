@@ -1,0 +1,150 @@
+{
+ "events": [
+  {
+   "id": "ev_her_256",
+   "name": "장승 밑의 외상 장부",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_11",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_11_STATION_DONGSEONYEOK",
+     "action": "talk",
+     "who": "npc:innkeeper:동선역 주모 끝순",
+     "text": "동선역 주막에서 밤새 술값을 미루고 사라진 탈꾼 이야기를 듣는다.",
+     "scene_desc": "아침 주막 마루에 먹중 탈의 끈 하나가 떨어져 있다. 주모가 국자를 든 채 분을 삭인다.",
+     "dialogue": {
+      "bg": "ND_11_STATION_DONGSEONYEOK",
+      "cast": [
+       "hero",
+       "npc:innkeeper:동선역 주모 끝순"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:동선역 주모 끝순",
+        "role_type": "npc",
+        "text": "먹중 춤추는 덕보라는 놈인데, 외상을 긋고는 춤 한 판으로 때우겠다지 뭐유.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그래서 춤은 받으셨습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "춤 한 판 값이 국밥 몇 그릇입니까? 셈은 맞춰 보셨습니까?",
+         "eosa": "값을 치르지 않고 달아난 것이오?",
+         "dosa": "춤을 먼저 받았으면 손해는 반이겠구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:innkeeper:동선역 주모 끝순",
+        "role_type": "npc",
+        "text": "받았지. 아주 잘 춥디다. 그게 더 분해.",
+        "emotion": "humorous",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:innkeeper:동선역 주모 끝순",
+        "role_type": "npc",
+        "text": "허리춤에 누런 장부를 차고 다니더니 그것도 흘렸나 보우. 재령 쪽 길로 비틀비틀 갔시다.",
+        "emotion": "neutral",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_TOWN_JAERYEONGHYEONCHISO",
+     "action": "talk",
+     "who": "npc:farmer:재령 벼 짐꾼 차 서방",
+     "text": "재령 어귀 장승 아래에서 흘린 장부를 줍고, 적힌 이름을 읽는다.",
+     "scene_desc": "벼 실은 수레가 지나간다. 장승 발치에 손때 묻은 책 한 권이 이슬을 맞고 있다.",
+     "effects": {
+      "flag": [
+       "fl_m11a_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sang": 15
+      },
+      "give": {
+       "gift_misori": 1
+      },
+      "note": "탈꾼의 외상 장부를 임자에게 돌려주러 봉산으로 가기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_11_TOWN_JAERYEONGHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:재령 벼 짐꾼 차 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:재령 벼 짐꾼 차 서방",
+        "role_type": "npc",
+        "text": "어, 여기 내 이름이 있네? ‘차 서방 좁쌀 두 되.’ 언제 적 일이냐, 이게.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "이름 밑에는 값 대신 다른 것이 적혀 있었다. ‘잔칫날 사자춤 한 판.’ ‘상여 앞 소리 한 자락.’",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "외상 장부인데 갚는 법이 이상하군요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "곡식을 빌리고 춤으로 갚는 장부라. 이런 거래는 처음 봅니다.",
+         "eosa": "빚 문서라 하기에는 관의 눈을 피한 흔적이 없소.",
+         "dosa": "빚쟁이가 춤을 추며 갚는 고을이라니, 재령 살기 좋겠소."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:재령 벼 짐꾼 차 서방",
+        "role_type": "npc",
+        "text": "흉년 든 해였지. 그 패가 굶는다길래 다들 한 줌씩 보탰어. 받을 생각은 아무도 안 했고.",
+        "emotion": "warm",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:farmer:재령 벼 짐꾼 차 서방",
+        "role_type": "npc",
+        "text": "봉산에 가면 덕보가 있을 게우. 그 책 남의 손에 들어가면 엉뚱한 셈이 벌어지갔어.",
+        "emotion": "serious",
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "장부는 주막 불쏘시개 더미에 섞여 버렸다."
+   },
+   "codex": "재령은 너른 평야에서 쌀이 많이 나던 황해도의 고을이다.",
+   "reward": {
+    "item": "rec_her_256",
+    "knowledge_xp": {
+     "sang": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

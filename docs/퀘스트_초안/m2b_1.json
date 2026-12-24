@@ -1,0 +1,129 @@
+{
+ "events": [
+  {
+   "id": "ev_her_152",
+   "name": "강 건너 등불",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_02_TOWN_ICHEON",
+     "action": "talk",
+     "who": "npc:merchant:이천 쌀장수 곽 서방",
+     "text": "이천 장터에서 여주 빈집에 밤마다 불이 켜진다는 말을 듣는다.",
+     "scene_desc": "쌀섬 곁에서 장수가 목소리를 낮춘다. 대낮인데 어깨를 움츠린다.",
+     "dialogue": {
+      "bg": "ND_02_TOWN_ICHEON",
+      "cast": [
+       "hero",
+       "npc:merchant:이천 쌀장수 곽 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:이천 쌀장수 곽 서방",
+        "role_type": "npc",
+        "text": "여주 감고당 말일세. 사람 안 사는 집에 밤마다 불이 켜져. 내가 배 타고 지나며 세 번 봤네.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불이 켜지면 무슨 일이 있었습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그 소문에 그 집 값이 떨어졌겠군요. 누가 좋아합니까?",
+         "eosa": "도적이 쓰는 것일 수도 있소. 관에는 알렸소?",
+         "dosa": "귀신이 눈이 어두워 불을 켰나 보오. 나이 드신 귀신인가."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:이천 쌀장수 곽 서방",
+        "role_type": "npc",
+        "text": "아무 일도 없었지. 그게 더 무섭지 않은가.",
+        "emotion": "surprised",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOWN_YEOJU",
+     "action": "talk",
+     "who": "npc:fisher:여주 나루 아이 돌쇠",
+     "text": "여주 어귀 장승 앞에서 불을 본 아이의 말을 듣는다.",
+     "scene_desc": "장승 발치에 아이가 쪼그려 앉아 막대기로 글자 같은 것을 긋는다.",
+     "effects": {
+      "flag": [
+       "fl_m2b_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "yu": 15
+      },
+      "give": {
+       "gift_sesame_dasik": 1
+      },
+      "note": "밤마다 불이 켜지는 감고당을 살피기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_02_TOWN_YEOJU",
+      "cast": [
+       "hero",
+       "npc:fisher:여주 나루 아이 돌쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:여주 나루 아이 돌쇠",
+        "role_type": "npc",
+        "text": "귀신 아녜요. 귀신은 ‘가, 갸, 거, 겨’ 안 해요.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 소리를 어디서 들었니?",
+        "emotion": "warm",
+        "hero_variants": {
+         "merchant": "그 말 한마디에 엿 하나 주마. 어디서 들었니?",
+         "eosa": "본 대로 말해도 벌받지 않는다. 어디서 들었느냐?",
+         "dosa": "귀신이 언문을 다 안다니 나보다 낫구나. 어디서 그러더냐?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:여주 나루 아이 돌쇠",
+        "role_type": "npc",
+        "text": "감고당 담 밑이요. …누나들이 혼난댔으니까 내가 말했다고 하지 마요.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "불은 며칠 뒤 꺼졌고 아무도 까닭을 묻지 않았다."
+   },
+   "codex": "여주는 남한강 뱃길이 닿는 고을로, 가까이에 세종의 능인 영릉이 있다.",
+   "reward": {
+    "item": "rec_her_152",
+    "knowledge_xp": {
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

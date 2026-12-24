@@ -1,0 +1,332 @@
+{
+ "events": [
+  {
+   "id": "ev_her_073",
+   "name": "강에 띄우는 기별",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "req_flag": "fl_q50_1"
+   },
+   "stages": [
+    {
+     "node": "ND_10_CITY_JINJUMOK",
+     "action": "talk",
+     "who": "npc:artisan:등 만드는 귀 어두운 두칠",
+     "text": "진주 장에서 등살을 다듬는 장인을 만난다.",
+     "scene_desc": "장인이 손바닥을 펴 보이며 크게 말한다.",
+     "dialogue": {
+      "bg": "ND_10_CITY_JINJUMOK",
+      "cast": [
+       "hero",
+       "npc:artisan:등 만드는 귀 어두운 두칠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:등 만드는 귀 어두운 두칠",
+        "role_type": "npc",
+        "text": "뭐라꼬? 크게 말해라! …등이 모자란다꼬? 내가 먼저 말할라 캤다.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:등 만드는 귀 어두운 두칠",
+        "role_type": "npc",
+        "text": "성 싸움 때 남강에 등을 띄워 성 밖에 기별했다 안 카나. 올해도 띄울 낀데 손이 모자라.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:등 만드는 귀 어두운 두칠",
+        "role_type": "npc",
+        "text": "빨래터 아낙들이 상 차린다매? 그 아낙들이 등도 붙이겠다 카더라.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q50_wash"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:artisan:등 만드는 귀 어두운 두칠",
+        "role_type": "npc",
+        "text": "이방이 밥을 보내기 시작했다매? 등 값도 좀 적어 주면 좋겠구먼.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q50_office"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:artisan:등 만드는 귀 어두운 두칠",
+        "role_type": "npc",
+        "text": "아이들이 바위에 꽃 던진다매. 올해는 등도 던지겠네.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q50_story"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:artisan:등 만드는 귀 어두운 두칠",
+        "role_type": "npc",
+        "text": "금순이 누님이 소리를 다시 했다 카데. 나는 못 들었다. 아무것도.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q50_chant"
+        },
+        "line_id": "ln_06"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "손을 보태겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "등 하나에 품이 얼마나 듭니까?",
+         "eosa": "옛일을 기리는 뜻이 좋소.",
+         "dosa": "귀 밝은 등을 만들어 봅시다."
+        },
+        "line_id": "ln_07"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_JINJUMOK",
+     "action": "deliver",
+     "who": "npc:artisan:등 만드는 귀 어두운 두칠",
+     "text": "등에 바를 기름종이를 마련한다.",
+     "scene_desc": "뼈대만 선 등이 마당에 가득하다.",
+     "item": "mat_oil_paper",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "기름종이를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "얇고 질긴 것으로 골랐습니다.",
+         "eosa": "아끼지 말고 바릅시다.",
+         "dosa": "물귀신 비옷 감이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:등 만드는 귀 어두운 두칠",
+        "role_type": "npc",
+        "text": "좋다! 풀칠은 손끝으로.",
+        "emotion": "joy"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_CITY_JINJUMOK",
+      "cast": [
+       "hero",
+       "npc:artisan:등 만드는 귀 어두운 두칠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:등 만드는 귀 어두운 두칠",
+        "role_type": "npc",
+        "text": "기름 먹인 거라야 물에 안 젖지. 석 장 큰 거!",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_JINJUMOK",
+     "action": "minigame",
+     "who": "npc:artisan:등 만드는 귀 어두운 두칠",
+     "text": "등살과 종이를 어긋남 없이 맞춰 등을 짠다.",
+     "scene_desc": "장인은 말 대신 손가락으로 가리킨다.",
+     "minigame": "mg_hanji_sliding",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "눈으로 따라 맞추겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "버리는 종이 없게 하겠소.",
+         "eosa": "바르게 세우겠소.",
+         "dosa": "등이 가고 싶은 데로 두리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "등 서른 개가 마당에 선다. 장인이 하나씩 두드려 보고 고개를 끄덕인다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:등 만드는 귀 어두운 두칠",
+        "role_type": "npc",
+        "text": "눕는다, 눕어. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_CITY_JINJUMOK",
+      "cast": [
+       "hero",
+       "npc:artisan:등 만드는 귀 어두운 두칠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:등 만드는 귀 어두운 두칠",
+        "role_type": "npc",
+        "text": "살이 하나 삐끗하면 물에서 눕는다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_JINJUMOK",
+     "action": "choice",
+     "who": "npc:artisan:등 만드는 귀 어두운 두칠",
+     "text": "강에 띄우는 날의 등을 어찌할지 정한다.",
+     "scene_desc": "해가 지고 촉석루 아래 강물이 검어진다.",
+     "choices": [
+      {
+       "id": "name",
+       "text": "집집이 보내고 싶은 이의 이름을 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_q50_done",
+         "fl_q50_names"
+        ],
+        "reputation": 95,
+        "note": "강이 이름으로 가득했다. 두칠은 제 아내 이름을 손으로 그려 넣었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "blank",
+       "text": "아무것도 적지 않고 빛만 띄운다",
+       "effects": {
+        "flag": [
+         "fl_q50_done",
+         "fl_q50_light"
+        ],
+        "reputation": 90,
+        "note": "글 모르는 이도 아는 이도 같은 등을 띄웠다. 강이 길게 밝았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "sell",
+       "text": "등 일부는 팔아 내년 종잇값을 모으게 한다",
+       "effects": {
+        "flag": [
+         "fl_q50_done",
+         "fl_q50_fund"
+        ],
+        "reputation": 90,
+        "note": "열 개가 팔렸다. 두칠은 값을 손바닥에 세 번 확인했다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 3〕 강물의 흐름과 바람을 짚어 등이 오래 남는 자리를 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q50_done",
+         "fl_q50_eddy"
+        ],
+        "reputation": 115,
+        "note": "바위 뒤 도는 물에 띄운 등은 새벽까지 거기 있었다. 금순의 자리였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 70
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 3
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_CITY_JINJUMOK",
+      "cast": [
+       "hero",
+       "npc:artisan:등 만드는 귀 어두운 두칠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:등 만드는 귀 어두운 두칠",
+        "role_type": "npc",
+        "text": "등에 뭘 적을 낀가. 나는 글을 모른다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "등은 마당에서 비를 맞았다."
+   },
+   "codex": "진주에서는 남강에 등을 띄우는 풍습이 있는데, 진주성 싸움 때의 신호에서 비롯했다고 전한다.",
+   "reward": {
+    "item": "rec_her_073",
+    "knowledge_xp": {
+     "sa": 30,
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

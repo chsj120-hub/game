@@ -1,0 +1,340 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n245",
+   "name": "탑 둘레의 지렛대",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_01",
+    "req_flag": "fl_q01_1"
+   },
+   "stages": [
+    {
+     "node": "ND_01_TOWN_JANGDAN",
+     "action": "talk",
+     "who": "npc:elder:탑 둘레 쓰는 옹 영감",
+     "text": "장단에서 탑 둘레를 쓸던 노인이 쫓겨났다는 말을 듣는다.",
+     "scene_desc": "싸리비를 멘 노인이 길가에 앉아 있다.",
+     "dialogue": {
+      "bg": "ND_01_TOWN_JANGDAN",
+      "cast": [
+       "hero",
+       "npc:elder:탑 둘레 쓰는 옹 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:탑 둘레 쓰는 옹 영감",
+        "role_type": "npc",
+        "text": "삼대를 그 돌탑 마당을 쓸었소. 그런데 밤에 온 것들이 날더러 비키랍디다.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "몇이나 왔습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그자들이 값을 누구에게 치렀다고 합디까?",
+         "eosa": "옛 탑에 손대는 것은 막아야 하오.",
+         "dosa": "비질 삼대면 탑도 어르신을 식구로 알 게요."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:탑 둘레 쓰는 옹 영감",
+        "role_type": "npc",
+        "text": "탑에 새긴 부처님 얼굴이 천이오 만이오. 하나라도 떨어지면 내 눈을 어찌 감소.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GAESEONGBU",
+     "action": "talk",
+     "who": "npc:elder:탑 둘레 쓰는 옹 영감",
+     "text": "개성 쪽 탑 터에서 밤에 온 이들의 자취를 살핀다.",
+     "scene_desc": "층층이 새긴 돌탑이 달빛에 희다. 아랫단에 새 흠집이 있다.",
+     "dialogue": {
+      "bg": "ND_01_CITY_GAESEONGBU",
+      "cast": [
+       "hero",
+       "npc:elder:탑 둘레 쓰는 옹 영감",
+       "npc:merchant:돌 거간 진 주부"
+      ],
+      "lines": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "상단에서 따라온 두 사람이 횃불을 든다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q01_guard"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:탑 둘레 쓰는 옹 영감",
+        "role_type": "npc",
+        "text": "실어 갈 날이 모레라 했다니, 오늘 온 것들은 값을 재러 온 게로군.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_q01_trap"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:돌 거간 진 주부",
+        "role_type": "npc",
+        "text": "무효라니! 내 돈은! 값을 건지려면 뜯어 가는 수밖에.",
+        "emotion": "angry",
+        "req": {
+         "flag": "fl_q01_rule"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어르신은 탑 뒤로 가십시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "저 지렛대 값은 물러 드리지 못하겠군요.",
+         "eosa": "손을 떼시오. 여기는 옛 절 자리요.",
+         "dosa": "천 분 부처님이 다 보고 계시오."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GAESEONGBU",
+     "action": "battle",
+     "who": "enemy:en_bandit_veteran",
+     "text": "돌을 뜯으려던 패거리와 맞선다.",
+     "scene_desc": "밧줄과 통나무를 진 사내들이 마당으로 든다.",
+     "waves": [
+      [
+       "en_bandit",
+       "en_bandit_axe",
+       "en_bandit"
+      ],
+      [
+       "en_bandit_veteran",
+       "en_bandit_red"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:elder:탑 둘레 쓰는 옹 영감",
+        "role_type": "npc",
+        "text": "이 마당은 내 비가 먼저요!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:elder:탑 둘레 쓰는 옹 영감",
+        "role_type": "npc",
+        "text": "…돌 하나 안 떨어졌구먼.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "탑에 몰릴 뻔했어. 마당 밖으로 끌어내고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "밧줄부터 끊고 다시.",
+         "eosa": "탑을 상하게 할 수 없소. 다시.",
+         "dosa": "부처님 앞에서 누워 있기 민망하구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_CITY_GAESEONGBU",
+      "cast": [
+       "hero",
+       "npc:merchant:돌 거간 진 주부"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:돌 거간 진 주부",
+        "role_type": "npc",
+        "text": "저 늙은이부터 치워!",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GAESEONGBU",
+     "action": "minigame",
+     "who": "npc:elder:탑 둘레 쓰는 옹 영감",
+     "text": "탑 아랫단을 떠서 손댄 자리를 남겨 둔다.",
+     "scene_desc": "노인이 곱게 간수한 종이를 내놓는다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "살살 두드려 뜨겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "지금 떠 두는 것이 가장 싼 보험이지요.",
+         "eosa": "있는 그대로 남기겠소.",
+         "dosa": "부처님 코 안 눌리게 하겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "먹 위로 작은 부처들이 줄지어 살아난다. 한 칸에 흠집 하나가 또렷하다. 노인이 그 자리를 오래 쓸어 본다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:탑 둘레 쓰는 옹 영감",
+        "role_type": "npc",
+        "text": "한쪽이 뭉개졌소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_CITY_GAESEONGBU",
+      "cast": [
+       "hero",
+       "npc:elder:탑 둘레 쓰는 옹 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:탑 둘레 쓰는 옹 영감",
+        "role_type": "npc",
+        "text": "떠 두면 다음에 누가 긁어도 알지 않겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GAESEONGBU",
+     "action": "choice",
+     "who": "npc:elder:탑 둘레 쓰는 옹 영감",
+     "text": "탑을 누가 어떻게 지킬지 정한다.",
+     "scene_desc": "동이 튼다. 진 주부는 밧줄에 묶여 졸고 있다.",
+     "choices": [
+      {
+       "id": "village",
+       "text": "마을이 돌아가며 탑 마당을 쓸게 한다",
+       "effects": {
+        "flag": [
+         "fl_q01_2",
+         "fl_q01_broom"
+        ],
+        "reputation": 45,
+        "note": "첫 차례를 아이들이 맡았다. 마당이 전보다 더러워졌다가, 점점 깨끗해졌다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      },
+      {
+       "id": "office",
+       "text": "개성부에 고해 탑 지키는 이를 정하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q01_2",
+         "fl_q01_guardman"
+        ],
+        "reputation": 45,
+        "note": "관에서 쌀 몇 되의 삯이 나왔다. 노인이 그 첫 삯을 받았다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 3〕 새긴 모습의 차례를 풀어 마을 사람이 저마다 아끼는 칸을 갖게 한다",
+       "effects": {
+        "flag": [
+         "fl_q01_2",
+         "fl_q01_panels"
+        ],
+        "reputation": 60,
+        "note": "‘셋째 단 왼쪽은 우리 어머니 자리’라는 말이 돌았다. 그 칸은 누구도 못 건드린다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "bul": 50
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 3
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_01_CITY_GAESEONGBU",
+      "cast": [
+       "hero",
+       "npc:elder:탑 둘레 쓰는 옹 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:탑 둘레 쓰는 옹 영감",
+        "role_type": "npc",
+        "text": "나는 늙었소. 내 비를 누가 받겠소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "탑 아랫단에서 돌 두 장이 사라졌다."
+   },
+   "codex": "개성 가까이 경천사에는 온통 새김으로 덮인 돌탑이 서 있었다.",
+   "reward": {
+    "item": "rec_her_n245",
+    "knowledge_xp": {
+     "bul": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

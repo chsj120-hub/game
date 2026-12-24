@@ -1,0 +1,330 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n039",
+   "name": "바위 얼굴 곁의 이름",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_JANGHEUNGDOHOBUCHISO",
+     "action": "talk",
+     "who": "npc:farmer:나무꾼 판돌",
+     "text": "장흥에서 산 위 바위에 정 소리가 난다는 말을 듣는다.",
+     "scene_desc": "나무꾼이 지게를 부리고 귀를 후빈다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_JANGHEUNGDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:나무꾼 판돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:나무꾼 판돌",
+        "role_type": "npc",
+        "text": "천관산 바위 어른 곁에서 밤마다 탕탕거려라우. 산신님 노하시겄어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "밤에 정을 치는 사람을 보았습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "석수 품삯이 나갔을 텐데, 누가 냈답니까?",
+         "eosa": "옛 새김을 함부로 건드려선 안 되오.",
+         "dosa": "바위 어른이 코를 고시는 건 아니고?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:나무꾼 판돌",
+        "role_type": "npc",
+        "text": "허 진사네 심부름꾼이 술을 지고 올라갑디다.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_JANGHEUNGCHEONGWANSANDONGBAEKJEONGMAAESEONINJWASANG",
+     "action": "talk",
+     "who": "npc:merchant:석수 오 서방",
+     "text": "마애상 앞에서 석수를 만난다.",
+     "scene_desc": "동백 그늘 위 큰 바위에 앉은 모습이 새겨져 있다. 그 곁에 새 정 자국.",
+     "dialogue": {
+      "bg": "ND_08_SCENIC_JANGHEUNGCHEONGWANSANDONGBAEKJEONGMAAESEONINJWASANG",
+      "cast": [
+       "hero",
+       "npc:merchant:석수 오 서방",
+       "npc:scholar:족보 만드는 허 진사"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:석수 오 서방",
+        "role_type": "npc",
+        "text": "진사님이 선조 함자를 새기라 혔소. 먼 윗대께서 이 상을 만드셨다고.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:족보 만드는 허 진사",
+        "role_type": "npc",
+        "text": "족보에 넣을 일이오. 바위에 이름이 있어야 믿지.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "원래 새긴 글이 있는지 먼저 떠 보지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "없는 내력은 값을 쳐 줄 사람이 없습니다.",
+         "eosa": "옛 흔적을 확인하기 전에는 정을 멈추시오.",
+         "dosa": "바위에 새겨 조상을 얻는 법은 처음 듣소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_JANGHEUNGCHEONGWANSANDONGBAEKJEONGMAAESEONINJWASANG",
+     "action": "battle",
+     "who": "enemy:en_boar_herd",
+     "text": "정 소리에 놀란 멧돼지 떼가 내려온다.",
+     "scene_desc": "동백 숲이 흔들린다.",
+     "waves": [
+      [
+       "en_boar_red"
+      ],
+      [
+       "en_boar_herd"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:farmer:나무꾼 판돌",
+        "role_type": "npc",
+        "text": "지겟작대기 맛 좀 봐라!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:scholar:족보 만드는 허 진사",
+        "role_type": "npc",
+        "text": "…갓이 어디 갔나.",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "비탈에서 밀렸어. 바위를 등지고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "술 냄새부터 치워야겠어. 다시.",
+         "eosa": "진사를 올려 보내고 다시 맞서겠소.",
+         "dosa": "산 주인이 새 글씨를 싫어하시는구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_SCENIC_JANGHEUNGCHEONGWANSANDONGBAEKJEONGMAAESEONINJWASANG",
+      "cast": [
+       "hero",
+       "npc:merchant:석수 오 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:석수 오 서방",
+        "role_type": "npc",
+        "text": "아이고, 내 정!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_JANGHEUNGCHEONGWANSANDONGBAEKJEONGMAAESEONINJWASANG",
+     "action": "minigame",
+     "who": "npc:merchant:석수 오 서방",
+     "text": "바위 아랫단의 닳은 새김을 떠 본다.",
+     "scene_desc": "이끼 밑에 얕은 획이 있다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이끼를 걷고 조심히 뜨겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "있는 글자가 진짜 값이지요.",
+         "eosa": "보이는 대로만 뜨겠소.",
+         "dosa": "바위 어른, 잠시 등 좀 빌립니다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "관직도 함자도 없다. 남은 것은 시주한 마을 이름과 ‘함께 새기다’ 몇 자다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:석수 오 서방",
+        "role_type": "npc",
+        "text": "종이가 찢겼소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_SCENIC_JANGHEUNGCHEONGWANSANDONGBAEKJEONGMAAESEONINJWASANG",
+      "cast": [
+       "hero",
+       "npc:merchant:석수 오 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:석수 오 서방",
+        "role_type": "npc",
+        "text": "나도 새기기 전에 봤어야 했는디.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_JANGHEUNGCHEONGWANSANDONGBAEKJEONGMAAESEONINJWASANG",
+     "action": "choice",
+     "who": "npc:scholar:족보 만드는 허 진사",
+     "text": "새 정 자국과 족보 일을 정한다.",
+     "scene_desc": "진사가 탁본을 오래 들여다본다.",
+     "choices": [
+      {
+       "id": "stop",
+       "text": "정 자국을 메우고 옛 글 그대로 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_s09_done",
+         "fl_s09_stop"
+        ],
+        "reputation": 60,
+        "note": "석수는 돌가루를 개어 자국을 메웠다. 진사는 입맛을 다셨다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "village",
+       "text": "족보에는 ‘마을과 함께 새겼다’고 적으라 권한다",
+       "effects": {
+        "flag": [
+         "fl_s09_done",
+         "fl_s09_village"
+        ],
+        "reputation": 60,
+        "note": "진사는 한 줄을 고쳐 썼다. 판돌네 윗대도 그 줄에 들어간 셈이다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 2〕 앉은 모습이 무엇을 닦는 자리인지 풀어 이름보다 뜻을 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_s09_done",
+         "fl_s09_sit"
+        ],
+        "reputation": 70,
+        "note": "진사는 바위 아래 한참 마주 앉았다가 탁본만 말아 내려갔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 45
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_SCENIC_JANGHEUNGCHEONGWANSANDONGBAEKJEONGMAAESEONINJWASANG",
+      "cast": [
+       "hero",
+       "npc:scholar:족보 만드는 허 진사"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:족보 만드는 허 진사",
+        "role_type": "npc",
+        "text": "마을이 함께 새겼다라… 우리 윗대도 그 마을에 살았소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "바위에는 없던 벼슬 이름이 새겨졌다."
+   },
+   "codex": "천관산은 바위 봉우리가 이어진 장흥의 이름난 산이다.",
+   "reward": {
+    "item": "rec_her_n039",
+    "knowledge_xp": {
+     "seon": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

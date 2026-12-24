@@ -1,0 +1,332 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n167",
+   "name": "두드려 맞는 비석",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_04",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_04_STATION_ANHEUNGYEOK",
+     "action": "talk",
+     "who": "npc:farmer:비석 곁 밭 임자 엄지댁",
+     "text": "안흥역에서 비석 때문에 밭을 망친다는 아낙을 만난다.",
+     "scene_desc": "아낙이 먹 묻은 치마를 털어 보인다.",
+     "dialogue": {
+      "bg": "ND_04_STATION_ANHEUNGYEOK",
+      "cast": [
+       "hero",
+       "npc:farmer:비석 곁 밭 임자 엄지댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:비석 곁 밭 임자 엄지댁",
+        "role_type": "npc",
+        "text": "옛 절터 비석 글씨가 곱다고 한양서 탁본을 사 간대요. 밤낮 두드려 대서 내 콩이 다 밟혔드래.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "비석은 성합니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 장에 얼마씩 받는답니까?",
+         "eosa": "옛 비를 함부로 두드리게 둘 수 없소.",
+         "dosa": "콩이 글을 몰라 억울하겠소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:비석 곁 밭 임자 엄지댁",
+        "role_type": "npc",
+        "text": "귀퉁이가 떨어졌소. 감영에 말하러 가는 길이오.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:비석 곁 밭 임자 엄지댁",
+        "role_type": "npc",
+        "text": "과부 최씨 소장 일을 거든 분 아니오? 내 말도 내가 한 대로만 적어 주오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_s05_done"
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+     "action": "talk",
+     "who": "npc:merchant:탁본 장수 윤 도령",
+     "text": "원주 감영 앞에서 탁본 장수와 맞선다.",
+     "scene_desc": "청년이 먹 자국 밴 보따리를 풀어 놓고 손님을 부른다.",
+     "dialogue": {
+      "bg": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:탁본 장수 윤 도령",
+       "npc:farmer:비석 곁 밭 임자 엄지댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:탁본 장수 윤 도령",
+        "role_type": "npc",
+        "text": "어머니 약값이오. 글씨 배우는 사람은 탁본 없이는 못 배우고. 내가 뭘 훔쳤소?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:비석 곁 밭 임자 엄지댁",
+        "role_type": "npc",
+        "text": "비석 귀퉁이를 훔쳤지!",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "약값과 비석을 함께 지킬 길을 찾읍시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두드리지 않고 파는 길은 없겠소?",
+         "eosa": "상한 것은 상한 대로 책임이 있소.",
+         "dosa": "귀퉁이는 주머니에 안 넣었겠지요?"
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+     "action": "deliver",
+     "who": "npc:farmer:비석 곁 밭 임자 엄지댁",
+     "text": "감영에서 나무를 모아 절터의 비석을 덮을 작은 집을 짓는다.",
+     "scene_desc": "비바람에도 서 있던 비석이 사람 손은 못 견딘다.",
+     "item": "mat_wood",
+     "qty": 6,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "이 값은 탁본 값에서 떼면 되겠소.",
+         "eosa": "튼튼히 지으시오.",
+         "dosa": "비석에게 갓을 씌웁시다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:merchant:탁본 장수 윤 도령",
+        "role_type": "npc",
+        "text": "…기둥은 내가 세우겠소.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:farmer:비석 곁 밭 임자 엄지댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:비석 곁 밭 임자 엄지댁",
+        "role_type": "npc",
+        "text": "지붕이라도 씌우면 함부로 못 달려들겠지. 여기서 모아 절터로 실어 보냅시다. 나무 여섯 짐.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+     "action": "minigame",
+     "who": "npc:merchant:탁본 장수 윤 도령",
+     "text": "마지막으로 비석을 상하지 않게 뜨는 법을 함께 익힌다.",
+     "scene_desc": "감영 뜰에 깨진 옛 빗돌 조각을 놓고 연습한다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "살살 뜨겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 장을 잘 뜨면 석 장 값을 받소.",
+         "eosa": "돌을 상하지 않게 하겠소.",
+         "dosa": "먹이 콧등에 가지 않게 하오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "종이에 글자가 또렷이 선다. 돌에는 흠이 하나도 늘지 않았다. 윤 도령이 자기 솜방망이를 한참 들여다본다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:탁본 장수 윤 도령",
+        "role_type": "npc",
+        "text": "번졌소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:탁본 장수 윤 도령"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:탁본 장수 윤 도령",
+        "role_type": "npc",
+        "text": "세게 치면 빨리 되지요. 살살 치면… 팔이 빠지오.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+     "action": "choice",
+     "who": "npc:merchant:탁본 장수 윤 도령",
+     "text": "탁본 장사를 어찌할지 정한다.",
+     "scene_desc": "감영 아전이 붓을 들고 기다린다.",
+     "choices": [
+      {
+       "id": "days",
+       "text": "달에 정한 날만, 정한 사람이 뜨게 한다",
+       "effects": {
+        "flag": [
+         "fl_q20_1",
+         "fl_q20_days"
+        ],
+        "reputation": 60,
+        "note": "아전이 날짜를 적어 붙였다. 콩밭 길에는 새끼줄이 쳐졌다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "keeper",
+       "text": "윤 도령을 비석 지키는 일에 앉혀 뜬 값을 밭과 나눈다",
+       "effects": {
+        "flag": [
+         "fl_q20_1",
+         "fl_q20_keeper"
+        ],
+        "reputation": 60,
+        "note": "비를 가장 망치던 손이 가장 아끼는 손이 되었다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "mother",
+       "text": "약값은 마을이 보태고 당분간 탁본을 멈춘다",
+       "effects": {
+        "flag": [
+         "fl_q20_1",
+         "fl_q20_stop"
+        ],
+        "reputation": 60,
+        "note": "엄지댁이 콩 한 말을 먼저 내놓았다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 비에 적힌 이가 누구인지 알려 함부로 대할 돌이 아님을 깨우친다",
+       "effects": {
+        "flag": [
+         "fl_q20_1",
+         "fl_q20_learn"
+        ],
+        "reputation": 80,
+        "note": "윤 도령은 처음으로 자기가 뜬 글을 읽었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 60
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:탁본 장수 윤 도령"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:탁본 장수 윤 도령",
+        "role_type": "npc",
+        "text": "아주 막으면 어머니가 굶소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "비석은 귀퉁이가 둘 더 떨어졌다."
+   },
+   "codex": "원주 거돈사 터에는 고려 때 원공국사의 행적을 새긴 탑비가 전한다.",
+   "reward": {
+    "item": "rec_her_n167",
+    "knowledge_xp": {
+     "sa": 40
+    }
+   }
+  }
+ ],
+ "notes": []
+}

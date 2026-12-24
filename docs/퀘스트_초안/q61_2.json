@@ -1,0 +1,359 @@
+{
+ "events": [
+  {
+   "id": "ev_her_132",
+   "name": "석담의 긴 겨울",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_12",
+    "req_flag": "fl_q61_1"
+   },
+   "stages": [
+    {
+     "node": "ND_12_CITY_HAEJUMOK",
+     "action": "talk",
+     "who": "npc:child_boy:서원 심부름꾼 아이",
+     "text": "해주 저자에서 빈 숯 섬을 진 아이를 만난다.",
+     "scene_desc": "아이의 손등이 터져 있다.",
+     "dialogue": {
+      "bg": "ND_12_CITY_HAEJUMOK",
+      "cast": [
+       "hero",
+       "npc:child_boy:서원 심부름꾼 아이"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:서원 심부름꾼 아이",
+        "role_type": "npc",
+        "text": "창고에서 되를 바로잡았다는 분이죠? 우리 서원 쌀도 그 되로 받아요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q61_std"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_boy:서원 심부름꾼 아이",
+        "role_type": "npc",
+        "text": "꽃님이 구슬 올린 얘기 들었어요. 저도 올릴 건 없는데.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q61_share"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_boy:서원 심부름꾼 아이",
+        "role_type": "npc",
+        "text": "창고 되 두 개, 저도 들어 봤어요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q61_both"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:child_boy:서원 심부름꾼 아이",
+        "role_type": "npc",
+        "text": "배에서 되질 두 번 하는 거, 제가 구경했어요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q61_pact"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:child_boy:서원 심부름꾼 아이",
+        "role_type": "npc",
+        "text": "서원 숯이 떨어졌어요. 유생 어른들이 손을 호호 불면서 책을 읽어요.",
+        "emotion": "sad",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "서원까지 함께 가자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "겨울 숯은 여름에 사야 싼데.",
+         "eosa": "글 읽는 이를 얼게 둘 수는 없소.",
+         "dosa": "손을 불어도 글자는 안 녹는다."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_SEOWON_HAEJUSOHYEONSEOWON",
+     "action": "talk",
+     "who": "npc:scholar:소현서원 유사 권 생원",
+     "text": "석담 물가의 소현서원에서 유사를 만난다.",
+     "scene_desc": "얼어붙은 물 곁에 서원 문이 닫혀 있다.",
+     "dialogue": {
+      "bg": "ND_12_SEOWON_HAEJUSOHYEONSEOWON",
+      "cast": [
+       "hero",
+       "npc:scholar:소현서원 유사 권 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:소현서원 유사 권 생원",
+        "role_type": "npc",
+        "text": "선생께서 여기 은병정사를 열고 가르치셨다 전하오. 그때도 겨울은 추웠을 게요.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:소현서원 유사 권 생원",
+        "role_type": "npc",
+        "text": "밤마다 멧돼지가 내려와 장작 더미를 흩고, 숯 살 돈은 없소.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯과 장작을 먼저 지킵시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "서원 살림 장부를 보여 주십시오.",
+         "eosa": "학문하는 곳이 무너져서는 아니 되오.",
+         "dosa": "멧돼지도 글을 배우고 싶은 모양이오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_SEOWON_HAEJUSOHYEONSEOWON",
+     "action": "deliver",
+     "who": "npc:scholar:소현서원 유사 권 생원",
+     "text": "강당 화로에 넣을 숯을 마련한다.",
+     "scene_desc": "화로에 재만 남았다.",
+     "item": "mat_charcoal",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "참숯으로 골랐소.",
+         "eosa": "유생들 손부터 녹입시다.",
+         "dosa": "글 읽는 소리가 다시 따뜻해지겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:child_boy:서원 심부름꾼 아이",
+        "role_type": "npc",
+        "text": "불씨 살렸어요!",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_12_SEOWON_HAEJUSOHYEONSEOWON",
+      "cast": [
+       "hero",
+       "npc:scholar:소현서원 유사 권 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:소현서원 유사 권 생원",
+        "role_type": "npc",
+        "text": "숯 석 섬이면 정월을 넘기오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_SEOWON_HAEJUSOHYEONSEOWON",
+     "action": "battle",
+     "who": "enemy:en_boar_herd",
+     "text": "장작 더미를 노리는 멧돼지 떼를 쫓는다.",
+     "scene_desc": "눈 위에 발굽 자국이 마당까지 이어진다.",
+     "waves": [
+      [
+       "en_boar_herd"
+      ],
+      [
+       "en_boar_herd",
+       "en_boar_red"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:scholar:소현서원 유사 권 생원",
+        "role_type": "npc",
+        "text": "책 상자 쪽으로는 못 오게 하시오!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:child_boy:서원 심부름꾼 아이",
+        "role_type": "npc",
+        "text": "갔다! 장작은 두 단만 흩어졌어요.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "눈에 미끄러졌어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "숯을 지키다 앞을 내줬소. 다시.",
+         "eosa": "아이를 안으로 들이고 다시.",
+         "dosa": "선비 멧돼지가 많구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_SEOWON_HAEJUSOHYEONSEOWON",
+     "action": "choice",
+     "who": "npc:scholar:소현서원 유사 권 생원",
+     "text": "서원의 남은 겨울 살림을 정한다.",
+     "scene_desc": "화롯불 곁에 유생 여섯이 모였다.",
+     "choices": [
+      {
+       "id": "one",
+       "text": "강당 한 곳에 모여 화로 하나를 함께 쓰게 한다",
+       "effects": {
+        "flag": [
+         "fl_q61_done",
+         "fl_q61_hall"
+        ],
+        "reputation": 95,
+        "note": "여섯이 한 화로에 둘러앉자 글 읽는 소리가 저절로 맞았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "boy",
+       "text": "심부름하는 아이의 방부터 덥히게 한다",
+       "effects": {
+        "flag": [
+         "fl_q61_done",
+         "fl_q61_child"
+        ],
+        "reputation": 95,
+        "note": "아이는 처음으로 발이 안 시린 채 잤다. 이튿날 책 한 권을 빌려 갔다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "work",
+       "text": "유생들이 다 함께 장작을 패며 살림을 나눠 지게 한다",
+       "effects": {
+        "flag": [
+         "fl_q61_done",
+         "fl_q61_work"
+        ],
+        "reputation": 90,
+        "note": "도끼질이 글보다 어렵다고들 했다. 아이가 가르쳤다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 선생이 지은 향약의 뜻을 빌려 고을이 겨울 살림을 함께 돕게 한다",
+       "effects": {
+        "flag": [
+         "fl_q61_done",
+         "fl_q61_pledge"
+        ],
+        "reputation": 115,
+        "note": "석담 마을에서 숯 한 섬이 올라왔다. 서원은 봄에 글을 가르치겠다 했다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "yu": 80
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_12_SEOWON_HAEJUSOHYEONSEOWON",
+      "cast": [
+       "hero",
+       "npc:scholar:소현서원 유사 권 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:소현서원 유사 권 생원",
+        "role_type": "npc",
+        "text": "글 읽는 이 여섯에 숯은 석 섬이오. 누가 얼마를 쓸지…",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "서원 문은 겨울 내내 닫혀 있었다."
+   },
+   "codex": "해주 소현서원은 율곡이 석담에 열었던 은병정사에서 이어진 서원이다.",
+   "reward": {
+    "item": "eq_her_132",
+    "knowledge_xp": {
+     "yu": 45,
+     "sa": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,388 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n007",
+   "name": "대접 서른 벌의 셈",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "req_flag": "fl_q91_1"
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_JOCHEON",
+     "action": "talk",
+     "who": "npc:fisher:조천 잠녀 홍 할망",
+     "text": "조천 포구에서 전복을 손질하는 홍 할망을 만난다.",
+     "scene_desc": "할망이 빗창을 씻는다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_JOCHEON",
+      "cast": [
+       "hero",
+       "npc:fisher:조천 잠녀 홍 할망"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:조천 잠녀 홍 할망",
+        "role_type": "npc",
+        "text": "관아 잔치에 전복 내라 합주. 그릇 서른 벌에 채우라는데, 이방이 그릇 셈부터 안 맞는댄.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:조천 잠녀 홍 할망",
+        "role_type": "npc",
+        "text": "올해 몫은 덜어 줬수다. 손님 덕분이주.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u22_cut"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:조천 잠녀 홍 할망",
+        "role_type": "npc",
+        "text": "쉬는 바다를 정하난 전복이 조금씩 굵어점수다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u22_rest"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:조천 잠녀 홍 할망",
+        "role_type": "npc",
+        "text": "그날 곁에 앉아 준 거, 손녀가 여태 말헙주.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u22_sit"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:fisher:조천 잠녀 홍 할망",
+        "role_type": "npc",
+        "text": "조정에 올린 글, 답은 더뎌도 이방 말씨가 달라졌수다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u22_memorial"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "관아에 함께 갑시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그릇이 모자라면 누가 물어냅니까?",
+         "eosa": "잔치보다 셈이 바라야 하오.",
+         "dosa": "전복도 그릇을 가려 눕는 모양이오."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "talk",
+     "who": "npc:official:목관아 이방 문 씨",
+     "text": "목관아 곳간 앞에서 이방을 만난다.",
+     "scene_desc": "푸른 빛 대접들이 짚 위에 늘어서 있다.",
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:official:목관아 이방 문 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:목관아 이방 문 씨",
+        "role_type": "npc",
+        "text": "장부에는 서른 벌인데 세어 보면 다르오. 모자라면 광지기 늙은이가 물어내야 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:목관아 이방 문 씨",
+        "role_type": "npc",
+        "text": "군관이 화살값을 물었다지. 대접은 돌아왔는데 그래도 안 맞소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q91_arrow"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:official:목관아 이방 문 씨",
+        "role_type": "npc",
+        "text": "군관이 하나를 내기로 날렸다 고하였소. 그 하나 말고도 안 맞소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q91_take"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:official:목관아 이방 문 씨",
+        "role_type": "npc",
+        "text": "빌려 온 대접 하나는 알겠는데 그것만이 아니오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q91_lend"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:official:목관아 이방 문 씨",
+        "role_type": "npc",
+        "text": "군관이 대접을 안고 들어왔더이다. 그래도 수가 안 맞소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q91_know"
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "deliver",
+     "who": "npc:official:목관아 이방 문 씨",
+     "text": "셈하는 동안 광지기에게 먹일 쌀을 마련한다.",
+     "scene_desc": "광지기가 이틀째 굶고 앉아 있다.",
+     "item": "food_rice_mal",
+     "qty": 1,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "마른 것으로 골랐소.",
+         "eosa": "사람부터 먹이시오.",
+         "dosa": "빈속에는 대접이 다 둘로 보이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:official:목관아 이방 문 씨",
+        "role_type": "npc",
+        "text": "그러지요.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:official:목관아 이방 문 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:목관아 이방 문 씨",
+        "role_type": "npc",
+        "text": "한 말이면 죽이라도 쑤지요.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "minigame",
+     "who": "npc:official:목관아 이방 문 씨",
+     "text": "들고 난 대접을 장부의 줄마다 맞춰 센다.",
+     "scene_desc": "먹이 번진 장부가 세 해치다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차근차근 세겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 벌도 빠뜨리지 않겠소.",
+         "eosa": "있는 대로 셈하겠소.",
+         "dosa": "대접이 발이 달렸나 세어 봅시다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "해마다 잔치 뒤에 깨진 것을 적지 않았다. 장부의 서른은 세 해 전의 수다. 깨진 것과 내기나 잔치로 나간 것까지 더하면 스물넷이 맞는다. 이방이 전복도 스물네 벌 치만 받겠다 한다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:official:목관아 이방 문 씨",
+        "role_type": "npc",
+        "text": "셈이 틀렸소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:official:목관아 이방 문 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:목관아 이방 문 씨",
+        "role_type": "npc",
+        "text": "들어온 것, 깨진 것, 빌려 간 것을 따로 놓아 보시오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "choice",
+     "who": "npc:official:목관아 이방 문 씨",
+     "text": "장부와 잔치 상을 어찌할지 정한다.",
+     "scene_desc": "광지기가 죽 그릇을 내려놓고 올려다본다.",
+     "choices": [
+      {
+       "id": "fix",
+       "text": "깨진 해와 수를 적어 장부를 바로잡게 한다",
+       "effects": {
+        "flag": [
+         "fl_q91_done",
+         "fl_q91_book"
+        ],
+        "reputation": 95,
+        "note": "이방이 제 이름을 끝에 적었다. 목사는 꾸짖고 넘어갔고 광지기는 발을 뻗었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "wood",
+       "text": "모자라는 상은 나무 그릇으로 차리고 장부는 지금 수로 고치게 한다",
+       "effects": {
+        "flag": [
+         "fl_q91_done",
+         "fl_q91_wooden"
+        ],
+        "reputation": 90,
+        "note": "장부의 서른이 스물넷이 되었고 광지기 이름은 오르지 않았다. 나무 그릇 전복도 남김없이 비었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "care",
+       "text": "광지기에게 물리지 않겠다는 다짐을 먼저 받고 셈을 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q91_done",
+         "fl_q91_spare"
+        ],
+        "reputation": 95,
+        "note": "목사의 한 줄을 받아 낸 뒤에 장부가 올라갔다. 광지기가 그 줄을 읽어 달라고 세 번 청했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 3〕 잔치마다 나고 든 것을 그날 적는 칸을 새로 만든다",
+       "effects": {
+        "flag": [
+         "fl_q91_done",
+         "fl_q91_column"
+        ],
+        "reputation": 115,
+        "note": "장부의 수를 스물넷으로 고치고 칸 하나를 늘렸다. 그해 잔치 끝에 ‘깨짐 둘’이 그날로 적혔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sang": 80
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:official:목관아 이방 문 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:목관아 이방 문 씨",
+        "role_type": "npc",
+        "text": "장부를 고치면 세 해 동안 안 센 내 허물이 드러나오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "광지기가 없는 대접 값을 물었다."
+   },
+   "codex": "제주 목관아 터에서는 무늬를 올린 분청사기 대접이 나온 것으로 전한다.",
+   "reward": {
+    "item": "spr_her_n007",
+    "knowledge_xp": {
+     "sang": 35,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

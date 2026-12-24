@@ -1,0 +1,355 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n294",
+   "name": "낯선 돛의 소문",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "req_flag": "fl_q81_1"
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_DEOKWON",
+     "action": "talk",
+     "who": "npc:fisher:뱃사람 덕팔",
+     "text": "명사십리에서 덕팔이 포구의 소문을 전한다.",
+     "scene_desc": "덕팔이 키를 손질하다 먼 바다를 본다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_DEOKWON",
+      "cast": [
+       "hero",
+       "npc:fisher:뱃사람 덕팔"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:뱃사람 덕팔",
+        "role_type": "npc",
+        "text": "아우가 그 뒤로 비 앞을 지날 때마다 고개를 숙임메.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q81_rite"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:뱃사람 덕팔",
+        "role_type": "npc",
+        "text": "그 키, 아직 짱짱함메.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q81_rudder"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:뱃사람 덕팔",
+        "role_type": "npc",
+        "text": "여벌 노 덕에 지난달 한 집이 살았소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q81_pact"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:뱃사람 덕팔",
+        "role_type": "npc",
+        "text": "할마이가 적은 종이를 배마다 베껴 갔소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q81_chart"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:fisher:뱃사람 덕팔",
+        "role_type": "npc",
+        "text": "먼 바다에 낯선 돛이 섰다는 말이 도오. 원산 포구 장사치들이 짐을 싸네 마네 하오.",
+        "emotion": "serious",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "포구에 가 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장사가 서야 사람이 사는데.",
+         "eosa": "소문은 확인하고 전해야 하오.",
+         "dosa": "돛이 낯을 가리나 보오."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_DEOKWONDOHOBUWONSANPO",
+     "action": "talk",
+     "who": "npc:merchant:원산포 늙은 상인",
+     "text": "원산 포구에서 늙은 상인을 만난다.",
+     "scene_desc": "북어 짝이 부두에 쌓인 채 실리지 않는다.",
+     "dialogue": {
+      "bg": "ND_15_CITY_DEOKWONDOHOBUWONSANPO",
+      "cast": [
+       "hero",
+       "npc:merchant:원산포 늙은 상인"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:원산포 늙은 상인",
+        "role_type": "npc",
+        "text": "본 사람은 없는데 다들 봤다 하오. 셋이라는 둥 서른이라는 둥.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:원산포 늙은 상인",
+        "role_type": "npc",
+        "text": "이대로면 북어가 다 썩소.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_DEOKWON",
+     "action": "deliver",
+     "who": "npc:traveler:포구 뱃노래꾼",
+     "text": "뱃사람들이 모인 덕원 객줏방에 불 땔 숯을 마련한다.",
+     "scene_desc": "뱃사람들이 찬 방에 모여 앉아 불안하게 웅성거린다.",
+     "item": "mat_charcoal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "본 것과 들은 것을 따로 셈하기 전에 방부터 덥힙시다.",
+         "eosa": "놀란 마음을 먼저 달랩시다.",
+         "dosa": "하나가 서른 되기 전에 불부터 땝시다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:traveler:포구 뱃노래꾼",
+        "role_type": "npc",
+        "text": "손들이 풀림메.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TOWN_DEOKWON",
+      "cast": [
+       "hero",
+       "npc:traveler:포구 뱃노래꾼"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:포구 뱃노래꾼",
+        "role_type": "npc",
+        "text": "내가 물 위에서 본 건 돛 하나였소. 다가오지도 않고 지나갔지비. 몸이 녹아야 말이 먹히오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_DEOKWON",
+     "action": "minigame",
+     "who": "npc:traveler:포구 뱃노래꾼",
+     "text": "흩어지려는 뱃사람들과 뱃노래 장단을 맞춘다.",
+     "scene_desc": "노래꾼이 노를 북 삼아 두드린다.",
+     "minigame": "mg_jeonggan",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장단을 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "박자 하나 거르지 않겠소.",
+         "eosa": "바르게 따라 치겠소.",
+         "dosa": "어기여차는 자신 있소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "어기여차 소리가 방을 채운다. 한 사람씩 일어나 배를 살피러 간다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:traveler:포구 뱃노래꾼",
+        "role_type": "npc",
+        "text": "박이 엉켰소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TOWN_DEOKWON",
+      "cast": [
+       "hero",
+       "npc:traveler:포구 뱃노래꾼"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:포구 뱃노래꾼",
+        "role_type": "npc",
+        "text": "손이 맞아야 배가 나가지비.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_DEOKWON",
+     "action": "choice",
+     "who": "npc:merchant:원산포 늙은 상인",
+     "text": "소문 속에서 포구가 어찌할지 정한다.",
+     "scene_desc": "원산 상인이 새벽길을 걸어 덕원까지 왔다. 해가 뜨고 수평선은 비어 있다.",
+     "choices": [
+      {
+       "id": "watch",
+       "text": "높은 데 망을 세우고 배는 그대로 띄우게 한다",
+       "effects": {
+        "flag": [
+         "fl_q81_done",
+         "fl_q81_lookout"
+        ],
+        "reputation": 95,
+        "note": "아이 둘이 언덕에 올랐다. 북어는 그날 실렸다. 돛은 다시 보이지 않았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "report",
+       "text": "본 것만 적어 관에 알리고 답이 올 때까지 가까운 물에서만 잡게 한다",
+       "effects": {
+        "flag": [
+         "fl_q81_done",
+         "fl_q81_report"
+        ],
+        "reputation": 95,
+        "note": "‘돛 하나, 지나감’ 여섯 글자가 올라갔다. 답은 ‘알았다’였다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       }
+      },
+      {
+       "id": "trust",
+       "text": "겁나는 집은 쉬고 나가는 집은 여럿이 무리 지어 나가게 한다",
+       "effects": {
+        "flag": [
+         "fl_q81_done",
+         "fl_q81_fleet"
+        ],
+        "reputation": 90,
+        "note": "배 다섯이 함께 나갔다 함께 돌아왔다. 쉰 집에도 고기를 조금씩 나눴다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 돛의 모양과 지나간 방향을 따져 길을 잃은 배였을지 가늠해 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q81_done",
+         "fl_q81_drift"
+        ],
+        "reputation": 115,
+        "note": "그 철 바람에 떠밀려 오는 배가 있다는 말에 상인이 고개를 끄덕였다. 확실치는 않다고 덧붙였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 80
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_TOWN_DEOKWON",
+      "cast": [
+       "hero",
+       "npc:merchant:원산포 늙은 상인"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:원산포 늙은 상인",
+        "role_type": "npc",
+        "text": "배를 띄우랴, 묶으랴.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "북어는 부두에서 썩었다."
+   },
+   "codex": "덕원 원산 포구는 동해 북쪽의 큰 나루였다. 뒷날 이곳에는 개항의 자취를 적은 비가 섰다.",
+   "reward": {
+    "item": "rec_her_n294",
+    "knowledge_xp": {
+     "sa": 30,
+     "sang": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

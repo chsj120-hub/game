@@ -1,0 +1,364 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n068",
+   "name": "윗자리 한 벌",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_08_STATION_YEONGSANPOJOCHANGYEOKCHAM",
+     "action": "talk",
+     "who": "npc:elder:헌 벙거지 길수 영감",
+     "text": "영산포에서 잔치에 간다는 누더기 노인을 만난다.",
+     "scene_desc": "노인이 헌 벙거지를 털어 다시 눌러쓴다.",
+     "dialogue": {
+      "bg": "ND_08_STATION_YEONGSANPOJOCHANGYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:elder:헌 벙거지 길수 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:헌 벙거지 길수 영감",
+        "role_type": "npc",
+        "text": "금성관 잔치에 내 자리가 있다네. 서른 해 전에 약조를 받았어.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "누구와 한 약조입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "서른 해면 이자가 꽤 붙었겠습니다.",
+         "eosa": "객사 잔치는 아무나 드는 자리가 아닐 텐데.",
+         "dosa": "서른 해를 굶고 기다린 것은 아니겠지요."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:헌 벙거지 길수 영감",
+        "role_type": "npc",
+        "text": "굶던 날 국밥 한 그릇 준 아낙이 그랬어. 살아서 오면 윗자리에 앉히겠다고.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_NAJUMOK",
+     "action": "talk",
+     "who": "npc:innkeeper:객사 숙수 덕삼",
+     "text": "금성관 뒤 부엌에서 숙수를 만난다.",
+     "scene_desc": "큰 솥 셋에서 김이 오른다. 숙수가 국자를 든 채 돌아본다.",
+     "dialogue": {
+      "bg": "ND_08_CITY_NAJUMOK",
+      "cast": [
+       "hero",
+       "npc:innkeeper:객사 숙수 덕삼"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:객사 숙수 덕삼",
+        "role_type": "npc",
+        "text": "그 아낙이 우리 어머니여. 돌아가시기 전까지 그 소리를 하셨제.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:innkeeper:객사 숙수 덕삼",
+        "role_type": "npc",
+        "text": "근디 오늘 윗자리는 고을 어른들 차지여. 벙거지 손님이 앉으면 상이 뒤집혀.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:innkeeper:객사 숙수 덕삼",
+        "role_type": "npc",
+        "text": "요 앞 쪽물집 어멈이 당신 말을 합디다. 사과하는 길에 곁에 서 줬담서.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_s10_sorry"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:innkeeper:객사 숙수 덕삼",
+        "role_type": "npc",
+        "text": "쪽물 상보에 얹은 소반이 당신 흥정이라매. 오늘 상에 그 상보를 깔았소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_s10_trade"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:innkeeper:객사 숙수 덕삼",
+        "role_type": "npc",
+        "text": "상하고 보를 한 벌로 판 사람이 당신이오? 그 덕에 상이 모자라지 않았어.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_s10_pair"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "약조를 지킬 자리를 찾아봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "상을 하나 더 차리는 값은 얼마입니까?",
+         "eosa": "어른들께 사정을 먼저 아뢰는 것이 옳소.",
+         "dosa": "상이 뒤집히면 국물부터 피하겠소."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_NAJUMOK",
+     "action": "deliver",
+     "who": "npc:innkeeper:객사 숙수 덕삼",
+     "text": "국을 더 끓일 숯을 마련한다.",
+     "scene_desc": "아궁이 불이 사그라든다.",
+     "item": "mat_charcoal",
+     "qty": 4,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "흥정해서 섬을 꽉 채워 왔습니다.",
+         "eosa": "불부터 살립시다.",
+         "dosa": "숯 귀신이 되었소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:innkeeper:객사 숙수 덕삼",
+        "role_type": "npc",
+        "text": "불이 벌떡 일어나네.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_CITY_NAJUMOK",
+      "cast": [
+       "hero",
+       "npc:innkeeper:객사 숙수 덕삼"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:객사 숙수 덕삼",
+        "role_type": "npc",
+        "text": "한 솥 더 고려면 숯 넉 섬이 있어야 혀.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_NAJUMOK",
+     "action": "minigame",
+     "who": "npc:innkeeper:객사 숙수 덕삼",
+     "text": "국물이 흐려지지 않게 불을 살핀다.",
+     "scene_desc": "뼈 국물이 끓어오르려 한다.",
+     "minigame": "mg_herbal_fire",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "눈을 떼지 않겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "맑은 것이 값이 더 나가지요.",
+         "eosa": "한결같이 지키겠소.",
+         "dosa": "국 속의 소 혼령을 달래 보리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "국이 맑게 우러난다. 문밖에서 냄새를 맡던 길수 영감이 벙거지를 벗어 쥔다. ‘이 냄새여.’",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:innkeeper:객사 숙수 덕삼",
+        "role_type": "npc",
+        "text": "탁해졌어. 거품부터 걷고 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_CITY_NAJUMOK",
+      "cast": [
+       "hero",
+       "npc:innkeeper:객사 숙수 덕삼"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:객사 숙수 덕삼",
+        "role_type": "npc",
+        "text": "팔팔 끓이면 탁해지고 꺼지면 비려. 어머니 국은 맑았어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_NAJUMOK",
+     "action": "choice",
+     "who": "npc:innkeeper:객사 숙수 덕삼",
+     "text": "약조한 윗자리를 어찌 지킬지 정한다.",
+     "scene_desc": "마루의 어른들 상이 다 찼다. 영감은 댓돌 아래 서 있다.",
+     "choices": [
+      {
+       "id": "top",
+       "text": "고을 어른들께 사연을 아뢰고 윗자리를 청한다",
+       "effects": {
+        "flag": [
+         "fl_q36_done",
+         "fl_q36_high"
+        ],
+        "reputation": 95,
+        "note": "한 어른이 말없이 자리를 당겨 앉았다. 영감은 국이 식도록 수저를 못 들었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       }
+      },
+      {
+       "id": "own",
+       "text": "부엌 마루에 따로 한 상을 차려 그 자리를 윗자리라 한다",
+       "effects": {
+        "flag": [
+         "fl_q36_done",
+         "fl_q36_kitchen"
+        ],
+        "reputation": 90,
+        "note": "덕삼이 맞은편에 앉았다. 어머니 얘기가 해 질 때까지 갔다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "after",
+       "text": "잔치를 먼저 치르고 파한 뒤 그 윗자리에 앉힌다",
+       "effects": {
+        "flag": [
+         "fl_q36_done",
+         "fl_q36_later"
+        ],
+        "reputation": 90,
+        "note": "빈 객사 윗자리에 벙거지 하나가 놓였고 국은 다시 데워졌다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 3〕 남는 국을 저자에 팔아 해마다 이 상을 차릴 밑천을 만들게 한다",
+       "effects": {
+        "flag": [
+         "fl_q36_done",
+         "fl_q36_stall"
+        ],
+        "reputation": 115,
+        "note": "그날 첫 그릇은 영감이 윗자리에서 받았다. 이듬해부터 잔칫날이면 객사 담 밖에 ‘약조 국밥’ 솥이 걸렸다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "sang": 70
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_CITY_NAJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:헌 벙거지 길수 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:헌 벙거지 길수 영감",
+        "role_type": "npc",
+        "text": "자리는 됐네. 국 냄새 맡았으니.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "영감은 담 밖에서 냄새만 맡고 돌아갔다."
+   },
+   "codex": "나주 금성관은 고을의 객사다. 객사는 임금을 상징하는 전패를 모시고, 관원과 손님을 맞아 잔치를 열던 곳이다.",
+   "reward": {
+    "item": "rec_her_n068",
+    "knowledge_xp": {
+     "yu": 30,
+     "sang": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

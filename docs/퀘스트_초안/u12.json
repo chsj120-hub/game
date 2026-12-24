@@ -1,0 +1,277 @@
+{
+ "events": [
+  {
+   "id": "ev_her_083",
+   "name": "첫 잔은 누구 손에",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_12",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_12_STATION_CHEONGDANYEOKHAEJUYEONANYEOKCHAM",
+     "action": "talk",
+     "who": "npc:farmer:성 쌓던 집 안골댁",
+     "text": "청단역에서 올해 대첩 제사가 깨질 판이라는 말을 듣는다.",
+     "scene_desc": "햅쌀 자루를 인 아낙이 역 마루에 털썩 앉는다.",
+     "dialogue": {
+      "bg": "ND_12_STATION_CHEONGDANYEOKHAEJUYEONANYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:farmer:성 쌓던 집 안골댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:성 쌓던 집 안골댁",
+        "role_type": "npc",
+        "text": "왜란 때 성 지킨 어른들 제산데, 올해는 상을 둘 차리게 생겼시다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어째서 상이 둘입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "상이 둘이면 제물 값도 곱절이겠습니다.",
+         "eosa": "한 분들을 두고 갈라서는 까닭을 들어야겠소.",
+         "dosa": "어른들이 배가 곱으로 부르시겠구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:성 쌓던 집 안골댁",
+        "role_type": "npc",
+        "text": "첫 잔을 의병장네 후손만 올린대. 돌 나른 우리 윗대는 이름도 없다고.",
+        "emotion": "angry",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_CITY_YEONANDOHOBU",
+     "action": "talk",
+     "who": "npc:elder:의병 후손 조 첨지",
+     "text": "연안 읍성에서 두 쪽의 말을 듣는다.",
+     "scene_desc": "성벽 아래 제청. 첨지가 족자를 걸다 만다.",
+     "dialogue": {
+      "bg": "ND_12_CITY_YEONANDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:의병 후손 조 첨지",
+       "npc:farmer:성 쌓던 집 안골댁",
+       "npc:scholar:향교 장의 남 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:의병 후손 조 첨지",
+        "role_type": "npc",
+        "text": "그날 싸움을 이끈 분이 계셨으니 성이 남은 게요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:성 쌓던 집 안골댁",
+        "role_type": "npc",
+        "text": "끓는 물 인 건 아낙들이었고, 돌 진 건 종이며 머슴이었시다.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:향교 장의 남 생원",
+        "role_type": "npc",
+        "text": "예법에 첫 잔은 한 사람이 올리는 것이오.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "예를 지키면서 이름을 더할 길을 찾아봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "잔은 하나라도 상에 적는 이름은 늘릴 수 있지요.",
+         "eosa": "어느 쪽 말도 버리지 않겠소.",
+         "dosa": "잔 하나에 성벽만 한 싸움이 났구려."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_CITY_YEONANDOHOBU",
+     "action": "minigame",
+     "who": "npc:scholar:향교 장의 남 생원",
+     "text": "제사상을 법식대로 차려 빈자리를 살핀다.",
+     "scene_desc": "유기 그릇이 마루에 가지런하다.",
+     "minigame": "mg_jesa_table",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차례대로 놓아 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "제물 하나도 헛놓지 않지요.",
+         "eosa": "법식을 어기지 않겠소.",
+         "dosa": "귀신도 국은 뜨거워야 좋아하지요."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "상을 다 차리자 옆에 작은 상 하나 놓을 자리가 남는다. 오래된 제청 바닥에 그만한 눌린 자국이 있다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:향교 장의 남 생원",
+        "role_type": "npc",
+        "text": "어동육서요. 다시 놓으시오.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_12_CITY_YEONANDOHOBU",
+      "cast": [
+       "hero",
+       "npc:scholar:향교 장의 남 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:향교 장의 남 생원",
+        "role_type": "npc",
+        "text": "차리고 나서 말합시다. 상이 틀리면 말도 안 듣겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_CITY_YEONANDOHOBU",
+     "action": "choice",
+     "who": "npc:elder:의병 후손 조 첨지",
+     "text": "올해 제사를 어떻게 올릴지 정한다.",
+     "scene_desc": "첨지가 바닥의 눌린 자국을 오래 내려다본다.",
+     "choices": [
+      {
+       "id": "side",
+       "text": "이름 없이 싸운 이들의 상을 옛 자리에 다시 놓는다",
+       "effects": {
+        "flag": [
+         "fl_u12_done",
+         "fl_u12_side"
+        ],
+        "reputation": 60,
+        "note": "작은 상에는 주먹밥이 올랐다. 안골댁이 오래 절했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "turn",
+       "text": "첫 잔을 해마다 돌아가며 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_u12_done",
+         "fl_u12_turn"
+        ],
+        "reputation": 55,
+        "note": "남 생원은 혀를 찼다. 그래도 차례표는 제 손으로 썼다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "food_rice_mal": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 2〕 그날 성 안 백성이 함께 싸웠다는 기록을 들어 축문을 고치게 한다",
+       "effects": {
+        "flag": [
+         "fl_u12_done",
+         "fl_u12_record"
+        ],
+        "reputation": 70,
+        "note": "축문에 ‘성 안 모든 이’ 다섯 자가 들어갔다. 읽는 목소리가 한 번 떨렸다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sa": 45
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_12_CITY_YEONANDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:의병 후손 조 첨지"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:의병 후손 조 첨지",
+        "role_type": "npc",
+        "text": "…우리 할아버지 때는 상이 하나 더 있었던 것 같소.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "제사는 둘로 갈라졌고 성 아래에서 곡소리 대신 고함이 났다."
+   },
+   "codex": "연안성은 왜란 때 이정암이 백성들과 함께 지켜 낸 성이다.",
+   "reward": {
+    "item": "rec_her_083",
+    "knowledge_xp": {
+     "sa": 15,
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

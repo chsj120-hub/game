@@ -1,0 +1,1098 @@
+{
+ "events": [
+  {
+   "id": "ev_her_276",
+   "name": "저녁마다 켜는 관솔",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_NAJINPOEOYUJIN",
+     "action": "talk",
+     "who": "npc:fisher:나진 어미 태선",
+     "text": "어유진 어귀에서 관솔불을 켜고 기다리는 태선을 만난다.",
+     "scene_desc": "얼지 않는 포구. 장승 발치에 타다 남은 관솔이 수북하다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_NAJINPOEOYUJIN",
+      "cast": [
+       "hero",
+       "npc:fisher:나진 어미 태선"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:나진 어미 태선",
+        "role_type": "npc",
+        "text": "열하루째요. 명태 잡으러 간 배가 안 와.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "마지막으로 어디로 간다고 했습니까?",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "마지막으로 어디로 간다고 했습니까?",
+         "eosa": "마지막으로 어디로 간다고 했습니까?",
+         "dosa": "마지막으로 어디로 간다고 했습니까?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:나진 어미 태선",
+        "role_type": "npc",
+        "text": "초도 쪽. 남들은 죽었다는데 나는 저녁마다 불을 켜오. 불이 있어야 들어오디.",
+        "emotion": "determined",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_NAJINPOEOYUJIN",
+     "action": "talk",
+     "who": "npc:fisher:나진 어미 태선",
+     "text": "배의 표식을 듣고 수소문하기로 한다.",
+     "scene_desc": "태선이 매듭 하나를 내보인다.",
+     "effects": {
+      "flag": [
+       "fl_h5_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sa": 15
+      },
+      "give": {
+       "gift_silk_knot": 1
+      },
+      "note": "태선이 돌아오지 않은 배의 표식인 매듭을 맡겼다."
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_NAJINPOEOYUJIN",
+      "cast": [
+       "hero",
+       "npc:fisher:나진 어미 태선"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:나진 어미 태선",
+        "role_type": "npc",
+        "text": "아들 그물추에 이 매듭을 지어 줬소. 하나 가져가 대 보시라요.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "태선의 관솔은 정월까지 켜졌다."
+   },
+   "codex": "북쪽의 부동항은 겨울에도 배가 드나들던 포구다.",
+   "reward": {
+    "item": "rec_her_276",
+    "knowledge_xp": {
+     "sa": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n435",
+   "name": "제천암의 빈 상",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h5_1"
+   },
+   "stages": [
+    {
+     "node": "ND_16_SCENIC_DUMANGANGHAGUHAESINJECHEONAM",
+     "action": "talk",
+     "who": "npc:shaman:바다 당골 옥매",
+     "text": "당골 옥매가 넋을 건지자고 하는 사정을 듣는다.",
+     "scene_desc": "하구의 검은 바위. 파도가 상 다리를 핥는다.",
+     "dialogue": {
+      "bg": "ND_16_SCENIC_DUMANGANGHAGUHAESINJECHEONAM",
+      "cast": [
+       "hero",
+       "npc:shaman:바다 당골 옥매",
+       "npc:fisher:나진 어미 태선"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:바다 당골 옥매",
+        "role_type": "npc",
+        "text": "열흘이 지나면 물밑 사람이오. 넋을 건져야 어미가 잠을 자디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:나진 어미 태선",
+        "role_type": "npc",
+        "text": "내 아들 상을 왜 댁이 차리오!",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_DUMANGANGHAGUHAESINJECHEONAM",
+     "action": "battle",
+     "who": "enemy:en_ghost_water",
+     "text": "제터에 몰려든 물귀신을 쫓는다.",
+     "scene_desc": "젖은 손들이 바위 턱을 짚는다.",
+     "waves": [
+      [
+       "en_ghost_water",
+       "en_ghost_water"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_ghost_water",
+        "role_type": "boss",
+        "text": "상이 차려졌네. 누가 온다던가?",
+        "emotion": "humorous"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:shaman:바다 당골 옥매",
+        "role_type": "npc",
+        "text": "남의 상에 숟갈 얹지 말고 가시라!",
+        "emotion": "angry"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "물보라에 눈이 가렸어. 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "물보라에 눈이 가렸어. 다시.",
+         "eosa": "물보라에 눈이 가렸어. 다시.",
+         "dosa": "물보라에 눈이 가렸어. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_DUMANGANGHAGUHAESINJECHEONAM",
+     "action": "choice",
+     "who": "npc:shaman:바다 당골 옥매",
+     "text": "상을 걷을지 말지 말을 보탠다.",
+     "scene_desc": "어미와 당골이 상을 사이에 두고 섰다.",
+     "choices": [
+      {
+       "id": "seon_wait",
+       "text": "〔선 지식 1〕 살아 있는 이에게도 올리는 무사 기원상으로 뜻을 바꿔 차리자고 한다",
+       "effects": {
+        "flag": [
+         "fl_h5_seon",
+         "fl_h5_2"
+        ],
+        "reputation": 20,
+        "note": "빈 상은 귀환을 비는 상이 되었다. 옥매도 토를 달지 않았다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "seon": 30
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 1
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "search",
+       "text": "상은 그대로 두고 배부터 더 찾아보겠다고 한다",
+       "effects": {
+        "flag": [
+         "fl_h5_2"
+        ],
+        "reputation": 20,
+        "note": "찾아보겠다고 했다. 태선이 건량을 싸 주었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "give": {
+         "food_geonryang": 1
+        }
+       }
+      },
+      {
+       "id": "respect",
+       "text": "당골의 말도 어미의 말도 막지 않고 해 뜰 때까지 곁에 있는다",
+       "effects": {
+        "flag": [
+         "fl_h5_2"
+        ],
+        "reputation": 25,
+        "note": "셋이 말없이 밤을 새웠다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SCENIC_DUMANGANGHAGUHAESINJECHEONAM",
+      "cast": [
+       "hero",
+       "npc:shaman:바다 당골 옥매"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:바다 당골 옥매",
+        "role_type": "npc",
+        "text": "상을 거두든 두든 말 한마디는 하고 가시라.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "상은 파도가 가져갔다."
+   },
+   "codex": "하구의 제천암은 바다의 신에게 무사를 빌던 바위로 전한다.",
+   "reward": {
+    "item": "rec_her_n435",
+    "knowledge_xp": {
+     "seon": 15
+    }
+   }
+  },
+  {
+   "id": "ev_her_n433",
+   "name": "만호패가 건져 올린 것",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h5_2"
+   },
+   "stages": [
+    {
+     "node": "ND_16_SCENIC_GYEONGWONYUWONJINSUGUNMANHOPAE",
+     "action": "talk",
+     "who": "npc:soldier:유원진 수군 노를잡이 천바우",
+     "text": "유원진 옛 수군 노잡이에게 물길을 묻는다.",
+     "scene_desc": "낡은 만호패가 걸린 선창.",
+     "dialogue": {
+      "bg": "ND_16_SCENIC_GYEONGWONYUWONJINSUGUNMANHOPAE",
+      "cast": [
+       "hero",
+       "npc:soldier:유원진 수군 노를잡이 천바우",
+       "npc:fisher:나진 어미 태선"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:유원진 수군 노를잡이 천바우",
+        "role_type": "npc",
+        "text": "열하루 전 북새가 불었디. 그 바람이면 배는 초도 뒤로 밀려.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:유원진 수군 노를잡이 천바우",
+        "role_type": "npc",
+        "text": "관에선 수색선을 거두라 하오. 쌀이 든다고.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:나진 어미 태선",
+        "role_type": "npc",
+        "text": "쌀이 든다 하면 내 솥을 팔갔소. 솥은 아들 오면 다시 사면 되디.",
+        "emotion": "determined",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:유원진 수군 노를잡이 천바우",
+        "role_type": "npc",
+        "text": "솥 팔지 마시라요. 돌아온 놈 죽은 어디다 쑤려고.",
+        "emotion": "warm",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바람과 물때를 먼저 짚어 봅시다. 나갈지 말지는 그다음입니다.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "드는 쌀과 살릴 목숨을 함께 올려놓고 보지요.",
+         "eosa": "관이 거두기 전에 살필 만큼은 살폈는지 따져 보겠소.",
+         "dosa": "바다가 삼켰는지 숨겼는지는 물때한테 물어봅시다."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_GYEONGWONYUWONJINSUGUNMANHOPAE",
+     "action": "minigame",
+     "who": "npc:soldier:유원진 수군 노를잡이 천바우",
+     "text": "물때와 바람의 날짜를 맞춰 배가 밀려간 곳을 짚는다.",
+     "scene_desc": "조개껍데기로 날짜를 놓는다.",
+     "minigame": "mg_history_timeline",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "npc:soldier:유원진 수군 노를잡이 천바우",
+        "role_type": "npc",
+        "text": "바람 먼저, 물때 다음이오.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:soldier:유원진 수군 노를잡이 천바우",
+        "role_type": "npc",
+        "text": "초도 북쪽 여! 거기면 뭍에 올랐을 수도 있소.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:유원진 수군 노를잡이 천바우",
+        "role_type": "npc",
+        "text": "그리 가면 배가 산으로 가디.",
+        "emotion": "humorous"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_GYEONGWONYUWONJINSUGUNMANHOPAE",
+     "action": "choice",
+     "who": "npc:fisher:나진 어미 태선",
+     "text": "수색을 이을지 제를 올릴지 정한다.",
+     "scene_desc": "포구 사람들이 빙 둘러선다.",
+     "choices": [
+      {
+       "id": "search",
+       "text": "배를 한 번 더 띄워 초도 북쪽을 뒤지자고 한다",
+       "effects": {
+        "flag": [
+         "fl_h5_a",
+         "fl_h5_3"
+        ],
+        "reputation": 25,
+        "note": "수색을 잇기로 했다. 바우가 노를 골랐다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "rite",
+       "text": "오늘 제를 올려 남은 사람들이 겨울을 날 수 있게 하자고 한다",
+       "effects": {
+        "flag": [
+         "fl_h5_b",
+         "fl_h5_3"
+        ],
+        "reputation": 20,
+        "note": "제를 올리기로 했다. 태선은 상 뒤에서도 관솔을 켰다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 1〕 집집이 명태 몇 두름씩 모으면 수색선 쌀이 된다고 셈해 보인다",
+       "effects": {
+        "flag": [
+         "fl_h5_a",
+         "fl_h5_3"
+        ],
+        "reputation": 30,
+        "note": "두름이 모여 수색선이 섰다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "sang": 30
+        },
+        "give": {
+         "mat_jayeom": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 1
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SCENIC_GYEONGWONYUWONJINSUGUNMANHOPAE",
+      "cast": [
+       "hero",
+       "npc:fisher:나진 어미 태선",
+       "npc:shaman:바다 당골 옥매"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:나진 어미 태선",
+        "role_type": "npc",
+        "text": "한 번만 더 나가 주라…",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:shaman:바다 당골 옥매",
+        "role_type": "npc",
+        "text": "기다림도 사람을 잡아먹소.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "수색선은 뜨지 않았다."
+   },
+   "codex": "수군 만호의 패는 바닷길을 지키던 진보의 자취다.",
+   "reward": {
+    "item": "eq_her_n433",
+    "knowledge_xp": {
+     "sa": 15,
+     "sang": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n411",
+   "name": "조개 목걸이 곁의 매듭",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h5_3"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOMB_NAJINCHODOPAECHONGJOGAEMOKGEOLI",
+     "action": "talk",
+     "who": "npc:soldier:유원진 수군 노를잡이 천바우",
+     "text": "초도의 조개무지에서 사람의 흔적을 찾는다.",
+     "scene_desc": "하얀 조개 언덕. 재가 식지 않았다.",
+     "dialogue": {
+      "bg": "ND_16_TOMB_NAJINCHODOPAECHONGJOGAEMOKGEOLI",
+      "cast": [
+       "hero",
+       "npc:soldier:유원진 수군 노를잡이 천바우"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:유원진 수군 노를잡이 천바우",
+        "role_type": "npc",
+        "text": "찾으러 오길 잘했디. 불 피운 자리요.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_h5_a"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:유원진 수군 노를잡이 천바우",
+        "role_type": "npc",
+        "text": "제까지 지내고 왔는데 재가 따뜻하면 내 꼴이 뭐가 되오. …되라, 꼴이야.",
+        "emotion": "surprised",
+        "req": {
+         "flag": "fl_h5_b"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "옛 조개 목걸이 옆에 새 매듭이 걸려 있습니다. 태선네 매듭입니다.",
+        "emotion": "surprised",
+        "hero_variants": {
+         "merchant": "옛 조개 목걸이 옆에 새 매듭이 걸려 있습니다. 태선네 매듭입니다.",
+         "eosa": "옛 조개 목걸이 옆에 새 매듭이 걸려 있습니다. 태선네 매듭입니다.",
+         "dosa": "옛 조개 목걸이 옆에 새 매듭이 걸려 있습니다. 태선네 매듭입니다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOMB_NAJINCHODOPAECHONGJOGAEMOKGEOLI",
+     "action": "battle",
+     "who": "enemy:en_pirate",
+     "text": "표류민을 잡아 둔 해적을 친다.",
+     "scene_desc": "조개 언덕 너머 낯선 돛.",
+     "waves": [
+      [
+       "en_pirate",
+       "en_hwangdangseon"
+      ],
+      [
+       "en_pirate",
+       "en_waegu_scout"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_pirate",
+        "role_type": "boss",
+        "text": "건져 준 값은 받아야지! 노 젓는 손 셋이면 비싸다.",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:fisher:돌아온 뱃사람 억쇠",
+        "role_type": "npc",
+        "text": "건져 놓고 매어 두는 게 무슨 건진 거요!",
+        "emotion": "angry"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "모래가 조개껍데기라 발이 베여. 다시 가자.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "모래가 조개껍데기라 발이 베여. 다시 가자.",
+         "eosa": "모래가 조개껍데기라 발이 베여. 다시 가자.",
+         "dosa": "모래가 조개껍데기라 발이 베여. 다시 가자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOMB_NAJINCHODOPAECHONGJOGAEMOKGEOLI",
+     "action": "minigame",
+     "who": "npc:soldier:유원진 수군 노를잡이 천바우",
+     "text": "얕은 여에 걸린 배를 끌어올린다.",
+     "scene_desc": "밧줄이 팽팽하다.",
+     "minigame": "mg_salvage",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "npc:fisher:돌아온 뱃사람 억쇠",
+        "role_type": "npc",
+        "text": "이물이 걸렸소. 물 들 때 당겨야 하오.",
+        "emotion": "serious"
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:fisher:돌아온 뱃사람 억쇠",
+        "role_type": "npc",
+        "text": "떴다! 어마이 그물추도 그대로요.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:유원진 수군 노를잡이 천바우",
+        "role_type": "npc",
+        "text": "밧줄만 올라왔소. 다시.",
+        "emotion": "humorous"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOMB_NAJINCHODOPAECHONGJOGAEMOKGEOLI",
+     "action": "deliver",
+     "who": "npc:fisher:돌아온 뱃사람 억쇠",
+     "text": "굶은 뱃사람들에게 건량을 건넨다.",
+     "scene_desc": "억쇠의 볼이 쑥 들어갔다.",
+     "item": "food_geonryang",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "천천히 드세요. 물부터.",
+        "emotion": "warm",
+        "hero_variants": {
+         "merchant": "천천히 드세요. 물부터.",
+         "eosa": "천천히 드세요. 물부터.",
+         "dosa": "천천히 드세요. 물부터."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:fisher:돌아온 뱃사람 억쇠",
+        "role_type": "npc",
+        "text": "조개만 열하루 먹었더니 미숫가루가 꿀이오.",
+        "emotion": "humorous"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOMB_NAJINCHODOPAECHONGJOGAEMOKGEOLI",
+     "action": "choice",
+     "who": "npc:fisher:돌아온 뱃사람 억쇠",
+     "text": "돌아오지 못한 한 사람의 일을 어떻게 전할지 정한다.",
+     "scene_desc": "네 사람이 나갔고 셋이 남았다.",
+     "choices": [
+      {
+       "id": "truth",
+       "text": "있은 그대로, 마지막에 무슨 말을 했는지까지 전하게 한다",
+       "effects": {
+        "flag": [
+         "fl_h5_truth",
+         "fl_h5_4"
+        ],
+        "reputation": 30,
+        "note": "억쇠가 막내의 마지막 말을 외워 두었다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 2〕 막내의 일을 뱃노래 한 절로 지어 함께 부르게 한다",
+       "effects": {
+        "flag": [
+         "fl_h5_song",
+         "fl_h5_4"
+        ],
+        "reputation": 40,
+        "note": "셋이 지은 노래에 막내의 이름이 들었다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "ye": 45
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 2
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "soft",
+       "text": "괴로움 없이 갔다고만 전하게 한다",
+       "effects": {
+        "flag": [
+         "fl_h5_4"
+        ],
+        "reputation": 20,
+        "note": "그렇게 전하기로 했다. 억쇠는 혼자 바다를 오래 보았다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TOMB_NAJINCHODOPAECHONGJOGAEMOKGEOLI",
+      "cast": [
+       "hero",
+       "npc:fisher:돌아온 뱃사람 억쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:돌아온 뱃사람 억쇠",
+        "role_type": "npc",
+        "text": "막내는… 첫날 밤에 갔소. 그 어미한테 뭐라 하오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "표류민들은 해적선에 실려 북으로 갔다."
+   },
+   "codex": "초도의 조개무지에는 아주 오랜 바닷가 사람들의 살림이 남아 있다.",
+   "reward": {
+    "item": "eq_her_n411",
+    "knowledge_xp": {
+     "sa": 25,
+     "gong": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n430",
+   "name": "흑요석 촉이 가리킨 집",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h5_4"
+   },
+   "stages": [
+    {
+     "node": "ND_16_SHRINE_GYEONGHEUNGJOSANJINHEUKYOSEOKCHOK",
+     "action": "talk",
+     "who": "npc:fisher:나진 어미 태선",
+     "text": "돌아온 배를 맞은 포구와 그렇지 못한 집을 찾는다.",
+     "scene_desc": "조산진 옛터. 검은 돌촉이 흙에서 반짝인다.",
+     "dialogue": {
+      "bg": "ND_16_SHRINE_GYEONGHEUNGJOSANJINHEUKYOSEOKCHOK",
+      "cast": [
+       "hero",
+       "npc:fisher:나진 어미 태선",
+       "npc:fisher:돌아온 뱃사람 억쇠",
+       "npc:traveler:돌아온 뱃사람 억쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:나진 어미 태선",
+        "role_type": "npc",
+        "text": "우리 애는 왔소. 헌데 막내 어미가 자리에 누웠디.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:돌아온 뱃사람 억쇠",
+        "role_type": "npc",
+        "text": "막내가 주운 검은 촉이오. 어미 주라 했는데 문 앞에서 발이 안 떨어져.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:나진 어미 태선",
+        "role_type": "npc",
+        "text": "막내 어미는 내가 옆에 앉아 봤소. 말을 안 하오. 내 열하루가 그랬디.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:traveler:돌아온 뱃사람 억쇠",
+        "role_type": "npc",
+        "text": "내가 살아 온 게 그 집엔 더 서러울 게요. 댁이 먼저 문을 두드려 주라.",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함께 갑시다. 건네는 손은 그쪽이어야 합니다.",
+        "emotion": "warm",
+        "hero_variants": {
+         "merchant": "함께 갑시다. 건네는 손은 그쪽이어야 합니다.",
+         "eosa": "함께 갑시다. 건네는 손은 그쪽이어야 합니다.",
+         "dosa": "함께 갑시다. 건네는 손은 그쪽이어야 합니다."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SHRINE_GYEONGHEUNGJOSANJINHEUKYOSEOKCHOK",
+     "action": "battle",
+     "who": "enemy:en_wolf_black",
+     "text": "밤길을 막는 늑대를 쫓고 외딴집으로 간다.",
+     "scene_desc": "옛 성터 무너진 돌 사이 푸른 눈.",
+     "waves": [
+      [
+       "en_wolf_black",
+       "en_wolf"
+      ],
+      [
+       "en_wolf_black",
+       "en_wolf_alpha"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:유원진 수군 노를잡이 천바우",
+        "role_type": "npc",
+        "text": "굶은 놈들이오. 횃불을 높이 들라!",
+        "emotion": "serious"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:soldier:유원진 수군 노를잡이 천바우",
+        "role_type": "npc",
+        "text": "흩어졌디. 어서 가자.",
+        "emotion": "neutral"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어둠 속에서 둘러싸였어. 다시 채비하자.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "어둠 속에서 둘러싸였어. 다시 채비하자.",
+         "eosa": "어둠 속에서 둘러싸였어. 다시 채비하자.",
+         "dosa": "어둠 속에서 둘러싸였어. 다시 채비하자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SHRINE_GYEONGHEUNGJOSANJINHEUKYOSEOKCHOK",
+     "action": "minigame",
+     "who": "npc:fisher:돌아온 뱃사람 억쇠",
+     "text": "부러진 살대에 촉을 다시 매어 손에 쥘 수 있게 한다.",
+     "scene_desc": "억쇠의 손이 곱아 자꾸 놓친다.",
+     "minigame": "mg_forge",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "npc:fisher:돌아온 뱃사람 억쇠",
+        "role_type": "npc",
+        "text": "날은 죽이고 매 주라. 어미 손 베면 안 되니.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:fisher:돌아온 뱃사람 억쇠",
+        "role_type": "npc",
+        "text": "됐소. 노리개 같구만.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:돌아온 뱃사람 억쇠",
+        "role_type": "npc",
+        "text": "돌은 때리면 깨지디. 살살.",
+        "emotion": "surprised"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SHRINE_GYEONGHEUNGJOSANJINHEUKYOSEOKCHOK",
+     "action": "deliver",
+     "who": "npc:fisher:나진 어미 태선",
+     "text": "자리에 누운 어미에게 쑬 죽거리를 건넨다.",
+     "scene_desc": "불 꺼진 부엌.",
+     "item": "food_rice_mal",
+     "qty": 1,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "죽부터 끓이지요.",
+        "emotion": "warm",
+        "hero_variants": {
+         "merchant": "죽부터 끓이지요.",
+         "eosa": "죽부터 끓이지요.",
+         "dosa": "죽부터 끓이지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:fisher:나진 어미 태선",
+        "role_type": "npc",
+        "text": "불은 내가 때갔소. 켜는 건 이골이 났으니.",
+        "emotion": "warm"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SHRINE_GYEONGHEUNGJOSANJINHEUKYOSEOKCHOK",
+     "action": "choice",
+     "who": "npc:fisher:돌아온 뱃사람 억쇠",
+     "text": "촉을 건넨 뒤 포구의 약조를 정한다.",
+     "scene_desc": "막내 어미가 촉을 쥐고 한참 말이 없다.",
+     "choices": [
+      {
+       "id": "fire",
+       "text": "어느 집 배든 늦으면 온 포구가 번을 서 불을 켜게 한다",
+       "effects": {
+        "flag": [
+         "fl_h5_beacon",
+         "fl_h5_5"
+        ],
+        "reputation": 40,
+        "note": "포구에 당번 불이 생겼다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "item_oil_lantern": 1
+        }
+       }
+      },
+      {
+       "id": "search_a",
+       "text": "초도 뱃길의 여를 그려 다음 수색 때 쓰게 한다",
+       "effects": {
+        "flag": [
+         "fl_h5_chart",
+         "fl_h5_5"
+        ],
+        "reputation": 45,
+        "note": "바우가 여 일곱 곳을 짚어 주었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "give": {
+         "mat_songyeon": 2
+        }
+       },
+       "req": {
+        "flag": "fl_h5_a"
+       }
+      },
+      {
+       "id": "rite_b",
+       "text": "당골과 어미들이 함께 지내는 해마다의 제를 정하게 한다",
+       "effects": {
+        "flag": [
+         "fl_h5_rite",
+         "fl_h5_5"
+        ],
+        "reputation": 45,
+        "note": "옥매가 쌀값을 받지 않겠다고 했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 2
+        }
+       },
+       "req": {
+        "flag": "fl_h5_b"
+       }
+      },
+      {
+       "id": "plain",
+       "text": "막내 어미 곁을 하루 더 지킨다",
+       "effects": {
+        "flag": [
+         "fl_h5_5"
+        ],
+        "reputation": 30,
+        "note": "어미가 늦은 밤에야 죽 한 술을 떴다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SHRINE_GYEONGHEUNGJOSANJINHEUKYOSEOKCHOK",
+      "cast": [
+       "hero",
+       "npc:traveler:돌아온 뱃사람 억쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:돌아온 뱃사람 억쇠",
+        "role_type": "npc",
+        "text": "촉은 드렸는데… 이 포구가 막내를 어찌 기억해야 좋겠소?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "촉은 억쇠의 주머니에 남았다."
+   },
+   "codex": "흑요석 촉은 아주 옛날 이 땅 사람들이 쓰던 사냥 연장이다.",
+   "reward": {
+    "item": "rec_her_n430",
+    "knowledge_xp": {
+     "sa": 30,
+     "gong": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,348 @@
+{
+ "events": [
+  {
+   "id": "ev_her_265",
+   "name": "솔뿌리를 파는 것",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "req_flag": "fl_q74_1"
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_JEONGPYEONG",
+     "action": "talk",
+     "who": "npc:official:본궁 서편 젊은 참봉",
+     "text": "정평 장에서 거름과 새끼줄을 사는 젊은 참봉을 만난다.",
+     "scene_desc": "참봉의 도포 자락에 흙이 말라붙어 있다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_JEONGPYEONG",
+      "cast": [
+       "hero",
+       "npc:official:본궁 서편 젊은 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:본궁 서편 젊은 참봉",
+        "role_type": "npc",
+        "text": "솔 아래 그릇을 놓은 뒤로 어른이 저녁마다 거기 앉으시오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q74_after"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:본궁 서편 젊은 참봉",
+        "role_type": "npc",
+        "text": "그릇 자리 비워 둔 걸 어른이 아직 말씀하시오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q74_old"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:official:본궁 서편 젊은 참봉",
+        "role_type": "npc",
+        "text": "관의 답이 왔는데 어른이 먼저 읽고 웃으셨소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q74_ask"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:official:본궁 서편 젊은 참봉",
+        "role_type": "npc",
+        "text": "지어 주신 축문을 어른이 베껴 품에 넣고 다니시오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q74_text"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:official:본궁 서편 젊은 참봉",
+        "role_type": "npc",
+        "text": "헌데 간밤에 솔뿌리가 파헤쳐졌소. 어른이 몸져누웠소.",
+        "emotion": "sad",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "오늘 밤 솔을 지키겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "뿌리 덮을 흙 값은 제가 셈하지요.",
+         "eosa": "왕업의 나무라 전하는 것을 버려둘 수 없소.",
+         "dosa": "솔에게도 발이 있었구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "talk",
+     "who": "npc:official:본궁 동편 늙은 참봉",
+     "text": "함흥본궁 반룡송 곁에서 누운 참봉의 말을 듣는다.",
+     "scene_desc": "용처럼 누운 소나무 밑에 흙이 둥글게 파였다.",
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:official:본궁 동편 늙은 참봉",
+       "npc:official:본궁 서편 젊은 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:본궁 동편 늙은 참봉",
+        "role_type": "npc",
+        "text": "뿌리가 마르면 내가 뵐 낯이 없소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:본궁 서편 젊은 참봉",
+        "role_type": "npc",
+        "text": "어른, 솔은 저희가 볼 테니 누워 계시오.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "deliver",
+     "who": "npc:official:본궁 서편 젊은 참봉",
+     "text": "솔 둘레에 칠 말뚝 나무를 마련한다.",
+     "scene_desc": "흙을 덮고 둘레를 막아야 한다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "굵은 것으로 샀소.",
+         "eosa": "뿌리를 밟지 말고 박읍시다.",
+         "dosa": "솔에게 담장을 해 줍니다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:official:본궁 서편 젊은 참봉",
+        "role_type": "npc",
+        "text": "이만하면 되겠소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:official:본궁 서편 젊은 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:본궁 서편 젊은 참봉",
+        "role_type": "npc",
+        "text": "석 짐이면 둥글게 둘러치오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "battle",
+     "who": "enemy:en_boar_red",
+     "text": "밤에 솔뿌리를 뒤지러 온 멧돼지를 쫓는다.",
+     "scene_desc": "달빛 아래 콧김이 흰 김을 뿜는다.",
+     "waves": [
+      [
+       "en_boar_herd"
+      ],
+      [
+       "en_boar_red",
+       "en_boar_herd"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:official:본궁 서편 젊은 참봉",
+        "role_type": "npc",
+        "text": "솔 쪽으로는 못 가게 하시오!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:official:본궁 서편 젊은 참봉",
+        "role_type": "npc",
+        "text": "갔소. 뿌리는 더 상하지 않았소.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "말뚝이 뽑혔어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "나무값을 날릴 뻔했소. 다시.",
+         "eosa": "참봉을 물리고 다시.",
+         "dosa": "솔보다 돼지가 센 밤이오. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "choice",
+     "who": "npc:official:본궁 동편 늙은 참봉",
+     "text": "파인 뿌리와 누운 참봉의 일을 정한다.",
+     "scene_desc": "동이 트자 늙은 참봉이 지팡이를 짚고 나온다.",
+     "choices": [
+      {
+       "id": "cover",
+       "text": "뿌리에 새 흙을 덮고 울을 단단히 고쳐 짐승 길을 돌린다",
+       "effects": {
+        "flag": [
+         "fl_q74_done",
+         "fl_q74_wall"
+        ],
+        "reputation": 95,
+        "note": "울 밖으로 돼지 길이 새로 났다. 참봉은 낮에만 와서 흙을 만졌다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "sit",
+       "text": "어른은 낮에 앉아 보고 밤 지킴은 고을에 품삯을 청해 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q74_done",
+         "fl_q74_guard"
+        ],
+        "reputation": 95,
+        "note": "품꾼 둘이 밤을 맡았다. 참봉은 아침마다 그들에게 죽을 가져왔다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "heart",
+       "text": "솔이 상한 것은 어른 탓이 아니라고 곁에 앉아 말해 준다",
+       "effects": {
+        "flag": [
+         "fl_q74_done",
+         "fl_q74_heart"
+        ],
+        "reputation": 90,
+        "note": "뿌리에는 젊은 참봉이 흙을 덮고 울은 고을 사람들이 쳤다. 늙은 참봉은 솔을 보며 한참 말이 없었다. 그러다 ‘사십 년이면 많이 봤지’ 하였다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 3〕 뿌리 상한 데를 다듬고 물빠짐을 내어 솔이 새 뿌리를 내게 한다",
+       "effects": {
+        "flag": [
+         "fl_q74_done",
+         "fl_q74_root"
+        ],
+        "reputation": 115,
+        "note": "봄에 솔 끝에 새순이 돋았다. 참봉이 그것을 손가락으로 세었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 80
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 3
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:official:본궁 동편 늙은 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:본궁 동편 늙은 참봉",
+        "role_type": "npc",
+        "text": "내가 못 지켰소. 이 나이에 밤을 어찌 새우겠소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "솔은 그 겨울 한쪽 가지가 말랐다."
+   },
+   "codex": "함흥본궁에는 반룡송이라 불리는 오래된 소나무 이야기가 전한다.",
+   "reward": {
+    "item": "eq_her_265",
+    "knowledge_xp": {
+     "sa": 25,
+     "nong": 30
+    }
+   }
+  }
+ ],
+ "notes": []
+}

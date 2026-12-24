@@ -1,0 +1,407 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n008",
+   "name": "영등굿 전날의 낭그릇",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_JOCHEON",
+     "action": "talk",
+     "who": "npc:fisher:해녀 상군 고월선",
+     "text": "조천 포구에서 해녀 상군 고월선에게 영등굿 전날 제기 한 벌이 사라진 사정을 듣는다.",
+     "scene_desc": "조천 포구 불턱 앞. 젖은 테왁들이 돌담에 기대 마르고, 바람이 드센 이월 바다가 허옇게 뒤집힌다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_JOCHEON",
+      "cast": [
+       "hero",
+       "npc:fisher:해녀 상군 고월선"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:해녀 상군 고월선",
+        "role_type": "npc",
+        "text": "내일이 영등할망 모시는 날인디, 메 올릴 낭그릇 하나가 감쪽같이 어서졌저. 빈 손으로 할망 맞으렌 말이우꽈?",
+        "emotion": "angry",
+        "reaction": {
+         "anim": "shake_head"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "낭그릇이면 나무로 깎은 제기 말씀이지요? 마지막으로 보신 게 언제입니까?",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "나무 제기 하나라도 값을 매길 수 없는 물건이겠지요. 마지막으로 누가 만졌습니까?",
+         "eosa": "제를 앞두고 제기가 없어졌다니 가볍지 않소. 마지막으로 본 때와 곁에 있던 사람을 말해 주시오.",
+         "dosa": "굿 전날 그릇이 제 발로 걸어 나갈 리는 없고. 마지막으로 누가 만졌소?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:해녀 상군 고월선",
+        "role_type": "npc",
+        "text": "어젯밤 심방네 소미 돌래가 닦아 놓켄 가져갔주. 게난 그 아이가 아침부터 코빼기도 안 보염서.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:해녀 상군 고월선",
+        "role_type": "npc",
+        "text": "그 그릇은 우리 어멍의 어멍 때부터 물숨 참으멍 번 돈으로 깎은 거라. 삼양참 쪽으로 가는 걸 본 사람이 이서.",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_STATION_SAMYANGCHAM",
+     "action": "talk",
+     "who": "npc:traveler:심방네 소미 강돌래",
+     "text": "삼양참 마구간 뒤에서 숨어 있는 소미 강돌래를 찾아 그릇의 행방을 묻는다.",
+     "scene_desc": "삼양참 마구간 뒤편 검은 돌담. 열댓 살 소미가 빈 보자기를 끌어안고 쪼그려 앉아 있다.",
+     "dialogue": {
+      "bg": "ND_17_STATION_SAMYANGCHAM",
+      "cast": [
+       "hero",
+       "npc:traveler:심방네 소미 강돌래"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:심방네 소미 강돌래",
+        "role_type": "npc",
+        "text": "안 훔쳤수다! 진짜로! 닦당 보난 금이 쫙 가 이선, 별도봉 목수 삼춘한테 몰래 고치레 가던 길이라마씸.",
+        "emotion": "surprised",
+        "reaction": {
+         "anim": "gasp"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "금 간 걸 혼자 감추려 했구나. 그럼 그릇은 지금 어디 있니?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "혼자 물어내려면 밤새 셈이 안 맞았겠구나. 그릇은 지금 어디 있니?",
+         "eosa": "꾸짖으려는 게 아니다. 사실대로만 말해라. 그릇은 어디 있느냐?",
+         "dosa": "금 한 줄에 도망까지? 배짱 한번 작구나. 그릇은 어디 두고 왔어?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:traveler:심방네 소미 강돌래",
+        "role_type": "npc",
+        "text": "사라봉 봉수 아래서 쉬는디 도채비들이 보자기 채로 낚아챙 가 불엇수다. 새 그릇에 술 마시켄 허멍…",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:traveler:심방네 소미 강돌래",
+        "role_type": "npc",
+        "text": "월선 삼춘한텐 말허지 맙서. 삼춘 소리가 파도보다 큰 거 들어 봐수게?",
+        "emotion": "humorous",
+        "reaction": {
+         "anim": "nod"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숨긴다고 내일이 안 오지는 않아. 먼저 그릇부터 되찾고, 말은 같이 하자.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "숨긴다고 내일이 안 오지는 않아. 먼저 그릇부터 되찾고, 말은 같이 하자.",
+         "eosa": "숨긴다고 내일이 안 오지는 않아. 먼저 그릇부터 되찾고, 말은 같이 하자.",
+         "dosa": "숨긴다고 내일이 안 오지는 않아. 먼저 그릇부터 되찾고, 말은 같이 하자."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_BEACON_JEJUSARABONGBONGSU",
+     "action": "battle",
+     "who": "enemy:en_jeju_dochaebi",
+     "text": "사라봉 봉수 아래에서 제기를 술잔 삼으려는 도채비들을 쫓아낸다.",
+     "scene_desc": "해 저무는 사라봉 봉수대 아래. 푸른 불 몇 점이 낭그릇을 가운데 두고 빙빙 돈다.",
+     "waves": [
+      [
+       "en_jeju_dochaebi",
+       "en_jeju_dochaebi"
+      ],
+      [
+       "en_jeju_dochaebi",
+       "en_dokkaebi_small_blue"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_jeju_dochaebi",
+        "role_type": "boss",
+        "text": "이야, 그릇 곱다! 오늘은 이걸로 한 잔, 내일도 한 잔!",
+        "emotion": "humorous"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_jeju_dochaebi",
+        "role_type": "boss",
+        "text": "알았저, 알았저. 할망 밥그릇인 줄은 몰라서. 할망은 우리도 무섭주게.",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불빛이 자꾸 갈라져 손에 안 잡히네. 숨 좀 고르고 다시 올라가자.",
+        "emotion": "sad",
+        "hero_variants": {
+         "merchant": "불빛이 자꾸 갈라져 손에 안 잡히네. 숨 좀 고르고 다시 올라가자.",
+         "eosa": "불빛이 자꾸 갈라져 손에 안 잡히네. 숨 좀 고르고 다시 올라가자.",
+         "dosa": "불빛이 자꾸 갈라져 손에 안 잡히네. 숨 좀 고르고 다시 올라가자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_BEACON_JEJUSARABONGBONGSU",
+     "action": "minigame",
+     "who": "npc:traveler:심방네 소미 강돌래",
+     "text": "갈라진 낭그릇의 결을 맞춰 아교로 붙일 자리를 잡는다.",
+     "scene_desc": "봉수대 돌단 위에 펼친 보자기. 돌래가 떨리는 손으로 그릇 두 쪽을 받쳐 든다.",
+     "minigame": "mg_pottery_shard",
+     "minigame_dialogue": {
+      "on_success": [
+       {
+        "who": "npc:traveler:심방네 소미 강돌래",
+        "role_type": "npc",
+        "text": "붙었저! 금이 나이테 사이로 숨어 부난 코를 박아야 보이켜!",
+        "emotion": "warm",
+        "reaction": {
+         "anim": "gasp"
+        }
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:traveler:심방네 소미 강돌래",
+        "role_type": "npc",
+        "text": "아이고, 반 푼이 어긋났수다. 아교 굳기 전에 다시 마씸.",
+        "emotion": "surprised"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_BEACON_JEJUSARABONGBONGSU",
+      "cast": [
+       "hero",
+       "npc:traveler:심방네 소미 강돌래"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:심방네 소미 강돌래",
+        "role_type": "npc",
+        "text": "결을 거꾸로 붙이면 물 한 방울에도 벌어진댄 헙디다. 삼춘, 천천히 맞춰 줍서.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_BEACON_JEJUSARABONGBONGSU",
+     "action": "choice",
+     "who": "npc:fisher:해녀 상군 고월선",
+     "text": "올라온 고월선 앞에서 금 간 제기를 어떻게 올릴지 정한다.",
+     "scene_desc": "봉수대에 횃불이 켜지고, 고월선이 숨을 몰아쉬며 올라와 그릇의 금을 엄지로 쓸어 본다.",
+     "choices": [
+      {
+       "id": "gong_lacquer",
+       "text": "〔공 지식 1〕 옻을 덧발라 금을 메우고, 앞으로 제기를 볕에 바로 말리지 않는 법을 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_jj1_gong",
+         "fl_jj1_1"
+        ],
+        "reputation": 20,
+        "note": "금 간 자리를 옻으로 메우고 말리는 법을 일러 주었다. 월선이 그물 손질에 쓰던 옻을 나눠 주었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 30
+        },
+        "give": {
+         "mat_lacquer": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 1
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "ye_song",
+       "text": "〔예 지식 1〕 옛 영등 소리 한 가락을 청해 받아 적으며, 금 간 사연도 노래 끝에 붙여 두자고 한다",
+       "effects": {
+        "flag": [
+         "fl_jj1_ye",
+         "fl_jj1_1"
+        ],
+        "reputation": 20,
+        "note": "월선의 영등 소리를 받아 적었다. 마지막에 돌래와 금 간 낭그릇 대목이 붙었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 30
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 1
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "jabi_together",
+       "text": "돌래와 나란히 서서, 혼내시려거든 제가 끝난 뒤에 해 달라고 청한다",
+       "effects": {
+        "flag": [
+         "fl_jj1_jabi",
+         "fl_jj1_1"
+        ],
+        "reputation": 25,
+        "note": "돌래의 곁에 서 주었다. 월선은 굿이 끝나면 혼내겠다더니 떡부터 쥐여 주었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "food_honey": 1
+        }
+       }
+      },
+      {
+       "id": "wonchik_confess",
+       "text": "돌래가 할망 앞에서 제 입으로 사연을 고하게 한 뒤 그릇을 올리자고 한다",
+       "effects": {
+        "flag": [
+         "fl_jj1_wonchik",
+         "fl_jj1_1"
+        ],
+        "reputation": 25,
+        "note": "돌래가 굿 첫머리에 금 간 사연을 직접 고했다. 심방이 고개를 끄덕였다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "yu": 20
+        }
+       }
+      },
+      {
+       "id": "plain",
+       "text": "금은 그대로 두고 그릇을 올리자고 한다",
+       "effects": {
+        "flag": [
+         "fl_jj1_1"
+        ],
+        "reputation": 20,
+        "note": "금 간 낭그릇에 메를 올렸다. 할망은 밥이 따뜻한지만 보신다는 것이 월선의 말이었다."
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_BEACON_JEJUSARABONGBONGSU",
+      "cast": [
+       "hero",
+       "npc:fisher:해녀 상군 고월선",
+       "npc:traveler:심방네 소미 강돌래"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:해녀 상군 고월선",
+        "role_type": "npc",
+        "text": "…금 가신게. 돌래야, 이게 무신 일이고?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:심방네 소미 강돌래",
+        "role_type": "npc",
+        "text": "제가 마씸. 닦당 그랬수다. 무서완 숨었수다.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "아이 말이 맞습니다. 남은 건 이 그릇을 내일 어떻게 올릴지예요.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "아이 말이 맞습니다. 남은 건 이 그릇을 내일 어떻게 올릴지예요.",
+         "eosa": "아이 말이 맞습니다. 남은 건 이 그릇을 내일 어떻게 올릴지예요.",
+         "dosa": "아이 말이 맞습니다. 남은 건 이 그릇을 내일 어떻게 올릴지예요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "월선이 사라봉까지 뒤져 낭그릇을 찾았고, 영등굿은 한나절 늦게 시작됐다."
+   },
+   "codex": "영등신을 모시는 굿은 해녀와 뱃사람이 바다의 무사를 비는 제주의 오랜 의례다. 그 상에 오르는 나무 제기에는 여러 대의 손때가 묻어 있다.",
+   "reward": {
+    "item": "eq_her_n008",
+    "knowledge_xp": {
+     "ye": 20,
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

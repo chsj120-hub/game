@@ -1,0 +1,338 @@
+{
+ "events": [
+  {
+   "id": "ev_her_078",
+   "name": "누가 적은 한 장",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_11",
+    "req_flag": "fl_m11a_2"
+   },
+   "stages": [
+    {
+     "node": "ND_11_CITY_HWANGJUMOK",
+     "action": "talk",
+     "who": "npc:merchant:황주 객주 변 행수",
+     "text": "덕보의 장부를 샀다며 빚을 독촉하는 객주를 만난다.",
+     "scene_desc": "의주로 큰길가 객줏집. 덕보가 마당에 무릎을 꿇었고, 행수는 종이 한 장을 부채처럼 흔든다.",
+     "dialogue": {
+      "bg": "ND_11_CITY_HWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:merchant:황주 객주 변 행수",
+       "npc:traveler:먹중 덕보"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:황주 객주 변 행수",
+        "role_type": "npc",
+        "text": "좁쌀 두 되씩이 열두 해면 이자가 붙어 쌀 서른 섬이우. 여기 수결까지 있지 않소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:먹중 덕보",
+        "role_type": "npc",
+        "text": "그런 종이 쓴 일 없시다! 스승은 글을 절반밖에 몰랐어!",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:traveler:먹중 덕보",
+        "role_type": "npc",
+        "text": "떠난 집 찾아다니는 걸 저치가 따라다니며 묻더니…",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_m11a_a"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:traveler:먹중 덕보",
+        "role_type": "npc",
+        "text": "큰 판 벌인다는 소문을 듣고 저치가 찾아왔수…",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_m11a_b"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 종이를 가까이서 볼 수 있겠습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빚을 사셨으면 산 값과 판 사람이 있을 터. 누구에게 얼마에 샀습니까?",
+         "eosa": "수결이 있다 하여 다 문서는 아니오. 내놓아 보시오.",
+         "dosa": "열두 해 묵은 종이치고 때깔이 참 곱구려. 비결 좀 압시다."
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:merchant:황주 객주 변 행수",
+        "role_type": "npc",
+        "text": "보는 건 공짜지. 가져가면 도적이고.",
+        "emotion": "neutral",
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_CITY_HWANGJUMOK",
+     "action": "battle",
+     "who": "enemy:en_city_pickpocket_boss",
+     "text": "종이를 견주러 가는 길에 객주의 일꾼들이 장부를 빼앗으려 든다.",
+     "scene_desc": "월파루 아래 골목. 지게 작대기를 든 사내들이 앞뒤를 막는다.",
+     "waves": [
+      [
+       "en_bandit_axe",
+       "en_city_pickpocket"
+      ],
+      [
+       "en_city_pickpocket_boss"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:traveler:먹중 덕보",
+        "role_type": "npc",
+        "text": "먹중 발길질 맛 좀 봐라! …아이고 내 발!",
+        "emotion": "humorous"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_city_pickpocket_boss",
+        "role_type": "boss",
+        "text": "품삯도 안 받았는데 이 고생을 왜 해…",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "골목이 좁아 둘러싸였어. 큰길로 끌어내고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장부부터 품에 넣고, 큰길 사람들 눈 있는 데서 다시.",
+         "eosa": "뒤를 막혔소. 벽을 등지고 다시 맞서겠소.",
+         "dosa": "뒤에도 눈이 있어야겠구려. 덕보 눈을 빌려 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_11_CITY_HWANGJUMOK",
+      "cast": [
+       "hero",
+       "enemy:en_city_pickpocket_boss"
+      ],
+      "lines": [
+       {
+        "who": "enemy:en_city_pickpocket_boss",
+        "role_type": "boss",
+        "text": "행수 어른이 그 누런 책을 좀 보자신다. 오래 보자신다.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_CITY_HWANGJUMOK",
+     "action": "minigame",
+     "who": "npc:traveler:월파루 필사꾼 문 생원",
+     "text": "필사꾼과 함께 두 종이의 글씨와 앞뒤 말을 심문하듯 가려낸다.",
+     "scene_desc": "누각 마루에 장부와 문서를 나란히 편다.",
+     "minigame": "mg_amhaeng_trial",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어긋난 곳을 하나씩 짚어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "먹 값, 종이 값, 날짜. 장사는 셋 중 하나에서 들통납니다.",
+         "eosa": "행수께 묻겠으니 앞뒤가 맞게 답하시오.",
+         "dosa": "거짓말은 다리가 짧다던데, 이 종이는 다리가 셋이오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:traveler:월파루 필사꾼 문 생원",
+        "role_type": "npc",
+        "text": "스승이 죽은 뒤에 난 종이에 스승의 수결이라. 귀신이 곡할 솜씨로군.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:황주 객주 변 행수",
+        "role_type": "npc",
+        "text": "그것 보시오. 생트집이지.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_11_CITY_HWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:traveler:월파루 필사꾼 문 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:월파루 필사꾼 문 생원",
+        "role_type": "npc",
+        "text": "장부 글씨는 ‘되’ 자를 늘 거꾸로 삐쳤네. 버릇은 열두 해가 지나도 남지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_CITY_HWANGJUMOK",
+     "action": "choice",
+     "who": "npc:traveler:먹중 덕보",
+     "text": "가짜 문서가 드러난 객주를 어찌할지 정한다.",
+     "scene_desc": "행수의 부채가 멈췄다. 골목 사람들이 담에 매달려 구경한다.",
+     "choices": [
+      {
+       "id": "law",
+       "text": "관아에 문서째 넘기게 한다",
+       "effects": {
+        "flag": [
+         "fl_m11a_law",
+         "fl_m11a_3"
+        ],
+        "reputation": 45,
+        "note": "변 행수는 옥에 갇혔다. 그에게 속아 빚을 갚던 집이 셋 더 나왔다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "work",
+       "text": "문서를 태우고, 대신 놀이판 뒷바라지를 한 해 맡게 한다",
+       "effects": {
+        "flag": [
+         "fl_m11a_work",
+         "fl_m11a_3"
+        ],
+        "reputation": 45,
+        "note": "행수는 북 가죽을 메게 되었다. 셈이 빨라 덕보보다 일을 잘했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 2〕 빈 창고의 셈을 함께 보고, 놀이 날 장을 여는 거래로 살길을 터 준다",
+       "effects": {
+        "flag": [
+         "fl_m11a_work",
+         "fl_m11a_fair",
+         "fl_m11a_3"
+        ],
+        "reputation": 55,
+        "note": "행수는 반나절을 주판 앞에 앉았다. 일어설 때는 눈빛이 달랐다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "sang": 45
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "shame",
+       "text": "골목 사람들 앞에서 제 입으로 사실을 말하게 한다",
+       "effects": {
+        "flag": [
+         "fl_m11a_work",
+         "fl_m11a_3"
+        ],
+        "reputation": 35,
+        "note": "행수가 고개를 들지 못하고 다 말했다. 구경꾼 하나가 국밥을 내밀었다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_11_CITY_HWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:merchant:황주 객주 변 행수",
+       "npc:traveler:먹중 덕보"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:황주 객주 변 행수",
+        "role_type": "npc",
+        "text": "…장사가 안 돼서 그랬수다. 창고에 빈 섬만 쌓였어.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:먹중 덕보",
+        "role_type": "npc",
+        "text": "손님, 난 때리고 싶은데 손이 떨려서 못 하갔소.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "덕보는 가짜 빚을 갚느라 탈을 잡혔다."
+   },
+   "codex": "황주는 의주로가 지나는 황해도의 큰 고을로, 사람과 물건이 많이 오갔다.",
+   "reward": {
+    "item": "rec_her_078",
+    "knowledge_xp": {
+     "sang": 20,
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

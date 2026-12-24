@@ -1,0 +1,129 @@
+{
+ "events": [
+  {
+   "id": "ev_her_224",
+   "name": "무너진 방사탑",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_17_STATION_SAMYANGCHAM",
+     "action": "talk",
+     "who": "npc:fisher:삼양 해녀 고 할망",
+     "text": "삼양 바닷가에서 조천 유배객이 며칠째 정자를 떠나지 않는다는 말을 듣는다.",
+     "scene_desc": "물질을 마친 할망이 불턱에서 손을 녹인다.",
+     "dialogue": {
+      "bg": "ND_17_STATION_SAMYANGCHAM",
+      "cast": [
+       "hero",
+       "npc:fisher:삼양 해녀 고 할망"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:삼양 해녀 고 할망",
+        "role_type": "npc",
+        "text": "조천 정자에 그 선비, 사흘째 북쪽만 보멘. 밥도 안 먹엄서.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무엇을 기다린답니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "뭍에서 올 배가 늦는 모양이군요.",
+         "eosa": "몸은 성한 것이오?",
+         "dosa": "북쪽을 그리 보면 목이 먼저 유배를 가겠소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:삼양 해녀 고 할망",
+        "role_type": "npc",
+        "text": "편지주. 심부름하는 아이가 방사탑 밑에서 울엄시난 가 봅서.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_JOCHEON",
+     "action": "talk",
+     "who": "npc:farmer:심부름하는 아이 막봉",
+     "text": "조천 방사탑 아래에서 아이에게 돌이 무너진 사연을 듣는다.",
+     "scene_desc": "검은 돌탑 꼭대기가 무너져 돌이 흩어졌다. 아이가 하나씩 주워 올린다.",
+     "effects": {
+      "flag": [
+       "fl_m17b_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "seon": 15
+      },
+      "give": {
+       "gift_arirang_flute": 1
+      },
+      "note": "아이 대신 연북정에 가서 편지 자루 일을 알리기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_JOCHEON",
+      "cast": [
+       "hero",
+       "npc:farmer:심부름하는 아이 막봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:심부름하는 아이 막봉",
+        "role_type": "npc",
+        "text": "그저께 바람에 탑이 무너졌수다. 그날 배가 뒤집혀서 편지 자루가 빠졌댄 마씸.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "선비님은 그 일을 아시느냐?",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "편지 자루가 빠진 것을 손님께 알렸느냐?",
+         "eosa": "유배객에게도, 관에도 알렸느냐?",
+         "dosa": "탑 탓을 하기 전에, 선비께 말씀은 드렸느냐?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:심부름하는 아이 막봉",
+        "role_type": "npc",
+        "text": "말 못 했수다. 탑을 다시 쌓으면 자루가 돌아올 것 같안…",
+        "emotion": "warm",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "아이는 혼자 돌을 쌓았고 선비는 빈 바다를 보았다."
+   },
+   "codex": "방사탑은 마을의 허한 쪽에 나쁜 기운을 막으려 쌓은 돌탑이다.",
+   "reward": {
+    "item": "rec_her_224",
+    "knowledge_xp": {
+     "seon": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

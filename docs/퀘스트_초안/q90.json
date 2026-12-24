@@ -1,0 +1,324 @@
+{
+ "events": [
+  {
+   "id": "ev_her_273",
+   "name": "천지까지 지고 가는 상",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h7_5"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_HYESANJINGWANBANGMANGRU",
+     "action": "talk",
+     "who": "npc:porter:제물 지게꾼 길쇠",
+     "text": "혜산진 망루 밑에서 지게를 고치는 지게꾼을 만난다.",
+     "scene_desc": "지게 위에 보자기 싼 제기가 높다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_HYESANJINGWANBANGMANGRU",
+      "cast": [
+       "hero",
+       "npc:porter:제물 지게꾼 길쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:porter:제물 지게꾼 길쇠",
+        "role_type": "npc",
+        "text": "천지 제천단까지 제물을 지고 가오. 같이 가기로 한 둘이 발을 빼서 나 혼자요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:porter:제물 지게꾼 길쇠",
+        "role_type": "npc",
+        "text": "윤도하라는 선비가 제천단 길을 아는 이라며 당신 얘기를 합데.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:porter:제물 지게꾼 길쇠",
+        "role_type": "npc",
+        "text": "마음이 흔들릴 때 가라앉혀 준 벗이라고도 합데.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_h7_calm"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "짐을 나눠 지겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "품삯은 셋 몫을 받으시오.",
+         "eosa": "하늘에 올리는 상을 혼자 지게 둘 수 없소.",
+         "dosa": "천지 구경 삼아 가 보지요."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOMB_BAEKDUSANCHEONJIJECHEONDAN",
+     "action": "talk",
+     "who": "npc:elder:혜산 제관 영감",
+     "text": "석단 밑에서 제관 영감을 만난다.",
+     "scene_desc": "천지가 거울처럼 하늘을 담았다. 바람이 차다.",
+     "dialogue": {
+      "bg": "ND_16_TOMB_BAEKDUSANCHEONJIJECHEONDAN",
+      "cast": [
+       "hero",
+       "npc:elder:혜산 제관 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:혜산 제관 영감",
+        "role_type": "npc",
+        "text": "해마다 올리던 상이 뜸해진 지 오래요. 올해는 마을에 돌림병이 지나가 다시 올리기로 했소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:혜산 제관 영감",
+        "role_type": "npc",
+        "text": "길에서 곰 발자국을 봤다지. 상 냄새를 맡았을 게요.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOMB_BAEKDUSANCHEONJIJECHEONDAN",
+     "action": "deliver",
+     "who": "npc:elder:혜산 제관 영감",
+     "text": "석단에 올릴 메 지을 쌀을 마련한다.",
+     "scene_desc": "오르는 길에 쌀자루가 젖었다.",
+     "item": "food_rice_mal",
+     "qty": 1,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "마른 쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두 겹으로 싸 왔소.",
+         "eosa": "정성을 다합시다.",
+         "dosa": "하늘도 마른 밥이 좋겠지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:porter:제물 지게꾼 길쇠",
+        "role_type": "npc",
+        "text": "살았소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TOMB_BAEKDUSANCHEONJIJECHEONDAN",
+      "cast": [
+       "hero",
+       "npc:elder:혜산 제관 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:혜산 제관 영감",
+        "role_type": "npc",
+        "text": "한 말이면 되오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOMB_BAEKDUSANCHEONJIJECHEONDAN",
+     "action": "battle",
+     "who": "enemy:en_bear",
+     "text": "제물 냄새를 맡고 올라온 곰을 쫓는다.",
+     "scene_desc": "돌무더기 뒤에서 검은 등이 솟는다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf"
+      ],
+      [
+       "en_bear"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:porter:제물 지게꾼 길쇠",
+        "role_type": "npc",
+        "text": "상을 등 뒤로! 소리를 크게 내시오!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:elder:혜산 제관 영감",
+        "role_type": "npc",
+        "text": "갔구나. 밥알 하나 안 잃었다.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "상이 엎어질 뻔했어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "제기 값이 아찔하오. 다시.",
+         "eosa": "영감을 물리고 다시.",
+         "dosa": "곰이 음복을 먼저 하려 드는구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOMB_BAEKDUSANCHEONJIJECHEONDAN",
+     "action": "choice",
+     "who": "npc:elder:혜산 제관 영감",
+     "text": "하늘에 고할 말을 정한다.",
+     "scene_desc": "상이 차려졌다. 영감의 입술이 파랗다.",
+     "choices": [
+      {
+       "id": "well",
+       "text": "마을 사람 이름을 하나씩 부르며 무사를 빌게 한다",
+       "effects": {
+        "flag": [
+         "fl_q90_done",
+         "fl_q90_names"
+        ],
+        "reputation": 95,
+        "note": "앓다 나은 이, 못 나은 이의 이름이 바람에 실렸다. 길쇠가 제 어미 이름을 두 번 불렀다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "thank",
+       "text": "살아 넘긴 것을 고맙다고만 짧게 고하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q90_done",
+         "fl_q90_thanks"
+        ],
+        "reputation": 95,
+        "note": "한마디로 끝났다. 셋은 식기 전에 메를 나눠 먹었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       }
+      },
+      {
+       "id": "promise",
+       "text": "아픈 이웃을 돌보겠다는 다짐을 고하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q90_done",
+         "fl_q90_vow"
+        ],
+        "reputation": 90,
+        "note": "내려가는 길에 영감이 앓던 집부터 들렀다. 길쇠는 그 집 장작을 팼다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 옛 예서의 틀을 살려 마을의 일을 담은 축문을 새로 짓는다",
+       "effects": {
+        "flag": [
+         "fl_q90_done",
+         "fl_q90_text"
+        ],
+        "reputation": 115,
+        "note": "영감이 떨리는 목소리로 읽었다. 읽고 난 종이를 태우니 연기가 곧게 올랐다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 80
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TOMB_BAEKDUSANCHEONJIJECHEONDAN",
+      "cast": [
+       "hero",
+       "npc:elder:혜산 제관 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:혜산 제관 영감",
+        "role_type": "npc",
+        "text": "옛 축문은 잊었소. 무어라 고하면 좋겠소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "제물은 산 중턱에서 흩어졌고 상은 오르지 못했다."
+   },
+   "codex": "백두산 천지 가에는 돌을 쌓아 하늘에 제사하던 터가 전한다.",
+   "reward": {
+    "item": "eq_her_273",
+    "knowledge_xp": {
+     "ye": 40,
+     "sa": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

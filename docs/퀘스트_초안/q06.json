@@ -1,0 +1,344 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n225",
+   "name": "두 바위 앞의 약속",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_01",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_01_STATION_MAJEONYEOK",
+     "action": "talk",
+     "who": "npc:farmer:늦둥이 아비 천 서방",
+     "text": "마전역에서 아들을 점지받고 약속을 못 지킨 아비를 만난다.",
+     "scene_desc": "사내가 아기 버선을 손에 쥐고 술을 마신다.",
+     "dialogue": {
+      "bg": "ND_01_STATION_MAJEONYEOK",
+      "cast": [
+       "hero",
+       "npc:farmer:늦둥이 아비 천 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:늦둥이 아비 천 서방",
+        "role_type": "npc",
+        "text": "장승 영감네 일을 거들었다는 그 손님이시오? 파주서 소문 들었소.",
+        "emotion": "surprised",
+        "req": {
+         "flag": "fl_m1a_done"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:늦둥이 아비 천 서방",
+        "role_type": "npc",
+        "text": "두 바위 부처님께 아이를 빌었소. 낳으면 돌계단을 놓겠다고. 아이는 났는데 돈이 없소.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "언제까지 놓겠다고 하셨습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "계단 값은 셈해 보셨습니까?",
+         "eosa": "약속을 어찌 지킬지 함께 살핍시다.",
+         "dosa": "부처님이 빚 독촉을 하십디까?"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:늦둥이 아비 천 서방",
+        "role_type": "npc",
+        "text": "아이가 열이 나오. 약속을 어겨서라고 다들…",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TOWN_PAJUMOK",
+     "action": "talk",
+     "who": "npc:monk:바위 돌보는 탁발승 일여",
+     "text": "용미리의 두 바위부처 앞에서 승려를 만난다.",
+     "scene_desc": "큰 바위 둘에 얼굴을 새겼다. 하나는 둥근 갓, 하나는 모난 갓을 썼다.",
+     "dialogue": {
+      "bg": "ND_01_TOWN_PAJUMOK",
+      "cast": [
+       "hero",
+       "npc:monk:바위 돌보는 탁발승 일여",
+       "npc:elder:불공 할머니 감 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:바위 돌보는 탁발승 일여",
+        "role_type": "npc",
+        "text": "부처님은 값을 받으러 다니지 않소. 열은 열대로 다스려야 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:불공 할머니 감 씨",
+        "role_type": "npc",
+        "text": "아이고 스님, 그래도 약속은 약속이지.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "아이부터 보고, 약속은 그다음에 셈하겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "약 값과 계단 값의 차례를 정합시다.",
+         "eosa": "두려움으로 사람을 몰아서는 안 되오.",
+         "dosa": "두 분 부처님도 아이 먼저라 하실 게요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TOWN_PAJUMOK",
+     "action": "deliver",
+     "who": "npc:monk:바위 돌보는 탁발승 일여",
+     "text": "열을 내릴 약을 달일 숯을 마련한다.",
+     "scene_desc": "승려가 바랑에서 마른 풀을 꺼낸다.",
+     "item": "mat_charcoal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "약 달일 만큼 샀습니다.",
+         "eosa": "어서 달입시다.",
+         "dosa": "부처님 앞에 숯 공양이라니."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:바위 돌보는 탁발승 일여",
+        "role_type": "npc",
+        "text": "고맙소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_TOWN_PAJUMOK",
+      "cast": [
+       "hero",
+       "npc:monk:바위 돌보는 탁발승 일여"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:바위 돌보는 탁발승 일여",
+        "role_type": "npc",
+        "text": "약초는 있는데 불이 없소. 숯 두 덩이.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TOWN_PAJUMOK",
+     "action": "minigame",
+     "who": "npc:monk:바위 돌보는 탁발승 일여",
+     "text": "불을 고르게 지켜 약을 달인다.",
+     "scene_desc": "밤새 약탕이 끓는다. 아비가 아이를 안고 서성인다.",
+     "minigame": "mg_herbal_fire",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "눈을 떼지 않겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 첩이 전부니 태울 수 없지요.",
+         "eosa": "아침까지 지키겠소.",
+         "dosa": "부처님 두 분이 번갈아 봐 주시겠지."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "새벽녘 아이가 땀을 흘리고 잠든다. 아비가 바위 아래에 이마를 대고 운다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:바위 돌보는 탁발승 일여",
+        "role_type": "npc",
+        "text": "약이 졸았소. 다시 달입시다.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_TOWN_PAJUMOK",
+      "cast": [
+       "hero",
+       "npc:monk:바위 돌보는 탁발승 일여"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:바위 돌보는 탁발승 일여",
+        "role_type": "npc",
+        "text": "졸면 탄다. 아이 숨소리를 같이 들으시오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TOWN_PAJUMOK",
+     "action": "choice",
+     "who": "npc:farmer:늦둥이 아비 천 서방",
+     "text": "바위 앞의 약속을 어떻게 지킬지 정한다.",
+     "scene_desc": "아비가 돌 하나를 들어 본다.",
+     "choices": [
+      {
+       "id": "own",
+       "text": "해마다 한 단씩 손수 놓게 한다",
+       "effects": {
+        "flag": [
+         "fl_q06_done",
+         "fl_q06_steps"
+        ],
+        "reputation": 65,
+        "note": "첫 돌은 삐뚤었다. 아이가 걷게 될 때쯤 계단은 다섯 단이 되었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "village",
+       "text": "아이를 빌었던 집들이 함께 놓게 한다",
+       "effects": {
+        "flag": [
+         "fl_q06_done",
+         "fl_q06_together"
+        ],
+        "reputation": 65,
+        "note": "하루에 스무 단이 놓였다. 감 씨 할머니가 떡을 돌렸다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "food_rice_mal": 1
+        }
+       }
+      },
+      {
+       "id": "free",
+       "text": "약속은 아이를 잘 기르는 것으로 이미 지켜지고 있다고 말한다",
+       "effects": {
+        "flag": [
+         "fl_q06_done",
+         "fl_q06_free"
+        ],
+        "reputation": 55,
+        "note": "아비는 오래 생각하다 버선을 바위 틈에 두었다. 그리고 이듬해 봄, 그냥 계단 하나를 놓았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 3〕 빌어서 얻은 것은 빚이 아니라 맡은 것이라는 뜻을 풀어 준다",
+       "effects": {
+        "flag": [
+         "fl_q06_done",
+         "fl_q06_trust"
+        ],
+        "reputation": 90,
+        "note": "감 씨 할머니가 제일 먼저 고개를 끄덕였다. ‘내 자식도 맡은 거였네.’",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "bul": 60
+        },
+        "give": {
+         "herb_seokcheong": 2
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 3
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_01_TOWN_PAJUMOK",
+      "cast": [
+       "hero",
+       "npc:farmer:늦둥이 아비 천 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:늦둥이 아비 천 서방",
+        "role_type": "npc",
+        "text": "돈은 없소. 손은 있소.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "아비는 빚을 내 계단을 놓다 집을 잃었다."
+   },
+   "codex": "파주 용미리의 마애불 둘은 바위에 몸을 새기고 머리를 따로 얹었으며, 아이를 바라며 빌었다는 이야기가 전한다.",
+   "reward": {
+    "item": "rec_her_n225",
+    "knowledge_xp": {
+     "bul": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

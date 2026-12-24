@@ -1,0 +1,332 @@
+{
+ "events": [
+  {
+   "id": "ev_her_103",
+   "name": "떠나는 날 아침",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "req_flag": "fl_m17f_1"
+   },
+   "stages": [
+    {
+     "node": "ND_17_FORT_HWABUKJIN",
+     "action": "talk",
+     "who": "npc:scholar:뭍으로 가는 사신 윤 판관",
+     "text": "화북진 포구에서 떠날 배를 두고 사신과 마주한다.",
+     "scene_desc": "성담 아래 포구. 짐꾼들이 귤 상자를 포구에 쌓고 있다.",
+     "dialogue": {
+      "bg": "ND_17_FORT_HWABUKJIN",
+      "cast": [
+       "hero",
+       "npc:scholar:뭍으로 가는 사신 윤 판관",
+       "npc:fisher:사신선 선장 강 도사공",
+       "npc:shaman:해신당 문 심방"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:뭍으로 가는 사신 윤 판관",
+        "role_type": "npc",
+        "text": "귤 진상이 늦으면 목사도 나도 문책이오. 배는 탈 없는가?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:사신선 선장 강 도사공",
+        "role_type": "npc",
+        "text": "밑널이 삭았습니다. 숨길 생각도 했습니다.",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_m17f_tell"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:사신선 선장 강 도사공",
+        "role_type": "npc",
+        "text": "밤새 덧댔으나 아직 물에 띄워 보지 못했습니다.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m17f_fix"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:shaman:해신당 문 심방",
+        "role_type": "npc",
+        "text": "오늘은 손 있는 날이우다. 하루 미룹서.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m17f_delay"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "사람이 먼저입니다. 물에 띄워 새는 곳부터 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "배가 가라앉으면 귤도 값이 없습니다.",
+         "eosa": "확인 없이 띄우는 것은 소임을 저버리는 일이오.",
+         "dosa": "귤이 헤엄을 배웠다면 모를까, 배부터 봅시다."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_FORT_HWABUKJIN",
+     "action": "minigame",
+     "who": "npc:fisher:선장의 딸 별이",
+     "text": "물이 새는 틈을 찾아 막는다.",
+     "scene_desc": "배가 물에 내려진다. 바닥에 검은 얼룩이 번진다.",
+     "minigame": "mg_salvage",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "물속에 손을 넣어 틈을 찾겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 틈이 짐 전부입니다. 꼼꼼히 가지요.",
+         "eosa": "남은 틈이 없는지 살피겠소.",
+         "dosa": "용왕님 손가락 구멍인가 보오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:fisher:사신선 선장 강 도사공",
+        "role_type": "npc",
+        "text": "멎었다. 이제 뱃놈 낯이 서겠소.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:선장의 딸 별이",
+        "role_type": "npc",
+        "text": "아직 샘수다!",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_FORT_HWABUKJIN",
+      "cast": [
+       "hero",
+       "npc:fisher:선장의 딸 별이"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:선장의 딸 별이",
+        "role_type": "npc",
+        "text": "저기! 저기서 솟구쳠수다!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_FORT_HWABUKJIN",
+     "action": "battle",
+     "who": "enemy:en_pirate",
+     "text": "출항을 늦춘 틈에 귤 짐을 노린 해적이 포구로 든다.",
+     "scene_desc": "낯선 거룻배 셋이 새벽 안개를 가른다.",
+     "waves": [
+      [
+       "en_pirate",
+       "en_pirate_harpoon"
+      ],
+      [
+       "en_pirate_captain",
+       "en_pirate"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:fisher:사신선 선장 강 도사공",
+        "role_type": "npc",
+        "text": "내 배에 손대지 마라!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:scholar:뭍으로 가는 사신 윤 판관",
+        "role_type": "npc",
+        "text": "…선장 배를 늦게 띄운 것이 천운이었군.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "갑판이 젖어 밀렸어. 성담을 등지고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "짐을 성 안으로 옮기고 다시.",
+         "eosa": "사람들을 진 안에 들이고 다시 맞서겠소.",
+         "dosa": "귤맛을 아는 도적이구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_FORT_HWABUKJIN",
+      "cast": [
+       "hero",
+       "npc:scholar:뭍으로 가는 사신 윤 판관"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:뭍으로 가는 사신 윤 판관",
+        "role_type": "npc",
+        "text": "진군을 불러라!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_FORT_HWABUKJIN",
+     "action": "choice",
+     "who": "npc:scholar:뭍으로 가는 사신 윤 판관",
+     "text": "삭은 배로 떠나려던 일과 떠나는 배를 어찌할지 정한다.",
+     "scene_desc": "별이가 새 부적을 들고 서 있다.",
+     "choices": [
+      {
+       "id": "merit",
+       "text": "공으로 죄를 덮어 배 고치는 삯을 내려 달라 청한다",
+       "effects": {
+        "flag": [
+         "fl_m17f_done",
+         "fl_m17f_merit"
+        ],
+        "reputation": 65,
+        "note": "판관이 귤 한 상자 값을 장부에서 옮겨 적었다. 별이가 부적을 직접 붙였다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       }
+      },
+      {
+       "id": "rule",
+       "text": "배마다 떠나기 전에 두 사람이 살피고 적게 하는 법을 청한다",
+       "effects": {
+        "flag": [
+         "fl_m17f_done",
+         "fl_m17f_rule"
+        ],
+        "reputation": 65,
+        "note": "화북진 문 옆에 점검판이 걸렸다. 부적은 그 아래 붙었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 2〕 삭은 널을 통째로 갈 방법을 목수에게 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_m17f_done",
+         "fl_m17f_rebuild"
+        ],
+        "reputation": 75,
+        "note": "한 달 뒤 그 배는 새 배처럼 떴다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 55
+        },
+        "give": {
+         "mat_wood": 4
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "own",
+       "text": "판단은 판관에게 맡기고 별이의 혼수나 챙기라 이른다",
+       "effects": {
+        "flag": [
+         "fl_m17f_done"
+        ],
+        "reputation": 45,
+        "note": "벌은 가벼웠다. 별이는 혼수 대신 새 돛을 먼저 샀다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_FORT_HWABUKJIN",
+      "cast": [
+       "hero",
+       "npc:scholar:뭍으로 가는 사신 윤 판관"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:뭍으로 가는 사신 윤 판관",
+        "role_type": "npc",
+        "text": "삭은 줄 알면서 떠날 날까지 받아 둔 것은 죄요. 끝에 지킨 것은 공이고.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "배는 돌아오지 않았다."
+   },
+   "codex": "화북진은 제주성 가까운 포구를 지키던 진으로, 뭍을 오가는 배가 드나들었다.",
+   "reward": {
+    "item": "rec_her_103",
+    "knowledge_xp": {
+     "seon": 15,
+     "gong": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

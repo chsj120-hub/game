@@ -1,0 +1,347 @@
+{
+ "events": [
+  {
+   "id": "ev_her_038",
+   "name": "세 가마에 내린 비",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_03",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_03_CITY_CHEOLWONDOHOBU",
+     "action": "talk",
+     "who": "npc:farmer:마른 논 임자 천 노인",
+     "text": "철원에서 논바닥이 갈라진 노인을 만난다.",
+     "scene_desc": "논둑에 앉은 노인이 마른 흙덩이를 손에서 부순다.",
+     "dialogue": {
+      "bg": "ND_03_CITY_CHEOLWONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:farmer:마른 논 임자 천 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:마른 논 임자 천 노인",
+        "role_type": "npc",
+        "text": "삼부연 용한테 빌어야 하는디, 올해는 누가 제물을 지고 올라갈 젊은이가 없드래요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:마른 논 임자 천 노인",
+        "role_type": "npc",
+        "text": "콩밭 순개네 일 거들던 양반이구먼. 미륵은 김을 매도 비는 못 매오.",
+        "emotion": "humorous",
+        "req": {
+         "flag": "fl_s03_done"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "제가 지고 올라가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "제물 값과 품을 함께 셈해 보지요.",
+         "eosa": "가뭄이면 고을이 나서야 하오.",
+         "dosa": "용이 짐꾼까지 가려 받습니까?"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:마른 논 임자 천 노인",
+        "role_type": "npc",
+        "text": "당골네가 위에서 기다리오. 성깔이 있으니 말 조심하고.",
+        "emotion": "neutral",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_SCENIC_CHEOLWONSAMBUYEON",
+     "action": "talk",
+     "who": "npc:shaman:용추골 당골 물레댁",
+     "text": "세 가마솥 같은 못 앞에서 당골을 만난다.",
+     "scene_desc": "폭포가 세 번 꺾이며 떨어진다. 물은 줄어 바위가 허옇게 드러났다.",
+     "dialogue": {
+      "bg": "ND_03_SCENIC_CHEOLWONSAMBUYEON",
+      "cast": [
+       "hero",
+       "npc:shaman:용추골 당골 물레댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:용추골 당골 물레댁",
+        "role_type": "npc",
+        "text": "옛날에 이무기 셋이 여기서 용 됐다고들 해. 못이 세 개라 삼부연이여.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:shaman:용추골 당골 물레댁",
+        "role_type": "npc",
+        "text": "헌데 요 며칠 밤마다 뭔 것이 제상을 뒤엎어. 용은 아녀. 용은 떡을 안 흘려.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "오늘 밤 제상 곁을 지키겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "떡 흘린 자국부터 따라가 봅시다.",
+         "eosa": "제사를 어지럽히는 것은 막겠소.",
+         "dosa": "용보다 식탐 많은 놈이구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_SCENIC_CHEOLWONSAMBUYEON",
+     "action": "battle",
+     "who": "enemy:en_boar_herd",
+     "text": "물 찾아 내려와 제상을 뒤지는 멧돼지를 몰아낸다.",
+     "scene_desc": "덤불이 우지끈 눌리고 주둥이들이 제상으로 온다.",
+     "waves": [
+      [
+       "en_boar_herd"
+      ],
+      [
+       "en_boar_red",
+       "en_boar_herd"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:shaman:용추골 당골 물레댁",
+        "role_type": "npc",
+        "text": "떡 내놔라, 이놈들!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:shaman:용추골 당골 물레댁",
+        "role_type": "npc",
+        "text": "저것들도 목이 말라 그랬지. 물 한 함지 떠 놓고 갈란다.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "미끄러운 바위였어. 마른 데로 끌어내고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "제물부터 높이 올리고 다시.",
+         "eosa": "노인들 쪽을 막고 다시.",
+         "dosa": "물가 싸움은 다리가 먼저 지치오. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_SCENIC_CHEOLWONSAMBUYEON",
+      "cast": [
+       "hero",
+       "npc:shaman:용추골 당골 물레댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:용추골 당골 물레댁",
+        "role_type": "npc",
+        "text": "저, 저놈들이 용왕 상을!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_SCENIC_CHEOLWONSAMBUYEON",
+     "action": "minigame",
+     "who": "npc:shaman:용추골 당골 물레댁",
+     "text": "당골이 일러 주는 차례대로 제상을 다시 차린다.",
+     "scene_desc": "흩어진 그릇을 물에 헹궈 바위에 올린다.",
+     "minigame": "mg_jesa_table",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "일러 주는 대로 놓겠소.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "남은 것으로도 모양은 납니다.",
+         "eosa": "예를 다해 놓겠소.",
+         "dosa": "흘린 떡은 빼고 놓읍시다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "새벽에 물안개가 두껍게 오르더니, 한낮에 굵은 빗방울이 바위를 친다. 당골은 하늘을 보지 않고 노인의 얼굴을 본다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:shaman:용추골 당골 물레댁",
+        "role_type": "npc",
+        "text": "거꾸로 놨어. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_SCENIC_CHEOLWONSAMBUYEON",
+      "cast": [
+       "hero",
+       "npc:shaman:용추골 당골 물레댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:용추골 당골 물레댁",
+        "role_type": "npc",
+        "text": "맨 앞은 맑은 물이여. 가문 땅에서 물 한 그릇이 제일 큰 것이여.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_SCENIC_CHEOLWONSAMBUYEON",
+     "action": "choice",
+     "who": "npc:farmer:마른 논 임자 천 노인",
+     "text": "비 온 뒤의 물을 어찌 나눌지 정한다.",
+     "scene_desc": "노인이 빗속에 서서 삿갓을 벗는다. 아랫논 사람들이 올라온다.",
+     "choices": [
+      {
+       "id": "turn",
+       "text": "날을 정해 윗논 아랫논이 번갈아 물꼬를 트게 한다",
+       "effects": {
+        "flag": [
+         "fl_q15_1",
+         "fl_q15_turn"
+        ],
+        "reputation": 45,
+        "note": "첫날 밤 누가 몰래 물꼬를 텄다가 온 동네에 들켰다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "low",
+       "text": "가장 마른 아랫논부터 먼저 대게 한다",
+       "effects": {
+        "flag": [
+         "fl_q15_1",
+         "fl_q15_low"
+        ],
+        "reputation": 45,
+        "note": "윗논 임자가 투덜대며 삽을 들고 내려와 물길을 내 주었다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "pond",
+       "text": "빗물을 가둘 작은 둠벙을 함께 판다",
+       "effects": {
+        "flag": [
+         "fl_q15_1",
+         "fl_q15_pond"
+        ],
+        "reputation": 45,
+        "note": "천 노인이 첫 삽을 뜨고 둘째 삽에서 허리를 잡았다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 3〕 모내기 때를 늦추고 마른 땅에 견디는 곡식을 섞게 한다",
+       "effects": {
+        "flag": [
+         "fl_q15_1",
+         "fl_q15_crop"
+        ],
+        "reputation": 60,
+        "note": "그해 조와 메밀이 논둑까지 올라왔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 50
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 3
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_03_SCENIC_CHEOLWONSAMBUYEON",
+      "cast": [
+       "hero",
+       "npc:farmer:마른 논 임자 천 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:마른 논 임자 천 노인",
+        "role_type": "npc",
+        "text": "비는 왔는디, 물길은 윗논부터 차오. 아랫논은 또 굶겠지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "비를 기다리던 논이 그대로 말라붙었다."
+   },
+   "codex": "철원 삼부연은 세 못이 가마솥을 닮았다 하여 붙은 이름이며, 이무기가 용이 되어 올랐다는 이야기가 전한다.",
+   "reward": {
+    "item": "rec_her_038",
+    "knowledge_xp": {
+     "nong": 30,
+     "seon": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

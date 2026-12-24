@@ -1,0 +1,323 @@
+{
+ "events": [
+  {
+   "id": "ev_her_031",
+   "name": "물에 빠진 벽돌",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_02_TOWN_YANGPYEONG",
+     "action": "talk",
+     "who": "npc:fisher:남한강 사공 노 도사공",
+     "text": "양평 나루에서 짐배가 여울에 걸렸다는 사공을 만난다.",
+     "scene_desc": "사공이 젖은 바지를 걷고 앉아 담뱃대를 두드린다.",
+     "dialogue": {
+      "bg": "ND_02_TOWN_YANGPYEONG",
+      "cast": [
+       "hero",
+       "npc:fisher:남한강 사공 노 도사공"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:남한강 사공 노 도사공",
+        "role_type": "npc",
+        "text": "절을 코앞에 둔 여울에서 탑 고칠 벽돌 반을 쏟았지유. 화주 스님이 사 년 모은 시주인데.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어느 여울입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "벽돌 값과 뱃삯의 책임은 어떻게 정했습니까?",
+         "eosa": "사람은 다치지 않았소?",
+         "dosa": "강 용왕도 시주를 하셨구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:남한강 사공 노 도사공",
+        "role_type": "npc",
+        "text": "용왕이 아니라 내 욕심이었지유. 한 번에 다 실었으니.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_SINREUKSA",
+     "action": "talk",
+     "who": "npc:monk:신륵사 화주승 법준",
+     "text": "신륵사에서 벽돌을 기다리는 스님을 만난다.",
+     "scene_desc": "강가 바위 위 정자 아래로 물이 빠르게 돈다.",
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_SINREUKSA",
+      "cast": [
+       "hero",
+       "npc:monk:신륵사 화주승 법준"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:신륵사 화주승 법준",
+        "role_type": "npc",
+        "text": "사공을 원망할 마음은 벌써 강에 버렸소. 다시 건질 마음은 안 버렸고.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "물이 줄기 전에 건져 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "건지는 품과 새로 굽는 값을 견주어야지요.",
+         "eosa": "위험한 곳에는 사람을 함부로 넣지 않겠소.",
+         "dosa": "스님 마음이 강보다 깊소."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_SINREUKSA",
+     "action": "deliver",
+     "who": "npc:fisher:남한강 사공 노 도사공",
+     "text": "건진 벽돌을 끌어올릴 새끼줄을 마련한다.",
+     "scene_desc": "사공이 삿대로 물속을 짚어 본다.",
+     "item": "mat_straw_rope",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "새끼줄을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "질긴 것으로 골랐습니다.",
+         "eosa": "몸에도 하나 묶고 드시오.",
+         "dosa": "벽돌 낚시를 다 해 보는구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:fisher:남한강 사공 노 도사공",
+        "role_type": "npc",
+        "text": "이번엔 욕심 안 부리겠구먼유.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_SINREUKSA",
+      "cast": [
+       "hero",
+       "npc:fisher:남한강 사공 노 도사공"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:남한강 사공 노 도사공",
+        "role_type": "npc",
+        "text": "망태를 엮어 내려야지유. 새끼줄 석 타래.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_SINREUKSA",
+     "action": "minigame",
+     "who": "npc:fisher:남한강 사공 노 도사공",
+     "text": "여울 바닥을 더듬어 벽돌을 건진다.",
+     "scene_desc": "흐린 물 밑에 네모난 그림자들이 겹쳐 있다.",
+     "minigame": "mg_salvage",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차근차근 건지겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "성한 것부터 건져야 값이 남지요.",
+         "eosa": "무리하지 않겠소.",
+         "dosa": "벽돌이 고기보다 안 도망가 다행이오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "해 질 녘까지 건진 벽돌을 마당에 말린다. 반은 모서리가 나갔고, 몇 장에는 시주한 이의 이름이 긁혀 있다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:남한강 사공 노 도사공",
+        "role_type": "npc",
+        "text": "망태가 빠졌어유. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_SINREUKSA",
+      "cast": [
+       "hero",
+       "npc:fisher:남한강 사공 노 도사공"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:남한강 사공 노 도사공",
+        "role_type": "npc",
+        "text": "물살을 등지면 떠밀려유. 비스듬히.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_SINREUKSA",
+     "action": "choice",
+     "who": "npc:monk:신륵사 화주승 법준",
+     "text": "모서리 깨진 벽돌과 사공의 책임을 정한다.",
+     "scene_desc": "사공이 뱃삯 주머니를 스님 앞에 내민다.",
+     "choices": [
+      {
+       "id": "forgive",
+       "text": "뱃삯을 돌려주고 모자란 벽돌은 다시 시주를 모은다",
+       "effects": {
+        "flag": [
+         "fl_q11_1",
+         "fl_q11_forgive"
+        ],
+        "reputation": 60,
+        "note": "사공은 돈을 도로 넣지 못하고 한참 서 있었다. 이튿날 빈 배를 대고 기다렸다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "work",
+       "text": "뱃삯 대신 사공이 남은 벽돌을 그냥 실어 나르게 한다",
+       "effects": {
+        "flag": [
+         "fl_q11_1",
+         "fl_q11_labor"
+        ],
+        "reputation": 60,
+        "note": "세 번에 나눠 실었다. 사공은 배가 반이 차면 더는 안 받았다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "keep",
+       "text": "깨진 벽돌도 이름이 있으니 안쪽 채움으로 쓰게 한다",
+       "effects": {
+        "flag": [
+         "fl_q11_1",
+         "fl_q11_fill"
+        ],
+        "reputation": 60,
+        "note": "긁힌 이름들은 채움으로 쓸 몫으로 따로 모아 두었다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 3〕 짐 실을 때 한도를 정하고 손해를 나누는 물길 약속을 세워 준다",
+       "effects": {
+        "flag": [
+         "fl_q11_1",
+         "fl_q11_pact"
+        ],
+        "reputation": 80,
+        "note": "나루 사공들이 약속을 판자에 적어 걸었다. 첫 줄은 ‘배 옆에 금을 긋는다’였다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sang": 60
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_SINREUKSA",
+      "cast": [
+       "hero",
+       "npc:fisher:남한강 사공 노 도사공",
+       "npc:monk:신륵사 화주승 법준"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:남한강 사공 노 도사공",
+        "role_type": "npc",
+        "text": "이거라도 받으셔유. 겨울 날 돈이지만.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:신륵사 화주승 법준",
+        "role_type": "npc",
+        "text": "이걸 받으면 당신 겨울이 비오.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "벽돌은 강바닥에 묻혔고 탑 수리는 미뤄졌다."
+   },
+   "codex": "여주 신륵사는 남한강 가에 자리해 물길로 오가던 이들이 들르던 절이다.",
+   "reward": {
+    "item": "rec_her_031",
+    "knowledge_xp": {
+     "bul": 20,
+     "sang": 30
+    }
+   }
+  }
+ ],
+ "notes": []
+}

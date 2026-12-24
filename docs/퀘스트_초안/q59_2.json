@@ -1,0 +1,416 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n274",
+   "name": "안에서 거는 문",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_11",
+    "req_flag": "fl_q59_1"
+   },
+   "stages": [
+    {
+     "node": "ND_11_CITY_HWANGJUMOK",
+     "action": "talk",
+     "who": "npc:artisan:대장장이 덕구",
+     "text": "황주 저자에서 긴 쇠막대를 끌고 가는 대장장이를 만난다.",
+     "scene_desc": "쇠막대 끝이 땅을 긁어 길에 줄이 생긴다.",
+     "dialogue": {
+      "bg": "ND_11_CITY_HWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:artisan:대장장이 덕구"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:대장장이 덕구",
+        "role_type": "npc",
+        "text": "정방산성 성문 빗장을 새로 치러 가디. 옛 빗장이 부러졌단 말이오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:대장장이 덕구",
+        "role_type": "npc",
+        "text": "월파루에 벼루 두고 온 양반 아니오? 우리 아이가 거기서 이름자를 배웠시다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q59_lou"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:대장장이 덕구",
+        "role_type": "npc",
+        "text": "삼월 할멈이 당신 얘기를 하두만. 벼루를 안고 자더라오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q59_keep"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:artisan:대장장이 덕구",
+        "role_type": "npc",
+        "text": "만길이가 먹을 갈고 있더구만. 당신 짓이디?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q59_boat"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:artisan:대장장이 덕구",
+        "role_type": "npc",
+        "text": "월파루 벼루에 새 글귀 새겼다는 그이구만. 쇠에도 새겨 줄라우?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q59_verse"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "산성까지 함께 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빗장 삯은 누가 냅니까?",
+         "eosa": "성문은 소홀히 할 것이 아니오.",
+         "dosa": "그 쇠, 혼자 걷는 것 같소."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_FORT_JEONGBANGSANSEONG",
+     "action": "talk",
+     "who": "npc:soldier:문지기 장덕",
+     "text": "정방산성 성문에서 문지기를 만난다.",
+     "scene_desc": "부러진 빗장이 문 안쪽에 비스듬히 걸려 있다.",
+     "dialogue": {
+      "bg": "ND_11_FORT_JEONGBANGSANSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:문지기 장덕"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:문지기 장덕",
+        "role_type": "npc",
+        "text": "난리 때 이 문 지키던 사람들은 안에서 빗장 걸고 밖에 남은 식구를 걱정했다 전합니다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:문지기 장덕",
+        "role_type": "npc",
+        "text": "요샌 산적패가 밤마다 문을 두드리디. 빗장 없이 사흘을 버텼시다.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "새 빗장이 걸릴 때까지 지키겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "문 값보다 사람 값이 크지요.",
+         "eosa": "지키는 이를 홀로 두지 않겠소.",
+         "dosa": "손님치고 문 두드리는 버릇이 고약하오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_FORT_JEONGBANGSANSEONG",
+     "action": "deliver",
+     "who": "npc:artisan:대장장이 덕구",
+     "text": "빗장을 벼릴 쇠를 마련한다.",
+     "scene_desc": "덕구가 가져온 쇠는 한 자가 모자란다.",
+     "item": "mat_iron",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쇠를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "녹 없는 것으로 골랐소.",
+         "eosa": "단단히 벼려 주시오.",
+         "dosa": "이 쇠는 문이 될 팔자요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:대장장이 덕구",
+        "role_type": "npc",
+        "text": "불 지펴라!",
+        "emotion": "determined"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_11_FORT_JEONGBANGSANSEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:대장장이 덕구"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:대장장이 덕구",
+        "role_type": "npc",
+        "text": "쇠 두 덩이만 더.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_FORT_JEONGBANGSANSEONG",
+     "action": "battle",
+     "who": "enemy:en_majeok",
+     "text": "빗장을 벼리는 밤 산적패를 막는다.",
+     "scene_desc": "모루 소리를 듣고 횃불 여럿이 올라온다.",
+     "waves": [
+      [
+       "en_bandit_axe",
+       "en_bandit"
+      ],
+      [
+       "en_majeok",
+       "en_bandit_veteran"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:문지기 장덕",
+        "role_type": "npc",
+        "text": "문은 내가 붙잡을 테니 앞을 막아 주시라!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:artisan:대장장이 덕구",
+        "role_type": "npc",
+        "text": "갔다. 모루는 식었고, 다시 달궈야갔어.",
+        "emotion": "neutral"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "문이 밀렸어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빗장 값도 못 건질 뻔했소. 다시.",
+         "eosa": "문지기를 뒤에 두고 다시.",
+         "dosa": "손님이 많아 차가 모자랐구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_FORT_JEONGBANGSANSEONG",
+     "action": "minigame",
+     "who": "npc:artisan:대장장이 덕구",
+     "text": "달군 쇠를 두드려 빗장을 벼린다.",
+     "scene_desc": "쇠가 붉게 익었다.",
+     "minigame": "mg_forge",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "메를 잡겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 번도 헛치지 않겠소.",
+         "eosa": "고르게 치겠소.",
+         "dosa": "쇠야, 곧게만 누워라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "빗장이 곧게 식는다. 장덕이 두 손으로 들어 문에 걸어 본다. 딱 맞는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:대장장이 덕구",
+        "role_type": "npc",
+        "text": "휘었다. 불에 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_11_FORT_JEONGBANGSANSEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:대장장이 덕구"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:대장장이 덕구",
+        "role_type": "npc",
+        "text": "메질은 고르게.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_FORT_JEONGBANGSANSEONG",
+     "action": "choice",
+     "who": "npc:soldier:문지기 장덕",
+     "text": "새 빗장을 걸고 문을 어찌 지킬지 정한다.",
+     "scene_desc": "장덕이 빗장에 손을 얹고 한참 선다.",
+     "choices": [
+      {
+       "id": "shut",
+       "text": "밤에는 걸고 문 밖에 쉴 처마를 달게 한다",
+       "effects": {
+        "flag": [
+         "fl_q59_done",
+         "fl_q59_eave"
+        ],
+        "reputation": 95,
+        "note": "늦게 온 나무꾼이 처마에서 자고 갔다. 아침에 땔감 한 짐을 두었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "watch",
+       "text": "장덕 혼자 두지 말고 마을에서 번을 더 세우게 한다",
+       "effects": {
+        "flag": [
+         "fl_q59_done",
+         "fl_q59_watch"
+        ],
+        "reputation": 95,
+        "note": "마을 사내 둘이 올라왔다. 셋이 되자 장덕이 처음으로 누워 잤다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "open",
+       "text": "누가 두드리든 먼저 얼굴을 보고 열게 작은 창을 낸다",
+       "effects": {
+        "flag": [
+         "fl_q59_done",
+         "fl_q59_window"
+        ],
+        "reputation": 90,
+        "note": "첫 밤 창에 비친 얼굴은 길 잃은 염소였다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 빗장에 걸림쇠를 달아 한 사람 힘으로도 여닫게 고친다",
+       "effects": {
+        "flag": [
+         "fl_q59_done",
+         "fl_q59_latch"
+        ],
+        "reputation": 115,
+        "note": "장덕이 한 손으로 빗장을 올려 보고 말없이 다시 해 보았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 70
+        },
+        "give": {
+         "mat_iron": 3,
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_11_FORT_JEONGBANGSANSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:문지기 장덕"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:문지기 장덕",
+        "role_type": "npc",
+        "text": "걸면 안이 든든하고, 걸면 늦게 온 사람은 못 들어옵니다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "문은 빗장 없이 겨울을 났다."
+   },
+   "codex": "정방산성은 황주 남쪽 산줄기를 두른 성으로, 서북 길목을 지키던 곳이다.",
+   "reward": {
+    "item": "rec_her_n274",
+    "knowledge_xp": {
+     "sa": 30,
+     "gong": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

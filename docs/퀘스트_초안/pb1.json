@@ -375,12 +375,1100 @@
      "sang": 15
     }
    }
+  },
+  {
+   "id": "ev_her_205",
+   "name": "장승 눈에 박힌 못",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_pb1_1"
+   },
+   "stages": [
+    {
+     "node": "ND_14_TOWN_SEONCHEON",
+     "action": "talk",
+     "who": "npc:merchant:선천 객주 안씨",
+     "text": "선천 어귀 장승 곁에서 객주 안씨에게 신미도 뱃길 이야기를 캐묻는다.",
+     "scene_desc": "선천 읍치 앞. 장승의 왼눈에 새로 박은 못 하나가 번들거린다. 객주의 노파가 그 눈을 흘겨본다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_SEONCHEON",
+      "cast": [
+       "hero",
+       "npc:merchant:선천 객주 안씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:선천 객주 안씨",
+        "role_type": "npc",
+        "text": "그 못 보았소? 어젯밤에 검은 두건 쓴 것들이 박고 갔다오. 장승이 보고도 말하지 말라는 뜻이라나.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장승 입을 막을 정도면 본 것이 있는 사람 입도 막으려 했겠군요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "겁을 주려고 못 값을 쓴 걸 보면, 잃을 것이 그보다 훨씬 큰 모양입니다.",
+         "eosa": "백성을 겁박하는 표식이오. 누구에게 보이려고 박은 것 같소?",
+         "dosa": "장승 눈을 찌른다고 천하가 눈을 감나. 누구 보라고 박은 거요?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:선천 객주 안씨",
+        "role_type": "npc",
+        "text": "신미도로 가는 배표를 묻는 사람 보라는 게지. 이를테면 댁 같은.",
+        "emotion": "humorous",
+        "reaction": {
+         "anim": "nod"
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_SEONCHEON",
+     "action": "talk",
+     "who": "npc:fisher:뱃사람 선우돌",
+     "text": "못 뽑기를 거들다가 짚신 한 짝의 임자인 뱃사람 선우돌을 만난다.",
+     "scene_desc": "객줏집 뒤 장작더미. 한쪽 발만 맨발인 사내가 삭정이 사이에서 눈만 내놓고 있다.",
+     "effects": {
+      "flag": [
+       "fl_pb1_2"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sang": 15,
+       "sa": 10
+      },
+      "give": {
+       "gift_misori": 1
+      },
+      "note": "선우돌에게서 셋째 칸 은괴가 신미도 열두 집의 품삯이라는 말을 들었다. 선우돌이 고맙다며 새 미투리를 건넸다."
+     },
+     "dialogue": {
+      "bg": "ND_14_TOWN_SEONCHEON",
+      "cast": [
+       "hero",
+       "npc:fisher:뱃사람 선우돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:뱃사람 선우돌",
+        "role_type": "npc",
+        "text": "거 짐표… 내가 흘린 것이우다. 짚신도 내 것이고, 겁도 내 것이고.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "사행선을 탔던 분이군요. 배는 정말 암초에 부딪혔습니까?",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "사행선을 탔던 분이군요. 배는 정말 암초에 부딪혔습니까?",
+         "eosa": "사행선을 탔던 분이군요. 배는 정말 암초에 부딪혔습니까?",
+         "dosa": "사행선을 탔던 분이군요. 배는 정말 암초에 부딪혔습니까?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:뱃사람 선우돌",
+        "role_type": "npc",
+        "text": "부딪히긴 했디. 그런데 짐은 그 전날 밤에 반이 내렸소. 선주는 다 가라앉았다고 하고 다니고.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:뱃사람 선우돌",
+        "role_type": "npc",
+        "text": "셋째 칸 은괴 열두 냥은 선주 것이 아니오. 신미도 뱃사람 열두 집이 석 달 품삯을 맡긴 거디. 장부가 있으면 증명이 되오.",
+        "emotion": "determined",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "열두 냥이 열두 집이라… 장부가 어느 손에 있든 그 셈은 살려 둬야겠습니다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "열두 냥이 열두 집이라… 장부가 어느 손에 있든 그 셈은 살려 둬야겠습니다.",
+         "eosa": "열두 냥이 열두 집이라… 장부가 어느 손에 있든 그 셈은 살려 둬야겠습니다.",
+         "dosa": "열두 냥이 열두 집이라… 장부가 어느 손에 있든 그 셈은 살려 둬야겠습니다."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "선우돌은 장승의 못을 뽑고 혼자 신미도로 건너갔고, 검은 두건 사내들의 소문만 읍내에 남았다."
+   },
+   "codex": "고을 어귀의 장승과 서낭당은 오가는 사람이 무사를 빌던 자리이자 길목의 표지였다. 의주대로의 행상들은 이곳에 돌 하나를 얹고 지나갔다.",
+   "reward": {
+    "item": "rec_her_205",
+    "knowledge_xp": {
+     "sang": 15
+    }
+   }
+  },
+  {
+   "id": "ev_her_210",
+   "name": "열두 집의 돌무더기",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_pb1_2"
+   },
+   "stages": [
+    {
+     "node": "ND_14_TOWN_SINMIDONARU",
+     "action": "talk",
+     "who": "npc:fisher:신미도 과수댁 금례",
+     "text": "신미도 나루에서 품삯을 맡겼다는 열두 집 가운데 금례를 만난다.",
+     "scene_desc": "나루 서낭당 돌무더기에 돌 열두 개가 따로 놓여 있다. 흰 헝겊이 하나씩 묶였다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_SINMIDONARU",
+      "cast": [
+       "hero",
+       "npc:fisher:신미도 과수댁 금례"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:신미도 과수댁 금례",
+        "role_type": "npc",
+        "text": "우리 서방 돌이 저기 세 번째외다. 배 안 돌아온 집마다 하나씩 올렸디요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:신미도 과수댁 금례",
+        "role_type": "npc",
+        "text": "선주가 와서는 ‘물귀신이 다 먹었으니 빚이나 갚아라’ 합디다. 물귀신이 셈을 어찌나 밝게 하는지, 이자까지 챙기고.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "돌아가신 분 몫을 산 사람 빚으로 돌렸다는 말이군요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "받을 돈이 갚을 돈이 됐군요. 장부 없이는 그 셈을 못 뒤집습니다.",
+         "eosa": "죽은 이의 품삯을 가로채고 빚까지 씌웠다면 그대로 둘 수 없소.",
+         "dosa": "물귀신 핑계라. 귀신들이 들으면 억울해서 뭍에 올라오겠는걸."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_SINMIDONARU",
+     "action": "choice",
+     "who": "npc:fisher:뱃사람 선우돌",
+     "text": "선우돌이 감춰 둔 장부 겉장을 누구에게 먼저 보일지 정한다.",
+     "scene_desc": "썰물 때의 갯바위 뒤. 선우돌이 기름종이에 싼 장부 겉장을 꺼내 무릎에 올린다. 속장은 침몰선에 남았다.",
+     "choices": [
+      {
+       "id": "to_family_sa",
+       "text": "〔사 지식 1〕 겉장의 수결과 열두 집 이름을 베껴 두고, 속장은 건지는 대로 유족에게 돌린다",
+       "effects": {
+        "flag": [
+         "fl_pb1_a",
+         "fl_pb1_3"
+        ],
+        "reputation": 20,
+        "note": "수결과 열두 집 이름을 베껴 두었다. 장부는 유족에게 먼저 돌리기로 했다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "sa": 30
+        },
+        "give": {
+         "mat_songyeon": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 1
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "to_office_sang",
+       "text": "〔상 지식 1〕 장부의 셈법을 짚어, 관아에 내면 빚 문서까지 한 번에 무를 수 있다고 설득한다",
+       "effects": {
+        "flag": [
+         "fl_pb1_b",
+         "fl_pb1_3"
+        ],
+        "reputation": 20,
+        "note": "빚 문서를 무를 길은 관아의 판결뿐이라고 설득했다. 금례가 겨울 양식 걱정을 삼키고 고개를 끄덕였다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sang": 30
+        },
+        "give": {
+         "mat_jayeom": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 1
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "to_family",
+       "text": "장부는 맡긴 사람들의 것이니 유족에게 먼저 가져가겠다고 한다",
+       "effects": {
+        "flag": [
+         "fl_pb1_a",
+         "fl_pb1_3"
+        ],
+        "reputation": 25,
+        "note": "장부는 유족에게 먼저 가져가기로 했다. 금례가 말없이 돌 하나를 고쳐 놓았다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "to_office",
+       "text": "뒤탈이 없도록 관아에 정식으로 바치겠다고 한다",
+       "effects": {
+        "flag": [
+         "fl_pb1_b",
+         "fl_pb1_3"
+        ],
+        "reputation": 25,
+        "note": "장부는 의주부에 바치기로 했다. 선우돌은 관아 문턱이 높다며 한숨을 쉬었다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_TOWN_SINMIDONARU",
+      "cast": [
+       "hero",
+       "npc:fisher:뱃사람 선우돌",
+       "npc:fisher:신미도 과수댁 금례"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:뱃사람 선우돌",
+        "role_type": "npc",
+        "text": "겉장에 선주 수결이 있소. 속장만 건지면 끝이오. 그런데 건진 다음에 어디로 가져갈지, 그걸 먼저 정합시다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:신미도 과수댁 금례",
+        "role_type": "npc",
+        "text": "관아에 가면 몇 해를 묵힐지 모르디. 우리한텐 당장 겨울이오.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:뱃사람 선우돌",
+        "role_type": "npc",
+        "text": "우리끼리 나누면 선주는 도적맞았다 할 것이고. 어느 쪽이 덜 다치갔소?",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "건지기 전에 길을 정해 두지요. 나중에 흔들리면 더 다칩니다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "건지기 전에 길을 정해 두지요. 나중에 흔들리면 더 다칩니다.",
+         "eosa": "건지기 전에 길을 정해 두지요. 나중에 흔들리면 더 다칩니다.",
+         "dosa": "건지기 전에 길을 정해 두지요. 나중에 흔들리면 더 다칩니다."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "열두 집은 선주의 빚 독촉에 배를 팔기 시작했고, 선우돌은 혼자 속장을 건지러 갈 궁리를 했다."
+   },
+   "codex": "신미도는 평안도 선천 앞바다의 섬이다. 나루의 장승과 서낭당에는 뱃길을 나서는 사람과 기다리는 사람의 비원이 함께 쌓였다.",
+   "reward": {
+    "item": "rec_her_210",
+    "knowledge_xp": {
+     "sa": 15,
+     "sang": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n348",
+   "name": "철옹문 안의 셋째 칸 짐",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_pb1_3"
+   },
+   "stages": [
+    {
+     "node": "ND_14_TOWN_SEONCHEONDOHOBUDONGRIMSANSEONG",
+     "action": "talk",
+     "who": "npc:soldier:동림산성 수문장 백이현",
+     "text": "동림산성 아랫마을에서 수문장 백이현에게 밤마다 올라오는 짐 이야기를 듣는다.",
+     "scene_desc": "산성 아랫길에 바퀴 자국이 깊다. 수문장이 창대로 자국의 깊이를 재고 있다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_SEONCHEONDOHOBUDONGRIMSANSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:동림산성 수문장 백이현"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:동림산성 수문장 백이현",
+        "role_type": "npc",
+        "text": "빈 수레라면 이렇게 안 패디. 사흘째 밤마다 올라가는데, 내 밑의 것들은 ‘못 보았다’만 하오. 은을 보았갔디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바다에서 사라진 짐이 산으로 올라간 셈이군요.",
+        "emotion": "surprised",
+        "hero_variants": {
+         "merchant": "수레 자국이 장부보다 정직합니다. 무게를 보니 은괴가 맞겠군요.",
+         "eosa": "군졸의 입까지 샀다면 일이 크오. 그대만이라도 나와 함께 가겠소?",
+         "dosa": "뱃짐이 산을 타다니, 배가 다리라도 달렸나."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:동림산성 수문장 백이현",
+        "role_type": "npc",
+        "text": "가디요. 내래 녹은 적어도 문은 지키는 사람이오.",
+        "emotion": "determined",
+        "reaction": {
+         "anim": "nod"
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_SEONCHEONDONGRIMSANSEONGCHEOLONGMUN",
+     "action": "battle",
+     "who": "enemy:en_bandit",
+     "text": "철옹문 앞을 막아선 검은 두건 무리를 뚫는다.",
+     "scene_desc": "좁은 성문 아치 아래 횃불 두 개. 검은 두건 사내들이 수레를 안으로 밀어 넣던 손을 멈춘다.",
+     "waves": [
+      [
+       "en_bandit",
+       "en_bandit_red"
+      ],
+      [
+       "en_bandit_axe",
+       "en_bandit_veteran"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_bandit_veteran",
+        "role_type": "boss",
+        "text": "장승 눈에 못까지 박아 줬는데도 올라왔네. 글을 못 읽나, 못을 못 봤나.",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_bandit_veteran",
+        "role_type": "boss",
+        "text": "…선주가 삯을 석 냥 준댔다. 석 냥에 목을 걸 건 아니디. 곳간 열쇠는 저 문설주 틈에 있다.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "문이 좁아 한꺼번에 몰리면 당해. 숨을 고르고 다시 들어가자.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "문이 좁아 한꺼번에 몰리면 당해. 숨을 고르고 다시 들어가자.",
+         "eosa": "문이 좁아 한꺼번에 몰리면 당해. 숨을 고르고 다시 들어가자.",
+         "dosa": "문이 좁아 한꺼번에 몰리면 당해. 숨을 고르고 다시 들어가자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_SEONCHEONDONGRIMSANSEONGCHEOLONGMUN",
+     "action": "minigame",
+     "who": "npc:soldier:동림산성 수문장 백이현",
+     "text": "짐짝에서 지운 도장 자국을 탁본으로 떠서 '용만' 도장을 되살린다.",
+     "scene_desc": "성문 안 곳간. 짐짝마다 불로 지진 자리가 있다. 먹과 종이를 꺼낸다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "on_success": [
+       {
+        "who": "npc:soldier:동림산성 수문장 백이현",
+        "role_type": "npc",
+        "text": "‘용만’! 바다에 가라앉았다던 물건이 여기서 도장을 내미는구만.",
+        "emotion": "surprised",
+        "reaction": {
+         "anim": "gasp"
+        }
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:동림산성 수문장 백이현",
+        "role_type": "npc",
+        "text": "먹이 번졌소. 종이를 바꿔 다시 뜹시다.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_SCENIC_SEONCHEONDONGRIMSANSEONGCHEOLONGMUN",
+      "cast": [
+       "hero",
+       "npc:soldier:동림산성 수문장 백이현"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:동림산성 수문장 백이현",
+        "role_type": "npc",
+        "text": "지져 버렸구만. 그래도 눌린 자리는 남는 법이오. 먹을 살살 두드려 보시라요.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_SEONCHEONDOHOBUDONGRIMSANSEONG",
+     "action": "deliver",
+     "who": "npc:fisher:신미도 과수댁 금례",
+     "text": "산을 올라온 열두 집 사람들이 밤을 새워 짐을 지킬 수 있도록 건량을 건넨다.",
+     "scene_desc": "산성 아랫마을. 금례와 섬사람들이 젖은 버선으로 모닥불 앞에 둘러앉아 있다.",
+     "item": "food_geonryang",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "밤이 깁니다. 이것부터 드시고 번을 나눠 지키시지요.",
+        "emotion": "warm",
+        "hero_variants": {
+         "merchant": "밤이 깁니다. 이것부터 드시고 번을 나눠 지키시지요.",
+         "eosa": "밤이 깁니다. 이것부터 드시고 번을 나눠 지키시지요.",
+         "dosa": "밤이 깁니다. 이것부터 드시고 번을 나눠 지키시지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:fisher:신미도 과수댁 금례",
+        "role_type": "npc",
+        "text": "남의 섬 사람 배고픈 것까지 챙기는 이는 처음 보았소. …맛은 없구만. 고맙소.",
+        "emotion": "warm",
+        "reaction": {
+         "anim": "nod"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_SEONCHEONDONGRIMSANSEONGCHEOLONGMUN",
+     "action": "choice",
+     "who": "npc:soldier:동림산성 수문장 백이현",
+     "text": "찾아낸 짐을 어떻게 지킬지 정한다.",
+     "scene_desc": "동이 트며 철옹문 그림자가 길어진다. 짐짝 사이에서 백이현이 팔짱을 낀다.",
+     "choices": [
+      {
+       "id": "gong_seal",
+       "text": "〔공 지식 2〕 곳간 빗장에 나무 쐐기와 봉인 끈을 짜 걸어, 손대면 바로 티가 나게 한다",
+       "effects": {
+        "flag": [
+         "fl_pb1_gong",
+         "fl_pb1_4"
+        ],
+        "reputation": 35,
+        "note": "빗장에 봉인을 걸었다. 백이현이 창고에 두었던 판재와 옻을 내주었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 45
+        },
+        "give": {
+         "mat_lacquer": 1,
+         "mat_wood": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "ye_song",
+       "text": "〔예 지식 2〕 탁천보를 불러 선주의 짐 빼돌린 사연을 가락에 실어 장터에 퍼뜨리게 한다",
+       "effects": {
+        "flag": [
+         "fl_pb1_song",
+         "fl_pb1_4"
+        ],
+        "reputation": 35,
+        "note": "장터마다 ‘바다에서 산으로 간 은괴’ 타령이 돌았다. 선주는 당분간 얼굴을 들지 못하게 됐다.",
+        "value": {
+         "jayu": 1
+        },
+        "knowledge_xp": {
+         "ye": 45
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 2
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "value_uiri",
+       "text": "〔의리 성향 3〕 속장을 건져 올 때까지 섬사람들과 번을 함께 서겠다고 약조한다",
+       "effects": {
+        "flag": [
+         "fl_pb1_oath",
+         "fl_pb1_4"
+        ],
+        "reputation": 45,
+        "note": "첫 번을 직접 섰다. 섬사람들이 당신 몫의 자리를 모닥불 옆에 비워 두었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       },
+       "req": {
+        "value": {
+         "uiri": 3
+        }
+       }
+      },
+      {
+       "id": "plain",
+       "text": "수문장에게 곳간을 맡기고 압록강 하구로 내려간다",
+       "effects": {
+        "flag": [
+         "fl_pb1_4"
+        ],
+        "reputation": 25,
+        "note": "백이현에게 곳간을 맡겼다. 그는 내기라도 하듯 문 앞에 거적을 깔고 누웠다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_SCENIC_SEONCHEONDONGRIMSANSEONGCHEOLONGMUN",
+      "cast": [
+       "hero",
+       "npc:soldier:동림산성 수문장 백이현"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:동림산성 수문장 백이현",
+        "role_type": "npc",
+        "text": "선주가 오늘 안에 사람을 더 보낼 거요. 속장이 없으면 이 짐이 누구 것인지 아직 말로만이디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "속장을 건질 때까지 이 짐을 움직이지 못하게 해야 합니다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "속장을 건질 때까지 이 짐을 움직이지 못하게 해야 합니다.",
+         "eosa": "속장을 건질 때까지 이 짐을 움직이지 못하게 해야 합니다.",
+         "dosa": "속장을 건질 때까지 이 짐을 움직이지 못하게 해야 합니다."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "백이현이 혼자 문을 지키는 사이 짐의 절반이 다시 사라졌다."
+   },
+   "codex": "동림산성은 의주대로를 굽어보며 서북의 길목을 막던 산성이다. 성문은 좁고 길어 적은 수로도 지킬 수 있게 쌓았다.",
+   "reward": {
+    "item": "rec_her_n348",
+    "knowledge_xp": {
+     "sa": 20,
+     "gong": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_138",
+   "name": "물 밑의 속장",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_pb1_4"
+   },
+   "stages": [
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "talk",
+     "who": "npc:merchant:정주 상인 변흥석",
+     "text": "의주에서 변흥석, 탁천보와 다시 만나 침몰선의 자리를 가늠한다.",
+     "scene_desc": "의주 나루 객줏집. 변흥석이 주판을 엎어 놓고 물때표를 들여다본다.",
+     "dialogue": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "cast": [
+       "hero",
+       "npc:merchant:정주 상인 변흥석",
+       "npc:traveler:서도 소리꾼 탁천보"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:정주 상인 변흥석",
+        "role_type": "npc",
+        "text": "선주가 사람을 풀었소. 속장이 물에서 올라오기 전에 배를 아주 부수겠답디다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:서도 소리꾼 탁천보",
+        "role_type": "npc",
+        "text": "변 행수가 뱃삯을 먼저 냈다오. 외상 없이! 내 오늘 이걸로 새 타령을 짓갔소.",
+        "emotion": "humorous",
+        "reaction": {
+         "anim": "nod"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:정주 상인 변흥석",
+        "role_type": "npc",
+        "text": "…노래엔 금액을 넣지 마시오.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "물때가 바뀌기 전에 내려갑시다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "물때가 바뀌기 전에 내려갑시다.",
+         "eosa": "물때가 바뀌기 전에 내려갑시다.",
+         "dosa": "물때가 바뀌기 전에 내려갑시다."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_WRECK_APROKGANGHAGUCHIMMOLSEON",
+     "action": "battle",
+     "who": "enemy:en_pirate",
+     "text": "침몰선을 부수러 온 무리를 뱃전에서 막아선다.",
+     "scene_desc": "강물과 바닷물이 섞이는 누런 하구. 기운 돛대 끝에 갈매기가 앉았고, 작은 배 두 척이 도끼를 싣고 다가온다.",
+     "waves": [
+      [
+       "en_pirate",
+       "en_pirate"
+      ],
+      [
+       "en_reed_waterghost",
+       "en_salt_smuggler"
+      ],
+      [
+       "en_pirate",
+       "en_galjae_bandit"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_pirate",
+        "role_type": "boss",
+        "text": "썩은 배 하나 뽀개는 데 뭘 그리 눈을 부라려? 우린 땔감을 하러 온 거다.",
+        "emotion": "humorous"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_galjae_bandit",
+        "role_type": "boss",
+        "text": "선주가 그러더라. 장부만 없으면 죽은 놈은 말이 없다고. …말 많은 산 놈이 있을 줄은.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "배 위에서는 발이 자꾸 밀려. 뭍에서 다시 채비하자.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "배 위에서는 발이 자꾸 밀려. 뭍에서 다시 채비하자.",
+         "eosa": "배 위에서는 발이 자꾸 밀려. 뭍에서 다시 채비하자.",
+         "dosa": "배 위에서는 발이 자꾸 밀려. 뭍에서 다시 채비하자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_WRECK_APROKGANGHAGUCHIMMOLSEON",
+     "action": "minigame",
+     "who": "npc:fisher:뱃사람 선우돌",
+     "text": "선우돌과 함께 기운 선창으로 내려가 셋째 칸의 속장을 건져 올린다.",
+     "scene_desc": "물빛이 흐려 손끝이 눈이다. 선우돌이 허리에 줄을 매 주며 셋 센다.",
+     "minigame": "mg_salvage",
+     "minigame_dialogue": {
+      "on_success": [
+       {
+        "who": "npc:fisher:뱃사람 선우돌",
+        "role_type": "npc",
+        "text": "올라왔다! 기름종이 덕에 글자가 살았소. 우리 형님 이름도… 여기 있구만.",
+        "emotion": "sad"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:뱃사람 선우돌",
+        "role_type": "npc",
+        "text": "빈손이면 어떻소, 몸이 올라왔으면 됐디. 다시 합시다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_WRECK_APROKGANGHAGUCHIMMOLSEON",
+      "cast": [
+       "hero",
+       "npc:fisher:뱃사람 선우돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:뱃사람 선우돌",
+        "role_type": "npc",
+        "text": "셋째 칸은 왼편이오. 줄을 두 번 당기면 끌어올리갔소. 세 번은… 당기디 마시라요, 내 심장이 못 견디오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_WRECK_APROKGANGHAGUCHIMMOLSEON",
+     "action": "deliver",
+     "who": "npc:fisher:뱃사람 선우돌",
+     "text": "젖은 속장을 판판하게 눌러 말리도록 판재를 건넨다.",
+     "scene_desc": "뱃전에 속장이 펼쳐진다. 먹물 가장자리가 번지기 시작한다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한 장씩 판재 사이에 끼워 눌러요. 문지르면 글자가 갑니다.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "한 장씩 판재 사이에 끼워 눌러요. 문지르면 글자가 갑니다.",
+         "eosa": "한 장씩 판재 사이에 끼워 눌러요. 문지르면 글자가 갑니다.",
+         "dosa": "한 장씩 판재 사이에 끼워 눌러요. 문지르면 글자가 갑니다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:fisher:뱃사람 선우돌",
+        "role_type": "npc",
+        "text": "첫 장에 선주 수결, 끝 장에 열두 집 손도장. 이거면 됐소.",
+        "emotion": "determined",
+        "reaction": {
+         "anim": "nod"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_WRECK_APROKGANGHAGUCHIMMOLSEON",
+     "action": "choice",
+     "who": "npc:fisher:신미도 과수댁 금례",
+     "text": "되찾은 속장을 앞세워 열두 집의 몫을 매듭짓는다.",
+     "scene_desc": "뭍에 오른 섬사람들이 젖은 장부를 둘러싼다. 금례가 글은 못 읽어도 제 손도장 자리는 단번에 짚는다.",
+     "choices": [
+      {
+       "id": "fam_cairn",
+       "text": "열두 집과 신미도로 건너가 서낭당 돌을 함께 고쳐 쌓는다",
+       "effects": {
+        "flag": [
+         "fl_pb1_cairn",
+         "fl_pb1_5"
+        ],
+        "reputation": 50,
+        "note": "열두 개의 돌을 고쳐 쌓았다. 금례가 품삯에서 떼어 말린 생선 대신 꿀 약과를 사 주었다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "sang": 30
+        },
+        "give": {
+         "gift_honey_yakgwa": 2
+        }
+       },
+       "req": {
+        "flag": "fl_pb1_a"
+       }
+      },
+      {
+       "id": "office_record",
+       "text": "판결 문서를 한 벌 더 베껴 섬에 두고, 다시는 같은 핑계가 안 통하게 한다",
+       "effects": {
+        "flag": [
+         "fl_pb1_copy",
+         "fl_pb1_5"
+        ],
+        "reputation": 50,
+        "note": "판결 사본을 섬 서낭당 곁 궤에 넣었다. 마 주부가 벼루를 선선히 내주었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sa": 30
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "flag": "fl_pb1_b"
+       }
+      },
+      {
+       "id": "value_jayu",
+       "text": "〔자유 성향 3〕 남은 품삯을 모아 열두 집이 제 배 한 척을 갖도록 판을 짜 준다",
+       "effects": {
+        "flag": [
+         "fl_pb1_boat",
+         "fl_pb1_5"
+        ],
+        "reputation": 50,
+        "note": "열두 집이 헌 배 한 척을 함께 샀다. 배 이름을 두고 사흘째 다투는 중이다.",
+        "value": {
+         "jayu": 1
+        },
+        "knowledge_xp": {
+         "sang": 45
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "value": {
+         "jayu": 3
+        }
+       }
+      },
+      {
+       "id": "plain",
+       "text": "뒷일은 그들에게 맡기고 길을 나선다",
+       "effects": {
+        "flag": [
+         "fl_pb1_5"
+        ],
+        "reputation": 30,
+        "note": "선우돌이 나루까지 따라 나와 이번에는 짚신 두 짝을 다 신고 있었다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_WRECK_APROKGANGHAGUCHIMMOLSEON",
+      "cast": [
+       "hero",
+       "npc:fisher:신미도 과수댁 금례",
+       "npc:merchant:정주 상인 변흥석",
+       "npc:scholar:의주부 호방 마 주부"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:신미도 과수댁 금례",
+        "role_type": "npc",
+        "text": "여기, 이 찌그러진 게 내 엄지요. 가마솥에 덴 자리가 그대로 찍혔구만.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:신미도 과수댁 금례",
+        "role_type": "npc",
+        "text": "약조한 대로 우리한테 먼저 왔구려. 겨울은 넘기갔소.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_pb1_a"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:정주 상인 변흥석",
+        "role_type": "npc",
+        "text": "은괴를 저울에 달았소. 한 푼도 안 빠지게 열두 몫으로 갈라 드리리다.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_pb1_a"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:신미도 과수댁 금례",
+        "role_type": "npc",
+        "text": "약조한 대로 관아에 가는구만. 문턱이 높아도 이번엔 넘어야디.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_pb1_b"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:scholar:의주부 호방 마 주부",
+        "role_type": "npc",
+        "text": "선주의 수결이 분명하니 빚 문서는 오늘로 무효다. 품삯은 관에서 달아 내어 주마.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_pb1_b"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "열두 개의 돌에 묶인 헝겊, 이제 풀어도 되겠지요.",
+        "emotion": "warm",
+        "hero_variants": {
+         "merchant": "셈이 맞았습니다. 늦었지만 떼인 것은 없습니다.",
+         "eosa": "품삯은 돌아갔고, 선주의 죄는 따로 물을 것이오.",
+         "dosa": "물귀신 누명도 벗었겠다, 다들 발 뻗고 자겠군."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "선주의 사람들이 배를 부수기 전에 선우돌이 속장 몇 장을 건졌고, 몇 집만 품삯을 되찾았다."
+   },
+   "codex": "압록강 하구는 사행길과 서북 교역의 짐이 드나들던 물목이다. 물살과 암초가 잦아 배가 상하는 일이 있었다고 전한다.",
+   "reward": {
+    "item": "spr_her_138",
+    "knowledge_xp": {
+     "sang": 30,
+     "sa": 20,
+     "gong": 15
+    }
+   }
   }
  ],
- "notes": [
-  "lore는 실재 정주성·홍경래의 난·의주대로 배경 위에 '가라앉은 사행선의 짐 장부' 창작 사건을 얹었으므로 '창작'으로 지정함.",
-  "홍경래의 난(1811~1812)은 1861년 기준 약 50년 전이므로 연도를 단정하지 않고 '수십 년 전 / 옛 난리'로 서술함.",
-  "'용만(龍灣)'은 조선 시대 의주의 별칭으로, 첫 등장 시 '의주의 옛 이름'으로 풀이함. '사행선'과 '유지'도 첫 등장에 괄호 풀이를 병기함.",
-  "다음 편(선천 장승·서낭당 → 신미도 나루 → 동림산성 → 압록강 하구 침몰선) 연결 씨앗: 플래그 fl_pb1_1, 맞춘 기름종이 짐표('사행선 셋째 칸 · 은괴 열두 냥', 붉은 '용만' 도장, '선천 어귀 장승 앞, 신미도 뱃길 확인'), 장부를 쫓는 검은 두건 사내들, 인물 정주 상인 변흥석·서도 소리꾼 탁천보."
- ]
+ "notes": []
 }

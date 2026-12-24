@@ -1,0 +1,352 @@
+{
+ "events": [
+  {
+   "id": "ev_her_035",
+   "name": "빈 발우",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_03",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_03_TOWN_GOSEONGGUNSAMILPO",
+     "action": "talk",
+     "who": "npc:soldier:승병의 후손 심 선달",
+     "text": "고성 삼일포에서 낡은 발우를 지닌 무인을 만난다.",
+     "scene_desc": "호숫가에서 사내가 금 간 나무 그릇에 물을 뜬다. 새지 않는지 본다.",
+     "dialogue": {
+      "bg": "ND_03_TOWN_GOSEONGGUNSAMILPO",
+      "cast": [
+       "hero",
+       "npc:soldier:승병의 후손 심 선달"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:승병의 후손 심 선달",
+        "role_type": "npc",
+        "text": "윗대 어른이 사명당을 따라 창을 든 중이었소. 난리 뒤에 환속해 우리 집안이 났지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:승병의 후손 심 선달",
+        "role_type": "npc",
+        "text": "이 발우를 절에 돌려보내라는 말이 대를 내려왔는데, 아무도 안 갔소.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어째서 여태 못 갔습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "돌려보내면 댁에 남는 것은 무엇입니까?",
+         "eosa": "유언은 지키는 것이 도리요.",
+         "dosa": "그릇이 대대로 길치였구려."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:승병의 후손 심 선달",
+        "role_type": "npc",
+        "text": "승병이 사람을 죽였다고, 절 문 넘기가 부끄러웠다 하오.",
+        "emotion": "serious",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_GEONBONGSA",
+     "action": "talk",
+     "who": "npc:monk:건봉사 주지 월파",
+     "text": "건봉사 주지에게 발우를 보인다.",
+     "scene_desc": "일주문 안 돌다리에 이끼가 푸르다. 노승이 그릇을 두 손으로 받는다.",
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_GEONBONGSA",
+      "cast": [
+       "hero",
+       "npc:monk:건봉사 주지 월파"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:건봉사 주지 월파",
+        "role_type": "npc",
+        "text": "그때 이 마당에서 승병을 일으켰다 하오. 살생을 금하는 집에서.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:건봉사 주지 월파",
+        "role_type": "npc",
+        "text": "함 때 본 손님이구려. 또 오래 닫힌 것을 가져오셨소.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_m3a_done"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "부끄러움까지 함께 받아 주실 수 있겠습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "이 그릇의 자리를 어디에 두시겠습니까?",
+         "eosa": "나라를 지킨 일은 허물로만 볼 수 없소.",
+         "dosa": "발우가 긴 탁발을 마치고 왔습니다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_GEONBONGSA",
+     "action": "deliver",
+     "who": "npc:monk:건봉사 주지 월파",
+     "text": "그해 죽은 이들을 위한 재에 올릴 쌀을 마련한다.",
+     "scene_desc": "노승이 빈 발우를 불단에 올렸다가 내린다.",
+     "item": "food_rice_mal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값은 이 그릇 대신 치른 셈 치지요.",
+         "eosa": "정성껏 올리시오.",
+         "dosa": "선달 몫까지 넉넉히 가져왔소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:승병의 후손 심 선달",
+        "role_type": "npc",
+        "text": "…저쪽까지라니.",
+        "emotion": "surprised"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_GEONBONGSA",
+      "cast": [
+       "hero",
+       "npc:monk:건봉사 주지 월파"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:건봉사 주지 월파",
+        "role_type": "npc",
+        "text": "그릇은 비워 두는 법이 아니오. 우리 쪽 저쪽 가리지 않고 재를 올립시다. 쌀 두 말.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_GEONBONGSA",
+     "action": "battle",
+     "who": "enemy:en_bear",
+     "text": "재를 올리는 밤, 어느 포수의 화살에 맞아 성난 곰이 절로 뛰어든다.",
+     "scene_desc": "법당 뒤 어둠에서 묵직한 발소리가 난다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf_black"
+      ],
+      [
+       "en_bear"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:승병의 후손 심 선달",
+        "role_type": "npc",
+        "text": "윗대는 사람을 막았고 나는 곰을 막소!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:monk:건봉사 주지 월파",
+        "role_type": "npc",
+        "text": "쫓지 말고 보내 주어라. 아파서 그랬다.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불이 꺼졌어. 화톳불을 키우고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "사람부터 안으로 들이고 다시.",
+         "eosa": "산 것을 덜 상하게 몰아내고 싶소. 다시.",
+         "dosa": "곰은 법문을 안 듣는구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_GEONBONGSA",
+      "cast": [
+       "hero",
+       "npc:soldier:승병의 후손 심 선달"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:승병의 후손 심 선달",
+        "role_type": "npc",
+        "text": "스님들 물러서시오!",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_GEONBONGSA",
+     "action": "choice",
+     "who": "npc:soldier:승병의 후손 심 선달",
+     "text": "발우를 어디에 둘지 정한다.",
+     "scene_desc": "재가 끝난 새벽, 선달이 그릇 앞에 무릎을 꿇고 있다.",
+     "choices": [
+      {
+       "id": "temple",
+       "text": "절에 두고 윗대의 이름과 함께 적어 둔다",
+       "effects": {
+        "flag": [
+         "fl_q17_done",
+         "fl_q17_temple"
+        ],
+        "reputation": 90,
+        "note": "선달은 빈손으로 돌다리를 건넜다. 어깨가 가벼워 보였다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "home",
+       "text": "집안이 지니되 해마다 이날 절에 와 비우고 채운다",
+       "effects": {
+        "flag": [
+         "fl_q17_done",
+         "fl_q17_home"
+        ],
+        "reputation": 90,
+        "note": "이듬해 선달은 아들을 데리고 왔다. 아들이 그릇을 들었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       }
+      },
+      {
+       "id": "use",
+       "text": "재 때마다 가난한 객에게 죽을 담아 내는 그릇으로 쓴다",
+       "effects": {
+        "flag": [
+         "fl_q17_done",
+         "fl_q17_use"
+        ],
+        "reputation": 95,
+        "note": "금 간 데서 죽이 조금 샜다. 객은 손가락으로 막고 다 먹었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 4〕 지키려 든 창과 그 뒤의 참회를 함께 말해야 온전하다고 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q17_done",
+         "fl_q17_both"
+        ],
+        "reputation": 115,
+        "note": "노승은 오래 눈을 감았다가, 현판 뒤에 두 줄을 적게 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "bul": 80
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 4
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_GEONBONGSA",
+      "cast": [
+       "hero",
+       "npc:soldier:승병의 후손 심 선달"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:승병의 후손 심 선달",
+        "role_type": "npc",
+        "text": "두고 가려 왔는데 손이 안 떨어지오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "발우는 선반 뒤로 밀려 다음 대를 기다렸다."
+   },
+   "codex": "고성 건봉사는 임진왜란 때 사명당이 승병을 일으킨 곳으로 전한다.",
+   "reward": {
+    "item": "rec_her_035",
+    "knowledge_xp": {
+     "bul": 40,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

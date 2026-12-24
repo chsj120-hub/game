@@ -1,0 +1,308 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n395",
+   "name": "온천에서 깨진 검은 병",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_SPRING_GYEONGSEONGJUEULONCHEON",
+     "action": "talk",
+     "who": "npc:traveler:가려움증 든 나그네",
+     "text": "주을온천 길에서 팔을 긁는 나그네를 만난다.",
+     "scene_desc": "나그네가 아교 파는 데를 묻고 다닌다.",
+     "dialogue": {
+      "bg": "ND_16_SPRING_GYEONGSEONGJUEULONCHEON",
+      "cast": [
+       "hero",
+       "npc:traveler:가려움증 든 나그네"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:가려움증 든 나그네",
+        "role_type": "npc",
+        "text": "온천에서 검은 병을 깼소. 미끄러졌다 해도 주인이 말을 안 듣소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:가려움증 든 나그네",
+        "role_type": "npc",
+        "text": "병영에서 신 고치는 눈 어두운 영감이 당신 덕에 밥을 먹는다 하더이다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u21_job"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:traveler:가려움증 든 나그네",
+        "role_type": "npc",
+        "text": "누각 영감이 신을 다 돌려줬다더군. 당신이 그리 정했다지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u21_law"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:traveler:가려움증 든 나그네",
+        "role_type": "npc",
+        "text": "누각 영감과 수수께끼로 밤을 샌 이가 당신이라지?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u21_night"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:traveler:가려움증 든 나그네",
+        "role_type": "npc",
+        "text": "눈 어두운 영감이 요새 손으로 신을 짓는다던데, 당신 말에 힘을 얻었다 하오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u21_hands"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "주인을 함께 만나 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "병값부터 알아야 합니다.",
+         "eosa": "깬 것은 깬 것이오. 허나 말은 들어 봐야지.",
+         "dosa": "가려운 데다 미안하기까지 하겠구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GYEONGSEONGDOHOBU",
+     "action": "talk",
+     "who": "npc:innkeeper:온천집 안주인",
+     "text": "경성 옛 도요지 곁 온천집에서 주인을 만난다.",
+     "scene_desc": "김 서린 마루에 검은 조각이 가지런히 놓였다.",
+     "dialogue": {
+      "bg": "ND_16_CITY_GYEONGSEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:innkeeper:온천집 안주인",
+       "npc:traveler:가려움증 든 나그네"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:온천집 안주인",
+        "role_type": "npc",
+        "text": "우리 영감이 옛 가마터 밭에서 얻은 병이우. 삼십 년을 손님 등에 바를 기름을 담았소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:가려움증 든 나그네",
+        "role_type": "npc",
+        "text": "값은 치르겠소. 가진 것이 이것뿐이지만.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GYEONGSEONGDOHOBU",
+     "action": "minigame",
+     "who": "npc:innkeeper:온천집 안주인",
+     "text": "검은 조각들을 맞춰 병 모양을 세운다.",
+     "scene_desc": "검은 유약이 김에 젖어 번들거린다.",
+     "minigame": "mg_pottery_shard",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "조각 하나도 버리지 않겠소.",
+         "eosa": "제자리를 찾아 주겠소.",
+         "dosa": "병아, 몸을 추슬러라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "조각이 다 맞아 병 모양이 선다. 실금은 남았어도 서 있다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:innkeeper:온천집 안주인",
+        "role_type": "npc",
+        "text": "그건 굽이우. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_CITY_GYEONGSEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:innkeeper:온천집 안주인"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:온천집 안주인",
+        "role_type": "npc",
+        "text": "주둥이부터 찾아보시우.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GYEONGSEONGDOHOBU",
+     "action": "choice",
+     "who": "npc:innkeeper:온천집 안주인",
+     "text": "깨진 병의 값과 나그네 일을 정한다.",
+     "scene_desc": "주인이 맞춘 병을 오래 본다.",
+     "choices": [
+      {
+       "id": "work",
+       "text": "나그네가 낫는 동안 탕을 닦아 병값을 갚게 한다",
+       "effects": {
+        "flag": [
+         "fl_q84_done",
+         "fl_q84_work"
+        ],
+        "reputation": 65,
+        "note": "나그네는 보름 동안 탕을 닦았다. 팔의 딱지가 앉을 때쯤 병값도 다 갚았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "forgive",
+       "text": "맞춘 병을 선반에 두고 값은 받지 않게 한다",
+       "effects": {
+        "flag": [
+         "fl_q84_done",
+         "fl_q84_free"
+        ],
+        "reputation": 65,
+        "note": "주인이 병에 마른 쑥을 꽂았다. 나그네는 떠나며 두 번 돌아보았다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "new",
+       "text": "장에서 새 항아리를 사 함께 갚게 한다",
+       "effects": {
+        "flag": [
+         "fl_q84_done",
+         "fl_q84_new"
+        ],
+        "reputation": 60,
+        "note": "새 항아리가 더 컸다. 주인은 좋다 하면서도 검은 조각은 버리지 않았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 2〕 옻으로 금을 메워 다시 기름을 담게 한다",
+       "effects": {
+        "flag": [
+         "fl_q84_done",
+         "fl_q84_lacquer"
+        ],
+        "reputation": 90,
+        "note": "옻이 마르는 데 열흘이 걸렸다. 기름을 부으니 새지 않았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 60
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_CITY_GYEONGSEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:innkeeper:온천집 안주인"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:온천집 안주인",
+        "role_type": "npc",
+        "text": "기름은 다시 못 담겠구만.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "병 조각은 마당 구석에 쌓였고 나그네는 밤에 떠났다."
+   },
+   "codex": "경성 온천 둘레에는 검은 유약을 입힌 옛 그릇을 굽던 자취가 전한다.",
+   "reward": {
+    "item": "spr_her_n395",
+    "knowledge_xp": {
+     "gong": 25,
+     "sa": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

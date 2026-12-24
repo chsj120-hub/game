@@ -24,6 +24,8 @@ for f in os.listdir("data"):
     if f.endswith(".json") and f[:2] in ("02", "03", "04", "05", "06", "08", "09", "10", "11", "15", "16"):
         items |= set(rows("data/" + f))
 her = {r["id"]: r for r in load("data/01_heritage.json")["heritage"]}
+# 퀘스트 길목·해금 대상이라 이야기가 있어도 잠그지 않는 유산
+NO_GATE = {"her_024", "her_130", "her_hwanghae_01"}
 EMO = {"angry", "determined", "humorous", "neutral", "sad", "serious", "surprised", "warm"}
 EMO_MAP = {"calm": "serious", "tired": "sad", "happy": "warm", "joy": "warm", "proud": "determined", "worried": "serious",
            "curious": "neutral", "excited": "surprised", "solemn": "serious", "fear": "surprised", "gentle": "warm"}
@@ -112,7 +114,7 @@ for tag in sys.argv[1:]:
         s = json.dumps(e, ensure_ascii=False, indent=2)
         add += ",\r\n" + "\n".join("    " + ln for ln in s.split("\n")).replace("\n", "\r\n")
         hid = e["id"][len("ev_"):]
-        if her[hid]["tier"] >= 2 and hid not in gates:
+        if her[hid]["tier"] >= 2 and hid not in gates and hid not in NO_GATE:
             gates[hid] = e["id"]
             k = st_text.index("{", st_text.index('"lore_gate": {')) + 1
             st_text = st_text[:k] + f'\r\n    "{hid}": "{e["id"]}",' + st_text[k:]

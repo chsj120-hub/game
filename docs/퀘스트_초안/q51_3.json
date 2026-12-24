@@ -1,0 +1,367 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n051",
+   "name": "깃발 없는 날",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "req_flag": "fl_q51_2"
+   },
+   "stages": [
+    {
+     "node": "ND_10_SCENIC_TONGYEONGSEBYEONGGWAN",
+     "action": "talk",
+     "who": "npc:elder:충렬사 지기 귀동 영감",
+     "text": "세병관 마당에서 충렬사 지기를 만난다.",
+     "scene_desc": "영감이 바람에 손을 내밀어 비를 잰다.",
+     "dialogue": {
+      "bg": "ND_10_SCENIC_TONGYEONGSEBYEONGGWAN",
+      "cast": [
+       "hero",
+       "npc:elder:충렬사 지기 귀동 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:충렬사 지기 귀동 영감",
+        "role_type": "npc",
+        "text": "사당에 명나라에서 내렸다 전하는 여덟 기물이 있심더. 깃발 둘은 해져서 펴지도 못하고.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:충렬사 지기 귀동 영감",
+        "role_type": "npc",
+        "text": "점이 어멈 함 뚜껑에 학이 눈을 떴다 카데. 그 손이면 깃발 갑도 맡길 만하지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q51_lid"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:충렬사 지기 귀동 영감",
+        "role_type": "npc",
+        "text": "함 밑에 조개 한 쪽을 숨겨 놨다 카데. 보이지 않는 데를 아는 사람이네.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q51_base"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:elder:충렬사 지기 귀동 영감",
+        "role_type": "npc",
+        "text": "조각 하나를 배우는 아이 몫으로 남겼다매. 물려주는 일을 아는 분이네.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q51_apprentice"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:elder:충렬사 지기 귀동 영감",
+        "role_type": "npc",
+        "text": "잠녀하고 해마다 약조를 맺어 줬다매. 사당 일도 그리 오래 가야지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q51_pact"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함께 살펴보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "새로 만들면 값이 얼마나 듭니까?",
+         "eosa": "사당의 기물은 함부로 손댈 수 없소.",
+         "dosa": "깃발도 늙는구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+     "action": "talk",
+     "who": "npc:artisan:자개 붙이는 점이 어멈",
+     "text": "나전 공방에서 깃발 갑을 의논한다.",
+     "scene_desc": "어멈이 자개 대신 눈금자를 들었다.",
+     "dialogue": {
+      "bg": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:자개 붙이는 점이 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:자개 붙이는 점이 어멈",
+        "role_type": "npc",
+        "text": "펴지 말고 말지도 말고 눕혀 담아야 한다. 갑은 내가 짠다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:자개 붙이는 점이 어멈",
+        "role_type": "npc",
+        "text": "안에 댈 감이 문제라. 거친 건 실을 뜯어.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "감은 제가 구해 오겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "가장 고운 감은 값이 얼마입니까?",
+         "eosa": "원래 모습을 상하게 해서는 안 되오.",
+         "dosa": "깃발에게 이불을 해 주는구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+     "action": "deliver",
+     "who": "npc:artisan:자개 붙이는 점이 어멈",
+     "text": "갑 안에 댈 고운 무명을 마련한다.",
+     "scene_desc": "옻칠을 마친 긴 갑이 마르고 있다.",
+     "item": "mat_cotton",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "손이 많이 간 것으로 골랐습니다.",
+         "eosa": "감을 고르게 깔겠소.",
+         "dosa": "이불 솜은 뺐소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:충렬사 지기 귀동 영감",
+        "role_type": "npc",
+        "text": "손 씻고 오이소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:자개 붙이는 점이 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:자개 붙이는 점이 어멈",
+        "role_type": "npc",
+        "text": "무명 석 필. 빨아서 풀기를 뺀 걸로.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+     "action": "minigame",
+     "who": "npc:elder:충렬사 지기 귀동 영감",
+     "text": "제향 날 올리는 곡나팔의 장단을 익힌다.",
+     "scene_desc": "영감이 영의 취고수에게 빌린 나팔을 헝겊으로 닦는다.",
+     "minigame": "mg_jeonggan",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "배워 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 박도 버리지 않겠소.",
+         "eosa": "법도대로 내겠소.",
+         "dosa": "바다 건너까지 들리게 하리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "긴 소리가 세병관 지붕을 넘는다. 갑 속의 깃발은 눕혀진 채다. 영감이 모자를 벗어 든다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:충렬사 지기 귀동 영감",
+        "role_type": "npc",
+        "text": "숨이 모자랐심더. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+      "cast": [
+       "hero",
+       "npc:elder:충렬사 지기 귀동 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:충렬사 지기 귀동 영감",
+        "role_type": "npc",
+        "text": "올해는 깃발을 못 세우니 소리라도 바르게 내야지예.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+     "action": "choice",
+     "who": "npc:elder:충렬사 지기 귀동 영감",
+     "text": "해진 깃발을 앞으로 어찌 모실지 정한다.",
+     "scene_desc": "갑 뚜껑이 열린 채 영감과 어멈이 내려다본다.",
+     "choices": [
+      {
+       "id": "rest",
+       "text": "갑에 눕힌 채 두고 제향 때 뚜껑만 연다",
+       "effects": {
+        "flag": [
+         "fl_q51_done",
+         "fl_q51_rest"
+        ],
+        "reputation": 95,
+        "note": "사람들은 갑 앞에 줄을 서서 잠깐씩 들여다보았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "copy",
+       "text": "본을 떠 새 깃발을 지어 제삿날에 세운다",
+       "effects": {
+        "flag": [
+         "fl_q51_done",
+         "fl_q51_copy"
+        ],
+        "reputation": 95,
+        "note": "새 깃발이 바람을 받았다. 옛것은 그 밑 갑 속에 있었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "tell",
+       "text": "펴지 않는 대신 지기가 기물마다의 사연을 들려주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q51_done",
+         "fl_q51_tale"
+        ],
+        "reputation": 90,
+        "note": "영감의 이야기는 해마다 길어졌다. 아이들이 먼저 외웠다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 4〕 여덟 기물의 모양과 쓰임을 낱낱이 적고 그려 남긴다",
+       "effects": {
+        "flag": [
+         "fl_q51_done",
+         "fl_q51_record"
+        ],
+        "reputation": 115,
+        "note": "도인, 영패, 칼, 깃발, 나팔이 한 권에 담겼다. 영감이 첫 장에 제 손도장을 찍었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 80
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 4
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+      "cast": [
+       "hero",
+       "npc:elder:충렬사 지기 귀동 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:충렬사 지기 귀동 영감",
+        "role_type": "npc",
+        "text": "제삿날에 펴 보여 달라는 사람들이 많심더.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "깃발은 낡은 채 말려 상자에 들어갔다."
+   },
+   "codex": "통영 충렬사의 팔사품은 명나라 황제가 이순신에게 내렸다고 전하는 여덟 가지 기물이다.",
+   "reward": {
+    "item": "eq_her_n051",
+    "knowledge_xp": {
+     "sa": 40,
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

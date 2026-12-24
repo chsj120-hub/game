@@ -1,0 +1,224 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n250",
+   "name": "돌아오지 않은 배",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_03",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_03_TOWN_GOSEONGGUNSAMILPO",
+     "action": "talk",
+     "who": "npc:fisher:통천 뱃사공 어씨",
+     "text": "고성 바닷가 나루에서 배를 빌려 간 탁본꾼이 안 온다는 사공을 만난다.",
+     "scene_desc": "빈 말뚝에 끊긴 밧줄만 감겨 있다. 사공이 그것을 자꾸 당겨 본다.",
+     "dialogue": {
+      "bg": "ND_03_TOWN_GOSEONGGUNSAMILPO",
+      "cast": [
+       "hero",
+       "npc:fisher:통천 뱃사공 어씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:통천 뱃사공 어씨",
+        "role_type": "npc",
+        "text": "종이 뭉치 들고 총석정 간다던 양반이 사흘째 안 와. 내 배를 타고 말이드래요.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "사흘이면 배보다 사람 걱정부터 해야 합니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "뱃삯은 받으셨습니까? 배 값은 누가 뭅니까?",
+         "eosa": "실종이오. 마지막으로 어느 쪽으로 저었소?",
+         "dosa": "배가 주인을 버리고 유람 갔을 수도 있겠소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:통천 뱃사공 어씨",
+        "role_type": "npc",
+        "text": "총석정 쪽. 그 집 안사람도 거기 가 있드래요.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TOWN_TONGCHEONHYEONCHONGSEOKJEONG",
+     "action": "minigame",
+     "who": "npc:farmer:탁본꾼의 아내 점례",
+     "text": "총석정 돌기둥 밑에서 남편이 뜨다 만 종이를 살펴 행선지를 읽는다.",
+     "scene_desc": "육모 돌기둥 아래, 돌에 눌린 종이 한 장이 펄럭인다. 반만 먹이 묻었다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "남은 자리를 마저 두드려 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "반쯤 뜬 것은 값이 안 되지요. 마저 뜨겠습니다.",
+         "eosa": "있는 글자만 떠서 읽겠소.",
+         "dosa": "돌 어른, 한 번 더 두드리겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "각석 끝에 작은 글줄이 드러난다. ‘관음은 금란굴에 있다.’",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:탁본꾼의 아내 점례",
+        "role_type": "npc",
+        "text": "번져서 안 보여요. 다시 해 주시오.",
+        "emotion": "sad"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TOWN_TONGCHEONHYEONCHONGSEOKJEONG",
+      "cast": [
+       "hero",
+       "npc:farmer:탁본꾼의 아내 점례"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:탁본꾼의 아내 점례",
+        "role_type": "npc",
+        "text": "애 아버지 먹솜이에요. 뭘 뜨다 말았는지 봐 주시오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TOWN_TONGCHEONHYEONCHONGSEOKJEONG",
+     "action": "choice",
+     "who": "npc:farmer:탁본꾼의 아내 점례",
+     "text": "굴로 가는 길을 정한다.",
+     "scene_desc": "물결이 돌기둥에 부딪친다. 점례가 빈 바다를 가리킨다.",
+     "choices": [
+      {
+       "id": "now",
+       "text": "지금 곧장 배를 내어 가자고 한다",
+       "effects": {
+        "flag": [
+         "fl_m3c_1",
+         "fl_m3c_now"
+        ],
+        "reputation": 30,
+        "note": "사공이 욕을 하면서도 노를 잡았다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "wait",
+       "text": "물결이 잦기를 기다리며 밧줄과 횃불을 챙긴다",
+       "effects": {
+        "flag": [
+         "fl_m3c_1",
+         "fl_m3c_ready"
+        ],
+        "reputation": 30,
+        "note": "한나절 만에 바다가 눕었다. 준비한 밧줄이 길었다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "sky",
+       "text": "〔선 지식 2〕 구름과 너울을 보고 배를 낼 때를 짚는다",
+       "effects": {
+        "flag": [
+         "fl_m3c_1",
+         "fl_m3c_ready"
+        ],
+        "reputation": 45,
+        "note": "사공이 하늘을 한 번, 손님을 한 번 보았다. 말없이 그때에 배를 냈다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 30
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_03_TOWN_TONGCHEONHYEONCHONGSEOKJEONG",
+      "cast": [
+       "hero",
+       "npc:farmer:탁본꾼의 아내 점례",
+       "npc:fisher:통천 뱃사공 어씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:탁본꾼의 아내 점례",
+        "role_type": "npc",
+        "text": "굴에 갔나 봐요. 파도가 세면 못 나온다던데.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:통천 뱃사공 어씨",
+        "role_type": "npc",
+        "text": "배 하나 더 빌리자면 빌리는데, 오늘 물결이 좀 있드래요.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "탁본꾼의 배는 빈 채로 밀려왔다."
+   },
+   "codex": "통천 총석정은 바닷가에 돌기둥이 늘어선 곳으로, 관동의 이름난 경치로 꼽힌다.",
+   "reward": {
+    "item": "rec_her_n250",
+    "knowledge_xp": {
+     "yu": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

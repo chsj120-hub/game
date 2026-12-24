@@ -1,0 +1,367 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n229",
+   "name": "금을 입힐 것인가",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_03",
+    "req_flag": "fl_q16_1"
+   },
+   "stages": [
+    {
+     "node": "ND_03_TOWN_INJE",
+     "action": "talk",
+     "who": "npc:artisan:개금장이 버들네",
+     "text": "인제 장에서 불상에 금을 입히러 간다는 장인을 만난다.",
+     "scene_desc": "아낙이 금박 싼 종이를 품에 넣고 국수를 먹는다.",
+     "dialogue": {
+      "bg": "ND_03_TOWN_INJE",
+      "cast": [
+       "hero",
+       "npc:artisan:개금장이 버들네"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:개금장이 버들네",
+        "role_type": "npc",
+        "text": "큰물에 부처님 옷이 벗겨졌대서 가오. 헌데 절에 금값이 없다더라고.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:개금장이 버들네",
+        "role_type": "npc",
+        "text": "지붕 고쳐 준 마을에서 쌀을 모은다던데.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q16_trade"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:개금장이 버들네",
+        "role_type": "npc",
+        "text": "물건 돌려놓은 이들이 미안한지 시주를 한답디다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q16_list"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:artisan:개금장이 버들네",
+        "role_type": "npc",
+        "text": "솥 하나 남기고 다 내준 절이 무슨 금이 있겠소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q16_give"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:artisan:개금장이 버들네",
+        "role_type": "npc",
+        "text": "‘우리 부처’라며 마을에서 먼저 말을 꺼냈답디다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q16_common"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "같이 가서 주지 스님 말씀을 들어 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "금박 몇 장에 값이 얼마입니까?",
+         "eosa": "급한 집이 많은데 순서를 살펴야 하오.",
+         "dosa": "부처님은 벗고 계셔도 춥지 않으시겠지요?"
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_BAEKDAMSA",
+     "action": "talk",
+     "who": "npc:monk:백담사 주지 지월",
+     "text": "주지와 불상 앞에 선다.",
+     "scene_desc": "나무로 깎은 아미타불의 어깨에 나뭇결이 드러났다.",
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_BAEKDAMSA",
+      "cast": [
+       "hero",
+       "npc:monk:백담사 주지 지월",
+       "npc:artisan:개금장이 버들네"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백담사 주지 지월",
+        "role_type": "npc",
+        "text": "솔직히 나는 저 결이 곱소. 헌데 신도들은 부처가 헐벗었다고 우오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:개금장이 버들네",
+        "role_type": "npc",
+        "text": "금을 안 입히면 나무가 갈라져요. 곱자고 두면 상하오.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "곱고 말고보다 상하지 않는 것이 먼저겠군요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "옻칠만 먼저 하면 값이 얼마나 줄겠소?",
+         "eosa": "신도의 마음과 불상의 몸을 함께 살핍시다.",
+         "dosa": "부처님께 여쭈면 웃기만 하시겠지요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_BAEKDAMSA",
+     "action": "deliver",
+     "who": "npc:artisan:개금장이 버들네",
+     "text": "갈라진 틈을 막고 바탕을 바를 천을 마련한다.",
+     "scene_desc": "장인이 손톱으로 금 간 자리를 더듬는다.",
+     "item": "mat_cotton",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "올 고운 것으로 샀습니다.",
+         "eosa": "정성껏 해 주시오.",
+         "dosa": "부처님 속옷이구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:개금장이 버들네",
+        "role_type": "npc",
+        "text": "이만하면 백 년은 안 터지오.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_BAEKDAMSA",
+      "cast": [
+       "hero",
+       "npc:artisan:개금장이 버들네"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:개금장이 버들네",
+        "role_type": "npc",
+        "text": "금보다 먼저 베를 바르고 옻을 먹여야 하오. 무명 석 필.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_BAEKDAMSA",
+     "action": "minigame",
+     "who": "npc:artisan:개금장이 버들네",
+     "text": "떨어져 나간 광배 조각을 맞춰 붙인다.",
+     "scene_desc": "얇은 나뭇조각이 열몇 개. 무늬가 비슷비슷하다.",
+     "minigame": "mg_hanji_sliding",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "결을 보아 맞추겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "하나라도 잃으면 새로 깎아야 하지요.",
+         "eosa": "원래 모양대로 하겠소.",
+         "dosa": "부처님 뒤통수를 살피게 될 줄이야."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "불꽃이 다 위로 선다. 주지가 합장을 하다 말고 한참 올려다본다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:개금장이 버들네",
+        "role_type": "npc",
+        "text": "하나 뒤집혔소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_BAEKDAMSA",
+      "cast": [
+       "hero",
+       "npc:artisan:개금장이 버들네"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:개금장이 버들네",
+        "role_type": "npc",
+        "text": "불꽃무늬는 다 위로 가오. 아래로 가는 게 있으면 뒤집힌 거요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_BAEKDAMSA",
+     "action": "choice",
+     "who": "npc:monk:백담사 주지 지월",
+     "text": "마지막에 금을 어떻게 할지 정한다.",
+     "scene_desc": "옻이 마른 검은 몸에 볕이 비친다.",
+     "choices": [
+      {
+       "id": "gold",
+       "text": "몇 해에 걸쳐 시주를 모아 조금씩 입힌다",
+       "effects": {
+        "flag": [
+         "fl_q16_done",
+         "fl_q16_slow"
+        ],
+        "reputation": 85,
+        "note": "첫해에는 얼굴만 빛났다. 신도들은 그것으로도 울었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "lacquer",
+       "text": "옻칠까지만 하고 모은 것은 물난리 난 집에 돌린다",
+       "effects": {
+        "flag": [
+         "fl_q16_done",
+         "fl_q16_black"
+        ],
+        "reputation": 90,
+        "note": "검은 부처 앞에 죽 솥이 걸렸다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "herb_seokcheong": 2
+        }
+       }
+      },
+      {
+       "id": "people",
+       "text": "금을 원하는 이가 제 손으로 한 장씩 붙이게 한다",
+       "effects": {
+        "flag": [
+         "fl_q16_done",
+         "fl_q16_hands"
+        ],
+        "reputation": 85,
+        "note": "삐뚤게 붙은 금박이 볕에 더 반짝였다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 습한 골짜기에는 바탕칠을 말리는 때가 더 중함을 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q16_done",
+         "fl_q16_dry"
+        ],
+        "reputation": 105,
+        "note": "장인은 눈썹을 치켜올리더니 말없이 달포를 더 묵었다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "gong": 70
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_BAEKDAMSA",
+      "cast": [
+       "hero",
+       "npc:monk:백담사 주지 지월"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백담사 주지 지월",
+        "role_type": "npc",
+        "text": "이대로도 부처요. 입혀도 부처고. 손님 생각은 어떻소?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "불상은 금 간 채 겨울을 났다."
+   },
+   "codex": "백담사에는 나무로 만든 아미타여래 좌상이 모셔져 있다.",
+   "reward": {
+    "item": "eq_her_n229",
+    "knowledge_xp": {
+     "bul": 40
+    }
+   }
+  }
+ ],
+ "notes": []
+}

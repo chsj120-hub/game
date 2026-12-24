@@ -1,0 +1,277 @@
+{
+ "events": [
+  {
+   "id": "ev_her_028",
+   "name": "깨진 채로 온 백자",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_02_STATION_PANGYOYEOK",
+     "action": "talk",
+     "who": "npc:farmer:짐꾼 막동 아비",
+     "text": "판교역에서 백자 짐을 깨뜨렸다는 누명을 쓴 짐꾼을 만난다.",
+     "scene_desc": "지게 작대기를 짚은 사내가 역 마당에 주저앉아 있다.",
+     "dialogue": {
+      "bg": "ND_02_STATION_PANGYOYEOK",
+      "cast": [
+       "hero",
+       "npc:farmer:짐꾼 막동 아비"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:짐꾼 막동 아비",
+        "role_type": "npc",
+        "text": "스무 점을 졌는데 열어 보니 죄 사금파리라오. 나는 넘어진 적이 없소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "짐을 진 뒤로 한 번도 내려놓지 않으셨습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "깨진 값은 누가 물게 되어 있습니까?",
+         "eosa": "넘어진 일이 없다면 다른 데서 탈이 난 것이오.",
+         "dosa": "백자가 지게 위에서 저 혼자 다투었을 리는 없소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:짐꾼 막동 아비",
+        "role_type": "npc",
+        "text": "나루에서 하룻밤 맡겼소. 조 생원네 헛간에.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_GWANGJUYUSUBU",
+     "action": "talk",
+     "who": "npc:scholar:분원 감관 민 주부",
+     "text": "광주유수부에서 감관에게 깨진 짐을 보여 달라 한다.",
+     "scene_desc": "흙내 나는 짐방. 거적 위에 흰 조각이 수북하다.",
+     "dialogue": {
+      "bg": "ND_02_CITY_GWANGJUYUSUBU",
+      "cast": [
+       "hero",
+       "npc:scholar:분원 감관 민 주부",
+       "npc:merchant:나루 거간 조 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:분원 감관 민 주부",
+        "role_type": "npc",
+        "text": "진상할 그릇이 깨졌으니 짐꾼이 물어야지. 열 냥이오, 한 점에.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:나루 거간 조 생원",
+        "role_type": "npc",
+        "text": "나야 헛간만 빌려줬지.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조각을 먼저 맞춰 보게 해 주십시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "물건값을 물리려면 물건부터 세어 봐야지요.",
+         "eosa": "죄를 정하기 전에 증거를 살피겠소.",
+         "dosa": "그릇은 깨져도 제 생김새는 기억할 게요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_GWANGJUYUSUBU",
+     "action": "minigame",
+     "who": "npc:scholar:분원 감관 민 주부",
+     "text": "사금파리를 맞춰 스무 점이 맞는지 확인한다.",
+     "scene_desc": "굽 조각이 유난히 많다.",
+     "minigame": "mg_pottery_shard",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "굽부터 골라 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "굽을 세면 몇 점인지 나오지요.",
+         "eosa": "한 점씩 대조하겠소.",
+         "dosa": "사금파리야, 네 짝을 찾아가거라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "맞춰 놓고 보니 모두 비뚤게 구워져 가마터에 버려진 것들이다. 진상품은 한 점도 섞여 있지 않다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:분원 감관 민 주부",
+        "role_type": "npc",
+        "text": "그건 짝이 아니오. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_CITY_GWANGJUYUSUBU",
+      "cast": [
+       "hero",
+       "npc:scholar:분원 감관 민 주부"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:분원 감관 민 주부",
+        "role_type": "npc",
+        "text": "맞출 수 있으면 맞춰 보오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_GWANGJUYUSUBU",
+     "action": "choice",
+     "who": "npc:merchant:나루 거간 조 생원",
+     "text": "바꿔치기한 일을 어떻게 다룰지 정한다.",
+     "scene_desc": "조 생원의 이마에 땀이 맺힌다.",
+     "choices": [
+      {
+       "id": "return",
+       "text": "그릇을 지금 내놓게 하고 짐꾼의 이름부터 씻어 준다",
+       "effects": {
+        "flag": [
+         "fl_s01_done",
+         "fl_s01_clear"
+        ],
+        "reputation": 55,
+        "note": "헛간 짚더미에서 흰 항아리가 줄줄이 나왔다. 막동 아비는 그제야 앉았다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "law",
+       "text": "유수부에 고해 법대로 다스리게 한다",
+       "effects": {
+        "flag": [
+         "fl_s01_done",
+         "fl_s01_law"
+        ],
+        "reputation": 55,
+        "note": "조 생원은 곤장을 맞았고, 나루에는 맡긴 짐을 적는 장부가 생겼다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 2〕 맡기고 찾을 때 봉인하고 함께 세는 법을 정해 준다",
+       "effects": {
+        "flag": [
+         "fl_s01_done",
+         "fl_s01_seal"
+        ],
+        "reputation": 65,
+        "note": "항아리를 되찾고 누명도 벗었다. 그 뒤 분원 짐에는 종이 띠가 둘러졌다. 짐꾼이 제 손으로 붙인다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "sang": 40
+        },
+        "give": {
+         "mat_cotton": 4
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_CITY_GWANGJUYUSUBU",
+      "cast": [
+       "hero",
+       "npc:farmer:짐꾼 막동 아비",
+       "npc:merchant:나루 거간 조 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:짐꾼 막동 아비",
+        "role_type": "npc",
+        "text": "내 아들놈 혼사에 쓸 돈까지 물 뻔했소.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:나루 거간 조 생원",
+        "role_type": "npc",
+        "text": "…그릇은 아직 안 팔았소.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "짐꾼은 집을 팔아 그릇값을 물었다."
+   },
+   "codex": "광주에는 왕실 그릇을 굽던 분원 가마가 있었고, 그릇은 한강 물길로 한양에 갔다.",
+   "reward": {
+    "item": "rec_her_028",
+    "knowledge_xp": {
+     "sang": 15,
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

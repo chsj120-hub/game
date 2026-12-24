@@ -1,0 +1,350 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n026",
+   "name": "식은 찻잔",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_08_RUIN_GANGJINSADANGRICHEONGJAGAMATEO",
+     "action": "talk",
+     "who": "npc:artisan:비색 찾는 도공 무돌",
+     "text": "옛 가마터에서 조각을 햇볕에 비춰 보는 도공을 만난다.",
+     "scene_desc": "사내의 손등이 불에 덴 자국투성이다.",
+     "dialogue": {
+      "bg": "ND_08_RUIN_GANGJINSADANGRICHEONGJAGAMATEO",
+      "cast": [
+       "hero",
+       "npc:artisan:비색 찾는 도공 무돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:비색 찾는 도공 무돌",
+        "role_type": "npc",
+        "text": "이 푸른빛을 낼라고 가마를 마흔 번 땠소. 마흔 번 다 누렇게 나왔고.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:비색 찾는 도공 무돌",
+        "role_type": "npc",
+        "text": "백련사 스님이 차나 마시러 오라는디, 차 마실 정신이 어딨어.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그래도 차 한 잔은 받고 오시지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "가마 마흔 번이면 장작값이 엄청나겠습니다.",
+         "eosa": "몸부터 살펴야 할 손이오.",
+         "dosa": "누런 것도 마흔 번이면 솜씨요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_GANGJINHYEONCHISO",
+     "action": "talk",
+     "who": "npc:monk:백련사 은호 스님",
+     "text": "강진 읍내로 탁발 나온 백련사 스님을 만난다.",
+     "scene_desc": "스님이 빈 바리때를 무릎에 놓고 동백 가지를 만진다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_GANGJINHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:monk:백련사 은호 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백련사 은호 스님",
+        "role_type": "npc",
+        "text": "절에 사적을 새긴 비가 있소. 이끼가 덮여 절 식구도 첫 줄밖에 못 읽지요.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:백련사 은호 스님",
+        "role_type": "npc",
+        "text": "옛 절에서 쓰던 찻잔 이야기가 거기 있다고들 하오. 있는지는 아무도 모르고.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이끼를 걷고 함께 읽어 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "비를 닦는 품은 누가 냅니까?",
+         "eosa": "옛 비는 상하지 않게 닦아야 하오.",
+         "dosa": "이끼가 글을 먼저 읽었겠구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_GANGJINHYEONCHISO",
+     "action": "deliver",
+     "who": "npc:monk:백련사 은호 스님",
+     "text": "비를 닦고 달일 물을 끓일 장작을 마련한다.",
+     "scene_desc": "스님을 따라 만덕산 백련사로 올라왔다. 동백숲에서 주운 잔가지는 젖어 있다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장작을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "잘 마른 것으로 샀습니다.",
+         "eosa": "숲의 나무는 베지 않아도 되겠소.",
+         "dosa": "산신령께 빌린 게 아니오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:비색 찾는 도공 무돌",
+        "role_type": "npc",
+        "text": "장작 냄새만 맡으면 손이 근질거려.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_GANGJINHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:monk:백련사 은호 스님",
+       "npc:artisan:비색 찾는 도공 무돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백련사 은호 스님",
+        "role_type": "npc",
+        "text": "마른 장작 석 짐이면 열흘 찻물은 됩니다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:비색 찾는 도공 무돌",
+        "role_type": "npc",
+        "text": "차만 마시고 갈 것이여.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_GANGJINHYEONCHISO",
+     "action": "minigame",
+     "who": "npc:monk:백련사 은호 스님",
+     "text": "찻물의 불을 살펴 차를 달인다.",
+     "scene_desc": "무돌이 팔짱을 끼고 앉았다가 슬그머니 부채를 든다.",
+     "minigame": "mg_herbal_fire",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불을 눈여겨보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 잔도 버리지 않겠소.",
+         "eosa": "법대로 달이겠소.",
+         "dosa": "물 끓는 소리에 귀를 주리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "차가 잔에 담긴다. 무돌은 마시지 않고 잔 속만 오래 들여다본다. ‘차 빛이 잔 빛을 살리는구먼.’",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:백련사 은호 스님",
+        "role_type": "npc",
+        "text": "끓어 넘쳤소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_GANGJINHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:monk:백련사 은호 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백련사 은호 스님",
+        "role_type": "npc",
+        "text": "센 불은 급하고 약한 불은 게으르오. 잔이 식지 않을 만큼.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_GANGJINHYEONCHISO",
+     "action": "choice",
+     "who": "npc:monk:백련사 은호 스님",
+     "text": "마흔 번 실패한 도공에게 무엇을 권할지 정한다.",
+     "scene_desc": "식은 잔을 두 손에 쥔 채 도공이 말이 없다.",
+     "choices": [
+      {
+       "id": "go",
+       "text": "옛 빛을 끝까지 좇되 한 달에 하루는 절에 올라 쉬게 한다",
+       "effects": {
+        "flag": [
+         "fl_q44_1",
+         "fl_q44_rest"
+        ],
+        "reputation": 90,
+        "note": "무돌은 첫 달에 올라와 반나절을 잤다. 스님은 깨우지 않았다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "own",
+       "text": "옛 빛 말고 지금 흙에서 나는 제 빛을 살려 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_q44_1",
+         "fl_q44_own"
+        ],
+        "reputation": 90,
+        "note": "누런 잔 열 개가 절에 올라왔다. 스님이 아홉 개를 골랐다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "book",
+       "text": "마흔 번의 불과 흙을 빠짐없이 적어 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q44_1",
+         "fl_q44_log"
+        ],
+        "reputation": 90,
+        "note": "적어 보니 네 번은 똑같이 땠다. 무돌이 제 머리를 쥐어박았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 3〕 그릇을 비워야 차가 담기는 뜻을 풀어 조급한 마음부터 내려놓게 한다",
+       "effects": {
+        "flag": [
+         "fl_q44_1",
+         "fl_q44_empty"
+        ],
+        "reputation": 115,
+        "note": "도공은 한참 잔을 비우고 채우다가 ‘가마도 한 번 비워야겄다’ 하였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "bul": 70
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 3
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_TOWN_GANGJINHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:monk:백련사 은호 스님",
+       "npc:artisan:비색 찾는 도공 무돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백련사 은호 스님",
+        "role_type": "npc",
+        "text": "이끼를 걷고 보니 절을 고쳐 지은 이들 이야기뿐이오. 찻잔 이야기는 없었소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:비색 찾는 도공 무돌",
+        "role_type": "npc",
+        "text": "스님 잔은 누런디도 차가 곱네. 내 그릇도 저러면 되는 것인가.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "도공은 장작이 떨어져 가마를 닫았다."
+   },
+   "codex": "강진 백련사는 만덕산의 오래된 절이다. 절의 내력을 새긴 사적비와 동백숲이 있다.",
+   "reward": {
+    "item": "rec_her_n026",
+    "knowledge_xp": {
+     "bul": 35,
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

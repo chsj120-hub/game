@@ -1,0 +1,367 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n130",
+   "name": "칡기둥 곁의 첫 소리",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_06",
+    "req_flag": "fl_q55_1"
+   },
+   "stages": [
+    {
+     "node": "ND_06_TOWN_BUYEO",
+     "action": "talk",
+     "who": "npc:monk:논산 쌍계사 명석 스님",
+     "text": "부여 저자에서 화개골에 왔던 명석 스님을 다시 만난다.",
+     "scene_desc": "스님이 마른 목을 가다듬다 말고 반색한다.",
+     "dialogue": {
+      "bg": "ND_06_TOWN_BUYEO",
+      "cast": [
+       "hero",
+       "npc:monk:논산 쌍계사 명석 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:논산 쌍계사 명석 스님",
+        "role_type": "npc",
+        "text": "그때 익힌 한 마디, 하루도 안 빼고 불렀슈. 근디 딱 한 마디뿐이라 앞뒤가 허전햐.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q55_one"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:논산 쌍계사 명석 스님",
+        "role_type": "npc",
+        "text": "칸에 적어 온 종이 말여유, 마을 절 식구들이 돌려 봐서 귀퉁이가 다 닳았슈.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q55_paper"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:monk:논산 쌍계사 명석 스님",
+        "role_type": "npc",
+        "text": "그 겨울 재는 놓쳤지만 끝까지 배우고 왔슈. 이번 재가 첫 소리유.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q55_stay"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:monk:논산 쌍계사 명석 스님",
+        "role_type": "npc",
+        "text": "갈라진 목으로 부른 뒤로는 겁이 덜 나유. 목은 아직 그 모양이지만.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q55_heart"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:monk:논산 쌍계사 명석 스님",
+        "role_type": "npc",
+        "text": "강경 사는 길례 할매가 재를 청했슈. 살아서 범패 한 자락 듣고 가겄다고.",
+        "emotion": "serious",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함께 절로 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "재를 올리려면 들 것이 많겠군요.",
+         "eosa": "청한 이가 있으면 미룰 일이 아니오.",
+         "dosa": "객석 하나는 내가 채우리다."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_EUNJINHYEONGWANCHOKSANONSAN",
+     "action": "talk",
+     "who": "npc:granny:강경 길례 할매",
+     "text": "은진에서 산길 따라 든 쌍계사에서 길례 할매를 만난다.",
+     "scene_desc": "대웅전 문살마다 꽃이 새겨져 있다. 할매가 마루 끝에 앉아 굽은 기둥을 건너다본다.",
+     "dialogue": {
+      "bg": "ND_06_TOWN_EUNJINHYEONGWANCHOKSANONSAN",
+      "cast": [
+       "hero",
+       "npc:granny:강경 길례 할매"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:강경 길례 할매",
+        "role_type": "npc",
+        "text": "저게 칡기둥이라지. 안아 보면 저승길이 덜 무섭다고들 햐.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:granny:강경 길례 할매",
+        "role_type": "npc",
+        "text": "근디 저 문 좀 봐. 꽃 한 송이가 빠졌어. 영감이 업어다 주던 날 보던 꽃인디.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "빠진 꽃부터 살펴봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "새로 깎는 삯을 알아보겠습니다.",
+         "eosa": "옛 문은 함부로 손대서는 아니 되오.",
+         "dosa": "꽃도 마실을 갔나 봅니다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_EUNJINHYEONGWANCHOKSANONSAN",
+     "action": "deliver",
+     "who": "npc:artisan:꽃살 깎는 늙은 목수",
+     "text": "빠진 꽃살을 깎을 나무를 마련한다.",
+     "scene_desc": "목수가 문살 틈에 손가락을 대어 본다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "옹이 없는 것으로 골랐습니다.",
+         "eosa": "옛 결에 맞춰 주시오.",
+         "dosa": "꽃이 될 팔자를 타고난 놈들이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:꽃살 깎는 늙은 목수",
+        "role_type": "npc",
+        "text": "됐슈. 사흘만 줘.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_06_TOWN_EUNJINHYEONGWANCHOKSANONSAN",
+      "cast": [
+       "hero",
+       "npc:artisan:꽃살 깎는 늙은 목수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:꽃살 깎는 늙은 목수",
+        "role_type": "npc",
+        "text": "빠진 건 한 송이래두, 삭은 살까지 갈라믄 결 고운 나무 석 짐은 골라야 혀.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_EUNJINHYEONGWANCHOKSANONSAN",
+     "action": "minigame",
+     "who": "npc:monk:논산 쌍계사 명석 스님",
+     "text": "재를 여는 종을 차례에 맞춰 울린다.",
+     "scene_desc": "사흘 뒤, 새 꽃살이 문에 끼워졌다. 그새 기운이 떨어진 할매가 들것에 실려 올라온다.",
+     "minigame": "mg_bell",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차례를 따라 치겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 번도 더 치지 않겠소.",
+         "eosa": "마음을 고르고 치겠소.",
+         "dosa": "종아, 오늘은 점잖게 울어라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "종소리가 골짜기를 돌아온다. 그 끝을 받아 명석의 긴 소리가 일어난다. 할매가 눈을 감는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:논산 쌍계사 명석 스님",
+        "role_type": "npc",
+        "text": "한 박자 빨랐슈. 처음부터 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_06_TOWN_EUNJINHYEONGWANCHOKSANONSAN",
+      "cast": [
+       "hero",
+       "npc:monk:논산 쌍계사 명석 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:논산 쌍계사 명석 스님",
+        "role_type": "npc",
+        "text": "종이 먼저유. 종이 엉키믄 내 소리도 엉켜유.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_EUNJINHYEONGWANCHOKSANONSAN",
+     "action": "choice",
+     "who": "npc:granny:강경 길례 할매",
+     "text": "소리를 다 들은 할매의 청을 어찌 받을지 정한다.",
+     "scene_desc": "해가 기운다. 할매가 기둥 쪽으로 손을 뻗는다.",
+     "choices": [
+      {
+       "id": "carry",
+       "text": "업어서 기둥 앞에 세워 드린다",
+       "effects": {
+        "flag": [
+         "fl_q55_done",
+         "fl_q55_carry"
+        ],
+        "reputation": 95,
+        "note": "할매는 기둥을 안고 한참 있었다. ‘영감 등보다 딱딱허네’ 하고 웃었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "home",
+       "text": "무리하지 않게 하고 새 꽃살문 곁에 자리를 깔아 드린다",
+       "effects": {
+        "flag": [
+         "fl_q55_done",
+         "fl_q55_seat"
+        ],
+        "reputation": 95,
+        "note": "할매는 새 꽃을 손끝으로 만지다 잠들었다. 해 지기 전에 깨어 죽 한 그릇을 비웠다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "sons",
+       "text": "자식들을 불러 함께 부축하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q55_done",
+         "fl_q55_family"
+        ],
+        "reputation": 90,
+        "note": "맏아들이 사흘 걸려 왔다. 할매는 맏아들에게 기대 기둥을 안았다. 할매는 그때까지 버틴 김에 더 버티겠다고 했다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 3〕 기둥을 안지 않아도 들은 마음이 곧 공덕이라는 뜻을 일러 드린다",
+       "effects": {
+        "flag": [
+         "fl_q55_done",
+         "fl_q55_merit"
+        ],
+        "reputation": 115,
+        "note": "할매는 뻗었던 손을 모았다. 명석 스님이 낮은 소리를 한 자락 더 올렸다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "bul": 70
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 3
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_06_TOWN_EUNJINHYEONGWANCHOKSANONSAN",
+      "cast": [
+       "hero",
+       "npc:granny:강경 길례 할매"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:강경 길례 할매",
+        "role_type": "npc",
+        "text": "잘 들었어. 인저 저 기둥 한 번 안아 보고 싶은디, 다리가 말을 안 듣네.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "재는 종소리 없이 치러졌고 할매는 듣지 못했다."
+   },
+   "codex": "논산 쌍계사 대웅전은 꽃을 새긴 문살로 이름이 있다. 칡으로 만들었다는 기둥 이야기도 전한다.",
+   "reward": {
+    "item": "rec_her_n130",
+    "knowledge_xp": {
+     "bul": 35,
+     "ye": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

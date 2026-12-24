@@ -1,0 +1,364 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n069",
+   "name": "벌레 먹은 한 장",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_08_STATION_CHEONGAMYEOK",
+     "action": "talk",
+     "who": "npc:artisan:입 험한 각수 복동",
+     "text": "청암역에서 투덜대는 각수를 만난다.",
+     "scene_desc": "사내가 새김칼을 헝겊에 싸며 침을 튀긴다.",
+     "dialogue": {
+      "bg": "ND_08_STATION_CHEONGAMYEOK",
+      "cast": [
+       "hero",
+       "npc:artisan:입 험한 각수 복동"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:입 험한 각수 복동",
+        "role_type": "npc",
+        "text": "책 백 권을 찍겄다면서 삯은 열 권 값이여. 선비 셈은 죄다 그래.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:입 험한 각수 복동",
+        "role_type": "npc",
+        "text": "원림 물을 옛 몫대로 나눴담서? 옛것 좋아하는 사람이면 그 집 말이 통하겄네.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m8c_old"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:입 험한 각수 복동",
+        "role_type": "npc",
+        "text": "가물 땐 논이 먼저라 정한 양반이라매. 그 선비님 연못이 지난여름에 좀 말랐다더만.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m8c_turn"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:artisan:입 험한 각수 복동",
+        "role_type": "npc",
+        "text": "원림에 홈통 놓은 사람이 당신이여? 손재주 있는 이면 판도 봐 주씨요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m8c_pipe"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 집에 함께 가 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "열 권 값에 백 권이면 어디서 밑집니까?",
+         "eosa": "약조한 삯이 있으면 지켜야 하오.",
+         "dosa": "침은 판에 안 튀게 하시오."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_DAMYANGSOSWAEWON",
+     "action": "talk",
+     "who": "npc:scholar:양 생원 조카 한결",
+     "text": "원림에서 목판을 지키는 젊은 주인을 만난다.",
+     "scene_desc": "광풍각 마루에 판목이 펼쳐져 있다. 한 장은 벌레가 갉아 글줄이 끊겼다.",
+     "dialogue": {
+      "bg": "ND_08_SCENIC_DAMYANGSOSWAEWON",
+      "cast": [
+       "hero",
+       "npc:scholar:양 생원 조카 한결"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:양 생원 조카 한결",
+        "role_type": "npc",
+        "text": "선조의 원림을 새긴 판입니다. 낡기 전에 책으로 남기려 합니다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:양 생원 조카 한결",
+        "role_type": "npc",
+        "text": "삯은 제가 잘못 셈했습니다. 백 권 값으로 고치겠습니다.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:양 생원 조카 한결",
+        "role_type": "npc",
+        "text": "헌데 이 한 장이 상했고, 판을 새로 새기자니 옛 손맛이 사라집니다.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "상한 장부터 살펴봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "책은 팔 것입니까, 나눌 것입니까?",
+         "eosa": "옛 판을 함부로 손대선 안 되오.",
+         "dosa": "벌레가 글을 읽다 체한 모양이오."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_DAMYANGSOSWAEWON",
+     "action": "minigame",
+     "who": "npc:scholar:양 생원 조카 한결",
+     "text": "눅은 판가에 바람길을 내어 벌레와 습기를 몰아낸다.",
+     "scene_desc": "판을 세워 둔 곳에 곰팡내가 배었다.",
+     "minigame": "mg_janggyeong_vent",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바람길을 잡아 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "문 하나 덜 열고 되면 좋겠소.",
+         "eosa": "판이 상하지 않게 하겠소.",
+         "dosa": "벌레에게 이사를 권하리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "이틀 만에 판이 가벼워지고 벌레가루가 떨어진다. 두드리면 맑은 소리가 난다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:입 험한 각수 복동",
+        "role_type": "npc",
+        "text": "바람이 한 데만 쳤어. 다시 세워.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_SCENIC_DAMYANGSOSWAEWON",
+      "cast": [
+       "hero",
+       "npc:artisan:입 험한 각수 복동"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:입 험한 각수 복동",
+        "role_type": "npc",
+        "text": "칼 대기 전에 판부터 말려. 눅은 나무는 결이 뭉개져.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_DAMYANGSOSWAEWON",
+     "action": "deliver",
+     "who": "npc:artisan:입 험한 각수 복동",
+     "text": "말린 판을 싸 둘 기름종이를 마련한다.",
+     "scene_desc": "하늘이 낮게 가라앉는다.",
+     "item": "mat_oil_paper",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "기름종이를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값을 흥정해 넉넉히 샀습니다.",
+         "eosa": "한 장씩 끼워 넣읍시다.",
+         "dosa": "판들이 비옷을 입는구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:scholar:양 생원 조카 한결",
+        "role_type": "npc",
+        "text": "고맙습니다. 한 장은 제가 넣겠습니다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_SCENIC_DAMYANGSOSWAEWON",
+      "cast": [
+       "hero",
+       "npc:artisan:입 험한 각수 복동"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:입 험한 각수 복동",
+        "role_type": "npc",
+        "text": "장마 전에 판 사이사이 넣어야 혀. 기름종이 석 장.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_DAMYANGSOSWAEWON",
+     "action": "choice",
+     "who": "npc:scholar:양 생원 조카 한결",
+     "text": "끊긴 글줄의 판과 책 찍는 일을 정한다.",
+     "scene_desc": "상한 판 곁에 빈 새 판 한 장이 놓였다.",
+     "choices": [
+      {
+       "id": "gap",
+       "text": "상한 자리는 비운 채 찍고 빠졌다고 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_q40_done",
+         "fl_q40_blank"
+        ],
+        "reputation": 95,
+        "note": "책마다 손톱만 한 빈 칸이 생겼다. 읽는 이들이 거기서 한 번씩 멈췄다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "new",
+       "text": "새 판을 새기되 판 옆에 새긴 해와 각수 이름을 남긴다",
+       "effects": {
+        "flag": [
+         "fl_q40_done",
+         "fl_q40_newblock"
+        ],
+        "reputation": 95,
+        "note": "복동은 제 이름을 새기다 말고 코를 훌쩍였다. 처음이라 했다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "few",
+       "text": "백 권 욕심을 버리고 열 권만 정성껏 찍어 나눈다",
+       "effects": {
+        "flag": [
+         "fl_q40_done",
+         "fl_q40_ten"
+        ],
+        "reputation": 90,
+        "note": "끊긴 자리에는 빠졌다고 작게 적었다. 열 권째를 묶고 한결은 판을 도로 덮었다. 복동이 삯을 세고 웃었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 4〕 상한 자리만 도려내고 같은 결의 나무를 끼워 새긴다",
+       "effects": {
+        "flag": [
+         "fl_q40_done",
+         "fl_q40_patch"
+        ],
+        "reputation": 115,
+        "note": "이은 자리는 손끝으로만 만져졌다. 복동이 한참 욕을 하다가 잘했다고 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 70
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 4
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_SCENIC_DAMYANGSOSWAEWON",
+      "cast": [
+       "hero",
+       "npc:artisan:입 험한 각수 복동"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:입 험한 각수 복동",
+        "role_type": "npc",
+        "text": "내가 새기면 감쪽같긴 혀. 감쪽같은 게 문제제.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "판은 장마를 맞아 두 장이 더 상했다."
+   },
+   "codex": "담양 소쇄원은 조선 때 양산보가 가꾼 원림이다. 원림의 모습과 글을 새긴 목판이 전한다.",
+   "reward": {
+    "item": "eq_her_n069",
+    "knowledge_xp": {
+     "yu": 30,
+     "gong": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

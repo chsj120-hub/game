@@ -1,0 +1,316 @@
+{
+ "events": [
+  {
+   "id": "ev_her_075",
+   "name": "열두 공방의 경첩",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_10_TOWN_CHANGWONDOHOBUCHISO",
+     "action": "talk",
+     "who": "npc:official:공방 감관 배 감관",
+     "text": "창원에서 놋쇠를 구하러 온 통제영 감관을 만난다.",
+     "scene_desc": "감관이 빈 자루를 털며 혀를 찬다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_CHANGWONDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:official:공방 감관 배 감관"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:공방 감관 배 감관",
+        "role_type": "npc",
+        "text": "통제영에 보낼 궤 경첩이 모자라오. 두석장은 성질이 나서 망치를 놓았소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "두석장을 먼저 만나 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "쇠 값이 문제입니까, 품삯이 문제입니까?",
+         "eosa": "감관이 먼저 사정을 살폈소?",
+         "dosa": "망치도 토라질 줄 아는 모양이오."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+     "action": "talk",
+     "who": "npc:artisan:두석장 종팔 영감",
+     "text": "통제영 공방에서 두석장을 만난다.",
+     "scene_desc": "장인이 다 만든 경첩을 손톱으로 튕겨 버린다.",
+     "dialogue": {
+      "bg": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:두석장 종팔 영감",
+       "npc:official:공방 감관 배 감관"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:두석장 종팔 영감",
+        "role_type": "npc",
+        "text": "옻칠장이가 내 경첩 위에 칠을 덮어 놨다 아이가. 쇠는 숨을 쉬어야 되는데.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:공방 감관 배 감관",
+        "role_type": "npc",
+        "text": "옻칠장이는 칠을 안 하면 녹슨다 하오.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "두 분 말을 함께 들읍시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "녹슬면 누가 물어냅니까?",
+         "eosa": "맡은 몫을 먼저 정해야 하오.",
+         "dosa": "경첩이 숨 쉬는 줄은 몰랐소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+     "action": "deliver",
+     "who": "npc:artisan:두석장 종팔 영감",
+     "text": "경첩을 다시 두드릴 놋쇠를 마련한다.",
+     "scene_desc": "숯불이 식어 간다.",
+     "item": "mat_brass",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "놋쇠를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "녹 없는 것으로 골랐습니다.",
+         "eosa": "나라 물건이니 아껴 쓰시오.",
+         "dosa": "이놈 숨 잘 쉬게 해 주시오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:두석장 종팔 영감",
+        "role_type": "npc",
+        "text": "오냐. 불 키워라.",
+        "emotion": "determined"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:두석장 종팔 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:두석장 종팔 영감",
+        "role_type": "npc",
+        "text": "놋쇠 두 덩이면 된다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+     "action": "minigame",
+     "who": "npc:artisan:두석장 종팔 영감",
+     "text": "장인 곁에서 경첩을 달구어 두드린다.",
+     "scene_desc": "옻칠장이가 문밖에서 기웃거린다.",
+     "minigame": "mg_forge",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "눈을 떼지 않겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 번도 헛치지 않겠소.",
+         "eosa": "고르게 치겠소.",
+         "dosa": "칠장이 귀에도 들리게 치리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "경첩 여덟 쌍이 가지런히 식는다. 두석장이 옻칠장이를 흘끔 보고 하나를 건넨다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:두석장 종팔 영감",
+        "role_type": "npc",
+        "text": "식었다. 다시 달궈.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:두석장 종팔 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:두석장 종팔 영감",
+        "role_type": "npc",
+        "text": "달았을 때 쳐. 식으면 금 간다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+     "action": "choice",
+     "who": "npc:official:공방 감관 배 감관",
+     "text": "공방 사이의 차례를 정한다.",
+     "scene_desc": "옻칠장이와 두석장이 경첩 하나를 함께 들고 있다.",
+     "choices": [
+      {
+       "id": "order",
+       "text": "칠을 마친 뒤에 경첩을 다는 차례를 문서로 정한다",
+       "effects": {
+        "flag": [
+         "fl_q51_1",
+         "fl_q51_order"
+        ],
+        "reputation": 60,
+        "note": "벽에 차례가 붙었다. 둘 다 글을 읽을 줄 몰라 감관이 읽어 주었다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "talk",
+       "text": "두 장인이 일 시작 전에 밥을 함께 먹게 한다",
+       "effects": {
+        "flag": [
+         "fl_q51_1",
+         "fl_q51_meal"
+        ],
+        "reputation": 60,
+        "note": "첫날은 말없이 먹었다. 셋째 날에는 국 간을 두고 싸웠다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "split",
+       "text": "쇠는 기름만 먹이고 칠은 나무에만 올리기로 나눈다",
+       "effects": {
+        "flag": [
+         "fl_q51_1",
+         "fl_q51_split"
+        ],
+        "reputation": 60,
+        "note": "궤는 반은 검고 반은 누르게 빛났다. 그게 낫다는 말이 돌았다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 경첩 자리에 옻을 얇게 먹여 녹을 막고 숨 쉴 틈을 남긴다",
+       "effects": {
+        "flag": [
+         "fl_q51_1",
+         "fl_q51_thin"
+        ],
+        "reputation": 85,
+        "note": "두석장이 손톱으로 긁어 보고 ‘흠’ 했다. 칠장이에게는 그것이 칭찬이었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 60
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+      "cast": [
+       "hero",
+       "npc:official:공방 감관 배 감관"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:공방 감관 배 감관",
+        "role_type": "npc",
+        "text": "다음에 또 이러지 않게 해야 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "궤는 경첩 없이 보내졌다가 되돌아왔다."
+   },
+   "codex": "통영 통제영은 삼도 수군을 거느리던 본영이다. 열두 공방이 군영의 물건을 만들었다.",
+   "reward": {
+    "item": "rec_her_075",
+    "knowledge_xp": {
+     "gong": 25,
+     "sa": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

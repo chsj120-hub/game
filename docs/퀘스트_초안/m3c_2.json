@@ -1,0 +1,280 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n254",
+   "name": "굴속의 사흘",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_03",
+    "req_flag": "fl_m3c_1"
+   },
+   "stages": [
+    {
+     "node": "ND_03_TOWN_TONGCHEONHYEONCHONGSEOKJEONG",
+     "action": "talk",
+     "who": "npc:monk:굴 앞 암자의 비구니 혜안",
+     "text": "금란굴 앞 암자에서 굴속의 일을 묻는다.",
+     "scene_desc": "바위 절벽 아래 검은 입이 벌어졌다. 비구니가 주먹밥을 끈에 매달고 있다.",
+     "dialogue": {
+      "bg": "ND_03_TOWN_TONGCHEONHYEONCHONGSEOKJEONG",
+      "cast": [
+       "hero",
+       "npc:monk:굴 앞 암자의 비구니 혜안",
+       "npc:farmer:탁본꾼의 아내 점례"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:굴 앞 암자의 비구니 혜안",
+        "role_type": "npc",
+        "text": "사람이 안에 있소. 배가 부서져 발이 묶였고, 나는 위에서 밥만 내려 주는 중이오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:탁본꾼의 아내 점례",
+        "role_type": "npc",
+        "text": "살아 있어요? 살아 있단 말이지요?",
+        "emotion": "surprised",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:monk:굴 앞 암자의 비구니 혜안",
+        "role_type": "npc",
+        "text": "서둘러 온 덕에 국이 식기 전이오. 안에 먼저 내려 주겠소.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_m3c_now"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:monk:굴 앞 암자의 비구니 혜안",
+        "role_type": "npc",
+        "text": "긴 밧줄을 가져왔구려. 마침 그것이 아쉬웠소.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_m3c_ready"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "제가 배를 대어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "부서진 배 값은 나중이고 사람부터 싣지요.",
+         "eosa": "굴 안 사정을 아는 만큼 일러 주시오.",
+         "dosa": "주먹밥을 낚시하듯 내리시는구려. 큰 것을 낚으셨소."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TOWN_TONGCHEONHYEONCHONGSEOKJEONG",
+     "action": "battle",
+     "who": "enemy:en_ghost_water",
+     "text": "굴 어귀에 서성이는 물귀신들을 물리치고 배를 댄다.",
+     "scene_desc": "굴 안이 푸르스름하다. 젖은 손들이 뱃전을 잡는다.",
+     "waves": [
+      [
+       "en_ghost_water",
+       "en_ghost_water"
+      ],
+      [
+       "en_ghost_red",
+       "en_ghost_water"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:monk:굴 앞 암자의 비구니 혜안",
+        "role_type": "npc",
+        "text": "경을 욀 테니 노를 멈추지 마시오.",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:fisher:통천 뱃사공 어씨",
+        "role_type": "npc",
+        "text": "…갔드래. 뱃전이 가벼워졌어.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "뱃전이 기울어 밀렸어. 가운데를 딛고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "배까지 잃으면 셈이 안 맞아. 다시.",
+         "eosa": "사공을 지키며 다시 맞서겠소.",
+         "dosa": "손님이 너무 많아 배가 못 뜨겠소. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TOWN_TONGCHEONHYEONCHONGSEOKJEONG",
+      "cast": [
+       "hero",
+       "npc:fisher:통천 뱃사공 어씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:통천 뱃사공 어씨",
+        "role_type": "npc",
+        "text": "예서 빠진 사람들이드래요. 같이 가자고 붙잡는 거라!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TOWN_TONGCHEONHYEONCHONGSEOKJEONG",
+     "action": "choice",
+     "who": "npc:scholar:탁본꾼 마 서생",
+     "text": "구해 낸 탁본꾼의 사정을 듣고 탁본의 임자를 정한다.",
+     "scene_desc": "마 서생의 다리에 부목이 대어졌다. 품에는 젖지 않게 싼 종이가 있다.",
+     "choices": [
+      {
+       "id": "once",
+       "text": "이번 한 장만 넘기고, 다시는 두드리지 않겠다고 약속하게 한다",
+       "effects": {
+        "flag": [
+         "fl_m3c_done",
+         "fl_m3c_once"
+        ],
+        "reputation": 55,
+        "note": "마 서생은 굴을 향해 절하고 약속했다. 약값이 마련되었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "copy",
+       "text": "한 장을 암자에 두고, 그것을 베껴 팔게 한다",
+       "effects": {
+        "flag": [
+         "fl_m3c_done",
+         "fl_m3c_copy"
+        ],
+        "reputation": 60,
+        "note": "베낀 그림이 장에 나왔다. 굴벽은 다시 두드리지 않아도 되었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 2〕 새김은 뜨는 것이 아니라 와서 뵙는 것이라는 말로 양반을 굴 앞에 오게 한다",
+       "effects": {
+        "flag": [
+         "fl_m3c_done",
+         "fl_m3c_visit"
+        ],
+        "reputation": 75,
+        "note": "양반은 뱃멀미를 하며 왔다가 한참 서 있었다. 열 냥은 약값으로 내고 갔다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "bul": 55
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 2
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "home",
+       "text": "값보다 다리가 먼저라며 아내와 함께 돌려보낸다",
+       "effects": {
+        "flag": [
+         "fl_m3c_done"
+        ],
+        "reputation": 40,
+        "note": "점례가 남편을 업다시피 하고 갔다. 잔소리가 언덕 너머까지 들렸다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "food_geonryang": 2
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_03_TOWN_TONGCHEONHYEONCHONGSEOKJEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:탁본꾼 마 서생",
+       "npc:monk:굴 앞 암자의 비구니 혜안"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:탁본꾼 마 서생",
+        "role_type": "npc",
+        "text": "한 양반이 열 냥을 약조했소. 이 관음을 떠다 주면. 어머니 약값이 걸렸소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:굴 앞 암자의 비구니 혜안",
+        "role_type": "npc",
+        "text": "뜨는 거야 누가 말리겠소. 밤낮 두드려 새김이 닳는 것이 걱정이지.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "마 서생은 끝내 나오지 못했다는 소문이 돌았다."
+   },
+   "codex": "금란굴은 통천 바닷가의 바위굴로, 관음보살이 머문다는 이야기가 전한다.",
+   "reward": {
+    "item": "rec_her_n254",
+    "knowledge_xp": {
+     "bul": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

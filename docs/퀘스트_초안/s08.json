@@ -1,0 +1,276 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n034",
+   "name": "마른 못의 뱃노래",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_HAENAM",
+     "action": "talk",
+     "who": "npc:scholar:원림 지키는 윤 서방",
+     "text": "해남에서 보길도 정자의 못물이 빠졌다는 말을 듣는다.",
+     "scene_desc": "배를 기다리는 선비가 부채만 접었다 편다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_HAENAM",
+      "cast": [
+       "hero",
+       "npc:scholar:원림 지키는 윤 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:원림 지키는 윤 서방",
+        "role_type": "npc",
+        "text": "세연정 못이 바닥을 드러냈소. 선대의 손길이 닿은 곳인데, 누가 보를 텄소.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "가뭄이 든 것은 아닙니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "물이 나갔으면 받은 쪽이 있겠지요.",
+         "eosa": "누가 왜 텄는지부터 들어야겠소.",
+         "dosa": "못의 잉어들이 먼저 소장을 냈겠구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:원림 지키는 윤 서방",
+        "role_type": "npc",
+        "text": "아랫논 용배요. 뻔하오.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SHRINE_WANDOBOGILDOSEYEONJEONGYUNSEONDOWONRIM",
+     "action": "talk",
+     "who": "npc:farmer:아랫논 주인 용배",
+     "text": "마른 못가에서 아랫논 주인의 말을 듣는다.",
+     "scene_desc": "넓적한 돌들이 진흙 위에 드러나 있다.",
+     "dialogue": {
+      "bg": "ND_08_SHRINE_WANDOBOGILDOSEYEONJEONGYUNSEONDOWONRIM",
+      "cast": [
+       "hero",
+       "npc:farmer:아랫논 주인 용배",
+       "npc:scholar:원림 지키는 윤 서방",
+       "npc:elder:뱃노래 하는 갯할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:아랫논 주인 용배",
+        "role_type": "npc",
+        "text": "모가 타 죽게 생겼는디 물이 눈앞에 있응께. 한 뼘만 텄당께.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:원림 지키는 윤 서방",
+        "role_type": "npc",
+        "text": "한 뼘이 사흘이면 못 하나요!",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:뱃노래 하는 갯할멈",
+        "role_type": "npc",
+        "text": "예전 어른은 배 띄우고 노래함서도 물 나누는 때는 챙기셨제.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "할머니, 물 나누는 때를 챙기던 법을 아십니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "물 나누는 셈이 있었으면 그걸 씁시다.",
+         "eosa": "옛 법이 있다면 따라야 하오.",
+         "dosa": "노래 속에 물길 그림이 있는 모양이오."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SHRINE_WANDOBOGILDOSEYEONJEONGYUNSEONDOWONRIM",
+     "action": "minigame",
+     "who": "npc:elder:뱃노래 하는 갯할멈",
+     "text": "할멈의 뱃노래 장단을 익혀 보를 여닫던 차례를 되찾는다.",
+     "scene_desc": "할멈이 돌판을 두드린다.",
+     "minigame": "mg_jeonggan",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장단을 따라 짚어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "박자가 곧 물 셈이군요.",
+         "eosa": "어긋남 없이 따라 하겠소.",
+         "dosa": "풍류가 농사에도 쓸모가 있구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "박에 맞춰 돌을 괴자 못물이 차고, 넘친 만큼만 아랫논으로 흐른다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:뱃노래 하는 갯할멈",
+        "role_type": "npc",
+        "text": "장단이 빨라. 물이 다 도망가겄네.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_SHRINE_WANDOBOGILDOSEYEONJEONGYUNSEONDOWONRIM",
+      "cast": [
+       "hero",
+       "npc:elder:뱃노래 하는 갯할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:뱃노래 하는 갯할멈",
+        "role_type": "npc",
+        "text": "‘지국총 지국총’ 할 때 돌 하나, ‘어사와’에 또 하나. 그리 놓았어.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SHRINE_WANDOBOGILDOSEYEONJEONGYUNSEONDOWONRIM",
+     "action": "choice",
+     "who": "npc:scholar:원림 지키는 윤 서방",
+     "text": "못물과 논물을 어떻게 나눌지 정한다.",
+     "scene_desc": "용배가 삽을 든 채 눈치를 본다.",
+     "choices": [
+      {
+       "id": "share",
+       "text": "가뭄에는 논이 먼저, 비 온 뒤에는 못이 먼저로 정한다",
+       "effects": {
+        "flag": [
+         "fl_s08_done",
+         "fl_s08_turn"
+        ],
+        "reputation": 60,
+        "note": "윤 서방은 못마땅해하며 그대로 적었다. 가을에 햅쌀이 정자에 올라왔다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_rice_mal": 2
+        }
+       }
+      },
+      {
+       "id": "mend",
+       "text": "용배가 보를 손수 고쳐 놓게 한 뒤 물꼬를 함께 지키게 한다",
+       "effects": {
+        "flag": [
+         "fl_s08_done",
+         "fl_s08_keep"
+        ],
+        "reputation": 55,
+        "note": "용배는 돌 하나 놓을 때마다 ‘어사와’ 했다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 2〕 노래를 마을 사람이 함께 부르며 보를 여닫게 한다",
+       "effects": {
+        "flag": [
+         "fl_s08_done",
+         "fl_s08_song"
+        ],
+        "reputation": 70,
+        "note": "해마다 모내기 철이면 못가에서 뱃노래가 났다. 윤 서방도 후렴은 따라 했다.",
+        "value": {
+         "jayu": 1
+        },
+        "knowledge_xp": {
+         "ye": 45
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 2
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_SHRINE_WANDOBOGILDOSEYEONJEONGYUNSEONDOWONRIM",
+      "cast": [
+       "hero",
+       "npc:scholar:원림 지키는 윤 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:원림 지키는 윤 서방",
+        "role_type": "npc",
+        "text": "그래도 허락 없이 손댄 죄는 있소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "못은 갈라지고 모는 말랐다."
+   },
+   "codex": "보길도 세연정은 윤선도가 가꾼 원림으로, 그는 이 섬에서 어부사시사를 지었다.",
+   "reward": {
+    "item": "rec_her_n034",
+    "knowledge_xp": {
+     "ye": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

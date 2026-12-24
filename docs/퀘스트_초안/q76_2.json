@@ -1,0 +1,348 @@
+{
+ "events": [
+  {
+   "id": "ev_her_095",
+   "name": "얼음 위의 가마",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "req_flag": "fl_q76_1"
+   },
+   "stages": [
+    {
+     "node": "ND_15_BEACON_HAMHEUNGBONGSU",
+     "action": "talk",
+     "who": "npc:monk:귀주사 사경승",
+     "text": "함흥 봉수 아래에서 마중 나온 사경승을 만난다.",
+     "scene_desc": "젊은 스님의 손에 먹이 배어 있다.",
+     "dialogue": {
+      "bg": "ND_15_BEACON_HAMHEUNGBONGSU",
+      "cast": [
+       "hero",
+       "npc:monk:귀주사 사경승"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:귀주사 사경승",
+        "role_type": "npc",
+        "text": "백운암 불빛이 절 마당에서도 보입니다. 기름값을 맡기셨다지요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q76_lamp"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:귀주사 사경승",
+        "role_type": "npc",
+        "text": "암자 문에 글을 붙이고 오셨다지요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q76_note"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:monk:귀주사 사경승",
+        "role_type": "npc",
+        "text": "암자 문을 열어 두셨다지요. 나무꾼이 벌써 다녀갔습니다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q76_open"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:monk:귀주사 사경승",
+        "role_type": "npc",
+        "text": "노스님 얼굴이 가벼워 보이십니다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q76_mind"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:monk:귀주사 사경승",
+        "role_type": "npc",
+        "text": "절 앞 개울이 얼었는데 다리가 끊겼습니다. 얼음을 밟고 모셔야 합니다.",
+        "emotion": "serious",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조심해 모시겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빠뜨리면 값을 매길 수도 없지요.",
+         "eosa": "한 걸음도 소홀히 않겠소.",
+         "dosa": "보살님, 눈을 감고 계시오."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TEMPLE_GWIJUSA",
+     "action": "talk",
+     "who": "npc:monk:귀주사 사경승",
+     "text": "반룡산 기슭 귀주사 앞 개울에 이른다.",
+     "scene_desc": "얼음 밑으로 검은 물이 흐른다. 절에서 종이 울린다.",
+     "dialogue": {
+      "bg": "ND_15_TEMPLE_GWIJUSA",
+      "cast": [
+       "hero",
+       "npc:monk:귀주사 사경승"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:귀주사 사경승",
+        "role_type": "npc",
+        "text": "저희 절은 대대로 경을 베껴 왔습니다. 오늘은 보살 오시는 날이라 붓을 놓았지요.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TEMPLE_GWIJUSA",
+     "action": "deliver",
+     "who": "npc:monk:귀주사 사경승",
+     "text": "얼음 위에 깔 널빤지를 마련한다.",
+     "scene_desc": "맨 얼음은 미끄럽다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "널을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두꺼운 것으로 샀소.",
+         "eosa": "촘촘히 까시오.",
+         "dosa": "보살님 가시는 비단길이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:귀주사 사경승",
+        "role_type": "npc",
+        "text": "가시지요.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TEMPLE_GWIJUSA",
+      "cast": [
+       "hero",
+       "npc:monk:귀주사 사경승"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:귀주사 사경승",
+        "role_type": "npc",
+        "text": "널 석 짐이면 길이 됩니다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TEMPLE_GWIJUSA",
+     "action": "minigame",
+     "who": "npc:monk:귀주사 사경승",
+     "text": "보살상을 지고 얼음길을 건넌다.",
+     "scene_desc": "노승이 뒤에서 염불을 왼다.",
+     "minigame": "mg_tightrope",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "발밑만 보고 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 치도 흔들지 않겠소.",
+         "eosa": "마음을 고르고 가겠소.",
+         "dosa": "얼음아, 오늘만 참아라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "마지막 발이 흙을 밟자 절 마당의 스님들이 일제히 합장한다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:귀주사 사경승",
+        "role_type": "npc",
+        "text": "흔들렸습니다. 돌아가 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TEMPLE_GWIJUSA",
+      "cast": [
+       "hero",
+       "npc:monk:귀주사 사경승"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:귀주사 사경승",
+        "role_type": "npc",
+        "text": "멈추지 말고, 뛰지도 말고.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TEMPLE_GWIJUSA",
+     "action": "choice",
+     "who": "npc:monk:백운암 노승",
+     "text": "보살을 모실 자리와 노승의 겨울을 정한다.",
+     "scene_desc": "주지가 큰 법당 가운데를 권하고 노승은 머뭇거린다.",
+     "choices": [
+      {
+       "id": "main",
+       "text": "큰 법당에 모셔 많은 이가 뵙게 한다",
+       "effects": {
+        "flag": [
+         "fl_q76_done",
+         "fl_q76_main"
+        ],
+        "reputation": 95,
+        "note": "초하루에 사람들이 줄을 섰다. 노승은 줄 끝에서 차례를 기다려 절했다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "small",
+       "text": "노승의 방 곁 작은 전각에 모시게 한다",
+       "effects": {
+        "flag": [
+         "fl_q76_done",
+         "fl_q76_room"
+        ],
+        "reputation": 95,
+        "note": "노승은 겨울 내내 그 방 문을 열어 놓고 잤다. 사경승이 먹을 갈러 드나들었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "choose",
+       "text": "노승이 사흘 지내 보고 스스로 정하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q76_done",
+         "fl_q76_wait"
+        ],
+        "reputation": 90,
+        "note": "사흘 뒤 노승은 큰 법당을 골랐다. 거기가 볕이 더 든다고 했다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 3〕 보살 곁에 둘 사경 한 벌을 함께 마칠 것을 권한다",
+       "effects": {
+        "flag": [
+         "fl_q76_done",
+         "fl_q76_copy"
+        ],
+        "reputation": 115,
+        "note": "노승이 첫 줄을 쓰고 사경승이 끝 줄을 썼다. 상은 작은 전각에 그 경과 함께 앉았다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "bul": 80
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 3
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_TEMPLE_GWIJUSA",
+      "cast": [
+       "hero",
+       "npc:monk:백운암 노승"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백운암 노승",
+        "role_type": "npc",
+        "text": "큰 법당은 밝아 좋소만, 이 상은 작은 방에 익었소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "보살상은 광 한쪽에 싸인 채 놓였다."
+   },
+   "codex": "함흥 귀주사는 반룡산 기슭의 절로, 경전을 베끼는 수행을 이어 왔다고 전한다.",
+   "reward": {
+    "item": "rec_her_095",
+    "knowledge_xp": {
+     "bul": 45,
+     "ye": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

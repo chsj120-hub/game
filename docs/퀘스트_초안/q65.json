@@ -1,0 +1,365 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n315",
+   "name": "비석의 자리",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_13_TOWN_SUKCHEON",
+     "action": "talk",
+     "who": "npc:elder:비석 곁 짚신 삼는 봉선 할멈",
+     "text": "숙천 장에서 짚신 꾸러미를 진 할멈을 만난다.",
+     "scene_desc": "할멈이 짚신 열 켤레를 지고 숨을 고른다.",
+     "dialogue": {
+      "bg": "ND_13_TOWN_SUKCHEON",
+      "cast": [
+       "hero",
+       "npc:elder:비석 곁 짚신 삼는 봉선 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:비석 곁 짚신 삼는 봉선 할멈",
+        "role_type": "npc",
+        "text": "장군 비 앞에서 사십 년 짚신을 팔았디. 헌데 마 참봉이 비를 제 집 앞으로 옮기갔대.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:비석 곁 짚신 삼는 봉선 할멈",
+        "role_type": "npc",
+        "text": "선 도령 둑을 장마막이로 돌려놓은 분이라디? 도령이 요새 밭이랑을 보러 다니오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u14_dike"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:비석 곁 짚신 삼는 봉선 할멈",
+        "role_type": "npc",
+        "text": "도령 나무를 임자들한테 돌려준 분이라디? 우리 집에도 서까래가 돌아왔소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u14_return"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:elder:비석 곁 짚신 삼는 봉선 할멈",
+        "role_type": "npc",
+        "text": "도령이 요새 살수 얘기를 달리 하두만. 물 하나로 이긴 게 아니라고.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u14_lesson"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "참봉 말을 먼저 들어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "옮기는 데 드는 값은 누가 냅니까?",
+         "eosa": "비는 함부로 옮길 것이 아니오.",
+         "dosa": "비석이 이사를 다 가는구려."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_ANJUMOK",
+     "action": "talk",
+     "who": "npc:merchant:안주 부자 마 참봉",
+     "text": "안주 살수 장군 비 앞에서 마 참봉을 만난다.",
+     "scene_desc": "비각도 없이 선 비 곁에 말뚝이 벌써 박혔다.",
+     "dialogue": {
+      "bg": "ND_13_CITY_ANJUMOK",
+      "cast": [
+       "hero",
+       "npc:merchant:안주 부자 마 참봉",
+       "npc:elder:비석 곁 짚신 삼는 봉선 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:안주 부자 마 참봉",
+        "role_type": "npc",
+        "text": "여기는 소가 지나가고 아이들이 기대 선다우. 내 집 마당에 모시면 비바람을 막갔소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:비석 곁 짚신 삼는 봉선 할멈",
+        "role_type": "npc",
+        "text": "비바람이 아니라 손님 보라고 옮기는 거디.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:비석 곁 짚신 삼는 봉선 할멈",
+        "role_type": "npc",
+        "text": "이 비는 두 번 고쳐 세웠어도 두 번 다 이 자리였디. 강을 보는 자리라고.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "비가 섰던 사연부터 따져 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "지키는 값이면 비각 하나가 낫겠습니다.",
+         "eosa": "옮기려면 까닭이 바로 서야 하오.",
+         "dosa": "마당이 그리 넓으면 소도 모시겠소."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_ANJUMOK",
+     "action": "deliver",
+     "who": "npc:elder:비석 곁 짚신 삼는 봉선 할멈",
+     "text": "비 둘레에 말뚝 울타리를 칠 나무를 마련한다.",
+     "scene_desc": "옮기든 말든 오늘 밤 소는 지나간다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "튼튼한 것으로 샀소.",
+         "eosa": "일단 지키고 따집시다.",
+         "dosa": "소에게 문패를 달아 줍시다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:비석 곁 짚신 삼는 봉선 할멈",
+        "role_type": "npc",
+        "text": "됐다. 소가 돌아가갔네.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_CITY_ANJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:비석 곁 짚신 삼는 봉선 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:비석 곁 짚신 삼는 봉선 할멈",
+        "role_type": "npc",
+        "text": "석 짐이면 둘러치디.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_ANJUMOK",
+     "action": "minigame",
+     "who": "npc:merchant:안주 부자 마 참봉",
+     "text": "참봉이 장군 때 일의 앞뒤를 아는지 보자며 물음을 낸다.",
+     "scene_desc": "참봉이 팔짱을 끼고 마루에 걸터앉는다.",
+     "minigame": "mg_history_timeline",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차례를 짚어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "하나도 건너뛰지 않겠소.",
+         "eosa": "아는 대로만 말하겠소.",
+         "dosa": "참봉 어른 앞에서 시험을 다 봅니다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "대답이 앞뒤가 맞자 참봉이 팔짱을 풀고 자리를 고쳐 앉는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:안주 부자 마 참봉",
+        "role_type": "npc",
+        "text": "그건 뒤의 일이오. 다시 대 보시라.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_CITY_ANJUMOK",
+      "cast": [
+       "hero",
+       "npc:merchant:안주 부자 마 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:안주 부자 마 참봉",
+        "role_type": "npc",
+        "text": "비를 말하려거든 장군 일부터 알아야디. 앞뒤를 대 보시라.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_ANJUMOK",
+     "action": "choice",
+     "who": "npc:merchant:안주 부자 마 참봉",
+     "text": "비의 자리를 어찌할지 정한다.",
+     "scene_desc": "참봉이 말뚝을 만지작거린다.",
+     "choices": [
+      {
+       "id": "stay",
+       "text": "비는 그 자리에 두고 참봉이 비각을 세우게 한다",
+       "effects": {
+        "flag": [
+         "fl_q65_done",
+         "fl_q65_shelter"
+        ],
+        "reputation": 95,
+        "note": "비각 들보 한 귀퉁이에 마 참봉의 이름이 작게 올랐다. 그는 날마다 와서 보았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "stall",
+       "text": "비각 곁에 할멈의 짚신 자리도 함께 마련하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q65_done",
+         "fl_q65_stall"
+        ],
+        "reputation": 95,
+        "note": "처마 한 칸이 짚신 자리가 되었다. 참봉이 첫 손님으로 두 켤레를 샀다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "folk",
+       "text": "고을 사람들이 쌀을 모아 함께 비각을 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q65_done",
+         "fl_q65_folk"
+        ],
+        "reputation": 90,
+        "note": "쌀은 모자랐고 참봉이 모자란 만큼 냈다. 들보에는 마을 이름만 적었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 비가 바라보는 강과 옛 싸움터의 지세를 일러 참봉 스스로 뜻을 거두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q65_done",
+         "fl_q65_view"
+        ],
+        "reputation": 115,
+        "note": "참봉은 강을 한참 보더니 말뚝을 제 손으로 뽑았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 70
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_13_CITY_ANJUMOK",
+      "cast": [
+       "hero",
+       "npc:merchant:안주 부자 마 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:안주 부자 마 참봉",
+        "role_type": "npc",
+        "text": "내 솔직히 말하면, 우리 집 이름 낼 것이 하나 있었으면 했소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "비는 말뚝 사이에서 겨울을 났다."
+   },
+   "codex": "안주에는 살수에서 수나라 군사를 물리친 을지문덕 장군을 기리는 비가 있다고 전한다.",
+   "reward": {
+    "item": "rec_her_n315",
+    "knowledge_xp": {
+     "sa": 45,
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

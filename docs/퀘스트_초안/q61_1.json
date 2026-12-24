@@ -1,0 +1,334 @@
+{
+ "events": [
+  {
+   "id": "ev_her_082",
+   "name": "배에서 내린 곡식",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_12",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_12_BEACON_HAEJUBONGSU",
+     "action": "talk",
+     "who": "npc:child_girl:서리 딸 꽃님",
+     "text": "해주 봉수 아래에서 곡식 자루 구멍을 막는 아이를 만난다.",
+     "scene_desc": "아이가 흘린 낟알을 한 알씩 줍는다.",
+     "dialogue": {
+      "bg": "ND_12_BEACON_HAEJUBONGSU",
+      "cast": [
+       "hero",
+       "npc:child_girl:서리 딸 꽃님"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:서리 딸 꽃님",
+        "role_type": "npc",
+        "text": "아버지 창고로 가는 쌀이 새요. 배에서 내릴 때 열 섬이었는데 창고에선 여덟 섬이래요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_girl:서리 딸 꽃님",
+        "role_type": "npc",
+        "text": "모자라면 아버지가 물어내야 된대요.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "창고까지 함께 가자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두 섬이면 꽤 큰 셈이구나.",
+         "eosa": "억울한 일이면 밝혀야 하오.",
+         "dosa": "새가 두 섬을 먹었다면 못 날 게다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_CITY_HAEJUMOK",
+     "action": "talk",
+     "who": "npc:official:해주 창고지기 최 서리",
+     "text": "해주목 창고에서 서리를 만난다.",
+     "scene_desc": "부두에서 온 달구지 곁에 서리가 장부를 펴고 있다.",
+     "dialogue": {
+      "bg": "ND_12_CITY_HAEJUMOK",
+      "cast": [
+       "hero",
+       "npc:official:해주 창고지기 최 서리"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:해주 창고지기 최 서리",
+        "role_type": "npc",
+        "text": "뱃사람 되가 관의 되보다 작고, 길에서도 샜디. 얼마씩인지가 문제요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:해주 창고지기 최 서리",
+        "role_type": "npc",
+        "text": "옛 감사들도 되부터 맞추라 했다 하두만.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "되와 섬을 다 내놓고 다시 셉시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장부부터 펴 봅시다.",
+         "eosa": "법에 정한 되가 있을 것이오.",
+         "dosa": "쌀한테 물으면 대답해 주겠소?"
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_CITY_HAEJUMOK",
+     "action": "deliver",
+     "who": "npc:official:해주 창고지기 최 서리",
+     "text": "새는 자루를 갈아 담을 무명을 마련한다.",
+     "scene_desc": "자루 여럿에 손가락만 한 구멍이 있다.",
+     "item": "mat_cotton",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "촘촘한 것으로 골랐소.",
+         "eosa": "새는 것부터 막읍시다.",
+         "dosa": "쌀에게 새 옷이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:child_girl:서리 딸 꽃님",
+        "role_type": "npc",
+        "text": "내가 꿰맬래요!",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_12_CITY_HAEJUMOK",
+      "cast": [
+       "hero",
+       "npc:official:해주 창고지기 최 서리"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:해주 창고지기 최 서리",
+        "role_type": "npc",
+        "text": "무명 두 필이면 자루를 새로 짓갔소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_CITY_HAEJUMOK",
+     "action": "minigame",
+     "who": "npc:official:해주 창고지기 최 서리",
+     "text": "섬과 되를 하나씩 세어 모자란 양을 가른다.",
+     "scene_desc": "마당에 섬이 늘어선다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차례로 세겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 되도 놓치지 않겠소.",
+         "eosa": "바른 되로 세겠소.",
+         "dosa": "쌀알까지는 세지 않으리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "셈이 끝나자 길에서 샌 것이 반 섬, 작은 되 때문에 모자란 것이 한 섬 반이다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:official:해주 창고지기 최 서리",
+        "role_type": "npc",
+        "text": "셈이 어긋났소. 처음부터.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_12_CITY_HAEJUMOK",
+      "cast": [
+       "hero",
+       "npc:official:해주 창고지기 최 서리"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:해주 창고지기 최 서리",
+        "role_type": "npc",
+        "text": "한 번 센 것은 다시 세지 말고.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_CITY_HAEJUMOK",
+     "action": "choice",
+     "who": "npc:official:해주 창고지기 최 서리",
+     "text": "모자란 쌀을 누가 어떻게 메울지 정한다.",
+     "scene_desc": "뱃사람이 돛 아래에서 눈치를 본다.",
+     "choices": [
+      {
+       "id": "std",
+       "text": "관의 되로 맞추고 뱃사람에게 차액을 채우게 한다",
+       "effects": {
+        "flag": [
+         "fl_q61_1",
+         "fl_q61_std"
+        ],
+        "reputation": 65,
+        "note": "뱃사람은 다음 배부터 되를 바꾸겠다 했다. 꽃님 아버지의 빚은 없어졌다. 길에서 샌 반 섬은 창고에서 메웠다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "share",
+       "text": "새어 나간 반 섬은 창고 식구가, 되 차이는 뱃사람이 나눠 지게 한다",
+       "effects": {
+        "flag": [
+         "fl_q61_1",
+         "fl_q61_share"
+        ],
+        "reputation": 65,
+        "note": "창고 사람들이 쌈짓돈을 냈다. 꽃님이 제 구슬 하나를 올렸다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "tell",
+       "text": "두 되를 함께 걸어 놓고 앞으로 양쪽이 견주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q61_1",
+         "fl_q61_both"
+        ],
+        "reputation": 60,
+        "note": "모자란 두 섬은 반씩 메웠다. 창고 벽에 되 두 개가 나란히 걸렸다. 지나는 사람이 한 번씩 들어 봤다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 2〕 배에서 받는 자리에서 양쪽이 함께 되질하는 약조를 만든다",
+       "effects": {
+        "flag": [
+         "fl_q61_1",
+         "fl_q61_pact"
+        ],
+        "reputation": 90,
+        "note": "모자란 두 섬은 반씩 메웠다. 첫 배부터 되질 소리가 둘이었다. 시끄럽지만 싸움은 없었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sang": 60
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_12_CITY_HAEJUMOK",
+      "cast": [
+       "hero",
+       "npc:official:해주 창고지기 최 서리"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:해주 창고지기 최 서리",
+        "role_type": "npc",
+        "text": "뱃사람은 대대로 그 되를 썼다 하고, 내 장부는 관의 되로 적혔디.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "최 서리는 두 섬을 제 봉록으로 물었다."
+   },
+   "codex": "해주는 황해도 감영이 있던 고을이다. 가까운 석담에는 율곡이 학당을 열었던 자취가 있다.",
+   "reward": {
+    "item": "rec_her_082",
+    "knowledge_xp": {
+     "sang": 30,
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

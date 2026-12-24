@@ -1,0 +1,266 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n015",
+   "name": "붙이지 않은 부적",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_17_STATION_SAMYANGCHAM",
+     "action": "talk",
+     "who": "npc:fisher:선장의 딸 별이",
+     "text": "삼양에서 아버지가 부적을 거절했다는 딸을 만난다.",
+     "scene_desc": "검은 모래밭. 처녀가 붉은 글씨 종이를 품에서 꺼낸다.",
+     "dialogue": {
+      "bg": "ND_17_STATION_SAMYANGCHAM",
+      "cast": [
+       "hero",
+       "npc:fisher:선장의 딸 별이"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:선장의 딸 별이",
+        "role_type": "npc",
+        "text": "아방이 이 부적을 배에 안 붙이쿠댄 햄수다. 뱃사람들이 아무도 안 타켄 허고.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "까닭을 말씀하시더냐?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "뱃사람이 안 타면 배는 어찌 뜹니까?",
+         "eosa": "사신선이 늦으면 일이 커지오.",
+         "dosa": "용왕께서 서운해하시겠구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:선장의 딸 별이",
+        "role_type": "npc",
+        "text": "말을 안 헙니다. 용두암 해신당 심방 어른께 같이 가 줍서.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "talk",
+     "who": "npc:shaman:해신당 문 심방",
+     "text": "용두암 해신당에서 심방에게 부적의 뜻을 묻는다.",
+     "scene_desc": "바위가 용 머리처럼 바다를 향해 들렸다. 심방이 먹을 간다.",
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:shaman:해신당 문 심방",
+       "npc:fisher:사신선 선장 강 도사공"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:해신당 문 심방",
+        "role_type": "npc",
+        "text": "부적은 배를 대신 지켜 주는 게 아니우다. 붙이기 전에 배를 샅샅이 살피라는 거주.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:사신선 선장 강 도사공",
+        "role_type": "npc",
+        "text": "살폈으니 안 붙이는 거요. 붙이면 다들 다 된 줄 알 게 아니오.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "살피신 배에서 무엇을 보셨습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "숨기면 손해가 더 커집니다. 무엇이 문제입니까?",
+         "eosa": "배에 탈이 있으면 사신께 아뢰어야 하오.",
+         "dosa": "부적 대신 붙일 것이 따로 있는 모양이오."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:사신선 선장 강 도사공",
+        "role_type": "npc",
+        "text": "…밑널이 삭았소. 말하면 배를 빼앗기고, 빼앗기면 별이 혼수가 날아가.",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "minigame",
+     "who": "npc:shaman:해신당 문 심방",
+     "text": "새 부적을 쓰며 배를 살필 자리를 획마다 정한다.",
+     "scene_desc": "심방이 붓을 쥐여 준다.",
+     "minigame": "mg_talisman_stroke",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "획을 따라 긋겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "획마다 살필 곳을 적어 두지요.",
+         "eosa": "빠뜨림 없이 긋겠소.",
+         "dosa": "용왕님, 글씨는 너그러이 보아 주시오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:shaman:해신당 문 심방",
+        "role_type": "npc",
+        "text": "마지막 획이 밑널이우다. 거기를 못 넘기는구나.",
+        "emotion": "serious"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:shaman:해신당 문 심방",
+        "role_type": "npc",
+        "text": "획이 꼬였수다. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:shaman:해신당 문 심방"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:해신당 문 심방",
+        "role_type": "npc",
+        "text": "한 획 긋고 한 군데 봅주. 그게 옛 법이우다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "choice",
+     "who": "npc:fisher:사신선 선장 강 도사공",
+     "text": "선장의 사정을 어떻게 할지 정한다.",
+     "scene_desc": "선장이 부적을 내려다보기만 한다.",
+     "choices": [
+      {
+       "id": "tell",
+       "text": "사신에게 함께 가서 사실대로 아뢴다",
+       "effects": {
+        "flag": [
+         "fl_m17f_1",
+         "fl_m17f_tell"
+        ],
+        "reputation": 30,
+        "note": "선장이 갓을 고쳐 썼다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "fix",
+       "text": "아뢰기 전에 밤새 밑널부터 손보자고 한다",
+       "effects": {
+        "flag": [
+         "fl_m17f_1",
+         "fl_m17f_fix"
+        ],
+        "reputation": 30,
+        "note": "마을 목수가 관솔불을 들고 따라나섰다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 2〕 별자리와 바람을 보고 떠날 날을 미룰 명분을 찾는다",
+       "effects": {
+        "flag": [
+         "fl_m17f_1",
+         "fl_m17f_delay"
+        ],
+        "reputation": 45,
+        "note": "심방이 그 날은 손 있는 날이라 맞장구를 쳤다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 30
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:fisher:사신선 선장 강 도사공"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:사신선 선장 강 도사공",
+        "role_type": "npc",
+        "text": "떠날 날이 사흘 남았소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "선장은 말없이 배를 띄웠다."
+   },
+   "codex": "용두암은 바닷가의 바위가 용의 머리를 닮았다 하여 붙은 이름이다.",
+   "reward": {
+    "item": "eq_her_n015",
+    "knowledge_xp": {
+     "seon": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

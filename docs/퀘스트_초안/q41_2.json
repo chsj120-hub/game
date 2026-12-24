@@ -1,0 +1,325 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n027",
+   "name": "밀린 일흔 해",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "req_flag": "fl_q41_1"
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_HAENAM",
+     "action": "talk",
+     "who": "npc:scholar:녹우당 문서 맡은 춘삼 서사",
+     "text": "녹우당에서 묵은 문서를 맡은 서사를 만난다.",
+     "scene_desc": "비자나무 잎이 비처럼 내리는 담 안, 눅은 문서 궤가 열려 있다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_HAENAM",
+      "cast": [
+       "hero",
+       "npc:scholar:녹우당 문서 맡은 춘삼 서사"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:녹우당 문서 맡은 춘삼 서사",
+        "role_type": "npc",
+        "text": "아랫마을이 돌아가며 기름을 댄다지요. 소문이 먼저 담을 넘었습니다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q41_days"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:녹우당 문서 맡은 춘삼 서사",
+        "role_type": "npc",
+        "text": "그 할매가 오늘도 고개를 넘더이다. 동자를 앞세우고.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q41_walk"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:녹우당 문서 맡은 춘삼 서사",
+        "role_type": "npc",
+        "text": "절에서 따지러 온다기에 어젯밤부터 궤를 뒤졌습니다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q41_claim"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:scholar:녹우당 문서 맡은 춘삼 서사",
+        "role_type": "npc",
+        "text": "법당에서 옛이야기를 하신 분이라지요. 할매가 장에서 자랑합디다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q41_tale"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:scholar:녹우당 문서 맡은 춘삼 서사",
+        "role_type": "npc",
+        "text": "약조는 있습니다. ‘해마다 등유를 보낸다.’ 언제까지라는 말은 없고.",
+        "emotion": "serious",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "얼마가 밀렸는지부터 셈해 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "이자까지 치면 집 한 채 값이겠습니다.",
+         "eosa": "적힌 것은 적힌 대로 지켜야 하오.",
+         "dosa": "끝이 없는 약조라니 부처님이 흥정을 잘하셨소."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_HAENAM",
+     "action": "deliver",
+     "who": "npc:scholar:녹우당 문서 맡은 춘삼 서사",
+     "text": "눅은 문서를 갈무리할 기름종이를 마련한다.",
+     "scene_desc": "글줄이 번지기 직전이다.",
+     "item": "mat_oil_paper",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "기름종이를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "이것도 기름이니 셈에서 빼 드릴까요.",
+         "eosa": "문서는 한 장씩 다룹시다.",
+         "dosa": "기름 타령에 기름종이라."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:scholar:녹우당 문서 맡은 춘삼 서사",
+        "role_type": "npc",
+        "text": "한 장씩 천천히 넣겠습니다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_HAENAM",
+      "cast": [
+       "hero",
+       "npc:scholar:녹우당 문서 맡은 춘삼 서사"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:녹우당 문서 맡은 춘삼 서사",
+        "role_type": "npc",
+        "text": "말리고 나서 사이마다 끼워야겠습니다. 석 장.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_HAENAM",
+     "action": "minigame",
+     "who": "npc:elder:녹우당 안주인 채옥 마님",
+     "text": "해마다 보내기로 한 양과 거른 해를 주판으로 셈한다.",
+     "scene_desc": "안주인이 곁에 앉아 입술을 깨문다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차근히 놓겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "에누리 없이 놓겠소.",
+         "eosa": "있는 기록대로만 세겠소.",
+         "dosa": "부처님 앞 셈이라 손이 떨리오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "일흔 해 남짓, 쌓으면 곳간 한 채를 채울 기름이다. 마님이 한참 만에 숨을 내쉰다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:녹우당 문서 맡은 춘삼 서사",
+        "role_type": "npc",
+        "text": "해를 하나 건너뛰셨습니다. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_HAENAM",
+      "cast": [
+       "hero",
+       "npc:elder:녹우당 안주인 채옥 마님"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:녹우당 안주인 채옥 마님",
+        "role_type": "npc",
+        "text": "숨김없이 셈해 주시오. 얼마든 알아야 낯을 들지요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_HAENAM",
+     "action": "choice",
+     "who": "npc:elder:녹우당 안주인 채옥 마님",
+     "text": "밀린 약조를 어찌 갚을지 정한다.",
+     "scene_desc": "분례 할매가 대문 밖에서 들어오지 않고 서 있다.",
+     "choices": [
+      {
+       "id": "yearly",
+       "text": "올해부터 다시 보내고 할매의 기름값을 먼저 갚게 한다",
+       "effects": {
+        "flag": [
+         "fl_q41_done",
+         "fl_q41_repay"
+        ],
+        "reputation": 95,
+        "note": "마님이 손수 대문을 열고 할매 손에 돈을 쥐여 주었다. 할매는 세 번 셌다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "land",
+       "text": "밭 한 뙈기를 절에 맡겨 그 소출로 등을 켜게 한다",
+       "effects": {
+        "flag": [
+         "fl_q41_done",
+         "fl_q41_field"
+        ],
+        "reputation": 95,
+        "note": "밭 이름은 ‘등밭’이 되었다. 적힌 문서는 두 벌이었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "open",
+       "text": "약조를 끝내지 말고 할매 이름을 곁에 함께 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_q41_done",
+         "fl_q41_name"
+        ],
+        "reputation": 95,
+        "note": "올해 기름 한 동이가 먼저 절로 올라갔다. 문서 끝에 ‘분례’ 두 글자가 붙었다. 할매는 그 글자를 외워 갔다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 3〕 담장 안팎의 동백을 길러 씨기름으로 해마다 대게 한다",
+       "effects": {
+        "flag": [
+         "fl_q41_done",
+         "fl_q41_camellia"
+        ],
+        "reputation": 115,
+        "note": "첫 기름은 종지 셋이었다. 할매가 냄새를 맡고 ‘내 것보다 낫다’ 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 70
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 3
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_TOWN_HAENAM",
+      "cast": [
+       "hero",
+       "npc:elder:녹우당 안주인 채옥 마님"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:녹우당 안주인 채옥 마님",
+        "role_type": "npc",
+        "text": "한꺼번에는 못 갚소. 허나 모른 척도 못 하겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "문서는 다시 궤에 들어갔고 약조는 말로만 남았다."
+   },
+   "codex": "해남 녹우당은 해남 윤씨의 종가다. 집안에는 오래된 고문서가 많이 전한다.",
+   "reward": {
+    "item": "eq_her_n027",
+    "knowledge_xp": {
+     "yu": 30,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

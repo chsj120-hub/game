@@ -1,0 +1,129 @@
+{
+ "events": [
+  {
+   "id": "ev_her_156",
+   "name": "장승에 걸린 도끼",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_03",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_03_TOWN_YANGGU",
+     "action": "talk",
+     "who": "npc:farmer:잣 따는 아낙 분이",
+     "text": "양구 장터에서 화천 산판에 일이 났다는 말을 듣는다.",
+     "scene_desc": "잣송이를 까던 아낙이 손톱 밑이 까맣다.",
+     "dialogue": {
+      "bg": "ND_03_TOWN_YANGGU",
+      "cast": [
+       "hero",
+       "npc:farmer:잣 따는 아낙 분이"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:잣 따는 아낙 분이",
+        "role_type": "npc",
+        "text": "화천 산판꾼들이 큰 바위를 깬대요. 산신 바위를. 우리 잣밭이 그 밑인데.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바위를 깨면 잣밭은 어찌 됩니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "산판에서 그 바위를 깨서 얻는 게 무엇입니까?",
+         "eosa": "벌목 허가에 바위까지 들어 있소?",
+         "dosa": "산신께 허락은 받았답니까? 답장이 왔대요?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:잣 따는 아낙 분이",
+        "role_type": "npc",
+        "text": "뗏목 길을 낸대요. 바위 깨면 물길이 밭으로 넘쳐. 화천 어귀 산지기한테 가 봐요.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TOWN_HWACHEON",
+     "action": "talk",
+     "who": "npc:soldier:산지기 억보",
+     "text": "화천 장승에 도끼가 걸린 까닭을 산지기에게 듣는다.",
+     "scene_desc": "장승 목에 날 선 도끼가 끈으로 매달렸다. 산지기가 손대지 못하고 올려다본다.",
+     "effects": {
+      "flag": [
+       "fl_m3b_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "nong": 15
+      },
+      "give": {
+       "gift_oiled_umbrella": 1
+      },
+      "note": "산판패가 깨려는 산신 바위를 살피기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_03_TOWN_HWACHEON",
+      "cast": [
+       "hero",
+       "npc:soldier:산지기 억보"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:산지기 억보",
+        "role_type": "npc",
+        "text": "산판패가 걸고 간 거드래요. 막는 놈은 장승 꼴 난다는 소리지.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "도끼 자루에는 잣송진이 묻어 있다. 날은 새것인데 자루는 오래되었다.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "겁을 주려는 것이군요. 바위를 먼저 보러 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "도끼 한 자루 값을 버려 가며 겁을 주다니, 걸린 돈이 큰 모양입니다.",
+         "eosa": "위협의 증거로 이 도끼는 내가 챙기겠소.",
+         "dosa": "장승 어른 목이 무겁겠소. 도끼부터 내려 드립시다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "산지기는 도끼를 내려 창고에 넣고 입을 닫았다."
+   },
+   "codex": "북한강 상류의 산에서 벤 나무는 뗏목으로 엮여 한양까지 내려갔다.",
+   "reward": {
+    "item": "rec_her_156",
+    "knowledge_xp": {
+     "nong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

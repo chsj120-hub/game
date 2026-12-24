@@ -1,0 +1,368 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n169",
+   "name": "능 아래 이름들",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_04",
+    "req_flag": "fl_q23_1"
+   },
+   "stages": [
+    {
+     "node": "ND_04_TOWN_PYEONGCHANG",
+     "action": "talk",
+     "who": "npc:official:영월 서 호장",
+     "text": "평창에서 영월 호장이 옛 일을 적으러 다닌다는 말을 듣는다.",
+     "scene_desc": "호장이 붓과 벼루를 지고 집집을 묻는다.",
+     "dialogue": {
+      "bg": "ND_04_TOWN_PYEONGCHANG",
+      "cast": [
+       "hero",
+       "npc:official:영월 서 호장"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:영월 서 호장",
+        "role_type": "npc",
+        "text": "능 곁에 충성한 이들 자리를 늘린다 하여 이름을 모으오. 헌데 족보 들고 오는 이가 열에 아홉이오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:영월 서 호장",
+        "role_type": "npc",
+        "text": "어라연 아이가 밥을 지고 가다 넘어지는 걸 봤소. 그 집은 족보도 없더이다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q23_grandson"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:official:영월 서 호장",
+        "role_type": "npc",
+        "text": "요새 그릇이 여럿 놓인다던데, 누구 이름을 적어야 할지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q23_village"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:official:영월 서 호장",
+        "role_type": "npc",
+        "text": "밥 놓고 가는 이가 있다는데 이름을 안 대오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q23_quiet"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:official:영월 서 호장",
+        "role_type": "npc",
+        "text": "낮에 밥 들고 가는 할머니를 보고 놀랐소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q23_both"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "족보보다 실제로 이어 온 일을 보셔야지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "적어서 상이 내리면 거짓이 늘 수밖에요.",
+         "eosa": "확인되지 않은 것은 확인되지 않았다 적으시오.",
+         "dosa": "열에 아홉이면 그때 마을이 사람으로 미어졌겠소."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TOWN_YEONGWOL",
+     "action": "talk",
+     "who": "npc:official:장릉 나 참봉",
+     "text": "장릉 참봉과 함께 어떤 이름을 올릴지 상의한다.",
+     "scene_desc": "홍살문 너머 솔들이 봉분 쪽으로 굽어 섰다.",
+     "dialogue": {
+      "bg": "ND_04_TOWN_YEONGWOL",
+      "cast": [
+       "hero",
+       "npc:official:장릉 나 참봉",
+       "npc:elder:어라연댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:장릉 나 참봉",
+        "role_type": "npc",
+        "text": "이 솔들이 절하듯 굽었다고들 하오. 솔은 족보가 없어 편하겠소.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:어라연댁",
+        "role_type": "npc",
+        "text": "우리 집은 적지 마시게. 밥 값 받자고 한 일이 아니여.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "싫다는 이의 뜻도 적을 값이 있습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "안 받겠다는 분이 제일 믿을 만하군요.",
+         "eosa": "뜻을 존중하되 일은 남겨야 하오.",
+         "dosa": "솔에게 물어 적읍시다. 거짓말은 안 하겠지."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TOWN_YEONGWOL",
+     "action": "deliver",
+     "who": "npc:official:장릉 나 참봉",
+     "text": "흩어진 이야기를 적어 둘 책을 묶을 천을 마련한다.",
+     "scene_desc": "낱장이 바람에 날린다.",
+     "item": "mat_cotton",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "튼튼한 것으로 샀습니다.",
+         "eosa": "잘 묶어 두시오.",
+         "dosa": "바람이 읽기 전에 묶읍시다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:official:영월 서 호장",
+        "role_type": "npc",
+        "text": "고맙소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_TOWN_YEONGWOL",
+      "cast": [
+       "hero",
+       "npc:official:영월 서 호장"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:영월 서 호장",
+        "role_type": "npc",
+        "text": "책으로 묶어야 흩어지지 않소. 책갑 쌀 무명 두 필.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TOWN_YEONGWOL",
+     "action": "minigame",
+     "who": "npc:official:영월 서 호장",
+     "text": "집집의 말을 앞뒤가 맞게 차례로 놓는다.",
+     "scene_desc": "재실 마루에 낱장이 가득하다.",
+     "minigame": "mg_history_timeline",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "있는 것만 차례로 놓겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빈 칸도 값이 있지요.",
+         "eosa": "지어 넣지 않겠소.",
+         "dosa": "족보는 잠시 베개로 쓰시오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "빈 칸이 셋 남는다. 참봉이 그 칸을 손가락으로 짚고 말한다. ‘여기도 누가 있었겠지.’",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:official:영월 서 호장",
+        "role_type": "npc",
+        "text": "앞뒤가 엉켰소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_TOWN_YEONGWOL",
+      "cast": [
+       "hero",
+       "npc:official:영월 서 호장"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:영월 서 호장",
+        "role_type": "npc",
+        "text": "빠진 데는 비워 두겠소. 메우면 거짓이 되니.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TOWN_YEONGWOL",
+     "action": "choice",
+     "who": "npc:official:장릉 나 참봉",
+     "text": "빈 칸과 이름 없는 이들을 어찌 남길지 정한다.",
+     "scene_desc": "어라연댁이 멀찍이 앉아 솔을 보고 있다.",
+     "choices": [
+      {
+       "id": "blank",
+       "text": "빈 칸을 그대로 두고 ‘이름 모르는 이들’이라 적는다",
+       "effects": {
+        "flag": [
+         "fl_q23_done",
+         "fl_q23_blank"
+        ],
+        "reputation": 95,
+        "note": "마지막 장은 거의 흰 종이였다. 참봉이 가장 오래 본 장이었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "acts",
+       "text": "이름 대신 무슨 일을 했는지를 낱낱이 적는다",
+       "effects": {
+        "flag": [
+         "fl_q23_done",
+         "fl_q23_acts"
+        ],
+        "reputation": 95,
+        "note": "‘밤에 밥을 지음’이라는 줄이 들어갔다. 할머니는 못 읽는 척했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "story",
+       "text": "글 모르는 이들도 알게 노래로 지어 부르게 한다",
+       "effects": {
+        "flag": [
+         "fl_q23_done",
+         "fl_q23_song"
+        ],
+        "reputation": 95,
+        "note": "아이들이 뜻도 모르고 불렀다. 뜻은 나중에 알 것이다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 4〕 전해 오는 말과 확인된 일을 갈라 적는 법을 세워 뒷사람이 더할 수 있게 한다",
+       "effects": {
+        "flag": [
+         "fl_q23_done",
+         "fl_q23_method"
+        ],
+        "reputation": 130,
+        "note": "호장은 책 뒤에 흰 장 열 매를 더 묶었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 90
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 4
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_04_TOWN_YEONGWOL",
+      "cast": [
+       "hero",
+       "npc:official:장릉 나 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:장릉 나 참봉",
+        "role_type": "npc",
+        "text": "마지막 장에 무얼 적을지 손님이 정해 보시오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "낱장은 흩어졌고 족보 가진 이들의 이름만 남았다."
+   },
+   "codex": "영월 장릉 곁에는 단종에게 충절을 지킨 이들을 기리는 자리가 전한다.",
+   "reward": {
+    "item": "rec_her_n169",
+    "knowledge_xp": {
+     "sa": 40,
+     "ye": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

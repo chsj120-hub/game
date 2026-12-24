@@ -1,0 +1,368 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n269",
+   "name": "사람 대신 띄우는 것",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_12",
+    "req_flag": "fl_q63_1"
+   },
+   "stages": [
+    {
+     "node": "ND_12_TOWN_JANGYEON",
+     "action": "talk",
+     "who": "npc:fisher:몽금포 갯아낙 어진",
+     "text": "장연에서 어진이 바다에 띄울 것을 두고 다투는 소리를 듣는다.",
+     "scene_desc": "갯아낙가 짚단을 팔에 끼고 씩씩거린다.",
+     "dialogue": {
+      "bg": "ND_12_TOWN_JANGYEON",
+      "cast": [
+       "hero",
+       "npc:fisher:몽금포 갯아낙 어진"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:몽금포 갯아낙 어진",
+        "role_type": "npc",
+        "text": "칼자국 보고 임자 찾아 준 분이네. 임자 없는 것도 좀 가려 줘.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q63_return"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:몽금포 갯아낙 어진",
+        "role_type": "npc",
+        "text": "옆 마을하고 같이 판 뒤로 뱃굿도 같이 하재. 근데 말이 갈려.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q63_pool"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:몽금포 갯아낙 어진",
+        "role_type": "npc",
+        "text": "횃불 신호는 잘 통해. 근데 뱃굿 앞에서는 다들 겁을 먹었어.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q63_watch"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:몽금포 갯아낙 어진",
+        "role_type": "npc",
+        "text": "배 적어 올린 분이지? 물길도 적어 올려 줘.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q63_log"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:fisher:몽금포 갯아낙 어진",
+        "role_type": "npc",
+        "text": "옹진 뱃굿에서 올해는 산 짐승을 물에 던지자는 말이 나왔어. 풍랑이 셋이나 나서.",
+        "emotion": "sad",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "가서 말을 들어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "짐승 값은 적지 않을 텐데요.",
+         "eosa": "목숨을 함부로 물에 맡겨선 안 되오.",
+         "dosa": "용왕님 입맛을 먼저 여쭤야겠소."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TOWN_ONGJIN",
+     "action": "talk",
+     "who": "npc:shaman:옹진 뱃굿 만신",
+     "text": "옹진 심청각 제단에서 만신을 만난다.",
+     "scene_desc": "인당수를 바라보는 제단에 흰 천이 펄럭인다.",
+     "dialogue": {
+      "bg": "ND_12_TOWN_ONGJIN",
+      "cast": [
+       "hero",
+       "npc:shaman:옹진 뱃굿 만신",
+       "npc:fisher:뱃주인"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:옹진 뱃굿 만신",
+        "role_type": "npc",
+        "text": "심청이 아비 눈 뜨게 하자고 몸을 던졌다 전하디. 사람들은 그 얘기만 듣고 뭘 바쳐야 바다가 잔다 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:뱃주인",
+        "role_type": "npc",
+        "text": "풍랑에 동생을 잃었소. 올해는 못 그냥 보내외다.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "목숨 대신 띄울 것을 찾아봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "바칠 값을 먼저 셈해 봅시다.",
+         "eosa": "연꽃에 실려 돌아온 뜻을 되새겨야 하오.",
+         "dosa": "바다도 선물은 골라 받을 게요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TOWN_ONGJIN",
+     "action": "deliver",
+     "who": "npc:shaman:옹진 뱃굿 만신",
+     "text": "짚으로 엮을 배를 띄울 무명 돛을 마련한다.",
+     "scene_desc": "짚배의 뼈대만 섰다.",
+     "item": "mat_cotton",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "흰 것으로 골랐소.",
+         "eosa": "정성껏 달아 주시오.",
+         "dosa": "짚배가 선비 옷을 입었소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:shaman:옹진 뱃굿 만신",
+        "role_type": "npc",
+        "text": "곱게 서네.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_12_TOWN_ONGJIN",
+      "cast": [
+       "hero",
+       "npc:shaman:옹진 뱃굿 만신"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:옹진 뱃굿 만신",
+        "role_type": "npc",
+        "text": "무명 두 필이면 돛을 달디.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TOWN_ONGJIN",
+     "action": "minigame",
+     "who": "npc:fisher:뱃주인",
+     "text": "동생 배의 부서진 널을 건져 짚배에 싣는다.",
+     "scene_desc": "물결 사이로 널조각이 떠오른다 가라앉는다.",
+     "minigame": "mg_salvage",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "물때를 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "하나도 잃지 않게 싣겠소.",
+         "eosa": "바른 때에 놓겠소.",
+         "dosa": "바다에게 먼저 인사를 하리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "건진 널을 실은 짚배가 흰 돛을 세우고 나간다. 뱃주인이 손을 내리지 못한다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:뱃주인",
+        "role_type": "npc",
+        "text": "놓쳤소. 다시 건집시다.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_12_TOWN_ONGJIN",
+      "cast": [
+       "hero",
+       "npc:fisher:뱃주인"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:뱃주인",
+        "role_type": "npc",
+        "text": "물때를 놓치면 되밀려 오오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TOWN_ONGJIN",
+     "action": "choice",
+     "who": "npc:fisher:뱃주인",
+     "text": "동생을 잃은 뱃주인의 남은 마음을 정한다.",
+     "scene_desc": "제물로 묶였던 짐승은 풀려났다. 짚배가 점이 되어 간다. 뱃주인이 주저앉는다.",
+     "choices": [
+      {
+       "id": "name",
+       "text": "동생의 이름을 적은 종이를 함께 태워 보낸다",
+       "effects": {
+        "flag": [
+         "fl_q63_done",
+         "fl_q63_name"
+        ],
+        "reputation": 95,
+        "note": "재가 물 위에 앉았다. 뱃주인이 이름을 세 번 불렀다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "sail",
+       "text": "바다를 달래는 대신 배 띄우는 날을 마을이 함께 가리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q63_done",
+         "fl_q63_days"
+        ],
+        "reputation": 95,
+        "note": "구름 낀 날은 다들 배를 묶었다. 그해 겨울엔 잃은 사람이 없었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "child",
+       "text": "남은 동생의 식솔을 뱃계에서 거두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q63_done",
+         "fl_q63_family"
+        ],
+        "reputation": 90,
+        "note": "계원들이 쌀을 나눠 댔다. 조카가 뱃주인을 삼촌이라 불렀다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 3〕 물때와 바람의 흐름을 읽어 풍랑이 잦은 달을 가려 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q63_done",
+         "fl_q63_tide"
+        ],
+        "reputation": 115,
+        "note": "만신이 그 달을 책력 귀퉁이에 적었다. 그 뒤로 그 달엔 뱃굿을 뭍에서 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 70
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 3
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_12_TOWN_ONGJIN",
+      "cast": [
+       "hero",
+       "npc:fisher:뱃주인"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:뱃주인",
+        "role_type": "npc",
+        "text": "저것으로 바다가 잘지는 모르갔소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "짚배는 뭍에서 비를 맞았다."
+   },
+   "codex": "옹진 백령도 앞바다 인당수는 효녀 심청이 몸을 던졌다고 전하는 곳이다.",
+   "reward": {
+    "item": "eq_her_n269",
+    "knowledge_xp": {
+     "seon": 30,
+     "yu": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

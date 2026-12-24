@@ -1,0 +1,355 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n020",
+   "name": "가라앉은 그릇 위의 바다",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "req_flag": "fl_m17e_done"
+   },
+   "stages": [
+    {
+     "node": "ND_17_FORT_HWABUKJIN",
+     "action": "talk",
+     "who": "npc:fisher:차귀 잠녀 멜싹 어멍",
+     "text": "화북진에서 관에 낼 글을 들고 헤매는 잠녀를 만난다.",
+     "scene_desc": "잠녀가 종이를 거꾸로 들고 있다.",
+     "dialogue": {
+      "bg": "ND_17_FORT_HWABUKJIN",
+      "cast": [
+       "hero",
+       "npc:fisher:차귀 잠녀 멜싹 어멍"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:차귀 잠녀 멜싹 어멍",
+        "role_type": "npc",
+        "text": "배 가라앉은 자리에서 푸른 그릇이 올라왔다고, 그 바당에 아예 들지 말랜 햄수다.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:차귀 잠녀 멜싹 어멍",
+        "role_type": "npc",
+        "text": "거기가 소라밭인디, 우린 어디서 벌어마씸.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조방장을 만나 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "소라값과 그릇값을 견줘 봐야겠소.",
+         "eosa": "금할 것과 살릴 것을 함께 따져야 하오.",
+         "dosa": "종이부터 바로 드시오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_FORT_CHAGWIJIN",
+     "action": "talk",
+     "who": "npc:soldier:차귀진 조방장 김 씨",
+     "text": "차귀진에서 조방장을 만난다.",
+     "scene_desc": "진 마당에 물 먹은 푸른 그릇 몇 점이 마른다.",
+     "dialogue": {
+      "bg": "ND_17_FORT_CHAGWIJIN",
+      "cast": [
+       "hero",
+       "npc:soldier:차귀진 조방장 김 씨",
+       "npc:fisher:차귀 잠녀 멜싹 어멍"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "그릇을 건지러 배들이 몰려들 게요. 다투다 빠지면 누가 책임지오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "그때 ‘살려 달라는 불이었다’ 적게 해 주었지. 덕분에 목이 붙었소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17e_clear"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "그때 뱃사람부터 먹이라 했지. 그 말이 옳았소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17e_send"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "봉대의 판은 아직 걸려 있소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17e_board"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "그대가 이름을 걸던 게 생각나오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17e_stand"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:fisher:차귀 잠녀 멜싹 어멍",
+        "role_type": "npc",
+        "text": "우린 그릇 안 건져. 소라만 잡아.",
+        "emotion": "determined",
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_FORT_CHAGWIJIN",
+     "action": "deliver",
+     "who": "npc:soldier:차귀진 조방장 김 씨",
+     "text": "자리를 표시할 부표를 매어 둘 삼줄을 마련한다.",
+     "scene_desc": "물 위에서는 금을 그을 수 없다.",
+     "item": "mat_hemp",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "삼을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "물에 강한 것으로 골랐소.",
+         "eosa": "금을 분명히 합시다.",
+         "dosa": "바다에 울타리를 치는구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:fisher:차귀 잠녀 멜싹 어멍",
+        "role_type": "npc",
+        "text": "내가 매쿠다.",
+        "emotion": "determined"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_FORT_CHAGWIJIN",
+      "cast": [
+       "hero",
+       "npc:soldier:차귀진 조방장 김 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "삼 석 단이면 부표를 매오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_WRECK_CHAGWIDOHAEYEOKCHIMMOLSEONHAEJEOCHEONGJA",
+     "action": "battle",
+     "who": "enemy:en_jeju_mulgwisin",
+     "text": "부표를 매는 배를 물밑에서 끌어당기는 것들을 물리친다.",
+     "scene_desc": "차귀도 앞바다의 물빛이 검어진다.",
+     "waves": [
+      [
+       "en_jeju_dochaebi_blue",
+       "en_jeju_dochaebi"
+      ],
+      [
+       "en_jeju_mulgwisin"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:fisher:차귀 잠녀 멜싹 어멍",
+        "role_type": "npc",
+        "text": "뱃전 붙잡읍서! 아래 보지 말앙!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "물이 다시 맑아졌소. 바닥에 배 널이 보이오.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "배가 기울었어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "부표를 잃을 뻔했소. 다시.",
+         "eosa": "잠녀들을 뱃전에서 물리고 다시.",
+         "dosa": "바다 손님이 억세구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_WRECK_CHAGWIDOHAEYEOKCHIMMOLSEONHAEJEOCHEONGJA",
+     "action": "choice",
+     "who": "npc:soldier:차귀진 조방장 김 씨",
+     "text": "가라앉은 자리의 바다를 어찌할지 정한다.",
+     "scene_desc": "부표 넷이 네모지게 떴다.",
+     "choices": [
+      {
+       "id": "shell",
+       "text": "소라는 잡되 그릇에는 손대지 않기로 하고 올라온 것은 진에 맡기게 한다",
+       "effects": {
+        "flag": [
+         "fl_q98_done",
+         "fl_q98_rule"
+        ],
+        "reputation": 95,
+        "note": "멜싹 어멍이 제일 먼저 손도장을 찍었다. 첫 달에 그릇 한 점이 진으로 올라왔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "trust",
+       "text": "그 바다를 아는 잠녀들에게 지킴을 맡기게 한다",
+       "effects": {
+        "flag": [
+         "fl_q98_done",
+         "fl_q98_trust"
+        ],
+        "reputation": 95,
+        "note": "낯선 배가 얼씬거리면 테왁 여럿이 그 둘레에 떴다. 조방장은 할 일이 줄었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "season",
+       "text": "부표 안은 비우고 바깥 소라밭을 함께 찾아 주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q98_done",
+         "fl_q98_move"
+        ],
+        "reputation": 90,
+        "note": "동쪽 여에 새 밭을 찾았다. 처음 캔 것은 잘았으나 버틸 만했다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 먼 나라 배가 다니던 길의 자취임을 적어 올려 함부로 건지지 못하게 청한다",
+       "effects": {
+        "flag": [
+         "fl_q98_done",
+         "fl_q98_record"
+        ],
+        "reputation": 115,
+        "note": "조방장이 글을 목으로 올렸다. 답이 올 때까지 소라는 잡고 그릇은 두라 하였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 80
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_WRECK_CHAGWIDOHAEYEOKCHIMMOLSEONHAEJEOCHEONGJA",
+      "cast": [
+       "hero",
+       "npc:soldier:차귀진 조방장 김 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "안을 통째로 금하랴, 무엇만 금하랴.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "바다는 통째로 금해졌고 잠녀들은 뭍에서 겨울을 났다."
+   },
+   "codex": "차귀도 앞바다에는 푸른 그릇을 싣고 가라앉은 옛 배의 자취가 전한다.",
+   "reward": {
+    "item": "spr_her_n020",
+    "knowledge_xp": {
+     "sa": 40,
+     "gong": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

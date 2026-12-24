@@ -1,0 +1,327 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n014",
+   "name": "사흘째 북쪽",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "req_flag": "fl_m17b_1"
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_JOCHEON",
+     "action": "talk",
+     "who": "npc:scholar:유배객 심 선비",
+     "text": "연북정의 선비에게 편지 자루가 빠진 일을 알린다.",
+     "scene_desc": "정자 기둥에 기댄 선비의 입술이 터 있다. 눈은 수평선에 가 있다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_JOCHEON",
+      "cast": [
+       "hero",
+       "npc:scholar:유배객 심 선비"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:유배객 심 선비",
+        "role_type": "npc",
+        "text": "어머니께서 편찮으시다는 기별이 지난달에 있었소. 다음 배에 뒷소식이 온다 했지.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 배의 편지 자루가 바다에 빠졌다 합니다. 찾아 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "자루는 빠졌어도 기름 먹인 자루라면 건질 만합니다.",
+         "eosa": "자루가 빠졌다 하오. 건질 수 있는지 내가 살피겠소.",
+         "dosa": "용왕이 먼저 읽고 계신 모양이오. 돌려받아 오겠소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:유배객 심 선비",
+        "role_type": "npc",
+        "text": "…유배 온 몸이라 배에는 오를 수 없소. 부탁하오.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_JOCHEON",
+     "action": "battle",
+     "who": "enemy:en_waegu_scout",
+     "text": "갯바위에 걸린 자루를 먼저 주운 왜구 척후와 맞닥뜨린다.",
+     "scene_desc": "갯바위 틈에 낯선 거룻배가 숨었다.",
+     "waves": [
+      [
+       "en_pirate",
+       "en_pirate_harpoon"
+      ],
+      [
+       "en_waegu_scout",
+       "en_pirate"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:fisher:삼양 해녀 고 할망",
+        "role_type": "npc",
+        "text": "우리 바당에서 어디 감시니! 빗창 맛을 보라!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:farmer:심부름하는 아이 막봉",
+        "role_type": "npc",
+        "text": "자루 여기 있수다! 젖긴 해도 있수다!",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "미끄러운 바위에서 밀렸어. 물때를 보고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "자루가 다시 빠지면 끝이야. 다시.",
+         "eosa": "아이를 뒤로 물리고 다시 맞서겠소.",
+         "dosa": "바당이 내 편이 아니구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_JOCHEON",
+      "cast": [
+       "hero",
+       "enemy:en_waegu_scout",
+       "npc:farmer:심부름하는 아이 막봉"
+      ],
+      "lines": [
+       {
+        "who": "enemy:en_waegu_scout",
+        "role_type": "boss",
+        "text": "들켰다! 자루부터 실어라!",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:심부름하는 아이 막봉",
+        "role_type": "npc",
+        "text": "저놈들이 우리 자루를 메었수다!",
+        "emotion": "surprised",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_JOCHEON",
+     "action": "minigame",
+     "who": "npc:scholar:유배객 심 선비",
+     "text": "젖어 조각난 편지를 맞춘다.",
+     "scene_desc": "평평한 돌 위에 종이 조각을 펴 말린다. 먹이 번졌다.",
+     "minigame": "mg_hanji_sliding",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조심해서 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "찢어지면 돌이킬 수 없으니 천천히 하지요.",
+         "eosa": "없는 말은 보태지 않고 맞추겠소.",
+         "dosa": "글자들아, 제자리 찾아 앉거라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "맞춘 편지는 누이의 글씨다. 어머니는 지난 초하루에 눈을 감으셨다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:심부름하는 아이 막봉",
+        "role_type": "npc",
+        "text": "그거 거꾸로 붙었수다. 다시 합서.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_JOCHEON",
+      "cast": [
+       "hero",
+       "npc:scholar:유배객 심 선비"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:유배객 심 선비",
+        "role_type": "npc",
+        "text": "손이 떨려 내가 못 하겠소. 다 맞추거든 불러 주시오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_JOCHEON",
+     "action": "choice",
+     "who": "npc:farmer:심부름하는 아이 막봉",
+     "text": "선비를 부르기 전에, 소식을 어떻게 전할지 정한다.",
+     "scene_desc": "아이가 당신의 옷자락을 잡는다. 선비는 아직 정자 위에 있다.",
+     "choices": [
+      {
+       "id": "tell",
+       "text": "숨기지 않고 편지를 그대로 건넨 뒤 곁에 앉는다",
+       "effects": {
+        "flag": [
+         "fl_m17b_done",
+         "fl_m17b_tell"
+        ],
+        "reputation": 55,
+        "note": "선비는 북쪽을 향해 두 번 절했다. 해가 질 때까지 아무도 일어서지 않았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "meal",
+       "text": "먼저 밥 한 술을 뜨게 한 뒤에 천천히 말한다",
+       "effects": {
+        "flag": [
+         "fl_m17b_done",
+         "fl_m17b_meal"
+        ],
+        "reputation": 55,
+        "note": "할망이 전복죽을 쑤었다. 선비는 반 그릇을 먹고 편지를 받았다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "rite",
+       "text": "〔유 지식 2〕 먼 곳에서도 상을 치르는 예를 일러, 정자에서 함께 곡하게 한다",
+       "effects": {
+        "flag": [
+         "fl_m17b_done",
+         "fl_m17b_rite"
+        ],
+        "reputation": 70,
+        "note": "흰 무명 띠를 두른 선비 곁에서 마을 사람들이 함께 서 주었다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "yu": 55
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "tower",
+       "text": "선비와 아이와 함께 방사탑을 다시 쌓으며 이야기를 꺼낸다",
+       "effects": {
+        "flag": [
+         "fl_m17b_done",
+         "fl_m17b_tower"
+        ],
+        "reputation": 55,
+        "note": "마지막 돌은 선비가 올렸다. 아이가 제 탓이 아니라는 말을 그때 처음 믿었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 40
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_TOWN_JOCHEON",
+      "cast": [
+       "hero",
+       "npc:farmer:심부름하는 아이 막봉",
+       "npc:fisher:삼양 해녀 고 할망"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:심부름하는 아이 막봉",
+        "role_type": "npc",
+        "text": "그냥 안 왔댄 허민 안 되카마씸?",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:삼양 해녀 고 할망",
+        "role_type": "npc",
+        "text": "바당에서 난 소식은 바당 사람도 숨기지 않주.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "자루는 끝내 찾지 못했고 선비는 겨울까지 북쪽을 보았다."
+   },
+   "codex": "조천의 연북정은 ‘북쪽을 그리는 정자’라는 뜻으로, 뭍의 소식을 기다리던 곳이라 전한다.",
+   "reward": {
+    "item": "rec_her_n014",
+    "knowledge_xp": {
+     "yu": 20,
+     "seon": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

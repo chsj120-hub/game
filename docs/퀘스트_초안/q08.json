@@ -1,0 +1,353 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n205",
+   "name": "현판의 넉 자",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_02_TOWN_GWANGNARU",
+     "action": "talk",
+     "who": "npc:elder:현판장이 손자 길 노인",
+     "text": "광나루에서 동대문 현판이 갈린다는 소식에 올라오는 노인을 만난다.",
+     "scene_desc": "나룻배에서 내린 노인이 먹통을 가슴에 안고 걷는다.",
+     "dialogue": {
+      "bg": "ND_02_TOWN_GWANGNARU",
+      "cast": [
+       "hero",
+       "npc:elder:현판장이 손자 길 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:현판장이 손자 길 노인",
+        "role_type": "npc",
+        "text": "배오개 상인들이 동대문 현판을 새로 단답디다. 석 자로 줄여서. 글자 하나가 장사를 막는다나.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어느 글자를 뺀답니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "석 자면 새기는 값은 덜 들겠습니다만.",
+         "eosa": "성문 이름은 상인이 정할 것이 아니오.",
+         "dosa": "글자가 손님을 쫓는 줄은 처음 알았소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:현판장이 손자 길 노인",
+        "role_type": "npc",
+        "text": "‘갈 지’ 자요. 동쪽 땅이 낮아 기운을 보태려 넣었다고, 우리 할아버지는 그리 말씀하셨소.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "talk",
+     "who": "npc:merchant:배오개 객주 탁 행수",
+     "text": "흥인지문 앞에서 상인들의 말을 듣는다.",
+     "scene_desc": "성문 앞에 옹성이 반달처럼 둘렸다. 상인들이 새 널판을 세워 놓았다.",
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:merchant:배오개 객주 탁 행수",
+       "npc:soldier:문지기 부뜰이"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:배오개 객주 탁 행수",
+        "role_type": "npc",
+        "text": "장사가 석 해째 내리막이오. 뭐라도 바꿔야 점포 사람들이 버틸 마음이 나지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:문지기 부뜰이",
+        "role_type": "npc",
+        "text": "난 문만 지킵니다. 글자는 안 지켜요. 헌데 내릴 때 떨어지면 내 머리요.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "행수의 걱정은 글자가 아니라 장사 같습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장부를 보면 빠진 것이 글자인지 손님인지 알겠지요.",
+         "eosa": "나라 성문은 관의 허락 없이 못 바꾸오.",
+         "dosa": "부뜰이 머리부터 지키고 이야기합시다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "deliver",
+     "who": "npc:elder:현판장이 손자 길 노인",
+     "text": "삭은 현판 틀을 받칠 나무를 마련한다.",
+     "scene_desc": "올려다보니 틀 한쪽이 기울어 있다.",
+     "item": "mat_wood",
+     "qty": 4,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "잘 마른 것으로 샀습니다.",
+         "eosa": "서둘러 받치시오.",
+         "dosa": "부뜰이 머리 값이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:문지기 부뜰이",
+        "role_type": "npc",
+        "text": "아이고, 고맙습니다!",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:elder:현판장이 손자 길 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:현판장이 손자 길 노인",
+        "role_type": "npc",
+        "text": "갈든 말든 저 틀은 고쳐야 사람이 안 다치오. 나무 넉 짐.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "battle",
+     "who": "enemy:en_city_pickpocket_boss",
+     "text": "구경꾼 틈에 든 소매치기 패가 점포 돈궤를 노린다.",
+     "scene_desc": "현판이 내려오자 모두의 고개가 위로 꺾인다.",
+     "waves": [
+      [
+       "en_city_pickpocket_swift",
+       "en_city_pickpocket",
+       "en_city_pickpocket_swift"
+      ],
+      [
+       "en_city_pickpocket_boss",
+       "en_city_pickpocket"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:문지기 부뜰이",
+        "role_type": "npc",
+        "text": "문은 내가 닫소!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:merchant:배오개 객주 탁 행수",
+        "role_type": "npc",
+        "text": "돈궤가 돌아왔군. 손님보다 도둑이 먼저 모였으니 원.",
+        "emotion": "neutral"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "인파에 밀렸어. 문 쪽을 막고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "돈궤부터 안고 다시.",
+         "eosa": "백성이 다치지 않게 다시.",
+         "dosa": "위를 본 건 나도 마찬가지였소. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:merchant:배오개 객주 탁 행수"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:배오개 객주 탁 행수",
+        "role_type": "npc",
+        "text": "내 돈궤! 위만 보지 말고 아래를 보시오!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "choice",
+     "who": "npc:merchant:배오개 객주 탁 행수",
+     "text": "현판과 장사를 어찌할지 정한다.",
+     "scene_desc": "손본 틀 위에 옛 현판이 다시 걸릴 참이다.",
+     "choices": [
+      {
+       "id": "keep",
+       "text": "넉 자를 그대로 두고 칠만 새로 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q08_done",
+         "fl_q08_keep"
+        ],
+        "reputation": 80,
+        "note": "먹빛이 살아나자 지나던 이들이 올려다보았다. 올려다본 김에 점포에도 들었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "market",
+       "text": "새 칠을 올리는 날 큰 장을 열어 손님을 부르게 한다",
+       "effects": {
+        "flag": [
+         "fl_q08_done",
+         "fl_q08_fair"
+        ],
+        "reputation": 80,
+        "note": "그날 배오개는 발 디딜 틈이 없었다. 소매치기도 그걸 알았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "vote",
+       "text": "점포와 성 아랫마을 사람들이 모여 뜻을 모아 관에 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q08_done",
+         "fl_q08_voice"
+        ],
+        "reputation": 75,
+        "note": "뜻은 ‘그대로’가 많았다. 탁 행수는 졌지만 처음으로 마을 사람들 이름을 다 알았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 현판의 인(仁) 자를 들어 문 이름이 장사에 먼저 묻는 것을 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q08_done",
+         "fl_q08_ren"
+        ],
+        "reputation": 105,
+        "note": "탁 행수는 그해 겨울 점포 앞에 물동이를 내놓았다. 단골이 늘었다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "yu": 70
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:merchant:배오개 객주 탁 행수",
+       "npc:elder:현판장이 손자 길 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:배오개 객주 탁 행수",
+        "role_type": "npc",
+        "text": "글자를 두면 점포 사람들 마음은 뭘로 달래오?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:현판장이 손자 길 노인",
+        "role_type": "npc",
+        "text": "글자를 빼면 할아버지 먹 자국은 뭘로 달래오.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "석 자 현판은 관에 걸려 내려졌고 틀만 남아 삐걱거렸다."
+   },
+   "codex": "한양 동대문의 현판은 다른 성문과 달리 ‘흥인지문’ 넉 자다. 동쪽의 낮은 지세를 보태려 ‘지(之)’를 넣었다는 이야기가 전한다.",
+   "reward": {
+    "item": "rec_her_n205",
+    "knowledge_xp": {
+     "yu": 30,
+     "ye": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

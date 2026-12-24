@@ -1,0 +1,124 @@
+{
+ "events": [
+  {
+   "id": "ev_her_145",
+   "name": "장승이 돌아누웠다",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_01",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_01_STATION_IMJINCHAM",
+     "action": "talk",
+     "who": "npc:farmer:파주 옹기 지게꾼 억만",
+     "text": "임진강 나루에서 밤사이 장승이 돌아섰다는 소문을 듣는다.",
+     "scene_desc": "나루 주막 평상. 지게꾼이 빈 옹기를 엎어 놓고 침을 튀긴다.",
+     "dialogue": {
+      "bg": "ND_01_STATION_IMJINCHAM",
+      "cast": [
+       "hero",
+       "npc:farmer:파주 옹기 지게꾼 억만"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:파주 옹기 지게꾼 억만",
+        "role_type": "npc",
+        "text": "파주 장승이 말이야, 밤새 등을 돌렸다니까. 어제는 한양을 보더니 오늘은 산을 봐.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장승이 제 발로 돌았을 리는 없지 않겠소?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "누가 장승을 돌리면 무엇이 남는 장사일까요?",
+         "eosa": "밤사이 누가 손댄 것인지 살펴야겠소.",
+         "dosa": "장승도 한양 꼴 보기 싫은 날이 있겠지요. 그래도 가 봅시다."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:파주 옹기 지게꾼 억만",
+        "role_type": "npc",
+        "text": "밑동 흙이 헤집어졌더라고. 장승이 아니라 그 밑을 탐낸 놈이 있는 게지.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TOWN_PAJUMOK",
+     "action": "talk",
+     "who": "npc:elder:장승 돌보는 밤골 할머니",
+     "text": "파주 어귀에서 장승을 바로 세우고 할머니의 이야기를 듣는다.",
+     "scene_desc": "삐딱하게 선 장승 밑에 네모난 구덩이가 패었다. 할머니가 흙을 손으로 쓸어 담는다.",
+     "effects": {
+      "flag": [
+       "fl_m1a_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sa": 15
+      },
+      "give": {
+       "gift_misori": 1
+      },
+      "note": "장승 받침돌을 실어 간 수레를 쫓아 혜음원 터로 가기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_01_TOWN_PAJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:장승 돌보는 밤골 할머니"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:장승 돌보는 밤골 할머니",
+        "role_type": "npc",
+        "text": "이 밑에 받침돌이 있었어. 사람 손으로 반듯하게 다듬은 돌이.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:장승 돌보는 밤골 할머니",
+        "role_type": "npc",
+        "text": "우리 시아버지가 혜음원 터에서 굴러 내려온 걸 주워다 괴었지. 그게 여태 장승을 붙들었는데.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "흙바닥에 수레바퀴 자국이 깊게 났다. 바퀴는 남쪽 고갯길, 옛 원 터 쪽으로 향한다.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "할머니는 냇돌을 주워 장승을 다시 괴었다."
+   },
+   "codex": "장승은 고을 어귀에 세워 길을 알리고 액을 막던 말뚝이나 돌이다.",
+   "reward": {
+    "item": "rec_her_145",
+    "knowledge_xp": {
+     "sa": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

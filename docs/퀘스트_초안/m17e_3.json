@@ -1,0 +1,331 @@
+{
+ "events": [
+  {
+   "id": "ev_her_104",
+   "name": "창끝 앞의 뱃사람",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "req_flag": "fl_m17e_2"
+   },
+   "stages": [
+    {
+     "node": "ND_17_STATION_MYEONGWOLJINYEOKCHAM",
+     "action": "talk",
+     "who": "npc:soldier:차귀진 조방장 김 씨",
+     "text": "명월진 참에서 차귀진 조방장을 따라잡는다.",
+     "scene_desc": "서쪽 해안에 창을 든 군졸이 늘어섰다. 먼 바위에 부서진 배가 걸렸다.",
+     "dialogue": {
+      "bg": "ND_17_STATION_MYEONGWOLJINYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:soldier:차귀진 조방장 김 씨",
+       "npc:fisher:하도 잠녀 오 어멍"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "셋 봉수가 오른 배다. 닿는 대로 친다.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "하나 봉수가 뒤따랐다지만 눈앞의 배를 안 볼 수는 없다.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m17e_signal"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:하도 잠녀 오 어멍",
+        "role_type": "npc",
+        "text": "숨이 턱에 닿게 왔수다. 내 말 좀 들읍서!",
+        "emotion": "surprised",
+        "req": {
+         "flag": "fl_m17e_run"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "그 종이는 무엇이냐. …표류인의 법이라.",
+        "emotion": "surprised",
+        "req": {
+         "flag": "fl_m17e_paper"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "저들은 살려 달라 한 배입니다. 돛 조각을 보십시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "치고 나면 값을 치를 수 없습니다. 먼저 확인하지요.",
+         "eosa": "표류한 이를 해치면 진의 죄가 되오.",
+         "dosa": "도적치고는 배가 너무 엉망이구려."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_FORT_CHAGWIJIN",
+     "action": "battle",
+     "who": "enemy:en_waegu_scout",
+     "text": "표류선의 짐을 노리고 먼저 접근한 왜구 척후를 막는다.",
+     "scene_desc": "부서진 배 곁에 날랜 거룻배가 붙는다.",
+     "waves": [
+      [
+       "en_pirate",
+       "en_pirate_harpoon"
+      ],
+      [
+       "en_waegu_scout",
+       "en_pirate_captain"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "도적은 저놈들이다! 활을 저리 돌려라!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "뱃사람이 모래에 이마를 대고 거듭 절한다.",
+        "emotion": "neutral"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "파도에 휩쓸렸어. 바위를 잡고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "짐보다 사람이다. 다시.",
+         "eosa": "뱃사람들을 뭍에 올리고 다시 맞서겠소.",
+         "dosa": "손님 맞으러 나왔다가 손님이 늘었구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_FORT_CHAGWIJIN",
+      "cast": [
+       "hero"
+      ],
+      "lines": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "뱃사람이 알아들을 수 없는 말로 외치며 두 손을 흔든다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_FORT_CHAGWIJIN",
+     "action": "minigame",
+     "who": "npc:soldier:차귀진 조방장 김 씨",
+     "text": "뱃사람의 필담을 따져 도적인지 표류인인지 가린다.",
+     "scene_desc": "모래 위에 글자를 써 가며 묻는다.",
+     "minigame": "mg_amhaeng_trial",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "하나씩 물어 적어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장사꾼이면 화물 목록이 있을 겁니다.",
+         "eosa": "진술의 앞뒤를 맞추겠소.",
+         "dosa": "말은 안 통해도 글은 통하는구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "콩과 무명을 싣고 가던 장사배로군.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "앞말과 다르다. 다시 물어라.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_FORT_CHAGWIJIN",
+      "cast": [
+       "hero",
+       "npc:soldier:차귀진 조방장 김 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "본 것과 쓴 것이 맞아야 살려 보낸다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_FORT_CHAGWIJIN",
+     "action": "choice",
+     "who": "npc:soldier:차귀진 조방장 김 씨",
+     "text": "헛불의 책임과 뱃사람의 처분을 정한다.",
+     "scene_desc": "부 서방의 매 날짜가 내일이다. 왕 씨가 젖은 옷을 짠다.",
+     "choices": [
+      {
+       "id": "none",
+       "text": "‘살려 달라는 불을 본 것이니 잘못 없다’고 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_m17e_done",
+         "fl_m17e_clear"
+        ],
+        "reputation": 85,
+        "note": "부 서방의 매가 거두어졌고 현 노인은 쌀을 받았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "home",
+       "text": "뱃사람을 먹이고 배를 고쳐 돌려보내는 일을 먼저 챙긴다",
+       "effects": {
+        "flag": [
+         "fl_m17e_done",
+         "fl_m17e_send"
+        ],
+        "reputation": 80,
+        "note": "온 마을이 좁쌀을 모았다. 왕 씨가 콩 한 섬을 남겼다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "food_rice_mal": 2
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 불 수마다 뜻을 새긴 판을 봉대에 걸고, 본 것을 덧붙여 알리게 한다",
+       "effects": {
+        "flag": [
+         "fl_m17e_done",
+         "fl_m17e_board"
+        ],
+        "reputation": 90,
+        "note": "그 뒤로 불 곁에는 발 빠른 아이 하나가 따라붙었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "vouch",
+       "text": "내 이름을 걸고 부 서방의 매부터 거두게 한다",
+       "effects": {
+        "flag": [
+         "fl_m17e_done",
+         "fl_m17e_stand"
+        ],
+        "reputation": 70,
+        "note": "부 서방 아이 셋이 성문까지 배웅했다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_FORT_CHAGWIJIN",
+      "cast": [
+       "hero",
+       "npc:soldier:차귀진 조방장 김 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:차귀진 조방장 김 씨",
+        "role_type": "npc",
+        "text": "장계에 누구 잘못이라 써야 하나.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "표류한 뱃사람들은 도적으로 적혔다."
+   },
+   "codex": "조선은 떠밀려 온 외국 배의 사람들을 먹여 돌려보내는 것을 법도로 삼았다.",
+   "reward": {
+    "item": "rec_her_104",
+    "knowledge_xp": {
+     "gong": 15,
+     "yu": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

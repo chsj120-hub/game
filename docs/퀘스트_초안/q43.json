@@ -1,0 +1,334 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n028",
+   "name": "나무쪽에 적힌 배",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_08_STATION_NOKDOYEOK",
+     "action": "talk",
+     "who": "npc:merchant:동쪽 포구 선주 장팔",
+     "text": "녹도 역참에서 뱃길 다툼을 하는 선주를 만난다.",
+     "scene_desc": "선주가 지도 대신 손바닥에 침으로 물길을 그린다.",
+     "dialogue": {
+      "bg": "ND_08_STATION_NOKDOYEOK",
+      "cast": [
+       "hero",
+       "npc:merchant:동쪽 포구 선주 장팔"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:동쪽 포구 선주 장팔",
+        "role_type": "npc",
+        "text": "장도 앞 뱃길은 윗대부터 우리 것이여. 곱분네가 억지를 써.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:동쪽 포구 선주 장팔",
+        "role_type": "npc",
+        "text": "완도보 곳간에 글자 적힌 묵은 나무쪽이 있다는디, 거그 우리 이름이 있을 것이여.",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "양쪽 말을 다 들어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "뱃길 하나에 한 해 얼마가 오갑니까?",
+         "eosa": "읽어 보기 전에는 누구 것도 아니오.",
+         "dosa": "나무쪽이 손바닥 지도보다는 낫겠지요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
+     "action": "talk",
+     "who": "npc:merchant:서쪽 포구 여선주 곱분",
+     "text": "청해진 옛터 앞 포구에서 맞은편 선주를 만난다.",
+     "scene_desc": "갯벌에 옛 나무 말뚝이 줄지어 검게 솟아 있다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
+      "cast": [
+       "hero",
+       "npc:merchant:서쪽 포구 여선주 곱분"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:서쪽 포구 여선주 곱분",
+        "role_type": "npc",
+        "text": "장보고 대사가 여그 진을 치셨다 전해. 그때 배가 드나든 길이여. 한 집 것일 리가 있간.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:서쪽 포구 여선주 곱분",
+        "role_type": "npc",
+        "text": "우리 아재들이 저 말뚝 사이에서 셋이 죽었소.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "말뚝 사이 물길부터 살핍시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "함께 쓰면 손해가 얼마입니까?",
+         "eosa": "사람이 상한 길이라면 더 따져야 하오.",
+         "dosa": "말뚝이 증인을 서 주면 좋겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
+     "action": "deliver",
+     "who": "npc:merchant:서쪽 포구 여선주 곱분",
+     "text": "말뚝 사이 물길을 잴 긴 줄을 마련한다.",
+     "scene_desc": "썰물이 빠르게 물러난다.",
+     "item": "mat_straw_rope",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "새끼를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "질긴 것으로 샀습니다.",
+         "eosa": "두 집 사람이 함께 엮으시오.",
+         "dosa": "갯귀신 발목도 묶겠구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:merchant:동쪽 포구 선주 장팔",
+        "role_type": "npc",
+        "text": "…내가 저짝 끝을 잡지.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
+      "cast": [
+       "hero",
+       "npc:merchant:서쪽 포구 여선주 곱분"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:서쪽 포구 여선주 곱분",
+        "role_type": "npc",
+        "text": "눈대중으론 안 돼. 새끼 석 타래를 말뚝마다 걸어 물길 너비를 잽시다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
+     "action": "battle",
+     "who": "enemy:en_hwangdangseon",
+     "text": "갯일 소리를 엿듣고 다가온 낯선 배를 물리친다.",
+     "scene_desc": "썰물 끝에 돛 색이 다른 배가 걸리고 사람들이 뛰어내린다.",
+     "waves": [
+      [
+       "en_hwangdangseon"
+      ],
+      [
+       "en_waegu_scout",
+       "en_hwangdangseon"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:merchant:서쪽 포구 여선주 곱분",
+        "role_type": "npc",
+        "text": "장팔이, 배 돌려! 뒤를 막아!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:merchant:동쪽 포구 선주 장팔",
+        "role_type": "npc",
+        "text": "갔네. …자네 배 모는 솜씨는 인정해.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "갯벌에 발이 묶였어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "배부터 건지느라 늦었소. 다시.",
+         "eosa": "두 배가 따로 놀았소. 다시.",
+         "dosa": "손님 대접이 거칠었구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
+     "action": "choice",
+     "who": "npc:merchant:서쪽 포구 여선주 곱분",
+     "text": "곳간의 나무쪽과 뱃길을 어찌할지 정한다.",
+     "scene_desc": "군졸이 곳간에서 꺼내 온 나무쪽이 멍석에 놓였다. 먹 흔적에는 물건 이름과 수만 읽힌다. 어느 집 이름도 없다.",
+     "choices": [
+      {
+       "id": "tide",
+       "text": "썰물 밀물을 나눠 때를 정해 함께 쓰게 한다",
+       "effects": {
+        "flag": [
+         "fl_q43_done",
+         "fl_q43_tide"
+        ],
+        "reputation": 95,
+        "note": "첫 달엔 서로 시간을 속였고 둘째 달엔 깃발을 걸었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "mark",
+       "text": "말뚝에 표를 세워 위험한 자리를 두 집이 함께 손본다",
+       "effects": {
+        "flag": [
+         "fl_q43_done",
+         "fl_q43_posts"
+        ],
+        "reputation": 95,
+        "note": "표지 깃발 아래서는 다투지 않기로 했다. 대체로 지켜졌다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "gov",
+       "text": "나무쪽을 관에 올리고 뱃길은 관의 판결을 받게 한다",
+       "effects": {
+        "flag": [
+         "fl_q43_done",
+         "fl_q43_court"
+        ],
+        "reputation": 90,
+        "note": "판결은 반년 걸렸다. ‘옛 짐표로 임자를 가릴 수 없다’였다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 3〕 짐표의 수를 읽어 보이고 옛사람처럼 짐을 모아 큰 배 하나를 함께 띄우게 한다",
+       "effects": {
+        "flag": [
+         "fl_q43_done",
+         "fl_q43_fleet"
+        ],
+        "reputation": 115,
+        "note": "반씩 낸 배가 섰다. 이름을 두고 또 열흘을 싸웠다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sang": 70
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_TOWN_CHEONGHAEJINWANDOBO",
+      "cast": [
+       "hero",
+       "npc:merchant:동쪽 포구 선주 장팔",
+       "npc:merchant:서쪽 포구 여선주 곱분"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:동쪽 포구 선주 장팔",
+        "role_type": "npc",
+        "text": "우리 이름이 없네.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:서쪽 포구 여선주 곱분",
+        "role_type": "npc",
+        "text": "우리 것도 없소. 소금 몇 섬, 그릇 몇 죽. 짐표제.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "두 집은 뱃길을 두고 또 한 해를 다퉜다."
+   },
+   "codex": "완도 청해진은 신라 때 장보고가 바다를 지키던 진이다. 터 둘레에서 나무 말뚝과 유물이 나왔다.",
+   "reward": {
+    "item": "eq_her_n028",
+    "knowledge_xp": {
+     "sang": 25,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

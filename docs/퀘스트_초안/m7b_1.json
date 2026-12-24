@@ -1,0 +1,267 @@
+{
+ "events": [
+  {
+   "id": "ev_her_053",
+   "name": "잔칫날 받은 소리",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_07",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_07_STATION_OSUYEOK",
+     "action": "talk",
+     "who": "npc:merchant:오수 국밥집 성님",
+     "text": "오수참에서 남원 부사 생일에 소리꾼이 불려 간다는 말을 듣는다.",
+     "scene_desc": "뜨거운 국밥 김 너머로 주인이 혀를 찬다.",
+     "dialogue": {
+      "bg": "ND_07_STATION_OSUYEOK",
+      "cast": [
+       "hero",
+       "npc:merchant:오수 국밥집 성님"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:오수 국밥집 성님",
+        "role_type": "npc",
+        "text": "옥단이가 춘향가를 받았당께. 옥에 갇힌 대목까장 다 하라는디, 갸는 그 대목을 못 배웠어.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "배우지 않은 것을 어찌 합니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "못 하겠다고 물리면 어떻게 됩니까?",
+         "eosa": "부사가 그 사정을 아오?",
+         "dosa": "춘향이도 옥에서 배운 소리는 아닐 텐데."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:오수 국밥집 성님",
+        "role_type": "npc",
+        "text": "물리면 그 어미 기적이 걸려 있다 안 허요.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_NAMWONDOHOBU",
+     "action": "talk",
+     "who": "npc:scholar:남원 호방 천 씨",
+     "text": "도호부 관아에서 호방에게 말미를 청한다.",
+     "scene_desc": "광한루 쪽에서 잔치 차일 치는 소리가 난다.",
+     "dialogue": {
+      "bg": "ND_07_CITY_NAMWONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:scholar:남원 호방 천 씨",
+       "npc:scholar:젊은 소리꾼 옥단"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:남원 호방 천 씨",
+        "role_type": "npc",
+        "text": "사또 분부가 ‘온 바탕’이여. 반 토막을 올리면 소리꾼도 나도 치도곤이네.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:젊은 소리꾼 옥단",
+        "role_type": "npc",
+        "text": "열흘만 주시오. 배워 올리겠어라.",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "열흘이면 배울 분이 있습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "열흘 뒤에 올리는 온 바탕이 내일 반 토막보다 값집니다.",
+         "eosa": "말미는 주어야 도리요.",
+         "dosa": "열흘이면 춘향이도 옥에서 나오겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_NAMWONDOHOBU",
+     "action": "minigame",
+     "who": "npc:scholar:남원 호방 천 씨",
+     "text": "호방이 내는 수수께끼를 풀어 말미를 얻는다.",
+     "scene_desc": "호방이 심드렁하게 턱을 괸다. 말장난을 좋아하는 눈치다.",
+     "minigame": "mg_dokkaebi_riddle",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "내 보시지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "맞히면 말미는 외상 없이 주시는 겁니다.",
+         "eosa": "약조를 적어 두고 풀겠소.",
+         "dosa": "수수께끼라면 도깨비와도 겨뤄 봤소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:scholar:남원 호방 천 씨",
+        "role_type": "npc",
+        "text": "허, 맞혔군. 사흘은 내 여쭈어 봄세.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:남원 호방 천 씨",
+        "role_type": "npc",
+        "text": "틀렸네. 한 번 더 기회를 주지.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_07_CITY_NAMWONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:scholar:남원 호방 천 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:남원 호방 천 씨",
+        "role_type": "npc",
+        "text": "내 수수께끼를 맞히면 사흘 말미를 사또께 여쭈어 보지.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_NAMWONDOHOBU",
+     "action": "choice",
+     "who": "npc:scholar:젊은 소리꾼 옥단",
+     "text": "말미를 얻어 낼 방도를 정한다.",
+     "scene_desc": "옥단이 손톱을 물어뜯는다.",
+     "choices": [
+      {
+       "id": "teacher",
+       "text": "고수 영감을 직접 모시러 간다",
+       "effects": {
+        "flag": [
+         "fl_m7b_1",
+         "fl_m7b_teacher"
+        ],
+        "reputation": 30,
+        "note": "영감은 세 번 되물은 끝에 북을 지고 나섰다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "pay",
+       "text": "호방에게 말미 이틀을 더 사는 값을 치른다",
+       "effects": {
+        "flag": [
+         "fl_m7b_1",
+         "fl_m7b_days"
+        ],
+        "reputation": 30,
+        "note": "호방은 셈을 하더니 이틀을 얹어 주었다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "song",
+       "text": "〔예 지식 2〕 아는 사설을 먼저 받아 적어 배울 자리를 좁힌다",
+       "effects": {
+        "flag": [
+         "fl_m7b_1",
+         "fl_m7b_words"
+        ],
+        "reputation": 45,
+        "note": "적어 보니 모르는 것은 한 대목의 앞머리였다. 옥단의 어깨가 내려갔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 30
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 2
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_07_CITY_NAMWONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:scholar:남원 호방 천 씨",
+       "npc:scholar:젊은 소리꾼 옥단"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:남원 호방 천 씨",
+        "role_type": "npc",
+        "text": "말미는 사흘. 더는 안 되네.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:젊은 소리꾼 옥단",
+        "role_type": "npc",
+        "text": "그 대목 아는 사람은 배 영감뿐인디, 귀가 어두워지셨어라.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "옥단은 반 토막 소리를 올리고 끌려갔다."
+   },
+   "codex": "남원은 광한루와 춘향 이야기로 이름난 고을이다.",
+   "reward": {
+    "item": "rec_her_053",
+    "knowledge_xp": {
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

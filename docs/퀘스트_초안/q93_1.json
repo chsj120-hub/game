@@ -1,0 +1,268 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n018",
+   "name": "떠밀려 온 통나무",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_17_FORT_HWABUKJIN",
+     "action": "talk",
+     "who": "npc:fisher:잠녀 을생 어멍",
+     "text": "화북진에서 마른 소똥을 사는 잠녀를 만난다.",
+     "scene_desc": "잠녀의 입술이 새파랗다.",
+     "dialogue": {
+      "bg": "ND_17_FORT_HWABUKJIN",
+      "cast": [
+       "hero",
+       "npc:fisher:잠녀 을생 어멍"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:잠녀 을생 어멍",
+        "role_type": "npc",
+        "text": "물에서 나오민 불부터 쬐어야 허는디, 갯가 낭을 소금집이 다 걷어 감수다.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "소금집 말도 들어 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "땔감이 금값이구려.",
+         "eosa": "어느 한 집이 굶어선 안 되오.",
+         "dosa": "불이 급한 얼굴이오."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_AEWOL",
+     "action": "talk",
+     "who": "npc:farmer:소금 굽는 갑생 아방",
+     "text": "애월 구엄 돌염전에서 소금 굽는 이를 만난다.",
+     "scene_desc": "검은 바위마다 흙 두렁을 두른 소금밭이 펼쳐졌다. 큰 통나무 하나를 두고 두 사람이 마주 섰다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_AEWOL",
+      "cast": [
+       "hero",
+       "npc:farmer:소금 굽는 갑생 아방",
+       "npc:fisher:잠녀 을생 어멍"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:소금 굽는 갑생 아방",
+        "role_type": "npc",
+        "text": "이 낭 하나면 솥을 사흘 때주. 소금이 안 나오민 우리 식구 겨울이 없어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:잠녀 을생 어멍",
+        "role_type": "npc",
+        "text": "그 낭 하나면 잠녀 열이 몸을 녹여마씸.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_AEWOL",
+     "action": "minigame",
+     "who": "npc:farmer:소금 굽는 갑생 아방",
+     "text": "볏짚 소금솥의 불을 다스려 적은 땔감으로 졸인다.",
+     "scene_desc": "짠 김이 오른다.",
+     "minigame": "mg_herbal_fire",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불을 살펴 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장작 한 개비도 허투루 안 쓰겠소.",
+         "eosa": "차분히 지키겠소.",
+         "dosa": "불아, 조금만 먹어라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "반의반을 때고도 바닥에 흰 소금이 앉는다. 통나무가 남는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:소금 굽는 갑생 아방",
+        "role_type": "npc",
+        "text": "눌었저. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_AEWOL",
+      "cast": [
+       "hero",
+       "npc:farmer:소금 굽는 갑생 아방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:소금 굽는 갑생 아방",
+        "role_type": "npc",
+        "text": "센 불은 솥을 태우고 여린 불은 낭을 먹어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_AEWOL",
+     "action": "choice",
+     "who": "npc:farmer:소금 굽는 갑생 아방",
+     "text": "남은 통나무와 앞으로의 땔감을 정한다.",
+     "scene_desc": "잠녀들이 젖은 채 둘러섰다.",
+     "choices": [
+      {
+       "id": "warm",
+       "text": "소금 굽는 불 곁에서 잠녀들이 몸을 녹이게 한다",
+       "effects": {
+        "flag": [
+         "fl_q93_1",
+         "fl_q93_hearth"
+        ],
+        "reputation": 65,
+        "note": "불 하나에 솥이 끓고 잠녀들이 둘러앉았다. 을생 어멍이 솥을 저어 주었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "half",
+       "text": "떠온 낭은 주운 자리에서 절반씩 가르게 한다",
+       "effects": {
+        "flag": [
+         "fl_q93_1",
+         "fl_q93_split"
+        ],
+        "reputation": 65,
+        "note": "도끼로 가운데를 찍었다. 갑생 아방이 굵은 쪽을 슬그머니 밀어 주었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "trade",
+       "text": "소금과 땔감을 서로 맞바꾸게 한다",
+       "effects": {
+        "flag": [
+         "fl_q93_1",
+         "fl_q93_barter"
+        ],
+        "reputation": 60,
+        "note": "소금 한 되에 낭 한 짐. 을생 어멍이 되를 두 번 눌러 담았는지 살폈다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 2〕 아궁이를 낮게 고쳐 쌓아 땔감이 덜 들게 한다",
+       "effects": {
+        "flag": [
+         "fl_q93_1",
+         "fl_q93_stove"
+        ],
+        "reputation": 90,
+        "note": "돌 몇 개를 옮기니 불길이 솥 밑을 핥았다. 낭이 남아 두 집이 다툴 일이 줄었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 60
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_TOWN_AEWOL",
+      "cast": [
+       "hero",
+       "npc:farmer:소금 굽는 갑생 아방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:소금 굽는 갑생 아방",
+        "role_type": "npc",
+        "text": "올해만 그런 게 아니라 해마다 이럴 거주.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "통나무는 비에 젖어 아무도 못 땠다."
+   },
+   "codex": "애월 구엄리의 돌염전은 너럭바위에 바닷물을 말려 소금을 내던 곳이다.",
+   "reward": {
+    "item": "eq_her_n018",
+    "knowledge_xp": {
+     "gong": 20,
+     "sang": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

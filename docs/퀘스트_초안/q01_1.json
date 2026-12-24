@@ -1,0 +1,382 @@
+{
+ "events": [
+  {
+   "id": "ev_her_023",
+   "name": "장부에 없는 돌값",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_01",
+    "rank_min": 2,
+    "req_flag": "fl_m1a_done"
+   },
+   "stages": [
+    {
+     "node": "ND_01_STATION_CHEONGGYOYEOK",
+     "action": "talk",
+     "who": "npc:merchant:송상 차인 구 서방",
+     "text": "청교역에서 파주 돌 흥정의 뒤가 장부에 남았다는 차인을 만난다.",
+     "scene_desc": "역 마루에 장부가 네 권 펼쳐져 있다. 사내가 머리를 쥐어뜯는다.",
+     "dialogue": {
+      "bg": "ND_01_STATION_CHEONGGYOYEOK",
+      "cast": [
+       "hero",
+       "npc:merchant:송상 차인 구 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:송상 차인 구 서방",
+        "role_type": "npc",
+        "text": "사개로 맞추면 한 푼도 어긋날 수가 없시다. 그런데 ‘옛 돌값’ 삼백 냥이 뜹니다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:송상 차인 구 서방",
+        "role_type": "npc",
+        "text": "장부 첫 줄에 파주 도편수 허가라는 이름이 있습디다. 혜음원 터 돌값을 치르기로 했다가 물렸다고.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 도편수라면 파주에서 만났습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그 흥정이 깨지는 자리에 제가 있었습니다.",
+         "eosa": "파주에서 그 일을 직접 살폈소.",
+         "dosa": "그 양반 주춧돌 걱정을 내가 들어 주었소."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그럼 이번에는 어디의 돌입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "들어온 쪽과 나간 쪽을 마주 놓아 보셨습니까?",
+         "eosa": "장부에 적지 못할 돈이면 까닭이 있겠소.",
+         "dosa": "돌이 삼백 냥이면 쌀은 서러워 어찌하오."
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:merchant:송상 차인 구 서방",
+        "role_type": "npc",
+        "text": "대방 노마님께 아뢰기 전에 밝혀야 저도 삽니다.",
+        "emotion": "sad",
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GAESEONGBU",
+     "action": "talk",
+     "who": "npc:merchant:개성 상단 대방 홍 노마님",
+     "text": "개성부 상단에서 대방의 허락을 얻는다.",
+     "scene_desc": "남대문 안 긴 행랑. 노마님이 주판을 멈추지 않은 채 손님을 본다.",
+     "dialogue": {
+      "bg": "ND_01_CITY_GAESEONGBU",
+      "cast": [
+       "hero",
+       "npc:merchant:개성 상단 대방 홍 노마님",
+       "npc:merchant:돌 거간 진 주부"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:개성 상단 대방 홍 노마님",
+        "role_type": "npc",
+        "text": "우리 상단은 사람보다 장부를 믿소. 장부가 틀리면 사람이 틀린 거요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:돌 거간 진 주부",
+        "role_type": "npc",
+        "text": "파주 돌은 누가 죄다 제자리에 돌려놓게 했다더군.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m1a_back"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:돌 거간 진 주부",
+        "role_type": "npc",
+        "text": "파주 도편수가 냇돌을 쓰겠다며 흥정을 물렸소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m1a_river"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:merchant:돌 거간 진 주부",
+        "role_type": "npc",
+        "text": "파주 도편수가 돌 없이도 기둥을 세운다며 흥정을 물렸소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m1a_craft"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:merchant:돌 거간 진 주부",
+        "role_type": "npc",
+        "text": "파주 그 터에는 쉼터가 들어선다니 돌을 더 못 빼오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m1a_inn"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:merchant:돌 거간 진 주부",
+        "role_type": "npc",
+        "text": "그래서 손을 뗐소. 옛 돌이야 개성에 더 흔하니까.",
+        "emotion": "humorous",
+        "line_id": "ln_06"
+       },
+       {
+        "who": "npc:merchant:돌 거간 진 주부",
+        "role_type": "npc",
+        "text": "상단에서 삼백 냥을 빌려 돌값으로 깔아 두었지. 담보는 송악 밑 주춧돌과 탑 둘레 옛 돌이오. 다 임자 없는 거 아니오?",
+        "emotion": "neutral",
+        "line_id": "ln_07"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "임자 없는 돌이 정말인지부터 셈해 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빌려 간 돈이라면 담보가 진짜여야지요.",
+         "eosa": "옛 도읍의 돌을 함부로 팔 수는 없소.",
+         "dosa": "임자 없는 것치고는 값이 임자 있는 것 같소."
+        },
+        "line_id": "ln_08"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GAESEONGBU",
+     "action": "deliver",
+     "who": "npc:merchant:개성 상단 대방 홍 노마님",
+     "text": "장부를 새로 베낄 종이 대신 쓸 무명 두루마리를 마련한다.",
+     "scene_desc": "노마님이 빈 책궤를 연다.",
+     "item": "mat_cotton",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "책값치고 싸게 샀습니다.",
+         "eosa": "청하신 것을 가져왔소.",
+         "dosa": "장부에 옷을 입히게 되었구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:merchant:개성 상단 대방 홍 노마님",
+        "role_type": "npc",
+        "text": "좋소. 이제 셈을 보입시다.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_CITY_GAESEONGBU",
+      "cast": [
+       "hero",
+       "npc:merchant:개성 상단 대방 홍 노마님"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:개성 상단 대방 홍 노마님",
+        "role_type": "npc",
+        "text": "새로 맞출 것이면 옛 장부에 손대지 말고 따로 적으시오. 무명 석 필이면 책 한 권은 싸매겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GAESEONGBU",
+     "action": "minigame",
+     "who": "npc:merchant:송상 차인 구 서방",
+     "text": "빚과 담보를 장부의 제자리에 올려 셈이 서는지 본다.",
+     "scene_desc": "등잔 둘, 주판 둘. 밤이 깊다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "귀 하나씩 놓아 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "준 사람이 있으면 받은 사람이 있지요.",
+         "eosa": "빠짐없이 적겠소.",
+         "dosa": "주판알이 닳도록 굴려 봅시다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "삼백 냥은 상단에서 진 주부에게 나간 빚이다. 담보 칸에는 아직 캐지도 않은, 남의 돌이 적혀 있다. 올려 놓고 보니 받을 길이 없는 빚이다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:송상 차인 구 서방",
+        "role_type": "npc",
+        "text": "한 귀가 빕니다. 다시 놓읍시다.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_CITY_GAESEONGBU",
+      "cast": [
+       "hero",
+       "npc:merchant:송상 차인 구 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:송상 차인 구 서방",
+        "role_type": "npc",
+        "text": "빚은 빚 자리에, 담보는 담보 자리에 올립니다. 네 귀가 다 맞아야 셈이 서지요.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GAESEONGBU",
+     "action": "choice",
+     "who": "npc:merchant:개성 상단 대방 홍 노마님",
+     "text": "돌 흥정의 뒤처리를 정한다.",
+     "scene_desc": "노마님이 처음으로 주판을 내려놓는다.",
+     "choices": [
+      {
+       "id": "chase",
+       "text": "선금을 묶어 두고 탑 둘레부터 지키러 간다",
+       "effects": {
+        "flag": [
+         "fl_q01_1",
+         "fl_q01_guard"
+        ],
+        "reputation": 40,
+        "note": "노마님이 상단 사람 둘을 붙여 주었다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "trap",
+       "text": "흥정을 그대로 두고 돌이 실려 나갈 날을 알아낸다",
+       "effects": {
+        "flag": [
+         "fl_q01_1",
+         "fl_q01_trap"
+        ],
+        "reputation": 40,
+        "note": "진 주부는 안심한 얼굴로 날짜를 흘렸다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 3〕 담보로 잡을 수 없는 물건의 흥정은 처음부터 무효라고 상단 규약을 들어 못 박는다",
+       "effects": {
+        "flag": [
+         "fl_q01_1",
+         "fl_q01_rule"
+        ],
+        "reputation": 60,
+        "note": "행랑의 늙은 차인들이 고개를 끄덕였다. 선금 장부에 붉은 줄이 그어졌다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sang": 50
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_01_CITY_GAESEONGBU",
+      "cast": [
+       "hero",
+       "npc:merchant:돌 거간 진 주부",
+       "npc:merchant:개성 상단 대방 홍 노마님"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:돌 거간 진 주부",
+        "role_type": "npc",
+        "text": "아직 돌 하나 안 뺐소. 빼기 전에야 죄가 아니지 않소?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:개성 상단 대방 홍 노마님",
+        "role_type": "npc",
+        "text": "탑 둘레에는 벌써 지렛대 자국이 있다던데.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "삼백 냥은 누구의 것도 아닌 채 장부에서 지워졌다."
+   },
+   "codex": "개성 상인은 들고 나는 것을 네 갈래로 맞추는 장부법을 썼다고 전한다.",
+   "reward": {
+    "item": "rec_her_023",
+    "knowledge_xp": {
+     "sang": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

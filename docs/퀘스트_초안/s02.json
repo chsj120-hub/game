@@ -1,0 +1,267 @@
+{
+ "events": [
+  {
+   "id": "ev_her_029",
+   "name": "나무 아래 쌀 한 되",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_02_STATION_YANGJAEYEOK",
+     "action": "talk",
+     "who": "npc:monk:원주 스님 법해",
+     "text": "양재역에서 절의 동자가 도둑으로 몰렸다는 말을 듣는다.",
+     "scene_desc": "바랑을 멘 스님이 길가 주막에서 한숨을 쉰다.",
+     "dialogue": {
+      "bg": "ND_02_STATION_YANGJAEYEOK",
+      "cast": [
+       "hero",
+       "npc:monk:원주 스님 법해"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:원주 스님 법해",
+        "role_type": "npc",
+        "text": "공양간 쌀이 새벽마다 한 되씩 비오. 동자 옷자락에서 쌀알이 나왔고.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "아이에게 까닭은 물으셨습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 되씩 며칠이면 모두 얼마입니까?",
+         "eosa": "쌀알 몇 톨로 죄를 정하기는 이르오.",
+         "dosa": "쥐도 옷을 입는 절인가 보오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:monk:원주 스님 법해",
+        "role_type": "npc",
+        "text": "입을 꾹 다물었소. 내일이면 속가로 돌려보낼 참이오.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_JOGYESA",
+     "action": "talk",
+     "who": "npc:monk:동자 정안",
+     "text": "회화나무 아래에서 동자를 만난다.",
+     "scene_desc": "큰 나무 그늘. 동자가 빈 됫박을 끌어안고 있다.",
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_JOGYESA",
+      "cast": [
+       "hero",
+       "npc:monk:동자 정안"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:동자 정안",
+        "role_type": "npc",
+        "text": "안 훔쳤어요. 옮겼어요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "옮겼다니, 어디로 옮겼느냐?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "옮긴 쌀이 누구 손에 갔느냐?",
+         "eosa": "본 대로만 말하면 된다.",
+         "dosa": "쌀에 발이 달린 게 아니라 네가 발이 되었구나."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:monk:동자 정안",
+        "role_type": "npc",
+        "text": "말하면 할머니가 다시는 안 와요.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_JOGYESA",
+     "action": "minigame",
+     "who": "npc:monk:동자 정안",
+     "text": "새벽 종을 치며 나무 아래를 지켜본다.",
+     "scene_desc": "아직 별이 남았다. 동자가 당목 줄을 건넨다.",
+     "minigame": "mg_bell",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "평소처럼 쳐 보마.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장단을 지켜야 손님이 오는 법이지.",
+         "eosa": "흔들림 없이 치겠다.",
+         "dosa": "새벽 당번을 서게 될 줄은 몰랐구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "종이 잦아들 무렵, 허리 굽은 그림자가 나무 밑에 쌀자루를 놓고 간다. 자루 속 쌀은 그동안 동자가 건넨 양보다 많다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:동자 정안",
+        "role_type": "npc",
+        "text": "너무 빨라요. 할머니가 돌아가요.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_JOGYESA",
+      "cast": [
+       "hero",
+       "npc:monk:동자 정안"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:동자 정안",
+        "role_type": "npc",
+        "text": "종이 고르면 할머니가 안심하고 와요. 흐트러지면 무슨 일 난 줄 알아요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_JOGYESA",
+     "action": "choice",
+     "who": "npc:elder:새벽에 오는 할머니",
+     "text": "할머니의 사정과 쌀의 행방을 정한다.",
+     "scene_desc": "할머니가 자루를 도로 안으며 떤다.",
+     "choices": [
+      {
+       "id": "tell",
+       "text": "원주 스님에게 함께 가서 있는 그대로 말한다",
+       "effects": {
+        "flag": [
+         "fl_s02_done",
+         "fl_s02_tell"
+        ],
+        "reputation": 55,
+        "note": "원주 스님은 한참 나무를 보다가 됫박을 동자에게 돌려주었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "keep",
+       "text": "할머니의 낯을 지켜 주고, 쌀이 돌아왔다고만 알린다",
+       "effects": {
+        "flag": [
+         "fl_s02_done",
+         "fl_s02_keep"
+        ],
+        "reputation": 55,
+        "note": "원주 스님은 더 묻지 않았다. 다음 날부터 공양간 문이 반쯤 열려 있었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 2〕 주는 이와 받는 이가 따로 빚지지 않는 보시의 뜻을 할머니에게 전한다",
+       "effects": {
+        "flag": [
+         "fl_s02_done",
+         "fl_s02_dana"
+        ],
+        "reputation": 65,
+        "note": "할머니는 자루를 놓고, 빈손으로 법당에 처음 들어갔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "bul": 45
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 2
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_JOGYESA",
+      "cast": [
+       "hero",
+       "npc:elder:새벽에 오는 할머니"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:새벽에 오는 할머니",
+        "role_type": "npc",
+        "text": "굶을 때 아기중이 새벽마다 한 되씩 줬어. 품을 팔아 갚는 거야. 갚기 전엔 낯을 들 수가 없어서.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "동자는 속가로 돌려보내졌다."
+   },
+   "codex": "절 마당의 오래된 회화나무는 오가는 이가 쉬어 가는 자리였다.",
+   "reward": {
+    "item": "rec_her_029",
+    "knowledge_xp": {
+     "bul": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

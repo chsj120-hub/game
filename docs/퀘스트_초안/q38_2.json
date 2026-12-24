@@ -1,0 +1,375 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n030",
+   "name": "이름 없는 기와",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "req_flag": "fl_q38_1"
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_JINDO",
+     "action": "talk",
+     "who": "npc:shaman:당골 추월",
+     "text": "당골이 산성 밭에서 밤마다 우는 소리가 난다고 알린다.",
+     "scene_desc": "당골이 넋전 대신 깨진 기와 조각을 만지작거린다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_JINDO",
+      "cast": [
+       "hero",
+       "npc:shaman:당골 추월"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:당골 추월",
+        "role_type": "npc",
+        "text": "매향 어멈은 그 고를 아직 달고 다녀. 근디 산성 쪽은 고를 매 줄 이도 없어.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q38_keep"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:shaman:당골 추월",
+        "role_type": "npc",
+        "text": "자네 북 소리를 어멈이 아직 말해. 산성에도 그런 북이 있어야겄어.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q38_loose"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:shaman:당골 추월",
+        "role_type": "npc",
+        "text": "어멈은 밥 잘 묵어. 산성에 누운 이들은 밥 올릴 사람도 없제.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q38_eat"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:shaman:당골 추월",
+        "role_type": "npc",
+        "text": "어멈이 그 뱃노래를 흥얼거려. 산성에선 누구 노래를 불러 줘야 할까.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q38_song"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:shaman:당골 추월",
+        "role_type": "npc",
+        "text": "옛날 삼별초가 거그서 싸웠다고 전해. 오목이네 밭에서 기와가 자꾸 나와.",
+        "emotion": "serious",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "밭 임자를 만나 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "밭 일이 멈추면 누가 손해를 봅니까?",
+         "eosa": "옛 자취라면 함부로 갈아엎어선 안 되오.",
+         "dosa": "우는 것이 바람인지 사람인지 들어 봅시다."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_FORT_JINDOYONGJANGSANSEONGHAENGGUNGJI",
+     "action": "talk",
+     "who": "npc:farmer:산성 밭 가는 오목이 아재",
+     "text": "산성 터에서 밭 임자를 만난다.",
+     "scene_desc": "돌계단 흔적 사이에 보리밭이 일구어져 있다. 밭둑에 기와 조각이 쌓였다.",
+     "dialogue": {
+      "bg": "ND_08_FORT_JINDOYONGJANGSANSEONGHAENGGUNGJI",
+      "cast": [
+       "hero",
+       "npc:farmer:산성 밭 가는 오목이 아재"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:산성 밭 가는 오목이 아재",
+        "role_type": "npc",
+        "text": "우는 소리는 내가 낸 것이여. 쟁기 날이 셋이나 나갔당께.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:산성 밭 가는 오목이 아재",
+        "role_type": "npc",
+        "text": "글자 있는 조각도 있는디, 반 토막씩이라 뭔 말인지.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조각을 모아 맞춰 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "쟁기 날 값부터 셈해야겠군요.",
+         "eosa": "글자 있는 것은 따로 둡시다.",
+         "dosa": "귀신보다 쟁기가 더 서럽겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_FORT_JINDOYONGJANGSANSEONGHAENGGUNGJI",
+     "action": "deliver",
+     "who": "npc:farmer:산성 밭 가는 오목이 아재",
+     "text": "맞춘 조각을 묶어 둘 새끼를 마련한다.",
+     "scene_desc": "조각이 밭둑에서 비를 맞고 있다.",
+     "item": "mat_straw_rope",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "새끼를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "남으면 되팔 만한 것으로 샀습니다.",
+         "eosa": "나온 자리마다 따로 묶읍시다.",
+         "dosa": "기와한테 띠를 둘러 주는구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:산성 밭 가는 오목이 아재",
+        "role_type": "npc",
+        "text": "됐네. 저짝부터 묶으께.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_FORT_JINDOYONGJANGSANSEONGHAENGGUNGJI",
+      "cast": [
+       "hero",
+       "npc:farmer:산성 밭 가는 오목이 아재"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:산성 밭 가는 오목이 아재",
+        "role_type": "npc",
+        "text": "섞이면 도로 아미타불이여. 새끼 두 타래 있으면 무더기마다 묶제.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_FORT_JINDOYONGJANGSANSEONGHAENGGUNGJI",
+     "action": "minigame",
+     "who": "npc:farmer:산성 밭 가는 오목이 아재",
+     "text": "깨진 기와를 이어 글자를 되살린다.",
+     "scene_desc": "젖은 흙을 씻어 낸 조각들이 멍석에 깔렸다.",
+     "minigame": "mg_pottery_shard",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "모서리부터 대 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "하나라도 버리지 않겠소.",
+         "eosa": "억지로 붙이지 않겠소.",
+         "dosa": "조각이 짝을 부르는 대로 두리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "기와 한 장이 거의 선다. 눌러 찍은 글자 곁에 손가락 자국 셋이 남아 있다. 누가 젖은 흙을 들었던 자리다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:산성 밭 가는 오목이 아재",
+        "role_type": "npc",
+        "text": "틈이 벌어지네. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_FORT_JINDOYONGJANGSANSEONGHAENGGUNGJI",
+      "cast": [
+       "hero",
+       "npc:farmer:산성 밭 가는 오목이 아재"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:산성 밭 가는 오목이 아재",
+        "role_type": "npc",
+        "text": "이짝 모서리가 저짝이랑 닮았는디.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_FORT_JINDOYONGJANGSANSEONGHAENGGUNGJI",
+     "action": "choice",
+     "who": "npc:farmer:산성 밭 가는 오목이 아재",
+     "text": "맞춘 기와와 산성 터를 어찌할지 정한다.",
+     "scene_desc": "당골이 손가락 자국에 제 손가락을 대 본다.",
+     "choices": [
+      {
+       "id": "edge",
+       "text": "성돌과 계단 자리는 남기고 나머지 밭은 갈게 한다",
+       "effects": {
+        "flag": [
+         "fl_q38_done",
+         "fl_q38_edge"
+        ],
+        "reputation": 90,
+        "note": "오목이는 쟁기질하다 그 자리에서 돌아 나왔다. 날은 성해졌다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "rite",
+       "text": "당골에게 청해 이름 모를 이들을 한 번에 씻어 준다",
+       "effects": {
+        "flag": [
+         "fl_q38_done",
+         "fl_q38_rite"
+        ],
+        "reputation": 95,
+        "note": "이름 대신 ‘여그서 기와 올리던 이’를 불렀다. 오목이가 먼저 절했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       }
+      },
+      {
+       "id": "report",
+       "text": "나온 자리를 그려 조각과 함께 관에 알린다",
+       "effects": {
+        "flag": [
+         "fl_q38_done",
+         "fl_q38_report"
+        ],
+        "reputation": 90,
+        "note": "아전은 귀찮은 얼굴로 받아 적었다. 그림만은 잘 접어 두었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 4〕 기와의 무늬와 쌓인 차례를 살펴 큰 집이 선 자리를 가려 낸다",
+       "effects": {
+        "flag": [
+         "fl_q38_done",
+         "fl_q38_hall"
+        ],
+        "reputation": 115,
+        "note": "무늬 고운 것은 한 자리에서만 나왔다. 밭 한가운데에 금줄이 쳐졌다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 80
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 4
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_FORT_JINDOYONGJANGSANSEONGHAENGGUNGJI",
+      "cast": [
+       "hero",
+       "npc:shaman:당골 추월",
+       "npc:farmer:산성 밭 가는 오목이 아재"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:당골 추월",
+        "role_type": "npc",
+        "text": "이름은 안 남고 손자국만 남았네.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:산성 밭 가는 오목이 아재",
+        "role_type": "npc",
+        "text": "나도 묵고살아야 허는디.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "기와 조각은 밭둑에서 흩어졌다."
+   },
+   "codex": "진도 용장산성은 고려 때 삼별초가 몽골에 맞서 근거지로 삼았던 곳이다. 성안에 궁궐 자리로 보는 터가 남아 있다.",
+   "reward": {
+    "item": "spr_her_n030",
+    "knowledge_xp": {
+     "sa": 40,
+     "ye": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

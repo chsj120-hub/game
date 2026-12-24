@@ -1,0 +1,369 @@
+{
+ "events": [
+  {
+   "id": "ev_her_010",
+   "name": "풀지 못한 고",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_BYEOKPAJIN",
+     "action": "talk",
+     "who": "npc:fisher:배 기다리는 매향 어멈",
+     "text": "벽파진에서 배를 기다리는 여인을 만난다.",
+     "scene_desc": "여인이 빈 배가 들 때마다 일어섰다 앉는다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_BYEOKPAJIN",
+      "cast": [
+       "hero",
+       "npc:fisher:배 기다리는 매향 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:배 기다리는 매향 어멈",
+        "role_type": "npc",
+        "text": "우리 아들 배가 세 해째 안 들어와라. 올해는 씻김을 해 줄라고.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:배 기다리는 매향 어멈",
+        "role_type": "npc",
+        "text": "하면 죽었다고 내 입으로 말하는 것 같아서… 못 하겄어.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "당골을 함께 찾아가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "굿에 드는 것은 제가 알아보겠습니다.",
+         "eosa": "아직 모르는 일을 억지로 정할 까닭은 없소.",
+         "dosa": "기다리는 것과 보내는 것은 다른 일이지요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_JINDO",
+     "action": "talk",
+     "who": "npc:shaman:당골 추월",
+     "text": "진도 읍내에서 당골을 만난다.",
+     "scene_desc": "당골이 마루에서 종이로 넋전을 오린다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_JINDO",
+      "cast": [
+       "hero",
+       "npc:shaman:당골 추월"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:당골 추월",
+        "role_type": "npc",
+        "text": "씻김은 죽었다 도장 찍는 일이 아니여. 어디 있든 춥지 말라고 씻어 주는 거제.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:shaman:당골 추월",
+        "role_type": "npc",
+        "text": "근디 북 잡던 우리 영감이 손목을 삐었어.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장단은 제가 배워 잡겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "고수 삯은 받지 않겠습니다.",
+         "eosa": "어멈 마음이 먼저 서야 하오.",
+         "dosa": "귀신이 박자를 따지지는 않기를 빕니다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_JINDO",
+     "action": "deliver",
+     "who": "npc:shaman:당골 추월",
+     "text": "맺힌 것을 풀어 갈 길베를 마련한다.",
+     "scene_desc": "마당에 차일이 쳐진다.",
+     "item": "mat_cotton",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "눈처럼 흰 것으로 골랐습니다.",
+         "eosa": "어멈 손을 빌려 고를 맵시다.",
+         "dosa": "저승길이 폭신하겠구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:fisher:배 기다리는 매향 어멈",
+        "role_type": "npc",
+        "text": "…고는 내가 맬라요.",
+        "emotion": "determined"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_JINDO",
+      "cast": [
+       "hero",
+       "npc:shaman:당골 추월"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:당골 추월",
+        "role_type": "npc",
+        "text": "길을 닦으려면 흰 무명 석 필. 고 일곱 개도 거기서 나와.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_JINDO",
+     "action": "minigame",
+     "who": "npc:shaman:당골 추월",
+     "text": "북을 잡고 당골의 소리에 장단을 맞춘다.",
+     "scene_desc": "징이 한 번 울리고 당골이 숨을 들이쉰다.",
+     "minigame": "mg_jeonggan",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숨을 따라가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 박도 건너뛰지 않겠소.",
+         "eosa": "어긋남 없이 치겠소.",
+         "dosa": "저승 문 두드리는 셈 치겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "소리가 길게 넘어가고 북이 뒤를 받친다. 매향 어멈이 첫 번째 고를 잡아당긴다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:shaman:당골 추월",
+        "role_type": "npc",
+        "text": "박이 샜어. 처음부터.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_JINDO",
+      "cast": [
+       "hero",
+       "npc:shaman:당골 추월"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:당골 추월",
+        "role_type": "npc",
+        "text": "내 숨을 따라와. 앞서지 말고.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_JINDO",
+     "action": "battle",
+     "who": "enemy:en_ghost_water",
+     "text": "굿 소리에 몰려든 물의 것들을 막는다.",
+     "scene_desc": "차일 끝에서 물이 뚝뚝 듣는다. 부르지 않은 것들이다.",
+     "waves": [
+      [
+       "en_ghost_water"
+      ],
+      [
+       "en_ghost",
+       "en_ghost_water"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:shaman:당골 추월",
+        "role_type": "npc",
+        "text": "길베를 밟게 두지 마!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:shaman:당골 추월",
+        "role_type": "npc",
+        "text": "갔다. 배고픈 것들이여. 뒷전에 밥 한 술 더 놔.",
+        "emotion": "neutral"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차일 안까지 밀렸어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "길베를 거두느라 늦었소. 다시.",
+         "eosa": "어멈을 먼저 물리고 다시.",
+         "dosa": "부르지 않은 손님이 많구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_JINDO",
+     "action": "choice",
+     "who": "npc:shaman:당골 추월",
+     "text": "풀리지 않은 마지막 고를 어찌할지 정한다.",
+     "scene_desc": "일곱 고 가운데 하나가 남았다. 어멈의 손이 멈췄다.",
+     "choices": [
+      {
+       "id": "keep",
+       "text": "남은 고를 풀지 않고 어멈이 간직하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q38_1",
+         "fl_q38_keep"
+        ],
+        "reputation": 60,
+        "note": "어멈은 고를 옷고름에 매달고 다녔다. 당골은 말리지 않았다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      },
+      {
+       "id": "own",
+       "text": "어멈이 제 손으로 풀 때까지 북을 낮게 이어 간다",
+       "effects": {
+        "flag": [
+         "fl_q38_1",
+         "fl_q38_loose"
+        ],
+        "reputation": 65,
+        "note": "동이 틀 무렵에야 고가 풀렸다. 북 치던 팔은 이미 남의 팔 같았다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "ask",
+       "text": "당골과 함께 풀고 산 사람의 밥상을 먼저 챙긴다",
+       "effects": {
+        "flag": [
+         "fl_q38_1",
+         "fl_q38_eat"
+        ],
+        "reputation": 60,
+        "note": "어멈은 세 해 만에 밥 한 그릇을 다 비웠다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 3〕 아들이 흥얼거리던 뱃노래를 물어 마지막 장단에 얹어 준다",
+       "effects": {
+        "flag": [
+         "fl_q38_1",
+         "fl_q38_song"
+        ],
+        "reputation": 85,
+        "note": "어멈이 먼저 따라 불렀다. 노래가 끝나자 고는 이미 풀려 있었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 60
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 3
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_TOWN_JINDO",
+      "cast": [
+       "hero",
+       "npc:fisher:배 기다리는 매향 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:배 기다리는 매향 어멈",
+        "role_type": "npc",
+        "text": "이것까지 풀면 참말로 가 불 것 같어.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "굿은 해를 넘겨 미뤄졌다."
+   },
+   "codex": "진도 씻김굿은 죽은 이의 맺힌 한을 풀고 씻어 좋은 곳으로 보내는 굿이다. 고를 푸는 차례가 있다.",
+   "reward": {
+    "item": "eq_c2_ssitgim",
+    "knowledge_xp": {
+     "ye": 25,
+     "seon": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

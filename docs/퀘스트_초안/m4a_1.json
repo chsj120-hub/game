@@ -1,0 +1,144 @@
+{
+ "events": [
+  {
+   "id": "ev_her_161",
+   "name": "반 토막 노래",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_04",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_04_STATION_DAEGWANRYEONGCHAM",
+     "action": "talk",
+     "who": "npc:innkeeper:대관령 주막 막내 순덕",
+     "text": "대관령 주막에서 밤마다 노래를 부르다 마는 노인의 이야기를 듣는다.",
+     "scene_desc": "고갯마루에 바람이 세다. 지게를 세워 둔 노인이 봉놋방 구석에서 흥얼거리다 뚝 멈춘다.",
+     "dialogue": {
+      "bg": "ND_04_STATION_DAEGWANRYEONGCHAM",
+      "cast": [
+       "hero",
+       "npc:innkeeper:대관령 주막 막내 순덕",
+       "npc:farmer:약초 지게꾼 심 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:대관령 주막 막내 순덕",
+        "role_type": "npc",
+        "text": "저 할아버지는 마카 여기까지만 불러요. 사흘째래요. 듣는 사람이 다 목이 간질간질해요.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:약초 지게꾼 심 노인",
+        "role_type": "npc",
+        "text": "“고개 너머 물소리야, 누구를 부르다 마느냐…” …그다음이 없어.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "다음 구절을 잊으셨습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "외상 장부도 반만 적으면 잠이 안 오지요. 나머지는 어디 두셨습니까?",
+         "eosa": "부르다 멈추는 데는 까닭이 있을 터인데, 들어도 되겠소?",
+         "dosa": "노래가 허리에서 끊겼구려. 아랫도리는 어디 갔소?"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:약초 지게꾼 심 노인",
+        "role_type": "npc",
+        "text": "잊은 게 아니야. 못 들은 거지. 평창 서낭당에 헝겊 하나 매고 오거든 말해 줌세. 다리가 예전 같지 않아서.",
+        "emotion": "serious",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TOWN_PYEONGCHANG",
+     "action": "talk",
+     "who": "npc:farmer:약초 지게꾼 심 노인",
+     "text": "평창 어귀 서낭당까지 노인의 지게를 거들고, 반쪽 노래의 임자를 듣는다.",
+     "scene_desc": "장승 곁 돌무더기에 빛바랜 헝겊들이 나부낀다. 노인이 새 헝겊을 매고 한참 손을 떼지 못한다.",
+     "effects": {
+      "flag": [
+       "fl_m4a_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "ye": 15
+      },
+      "give": {
+       "gift_sesame_dasik": 1
+      },
+      "note": "심 노인의 반쪽 노래를 들고 정선 아우라지로 가기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_04_TOWN_PYEONGCHANG",
+      "cast": [
+       "hero",
+       "npc:farmer:약초 지게꾼 심 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:약초 지게꾼 심 노인",
+        "role_type": "npc",
+        "text": "마흔 해 전에 정선 아우라지 나루에서 들었어. 뱃사공 딸이 반을 불러 주고, 나머지는 다음 장날에 주겠다 했지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "다음 장날에 안 가셨군요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장날 약속을 어기면 신용이 마흔 해 갑니다. 무슨 일이 있었습니까?",
+         "eosa": "가지 못한 것이오, 가지 않은 것이오?",
+         "dosa": "장날은 닷새마다 오는데, 마흔 해면 삼천 번쯤 놓치셨겠소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:약초 지게꾼 심 노인",
+        "role_type": "npc",
+        "text": "그 장날에 부역에 끌려갔어. 돌아오니 삼 년이고, 삼 년 지난 낯으로는 못 가겠더라고.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:약초 지게꾼 심 노인",
+        "role_type": "npc",
+        "text": "이 고갯길도 올해가 마지막일 게야. 죽기 전에 뒤 반쪽만 들었으면 해. 가 주겠나?",
+        "emotion": "warm",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "노인은 반쪽 노래를 흥얼거리며 고개를 내려갔다."
+   },
+   "codex": "대관령은 영동과 영서를 잇는 큰 고개이고, 고갯길 서낭당에는 길손이 무사를 빌며 헝겊과 돌을 올렸다.",
+   "reward": {
+    "item": "rec_her_161",
+    "knowledge_xp": {
+     "ye": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

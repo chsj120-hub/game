@@ -1,0 +1,259 @@
+{
+ "events": [
+  {
+   "id": "ev_her_109",
+   "name": "덮개돌의 값",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_01",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_01_TOWN_GYODONG",
+     "action": "talk",
+     "who": "npc:farmer:고인돌 곁 밭 임자 염 서방",
+     "text": "교동에서 밭의 큰 돌을 팔기로 했다는 농부를 만난다.",
+     "scene_desc": "소를 몰던 사내가 계약서를 만지작거린다.",
+     "dialogue": {
+      "bg": "ND_01_TOWN_GYODONG",
+      "cast": [
+       "hero",
+       "npc:farmer:고인돌 곁 밭 임자 염 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:고인돌 곁 밭 임자 염 서방",
+        "role_type": "npc",
+        "text": "밭 복판에 큰 돌판이 있시다. 쟁기가 돌아가야 해. 비석감으로 사겠다는 이가 나타났소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 돌이 언제부터 거기 있었습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값은 얼마를 쳐 준답니까?",
+         "eosa": "옛 무덤일지 모르니 살펴야 하오.",
+         "dosa": "소가 돌아가는 수고 값도 받으셨소?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:고인돌 곁 밭 임자 염 서방",
+        "role_type": "npc",
+        "text": "할머니들은 그 밑에 사람이 잔다 합디다.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GANGHWAYUSUBU",
+     "action": "talk",
+     "who": "npc:elder:마을 할머니 고비녀",
+     "text": "강화의 큰 돌 앞에서 할머니의 말을 듣는다.",
+     "scene_desc": "받침돌 둘 위에 집채만 한 덮개돌이 얹혔다.",
+     "dialogue": {
+      "bg": "ND_01_CITY_GANGHWAYUSUBU",
+      "cast": [
+       "hero",
+       "npc:elder:마을 할머니 고비녀",
+       "npc:merchant:비석 장수 도 선달"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:마을 할머니 고비녀",
+        "role_type": "npc",
+        "text": "가뭄에 여기 물 떠 놓고 빌었어. 우리 시어머니도, 그 시어머니도.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:비석 장수 도 선달",
+        "role_type": "npc",
+        "text": "빌 곳이야 절에도 있지요. 이 돌이면 비석이 다섯이오.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "돌을 옮기기 전에 밑을 먼저 보아야겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "다섯 개 값과 마을의 셈을 함께 놓아 봅시다.",
+         "eosa": "마을이 섬겨 온 것을 임자 한 사람이 정할 수는 없소.",
+         "dosa": "비석 다섯에 쓸 이름이 그렇게 많습니까?"
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GANGHWAYUSUBU",
+     "action": "minigame",
+     "who": "npc:elder:마을 할머니 고비녀",
+     "text": "덮개돌이 놓인 법을 살펴 함부로 뺄 수 없는 까닭을 밝힌다.",
+     "scene_desc": "선달의 일꾼이 받침돌 하나에 밧줄을 건다.",
+     "minigame": "mg_salvage",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "흙을 걷어 받침을 살펴보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "무게가 어디에 실렸는지가 값이지요.",
+         "eosa": "무너지지 않게 하겠소.",
+         "dosa": "돌 어르신 밑을 좀 실례하겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "흙 밑에서 깬 돌들이 둥글게 다져져 있다. 누군가 아주 오래전에 공들여 자리를 만들었다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:마을 할머니 고비녀",
+        "role_type": "npc",
+        "text": "아이고, 기우뚱한다. 다시.",
+        "emotion": "surprised"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_CITY_GANGHWAYUSUBU",
+      "cast": [
+       "hero",
+       "npc:elder:마을 할머니 고비녀"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:마을 할머니 고비녀",
+        "role_type": "npc",
+        "text": "한 다리를 빼면 상이 넘어지지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GANGHWAYUSUBU",
+     "action": "choice",
+     "who": "npc:farmer:고인돌 곁 밭 임자 염 서방",
+     "text": "돌의 흥정을 어떻게 할지 정한다.",
+     "scene_desc": "염 서방이 계약서를 손에서 놓지 못한다.",
+     "choices": [
+      {
+       "id": "repay",
+       "text": "선금을 마을이 나눠 갚고 돌을 남기게 한다",
+       "effects": {
+        "flag": [
+         "fl_q02_1",
+         "fl_q02_share"
+        ],
+        "reputation": 30,
+        "note": "할머니들이 속곳 주머니를 열었다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "work",
+       "text": "선금은 염 서방이 품을 팔아 갚게 돕는다",
+       "effects": {
+        "flag": [
+         "fl_q02_1",
+         "fl_q02_work"
+        ],
+        "reputation": 30,
+        "note": "선달도 봄일 품삯을 마다하지 않았다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 2〕 이런 돌이 아주 옛사람의 무덤임을 설명해 흥정을 거둔다",
+       "effects": {
+        "flag": [
+         "fl_q02_1",
+         "fl_q02_tomb"
+        ],
+        "reputation": 45,
+        "note": "선달은 무덤 돌로 비석을 깎으면 누가 사겠느냐며 손을 뗐다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sa": 30
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_01_CITY_GANGHWAYUSUBU",
+      "cast": [
+       "hero",
+       "npc:farmer:고인돌 곁 밭 임자 염 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:고인돌 곁 밭 임자 염 서방",
+        "role_type": "npc",
+        "text": "선금으로 소 여물을 벌써 샀는데.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "덮개돌은 다섯 조각이 되어 실려 갔다."
+   },
+   "codex": "강화 부근리에는 받침돌 위에 큰 덮개돌을 얹은 고인돌이 있다.",
+   "reward": {
+    "item": "eq_her_109",
+    "knowledge_xp": {
+     "sa": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

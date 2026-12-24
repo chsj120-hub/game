@@ -1,0 +1,348 @@
+{
+ "events": [
+  {
+   "id": "ev_her_081",
+   "name": "장부의 마지막 장",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_11",
+    "req_flag": "fl_m11a_3"
+   },
+   "stages": [
+    {
+     "node": "ND_11_FORT_JEONGBANGSANSEONG",
+     "action": "talk",
+     "who": "npc:soldier:산성 창고지기 노 첨지",
+     "text": "장부 끝에 뜯긴 자국을 따라 산성 창고지기를 찾는다.",
+     "scene_desc": "성벽 아래 낮은 창고. 늙은 창고지기가 열쇠 꾸러미를 한참 뒤적인다.",
+     "dialogue": {
+      "bg": "ND_11_FORT_JEONGBANGSANSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:산성 창고지기 노 첨지",
+       "npc:traveler:먹중 덕보"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:산성 창고지기 노 첨지",
+        "role_type": "npc",
+        "text": "덕보? 스승이 궤 하나를 맡기며 그랬지. 내 밑에서 배운 놈이 빚을 다 셈하러 오거든 주라고.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:먹중 덕보",
+        "role_type": "npc",
+        "text": "열두 해를 기다리셨수?",
+        "emotion": "surprised",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:산성 창고지기 노 첨지",
+        "role_type": "npc",
+        "text": "기다리긴. 좁쌀 궤인 줄 알고 쥐덫을 놓아 지켰지.",
+        "emotion": "humorous",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_FORT_JEONGBANGSANSEONG",
+     "action": "battle",
+     "who": "enemy:en_bandit_veteran",
+     "text": "궤에 재물이 든 줄 알고 산길에서 노리던 무리를 물리친다.",
+     "scene_desc": "천연 바위를 낀 성문 앞. 낡은 갑옷 조각을 걸친 애꾸눈이 길을 막는다.",
+     "waves": [
+      [
+       "en_bandit_red",
+       "en_bandit_axe"
+      ],
+      [
+       "en_bandit_veteran",
+       "en_wolf_black"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:산성 창고지기 노 첨지",
+        "role_type": "npc",
+        "text": "성문은 내가 닫았네. 도망갈 데는 저놈들도 없어!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_bandit_veteran",
+        "role_type": "boss",
+        "text": "…그럼 그 궤엔 대체 뭐가 있단 말이냐.",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바위틈에서 밀렸군. 성문을 끼고 다시 맞서자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "궤를 먼저 창고에 물려 놓고, 성문 안에서 다시.",
+         "eosa": "지형은 우리 편이오. 문루에 서서 다시 맞서겠소.",
+         "dosa": "산성이 왜 여기 섰는지 이제 알겠소. 문 끼고 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_11_FORT_JEONGBANGSANSEONG",
+      "cast": [
+       "hero",
+       "enemy:en_bandit_veteran"
+      ],
+      "lines": [
+       {
+        "who": "enemy:en_bandit_veteran",
+        "role_type": "boss",
+        "text": "객줏집에서 소문 다 들었다. 쌀 서른 섬짜리 문서가 산성에 있다며.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 문서는 가짜로 드러났소.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "소문이 값보다 늦게 도는군요. 그 서른 섬은 처음부터 없었습니다.",
+         "eosa": "그릇된 소문이오. 칼을 거두시오.",
+         "dosa": "서른 섬이 있으면 내가 먼저 지고 갔겠지요."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_FORT_JEONGBANGSANSEONG",
+     "action": "deliver",
+     "who": "npc:elder:늙은 미얄 광대 곱단",
+     "text": "궤 속 마지막 장의 부탁대로, 산성 아래 굶는 집에 쌀을 보탠다.",
+     "scene_desc": "궤에는 낡은 사자탈과 종이 한 장이 있었다. 곱단 할미가 글을 읽어 달라 한다.",
+     "item": "food_rice_mal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "우선 이 쌀로 첫 줄을 적으시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "밑천은 제가 댑니다. 장부에 내 이름도 올려 두시오.",
+         "eosa": "첫 쌀은 내가 보태겠소. 둘째부터는 그대 몫이오.",
+         "dosa": "갚을 땐 춤으로 주시오. 반 판은 사절이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:traveler:먹중 덕보",
+        "role_type": "npc",
+        "text": "‘길손 쌀 두 말.’ …갚는 법에는 뭐라 적을까.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_11_FORT_JEONGBANGSANSEONG",
+      "cast": [
+       "hero",
+       "npc:traveler:먹중 덕보",
+       "npc:elder:늙은 미얄 광대 곱단"
+      ],
+      "lines": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "‘다 갚았거든, 다음엔 네가 빌려주는 사람이 되어라.’ 삐뚤게 거꾸로 삐친 ‘되’ 자였다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:먹중 덕보",
+        "role_type": "npc",
+        "text": "빌려주라니… 내가 가진 게 있어야지.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:늙은 미얄 광대 곱단",
+        "role_type": "npc",
+        "text": "너희 스승은 있어서 줬다던? 저 아랫집 굴뚝에 사흘째 연기가 없더라.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_FORT_JEONGBANGSANSEONG",
+     "action": "choice",
+     "who": "npc:traveler:먹중 덕보",
+     "text": "새 장부를 어떻게 이어 갈지 함께 정한다.",
+     "scene_desc": "사자탈의 갈기에서 먼지가 풀썩 난다. 황주의 변 행수까지 지게를 지고 올라왔다.",
+     "choices": [
+      {
+       "id": "lion",
+       "text": "사자탈을 쓰고 산성 아래 마을을 돌며 첫 판을 열게 한다",
+       "effects": {
+        "flag": [
+         "fl_m11a_done",
+         "fl_m11a_lion"
+        ],
+        "reputation": 60,
+        "note": "뒷다리를 맡은 사람이 자꾸 앉았다. 아랫집 아이가 넉 달 만에 웃었다.",
+        "value": {
+         "jayu": 1
+        },
+        "knowledge_xp": {
+         "ye": 40
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "book",
+       "text": "빌려 간 것과 갚은 것을 누구나 볼 수 있게 창고 벽에 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_m11a_done",
+         "fl_m11a_wall"
+        ],
+        "reputation": 60,
+        "note": "창고 벽이 장부가 되었다. 첫 달에 열한 줄이 늘었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sang": 40
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 3〕 흉년에 대비해 거둘 때 한 줌씩 모으는 곳간 계를 짜 준다",
+       "effects": {
+        "flag": [
+         "fl_m11a_done",
+         "fl_m11a_granary"
+        ],
+        "reputation": 75,
+        "note": "창고지기가 열쇠 하나를 덕보에게 내주었다. 첫 가을에 두 섬이 모였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 3
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "quiet",
+       "text": "장부는 덕보의 것이니 말을 보태지 않고 산을 내려간다",
+       "effects": {
+        "flag": [
+         "fl_m11a_done"
+        ],
+        "reputation": 45,
+        "note": "성문 밖까지 북소리가 따라왔다. 박자가 반 판쯤 틀렸다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_11_FORT_JEONGBANGSANSEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:황주 객주 변 행수",
+       "npc:soldier:산성 창고지기 노 첨지",
+       "npc:traveler:먹중 덕보"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:황주 객주 변 행수",
+        "role_type": "npc",
+        "text": "북 메러 왔수다. 늦은 건 지게 탓이고.",
+        "emotion": "humorous",
+        "req": {
+         "flag": "fl_m11a_work"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:산성 창고지기 노 첨지",
+        "role_type": "npc",
+        "text": "황주 옥에 갇힌 행수가 안부를 전하더군. 속였던 세 집에 먼저 쌀을 물어 주겠다고.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m11a_law"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:traveler:먹중 덕보",
+        "role_type": "npc",
+        "text": "사자가 일어나려면 둘이 들어가야 하우. 앞다리 뒷다리.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "궤는 창고에 남았고, 쥐덫만 날마다 새로 놓였다."
+   },
+   "codex": "정방산성은 황주와 봉산 사이 정방산의 바위를 이용해 쌓은 산성이다.",
+   "reward": {
+    "item": "rec_her_081",
+    "knowledge_xp": {
+     "sang": 30,
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

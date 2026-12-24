@@ -1,0 +1,790 @@
+{
+ "events": [
+  {
+   "id": "ev_her_216",
+   "name": "먹이 어는 장승 거리",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "talk",
+     "who": "npc:scholar:회령 향교 서생 조문겸",
+     "text": "회령 어귀에서 언 벼루를 품에 안고 녹이는 서생 조문겸을 만난다.",
+     "scene_desc": "개시가 서는 거리. 털옷 장수들 틈에서 젊은 서생이 벼루를 겨드랑이에 끼고 떤다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_HOERYEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:회령 향교 서생 조문겸"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:회령 향교 서생 조문겸",
+        "role_type": "npc",
+        "text": "먹이 자꾸 얼어 붙소. 6진 일을 옮겨 적으라는데, 한 줄 쓰면 벼루를 품어야 하오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무슨 일을 옮겨 적길래 길에서 씁니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "먹값보다 겨드랑이 값이 더 들겠습니다.",
+         "eosa": "무슨 일을 옮겨 적길래 길에서 씁니까?",
+         "dosa": "벼루를 품는 선비는 처음 보네. 알이라도 까려오?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:회령 향교 서생 조문겸",
+        "role_type": "npc",
+        "text": "옛 장부가 향교에 있는데 늙은 분들 이야기가 장부와 다르오. 그래서 거리에서 묻고 있소.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:scholar:회령 향교 서생 조문겸",
+        "role_type": "npc",
+        "text": "어디까지 적어야 ‘기록’ 인지… 댁은 아시오?",
+        "emotion": "neutral",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "talk",
+     "who": "npc:scholar:회령 향교 서생 조문겸",
+     "text": "옮겨 적을 일의 첫 실마리를 함께 정한다.",
+     "scene_desc": "개시 소리가 잦아들고 서생이 책 보자기를 푼다.",
+     "effects": {
+      "flag": [
+       "fl_h1_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sa": 15
+      },
+      "give": {
+       "mat_songyeon": 1
+      },
+      "note": "회령의 서생 조문겸이 6진의 옛일을 옮겨 적고 있다. 답례로 송연 먹감을 나눠 주었다."
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_HOERYEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:회령 향교 서생 조문겸"
+      ],
+      "lines": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장부에 있는 말과 거리에서 들은 말을 따로 적으면 섞이지 않겠습니다.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "장부에 있는 말과 거리에서 들은 말을 따로 적으면 섞이지 않겠습니다.",
+         "eosa": "장부에 있는 말과 거리에서 들은 말을 따로 적으면 섞이지 않겠습니다.",
+         "dosa": "장부에 있는 말과 거리에서 들은 말을 따로 적으면 섞이지 않겠습니다."
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:회령 향교 서생 조문겸",
+        "role_type": "npc",
+        "text": "따로라… 그럼 종이가 곱절이 드오. 곱절이 들어도 그게 맞갔소.",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:회령 향교 서생 조문겸",
+        "role_type": "npc",
+        "text": "향교 수직 어른이 목판 뒤를 보라 하셨소. 먹이 녹거든 가 봅시다.",
+        "emotion": "warm",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "서생의 글은 겨울 내내 첫 장에서 멈춰 있었다."
+   },
+   "codex": "회령은 두만강 가 6진의 하나로 개시가 열리던 국경 고을이다.",
+   "reward": {
+    "item": "rec_her_216",
+    "knowledge_xp": {
+     "sa": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n421",
+   "name": "대성전 목판 뒤의 글씨",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h1_1"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "talk",
+     "who": "npc:elder:향교 수직 노인 마 첨지",
+     "text": "향교 수직 노인에게 목판 뒷면의 잔글씨를 안내받는다.",
+     "scene_desc": "찬 마루. 노인이 목판을 뒤집어 햇살에 비춘다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_HOERYEONG",
+      "cast": [
+       "hero",
+       "npc:elder:향교 수직 노인 마 첨지",
+       "npc:scholar:회령 향교 서생 조문겸"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:향교 수직 노인 마 첨지",
+        "role_type": "npc",
+        "text": "이 뒤에 누가 잔글씨를 새겨 놨디. 앞은 성현 말씀이고 뒤는 군량 셈이오.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:회령 향교 서생 조문겸",
+        "role_type": "npc",
+        "text": "‘첫 겨울 군졸 마흔이 얼어 죽었다. 장수는 보고하지 않았다.’ …이런 건 어느 책에도 없소.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "판을 새긴 사람은 누군가 읽어 주길 바랐겠지요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "판을 새긴 사람은 누군가 읽어 주길 바랐겠지요.",
+         "eosa": "보고에서 빠진 죽음이라면 더욱 남겨야 하오.",
+         "dosa": "판을 새긴 사람은 누군가 읽어 주길 바랐겠지요."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:elder:향교 수직 노인 마 첨지",
+        "role_type": "npc",
+        "text": "동헌 옥인함에도 옛 쪽지가 있다는데, 아전 편 서리가 열쇠를 쥐고 안 내놓소.",
+        "emotion": "neutral",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "talk",
+     "who": "npc:scholar:회령 향교 서생 조문겸",
+     "text": "잔글씨를 옮겨 적고 다음에 볼 곳을 정한다.",
+     "scene_desc": "서생이 유지 위에 목판을 대고 조심스레 문지른다.",
+     "effects": {
+      "flag": [
+       "fl_h1_2"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "yu": 15,
+       "sa": 10
+      },
+      "give": {
+       "mat_oil_paper": 1
+      },
+      "note": "향교 목판 뒷면에서 첫 겨울의 동사자 기록을 발견했다. 동헌 옥인함에도 쪽지가 있다고 한다."
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_HOERYEONG",
+      "cast": [
+       "hero",
+       "npc:elder:향교 수직 노인 마 첨지",
+       "npc:scholar:회령 향교 서생 조문겸"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:향교 수직 노인 마 첨지",
+        "role_type": "npc",
+        "text": "그 글은 안 본 걸로 해도 되디. 내 마흔 해 그리 했소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "보셨기에 일러 주신 것 아닙니까.",
+        "emotion": "warm",
+        "hero_variants": {
+         "merchant": "보셨기에 일러 주신 것 아닙니까.",
+         "eosa": "보셨기에 일러 주신 것 아닙니까.",
+         "dosa": "보셨기에 일러 주신 것 아닙니까."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:회령 향교 서생 조문겸",
+        "role_type": "npc",
+        "text": "옮겼소. 손이 떨려 ‘마흔’ 자를 두 번 썼는데, 지우지 않으리다.",
+        "emotion": "determined",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "목판은 다시 벽을 보고 걸렸다."
+   },
+   "codex": "향교 대성전은 성현을 모시는 곳이다. 책을 찍던 목판에는 뒷사람의 손길이 남기도 한다.",
+   "reward": {
+    "item": "eq_her_n421",
+    "knowledge_xp": {
+     "yu": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n417",
+   "name": "옥인함 속의 쪽지",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h1_2"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "talk",
+     "who": "npc:merchant:질청 늙은 아전 편 서리",
+     "text": "옥인함 열쇠를 쥔 편 서리를 설득한다.",
+     "scene_desc": "질청 화롯가. 서리가 열쇠 꾸러미를 손가락에 걸고 돌린다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_HOERYEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:질청 늙은 아전 편 서리"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:질청 늙은 아전 편 서리",
+        "role_type": "npc",
+        "text": "옛 쪽지를 왜 꺼내? 고을 자랑에 금이 가면 올겨울 송덕비 잔치가 어색해지디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "읽는 것과 알리는 것은 다릅니다. 먼저 읽게 해 주십시오.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "읽는 것과 알리는 것은 다릅니다. 먼저 읽게 해 주십시오.",
+         "eosa": "읽는 것과 알리는 것은 다릅니다. 먼저 읽게 해 주십시오.",
+         "dosa": "읽는 것과 알리는 것은 다릅니다. 먼저 읽게 해 주십시오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:질청 늙은 아전 편 서리",
+        "role_type": "npc",
+        "text": "…내 할아비 이름이 거기 있을까 봐 그러오. 있으면 나부터 읽갔소.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_HOERYEONGGWANADONGHEONHYEONPANMITOKIN",
+     "action": "minigame",
+     "who": "npc:merchant:질청 늙은 아전 편 서리",
+     "text": "삭아 갈라진 쪽지 조각의 순서를 맞춘다.",
+     "scene_desc": "동헌 현판 아래 멍석. 누런 종이 조각이 숨결에도 들썩인다.",
+     "minigame": "mg_hanji_sliding",
+     "minigame_dialogue": {
+      "on_success": [
+       {
+        "who": "npc:merchant:질청 늙은 아전 편 서리",
+        "role_type": "npc",
+        "text": "‘서리 편 아무개, 제 솜옷을 벗어 군졸에게 주고 앓다.’ …할아비구만.",
+        "emotion": "surprised",
+        "reaction": {
+         "anim": "gasp"
+        }
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:회령 향교 서생 조문겸",
+        "role_type": "npc",
+        "text": "줄이 어긋났소. ‘장수가 솜옷을 먹었다’ 가 되어 버렸소.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_SCENIC_HOERYEONGGWANADONGHEONHYEONPANMITOKIN",
+      "cast": [
+       "hero",
+       "npc:scholar:회령 향교 서생 조문겸"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:회령 향교 서생 조문겸",
+        "role_type": "npc",
+        "text": "숨 쉬지 마시오. 아니, 쉬되 옆으로 쉬시오.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_HOERYEONGGWANADONGHEONHYEONPANMITOKIN",
+     "action": "choice",
+     "who": "npc:scholar:회령 향교 서생 조문겸",
+     "text": "찾아낸 일들을 어떻게 적을지 정한다.",
+     "scene_desc": "서생이 붓을 들고 기다린다. 벼루의 먹이 다시 얼기 시작한다.",
+     "choices": [
+      {
+       "id": "sa_all",
+       "text": "〔사 지식 2〕 출처를 밝혀 쪽지·목판·노인의 말을 나란히 싣고 판단은 읽는 이에게 남긴다",
+       "effects": {
+        "flag": [
+         "fl_h1_a",
+         "fl_h1_3"
+        ],
+        "reputation": 30,
+        "note": "세 갈래 기록을 나란히 실었다. 서생이 비로소 둘째 장을 넘겼다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 45
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "all",
+       "text": "부끄러운 일도 빼지 말고 적자고 한다",
+       "effects": {
+        "flag": [
+         "fl_h1_a",
+         "fl_h1_3"
+        ],
+        "reputation": 25,
+        "note": "얼어 죽은 마흔의 일이 기록에 올랐다. 편 서리는 아무 말 없이 화롯불을 돋웠다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "merit",
+       "text": "고을이 어려운 때이니 공을 세운 일만 적자고 한다",
+       "effects": {
+        "flag": [
+         "fl_h1_b",
+         "fl_h1_3"
+        ],
+        "reputation": 25,
+        "note": "솜옷을 벗어 준 일만 올랐다. 서생은 빠진 줄을 오래 들여다보았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SCENIC_HOERYEONGGWANADONGHEONHYEONPANMITOKIN",
+      "cast": [
+       "hero",
+       "npc:scholar:회령 향교 서생 조문겸"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:회령 향교 서생 조문겸",
+        "role_type": "npc",
+        "text": "쪽지에는 굶긴 장수와 옷 벗어 준 아전이 함께 있소. 무엇을 적으리까?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "쪽지는 함 속으로 돌아가 다시 잠겼다."
+   },
+   "codex": "동헌의 현판과 관인은 고을 다스림의 상징이었다.",
+   "reward": {
+    "item": "eq_her_n417",
+    "knowledge_xp": {
+     "sa": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_n414",
+   "name": "송덕비 앞에서 읽는 글",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h1_3"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "talk",
+     "who": "npc:scholar:회령 향교 서생 조문겸",
+     "text": "송덕비 잔치에서 글을 읽게 된 서생의 사정을 듣는다.",
+     "scene_desc": "비 앞에 차일이 쳐진다. 서생이 글 두루마리를 거꾸로 들고 있다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_HOERYEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:회령 향교 서생 조문겸"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:회령 향교 서생 조문겸",
+        "role_type": "npc",
+        "text": "사또가 나더러 비 앞에서 읽으라오. 마흔 명 대목에서 목을 치지나 않갔소.",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_h1_a"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:회령 향교 서생 조문겸",
+        "role_type": "npc",
+        "text": "칭찬만 적었더니 읽기는 편하오. 편한데… 입이 안 떨어지오.",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_h1_b"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "거꾸로 드셨습니다.",
+        "emotion": "humorous",
+        "hero_variants": {
+         "merchant": "거꾸로 드셨습니다.",
+         "eosa": "거꾸로 드셨습니다.",
+         "dosa": "거꾸로 드셨습니다."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:scholar:회령 향교 서생 조문겸",
+        "role_type": "npc",
+        "text": "…그것부터 고치갔소.",
+        "emotion": "neutral",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_HOERYEONGGIMJONGSEO6JINGAECHEOKGINYEOMSONGDEOKBI",
+     "action": "battle",
+     "who": "enemy:en_majeok",
+     "text": "잔치 소를 노리고 강을 건넌 마적을 막는다.",
+     "scene_desc": "차일 너머 언 강에 말발굽 소리가 난다.",
+     "waves": [
+      [
+       "en_majeok",
+       "en_wolf"
+      ],
+      [
+       "en_majeok",
+       "en_jurchen_rider"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_majeok",
+        "role_type": "boss",
+        "text": "잔치면 손님이 와야지!",
+        "emotion": "humorous"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:elder:향교 수직 노인 마 첨지",
+        "role_type": "npc",
+        "text": "옛날에도 이랬갔디. 비에는 ‘물리쳤다’ 넉 자만 남고.",
+        "emotion": "serious"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "말을 상대로 벌판에서 서면 밀려. 비각을 등지고 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "말을 상대로 벌판에서 서면 밀려. 비각을 등지고 다시.",
+         "eosa": "말을 상대로 벌판에서 서면 밀려. 비각을 등지고 다시.",
+         "dosa": "말을 상대로 벌판에서 서면 밀려. 비각을 등지고 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_HOERYEONGGIMJONGSEO6JINGAECHEOKGINYEOMSONGDEOKBI",
+     "action": "minigame",
+     "who": "npc:elder:향교 수직 노인 마 첨지",
+     "text": "비문의 닳은 글자를 탁본으로 떠 서생의 글과 맞춰 본다.",
+     "scene_desc": "마흔 해 수직 노인이 솜뭉치를 쥐여 준다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "npc:elder:향교 수직 노인 마 첨지",
+        "role_type": "npc",
+        "text": "비가 뭐라 하는지 먼저 듣고 읽으라우.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:scholar:회령 향교 서생 조문겸",
+        "role_type": "npc",
+        "text": "맨 끝에 ‘따르던 이들’ 이라는 석 자가 있소. 이름은 없어도 자리는 있었구려.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:향교 수직 노인 마 첨지",
+        "role_type": "npc",
+        "text": "떼는 게 빨랐어. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_HOERYEONGGIMJONGSEO6JINGAECHEOKGINYEOMSONGDEOKBI",
+     "action": "deliver",
+     "who": "npc:elder:향교 수직 노인 마 첨지",
+     "text": "언 손들이 음복할 수 있게 백미를 내어 더운 밥을 짓는다.",
+     "scene_desc": "가마솥이 걸린다.",
+     "item": "food_rice_mal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "첫 그릇은 이름 없는 분들 몫으로 비 앞에 놓지요.",
+        "emotion": "warm",
+        "hero_variants": {
+         "merchant": "첫 그릇은 이름 없는 분들 몫으로 비 앞에 놓지요.",
+         "eosa": "첫 그릇은 이름 없는 분들 몫으로 비 앞에 놓지요.",
+         "dosa": "첫 그릇은 이름 없는 분들 몫으로 비 앞에 놓지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:향교 수직 노인 마 첨지",
+        "role_type": "npc",
+        "text": "내 평생 비를 지켰는데 밥 올리는 손님은 첨이오.",
+        "emotion": "warm"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_HOERYEONGGIMJONGSEO6JINGAECHEOKGINYEOMSONGDEOKBI",
+     "action": "choice",
+     "who": "npc:scholar:회령 향교 서생 조문겸",
+     "text": "서생이 무엇으로 글을 맺을지 돕는다.",
+     "scene_desc": "서생이 마지막 줄 앞에서 붓을 멈춘다.",
+     "choices": [
+      {
+       "id": "names",
+       "text": "이름은 몰라도 마흔 자리를 하나씩 세어 부르며 맺게 한다",
+       "effects": {
+        "flag": [
+         "fl_h1_names",
+         "fl_h1_4"
+        ],
+        "reputation": 45,
+        "note": "마흔을 하나씩 세어 불렀다. 뒤쪽에서 누군가 제 윗대라며 이름 하나를 보탰다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       },
+       "req": {
+        "flag": "fl_h1_a"
+       }
+      },
+      {
+       "id": "cotton",
+       "text": "솜옷 한 벌의 이야기로 맺고, 올겨울 번군 솜옷을 걷자고 청하게 한다",
+       "effects": {
+        "flag": [
+         "fl_h1_cotton",
+         "fl_h1_4"
+        ],
+        "reputation": 45,
+        "note": "차일 아래에서 솜옷 열두 벌이 모였다. 편 서리가 첫 벌을 내놓았다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       },
+       "req": {
+        "flag": "fl_h1_b"
+       }
+      },
+      {
+       "id": "ye_poem",
+       "text": "〔예 지식 3〕 비문의 석 자를 운으로 삼아 짧은 시를 함께 짓는다",
+       "effects": {
+        "flag": [
+         "fl_h1_poem",
+         "fl_h1_4"
+        ],
+        "reputation": 50,
+        "note": "‘따르던 이들’ 석 자가 시의 끝줄이 되었다. 서생이 아끼던 함을 내밀었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 60
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 3
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "plain",
+       "text": "길게 말고 ‘여기 사람들이 지켰다’ 한 줄로 맺게 한다",
+       "effects": {
+        "flag": [
+         "fl_h1_4"
+        ],
+        "reputation": 30,
+        "note": "한 줄로 맺었다. 춥던 사람들이 가장 좋아한 대목이었다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SCENIC_HOERYEONGGIMJONGSEO6JINGAECHEOKGINYEOMSONGDEOKBI",
+      "cast": [
+       "hero",
+       "npc:scholar:회령 향교 서생 조문겸"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:회령 향교 서생 조문겸",
+        "role_type": "npc",
+        "text": "끝말을 못 찾갔소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "서생은 목이 쉬었다며 잔치에 나오지 않았다."
+   },
+   "codex": "회령의 송덕비는 6진 개척의 공을 기리는 자취로 전한다.",
+   "reward": {
+    "item": "rec_her_n414",
+    "knowledge_xp": {
+     "sa": 25,
+     "yu": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

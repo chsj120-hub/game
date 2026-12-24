@@ -1,0 +1,358 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n369",
+   "name": "보습이 우는 밭",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_MYEONGCHEONHYEONCHILBOSAN",
+     "action": "talk",
+     "who": "npc:farmer:고인돌 밭 임자 순돌",
+     "text": "명천 장에서 보습을 둘러메고 온 농부를 만난다.",
+     "scene_desc": "보습 날이 반 토막이다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_MYEONGCHEONHYEONCHILBOSAN",
+      "cast": [
+       "hero",
+       "npc:farmer:고인돌 밭 임자 순돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:고인돌 밭 임자 순돌",
+        "role_type": "npc",
+        "text": "올해만 두 번째우다. 밭 가운데 큰 돌이 다리를 괴고 앉았는데 흙 속에 뿌리가 더 있소.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:고인돌 밭 임자 순돌",
+        "role_type": "npc",
+        "text": "눈 고개에서 사람부터 내려보낸 분 아니우? 황 객이 장마다 그 말 하우.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u20_safe"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:고인돌 밭 임자 순돌",
+        "role_type": "npc",
+        "text": "소금 짐 지고 눈 고개 넘은 분이라지? 등이 튼튼하겠수.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u20_carry"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:고인돌 밭 임자 순돌",
+        "role_type": "npc",
+        "text": "고갯골에 돌 표식 세운 분이우? 지난 눈에 그거 보고 살아 온 이가 있수.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u20_cairn"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "밭을 함께 보러 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "보습 값이 곡식 값을 먹겠습니다.",
+         "eosa": "옛 돌은 함부로 깨선 안 되오.",
+         "dosa": "돌이 밭 임자 노릇을 하는구려."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GILJUMOK",
+     "action": "talk",
+     "who": "npc:granny:순돌 할마이",
+     "text": "길주 목성리 고인돌 밭에서 할마이를 만난다.",
+     "scene_desc": "넓적한 덮개돌 여럿이 밭고랑을 끊고 있다.",
+     "dialogue": {
+      "bg": "ND_16_CITY_GILJUMOK",
+      "cast": [
+       "hero",
+       "npc:granny:순돌 할마이",
+       "npc:farmer:고인돌 밭 임자 순돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:순돌 할마이",
+        "role_type": "npc",
+        "text": "옛적 어른 누운 자리라 전한다. 내 시어마이도 저 돌 밑에는 호미를 안 넣었다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:고인돌 밭 임자 순돌",
+        "role_type": "npc",
+        "text": "할마이, 그럼 뭘 먹고 사우?",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "돌을 깨지 않는 길을 찾아봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "밭이 주는 것과 돌이 먹는 것을 셈해 봅시다.",
+         "eosa": "산 사람 끼니도 죽은 이 자리도 가벼이 못 하오.",
+         "dosa": "어른께서 밭 가운데 자리를 잘 잡으셨소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GILJUMOK",
+     "action": "deliver",
+     "who": "npc:farmer:고인돌 밭 임자 순돌",
+     "text": "부러진 보습을 때울 쇠를 마련한다.",
+     "scene_desc": "갈이 때가 코앞이다.",
+     "item": "mat_iron",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쇠를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "단단한 것으로 골랐소.",
+         "eosa": "갈이 때를 놓치지 맙시다.",
+         "dosa": "보습에게 새 이빨이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:고인돌 밭 임자 순돌",
+        "role_type": "npc",
+        "text": "고맙수.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_CITY_GILJUMOK",
+      "cast": [
+       "hero",
+       "npc:farmer:고인돌 밭 임자 순돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:고인돌 밭 임자 순돌",
+        "role_type": "npc",
+        "text": "쇠 두 덩이면 되우.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GILJUMOK",
+     "action": "minigame",
+     "who": "npc:farmer:고인돌 밭 임자 순돌",
+     "text": "돌을 건드리지 않게 소와 장단을 맞춰 고랑을 돌린다.",
+     "scene_desc": "소가 덮개돌 앞에서 멈칫거린다.",
+     "minigame": "mg_jeonggan",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장단을 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "고랑 한 줄 버리지 않겠소.",
+         "eosa": "바르게 몰아 보겠소.",
+         "dosa": "소님, 춤 한번 추시지요."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "워워 소리에 맞춰 소가 돌 앞에서 부드럽게 돈다. 새 보습이 성한 채 고랑 끝에 닿는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:고인돌 밭 임자 순돌",
+        "role_type": "npc",
+        "text": "어이쿠, 또 긁었수. 다시.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_CITY_GILJUMOK",
+      "cast": [
+       "hero",
+       "npc:farmer:고인돌 밭 임자 순돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:고인돌 밭 임자 순돌",
+        "role_type": "npc",
+        "text": "소리에 맞춰 돌면 소가 알아듣수.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GILJUMOK",
+     "action": "choice",
+     "who": "npc:granny:순돌 할마이",
+     "text": "밭과 돌이 함께 지낼 길을 정한다.",
+     "scene_desc": "할마이가 덮개돌을 쓸어 본다.",
+     "choices": [
+      {
+       "id": "round",
+       "text": "돌 둘레에 한 걸음씩 남기고 둥글게 갈게 한다",
+       "effects": {
+        "flag": [
+         "fl_q83_1",
+         "fl_q83_ring"
+        ],
+        "reputation": 95,
+        "note": "고랑이 돌을 감고 돌았다. 남긴 한 걸음에 쑥이 자랐다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "rest",
+       "text": "덮개돌을 새참 먹는 자리로 삼고 해마다 술 한 잔 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q83_1",
+         "fl_q83_seat"
+        ],
+        "reputation": 95,
+        "note": "순돌이 돌에 걸터앉기 전에 꾸벅 절했다. 할마이가 그제야 웃었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "trade",
+       "text": "돌 많은 이랑은 콩을 심어 손으로 가꾸게 한다",
+       "effects": {
+        "flag": [
+         "fl_q83_1",
+         "fl_q83_bean"
+        ],
+        "reputation": 90,
+        "note": "보습 들어갈 일이 없으니 날이 성했다. 콩은 돌 그늘에서 잘 여물었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 3〕 돌 사이 물 고이는 자리를 읽어 고랑 방향을 새로 잡아 준다",
+       "effects": {
+        "flag": [
+         "fl_q83_1",
+         "fl_q83_furrow"
+        ],
+        "reputation": 115,
+        "note": "비가 와도 물이 고이지 않았다. 순돌은 거둔 것이 지난해보다 많다고 두 번 말했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 80
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 3
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_CITY_GILJUMOK",
+      "cast": [
+       "hero",
+       "npc:granny:순돌 할마이"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:순돌 할마이",
+        "role_type": "npc",
+        "text": "저 애 대에도 저 돌은 저기 있을 게다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "보습은 또 부러졌고 갈이 때가 지나갔다."
+   },
+   "codex": "길주 일대에는 넓은 덮개돌을 얹은 옛 고인돌이 무리 지어 남아 있다.",
+   "reward": {
+    "item": "rec_her_n369",
+    "knowledge_xp": {
+     "sa": 30,
+     "nong": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

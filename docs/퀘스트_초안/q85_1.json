@@ -1,0 +1,322 @@
+{
+ "events": [
+  {
+   "id": "ev_her_hamgyeong_01",
+   "name": "성 밑의 빈 집",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "talk",
+     "who": "npc:farmer:남쪽서 온 이주민 덕쇠",
+     "text": "회령 장에서 솥을 지고 선 사내를 만난다.",
+     "scene_desc": "남쪽 말씨의 사내가 길을 묻는데 다들 고개를 돌린다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_HOERYEONG",
+      "cast": [
+       "hero",
+       "npc:farmer:남쪽서 온 이주민 덕쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:남쪽서 온 이주민 덕쇠",
+        "role_type": "npc",
+        "text": "흉년에 식구 넷을 끌고 올라왔소. 성 밑에 빈 집이 있다는데 마을이 문을 안 열어 주오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "마을 어른께 함께 가 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "일손이 늘면 마을도 남는 셈이지요.",
+         "eosa": "변방에 온 백성을 길에 둘 수 없소.",
+         "dosa": "솥부터 내려놓으시오."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_FORT_HOERYEONG6JIN",
+     "action": "talk",
+     "who": "npc:elder:성 밑 마을 토박이 영감",
+     "text": "두만강 가 성보 밑에서 토박이 영감을 만난다.",
+     "scene_desc": "허물어진 돌담 너머로 강이 검게 흐른다.",
+     "dialogue": {
+      "bg": "ND_16_FORT_HOERYEONG6JIN",
+      "cast": [
+       "hero",
+       "npc:elder:성 밑 마을 토박이 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "세종 임금 때 여섯 진을 열고 남쪽 사람들이 올라와 살았다 하지비. 우리 윗대도 그랬을 게요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "그래도 겨울을 안 넘겨 본 사람에게 집을 주긴 겁나오. 봄 전에 달아난 이가 셋이었소.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "문과 구들을 제 손으로 고쳐 놓으면 들어가는 걸 막진 않겠소.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_FORT_HOERYEONG6JIN",
+     "action": "deliver",
+     "who": "npc:farmer:남쪽서 온 이주민 덕쇠",
+     "text": "빈 집 문과 구들을 고칠 나무를 마련한다.",
+     "scene_desc": "문짝이 없다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "마른 것으로 골랐소.",
+         "eosa": "겨울 전에 세웁시다.",
+         "dosa": "문이 있어야 집이지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:남쪽서 온 이주민 덕쇠",
+        "role_type": "npc",
+        "text": "은혜를 어찌 갚을지.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_FORT_HOERYEONG6JIN",
+      "cast": [
+       "hero",
+       "npc:farmer:남쪽서 온 이주민 덕쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:남쪽서 온 이주민 덕쇠",
+        "role_type": "npc",
+        "text": "널 석 짐이면 문이 서오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_FORT_HOERYEONG6JIN",
+     "action": "minigame",
+     "who": "npc:elder:성 밑 마을 토박이 영감",
+     "text": "성보의 번을 설 수 있는지 활 솜씨를 보인다.",
+     "scene_desc": "영감이 강가 말뚝을 가리킨다.",
+     "minigame": "mg_pyeonjeon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "덕쇠와 함께 쏘아 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "살을 아껴 맞히겠소.",
+         "eosa": "바르게 겨누겠소.",
+         "dosa": "말뚝아, 눈 감아라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "덕쇠의 마지막 살이 말뚝에 박힌다. 영감이 헛기침을 하며 활을 건네받는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "빗나갔소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_FORT_HOERYEONG6JIN",
+      "cast": [
+       "hero",
+       "npc:elder:성 밑 마을 토박이 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "여기 살려면 번을 서야 하오. 저 말뚝을 맞혀 보오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_FORT_HOERYEONG6JIN",
+     "action": "choice",
+     "who": "npc:elder:성 밑 마을 토박이 영감",
+     "text": "이주민을 어찌 받을지 정한다.",
+     "scene_desc": "영감이 덕쇠의 아이들을 본다.",
+     "choices": [
+      {
+       "id": "share",
+       "text": "첫 겨울 양식을 집집이 조금씩 빌려주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q85_1",
+         "fl_q85_lend"
+        ],
+        "reputation": 65,
+        "note": "좁쌀 한 되, 무청 한 두름이 문 앞에 놓였다. 덕쇠 아내가 누가 놓았는지 다 적어 두었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "duty",
+       "text": "번과 부역을 똑같이 지고 똑같이 대접받게 한다",
+       "effects": {
+        "flag": [
+         "fl_q85_1",
+         "fl_q85_equal"
+        ],
+        "reputation": 65,
+        "note": "덕쇠가 첫 번을 섰다. 새벽에 교대한 토박이가 아무 말 없이 화로를 밀어 주었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "trial",
+       "text": "한 해를 지내 보고 땅을 나누기로 약조하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q85_1",
+         "fl_q85_year"
+        ],
+        "reputation": 60,
+        "note": "덕쇠는 벽에 날짜를 그었다. 영감은 지날 때마다 그 금을 세었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 2〕 남쪽 거름 내는 법을 토박이 밭에 보여 주어 서로 배우게 한다",
+       "effects": {
+        "flag": [
+         "fl_q85_1",
+         "fl_q85_teach"
+        ],
+        "reputation": 90,
+        "note": "영감이 냄새를 타박하면서도 이듬해 따라 했다. 덕쇠는 영감에게 귀리 심는 때를 배웠다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 60
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 2
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_FORT_HOERYEONG6JIN",
+      "cast": [
+       "hero",
+       "npc:elder:성 밑 마을 토박이 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "한 번은 믿어 볼 수 있소. 어찌 받으면 좋겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "덕쇠네는 눈 오기 전에 남쪽으로 되돌아갔다."
+   },
+   "codex": "조선 세종 때 두만강 가에 회령·종성·온성·경원·경흥·부령의 여섯 진을 열었다.",
+   "reward": {
+    "item": "rec_her_hamgyeong_01",
+    "knowledge_xp": {
+     "sa": 30,
+     "nong": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

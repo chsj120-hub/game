@@ -1,0 +1,269 @@
+{
+ "events": [
+  {
+   "id": "ev_her_086",
+   "name": "강을 막겠다는 도령",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_13_TOWN_SUKCHEON",
+     "action": "talk",
+     "who": "npc:farmer:강변 밭 임자 옥녀 할미",
+     "text": "숙천에서 도령 하나가 청천강을 막으려 한다는 말을 듣는다.",
+     "scene_desc": "할미가 젖은 보리 이삭을 털며 혀를 찬다.",
+     "dialogue": {
+      "bg": "ND_13_TOWN_SUKCHEON",
+      "cast": [
+       "hero",
+       "npc:farmer:강변 밭 임자 옥녀 할미"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:강변 밭 임자 옥녀 할미",
+        "role_type": "npc",
+        "text": "옛날 을지 장군처럼 물을 가뒀다 터뜨리갔대. 도적도 없는데 누구한테?",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "둑이 터지면 누구 밭이 먼저 잠깁니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "품값은 누가 대기로 했답니까?",
+         "eosa": "백성의 땅이 걸린 일이면 말려야 하오.",
+         "dosa": "강이 먼저 도령을 가두겠구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:강변 밭 임자 옥녀 할미",
+        "role_type": "npc",
+        "text": "내 밭이 제일 아래디.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_ANJUMOK",
+     "action": "talk",
+     "who": "npc:scholar:병서 읽는 선 도령",
+     "text": "백상루에서 도령의 계획을 듣는다.",
+     "scene_desc": "청천강을 굽어보는 누각. 도령이 종이 조각을 바람에 눌러 가며 편다.",
+     "dialogue": {
+      "bg": "ND_13_CITY_ANJUMOK",
+      "cast": [
+       "hero",
+       "npc:scholar:병서 읽는 선 도령",
+       "npc:merchant:목수 우두머리 탁 편수"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:병서 읽는 선 도령",
+        "role_type": "npc",
+        "text": "장군께서는 물로 대군을 쓸었다 하오. 우리도 대비해야디요.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:목수 우두머리 탁 편수",
+        "role_type": "npc",
+        "text": "그림이 조각조각이라 나도 뭘 짓는지 모르갔소.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 그림부터 맞춰 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "맞춰 봐야 품이 얼마 드는지 나옵니다.",
+         "eosa": "일을 벌이기 전에 그림부터 살피겠소.",
+         "dosa": "장군님도 조각 그림으로는 못 싸우셨을 게요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_ANJUMOK",
+     "action": "minigame",
+     "who": "npc:merchant:목수 우두머리 탁 편수",
+     "text": "흩어진 둑 그림을 맞춰 물이 어디로 가는지 본다.",
+     "scene_desc": "종이 조각이 마루에 널렸다.",
+     "minigame": "mg_hanji_sliding",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조각을 밀어 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 칸 잘못 놓으면 돈이 새지요.",
+         "eosa": "빠짐없이 맞추겠소.",
+         "dosa": "길 잃은 물길을 데려와 봅시다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "맞춰 놓고 보니 물은 적이 올 북쪽이 아니라 성 남쪽 마을로 흐른다. 도령이 그림을 거꾸로 놓고 베꼈다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:목수 우두머리 탁 편수",
+        "role_type": "npc",
+        "text": "아직 강이 산으로 올라가오. 다시.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_CITY_ANJUMOK",
+      "cast": [
+       "hero",
+       "npc:merchant:목수 우두머리 탁 편수"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:목수 우두머리 탁 편수",
+        "role_type": "npc",
+        "text": "맞춰만 주면 내 한눈에 보갔소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_ANJUMOK",
+     "action": "choice",
+     "who": "npc:scholar:병서 읽는 선 도령",
+     "text": "도령의 뜻과 남은 나무를 어찌할지 정한다.",
+     "scene_desc": "도령의 귀가 붉다.",
+     "choices": [
+      {
+       "id": "flood",
+       "text": "적 대신 장마를 막는 둑으로 고쳐 짓게 한다",
+       "effects": {
+        "flag": [
+         "fl_u14_done",
+         "fl_u14_dike"
+        ],
+        "reputation": 65,
+        "note": "그해 장마에 할미 밭의 보리는 섰다. 도령은 삽 잡는 법을 배웠다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_rice_mal": 2
+        }
+       }
+      },
+      {
+       "id": "stop",
+       "text": "공사를 거두고 모은 나무를 주인들에게 돌려주게 한다",
+       "effects": {
+        "flag": [
+         "fl_u14_done",
+         "fl_u14_return"
+        ],
+        "reputation": 55,
+        "note": "도령은 나뭇단마다 절을 하며 돌려주었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 살수의 싸움이 물 하나가 아니라 적을 지치게 한 여러 수였음을 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_u14_done",
+         "fl_u14_lesson"
+        ],
+        "reputation": 80,
+        "note": "도령은 병서를 처음부터 다시 폈다. 이번에는 지도를 바로 놓았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_13_CITY_ANJUMOK",
+      "cast": [
+       "hero",
+       "npc:scholar:병서 읽는 선 도령"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:병서 읽는 선 도령",
+        "role_type": "npc",
+        "text": "…거꾸로였구만. 나는 고을을 지키고 싶었을 뿐이오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "둑은 반쯤 쌓이다 터졌고 강변 밭이 쓸렸다."
+   },
+   "codex": "청천강은 옛 살수로 전하며, 안주의 백상루는 그 강을 굽어본다.",
+   "reward": {
+    "item": "rec_her_086",
+    "knowledge_xp": {
+     "sa": 20,
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

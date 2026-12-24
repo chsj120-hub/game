@@ -1,0 +1,152 @@
+{
+ "events": [
+  {
+   "id": "ev_her_150",
+   "name": "장승 밑의 놋조각",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_02_TOWN_ANSEONG",
+     "action": "talk",
+     "who": "npc:merchant:안성 유기전 마 주인",
+     "text": "안성 어귀 장승 앞에서 놋조각을 두고 벌어진 실랑이를 말린다.",
+     "scene_desc": "장승 발치에 흙을 헤친 자국이 있다. 유기전 주인이 아이의 저고리 뒷덜미를 잡고 섰다.",
+     "dialogue": {
+      "bg": "ND_02_TOWN_ANSEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:안성 유기전 마 주인",
+       "npc:traveler:남사당 삐리 꼭지"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:안성 유기전 마 주인",
+        "role_type": "npc",
+        "text": "이놈이 우리 가게 앞을 기웃거리더니 여기다 놋쇠를 묻더라니까. 안성에서 놋을 묻는 건 훔친 놋뿐이야.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:남사당 삐리 꼭지",
+        "role_type": "npc",
+        "text": "훔친 거 아녜요! 주운 거예요. 주운 걸 안 뺏기려고 묻은 거고요.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "주운 물건이면 주인을 찾고, 훔친 물건이면 더욱 주인을 찾아야겠군요. 한번 보여 주겠니?",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "장물인지 아닌지는 물건값부터 알아야 압니다. 주인장, 눈으로만 감정해 주시지요.",
+         "eosa": "죄를 묻기 전에 물건부터 보아야 하오. 손은 놓고 말하시오.",
+         "dosa": "장승 앞에서 거짓말하면 코가 저만해진다던데. 자, 셋 다 보는 데서 꺼내 보자."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "흙 속에서 나온 것은 손가락 두 마디만 한 놋고리였다. 무언가를 매달던 고리가 뿌리째 떨어져 나온 모양이다.",
+        "emotion": "neutral",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOWN_ANSEONG",
+     "action": "talk",
+     "who": "npc:traveler:남사당 삐리 꼭지",
+     "text": "꼭지에게서 조각을 주운 때를 듣고, 유기전 주인의 눈으로 쇠를 가려 본다.",
+     "scene_desc": "마 주인이 조각을 손톱으로 튕긴다. 가느다란 소리가 한참 남는다.",
+     "effects": {
+      "flag": [
+       "fl_m2a_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "ye": 15
+      },
+      "give": {
+       "gift_silk_knot": 1
+      },
+      "note": "곧은 소리가 나는 놋조각의 임자를 찾으러 남사당 놀이판에 가기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_02_TOWN_ANSEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:안성 유기전 마 주인",
+       "npc:traveler:남사당 삐리 꼭지"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:안성 유기전 마 주인",
+        "role_type": "npc",
+        "text": "어라. 이건 밥그릇 놋이 아니야. 소리가 이렇게 곧게 뻗는 건 내 마흔 해에 처음일세.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:남사당 삐리 꼭지",
+        "role_type": "npc",
+        "text": "그저께 밤에 어떤 어른이 급히 지나가다 떨어뜨렸어요. 보따리에서 쨍 하고 났거든요.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어디서 지나갔는지 기억하니?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그 사람 보따리가 무거워 보이던? 팔러 가는 걸음이었는지 숨기러 가는 걸음이었는지.",
+         "eosa": "그자의 차림과 간 쪽을 본 대로만 말해 보아라.",
+         "dosa": "얼굴은 못 봤어도 걸음새는 봤겠지. 광대 눈은 걸음을 놓치는 법이 없잖니."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:traveler:남사당 삐리 꼭지",
+        "role_type": "npc",
+        "text": "바우덕이 패 놀이판 쪽이요. 저… 사실 저도 거기 식구예요. 새벽에 몰래 나온.",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:merchant:안성 유기전 마 주인",
+        "role_type": "npc",
+        "text": "허, 삐리였구먼. 꼭두쇠한테 데려다 주게. 놀이판에서 쇳소리 알아듣는 귀라면 나보다 낫지.",
+        "emotion": "warm",
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "꼭지는 조각을 다시 묻고 놀이패를 따라 떠났다."
+   },
+   "codex": "안성은 놋그릇으로 이름난 고을이다. 몸에 꼭 맞춘 물건을 두고 ‘안성맞춤’이라 한다.",
+   "reward": {
+    "item": "rec_her_150",
+    "knowledge_xp": {
+     "ye": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

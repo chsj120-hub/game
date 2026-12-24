@@ -1,0 +1,383 @@
+{
+ "events": [
+  {
+   "id": "ev_her_249",
+   "name": "눈 어두운 수복",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "req_flag": "fl_q07_2"
+   },
+   "stages": [
+    {
+     "node": "ND_02_TOWN_NORYANGJIN",
+     "action": "talk",
+     "who": "npc:traveler:수복의 딸 새봄",
+     "text": "노량진에서 아버지의 눈 약을 구하러 나온 수복의 딸을 만난다.",
+     "scene_desc": "나루 약장수 앞에서 처녀가 값을 듣고 돌아선다.",
+     "dialogue": {
+      "bg": "ND_02_TOWN_NORYANGJIN",
+      "cast": [
+       "hero",
+       "npc:traveler:수복의 딸 새봄"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:수복의 딸 새봄",
+        "role_type": "npc",
+        "text": "아버지가 삼십 년 종묘 제기를 닦으셨어요. 올해 눈이 흐려 잔 하나를 떨어뜨렸지요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "자리를 내놓으라 합니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "삼십 년 품에 대한 셈은 있답니까?",
+         "eosa": "제사 일은 엄하나 사람을 버리는 일은 따져야 하오.",
+         "dosa": "잔은 어디 다치지 않았소? 아버님부터 여쭐 걸 그랬구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:traveler:수복의 딸 새봄",
+        "role_type": "npc",
+        "text": "대제 전에 다시 시험을 본답니다. 떨어지면 쫓겨나요.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "talk",
+     "who": "npc:official:종묘 채 참봉",
+     "text": "종묘를 맡은 참봉에게 사정을 말한다.",
+     "scene_desc": "열아홉 칸 긴 지붕 아래 돌마당이 넓다. 참봉이 뒷짐을 진다.",
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:official:종묘 채 참봉",
+       "npc:elder:종묘 수복 함 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:종묘 채 참봉",
+        "role_type": "npc",
+        "text": "신주를 모신 곳에서 손이 흔들리면 안 되오. 정은 정이고 예는 예요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:종묘 수복 함 노인",
+        "role_type": "npc",
+        "text": "참봉 말씀이 옳습니다. 옳은데… 이 마당 돌 틈까지 내 손이 아는데요.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:official:종묘 채 참봉",
+        "role_type": "npc",
+        "text": "검서 남궁 생이 옛 책 덧글 얘기를 하더이다. 품 든 이의 몫이라던가.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q07_note"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:official:종묘 채 참봉",
+        "role_type": "npc",
+        "text": "검서가 덧글 임자를 찾는다고 밤을 새운다더이다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q07_trace"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:official:종묘 채 참봉",
+        "role_type": "npc",
+        "text": "법해 스님이 책을 되받아 가며 품 든 이 얘기를 하시더이다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q07_back"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:official:종묘 채 참봉",
+        "role_type": "npc",
+        "text": "책갑에 ‘뒤에 읽는 이에게’라는 글을 붙였다지요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q07_letter"
+        },
+        "line_id": "ln_06"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "손이 아는 것을 보여 드릴 기회를 주십시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "내보내는 손해와 가르칠 사람 없는 손해를 견주어 보십시오.",
+         "eosa": "예의 뜻이 어디 있는지 함께 따져 보십시다.",
+         "dosa": "눈 감고도 닦을 분을 눈으로 시험하시는구려."
+        },
+        "line_id": "ln_07"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "deliver",
+     "who": "npc:elder:종묘 수복 함 노인",
+     "text": "이 빠진 제기 받침을 손볼 놋쇠를 마련한다.",
+     "scene_desc": "노인이 헝겊에 싼 받침을 더듬어 편다.",
+     "item": "mat_brass",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "놋쇠를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "색이 같은 것으로 골랐습니다.",
+         "eosa": "정성껏 고치시오.",
+         "dosa": "받침이 새 이를 얻겠구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:종묘 수복 함 노인",
+        "role_type": "npc",
+        "text": "손끝에 닿는 결이 좋군.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:elder:종묘 수복 함 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:종묘 수복 함 노인",
+        "role_type": "npc",
+        "text": "내가 낸 흠은 내 손으로 메우고 시험을 보겠소. 놋쇠 두 덩이.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "minigame",
+     "who": "npc:elder:종묘 수복 함 노인",
+     "text": "제례의 가락에 맞춰 잔 올리는 차례를 되짚는다.",
+     "scene_desc": "악공의 연습 소리가 담 너머에서 온다.",
+     "minigame": "mg_jeonggan",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한 칸씩 짚어 드리겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "박자를 놓치면 다 헛수고지요.",
+         "eosa": "차례를 바로 맞추겠소.",
+         "dosa": "음치라도 손뼉은 칠 줄 아오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "가락이 끝나자 잔들이 소리 없이 제자리에 앉아 있다. 참봉이 뒷짐을 푼다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:종묘 수복 함 노인",
+        "role_type": "npc",
+        "text": "한 박이 비었소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:elder:종묘 수복 함 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:종묘 수복 함 노인",
+        "role_type": "npc",
+        "text": "눈이 흐려도 가락은 흐리지 않소. 가락이 잔을 어디 놓을지 알려 주지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "choice",
+     "who": "npc:official:종묘 채 참봉",
+     "text": "수복의 자리를 어떻게 할지 정한다.",
+     "scene_desc": "참봉이 명부를 펴고 붓을 멈춘다.",
+     "choices": [
+      {
+       "id": "teach",
+       "text": "노인은 가르치는 자리로 옮기고 젊은 수복을 뽑아 배우게 한다",
+       "effects": {
+        "flag": [
+         "fl_q07_done",
+         "fl_q07_teach"
+        ],
+        "reputation": 90,
+        "note": "첫 제자는 잔을 세 번 놓쳤다. 노인은 화내지 않았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "daughter",
+       "text": "담 밖 제기 손질은 딸이 곁에서 돕게 해 달라고 청한다",
+       "effects": {
+        "flag": [
+         "fl_q07_done",
+         "fl_q07_daughter"
+        ],
+        "reputation": 90,
+        "note": "법도에 걸리지 않는 일부터 딸의 몫이 되었다. 새봄은 놋 닦는 법을 사흘 만에 익혔다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "honor",
+       "text": "삼십 년 공을 적어 올려 물러나도 녹이 끊기지 않게 한다",
+       "effects": {
+        "flag": [
+         "fl_q07_done",
+         "fl_q07_pension"
+        ],
+        "reputation": 85,
+        "note": "쌀 몇 말이 달마다 나왔다. 노인은 그 쌀로 떡을 해 옛 동료들과 나누었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "food_rice_mal": 3
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 4〕 늙은 일꾼의 손을 귀히 여긴 옛 전례를 찾아 참봉에게 내민다",
+       "effects": {
+        "flag": [
+         "fl_q07_done",
+         "fl_q07_precedent"
+        ],
+        "reputation": 115,
+        "note": "참봉은 옛 기록을 두 번 읽고 노인의 이름 옆에 ‘그대로 둔다’를 적었다. 곁사람 하나를 붙여.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 80
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 4
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:official:종묘 채 참봉",
+       "npc:traveler:수복의 딸 새봄"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:종묘 채 참봉",
+        "role_type": "npc",
+        "text": "가락은 알되 눈은 눈이오. 혼자 두면 또 떨어뜨릴 것이오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:수복의 딸 새봄",
+        "role_type": "npc",
+        "text": "제가 곁에서 눈이 되면 안 될까요?",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "노인은 시험에서 떨어져 종묘 담 밖을 서성였다."
+   },
+   "codex": "종묘 정전은 조선 임금과 왕비의 신주를 모신 곳이며, 수복은 사당을 지키고 제기를 돌보던 일꾼이다.",
+   "reward": {
+    "item": "eq_her_249",
+    "knowledge_xp": {
+     "ye": 40,
+     "sa": 30
+    }
+   }
+  }
+ ],
+ "notes": []
+}

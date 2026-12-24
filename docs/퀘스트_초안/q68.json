@@ -1,0 +1,360 @@
+{
+ "events": [
+  {
+   "id": "ev_her_016",
+   "name": "사라진 병법 한 권",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "req_flag": "fl_pn1_3"
+   },
+   "stages": [
+    {
+     "node": "ND_13_TOWN_HUICHEONHYEONCHISO",
+     "action": "talk",
+     "who": "npc:farmer:향산 숯 굽는 순분",
+     "text": "희천 장에서 숯을 팔던 여인에게 절의 소란을 듣는다.",
+     "scene_desc": "여인이 숯 묻은 손으로 산 쪽을 가리킨다.",
+     "dialogue": {
+      "bg": "ND_13_TOWN_HUICHEONHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:향산 숯 굽는 순분"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:향산 숯 굽는 순분",
+        "role_type": "npc",
+        "text": "보현사 서고에서 책이 없어졌대. 임진년 승병 스님이 병법을 적은 거라나.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:향산 숯 굽는 순분",
+        "role_type": "npc",
+        "text": "상원암에서 필체를 적어 간 분이라디? 스님이 당신을 찾더라우.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_pn1_3_brush"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:향산 숯 굽는 순분",
+        "role_type": "npc",
+        "text": "안개 속 샛길을 짚은 분이구만. 우리 숯길을 어찌 알았소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_pn1_3_trail"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:향산 숯 굽는 순분",
+        "role_type": "npc",
+        "text": "상원암 앞에 짐승 막이 불씨 두고 간 분이라디. 덕분에 잤소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_pn1_3_mercy"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:farmer:향산 숯 굽는 순분",
+        "role_type": "npc",
+        "text": "산기운을 가라앉힌 분이 오셨네.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_pn1_3_seon"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "절에 올라가 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "책값을 노린 자가 있었소?",
+         "eosa": "서고의 책은 함부로 옮겨선 안 되오.",
+         "dosa": "책이 산책을 갔나 보오."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TEMPLE_MYOHYANGSANBOHYEONSA",
+     "action": "talk",
+     "who": "npc:monk:보현사 장경 지기 혜문 스님",
+     "text": "묘향산 보현사에서 장경 지기를 만난다.",
+     "scene_desc": "팔각 석탑 뒤 서고 문이 반쯤 열려 있다.",
+     "dialogue": {
+      "bg": "ND_13_TEMPLE_MYOHYANGSANBOHYEONSA",
+      "cast": [
+       "hero",
+       "npc:monk:보현사 장경 지기 혜문 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:보현사 장경 지기 혜문 스님",
+        "role_type": "npc",
+        "text": "서산대사께서 계시던 절이라 승병의 글이 전하오. 삿갓 쓴 자를 봤다는 이도 있으나 책 있던 자리에는 흙가루만 있었소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "서고 안부터 살펴봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "드나든 이의 장부를 보여 주시오.",
+         "eosa": "의심만으로 사람을 말해선 안 되오.",
+         "dosa": "흙가루가 범인이라면 쉽겠소."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TEMPLE_MYOHYANGSANBOHYEONSA",
+     "action": "deliver",
+     "who": "npc:monk:보현사 장경 지기 혜문 스님",
+     "text": "무너진 서가를 받칠 나무를 마련한다.",
+     "scene_desc": "서가 다리 하나가 썩어 기울었다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "잘 마른 것으로 샀소.",
+         "eosa": "책이 상하지 않게 받칩시다.",
+         "dosa": "서가가 다리를 새로 얻었소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:보현사 장경 지기 혜문 스님",
+        "role_type": "npc",
+        "text": "고맙소. 그런데 뒤에…",
+        "emotion": "surprised"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_TEMPLE_MYOHYANGSANBOHYEONSA",
+      "cast": [
+       "hero",
+       "npc:monk:보현사 장경 지기 혜문 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:보현사 장경 지기 혜문 스님",
+        "role_type": "npc",
+        "text": "마른 널 두 짐이면 받치오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TEMPLE_MYOHYANGSANBOHYEONSA",
+     "action": "minigame",
+     "who": "npc:monk:보현사 장경 지기 혜문 스님",
+     "text": "서고의 바람길을 다시 열어 눅은 책들을 살린다.",
+     "scene_desc": "기울었던 서가 뒤에 사라진 책이 끼어 있다. 흙벽에서 샌 물에 배어 책장이 붙었다.",
+     "minigame": "mg_janggyeong_vent",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바람길을 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 장도 찢지 않겠소.",
+         "eosa": "차근차근 열겠소.",
+         "dosa": "바람 도둑만 들이면 되겠구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "바람이 서가 사이를 지난다. 붙었던 책장이 한 장씩 떨어진다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:보현사 장경 지기 혜문 스님",
+        "role_type": "npc",
+        "text": "습기가 더 차오. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_TEMPLE_MYOHYANGSANBOHYEONSA",
+      "cast": [
+       "hero",
+       "npc:monk:보현사 장경 지기 혜문 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:보현사 장경 지기 혜문 스님",
+        "role_type": "npc",
+        "text": "도둑은 없었구려. 창살 차례를 바로 해야 마르겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TEMPLE_MYOHYANGSANBOHYEONSA",
+     "action": "choice",
+     "who": "npc:monk:보현사 장경 지기 혜문 스님",
+     "text": "마른 병법 책과 서고를 어찌할지 정한다.",
+     "scene_desc": "책 끝장에 이름 없는 승병들의 법명이 빼곡하다.",
+     "choices": [
+      {
+       "id": "temple",
+       "text": "절에 두되 끝장의 법명을 해마다 재에 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q68_done",
+         "fl_q68_rite"
+        ],
+        "reputation": 95,
+        "note": "그해 재에서 법명 읽는 데 반나절이 걸렸다. 아무도 자리를 뜨지 않았다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "court",
+       "text": "한 벌 베껴 관에 올리고 본책은 절에 둔다",
+       "effects": {
+        "flag": [
+         "fl_q68_done",
+         "fl_q68_copy"
+        ],
+        "reputation": 95,
+        "note": "베끼는 데 겨울이 다 갔다. 숯은 순분네가 댔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "dry",
+       "text": "흙벽부터 고쳐 책이 다시 젖지 않게 한다",
+       "effects": {
+        "flag": [
+         "fl_q68_done",
+         "fl_q68_wall"
+        ],
+        "reputation": 90,
+        "note": "벽을 바르자 여름에도 책이 보송했다. 책은 절에 그대로 두었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 3〕 살생의 글에 담긴 지키려는 마음을 풀어 적어 책 앞에 붙인다",
+       "effects": {
+        "flag": [
+         "fl_q68_done",
+         "fl_q68_preface"
+        ],
+        "reputation": 115,
+        "note": "혜문 스님이 그 글을 두 번 읽고 책 첫머리에 손수 옮겨 적었다. 책은 절에 남았다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "bul": 80
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 3
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_13_TEMPLE_MYOHYANGSANBOHYEONSA",
+      "cast": [
+       "hero",
+       "npc:monk:보현사 장경 지기 혜문 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:보현사 장경 지기 혜문 스님",
+        "role_type": "npc",
+        "text": "싸우는 법이 적힌 책이오. 절에 두어야 할지, 나라에 올려야 할지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "책은 서가 뒤에서 곰팡이를 피웠다."
+   },
+   "codex": "묘향산 보현사는 서산대사가 머문 절로 전한다. 팔각 13층 석탑이 있다.",
+   "reward": {
+    "item": "rec_bohyeonsa",
+    "knowledge_xp": {
+     "bul": 40,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

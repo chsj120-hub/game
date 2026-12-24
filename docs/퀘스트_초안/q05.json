@@ -1,0 +1,283 @@
+{
+ "events": [
+  {
+   "id": "ev_her_gyeonggi_02",
+   "name": "치마는 누구의 것",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_01",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_01_STATION_IMJINCHAM",
+     "action": "talk",
+     "who": "npc:elder:강 가 김 씨 할멈",
+     "text": "임진강 참에서 행주 제사에서 쫓겨났다는 할멈을 만난다.",
+     "scene_desc": "할멈이 해진 치마 조각을 무릎에 펴고 있다.",
+     "dialogue": {
+      "bg": "ND_01_STATION_IMJINCHAM",
+      "cast": [
+       "hero",
+       "npc:elder:강 가 김 씨 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:강 가 김 씨 할멈",
+        "role_type": "npc",
+        "text": "우리 윗대 할미가 이 치마로 돌을 날랐어. 헌데 박가네가 저희 할미 거라잖아.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "치마에 남은 표식이 있습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "제사 자리에 무엇이 걸려 있습니까?",
+         "eosa": "한 일의 임자를 함부로 가를 수는 없소.",
+         "dosa": "치마 하나에 할머니가 두 분이시구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:강 가 김 씨 할멈",
+        "role_type": "npc",
+        "text": "올해부터 제상 앞자리는 한 집만 앉는대.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_FORT_GOYANGHAENGJUSANSEONG",
+     "action": "talk",
+     "who": "npc:farmer:윗마을 박 서방",
+     "text": "행주산성에서 두 집의 말을 듣는다.",
+     "scene_desc": "강을 굽어보는 언덕. 비석 곁에 차일이 쳐졌다.",
+     "dialogue": {
+      "bg": "ND_01_FORT_GOYANGHAENGJUSANSEONG",
+      "cast": [
+       "hero",
+       "npc:farmer:윗마을 박 서방",
+       "npc:scholar:향약 적는 변 훈장"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:윗마을 박 서방",
+        "role_type": "npc",
+        "text": "우리 집에는 족보에 적혀 있소. ‘치마로 돌을 날랐다’고.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:향약 적는 변 훈장",
+        "role_type": "npc",
+        "text": "그날 돌을 나른 아낙이 한둘이었겠소. 치마도 한둘이 아니었고.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:향약 적는 변 훈장",
+        "role_type": "npc",
+        "text": "어릴 적 듣기로는 두 할미가 치마를 바꿔 둘렀다 합디다. 적힌 데는 없고 말로만 전하오.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "훈장님 말씀이 맞는지 옛 글을 함께 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "적힌 것과 전하는 말을 나란히 놓아 보지요.",
+         "eosa": "한 집의 공으로 적기 전에 살피겠소.",
+         "dosa": "행주치마가 족보를 두 권 만들었구려."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_FORT_GOYANGHAENGJUSANSEONG",
+     "action": "minigame",
+     "who": "npc:scholar:향약 적는 변 훈장",
+     "text": "두 집이 함께 올릴 한글 제문을 짓는다.",
+     "scene_desc": "훈장이 흰 종이를 가운데 놓고 먹을 간다.",
+     "minigame": "mg_hangul_jamo",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한 자씩 맞춰 적겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두 집 몫을 똑같이 담지요.",
+         "eosa": "어느 쪽에도 치우치지 않게 쓰겠소.",
+         "dosa": "할머니들이 읽으실 수 있게 큼직하게 씁시다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "‘우리 할미들’이라는 말이 먼저 선다. 김 씨 할멈이 부르고 박 서방이 받아 적는다. 둘 다 고치자는 말이 없다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:향약 적는 변 훈장",
+        "role_type": "npc",
+        "text": "글자가 어긋났소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_FORT_GOYANGHAENGJUSANSEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:향약 적는 변 훈장"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:향약 적는 변 훈장",
+        "role_type": "npc",
+        "text": "누구 말이 맞는지는 못 가려도, 올릴 글은 같이 지을 수 있소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_FORT_GOYANGHAENGJUSANSEONG",
+     "action": "choice",
+     "who": "npc:elder:강 가 김 씨 할멈",
+     "text": "올해 제상의 자리를 정한다.",
+     "scene_desc": "두 사람이 치마 조각을 사이에 두고 앉았다.",
+     "choices": [
+      {
+       "id": "side",
+       "text": "두 집이 나란히 첫 잔을 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q05_done",
+         "fl_q05_both"
+        ],
+        "reputation": 50,
+        "note": "잔 두 개가 한 번에 기울었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "all",
+       "text": "이름 모르는 아낙들의 자리를 함께 차린다",
+       "effects": {
+        "flag": [
+         "fl_q05_done",
+         "fl_q05_all"
+        ],
+        "reputation": 55,
+        "note": "빈 자리에 치마 조각이 놓였다. 마을 아낙들이 하나둘 곁에 앉았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 2〕 ‘행주치마’ 말의 내력은 여러 갈래로 전함을 알리고, 확실한 것만 새기게 한다",
+       "effects": {
+        "flag": [
+         "fl_q05_done",
+         "fl_q05_careful"
+        ],
+        "reputation": 65,
+        "note": "비문 초안에서 한 집의 성이 빠지고 ‘성 안 사람들’이 남았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sa": 45
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_01_FORT_GOYANGHAENGJUSANSEONG",
+      "cast": [
+       "hero",
+       "npc:farmer:윗마을 박 서방",
+       "npc:elder:강 가 김 씨 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:윗마을 박 서방",
+        "role_type": "npc",
+        "text": "…바꿔 둘렀다니.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:강 가 김 씨 할멈",
+        "role_type": "npc",
+        "text": "그럼 둘 다 우리 할미네.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "제사는 한 집만의 것이 되었고 치마 조각은 버려졌다."
+   },
+   "codex": "행주산성에서는 아낙들이 치마로 돌을 날라 싸움을 도왔다는 이야기가 전한다.",
+   "reward": {
+    "item": "rec_her_gyeonggi_02",
+    "knowledge_xp": {
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,353 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n351",
+   "name": "홀로 지킨 연대",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_q71_1"
+   },
+   "stages": [
+    {
+     "node": "ND_14_SCENIC_CHEOLSANCHARYEONGWANSASINJEOPDAEYEONGBINGAK",
+     "action": "talk",
+     "who": "npc:official:철산 차련관 늙은 색리",
+     "text": "영빈각에서 산성에 간 아이의 기별을 듣는다.",
+     "scene_desc": "아이가 숨을 헐떡이며 마루에 앉아 있다.",
+     "dialogue": {
+      "bg": "ND_14_SCENIC_CHEOLSANCHARYEONGWANSASINJEOPDAEYEONGBINGAK",
+      "cast": [
+       "hero",
+       "npc:official:철산 차련관 늙은 색리"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:철산 차련관 늙은 색리",
+        "role_type": "npc",
+        "text": "아이 말이 연대에 군졸 혼자요. 말도 못 할 만큼 앓는다 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:철산 차련관 늙은 색리",
+        "role_type": "npc",
+        "text": "알아보자 한 게 옳았소. 상 덮어 둔 것도.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q71_check"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:official:철산 차련관 늙은 색리",
+        "role_type": "npc",
+        "text": "사신께서 뒤채에서 기별을 기다리시오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q71_tell"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:official:철산 차련관 늙은 색리",
+        "role_type": "npc",
+        "text": "마을은 보따리를 싼 채로 있소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q71_share"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:official:철산 차련관 늙은 색리",
+        "role_type": "npc",
+        "text": "불 둘이면 아직 멀다 하신 말씀을 믿고 잔치는 치렀소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q71_one"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "약을 챙겨 올라가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "군졸이 혼자라니 셈이 안 맞소.",
+         "eosa": "연대를 비워 둘 수 없소.",
+         "dosa": "앓는 이가 불을 올렸구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_YONGCHEONHYEONYONGGOLSANSEONG",
+     "action": "talk",
+     "who": "npc:soldier:용골산성 봉수 군졸 오 서방",
+     "text": "용골산성 봉화대에서 앓는 군졸을 만난다.",
+     "scene_desc": "연대 곁에 젖은 거적을 덮은 사내가 떨고 있다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_YONGCHEONHYEONYONGGOLSANSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:용골산성 봉수 군졸 오 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:용골산성 봉수 군졸 오 서방",
+        "role_type": "npc",
+        "text": "나루 쪽에 낯선 배 불빛이 셋… 함께 번 설 놈은 집에 갔고. 둘을 올렸소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불은 우리가 지키겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "번을 빠진 이가 있다면 적어 둬야지요.",
+         "eosa": "그대는 할 일을 다 했소.",
+         "dosa": "불씨부터 덥힙시다."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_YONGCHEONHYEONYONGGOLSANSEONG",
+     "action": "deliver",
+     "who": "npc:soldier:용골산성 봉수 군졸 오 서방",
+     "text": "연대의 불을 이을 나무를 마련한다.",
+     "scene_desc": "땔감이 비에 젖었다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "바싹 마른 것으로 샀소.",
+         "eosa": "불을 끊지 맙시다.",
+         "dosa": "젖은 나무는 사양하오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:용골산성 봉수 군졸 오 서방",
+        "role_type": "npc",
+        "text": "…살았다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_TOWN_YONGCHEONHYEONYONGGOLSANSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:용골산성 봉수 군졸 오 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:용골산성 봉수 군졸 오 서방",
+        "role_type": "npc",
+        "text": "마른 것 석 짐.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_YONGCHEONHYEONYONGGOLSANSEONG",
+     "action": "battle",
+     "who": "enemy:en_pirate_captain",
+     "text": "배에서 내려 산을 타는 도적을 막는다.",
+     "scene_desc": "아래 골짜기에서 횃불 셋이 올라온다. 헛것이 아니었다.",
+     "waves": [
+      [
+       "en_pirate",
+       "en_pirate_harpoon"
+      ],
+      [
+       "en_pirate_captain",
+       "en_pirate"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:용골산성 봉수 군졸 오 서방",
+        "role_type": "npc",
+        "text": "연대만은… 연대만은 못 내주오!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "횃불이 골짜기 아래로 흩어진다. 마을 쪽에서 징 소리가 답한다.",
+        "emotion": "neutral"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "연대까지 밀렸어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "나무부터 지키다 늦었소. 다시.",
+         "eosa": "병자를 안쪽에 두고 다시.",
+         "dosa": "불구경이 지나치오. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_YONGCHEONHYEONYONGGOLSANSEONG",
+     "action": "choice",
+     "who": "npc:soldier:용골산성 봉수 군졸 오 서방",
+     "text": "앓는 군졸과 번을 빠진 동료의 일을 정한다.",
+     "scene_desc": "사신도 마을도 무사하다는 기별이 왔다. 동이 트고 번을 빠졌던 동료가 고개를 숙이고 올라온다.",
+     "choices": [
+      {
+       "id": "all",
+       "text": "빠진 일까지 다 적고 사정을 함께 올린다",
+       "effects": {
+        "flag": [
+         "fl_q71_done",
+         "fl_q71_full"
+        ],
+        "reputation": 95,
+        "note": "동료는 곤장 대신 한 달 번을 더 섰다. 오 서방은 그동안 누워 있었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "merit",
+       "text": "앓으며 불을 올린 공을 앞에 세워 올린다",
+       "effects": {
+        "flag": [
+         "fl_q71_done",
+         "fl_q71_merit"
+        ],
+        "reputation": 95,
+        "note": "오 서방에게 쌀과 약이 내렸다. 빠진 이의 이름은 끝줄에 작게 적었고 벌은 가벼웠다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "two",
+       "text": "번은 한 사람이 서지 않도록 마을에서 보태는 법을 청한다",
+       "effects": {
+        "flag": [
+         "fl_q71_done",
+         "fl_q71_pair"
+        ],
+        "reputation": 90,
+        "note": "다음 달부터 연대에 셋이 섰다. 애가 아픈 날은 마을에서 하나가 올라왔다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 3〕 군졸의 열을 내릴 약초를 달이고 아이의 열도 함께 살펴 준다",
+       "effects": {
+        "flag": [
+         "fl_q71_done",
+         "fl_q71_herb"
+        ],
+        "reputation": 115,
+        "note": "사흘 뒤 두 집 열이 다 내렸다. 보고에는 둘이 함께 이름을 올렸다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 70
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 3
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_TOWN_YONGCHEONHYEONYONGGOLSANSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:용골산성 봉수 군졸 오 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:용골산성 봉수 군졸 오 서방",
+        "role_type": "npc",
+        "text": "저놈도 집에 애가 열이 났디. 적으면 곤장이오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "연대의 불은 새벽 전에 꺼졌다."
+   },
+   "codex": "용천 용골산성은 서북 바닷길과 국경을 살피던 산성이다. 봉화대가 있었다.",
+   "reward": {
+    "item": "rec_her_n351",
+    "knowledge_xp": {
+     "sa": 40,
+     "nong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

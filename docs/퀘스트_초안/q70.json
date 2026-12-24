@@ -1,0 +1,358 @@
+{
+ "events": [
+  {
+   "id": "ev_her_137",
+   "name": "꺾은 꽃과 남은 꽃",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_14_TOWN_JEONGJU",
+     "action": "talk",
+     "who": "npc:child_boy:진달래 파는 아이",
+     "text": "정주 장에서 진달래 다발을 든 아이를 만난다.",
+     "scene_desc": "꽃이 벌써 반은 시들었다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_JEONGJU",
+      "cast": [
+       "hero",
+       "npc:child_boy:진달래 파는 아이"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:진달래 파는 아이",
+        "role_type": "npc",
+        "text": "한 다발에 한 푼. 엄니 약값이야요.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_boy:진달래 파는 아이",
+        "role_type": "npc",
+        "text": "철옹성 문지기 할배 공을 올려 준 분이지요? 할배가 자랑합네다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u16_honor"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_boy:진달래 파는 아이",
+        "role_type": "npc",
+        "text": "막개 형이 발소리 배운대요. 내 발소리도 알아맞혀요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u16_teach"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:child_boy:진달래 파는 아이",
+        "role_type": "npc",
+        "text": "문지기 할배가 이제 집에서 화전을 얻어먹는대요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u16_home"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어디서 꺾었는지 가 보자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 다발에 한 푼이면 몇 다발을 팔아야 하니?",
+         "eosa": "꽃도 함부로 꺾을 것이 아니란다.",
+         "dosa": "꽃이 기운이 없구나."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+     "action": "talk",
+     "who": "npc:granny:약산 화전 할멈",
+     "text": "영변 약산 동대에서 화전 부치는 할멈을 만난다.",
+     "scene_desc": "절벽 아래 구룡강, 온 산이 붉은데 길 가까운 비탈만 가지가 앙상하다.",
+     "dialogue": {
+      "bg": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:granny:약산 화전 할멈",
+       "npc:child_boy:진달래 파는 아이"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:약산 화전 할멈",
+        "role_type": "npc",
+        "text": "길가 꽃은 다 꺾였디. 올해 구경 온 이들이 헛걸음이라 하고, 화전 손님도 안 오오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_boy:진달래 파는 아이",
+        "role_type": "npc",
+        "text": "약값이 있어야 하니까…",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "꽃 말고 팔 것을 함께 찾아봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "시든 꽃보다 화전이 값이 낫겠군요.",
+         "eosa": "아이를 나무라기 전에 길을 열어야 하오.",
+         "dosa": "산이 이마가 벗겨졌구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+     "action": "deliver",
+     "who": "npc:granny:약산 화전 할멈",
+     "text": "화전 반죽에 쓸 쌀을 마련한다.",
+     "scene_desc": "할멈의 함지가 비었다.",
+     "item": "food_rice_mal",
+     "qty": 1,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "찰기 있는 것으로 골랐소.",
+         "eosa": "아이도 함께 부치게 합시다.",
+         "dosa": "삼백 장이면 산도 배부르겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:granny:약산 화전 할멈",
+        "role_type": "npc",
+        "text": "얘야, 반죽 쳐라.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:granny:약산 화전 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:약산 화전 할멈",
+        "role_type": "npc",
+        "text": "한 말이면 화전 삼백 장은 부치디.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+     "action": "minigame",
+     "who": "npc:granny:약산 화전 할멈",
+     "text": "불을 고르게 지켜 화전을 부친다.",
+     "scene_desc": "번철이 달아오른다. 시든 다발에서 성한 꽃잎을 골라 올린다.",
+     "minigame": "mg_herbal_fire",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불을 지켜보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 장도 태우지 않겠소.",
+         "eosa": "은근히 때겠소.",
+         "dosa": "꽃잎이 웃게 부쳐 보리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "분홍 꽃잎이 앉은 화전이 채반에 쌓인다. 지나던 길손이 값을 묻는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:granny:약산 화전 할멈",
+        "role_type": "npc",
+        "text": "탔디. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:granny:약산 화전 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:약산 화전 할멈",
+        "role_type": "npc",
+        "text": "불이 세면 꽃이 먼저 타디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+     "action": "choice",
+     "who": "npc:child_boy:진달래 파는 아이",
+     "text": "아이의 벌이와 산의 꽃을 어찌할지 정한다.",
+     "scene_desc": "첫 화전 판 돈을 아이가 손바닥에 세고 있다.",
+     "choices": [
+      {
+       "id": "share",
+       "text": "꽃 철에는 화전을, 철 지나면 산나물을 함께 팔게 한다",
+       "effects": {
+        "flag": [
+         "fl_q70_done",
+         "fl_q70_stall"
+        ],
+        "reputation": 65,
+        "note": "할멈의 좌판에 작은 자리가 하나 늘었다. 약값은 여름에 다 모였다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "rule",
+       "text": "길가 꽃은 꺾지 않기로 마을이 약조하고 약값은 계에서 빌려 준다",
+       "effects": {
+        "flag": [
+         "fl_q70_done",
+         "fl_q70_loan"
+        ],
+        "reputation": 65,
+        "note": "이듬해 길가에도 꽃이 돌아왔다. 아이는 빚을 나뭇짐으로 갚았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "child",
+       "text": "아이가 골짜기 안쪽에서 솎아 꺾는 법을 배우게 한다",
+       "effects": {
+        "flag": [
+         "fl_q70_done",
+         "fl_q70_prune"
+        ],
+        "reputation": 60,
+        "note": "할멈이 마디 위를 잡는 법을 보여 주었다. 다발은 작아졌고 값은 같았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 2〕 어미의 증세를 듣고 산에 나는 약초를 짚어 약값을 던다",
+       "effects": {
+        "flag": [
+         "fl_q70_done",
+         "fl_q70_herb"
+        ],
+        "reputation": 90,
+        "note": "약초를 캐 말렸다. 꽃을 꺾는 날이 사흘에서 하루로 줄었다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "nong": 60
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 2
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:child_boy:진달래 파는 아이"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:진달래 파는 아이",
+        "role_type": "npc",
+        "text": "화전은 꽃 지면 못 팔잖아요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "그해 약산 길가에는 가지만 남았다."
+   },
+   "codex": "영변 약산의 동대는 봄마다 진달래가 산을 덮는 경치로 이름났다.",
+   "reward": {
+    "item": "rec_her_137",
+    "knowledge_xp": {
+     "ye": 20,
+     "nong": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

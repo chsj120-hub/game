@@ -1,0 +1,1103 @@
+{
+ "events": [
+  {
+   "id": "ev_her_207",
+   "name": "서낭당에 맡긴 빈 도장갑",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_14_TOWN_SAKJU",
+     "action": "talk",
+     "who": "npc:fisher:삭주 뗏사공 용칠",
+     "text": "삭주 어귀 서낭당에서 뗏사공 용칠이 주운 빈 갑을 본다.",
+     "scene_desc": "산골 강바람에 오색 헝겊이 펄럭인다. 사공이 옻칠한 작은 갑을 뒤집어 털고 있다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_SAKJU",
+      "cast": [
+       "hero",
+       "npc:fisher:삭주 뗏사공 용칠"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:삭주 뗏사공 용칠",
+        "role_type": "npc",
+        "text": "돌무더기 틈에 이게 끼어 있더만. 열어 보니 붉은 자국만 남고 속은 비었수다.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "인주가 아직 끈적합니다. 도장을 꺼낸 지 오래되지 않았어요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "갑 하나에도 값이 나가겠는데, 속만 가져갔군요.",
+         "eosa": "관인이 든 갑이 길가에 있다니 가볍지 않소.",
+         "dosa": "도장이 발이 달렸나, 갑만 남기고 갔네."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:삭주 뗏사공 용칠",
+        "role_type": "npc",
+        "text": "바닥에 ‘수군’ 두 글자가 파였디. 내 눈이 어두워도 글자 둘은 읽소.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:삭주 뗏사공 용칠",
+        "role_type": "npc",
+        "text": "어젯밤 녕원 쪽 봇짐장수가 여기서 오래 절을 했소. 절을 그리 오래 하는 장사꾼은 처음 봤디.",
+        "emotion": "humorous",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_SAKJU",
+     "action": "talk",
+     "who": "npc:fisher:삭주 뗏사공 용칠",
+     "text": "갑의 바닥 글자와 어젯밤 오간 사람을 짚어 본다.",
+     "scene_desc": "사공이 서낭당 돌 하나를 고쳐 얹는다.",
+     "effects": {
+      "flag": [
+       "fl_pb2_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sa": 15
+      },
+      "give": {
+       "mat_straw_rope": 2
+      },
+      "note": "삭주 서낭당에서 ‘수군’ 글자가 파인 빈 도장갑을 발견했다. 녕원 쪽 봇짐장수가 수상하다."
+     },
+     "dialogue": {
+      "bg": "ND_14_TOWN_SAKJU",
+      "cast": [
+       "hero",
+       "npc:fisher:삭주 뗏사공 용칠"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:삭주 뗏사공 용칠",
+        "role_type": "npc",
+        "text": "주운 걸 관에 들고 가면 내가 훔친 게 되디. 댁이 녕원 쪽에 가 보갔소?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "절을 오래 한 장사꾼부터 찾아보지요. 갑은 잘 감춰 두세요.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "절을 오래 한 장사꾼부터 찾아보지요. 갑은 잘 감춰 두세요.",
+         "eosa": "절을 오래 한 장사꾼부터 찾아보지요. 갑은 잘 감춰 두세요.",
+         "dosa": "절을 오래 한 장사꾼부터 찾아보지요. 갑은 잘 감춰 두세요."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:삭주 뗏사공 용칠",
+        "role_type": "npc",
+        "text": "감추는 건 뗏목 밑이 제일이오. 물 말고는 뒤지는 이가 없디.",
+        "emotion": "humorous",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "빈 갑은 관아로 넘어갔고 도장의 행방은 묻는 이가 없었다."
+   },
+   "codex": "삭주는 압록강 중류의 국경 고을로 산성과 진보가 강을 지켰다.",
+   "reward": {
+    "item": "rec_her_207",
+    "knowledge_xp": {
+     "sa": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_209",
+   "name": "벌꿀 값치고는 무거운 짐",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_pb2_1"
+   },
+   "stages": [
+    {
+     "node": "ND_14_TOWN_NYEONGWON",
+     "action": "talk",
+     "who": "npc:merchant:녕원 봇짐장수 엄씨",
+     "text": "녕원 장승 곁에서 봇짐장수 엄씨를 만나 짐 속을 묻는다.",
+     "scene_desc": "낭림 고개 아래 산읍. 엄씨가 꿀단지를 내려놓고 어깨를 주무른다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_NYEONGWON",
+      "cast": [
+       "hero",
+       "npc:merchant:녕원 봇짐장수 엄씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:녕원 봇짐장수 엄씨",
+        "role_type": "npc",
+        "text": "꿀이외다, 꿀. 맛보시라요… 아니, 그 단지 말고 이 단지.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "맛보지 못하는 단지가 더 무겁군요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "꿀이 그 무게면 벌이 쇠를 먹은 게지요.",
+         "eosa": "그 단지를 열어 보시오.",
+         "dosa": "저쪽 단지 벌은 성질이 사나운가 보네?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:녕원 봇짐장수 엄씨",
+        "role_type": "npc",
+        "text": "…서낭당에서 누가 놓고 간 걸 ‘옮겨 주면 소금 두 섬’ 이라기에. 겨울에 소금 두 섬이면 우리 마을이 장을 담그오.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:merchant:녕원 봇짐장수 엄씨",
+        "role_type": "npc",
+        "text": "받는 쪽은 삭주 강가 바위 아래라고 합디. 그믐에.",
+        "emotion": "serious",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_NYEONGWON",
+     "action": "talk",
+     "who": "npc:merchant:녕원 봇짐장수 엄씨",
+     "text": "단지 속 도장을 확인하고 약속 장소를 적는다.",
+     "scene_desc": "꿀을 걷어 내자 기름종이에 싼 놋도장이 나온다.",
+     "effects": {
+      "flag": [
+       "fl_pb2_2"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sang": 15
+      },
+      "give": {
+       "food_honey": 1
+      },
+      "note": "꿀단지 속에서 수군 절도사의 도장을 찾았다. 그믐에 삭주 강가에서 넘기기로 했다고 한다."
+     },
+     "dialogue": {
+      "bg": "ND_14_TOWN_NYEONGWON",
+      "cast": [
+       "hero",
+       "npc:merchant:녕원 봇짐장수 엄씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:녕원 봇짐장수 엄씨",
+        "role_type": "npc",
+        "text": "난 글을 몰라 이게 뭔지 모르오. 참말이오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "수군 절도사의 도장입니다. 이 도장이 찍힌 문서라면 배가 강을 마음대로 건널 수 있지요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "수군 절도사의 도장입니다. 이 도장이 찍힌 문서라면 배가 강을 마음대로 건널 수 있지요.",
+         "eosa": "수군 절도사의 도장입니다. 이 도장이 찍힌 문서라면 배가 강을 마음대로 건널 수 있지요.",
+         "dosa": "수군 절도사의 도장입니다. 이 도장이 찍힌 문서라면 배가 강을 마음대로 건널 수 있지요."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:녕원 봇짐장수 엄씨",
+        "role_type": "npc",
+        "text": "하이고… 꿀이나 팔 것을.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "엄씨는 단지를 강에 던져 버리고 고개를 넘어 달아났다."
+   },
+   "codex": "녕원은 산삼과 꿀, 목재를 지고 넘는 고개 아래 산읍이었다.",
+   "reward": {
+    "item": "rec_her_209",
+    "knowledge_xp": {
+     "sang": 15
+    }
+   }
+  },
+  {
+   "id": "ev_her_n352",
+   "name": "도장이 건너는 밤",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_pb2_2"
+   },
+   "stages": [
+    {
+     "node": "ND_14_TOWN_SAKJU",
+     "action": "talk",
+     "who": "npc:soldier:강변 별장 문대길",
+     "text": "강변 별장 문대길에게 도장을 내보이고 그믐밤 일을 상의한다.",
+     "scene_desc": "강 위에 살얼음이 낀다. 별장이 도장을 횃불에 비춰 본다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_SAKJU",
+      "cast": [
+       "hero",
+       "npc:soldier:강변 별장 문대길"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:강변 별장 문대길",
+        "role_type": "npc",
+        "text": "이거 진짜요. 석 달 전에 잃고 내 상관이 나무로 깎아 쓰고 있었디.",
+        "emotion": "surprised",
+        "reaction": {
+         "anim": "gasp"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무 도장으로 석 달이라니, 아무도 몰랐습니까?",
+        "emotion": "surprised",
+        "hero_variants": {
+         "merchant": "나무 도장으로 석 달이라니, 아무도 몰랐습니까?",
+         "eosa": "나무 도장으로 석 달이라니, 아무도 몰랐습니까?",
+         "dosa": "나무 도장으로 석 달이라니, 아무도 몰랐습니까?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:강변 별장 문대길",
+        "role_type": "npc",
+        "text": "알아도 모르는 게 녹 먹는 법이오. 오늘 밤에는 알아야갔소.",
+        "emotion": "determined",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_SAKJUAPROKGANGSUGUNJEOLDOSADOJANG",
+     "action": "battle",
+     "who": "enemy:en_salt_smuggler",
+     "text": "도장을 받으러 온 밀무역 패를 강가에서 막는다.",
+     "scene_desc": "도장바위 아래 자갈밭. 노 젓는 소리가 안개 속에서 다가온다.",
+     "waves": [
+      [
+       "en_salt_smuggler",
+       "en_bandit"
+      ],
+      [
+       "en_majeok",
+       "en_salt_smuggler"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_salt_smuggler",
+        "role_type": "boss",
+        "text": "꿀장수가 키가 컸네? 도장만 두고 가면 못 본 걸로 하지.",
+        "emotion": "humorous"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_salt_smuggler",
+        "role_type": "boss",
+        "text": "우리가 나르는 게 소금만인 줄 아오? 강 건너 마을 약이 반이우. 막으면 거기 애들도 앓소.",
+        "emotion": "serious"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "자갈에 발이 빠져 밀렸어. 다시 채비하고 오자.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "자갈에 발이 빠져 밀렸어. 다시 채비하고 오자.",
+         "eosa": "자갈에 발이 빠져 밀렸어. 다시 채비하고 오자.",
+         "dosa": "자갈에 발이 빠져 밀렸어. 다시 채비하고 오자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_SAKJUAPROKGANGSUGUNJEOLDOSADOJANG",
+     "action": "choice",
+     "who": "npc:soldier:강변 별장 문대길",
+     "text": "강을 건너는 짐을 앞으로 어떻게 다룰지 정한다.",
+     "scene_desc": "붙잡힌 배에 소금과 약초, 그리고 헝겊 인형 하나가 실려 있다.",
+     "choices": [
+      {
+       "id": "sa_list",
+       "text": "〔사 지식 2〕 짐의 품목을 낱낱이 적어, 무기와 관인은 막고 먹을 것과 약은 따로 가려내게 한다",
+       "effects": {
+        "flag": [
+         "fl_pb2_b",
+         "fl_pb2_sa",
+         "fl_pb2_3"
+        ],
+        "reputation": 35,
+        "note": "품목을 갈라 적었다. 별장은 먹을 것과 약의 왕래를 못 본 체하기로 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 45
+        },
+        "give": {
+         "mat_songyeon": 2
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "yu_law",
+       "text": "〔유 지식 2〕 국경의 금법이 무너지면 화를 입는 것은 결국 변방 백성임을 들어 엄히 다스리자고 한다",
+       "effects": {
+        "flag": [
+         "fl_pb2_a",
+         "fl_pb2_yu",
+         "fl_pb2_3"
+        ],
+        "reputation": 35,
+        "note": "밀무역을 엄히 다스리기로 했다. 별장이 상관의 상으로 벼루를 받아 건넸다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "yu": 45
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "strict",
+       "text": "도장을 훔친 판이니 배와 사람 모두 관에 넘긴다",
+       "effects": {
+        "flag": [
+         "fl_pb2_a",
+         "fl_pb2_3"
+        ],
+        "reputation": 25,
+        "note": "배와 사람이 모두 묶여 갔다. 봉단은 인형을 끝까지 쥐고 있었다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "lenient",
+       "text": "도장만 거두고, 먹고살 짐을 나른 사람들은 돌려보낸다",
+       "effects": {
+        "flag": [
+         "fl_pb2_b",
+         "fl_pb2_3"
+        ],
+        "reputation": 25,
+        "note": "도장만 거두었다. 봉단이 말린 산길경을 한 묶음 두고 갔다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "herb_pyeongnam_doraji": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_SCENIC_SAKJUAPROKGANGSUGUNJEOLDOSADOJANG",
+      "cast": [
+       "hero",
+       "npc:farmer:밀길 아낙 봉단",
+       "npc:soldier:강변 별장 문대길"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:밀길 아낙 봉단",
+        "role_type": "npc",
+        "text": "그 인형은 내 조카 것이오. 강 건너 시집간 언니네로 가는 거디. 우리는 해마다 이렇게 살았소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:강변 별장 문대길",
+        "role_type": "npc",
+        "text": "법대로면 배도 사람도 다 묶어야 하오. 헌데 저 소금 없으면 두 고을이 겨울을 못 나오.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "밀길의 배는 도장을 챙겨 안개 속으로 사라졌다."
+   },
+   "codex": "압록강의 수군 진영은 강을 건너는 배와 사람을 살폈다. 관인은 그 통행을 가르는 물건이었다.",
+   "reward": {
+    "item": "eq_her_n352",
+    "knowledge_xp": {
+     "sa": 20,
+     "yu": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n370",
+   "name": "망대에 불이 꺼진 시간",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_pb2_3"
+   },
+   "stages": [
+    {
+     "node": "ND_14_TOWN_CHOSANHYEONCHISO",
+     "action": "talk",
+     "who": "npc:soldier:강변 별장 문대길",
+     "text": "초산 국경 망대에서 밀길을 눈감아 준 자가 있는지 살핀다.",
+     "scene_desc": "강을 내려다보는 망대. 별장이 번 순서를 적은 널판을 두드린다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_CHOSANHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:soldier:강변 별장 문대길"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:강변 별장 문대길",
+        "role_type": "npc",
+        "text": "배가 지나간 밤마다 망대 불이 한 식경씩 꺼졌소. 번을 선 놈은 ‘바람’ 이라 하디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:강변 별장 문대길",
+        "role_type": "npc",
+        "text": "묶인 뒤로 뱃길이 뚝 끊겼는데 망대 불은 여전히 꺼지오. 누가 아직 남았디.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_pb2_a"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:강변 별장 문대길",
+        "role_type": "npc",
+        "text": "약배는 다닌다 치고, 그 틈에 다른 것이 섞여 드는 것 같소.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_pb2_b"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바람이 시간을 맞춰 불 리는 없지요.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "바람이 시간을 맞춰 불 리는 없지요.",
+         "eosa": "바람이 시간을 맞춰 불 리는 없지요.",
+         "dosa": "바람이 시간을 맞춰 불 리는 없지요."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_CHOSANHYEONCHISO",
+     "action": "minigame",
+     "who": "npc:soldier:강변 별장 문대길",
+     "text": "번 순서와 불이 꺼진 시각을 맞춰 눈감은 자를 가려낸다.",
+     "scene_desc": "널판에 이름패 여섯 개. 별장이 손을 떨며 패를 옮긴다.",
+     "minigame": "mg_history_timeline",
+     "minigame_dialogue": {
+      "on_success": [
+       {
+        "who": "npc:soldier:강변 별장 문대길",
+        "role_type": "npc",
+        "text": "…내 처남 번이구만. 매번.",
+        "emotion": "sad"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:강변 별장 문대길",
+        "role_type": "npc",
+        "text": "그날은 그놈이 앓아누운 날이오. 다시 놓아 보시라요.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_TOWN_CHOSANHYEONCHISO",
+      "cast": [
+       "hero"
+      ],
+      "lines": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "날짜대로 다시 늘어놓아 보지요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "날짜대로 다시 늘어놓아 보지요.",
+         "eosa": "날짜대로 다시 늘어놓아 보지요.",
+         "dosa": "날짜대로 다시 늘어놓아 보지요."
+        },
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_CHOSANHYEONCHISO",
+     "action": "battle",
+     "who": "enemy:en_bandit_red",
+     "text": "망대를 덮친 한패를 물리친다.",
+     "scene_desc": "꺼진 봉화통 둘레로 붉은 두건이 올라온다.",
+     "waves": [
+      [
+       "en_bandit_red",
+       "en_bandit_axe"
+      ],
+      [
+       "en_majeok",
+       "en_bandit_red"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_bandit_red",
+        "role_type": "boss",
+        "text": "매형, 눈 한 번만 더 감으시라요!",
+        "emotion": "surprised"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:soldier:강변 별장 문대길",
+        "role_type": "npc",
+        "text": "매형 소리 말라. 망대에선 별장이디.",
+        "emotion": "angry"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어둠에 익은 놈들이야. 불을 챙겨 다시 오르자.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "어둠에 익은 놈들이야. 불을 챙겨 다시 오르자.",
+         "eosa": "어둠에 익은 놈들이야. 불을 챙겨 다시 오르자.",
+         "dosa": "어둠에 익은 놈들이야. 불을 챙겨 다시 오르자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_CHOSANHYEONCHISO",
+     "action": "choice",
+     "who": "npc:soldier:강변 별장 문대길",
+     "text": "번을 팔아 온 처남의 처분을 두고 말을 보탠다.",
+     "scene_desc": "처남이 무릎을 꿇었고 별장은 돌아서 있다.",
+     "choices": [
+      {
+       "id": "value_jabi",
+       "text": "〔자비 성향 2〕 받은 돈을 토해 내고 겨울 내내 홀로 불을 지키게 해 갚게 한다",
+       "effects": {
+        "flag": [
+         "fl_pb2_redeem",
+         "fl_pb2_4"
+        ],
+        "reputation": 35,
+        "note": "처남은 겨울 번을 홀로 지키기로 했다. 누이가 지우산을 들고 왔다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       },
+       "req": {
+        "value": {
+         "jabi": 2
+        }
+       }
+      },
+      {
+       "id": "report",
+       "text": "법대로 올려 죄를 묻게 한다",
+       "effects": {
+        "flag": [
+         "fl_pb2_4"
+        ],
+        "reputation": 25,
+        "note": "처남의 죄를 올렸다. 별장은 제 감독의 허물도 함께 적었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "yu": 20
+        }
+       }
+      },
+      {
+       "id": "family",
+       "text": "이번 일은 별장에게 맡기고 말을 아낀다",
+       "effects": {
+        "flag": [
+         "fl_pb2_4"
+        ],
+        "reputation": 15,
+        "note": "집안일이라며 입을 닫았다. 별장이 고개를 한 번 숙였다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 2
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_TOWN_CHOSANHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:soldier:강변 별장 문대길"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:강변 별장 문대길",
+        "role_type": "npc",
+        "text": "누이가 저놈 하나 보고 사는데… 길손이라면 어찌하갔소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "망대의 불은 그 겨울 몇 번 더 꺼졌다."
+   },
+   "codex": "국경의 망대는 강 건너의 움직임을 살피고 불과 연기로 알리던 곳이다.",
+   "reward": {
+    "item": "rec_her_n370",
+    "knowledge_xp": {
+     "sa": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_n371",
+   "name": "서문 남벽의 마지막 짐",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_pb2_4"
+   },
+   "stages": [
+    {
+     "node": "ND_14_TOWN_CHOSANHYEONCHISO",
+     "action": "talk",
+     "who": "npc:farmer:밀길 아낙 봉단",
+     "text": "봉단에게서 도장을 산 배후가 벽동 성벽 밑에 짐을 쌓는다는 말을 듣는다.",
+     "scene_desc": "첫눈. 봉단이 머릿수건을 풀어 손을 녹인다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_CHOSANHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:밀길 아낙 봉단"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:밀길 아낙 봉단",
+        "role_type": "npc",
+        "text": "덕분에 먹을 길은 남았소. 그래서 일러 주는 거디. 벽동 서문 밑에 화약 냄새가 나오.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_pb2_b"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:밀길 아낙 봉단",
+        "role_type": "npc",
+        "text": "우리 배를 묶어 놓고 큰 놈은 못 잡았더만. 벽동 서문 밑을 파 보시라요. 분해서 일러 주는 거요.",
+        "emotion": "angry",
+        "req": {
+         "flag": "fl_pb2_a"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "도장이 필요했던 건 소금이 아니라 저 짐 때문이었군요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "도장이 필요했던 건 소금이 아니라 저 짐 때문이었군요.",
+         "eosa": "도장이 필요했던 건 소금이 아니라 저 짐 때문이었군요.",
+         "dosa": "도장이 필요했던 건 소금이 아니라 저 짐 때문이었군요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_BYEOKDONGEUPSEONGSEOMUNNAMBYEOK",
+     "action": "battle",
+     "who": "enemy:en_majeok",
+     "text": "성벽 아래 굴을 지키는 마적을 친다.",
+     "scene_desc": "허물어진 남벽 밑에 널빤지로 가린 구멍이 있다.",
+     "waves": [
+      [
+       "en_majeok",
+       "en_bandit_axe"
+      ],
+      [
+       "en_majeok",
+       "en_wolf_black"
+      ],
+      [
+       "en_bandit_veteran",
+       "en_majeok"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_majeok",
+        "role_type": "boss",
+        "text": "성은 밖을 막으라고 쌓았지, 밑에서 올라오는 건 생각 못 했을 거다.",
+        "emotion": "humorous"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_majeok",
+        "role_type": "boss",
+        "text": "…불씨 들이지 마라. 저 통이 터지면 우리나 너희나 한 줌이다.",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "좁은 굴에서 밀어붙이면 안 돼. 숨을 고르고 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "좁은 굴에서 밀어붙이면 안 돼. 숨을 고르고 다시.",
+         "eosa": "좁은 굴에서 밀어붙이면 안 돼. 숨을 고르고 다시.",
+         "dosa": "좁은 굴에서 밀어붙이면 안 돼. 숨을 고르고 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_BYEOKDONGEUPSEONGSEOMUNNAMBYEOK",
+     "action": "minigame",
+     "who": "npc:soldier:강변 별장 문대길",
+     "text": "굴의 바람구멍을 여닫아 눅눅한 화약 냄새를 빼고 들어갈 길을 낸다.",
+     "scene_desc": "별장이 횃불을 멀찍이 두고 널판을 가리킨다.",
+     "minigame": "mg_janggyeong_vent",
+     "minigame_dialogue": {
+      "on_success": [
+       {
+        "who": "npc:soldier:강변 별장 문대길",
+        "role_type": "npc",
+        "text": "냄새가 빠졌소. 통 열두 개… 이게 다 도장 한 번에 강을 건넜을 게야.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:강변 별장 문대길",
+        "role_type": "npc",
+        "text": "바람이 거꾸로 드오. 널판을 반만 여시라요.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_SCENIC_BYEOKDONGEUPSEONGSEOMUNNAMBYEOK",
+      "cast": [
+       "hero",
+       "npc:soldier:강변 별장 문대길"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:강변 별장 문대길",
+        "role_type": "npc",
+        "text": "불은 안 되오. 바람으로만 빼시라요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_BYEOKDONGEUPSEONGSEOMUNNAMBYEOK",
+     "action": "deliver",
+     "who": "npc:soldier:강변 별장 문대길",
+     "text": "화약통을 눈과 불티에서 떼어 놓을 널 덮개용 판재를 건넨다.",
+     "scene_desc": "눈발이 굵어진다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "통 위에 널을 걸치고 사이를 띄워 둡시다.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "통 위에 널을 걸치고 사이를 띄워 둡시다.",
+         "eosa": "통 위에 널을 걸치고 사이를 띄워 둡시다.",
+         "dosa": "통 위에 널을 걸치고 사이를 띄워 둡시다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:강변 별장 문대길",
+        "role_type": "npc",
+        "text": "됐소. 이제야 다리에 힘이 풀리누만.",
+        "emotion": "warm"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_BYEOKDONGEUPSEONGSEOMUNNAMBYEOK",
+     "action": "choice",
+     "who": "npc:soldier:강변 별장 문대길",
+     "text": "국경의 일을 어떻게 매듭지을지 정한다.",
+     "scene_desc": "성벽 위에서 강 건너 마을의 저녁 연기가 보인다.",
+     "choices": [
+      {
+       "id": "guard_post",
+       "text": "밀길을 막은 자리에 번을 늘리고 금법을 새로 방에 붙이게 한다",
+       "effects": {
+        "flag": [
+         "fl_pb2_post",
+         "fl_pb2_5"
+        ],
+        "reputation": 45,
+        "note": "강변에 번이 늘었다. 별장이 상으로 받은 매듭을 건넸다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "flag": "fl_pb2_a"
+       }
+      },
+      {
+       "id": "open_market",
+       "text": "먹을 것과 약은 낮에, 관의 눈앞에서 바꾸는 장을 청하게 한다",
+       "effects": {
+        "flag": [
+         "fl_pb2_market",
+         "fl_pb2_5"
+        ],
+        "reputation": 45,
+        "note": "낮 장을 청하는 장계가 올라갔다. 봉단이 첫 장에 쓸 꿀 약과를 건넸다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 2
+        }
+       },
+       "req": {
+        "flag": "fl_pb2_b"
+       }
+      },
+      {
+       "id": "sang_tax",
+       "text": "〔상 지식 3〕 낮 장에 세를 매겨 그 돈으로 망대 번군의 겨울옷을 대는 셈을 올린다",
+       "effects": {
+        "flag": [
+         "fl_pb2_tax",
+         "fl_pb2_5"
+        ],
+        "reputation": 50,
+        "note": "장세로 번군의 옷을 대는 셈이 올라갔다. 병방이 놋쇠를 내주었다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "sang": 60
+        },
+        "give": {
+         "mat_brass": 2
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "plain",
+       "text": "화약과 도장의 일만 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_pb2_5"
+        ],
+        "reputation": 30,
+        "note": "장계에는 화약 열두 통과 도장 하나만 적혔다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_SCENIC_BYEOKDONGEUPSEONGSEOMUNNAMBYEOK",
+      "cast": [
+       "hero",
+       "npc:soldier:강변 별장 문대길"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:강변 별장 문대길",
+        "role_type": "npc",
+        "text": "장계를 올리갔소. 강 건너 다니는 사람들 일은 뭐라 쓰면 좋갔소?",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "화약통은 눈이 녹기 전에 누군가 다시 실어 갔다."
+   },
+   "codex": "벽동 읍성은 압록강 가의 국경 읍을 두른 성이다.",
+   "reward": {
+    "item": "rec_her_n371",
+    "knowledge_xp": {
+     "sa": 25,
+     "yu": 15,
+     "sang": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

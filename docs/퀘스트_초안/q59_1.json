@@ -1,0 +1,334 @@
+{
+ "events": [
+  {
+   "id": "ev_her_131",
+   "name": "달을 싣는 배",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_11",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_11_BEACON_HWANGJUBONGSU",
+     "action": "talk",
+     "who": "npc:fisher:달배 사공 만길",
+     "text": "황주 봉수 아래 길에서 배를 메고 가는 사공을 만난다.",
+     "scene_desc": "사내가 뒤집은 쪽배를 이고 헐떡인다.",
+     "dialogue": {
+      "bg": "ND_11_BEACON_HWANGJUBONGSU",
+      "cast": [
+       "hero",
+       "npc:fisher:달배 사공 만길"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:달배 사공 만길",
+        "role_type": "npc",
+        "text": "월파루 밑에 배를 띄워 주기로 했시다. 달이 물에 뜰 적에 그 위를 저어 달라는 할멈이 있어서리.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:달배 사공 만길",
+        "role_type": "npc",
+        "text": "삯은 벌써 받아 막걸리로 마셨디. 근데 배가 새오.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "배를 손보는 데 힘을 보태겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "삯을 마셨으면 일로 갚아야지요.",
+         "eosa": "약속한 날이 있으면 서둘러야 하오.",
+         "dosa": "달은 물이 새도 안 가라앉소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_CITY_HWANGJUMOK",
+     "action": "talk",
+     "who": "npc:elder:늙은 기녀 삼월 할멈",
+     "text": "황주 월파루에서 배를 청한 할멈을 만난다.",
+     "scene_desc": "성벽 위 누각 아래로 냇물이 천천히 돈다. 할멈이 난간에 턱을 괴고 있다.",
+     "dialogue": {
+      "bg": "ND_11_CITY_HWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:늙은 기녀 삼월 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:늙은 기녀 삼월 할멈",
+        "role_type": "npc",
+        "text": "젊어서 여기서 시회가 열리믄 내가 먹을 갈았다. 선비들 글은 다 잊었는데 달은 안 잊어지더라.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:늙은 기녀 삼월 할멈",
+        "role_type": "npc",
+        "text": "다리 성할 때 한 번만 그 달 위를 지나가고 싶어.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "보름 전까지 배를 띄울 수 있게 하겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "배 한 번에 그만한 값이면 귀한 달이오.",
+         "eosa": "약조는 지켜야 하오.",
+         "dosa": "달을 밟는 첫 손님이 되겠구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_CITY_HWANGJUMOK",
+     "action": "deliver",
+     "who": "npc:fisher:달배 사공 만길",
+     "text": "새는 배 바닥을 댈 나무를 마련한다.",
+     "scene_desc": "뒤집힌 배 바닥에 손가락이 드나드는 틈이 있다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "싼 값에 좋은 놈으로 골랐소.",
+         "eosa": "튼튼히 대 주시오.",
+         "dosa": "배가 다시 배가 되겠구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:fisher:달배 사공 만길",
+        "role_type": "npc",
+        "text": "됐다. 마르면 띄운다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_11_CITY_HWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:fisher:달배 사공 만길"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:달배 사공 만길",
+        "role_type": "npc",
+        "text": "널 두 짐이면 덮갔시다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_CITY_HWANGJUMOK",
+     "action": "minigame",
+     "who": "npc:elder:늙은 기녀 삼월 할멈",
+     "text": "보름밤 배 위에서 옛 시회의 글귀를 주고받는다.",
+     "scene_desc": "달이 떠오르고 배가 물 가운데 선다. 할멈이 먹을 꺼내 든다.",
+     "minigame": "mg_idiom",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값을 따지던 입으로 한번 읊어 보리다.",
+         "eosa": "바른 글귀를 고르겠소.",
+         "dosa": "달이 귀띔해 주면 좋겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "글귀가 맞아떨어질 때마다 할멈이 뱃전을 두드린다. 만길이 노를 놓고 달을 본다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:늙은 기녀 삼월 할멈",
+        "role_type": "npc",
+        "text": "그건 다른 시다. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_11_CITY_HWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:늙은 기녀 삼월 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:늙은 기녀 삼월 할멈",
+        "role_type": "npc",
+        "text": "내가 앞 글귀를 부를 테니 이어 보라.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_CITY_HWANGJUMOK",
+     "action": "choice",
+     "who": "npc:elder:늙은 기녀 삼월 할멈",
+     "text": "배에서 내린 뒤 남은 달밤을 어찌할지 정한다.",
+     "scene_desc": "새벽이 가깝다. 할멈이 먹 갈던 벼루를 무릎에 올려놓는다.",
+     "choices": [
+      {
+       "id": "lou",
+       "text": "누각 곁에 두어 시 짓는 이가 쓰게 한다",
+       "effects": {
+        "flag": [
+         "fl_q59_1",
+         "fl_q59_lou"
+        ],
+        "reputation": 65,
+        "note": "벼루는 누각 마루 밑에 놓였다. 첫 손님은 글 못 쓰는 아이였다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "keep",
+       "text": "할멈이 그대로 품고 가게 한다",
+       "effects": {
+        "flag": [
+         "fl_q59_1",
+         "fl_q59_keep"
+        ],
+        "reputation": 65,
+        "note": "할멈은 벼루를 보자기에 싸서 안았다. 먹 냄새가 났다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "sagong",
+       "text": "만길에게 맡겨 달배를 이어 가게 한다",
+       "effects": {
+        "flag": [
+         "fl_q59_1",
+         "fl_q59_boat"
+        ],
+        "reputation": 60,
+        "note": "만길은 벼루를 받고 글을 못 쓴다고 했다. 할멈이 먹 가는 법부터 가르쳤다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 2〕 옛 시회의 마지막 글귀를 지어 벼루 뚜껑에 새기게 한다",
+       "effects": {
+        "flag": [
+         "fl_q59_1",
+         "fl_q59_verse"
+        ],
+        "reputation": 90,
+        "note": "할멈이 그 글귀를 두 번 읽고 울었다. 세 번째는 웃었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 60
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 2
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_11_CITY_HWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:늙은 기녀 삼월 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:늙은 기녀 삼월 할멈",
+        "role_type": "npc",
+        "text": "이제 원이 없다. 헌데 이 벼루는 이제 어디에 쓰나.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "배는 마르지 못했고 달은 그냥 지나갔다."
+   },
+   "codex": "황주 월파루는 성벽 위에서 물에 비친 달을 보던 누각으로, 문인들의 시회가 열렸다고 전한다.",
+   "reward": {
+    "item": "rec_her_131",
+    "knowledge_xp": {
+     "ye": 30,
+     "sa": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

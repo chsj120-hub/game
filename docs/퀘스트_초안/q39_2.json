@@ -1,0 +1,319 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n029",
+   "name": "달 뜨면 건너는 섬",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "req_flag": "fl_q39_1"
+   },
+   "stages": [
+    {
+     "node": "ND_08_STATION_BYEOLJINYEOKGANGJINTAMJINYEOKCHAM",
+     "action": "talk",
+     "who": "npc:soldier:늙은 고수 천석",
+     "text": "탐진 역참에서 천석이 밤 뱃길을 고집한다.",
+     "scene_desc": "영감이 마루에 누워 하늘의 달만 본다.",
+     "dialogue": {
+      "bg": "ND_08_STATION_BYEOLJINYEOKGANGJINTAMJINYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:child_girl:천석의 손녀 방실",
+       "npc:soldier:늙은 고수 천석"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:천석의 손녀 방실",
+        "role_type": "npc",
+        "text": "길에서도 장단 배웠어요. 할아부지가 틀렸다고 할 기운은 남았대요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q39_girl"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "영의 그놈이 잘 치고 있을랑가. 귀가 간지럽구먼.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q39_army"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "가면서 입장단 한다고 했더니 입이 먼저 쉬었어.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q39_road"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:child_girl:천석의 손녀 방실",
+        "role_type": "npc",
+        "text": "할아부지가 그 종이를 베고 자요. 거꾸로.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q39_score"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "고금도 묘당도에 충무공을 잠깐 뫼셨다 전해. 달 밝을 때 건너가 절하고 싶네.",
+        "emotion": "serious",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "배를 구해 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "밤 뱃삯은 곱절일 텐데요.",
+         "eosa": "밤바다에는 도적이 있다 하오.",
+         "dosa": "달님이 뱃삯을 깎아 주진 않겠지요."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_STATION_BYEOLJINYEOKGANGJINTAMJINYEOKCHAM",
+     "action": "deliver",
+     "who": "npc:soldier:늙은 고수 천석",
+     "text": "밤바다를 밝힐 홰를 마련한다.",
+     "scene_desc": "사공이 팔짱을 끼고 고개를 젓는다.",
+     "item": "item_torch",
+     "qty": 4,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "홰를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "오래 가는 것으로 샀습니다.",
+         "eosa": "뱃머리와 뒤에 나눠 꽂읍시다.",
+         "dosa": "도깨비불보다 낫겠지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:child_girl:천석의 손녀 방실",
+        "role_type": "npc",
+        "text": "배에 탄다!",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_STATION_BYEOLJINYEOKGANGJINTAMJINYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:soldier:늙은 고수 천석"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "불 없이는 사공이 안 뜬다네. 홰 넉 자루.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_RUIN_WANDOMYODANGDOICHUNGMUGONGYUJEOK",
+     "action": "battle",
+     "who": "enemy:en_pirate",
+     "text": "섬 어귀에서 달려드는 물 도적을 막는다.",
+     "scene_desc": "노 소리가 하나 더 들리더니 불 없는 배가 붙는다.",
+     "waves": [
+      [
+       "en_pirate",
+       "en_pirate"
+      ],
+      [
+       "en_pirate_harpoon",
+       "en_pirate_captain"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "북 대신 뱃전을 칠 테니 그 장단에 쳐라!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "물러갔어. 마지막 장단은 나아가는 소리였어.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "배가 기울어 밀렸어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "뱃삯 받은 사공이 먼저 숨었소. 다시.",
+         "eosa": "아이를 뱃바닥에 눕히고 다시.",
+         "dosa": "물귀신인 줄 알았더니 산 놈이구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_RUIN_WANDOMYODANGDOICHUNGMUGONGYUJEOK",
+     "action": "choice",
+     "who": "npc:soldier:늙은 고수 천석",
+     "text": "달 아래 섬에서 영감의 절을 어찌할지 정한다.",
+     "scene_desc": "빈터에 달빛이 고인다. 영감이 무릎을 꿇다 말고 주저앉는다.",
+     "choices": [
+      {
+       "id": "lift",
+       "text": "양옆에서 부축해 끝까지 절하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q39_2",
+         "fl_q39_bow"
+        ],
+        "reputation": 95,
+        "note": "한 번 절하는 데 달이 손가락 하나만큼 기울었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "sit",
+       "text": "앉은 채 고개만 숙여도 절이라고 말해 준다",
+       "effects": {
+        "flag": [
+         "fl_q39_2",
+         "fl_q39_sit"
+        ],
+        "reputation": 95,
+        "note": "영감은 앉아서 오래 있었다. 방실이 곁에서 대신 두 번 했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "drum",
+       "text": "절 대신 뱃전을 두드려 군호 한 마디를 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q39_2",
+         "fl_q39_call"
+        ],
+        "reputation": 90,
+        "note": "마른 뱃전 소리가 섬을 돌아 나왔다. 사공이 일어서서 들었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 3〕 물때와 달을 짚어 아침 썰물까지 섬에 머물 때를 잡아 준다",
+       "effects": {
+        "flag": [
+         "fl_q39_2",
+         "fl_q39_tide"
+        ],
+        "reputation": 115,
+        "note": "썰물에 드러난 갯바위까지 걸어 나가 영감이 손을 씻었다. 그 뒤에야 절이 되었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 70
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 3
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_RUIN_WANDOMYODANGDOICHUNGMUGONGYUJEOK",
+      "cast": [
+       "hero",
+       "npc:soldier:늙은 고수 천석"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "무릎이 안 접히네. 여까지 와서.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "영감은 달이 지도록 뭍에서 섬만 보았다."
+   },
+   "codex": "완도 고금도 곁의 묘당도는 노량 해전 뒤 이순신의 유해를 잠시 모셨다고 전하는 곳이다.",
+   "reward": {
+    "item": "rec_her_n029",
+    "knowledge_xp": {
+     "sa": 30,
+     "seon": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

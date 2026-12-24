@@ -1,0 +1,357 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n355",
+   "name": "목판의 빠진 한 줄",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_14_TOWN_SEONCHEON",
+     "action": "talk",
+     "who": "npc:artisan:판각수 마당쇠",
+     "text": "선천 장에서 조각칼 보따리를 멘 판각수를 만난다.",
+     "scene_desc": "사내의 손가락마다 헝겊이 감겨 있다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_SEONCHEON",
+      "cast": [
+       "hero",
+       "npc:artisan:판각수 마당쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:판각수 마당쇠",
+        "role_type": "npc",
+        "text": "의순관 행차록 목판 한 장이 갈라져 새로 새기러 가디. 헌데 갈라진 데 글자를 아무도 모른단 말이오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:판각수 마당쇠",
+        "role_type": "npc",
+        "text": "가짜 장군 칼 값을 돌려주게 한 분이라디? 의주에서 다들 압네다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m14b_truth"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:판각수 마당쇠",
+        "role_type": "npc",
+        "text": "대장간 업순이 제 이름 새긴 칼을 판다디. 당신 덕이라고.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m14b_mark"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:artisan:판각수 마당쇠",
+        "role_type": "npc",
+        "text": "업순 아비가 문서를 품고 다니더구만.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m14b_paper"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함께 가서 빠진 글자를 찾읍시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "새기는 삯은 얼마를 받습니까?",
+         "eosa": "사행의 기록은 지어 넣어선 안 되오.",
+         "dosa": "글자도 압록강을 건너갔나 보오."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "talk",
+     "who": "npc:official:의순관 늙은 역관 선 주부",
+     "text": "의주 의순관에서 늙은 역관을 만난다.",
+     "scene_desc": "사신을 맞던 객관 마루에 목판이 줄지어 있다.",
+     "dialogue": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "cast": [
+       "hero",
+       "npc:official:의순관 늙은 역관 선 주부"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:의순관 늙은 역관 선 주부",
+        "role_type": "npc",
+        "text": "오가는 사신의 날짜와 짐을 적은 판이오. 내 젊어서 몇 번 따라 건넜디.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:의순관 늙은 역관 선 주부",
+        "role_type": "npc",
+        "text": "갈라진 줄은 돌아온 사람 수를 적은 자리요.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "다른 장에서 실마리를 찾아봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "짐 장부와 견주면 셈이 나오겠습니다.",
+         "eosa": "아는 데까지만 새겨야 하오.",
+         "dosa": "판이 숫자를 감추었구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "deliver",
+     "who": "npc:artisan:판각수 마당쇠",
+     "text": "새 판을 켤 나무를 마련한다.",
+     "scene_desc": "마른 배나무가 없다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "옹이 없는 것으로 샀소.",
+         "eosa": "뒤틀리지 않게 말립시다.",
+         "dosa": "글자가 살 새 집이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:판각수 마당쇠",
+        "role_type": "npc",
+        "text": "이만하면 천 번 찍어도 되갔소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "cast": [
+       "hero",
+       "npc:artisan:판각수 마당쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:판각수 마당쇠",
+        "role_type": "npc",
+        "text": "결 고운 것 두 짐.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "minigame",
+     "who": "npc:official:의순관 늙은 역관 선 주부",
+     "text": "갈라진 판 조각을 맞춰 남은 획을 살린다.",
+     "scene_desc": "조각을 종이 위에 늘어놓는다.",
+     "minigame": "mg_hanji_sliding",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "획 하나 더하지 않겠소.",
+         "eosa": "있는 획만 살리겠소.",
+         "dosa": "조각이 제자리를 알겠지요."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "조각이 맞아도 숫자 끝 획 하나는 끝내 없다. 돌아온 이가 아홉인지 열인지 알 수 없다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:official:의순관 늙은 역관 선 주부",
+        "role_type": "npc",
+        "text": "거꾸로 놓였소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "cast": [
+       "hero",
+       "npc:official:의순관 늙은 역관 선 주부"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:의순관 늙은 역관 선 주부",
+        "role_type": "npc",
+        "text": "획 하나가 숫자를 바꾸오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "choice",
+     "who": "npc:official:의순관 늙은 역관 선 주부",
+     "text": "알 수 없는 끝 획을 어떻게 새길지 정한다.",
+     "scene_desc": "마당쇠가 칼을 들고 기다린다.",
+     "choices": [
+      {
+       "id": "gap",
+       "text": "모르는 획은 빈 채로 새기고 곁에 까닭을 단다",
+       "effects": {
+        "flag": [
+         "fl_q69_1",
+         "fl_q69_gap"
+        ],
+        "reputation": 65,
+        "note": "목판 한 귀퉁이에 ‘끝 획 모름’ 넉 자가 새로 섰다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "ledger",
+       "text": "짐 장부를 따라 열로 새기되 장부에서 왔다고 밝힌다",
+       "effects": {
+        "flag": [
+         "fl_q69_1",
+         "fl_q69_ten"
+        ],
+        "reputation": 65,
+        "note": "열 자 아래 작은 글씨가 붙었다. 역관이 그 글씨를 오래 보았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "men",
+       "text": "함께 건넜던 늙은 마부를 찾아 물어본 뒤 새긴다",
+       "effects": {
+        "flag": [
+         "fl_q69_1",
+         "fl_q69_ask"
+        ],
+        "reputation": 60,
+        "note": "마부는 아홉이라 했다가 열이라 했다. 둘 다 새겼다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 2〕 다른 해 사행의 적는 법을 견주어 자리 수를 가늠해 부기한다",
+       "effects": {
+        "flag": [
+         "fl_q69_1",
+         "fl_q69_method"
+        ],
+        "reputation": 90,
+        "note": "돌아온 이가 모자란 해에는 남은 이를 따로 적어 두었다. 다음 장에 남은 이 하나가 있어 아홉으로 새겼다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 60
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "cast": [
+       "hero",
+       "npc:official:의순관 늙은 역관 선 주부"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:의순관 늙은 역관 선 주부",
+        "role_type": "npc",
+        "text": "짐 장부에는 열 사람 몫 양식이 적혔소. 허나 사람은 도중에 앓아 남기도 하디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "갈라진 판은 그대로 시렁에 올려졌다."
+   },
+   "codex": "의주 의순관은 압록강을 건너는 사신을 맞고 보내던 객관이다.",
+   "reward": {
+    "item": "eq_her_n355",
+    "knowledge_xp": {
+     "sa": 25,
+     "sang": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

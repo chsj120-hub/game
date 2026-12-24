@@ -1,0 +1,407 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n192",
+   "name": "아무도 안 나서는 길",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_02_SPRING_ICHEONONCHEON",
+     "action": "talk",
+     "who": "npc:innkeeper:온천 주막 주인 배천댁",
+     "text": "이천 온천 주막에서 산성 길이 끊겼다는 말을 듣는다.",
+     "scene_desc": "김 오르는 탕 곁 평상. 주인이 젖은 수건을 턴다.",
+     "dialogue": {
+      "bg": "ND_02_SPRING_ICHEONONCHEON",
+      "cast": [
+       "hero",
+       "npc:innkeeper:온천 주막 주인 배천댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:온천 주막 주인 배천댁",
+        "role_type": "npc",
+        "text": "장마에 설봉산 길이 뚝 끊겼어. 손님이 산을 못 넘으니 내 탕이 식어.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "고치자는 사람은 없습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "길이 막혀 하루에 얼마를 잃습니까?",
+         "eosa": "관에는 알렸소?",
+         "dosa": "탕이 식으면 나도 섭섭하오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:innkeeper:온천 주막 주인 배천댁",
+        "role_type": "npc",
+        "text": "윗말은 아랫말더러 하래고, 아랫말은 윗말더러 하래. 석 달째야.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOWN_ICHEON",
+     "action": "talk",
+     "who": "npc:elder:윗말 어른 방 생원",
+     "text": "윗말과 아랫말의 말을 듣는다.",
+     "scene_desc": "무너진 성돌이 길을 덮었다. 두 마을 사람이 양쪽에서 팔짱을 낀다.",
+     "dialogue": {
+      "bg": "ND_02_TOWN_ICHEON",
+      "cast": [
+       "hero",
+       "npc:elder:윗말 어른 방 생원",
+       "npc:farmer:아랫말 채마밭 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:윗말 어른 방 생원",
+        "role_type": "npc",
+        "text": "길은 아랫말 장꾼이 쓰니 아랫말이 고쳐야지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:아랫말 채마밭 어멈",
+        "role_type": "npc",
+        "text": "돌은 윗말 밭둑에서 굴러왔수. 생원님 댁 밭둑.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "누가 쓰고 누가 무너뜨렸는지 따지면 겨울이 옵니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "몫을 나눠 셈하면 서로 덜 억울하지요.",
+         "eosa": "고을 길은 고을이 함께 고쳐야 하오.",
+         "dosa": "돌은 양쪽 다 싫어해서 가운데 누웠구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOWN_ICHEON",
+     "action": "minigame",
+     "who": "npc:elder:윗말 어른 방 생원",
+     "text": "생원이 내건 수수께끼 내기를 풀어 먼저 삽을 들게 한다.",
+     "scene_desc": "생원이 수염을 쓸며 의기양양하다.",
+     "minigame": "mg_dokkaebi_riddle",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "내기에 응하겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "걸린 것이 분명하니 해 볼 만하군요.",
+         "eosa": "약조를 어기지 마시오.",
+         "dosa": "도깨비보다는 쉽겠지요."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "생원이 세 번째 수수께끼에서 제 답을 까먹는다. 아랫말 어멈이 배를 잡고 웃다가, 생원의 지게를 대신 고쳐 매 준다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:윗말 어른 방 생원",
+        "role_type": "npc",
+        "text": "허허, 틀렸네. 한 번 더 기회를 주지.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TOWN_ICHEON",
+      "cast": [
+       "hero",
+       "npc:elder:윗말 어른 방 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:윗말 어른 방 생원",
+        "role_type": "npc",
+        "text": "내가 지면 윗말이 먼저 삽을 들지. 평생 져 본 적 없네만.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOWN_ICHEON",
+     "action": "battle",
+     "who": "enemy:en_wolf_black",
+     "text": "끊긴 길에 내려온 이리 떼를 몰아낸다.",
+     "scene_desc": "해가 기우는데 성터 위에 눈빛이 여럿이다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf"
+      ],
+      [
+       "en_wolf_black",
+       "en_wolf"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:elder:윗말 어른 방 생원",
+        "role_type": "npc",
+        "text": "윗말 사람 나와라! 아랫말도!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:farmer:아랫말 채마밭 어멈",
+        "role_type": "npc",
+        "text": "생원님이 제 앞을 막아 주셨수. 별일이네.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "흩어져 있었어. 한데 모여 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "횃불 값을 아끼지 말고 다시.",
+         "eosa": "노인과 아이를 안에 두고 다시.",
+         "dosa": "이리는 윗말 아랫말을 안 가리오. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TOWN_ICHEON",
+      "cast": [
+       "hero",
+       "npc:farmer:아랫말 채마밭 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:아랫말 채마밭 어멈",
+        "role_type": "npc",
+        "text": "삽이 이리 잡는 데도 쓰이네!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOWN_ICHEON",
+     "action": "deliver",
+     "who": "npc:farmer:아랫말 채마밭 어멈",
+     "text": "성돌을 끌어낼 지렛대 감을 마련한다.",
+     "scene_desc": "큰 돌 하나가 꿈쩍 않는다.",
+     "item": "mat_wood",
+     "qty": 5,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "굵은 것으로 골랐습니다.",
+         "eosa": "함께 듭시다.",
+         "dosa": "생원님 허리에는 가는 걸 드리겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:윗말 어른 방 생원",
+        "role_type": "npc",
+        "text": "내 허리 걱정은 말게!",
+        "emotion": "angry"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TOWN_ICHEON",
+      "cast": [
+       "hero",
+       "npc:farmer:아랫말 채마밭 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:아랫말 채마밭 어멈",
+        "role_type": "npc",
+        "text": "맨손으로는 안 돼. 나무 다섯 짐.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOWN_ICHEON",
+     "action": "choice",
+     "who": "npc:elder:윗말 어른 방 생원",
+     "text": "길과 흙 속에서 나온 옛 도장을 어찌할지 정한다.",
+     "scene_desc": "마지막 돌을 들어낸 자리에서 손가락만 한 옛 도장이 굴러 나온다.",
+     "choices": [
+      {
+       "id": "office",
+       "text": "관에 바치고 길은 해마다 두 마을이 번갈아 살핀다",
+       "effects": {
+        "flag": [
+         "fl_q14_done",
+         "fl_q14_office"
+        ],
+        "reputation": 85,
+        "note": "생원은 섭섭해하며 봉투에 ‘함께 얻음’이라 적었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "shrine",
+       "text": "길 어귀에 작은 터를 만들어 고친 날을 함께 기린다",
+       "effects": {
+        "flag": [
+         "fl_q14_done",
+         "fl_q14_day"
+        ],
+        "reputation": 85,
+        "note": "이듬해 그날 두 마을이 떡을 들고 왔다. 누구 떡이 맛있는지로 또 다퉜다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "toll",
+       "text": "온천 손님 덕을 보는 주막이 길 손질 밑천을 보태게 한다",
+       "effects": {
+        "flag": [
+         "fl_q14_done",
+         "fl_q14_fund"
+        ],
+        "reputation": 85,
+        "note": "배천댁은 투덜대며 냈고, 손님이 늘자 말없이 더 냈다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_rice_mal": 3
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 옛 도장은 벼슬아치나 관청의 표였을 수 있음을 일러 함부로 임자를 정하지 않게 한다",
+       "effects": {
+        "flag": [
+         "fl_q14_done",
+         "fl_q14_study"
+        ],
+        "reputation": 110,
+        "note": "생원은 족보를 덮고 처음으로 모른다고 말했다. 아랫말 어멈이 그 말을 칭찬했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 70
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_TOWN_ICHEON",
+      "cast": [
+       "hero",
+       "npc:elder:윗말 어른 방 생원",
+       "npc:farmer:아랫말 채마밭 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:윗말 어른 방 생원",
+        "role_type": "npc",
+        "text": "글자를 보게. 우리 집안 것일세.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:아랫말 채마밭 어멈",
+        "role_type": "npc",
+        "text": "글자도 안 보이는데 뭔 집안이야. 누구 건지 모르면 다 같이 것이지.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "길은 겨울까지 끊겨 있었고 온천 주막은 문을 닫았다."
+   },
+   "codex": "이천 설봉산에는 삼국 시대의 산성 터가 있다.",
+   "reward": {
+    "item": "eq_her_n192",
+    "knowledge_xp": {
+     "gong": 30,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

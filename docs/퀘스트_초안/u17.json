@@ -1,0 +1,286 @@
+{
+ "events": [
+  {
+   "id": "ev_her_094",
+   "name": "앞발과 뒷발",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_15_STATION_SINEUNCHAM",
+     "action": "talk",
+     "who": "npc:elder:퉁소 부는 마 노인",
+     "text": "신은 참에서 올해 사자놀음이 못 뜬다는 말을 듣는다.",
+     "scene_desc": "퉁소를 천으로 닦던 노인이 고개를 젓는다.",
+     "dialogue": {
+      "bg": "ND_15_STATION_SINEUNCHAM",
+      "cast": [
+       "hero",
+       "npc:elder:퉁소 부는 마 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:퉁소 부는 마 노인",
+        "role_type": "npc",
+        "text": "사자 앞놈 뒷놈이 말을 아이 하오. 보름이 낼모레인데.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무슨 일로 틀어졌습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "놀음이 안 뜨면 집집의 걸립은 어찌 됩니까?",
+         "eosa": "마을 일이니 풀어 보아야 하오.",
+         "dosa": "사자가 다리끼리 다투면 어디로 간답니까."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:퉁소 부는 마 노인",
+        "role_type": "npc",
+        "text": "뒷놈이 앞놈 발을 밟았다, 앞놈이 혼자 뛰었다, 그 소리지비.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "action": "talk",
+     "who": "npc:farmer:사자 앞채 억척이",
+     "text": "북청 마당에서 두 사람의 말을 듣는다.",
+     "scene_desc": "탈이 멍석 위에 엎어져 있다. 두 사내가 등을 돌리고 앉았다.",
+     "dialogue": {
+      "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:farmer:사자 앞채 억척이",
+       "npc:farmer:사자 뒤채 느림보 곰치"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:사자 앞채 억척이",
+        "role_type": "npc",
+        "text": "저 굼벵이 땜에 사자가 늙은 소 걸음이오.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:사자 뒤채 느림보 곰치",
+        "role_type": "npc",
+        "text": "내야 탈 속에서 앞이 뵈나? 말을 하고 뛰어야지.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "탈 속에 직접 들어가 보면 알겠지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "어느 쪽 품이 더 드는지 몸으로 재 보지요.",
+         "eosa": "한쪽 말만으로는 가릴 수 없소.",
+         "dosa": "엉덩이 쪽 사정은 엉덩이에 들어가 봐야 아오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "action": "minigame",
+     "who": "npc:elder:퉁소 부는 마 노인",
+     "text": "퉁소에 맞춰 탈 속에서 발을 맞춘다.",
+     "scene_desc": "캄캄한 탈 속에는 앞사람 허리띠만 보인다.",
+     "minigame": "mg_tightrope",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "중심을 잡고 따라가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "넘어지면 탈 값이 나가니 조심하지요.",
+         "eosa": "장단을 어기지 않겠소.",
+         "dosa": "사자 엉덩이 노릇은 처음이오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "뒤채에서는 앞이 한 치도 안 보인다. 앞채가 도는 때를 알 길은 허리띠 당기는 힘뿐이다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:퉁소 부는 마 노인",
+        "role_type": "npc",
+        "text": "사자가 게걸음을 치오. 다시.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:퉁소 부는 마 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:퉁소 부는 마 노인",
+        "role_type": "npc",
+        "text": "소리를 발로 들으시오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "action": "choice",
+     "who": "npc:farmer:사자 뒤채 느림보 곰치",
+     "text": "두 사람이 다시 한 몸이 되게 한다.",
+     "scene_desc": "억척이가 뒤채 탈을 들어 본다. 생각보다 무겁다.",
+     "choices": [
+      {
+       "id": "swap",
+       "text": "하루만 앞뒤를 바꿔 뛰게 한다",
+       "effects": {
+        "flag": [
+         "fl_u17_done",
+         "fl_u17_swap"
+        ],
+        "reputation": 60,
+        "note": "억척이는 반 마당 만에 주저앉았다. 그날 밤 둘은 한 사발을 나눠 마셨다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "sign",
+       "text": "허리띠를 두 번 당기면 돈다는 둘만의 약속을 정한다",
+       "effects": {
+        "flag": [
+         "fl_u17_done",
+         "fl_u17_sign"
+        ],
+        "reputation": 60,
+        "note": "보름밤 사자는 지붕만큼 솟았다. 아이들이 울다가 웃었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "old",
+       "text": "마 노인에게 옛 사자패의 발 맞추던 내력을 청해 듣게 한다",
+       "effects": {
+        "flag": [
+         "fl_u17_done",
+         "fl_u17_story"
+        ],
+        "reputation": 55,
+        "note": "노인은 죽은 짝 이야기를 했다. 두 사람은 끝까지 끼어들지 않았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 2〕 사자가 복을 빌러 드는 집 앞의 절하는 법부터 함께 다시 익힌다",
+       "effects": {
+        "flag": [
+         "fl_u17_done",
+         "fl_u17_bow"
+        ],
+        "reputation": 75,
+        "note": "무릎을 같이 꿇어야 절이 되었다. 그 뒤로 둘의 발은 따로 놀지 않았다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "ye": 50
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 2
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:farmer:사자 앞채 억척이"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:사자 앞채 억척이",
+        "role_type": "npc",
+        "text": "…이리 무거운 줄은 몰랐지비.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "보름밤 북청 골목에는 퉁소 소리만 돌았다."
+   },
+   "codex": "북청 사자놀음은 정월 대보름에 사자가 집집을 돌며 잡귀를 쫓고 복을 비는 놀이다.",
+   "reward": {
+    "item": "rec_her_094",
+    "knowledge_xp": {
+     "ye": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

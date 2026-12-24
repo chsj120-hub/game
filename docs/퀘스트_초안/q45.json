@@ -1,0 +1,367 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n129",
+   "name": "이름 석 자 값",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_09",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_09_STATION_SANGJUNAKDONGYEOKCHAM",
+     "action": "talk",
+     "who": "npc:merchant:곶감 큰손 판수",
+     "text": "낙동 역참에서 금가루 살 사람을 찾는 곶감 장수를 만난다.",
+     "scene_desc": "사내가 곶감 꿰미를 목에 두르고 셈을 한다.",
+     "dialogue": {
+      "bg": "ND_09_STATION_SANGJUNAKDONGYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:merchant:곶감 큰손 판수"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:곶감 큰손 판수",
+        "role_type": "npc",
+        "text": "지난겨울 곶감이 억수로 잘 팔렸다 아이가. 남장사 쇠부처에 금을 입힐라 카는데, 내 이름을 등에 주먹만 하게 새기 달라 캤다.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:곶감 큰손 판수",
+        "role_type": "npc",
+        "text": "더 걷은 곶감을 다 돌려줬다는 그 양반이가. 그 덕에 내 창고가 반은 비었다가 찼다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m9a_return"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:곶감 큰손 판수",
+        "role_type": "npc",
+        "text": "곶감 값을 제대로 치르게 한 양반이라매. 장사꾼 편을 들 줄 아네.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m9a_pay"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:merchant:곶감 큰손 판수",
+        "role_type": "npc",
+        "text": "마을 사람이 숫자를 읽게 했다매? 요새 내 저울 눈금을 쳐다본다 카이.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m9a_read"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:merchant:곶감 큰손 판수",
+        "role_type": "npc",
+        "text": "아이 앞에서 호방이 잘못을 빌게 했다매. 무서븐 사람이네.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m9a_sorry"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "절에 가서 함께 여쭤 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "주먹만 한 글자면 금값이 더 듭니다.",
+         "eosa": "시주에 조건을 다는 것은 모양이 좋지 않소.",
+         "dosa": "부처님 등이 현판이 되겠구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_CITY_SANGJUMOK",
+     "action": "talk",
+     "who": "npc:monk:남장사 도윤 스님",
+     "text": "상주 장에서 탁발하는 남장사 스님을 만난다.",
+     "scene_desc": "스님이 바리때에 떨어진 곶감 하나를 가만히 본다.",
+     "dialogue": {
+      "bg": "ND_09_CITY_SANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:monk:남장사 도윤 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:남장사 도윤 스님",
+        "role_type": "npc",
+        "text": "검은 쇠 빛 그대로 앉으신 지 오래요. 금을 입히면 빛은 나겠지만 옷을 갈아입히는 셈이지요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:남장사 도윤 스님",
+        "role_type": "npc",
+        "text": "헌데 지붕이 새는 것은 사실이오. 시주는 아쉽소.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "금 말고 지붕에 쓰자고 권해 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "지붕 값과 금값을 견줘 봅시다.",
+         "eosa": "부처의 모습은 함부로 바꿀 일이 아니오.",
+         "dosa": "비 맞는 부처님이 금빛이면 더 서럽겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_CITY_SANGJUMOK",
+     "action": "deliver",
+     "who": "npc:monk:남장사 도윤 스님",
+     "text": "새는 지붕 밑을 말릴 숯을 마련한다.",
+     "scene_desc": "스님을 따라 남장사로 올라왔다. 판수도 뒤따랐다. 전각 마루에 물그릇이 셋 놓였다.",
+     "item": "mat_charcoal",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "곶감 냄새 안 밴 것으로 샀습니다.",
+         "eosa": "네 귀에 놓읍시다.",
+         "dosa": "비 귀신이 숯은 싫어한다 하오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:merchant:곶감 큰손 판수",
+        "role_type": "npc",
+        "text": "숯값은 내가 낼 끼다. 이건 이름 안 새기도 된다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_09_CITY_SANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:monk:남장사 도윤 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:남장사 도윤 스님",
+        "role_type": "npc",
+        "text": "장마 전에 전각 안 습기부터 말려야 하오. 숯 석 섬.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_CITY_SANGJUMOK",
+     "action": "minigame",
+     "who": "npc:monk:남장사 도윤 스님",
+     "text": "유가와 불가와 선가의 말로 시주의 뜻을 견준다.",
+     "scene_desc": "판수가 팔짱을 끼고 ‘어디 말로 해 보소’ 한다.",
+     "minigame": "mg_three_teachings",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "아는 대로 말해 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "손해 안 보는 말로 하지요.",
+         "eosa": "어느 한 쪽에 치우치지 않겠소.",
+         "dosa": "세 집 말을 다 빌리리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "판수는 고개를 끄덕이다가 갸웃하다가, 마침내 목에 건 꿰미를 벗어 내려놓는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:곶감 큰손 판수",
+        "role_type": "npc",
+        "text": "뭔 소린지 모르겠다. 다시 해 보소.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_09_CITY_SANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:monk:남장사 도윤 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:남장사 도윤 스님",
+        "role_type": "npc",
+        "text": "저 사람은 이치를 따져야 주머니을 여오. 길손께서 거들어 주시오.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_CITY_SANGJUMOK",
+     "action": "choice",
+     "who": "npc:merchant:곶감 큰손 판수",
+     "text": "시주를 어떻게 받을지 정한다.",
+     "scene_desc": "판수가 돈주머니를 상 위에 올려놓고 아직 손은 떼지 않았다.",
+     "choices": [
+      {
+       "id": "tile",
+       "text": "지붕 기와 한 장에 이름을 작게 쓰게 한다",
+       "effects": {
+        "flag": [
+         "fl_q45_done",
+         "fl_q45_tile"
+        ],
+        "reputation": 95,
+        "note": "판수는 가장 눈에 띄는 기와를 고르겠다고 지붕까지 올라갔다. 금 입히는 말은 더 안 나왔다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "none",
+       "text": "이름 없이 내면 지붕만 고치고 금은 입히지 않는다고 못 박는다",
+       "effects": {
+        "flag": [
+         "fl_q45_done",
+         "fl_q45_plain"
+        ],
+        "reputation": 95,
+        "note": "판수는 사흘 뒤 밤에 와서 주머니만 놓고 갔다. 누군지 다 알았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "share",
+       "text": "곶감 따는 마을 사람들 이름도 함께 한 판에 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q45_done",
+         "fl_q45_all"
+        ],
+        "reputation": 95,
+        "note": "나무판에 마흔 이름이 올랐다. 판수 이름은 그중 셋째였고 지붕은 새지 않았다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 이름을 구하지 않는 베풂이 더 오래 남는다는 옛말을 들려준다",
+       "effects": {
+        "flag": [
+         "fl_q45_done",
+         "fl_q45_saying"
+        ],
+        "reputation": 115,
+        "note": "판수는 한참 듣고 ‘그라모 작게라도 새기지 마소’ 했다. 뒤에 남몰래 기와 값을 더 보냈다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 70
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_09_CITY_SANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:merchant:곶감 큰손 판수"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:곶감 큰손 판수",
+        "role_type": "npc",
+        "text": "그래서 내 이름은 우짤 낀데.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "장마에 전각이 더 새어 부처 어깨에 얼룩이 졌다."
+   },
+   "codex": "상주 남장사에는 쇠로 부어 만든 비로자나불이 전한다. 지금은 겉에 금빛을 입힌 모습이다.",
+   "reward": {
+    "item": "eq_her_n129",
+    "knowledge_xp": {
+     "bul": 30,
+     "yu": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

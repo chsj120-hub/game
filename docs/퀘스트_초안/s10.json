@@ -1,0 +1,325 @@
+{
+ "events": [
+  {
+   "id": "ev_her_058",
+   "name": "물들지 않는 혼수",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_08_STATION_CHEONGAMYEOK",
+     "action": "talk",
+     "who": "npc:farmer:시집갈 처녀 꽃분",
+     "text": "청암역에서 혼수 물이 들지 않는다는 처녀를 만난다.",
+     "scene_desc": "처녀가 희끄무레한 무명을 펼쳐 든다.",
+     "dialogue": {
+      "bg": "ND_08_STATION_CHEONGAMYEOK",
+      "cast": [
+       "hero",
+       "npc:farmer:시집갈 처녀 꽃분"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:시집갈 처녀 꽃분",
+        "role_type": "npc",
+        "text": "쪽빛이 나야 허는디 걸레빛이여라. 혼례가 보름 남았는디.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "물 항아리에 달라진 일이 있었습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "무명 값이 만만치 않았겠습니다.",
+         "eosa": "누가 손댄 흔적은 없었소?",
+         "dosa": "새 신랑이 걸레빛을 좋아할 수도 있소만."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:시집갈 처녀 꽃분",
+        "role_type": "npc",
+        "text": "엄니는 문 목수네가 저주혔다고 허요. 혼수 소반 값 갖고 다퉜거든.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_NAJUMOK",
+     "action": "talk",
+     "who": "npc:elder:쪽물 들이는 꽃분 어멈",
+     "text": "나주의 물들이는 마당에서 어멈의 항아리를 본다.",
+     "scene_desc": "영산강 바람에 푸른 천들이 널렸다. 한 항아리만 누렇다.",
+     "dialogue": {
+      "bg": "ND_08_CITY_NAJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:쪽물 들이는 꽃분 어멈",
+       "npc:merchant:소반 짜는 문 목수"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:쪽물 들이는 꽃분 어멈",
+        "role_type": "npc",
+        "text": "그 인간이 항아리에 뭘 탔당께!",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:소반 짜는 문 목수",
+        "role_type": "npc",
+        "text": "나는 상 다리 깎느라 바쁘요. 남의 독에 손댈 새가 어딨소.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "남을 탓하기 전에 물이 왜 죽었는지 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "원인을 알아야 손해도 막습니다.",
+         "eosa": "증거 없이 죄를 씌워서는 안 되오.",
+         "dosa": "항아리에게 먼저 물어봅시다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_NAJUMOK",
+     "action": "deliver",
+     "who": "npc:elder:쪽물 들이는 꽃분 어멈",
+     "text": "새 물을 살릴 잿물을 낼 땔감을 가져다준다.",
+     "scene_desc": "아궁이가 식었다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "땔감을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값은 나중에 셈하지요. 땔감입니다.",
+         "eosa": "청하신 땔감이오.",
+         "dosa": "나무꾼 노릇도 해 보는구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:쪽물 들이는 꽃분 어멈",
+        "role_type": "npc",
+        "text": "불부터 살립시다.",
+        "emotion": "determined"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_CITY_NAJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:쪽물 들이는 꽃분 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:쪽물 들이는 꽃분 어멈",
+        "role_type": "npc",
+        "text": "콩대 재가 좋은디, 우선 땔 나무가 있어야 쓰겄소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_NAJUMOK",
+     "action": "minigame",
+     "who": "npc:elder:쪽물 들이는 꽃분 어멈",
+     "text": "불을 고르게 살펴 쪽물을 되살린다.",
+     "scene_desc": "항아리 곁에 겻불을 묻는다.",
+     "minigame": "mg_herbal_fire",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불을 낮게 지켜보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "땔감도 돈이니 알맞게 지피지요.",
+         "eosa": "정한 온기를 지키겠소.",
+         "dosa": "약 달이듯 옷 빛도 달이는구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "사흘째 아침, 항아리에 자줏빛 거품이 핀다. 물이 식어 잠들었던 것이다. 겨우내 항아리를 옮겨 놓은 이는 어멈 자신이었다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:쪽물 들이는 꽃분 어멈",
+        "role_type": "npc",
+        "text": "불이 셌소. 식혔다 다시 헙시다.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_CITY_NAJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:쪽물 들이는 꽃분 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:쪽물 들이는 꽃분 어멈",
+        "role_type": "npc",
+        "text": "뜨거우면 죽고 식으면 잠드요. 사람 몸만치만.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_NAJUMOK",
+     "action": "choice",
+     "who": "npc:elder:쪽물 들이는 꽃분 어멈",
+     "text": "헛말을 들은 목수와의 사이를 정한다.",
+     "scene_desc": "어멈이 푸른 손을 앞치마에 문지른다.",
+     "choices": [
+      {
+       "id": "sorry",
+       "text": "어멈이 직접 사과하도록 곁에 서 준다",
+       "effects": {
+        "flag": [
+         "fl_s10_done",
+         "fl_s10_sorry"
+        ],
+        "reputation": 55,
+        "note": "사과는 짧았다. 목수는 작은 상 하나를 거저 짜 주었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "trade",
+       "text": "쪽 물들인 상보와 소반을 맞바꾸게 한다",
+       "effects": {
+        "flag": [
+         "fl_s10_done",
+         "fl_s10_trade"
+        ],
+        "reputation": 55,
+        "note": "꽃분의 혼수에 푸른 보를 덮은 상이 올라갔다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 2〕 상과 보를 한 벌로 묶어 함께 팔 길을 열어 준다",
+       "effects": {
+        "flag": [
+         "fl_s10_done",
+         "fl_s10_pair"
+        ],
+        "reputation": 70,
+        "note": "장날마다 두 사람은 한 멍석에 앉았다. 여전히 값으로 다퉜다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sang": 45
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_CITY_NAJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:쪽물 들이는 꽃분 어멈",
+       "npc:merchant:소반 짜는 문 목수"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:쪽물 들이는 꽃분 어멈",
+        "role_type": "npc",
+        "text": "…내가 옮겨 놓고 내가 까먹었네.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:소반 짜는 문 목수",
+        "role_type": "npc",
+        "text": "저주 값은 누가 물어 주실랑가.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "혼례는 빛바랜 천으로 치렀고 두 집은 등을 돌렸다."
+   },
+   "codex": "나주는 영산강을 낀 큰 고을로, 쪽 염색과 소반이 이름났다.",
+   "reward": {
+    "item": "rec_her_058",
+    "knowledge_xp": {
+     "gong": 15,
+     "sang": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

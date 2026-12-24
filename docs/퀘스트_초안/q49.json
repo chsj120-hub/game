@@ -1,0 +1,367 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n086",
+   "name": "은행나무 아래 모래판",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_10_TOWN_SEONGJUMOKCHISO",
+     "action": "talk",
+     "who": "npc:child_girl:심부름하는 끝년",
+     "text": "성주 길에서 담 너머 글 읽는 소리를 흉내 내는 아이를 만난다.",
+     "scene_desc": "아이가 막대로 흙에 비뚤한 글자를 긋고 발로 지운다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_SEONGJUMOKCHISO",
+      "cast": [
+       "hero",
+       "npc:child_girl:심부름하는 끝년"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:심부름하는 끝년",
+        "role_type": "npc",
+        "text": "서원 은행나무 밑에서 들으면 다 들립니더. 근데 종의 아는 마루에 못 올라갑니더.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_girl:심부름하는 끝년",
+        "role_type": "npc",
+        "text": "약 봉지 기름보자기 싸게 한 어른 맞지예? 비 와도 우리 어매 약이 안 번졌심더.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m10b_keep"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_girl:심부름하는 끝년",
+        "role_type": "npc",
+        "text": "약 봉지에 실 표 달게 한 분이지예. 그건 글 몰라도 알겠던데.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m10b_mark"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:child_girl:심부름하는 끝년",
+        "role_type": "npc",
+        "text": "약을 두 벌로 적게 한 분이지예. 나도 그 장부 글자 읽고 싶심더.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m10b_book"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:child_girl:심부름하는 끝년",
+        "role_type": "npc",
+        "text": "약전 덕칠 아재가 두 집 찾아가 빌던데, 그거 어른이 시켰다 카데예.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m10b_sorry"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "서원 어른께 여쭤 보자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "글값은 낼 수 있겠느냐?",
+         "eosa": "배움에는 귀천을 따지기 전에 법도를 살펴야지.",
+         "dosa": "은행나무가 첫 스승이었구나."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+     "action": "talk",
+     "who": "npc:scholar:서원 강장 정 선생",
+     "text": "감영에 책을 빌리러 온 서원 강장을 만난다.",
+     "scene_desc": "선생이 책 보따리를 안고 긴 한숨을 쉰다.",
+     "dialogue": {
+      "bg": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:서원 강장 정 선생"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:서원 강장 정 선생",
+        "role_type": "npc",
+        "text": "아이 얘기는 알고 있소. 마루에 앉히면 유생들이 소장을 낼 것이오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:서원 강장 정 선생",
+        "role_type": "npc",
+        "text": "허나 담 밖에서 듣는 귀를 막을 법은 없소.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "담 밖에 배울 자리를 만들어 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "드는 것은 제가 대겠습니다.",
+         "eosa": "법의 틈을 살펴 바르게 길을 냅시다.",
+         "dosa": "귀는 담이 낮은 줄 아는가 보오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+     "action": "deliver",
+     "who": "npc:child_girl:심부름하는 끝년",
+     "text": "글자를 쓸 모래판을 짤 나무를 마련한다.",
+     "scene_desc": "강장을 따라 도동서원으로 왔다. 끝년이 은행나무 밑에서 기다린다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "옹이 없는 것으로 샀습니다.",
+         "eosa": "튼튼히 짜겠소.",
+         "dosa": "은행나무가 동무를 보냈구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:child_girl:심부름하는 끝년",
+        "role_type": "npc",
+        "text": "내 책상이다!",
+        "emotion": "joy"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:child_girl:심부름하는 끝년"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:심부름하는 끝년",
+        "role_type": "npc",
+        "text": "판때기 두 짐이면 모래판 짤 수 있지예?",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+     "action": "minigame",
+     "who": "npc:child_girl:심부름하는 끝년",
+     "text": "모래판에 언문 글자를 맞추어 익힌다.",
+     "scene_desc": "선생이 못 본 척 돌아서서 귀만 기울인다.",
+     "minigame": "mg_hangul_jamo",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "하나씩 붙여 보자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "이건 평생 밑천이다.",
+         "eosa": "획의 차례를 바르게 하자.",
+         "dosa": "글자가 춤을 추는구나."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "‘끝년’ 두 글자가 모래 위에 선다. 아이가 지우지 못하게 두 팔로 판을 감싼다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:child_girl:심부름하는 끝년",
+        "role_type": "npc",
+        "text": "삐뚤어졌심더. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:child_girl:심부름하는 끝년"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:심부름하는 끝년",
+        "role_type": "npc",
+        "text": "닿소리 홀소리, 이거 붙이면 내 이름이 됩니꺼?",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+     "action": "choice",
+     "who": "npc:scholar:서원 강장 정 선생",
+     "text": "아이의 배움을 앞으로 어찌할지 정한다.",
+     "scene_desc": "선생이 헛기침을 하며 낡은 책 한 권을 꺼냈다 넣었다 한다.",
+     "choices": [
+      {
+       "id": "wall",
+       "text": "유생 하나가 저녁마다 담 밑에서 소리 내어 읽게 한다",
+       "effects": {
+        "flag": [
+         "fl_q49_done",
+         "fl_q49_wall"
+        ],
+        "reputation": 95,
+        "note": "처음엔 마지못해 온 유생이 나중엔 떡을 싸 왔다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "book",
+       "text": "선생이 베낀 언문 책을 아이에게 빌려주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q49_done",
+         "fl_q49_book"
+        ],
+        "reputation": 95,
+        "note": "책은 매일 저녁 돌아왔고 표지만 닳았다. 아이 어미도 읽기 시작했다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "right",
+       "text": "주인집에 먼저 허락을 구해 떳떳하게 배우게 한다",
+       "effects": {
+        "flag": [
+         "fl_q49_done",
+         "fl_q49_leave"
+        ],
+        "reputation": 90,
+        "note": "주인은 사흘 뒤에 답했다. ‘물 긷고 나서.’ 아이는 물을 두 배로 빨리 길었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 가르침에는 부류를 가리지 않는다는 성인의 말을 들어 선생을 설득한다",
+       "effects": {
+        "flag": [
+         "fl_q49_done",
+         "fl_q49_creed"
+        ],
+        "reputation": 115,
+        "note": "선생은 오래 눈을 감았다. 다음 날 강의를 은행나무 아래에서 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 70
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:서원 강장 정 선생"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:서원 강장 정 선생",
+        "role_type": "npc",
+        "text": "내가 무엇을 해 주면 탈이 덜 나겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "아이는 담 밖에서 귀로만 배웠다."
+   },
+   "codex": "대구 달성 도동서원은 김굉필을 기리는 서원이다. 앞에 오래된 은행나무가 서 있다.",
+   "reward": {
+    "item": "rec_her_n086",
+    "knowledge_xp": {
+     "yu": 40,
+     "sa": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

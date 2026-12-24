@@ -1,0 +1,294 @@
+{
+ "events": [
+  {
+   "id": "ev_her_chungcheong_05",
+   "name": "물값 없는 배",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_06",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_06_STATION_GONGJUIINYEOKCHAM",
+     "action": "talk",
+     "who": "npc:granny:회춘하겠다는 은네 할멈",
+     "text": "이인역참에서 고란사 약수를 마시러 간다는 할멈을 만난다.",
+     "scene_desc": "할멈이 빈 조롱박 셋을 허리에 차고 있다.",
+     "dialogue": {
+      "bg": "ND_06_STATION_GONGJUIINYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:granny:회춘하겠다는 은네 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:회춘하겠다는 은네 할멈",
+        "role_type": "npc",
+        "text": "고란사 물 한 바가지에 세 살이 젊어진댜. 나는 스무 바가지 마실 겨.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그러면 젖먹이가 되시겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "바가지 값은 받지 않습니까?",
+         "eosa": "혼자 가실 길이 아니오. 모시겠소.",
+         "dosa": "아홉 살쯤에서 멈추시지요."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:granny:회춘하겠다는 은네 할멈",
+        "role_type": "npc",
+        "text": "…언니가 열아홉에 그 물 먹고 시집갔어. 그 얼굴이 하도 안 떠올라서.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_BUYEO",
+     "action": "talk",
+     "who": "npc:fisher:백마강 뱃사공 여울 아범",
+     "text": "백마강 나루에서 사공을 만난다.",
+     "scene_desc": "사공이 뱃전에 걸터앉아 낙화암 쪽을 본다.",
+     "dialogue": {
+      "bg": "ND_06_TOWN_BUYEO",
+      "cast": [
+       "hero",
+       "npc:fisher:백마강 뱃사공 여울 아범",
+       "npc:granny:회춘하겠다는 은네 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:백마강 뱃사공 여울 아범",
+        "role_type": "npc",
+        "text": "손님들은 삼천 궁녀 얘기를 해 달라지유. 나는 셀 수가 없어서 안 해유. 누가 셌대유.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:granny:회춘하겠다는 은네 할멈",
+        "role_type": "npc",
+        "text": "우리 언니는 저 강 건너로 시집가서 소식이 끊겼어.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:백마강 뱃사공 여울 아범",
+        "role_type": "npc",
+        "text": "강 건너 일은 절의 시주책에 남는 수가 있지유. 태워 드릴게.",
+        "emotion": "warm",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "절에 가서 함께 찾아봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "뱃삯은 내가 치르겠소.",
+         "eosa": "확인되지 않은 말로 희망을 키우지는 맙시다.",
+         "dosa": "스무 바가지 마시면 배가 가라앉겠소."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_BUYEO",
+     "action": "minigame",
+     "who": "npc:fisher:백마강 뱃사공 여울 아범",
+     "text": "고란사 아래에서 저녁 종을 쳐 배를 댄 값을 치른다.",
+     "scene_desc": "절벽 아래로 해가 기운다. 고란사 작은 종이 흔들린다.",
+     "minigame": "mg_bell",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "마음을 담아 치겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "돈보다 비싼 뱃삯이군요.",
+         "eosa": "차례를 어기지 않겠소.",
+         "dosa": "내 팔로 치면 물고기도 듣겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "종소리가 강을 건너간다. 할멈이 조롱박에 물을 뜨다 말고, 물에 비친 제 얼굴을 한참 본다. ‘언니가 여기 있네.’",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:백마강 뱃사공 여울 아범",
+        "role_type": "npc",
+        "text": "소리가 물에 빠졌슈. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_06_TOWN_BUYEO",
+      "cast": [
+       "hero",
+       "npc:fisher:백마강 뱃사공 여울 아범"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:백마강 뱃사공 여울 아범",
+        "role_type": "npc",
+        "text": "뱃삯은 됐고 종이나 쳐 주슈. 물에 있는 이들 듣게.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_BUYEO",
+     "action": "choice",
+     "who": "npc:granny:회춘하겠다는 은네 할멈",
+     "text": "할멈의 남은 길을 정한다.",
+     "scene_desc": "시주책 낡은 장에 언니 이름은 없다. 할멈이 책을 덮는다.",
+     "choices": [
+      {
+       "id": "write",
+       "text": "언니 이름을 책에 새로 올리고 자기 이름을 곁에 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_q27_done",
+         "fl_q27_names"
+        ],
+        "reputation": 75,
+        "note": "두 이름이 나란히 먹을 먹었다. 할멈은 마를 때까지 불었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "seek",
+       "text": "사공에게 강 건너 마을에 수소문해 달라고 청한다",
+       "effects": {
+        "flag": [
+         "fl_q27_done",
+         "fl_q27_ask"
+        ],
+        "reputation": 75,
+        "note": "사공은 손님마다 그 이름을 물었다. 물음은 겨울까지 이어졌다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "face",
+       "text": "물에 비친 얼굴이 언니라면 그것으로 되었다고 곁에 앉는다",
+       "effects": {
+        "flag": [
+         "fl_q27_done",
+         "fl_q27_sit"
+        ],
+        "reputation": 70,
+        "note": "할멈은 조롱박 하나만 채워 돌아갔다. 스무 바가지는 잊었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 3〕 이름 모를 이까지 함께 비는 저녁 예불을 청해 드린다",
+       "effects": {
+        "flag": [
+         "fl_q27_done",
+         "fl_q27_rite"
+        ],
+        "reputation": 100,
+        "note": "스님이 외는 이름 끝에 ‘그 밖의 모든 이’가 붙었다. 사공이 노를 멈추고 들었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "bul": 60
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 3
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_06_TOWN_BUYEO",
+      "cast": [
+       "hero",
+       "npc:granny:회춘하겠다는 은네 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:회춘하겠다는 은네 할멈",
+        "role_type": "npc",
+        "text": "없네. 있었으면 좋았을 건디.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "할멈은 물만 떠 마시고 돌아갔다."
+   },
+   "codex": "부여 부소산성 낙화암은 백제가 무너질 때의 이야기가 서린 바위다. 삼천 궁녀라는 말은 뒷날의 글에서 퍼진 것으로 전한다.",
+   "reward": {
+    "item": "rec_her_chungcheong_05",
+    "knowledge_xp": {
+     "sa": 20,
+     "bul": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,363 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n375",
+   "name": "눅눅한 화약통",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_m14a_1"
+   },
+   "stages": [
+    {
+     "node": "ND_14_TOWN_GANGGYE",
+     "action": "talk",
+     "who": "npc:soldier:강계 포수 우두머리 함 포수",
+     "text": "포수 우두머리에게 통 안 종이를 보이고 곳간을 연다.",
+     "scene_desc": "곳간 바닥이 흙 그대로다. 화약통이 줄지어 땅에 닿아 있다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_GANGGYE",
+      "cast": [
+       "hero",
+       "npc:soldier:강계 포수 우두머리 함 포수",
+       "npc:merchant:화약 곳간지기 변 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:강계 포수 우두머리 함 포수",
+        "role_type": "npc",
+        "text": "내 통 마흔 개가 다 이 꼴이면 범 앞에 빈손으로 서는 셈이디.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:화약 곳간지기 변 서방",
+        "role_type": "npc",
+        "text": "종이야 종이지, 기름 좀 먹구 안 먹구가 뭐 대수갔소.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "대수인지는 다친 사람에게 물어보셔야지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "기름종이 값과 맨 종이 값의 차이가 누구 주머니에 갔습니까?",
+         "eosa": "곳간의 물건을 바꾼 일은 가벼이 넘길 수 없소.",
+         "dosa": "곳간지기께서 저 통을 메고 앞장서시면 알게 되오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_GANGGYE",
+     "action": "deliver",
+     "who": "npc:soldier:강계 포수 우두머리 함 포수",
+     "text": "통을 땅에서 띄워 둘 선반 나무를 건넨다.",
+     "scene_desc": "포수들이 젖은 통을 하나씩 내어 놓는다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "선반에 쓸 나무 세 토막입니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "세 토막입니다. 다음 장마 값까지 아끼는 셈이지요.",
+         "eosa": "세 토막이오. 선반 높이는 함 포수가 정하시오.",
+         "dosa": "세 토막이오. 화약 어른들 평상에 올려 드립시다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:강계 포수 우두머리 함 포수",
+        "role_type": "npc",
+        "text": "됐수다. 손이 빠르구만.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_TOWN_GANGGYE",
+      "cast": [
+       "hero",
+       "npc:soldier:강계 포수 우두머리 함 포수"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:강계 포수 우두머리 함 포수",
+        "role_type": "npc",
+        "text": "종이는 새로 먹이면 되디만, 바닥에 두면 또 눅어.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_GANGGYE",
+     "action": "minigame",
+     "who": "npc:soldier:강계 포수 우두머리 함 포수",
+     "text": "총이 불발될 때를 대비해 편전 솜씨를 익힌다.",
+     "scene_desc": "함 포수가 짧은 화살과 대롱을 건넨다. 화약이 또 말을 안 들으면 이걸로 버티라는 것이다.",
+     "minigame": "mg_pyeonjeon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숨을 고르고 쏘겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "화살값이 아까우니 한 번에 맞히지요.",
+         "eosa": "바람을 보고 쏘겠소.",
+         "dosa": "화살이 작다고 얕보면 큰코다치겠구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:soldier:강계 포수 우두머리 함 포수",
+        "role_type": "npc",
+        "text": "허, 처음치고는 쓸 만하구만.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:강계 포수 우두머리 함 포수",
+        "role_type": "npc",
+        "text": "통아를 놓쳤어. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_TOWN_GANGGYE",
+      "cast": [
+       "hero",
+       "npc:soldier:강계 포수 우두머리 함 포수"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:강계 포수 우두머리 함 포수",
+        "role_type": "npc",
+        "text": "총이 안 나가면 이 애기살이 목숨줄이우다. 한번 쏴 보라.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_GANGGYE",
+     "action": "battle",
+     "who": "enemy:en_tiger",
+     "text": "사냥을 기다리지 않고 마을 가까이 내려온 범을 포수들과 함께 몬다.",
+     "scene_desc": "개가 짖다가 뚝 그친다. 곳간 뒤 눈밭에 큰 발자국이 찍혔다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf_black"
+      ],
+      [
+       "en_tiger"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:강계 포수 우두머리 함 포수",
+        "role_type": "npc",
+        "text": "불 붙었다! 이번엔 터진다!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:farmer:포수의 아내 순덕",
+        "role_type": "npc",
+        "text": "…애 아바이한테 오늘은 터졌다구 전하갔소.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "눈에 발이 빠졌어. 언덕을 잡고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "화약을 젖게 두면 헛돈이지. 통부터 챙겨 다시.",
+         "eosa": "마을 사람들을 들여보내고 다시 맞서겠소.",
+         "dosa": "범 나리, 한 번만 더 내려오시오. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_TOWN_GANGGYE",
+      "cast": [
+       "hero",
+       "npc:merchant:화약 곳간지기 변 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:화약 곳간지기 변 서방",
+        "role_type": "npc",
+        "text": "어이구, 곳간 문 닫으라!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_GANGGYE",
+     "action": "choice",
+     "who": "npc:soldier:강계 포수 우두머리 함 포수",
+     "text": "종이를 바꿔치기한 곳간지기의 처분을 정한다.",
+     "scene_desc": "변 서방가 바꿔 판 기름종이 값을 세어 내놓는다. 모자란다.",
+     "choices": [
+      {
+       "id": "repay",
+       "text": "다친 포수의 치료비를 다 갚을 때까지 곳간 일을 거저 하게 한다",
+       "effects": {
+        "flag": [
+         "fl_m14a_done",
+         "fl_m14a_repay"
+        ],
+        "reputation": 55,
+        "note": "변 서방는 아침마다 통을 하나씩 열어 보였다. 순덕이 때때로 확인하러 왔다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "food_geonryang": 2
+        }
+       }
+      },
+      {
+       "id": "law",
+       "text": "관아에 넘겨 곳간 물건을 다시 세게 한다",
+       "effects": {
+        "flag": [
+         "fl_m14a_done",
+         "fl_m14a_law"
+        ],
+        "reputation": 55,
+        "note": "곳간 장부가 새로 적혔다. 기름종이가 백 장 비어 있었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "rule",
+       "text": "〔공 지식 2〕 통마다 채운 사람 표를 달고, 나가기 전에 두 사람이 열어 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_m14a_done",
+         "fl_m14a_check"
+        ],
+        "reputation": 70,
+        "note": "그 겨울 강계 포수 가운데 불발로 다친 이가 없었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 55
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "mercy",
+       "text": "어머니 약값은 포수계에서 빌려주고, 함께 사냥 몫에서 갚게 한다",
+       "effects": {
+        "flag": [
+         "fl_m14a_done",
+         "fl_m14a_share"
+        ],
+        "reputation": 55,
+        "note": "함 포수는 투덜거리면서 첫 가죽값을 내놓았다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_TOWN_GANGGYE",
+      "cast": [
+       "hero",
+       "npc:merchant:화약 곳간지기 변 서방",
+       "npc:soldier:강계 포수 우두머리 함 포수"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:화약 곳간지기 변 서방",
+        "role_type": "npc",
+        "text": "늙은 어마이 약값이 급했수다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:강계 포수 우두머리 함 포수",
+        "role_type": "npc",
+        "text": "급하면 말을 하디, 내 사람 다리를 걸었어?",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "그 겨울 산에서 돌아오지 못한 포수가 있었다."
+   },
+   "codex": "편전은 통아라는 대롱에 짧은 화살을 얹어 쏘는 활 기술로, 애기살이라고도 불렀다.",
+   "reward": {
+    "item": "eq_her_n375",
+    "knowledge_xp": {
+     "gong": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

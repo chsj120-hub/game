@@ -1,0 +1,337 @@
+{
+ "events": [
+  {
+   "id": "ev_her_020",
+   "name": "길이 다른 기둥",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_04",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_04_TEMPLE_SAMCHEOKSINHEUNGSA",
+     "action": "talk",
+     "who": "npc:elder:누각 곁 권 생원",
+     "text": "삼척의 절에서 누각 기둥을 자른다는 말에 발을 구르는 생원을 만난다.",
+     "scene_desc": "노인이 지팡이로 땅에 금을 긋는다.",
+     "dialogue": {
+      "bg": "ND_04_TEMPLE_SAMCHEOKSINHEUNGSA",
+      "cast": [
+       "hero",
+       "npc:elder:누각 곁 권 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:누각 곁 권 생원",
+        "role_type": "npc",
+        "text": "새로 온 목수가 죽서루 기둥 길이가 제각각이라고 다 똑같이 잘라 맞추겠다네.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:누각 곁 권 생원",
+        "role_type": "npc",
+        "text": "신흥사 부처 돌아올 때 애쓴 손님 아니오. 누각도 좀 살려 주오.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_m4b_done"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "왜 길이가 다른지 먼저 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "자르면 도로 못 붙이니 값부터 따져 보지요.",
+         "eosa": "옛 누각을 함부로 고칠 수 없소.",
+         "dosa": "키 다른 형제를 똑같이 만들겠다는 거구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TOWN_SAMCHEOK",
+     "action": "talk",
+     "who": "npc:artisan:죽서루 맡은 표 목수",
+     "text": "절벽 위 누각에서 목수를 만난다.",
+     "scene_desc": "강물이 감아 도는 바위 위에 누각이 걸터앉았다. 기둥 발치가 바위마다 다르다.",
+     "dialogue": {
+      "bg": "ND_04_TOWN_SAMCHEOK",
+      "cast": [
+       "hero",
+       "npc:artisan:죽서루 맡은 표 목수",
+       "npc:elder:누각 곁 권 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:죽서루 맡은 표 목수",
+        "role_type": "npc",
+        "text": "바닥이 기운 건 기둥이 들쑥날쑥해서요. 반듯하게 자르고 주춧돌을 놓으면 됩니다.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:누각 곁 권 생원",
+        "role_type": "npc",
+        "text": "바위를 깎지 않고 기둥을 바위에 맞춘 게야!",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "기둥 하나를 빼지 말고 밑동부터 살핍시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "어디가 내려앉았는지 재 보고 셈합시다.",
+         "eosa": "고치기 전에 까닭을 밝히시오.",
+         "dosa": "바위는 안 잘라 주겠다 할 게요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TOWN_SAMCHEOK",
+     "action": "minigame",
+     "who": "npc:artisan:죽서루 맡은 표 목수",
+     "text": "먹줄을 잡고 널판을 건너 기울기를 잰다.",
+     "scene_desc": "벼랑 쪽 마루 밑으로 널 하나를 걸친다.",
+     "minigame": "mg_tightrope",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조심해서 건너가 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빠지면 약값은 누가 냅니까.",
+         "eosa": "차분히 살피겠소.",
+         "dosa": "강물아, 오늘은 손님 사양이다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "끝 기둥 하나만 밑동이 썩어 주저앉았다. 나머지는 바위 결에 혀처럼 꼭 맞게 깎여 있다. 목수가 손바닥으로 그 이음새를 쓸고 또 쓴다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:죽서루 맡은 표 목수",
+        "role_type": "npc",
+        "text": "발이 떴소. 다시.",
+        "emotion": "surprised"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_TOWN_SAMCHEOK",
+      "cast": [
+       "hero",
+       "npc:artisan:죽서루 맡은 표 목수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:죽서루 맡은 표 목수",
+        "role_type": "npc",
+        "text": "저 끝 기둥 밑을 봐야 해요. 아래는 강이오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TOWN_SAMCHEOK",
+     "action": "deliver",
+     "who": "npc:artisan:죽서루 맡은 표 목수",
+     "text": "썩은 기둥 하나를 갈 나무를 마련한다.",
+     "scene_desc": "목수가 자를 버리고 바위 본을 뜬다.",
+     "item": "mat_wood",
+     "qty": 4,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "곧고 마른 놈으로 골랐습니다.",
+         "eosa": "정성껏 맞춰 주시오.",
+         "dosa": "이번 형제는 키를 맞추지 마시오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:죽서루 맡은 표 목수",
+        "role_type": "npc",
+        "text": "바위가 자를 대신합디다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_TOWN_SAMCHEOK",
+      "cast": [
+       "hero",
+       "npc:artisan:죽서루 맡은 표 목수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:죽서루 맡은 표 목수",
+        "role_type": "npc",
+        "text": "한 개만 갈면 됩니다. 바위 모양대로 깎을 굵은 나무 넉 짐.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TOWN_SAMCHEOK",
+     "action": "choice",
+     "who": "npc:elder:누각 곁 권 생원",
+     "text": "이 일을 어떻게 남길지 정한다.",
+     "scene_desc": "새 기둥이 바위에 앉았다. 생원이 말없이 난간을 두드린다.",
+     "choices": [
+      {
+       "id": "note",
+       "text": "고친 기둥과 방법을 현판 곁에 적어 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q22_done",
+         "fl_q22_note"
+        ],
+        "reputation": 70,
+        "note": "시 현판들 사이에 목수의 글 한 줄이 끼었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "teach",
+       "text": "생원이 아는 옛말을 목수에게 마저 들려주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q22_done",
+         "fl_q22_teach"
+        ],
+        "reputation": 70,
+        "note": "두 사람은 해가 질 때까지 다퉜고, 이튿날 또 만났다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "feast",
+       "text": "누각에서 작은 잔치를 열어 함께 앉아 본다",
+       "effects": {
+        "flag": [
+         "fl_q22_done",
+         "fl_q22_feast"
+        ],
+        "reputation": 70,
+        "note": "기울지 않은 마루에서 감자떡이 굴러가지 않았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 바위에 맞춰 깎는 그랭이의 이치를 설명해 준다",
+       "effects": {
+        "flag": [
+         "fl_q22_done",
+         "fl_q22_geuraeng"
+        ],
+        "reputation": 90,
+        "note": "목수는 그 말을 받아 적고 먹통 뚜껑 안쪽에 붙였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 60
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_04_TOWN_SAMCHEOK",
+      "cast": [
+       "hero",
+       "npc:artisan:죽서루 맡은 표 목수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:죽서루 맡은 표 목수",
+        "role_type": "npc",
+        "text": "내가 다 잘랐으면… 아찔하오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "기둥은 똑같이 잘렸고 누각은 낯선 얼굴이 되었다."
+   },
+   "codex": "삼척 죽서루는 오십천 절벽의 누각으로, 바위를 깎지 않고 기둥 밑을 바위에 맞춰 세웠다.",
+   "reward": {
+    "item": "rec_jukseoru",
+    "knowledge_xp": {
+     "gong": 30
+    }
+   }
+  }
+ ],
+ "notes": []
+}

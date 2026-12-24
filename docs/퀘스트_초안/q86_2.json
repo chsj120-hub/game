@@ -1,0 +1,363 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n432",
+   "name": "인정이 조목이 되는 날",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_q86_1"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_JONGSEONG",
+     "action": "talk",
+     "who": "npc:innkeeper:경원 주막 어진 할마이",
+     "text": "종성 장에 사발을 안고 온 할마이를 다시 만난다.",
+     "scene_desc": "할마이가 푸른 사발 열두 개를 새끼로 묶어 메고 있다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_JONGSEONG",
+      "cast": [
+       "hero",
+       "npc:innkeeper:경원 주막 어진 할마이"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:경원 주막 어진 할마이",
+        "role_type": "npc",
+        "text": "종성 관아에서 내가 밥 먹인 얘기를 듣고 목판에 새긴다 하오. 그거야 좋다 했더니.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:innkeeper:경원 주막 어진 할마이",
+        "role_type": "npc",
+        "text": "종성 집집이 해마다 밥 서른 그릇을 내라는 조목을 함께 새긴다 하지 않소. 내 사발 탓이오.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:innkeeper:경원 주막 어진 할마이",
+        "role_type": "npc",
+        "text": "저번에 보에 청해 보라던 것처럼, 이번에도 말 넣을 데가 있겠소?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q86_ask"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:innkeeper:경원 주막 어진 할마이",
+        "role_type": "npc",
+        "text": "이웃들이 스스로 사발을 맡았던 것인데, 이제는 억지가 되겠소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q86_town"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:innkeeper:경원 주막 어진 할마이",
+        "role_type": "npc",
+        "text": "군졸들이 장작 해 주던 것은 목판에 없다 하오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q86_labor"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:innkeeper:경원 주막 어진 할마이",
+        "role_type": "npc",
+        "text": "일러 준 감자밥이 소문나서 서른 그릇쯤이야 한다는 말이 났소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q86_mix"
+        },
+        "line_id": "ln_06"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "관아에 함께 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "서른 그릇이면 가난한 집엔 큰 돈이지요.",
+         "eosa": "좋은 뜻이 백성의 짐이 되어선 안 되오.",
+         "dosa": "칭찬이 무거우면 벌이 되는구려."
+        },
+        "line_id": "ln_07"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_JONGSEONGDOHOBUSUJINGWAN",
+     "action": "talk",
+     "who": "npc:official:종성 관아 젊은 이방",
+     "text": "종성 수진관에서 목판 글을 짓는 이방을 만난다.",
+     "scene_desc": "새 판자에 먹으로 초를 잡아 놓았다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_JONGSEONGDOHOBUSUJINGWAN",
+      "cast": [
+       "hero",
+       "npc:official:종성 관아 젊은 이방",
+       "npc:innkeeper:경원 주막 어진 할마이"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:종성 관아 젊은 이방",
+        "role_type": "npc",
+        "text": "양식은 또 늦을 것이오. 정해 두지 않으면 다음 겨울엔 누가 먹이겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:innkeeper:경원 주막 어진 할마이",
+        "role_type": "npc",
+        "text": "먹이고 싶어 먹인 게지, 적어 두고 먹인 게 아니우.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_JONGSEONGDOHOBUSUJINGWAN",
+     "action": "deliver",
+     "who": "npc:official:종성 관아 젊은 이방",
+     "text": "새로 새길 판자를 마련한다.",
+     "scene_desc": "초를 다시 잡으려면 판이 더 필요하다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "판자를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "결 고운 것으로 골랐소.",
+         "eosa": "새기기 전에 다시 살핍시다.",
+         "dosa": "지워지기 전에 고쳐 씁시다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:official:종성 관아 젊은 이방",
+        "role_type": "npc",
+        "text": "좋소.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_JONGSEONGDOHOBUSUJINGWAN",
+      "cast": [
+       "hero",
+       "npc:official:종성 관아 젊은 이방"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:종성 관아 젊은 이방",
+        "role_type": "npc",
+        "text": "널 두 짐.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_JONGSEONGDOHOBUSUJINGWAN",
+     "action": "minigame",
+     "who": "npc:official:종성 관아 젊은 이방",
+     "text": "낡은 동헌 목판 조각을 맞춰 예전 겨울에는 어찌했는지 읽는다.",
+     "scene_desc": "벽에서 내린 옛 판이 여러 쪽으로 갈라져 있다.",
+     "minigame": "mg_hanji_sliding",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "조각 하나도 빼지 않겠소.",
+         "eosa": "글의 앞뒤를 살피겠소.",
+         "dosa": "옛 글이 낱말 맞추기를 시키는구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "옛 판에는 늦은 양식을 관의 곳간에서 먼저 꾸어 준다는 줄과, 밥 낸 이의 이름을 적어 기린다는 줄이 있다. 내라는 줄은 없다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:official:종성 관아 젊은 이방",
+        "role_type": "npc",
+        "text": "글줄이 어긋났소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_JONGSEONGDOHOBUSUJINGWAN",
+      "cast": [
+       "hero",
+       "npc:official:종성 관아 젊은 이방"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:종성 관아 젊은 이방",
+        "role_type": "npc",
+        "text": "옛 판에 무슨 조목이 있었는지 봅시다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_JONGSEONGDOHOBUSUJINGWAN",
+     "action": "choice",
+     "who": "npc:official:종성 관아 젊은 이방",
+     "text": "새 목판에 무엇을 새길지 정한다.",
+     "scene_desc": "이방이 붓을 들고 기다린다.",
+     "choices": [
+      {
+       "id": "loan",
+       "text": "늦은 양식은 관의 곳간에서 먼저 낸다는 줄을 살려 새긴다",
+       "effects": {
+        "flag": [
+         "fl_q86_done",
+         "fl_q86_loan"
+        ],
+        "reputation": 95,
+        "note": "이방이 부사의 허락을 받아 왔다. 할마이 이름은 그 아래 작게 새겼다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "free",
+       "text": "밥은 낼 수 있는 집이 낼 수 있는 만큼이라고 고쳐 새긴다",
+       "effects": {
+        "flag": [
+         "fl_q86_done",
+         "fl_q86_free"
+        ],
+        "reputation": 95,
+        "note": "첫 겨울에 네 그릇 낸 집도 있고 쉰 그릇 낸 집도 있었다. 둘 다 이름이 올랐다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "name",
+       "text": "조목은 빼고 밥 낸 이들 이름만 새긴다",
+       "effects": {
+        "flag": [
+         "fl_q86_done",
+         "fl_q86_names"
+        ],
+        "reputation": 90,
+        "note": "이방이 다음 겨울을 걱정하자 할마이가 ‘굶는 사람 보면 먹이지, 조목이 있어야 먹이오?’ 하였다. 그 말에 종성 집 여럿이 솥을 열겠다 했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 3〕 풍년에 조금씩 모아 겨울에 꾸어 쓰는 밥 곳간의 셈을 짜 준다",
+       "effects": {
+        "flag": [
+         "fl_q86_done",
+         "fl_q86_store"
+        ],
+        "reputation": 115,
+        "note": "가을마다 되 하나씩 모였다. 셋째 해에는 늦은 양식이 와도 곳간이 남았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sang": 80
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TOWN_JONGSEONGDOHOBUSUJINGWAN",
+      "cast": [
+       "hero",
+       "npc:official:종성 관아 젊은 이방"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:종성 관아 젊은 이방",
+        "role_type": "npc",
+        "text": "이름만 새기면 다음 겨울이 걱정이오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "서른 그릇 조목이 새겨졌고 할마이는 사발을 궤에 넣었다."
+   },
+   "codex": "종성 관아의 동헌에는 고을 일을 새긴 목판이 걸렸다.",
+   "reward": {
+    "item": "eq_her_n432",
+    "knowledge_xp": {
+     "sa": 25,
+     "sang": 35
+    }
+   }
+  }
+ ],
+ "notes": []
+}

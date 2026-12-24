@@ -1,0 +1,364 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n246",
+   "name": "이끼 아래 글자",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_12",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_12_STATION_CHEONGDANYEOKHAEJUYEONANYEOKCHAM",
+     "action": "talk",
+     "who": "npc:farmer:비석 마당 쓰는 여인",
+     "text": "청단역에서 닳은 싸리비를 안고 가는 여인을 만난다.",
+     "scene_desc": "싸리비가 닳아서 손잡이만 남았다.",
+     "dialogue": {
+      "bg": "ND_12_STATION_CHEONGDANYEOKHAEJUYEONANYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:farmer:비석 마당 쓰는 여인"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:비석 마당 쓰는 여인",
+        "role_type": "npc",
+        "text": "비석 마당 쓰는 게 우리 집 일이외다. 증조할아버지 때부터.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:비석 마당 쓰는 여인",
+        "role_type": "npc",
+        "text": "비석 뒷면 끝줄이 이끼에 덮였는데, 거기 우리 집 윗대 어른 이름이 있다고 할머니가 그러셨소.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:비석 마당 쓰는 여인",
+        "role_type": "npc",
+        "text": "올해 첫 잔은 우리 순번이라 더 마음이 쓰이디.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u12_turn"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:비석 마당 쓰는 여인",
+        "role_type": "npc",
+        "text": "이름 없이 싸운 상을 옛 자리에 놓은 분이 당신이라고 들었소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u12_side"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:farmer:비석 마당 쓰는 여인",
+        "role_type": "npc",
+        "text": "백성이 함께 싸웠다고 축문 고친 분이디요?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u12_record"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함께 확인해 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "탁본 값은 제가 대겠습니다.",
+         "eosa": "돌의 글은 함부로 지레짐작해선 안 되오.",
+         "dosa": "이끼도 비밀을 지키는 모양이오."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_CITY_YEONANDOHOBU",
+     "action": "talk",
+     "who": "npc:scholar:향교 장의 남 생원",
+     "text": "연안 읍성 대첩비 앞에서 향교 장의를 만난다.",
+     "scene_desc": "비석 아랫단이 푸른 이끼로 덮였다.",
+     "dialogue": {
+      "bg": "ND_12_CITY_YEONANDOHOBU",
+      "cast": [
+       "hero",
+       "npc:scholar:향교 장의 남 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:향교 장의 남 생원",
+        "role_type": "npc",
+        "text": "임진년에 성 안 사람들이 왜적을 막아낸 일을 적은 비외다. 뒷면 끝줄은 읽은 이가 없소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:향교 장의 남 생원",
+        "role_type": "npc",
+        "text": "억지로 긁으면 돌이 상하오.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "긁지 않고 떠내겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "탁본은 제가 도맡지요.",
+         "eosa": "돌을 다치지 않게 하겠소.",
+         "dosa": "이끼를 달래 보리다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_CITY_YEONANDOHOBU",
+     "action": "deliver",
+     "who": "npc:farmer:비석 마당 쓰는 여인",
+     "text": "젖은 이끼를 말릴 숯을 마련한다.",
+     "scene_desc": "그늘진 돌은 마르지 않는다.",
+     "item": "mat_charcoal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "불이 고른 것으로 샀소.",
+         "eosa": "멀찍이 두고 말립시다.",
+         "dosa": "돌이 감기 들면 안 되지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:비석 마당 쓰는 여인",
+        "role_type": "npc",
+        "text": "고맙소. 오늘 밤 말립세다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_12_CITY_YEONANDOHOBU",
+      "cast": [
+       "hero",
+       "npc:farmer:비석 마당 쓰는 여인"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:비석 마당 쓰는 여인",
+        "role_type": "npc",
+        "text": "숯 두 섬이면 곁에서 말리디.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_CITY_YEONANDOHOBU",
+     "action": "minigame",
+     "who": "npc:scholar:향교 장의 남 생원",
+     "text": "먹을 두드려 뒷면 끝줄을 떠낸다.",
+     "scene_desc": "동틀 무렵, 돌이 말랐다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "두드려 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "먹 한 점 아끼지 않겠소.",
+         "eosa": "나온 글자만 읽겠소.",
+         "dosa": "글자야, 고개를 내밀어라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "마른 이끼를 솔로 털어 내니 글자가 드러난다. 흰 종이에 끝줄이 떠오른다. 이름 석 자 가운데 가운데 자가 깨졌다. 성과 끝 자는 여인의 집안 것과 같다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:향교 장의 남 생원",
+        "role_type": "npc",
+        "text": "먹이 번졌소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_12_CITY_YEONANDOHOBU",
+      "cast": [
+       "hero",
+       "npc:scholar:향교 장의 남 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:향교 장의 남 생원",
+        "role_type": "npc",
+        "text": "가볍게, 고르게.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_CITY_YEONANDOHOBU",
+     "action": "choice",
+     "who": "npc:farmer:비석 마당 쓰는 여인",
+     "text": "깨진 가운데 글자를 두고 어찌할지 정한다.",
+     "scene_desc": "여인이 탁본을 오래 들여다본다.",
+     "choices": [
+      {
+       "id": "blank",
+       "text": "깨진 자리는 비워 두고 할머니의 말을 곁에 적는다",
+       "effects": {
+        "flag": [
+         "fl_q62_1",
+         "fl_q62_blank"
+        ],
+        "reputation": 95,
+        "note": "빈 칸 옆에 ‘집안에 전하기로는 만 자라 한다’고 적혔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "fill",
+       "text": "집안 제기에 새긴 이름을 찾아 견주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q62_1",
+         "fl_q62_match"
+        ],
+        "reputation": 95,
+        "note": "놋숟가락 손잡이에 만 자가 있었다. 여인이 그걸 쥐고 한참 있었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "sweep",
+       "text": "글자가 어떻든 마당을 함께 쓸 사람을 마을에서 더 세운다",
+       "effects": {
+        "flag": [
+         "fl_q62_1",
+         "fl_q62_sweep"
+        ],
+        "reputation": 90,
+        "note": "아이 셋이 비를 들었다. 마당보다 서로를 더 쓸었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 같은 무렵 고을 문서를 뒤져 성을 지킨 이들의 명단과 맞춘다",
+       "effects": {
+        "flag": [
+         "fl_q62_1",
+         "fl_q62_roster"
+        ],
+        "reputation": 115,
+        "note": "좀먹은 명단에 같은 성의 한 줄이 있었다. 가운데 자는 틀림없지 않으나 가깝다고 적었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sa": 70
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_12_CITY_YEONANDOHOBU",
+      "cast": [
+       "hero",
+       "npc:farmer:비석 마당 쓰는 여인"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:비석 마당 쓰는 여인",
+        "role_type": "npc",
+        "text": "할머니 말씀대로라면 ‘만’ 자외다. 근데 종이는 말이 없소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "이끼는 겨울에 얼었고 끝줄은 그대로였다."
+   },
+   "codex": "연안 대첩비는 임진왜란 때 성 안 사람들이 연안성을 지켜낸 일을 기린 비다.",
+   "reward": {
+    "item": "rec_her_n246",
+    "knowledge_xp": {
+     "sa": 45,
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,373 @@
+{
+ "events": [
+  {
+   "id": "ev_her_015",
+   "name": "빈 궁터의 셈",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_01",
+    "req_flag": "fl_q01_2"
+   },
+   "stages": [
+    {
+     "node": "ND_01_TOWN_JANGDAN",
+     "action": "talk",
+     "who": "npc:merchant:송상 차인 구 서방",
+     "text": "구 서방이 만월대 주춧돌마저 팔렸다는 소식을 들고 온다.",
+     "scene_desc": "장단 길목에서 차인이 숨을 몰아쉰다.",
+     "dialogue": {
+      "bg": "ND_01_TOWN_JANGDAN",
+      "cast": [
+       "hero",
+       "npc:merchant:송상 차인 구 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:송상 차인 구 서방",
+        "role_type": "npc",
+        "text": "진 주부 뒤에 더 큰 손이 있었시다. 궁터 돌을 통째로 한양에 넘긴답니다.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:송상 차인 구 서방",
+        "role_type": "npc",
+        "text": "탑 마당에서 쓸던 노인네가 귀띔했지요. 돌 셈에는 밝더이다.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_q01_broom"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:송상 차인 구 서방",
+        "role_type": "npc",
+        "text": "탑 지키는 영감이 관에 알려 길목을 막았다오.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_q01_guardman"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:merchant:송상 차인 구 서방",
+        "role_type": "npc",
+        "text": "셋째 단 마을 사람들이 먼저 들고일어났시다.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_q01_panels"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "궁터는 지금 누가 지킵니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "통째라면 값도 통째로 치렀겠군요.",
+         "eosa": "옛 왕궁 터를 사사로이 팔 수는 없소.",
+         "dosa": "나라 하나를 지고 가겠다는 사람이 있구려."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GAESEONGBU",
+     "action": "talk",
+     "who": "npc:scholar:궁터에서 글 읽는 왕 생원",
+     "text": "만월대에서 궁터를 지켜보는 생원을 만난다.",
+     "scene_desc": "송악산 아래 돌계단이 풀에 묻혔다. 생원이 주춧돌에 앉아 책을 편다.",
+     "dialogue": {
+      "bg": "ND_01_CITY_GAESEONGBU",
+      "cast": [
+       "hero",
+       "npc:scholar:궁터에서 글 읽는 왕 생원",
+       "npc:merchant:한양 돌 장수 민 객주"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:궁터에서 글 읽는 왕 생원",
+        "role_type": "npc",
+        "text": "오백 년 도읍이 돌 몇 백 장으로 남았소. 이것마저 가면 무엇으로 여기 궁이 있었다 하겠소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:한양 돌 장수 민 객주",
+        "role_type": "npc",
+        "text": "생원님, 책 읽는 값은 안 받을 테니 비키시지.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "생원의 말씀대로 자리를 먼저 적어 두겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값이 아니라 자리를 셈해야 할 때군요.",
+         "eosa": "궁터의 경계를 분명히 하겠소.",
+         "dosa": "돌도 제자리를 떠나면 그냥 돌이오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GAESEONGBU",
+     "action": "deliver",
+     "who": "npc:scholar:궁터에서 글 읽는 왕 생원",
+     "text": "주춧돌 자리에 박을 표목의 나무를 마련한다.",
+     "scene_desc": "생원이 새끼줄로 칸을 재고 있다.",
+     "item": "mat_wood",
+     "qty": 4,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 마련해 왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "넉 짐, 값을 깎아 샀습니다.",
+         "eosa": "청하신 나무요.",
+         "dosa": "말뚝 박는 일은 처음이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:scholar:궁터에서 글 읽는 왕 생원",
+        "role_type": "npc",
+        "text": "이제 빈터가 도면이 되겠구려.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_CITY_GAESEONGBU",
+      "cast": [
+       "hero",
+       "npc:scholar:궁터에서 글 읽는 왕 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:궁터에서 글 읽는 왕 생원",
+        "role_type": "npc",
+        "text": "자리마다 말뚝을 박아 두면 뽑아 간 것이 드러나오. 나무 네 짐이면 되겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GAESEONGBU",
+     "action": "minigame",
+     "who": "npc:scholar:궁터에서 글 읽는 왕 생원",
+     "text": "흩어진 옛 그림 조각을 맞춰 전각 자리를 되짚는다.",
+     "scene_desc": "생원이 대를 이어 그려 온 낡은 종이들을 펼친다.",
+     "minigame": "mg_hanji_sliding",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조각을 차례로 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "삼대의 공을 헛되이 하지 않지요.",
+         "eosa": "이어지는 선만 잇겠소.",
+         "dosa": "할아버님 붓이 제일 삐뚤구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "세 사람의 선이 한 자리에서 만난다. 계단 수가 눈앞의 돌계단과 같다. 생원이 한참 말을 잇지 못한다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:궁터에서 글 읽는 왕 생원",
+        "role_type": "npc",
+        "text": "선이 끊겼소. 다시 놓아 보시오.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_CITY_GAESEONGBU",
+      "cast": [
+       "hero",
+       "npc:scholar:궁터에서 글 읽는 왕 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:궁터에서 글 읽는 왕 생원",
+        "role_type": "npc",
+        "text": "할아버지, 아버지, 내가 한 조각씩 그렸소. 맞춰 본 적은 없소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GAESEONGBU",
+     "action": "choice",
+     "who": "npc:scholar:궁터에서 글 읽는 왕 생원",
+     "text": "궁터와 돌을 어떻게 남길지 정한다.",
+     "scene_desc": "말뚝이 빈터에 가지런히 섰다. 멀리서 보니 지붕 없는 집이다.",
+     "choices": [
+      {
+       "id": "record",
+       "text": "맞춘 그림과 말뚝 자리를 적어 개성부에 올린다",
+       "effects": {
+        "flag": [
+         "fl_q01_done",
+         "fl_q01_map"
+        ],
+        "reputation": 80,
+        "note": "돌을 옮기려면 관의 허락을 받게 되었다. 생원의 그림에는 도장이 찍혔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "merchant",
+       "text": "상단이 터지기 삯을 대게 하고 그 값을 신용으로 돌려받게 한다",
+       "effects": {
+        "flag": [
+         "fl_q01_done",
+         "fl_q01_patron"
+        ],
+        "reputation": 75,
+        "note": "‘옛 터를 지키는 상단’이라는 말이 장터에 돌았다. 노마님은 그것이 삼백 냥보다 낫다고 했다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       }
+      },
+      {
+       "id": "people",
+       "text": "봄마다 사람들이 말뚝 사이를 걸어 보는 날을 만든다",
+       "effects": {
+        "flag": [
+         "fl_q01_done",
+         "fl_q01_walk"
+        ],
+        "reputation": 75,
+        "note": "아이들이 빈 마루 자리에서 절을 했다. 누구도 가르친 적 없는 절이었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 4〕 전해 오는 기록과 그림을 대조해 전각의 내력을 글로 세운다",
+       "effects": {
+        "flag": [
+         "fl_q01_done",
+         "fl_q01_history"
+        ],
+        "reputation": 110,
+        "note": "생원의 손이 떨렸다. 삼대가 그린 그림 곁에 처음으로 긴 글이 붙었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 80
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 4
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_01_CITY_GAESEONGBU",
+      "cast": [
+       "hero",
+       "npc:merchant:한양 돌 장수 민 객주",
+       "npc:merchant:개성 상단 대방 홍 노마님",
+       "npc:scholar:궁터에서 글 읽는 왕 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:한양 돌 장수 민 객주",
+        "role_type": "npc",
+        "text": "관의 눈이 이리 많아서야. 선금은 날린 셈 치겠소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:개성 상단 대방 홍 노마님",
+        "role_type": "npc",
+        "text": "상단이 뿌린 돈은 상단이 거두겠소. 대신 이 터를 어찌할지 말해 보시오.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:궁터에서 글 읽는 왕 생원",
+        "role_type": "npc",
+        "text": "나는 그저, 여기 있었다는 것만 남으면 되오.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "궁터의 주춧돌은 배에 실려 남쪽으로 갔다."
+   },
+   "codex": "만월대는 송악산 아래에 있던 고려 왕궁의 터다.",
+   "reward": {
+    "item": "rec_manwoldae",
+    "knowledge_xp": {
+     "sa": 40
+    }
+   }
+  }
+ ],
+ "notes": []
+}

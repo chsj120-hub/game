@@ -1,0 +1,314 @@
+{
+ "events": [
+  {
+   "id": "ev_her_chungcheong_02",
+   "name": "둑에 난 굴",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_05",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_05_TOWN_JECHEON",
+     "action": "talk",
+     "who": "npc:farmer:물아랫논 보름 어멈",
+     "text": "제천 장터에서 저수지 물이 샌다는 아낙을 만난다.",
+     "scene_desc": "아낙이 진흙 묻은 버선을 벗어 턴다.",
+     "dialogue": {
+      "bg": "ND_05_TOWN_JECHEON",
+      "cast": [
+       "hero",
+       "npc:farmer:물아랫논 보름 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:물아랫논 보름 어멈",
+        "role_type": "npc",
+        "text": "의림지 둑 밑이 질척해. 모내기 전에 안 막으면 아랫들 다 굶어.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:물아랫논 보름 어멈",
+        "role_type": "npc",
+        "text": "품 팔러 온 심마니가 있는데, 겨우내 산에서 살던 사람이라 땅속을 잘 안대.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 사람과 함께 둑을 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "둑 일 품삯은 어느 댁에서 냅니까?",
+         "eosa": "관에는 알렸소?",
+         "dosa": "땅속을 잘 아는 사람이라니 두더지 사촌이오?"
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_TOWN_JECHEON",
+     "action": "talk",
+     "who": "npc:traveler:겨울엔 둑 일꾼 심마니 남이",
+     "text": "둑 위에서 심마니를 만난다.",
+     "scene_desc": "마른 사내가 둑에 귀를 대고 엎드려 있다. 뒤로 노송이 줄지어 섰다.",
+     "dialogue": {
+      "bg": "ND_05_TOWN_JECHEON",
+      "cast": [
+       "hero",
+       "npc:traveler:겨울엔 둑 일꾼 심마니 남이"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:겨울엔 둑 일꾼 심마니 남이",
+        "role_type": "npc",
+        "text": "쉿. 안에서 물이 쫄쫄해. 짐승이 판 굴이 있어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:겨울엔 둑 일꾼 심마니 남이",
+        "role_type": "npc",
+        "text": "나는 산삼 못 캔 해에만 내려와. 올해가 그해지.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어디를 파야 합니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "못 캔 해가 더 많지 않았습니까?",
+         "eosa": "둑을 함부로 헐었다가 터지면 큰일이오.",
+         "dosa": "산삼 대신 물줄기를 캐게 생겼구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_TOWN_JECHEON",
+     "action": "battle",
+     "who": "enemy:en_boar_red",
+     "text": "둑에 굴을 파던 짐승을 몰아낸다.",
+     "scene_desc": "노송 뿌리 사이에서 흙이 튀어 오른다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf"
+      ],
+      [
+       "en_boar_red"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:traveler:겨울엔 둑 일꾼 심마니 남이",
+        "role_type": "npc",
+        "text": "물 쪽으로 몰지 마. 둑이 무너져!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:traveler:겨울엔 둑 일꾼 심마니 남이",
+        "role_type": "npc",
+        "text": "갔어. 이제 구멍만 메우면 돼.",
+        "emotion": "neutral"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "둑 위에서 밀려났어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "흙가마니부터 쌓고 다시.",
+         "eosa": "아랫집에 기별하고 다시.",
+         "dosa": "두더지 사촌이 앞장서시오. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_TOWN_JECHEON",
+     "action": "deliver",
+     "who": "npc:traveler:겨울엔 둑 일꾼 심마니 남이",
+     "text": "흙을 담아 다질 무명 자루감을 마련한다.",
+     "scene_desc": "파낸 구멍이 사람 다리만 하다.",
+     "item": "mat_cotton",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "성긴 것 말고 촘촘한 것으로 샀습니다.",
+         "eosa": "어서 메웁시다.",
+         "dosa": "둑에 옷 한 벌 해 입히는구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:물아랫논 보름 어멈",
+        "role_type": "npc",
+        "text": "내 혼수로 둔 것도 한 필 보태지.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_05_TOWN_JECHEON",
+      "cast": [
+       "hero",
+       "npc:traveler:겨울엔 둑 일꾼 심마니 남이"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:겨울엔 둑 일꾼 심마니 남이",
+        "role_type": "npc",
+        "text": "흙만 넣으면 물이 도로 가져가. 자루에 담아 다져야 해. 무명 석 필.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_TOWN_JECHEON",
+     "action": "choice",
+     "who": "npc:farmer:물아랫논 보름 어멈",
+     "text": "둑을 앞으로 누가 살필지 정한다.",
+     "scene_desc": "물이 멎었다. 아낙들이 새참을 이고 둑으로 올라온다.",
+     "choices": [
+      {
+       "id": "turn",
+       "text": "아랫들 집이 돌아가며 달마다 둑을 밟게 한다",
+       "effects": {
+        "flag": [
+         "fl_q26_1",
+         "fl_q26_turn"
+        ],
+        "reputation": 60,
+        "note": "아이들이 둑 밟는 날을 놀이로 알았다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "hire",
+       "text": "품삯을 모아 남이에게 둑지기를 맡긴다",
+       "effects": {
+        "flag": [
+         "fl_q26_1",
+         "fl_q26_keeper"
+        ],
+        "reputation": 55,
+        "note": "남이는 산에 갈 때마다 둑을 먼저 돌아보고 갔다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "teach",
+       "text": "남이가 소리 듣는 법을 아랫들 사람들에게 가르치게 한다",
+       "effects": {
+        "flag": [
+         "fl_q26_1",
+         "fl_q26_ear"
+        ],
+        "reputation": 60,
+        "note": "한동안 둑마다 엎드린 사람이 있었다.",
+        "value": {
+         "tamgu": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 3〕 둑에 뿌리 깊은 나무와 얕은 풀을 가려 심게 한다",
+       "effects": {
+        "flag": [
+         "fl_q26_1",
+         "fl_q26_root"
+        ],
+        "reputation": 85,
+        "note": "이듬해 장마에도 둑 밑은 말랐다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "nong": 60
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 3
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_05_TOWN_JECHEON",
+      "cast": [
+       "hero",
+       "npc:farmer:물아랫논 보름 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:물아랫논 보름 어멈",
+        "role_type": "npc",
+        "text": "올해는 막았는데 내년엔 또 누가 귀를 대 보나.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "둑이 새어 그해 모내기가 열흘 늦었다."
+   },
+   "codex": "제천 의림지는 삼한 때 쌓았다고 전하는 오래된 저수지다. 곁의 우륵대에는 우륵이 가야금을 탔다는 이야기가 있다.",
+   "reward": {
+    "item": "rec_her_chungcheong_02",
+    "knowledge_xp": {
+     "nong": 25,
+     "gong": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

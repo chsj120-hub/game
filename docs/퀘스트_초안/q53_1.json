@@ -1,0 +1,335 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n050",
+   "name": "밤 갯가의 불",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_10_TOWN_NAMHAE",
+     "action": "talk",
+     "who": "npc:fisher:갯가 어미 갑순",
+     "text": "남해 장에서 생선 판 돈을 세는 어미를 만난다.",
+     "scene_desc": "여인이 돈을 세다 말고 바다 쪽을 본다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_NAMHAE",
+      "cast": [
+       "hero",
+       "npc:fisher:갯가 어미 갑순"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:갯가 어미 갑순",
+        "role_type": "npc",
+        "text": "아들놈이 수군 번 서러 갔는데 올 때가 지났다. 군포 빚 때문에 더 묶였다는 말도 있고.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:갯가 어미 갑순",
+        "role_type": "npc",
+        "text": "밤마다 관음포 갯가에 불 켜 놓는다. 배가 보고 오라꼬.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "오늘 밤은 함께 지키겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빚이 얼마인지 알아야 풀 길이 있습니다.",
+         "eosa": "번이 지났다면 진에 알아보아야 하오.",
+         "dosa": "불이 밝으면 물고기도 오겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_SCENIC_NAMHAEGWANEUMPOICHUNGMUGONGJEONMOLYUHEOBI",
+     "action": "talk",
+     "who": "npc:fisher:뱃사공 봉구",
+     "text": "충무공이 눈감았다는 바다 앞 비각에서 사공을 만난다.",
+     "scene_desc": "갑순을 따라 갯가에 섰다. 비각 지붕 너머로 물살이 빠르다.",
+     "dialogue": {
+      "bg": "ND_10_SCENIC_NAMHAEGWANEUMPOICHUNGMUGONGJEONMOLYUHEOBI",
+      "cast": [
+       "hero",
+       "npc:fisher:뱃사공 봉구"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:뱃사공 봉구",
+        "role_type": "npc",
+        "text": "여기서 장군이 ‘싸움이 급하니 내 죽음을 말하지 말라’ 하셨다 전하제.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:뱃사공 봉구",
+        "role_type": "npc",
+        "text": "요새는 이 앞바다에 불 켜면 도적배도 꼬인다. 조심해라.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "배를 타고 살피겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "배 삯은 제가 내겠습니다.",
+         "eosa": "불을 끄지 말고 지키는 이를 늘립시다.",
+         "dosa": "도적도 불나방인가 보오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_SCENIC_NAMHAEGWANEUMPOICHUNGMUGONGJEONMOLYUHEOBI",
+     "action": "deliver",
+     "who": "npc:fisher:갯가 어미 갑순",
+     "text": "밤새 켤 홰를 마련한다.",
+     "scene_desc": "남은 홰가 두 자루뿐이다.",
+     "item": "item_torch",
+     "qty": 5,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "홰를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "오래 타는 것으로 샀습니다.",
+         "eosa": "갯바위에 나눠 세웁시다.",
+         "dosa": "바다에 별을 심는구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:fisher:갯가 어미 갑순",
+        "role_type": "npc",
+        "text": "환하다. 그놈 눈에 안 띌 수가 없제.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_SCENIC_NAMHAEGWANEUMPOICHUNGMUGONGJEONMOLYUHEOBI",
+      "cast": [
+       "hero",
+       "npc:fisher:갯가 어미 갑순"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:갯가 어미 갑순",
+        "role_type": "npc",
+        "text": "홰 다섯 자루. 새벽까지.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_SCENIC_NAMHAEGWANEUMPOICHUNGMUGONGJEONMOLYUHEOBI",
+     "action": "battle",
+     "who": "enemy:en_pirate",
+     "text": "불빛을 보고 붙은 도적배를 물리친다.",
+     "scene_desc": "노 소리가 가까워지는데 아들 목소리는 아니다.",
+     "waves": [
+      [
+       "en_pirate",
+       "en_pirate"
+      ],
+      [
+       "en_pirate_harpoon",
+       "en_pirate_captain"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:fisher:갯가 어미 갑순",
+        "role_type": "npc",
+        "text": "내 불은 내 아들 불이다! 저리 가라!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:fisher:뱃사공 봉구",
+        "role_type": "npc",
+        "text": "갔다. 저놈들 배에서 수군 짐이 나왔다. 털린 배가 있었구먼.",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "갯바위에 발이 걸렸어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "홰가 꺼질 뻔했소. 다시.",
+         "eosa": "어미를 뒤에 두고 다시.",
+         "dosa": "달도 없이 덤비는구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_SCENIC_NAMHAEGWANEUMPOICHUNGMUGONGJEONMOLYUHEOBI",
+     "action": "choice",
+     "who": "npc:fisher:갯가 어미 갑순",
+     "text": "되찾은 수군 짐 속의 번 명단을 두고 어찌할지 정한다.",
+     "scene_desc": "젖은 명단 가운데 아들 이름이 있다. 번을 한 달 더 선다고 적혔다.",
+     "choices": [
+      {
+       "id": "letter",
+       "text": "어미의 말을 받아 적어 진에 가는 배 편에 보내게 한다",
+       "effects": {
+        "flag": [
+         "fl_q53_1",
+         "fl_q53_letter"
+        ],
+        "reputation": 95,
+        "note": "편지는 ‘밥 묵었나’로 시작해 ‘밥 묵어라’로 끝났다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "pay",
+       "text": "남은 군포 빚을 마을 계에서 먼저 갚게 주선한다",
+       "effects": {
+        "flag": [
+         "fl_q53_1",
+         "fl_q53_fund"
+        ],
+        "reputation": 95,
+        "note": "계원 열 집이 쌀 한 됫박씩 냈다. 갑순은 누가 냈는지 다 적었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "wait",
+       "text": "빚과 번은 그대로 두고 불 켜는 밤을 마을이 나눠 맡게 한다",
+       "effects": {
+        "flag": [
+         "fl_q53_1",
+         "fl_q53_fire"
+        ],
+        "reputation": 90,
+        "note": "이웃집 영감이 제일 먼저 와서 제일 먼저 졸았다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 3〕 군포를 생선값 시세에 맞춰 나눠 내는 길을 관에 청하는 글을 만든다",
+       "effects": {
+        "flag": [
+         "fl_q53_1",
+         "fl_q53_terms"
+        ],
+        "reputation": 115,
+        "note": "석 달 뒤 답이 왔다. 반은 들어주었다. 갑순이 그 반을 오래 읽어 달라 했다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sang": 70
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_SCENIC_NAMHAEGWANEUMPOICHUNGMUGONGJEONMOLYUHEOBI",
+      "cast": [
+       "hero",
+       "npc:fisher:갯가 어미 갑순",
+       "npc:fisher:뱃사공 봉구"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:갯가 어미 갑순",
+        "role_type": "npc",
+        "text": "살아 있네. …살아 있어.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:뱃사공 봉구",
+        "role_type": "npc",
+        "text": "한 달이면 아직 멀다. 짐은 날 밝는 대로 진에 돌려주꾸마.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "갯가의 불은 혼자 타다 꺼졌다."
+   },
+   "codex": "남해 관음포는 노량 해전에서 이순신이 숨진 바다로, 그를 기리는 비가 서 있다.",
+   "reward": {
+    "item": "rec_her_n050",
+    "knowledge_xp": {
+     "sa": 35,
+     "yu": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

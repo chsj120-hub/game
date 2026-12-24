@@ -1,0 +1,380 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n267",
+   "name": "북문에 숨은 북재비",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_11",
+    "req_flag": "fl_q60_1"
+   },
+   "stages": [
+    {
+     "node": "ND_11_CITY_BONGSANGUN",
+     "action": "talk",
+     "who": "npc:namsadang:봉산 탈꾼 필녀",
+     "text": "봉산 마당에서 필녀가 북재비를 찾는다.",
+     "scene_desc": "필녀가 북만 덩그러니 안고 있다.",
+     "dialogue": {
+      "bg": "ND_11_CITY_BONGSANGUN",
+      "cast": [
+       "hero",
+       "npc:namsadang:봉산 탈꾼 필녀"
+      ],
+      "lines": [
+       {
+        "who": "npc:namsadang:봉산 탈꾼 필녀",
+        "role_type": "npc",
+        "text": "값을 받았는데 나눠 줄 사람이 없시다. 북재비 아재 몫이오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q60_paid"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:namsadang:봉산 탈꾼 필녀",
+        "role_type": "npc",
+        "text": "반이라도 받았으니 아재 몫을 떼어 놨시다. 근데 아재가 없소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q60_half"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:namsadang:봉산 탈꾼 필녀",
+        "role_type": "npc",
+        "text": "밑돈 약조를 받았는데 북 칠 아재가 없시다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q60_pledge"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:namsadang:봉산 탈꾼 필녀",
+        "role_type": "npc",
+        "text": "떡 판 돈까지 챙겼는데 아재가 안 보이오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q60_stall"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:namsadang:봉산 탈꾼 필녀",
+        "role_type": "npc",
+        "text": "비 오던 날 장사치 패에게 북채를 휘둘렀다가, 겁이 나 재령 장수산성으로 올랐다오.",
+        "emotion": "sad",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "산에 올라 데려오겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "품삯은 임자에게 가야지요.",
+         "eosa": "죄가 되는지부터 알아야 하오.",
+         "dosa": "북 치는 손으로 사람을 쳤구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_TOWN_JAERYEONGHYEONCHISO",
+     "action": "talk",
+     "who": "npc:farmer:산성 나무꾼 길남",
+     "text": "재령에서 산성길을 아는 나무꾼을 만난다.",
+     "scene_desc": "나무꾼이 지게를 세우고 산을 가리킨다.",
+     "dialogue": {
+      "bg": "ND_11_TOWN_JAERYEONGHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:산성 나무꾼 길남"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:산성 나무꾼 길남",
+        "role_type": "npc",
+        "text": "북문 안에 누가 밤마다 돌을 두드려요. 장단이 있더구만.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:산성 나무꾼 길남",
+        "role_type": "npc",
+        "text": "요새 그 장단에 도깨비가 꼬인다는 말이 있어 나도 못 올라가오.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "길만 일러 주면 제가 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "길 안내 값은 내겠소.",
+         "eosa": "사람이 위험하니 지체할 수 없소.",
+         "dosa": "장단 치는 귀신은 아니기를 비오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_TOWN_JAERYEONGHYEONCHISO",
+     "action": "deliver",
+     "who": "npc:farmer:산성 나무꾼 길남",
+     "text": "산에서 밤을 날 쌀을 챙긴다.",
+     "scene_desc": "굴속의 사람은 며칠을 굶었을 것이다.",
+     "item": "food_rice_mal",
+     "qty": 1,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 말 값에 반 되를 더 얹었소.",
+         "eosa": "굶은 이부터 먹입시다.",
+         "dosa": "장단값은 밥으로 치겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:산성 나무꾼 길남",
+        "role_type": "npc",
+        "text": "가자. 해 지기 전에.",
+        "emotion": "determined"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_11_TOWN_JAERYEONGHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:산성 나무꾼 길남"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:산성 나무꾼 길남",
+        "role_type": "npc",
+        "text": "한 말이면 넉넉하디.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_TOWN_JAERYEONGHYEONCHISO",
+     "action": "battle",
+     "who": "enemy:en_dokkaebi",
+     "text": "현무문 아래에서 장단에 꼬인 도깨비를 쫓는다.",
+     "scene_desc": "산길을 올라 현무문 앞에 선다. 돌 두드리는 소리에 푸른 불이 춤춘다.",
+     "waves": [
+      [
+       "en_dokkaebi_small",
+       "en_dokkaebi_small"
+      ],
+      [
+       "en_dokkaebi",
+       "en_dokkaebi_small"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:farmer:산성 나무꾼 길남",
+        "role_type": "npc",
+        "text": "문을 등지고 서시오! 길은 하나요!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "도깨비불이 흩어지자 문루 뒤에서 북채를 든 사내가 나온다.",
+        "emotion": "neutral"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "문 밖에서 둘러싸였어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "쌀부터 지키다 늦었소. 다시.",
+         "eosa": "길남을 뒤에 두고 다시.",
+         "dosa": "장단이 엉켰구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_11_TOWN_JAERYEONGHYEONCHISO",
+     "action": "choice",
+     "who": "npc:namsadang:산성에 숨은 북재비",
+     "text": "내려가기를 주저하는 북재비의 일을 정한다.",
+     "scene_desc": "북재비가 주먹밥을 쥐고도 먹지 못한다.",
+     "choices": [
+      {
+       "id": "own",
+       "text": "내려가 스스로 밝히고 치료값을 춤값에서 내게 한다",
+       "effects": {
+        "flag": [
+         "fl_q60_done",
+         "fl_q60_confess"
+        ],
+        "reputation": 95,
+        "note": "이마 깨진 이가 상처를 보이고 값을 받았다. 태형 대신 화해 문서가 남았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "talk",
+       "text": "장사치를 먼저 찾아 서로 맞은 사정을 풀게 한다",
+       "effects": {
+        "flag": [
+         "fl_q60_done",
+         "fl_q60_peace"
+        ],
+        "reputation": 95,
+        "note": "장사치 패가 먼저 탈을 빼앗은 일이 나와 둘이 비겼다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "away",
+       "text": "북재비가 당분간 다른 고을 춤판에서 지내게 한다",
+       "effects": {
+        "flag": [
+         "fl_q60_done",
+         "fl_q60_away"
+        ],
+        "reputation": 90,
+        "note": "북재비는 해주 장으로 갔다. 북소리는 거기서도 금방 알려졌다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 다친 이의 마음이 풀릴 때까지 문 앞에서 빌 말을 함께 가다듬는다",
+       "effects": {
+        "flag": [
+         "fl_q60_done",
+         "fl_q60_bow"
+        ],
+        "reputation": 115,
+        "note": "북재비는 사흘을 빌었다. 나흘째 그 사람이 국밥을 내왔다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "yu": 70
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_11_TOWN_JAERYEONGHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:namsadang:산성에 숨은 북재비"
+      ],
+      "lines": [
+       {
+        "who": "npc:namsadang:산성에 숨은 북재비",
+        "role_type": "npc",
+        "text": "장사치 사람 이마를 깼시다. 내려가면 관아가 기다리갔디.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:namsadang:산성에 숨은 북재비",
+        "role_type": "npc",
+        "text": "장사치가 값을 다 줬다고? …그 인간이?",
+        "emotion": "surprised",
+        "req": {
+         "flag": "fl_q60_paid"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:namsadang:산성에 숨은 북재비",
+        "role_type": "npc",
+        "text": "장사치가 떡을 판다고? 내가 헛것을 들었소?",
+        "emotion": "surprised",
+        "req": {
+         "flag": "fl_q60_stall"
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "북재비는 산에서 내려오지 않았고 북은 먼지를 썼다."
+   },
+   "codex": "재령 장수산성은 가파른 산세를 두른 옛 산성이다. 북쪽 문을 현무문이라 한다.",
+   "reward": {
+    "item": "rec_her_n267",
+    "knowledge_xp": {
+     "sa": 25,
+     "ye": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

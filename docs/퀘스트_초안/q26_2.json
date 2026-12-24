@@ -1,0 +1,358 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n172",
+   "name": "손에 맞는 돌",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_05",
+    "req_flag": "fl_q26_1"
+   },
+   "stages": [
+    {
+     "node": "ND_05_TOWN_JECHEON",
+     "action": "talk",
+     "who": "npc:farmer:물아랫논 보름 어멈",
+     "text": "남이가 눈 속에 돌아오지 않는다는 말을 듣는다.",
+     "scene_desc": "보름 어멈이 식은 팥죽 단지를 안고 있다.",
+     "dialogue": {
+      "bg": "ND_05_TOWN_JECHEON",
+      "cast": [
+       "hero",
+       "npc:farmer:물아랫논 보름 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:물아랫논 보름 어멈",
+        "role_type": "npc",
+        "text": "점말 굴에서 겨울 난다더니 열흘째 기척이 없어. 팥죽이 세 번 식었어.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:물아랫논 보름 어멈",
+        "role_type": "npc",
+        "text": "둑은 우리가 돌아가며 밟아. 그 말 해 주려던 참인데.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q26_turn"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:물아랫논 보름 어멈",
+        "role_type": "npc",
+        "text": "둑지기 품삯도 안 받아 갔어. 그럴 사람이 아닌데.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q26_keeper"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:물아랫논 보름 어멈",
+        "role_type": "npc",
+        "text": "그이한테 배운 대로 굴 앞에 귀를 대 볼까 했지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q26_ear"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:farmer:물아랫논 보름 어멈",
+        "role_type": "npc",
+        "text": "둑에 심은 풀이 눈 밑에서도 파랗다고 일러 주려 했는데.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q26_root"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "굴에 가 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "먹을 것은 얼마나 가지고 갔습니까?",
+         "eosa": "눈이 더 오기 전에 나서야 하오.",
+         "dosa": "팥죽은 내가 네 번째로 데우지 않게 하리다."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_SCENIC_JECHEONJEOMMALDONGGULGUSEOKGISEOKGI",
+     "action": "deliver",
+     "who": "npc:farmer:물아랫논 보름 어멈",
+     "text": "굴속을 밝힐 홰를 마련한다.",
+     "scene_desc": "굴 입구가 눈에 반쯤 묻혔다.",
+     "item": "item_torch",
+     "qty": 4,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "홰를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "오래 타는 것으로 샀습니다.",
+         "eosa": "내가 앞서겠소.",
+         "dosa": "굴속 박쥐들 놀라겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:물아랫논 보름 어멈",
+        "role_type": "npc",
+        "text": "남이! 살았으면 대답혀!",
+        "emotion": "determined"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_05_SCENIC_JECHEONJEOMMALDONGGULGUSEOKGISEOKGI",
+      "cast": [
+       "hero",
+       "npc:farmer:물아랫논 보름 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:물아랫논 보름 어멈",
+        "role_type": "npc",
+        "text": "속이 깊어. 홰 없이는 못 들어가.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_SCENIC_JECHEONJEOMMALDONGGULGUSEOKGISEOKGI",
+     "action": "talk",
+     "who": "npc:traveler:겨울엔 둑 일꾼 심마니 남이",
+     "text": "굴 안쪽에서 발을 삔 심마니를 찾는다.",
+     "scene_desc": "불빛에 납작한 돌 여러 개와 심마니의 마른 얼굴이 드러난다.",
+     "dialogue": {
+      "bg": "ND_05_SCENIC_JECHEONJEOMMALDONGGULGUSEOKGISEOKGI",
+      "cast": [
+       "hero",
+       "npc:traveler:겨울엔 둑 일꾼 심마니 남이"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:겨울엔 둑 일꾼 심마니 남이",
+        "role_type": "npc",
+        "text": "발목이 돌아갔어. 그 대신 이것 봐. 쥐어 보면 손에 착 붙어.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:겨울엔 둑 일꾼 심마니 남이",
+        "role_type": "npc",
+        "text": "아주 옛날에도 누가 여기서 겨울을 난 거야. 나처럼 손이 시렸겠지.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "먼저 발목부터 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "돌 팔 생각보다 죽부터 드시오.",
+         "eosa": "옛 자취라면 함부로 가져가선 안 되오.",
+         "dosa": "옛 손님이 두고 간 살림이구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_SCENIC_JECHEONJEOMMALDONGGULGUSEOKGISEOKGI",
+     "action": "battle",
+     "who": "enemy:en_bear",
+     "text": "불빛에 깬 곰이 굴 안쪽에서 나온다.",
+     "scene_desc": "천장에서 흙이 떨어지고 낮은 숨소리가 가까워진다.",
+     "waves": [
+      [
+       "en_wolf_black"
+      ],
+      [
+       "en_bear"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:traveler:겨울엔 둑 일꾼 심마니 남이",
+        "role_type": "npc",
+        "text": "겨울 곰이야. 입구 쪽을 터 줘!",
+        "emotion": "surprised"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:traveler:겨울엔 둑 일꾼 심마니 남이",
+        "role_type": "npc",
+        "text": "나갔어. 저놈도 내 코 고는 소리에 참 오래 참았지.",
+        "emotion": "humorous"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "좁은 데서 몰렸어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "죽 단지부터 치우고 다시.",
+         "eosa": "다친 사람을 안쪽에 두고 다시.",
+         "dosa": "곰도 잠 깨우면 성내는구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_SCENIC_JECHEONJEOMMALDONGGULGUSEOKGISEOKGI",
+     "action": "choice",
+     "who": "npc:traveler:겨울엔 둑 일꾼 심마니 남이",
+     "text": "굴속 옛 돌을 어찌할지 정한다.",
+     "scene_desc": "남이가 업히기 전에 돌 하나를 오래 쥐어 본다.",
+     "choices": [
+      {
+       "id": "leave",
+       "text": "제자리에 두고 굴 자리만 적어 관에 알린다",
+       "effects": {
+        "flag": [
+         "fl_q26_done",
+         "fl_q26_report"
+        ],
+        "reputation": 90,
+        "note": "아전은 반신반의하며 적었다. 남이는 돌 놓인 모양까지 일렀다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "keep",
+       "text": "남이가 굴지기가 되어 함께 지키게 한다",
+       "effects": {
+        "flag": [
+         "fl_q26_done",
+         "fl_q26_guard"
+        ],
+        "reputation": 90,
+        "note": "남이는 겨울마다 굴 입구에 솔가지를 쳐 두었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       }
+      },
+      {
+       "id": "show",
+       "text": "하나만 골라 서당에 맡겨 아이들이 쥐어 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_q26_done",
+         "fl_q26_school"
+        ],
+        "reputation": 85,
+        "note": "아이들은 돌을 쥐고 서로 제 손에 더 맞는다고 우겼다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 4〕 돌날의 깨진 결을 살펴 사람이 다듬은 것임을 적어 남긴다",
+       "effects": {
+        "flag": [
+         "fl_q26_done",
+         "fl_q26_edge"
+        ],
+        "reputation": 115,
+        "note": "한쪽 날만 고르게 떼어 낸 자국이었다. 적은 종이를 훈장이 세 번 읽었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 80
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 4
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_05_SCENIC_JECHEONJEOMMALDONGGULGUSEOKGISEOKGI",
+      "cast": [
+       "hero",
+       "npc:traveler:겨울엔 둑 일꾼 심마니 남이"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:겨울엔 둑 일꾼 심마니 남이",
+        "role_type": "npc",
+        "text": "이걸 들고 가면 누가 믿겠나. 두고 가면 누가 알겠나.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "마을 사람들이 남이를 업고 내려왔고 굴은 다시 눈에 묻혔다."
+   },
+   "codex": "제천 점말동굴에서는 아주 오래전 사람이 머문 자취로 보는 석기와 뼈가 나왔다.",
+   "reward": {
+    "item": "rec_her_n172",
+    "knowledge_xp": {
+     "sa": 40,
+     "nong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

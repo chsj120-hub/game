@@ -1,0 +1,345 @@
+{
+ "events": [
+  {
+   "id": "ev_her_int_namwon_pansori",
+   "name": "옥중가 한 대목",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_07",
+    "req_flag": "fl_m7b_1"
+   },
+   "stages": [
+    {
+     "node": "ND_07_CITY_NAMWONDOHOBU",
+     "action": "talk",
+     "who": "npc:elder:귀 어두운 고수 배 영감",
+     "text": "요천 가에서 늙은 고수에게 잃은 대목을 묻는다.",
+     "scene_desc": "강바람에 북 가죽이 운다. 영감이 귀에 손을 대고 눈을 감는다.",
+     "dialogue": {
+      "bg": "ND_07_CITY_NAMWONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:귀 어두운 고수 배 영감",
+       "npc:scholar:젊은 소리꾼 옥단"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:귀 어두운 고수 배 영감",
+        "role_type": "npc",
+        "text": "뭐? 뭣이라? …아, 쑥대머리 앞 말인가. 그건 내 각시가 하던 소리여. 죽은 뒤로 안 쳤어.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:젊은 소리꾼 옥단",
+        "role_type": "npc",
+        "text": "영감님이 안 주시면 그 소리는 여그서 끝나요.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:젊은 소리꾼 옥단",
+        "role_type": "npc",
+        "text": "북은 지고 와 주셨는디, 그 대목만은 안 치시겄다여.",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_m7b_teacher"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:scholar:젊은 소리꾼 옥단",
+        "role_type": "npc",
+        "text": "호방한테 산 말미도 얼마 안 남었어라.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m7b_days"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:scholar:젊은 소리꾼 옥단",
+        "role_type": "npc",
+        "text": "받아 적어 봉께 비는 것은 앞머리 하나여라.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m7b_words"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "힘드시겠지만 한 번만 쳐 주십시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "묵혀 둔 소리는 값이 오르지 않고 사라집니다.",
+         "eosa": "사람 둘의 앞날이 걸렸소.",
+         "dosa": "각시께서도 북채 놀린 영감님을 좋아하셨겠지요."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_NAMWONDOHOBU",
+     "action": "minigame",
+     "who": "npc:elder:귀 어두운 고수 배 영감",
+     "text": "영감의 북장단을 받아 대목의 박을 맞춘다.",
+     "scene_desc": "첫 북소리가 떨린다. 두 번째는 곧다.",
+     "minigame": "mg_jeonggan",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "박을 잘 짚어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 박도 흘리지 않겠습니다. 밑천이니까요.",
+         "eosa": "장단을 흐트러뜨리지 않겠소.",
+         "dosa": "얼씨구는 제가 자신 있소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:elder:귀 어두운 고수 배 영감",
+        "role_type": "npc",
+        "text": "…그려. 그 자리여. 각시가 거그서 숨을 쉬었어.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:귀 어두운 고수 배 영감",
+        "role_type": "npc",
+        "text": "엇박이여! 다시.",
+        "emotion": "angry"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_07_CITY_NAMWONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:귀 어두운 고수 배 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:귀 어두운 고수 배 영감",
+        "role_type": "npc",
+        "text": "소리는 저 아가 하고, 자네는 추임새 박을 잡아. 틀리면 나가 못 들어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_NAMWONDOHOBU",
+     "action": "battle",
+     "who": "enemy:en_bandit_red",
+     "text": "소리를 가로채려 영감의 사설첩을 빼앗으러 온 패를 쫓는다.",
+     "scene_desc": "남의 소리를 제 것이라 팔던 패거리가 강둑을 내려온다.",
+     "waves": [
+      [
+       "en_bandit",
+       "en_bandit"
+      ],
+      [
+       "en_bandit_red",
+       "en_bandit_veteran"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:elder:귀 어두운 고수 배 영감",
+        "role_type": "npc",
+        "text": "북은 건들지 마라, 이놈들!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:scholar:젊은 소리꾼 옥단",
+        "role_type": "npc",
+        "text": "책은 가져가 봐야 소용없어. 소리는 여그 있응께.",
+        "emotion": "determined"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "강둑에서 미끄러졌어. 윗길을 잡고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "북과 책부터 챙겨 다시.",
+         "eosa": "영감을 뒤로 모시고 다시 맞서겠소.",
+         "dosa": "저놈들 고함은 장단도 안 맞소. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_07_CITY_NAMWONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:scholar:젊은 소리꾼 옥단"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:젊은 소리꾼 옥단",
+        "role_type": "npc",
+        "text": "저 작자들, 지난 장에 영감님 대목을 팔던 패여라!",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_NAMWONDOHOBU",
+     "action": "choice",
+     "who": "npc:scholar:젊은 소리꾼 옥단",
+     "text": "잔치에서 대목을 어떻게 올릴지 정한다.",
+     "scene_desc": "광한루에 차일이 펴졌다. 옥단이 부채를 쥔다.",
+     "choices": [
+      {
+       "id": "name",
+       "text": "이름을 먼저 고하고 소리를 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_m7b_done",
+         "fl_m7b_name"
+        ],
+        "reputation": 65,
+        "note": "부사가 잔을 내려놓았다. 소리가 끝나도록 영감은 고개를 들지 않았다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "plain",
+       "text": "소리만 온전히 올리고, 이름은 사설첩 첫 장에 적는다",
+       "effects": {
+        "flag": [
+         "fl_m7b_done",
+         "fl_m7b_book"
+        ],
+        "reputation": 55,
+        "note": "어미의 기적 일은 더 나오지 않았다. 영감은 첫 장을 오래 만졌다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 3〕 더늠을 가르친 이를 밝히는 것이 소리의 법도임을 잔치 자리에서 아뢴다",
+       "effects": {
+        "flag": [
+         "fl_m7b_done",
+         "fl_m7b_line"
+        ],
+        "reputation": 80,
+        "note": "부사가 그 법도를 물어 적게 했다. 옥단은 관의 부름을 골라 갈 수 있게 되었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "ye": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 3
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "free",
+       "text": "어떻게 올릴지는 소리꾼이 정하게 한다",
+       "effects": {
+        "flag": [
+         "fl_m7b_done"
+        ],
+        "reputation": 50,
+        "note": "옥단은 아무 말 없이, 대목 끝에 한 번 더 숨을 쉬었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_07_CITY_NAMWONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:scholar:젊은 소리꾼 옥단",
+       "npc:elder:귀 어두운 고수 배 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:젊은 소리꾼 옥단",
+        "role_type": "npc",
+        "text": "영감님 각시 이름을 소리 앞에 올리고 싶은디, 사또 앞이라.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:귀 어두운 고수 배 영감",
+        "role_type": "npc",
+        "text": "뭐? …그런 거 안 해도 되야.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "그 대목은 북과 함께 묻혔다."
+   },
+   "codex": "판소리는 소리꾼이 고수의 북장단에 맞춰 긴 이야기를 부르는 소리다. 남원은 동편제의 고장으로 일컫는다.",
+   "reward": {
+    "item": "rec_her_int_namwon_pansori",
+    "knowledge_xp": {
+     "ye": 30
+    }
+   }
+  }
+ ],
+ "notes": []
+}

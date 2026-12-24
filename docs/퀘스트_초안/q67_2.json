@@ -1,0 +1,360 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n293",
+   "name": "성돌에 새긴 이름",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "req_flag": "fl_q67_1"
+   },
+   "stages": [
+    {
+     "node": "ND_13_TOWN_JUNGHWAGUNCHISO",
+     "action": "talk",
+     "who": "npc:farmer:부역 나온 개동 아범",
+     "text": "중화 고을에서 부역 나갈 짐을 싸는 농부를 만난다.",
+     "scene_desc": "괭이 자루에 주먹밥 보따리를 건다.",
+     "dialogue": {
+      "bg": "ND_13_TOWN_JUNGHWAGUNCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:부역 나온 개동 아범"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:부역 나온 개동 아범",
+        "role_type": "npc",
+        "text": "평양 바깥성 고치는 부역이오. 옛 성돌에 글자가 있다는데 무너진 데를 새 돌로 갈아 끼운답네다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:부역 나온 개동 아범",
+        "role_type": "npc",
+        "text": "떡쇠 가마가 옮겨 간 게 당신 말이 있었다디?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q67_report"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:부역 나온 개동 아범",
+        "role_type": "npc",
+        "text": "꽃무늬 기와 하나 샀디. 당신 생각이라며.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q67_copy"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:부역 나온 개동 아범",
+        "role_type": "npc",
+        "text": "오월이 새긴 눈 큰 기와, 우리 처마에 있소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q67_child"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:farmer:부역 나온 개동 아범",
+        "role_type": "npc",
+        "text": "옛 빛깔 기와를 되살렸다는 분이구만.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q67_fire"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함께 가서 옛 돌을 살펴봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "부역 품삯은 나옵니까?",
+         "eosa": "옛 글자는 함부로 버려선 안 되오.",
+         "dosa": "성도 늙으면 이를 갈아야지요."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "talk",
+     "who": "npc:farmer:부역 나온 개동 아범",
+     "text": "평양성 바깥성 무너진 자리에서 옛 성돌을 살핀다.",
+     "scene_desc": "이끼 낀 돌들이 비탈에 굴러 있다.",
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:farmer:부역 나온 개동 아범"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:부역 나온 개동 아범",
+        "role_type": "npc",
+        "text": "감독이 사흘 안에 메우랍네다. 옛 돌 고를 새가 없소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "글자 있는 돌부터 따로 모읍시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "감독에게 하루 품을 더 청해 봅시다.",
+         "eosa": "기록을 남기고 다시 쌓는 것이 옳소.",
+         "dosa": "돌한테 손 들라 해 봅시다."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "deliver",
+     "who": "npc:farmer:부역 나온 개동 아범",
+     "text": "부역꾼들의 새참 쌀을 마련한다.",
+     "scene_desc": "점심 솥이 비었다. 배가 차야 돌을 살핀다.",
+     "item": "food_rice_mal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "품삯 대신으로 셈해 두시오.",
+         "eosa": "먼저 먹고 합시다.",
+         "dosa": "밥심으로 천 년 돌을 듭시다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:부역 나온 개동 아범",
+        "role_type": "npc",
+        "text": "다들 모이라우!",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:farmer:부역 나온 개동 아범"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:부역 나온 개동 아범",
+        "role_type": "npc",
+        "text": "두 말이면 다들 반나절 더 붙어 있갔소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "minigame",
+     "who": "npc:farmer:부역 나온 개동 아범",
+     "text": "성돌의 글자를 먹으로 떠낸다.",
+     "scene_desc": "돌을 닦으니 획 몇 개가 보인다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "떠 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "획 하나도 지어내지 않겠소.",
+         "eosa": "보이는 대로만 읽겠소.",
+         "dosa": "돌이 입을 열 때까지 두드리리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "종이에 고을 이름과 벼슬, 그리고 일을 맡은 사람의 이름이 뜬다. 옛사람도 구간을 맡아 쌓고 제 이름을 새겼다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:부역 나온 개동 아범",
+        "role_type": "npc",
+        "text": "시꺼멓기만 하디. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:farmer:부역 나온 개동 아범"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:부역 나온 개동 아범",
+        "role_type": "npc",
+        "text": "나는 내 이름도 못 읽디. 당신이 읽어 주라.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "choice",
+     "who": "npc:farmer:부역 나온 개동 아범",
+     "text": "옛 이름돌과 새로 쌓는 구간을 어찌할지 정한다.",
+     "scene_desc": "감독의 북소리가 들린다.",
+     "choices": [
+      {
+       "id": "back",
+       "text": "글자 있는 돌은 보이는 자리에 다시 끼운다",
+       "effects": {
+        "flag": [
+         "fl_q67_done",
+         "fl_q67_reset"
+        ],
+        "reputation": 95,
+        "note": "옛 이름이 눈높이에 앉았다. 지나는 아이가 손가락으로 따라 그었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "ours",
+       "text": "새 돌 하나에 이번 부역꾼 마을 이름도 새기게 한다",
+       "effects": {
+        "flag": [
+         "fl_q67_done",
+         "fl_q67_names"
+        ],
+        "reputation": 95,
+        "note": "중화 사람들이 제 고을 이름 앞에서 오래 서 있었다. 옛 돌은 그 옆에 끼웠다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "keep",
+       "text": "옛 돌은 관아에 맡겨 두고 사흘 안에 새 돌로 메운다",
+       "effects": {
+        "flag": [
+         "fl_q67_done",
+         "fl_q67_store"
+        ],
+        "reputation": 90,
+        "note": "감독이 흡족해했다. 옛 돌은 곳간 처마 밑에 줄지어 누웠다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 새긴 고을 이름의 차례로 옛 구간을 가늠해 문서로 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q67_done",
+         "fl_q67_record"
+        ],
+        "reputation": 115,
+        "note": "감사가 문서를 읽고 말미를 열흘 주었다. 돌은 제자리를 찾았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 80
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:farmer:부역 나온 개동 아범"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:부역 나온 개동 아범",
+        "role_type": "npc",
+        "text": "우리가 쌓은 구간엔 누구 이름을 새기나.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "옛 돌은 새 돌 밑에 깔렸다."
+   },
+   "codex": "평양성에는 성을 쌓은 구간과 맡은 이를 새긴 돌이 남아 있다.",
+   "reward": {
+    "item": "rec_her_n293",
+    "knowledge_xp": {
+     "sa": 35,
+     "gong": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

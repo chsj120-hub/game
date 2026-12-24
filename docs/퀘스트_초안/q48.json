@@ -1,0 +1,326 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n153",
+   "name": "네 번째 고개",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_09",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_09_STATION_YUGOKYEOK",
+     "action": "talk",
+     "who": "npc:scholar:세 번 낙방한 달평 선비",
+     "text": "유곡역에서 한양 길을 두고 망설이는 선비를 만난다.",
+     "scene_desc": "선비가 짚신 세 켤레를 내려다본다.",
+     "dialogue": {
+      "bg": "ND_09_STATION_YUGOKYEOK",
+      "cast": [
+       "hero",
+       "npc:scholar:세 번 낙방한 달평 선비"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:세 번 낙방한 달평 선비",
+        "role_type": "npc",
+        "text": "죽령으로 가면 죽죽 미끄러진다 카고, 추풍령은 추풍낙엽이라 카고. 그래서 새재로 세 번 넘었심더. 세 번 다 떨어졌고.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:세 번 낙방한 달평 선비",
+        "role_type": "npc",
+        "text": "문경은 ‘기쁜 소식을 듣는다’는 뜻이라는데 내 귀는 먹었는갑소.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이번엔 고개까지 함께 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "세 번 노잣돈이면 논 한 마지기입니다.",
+         "eosa": "떨어진 것이 죄는 아니오.",
+         "dosa": "고개 탓을 하면 고개가 서럽겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_TOWN_MUNGYEONG",
+     "action": "talk",
+     "who": "npc:innkeeper:새재 주막 봉자 주모",
+     "text": "새재 아래 주막에서 선비를 아는 주모를 만난다.",
+     "scene_desc": "주모가 외상 금을 부지깽이로 벽에 긋는다.",
+     "dialogue": {
+      "bg": "ND_09_TOWN_MUNGYEONG",
+      "cast": [
+       "hero",
+       "npc:innkeeper:새재 주막 봉자 주모"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:새재 주막 봉자 주모",
+        "role_type": "npc",
+        "text": "저 양반 올 때마다 외상이 늘어. 올 때 ‘붙으면 갚지’, 갈 때 ‘다음에 갚지’.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:innkeeper:새재 주막 봉자 주모",
+        "role_type": "npc",
+        "text": "요새 고개에 범이 나온다꼬 혼자 못 넘긴다. 같이 가 주소.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "같이 넘겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "외상은 지금 얼마입니까?",
+         "eosa": "범이 나온다면 관에도 알려야 하오.",
+         "dosa": "범도 급제 소식은 기다려 줄까요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_TOWN_MUNGYEONG",
+     "action": "deliver",
+     "who": "npc:innkeeper:새재 주막 봉자 주모",
+     "text": "고개를 넘을 길양식을 주모에게 맡길 쌀을 마련한다.",
+     "scene_desc": "주모가 빈 쌀독을 뒤집어 보인다.",
+     "item": "food_rice_mal",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "외상에서 빼지는 마십시오.",
+         "eosa": "길손 몫까지 넉넉히 싸 주시오.",
+         "dosa": "주먹밥에 복을 좀 뭉쳐 주시오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:innkeeper:새재 주막 봉자 주모",
+        "role_type": "npc",
+        "text": "선비 몫은 큰 걸로 뭉친다. 빚은 빚이고.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_09_TOWN_MUNGYEONG",
+      "cast": [
+       "hero",
+       "npc:innkeeper:새재 주막 봉자 주모"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:새재 주막 봉자 주모",
+        "role_type": "npc",
+        "text": "쌀 서 말 대 주면 주먹밥은 내가 싼다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_TOWN_MUNGYEONG",
+     "action": "battle",
+     "who": "enemy:en_tiger",
+     "text": "관문 앞을 막은 범을 쫓는다.",
+     "scene_desc": "돌문 그늘에서 누런 등이 천천히 일어선다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf"
+      ],
+      [
+       "en_tiger"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:scholar:세 번 낙방한 달평 선비",
+        "role_type": "npc",
+        "text": "내 글공부 십 년에 범 앞에서 외울 건 천자문뿐이구마!",
+        "emotion": "surprised"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:scholar:세 번 낙방한 달평 선비",
+        "role_type": "npc",
+        "text": "갔심더! 내 평생 처음 물러서지 않았네.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "관문 밖으로 밀렸어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "주먹밥부터 챙기다 늦었소. 다시.",
+         "eosa": "선비를 뒤에 두고 다시.",
+         "dosa": "범이 시험관보다 무섭구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_TOWN_MUNGYEONG",
+     "action": "choice",
+     "who": "npc:scholar:세 번 낙방한 달평 선비",
+     "text": "관문 위에서 선비의 다음 길을 정한다.",
+     "scene_desc": "고개 바람이 선비의 갓끈을 흔든다. 아래로 주막 연기가 보인다.",
+     "choices": [
+      {
+       "id": "again",
+       "text": "네 번째로 넘게 하되 외상 갚을 날을 적어 두고 간다",
+       "effects": {
+        "flag": [
+         "fl_q48_done",
+         "fl_q48_fourth"
+        ],
+        "reputation": 95,
+        "note": "선비는 벽의 금 옆에 ‘가을’이라 쓰고 고개를 넘었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "teach",
+       "text": "주막에 눌러앉아 동네 아이들에게 글을 가르치게 한다",
+       "effects": {
+        "flag": [
+         "fl_q48_done",
+         "fl_q48_school"
+        ],
+        "reputation": 95,
+        "note": "주모는 글값으로 외상을 하나씩 지웠다. 선비는 한 번도 그만두자 하지 않았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "home",
+       "text": "집에 편지를 쓰고 고향으로 돌아가 다시 생각하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q48_done",
+         "fl_q48_home"
+        ],
+        "reputation": 90,
+        "note": "편지 첫 줄은 ‘범을 만났소’였다. 외상은 어머니가 보낸 베로 갚았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 배움의 끝이 급제 방에만 있지 않다는 옛 선비들의 말을 함께 짚는다",
+       "effects": {
+        "flag": [
+         "fl_q48_done",
+         "fl_q48_why"
+        ],
+        "reputation": 115,
+        "note": "선비는 밤새 생각하다가 ‘붙고 싶은 것은 맞다’ 하고 벽의 외상 금 옆에 갚을 날도 적었다. 이번에는 웃으며 넘었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 70
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_09_TOWN_MUNGYEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:세 번 낙방한 달평 선비"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:세 번 낙방한 달평 선비",
+        "role_type": "npc",
+        "text": "범 앞에서는 안 도망갔는데 방 앞에서는 와 이리 겁이 나는지.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "선비는 범 소문에 고개를 넘지 못하고 겨울을 주막에서 났다."
+   },
+   "codex": "문경새재는 영남에서 한양으로 가는 큰 고갯길이다. 세 곳의 관문이 있다.",
+   "reward": {
+    "item": "rec_her_n153",
+    "knowledge_xp": {
+     "sa": 25,
+     "yu": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,272 @@
+{
+ "events": [
+  {
+   "id": "ev_her_068",
+   "name": "턱 없는 낯",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_09",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_09_STATION_ANGIYEOK",
+     "action": "talk",
+     "who": "npc:innkeeper:안기참 주막 아지매",
+     "text": "안기참에서 별신굿 탈을 깎던 총각이 손을 놓았다는 말을 듣는다.",
+     "scene_desc": "간고등어 굽는 연기가 자욱하다.",
+     "dialogue": {
+      "bg": "ND_09_STATION_ANGIYEOK",
+      "cast": [
+       "hero",
+       "npc:innkeeper:안기참 주막 아지매"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:안기참 주막 아지매",
+        "role_type": "npc",
+        "text": "업동이가 탈을 깎다 말고 관아에 갔다 안 카나. 보름이 코앞인데 턱 없는 낯이 하나 남았다꼬.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "관아에는 무슨 일로 갔습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "품삯 문제입니까, 나무 문제입니까?",
+         "eosa": "잡혀간 것이오, 찾아간 것이오?",
+         "dosa": "낯에 턱이 없으면 말은 누가 하겠소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:innkeeper:안기참 주막 아지매",
+        "role_type": "npc",
+        "text": "깎던 오리나무가 관의 산에서 벤 기라 카데.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_CITY_ANDONGDAEDOHOBU",
+     "action": "talk",
+     "who": "npc:elder:마을 도감 류 노인",
+     "text": "안동 관아 앞에서 도감 노인에게 나무의 사정을 듣는다.",
+     "scene_desc": "노인이 지팡이로 땅에 탈 모양을 그린다.",
+     "dialogue": {
+      "bg": "ND_09_CITY_ANDONGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:마을 도감 류 노인",
+       "npc:farmer:탈 깎는 총각 업동"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:마을 도감 류 노인",
+        "role_type": "npc",
+        "text": "별신굿 탈 나무는 예부터 동네 뒷산에서 빌었니더. 올해 그 산이 금산이 됐다 카이.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:탈 깎는 총각 업동",
+        "role_type": "npc",
+        "text": "지는 몰랐심더. 아부지도 그 산에서 깎았니더.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "모르고 한 일과 알고 한 일은 다릅니다. 사정을 아뢰지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "나무 값을 치르면 풀릴 일인지부터 알아봅시다.",
+         "eosa": "금산 지정이 언제였는지 확인하겠소.",
+         "dosa": "나무는 금령이 내린 줄 알고 자랐겠소?"
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_CITY_ANDONGDAEDOHOBU",
+     "action": "battle",
+     "who": "enemy:en_boar_herd",
+     "text": "그루터기를 확인하러 오른 뒷산에서 짐승 떼를 물리친다.",
+     "scene_desc": "해가 짧다. 잘린 오리나무 둘레에 발자국이 어지럽다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf"
+      ],
+      [
+       "en_boar_herd"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:elder:마을 도감 류 노인",
+        "role_type": "npc",
+        "text": "지팡이 맛을 봐야 알겠나!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:elder:마을 도감 류 노인",
+        "role_type": "npc",
+        "text": "…그루터기가 바짝 말랐구마. 벤 지 오래됐니더.",
+        "emotion": "serious"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "비탈에서 밀렸어. 나무를 등지고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "늙은이까지 다치면 셈이 안 맞지. 다시.",
+         "eosa": "도감 어른을 뒤에 모시고 다시 맞서겠소.",
+         "dosa": "산 임자들이 통행세를 받는구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_09_CITY_ANDONGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:마을 도감 류 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:마을 도감 류 노인",
+        "role_type": "npc",
+        "text": "그루터기만 보고 내려가자 캤더만.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_CITY_ANDONGDAEDOHOBU",
+     "action": "choice",
+     "who": "npc:elder:마을 도감 류 노인",
+     "text": "총각을 풀어낼 방도를 정한다.",
+     "scene_desc": "형리가 문서를 들고 나온다.",
+     "choices": [
+      {
+       "id": "plead",
+       "text": "마을 사람들의 연명 소지를 받아 올린다",
+       "effects": {
+        "flag": [
+         "fl_m9b_1",
+         "fl_m9b_plead"
+        ],
+        "reputation": 30,
+        "note": "손도장 마흔이 모였다. 총각은 저녁에 풀려났다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "fine",
+       "text": "벌금을 대신 치르고 데려온다",
+       "effects": {
+        "flag": [
+         "fl_m9b_1",
+         "fl_m9b_fine"
+        ],
+        "reputation": 30,
+        "note": "업동이 갚겠다고 세 번 말했다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "date",
+       "text": "〔사 지식 2 또는 어사〕 금산을 정한 날보다 나무를 먼저 벤 것을 밝힌다",
+       "effects": {
+        "flag": [
+         "fl_m9b_1",
+         "fl_m9b_date"
+        ],
+        "reputation": 50,
+        "note": "그루터기의 마른 빛이 증좌가 되었다. 형리가 문서를 도로 말았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sa": 30
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "class": [
+           "eosa"
+          ]
+         },
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_09_CITY_ANDONGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:마을 도감 류 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:마을 도감 류 노인",
+        "role_type": "npc",
+        "text": "굿을 못 하모 마을에 탈이 난다꼬들 믿니더.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "업동은 옥에서 보름을 났고 굿은 미뤄졌다."
+   },
+   "codex": "안동은 하회마을과 도산서원이 있는 영남의 큰 고을이다.",
+   "reward": {
+    "item": "rec_her_068",
+    "knowledge_xp": {
+     "yu": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

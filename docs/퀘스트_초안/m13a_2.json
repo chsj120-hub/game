@@ -1,0 +1,341 @@
+{
+ "events": [
+  {
+   "id": "ev_her_087",
+   "name": "절 아래 굿판",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "req_flag": "fl_m13a_1"
+   },
+   "stages": [
+    {
+     "node": "ND_13_TEMPLE_YEONGMYEONGSA",
+     "action": "talk",
+     "who": "npc:monk:영명사 주지 도안",
+     "text": "영명사 아래 강가에 차린 굿판을 살핀다.",
+     "scene_desc": "부벽루 아래 차일이 쳐졌다. 박수가 방울을 흔들며 눈을 뒤집는다.",
+     "dialogue": {
+      "bg": "ND_13_TEMPLE_YEONGMYEONGSA",
+      "cast": [
+       "hero",
+       "npc:merchant:가짜 박수 팔득이",
+       "npc:monk:영명사 주지 도안",
+       "npc:scholar:서도 소리꾼 계월",
+       "npc:elder:딸 잃은 평양 노파"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:가짜 박수 팔득이",
+        "role_type": "npc",
+        "text": "어마이… 어마이, 나 왔수다. 춥수다…",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:영명사 주지 도안",
+        "role_type": "npc",
+        "text": "절 마당 앞에서 저 짓이라니. 내 눈에는 눈물보다 손이 먼저 보이오.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:서도 소리꾼 계월",
+        "role_type": "npc",
+        "text": "어디 해 보라. 내 소리로 먼저 받아 주갔어.",
+        "emotion": "determined",
+        "req": {
+         "flag": "fl_m13a_front"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:elder:딸 잃은 평양 노파",
+        "role_type": "npc",
+        "text": "알구 왔수다. 그래도 끝까지 들어 보갔어.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m13a_soft"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:scholar:서도 소리꾼 계월",
+        "role_type": "npc",
+        "text": "보라, 어제 내가 틀려 준 대로 틀리누만.",
+        "emotion": "humorous",
+        "req": {
+         "flag": "fl_m13a_trap"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 넋두리, 어디서 배운 것인지 말해 보시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "방울값은 치를 테니 장부부터 봅시다.",
+         "eosa": "멈추시오. 따져 물을 것이 있소.",
+         "dosa": "따님이 사투리를 누구한테 배워 오셨소?"
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TEMPLE_YEONGMYEONGSA",
+     "action": "battle",
+     "who": "enemy:en_city_pickpocket_boss",
+     "text": "들통난 박수의 패거리가 돈궤를 지고 달아나려 한다.",
+     "scene_desc": "방울이 땅에 떨어진다. 구경꾼 틈에서 사내들이 일어선다.",
+     "waves": [
+      [
+       "en_city_pickpocket",
+       "en_city_pickpocket_swift"
+      ],
+      [
+       "en_city_pickpocket_boss",
+       "en_bandit"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:monk:영명사 주지 도안",
+        "role_type": "npc",
+        "text": "강 쪽을 막으시오! 배를 대 놓았소!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:merchant:가짜 박수 팔득이",
+        "role_type": "npc",
+        "text": "…나도 굶어서 배운 재주야.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "절벽 길에서 밀렸어. 위쪽을 잡고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "돈궤를 먼저 붙들어야 해. 다시.",
+         "eosa": "노인을 절 안으로 모시고 다시 맞서겠소.",
+         "dosa": "귀신 부르던 이가 산 사람을 부르는구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_TEMPLE_YEONGMYEONGSA",
+      "cast": [
+       "hero",
+       "npc:merchant:가짜 박수 팔득이"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:가짜 박수 팔득이",
+        "role_type": "npc",
+        "text": "에이, 다 된 밥에!",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TEMPLE_YEONGMYEONGSA",
+     "action": "minigame",
+     "who": "npc:monk:영명사 주지 도안",
+     "text": "범종을 쳐 흩어지는 사람들을 진정시키고 뱃길을 알린다.",
+     "scene_desc": "사람들이 놀라 강 쪽으로 몰린다.",
+     "minigame": "mg_bell",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "고르게 쳐 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "급할수록 박자를 지키지요.",
+         "eosa": "알림의 종이니 바르게 치겠소.",
+         "dosa": "산 사람 혼 빠지지 않게 치겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:elder:딸 잃은 평양 노파",
+        "role_type": "npc",
+        "text": "…종소리 들으니 정신이 드누만.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:영명사 주지 도안",
+        "role_type": "npc",
+        "text": "너무 잦소. 사람들이 더 놀라오.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_TEMPLE_YEONGMYEONGSA",
+      "cast": [
+       "hero",
+       "npc:monk:영명사 주지 도안"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:영명사 주지 도안",
+        "role_type": "npc",
+        "text": "종을 고르게 치면 사람 걸음도 고르게 되오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TEMPLE_YEONGMYEONGSA",
+     "action": "choice",
+     "who": "npc:elder:딸 잃은 평양 노파",
+     "text": "붙잡힌 박수와 노파의 마음을 어찌할지 정한다.",
+     "scene_desc": "팔득이 젖은 땅에 무릎을 꿇었다. 노파가 방울을 주워 든다.",
+     "choices": [
+      {
+       "id": "real",
+       "text": "계월에게 딸을 위한 진짜 소리를 한 자리 청한다",
+       "effects": {
+        "flag": [
+         "fl_m13a_done",
+         "fl_m13a_song"
+        ],
+        "reputation": 65,
+        "note": "이번에는 아무도 죽은 이의 흉내를 내지 않았다. 노파가 오래 울고 밥을 먹었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       }
+      },
+      {
+       "id": "law",
+       "text": "팔득을 관아에 넘기고 돈을 돌려받게 한다",
+       "effects": {
+        "flag": [
+         "fl_m13a_done",
+         "fl_m13a_law"
+        ],
+        "reputation": 55,
+        "note": "논 값의 절반이 돌아왔다. 나머지는 벌써 술값이었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "work",
+       "text": "팔득을 계월 밑에서 북을 메며 빚을 갚게 한다",
+       "effects": {
+        "flag": [
+         "fl_m13a_done",
+         "fl_m13a_drum"
+        ],
+        "reputation": 55,
+        "note": "팔득은 남의 소리를 외우던 귀로 장단을 배웠다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 3〕 떠난 이를 보내는 법을 주지와 함께 일러 노파가 스스로 작별하게 한다",
+       "effects": {
+        "flag": [
+         "fl_m13a_done",
+         "fl_m13a_farewell"
+        ],
+        "reputation": 80,
+        "note": "노파는 강에 등 하나를 띄우고 ‘춥지 말라’ 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "bul": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 3
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_13_TEMPLE_YEONGMYEONGSA",
+      "cast": [
+       "hero",
+       "npc:elder:딸 잃은 평양 노파"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:딸 잃은 평양 노파",
+        "role_type": "npc",
+        "text": "가짜인 줄 알아도 그 ‘춥수다’ 소리가 귀에 남아.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "박수는 다른 고을에서 같은 넋두리를 하고 다녔다."
+   },
+   "codex": "영명사는 평양 모란봉 아래 대동강을 굽어보던 절로, 부벽루가 곁에 있다.",
+   "reward": {
+    "item": "rec_her_087",
+    "knowledge_xp": {
+     "bul": 20,
+     "ye": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

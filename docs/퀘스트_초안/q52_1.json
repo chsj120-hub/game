@@ -1,0 +1,395 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n065",
+   "name": "거북아 다음 줄",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "req_flag": "fl_gsn1_3"
+   },
+   "stages": [
+    {
+     "node": "ND_10_STATION_HWANGSANYEOK",
+     "action": "talk",
+     "who": "npc:child_girl:거북 노래 하는 수련",
+     "text": "황산역에서 같은 노래를 되풀이하는 아이를 만난다.",
+     "scene_desc": "아이가 돌멩이 거북을 손바닥에 올려놓고 노래한다.",
+     "dialogue": {
+      "bg": "ND_10_STATION_HWANGSANYEOK",
+      "cast": [
+       "hero",
+       "npc:child_girl:거북 노래 하는 수련"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "거북아 거북아 머리를 내어라… 그다음이 뭐라예? 할매가 가시고 나서 아무도 몰라예.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "고령 고분에 순찰 세웠다는 그 어른 맞지예? 역참 아재들이 다 압니더.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_gsn1_end_gwana"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "끌려간 일꾼들 집에 보내 준 어른이라 카데예. 우리 동네 아재도 왔심더.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_gsn1_end_trade"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "금관 꽃을 손으로 바로 세웠다는 분이지예? 손 좀 보여 주이소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_gsn1_end_gong"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "고분에 물길 내 준 어른이라면서예. 거북이도 물길은 좋아할 낍니더.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_gsn1_end_nong"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "옛 무덤을 향불로 재웠다 카던데, 거북이도 깨울 수 있어예?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_gsn1_end_seon"
+        },
+        "line_id": "ln_06"
+       },
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "금관을 안고 새벽길을 걸은 분이라 카데예. 나는 거북이를 안고 왔심더.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_gsn1_end_quiet"
+        },
+        "line_id": "ln_07"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "다음 줄을 아는 이를 함께 찾자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "노래 한 줄에 엿 몇 가락이면 되겠느냐?",
+         "eosa": "옛 노래는 적힌 데가 있을 것이다.",
+         "dosa": "거북이도 귀가 있으니 물어보자."
+        },
+        "line_id": "ln_08"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_SCENIC_GIMHAEGUJIBONGSUROWANGREUNGBI",
+     "action": "talk",
+     "who": "npc:elder:능 참봉 기태 영감",
+     "text": "구지봉에서 비를 돌보는 참봉을 만난다.",
+     "scene_desc": "솔숲 사이 거북 모양 바위와 비가 서 있다.",
+     "dialogue": {
+      "bg": "ND_10_SCENIC_GIMHAEGUJIBONGSUROWANGREUNGBI",
+      "cast": [
+       "hero",
+       "npc:elder:능 참봉 기태 영감",
+       "npc:child_girl:거북 노래 하는 수련"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:능 참봉 기태 영감",
+        "role_type": "npc",
+        "text": "옛날 여기서 사람들이 흙을 파며 그 노래를 불렀더니 알이 내려왔다 전하지.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:능 참봉 기태 영감",
+        "role_type": "npc",
+        "text": "뒷줄은 내놓지 않으면 구워 먹겠다는 말이오. 임금 맞는 노래치고 고약하지.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "거북이를 구워 먹어예? 안 됩니더!",
+        "emotion": "surprised",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 줄을 글로 받아 적겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "거북 고기 값은 묻지 않겠습니다.",
+         "eosa": "옛 글을 그대로 전하는 것이 도리요.",
+         "dosa": "거북이가 들었으면 목을 넣었겠소."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_SCENIC_GIMHAEGUJIBONGSUROWANGREUNGBI",
+     "action": "deliver",
+     "who": "npc:elder:능 참봉 기태 영감",
+     "text": "비 곁에 노래를 써 붙일 감을 마련한다.",
+     "scene_desc": "비바람에 먼젓번 종이가 다 해졌다.",
+     "item": "mat_oil_paper",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "기름종이를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두꺼운 것으로 샀습니다.",
+         "eosa": "바위에는 붙이지 말고 곁에 세웁시다.",
+         "dosa": "거북이 우산이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "내가 붙일 거라예!",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_SCENIC_GIMHAEGUJIBONGSUROWANGREUNGBI",
+      "cast": [
+       "hero",
+       "npc:elder:능 참봉 기태 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:능 참봉 기태 영감",
+        "role_type": "npc",
+        "text": "비 맞아도 견딜 기름종이 두 장이면 되겠소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_SCENIC_GIMHAEGUJIBONGSUROWANGREUNGBI",
+     "action": "minigame",
+     "who": "npc:child_girl:거북 노래 하는 수련",
+     "text": "아이와 함께 노랫말을 언문으로 맞춰 적는다.",
+     "scene_desc": "아이가 소리 나는 대로 먼저 부른다.",
+     "minigame": "mg_hangul_jamo",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한 자씩 맞춰 보자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "획 하나 아끼지 않겠다.",
+         "eosa": "들은 대로 바르게 적자.",
+         "dosa": "거북 등에 글자를 올려 보자."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "넉 줄이 종이에 선다. 아이가 손가락으로 짚어 가며 처음부터 끝까지 부른다. 바위 곁의 새가 날아간다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "글자가 넘어졌어예. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_SCENIC_GIMHAEGUJIBONGSUROWANGREUNGBI",
+      "cast": [
+       "hero",
+       "npc:child_girl:거북 노래 하는 수련"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "거, 북, 아. 이거부터 만들어 보이소.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_SCENIC_GIMHAEGUJIBONGSUROWANGREUNGBI",
+     "action": "choice",
+     "who": "npc:elder:능 참봉 기태 영감",
+     "text": "이 노래를 어떻게 이어 부를지 정한다.",
+     "scene_desc": "아이가 마지막 줄에서 입을 다문다.",
+     "choices": [
+      {
+       "id": "as",
+       "text": "옛말 그대로 두고 왜 그리 불렀는지 함께 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q52_1",
+         "fl_q52_old"
+        ],
+        "reputation": 95,
+        "note": "아이는 거북이에게 먼저 ‘옛날 말이야’ 하고 나서 불렀다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "new",
+       "text": "아이가 제 끝줄을 하나 더 지어 붙이게 한다",
+       "effects": {
+        "flag": [
+         "fl_q52_1",
+         "fl_q52_new"
+        ],
+        "reputation": 95,
+        "note": "덧붙인 줄은 ‘안 먹을게 나와라’였다. 참봉이 끝까지 못 참고 웃었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "all",
+       "text": "마을 아이들을 불러 흙을 밟으며 다 같이 부르게 한다",
+       "effects": {
+        "flag": [
+         "fl_q52_1",
+         "fl_q52_round"
+        ],
+        "reputation": 90,
+        "note": "어른들까지 나와 흙을 밟았다. 아무것도 내려오지 않았지만 해가 졌다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 3〕 흙을 밟는 박자를 살려 노래와 걸음이 맞게 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q52_1",
+         "fl_q52_step"
+        ],
+        "reputation": 115,
+        "note": "세 걸음에 한 마디가 맞았다. 아이가 걸으며 끝까지 외웠다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 70
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 3
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_SCENIC_GIMHAEGUJIBONGSUROWANGREUNGBI",
+      "cast": [
+       "hero",
+       "npc:child_girl:거북 노래 하는 수련"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:거북 노래 하는 수련",
+        "role_type": "npc",
+        "text": "구워 먹는다는 말은 거북이한테 미안해예.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "아이는 첫 줄만 부르다 여름을 났다."
+   },
+   "codex": "김해 구지봉은 가락국 수로왕이 내려왔다는 이야기가 서린 봉우리다. 구지가가 함께 전한다.",
+   "reward": {
+    "item": "rec_her_n065",
+    "knowledge_xp": {
+     "ye": 25,
+     "sa": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,129 @@
+{
+ "events": [
+  {
+   "id": "ev_her_220",
+   "name": "올라오지 않는 소금",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+     "action": "talk",
+     "who": "npc:merchant:무산 대장장이 팽 씨",
+     "text": "무산 대장간에서 숯이 끊기고 소금도 끊겼다는 말을 듣는다.",
+     "scene_desc": "풀무가 식었다. 대장장이가 빈 숯 섬을 걷어찬다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+      "cast": [
+       "hero",
+       "npc:merchant:무산 대장장이 팽 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:무산 대장장이 팽 씨",
+        "role_type": "npc",
+        "text": "부령 숯이 안 올라오니 쇠를 못 달구지. 숯쟁이는 소금이 안 와서 골이 났다더꼬마.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "소금과 숯이 맞바꾸는 사이입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한쪽이 끊기면 다른 쪽도 끊기는 장사군요.",
+         "eosa": "어느 쪽이 먼저 약속을 어겼소?",
+         "dosa": "쇠도 간이 안 맞으면 못 먹겠구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:무산 대장장이 팽 씨",
+        "role_type": "npc",
+        "text": "부령 장승 밑 숯막 덕보 아바이한테 물어보오.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_BURYEONG",
+     "action": "talk",
+     "who": "npc:farmer:부령 숯막 덕보 아바이",
+     "text": "부령 장승 곁 숯막에서 숯쟁이의 말을 듣는다.",
+     "scene_desc": "숯 섬이 비를 맞을세라 거적을 덮어 쌓아 두었다.",
+     "effects": {
+      "flag": [
+       "fl_m16a_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sang": 15
+      },
+      "give": {
+       "gift_misori": 1
+      },
+      "note": "숯쟁이의 말을 청진포 소금가마에 직접 확인하기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_BURYEONG",
+      "cast": [
+       "hero",
+       "npc:farmer:부령 숯막 덕보 아바이"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:부령 숯막 덕보 아바이",
+        "role_type": "npc",
+        "text": "거간 말이, 포구에서 이제 숯 석 섬에 소금 한 말이라 합데. 작년엔 한 섬에 한 말이었소.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "포구 사람에게서 직접 들으신 말입니까?",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "값을 올린 쪽의 얼굴을 보셨습니까, 전한 말만 들으셨습니까?",
+         "eosa": "그 말을 전한 이가 누구요? 당사자에게 확인했소?",
+         "dosa": "말은 고개를 넘으면 살이 찌는 법이오. 누가 업고 왔소?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:부령 숯막 덕보 아바이",
+        "role_type": "npc",
+        "text": "거간이 전했지비. 고개가 험해 우리는 안 내려가오.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "숯은 숯막에서 눅었고 대장간은 겨우내 식어 있었다."
+   },
+   "codex": "함경도 산골은 숯과 나무를, 바닷가는 소금과 생선을 내어 서로 바꾸어 살았다.",
+   "reward": {
+    "item": "rec_her_220",
+    "knowledge_xp": {
+     "sang": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

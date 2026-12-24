@@ -1,0 +1,347 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n012",
+   "name": "나란히 마른 두 장",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "req_flag": "fl_m17c_1"
+   },
+   "stages": [
+    {
+     "node": "ND_17_SHRINE_SAMSEONGHYEOL",
+     "action": "talk",
+     "who": "npc:elder:토박이 사당지기 양 하르방",
+     "text": "삼성혈에 고한 뒤 오현단에 올릴 판을 준비한다.",
+     "scene_desc": "세 구멍 둘레에 새벽안개가 깔렸다. 하르방이 술 한 잔을 붓는다.",
+     "dialogue": {
+      "bg": "ND_17_SHRINE_SAMSEONGHYEOL",
+      "cast": [
+       "hero",
+       "npc:elder:토박이 사당지기 양 하르방",
+       "npc:scholar:유배객의 손자 송 도령",
+       "npc:scholar:제주목 책방 현 서리"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:토박이 사당지기 양 하르방",
+        "role_type": "npc",
+        "text": "여기 먼저 아뢰어야 판에 칼을 대주.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:유배객의 손자 송 도령",
+        "role_type": "npc",
+        "text": "…유학하는 사람이 이런 데 절하긴 처음이오.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:토박이 사당지기 양 하르방",
+        "role_type": "npc",
+        "text": "새 나무 구한 손님 덕에 옛 판이 살았수다.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_m17c_wood"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:scholar:유배객의 손자 송 도령",
+        "role_type": "npc",
+        "text": "앞뒤로 새기면 서로 등을 대는 셈이구려.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_m17c_back"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:scholar:제주목 책방 현 서리",
+        "role_type": "npc",
+        "text": "보류라 적은 문서, 목사께서도 보셨수다.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m17c_record"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "섬의 어른께 먼저, 뭍의 어른께 다음으로 아뢰지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "순서를 지키면 뒤탈이 없습니다.",
+         "eosa": "예에 어긋남이 없게 함께 올립시다.",
+         "dosa": "어른들끼리는 벌써 술잔을 나누고 계실 게요."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "battle",
+     "who": "enemy:en_dokkaebi",
+     "text": "판 새기는 밤, 먹 냄새에 도깨비들이 몰려와 끌과 판을 헤집는다.",
+     "scene_desc": "각수의 등불이 저절로 춤춘다.",
+     "waves": [
+      [
+       "en_jeju_dochaebi",
+       "en_jeju_dochaebi_blue"
+      ],
+      [
+       "en_dokkaebi",
+       "en_jeju_dochaebi"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:scholar:유배객의 손자 송 도령",
+        "role_type": "npc",
+        "text": "판은 내가 안겠소! 뒤를 봐 주시오!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:elder:토박이 사당지기 양 하르방",
+        "role_type": "npc",
+        "text": "…도령 제법이우다.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "등불이 꺼져 놓쳤어. 불을 지키고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "판이 상하면 닷새가 날아가. 다시.",
+         "eosa": "각수를 먼저 물리고 다시 맞서겠소.",
+         "dosa": "글을 배우고 싶거든 줄을 서시게. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:elder:토박이 사당지기 양 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:토박이 사당지기 양 하르방",
+        "role_type": "npc",
+        "text": "이것들이 글도 모르멍 판을 탐햄져!",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "minigame",
+     "who": "npc:elder:토박이 사당지기 양 하르방",
+     "text": "완성한 판에 먹을 올려 첫 장을 떠낸다.",
+     "scene_desc": "해가 뜬다. 종이가 판 위에 눕는다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "고르게 두드려 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "첫 장이 본보기니 공들이지요.",
+         "eosa": "한 획도 빠지지 않게 뜨겠소.",
+         "dosa": "먹아, 골고루 앉거라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:scholar:유배객의 손자 송 도령",
+        "role_type": "npc",
+        "text": "글자가 다 살았소!",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:토박이 사당지기 양 하르방",
+        "role_type": "npc",
+        "text": "얼룩졌수다. 다시 뜹주.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:유배객의 손자 송 도령"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:유배객의 손자 송 도령",
+        "role_type": "npc",
+        "text": "고르게 두드려 주시오. 첫 장은 두 어른께 올릴 것이오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "choice",
+     "who": "npc:scholar:유배객의 손자 송 도령",
+     "text": "떠낸 첫 장을 어디에 둘지 정한다.",
+     "scene_desc": "두 장의 종이가 나란히 마른다.",
+     "choices": [
+      {
+       "id": "kids",
+       "text": "한 벌을 더 떠서 마을 서당에 건다",
+       "effects": {
+        "flag": [
+         "fl_m17c_done",
+         "fl_m17c_school"
+        ],
+        "reputation": 65,
+        "note": "아이들이 세 신인과 유배 선비 이야기를 같은 벽에서 읽었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "two",
+       "text": "약속대로 두 곳에 나눠 모신다",
+       "effects": {
+        "flag": [
+         "fl_m17c_done",
+         "fl_m17c_two"
+        ],
+        "reputation": 55,
+        "note": "오현단 제삿날에 하르방이 귤을 들고 왔다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 선비의 도리는 머문 땅의 내력을 함께 적는 것이라 하여, 도령에게 발문을 쓰게 한다",
+       "effects": {
+        "flag": [
+         "fl_m17c_done",
+         "fl_m17c_preface"
+        ],
+        "reputation": 80,
+        "note": "발문 첫 줄은 ‘이 섬이 조부를 먹였다’였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "own",
+       "text": "남은 일은 두 사람에게 맡긴다",
+       "effects": {
+        "flag": [
+         "fl_m17c_done"
+        ],
+        "reputation": 45,
+        "note": "둘은 귤 하나를 반으로 나누며 다음 일을 다퉜다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:유배객의 손자 송 도령",
+       "npc:elder:토박이 사당지기 양 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:유배객의 손자 송 도령",
+        "role_type": "npc",
+        "text": "오현단에 걸 것과 삼성혈에 올릴 것, 한 벌씩이오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:토박이 사당지기 양 하르방",
+        "role_type": "npc",
+        "text": "아이들 볼 것은 누게 챙길 거꽈?",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "판은 좀이 슬어 읽을 수 없게 되었다."
+   },
+   "codex": "오현단은 제주에 유배되거나 부임했던 다섯 선비를 기리는 제단이다.",
+   "reward": {
+    "item": "eq_her_n012",
+    "knowledge_xp": {
+     "yu": 20,
+     "sa": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,277 @@
+{
+ "events": [
+  {
+   "id": "ev_her_085",
+   "name": "물살이 자는 때",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_12",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_12_TOWN_JANGYEON",
+     "action": "talk",
+     "who": "npc:fisher:약 기다리는 섬 아낙 몽금네",
+     "text": "장연에서 섬으로 약을 보내야 한다는 여인을 만난다.",
+     "scene_desc": "여인이 약첩을 저고리 속에 품고 있다.",
+     "dialogue": {
+      "bg": "ND_12_TOWN_JANGYEON",
+      "cast": [
+       "hero",
+       "npc:fisher:약 기다리는 섬 아낙 몽금네"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:약 기다리는 섬 아낙 몽금네",
+        "role_type": "npc",
+        "text": "아이가 열이 사흘이야요. 배는 만호 나리가 다 묶었고.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "왜 배를 묶었다고 합니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "뱃삯은 있습니다만 배가 없군요.",
+         "eosa": "영을 어기지 않고 갈 길을 찾아야 하오.",
+         "dosa": "바다가 약 사정을 모르는구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:약 기다리는 섬 아낙 몽금네",
+        "role_type": "npc",
+        "text": "지난달에 배가 하나 뒤집혔어. 그 뒤로는 해 지면 못 나가.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_FORT_JANGSANGOTJINBO",
+     "action": "talk",
+     "who": "npc:soldier:진보 만호 편 씨",
+     "text": "장산곶 진보에서 만호와 늙은 사공의 말을 듣는다.",
+     "scene_desc": "곶 끝에 흰 물이 뒤집힌다. 만호가 팔짱을 낀 채 섰다.",
+     "dialogue": {
+      "bg": "ND_12_FORT_JANGSANGOTJINBO",
+      "cast": [
+       "hero",
+       "npc:soldier:진보 만호 편 씨",
+       "npc:fisher:물길 늙은이 방 사공"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:진보 만호 편 씨",
+        "role_type": "npc",
+        "text": "밤 물에 또 사람을 잃을 순 없네.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:물길 늙은이 방 사공",
+        "role_type": "npc",
+        "text": "저 물도 하루 몇 번은 자오. 그때를 아는 게 일이지.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 잠드는 때가 오늘은 언제입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "사흘 열이면 내일까지 기다리는 값이 큽니다.",
+         "eosa": "때를 확실히 하면 영을 풀어 주시겠소?",
+         "dosa": "물도 낮잠을 자는 줄은 몰랐소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_FORT_JANGSANGOTJINBO",
+     "action": "minigame",
+     "who": "npc:fisher:물길 늙은이 방 사공",
+     "text": "별자리를 짚어 물이 자는 시각을 가늠한다.",
+     "scene_desc": "해가 떨어지고 별이 돋는다.",
+     "minigame": "mg_chilseong",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "별을 따라가 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "별값은 공짜니 두 번 세겠습니다.",
+         "eosa": "틀림없이 짚겠소.",
+         "dosa": "북두 어른, 오늘은 일찍 좀 돌아 주시오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:fisher:물길 늙은이 방 사공",
+        "role_type": "npc",
+        "text": "맞네. 자시 전이야. 한 식경은 눕겠어.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:물길 늙은이 방 사공",
+        "role_type": "npc",
+        "text": "그 별이 아니야. 다시 보게.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_12_FORT_JANGSANGOTJINBO",
+      "cast": [
+       "hero",
+       "npc:fisher:물길 늙은이 방 사공"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:물길 늙은이 방 사공",
+        "role_type": "npc",
+        "text": "국자 자루가 저 바위 위에 걸리면 물이 눕소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_FORT_JANGSANGOTJINBO",
+     "action": "choice",
+     "who": "npc:soldier:진보 만호 편 씨",
+     "text": "배를 낼지, 낸다면 어떻게 낼지 정한다.",
+     "scene_desc": "만호의 손이 밧줄 매듭 위에서 멈춘다.",
+     "choices": [
+      {
+       "id": "go",
+       "text": "사공과 함께 물이 자는 틈에 건너간다",
+       "effects": {
+        "flag": [
+         "fl_u13_done",
+         "fl_u13_cross"
+        ],
+        "reputation": 65,
+        "note": "뱃전에 물이 한 번 넘었다. 새벽에 섬에서 연기가 올랐다. 아이가 죽을 먹었다는 신호였다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "wait",
+       "text": "약 달이는 법을 연에 적어 먼저 띄우고, 날이 밝으면 건넌다",
+       "effects": {
+        "flag": [
+         "fl_u13_done",
+         "fl_u13_kite"
+        ],
+        "reputation": 55,
+        "note": "섬의 할미가 연을 주워 쑥을 달였다. 아침 배가 닿았을 때 열은 한풀 꺾여 있었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 2〕 서두르는 마음을 가라앉히고 물 기척을 들어 돌아올 물때까지 가늠한다",
+       "effects": {
+        "flag": [
+         "fl_u13_done",
+         "fl_u13_listen"
+        ],
+        "reputation": 75,
+        "note": "가는 길도 오는 길도 물이 누워 있었다. 만호는 그 시각을 진보 기둥에 새겼다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 50
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_12_FORT_JANGSANGOTJINBO",
+      "cast": [
+       "hero",
+       "npc:soldier:진보 만호 편 씨",
+       "npc:fisher:약 기다리는 섬 아낙 몽금네"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:진보 만호 편 씨",
+        "role_type": "npc",
+        "text": "뒤집히면 내 책임일세.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:약 기다리는 섬 아낙 몽금네",
+        "role_type": "npc",
+        "text": "안 가면 누구 책임이야요?",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "약첩은 여인의 품에서 눅눅해졌다."
+   },
+   "codex": "장산곶은 서해로 뻗은 곶으로, 앞바다 물살이 거칠기로 이름났다.",
+   "reward": {
+    "item": "rec_her_085",
+    "knowledge_xp": {
+     "seon": 15,
+     "nong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

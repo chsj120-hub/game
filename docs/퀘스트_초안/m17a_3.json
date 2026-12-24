@@ -1,0 +1,395 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n021",
+   "name": "폭포가 지키는 글자",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "req_flag": "fl_m17a_2"
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_SEOGWIPO",
+     "action": "talk",
+     "who": "npc:farmer:돌담 쌓는 강 하르방",
+     "text": "정방폭포 아래에서 두드려 닳은 석각을 살핀다.",
+     "scene_desc": "폭포 물안개 속 절벽에 굵은 획이 흐릿하다. 먹 자국이 겹겹이 검게 남았다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_SEOGWIPO",
+      "cast": [
+       "hero",
+       "npc:farmer:돌담 쌓는 강 하르방",
+       "npc:fisher:해녀 고 삼춘",
+       "npc:soldier:서귀진 방군 양돌이"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "나 어릴 적엔 저 획이 손가락 한 마디는 깊었저. 뜨러 오는 이마다 두드리니 이 모양이우다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:해녀 고 삼춘",
+        "role_type": "npc",
+        "text": "서복이랜 사람이 불로초 캐고 갔다는 글이랜. 불로초는 몰라도 글자가 늙는 건 봤수다.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:서귀진 방군 양돌이",
+        "role_type": "npc",
+        "text": "조방장 나리가 군사 둘을 보냈수다. 하나는 나고, 하나는 배탈이 났주.",
+        "emotion": "humorous",
+        "req": {
+         "flag": "fl_m17a_a"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:서귀진 방군 양돌이",
+        "role_type": "npc",
+        "text": "쉿. 난 순번이 아닌디 그냥 나왔수다. 도장 신세를 갚아야주.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_m17a_b"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "지키려면 사람 손이 닿지 않게 해야겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "사겠다는 사람이 있는 한 지키는 데도 값이 듭니다. 셈을 해 보지요.",
+         "eosa": "금하는 표를 세우고 지킬 사람을 정해야겠소.",
+         "dosa": "글자가 늙었으면 모시고 앉혀야지, 더 두드려서야 되겠소."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_SEOGWIPO",
+     "action": "deliver",
+     "who": "npc:farmer:돌담 쌓는 강 하르방",
+     "text": "절벽 아래에 둘러칠 금줄의 새끼를 건넨다.",
+     "scene_desc": "하르방이 돌담을 낮게 둘러 쌓고 기둥 둘을 세운다.",
+     "item": "mat_straw_rope",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "새끼줄 세 타래입니다. 모자라면 더 구해 오지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "세 타래, 질긴 놈으로 골랐습니다. 싼 건 겨울 한 번에 삭아요.",
+         "eosa": "세 타래요. 누가 쳤는지 팻말도 함께 답시다.",
+         "dosa": "세 타래요. 뭍 사람은 안 무서워해도 줄에 걸려 넘어지긴 할 게요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "왼새끼로 꼬았으면 더 좋을 건디. …이 정도면 귀신도 봐주주.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_SEOGWIPO",
+      "cast": [
+       "hero",
+       "npc:farmer:돌담 쌓는 강 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "담은 내가 쌓고, 줄은 손님이 대 줍서. 금줄 친 데는 섬사람은 안 넘어.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_SEOGWIPO",
+     "action": "battle",
+     "who": "enemy:en_hwangdangseon",
+     "text": "선금을 치른 배의 사람들이 밤에 석각을 쪼아 가려 상륙한다.",
+     "scene_desc": "달 없는 밤. 정과 망치 부딪는 소리가 폭포 소리에 섞인다.",
+     "waves": [
+      [
+       "en_hwangdangseon",
+       "en_hwangdangseon"
+      ],
+      [
+       "en_hwangdangseon_storm",
+       "en_pirate_harpoon"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:fisher:해녀 고 삼춘",
+        "role_type": "npc",
+        "text": "불턱에서 쉬던 삼춘들 다 불렀저. 빗창 맛 좀 봅서!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_hwangdangseon",
+        "role_type": "boss",
+        "text": "섬 여자들이 이리 무서운 줄은 몰랐다…",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "폭포 물에 발이 묶였어. 마른 바위로 올라가 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "뱃길을 먼저 막아야겠군. 저놈들 배 쪽으로 돌아 다시.",
+         "eosa": "횃불을 올려 진지에 알리고 다시 맞서겠소.",
+         "dosa": "물 맞으며 싸우니 정신은 번쩍 드오. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_SEOGWIPO",
+      "cast": [
+       "hero",
+       "enemy:en_hwangdangseon",
+       "npc:merchant:뭍 장사치 왕 서방"
+      ],
+      "lines": [
+       {
+        "who": "enemy:en_hwangdangseon",
+        "role_type": "boss",
+        "text": "글씨를 못 뜨면 돌째 떼어 간다. 비켜라.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:뭍 장사치 왕 서방",
+        "role_type": "npc",
+        "text": "저, 저 사람들이오! 나는 이제 그쪽 아니오!",
+        "emotion": "surprised",
+        "req": {
+         "flag": "fl_m17a_bait"
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_SEOGWIPO",
+     "action": "minigame",
+     "who": "npc:soldier:서귀진 방군 양돌이",
+     "text": "앞으로 다시 두드리지 않도록 마지막 탁본 한 벌을 제대로 뜬다.",
+     "scene_desc": "바람이 자는 아침. 종이를 물에 적셔 절벽에 살며시 붙인다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "돌이 상하지 않게 솜방망이로 가볍게 치겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 번에 잘 뜨면 열 번 뜰 값을 아낍니다.",
+         "eosa": "남길 기록이오. 획을 보태지도 빼지도 않겠소.",
+         "dosa": "글자야, 마지막이니 눈 크게 뜨고 있거라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:fisher:해녀 고 삼춘",
+        "role_type": "npc",
+        "text": "곱게 나왔저! 물방울 자국까지 찍혔수다.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "번졌저. 종이를 새로 적셔.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_SEOGWIPO",
+      "cast": [
+       "hero",
+       "npc:farmer:돌담 쌓는 강 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "이번 한 번이우다. 잘 떠서 두고두고 그걸 베껴 보게 합서.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_SEOGWIPO",
+     "action": "choice",
+     "who": "npc:farmer:돌담 쌓는 강 하르방",
+     "text": "뜬 탁본을 어디에 둘지 정한다.",
+     "scene_desc": "마을 사람들이 새 금줄 밖에 둘러섰다. 방사탑의 빠진 돌 다섯 개도 돌아왔다.",
+     "choices": [
+      {
+       "id": "village",
+       "text": "마을 당집에 걸어 두고 보고 싶은 이는 와서 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_m17a_done",
+         "fl_m17a_village"
+        ],
+        "reputation": 55,
+        "note": "아이들이 글자 모양을 모래에 따라 그렸다. 절벽에는 아무도 오르지 않았다.",
+        "value": {
+         "jayu": 1
+        },
+        "knowledge_xp": {
+         "sa": 40
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "office",
+       "text": "진지에 올려 문서로 남기고 관에서 지키게 한다",
+       "effects": {
+        "flag": [
+         "fl_m17a_done",
+         "fl_m17a_office"
+        ],
+        "reputation": 55,
+        "note": "장부에 ‘정방 석각 한 벌, 손대지 말 것’이 올랐다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "yu": 30
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 전하는 이야기와 눈으로 본 것을 갈라 적은 글을 붙여 둔다",
+       "effects": {
+        "flag": [
+         "fl_m17a_done",
+         "fl_m17a_note"
+        ],
+        "reputation": 75,
+        "note": "‘서복이 다녀갔다고 전한다. 글자는 닳았고, 우리는 본 만큼만 적는다.’ 하르방이 고개를 끄덕였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "burn",
+       "text": "탁본은 마을에 맡기고, 파는 일만은 안 하겠다는 약속을 받는다",
+       "effects": {
+        "flag": [
+         "fl_m17a_done",
+         "fl_m17a_vow"
+        ],
+        "reputation": 50,
+        "note": "장사치까지 손도장을 찍었다. 하르방은 그 손도장이 제일 못 미덥다고 했다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_TOWN_SEOGWIPO",
+      "cast": [
+       "hero",
+       "npc:farmer:돌담 쌓는 강 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:돌담 쌓는 강 하르방",
+        "role_type": "npc",
+        "text": "이 종이 때문에 또 누가 올지 모르주.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "석각은 밤사이 한 획을 잃었고, 탑의 돌은 끝내 돌아오지 않았다."
+   },
+   "codex": "정방폭포 절벽의 ‘서불과지’는 진시황의 명으로 불로초를 찾던 서불(서복)이 지나갔다는 전설과 함께 전한다.",
+   "reward": {
+    "item": "rec_her_n021",
+    "knowledge_xp": {
+     "sa": 30,
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

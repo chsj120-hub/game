@@ -1,0 +1,129 @@
+{
+ "events": [
+  {
+   "id": "ev_her_158",
+   "name": "맡기고 간 함",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_03",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_03_STATION_CHANGDOYEOK",
+     "action": "talk",
+     "who": "npc:innkeeper:회양 주막 아주머니",
+     "text": "창도역에서 노승이 맡긴 작은 함의 사연을 듣는다.",
+     "scene_desc": "철령 넘어온 사람들이 국밥을 떠넣는다. 주모가 부뚜막 밑에서 보자기를 꺼낸다.",
+     "dialogue": {
+      "bg": "ND_03_STATION_CHANGDOYEOK",
+      "cast": [
+       "hero",
+       "npc:innkeeper:회양 주막 아주머니"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:회양 주막 아주머니",
+        "role_type": "npc",
+        "text": "스님 한 분이 이걸 맡기고 약 지으러 간다 하시곤 안 오셔. 엿새째래요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "열어 보셨습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "맡은 값은 받으셨습니까? 잃으면 누가 물지요?",
+         "eosa": "남의 물건을 열지 않은 것은 잘하셨소. 스님은 어느 길로 갔소?",
+         "dosa": "부뚜막 밑에 모셨으니 함이 뜨끈하겠구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:innkeeper:회양 주막 아주머니",
+        "role_type": "npc",
+        "text": "열긴 뭘 열어. 그 양반이 함 앞에 절을 세 번 하고 가던데. 무서워서 손도 안 대요.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TOWN_HOEYANG",
+     "action": "talk",
+     "who": "npc:monk:봇짐 진 노승 청허",
+     "text": "회양 장승 아래에서 앓아누운 노승을 찾아 함의 사연을 듣는다.",
+     "scene_desc": "장승에 기대앉은 노승의 입술이 하얗다. 발은 짚신이 다 닳았다.",
+     "effects": {
+      "flag": [
+       "fl_m3a_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "bul": 15
+      },
+      "give": {
+       "gift_misori": 1
+      },
+      "note": "노승의 함을 건봉사에 대신 가져가기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_03_TOWN_HOEYANG",
+      "cast": [
+       "hero",
+       "npc:monk:봇짐 진 노승 청허"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:봇짐 진 노승 청허",
+        "role_type": "npc",
+        "text": "내 것이 아니오. 건봉사에 돌려드릴 것이라오. 이 다리로는 고개를 못 넘겠소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "제가 대신 모시고 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "운반은 맡지요. 다만 안에 든 것이 무언지는 알아야 값을 매깁니다.",
+         "eosa": "절의 물건이라면 곧장 가져가 확인받겠소.",
+         "dosa": "스님 대신 가면 부처님이 품삯을 쳐 주실까요."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:monk:봇짐 진 노승 청허",
+        "role_type": "npc",
+        "text": "전하는 말로는 난리 때 흩어졌던 사리 한 알이라 하오. 내 눈으로 본 것은 함뿐이오. 그러니 열지 마시오.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "노승은 몸을 추스른 뒤 함을 지고 혼자 고개를 넘었다."
+   },
+   "codex": "회양은 금강산으로 드는 길목이자 철령 남쪽의 고을이다.",
+   "reward": {
+    "item": "rec_her_158",
+    "knowledge_xp": {
+     "bul": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

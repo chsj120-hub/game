@@ -1,0 +1,363 @@
+{
+ "events": [
+  {
+   "id": "ev_her_274",
+   "name": "가운데서 불어난 값",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_m16a_1"
+   },
+   "stages": [
+    {
+     "node": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+     "action": "talk",
+     "who": "npc:fisher:청진 소금 굽는 아주망이 금녀",
+     "text": "청진포 소금막에서 맞바꿈 값을 직접 묻는다.",
+     "scene_desc": "소금가마에서 김이 오른다. 아주망이가 눈을 비빈다.",
+     "dialogue": {
+      "bg": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+      "cast": [
+       "hero",
+       "npc:fisher:청진 소금 굽는 아주망이 금녀",
+       "npc:merchant:거간 노 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:청진 소금 굽는 아주망이 금녀",
+        "role_type": "npc",
+        "text": "무슨 소리오? 우린 숯쟁이가 소금 석 말을 달란다구 들었소. 그래 안 보냈지.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:거간 노 서방",
+        "role_type": "npc",
+        "text": "아이구, 말이 오가다 보면 조금씩 달라지는 법 아니오.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조금이 아니라 양쪽에 세 곱씩 불었군요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "양쪽에 올려 말하고 사이에서 남기려 하셨군요.",
+         "eosa": "두 쪽 말이 다 당신 입을 거쳤소. 해명하시오.",
+         "dosa": "거간 입은 고개 하나 넘을 때마다 새끼를 치는구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+     "action": "deliver",
+     "who": "npc:fisher:청진 소금 굽는 아주망이 금녀",
+     "text": "산길에 실을 소금 섬을 묶을 새끼줄을 건넨다.",
+     "scene_desc": "아주망이가 터진 섬을 가리킨다.",
+     "item": "mat_straw_rope",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "새끼 세 타래입니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "세 타래 가져왔습니다. 고개에서 새면 그게 다 손해지요.",
+         "eosa": "세 타래요. 섬 수는 함께 세어 둡시다.",
+         "dosa": "세 타래요. 소금이 산 구경 가다 새면 안 되오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:fisher:청진 소금 굽는 아주망이 금녀",
+        "role_type": "npc",
+        "text": "됐소. 단단히 묶겠꼬마.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+      "cast": [
+       "hero",
+       "npc:fisher:청진 소금 굽는 아주망이 금녀"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:청진 소금 굽는 아주망이 금녀",
+        "role_type": "npc",
+        "text": "값이 참이면 보내야지. 그런데 섬을 묶을 줄이 삭았소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+     "action": "minigame",
+     "who": "npc:fisher:청진 소금 굽는 아주망이 금녀",
+     "text": "갈라진 소금가마를 벼려 때워 소금을 마저 굽는다.",
+     "scene_desc": "큰 쇠가마 바닥에 금이 가 간물이 샌다. 무산 쇠가 없으니 여태 못 고쳤다.",
+     "minigame": "mg_forge",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "금 간 자리를 때워 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "가마 하나가 겨울 장사 밑천이군요. 꼼꼼히 하지요.",
+         "eosa": "새지 않을 때까지 두드리겠소.",
+         "dosa": "가마야, 그만 울어라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:fisher:청진 소금 굽는 아주망이 금녀",
+        "role_type": "npc",
+        "text": "한 방울도 안 새오!",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:청진 소금 굽는 아주망이 금녀",
+        "role_type": "npc",
+        "text": "아직 새오. 다시 두드리오.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+      "cast": [
+       "hero",
+       "npc:fisher:청진 소금 굽는 아주망이 금녀"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:청진 소금 굽는 아주망이 금녀",
+        "role_type": "npc",
+        "text": "가마부터 때워야 보낼 소금이 나오오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+     "action": "battle",
+     "who": "enemy:en_majeok",
+     "text": "소금 섬을 싣고 령을 오르다 거간이 끌어들인 마적을 만난다.",
+     "scene_desc": "고갯길. 앞서 걷던 소가 걸음을 멈춘다.",
+     "waves": [
+      [
+       "en_bandit_veteran",
+       "en_bandit_axe"
+      ],
+      [
+       "en_majeok"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:farmer:부령 숯막 덕보 아바이",
+        "role_type": "npc",
+        "text": "숯 지던 지게 작대기 맛 좀 보라!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:merchant:거간 노 서방",
+        "role_type": "npc",
+        "text": "나는 몫을 달랬지, 사람 치라고는 안 했소!",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "좁은 길에서 밀렸어. 넓은 굽이에서 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "소금이 쏟아지면 다 끝이야. 섬부터 내려놓고 다시.",
+         "eosa": "짐꾼들을 뒤로 물리고 다시 맞서겠소.",
+         "dosa": "저 도적 입이 싱거운가, 소금을 탐하네. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+      "cast": [
+       "hero",
+       "enemy:en_majeok"
+      ],
+      "lines": [
+       {
+        "who": "enemy:en_majeok",
+        "role_type": "boss",
+        "text": "소금은 두고 가라. 거간한테 몫은 떼어 줬다.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+     "action": "choice",
+     "who": "npc:farmer:부령 숯막 덕보 아바이",
+     "text": "말을 불린 거간과 앞으로의 맞바꿈 방법을 정한다.",
+     "scene_desc": "숯쟁이와 아주망이가 처음으로 마주 앉았다. 거간은 그 사이에 무릎을 꿇었다.",
+     "choices": [
+      {
+       "id": "meet",
+       "text": "철마다 두 쪽이 고갯마루에서 만나 직접 바꾸게 한다",
+       "effects": {
+        "flag": [
+         "fl_m16a_done",
+         "fl_m16a_meet"
+        ],
+        "reputation": 55,
+        "note": "첫 장날 숯쟁이가 생선국을 얻어먹고 돌아왔다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "go",
+       "text": "거간은 짐을 져 나르는 품삯만 받게 한다",
+       "effects": {
+        "flag": [
+         "fl_m16a_done",
+         "fl_m16a_porter"
+        ],
+        "reputation": 55,
+        "note": "노 서방은 제 입보다 제 어깨로 벌게 되었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "food_geonryang": 2
+        }
+       }
+      },
+      {
+       "id": "tally",
+       "text": "〔상 지식 2〕 나무쪽에 값을 새겨 쪼개 갖고, 맞춰 본 뒤에만 바꾸게 한다",
+       "effects": {
+        "flag": [
+         "fl_m16a_done",
+         "fl_m16a_tally"
+        ],
+        "reputation": 70,
+        "note": "쪼갠 나무가 안 맞으면 아무도 짐을 풀지 않았다. 말이 불어날 틈이 없었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sang": 55
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "law",
+       "text": "거간을 관아에 넘겨 마적과 내통한 일을 다스리게 한다",
+       "effects": {
+        "flag": [
+         "fl_m16a_done",
+         "fl_m16a_law"
+        ],
+        "reputation": 55,
+        "note": "령에 순라가 섰다. 짐꾼들이 밤에도 넘었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+      "cast": [
+       "hero",
+       "npc:farmer:부령 숯막 덕보 아바이",
+       "npc:fisher:청진 소금 굽는 아주망이 금녀"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:부령 숯막 덕보 아바이",
+        "role_type": "npc",
+        "text": "작년 값 그대로란 말이오?",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:청진 소금 굽는 아주망이 금녀",
+        "role_type": "npc",
+        "text": "그대로오. 우리가 얼굴을 안 보고 살았소.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "령의 길에는 풀이 자랐고, 산과 바다는 서로를 욕하며 겨울을 났다."
+   },
+   "codex": "청진 일대 바닷가에서는 바닷물을 가마에 끓여 소금을 구웠다고 전한다.",
+   "reward": {
+    "item": "rec_her_274",
+    "knowledge_xp": {
+     "sang": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

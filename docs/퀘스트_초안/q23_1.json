@@ -1,0 +1,331 @@
+{
+ "events": [
+  {
+   "id": "ev_her_114",
+   "name": "몰래 짓는 밥",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_04",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_04_TOWN_JEONGSEON",
+     "action": "talk",
+     "who": "npc:child_boy:어라연댁 손자 도토리",
+     "text": "정선 장에서 보리쌀을 팔러 온 아이를 만난다.",
+     "scene_desc": "아이가 제 몸만 한 자루를 끌고 다닌다.",
+     "dialogue": {
+      "bg": "ND_04_TOWN_JEONGSEON",
+      "cast": [
+       "hero",
+       "npc:child_boy:어라연댁 손자 도토리"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:어라연댁 손자 도토리",
+        "role_type": "npc",
+        "text": "이거 팔아서 흰쌀 바꿔야 돼요. 할머니가 밤에 밥 지어서 어디 갖다 놔요. 비밀이래요.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "비밀을 그렇게 크게 말해도 되니?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "자루를 함께 들어 주마. 값도 봐 주고.",
+         "eosa": "할머니를 만나 뵐 수 있겠느냐?",
+         "dosa": "비밀은 들은 셈 치지 않으마. 반만."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_boy:어라연댁 손자 도토리",
+        "role_type": "npc",
+        "text": "아, 맞다.",
+        "emotion": "surprised",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TOWN_YEONGWOL",
+     "action": "talk",
+     "who": "npc:elder:어라연댁",
+     "text": "영월에서 할머니를 만난다.",
+     "scene_desc": "강 건너 솔숲이 어둑하다. 할머니가 부뚜막 앞에서 일어서지 않는다.",
+     "dialogue": {
+      "bg": "ND_04_TOWN_YEONGWOL",
+      "cast": [
+       "hero",
+       "npc:elder:어라연댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:어라연댁",
+        "role_type": "npc",
+        "text": "어린 임금이 여기서 돌아가셨을 적에, 겁이 나 아무도 못 갈 때 밥을 지어 올린 집이 있었드래. 우리 윗대가 그걸 이었어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:어라연댁",
+        "role_type": "npc",
+        "text": "지금은 능에 제사가 있는데도, 손이 말을 안 듣고 밥을 안치네.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 밥이 오늘도 식지 않게 돕겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "흰쌀 값이 버거우면 방도를 함께 찾지요.",
+         "eosa": "금하던 때는 지났으니 숨길 일이 아니오.",
+         "dosa": "식은 밥을 올릴 수는 없지요. 불부터 땝시다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TOWN_YEONGWOL",
+     "action": "deliver",
+     "who": "npc:elder:어라연댁",
+     "text": "올해 밥 지을 쌀을 마련한다.",
+     "scene_desc": "뒤주 바닥에서 바가지 긁는 소리가 난다.",
+     "item": "food_rice_mal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "손자 보리쌀은 도로 두시오.",
+         "eosa": "편히 쓰시오.",
+         "dosa": "뒤주도 밥을 먹어야지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:어라연댁",
+        "role_type": "npc",
+        "text": "아이고, 이 은혜를.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_TOWN_YEONGWOL",
+      "cast": [
+       "hero",
+       "npc:elder:어라연댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:어라연댁",
+        "role_type": "npc",
+        "text": "보리 섞으면 죄스러워. 쌀 두 말이면 내년까지 올리네.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TOWN_YEONGWOL",
+     "action": "battle",
+     "who": "enemy:en_wolf_black",
+     "text": "밤길에 할머니의 느린 걸음을 노리고 뒤를 밟은 이리를 막는다.",
+     "scene_desc": "솔숲 길에 푸른 눈이 켜진다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf"
+      ],
+      [
+       "en_wolf_black",
+       "en_wolf_black"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:elder:어라연댁",
+        "role_type": "npc",
+        "text": "이 밥은 임자가 있다!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:child_boy:어라연댁 손자 도토리",
+        "role_type": "npc",
+        "text": "광주리 안 흘렸어요!",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어두워 놓쳤어. 홰를 높이 들고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "광주리부터 안고 다시.",
+         "eosa": "아이를 가운데 두고 다시.",
+         "dosa": "이리에게는 양보할 수 없소. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_TOWN_YEONGWOL",
+      "cast": [
+       "hero",
+       "npc:child_boy:어라연댁 손자 도토리"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:어라연댁 손자 도토리",
+        "role_type": "npc",
+        "text": "할머니, 뒤에!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TOWN_YEONGWOL",
+     "action": "choice",
+     "who": "npc:elder:어라연댁",
+     "text": "밥 올리는 일을 앞으로 어찌할지 정한다.",
+     "scene_desc": "능 아래 풀밭에 밥 한 그릇. 김이 오른다.",
+     "choices": [
+      {
+       "id": "grandson",
+       "text": "손자에게 밥 짓는 법부터 가르치게 한다",
+       "effects": {
+        "flag": [
+         "fl_q23_1",
+         "fl_q23_grandson"
+        ],
+        "reputation": 65,
+        "note": "도토리의 첫 밥은 삼층밥이었다. 할머니는 그것도 올렸다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "village",
+       "text": "이웃에도 알려 집마다 돌아가며 잇게 한다",
+       "effects": {
+        "flag": [
+         "fl_q23_1",
+         "fl_q23_village"
+        ],
+        "reputation": 65,
+        "note": "다음 달에는 그릇이 두 개였다. 누가 놓았는지 아무도 말하지 않았다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      },
+      {
+       "id": "secret",
+       "text": "지금처럼 조용히 두고 쌀만 끊기지 않게 살핀다",
+       "effects": {
+        "flag": [
+         "fl_q23_1",
+         "fl_q23_quiet"
+        ],
+        "reputation": 65,
+        "note": "할머니는 고개를 끄덕였다. 비밀은 비밀인 채로 따뜻했다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 3〕 나라의 제사와 집의 정성은 서로 밀어내지 않는다고 말해 준다",
+       "effects": {
+        "flag": [
+         "fl_q23_1",
+         "fl_q23_both"
+        ],
+        "reputation": 85,
+        "note": "할머니는 처음으로 낮에 밥을 들고 나섰다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 60
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 3
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_04_TOWN_YEONGWOL",
+      "cast": [
+       "hero",
+       "npc:elder:어라연댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:어라연댁",
+        "role_type": "npc",
+        "text": "내가 가면 이 밥도 가겠지.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "뒤주가 비어 그해 밥은 오르지 못했다."
+   },
+   "codex": "영월 장릉은 단종의 능이다. 아무도 나서지 못할 때 고을 사람 엄흥도가 시신을 거두었다고 전한다.",
+   "reward": {
+    "item": "eq_her_114",
+    "knowledge_xp": {
+     "ye": 30,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

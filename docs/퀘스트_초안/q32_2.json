@@ -1,0 +1,368 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n108",
+   "name": "문 닫기 전에",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_07",
+    "req_flag": "fl_q32_1"
+   },
+   "stages": [
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "talk",
+     "who": "npc:merchant:길가 떡장수 동이 어멈",
+     "text": "행렬이 지난 저녁, 떡장수가 돈주머니를 잃었다고 한다.",
+     "scene_desc": "아낙이 치마를 털고 또 턴다.",
+     "dialogue": {
+      "bg": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:길가 떡장수 동이 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:길가 떡장수 동이 어멈",
+        "role_type": "npc",
+        "text": "식은 떡 판 돈이여. 덜 벌었는디 그것마저 없어졌어.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q32_cold"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:길가 떡장수 동이 어멈",
+        "role_type": "npc",
+        "text": "관에서 준 품값이여. 받자마자 없어져 부렀어.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q32_paid"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:길가 떡장수 동이 어멈",
+        "role_type": "npc",
+        "text": "가마꾼들 먹인 값 받아 든 지 반 나절도 안 됐는디.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q32_feed"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:merchant:길가 떡장수 동이 어멈",
+        "role_type": "npc",
+        "text": "금줄 안에서 판 돈이여. 임금님 곁이라 맘을 놨제.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q32_rite"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:merchant:길가 떡장수 동이 어멈",
+        "role_type": "npc",
+        "text": "나만이 아니여. 성문 앞에서 주머니 잃은 이가 일곱이랑께.",
+        "emotion": "angry",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "문이 닫히기 전에 찾아야겠군요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "일곱 주머니면 큰 장사로군.",
+         "eosa": "성문을 지키는 이부터 만나 봅시다.",
+         "dosa": "주머니에 발이 달린 게로구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "talk",
+     "who": "npc:soldier:풍남문 문지기 꺽쇠",
+     "text": "풍남문 문지기를 만난다.",
+     "scene_desc": "문지기가 문루 아래서 하품을 반쯤 하다 만다.",
+     "dialogue": {
+      "bg": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:풍남문 문지기 꺽쇠",
+       "npc:child_boy:문 밑 아이 말똥"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:풍남문 문지기 꺽쇠",
+        "role_type": "npc",
+        "text": "해 지면 문을 닫는디, 캄캄한 문루 밑이 그놈들 놀이터여. 횃불이 없어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_boy:문 밑 아이 말똥",
+        "role_type": "npc",
+        "text": "아저씨, 나는 아무것도 못 봤어라.",
+        "emotion": "surprised",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "문루부터 밝힙시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "횃불 값이 일곱 주머니보다 싸지요.",
+         "eosa": "못 보았다는 말을 먼저 하는구나.",
+         "dosa": "묻기도 전에 답을 하다니 영특하구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "deliver",
+     "who": "npc:soldier:풍남문 문지기 꺽쇠",
+     "text": "문루 밑을 밝힐 횃불을 마련한다.",
+     "scene_desc": "해가 성벽에 걸렸다.",
+     "item": "item_torch",
+     "qty": 4,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "횃불을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "오래 타는 것으로 골랐습니다.",
+         "eosa": "네 귀에 세우시오.",
+         "dosa": "도깨비불보다 밝을 거요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:풍남문 문지기 꺽쇠",
+        "role_type": "npc",
+        "text": "훤하다. 이제 그늘이 저짝밖에 없어.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:풍남문 문지기 꺽쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:풍남문 문지기 꺽쇠",
+        "role_type": "npc",
+        "text": "넉 자루만 세우면 그늘이 없어져.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "battle",
+     "who": "enemy:en_city_pickpocket",
+     "text": "남은 그늘에 모인 소매치기 패를 잡는다.",
+     "scene_desc": "주머니 주고받는 손이 횃불에 드러난다.",
+     "waves": [
+      [
+       "en_city_pickpocket",
+       "en_city_pickpocket_swift"
+      ],
+      [
+       "en_city_pickpocket_boss"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:풍남문 문지기 꺽쇠",
+        "role_type": "npc",
+        "text": "문 닫아라! 독 안의 쥐다!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:soldier:풍남문 문지기 꺽쇠",
+        "role_type": "npc",
+        "text": "우두머리까지 묶었다. 주머니가… 아홉이네?",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "성문 밖으로 빠졌어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "주머니부터 챙기느라 놓쳤소. 다시.",
+         "eosa": "문부터 닫게 하고 다시.",
+         "dosa": "쥐가 고양이를 물었소. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "choice",
+     "who": "npc:soldier:풍남문 문지기 꺽쇠",
+     "text": "망을 보던 아이의 일을 정한다.",
+     "scene_desc": "말똥이 문지기의 창자루를 붙들고 늘어진다.",
+     "choices": [
+      {
+       "id": "mom",
+       "text": "떡장수 곁에서 심부름을 하며 밥을 벌게 한다",
+       "effects": {
+        "flag": [
+         "fl_q32_done",
+         "fl_q32_helper"
+        ],
+        "reputation": 95,
+        "note": "말똥은 첫날 팔 떡을 하나 먹고 꿀밤을 맞았다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "law",
+       "text": "본 것을 빠짐없이 말하게 하고 그 값으로 죄를 덜어 주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q32_done",
+         "fl_q32_witness"
+        ],
+        "reputation": 90,
+        "note": "아이의 손가락이 두 사람을 더 가리켰다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "gate",
+       "text": "문지기 밑에 두어 문 여닫는 일을 익히게 한다",
+       "effects": {
+        "flag": [
+         "fl_q32_done",
+         "fl_q32_gate"
+        ],
+        "reputation": 90,
+        "note": "말똥은 문빗장보다 작았다. 그래도 종 치는 때는 안 놓쳤다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 되찾은 주머니의 매듭을 보아 임자를 하나씩 가려 준다",
+       "effects": {
+        "flag": [
+         "fl_q32_done",
+         "fl_q32_knot"
+        ],
+        "reputation": 115,
+        "note": "아홉 주머니 중 둘은 지난 장날 것이었다. 임자가 울먹였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 70
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:child_boy:문 밑 아이 말똥",
+       "npc:merchant:길가 떡장수 동이 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:문 밑 아이 말똥",
+        "role_type": "npc",
+        "text": "형들이 밥 준다고 해서 섰어라. 주머니는 안 만졌어라.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:길가 떡장수 동이 어멈",
+        "role_type": "npc",
+        "text": "…배고파서 선 애를 어쩔 것이여.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "패거리는 다음 장터로 옮겨 갔다."
+   },
+   "codex": "풍남문은 전주성의 남쪽 문이다. 성문은 정한 때에 열고 닫았다.",
+   "reward": {
+    "item": "rec_her_n108",
+    "knowledge_xp": {
+     "sa": 30,
+     "gong": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

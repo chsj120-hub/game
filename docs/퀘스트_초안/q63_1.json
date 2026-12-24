@@ -1,0 +1,350 @@
+{
+ "events": [
+  {
+   "id": "ev_her_133",
+   "name": "모래밭의 낯선 돛",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_12",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_12_TOWN_JANGYEON",
+     "action": "talk",
+     "who": "npc:fisher:몽금포 갯아낙 어진",
+     "text": "장연 저자에서 전복을 팔지 못하고 앉은 갯아낙를 만난다.",
+     "scene_desc": "바구니 속 전복이 마른다.",
+     "dialogue": {
+      "bg": "ND_12_TOWN_JANGYEON",
+      "cast": [
+       "hero",
+       "npc:fisher:몽금포 갯아낙 어진"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:몽금포 갯아낙 어진",
+        "role_type": "npc",
+        "text": "몽금포 앞에 낯선 큰 배가 섰어. 밤마다 뭍에 내려 망태째 긁어 간다니까.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:몽금포 갯아낙 어진",
+        "role_type": "npc",
+        "text": "장산곶 물길 건넌 분이지? 그 배도 그 물길로 왔어.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u13_cross"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:몽금포 갯아낙 어진",
+        "role_type": "npc",
+        "text": "연에 약법 적어 띄운 분이라며. 연 하나 더 띄워 줄 테요?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u13_kite"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:몽금포 갯아낙 어진",
+        "role_type": "npc",
+        "text": "물 기척 듣는다던 분이네. 밤에 노 소리도 듣겠어.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u13_listen"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "오늘 밤 모래밭에 함께 있겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "전복값이 한철 살림이겠군요.",
+         "eosa": "남의 바다를 긁어 가게 둘 수 없소.",
+         "dosa": "전복이 도망 못 치니 우리가 지켜야지."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_FORT_JANGSANGOTJINBO",
+     "action": "talk",
+     "who": "npc:soldier:진보 만호 편 씨",
+     "text": "장산곶 진보에서 만호에게 알린다.",
+     "scene_desc": "만호가 먼 바다에 손을 대고 눈을 가늘게 뜬다.",
+     "dialogue": {
+      "bg": "ND_12_FORT_JANGSANGOTJINBO",
+      "cast": [
+       "hero",
+       "npc:soldier:진보 만호 편 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:진보 만호 편 씨",
+        "role_type": "npc",
+        "text": "황당선이오. 쫓으면 달아나고 돌아서면 또 오디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:진보 만호 편 씨",
+        "role_type": "npc",
+        "text": "군졸이 모자라니 모래밭 첫 방어는 당신들이 맡아 줘야겠소.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "맡겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "군졸 삯은 누가 댑니까?",
+         "eosa": "진에서 배를 내 주어야 하오.",
+         "dosa": "모래밭에 내 발자국을 먼저 남기겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_SCENIC_JANGYEONMONGGEUMPO",
+     "action": "deliver",
+     "who": "npc:fisher:몽금포 갯아낙 어진",
+     "text": "모래밭에 불을 밝힐 홰를 마련한다.",
+     "scene_desc": "어진을 따라 몽금포 모래밭에 왔다. 금빛 모래가 해당화 사이로 길게 눕는다.",
+     "item": "item_torch",
+     "qty": 5,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "홰를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "기름 잘 먹인 것으로 샀소.",
+         "eosa": "불길이 서로 보이게 놓읍시다.",
+         "dosa": "모래밭에 별자리를 놓습니다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:fisher:몽금포 갯아낙 어진",
+        "role_type": "npc",
+        "text": "환하네. 와라.",
+        "emotion": "determined"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_12_SCENIC_JANGYEONMONGGEUMPO",
+      "cast": [
+       "hero",
+       "npc:fisher:몽금포 갯아낙 어진"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:몽금포 갯아낙 어진",
+        "role_type": "npc",
+        "text": "홰 다섯 자루. 불이 보여야 못 올라와.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_SCENIC_JANGYEONMONGGEUMPO",
+     "action": "battle",
+     "who": "enemy:en_hwangdangseon",
+     "text": "모래밭에 올라온 황당선 사람들을 물리친다.",
+     "scene_desc": "노 소리와 낯선 말이 파도에 섞여 온다.",
+     "waves": [
+      [
+       "en_hwangdangseon",
+       "en_pirate"
+      ],
+      [
+       "en_hwangdangseon_storm",
+       "en_pirate_captain"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:fisher:몽금포 갯아낙 어진",
+        "role_type": "npc",
+        "text": "내 전복 내놔라, 이 도적들아!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:fisher:몽금포 갯아낙 어진",
+        "role_type": "npc",
+        "text": "배가 돌아갔어! 망태 셋을 버리고 갔네.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "모래에 발이 빠졌어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "망태부터 챙기다 늦었소. 다시.",
+         "eosa": "갯아낙를 뒤에 두고 다시.",
+         "dosa": "모래밭이 내 편이 아니었구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_SCENIC_JANGYEONMONGGEUMPO",
+     "action": "choice",
+     "who": "npc:fisher:몽금포 갯아낙 어진",
+     "text": "건진 망태와 모래밭 지키는 일을 정한다.",
+     "scene_desc": "새벽빛에 망태 속 전복이 꿈틀거린다.",
+     "choices": [
+      {
+       "id": "sort",
+       "text": "표시를 가려 임자에게 돌려준다",
+       "effects": {
+        "flag": [
+         "fl_q63_1",
+         "fl_q63_return"
+        ],
+        "reputation": 65,
+        "note": "옆 마을 갯아낙가 제 칼자국을 알아보고 울었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "pool",
+       "text": "두 마을이 함께 팔아 고르게 나눈다",
+       "effects": {
+        "flag": [
+         "fl_q63_1",
+         "fl_q63_pool"
+        ],
+        "reputation": 65,
+        "note": "처음으로 두 마을이 한 좌판에 섰다. 값 흥정은 여전히 싸웠다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "watch",
+       "text": "두 마을이 횃불 신호를 정해 서로 부르게 한다",
+       "effects": {
+        "flag": [
+         "fl_q63_1",
+         "fl_q63_watch"
+        ],
+        "reputation": 60,
+        "note": "망태는 임자를 찾아 주었다. 두 마을은 횃불 신호를 정했다. 첫 신호에 옆 마을이 솥뚜껑까지 들고 뛰어왔다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 2〕 배의 생김새와 오는 때를 적어 진보에 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q63_1",
+         "fl_q63_log"
+        ],
+        "reputation": 90,
+        "note": "망태는 임자를 찾아 주었다. 만호가 적은 것을 읽고 다음 물때에 배를 먼저 내었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 60
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_12_SCENIC_JANGYEONMONGGEUMPO",
+      "cast": [
+       "hero",
+       "npc:fisher:몽금포 갯아낙 어진"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:몽금포 갯아낙 어진",
+        "role_type": "npc",
+        "text": "내 것만 있는 게 아니야. 옆 마을 것도 섞였어.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "모래밭은 밤마다 긁혀 나갔다."
+   },
+   "codex": "장연 몽금포는 금빛 모래와 해당화로 이름난 바닷가다. 이 앞바다에는 낯선 배가 자주 나타났다고 전한다.",
+   "reward": {
+    "item": "rec_her_133",
+    "knowledge_xp": {
+     "sa": 20,
+     "sang": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

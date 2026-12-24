@@ -1,0 +1,137 @@
+{
+ "events": [
+  {
+   "id": "ev_her_241",
+   "name": "곶감 백 접",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_09",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_09_TOWN_UISEONG",
+     "action": "talk",
+     "who": "npc:merchant:의성 마늘장수 배 씨",
+     "text": "의성 장에서 곶감 상납이 두 배가 됐다는 말을 듣는다.",
+     "scene_desc": "마늘 접을 헤아리던 장수가 혀를 찬다.",
+     "dialogue": {
+      "bg": "ND_09_TOWN_UISEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:의성 마늘장수 배 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:의성 마늘장수 배 씨",
+        "role_type": "npc",
+        "text": "선산 감골댁 알제? 올해 곶감을 백 접 내라 캤단다. 작년엔 쉰 접이었는데.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무슨 까닭으로 두 배가 됐답니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "감이 풍년이라 값이 내렸는데 수량이 늘었습니까?",
+         "eosa": "정한 수보다 더 걷는 것은 따져 봐야 하오.",
+         "dosa": "윗분들 이가 두 배로 늘었나 보오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:의성 마늘장수 배 씨",
+        "role_type": "npc",
+        "text": "모린다. 할매가 장승 앞에서 빌고 있다 카데.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_TOWN_SEONSANDOHOBUCHISOGUMI",
+     "action": "talk",
+     "who": "npc:farmer:곶감 깎는 감골댁",
+     "text": "선산 장승 앞에서 할머니의 사정을 듣는다.",
+     "scene_desc": "처마마다 감이 줄줄이 달렸다. 할머니가 장승에게 감 하나를 올려놓는다.",
+     "effects": {
+      "flag": [
+       "fl_m9a_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "yu": 15
+      },
+      "give": {
+       "gift_honey_yakgwa": 1
+      },
+      "note": "곶감 상납 수량을 확인하러 상주 관아에 가기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_09_TOWN_SEONSANDOHOBUCHISOGUMI",
+      "cast": [
+       "hero",
+       "npc:farmer:곶감 깎는 감골댁",
+       "npc:farmer:감골댁 손녀 분옥"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:곶감 깎는 감골댁",
+        "role_type": "npc",
+        "text": "손이 이래 갖고 하루에 두 접 깎는다. 백 접이모 감이 물러 터질 때까지 깎아도 안 된다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:감골댁 손녀 분옥",
+        "role_type": "npc",
+        "text": "할매, 나라에 내는 건 쉰 접이라 캤어. 내가 들었어.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "아이 말이 맞다면 쉰 접은 어디로 갑니까? 상주에서 확인하지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "쉰 접이 중간에서 사라지는 장사군요.",
+         "eosa": "정해진 수를 상주 관아에서 확인하겠소.",
+         "dosa": "곶감 먹는 호랑이가 관복을 입었나 보오."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:곶감 깎는 감골댁",
+        "role_type": "npc",
+        "text": "댁이 글 읽을 줄 알모 가 주이소. 나는 ‘오십’ 자도 모린다.",
+        "emotion": "warm",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "할머니는 밤을 새워 깎다가 손을 베었다."
+   },
+   "codex": "선산과 상주 일대는 감나무가 많아 곶감으로 이름났다.",
+   "reward": {
+    "item": "rec_her_241",
+    "knowledge_xp": {
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,370 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n431",
+   "name": "비 앞에서 적는 약속",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_q85_2"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_JONGSEONG",
+     "action": "talk",
+     "who": "npc:elder:성 밑 마을 토박이 영감",
+     "text": "종성 장에서 종이를 살까 말까 하는 토박이 영감을 만난다.",
+     "scene_desc": "영감이 종이를 햇빛에 비춰 본다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_JONGSEONG",
+      "cast": [
+       "hero",
+       "npc:elder:성 밑 마을 토박이 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "말로 한 약속은 겨울에 얼어 깨지오. 토박이와 새로 온 집이 척경비 앞에서 적어 두기로 했소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "여섯 진 땅을 연 일을 적은 비라 하여, 이 둘레 여러 보 사람들은 큰 약속을 그 앞에서 하오.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "아이들이 패를 함께 거는 걸 보고 마음이 동했지비.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q85_together"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "덕쇠네 문의 새 패, 내 칼로 깎은 것이오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q85_carve"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "지킴이 말마따나 패 앞에선 남쪽도 북쪽도 없더이다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q85_story"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "그 아이가 요새 유원 아이들 앞에서 제일 떳떳하오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q85_heart"
+        },
+        "line_id": "ln_06"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "적는 일을 거들겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "약속은 셈이 분명해야 오래갑니다.",
+         "eosa": "백성의 약속도 법처럼 무겁소.",
+         "dosa": "얼지 않는 약속이라, 좋구려."
+        },
+        "line_id": "ln_07"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_ONSEONG",
+     "action": "talk",
+     "who": "npc:farmer:남쪽서 온 이주민 덕쇠",
+     "text": "온성 척경 기념비 앞에서 두 무리를 만난다.",
+     "scene_desc": "비를 사이에 두고 토박이와 이주민이 따로 서 있다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_ONSEONG",
+      "cast": [
+       "hero",
+       "npc:farmer:남쪽서 온 이주민 덕쇠",
+       "npc:elder:성 밑 마을 토박이 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:남쪽서 온 이주민 덕쇠",
+        "role_type": "npc",
+        "text": "우리는 물길 쓰는 차례가 급하오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "우리는 번 서는 몫이 급하오.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "영감이 비를 올려다본다. 이 땅을 연 일을 적었다 하는데 글을 읽는 이가 드물다.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_ONSEONG",
+     "action": "deliver",
+     "who": "npc:elder:성 밑 마을 토박이 영감",
+     "text": "밤까지 이어질 의논에 쓸 홰를 마련한다.",
+     "scene_desc": "해가 짧다.",
+     "item": "item_torch",
+     "qty": 4,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "홰를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "오래 타는 것으로 샀소.",
+         "eosa": "끝까지 듣고 정합시다.",
+         "dosa": "밤이 길어도 걱정 없소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:남쪽서 온 이주민 덕쇠",
+        "role_type": "npc",
+        "text": "얼굴들이 보이오.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_ONSEONG",
+      "cast": [
+       "hero",
+       "npc:elder:성 밑 마을 토박이 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "홰 네 자루.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_ONSEONG",
+     "action": "minigame",
+     "who": "npc:farmer:남쪽서 온 이주민 덕쇠",
+     "text": "모두가 읽을 수 있게 약속을 언문으로 적는다.",
+     "scene_desc": "아이들이 먹을 간다.",
+     "minigame": "mg_hangul_jamo",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "또박또박 적겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 글자도 흘리지 않겠소.",
+         "eosa": "누구나 읽게 적겠소.",
+         "dosa": "글자야, 춤추지 마라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "‘물은 윗밭부터, 번은 한 집에 한 사람.’ 아이가 더듬더듬 읽자 양쪽 어른이 고개를 내민다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "획이 빠졌소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_ONSEONG",
+      "cast": [
+       "hero",
+       "npc:farmer:남쪽서 온 이주민 덕쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:남쪽서 온 이주민 덕쇠",
+        "role_type": "npc",
+        "text": "읽을 수 있어야 지키지요.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_ONSEONG",
+     "action": "choice",
+     "who": "npc:elder:성 밑 마을 토박이 영감",
+     "text": "적은 약속을 어찌 지킬지 정한다.",
+     "scene_desc": "종이 끝에 빈자리가 남았다.",
+     "choices": [
+      {
+       "id": "fine",
+       "text": "어기면 성보 돌담을 하루 쌓는 것으로 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_q85_done",
+         "fl_q85_wall"
+        ],
+        "reputation": 95,
+        "note": "첫 봄에 어긴 이는 토박이였다. 영감의 조카가 말없이 돌을 날랐다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "talk",
+       "text": "벌은 적지 말고 어기면 비 앞에 다시 모이게 한다",
+       "effects": {
+        "flag": [
+         "fl_q85_done",
+         "fl_q85_meet"
+        ],
+        "reputation": 95,
+        "note": "첫 해에 세 번 모였다. 둘째 해에는 한 번, 그것도 떡을 들고.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "kin",
+       "text": "두 집씩 짝을 지어 서로의 약속을 돌보게 한다",
+       "effects": {
+        "flag": [
+         "fl_q85_done",
+         "fl_q85_pair"
+        ],
+        "reputation": 90,
+        "note": "덕쇠네 짝은 영감네가 되었다. 영감이 제일 먼저 하겠다고 했다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 고을에서 지키는 향약의 조목을 본받아 서로 권하고 돕는 글을 덧붙인다",
+       "effects": {
+        "flag": [
+         "fl_q85_done",
+         "fl_q85_pledge"
+        ],
+        "reputation": 115,
+        "note": "‘어려운 일은 서로 돕는다’ 한 줄이 늘었다. 그 겨울 가장 많이 지켜진 줄이었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 80
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TOWN_ONSEONG",
+      "cast": [
+       "hero",
+       "npc:elder:성 밑 마을 토박이 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:성 밑 마을 토박이 영감",
+        "role_type": "npc",
+        "text": "어기면 어찌할지도 적어야 하나.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "종이는 끝내 채워지지 않았다."
+   },
+   "codex": "온성에는 여섯 진을 열어 땅을 넓힌 일을 기리는 비가 전한다.",
+   "reward": {
+    "item": "rec_her_n431",
+    "knowledge_xp": {
+     "sa": 40,
+     "ye": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

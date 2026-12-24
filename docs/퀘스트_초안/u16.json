@@ -1,0 +1,316 @@
+{
+ "events": [
+  {
+   "id": "ev_her_090",
+   "name": "마지막 번을 서는 밤",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_14_STATION_SALSUANHEUNGYEOKCHAM",
+     "action": "talk",
+     "who": "npc:elder:문지기의 안사람 분이 할멈",
+     "text": "살수역에서 남편의 마지막 당번을 걱정하는 할멈을 만난다.",
+     "scene_desc": "할멈이 진달래 화전을 보자기에 싸고 있다.",
+     "dialogue": {
+      "bg": "ND_14_STATION_SALSUANHEUNGYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:elder:문지기의 안사람 분이 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:문지기의 안사람 분이 할멈",
+        "role_type": "npc",
+        "text": "영감이 마흔 해 성문을 지켰수다. 내일이면 끝인데 눈이 어두워졌어.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 말을 고을에서도 압니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "마흔 해 삯은 제대로 받으셨답니까?",
+         "eosa": "성을 지키는 일이니 살펴야 하오.",
+         "dosa": "마지막 날은 화전이 제일이지요."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:문지기의 안사람 분이 할멈",
+        "role_type": "npc",
+        "text": "알면 오늘로 쫓겨날까 봐 숨기오. 이 떡이나 전해 주오.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+     "action": "talk",
+     "who": "npc:soldier:철옹성 늙은 문지기 엄 서방",
+     "text": "철옹성 문루에서 늙은 문지기를 만난다.",
+     "scene_desc": "약산 쪽이 붉다. 노인이 창 끝을 소리로 더듬는다.",
+     "dialogue": {
+      "bg": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:soldier:철옹성 늙은 문지기 엄 서방",
+       "npc:soldier:새로 온 번졸 막개"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:철옹성 늙은 문지기 엄 서방",
+        "role_type": "npc",
+        "text": "눈은 흐려도 발소리는 안다. 오늘 밤은 발이 많아.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:새로 온 번졸 막개",
+        "role_type": "npc",
+        "text": "또 귀신 소리 하신다니까. 영감님은 들어가 주무시오.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어느 쪽에서 들립니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "틀려도 손해는 잠 하룻밤이군요. 믿어 보지요.",
+         "eosa": "그 말을 가볍게 넘기지 않겠소.",
+         "dosa": "귀가 눈 몫까지 버는 모양이오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+     "action": "minigame",
+     "who": "npc:soldier:철옹성 늙은 문지기 엄 서방",
+     "text": "어둠 속에서 노인이 짚는 방향으로 신호 화살을 쏜다.",
+     "scene_desc": "횃불 화살에 기름천을 감는다.",
+     "minigame": "mg_pyeonjeon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "말씀대로 겨누겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "살 한 대에 한 번이니 아껴 쏘지요.",
+         "eosa": "흔들림 없이 쏘겠소.",
+         "dosa": "영감님 귀를 과녁 삼겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "불화살이 솔숲에 꽂히자 웅크린 사내 여럿의 낯이 드러난다. 막개의 입이 벌어진다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:철옹성 늙은 문지기 엄 서방",
+        "role_type": "npc",
+        "text": "한 뼘 높았어. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:soldier:철옹성 늙은 문지기 엄 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:철옹성 늙은 문지기 엄 서방",
+        "role_type": "npc",
+        "text": "왼편 다복솔. 바람 두 뼘 쳐서 쏘게.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+     "action": "battle",
+     "who": "enemy:en_bandit_veteran",
+     "text": "곳간을 노린 도적이 성벽을 넘는다.",
+     "scene_desc": "징 소리가 골짜기를 울린다.",
+     "waves": [
+      [
+       "en_bandit_red",
+       "en_bandit"
+      ],
+      [
+       "en_bandit_veteran",
+       "en_bandit_axe"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:철옹성 늙은 문지기 엄 서방",
+        "role_type": "npc",
+        "text": "마흔 해 만에 제대로 울려 보는구나!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:soldier:새로 온 번졸 막개",
+        "role_type": "npc",
+        "text": "영감님 귀가 성을 살렸습니다.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어둠에 밀렸어. 불을 더 밝히고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "곳간 문부터 막고 다시.",
+         "eosa": "노인을 지키며 다시 맞서겠소.",
+         "dosa": "손님이 화전 냄새를 맡은 모양이오. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:soldier:새로 온 번졸 막개"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:새로 온 번졸 막개",
+        "role_type": "npc",
+        "text": "참말이었네!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+     "action": "choice",
+     "who": "npc:soldier:새로 온 번졸 막개",
+     "text": "문지기의 눈 이야기를 어찌할지 정한다.",
+     "scene_desc": "날이 샌다. 노인이 식은 화전을 씹는다.",
+     "choices": [
+      {
+       "id": "honor",
+       "text": "있는 그대로 적고, 귀로 지킨 공을 함께 올린다",
+       "effects": {
+        "flag": [
+         "fl_u16_done",
+         "fl_u16_honor"
+        ],
+        "reputation": 65,
+        "note": "부사가 쌀 두 말을 내렸다. 할멈은 쌀보다 그 종이를 먼저 챙겼다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "food_rice_mal": 2
+        }
+       }
+      },
+      {
+       "id": "teach",
+       "text": "막개에게 발소리 가려듣는 법을 물려받게 한다",
+       "effects": {
+        "flag": [
+         "fl_u16_done",
+         "fl_u16_teach"
+        ],
+        "reputation": 65,
+        "note": "마지막 날이 하루가 아니라 한 철이 되었다. 막개는 눈 감고 문루에 섰다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "home",
+       "text": "아무 말 말고 노인을 화전 든 할멈에게 보낸다",
+       "effects": {
+        "flag": [
+         "fl_u16_done",
+         "fl_u16_home"
+        ],
+        "reputation": 55,
+        "note": "노인은 약산을 등지고 걸었다. 보이지 않아도 진달래 쪽으로 고개를 돌렸다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_CITY_YEONGBYEONDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:soldier:새로 온 번졸 막개"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:새로 온 번졸 막개",
+        "role_type": "npc",
+        "text": "장부에 뭐라 적어야 합니까. 눈 어두운 분이 성을 지켰다고?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "곳간이 털렸고, 노인은 마지막 날에 죄를 썼다."
+   },
+   "codex": "영변의 산성은 철옹성이라 불렸고, 약산 동대의 진달래가 이름났다.",
+   "reward": {
+    "item": "rec_her_090",
+    "knowledge_xp": {
+     "gong": 10,
+     "sa": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,360 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n354",
+   "name": "잔칫날의 봉화",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_pb3_2"
+   },
+   "stages": [
+    {
+     "node": "ND_14_TOWN_SINMIDONARU",
+     "action": "talk",
+     "who": "npc:innkeeper:차련관 부엌어멈",
+     "text": "신미도 나루에서 생선을 떼 가는 부엌어멈을 만난다.",
+     "scene_desc": "어멈이 생선 두름을 세다 만다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_SINMIDONARU",
+      "cast": [
+       "hero",
+       "npc:innkeeper:차련관 부엌어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:차련관 부엌어멈",
+        "role_type": "npc",
+        "text": "모레 영빈각에 사신이 드는데 상차림 손이 모자라디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:innkeeper:차련관 부엌어멈",
+        "role_type": "npc",
+        "text": "봉화 일을 두 장으로 적게 한 분이라디? 색리 영감이 외우고 다니오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_pb3_record"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:innkeeper:차련관 부엌어멈",
+        "role_type": "npc",
+        "text": "안개 낀 날 파발 함께 보내라 한 분이구만.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_pb3_weather"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:innkeeper:차련관 부엌어멈",
+        "role_type": "npc",
+        "text": "십자각에서 밤새운 분이라면서. 배짱도.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_pb3_watch"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:innkeeper:차련관 부엌어멈",
+        "role_type": "npc",
+        "text": "태천 봉수지기 허물 씻어 준 분이라디.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_pb3_clear"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "상차림을 거들겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "삯은 상 수대로 셈합시다.",
+         "eosa": "사신 접대는 소홀히 할 수 없소.",
+         "dosa": "먹을 복은 타고났구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_CHEOLSANCHARYEONGWANSASINJEOPDAEYEONGBINGAK",
+     "action": "talk",
+     "who": "npc:official:철산 차련관 늙은 색리",
+     "text": "차련관 영빈각에서 늙은 색리를 만난다.",
+     "scene_desc": "새로 닦은 마루에 병풍이 섰다.",
+     "dialogue": {
+      "bg": "ND_14_SCENIC_CHEOLSANCHARYEONGWANSASINJEOPDAEYEONGBINGAK",
+      "cast": [
+       "hero",
+       "npc:official:철산 차련관 늙은 색리"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:철산 차련관 늙은 색리",
+        "role_type": "npc",
+        "text": "사신 접대는 고을 살림을 반은 먹디. 그래도 흠 잡히면 고을이 벌을 받소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "있는 것으로 알뜰히 차립시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장부를 보여 주시면 셈을 돕겠소.",
+         "eosa": "예에 맞되 백성의 살림을 축내선 안 되오.",
+         "dosa": "마루가 먼저 배가 고파 보이오."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_CHEOLSANCHARYEONGWANSASINJEOPDAEYEONGBINGAK",
+     "action": "deliver",
+     "who": "npc:innkeeper:차련관 부엌어멈",
+     "text": "잔치에 쓸 쌀을 마련한다.",
+     "scene_desc": "광의 쌀독이 반만 찼다.",
+     "item": "food_rice_mal",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "시세보다 눅게 샀소.",
+         "eosa": "남으면 일꾼들에게 돌립시다.",
+         "dosa": "떡이 될 팔자요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:innkeeper:차련관 부엌어멈",
+        "role_type": "npc",
+        "text": "불 지피라우!",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_SCENIC_CHEOLSANCHARYEONGWANSASINJEOPDAEYEONGBINGAK",
+      "cast": [
+       "hero",
+       "npc:innkeeper:차련관 부엌어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:차련관 부엌어멈",
+        "role_type": "npc",
+        "text": "석 말이면 떡까지 되디.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_CHEOLSANCHARYEONGWANSASINJEOPDAEYEONGBINGAK",
+     "action": "minigame",
+     "who": "npc:official:철산 차련관 늙은 색리",
+     "text": "접대상의 수와 그릇 수를 맞춘다.",
+     "scene_desc": "그릇이 마루 가득 늘어선다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "하나씩 세겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그릇 하나도 헛세지 않겠소.",
+         "eosa": "법식대로 맞추겠소.",
+         "dosa": "숟가락부터 점고하리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "상과 그릇 수가 다 맞았을 때 북쪽 산에 봉화가 오른다. 색리의 손에서 접시가 떨린다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:official:철산 차련관 늙은 색리",
+        "role_type": "npc",
+        "text": "접시가 하나 비었소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_SCENIC_CHEOLSANCHARYEONGWANSASINJEOPDAEYEONGBINGAK",
+      "cast": [
+       "hero",
+       "npc:official:철산 차련관 늙은 색리"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:철산 차련관 늙은 색리",
+        "role_type": "npc",
+        "text": "상 하나, 그릇 하나 모자라면 내 목이 서늘하디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_SCENIC_CHEOLSANCHARYEONGWANSASINJEOPDAEYEONGBINGAK",
+     "action": "choice",
+     "who": "npc:official:철산 차련관 늙은 색리",
+     "text": "봉화가 오른 잔치를 어찌할지 정한다.",
+     "scene_desc": "산 위 불 둘. 사신 행렬은 한 마장 밖이다.",
+     "choices": [
+      {
+       "id": "check",
+       "text": "상은 그대로 덮어 두고 사람을 보내 불의 까닭부터 알아본다",
+       "effects": {
+        "flag": [
+         "fl_q71_1",
+         "fl_q71_check"
+        ],
+        "reputation": 95,
+        "note": "날랜 아이를 용골산성으로 보냈다. 사신은 덮은 상을 보고 먼저 기다리자 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "tell",
+       "text": "사신에게 봉화가 올랐다고 바로 알리고 쉴 곳을 먼저 정한다",
+       "effects": {
+        "flag": [
+         "fl_q71_1",
+         "fl_q71_tell"
+        ],
+        "reputation": 95,
+        "note": "사신은 솔직한 말을 반겼다. 떡을 싸 들고 뒤채로 옮겨 기다렸다. 산성에는 아이를 보냈다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "folk",
+       "text": "음식을 일꾼과 마을에 먼저 나눠 피난 차비를 하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q71_1",
+         "fl_q71_share"
+        ],
+        "reputation": 90,
+        "note": "떡이 보따리마다 들어갔다. 색리는 빈 상 앞에서 사신을 맞았고 사신이 상 대신 사정을 물었다. 산성에는 아이를 보냈다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 불이 둘이니 적이 보였을 뿐, 아직 닥친 것은 아님을 가려 준다",
+       "effects": {
+        "flag": [
+         "fl_q71_1",
+         "fl_q71_one"
+        ],
+        "reputation": 115,
+        "note": "색리가 숨을 내쉬고 잔치를 열었다. 사람 하나만 산성으로 올려 보냈다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "sa": 70
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_SCENIC_CHEOLSANCHARYEONGWANSASINJEOPDAEYEONGBINGAK",
+      "cast": [
+       "hero",
+       "npc:official:철산 차련관 늙은 색리"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:철산 차련관 늙은 색리",
+        "role_type": "npc",
+        "text": "난리면 상을 걷고, 헛불이면 내가 경망한 놈이 되오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "잔치는 봉화 연기 속에서 흐지부지되었다."
+   },
+   "codex": "철산 차련관은 중국 사신이 오가며 묵던 역관 자리다.",
+   "reward": {
+    "item": "rec_her_n354",
+    "knowledge_xp": {
+     "sa": 30,
+     "yu": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,368 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n271",
+   "name": "손이 떨리는 각수",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_12",
+    "req_flag": "fl_q64_2"
+   },
+   "stages": [
+    {
+     "node": "ND_12_TOWN_SINCHEONGUNGUWOLSANCHISO",
+     "action": "talk",
+     "who": "npc:artisan:위패 깎는 함 노인",
+     "text": "신천 읍에서 조각칼을 놓고 한숨 쉬는 각수를 만난다.",
+     "scene_desc": "노인의 오른손이 잘게 떨린다.",
+     "dialogue": {
+      "bg": "ND_12_TOWN_SINCHEONGUNGUWOLSANCHISO",
+      "cast": [
+       "hero",
+       "npc:artisan:위패 깎는 함 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:위패 깎는 함 노인",
+        "role_type": "npc",
+        "text": "스무 명 올라간 제향, 나도 끝줄에 있었디.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q64_group"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:위패 깎는 함 노인",
+        "role_type": "npc",
+        "text": "손주 놈이 마당에 제단 쌓았더구만. 당신 때문이라지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q64_adult"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:위패 깎는 함 노인",
+        "role_type": "npc",
+        "text": "그릇 비운 건 우리 개였을지도 몰라.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q64_offer"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:artisan:위패 깎는 함 노인",
+        "role_type": "npc",
+        "text": "종 치는 시각을 정한 분이구만.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q64_track"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:artisan:위패 깎는 함 노인",
+        "role_type": "npc",
+        "text": "삼성사 위패가 갈라져 새로 깎아야 하는데, 내 손이 이 모양이라.",
+        "emotion": "sad",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "곁에서 돕겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "삯은 먼저 받으셨습니까?",
+         "eosa": "신위를 모시는 일이니 서둘러선 안 되오.",
+         "dosa": "떨리는 손도 제 박자가 있겠지요."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+     "action": "talk",
+     "who": "npc:scholar:구월산 제향 문 유생",
+     "text": "삼성사에서 갈라진 위패를 살핀다.",
+     "scene_desc": "어둑한 사당에 위패 셋 가운데 하나가 금이 갔다.",
+     "dialogue": {
+      "bg": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+      "cast": [
+       "hero",
+       "npc:scholar:구월산 제향 문 유생",
+       "npc:artisan:위패 깎는 함 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:구월산 제향 문 유생",
+        "role_type": "npc",
+        "text": "새 위패를 모시기 전까지 옛 것을 함부로 옮기지 못하오. 제를 먼저 올려야 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:위패 깎는 함 노인",
+        "role_type": "npc",
+        "text": "글씨는 내가 새겨야디. 누구 손도 안 돼.",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "제 올릴 상부터 차립시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "준비에 드는 것을 셈해 봅시다.",
+         "eosa": "예를 갖춰 옮깁시다.",
+         "dosa": "옛 위패께 양해를 구해야겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+     "action": "deliver",
+     "who": "npc:artisan:위패 깎는 함 노인",
+     "text": "위패를 깎을 밤나무를 마련한다.",
+     "scene_desc": "노인이 나뭇결을 손끝으로 읽는다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "마른 것으로만 골랐소.",
+         "eosa": "결을 골라 쓰시오.",
+         "dosa": "나무가 신위가 될 줄 몰랐을 게요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:위패 깎는 함 노인",
+        "role_type": "npc",
+        "text": "결이 곱다. 됐어.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+      "cast": [
+       "hero",
+       "npc:artisan:위패 깎는 함 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:위패 깎는 함 노인",
+        "role_type": "npc",
+        "text": "마른 밤나무 두 짐. 옹이 없는 것.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+     "action": "minigame",
+     "who": "npc:scholar:구월산 제향 문 유생",
+     "text": "옮겨 모시기 전에 상을 차려 고유한다.",
+     "scene_desc": "새 나무와 옛 위패 앞에 상을 편다.",
+     "minigame": "mg_jesa_table",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차례대로 놓겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "하나도 빠뜨리지 않겠소.",
+         "eosa": "법도를 따르겠소.",
+         "dosa": "어른들 입맛을 생각하며 놓으리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "향이 곧게 오른다. 함 노인이 새 나무에 첫 칼을 댄다. 손이 떨려 획이 하나 비뚤어진다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:구월산 제향 문 유생",
+        "role_type": "npc",
+        "text": "자리가 틀렸소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+      "cast": [
+       "hero",
+       "npc:scholar:구월산 제향 문 유생"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:구월산 제향 문 유생",
+        "role_type": "npc",
+        "text": "차례를 틀리지 마시오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+     "action": "choice",
+     "who": "npc:artisan:위패 깎는 함 노인",
+     "text": "비뚤어진 획을 두고 새 위패를 어찌할지 정한다.",
+     "scene_desc": "옛 위패는 사당 뒤에 정히 묻었다. 노인이 칼을 내려놓고 새 위패의 획을 오래 본다.",
+     "choices": [
+      {
+       "id": "keep",
+       "text": "떨린 획 그대로 모시게 한다",
+       "effects": {
+        "flag": [
+         "fl_q64_done",
+         "fl_q64_shaky"
+        ],
+        "reputation": 95,
+        "note": "떨린 획이 있는 위패가 모셔졌다. 할멈이 그 획이 따뜻하다 했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "new",
+       "text": "새 나무에 다시 깎을 때까지 기다려 준다",
+       "effects": {
+        "flag": [
+         "fl_q64_done",
+         "fl_q64_redo"
+        ],
+        "reputation": 95,
+        "note": "석 달이 걸렸다. 마지막 획에서 노인은 숨을 참았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "hand",
+       "text": "노인이 잡고 각수를 배우는 손녀가 함께 새기게 한다",
+       "effects": {
+        "flag": [
+         "fl_q64_done",
+         "fl_q64_grand"
+        ],
+        "reputation": 90,
+        "note": "두 손이 한 칼을 잡았다. 획은 곧고 손녀의 이마에 땀이 맺혔다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 4〕 비뚤어진 획을 나뭇결에 맞춰 살려 다듬는 법을 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q64_done",
+         "fl_q64_grain"
+        ],
+        "reputation": 115,
+        "note": "비뚤던 획이 결을 따라 흐르듯 앉았다. 노인이 자기 솜씨라 우겼다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 80
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 4
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_12_TOMB_GUWOLSANSAMSEONGSADANGUNSADANG",
+      "cast": [
+       "hero",
+       "npc:artisan:위패 깎는 함 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:위패 깎는 함 노인",
+        "role_type": "npc",
+        "text": "내 마지막 위패디. 이 획을 지우려면 나무를 새로 써야 해.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "위패는 금 간 채 겨울을 났다."
+   },
+   "codex": "구월산 삼성사에는 환인·환웅·단군의 위패를 모셨다고 전한다.",
+   "reward": {
+    "item": "eq_her_n271",
+    "knowledge_xp": {
+     "gong": 35,
+     "yu": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

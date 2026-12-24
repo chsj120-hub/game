@@ -1,0 +1,363 @@
+{
+ "events": [
+  {
+   "id": "ev_her_030",
+   "name": "솔밭의 송충이",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "req_flag": "fl_q09_1"
+   },
+   "stages": [
+    {
+     "node": "ND_02_TOWN_JINWIHYEONCHISOPYEONGTAEK",
+     "action": "talk",
+     "who": "npc:farmer:송충이 잡는 아이 아비 지 첨지",
+     "text": "진위에서 화산 솔밭에 송충이가 들끓는다는 말을 듣는다.",
+     "scene_desc": "사내가 아이 손등에 된장을 바르고 있다. 송충이 털에 쏘인 자국이다.",
+     "dialogue": {
+      "bg": "ND_02_TOWN_JINWIHYEONCHISOPYEONGTAEK",
+      "cast": [
+       "hero",
+       "npc:farmer:송충이 잡는 아이 아비 지 첨지"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:송충이 잡는 아이 아비 지 첨지",
+        "role_type": "npc",
+        "text": "솔밭이 누렇게 먹힙니다. 잡으러 오라는데 품삯 떼인 일 생각에 다들 안 가려 하지요.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:송충이 잡는 아이 아비 지 첨지",
+        "role_type": "npc",
+        "text": "이번에 첫 몫을 받긴 했소만.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q09_pay"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:송충이 잡는 아이 아비 지 첨지",
+        "role_type": "npc",
+        "text": "우리 할아버지 이름이 새겨졌다기에 가 보긴 했소.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_q09_names"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:송충이 잡는 아이 아비 지 첨지",
+        "role_type": "npc",
+        "text": "우리 집도 마른 가지 몫을 받는 터라 모른 척하기가.",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_q09_wood"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:farmer:송충이 잡는 아이 아비 지 첨지",
+        "role_type": "npc",
+        "text": "성 쌓던 법식을 들이대니 색리가 꼬리를 내렸다지요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q09_rule"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "제가 먼저 가서 잡겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "이번 품은 날마다 그날 셈하면 됩니다.",
+         "eosa": "능을 두른 솔이오. 함께 지켜야 하오.",
+         "dosa": "송충이도 품패를 받아 갑디까?"
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_YONGJUSA",
+     "action": "talk",
+     "who": "npc:monk:솔밭 돌보는 도명",
+     "text": "용주사에서 솔밭 돌보는 스님을 만난다.",
+     "scene_desc": "범종 소리가 솔 그늘로 번진다. 스님의 승복에 털이 묻어 있다.",
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_YONGJUSA",
+      "cast": [
+       "hero",
+       "npc:monk:솔밭 돌보는 도명"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:솔밭 돌보는 도명",
+        "role_type": "npc",
+        "text": "옛 임금께서 송충이를 손수 잡아 깨무셨다는 말이 전하지요. 소승은 깨물진 못하고 태웁니다.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:솔밭 돌보는 도명",
+        "role_type": "npc",
+        "text": "헌데 솔이 약해지니 멧돼지가 뿌리를 뒤집소. 벌레보다 그것이 급하오.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "해 지기 전에 솔밭으로 갑시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "일손을 모으려면 먼저 안전해야지요.",
+         "eosa": "백성을 다치게 할 수 없소. 앞장서겠소.",
+         "dosa": "깨무는 일만 아니면 다 하겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_YONGJUSA",
+     "action": "battle",
+     "who": "enemy:en_boar_herd",
+     "text": "어린 솔뿌리를 파헤치는 멧돼지 떼를 몰아낸다.",
+     "scene_desc": "흙이 뒤집힌 비탈에서 씩씩거리는 소리가 난다.",
+     "waves": [
+      [
+       "en_boar_herd"
+      ],
+      [
+       "en_boar_red",
+       "en_boar_herd"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:farmer:송충이 잡는 아이 아비 지 첨지",
+        "role_type": "npc",
+        "text": "이놈들, 내 솔이다!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:monk:솔밭 돌보는 도명",
+        "role_type": "npc",
+        "text": "나무아미타불. 솔이 살았소.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "비탈에서 밀렸어. 위를 잡고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "몰이꾼을 늘려 다시.",
+         "eosa": "아이들부터 내려보내고 다시.",
+         "dosa": "멧돼지가 품삯을 더 달라는구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_YONGJUSA",
+      "cast": [
+       "hero",
+       "npc:monk:솔밭 돌보는 도명"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:솔밭 돌보는 도명",
+        "role_type": "npc",
+        "text": "종을 칠 테니 놀라 내려오거든 막으시오!",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_YONGJUSA",
+     "action": "deliver",
+     "who": "npc:monk:솔밭 돌보는 도명",
+     "text": "송충이를 털어 태울 때 쓸 숯을 마련한다.",
+     "scene_desc": "마당에 삼태기가 쌓인다.",
+     "item": "mat_charcoal",
+     "qty": 4,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "넉넉히 샀습니다.",
+         "eosa": "어서 시작합시다.",
+         "dosa": "송충이 다비식이구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:솔밭 돌보는 도명",
+        "role_type": "npc",
+        "text": "허허, 염불은 해 주지요.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_YONGJUSA",
+      "cast": [
+       "hero",
+       "npc:monk:솔밭 돌보는 도명"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:솔밭 돌보는 도명",
+        "role_type": "npc",
+        "text": "젖은 가지로는 안 타오. 숯 넉 덩이.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_YONGJUSA",
+     "action": "choice",
+     "who": "npc:monk:솔밭 돌보는 도명",
+     "text": "솔밭을 앞으로 누가 어떻게 돌볼지 정한다.",
+     "scene_desc": "삼태기마다 벌레가 가득하다. 마을 사람들이 손을 털고 앉았다.",
+     "choices": [
+      {
+       "id": "turns",
+       "text": "마을이 구역을 나눠 해마다 돌게 한다",
+       "effects": {
+        "flag": [
+         "fl_q09_2",
+         "fl_q09_turns"
+        ],
+        "reputation": 65,
+        "note": "구역마다 솔 한 그루에 새끼줄이 매였다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      },
+      {
+       "id": "wage",
+       "text": "하루 잡은 되 수대로 그날 품을 치르는 법을 세운다",
+       "effects": {
+        "flag": [
+         "fl_q09_2",
+         "fl_q09_daily"
+        ],
+        "reputation": 65,
+        "note": "아이들이 되를 들고 줄을 섰다. 떼이는 사람은 없었다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "mind",
+       "text": "죽이는 일이니 끝에 함께 염불하고 거두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q09_2",
+         "fl_q09_prayer"
+        ],
+        "reputation": 65,
+        "note": "농부들이 어색하게 손을 모았다. 지 첨지가 제일 오래 모았다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 3〕 솔을 솎고 다른 나무를 섞어 벌레가 번지지 않게 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q09_2",
+         "fl_q09_mixed"
+        ],
+        "reputation": 85,
+        "note": "첫해에는 다들 왜 베느냐 했다. 셋째 해에는 아무도 묻지 않았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 70
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 3
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_YONGJUSA",
+      "cast": [
+       "hero",
+       "npc:monk:솔밭 돌보는 도명"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:솔밭 돌보는 도명",
+        "role_type": "npc",
+        "text": "올해는 잡았소. 내년 송충이는 내년에 또 옵니다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "솔밭 한쪽이 누렇게 말라 버렸다."
+   },
+   "codex": "용주사는 정조가 아버지의 무덤을 옮긴 뒤 명복을 빌며 다시 세운 절이다.",
+   "reward": {
+    "item": "rec_her_030",
+    "knowledge_xp": {
+     "bul": 30,
+     "nong": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,343 @@
+{
+ "events": [
+  {
+   "id": "ev_her_091",
+   "name": "마지막 칼",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_m14b_1"
+   },
+   "stages": [
+    {
+     "node": "ND_14_TEMPLE_BAEKMASANSA",
+     "action": "talk",
+     "who": "npc:monk:백마산사 노승 각허",
+     "text": "백마산사에서 흥정을 앞둔 칼의 내력을 따진다.",
+     "scene_desc": "성 안 절 마당. 비단에 싼 칼 앞에 갓 쓴 이들이 둘러섰다.",
+     "dialogue": {
+      "bg": "ND_14_TEMPLE_BAEKMASANSA",
+      "cast": [
+       "hero",
+       "npc:merchant:칼 장수 봉가",
+       "npc:monk:백마산사 노승 각허",
+       "npc:farmer:대장간 딸 업순"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:칼 장수 봉가",
+        "role_type": "npc",
+        "text": "장군께서 이 성을 지키실 때 차시던 마지막 칼이오!",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:백마산사 노승 각허",
+        "role_type": "npc",
+        "text": "장군을 팔지 마시오. 그분 이름에 기대어 사는 이는 있어도 파는 이는 없었소.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:칼 장수 봉가",
+        "role_type": "npc",
+        "text": "아, 어제 그 손님! 백 냥에 가져가신다더니.",
+        "emotion": "surprised",
+        "req": {
+         "flag": "fl_m14b_buyer"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "업순의 아버지가 보자기를 풀어 망치를 내려놓는다. 봉가의 낯빛이 변한다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m14b_father"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:farmer:대장간 딸 업순",
+        "role_type": "npc",
+        "text": "저 자루 감은 법은 올해 우리 동네 것이우다. 적어 두신 그대로야.",
+        "emotion": "determined",
+        "req": {
+         "flag": "fl_m14b_note"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 칼, 낫값을 받고 벼린 칼이라던데요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "원가가 낫 한 자루인 물건에 백 냥이라니요.",
+         "eosa": "진위를 가리겠으니 흥정을 멈추시오.",
+         "dosa": "장군께서 올해에도 대장간에 다녀가신 모양이오."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TEMPLE_BAEKMASANSA",
+     "action": "minigame",
+     "who": "npc:monk:백마산사 노승 각허",
+     "text": "장군의 행적을 차례로 맞춰 칼 내력의 허점을 드러낸다.",
+     "scene_desc": "노승이 절에 전해 온 기록첩을 편다.",
+     "minigame": "mg_history_timeline",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "해를 차례로 놓아 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "거래 날짜 맞추듯 짚어 보지요.",
+         "eosa": "어긋나는 곳을 밝히겠소.",
+         "dosa": "장군님 발걸음을 따라가 봅시다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:monk:백마산사 노승 각허",
+        "role_type": "npc",
+        "text": "보시오. 그해 장군은 이 성에 계시지 않았소.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:백마산사 노승 각허",
+        "role_type": "npc",
+        "text": "그 일은 그 뒤요. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_TEMPLE_BAEKMASANSA",
+      "cast": [
+       "hero",
+       "npc:monk:백마산사 노승 각허"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백마산사 노승 각허",
+        "role_type": "npc",
+        "text": "봉가의 말대로라면 장군이 한 날에 두 곳에 계셔야 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TEMPLE_BAEKMASANSA",
+     "action": "battle",
+     "who": "enemy:en_bandit_veteran",
+     "text": "들통난 봉가의 패거리가 절의 진짜 유품까지 들고 가려 한다.",
+     "scene_desc": "성벽 그늘에서 사내들이 몽둥이를 꺼낸다.",
+     "waves": [
+      [
+       "en_bandit",
+       "en_bandit_red"
+      ],
+      [
+       "en_bandit_veteran",
+       "en_bandit_axe"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:monk:백마산사 노승 각허",
+        "role_type": "npc",
+        "text": "이 성은 승군이 지키던 성이오! 한 걸음도 못 가오!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:merchant:칼 장수 봉가",
+        "role_type": "npc",
+        "text": "…늙은 중이 왜 저리 세.",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "성벽 끝에서 밀렸어. 안쪽을 잡고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "유품부터 법당에 넣고 다시.",
+         "eosa": "구경꾼을 내보내고 다시 맞서겠소.",
+         "dosa": "장군 칼 장수가 장군 흉내는 못 내는구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_TEMPLE_BAEKMASANSA",
+      "cast": [
+       "hero",
+       "npc:merchant:칼 장수 봉가"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:칼 장수 봉가",
+        "role_type": "npc",
+        "text": "가짜를 못 팔면 진짜를 가져가디.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TEMPLE_BAEKMASANSA",
+     "action": "choice",
+     "who": "npc:farmer:대장간 딸 업순",
+     "text": "남은 가짜 칼들과 벼린 이의 이름을 어찌할지 정한다.",
+     "scene_desc": "업순의 아버지 칼 세 자루가 먼 집에 팔려 가 있다.",
+     "choices": [
+      {
+       "id": "truth",
+       "text": "벼린 내력까지 그대로 알리고 값을 돌려주게 한다",
+       "effects": {
+        "flag": [
+         "fl_m14b_done",
+         "fl_m14b_truth"
+        ],
+        "reputation": 60,
+        "note": "한 집은 칼을 돌려보냈고, 두 집은 솜씨가 좋다며 낫을 주문했다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "mat_iron": 3
+        }
+       }
+      },
+      {
+       "id": "name",
+       "text": "칼에 벼린 이의 이름을 새겨 새 칼로 팔게 한다",
+       "effects": {
+        "flag": [
+         "fl_m14b_done",
+         "fl_m14b_mark"
+        ],
+        "reputation": 60,
+        "note": "장군 이름 대신 대장장이 이름이 붙은 칼이 의주 장에 걸렸다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 2 또는 어사〕 속여 판 죄는 판 이에게만 있음을 문서로 밝혀 준다",
+       "effects": {
+        "flag": [
+         "fl_m14b_done",
+         "fl_m14b_paper"
+        ],
+        "reputation": 65,
+        "note": "아버지는 그 종이를 화덕 위에 붙였다. 그을려도 떼지 않았다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "yu": 45
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "class": [
+           "eosa"
+          ]
+         },
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "keep",
+       "text": "알리는 일은 부녀에게 맡긴다",
+       "effects": {
+        "flag": [
+         "fl_m14b_done"
+        ],
+        "reputation": 45,
+        "note": "아버지는 사흘 뒤 지게를 지고 집집이 돌았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "food_geonryang": 2
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_TEMPLE_BAEKMASANSA",
+      "cast": [
+       "hero",
+       "npc:farmer:대장간 딸 업순"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:대장간 딸 업순",
+        "role_type": "npc",
+        "text": "산 사람들한테 다 알리면 아바이 이름도 나가디요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "진짜 유품마저 사라졌고, 절은 빈 궤를 지켰다."
+   },
+   "codex": "백마산성은 임경업 장군이 고쳐 쌓고 지킨 성으로 알려져 있다.",
+   "reward": {
+    "item": "rec_her_091",
+    "knowledge_xp": {
+     "sa": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

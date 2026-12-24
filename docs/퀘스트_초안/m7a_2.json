@@ -1,0 +1,340 @@
+{
+ "events": [
+  {
+   "id": "ev_her_052",
+   "name": "스무 섬의 행방",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_07",
+    "req_flag": "fl_m7a_1"
+   },
+   "stages": [
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "talk",
+     "who": "npc:scholar:감영 영리 설 서리",
+     "text": "감영 곳간 앞에서 영리에게 내려보낸 장부를 청한다.",
+     "scene_desc": "완판 책 찍는 냄새가 골목까지 난다. 설 서리가 장부를 겨드랑이에 끼고 좀처럼 내놓지 않는다.",
+     "dialogue": {
+      "bg": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:감영 영리 설 서리",
+       "npc:farmer:둑마을 두레 좌상 봉팔"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:감영 영리 설 서리",
+        "role_type": "npc",
+        "text": "서른 섬 나갔고 서른 섬 받았다는 손도장까지 있소. 무엇이 문제요?",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:둑마을 두레 좌상 봉팔",
+        "role_type": "npc",
+        "text": "내 손도장? 난 종이 구경도 못 했는디!",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "손도장을 대조해 보면 될 일입니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "물건이 안 왔는데 영수증이 있으면 누가 대신 찍은 겁니다.",
+         "eosa": "위조라면 죄가 두 겹이오. 장부를 여시오.",
+         "dosa": "좌상 손가락이 감영까지 혼자 다녀간 모양이구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "minigame",
+     "who": "npc:scholar:감영 영리 설 서리",
+     "text": "장부의 섬 수와 달구지 삯을 맞춰 빠진 구멍을 찾는다.",
+     "scene_desc": "서리가 마지못해 주판을 밀어 준다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "달구지 삯부터 거꾸로 세어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "쌀은 속여도 삯은 못 속입니다. 소는 헛걸음을 안 하니까요.",
+         "eosa": "한 섬까지 맞춰 보겠소.",
+         "dosa": "주판알이 스무 개만 더 있었으면 도둑도 면했을 게요."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:scholar:감영 영리 설 서리",
+        "role_type": "npc",
+        "text": "…달구지가 세 대분 삯만 나갔군. 서른 섬이면 아홉 대인데.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:둑마을 두레 좌상 봉팔",
+        "role_type": "npc",
+        "text": "손가락으로 세는 것보다 못하구먼. 다시 혀.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:감영 영리 설 서리"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:감영 영리 설 서리",
+        "role_type": "npc",
+        "text": "셈은 맞게 되어 있을 거요. 내가 세 번 맞췄으니.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "battle",
+     "who": "enemy:en_bandit_axe",
+     "text": "증거를 없애려는 달구지꾼 패가 장부를 덮친다.",
+     "scene_desc": "감영 뒷골목. 등불 하나가 꺼진다.",
+     "waves": [
+      [
+       "en_bandit_axe",
+       "en_bandit"
+      ],
+      [
+       "en_city_pickpocket_boss",
+       "en_city_pickpocket"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:farmer:둑마을 두레 좌상 봉팔",
+        "role_type": "npc",
+        "text": "두레에서 지게 작대기 잡던 손이여! 덤벼!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_bandit_axe",
+        "role_type": "boss",
+        "text": "설 서리가 뒤탈 없다고 했는디…",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "등불이 꺼져 밀렸어. 불을 지키고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장부부터 품에 넣고 다시.",
+         "eosa": "큰길로 끌어내어 다시 맞서겠소.",
+         "dosa": "어두우면 저쪽도 안 보이겠지. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "cast": [
+       "hero",
+       "enemy:en_bandit_axe"
+      ],
+      "lines": [
+       {
+        "who": "enemy:en_bandit_axe",
+        "role_type": "boss",
+        "text": "종이 몇 장 태우면 쌀은 원래 없던 거여.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "choice",
+     "who": "npc:farmer:둑마을 두레 좌상 봉팔",
+     "text": "드러난 스무 섬과 서리를 어찌할지 정한다.",
+     "scene_desc": "설 서리가 곳간 문턱에 주저앉았다. 먹구름이 몰려온다.",
+     "choices": [
+      {
+       "id": "dike",
+       "text": "벌은 뒤로 미루고, 남은 쌀부터 당장 둑에 내려보내게 한다",
+       "effects": {
+        "flag": [
+         "fl_m7a_done",
+         "fl_m7a_dike"
+        ],
+        "reputation": 55,
+        "note": "달구지 여섯 대가 줄을 지었다. 비가 오기 사흘 전에 구멍이 메워졌다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "nong": 40
+        },
+        "give": {
+         "food_rice_mal": 2
+        }
+       }
+      },
+      {
+       "id": "law",
+       "text": "윗선까지 적어 감사에게 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_m7a_done",
+         "fl_m7a_law"
+        ],
+        "reputation": 60,
+        "note": "감사가 잔칫상을 물렸다. 서리와 그 위의 한 사람이 옥에 갔다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "yu": 40
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 2〕 새는 자리를 먼저 가려, 열 섬과 두레 품으로 급한 곳부터 막는다",
+       "effects": {
+        "flag": [
+         "fl_m7a_done",
+         "fl_m7a_smart"
+        ],
+        "reputation": 65,
+        "note": "좌상이 무릎을 쳤다. 스무 섬이 돌아올 때까지 둑이 버텼다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 55
+        },
+        "give": {
+         "mat_mulberry": 2
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 2
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "trade",
+       "text": "〔상 지식 2〕 장터에 풀린 쌀은 제값을 쳐 되사고, 값은 서리가 물게 한다",
+       "effects": {
+        "flag": [
+         "fl_m7a_done",
+         "fl_m7a_buyback"
+        ],
+        "reputation": 65,
+        "note": "안 서방은 본전을 찾고, 서리는 집을 내놓았다. 아무도 굶지 않았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sang": 50
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:감영 영리 설 서리",
+       "npc:farmer:둑마을 두레 좌상 봉팔"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:감영 영리 설 서리",
+        "role_type": "npc",
+        "text": "윗분 잔칫상에 올릴 것이었소. 나 혼자 먹은 게 아니오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:둑마을 두레 좌상 봉팔",
+        "role_type": "npc",
+        "text": "장마가 열흘 남었어. 벌은 벌이고 둑은 둑이여.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "장부는 불탔고 그해 여름 둑이 터졌다."
+   },
+   "codex": "전라감영은 전라도를 다스리던 관청이 있던 곳으로, 전주는 한지와 책 찍기로도 이름났다.",
+   "reward": {
+    "item": "rec_her_052",
+    "knowledge_xp": {
+     "nong": 20,
+     "sang": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

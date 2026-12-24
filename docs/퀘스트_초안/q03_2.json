@@ -1,0 +1,428 @@
+{
+ "events": [
+  {
+   "id": "ev_her_027",
+   "name": "물목의 빈 솥",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_01",
+    "req_flag": "fl_q03_1"
+   },
+   "stages": [
+    {
+     "node": "ND_01_TOWN_INCHEONDOHOBUGWANA",
+     "action": "talk",
+     "who": "npc:soldier:초병 쇠똥이",
+     "text": "인천 쪽 나루에서 덕진진 초병이 쌀을 구걸한다는 말을 듣는다.",
+     "scene_desc": "군복 저고리를 뒤집어 입은 사내가 주막 뒤에서 누룽지를 긁는다.",
+     "dialogue": {
+      "bg": "ND_01_TOWN_INCHEONDOHOBUGWANA",
+      "cast": [
+       "hero",
+       "npc:soldier:초병 쇠똥이"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:초병 쇠똥이",
+        "role_type": "npc",
+        "text": "별장님이 굶기는 게 아니오. 창고에서 온 게 왕겨라.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:초병 쇠똥이",
+        "role_type": "npc",
+        "text": "남 감관이 동헌에서 다 고했다면서요. 곧 난리가 나겠네.",
+        "emotion": "surprised",
+        "req": {
+         "flag": "fl_q03_report"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:초병 쇠똥이",
+        "role_type": "npc",
+        "text": "사공 이름 옆에 ‘무’ 자가 적혔다지요. 감관 나리가 진에 사람을 보낸다 합디다.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_q03_verify"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:초병 쇠똥이",
+        "role_type": "npc",
+        "text": "그 문서 덕에 갚을 날이 생겼다고 별장님이 그러더이다.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_q03_loan"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "진에 양식이 며칠치 남았습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "꾸어 먹은 것과 갚을 것을 셈해야지요.",
+         "eosa": "군졸을 굶기고 물목을 지킬 수는 없소.",
+         "dosa": "누룽지 긁는 솜씨는 이미 일품이구려."
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:soldier:초병 쇠똥이",
+        "role_type": "npc",
+        "text": "사흘이오.",
+        "emotion": "serious",
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_FORT_DEOKJINJIN",
+     "action": "talk",
+     "who": "npc:soldier:덕진진 별장 추 씨",
+     "text": "덕진진에서 별장에게 사정을 듣는다.",
+     "scene_desc": "좁은 물목에 급한 물이 흐른다. 성벽 위 솥이 비었다.",
+     "dialogue": {
+      "bg": "ND_01_FORT_DEOKJINJIN",
+      "cast": [
+       "hero",
+       "npc:soldier:덕진진 별장 추 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:덕진진 별장 추 씨",
+        "role_type": "npc",
+        "text": "굶은 군졸에게 먼저 먹였소. 내가 청했고 감관이 들어준 것이오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:덕진진 별장 추 씨",
+        "role_type": "npc",
+        "text": "그 사람 혼자 죄를 쓰게 할 수는 없소.",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "별장께서 함께 책임지겠다는 뜻입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그렇다면 갚을 방도를 함께 짜야 합니다.",
+         "eosa": "청한 이와 내준 이를 모두 적겠소.",
+         "dosa": "빈 솥 앞의 의리는 배가 안 부르오. 밥부터 구합시다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_FORT_DEOKJINJIN",
+     "action": "deliver",
+     "who": "npc:soldier:덕진진 별장 추 씨",
+     "text": "사흘을 넘길 양식을 구해 온다.",
+     "scene_desc": "화병이 솥뚜껑을 열어 보인다.",
+     "item": "food_rice_mal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값은 진이 갚을 때 받겠습니다.",
+         "eosa": "우선 먹이시오.",
+         "dosa": "솥이 반가워하는 소리가 들리오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:초병 쇠똥이",
+        "role_type": "npc",
+        "text": "밥이다!",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_FORT_DEOKJINJIN",
+      "cast": [
+       "hero",
+       "npc:soldier:덕진진 별장 추 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:덕진진 별장 추 씨",
+        "role_type": "npc",
+        "text": "쌀 두 말이면 오늘 밤 죽은 쑤오. 나머지는 쌀배를 불러야지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_FORT_DEOKJINJIN",
+     "action": "battle",
+     "who": "enemy:en_pirate",
+     "text": "진이 굶는다는 말을 듣고 수적이 물목으로 든다.",
+     "scene_desc": "썰물 끝에 낯선 거룻배들이 붙는다.",
+     "waves": [
+      [
+       "en_pirate",
+       "en_pirate_harpoon"
+      ],
+      [
+       "en_pirate_captain",
+       "en_salt_smuggler"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:덕진진 별장 추 씨",
+        "role_type": "npc",
+        "text": "죽 한 그릇 값은 해라!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:soldier:초병 쇠똥이",
+        "role_type": "npc",
+        "text": "물목을 지켰습니다!",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "갯바닥에 빠졌어. 성벽 위에서 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "양식부터 안으로 들이고 다시.",
+         "eosa": "진을 비울 수 없소. 다시.",
+         "dosa": "손님이 밥때를 아는구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_FORT_DEOKJINJIN",
+      "cast": [
+       "hero",
+       "npc:soldier:초병 쇠똥이"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:초병 쇠똥이",
+        "role_type": "npc",
+        "text": "배가 옵니다!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_FORT_DEOKJINJIN",
+     "action": "minigame",
+     "who": "npc:soldier:덕진진 별장 추 씨",
+     "text": "밤 물목을 지킬 신호 화살을 쏘아 이웃 진에 알린다.",
+     "scene_desc": "건너편 어둠 속에 다른 진의 불빛이 있다.",
+     "minigame": "mg_pyeonjeon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바람을 보고 쏘겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "살 하나라도 아껴 맞히지요.",
+         "eosa": "어김없이 보내겠소.",
+         "dosa": "저쪽 진이 졸지 않기를."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "건너편에서 불이 둘 오른다. 곧 쌀 실은 배를 보내겠다는 답이다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:덕진진 별장 추 씨",
+        "role_type": "npc",
+        "text": "물에 빠졌소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_FORT_DEOKJINJIN",
+      "cast": [
+       "hero",
+       "npc:soldier:덕진진 별장 추 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:덕진진 별장 추 씨",
+        "role_type": "npc",
+        "text": "물살 위로 바람이 비껴 분다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_FORT_DEOKJINJIN",
+     "action": "choice",
+     "who": "npc:soldier:덕진진 별장 추 씨",
+     "text": "유수부에 올릴 글에 무엇을 적을지 정한다.",
+     "scene_desc": "별장이 붓을 들고 한참 있다.",
+     "choices": [
+      {
+       "id": "both",
+       "text": "청한 이와 내준 이, 지켜 낸 공을 함께 적는다",
+       "effects": {
+        "flag": [
+         "fl_q03_done",
+         "fl_q03_merit"
+        ],
+        "reputation": 80,
+        "note": "두 사람 모두 녹을 깎였다. 그해 겨울 진의 군졸은 아무도 굶지 않았다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "system",
+       "text": "흉년에 먼저 꾸어 주고 문서로 갚는 법을 청한다",
+       "effects": {
+        "flag": [
+         "fl_q03_done",
+         "fl_q03_law"
+        ],
+        "reputation": 85,
+        "note": "이듬해부터 진에는 급할 때 여는 곳간 하나가 따로 생겼다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "field",
+       "text": "진 곁 빈터에 둔전을 일구게 한다",
+       "effects": {
+        "flag": [
+         "fl_q03_done",
+         "fl_q03_field"
+        ],
+        "reputation": 75,
+        "note": "창 잡던 손에 호미가 잡혔다. 쇠똥이가 제일 잘했다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 4〕 갯가 땅에 맞는 벼와 물 빼는 법을 일러 둔전을 살린다",
+       "effects": {
+        "flag": [
+         "fl_q03_done",
+         "fl_q03_paddy"
+        ],
+        "reputation": 110,
+        "note": "두 해 만에 꾸어 쓴 백 섬이 채워졌다. 감관이 직접 되를 들었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 80
+        },
+        "give": {
+         "herb_seokcheong": 3
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 4
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_01_FORT_DEOKJINJIN",
+      "cast": [
+       "hero",
+       "npc:soldier:덕진진 별장 추 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:덕진진 별장 추 씨",
+        "role_type": "npc",
+        "text": "굶겨 죽이느니 법을 어긴 것이 잘못이면, 나는 또 어기겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "진은 비었고 물목은 열렸다."
+   },
+   "codex": "덕진진은 강화와 뭍 사이 좁은 물길을 지키던 진이다.",
+   "reward": {
+    "item": "rec_her_027",
+    "knowledge_xp": {
+     "gong": 20,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

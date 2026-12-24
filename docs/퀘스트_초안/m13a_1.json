@@ -1,0 +1,259 @@
+{
+ "events": [
+  {
+   "id": "ev_her_int_pyeongyang_seodo",
+   "name": "남의 넋두리",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_13_STATION_DAEDONGYEOK",
+     "action": "talk",
+     "who": "npc:innkeeper:대동역 주막 오마니",
+     "text": "대동역에서 죽은 딸의 목소리를 낸다는 박수 이야기를 듣는다.",
+     "scene_desc": "국수틀이 삐걱거린다. 오마니가 목소리를 낮춘다.",
+     "dialogue": {
+      "bg": "ND_13_STATION_DAEDONGYEOK",
+      "cast": [
+       "hero",
+       "npc:innkeeper:대동역 주막 오마니"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:대동역 주막 오마니",
+        "role_type": "npc",
+        "text": "평양에 용한 박수가 났대우. 죽은 딸 소리를 그대로 낸다디. 노파가 논 판 돈을 다 갖다 바쳤어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "딸의 버릇까지 어찌 안답니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 번에 얼마를 받는답니까?",
+         "eosa": "속여 재물을 받는 것이면 죄요.",
+         "dosa": "죽은 이가 말을 그리 잘하면 산 사람이 할 말이 없겠소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:innkeeper:대동역 주막 오마니",
+        "role_type": "npc",
+        "text": "소리하는 계월이가 그거 제 소리 훔친 거라구 펄펄 뛰더만.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "talk",
+     "who": "npc:scholar:서도 소리꾼 계월",
+     "text": "평양성 안에서 소리꾼에게 도둑맞은 소리를 듣는다.",
+     "scene_desc": "대동강 바람이 드는 마루. 계월이 장구채를 부러질 듯 쥐고 있다.",
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:scholar:서도 소리꾼 계월",
+       "npc:elder:딸 잃은 평양 노파"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:서도 소리꾼 계월",
+        "role_type": "npc",
+        "text": "그 작자가 석 달을 내 집 담 밑에 앉아 있었수다. 배뱅이 넋두리를 통째로 외워 갔디.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:딸 잃은 평양 노파",
+        "role_type": "npc",
+        "text": "그래도 그 소리를 들으면 우리 아가 온 것 같아서…",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "할머니 마음은 다치지 않게, 속임수만 드러내야겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "돈을 돌려받으려면 꾼의 밑천부터 드러내야지요.",
+         "eosa": "꾸민 소리임을 밝혀 보이겠소.",
+         "dosa": "혼을 부르는 값이 논 한 마지기라니, 혼도 놀라 달아나겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "minigame",
+     "who": "npc:scholar:서도 소리꾼 계월",
+     "text": "계월의 장단을 익혀 가짜가 흉내 낸 대목을 가려낸다.",
+     "scene_desc": "계월이 한 대목을 두 번 부른다. 두 번째는 일부러 한 박을 늘인다.",
+     "minigame": "mg_jeonggan",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "귀를 세우고 박을 짚어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "틀린 데가 밑천이 드러나는 데지요.",
+         "eosa": "들은 그대로만 가리겠소.",
+         "dosa": "남의 혼을 빌리려면 장단은 맞춰야지."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:scholar:서도 소리꾼 계월",
+        "role_type": "npc",
+        "text": "그거우다! 고뿔 든 날 더듬은 데.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:서도 소리꾼 계월",
+        "role_type": "npc",
+        "text": "거긴 내가 제대로 부른 데야. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:scholar:서도 소리꾼 계월"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:서도 소리꾼 계월",
+        "role_type": "npc",
+        "text": "그 작자는 내가 틀린 날 배운 대목이 있수다. 거길 잡으라.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "choice",
+     "who": "npc:scholar:서도 소리꾼 계월",
+     "text": "가짜의 속임수를 어디서 드러낼지 정한다.",
+     "scene_desc": "저녁 종이 울린다. 박수는 내일 영명사 아래에서 큰 굿을 연다고 한다.",
+     "choices": [
+      {
+       "id": "front",
+       "text": "굿판 한가운데서 같은 대목을 먼저 부르게 한다",
+       "effects": {
+        "flag": [
+         "fl_m13a_1",
+         "fl_m13a_front"
+        ],
+        "reputation": 30,
+        "note": "계월이 목을 가다듬었다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "soft",
+       "text": "노파에게 먼저 조용히 알리고 함께 가자고 한다",
+       "effects": {
+        "flag": [
+         "fl_m13a_1",
+         "fl_m13a_soft"
+        ],
+        "reputation": 30,
+        "note": "노파는 오래 말이 없다가 집문서를 장롱에 도로 넣었다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 2〕 틀린 대목을 덫으로 삼아, 일부러 다시 틀려 들려준다",
+       "effects": {
+        "flag": [
+         "fl_m13a_1",
+         "fl_m13a_trap"
+        ],
+        "reputation": 45,
+        "note": "담 밑의 그림자가 고개를 끄덕이며 새 대목을 외웠다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 30
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 2
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:elder:딸 잃은 평양 노파"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:딸 잃은 평양 노파",
+        "role_type": "npc",
+        "text": "내일은 집문서를 가져오라 했수다…",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "노파의 집문서가 넘어갔다."
+   },
+   "codex": "서도소리는 평안도와 황해도의 소리로, 떠는 목이 특징이다.",
+   "reward": {
+    "item": "rec_her_int_pyeongyang_seodo",
+    "knowledge_xp": {
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

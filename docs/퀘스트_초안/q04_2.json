@@ -1,0 +1,372 @@
+{
+ "events": [
+  {
+   "id": "ev_her_108",
+   "name": "하늘에 올리는 연기",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_01",
+    "req_flag": "fl_q04_1"
+   },
+   "stages": [
+    {
+     "node": "ND_01_TOWN_GYODONG",
+     "action": "talk",
+     "who": "npc:farmer:향나무 지기 모 서방",
+     "text": "향나무를 베어 팔면 큰돈이 된다는 말을 들은 나무 지기를 만난다.",
+     "scene_desc": "도끼를 무릎에 얹은 사내가 한숨을 쉰다.",
+     "dialogue": {
+      "bg": "ND_01_TOWN_GYODONG",
+      "cast": [
+       "hero",
+       "npc:farmer:향나무 지기 모 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:향나무 지기 모 서방",
+        "role_type": "npc",
+        "text": "제사 향 값이 올랐다고 다들 산의 향나무를 베오. 나도 빚이 있소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "벤 뒤에는 무엇으로 사십니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 번 베면 한 번 값이고, 두면 해마다 값입니다.",
+         "eosa": "산의 나무는 함부로 벨 수 없소.",
+         "dosa": "도끼가 빚을 갚아 준답디까?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:향나무 지기 모 서방",
+        "role_type": "npc",
+        "text": "내일 참성단 오르는 길가부터 벤다 합디다.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_SHRINE_GANGHWACHAMSEONGDAN",
+     "action": "talk",
+     "who": "npc:scholar:제관으로 온 오 정랑",
+     "text": "마니산 참성단에 올라 제를 준비한다.",
+     "scene_desc": "바다가 사방으로 열린 꼭대기. 돌단에 바람이 거세다.",
+     "dialogue": {
+      "bg": "ND_01_SHRINE_GANGHWACHAMSEONGDAN",
+      "cast": [
+       "hero",
+       "npc:scholar:제관으로 온 오 정랑"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:제관으로 온 오 정랑",
+        "role_type": "npc",
+        "text": "말씀대로 사정을 올렸더니 일곱으로 올리되 까닭을 고하라 하셨소.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_q04_truth"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:제관으로 온 오 정랑",
+        "role_type": "npc",
+        "text": "수는 맞췄소만, 냄새가 낯설어 마음이 켕기오.",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_q04_bought"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:제관으로 온 오 정랑",
+        "role_type": "npc",
+        "text": "옛 글이 통했소. 일곱 개요.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_q04_seven"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:scholar:제관으로 온 오 정랑",
+        "role_type": "npc",
+        "text": "단군께서 하늘에 제를 올리셨다고 전하는 단이오. 올라온 길의 나무가 비어 있더구려.",
+        "emotion": "serious",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "내려가기 전에 도끼 소리부터 멈춰야겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "내년 향 값을 올해 다 태울 수는 없지요.",
+         "eosa": "제를 올리는 산을 헐게 둘 수 없소.",
+         "dosa": "하늘께 고하기 전에 산에 먼저 사과해야겠소."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_SHRINE_GANGHWACHAMSEONGDAN",
+     "action": "battle",
+     "who": "enemy:en_boar_herd",
+     "text": "베인 숲에서 내몰린 멧짐승이 제단으로 치닫는다.",
+     "scene_desc": "마른 가지 꺾이는 소리가 가까워진다.",
+     "waves": [
+      [
+       "en_boar_herd"
+      ],
+      [
+       "en_boar_red",
+       "en_wolf_black"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:farmer:향나무 지기 모 서방",
+        "role_type": "npc",
+        "text": "저 베인 숲에서 나온 놈들이오!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:farmer:향나무 지기 모 서방",
+        "role_type": "npc",
+        "text": "…내 탓이 크구려.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바람에 밀렸어. 돌단을 등지고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "제물부터 챙기고 다시.",
+         "eosa": "산의 것을 다치게 않게 몰아내고 싶소. 다시.",
+         "dosa": "산 주인께서 노하셨구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_SHRINE_GANGHWACHAMSEONGDAN",
+      "cast": [
+       "hero",
+       "npc:scholar:제관으로 온 오 정랑"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:제관으로 온 오 정랑",
+        "role_type": "npc",
+        "text": "제물을 지키시오!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_SHRINE_GANGHWACHAMSEONGDAN",
+     "action": "minigame",
+     "who": "npc:scholar:제관으로 온 오 정랑",
+     "text": "별을 보아 제를 올릴 때를 잡는다.",
+     "scene_desc": "바다 위로 별이 돋는다.",
+     "minigame": "mg_chilseong",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "별을 짚어 때를 알리겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "때를 놓치면 다 헛일이지요.",
+         "eosa": "어김없이 맞추겠소.",
+         "dosa": "하늘 시계는 태엽이 없어 좋구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "가는 연기가 바람에도 흩어지지 않고 곧게 오른다. 나무 지기가 도끼를 내려놓고 무릎을 꿇는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:제관으로 온 오 정랑",
+        "role_type": "npc",
+        "text": "때가 아직이오. 다시 보시오.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_SHRINE_GANGHWACHAMSEONGDAN",
+      "cast": [
+       "hero",
+       "npc:scholar:제관으로 온 오 정랑"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:제관으로 온 오 정랑",
+        "role_type": "npc",
+        "text": "북두 자루가 바로 설 때요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_SHRINE_GANGHWACHAMSEONGDAN",
+     "action": "choice",
+     "who": "npc:farmer:향나무 지기 모 서방",
+     "text": "산의 향나무와 사람들의 빚을 어떻게 할지 정한다.",
+     "scene_desc": "동이 트며 베인 자리들이 드러난다.",
+     "choices": [
+      {
+       "id": "plant",
+       "text": "벤 자리에 어린 나무를 심고 함께 돌본다",
+       "effects": {
+        "flag": [
+         "fl_q04_done",
+         "fl_q04_plant"
+        ],
+        "reputation": 80,
+        "note": "심은 나무는 손주 때에야 향이 된다. 모 서방은 그래도 물을 길었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "ban",
+       "text": "제향 올리는 산의 나무를 베지 못하게 관에 청한다",
+       "effects": {
+        "flag": [
+         "fl_q04_done",
+         "fl_q04_ban"
+        ],
+        "reputation": 75,
+        "note": "산 어귀에 금표가 섰다. 빚 있는 집에는 환곡이 먼저 나갔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "share",
+       "text": "마른 가지와 떨어진 것만 거두어 향을 만들어 함께 팔게 한다",
+       "effects": {
+        "flag": [
+         "fl_q04_done",
+         "fl_q04_gather"
+        ],
+        "reputation": 75,
+        "note": "산은 그대로 두고 향 자루만 늘었다. 값은 벤 것보다 적고 오래 갔다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_rice_mal": 2
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 4〕 하늘에 올리는 것은 연기가 아니라 가꾼 마음임을 제문에 담게 한다",
+       "effects": {
+        "flag": [
+         "fl_q04_done",
+         "fl_q04_heart"
+        ],
+        "reputation": 110,
+        "note": "제관이 제문 끝에 ‘나무를 살렸습니다’ 한 줄을 더했다. 바람이 잠깐 멎었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 80
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 4
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_01_SHRINE_GANGHWACHAMSEONGDAN",
+      "cast": [
+       "hero",
+       "npc:farmer:향나무 지기 모 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:향나무 지기 모 서방",
+        "role_type": "npc",
+        "text": "나는 안 베겠소. 헌데 남들은.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "산은 헐벗었고 이듬해 제향은 먼 고을에서 사 왔다."
+   },
+   "codex": "마니산 참성단은 단군이 하늘에 제사 지낸 곳이라 전한다.",
+   "reward": {
+    "item": "eq_her_108",
+    "knowledge_xp": {
+     "seon": 30,
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,136 @@
+{
+ "events": [
+  {
+   "id": "ev_her_235",
+   "name": "둑이 새는 소리",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_07",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_07_TOWN_JEONGEUP",
+     "action": "talk",
+     "who": "npc:merchant:정읍 쌀가게 안 서방",
+     "text": "정읍 장에서 둑 고칠 쌀이 장터에 풀렸다는 말을 듣는다.",
+     "scene_desc": "쌀가게 됫박에 관청 먹 글씨가 찍힌 섬거적이 깔려 있다.",
+     "dialogue": {
+      "bg": "ND_07_TOWN_JEONGEUP",
+      "cast": [
+       "hero",
+       "npc:merchant:정읍 쌀가게 안 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:정읍 쌀가게 안 서방",
+        "role_type": "npc",
+        "text": "싸게 들어왔길래 받았는디, 거적에 ‘둑’ 자가 찍혔당께. 나 큰일 난 거 아녀?",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "누구에게서 사셨습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "시세보다 얼마나 쌌습니까? 너무 싸면 사는 쪽도 다칩니다.",
+         "eosa": "알고 샀다면 죄가 되오. 판 자를 말하시오.",
+         "dosa": "쌀이 글씨를 달고 다니니 도둑질도 못 해 먹겠소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:정읍 쌀가게 안 서방",
+        "role_type": "npc",
+        "text": "밤에 달구지로 왔어. 벽골제 쪽에서. 거그 좌상이 요새 밤잠을 못 잔다더만.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_TOWN_GIMJEGUNBYEOKGOLJECHISO",
+     "action": "talk",
+     "who": "npc:farmer:둑마을 두레 좌상 봉팔",
+     "text": "벽골제 장승 앞에서 두레 좌상과 둑의 사정을 살핀다.",
+     "scene_desc": "긴 둑 아래 논이 갈라졌다. 좌상이 둑에 귀를 대고 엎드려 있다.",
+     "effects": {
+      "flag": [
+       "fl_m7a_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "nong": 15
+      },
+      "give": {
+       "gift_oiled_umbrella": 1
+      },
+      "note": "사라진 수리미 스무 섬을 좇아 전주 감영으로 가기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_07_TOWN_GIMJEGUNBYEOKGOLJECHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:둑마을 두레 좌상 봉팔"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:둑마을 두레 좌상 봉팔",
+        "role_type": "npc",
+        "text": "들리요? 쫄쫄 새는 소리. 고칠 쌀 서른 섬이 내려왔어야 품을 사는디, 열 섬만 왔어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "장승 밑에 쌀알이 길게 흘렸다. 달구지가 여기서 짐을 덜어 낸 자국이다.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "스무 섬이 길에서 사라진 셈이군요. 감영에 장부가 있을 겁니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "서른에서 열을 빼면 스물. 그 스물이 장터에 있습니다.",
+         "eosa": "내려보낸 수와 받은 수를 감영에서 맞춰 보겠소.",
+         "dosa": "쌀에 발이 달렸으면 발자국도 있겠지요."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:둑마을 두레 좌상 봉팔",
+        "role_type": "npc",
+        "text": "장마 전에 못 메우면 올 농사는 물밑이여.",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "둑은 열 섬어치만 고쳐졌다."
+   },
+   "codex": "김제 벽골제는 아주 오래전에 쌓은 큰 둑으로, 호남평야의 물을 다스렸다.",
+   "reward": {
+    "item": "rec_her_235",
+    "knowledge_xp": {
+     "nong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

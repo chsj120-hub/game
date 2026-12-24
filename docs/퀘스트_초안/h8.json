@@ -1,0 +1,1222 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n416",
+   "name": "부처 뒤의 새 흙",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_SCENIC_BURYEONGHANCHEONSASEOKJOYEORAEIPSANG",
+     "action": "talk",
+     "who": "npc:monk:한천사 불목하니 돌쇠",
+     "text": "석불 뒤를 누가 판 일을 듣는다.",
+     "scene_desc": "선 채로 비바람을 맞는 돌부처. 뒤꿈치에 갓 뒤집은 흙.",
+     "dialogue": {
+      "bg": "ND_16_SCENIC_BURYEONGHANCHEONSASEOKJOYEORAEIPSANG",
+      "cast": [
+       "hero",
+       "npc:monk:한천사 불목하니 돌쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:한천사 불목하니 돌쇠",
+        "role_type": "npc",
+        "text": "부처님 발 밑을 누가 팠디. 부처님은 가만 계셨고 나는 잤소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "흙 속에 놋 조각이 섞였습니다. 무덤에서 묻어온 것 같군요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "흙 속에 놋 조각이 섞였습니다. 무덤에서 묻어온 것 같군요.",
+         "eosa": "흙 속에 놋 조각이 섞였습니다. 무덤에서 묻어온 것 같군요.",
+         "dosa": "흙 속에 놋 조각이 섞였습니다. 무덤에서 묻어온 것 같군요."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_BURYEONGHANCHEONSASEOKJOYEORAEIPSANG",
+     "action": "battle",
+     "who": "enemy:en_bandit",
+     "text": "자루를 되찾으러 온 도굴패를 막는다.",
+     "scene_desc": "어둠 속 곡괭이 끝.",
+     "waves": [
+      [
+       "en_bandit",
+       "en_bandit_red"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_bandit",
+        "role_type": "boss",
+        "text": "거기 묻어 둔 건 우리 거다!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:monk:한천사 불목하니 돌쇠",
+        "role_type": "npc",
+        "text": "자루 놓고 갔소. 푸른 녹 슨 것들이오.",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어두워 손발이 엇갈렸어. 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "어두워 손발이 엇갈렸어. 다시.",
+         "eosa": "어두워 손발이 엇갈렸어. 다시.",
+         "dosa": "어두워 손발이 엇갈렸어. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_BURYEONGHANCHEONSASEOKJOYEORAEIPSANG",
+     "action": "choice",
+     "who": "npc:monk:한천사 불목하니 돌쇠",
+     "text": "거둔 자루를 어찌 둘지 정한다.",
+     "scene_desc": "돌쇠가 자루를 안고 쩔쩔맨다.",
+     "choices": [
+      {
+       "id": "record",
+       "text": "〔사 지식 1〕 개수와 모양을 적어 어느 무덤 것인지 짚어 둔다",
+       "effects": {
+        "flag": [
+         "fl_h8_list",
+         "fl_h8_1"
+        ],
+        "reputation": 20,
+        "note": "목록을 적자 무산 쪽 무덤이 짚였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 30
+        },
+        "give": {
+         "mat_songyeon": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 1
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "temple",
+       "text": "부처 앞 마루 밑에 숨겨 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_h8_1"
+        ],
+        "reputation": 20,
+        "note": "돌쇠는 그 위에서 자기로 했다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "follow",
+       "text": "자루는 맡기고 도굴패의 발자국을 쫓는다",
+       "effects": {
+        "flag": [
+         "fl_h8_1"
+        ],
+        "reputation": 20,
+        "note": "발자국은 무산 쪽으로 향했다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "item_torch": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SCENIC_BURYEONGHANCHEONSASEOKJOYEORAEIPSANG",
+      "cast": [
+       "hero",
+       "npc:monk:한천사 불목하니 돌쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:한천사 불목하니 돌쇠",
+        "role_type": "npc",
+        "text": "자루를 안고 있자니 도둑이 된 것 같소. 이걸 어디다 두오?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "자루는 다시 사라졌다."
+   },
+   "codex": "길가의 석불은 오가는 이가 무사를 빌던 자리다.",
+   "reward": {
+    "item": "rec_her_n416",
+    "knowledge_xp": {
+     "sa": 10,
+     "bul": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n418",
+   "name": "탑 속에 손댄 밤",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h8_1"
+   },
+   "stages": [
+    {
+     "node": "ND_16_STUPA_MUSANJUSEONGSAMCHEUNGSEOKTAP",
+     "action": "talk",
+     "who": "npc:farmer:무산 탑골 노파 연실",
+     "text": "탑을 지키는 노파의 말을 듣는다.",
+     "scene_desc": "삼층탑의 지붕돌이 비스듬히 어긋났다.",
+     "dialogue": {
+      "bg": "ND_16_STUPA_MUSANJUSEONGSAMCHEUNGSEOKTAP",
+      "cast": [
+       "hero",
+       "npc:farmer:무산 탑골 노파 연실"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:무산 탑골 노파 연실",
+        "role_type": "npc",
+        "text": "거간 채 서방이 다녀간 뒤로 탑이 삐뚤어졌디. 그이가 쇳값을 후하게 친다 하더만.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쇳값을 무엇으로 쳐 준답니까?",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "쇳값을 무엇으로 쳐 준답니까?",
+         "eosa": "쇳값을 무엇으로 쳐 준답니까?",
+         "dosa": "쇳값을 무엇으로 쳐 준답니까?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:무산 탑골 노파 연실",
+        "role_type": "npc",
+        "text": "화약. 겨울 사냥에 화약이 금이디.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_STUPA_MUSANJUSEONGSAMCHEUNGSEOKTAP",
+     "action": "minigame",
+     "who": "npc:farmer:무산 탑골 노파 연실",
+     "text": "어긋난 지붕돌을 균형 맞춰 앉힌다.",
+     "scene_desc": "지렛대와 굄돌.",
+     "minigame": "mg_tightrope",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "npc:farmer:무산 탑골 노파 연실",
+        "role_type": "npc",
+        "text": "급히 밀면 세 층이 다 내려앉소.",
+        "emotion": "serious"
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:farmer:무산 탑골 노파 연실",
+        "role_type": "npc",
+        "text": "앉았다. 내 허리도 펴지는 것 같구만.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:무산 탑골 노파 연실",
+        "role_type": "npc",
+        "text": "아이고, 기운다! 다시.",
+        "emotion": "surprised"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_STUPA_MUSANJUSEONGSAMCHEUNGSEOKTAP",
+     "action": "battle",
+     "who": "enemy:en_bandit_axe",
+     "text": "다시 온 패에게서 탑을 지킨다.",
+     "scene_desc": "도끼 든 사내가 침을 뱉는다.",
+     "waves": [
+      [
+       "en_bandit_axe",
+       "en_bandit"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_bandit_axe",
+        "role_type": "boss",
+        "text": "돌 밑에 뭐가 있든 화약 석 근이야.",
+        "emotion": "humorous"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_bandit_axe",
+        "role_type": "boss",
+        "text": "채 서방이 시킨 거다. 우린 삽값만 받아.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "탑을 등진 채라 몸이 묶였어. 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "탑을 등진 채라 몸이 묶였어. 다시.",
+         "eosa": "탑을 등진 채라 몸이 묶였어. 다시.",
+         "dosa": "탑을 등진 채라 몸이 묶였어. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_STUPA_MUSANJUSEONGSAMCHEUNGSEOKTAP",
+     "action": "choice",
+     "who": "npc:farmer:무산 탑골 노파 연실",
+     "text": "탑의 앞일을 어찌할지 정한다.",
+     "scene_desc": "노파가 정화수를 새로 뜬다.",
+     "choices": [
+      {
+       "id": "gong",
+       "text": "〔공 지식 1〕 지붕돌 사이에 쐐기돌을 끼워 혼자서는 못 들게 한다",
+       "effects": {
+        "flag": [
+         "fl_h8_wedge",
+         "fl_h8_2"
+        ],
+        "reputation": 20,
+        "note": "장정 열이 와야 들릴 탑이 되었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 30
+        },
+        "give": {
+         "mat_granite": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 1
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "village",
+       "text": "마을이 돌아가며 밤마다 들여다보게 한다",
+       "effects": {
+        "flag": [
+         "fl_h8_2"
+        ],
+        "reputation": 20,
+        "note": "첫 번은 노파, 둘째 번도 노파였다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "hurry",
+       "text": "거간부터 잡아야 한다며 부령으로 향한다",
+       "effects": {
+        "flag": [
+         "fl_h8_2"
+        ],
+        "reputation": 20,
+        "note": "노파가 길에서 먹으라며 콩을 싸 주었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_bean": 2
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_STUPA_MUSANJUSEONGSAMCHEUNGSEOKTAP",
+      "cast": [
+       "hero",
+       "npc:farmer:무산 탑골 노파 연실"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:무산 탑골 노파 연실",
+        "role_type": "npc",
+        "text": "오늘은 막았다만 내일 밤은 누가 막누.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "탑은 삐뚤게 선 채 겨울을 났다."
+   },
+   "codex": "탑은 마을이 오래 빌어 온 돌이다.",
+   "reward": {
+    "item": "rec_her_n418",
+    "knowledge_xp": {
+     "gong": 10,
+     "bul": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n423",
+   "name": "금동관 값이 화약",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h8_2"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOMB_BURYEONGGOBUNGUNGEUMDONGGWANSIKMITGOKOK",
+     "action": "talk",
+     "who": "npc:merchant:고물 거간 채 서방",
+     "text": "고분 앞에서 거간 채 서방을 붙든다.",
+     "scene_desc": "파헤친 봉분. 금빛 조각이 흙에 반짝인다.",
+     "dialogue": {
+      "bg": "ND_16_TOMB_BURYEONGGOBUNGUNGEUMDONGGWANSIKMITGOKOK",
+      "cast": [
+       "hero",
+       "npc:merchant:고물 거간 채 서방",
+       "npc:soldier:부령 화포장 국두칠"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:고물 거간 채 서방",
+        "role_type": "npc",
+        "text": "내가 화약을 누구한테서 받는지 알면 놀랄 게요. 수비대 곳간이오.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:고물 거간 채 서방",
+        "role_type": "npc",
+        "text": "강 건너 손님이 관 장식 하나에 유황을 말 단위로 내오. 그 유황이 화약이 되고.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무덤을 팔아 수비대 화약을 댄 셈이군요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "무덤을 팔아 수비대 화약을 댄 셈이군요.",
+         "eosa": "무덤을 팔아 수비대 화약을 댄 셈이군요.",
+         "dosa": "무덤을 팔아 수비대 화약을 댄 셈이군요."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:부령 화포장 국두칠",
+        "role_type": "npc",
+        "text": "지난겨울 마적이 왔을 때 화약이 닷 근이었소. 닷 근으로 마흔 집을 지켰디.",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:merchant:고물 거간 채 서방",
+        "role_type": "npc",
+        "text": "그 뒤로 화약이 안 떨어진 게 누구 덕인지 생각들 좀 하시라.",
+        "emotion": "serious",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "덕인지 빚인지는 무덤을 보고 나서 따지지요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "값을 치른 게 당신이 아니라 무덤 주인이군요.",
+         "eosa": "지키려 했다는 말로 덮을 수 있는 일이 아니오.",
+         "dosa": "죽은 이 주머니로 겨울을 났단 말이렷다."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOMB_BURYEONGGOBUNGUNGEUMDONGGWANSIKMITGOKOK",
+     "action": "battle",
+     "who": "enemy:en_tomb_guardian",
+     "text": "깨어난 석인을 달랜다.",
+     "scene_desc": "봉분 앞 돌사람이 삐걱 고개를 든다.",
+     "waves": [
+      [
+       "en_tomb_guardian"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_tomb_guardian",
+        "role_type": "boss",
+        "text": "…돌려놓아라.",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_tomb_guardian",
+        "role_type": "boss",
+        "text": "…남은 것이나마.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "돌몸은 정면으로 안 돼. 다시 채비하자.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "돌몸은 정면으로 안 돼. 다시 채비하자.",
+         "eosa": "돌몸은 정면으로 안 돼. 다시 채비하자.",
+         "dosa": "돌몸은 정면으로 안 돼. 다시 채비하자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOMB_BURYEONGGOBUNGUNGEUMDONGGWANSIKMITGOKOK",
+     "action": "choice",
+     "who": "npc:soldier:부령 화포장 국두칠",
+     "text": "쫓아온 화포장 국두칠 앞에서 도굴품의 길을 정한다.",
+     "scene_desc": "화포장이 검댕 묻은 손을 비빈다.",
+     "choices": [
+      {
+       "id": "buyback",
+       "text": "이미 넘어간 것은 되찾고 남은 것은 무덤에 돌리자고 한다",
+       "effects": {
+        "flag": [
+         "fl_h8_a",
+         "fl_h8_3"
+        ],
+        "reputation": 25,
+        "note": "되찾을 길을 찾기로 했다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "army",
+       "text": "남은 것은 수비대에 정식으로 넘겨 값을 장부에 남기자고 한다",
+       "effects": {
+        "flag": [
+         "fl_h8_b",
+         "fl_h8_3"
+        ],
+        "reputation": 25,
+        "note": "수비대 장부에 처음으로 관 장식이 올랐다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "mat_bronze": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 2〕 남의 무덤을 헐어 지킨 성은 오래 못 간다고 설득해 돌려놓게 한다",
+       "effects": {
+        "flag": [
+         "fl_h8_a",
+         "fl_h8_3"
+        ],
+        "reputation": 35,
+        "note": "두칠이 말없이 삽을 들었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "yu": 45
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TOMB_BURYEONGGOBUNGUNGEUMDONGGWANSIKMITGOKOK",
+      "cast": [
+       "hero",
+       "npc:soldier:부령 화포장 국두칠"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:부령 화포장 국두칠",
+        "role_type": "npc",
+        "text": "알고 있었소. 화약 없는 겨울이 더 무서워서 눈을 감았디.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "거간은 밤에 강을 건넜다."
+   },
+   "codex": "옛 무덤의 금동 장식과 굽은 구슬은 그 시대 사람의 위세를 전한다.",
+   "reward": {
+    "item": "eq_her_n423",
+    "knowledge_xp": {
+     "sa": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_n443",
+   "name": "두 번째 무덤의 빈 자리",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h8_3"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOMB_GYEONGWONGOBUNGUNGEUMDONGGWANSIKMITGOKOK",
+     "action": "talk",
+     "who": "npc:merchant:고물 거간 채 서방",
+     "text": "경원 고분에서 같은 손이 지난 흔적을 살핀다.",
+     "scene_desc": "또 하나의 파헤친 봉분.",
+     "dialogue": {
+      "bg": "ND_16_TOMB_GYEONGWONGOBUNGUNGEUMDONGGWANSIKMITGOKOK",
+      "cast": [
+       "hero",
+       "npc:merchant:고물 거간 채 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:고물 거간 채 서방",
+        "role_type": "npc",
+        "text": "되찾겠다 했다면서? 그 손님이 여기 것을 가져갔소. 값을 곱으로 부르더만.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_h8_a"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:고물 거간 채 서방",
+        "role_type": "npc",
+        "text": "수비대에 넘긴다니까 손님이 직접 캐러 왔디.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_h8_b"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "곡옥 끈 자국만 남았군요.",
+        "emotion": "sad",
+        "hero_variants": {
+         "merchant": "곡옥 끈 자국만 남았군요.",
+         "eosa": "곡옥 끈 자국만 남았군요.",
+         "dosa": "곡옥 끈 자국만 남았군요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOMB_GYEONGWONGOBUNGUNGEUMDONGGWANSIKMITGOKOK",
+     "action": "battle",
+     "who": "enemy:en_majeok",
+     "text": "곡옥을 싣고 떠나려는 마적을 친다.",
+     "scene_desc": "말 등에 궤짝이 실렸다.",
+     "waves": [
+      [
+       "en_majeok",
+       "en_majeok"
+      ],
+      [
+       "en_wolf_black"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_majeok",
+        "role_type": "boss",
+        "text": "죽은 놈이 구슬을 어디 쓰냐!",
+        "emotion": "humorous"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_majeok",
+        "role_type": "boss",
+        "text": "가져가라. 손님은 내일 수비대 성 밑으로 온다.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "말을 따라잡기 어려워. 길목에서 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "말을 따라잡기 어려워. 길목에서 다시.",
+         "eosa": "말을 따라잡기 어려워. 길목에서 다시.",
+         "dosa": "말을 따라잡기 어려워. 길목에서 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOMB_GYEONGWONGOBUNGUNGEUMDONGGWANSIKMITGOKOK",
+     "action": "minigame",
+     "who": "npc:soldier:부령 화포장 국두칠",
+     "text": "흩어진 관 조각을 맞춰 원래 모양을 되살린다.",
+     "scene_desc": "금빛 가지 조각들.",
+     "minigame": "mg_pottery_shard",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "npc:soldier:부령 화포장 국두칠",
+        "role_type": "npc",
+        "text": "내 화약 다루던 손이 이리 떨릴 줄이야.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:soldier:부령 화포장 국두칠",
+        "role_type": "npc",
+        "text": "나뭇가지 모양이었구만. 머리에 얹던.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:부령 화포장 국두칠",
+        "role_type": "npc",
+        "text": "가지가 거꾸로요. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOMB_GYEONGWONGOBUNGUNGEUMDONGGWANSIKMITGOKOK",
+     "action": "choice",
+     "who": "npc:soldier:부령 화포장 국두칠",
+     "text": "맞춘 관을 어찌 다룰지 정한다.",
+     "scene_desc": "조각 위로 눈이 내린다.",
+     "choices": [
+      {
+       "id": "rest",
+       "text": "원래 자리에 묻고 봉분을 다시 쌓는다",
+       "effects": {
+        "flag": [
+         "fl_h8_rest",
+         "fl_h8_4"
+        ],
+        "reputation": 30,
+        "note": "흙을 덮었다. 두칠이 술 한 잔을 부었다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "keep",
+       "text": "증표로 삼아 손님을 끌어낼 때까지만 지닌다",
+       "effects": {
+        "flag": [
+         "fl_h8_bait",
+         "fl_h8_4"
+        ],
+        "reputation": 25,
+        "note": "두칠이 조각을 품었다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "value",
+       "text": "〔원칙 성향 2〕 관아 목록에 올려 누구도 사사로이 못 팔게 한다",
+       "effects": {
+        "flag": [
+         "fl_h8_register",
+         "fl_h8_4"
+        ],
+        "reputation": 35,
+        "note": "목록에 올라 옻 봉인이 찍혔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "mat_lacquer": 1
+        }
+       },
+       "req": {
+        "value": {
+         "wonchik": 2
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TOMB_GYEONGWONGOBUNGUNGEUMDONGGWANSIKMITGOKOK",
+      "cast": [
+       "hero",
+       "npc:soldier:부령 화포장 국두칠"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:부령 화포장 국두칠",
+        "role_type": "npc",
+        "text": "맞추고 보니 함부로 쥘 물건이 아니구려. 어찌 할까?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "관 조각은 눈에 덮여 흩어졌다."
+   },
+   "codex": "경원의 옛 무덤에서도 금동 장식이 나온다고 전한다.",
+   "reward": {
+    "item": "eq_her_n443",
+    "knowledge_xp": {
+     "sa": 20,
+     "ye": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n410",
+   "name": "신기전이 겨눈 곳",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h8_4"
+   },
+   "stages": [
+    {
+     "node": "ND_16_SCENIC_BURYEONGGWANBANGSUBIDAEHWAPOSINGIJEONGI",
+     "action": "talk",
+     "who": "npc:soldier:부령 화포장 국두칠",
+     "text": "수비대 곳간에서 화약이 모자란 사정을 듣는다.",
+     "scene_desc": "신기전 화차에 거미줄. 화약통 절반이 비었다.",
+     "dialogue": {
+      "bg": "ND_16_SCENIC_BURYEONGGWANBANGSUBIDAEHWAPOSINGIJEONGI",
+      "cast": [
+       "hero",
+       "npc:soldier:부령 화포장 국두칠"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:부령 화포장 국두칠",
+        "role_type": "npc",
+        "text": "손님이 오늘 밤 유황 값 대신 성을 털겠다 했소. 우리 화약은 반이오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:부령 화포장 국두칠",
+        "role_type": "npc",
+        "text": "불목하니며 탑골 노파며, 자네가 거쳐 온 사람들이 기별을 보냈소. 성이 위태롭거든 부르라고.",
+        "emotion": "surprised",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "부를 일이 없게 막아 봅시다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "부를 일이 없게 막아 봅시다.",
+         "eosa": "부를 일이 없게 막아 봅시다.",
+         "dosa": "부를 일이 없게 막아 봅시다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_BURYEONGGWANBANGSUBIDAEHWAPOSINGIJEONGI",
+     "action": "battle",
+     "who": "enemy:en_border_warlord",
+     "text": "성 밑으로 몰려온 손님의 패를 막는다.",
+     "scene_desc": "횃불이 언덕을 따라 이어진다.",
+     "waves": [
+      [
+       "en_majeok",
+       "en_jurchen_rider"
+      ],
+      [
+       "en_border_warlord",
+       "en_majeok"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_border_warlord",
+        "role_type": "boss",
+        "text": "화약 판 값을 받으러 왔다. 이자는 성이다.",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_border_warlord",
+        "role_type": "boss",
+        "text": "빈 통인 줄 알았는데 불이 나가는구나!",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "성벽 아래로 밀렸어. 다시 올라 맞서자.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "성벽 아래로 밀렸어. 다시 올라 맞서자.",
+         "eosa": "성벽 아래로 밀렸어. 다시 올라 맞서자.",
+         "dosa": "성벽 아래로 밀렸어. 다시 올라 맞서자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_BURYEONGGWANBANGSUBIDAEHWAPOSINGIJEONGI",
+     "action": "minigame",
+     "who": "npc:soldier:부령 화포장 국두칠",
+     "text": "남은 화약을 신기전에 고르게 나눠 잰다.",
+     "scene_desc": "저울과 약통.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "npc:soldier:부령 화포장 국두칠",
+        "role_type": "npc",
+        "text": "백 발을 쉰 발 화약으로 채워야 하오.",
+        "emotion": "serious"
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:soldier:부령 화포장 국두칠",
+        "role_type": "npc",
+        "text": "맞소! 멀리는 못 가도 소리는 다 나갔소.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:부령 화포장 국두칠",
+        "role_type": "npc",
+        "text": "그리 재면 열 발은 불발이오. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_BURYEONGGWANBANGSUBIDAEHWAPOSINGIJEONGI",
+     "action": "deliver",
+     "who": "npc:soldier:부령 화포장 국두칠",
+     "text": "살대를 손볼 판재를 건넨다.",
+     "scene_desc": "부러진 살대가 쌓였다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "판재를 켜서 살대로 쓰시지요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "판재를 켜서 살대로 쓰시지요.",
+         "eosa": "판재를 켜서 살대로 쓰시지요.",
+         "dosa": "판재를 켜서 살대로 쓰시지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:부령 화포장 국두칠",
+        "role_type": "npc",
+        "text": "무덤 판 돈 없이도 살대는 깎는구만.",
+        "emotion": "warm"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_BURYEONGGWANBANGSUBIDAEHWAPOSINGIJEONGI",
+     "action": "choice",
+     "who": "npc:soldier:부령 화포장 국두칠",
+     "text": "겨울 화약을 앞으로 어찌 댈지 정한다.",
+     "scene_desc": "새벽 연기가 걷힌다.",
+     "choices": [
+      {
+       "id": "soil",
+       "text": "〔공 지식 3〕 마루 밑 흙에서 염초를 구워 내는 자리를 짜 준다",
+       "effects": {
+        "flag": [
+         "fl_h8_saltpeter",
+         "fl_h8_5"
+        ],
+        "reputation": 55,
+        "note": "성 안 집 마루 밑이 화약 밭이 되었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 60
+        },
+        "give": {
+         "mat_iron": 2
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "return",
+       "text": "되찾은 일을 장계에 올려 감영의 화약을 청하게 한다",
+       "effects": {
+        "flag": [
+         "fl_h8_petition",
+         "fl_h8_5"
+        ],
+        "reputation": 50,
+        "note": "감영 답장에 ‘갸륵하다’와 화약 스무 근이 왔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       },
+       "req": {
+        "flag": "fl_h8_a"
+       }
+      },
+      {
+       "id": "ledger",
+       "text": "장부를 내보여 정식 값으로 화약을 받게 한다",
+       "effects": {
+        "flag": [
+         "fl_h8_supply",
+         "fl_h8_5"
+        ],
+        "reputation": 50,
+        "note": "값이 적힌 장부에는 값이 적힌 답이 왔다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "mat_brass": 2
+        }
+       },
+       "req": {
+        "flag": "fl_h8_b"
+       }
+      },
+      {
+       "id": "plain",
+       "text": "신기전은 아껴 쓰고 번을 촘촘히 서게 한다",
+       "effects": {
+        "flag": [
+         "fl_h8_5"
+        ],
+        "reputation": 35,
+        "note": "두칠이 첫 번을 섰다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SCENIC_BURYEONGGWANBANGSUBIDAEHWAPOSINGIJEONGI",
+      "cast": [
+       "hero",
+       "npc:soldier:부령 화포장 국두칠"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:부령 화포장 국두칠",
+        "role_type": "npc",
+        "text": "되찾은 것들은 다 제자리에 갔소. 화약은 이제 어디서 오갔소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_h8_a"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:부령 화포장 국두칠",
+        "role_type": "npc",
+        "text": "장부에 올린 값으로는 한 겨울이오. 다음 겨울은?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_h8_b"
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "성은 버텼으나 곳간 절반이 털렸다."
+   },
+   "codex": "신기전은 화약의 힘으로 화살을 쏘아 올리는 병기다.",
+   "reward": {
+    "item": "eq_her_n410",
+    "knowledge_xp": {
+     "gong": 30,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

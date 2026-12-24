@@ -1,0 +1,1324 @@
+{
+ "events": [
+  {
+   "id": "ev_her_272",
+   "name": "장승에 묶인 책보",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_SAMSUGUNCHISO",
+     "action": "talk",
+     "who": "npc:innkeeper:삼수 객줏집 손 할멈",
+     "text": "삼수 어귀에서 객줏집 할멈이 맡아 둔 책보 이야기를 듣는다.",
+     "scene_desc": "압록 상류의 찬 고을. 장승 허리에 낡은 책보 끈이 감겨 있다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_SAMSUGUNCHISO",
+      "cast": [
+       "hero",
+       "npc:innkeeper:삼수 객줏집 손 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:삼수 객줏집 손 할멈",
+        "role_type": "npc",
+        "text": "귀양 온 선비가 외상값 대신 맡기고 간 책이오. 삼십 년을 맡았으니 이자가 얼마갔소.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 선비는 어찌 되셨습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그 선비는 어찌 되셨습니까?",
+         "eosa": "그 선비는 어찌 되셨습니까?",
+         "dosa": "그 선비는 어찌 되셨습니까?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:innkeeper:삼수 객줏집 손 할멈",
+        "role_type": "npc",
+        "text": "풀려나지 못했디. 헌데 서울서 손자라는 이가 올라왔소. 밥을 세 그릇 먹는 걸 보니 핏줄이 맞아.",
+        "emotion": "warm",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_SAMSUGUNCHISO",
+     "action": "talk",
+     "who": "npc:scholar:선비의 손자 윤도하",
+     "text": "손자 윤도하에게서 일기를 따라 걷는 까닭을 듣는다.",
+     "scene_desc": "마른 선비가 책장을 조심스레 넘긴다.",
+     "effects": {
+      "flag": [
+       "fl_h7_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sa": 15
+      },
+      "give": {
+       "gift_misori": 1
+      },
+      "note": "귀양 선비의 일기를 따라 손자 윤도하와 길을 나서기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_SAMSUGUNCHISO",
+      "cast": [
+       "hero",
+       "npc:scholar:선비의 손자 윤도하"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:선비의 손자 윤도하",
+        "role_type": "npc",
+        "text": "첫 장에 ‘돌이 선 자리를 보았다’ 하셨습니다. 무슨 돌인지 알려면 걸어 봐야겠습니다. 다리는 약합니다만.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "손자는 책만 받아 서울로 돌아갔다."
+   },
+   "codex": "삼수는 옛날 먼 귀양지로 이름난 북방 고을이다.",
+   "reward": {
+    "item": "rec_her_272",
+    "knowledge_xp": {
+     "sa": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n394",
+   "name": "빠진 석 장",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h7_1"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_SAMSUGUNCHISO",
+     "action": "talk",
+     "who": "npc:scholar:선비의 손자 윤도하",
+     "text": "필사본에서 뜯겨 나간 쪽을 확인한다.",
+     "scene_desc": "책등에 뜯긴 자국 셋.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_SAMSUGUNCHISO",
+      "cast": [
+       "hero",
+       "npc:scholar:선비의 손자 윤도하",
+       "npc:innkeeper:삼수 객줏집 손 할멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:선비의 손자 윤도하",
+        "role_type": "npc",
+        "text": "석 장이 없습니다. 할머니 말씀으론 벽지로 쓰였답니다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:innkeeper:삼수 객줏집 손 할멈",
+        "role_type": "npc",
+        "text": "내가 언제 벽지라 했소. 문풍지라 했디.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_SAMSUGUNCHISO",
+     "action": "minigame",
+     "who": "npc:scholar:선비의 손자 윤도하",
+     "text": "문풍지에서 떼어 낸 조각의 순서를 맞춘다.",
+     "scene_desc": "문짝을 눕혀 놓고 물을 살살 먹인다.",
+     "minigame": "mg_hanji_sliding",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "글줄이 이어지게 놓아 보지요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "글줄이 이어지게 놓아 보지요.",
+         "eosa": "글줄이 이어지게 놓아 보지요.",
+         "dosa": "글줄이 이어지게 놓아 보지요."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:scholar:선비의 손자 윤도하",
+        "role_type": "npc",
+        "text": "‘뗏목패에게 길을 물어 산에 올랐다.’ 뗏목패입니다!",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:innkeeper:삼수 객줏집 손 할멈",
+        "role_type": "npc",
+        "text": "문구멍만 늘었소. 다시 하시라.",
+        "emotion": "neutral"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_SAMSUGUNCHISO",
+     "action": "battle",
+     "who": "enemy:en_wolf_black",
+     "text": "문을 떼어 놓은 밤에 든 늑대를 쫓는다.",
+     "scene_desc": "열린 문으로 푸른 눈이 들여다본다.",
+     "waves": [
+      [
+       "en_wolf_black",
+       "en_wolf"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:innkeeper:삼수 객줏집 손 할멈",
+        "role_type": "npc",
+        "text": "내 문 값은 누가 무나!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:innkeeper:삼수 객줏집 손 할멈",
+        "role_type": "npc",
+        "text": "살았다. 문부터 달라.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "좁은 방에선 몸이 안 돌아가. 마당에서 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "좁은 방에선 몸이 안 돌아가. 마당에서 다시.",
+         "eosa": "좁은 방에선 몸이 안 돌아가. 마당에서 다시.",
+         "dosa": "좁은 방에선 몸이 안 돌아가. 마당에서 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_SAMSUGUNCHISO",
+     "action": "choice",
+     "who": "npc:scholar:선비의 손자 윤도하",
+     "text": "맞춘 석 장을 어떻게 지닐지 정한다.",
+     "scene_desc": "젖은 종이가 아랫목에서 마른다.",
+     "choices": [
+      {
+       "id": "gong",
+       "text": "〔공 지식 1〕 조각 뒤에 닥종이를 덧대 책에 다시 꿰어 준다",
+       "effects": {
+        "flag": [
+         "fl_h7_bind",
+         "fl_h7_2"
+        ],
+        "reputation": 20,
+        "note": "책이 다시 한 몸이 되었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 30
+        },
+        "give": {
+         "mat_mulberry": 2
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 1
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "copy",
+       "text": "원본이 상하기 전에 한 벌 베껴 두자고 한다",
+       "effects": {
+        "flag": [
+         "fl_h7_2"
+        ],
+        "reputation": 20,
+        "note": "밤새 베꼈다. 도하가 먹 값을 치렀다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "mat_songyeon": 1
+        }
+       }
+      },
+      {
+       "id": "go",
+       "text": "외워 두고 곧장 뗏목패를 찾으러 나선다",
+       "effects": {
+        "flag": [
+         "fl_h7_2"
+        ],
+        "reputation": 20,
+        "note": "도하는 걸으며 석 장을 외웠다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TOWN_SAMSUGUNCHISO",
+      "cast": [
+       "hero",
+       "npc:scholar:선비의 손자 윤도하"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:선비의 손자 윤도하",
+        "role_type": "npc",
+        "text": "석 장을 찾긴 했는데, 젖은 종이를 들고 산길을 갈 순 없겠지요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "석 장은 겨울바람에 다시 문풍지가 되었다."
+   },
+   "codex": "유배지에서 쓴 일기는 먼 고을의 살림을 전하는 귀한 기록이다.",
+   "reward": {
+    "item": "eq_her_n394",
+    "knowledge_xp": {
+     "sa": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_n392",
+   "name": "할아버지를 업었던 뗏목꾼",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h7_2"
+   },
+   "stages": [
+    {
+     "node": "ND_16_SHRINE_HUCHANGBAEKDUDAEGANSAMRIMBEOLCHAETTETMOKPAE",
+     "action": "talk",
+     "who": "npc:traveler:뗏목꾼 구만길",
+     "text": "뗏목패를 지닌 구만길에게 옛 길을 묻는다.",
+     "scene_desc": "압록 상류. 통나무에 도끼 자국 표가 새겨져 있다.",
+     "dialogue": {
+      "bg": "ND_16_SHRINE_HUCHANGBAEKDUDAEGANSAMRIMBEOLCHAETTETMOKPAE",
+      "cast": [
+       "hero",
+       "npc:traveler:뗏목꾼 구만길",
+       "npc:scholar:선비의 손자 윤도하"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:뗏목꾼 구만길",
+        "role_type": "npc",
+        "text": "우리 아바이가 그 선비를 업고 산에 올랐디. 선비가 돌 앞에서 한참 울더라 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:뗏목꾼 구만길",
+        "role_type": "npc",
+        "text": "내려와선 ‘적었다간 여러 집이 다친다’ 했다더만.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:선비의 손자 윤도하",
+        "role_type": "npc",
+        "text": "할아버지는 여기서 사흘을 묵으며 뗏목패에 글을 가르치셨다더군요.",
+        "emotion": "warm",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:traveler:뗏목꾼 구만길",
+        "role_type": "npc",
+        "text": "그 덕에 우리 아바이가 제 이름은 썼소. 외상 장부에만 썼디만.",
+        "emotion": "humorous",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "업어 드린 값과 글 배운 값이 서로 비겼겠습니다.",
+        "emotion": "warm",
+        "hero_variants": {
+         "merchant": "업어 드린 값과 글 배운 값이 서로 비겼겠습니다.",
+         "eosa": "업어 드린 값과 글 배운 값이 서로 비겼겠습니다.",
+         "dosa": "업어 드린 값과 글 배운 값이 서로 비겼겠습니다."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SHRINE_HUCHANGBAEKDUDAEGANSAMRIMBEOLCHAETTETMOKPAE",
+     "action": "battle",
+     "who": "enemy:en_bear",
+     "text": "겨울잠을 설친 곰에게서 뗏목 터를 지킨다.",
+     "scene_desc": "통나무 더미가 우르르 흔들린다.",
+     "waves": [
+      [
+       "en_bear"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:traveler:뗏목꾼 구만길",
+        "role_type": "npc",
+        "text": "저놈 올해 도토리를 못 먹었디. 눈 마주치지 말라!",
+        "emotion": "surprised"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:traveler:뗏목꾼 구만길",
+        "role_type": "npc",
+        "text": "갔소. 제 굴로 가야디.",
+        "emotion": "neutral"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "통나무에 발이 걸렸어. 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "통나무에 발이 걸렸어. 다시.",
+         "eosa": "통나무에 발이 걸렸어. 다시.",
+         "dosa": "통나무에 발이 걸렸어. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SHRINE_HUCHANGBAEKDUDAEGANSAMRIMBEOLCHAETTETMOKPAE",
+     "action": "choice",
+     "who": "npc:scholar:선비의 손자 윤도하",
+     "text": "일기를 끝까지 읽은 뒤 어찌할지 마음을 정해 둔다.",
+     "scene_desc": "뗏목 위에 앉아 강물을 본다.",
+     "choices": [
+      {
+       "id": "open",
+       "text": "본 대로 적은 글은 세상에 내놓아야 한다고 한다",
+       "effects": {
+        "flag": [
+         "fl_h7_a",
+         "fl_h7_3"
+        ],
+        "reputation": 25,
+        "note": "끝까지 확인해 내놓기로 했다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "seal",
+       "text": "할아버지의 뜻이 감추는 것이었다면 따르자고 한다",
+       "effects": {
+        "flag": [
+         "fl_h7_b",
+         "fl_h7_3"
+        ],
+        "reputation": 20,
+        "note": "확인은 하되 봉하기로 했다. 만길이 새끼줄을 건넸다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "mat_straw_rope": 2
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 2〕 먼저 다른 기록과 대조해 틀림이 없는지부터 가려야 한다고 한다",
+       "effects": {
+        "flag": [
+         "fl_h7_a",
+         "fl_h7_3"
+        ],
+        "reputation": 30,
+        "note": "대조할 목록을 적었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 45
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SHRINE_HUCHANGBAEKDUDAEGANSAMRIMBEOLCHAETTETMOKPAE",
+      "cast": [
+       "hero",
+       "npc:scholar:선비의 손자 윤도하"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:선비의 손자 윤도하",
+        "role_type": "npc",
+        "text": "할아버지는 돌 선 자리가 말과 다르다고 적으셨습니다. 읽게 하면 국경 시비가 될 수 있습니다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "만길은 뗏목을 띄워 먼저 내려갔다."
+   },
+   "codex": "북방의 나무는 뗏목에 실려 강을 따라 내려갔다.",
+   "reward": {
+    "item": "eq_her_n392",
+    "knowledge_xp": {
+     "sa": 15,
+     "nong": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n389",
+   "name": "호랑이 부적의 빚",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h7_3"
+   },
+   "stages": [
+    {
+     "node": "ND_16_SHRINE_SAMSUPOSUDANHOJAKDOHORANGIBUJEOK",
+     "action": "talk",
+     "who": "npc:soldier:삼수 포수 마씨",
+     "text": "산길을 아는 포수에게 동행을 청한다.",
+     "scene_desc": "호랑이와 까치 그림 부적이 총대에 붙어 있다.",
+     "dialogue": {
+      "bg": "ND_16_SHRINE_SAMSUPOSUDANHOJAKDOHORANGIBUJEOK",
+      "cast": [
+       "hero",
+       "npc:soldier:삼수 포수 마씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:삼수 포수 마씨",
+        "role_type": "npc",
+        "text": "길 안내는 하갔소. 대신 부적부터 새로 그려 주라. 비에 호랑이가 개가 됐소.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SHRINE_SAMSUPOSUDANHOJAKDOHORANGIBUJEOK",
+     "action": "minigame",
+     "who": "npc:soldier:삼수 포수 마씨",
+     "text": "바랜 호랑이 부적의 획을 다시 살린다.",
+     "scene_desc": "붉은 먹을 갠다.",
+     "minigame": "mg_talisman_stroke",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "눈부터 그리겠습니다.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "눈부터 그리겠습니다.",
+         "eosa": "눈부터 그리겠습니다.",
+         "dosa": "눈부터 그리겠습니다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:soldier:삼수 포수 마씨",
+        "role_type": "npc",
+        "text": "어이구, 무섭다. 이제 됐소.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:삼수 포수 마씨",
+        "role_type": "npc",
+        "text": "이건 고양이디. 다시.",
+        "emotion": "humorous"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SHRINE_SAMSUPOSUDANHOJAKDOHORANGIBUJEOK",
+     "action": "battle",
+     "who": "enemy:en_tiger",
+     "text": "부적이 마르기도 전에 내려온 범을 막는다.",
+     "scene_desc": "눈 위에 큰 발자국.",
+     "waves": [
+      [
+       "en_wolf_white"
+      ],
+      [
+       "en_tiger"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:삼수 포수 마씨",
+        "role_type": "npc",
+        "text": "그림 아니고 진짜가 왔소!",
+        "emotion": "surprised"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:soldier:삼수 포수 마씨",
+        "role_type": "npc",
+        "text": "부적 덕이오. 아니면 댁 덕이고.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "눈이 깊어 발이 묶였어. 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "눈이 깊어 발이 묶였어. 다시.",
+         "eosa": "눈이 깊어 발이 묶였어. 다시.",
+         "dosa": "눈이 깊어 발이 묶였어. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SHRINE_SAMSUPOSUDANHOJAKDOHORANGIBUJEOK",
+     "action": "choice",
+     "who": "npc:soldier:삼수 포수 마씨",
+     "text": "산에 오를 채비를 정한다.",
+     "scene_desc": "해가 일찍 진다.",
+     "choices": [
+      {
+       "id": "nong",
+       "text": "〔농 지식 2〕 구름 모양을 읽어 사흘 뒤의 눈을 피할 날을 고른다",
+       "effects": {
+        "flag": [
+         "fl_h7_sky",
+         "fl_h7_4"
+        ],
+        "reputation": 30,
+        "note": "맑은 사흘을 골랐다. 마씨가 산꿀을 건넸다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 45
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 2
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "food",
+       "text": "짐을 줄이고 먹을 것부터 챙긴다",
+       "effects": {
+        "flag": [
+         "fl_h7_4"
+        ],
+        "reputation": 20,
+        "note": "건량을 나눠 졌다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 2
+        }
+       }
+      },
+      {
+       "id": "wait",
+       "text": "도하의 발이 나을 때까지 하루 쉰다",
+       "effects": {
+        "flag": [
+         "fl_h7_4"
+        ],
+        "reputation": 20,
+        "note": "도하가 물집에 된장을 발랐다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SHRINE_SAMSUPOSUDANHOJAKDOHORANGIBUJEOK",
+      "cast": [
+       "hero",
+       "npc:traveler:삼수 포수 마씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:삼수 포수 마씨",
+        "role_type": "npc",
+        "text": "산은 서두르는 놈부터 잡디. 채비를 어찌 하갔소?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "포수는 다른 손님을 따라갔다."
+   },
+   "codex": "삼수의 포수들은 호랑이 그림을 부적 삼아 지녔다고 전한다.",
+   "reward": {
+    "item": "eq_her_n389",
+    "knowledge_xp": {
+     "gong": 10,
+     "seon": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n396",
+   "name": "제천단 터의 밤",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h7_4"
+   },
+   "stages": [
+    {
+     "node": "ND_16_SCENIC_BAEKDUSANCHEONJIJECHEONDANSEOKDANTEO",
+     "action": "talk",
+     "who": "npc:scholar:선비의 손자 윤도하",
+     "text": "천지 제천단 터에서 일기의 마지막 앞 장을 읽는다.",
+     "scene_desc": "무너진 석단. 별이 손에 닿을 듯하다.",
+     "dialogue": {
+      "bg": "ND_16_SCENIC_BAEKDUSANCHEONJIJECHEONDANSEOKDANTEO",
+      "cast": [
+       "hero",
+       "npc:scholar:선비의 손자 윤도하",
+       "npc:soldier:삼수 포수 마씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:선비의 손자 윤도하",
+        "role_type": "npc",
+        "text": "‘여기서 사흘을 빌고 내려가 돌을 보았다.’ 빌기부터 하셨군요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:삼수 포수 마씨",
+        "role_type": "npc",
+        "text": "산에선 다 그러오. 빌고 나서 본다.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_BAEKDUSANCHEONJIJECHEONDANSEOKDANTEO",
+     "action": "battle",
+     "who": "enemy:en_dokkaebi",
+     "text": "석단에 깃든 산 것들의 장난을 물리친다.",
+     "scene_desc": "돌 틈에서 푸른 불이 올라온다.",
+     "waves": [
+      [
+       "en_dokkaebi_small_blue",
+       "en_dokkaebi"
+      ],
+      [
+       "en_eoduksini"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_dokkaebi",
+        "role_type": "boss",
+        "text": "그 선비도 여기서 울었다. 너도 울 테냐?",
+        "emotion": "humorous"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_dokkaebi",
+        "role_type": "boss",
+        "text": "…그이는 적을까 말까를 사흘 빌었어.",
+        "emotion": "serious"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "산바람에 정신이 흐려져. 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "산바람에 정신이 흐려져. 다시.",
+         "eosa": "산바람에 정신이 흐려져. 다시.",
+         "dosa": "산바람에 정신이 흐려져. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_BAEKDUSANCHEONJIJECHEONDANSEOKDANTEO",
+     "action": "choice",
+     "who": "npc:scholar:선비의 손자 윤도하",
+     "text": "도하의 흔들리는 마음에 말을 보탠다.",
+     "scene_desc": "모닥불이 사그라든다.",
+     "choices": [
+      {
+       "id": "bul",
+       "text": "〔불 지식 1〕 보는 일과 말하는 일은 따로 정해도 된다고 마음을 가라앉혀 준다",
+       "effects": {
+        "flag": [
+         "fl_h7_calm",
+         "fl_h7_5"
+        ],
+        "reputation": 30,
+        "note": "도하가 처음으로 깊이 잤다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "bul": 30
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 1
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "go_a",
+       "text": "적기로 한 뜻을 떠올려 주고 함께 가자고 한다",
+       "effects": {
+        "flag": [
+         "fl_h7_5"
+        ],
+        "reputation": 30,
+        "note": "도하가 신발끈을 다시 맸다.",
+        "value": {
+         "uiri": 1
+        }
+       },
+       "req": {
+        "flag": "fl_h7_a"
+       }
+      },
+      {
+       "id": "go_b",
+       "text": "감추더라도 손자는 알아야 한다고 말한다",
+       "effects": {
+        "flag": [
+         "fl_h7_5"
+        ],
+        "reputation": 30,
+        "note": "도하가 고개를 끄덕였다.",
+        "value": {
+         "uiri": 1
+        }
+       },
+       "req": {
+        "flag": "fl_h7_b"
+       }
+      },
+      {
+       "id": "plain",
+       "text": "아무 말 없이 장작을 더 넣는다",
+       "effects": {
+        "flag": [
+         "fl_h7_5"
+        ],
+        "reputation": 20,
+        "note": "아침까지 불이 살아 있었다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SCENIC_BAEKDUSANCHEONJIJECHEONDANSEOKDANTEO",
+      "cast": [
+       "hero",
+       "npc:scholar:선비의 손자 윤도하"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:선비의 손자 윤도하",
+        "role_type": "npc",
+        "text": "내려가면 돌 터입니다. 솔직히, 보고 싶지 않아졌습니다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "눈이 일찍 와 일행은 산을 내려왔다."
+   },
+   "codex": "천지 곁의 석단 터는 하늘에 제를 올리던 자리로 전한다.",
+   "reward": {
+    "item": "rec_her_n396",
+    "knowledge_xp": {
+     "seon": 20,
+     "sa": 15
+    }
+   }
+  },
+  {
+   "id": "ev_her_017",
+   "name": "돌이 선 자리",
+   "lore": "역사",
+   "type": "event",
+   "tier": 4,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h7_5"
+   },
+   "stages": [
+    {
+     "node": "ND_16_SCENIC_BAEKDUSANCHEONJIJECHEONDANSEOKDANTEO",
+     "action": "talk",
+     "who": "npc:soldier:삼수 포수 마씨",
+     "text": "정계비 터로 내려가는 길에서 뒤를 밟는 무리를 알아챈다.",
+     "scene_desc": "눈 위에 낯선 발자국이 겹친다.",
+     "dialogue": {
+      "bg": "ND_16_SCENIC_BAEKDUSANCHEONJIJECHEONDANSEOKDANTEO",
+      "cast": [
+       "hero",
+       "npc:soldier:삼수 포수 마씨",
+       "npc:scholar:선비의 손자 윤도하"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:삼수 포수 마씨",
+        "role_type": "npc",
+        "text": "삼수부터 따라온 발자국이오. 책값을 비싸게 쳐 줄 누가 있는 게야.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:선비의 손자 윤도하",
+        "role_type": "npc",
+        "text": "삼수에서 여기까지 발이 다 헐었습니다. 그런데 이상하게 멈추기가 싫습니다.",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "할아버님도 그러셨겠지요. 끝까지 보고 나서 정합시다.",
+        "emotion": "warm",
+        "hero_variants": {
+         "merchant": "여기까지 온 품삯은 눈으로 받아 가야지요.",
+         "eosa": "본 것을 바르게 남기는 일은 뒤로 미룰 수 없소.",
+         "dosa": "산신도 구경은 말리지 않을 거요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_RUIN_BAEKDUSANJEONGGYEBITEO",
+     "action": "battle",
+     "who": "enemy:en_border_warlord",
+     "text": "일기를 빼앗으려는 무리를 물리친다.",
+     "scene_desc": "숙종 때 세운 비의 터. 물줄기 둘이 갈라지는 마루.",
+     "waves": [
+      [
+       "en_majeok",
+       "en_bandit_axe"
+      ],
+      [
+       "en_majeok",
+       "en_jurchen_rider"
+      ],
+      [
+       "en_border_warlord"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_border_warlord",
+        "role_type": "boss",
+        "text": "그 종이 석 장이면 산 하나 값이다. 내놓아라.",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_border_warlord",
+        "role_type": "boss",
+        "text": "글로 땅이 움직인다면… 칼 든 나는 무엇이었나.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "수가 많고 바람이 거세. 바위를 등지고 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "수가 많고 바람이 거세. 바위를 등지고 다시.",
+         "eosa": "수가 많고 바람이 거세. 바위를 등지고 다시.",
+         "dosa": "수가 많고 바람이 거세. 바위를 등지고 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_RUIN_BAEKDUSANJEONGGYEBITEO",
+     "action": "minigame",
+     "who": "npc:scholar:선비의 손자 윤도하",
+     "text": "남은 받침과 물길을 그려 일기의 방위와 맞춘다.",
+     "scene_desc": "도하가 곱은 손으로 붓을 쥔다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "npc:scholar:선비의 손자 윤도하",
+        "role_type": "npc",
+        "text": "동쪽 물이 어디로 가는지가 요점입니다.",
+        "emotion": "serious"
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:scholar:선비의 손자 윤도하",
+        "role_type": "npc",
+        "text": "할아버지 그림과 같습니다. 선 하나까지.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:선비의 손자 윤도하",
+        "role_type": "npc",
+        "text": "눈이 녹아 번졌습니다. 다시 뜨지요.",
+        "emotion": "neutral"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_RUIN_BAEKDUSANJEONGGYEBITEO",
+     "action": "deliver",
+     "who": "npc:scholar:선비의 손자 윤도하",
+     "text": "그린 도본을 눈비에서 지킬 함을 짤 판재를 건넨다.",
+     "scene_desc": "종이 가장자리가 젖기 시작한다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "판재로 납작한 함을 짜지요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "판재로 납작한 함을 짜지요.",
+         "eosa": "판재로 납작한 함을 짜지요.",
+         "dosa": "판재로 납작한 함을 짜지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:삼수 포수 마씨",
+        "role_type": "npc",
+        "text": "종이 두 장을 위해 나무를 깎는 건 첨 보오.",
+        "emotion": "warm"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_RUIN_BAEKDUSANJEONGGYEBITEO",
+     "action": "choice",
+     "who": "npc:scholar:선비의 손자 윤도하",
+     "text": "일기와 도본의 마지막 길을 정한다.",
+     "scene_desc": "두 물줄기 소리가 양쪽에서 들린다.",
+     "choices": [
+      {
+       "id": "submit",
+       "text": "비변사에 올릴 수 있게 감영을 거쳐 정식으로 바치게 한다",
+       "effects": {
+        "flag": [
+         "fl_h7_submit",
+         "fl_h7_6"
+        ],
+        "reputation": 60,
+        "note": "일기와 도본이 감영으로 내려갔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sa": 45
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "flag": "fl_h7_a"
+       }
+      },
+      {
+       "id": "hide",
+       "text": "때가 오면 펴라는 글을 써 붙여 객줏집 궤에 봉해 둔다",
+       "effects": {
+        "flag": [
+         "fl_h7_keep",
+         "fl_h7_6"
+        ],
+        "reputation": 60,
+        "note": "손 할멈이 삼십 년 더 맡겠다고 했다. 이자 얘기도 다시 나왔다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "flag": "fl_h7_b"
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 뒷사람이 흥분 없이 읽도록 본 것과 짐작을 갈라 쓴 머리글을 붙이게 한다",
+       "effects": {
+        "flag": [
+         "fl_h7_preface",
+         "fl_h7_6"
+        ],
+        "reputation": 65,
+        "note": "머리글 첫 줄은 ‘나는 본 것만 적는다’였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "plain",
+       "text": "손자에게 맡기고 산을 내려간다",
+       "effects": {
+        "flag": [
+         "fl_h7_6"
+        ],
+        "reputation": 40,
+        "note": "도하는 책보를 가슴에 묶고 제 발로 걸었다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_RUIN_BAEKDUSANJEONGGYEBITEO",
+      "cast": [
+       "hero",
+       "npc:scholar:선비의 손자 윤도하"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:선비의 손자 윤도하",
+        "role_type": "npc",
+        "text": "약조한 대로 세상에 내놓겠습니다. 어느 문을 두드릴까요.",
+        "emotion": "determined",
+        "req": {
+         "flag": "fl_h7_a"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:선비의 손자 윤도하",
+        "role_type": "npc",
+        "text": "약조한 대로 봉하겠습니다. 다만 태우지는 못하겠습니다.",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_h7_b"
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "일기는 석 장이 빠진 채 서울로 갔다."
+   },
+   "codex": "숙종 38년(1712) 조선과 청의 관리가 분수령에 경계를 새긴 비를 세웠다.",
+   "reward": {
+    "item": "rec_jeonggyebi",
+    "knowledge_xp": {
+     "sa": 40,
+     "yu": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

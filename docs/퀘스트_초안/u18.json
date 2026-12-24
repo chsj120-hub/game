@@ -1,0 +1,287 @@
+{
+ "events": [
+  {
+   "id": "ev_her_093",
+   "name": "다리는 누구의 것",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_15_STATION_MANSEGYOYEOKCHAM",
+     "action": "talk",
+     "who": "npc:farmer:강 안쪽 마을 너패 애비",
+     "text": "만세교 참에서 다리 고치는 일로 두 마을이 갈렸다는 말을 듣는다.",
+     "scene_desc": "교각 하나가 떠내려간 긴 나무다리. 사내가 발을 구른다.",
+     "dialogue": {
+      "bg": "ND_15_STATION_MANSEGYOYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:farmer:강 안쪽 마을 너패 애비"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:강 안쪽 마을 너패 애비",
+        "role_type": "npc",
+        "text": "우리는 장 보러 가끔 건너는데, 일꾼은 똑같이 내라니 억울하지비.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "날마다 건너는 이는 누구입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "품을 무엇으로 셈해 나누었습니까?",
+         "eosa": "고르게 나눈다고 다 공평한 것은 아니오.",
+         "dosa": "다리는 누구 발에도 값을 안 받던데 말이오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:강 안쪽 마을 너패 애비",
+        "role_type": "npc",
+        "text": "강 건너 채 노인네지. 푸성귀 팔러 날마다 건너니.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "talk",
+     "who": "npc:official:감영 아전 현 색리",
+     "text": "함흥부에서 아전과 두 마을의 말을 듣는다.",
+     "scene_desc": "성천강 바람이 차다. 색리가 호적 장부를 편다.",
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:official:감영 아전 현 색리",
+       "npc:elder:강 건너 마을 존위 채 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:감영 아전 현 색리",
+        "role_type": "npc",
+        "text": "집마다 한 사람. 장부에 그리 되어 있소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:강 건너 마을 존위 채 노인",
+        "role_type": "npc",
+        "text": "우리 마을은 늙은이뿐이오. 낼 장정이 없슴매.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "집 수가 아니라 쓰는 만큼도 셈해 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장정, 나무, 밥을 다 품으로 쳐 봅시다.",
+         "eosa": "장부에 없는 사정도 들어야 하오.",
+         "dosa": "다리가 말을 하면 누가 제일 밟는지 일러 줄 텐데."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "minigame",
+     "who": "npc:official:감영 아전 현 색리",
+     "text": "집 수, 건너는 횟수, 낼 수 있는 것을 셈해 몫을 짠다.",
+     "scene_desc": "주판과 장부가 놓인다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "하나씩 놓아 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "남거나 모자라면 다툼이 되지요.",
+         "eosa": "한 집도 빠뜨리지 않겠소.",
+         "dosa": "주판알도 부역을 나가는구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:official:감영 아전 현 색리",
+        "role_type": "npc",
+        "text": "딱 맞소. 이런 셈도 되는군.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:official:감영 아전 현 색리",
+        "role_type": "npc",
+        "text": "나무 석 짐이 비오. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:official:감영 아전 현 색리"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:감영 아전 현 색리",
+        "role_type": "npc",
+        "text": "합이 교각 하나 값이 돼야 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_HAMHEUNGBU",
+     "action": "choice",
+     "who": "npc:elder:강 건너 마을 존위 채 노인",
+     "text": "부역을 어떻게 나눌지 정한다.",
+     "scene_desc": "채 노인이 주름진 손을 내보인다.",
+     "choices": [
+      {
+       "id": "kind",
+       "text": "장정 없는 집은 밥과 새끼줄로 몫을 내게 한다",
+       "effects": {
+        "flag": [
+         "fl_u18_done",
+         "fl_u18_kind"
+        ],
+        "reputation": 65,
+        "note": "강 건너에서 가마솥이 건너왔다. 일꾼들이 두 그릇씩 먹었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "food_rice_mal": 1
+        }
+       }
+      },
+      {
+       "id": "use",
+       "text": "자주 건너는 만큼 더 내게 몫을 다시 정한다",
+       "effects": {
+        "flag": [
+         "fl_u18_done",
+         "fl_u18_use"
+        ],
+        "reputation": 55,
+        "note": "너패 애비은 어깨를 폈다. 채 노인은 푸성귀를 반값에 팔아 갚았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "mat_wood": 6
+        }
+       }
+      },
+      {
+       "id": "own",
+       "text": "두 마을이 모여 스스로 정하게 판을 깔아 준다",
+       "effects": {
+        "flag": [
+         "fl_u18_done",
+         "fl_u18_own"
+        ],
+        "reputation": 60,
+        "note": "밤새 다퉜다. 새벽에 나온 몫은 장부보다 복잡했고, 아무도 토를 달지 않았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 3〕 장날 건너는 장사치에게서 조금씩 거둬 해마다 고칠 밑천을 둔다",
+       "effects": {
+        "flag": [
+         "fl_u18_done",
+         "fl_u18_fund"
+        ],
+        "reputation": 80,
+        "note": "이듬해 큰물에 교각 둘이 나갔다. 다투지 않고 사흘 만에 섰다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sang": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_CITY_HAMHEUNGBU",
+      "cast": [
+       "hero",
+       "npc:elder:강 건너 마을 존위 채 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:강 건너 마을 존위 채 노인",
+        "role_type": "npc",
+        "text": "힘은 못 써도 밥은 지을 수 있소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "교각은 끝내 서지 않았고 사람들은 얼음이 얼기를 기다렸다."
+   },
+   "codex": "함흥 성천강에 놓인 만세교는 길기로 이름난 다리였다.",
+   "reward": {
+    "item": "rec_her_093",
+    "knowledge_xp": {
+     "sang": 15,
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

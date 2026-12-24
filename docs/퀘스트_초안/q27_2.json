@@ -1,0 +1,342 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n128",
+   "name": "비늘 하나",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_06",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
+     "action": "talk",
+     "who": "npc:soldier:감영 군졸 소쩍",
+     "text": "감영 앞에서 벌번을 서는 군졸을 만난다.",
+     "scene_desc": "군졸이 창을 거꾸로 짚고 졸다가 깬다.",
+     "dialogue": {
+      "bg": "ND_06_CITY_GONGJUCHUNGCHEONGGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:감영 군졸 소쩍"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:감영 군졸 소쩍",
+        "role_type": "npc",
+        "text": "감영 곳간에 내려오던 옻칠 갑옷 조각을 회덕 칠장이한테 맡기러 가다가 비늘 하나를 흘렸슈.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:감영 군졸 소쩍",
+        "role_type": "npc",
+        "text": "못 찾으면 곤장이유. 찾아도 곤장일 거유. 늦었으니께.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "온 길을 거꾸로 짚어 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "비늘 한 장 값을 물어 주면 됩니까?",
+         "eosa": "사실대로 알리는 것이 먼저요.",
+         "dosa": "곤장은 뒤에 세고 비늘부터 셉시다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+     "action": "talk",
+     "who": "npc:artisan:칠장이 방울네",
+     "text": "회덕에서 갑옷 조각을 받은 칠장이를 만난다.",
+     "scene_desc": "그늘진 방에 검붉은 비늘이 베 위에 줄지어 놓였다.",
+     "dialogue": {
+      "bg": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+      "cast": [
+       "hero",
+       "npc:artisan:칠장이 방울네",
+       "npc:soldier:감영 군졸 소쩍"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:칠장이 방울네",
+        "role_type": "npc",
+        "text": "세어 보니 하나가 비는구먼.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:감영 군졸 소쩍",
+        "role_type": "npc",
+        "text": "번은 동무한테 맡기고 따라왔슈. 그 하나 찾으려고.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:칠장이 방울네",
+        "role_type": "npc",
+        "text": "비늘마다 구멍이 있슈. 꿰던 차례를 알아야 되맞추는디 차례를 적어 온 이가 없어.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:artisan:칠장이 방울네",
+        "role_type": "npc",
+        "text": "옻은 마를 때 축축해야 마르는 별난 놈이여. 사람도 그렇게 울어야 마르는 일이 있고.",
+        "emotion": "warm",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조각부터 다치지 않게 합시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "옻 값은 누가 냅니까?",
+         "eosa": "옛 물건은 본래대로 두는 것이 옳소.",
+         "dosa": "마르려면 젖어야 한다니 심술궂은 칠이오."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+     "action": "deliver",
+     "who": "npc:artisan:칠장이 방울네",
+     "text": "비늘을 눌러 둘 판을 짤 나무를 마련한다.",
+     "scene_desc": "비늘 끝이 벌써 들뜨기 시작한다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "옹이 없는 것으로 골랐습니다.",
+         "eosa": "비늘에 닿지 않게 들겠소.",
+         "dosa": "군졸 머리만큼 판판한 걸로 골랐소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:칠장이 방울네",
+        "role_type": "npc",
+        "text": "됐슈. 숨 참고 눌러.",
+        "emotion": "serious"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+      "cast": [
+       "hero",
+       "npc:artisan:칠장이 방울네"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:칠장이 방울네",
+        "role_type": "npc",
+        "text": "휘면 그대로 부러져. 판판한 나무 석 짐.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+     "action": "battle",
+     "who": "enemy:en_bandit_veteran",
+     "text": "옻칠 갑옷이 돈이 된다는 말을 들은 패거리를 막는다.",
+     "scene_desc": "밤에 담을 넘는 발소리가 셋이다.",
+     "waves": [
+      [
+       "en_bandit_red",
+       "en_bandit"
+      ],
+      [
+       "en_bandit_veteran",
+       "en_bandit_axe"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:감영 군졸 소쩍",
+        "role_type": "npc",
+        "text": "곤장 맞을 몸, 오늘은 먼저 때려 보자!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:soldier:감영 군졸 소쩍",
+        "role_type": "npc",
+        "text": "어? 저놈 주머니에서 비늘이 나왔슈! 길에서 주웠대.",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "방 안이 좁았어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "갑옷 판부터 옮기고 다시.",
+         "eosa": "불을 밝히고 다시.",
+         "dosa": "옻독 올려 줄 걸 그랬소. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+     "action": "choice",
+     "who": "npc:artisan:칠장이 방울네",
+     "text": "흘린 일과 갑옷의 손질을 어찌할지 정한다.",
+     "scene_desc": "마지막 비늘이 빈자리에 놓인다.",
+     "choices": [
+      {
+       "id": "true",
+       "text": "흘렸다가 되찾은 일을 그대로 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_q27b_done",
+         "fl_q27b_true"
+        ],
+        "reputation": 90,
+        "note": "군졸은 곤장 대신 비늘 지키는 번을 섰다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "cover",
+       "text": "되찾은 것만 알리고 늦은 까닭은 함께 감싸 준다",
+       "effects": {
+        "flag": [
+         "fl_q27b_done",
+         "fl_q27b_cover"
+        ],
+        "reputation": 85,
+        "note": "소쩍은 이레 동안 칠장이의 옻 그릇을 닦았다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "order",
+       "text": "꿰던 차례를 모르면 억지로 꿰지 말고 놓인 대로 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q27b_done",
+         "fl_q27b_lay"
+        ],
+        "reputation": 85,
+        "note": "갑옷은 판 위에 누운 채 감영으로 갔다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 4〕 구멍의 닳은 쪽을 보아 끈이 지나간 차례를 짚어 낸다",
+       "effects": {
+        "flag": [
+         "fl_q27b_done",
+         "fl_q27b_thread"
+        ],
+        "reputation": 115,
+        "note": "구멍 한쪽만 반질했다. 방울네가 한참 만에 ‘허’ 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 70
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 4
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+      "cast": [
+       "hero",
+       "npc:artisan:칠장이 방울네"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:칠장이 방울네",
+        "role_type": "npc",
+        "text": "감영엔 뭐라 적어 보낼 거여?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "갑옷 조각은 상자에 담긴 채 창고로 갔다."
+   },
+   "codex": "공주 공산성에서는 옻칠한 가죽 갑옷 조각이 나왔다. 백제 때의 것으로 본다.",
+   "reward": {
+    "item": "eq_her_n128",
+    "knowledge_xp": {
+     "gong": 40,
+     "sa": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

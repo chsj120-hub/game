@@ -1,0 +1,259 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n005",
+   "name": "장작이 될 뻔한 판",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_AEWOL",
+     "action": "talk",
+     "who": "npc:scholar:제주목 책방 현 서리",
+     "text": "애월에서 관아 곳간의 목판 한 장이 사라졌다는 말을 듣는다.",
+     "scene_desc": "포구 객줏집. 서리가 장부를 펴 놓고 자리돔을 굽는다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_AEWOL",
+      "cast": [
+       "hero",
+       "npc:scholar:제주목 책방 현 서리"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:제주목 책방 현 서리",
+        "role_type": "npc",
+        "text": "새 판 새길 나무가 모자란댄, 묵은 판 하나를 깎아 쓰라 했주. 헌디 그 판이 없어졌수다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "깎으려던 것은 무슨 판입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "나무 한 장 값을 아끼려다 무엇을 잃는 것입니까?",
+         "eosa": "관의 물건이 나간 것이면 찾아야 하오.",
+         "dosa": "판이 깎이기 싫어 달아난 모양이오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:제주목 책방 현 서리",
+        "role_type": "npc",
+        "text": "세 신인 이야기 새긴 거마씸. 양 하르방이 메고 가는 걸 봤댄 사람이 있수다.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "talk",
+     "who": "npc:scholar:유배객의 손자 송 도령",
+     "text": "제주읍성에서 판을 찾는 송 도령을 만난다.",
+     "scene_desc": "책방 앞. 도령이 소매를 걷고 빈 선반을 가리킨다.",
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:유배객의 손자 송 도령",
+       "npc:elder:토박이 사당지기 양 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:유배객의 손자 송 도령",
+        "role_type": "npc",
+        "text": "그 나무에 우리 선현의 글을 새기기로 되어 있었소. 섬의 옛이야기야 입으로도 전하지 않소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:토박이 사당지기 양 하르방",
+        "role_type": "npc",
+        "text": "입으로 전하는 건 귀가 있어야주. 귀 가진 아이들이 요새 뭍말만 배웜수다.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "두 글이 다 남을 길을 찾아봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "나무 한 장을 두고 다투느니 한 장을 더 구합시다.",
+         "eosa": "어느 쪽이든 임의로 없앨 수는 없소.",
+         "dosa": "글끼리는 안 싸우는데 사람이 대신 싸우는구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "minigame",
+     "who": "npc:elder:토박이 사당지기 양 하르방",
+     "text": "닳은 판의 글자를 읽어 내용을 확인한다.",
+     "scene_desc": "하르방이 거적을 걷는다. 좀먹은 판에 글줄이 희미하다.",
+     "minigame": "mg_idiom",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "남은 글자부터 맞춰 읽겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빠진 자를 채우면 값이 살아나지요.",
+         "eosa": "보태지 않고 읽겠소.",
+         "dosa": "좀벌레가 먼저 읽고 간 자리구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "‘세 사람이 땅에서 솟아 함께 씨를 뿌렸다.’ 송 도령이 ‘함께’ 두 글자를 소리 내어 다시 읽는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:토박이 사당지기 양 하르방",
+        "role_type": "npc",
+        "text": "그건 아니우다. 다시 봅서.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:elder:토박이 사당지기 양 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:토박이 사당지기 양 하르방",
+        "role_type": "npc",
+        "text": "읽어 봅서. 뭐라 써진 건지 저 도령 귀에 넣어 줍서.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "choice",
+     "who": "npc:scholar:유배객의 손자 송 도령",
+     "text": "판을 어찌할지 말미를 정한다.",
+     "scene_desc": "도령이 팔짱을 풀었다. 새길 날은 닷새 뒤다.",
+     "choices": [
+      {
+       "id": "wood",
+       "text": "새 나무를 내가 구해 보겠다고 한다",
+       "effects": {
+        "flag": [
+         "fl_m17c_1",
+         "fl_m17c_wood"
+        ],
+        "reputation": 30,
+        "note": "하르방이 처음으로 도령에게 물을 권했다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "back",
+       "text": "한 판의 앞뒤에 나눠 새길 수 있는지 알아본다",
+       "effects": {
+        "flag": [
+         "fl_m17c_1",
+         "fl_m17c_back"
+        ],
+        "reputation": 30,
+        "note": "각수가 판 뒤를 두드려 보고 고개를 끄덕였다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 2〕 섬의 옛 판은 다시 얻을 수 없는 기록임을 짚어 둔다",
+       "effects": {
+        "flag": [
+         "fl_m17c_1",
+         "fl_m17c_record"
+        ],
+        "reputation": 45,
+        "note": "서리가 깎으라던 문서에 ‘보류’ 두 자를 적었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sa": 30
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:유배객의 손자 송 도령"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:유배객의 손자 송 도령",
+        "role_type": "npc",
+        "text": "나도 조부의 글이 남기를 바랄 뿐이오. 한양으로 끝내 못 돌아가신 분의 글이오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "옛 판은 깎여 새 글을 받았다."
+   },
+   "codex": "삼성혈은 탐라를 연 세 신인이 솟아났다고 전하는 곳이다.",
+   "reward": {
+    "item": "eq_her_n005",
+    "knowledge_xp": {
+     "sa": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

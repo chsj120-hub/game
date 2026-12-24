@@ -1,0 +1,323 @@
+{
+ "events": [
+  {
+   "id": "ev_her_042",
+   "name": "바다에서 돌아온 부처",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_04",
+    "req_flag": "fl_m4b_1"
+   },
+   "stages": [
+    {
+     "node": "ND_04_TEMPLE_SAMCHEOKSINHEUNGSA",
+     "action": "talk",
+     "who": "npc:monk:신흥사 노전 스님 해안",
+     "text": "신흥사에서 부처를 잃은 사연을 묻는다.",
+     "scene_desc": "빈 좌대에 먼지가 네모나게 비었다. 노스님이 걸레를 쥔 채 앉아 있다.",
+     "dialogue": {
+      "bg": "ND_04_TEMPLE_SAMCHEOKSINHEUNGSA",
+      "cast": [
+       "hero",
+       "npc:monk:신흥사 노전 스님 해안",
+       "npc:farmer:시주했던 집 며느리 윤씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:신흥사 노전 스님 해안",
+        "role_type": "npc",
+        "text": "지난해 해일 났을 때요. 바닷가 암자에 옮겨 모셨던 걸 물이 가져갔소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:시주했던 집 며느리 윤씨",
+        "role_type": "npc",
+        "text": "시주하신 시어머님 이름이 거기 있어요. 어머님 살아 계실 때 꼭 다시 모시고 싶어요.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "울진 바다에서 나왔습니다. 다만 건진 이의 사정이 있습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "찾았습니다. 그런데 건진 값을 치러야 순순히 올 겁니다.",
+         "eosa": "찾았소. 절에서 되찾는 절차를 함께 밟겠소.",
+         "dosa": "찾았소. 부처님이 게 구경을 다녀오셨더이다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TEMPLE_SAMCHEOKSINHEUNGSA",
+     "action": "deliver",
+     "who": "npc:monk:신흥사 노전 스님 해안",
+     "text": "젖고 뒤틀린 좌대를 새로 짤 나무를 건넨다.",
+     "scene_desc": "스님이 옛 좌대를 두드려 본다. 속이 비고 소금이 하얗게 피었다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "결 고운 것으로 세 토막 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "세 토막입니다. 값은 시주로 달아 두지요.",
+         "eosa": "세 토막이오. 짜는 일에도 손을 보태겠소.",
+         "dosa": "세 토막 시주요. 극락에 평상 하나 맡아 주시오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:시주했던 집 며느리 윤씨",
+        "role_type": "npc",
+        "text": "어머님이 이 냄새 좋다 하실 거예요.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_TEMPLE_SAMCHEOKSINHEUNGSA",
+      "cast": [
+       "hero",
+       "npc:monk:신흥사 노전 스님 해안"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:신흥사 노전 스님 해안",
+        "role_type": "npc",
+        "text": "모실 자리부터 마련해야 모시러 갈 면목이 서지.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TEMPLE_SAMCHEOKSINHEUNGSA",
+     "action": "minigame",
+     "who": "npc:farmer:시주했던 집 며느리 윤씨",
+     "text": "갯바위 틈에 낀 광배 조각을 건져 올린다.",
+     "scene_desc": "며느리가 암자 아래 갯바위를 가리킨다. 모처럼 물결이 잔잔하다.",
+     "minigame": "mg_salvage",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "파도가 일기 전에 건져 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "물결 잔 때는 짧습니다. 서두르되 긁지 않게.",
+         "eosa": "상하지 않게 올리겠소.",
+         "dosa": "게들아, 그건 너희 집 문짝이 아니다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:farmer:시주했던 집 며느리 윤씨",
+        "role_type": "npc",
+        "text": "맞아요, 불꽃이에요!",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:시주했던 집 며느리 윤씨",
+        "role_type": "npc",
+        "text": "아, 그건 솥뚜껑이에요. 다시.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_TEMPLE_SAMCHEOKSINHEUNGSA",
+      "cast": [
+       "hero",
+       "npc:farmer:시주했던 집 며느리 윤씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:시주했던 집 며느리 윤씨",
+        "role_type": "npc",
+        "text": "뒤에 두른 불꽃 모양이 없어졌대요. 저 틈에 뭔가 반짝여요.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TEMPLE_SAMCHEOKSINHEUNGSA",
+     "action": "choice",
+     "who": "npc:monk:신흥사 노전 스님 해안",
+     "text": "부처를 모셔 올 때 선주의 배 빚을 어찌할지 정한다.",
+     "scene_desc": "남 서방이 부처를 지게에 지고 절 마당까지 왔다. 내려놓지는 않는다.",
+     "choices": [
+      {
+       "id": "share",
+       "text": "마을 사람들이 조금씩 시주해 배 빚을 덜어 주게 한다",
+       "effects": {
+        "flag": [
+         "fl_m4b_done",
+         "fl_m4b_share"
+        ],
+        "reputation": 60,
+        "note": "쌀, 게, 짚신이 모였다. 남 서방이 지게를 내려놓으며 코를 훌쩍였다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "bul": 40
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "work",
+       "text": "빚 대신 암자를 다시 짓는 일에 배를 쓰고 품삯을 받게 한다",
+       "effects": {
+        "flag": [
+         "fl_m4b_done",
+         "fl_m4b_work"
+        ],
+        "reputation": 55,
+        "note": "배가 돌과 나무를 실어 날랐다. 흉어 철을 넘길 만했다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 2〕 건져 올린 공덕을 받침에 새겨 주겠다고 하여 스스로 내려놓게 한다",
+       "effects": {
+        "flag": [
+         "fl_m4b_done",
+         "fl_m4b_name"
+        ],
+        "reputation": 65,
+        "note": "이름 셋 아래 넷째 이름이 새겨졌다. 남 서방은 자기 이름을 읽을 줄 몰라 세 번 물었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "bul": 45
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 2
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "law",
+       "text": "〔유 지식 2 또는 어사〕 새긴 이름이 곧 주인이라는 도리를 밝혀 돌려주게 한다",
+       "effects": {
+        "flag": [
+         "fl_m4b_done",
+         "fl_m4b_law"
+        ],
+        "reputation": 45,
+        "note": "부처는 돌아왔다. 윤씨가 몰래 남 서방 집에 쌀 한 말을 두고 왔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "food_rice_mal": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "class": [
+           "eosa"
+          ]
+         },
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_04_TEMPLE_SAMCHEOKSINHEUNGSA",
+      "cast": [
+       "hero",
+       "npc:fisher:울진 선주 남 서방",
+       "npc:monk:신흥사 노전 스님 해안"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:울진 선주 남 서방",
+        "role_type": "npc",
+        "text": "갖다드리러 온 거 아이껴. 흥정하러 온 거라.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:신흥사 노전 스님 해안",
+        "role_type": "npc",
+        "text": "절 곳간이라야 좁쌀 두 섬이오.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "선주는 부처를 장사치에게 넘겼고, 좌대는 비어 있다."
+   },
+   "codex": "삼척 신흥사는 두타산 자락의 절로, 범일국사와 얽힌 이야기가 전한다.",
+   "reward": {
+    "item": "rec_her_042",
+    "knowledge_xp": {
+     "bul": 25,
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

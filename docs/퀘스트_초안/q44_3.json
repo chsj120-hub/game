@@ -1,0 +1,342 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n036",
+   "name": "모란이 지기 전에",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_GANGJINHYEONCHISO",
+     "action": "talk",
+     "who": "npc:farmer:글 모르는 총각 칠만",
+     "text": "강진 장터에서 모란 한 가지를 들고 서성이는 총각을 만난다.",
+     "scene_desc": "꽃잎이 벌써 두 장 떨어졌다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_GANGJINHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:글 모르는 총각 칠만"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:글 모르는 총각 칠만",
+        "role_type": "npc",
+        "text": "옥례 마님 댁 시첩에 사람 녹이는 모란 노래가 있다는디. 그거 한 줄만 얻으면 쓰겄어.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "누구에게 건넬 노래입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "꽃값보다 종잇값이 덜 들겠습니다.",
+         "eosa": "남의 글을 제 것처럼 쓰면 안 되오.",
+         "dosa": "꽃이 다 지기 전에 서둘러야겠소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:글 모르는 총각 칠만",
+        "role_type": "npc",
+        "text": "…담 너머 떡집 순이여. 말만 걸라 하면 딸꾹질이 나.",
+        "emotion": "humorous",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TEMPLE_WOLCHULSANMUWISA",
+     "action": "talk",
+     "who": "npc:child_girl:마님 댁 아이 담이",
+     "text": "마님 심부름으로 무위사에 온 아이를 만난다.",
+     "scene_desc": "아이가 법당 마루에서 다리를 흔든다.",
+     "dialogue": {
+      "bg": "ND_08_TEMPLE_WOLCHULSANMUWISA",
+      "cast": [
+       "hero",
+       "npc:child_girl:마님 댁 아이 담이"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:마님 댁 아이 담이",
+        "role_type": "npc",
+        "text": "마님은 모란 질 때는 손님 안 받아요. 시첩 보면서 우시거든요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_girl:마님 댁 아이 담이",
+        "role_type": "npc",
+        "text": "돌아가신 나리랑 한 줄씩 주고받은 거래요. 마지막 장은 비어 있어요.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조심히 여쭤 보마.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빈손으로 가면 안 되겠구나.",
+         "eosa": "아픈 물건을 함부로 청할 수는 없다.",
+         "dosa": "너는 마님 비밀을 참 잘도 지키는구나."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_GANGJINHYEONCHISO",
+     "action": "deliver",
+     "who": "npc:elder:사랑채 지키는 옥례 마님",
+     "text": "해진 시첩을 새로 쌀 보자기 감을 마련한다.",
+     "scene_desc": "모란이 진 뜰 앞 사랑채, 마님이 책을 무릎에 올려놓았다.",
+     "item": "mat_cotton",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "물 고운 것으로 골랐습니다.",
+         "eosa": "손대지 않고 감만 드리겠소.",
+         "dosa": "책이 새 옷을 입는구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:사랑채 지키는 옥례 마님",
+        "role_type": "npc",
+        "text": "고맙소. …한 장 넘겨 보아도 좋소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_GANGJINHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:elder:사랑채 지키는 옥례 마님"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:사랑채 지키는 옥례 마님",
+        "role_type": "npc",
+        "text": "싸개가 해져 손때가 종이에 묻소. 무명 두 필이면 되겠소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_GANGJINHYEONCHISO",
+     "action": "minigame",
+     "who": "npc:elder:사랑채 지키는 옥례 마님",
+     "text": "번진 한글 구절의 흩어진 획을 맞춰 읽는다.",
+     "scene_desc": "마지막 장 앞의 노래가 물 자국에 번졌다.",
+     "minigame": "mg_hangul_jamo",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한 자씩 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "획 하나도 지어내지 않겠소.",
+         "eosa": "보이는 대로만 읽겠소.",
+         "dosa": "글자들이 제자리를 찾게 하리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "‘올해도 피었소, 당신 먼저 보시오.’ 마님이 뜰의 진 꽃자리를 한참 본다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:사랑채 지키는 옥례 마님",
+        "role_type": "npc",
+        "text": "그이는 그런 말투가 아니었소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_GANGJINHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:elder:사랑채 지키는 옥례 마님"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:사랑채 지키는 옥례 마님",
+        "role_type": "npc",
+        "text": "내 눈이 흐려 그이 글씨를 못 읽은 지 오래요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_GANGJINHYEONCHISO",
+     "action": "choice",
+     "who": "npc:elder:사랑채 지키는 옥례 마님",
+     "text": "비어 있는 마지막 장과 총각의 청을 정한다.",
+     "scene_desc": "담 밖에서 칠만이 시든 가지를 들고 딸꾹질한다.",
+     "choices": [
+      {
+       "id": "answer",
+       "text": "마님이 마지막 장에 답하는 한 줄을 적게 돕는다",
+       "effects": {
+        "flag": [
+         "fl_q44b_done",
+         "fl_q44b_reply"
+        ],
+        "reputation": 95,
+        "note": "붓을 들고 해가 기울었다. 적힌 것은 ‘보았소’ 석 자였다. 칠만은 그 석 자를 듣고 가서 순이에게 ‘보았소’ 했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "lend",
+       "text": "총각이 제 말로 한 줄을 지어 가도록 마님께 청한다",
+       "effects": {
+        "flag": [
+         "fl_q44b_done",
+         "fl_q44b_suitor"
+        ],
+        "reputation": 95,
+        "note": "칠만은 ‘떡 맛있소’를 적었다. 마님이 사흘 만에 처음 웃었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "close",
+       "text": "마지막 장은 비워 둔 채 새 보자기에 싸 드린다",
+       "effects": {
+        "flag": [
+         "fl_q44b_done",
+         "fl_q44b_keep"
+        ],
+        "reputation": 90,
+        "note": "마님은 매듭을 손수 지었다. 내년 모란 때 풀겠다고 했다. 칠만은 노래 없이 가지만 건네고 딸꾹질했다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 3〕 주고받은 노래의 운을 살펴 끝 장을 소리로 함께 이어 드린다",
+       "effects": {
+        "flag": [
+         "fl_q44b_done",
+         "fl_q44b_song"
+        ],
+        "reputation": 115,
+        "note": "적지 않은 노래가 뜰에 한 번 돌았다. 담 밖의 딸꾹질도 멎었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 70
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 3
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_TOWN_GANGJINHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:elder:사랑채 지키는 옥례 마님",
+       "npc:farmer:글 모르는 총각 칠만"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:사랑채 지키는 옥례 마님",
+        "role_type": "npc",
+        "text": "저 소리는 무엇이오?",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:글 모르는 총각 칠만",
+        "role_type": "npc",
+        "text": "딸꾹. 노래 한 줄만, 딸꾹.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "모란이 지고 사랑채 문은 닫혔다."
+   },
+   "codex": "강진에는 뒷날 모란을 노래한 시로 이름난 옛집이 있다.",
+   "reward": {
+    "item": "eq_her_n036",
+    "knowledge_xp": {
+     "ye": 40,
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

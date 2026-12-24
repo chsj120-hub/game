@@ -1,0 +1,375 @@
+{
+ "events": [
+  {
+   "id": "ev_her_232",
+   "name": "마르지 않는 샘의 값",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_10_CITY_DONGRAEHYEON",
+     "action": "talk",
+     "who": "npc:merchant:금샘물 장수 복길",
+     "text": "동래 장에서 금샘 물을 판다는 장수를 만난다.",
+     "scene_desc": "호리병 수십 개가 지게에 매달려 달그락거린다.",
+     "dialogue": {
+      "bg": "ND_10_CITY_DONGRAEHYEON",
+      "cast": [
+       "hero",
+       "npc:merchant:금샘물 장수 복길"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:금샘물 장수 복길",
+        "role_type": "npc",
+        "text": "금샘 물이오! 금빛 고기가 놀던 샘물! 한 병에 두 푼!",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:금샘물 장수 복길",
+        "role_type": "npc",
+        "text": "…저울추를 동래부에 바치게 한 사람이네. 나는 저울 안 쓴다, 병으로 판다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_s11_law"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:금샘물 장수 복길",
+        "role_type": "npc",
+        "text": "…황산 거간 일을 조용히 푼 사람이라매. 나도 조용히 좀 봐 주소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_s11_quiet"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:merchant:금샘물 장수 복길",
+        "role_type": "npc",
+        "text": "…장터에 저울 걸게 한 사람이네. 내 병도 달아 볼 낀가.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_s11_scale"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:merchant:금샘물 장수 복길",
+        "role_type": "npc",
+        "text": "…이웃 탓 말라 캤다던 사람이네. 나는 가뭄 탓만 한다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_s11_memory"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 샘을 직접 보고 싶습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "하루에 몇 병을 채웁니까?",
+         "eosa": "절의 샘물을 팔 권리가 있소?",
+         "dosa": "금고기 비늘은 안 들었소?"
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TEMPLE_GEUMJEONGSANBEOMEOSA",
+     "action": "talk",
+     "who": "npc:monk:범어사 청아 스님",
+     "text": "범어사에서 금샘을 살피는 스님을 만난다.",
+     "scene_desc": "산 위 큰 바위에 돌우물이 있다 한다. 스님이 고개를 든다.",
+     "dialogue": {
+      "bg": "ND_10_TEMPLE_GEUMJEONGSANBEOMEOSA",
+      "cast": [
+       "hero",
+       "npc:monk:범어사 청아 스님",
+       "npc:merchant:금샘물 장수 복길"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:범어사 청아 스님",
+        "role_type": "npc",
+        "text": "이 가뭄에 금샘이 찼다는 말이 돌아 참배객이 늘었소. 헌데 내가 지난달 본 것은 마른 바닥이었소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:금샘물 장수 복길",
+        "role_type": "npc",
+        "text": "그 뒤에 비가 왔거니…",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:monk:범어사 청아 스님",
+        "role_type": "npc",
+        "text": "비는 석 달째 없었소.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "올라가 확인합시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "물을 지고 오른 품은 얼마입니까?",
+         "eosa": "헛말로 돈을 받았다면 돌려야 하오.",
+         "dosa": "샘이 부지런해진 모양이오."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TEMPLE_GEUMJEONGSANBEOMEOSA",
+     "action": "deliver",
+     "who": "npc:monk:범어사 청아 스님",
+     "text": "바위에 걸칠 디딤목을 마련한다.",
+     "scene_desc": "바위 밑까지는 길이 끊겼다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "옹이 없는 것으로 골랐습니다.",
+         "eosa": "단단히 걸칩시다.",
+         "dosa": "산신령의 사다리요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:범어사 청아 스님",
+        "role_type": "npc",
+        "text": "밟기 전에 흔들어 보시오.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_TEMPLE_GEUMJEONGSANBEOMEOSA",
+      "cast": [
+       "hero",
+       "npc:monk:범어사 청아 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:범어사 청아 스님",
+        "role_type": "npc",
+        "text": "통나무 석 짐이면 건널 수 있소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TEMPLE_GEUMJEONGSANBEOMEOSA",
+     "action": "minigame",
+     "who": "npc:monk:범어사 청아 스님",
+     "text": "디딤목을 건너 바위 위 돌우물을 살핀다.",
+     "scene_desc": "바람이 바위를 감아 돈다.",
+     "minigame": "mg_tightrope",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "천천히 건너겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "떨어지면 셈이 안 맞지요.",
+         "eosa": "발끝만 보겠소.",
+         "dosa": "바람 신령과 눈을 마주치지 않으리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "돌우물에 물이 반쯤 차 있다. 가장자리에 깨진 호리병 조각과 지게 자국이 있다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:범어사 청아 스님",
+        "role_type": "npc",
+        "text": "바람이 셌소. 돌아와 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_TEMPLE_GEUMJEONGSANBEOMEOSA",
+      "cast": [
+       "hero",
+       "npc:monk:범어사 청아 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:범어사 청아 스님",
+        "role_type": "npc",
+        "text": "아래를 보지 마시오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TEMPLE_GEUMJEONGSANBEOMEOSA",
+     "action": "choice",
+     "who": "npc:merchant:금샘물 장수 복길",
+     "text": "샘에 물을 지고 올라 채운 장수의 일을 정한다.",
+     "scene_desc": "복길이 지게를 벗어 놓고 주저앉는다.",
+     "choices": [
+      {
+       "id": "back",
+       "text": "받은 돈을 돌려주고 샘은 마른 그대로 보이게 한다",
+       "effects": {
+        "flag": [
+         "fl_q54_done",
+         "fl_q54_truth"
+        ],
+        "reputation": 95,
+        "note": "마른 바위를 본 사람들은 오히려 절에 모여 물길을 의논했다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "rain",
+       "text": "모은 돈으로 절과 함께 비 비는 제를 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q54_done",
+         "fl_q54_rite"
+        ],
+        "reputation": 95,
+        "note": "복길이 제일 큰 소리로 빌었다. 비는 열흘 뒤에 왔다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "carry",
+       "text": "물 지는 솜씨를 살려 산 위 암자에 물을 대는 일을 맡긴다",
+       "effects": {
+        "flag": [
+         "fl_q54_done",
+         "fl_q54_porter"
+        ],
+        "reputation": 90,
+        "note": "삯은 적었으나 끊기지 않았다. 복길은 병 대신 물통을 졌다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 3〕 산의 흙과 풀을 살펴 아직 젖은 골짜기를 짚고 못을 파게 한다",
+       "effects": {
+        "flag": [
+         "fl_q54_done",
+         "fl_q54_pond"
+        ],
+        "reputation": 115,
+        "note": "이끼가 남은 골을 석 자 파니 물이 고였다. 마을 논 일부가 살았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 70
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 3
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_TEMPLE_GEUMJEONGSANBEOMEOSA",
+      "cast": [
+       "hero",
+       "npc:merchant:금샘물 장수 복길"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:금샘물 장수 복길",
+        "role_type": "npc",
+        "text": "아침에 내가 지고 올라가 부었다. 말라 있으면 다들 흉년 든다고 울길래… 그라고 좀 팔았고.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "장수는 다른 산으로 옮겨 갔고 샘은 말랐다."
+   },
+   "codex": "금정산 범어사의 이름은 산 위 금빛 샘에 하늘의 물고기가 놀았다는 이야기와 함께 전한다.",
+   "reward": {
+    "item": "rec_her_232",
+    "knowledge_xp": {
+     "bul": 30,
+     "nong": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

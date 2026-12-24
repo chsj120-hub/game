@@ -1,0 +1,972 @@
+{
+ "events": [
+  {
+   "id": "ev_her_277",
+   "name": "섬 쪽으로 절하는 노인",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_GYEONGWONDOHOBUASANBO",
+     "action": "talk",
+     "who": "npc:soldier:조산보 늙은 군졸 피만석",
+     "text": "아산보 어귀에서 강 하구를 향해 절하는 늙은 군졸을 만난다.",
+     "scene_desc": "바람 센 강가. 장승 곁에서 노인이 외다리로 절을 하다 지팡이를 놓친다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_GYEONGWONDOHOBUASANBO",
+      "cast": [
+       "hero",
+       "npc:soldier:조산보 늙은 군졸 피만석"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "지팡이 좀 주워 주라. 절하다 자빠지면 저 섬 사람들이 웃디.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "여기 있습니다. 어느 섬에 절하십니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "여기 있습니다. 어느 섬에 절하십니까?",
+         "eosa": "여기 있습니다. 어느 섬에 절하십니까?",
+         "dosa": "여기 있습니다. 어느 섬에 절하십니까?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "녹둔도. 우리 윗대가 거기 둔전에서 조를 거두다 못 돌아왔디. 이제는 모래가 붙어 섬인지 뭍인지도 모르게 됐소.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "제삿밥 한 그릇 제대로 못 올린 게 걸려서… 고목 당산에 이름패가 남았다는데 내 눈으론 못 읽소.",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_GYEONGWONDOHOBUASANBO",
+     "action": "talk",
+     "who": "npc:soldier:조산보 늙은 군졸 피만석",
+     "text": "당산의 이름패를 읽어 주겠다고 약속한다.",
+     "scene_desc": "노인이 지팡이로 당산 쪽을 가리킨다.",
+     "effects": {
+      "flag": [
+       "fl_h3_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sa": 15
+      },
+      "give": {
+       "food_geonryang": 1
+      },
+      "note": "노병 피만석이 녹둔도에서 못 돌아온 윗대 이야기를 했다. 당산에 이름패가 있다고 한다."
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_GYEONGWONDOHOBUASANBO",
+      "cast": [
+       "hero",
+       "npc:soldier:조산보 늙은 군졸 피만석"
+      ],
+      "lines": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이름패라면 제가 읽어 드리지요. 한 자씩 불러 드리겠습니다.",
+        "emotion": "warm",
+        "hero_variants": {
+         "merchant": "이름패라면 제가 읽어 드리지요. 한 자씩 불러 드리겠습니다.",
+         "eosa": "이름패라면 제가 읽어 드리지요. 한 자씩 불러 드리겠습니다.",
+         "dosa": "이름패라면 제가 읽어 드리지요. 한 자씩 불러 드리겠습니다."
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "천천히 부르라. 아는 성이 나오면 내가 울 수도 있디.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "패 지키는 아낙이 깐깐하오. 죽은 이보다 밭 얘기를 먼저 할 게요.",
+        "emotion": "humorous",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "노인은 겨울 내내 혼자 절을 했다."
+   },
+   "codex": "아산보 일대는 조산보와 녹둔도를 지키던 이들의 내력이 전하는 곳이다.",
+   "reward": {
+    "item": "rec_her_277",
+    "knowledge_xp": {
+     "sa": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n447",
+   "name": "신목에 걸린 이름패",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h3_1"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_GYEONGWONDOHOBUASANBO",
+     "action": "talk",
+     "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+     "text": "당산 신목 아래에서 이름패를 지키는 점례를 만난다.",
+     "scene_desc": "굵은 고목에 검게 바랜 나무패가 주렁주렁하다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_GYEONGWONDOHOBUASANBO",
+      "cast": [
+       "hero",
+       "npc:farmer:둔전 내력 잇는 아낙 점례",
+       "npc:soldier:조산보 늙은 군졸 피만석"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+        "role_type": "npc",
+        "text": "이 패들이 바람에 부딪치면 점호 소리 같다고들 하오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+        "role_type": "npc",
+        "text": "나는 죽은 이보다 산 입이 급하오. 옛 둔전 자리에 조를 뿌리면 열 집이 먹소.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "만석 어른은 제를 올리고 싶어 하십니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "만석 어른은 제를 올리고 싶어 하십니다.",
+         "eosa": "만석 어른은 제를 올리고 싶어 하십니다.",
+         "dosa": "만석 어른은 제를 올리고 싶어 하십니다."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "뼈 위에 밭을 갈갔다는 게야!",
+        "emotion": "angry",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+        "role_type": "npc",
+        "text": "제사 지내지 말란 말이 아니오. 작년에 우리 막내가 풀죽만 먹다 누웠디.",
+        "emotion": "sad",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "두 분 다 틀린 말씀은 아닙니다. 순서를 어찌 둘지가 문제군요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "한 뙈기 땅에 셈이 둘 걸렸군요. 어느 쪽도 떼먹으면 안 되는 셈입니다.",
+         "eosa": "산 백성의 끼니와 죽은 군졸의 예가 모두 가볍지 않소.",
+         "dosa": "산 입도 죽은 귀도 다 배고프다는 말이구먼."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_GYEONGWONDOHOBUASANBO",
+     "action": "battle",
+     "who": "enemy:en_changgui",
+     "text": "해 진 뒤 신목을 맴도는 원귀를 달래 쫓는다.",
+     "scene_desc": "패 부딪는 소리가 멎고 찬 그림자가 둘러선다.",
+     "waves": [
+      [
+       "en_ghost_water",
+       "en_changgui"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_changgui",
+        "role_type": "boss",
+        "text": "…점호를 아직 안 끝냈다. 왜 아무도 대답을 않느냐.",
+        "emotion": "sad"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "예! 대답하오! 내가 대신 하갔소!",
+        "emotion": "determined"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "찬 기운이 발을 묶었어. 다시 오자.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "찬 기운이 발을 묶었어. 다시 오자.",
+         "eosa": "찬 기운이 발을 묶었어. 다시 오자.",
+         "dosa": "찬 기운이 발을 묶었어. 다시 오자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_GYEONGWONDOHOBUASANBO",
+     "action": "choice",
+     "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+     "text": "둔전 자리를 두고 무엇을 먼저 할지 정한다.",
+     "scene_desc": "점례와 만석이 서로 등을 돌리고 섰다.",
+     "choices": [
+      {
+       "id": "nong_both",
+       "text": "〔농 지식 2〕 밭을 먼저 갈되 북쪽 언덕 한 뙈기는 갈지 않고 제터로 남기는 밭 자리를 잡아 준다",
+       "effects": {
+        "flag": [
+         "fl_h3_a",
+         "fl_h3_nong",
+         "fl_h3_2"
+        ],
+        "reputation": 30,
+        "note": "제터를 남기고 밭 자리를 잡았다. 점례가 씨앗 값 대신 콩을 건넸다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "nong": 45
+        },
+        "give": {
+         "food_bean": 3
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 2
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "till",
+       "text": "산 사람의 겨울이 급하니 둔전을 먼저 일구자고 한다",
+       "effects": {
+        "flag": [
+         "fl_h3_a",
+         "fl_h3_2"
+        ],
+        "reputation": 25,
+        "note": "둔전을 먼저 일구기로 했다. 만석은 말없이 패를 쓸었다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "mourn",
+       "text": "이름을 다 불러 제를 올린 뒤에 괭이를 들자고 한다",
+       "effects": {
+        "flag": [
+         "fl_h3_b",
+         "fl_h3_2"
+        ],
+        "reputation": 25,
+        "note": "위령을 먼저 하기로 했다. 만석이 오래 지닌 향낭을 내밀었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TOWN_GYEONGWONDOHOBUASANBO",
+      "cast": [
+       "hero",
+       "npc:farmer:둔전 내력 잇는 아낙 점례"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+        "role_type": "npc",
+        "text": "길손이 정하시라요. 우리 둘이선 백 년 가도 안 끝나오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "패는 겨울바람에 몇 개가 떨어졌다."
+   },
+   "codex": "당산의 신목은 마을이 안녕을 비는 자리다.",
+   "reward": {
+    "item": "eq_her_n447",
+    "knowledge_xp": {
+     "sa": 20,
+     "nong": 15
+    }
+   }
+  },
+  {
+   "id": "ev_her_n434",
+   "name": "개척비 앞의 첫 고랑",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h3_2"
+   },
+   "stages": [
+    {
+     "node": "ND_16_SCENIC_GYEONGHEUNGNOKDUNDODUNJEONGYEONGJAKGAECHEOKBI",
+     "action": "talk",
+     "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+     "text": "녹둔도 개척비 앞에서 첫 삽을 뜨는 날의 사정을 듣는다.",
+     "scene_desc": "모래와 뻘이 뒤섞인 들. 비석이 반쯤 묻혀 있다.",
+     "dialogue": {
+      "bg": "ND_16_SCENIC_GYEONGHEUNGNOKDUNDODUNJEONGYEONGJAKGAECHEOKBI",
+      "cast": [
+       "hero",
+       "npc:farmer:둔전 내력 잇는 아낙 점례"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+        "role_type": "npc",
+        "text": "밭을 갈자는데 쇠붙이만 나오오. 화살촉이 조 씨앗보다 많디.",
+        "emotion": "surprised",
+        "req": {
+         "flag": "fl_h3_a"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+        "role_type": "npc",
+        "text": "제는 잘 올렸소. 이제 갈아 보자는데 쇠붙이만 나오오.",
+        "emotion": "surprised",
+        "req": {
+         "flag": "fl_h3_b"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "화살촉은 따로 모읍시다. 누가 여기 있었는지 말해 줄 겁니다.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "화살촉은 따로 모읍시다. 누가 여기 있었는지 말해 줄 겁니다.",
+         "eosa": "화살촉은 따로 모읍시다. 누가 여기 있었는지 말해 줄 겁니다.",
+         "dosa": "화살촉은 따로 모읍시다. 누가 여기 있었는지 말해 줄 겁니다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_GYEONGHEUNGNOKDUNDODUNJEONGYEONGJAKGAECHEOKBI",
+     "action": "battle",
+     "who": "enemy:en_jurchen_rider",
+     "text": "첫 수확 소문을 듣고 넘어온 약탈패를 막는다.",
+     "scene_desc": "얕은 여울에 말 그림자가 비친다.",
+     "waves": [
+      [
+       "en_majeok",
+       "en_wolf"
+      ],
+      [
+       "en_majeok",
+       "en_jurchen_rider"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_jurchen_rider",
+        "role_type": "boss",
+        "text": "씨도 안 뿌렸는데 지키는 놈이 있네.",
+        "emotion": "humorous"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "옛날엔 추수 날 당했디. 이번엔 파종 날에 막았소.",
+        "emotion": "determined"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "뻘에서 발이 안 빠져. 마른 땅으로 유인해야겠어.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "뻘에서 발이 안 빠져. 마른 땅으로 유인해야겠어.",
+         "eosa": "뻘에서 발이 안 빠져. 마른 땅으로 유인해야겠어.",
+         "dosa": "뻘에서 발이 안 빠져. 마른 땅으로 유인해야겠어."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_GYEONGHEUNGNOKDUNDODUNJEONGYEONGJAKGAECHEOKBI",
+     "action": "minigame",
+     "who": "npc:soldier:조산보 늙은 군졸 피만석",
+     "text": "묻힌 비석의 글을 탁본으로 떠 밭 경계를 가늠한다.",
+     "scene_desc": "만석이 지팡이로 비석 둘레의 모래를 판다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "경계가 적혔을지 모르니 살살 뜨라.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+        "role_type": "npc",
+        "text": "북쪽 둑까지라고 읽히오! 괜히 남의 모래 갈 뻔했구만.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "모래가 글자에 끼었소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_GYEONGHEUNGNOKDUNDODUNJEONGYEONGJAKGAECHEOKBI",
+     "action": "deliver",
+     "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+     "text": "둑을 쌓을 새끼줄을 건넨다.",
+     "scene_desc": "일꾼들이 섶단을 묶는다.",
+     "item": "mat_straw_rope",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "새끼줄 세 타래입니다. 섶을 단단히 묶어요.",
+        "emotion": "warm",
+        "hero_variants": {
+         "merchant": "새끼줄 세 타래입니다. 섶을 단단히 묶어요.",
+         "eosa": "새끼줄 세 타래입니다. 섶을 단단히 묶어요.",
+         "dosa": "새끼줄 세 타래입니다. 섶을 단단히 묶어요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+        "role_type": "npc",
+        "text": "이걸로 여울물은 막갔소.",
+        "emotion": "warm"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_GYEONGHEUNGNOKDUNDODUNJEONGYEONGJAKGAECHEOKBI",
+     "action": "choice",
+     "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+     "text": "첫 고랑을 누가 어떻게 낼지 정한다.",
+     "scene_desc": "해가 뜨고 만석이 쟁기 손잡이를 만진다.",
+     "choices": [
+      {
+       "id": "oldman",
+       "text": "만석 어른이 첫 고랑을 내게 한다",
+       "effects": {
+        "flag": [
+         "fl_h3_first",
+         "fl_h3_3"
+        ],
+        "reputation": 30,
+        "note": "외다리 노인이 쟁기에 기대 첫 고랑을 냈다. 삐뚤었지만 아무도 고치지 않았다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "gong_dike",
+       "text": "〔공 지식 2〕 둑에 물 빠지는 나무 홈통을 박아 큰물에도 밭이 견디게 한다",
+       "effects": {
+        "flag": [
+         "fl_h3_dike",
+         "fl_h3_3"
+        ],
+        "reputation": 40,
+        "note": "홈통 둑이 섰다. 점례가 화살촉을 녹여 얻은 쇠를 건넸다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 45
+        },
+        "give": {
+         "mat_iron": 2
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "plain",
+       "text": "다 함께 나란히 서서 한꺼번에 첫 고랑을 내게 한다",
+       "effects": {
+        "flag": [
+         "fl_h3_3"
+        ],
+        "reputation": 25,
+        "note": "열 집이 한 줄로 섰다. 고랑 열 개가 제각각이었다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SCENIC_GYEONGHEUNGNOKDUNDODUNJEONGYEONGJAKGAECHEOKBI",
+      "cast": [
+       "hero",
+       "npc:farmer:둔전 내력 잇는 아낙 점례"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+        "role_type": "npc",
+        "text": "첫 고랑이 그해 농사 팔자요. 누가 어찌 낼지 정합시다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "둑이 터져 첫 해 농사는 반만 거두었다."
+   },
+   "codex": "녹둔도의 둔전은 두만강 하구에서 군량을 거두던 밭으로 전한다.",
+   "reward": {
+    "item": "rec_her_n434",
+    "knowledge_xp": {
+     "nong": 25,
+     "sa": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_n429",
+   "name": "만호터의 마지막 점호",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h3_3"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_GYEONGWONDOHOBUASANBO",
+     "action": "talk",
+     "who": "npc:soldier:조산보 늙은 군졸 피만석",
+     "text": "만석이 조산보 만호터에서 점호를 올리자고 청한다.",
+     "scene_desc": "만석이 낡은 전립을 꺼내 먼지를 턴다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_GYEONGWONDOHOBUASANBO",
+      "cast": [
+       "hero",
+       "npc:soldier:조산보 늙은 군졸 피만석",
+       "npc:farmer:둔전 내력 잇는 아낙 점례"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "옛 만호 이순신 장군 적에 여기서 싸움이 있었다고 들었디. 우리 윗대가 그 아래 있었소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "장군 이름은 다들 아는데 그 밑에 누가 있었는지는 패 쪼가리뿐이오.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+        "role_type": "npc",
+        "text": "올해 첫 조를 벴소. 반은 쭉정이요. 그래도 거둔 건 거둔 거디.",
+        "emotion": "warm",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "윗대는 거두다 못 돌아왔고 우린 거둬서 돌아왔소. 그 말을 해 주러 가는 게야.",
+        "emotion": "determined",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "부를 이름이 몇이나 됩니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "부를 이름이 몇이나 됩니까?",
+         "eosa": "부를 이름이 몇이나 됩니까?",
+         "dosa": "부를 이름이 몇이나 됩니까?"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "서른둘. 외우다가 셋은 잊었다가, 당산 패를 보고 도로 찾았디.",
+        "emotion": "warm",
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_GYEONGWONASANBOISUNSINJOSANBOMANHOTEO",
+     "action": "battle",
+     "who": "enemy:en_ghost",
+     "text": "무너진 터에 남은 싸움의 원혼을 재운다.",
+     "scene_desc": "안개 속에서 창 끌리는 소리가 난다.",
+     "waves": [
+      [
+       "en_ghost_water",
+       "en_changgui"
+      ],
+      [
+       "en_eoduksini",
+       "en_ghost"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_ghost",
+        "role_type": "boss",
+        "text": "적이 온다! 책(柵)을 닫아라!",
+        "emotion": "surprised"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "싸움은 끝났수다. 추수도 했고, 다 끝났수다.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "혼란에 휩쓸렸어. 마음을 가다듬고 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "혼란에 휩쓸렸어. 마음을 가다듬고 다시.",
+         "eosa": "혼란에 휩쓸렸어. 마음을 가다듬고 다시.",
+         "dosa": "혼란에 휩쓸렸어. 마음을 가다듬고 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_GYEONGWONASANBOISUNSINJOSANBOMANHOTEO",
+     "action": "minigame",
+     "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+     "text": "제상 차림을 바로 놓는다.",
+     "scene_desc": "점례가 첫 수확한 조로 메를 짓는다.",
+     "minigame": "mg_jesa_table",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+        "role_type": "npc",
+        "text": "차림은 모르오. 댁이 놓아 주시라요.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+        "role_type": "npc",
+        "text": "번듯하오. 조밥이 이리 고울 줄이야.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "술잔이 거꾸로요. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_GYEONGWONASANBOISUNSINJOSANBOMANHOTEO",
+     "action": "deliver",
+     "who": "npc:farmer:둔전 내력 잇는 아낙 점례",
+     "text": "메에 섞을 백미를 보탠다.",
+     "scene_desc": "조밥 위에 흰쌀 한 줌.",
+     "item": "food_rice_mal",
+     "qty": 1,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "흰쌀도 한 술 얹지요.",
+        "emotion": "warm",
+        "hero_variants": {
+         "merchant": "흰쌀도 한 술 얹지요.",
+         "eosa": "흰쌀도 한 술 얹지요.",
+         "dosa": "흰쌀도 한 술 얹지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "쌀밥이라니. 그 양반들 놀라 자빠지갔소.",
+        "emotion": "humorous"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_GYEONGWONASANBOISUNSINJOSANBOMANHOTEO",
+     "action": "choice",
+     "who": "npc:soldier:조산보 늙은 군졸 피만석",
+     "text": "점호를 어떻게 맺을지 정한다.",
+     "scene_desc": "만석이 패를 하나씩 들어 보인다.",
+     "choices": [
+      {
+       "id": "record",
+       "text": "〔사 지식 3〕 패의 이름과 군역을 옮겨 적어 향교에 한 벌 둔다",
+       "effects": {
+        "flag": [
+         "fl_h3_roll",
+         "fl_h3_4"
+        ],
+        "reputation": 50,
+        "note": "이름 서른둘이 책이 되었다. 만석이 가보로 지닌 벼루를 건넸다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 60
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "bonus_a",
+       "text": "첫 수확의 종자를 나눠 해마다 이날 함께 갈게 한다",
+       "effects": {
+        "flag": [
+         "fl_h3_seed",
+         "fl_h3_4"
+        ],
+        "reputation": 45,
+        "note": "점호 날이 파종 날이 되었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_bean": 3
+        }
+       },
+       "req": {
+        "flag": "fl_h3_a"
+       }
+      },
+      {
+       "id": "bonus_b",
+       "text": "섬 쪽을 향해 작은 돌무더기를 쌓아 누구든 절할 수 있게 한다",
+       "effects": {
+        "flag": [
+         "fl_h3_cairn",
+         "fl_h3_4"
+        ],
+        "reputation": 45,
+        "note": "돌무더기 앞에 벌써 누가 꿀떡을 두고 갔다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       },
+       "req": {
+        "flag": "fl_h3_b"
+       }
+      },
+      {
+       "id": "plain",
+       "text": "끝까지 함께 이름을 부른다",
+       "effects": {
+        "flag": [
+         "fl_h3_4"
+        ],
+        "reputation": 30,
+        "note": "마지막 이름 뒤에 바람이 한 번 세게 불었다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SCENIC_GYEONGWONASANBOISUNSINJOSANBOMANHOTEO",
+      "cast": [
+       "hero",
+       "npc:soldier:조산보 늙은 군졸 피만석"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:조산보 늙은 군졸 피만석",
+        "role_type": "npc",
+        "text": "내 목이 쉬면 댁이 이어 부르라.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "점호는 이름 절반에서 눈에 끊겼다."
+   },
+   "codex": "조산보 만호터는 북방 끝에서 강 하구를 지키던 진보의 자취로 전한다.",
+   "reward": {
+    "item": "rec_her_n429",
+    "knowledge_xp": {
+     "sa": 30,
+     "bul": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

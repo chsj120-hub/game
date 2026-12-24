@@ -1,0 +1,348 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n413",
+   "name": "다시 지피는 노",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_q88_1"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_BURYEONG",
+     "action": "talk",
+     "who": "npc:farmer:젊은 광부 태돌",
+     "text": "부령 장에서 부러진 곡괭이를 안은 태돌을 만난다.",
+     "scene_desc": "태돌이 새 곡괭이 값을 듣고 입을 벌린다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_BURYEONG",
+      "cast": [
+       "hero",
+       "npc:farmer:젊은 광부 태돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:젊은 광부 태돌",
+        "role_type": "npc",
+        "text": "우리가 쇠돌을 캐는데 곡괭이는 남한테 비싸게 사오. 옛 노 터를 살리면 손수 벼릴 수 있잖소.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:젊은 광부 태돌",
+        "role_type": "npc",
+        "text": "품삯 떼어 세운 버팀목, 그거 볼 때마다 당신 생각이 나오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q88_keep"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:젊은 광부 태돌",
+        "role_type": "npc",
+        "text": "아바이는 초하루마다 절에 가오. 다녀오면 힘이 난다 하오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q88_temple"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:젊은 광부 태돌",
+        "role_type": "npc",
+        "text": "부처 판 돈으로 버팀목은 샀는데, 아바이가 말수가 줄었소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q88_sold"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:farmer:젊은 광부 태돌",
+        "role_type": "npc",
+        "text": "이제 갱 버팀목은 내가 아침마다 두드려 보오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q88_mind"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "노 터를 함께 살펴봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "숯값과 쇠값을 견주어 봅시다.",
+         "eosa": "법에 걸리는 일은 아닌지 먼저 알려야 하오.",
+         "dosa": "곡괭이가 곡괭이를 낳겠구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+     "action": "talk",
+     "who": "npc:farmer:늙은 광부",
+     "text": "옛 제철 노 터에서 아바이를 만난다.",
+     "scene_desc": "반쯤 무너진 흙 노에 녹은 쇠 찌끼가 엉겨 있다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+      "cast": [
+       "hero",
+       "npc:farmer:늙은 광부"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:늙은 광부",
+        "role_type": "npc",
+        "text": "윗대 사람들이 여기서 쇠를 녹였다 하오. 노를 지피는 건 좋은데 불을 만만히 보면 사람이 상하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+     "action": "deliver",
+     "who": "npc:farmer:늙은 광부",
+     "text": "노를 지필 숯을 마련한다.",
+     "scene_desc": "숯 광이 비었다.",
+     "item": "mat_charcoal",
+     "qty": 4,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "단단한 것으로 골랐소.",
+         "eosa": "불조심부터 합시다.",
+         "dosa": "불 먹일 밥이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:젊은 광부 태돌",
+        "role_type": "npc",
+        "text": "풀무 걸겠소!",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+      "cast": [
+       "hero",
+       "npc:farmer:늙은 광부"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:늙은 광부",
+        "role_type": "npc",
+        "text": "네 섬은 있어야 한 번 지피오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+     "action": "minigame",
+     "who": "npc:farmer:늙은 광부",
+     "text": "달군 쇳덩이를 두드려 첫 곡괭이를 벼린다.",
+     "scene_desc": "노에서 벌건 덩이가 나온다.",
+     "minigame": "mg_forge",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "메질을 해 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "쇠 한 조각 버리지 않겠소.",
+         "eosa": "불 앞에서 서두르지 않겠소.",
+         "dosa": "쇠야, 곡괭이가 되어라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "날이 선 곡괭이가 물에 들어가며 김을 뿜는다. 태돌이 첫 돌을 쳐 본다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:늙은 광부",
+        "role_type": "npc",
+        "text": "식었다. 다시 달궈라.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+      "cast": [
+       "hero",
+       "npc:farmer:늙은 광부"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:늙은 광부",
+        "role_type": "npc",
+        "text": "식기 전에 쳐라!",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+     "action": "choice",
+     "who": "npc:farmer:늙은 광부",
+     "text": "노를 앞으로 어찌 쓸지 정한다.",
+     "scene_desc": "식은 곡괭이를 광부들이 돌려 본다.",
+     "choices": [
+      {
+       "id": "permit",
+       "text": "관에 알리고 허락받은 만큼만 벼리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q88_done",
+         "fl_q88_permit"
+        ],
+        "reputation": 95,
+        "note": "세를 조금 내기로 하고 허락이 났다. 노에 금 하나를 그어 지필 날을 정했다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "tools",
+       "text": "광부들 연장과 마을 보습만 벼리고 팔지 않게 한다",
+       "effects": {
+        "flag": [
+         "fl_q88_done",
+         "fl_q88_tools"
+        ],
+        "reputation": 95,
+        "note": "보습 열둘, 곡괭이 여덟. 봄갈이에 부러진 날이 그날로 붙었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "sell",
+       "text": "남는 쇠는 장에 내고 다친 광부 몫을 떼게 한다",
+       "effects": {
+        "flag": [
+         "fl_q88_done",
+         "fl_q88_share"
+        ],
+        "reputation": 90,
+        "note": "첫 장에서 쇠 열 근이 나갔다. 손가락 잃은 사내 집에 좁쌀이 갔다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 풀무 자리와 바람구멍을 고쳐 숯을 덜 먹게 한다",
+       "effects": {
+        "flag": [
+         "fl_q88_done",
+         "fl_q88_bellows"
+        ],
+        "reputation": 115,
+        "note": "같은 쇠에 숯이 한 섬 덜 들었다. 아바이가 ‘윗대도 이건 몰랐을 게다’ 하였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 80
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TOWN_MUSANJINSOEDOLGWANG",
+      "cast": [
+       "hero",
+       "npc:farmer:늙은 광부"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:늙은 광부",
+        "role_type": "npc",
+        "text": "쇠가 나면 탐내는 이도 늘 게요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "노는 다시 식었고 태돌은 곡괭이를 빚내어 샀다."
+   },
+   "codex": "무산에는 쇠돌을 캐고 녹이던 옛 제철로의 자취가 전한다.",
+   "reward": {
+    "item": "rec_her_n413",
+    "knowledge_xp": {
+     "gong": 45,
+     "sang": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

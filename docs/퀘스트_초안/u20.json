@@ -1,0 +1,374 @@
+{
+ "events": [
+  {
+   "id": "ev_her_099",
+   "name": "눈 고개에서 사라진 다섯",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_MYEONGCHEONHYEONCHILBOSAN",
+     "action": "talk",
+     "who": "npc:innkeeper:고갯목 주막 복실 아주머이",
+     "text": "명천에서 소금 짐 일행이 고개에서 안 내려온다는 말을 듣는다.",
+     "scene_desc": "주막 아주머이가 식은 국밥 다섯 그릇을 덮어 둔다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_MYEONGCHEONHYEONCHILBOSAN",
+      "cast": [
+       "hero",
+       "npc:innkeeper:고갯목 주막 복실 아주머이"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:고갯목 주막 복실 아주머이",
+        "role_type": "npc",
+        "text": "어제 해 지기 전에 온다 했슴. 눈이 이리 오는데.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어느 길로 넘는다고 했습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "짐이 무거우면 걸음이 느렸겠습니다.",
+         "eosa": "지체할 수 없소. 사람을 모아야 하오.",
+         "dosa": "국밥이 식은 걸 알면 뛰어 올 게요."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:innkeeper:고갯목 주막 복실 아주머이",
+        "role_type": "npc",
+        "text": "범 서방이 길을 아는데, 다리를 다쳐 못 나선다지비.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GILJUMOK",
+     "action": "talk",
+     "who": "npc:traveler:길 안내 포수 범 서방",
+     "text": "길주에서 포수에게 고개의 길을 묻는다.",
+     "scene_desc": "포수가 화로 곁에서 부지깽이로 재에 금을 긋는다.",
+     "dialogue": {
+      "bg": "ND_16_CITY_GILJUMOK",
+      "cast": [
+       "hero",
+       "npc:traveler:길 안내 포수 범 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:길 안내 포수 범 서방",
+        "role_type": "npc",
+        "text": "눈 오면 윗길은 버리고 골로 드는 법이오. 골 끝에 숯막이 하나 있소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯막까지 얼마나 걸립니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "가져갈 것을 정합시다. 무게가 곧 걸음입니다.",
+         "eosa": "표식이 있으면 일러 주시오.",
+         "dosa": "재 지도는 바람 불기 전에 외워야겠구려."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GILJUMOK",
+     "action": "deliver",
+     "who": "npc:innkeeper:고갯목 주막 복실 아주머이",
+     "text": "언 사람을 녹일 땔감을 챙긴다.",
+     "scene_desc": "범 서방이 절뚝이며 지게를 끌어다 준다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "땔감을 챙겼습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "넉넉히 샀습니다. 목숨값보다 쌉니다.",
+         "eosa": "채비를 마쳤소.",
+         "dosa": "지게가 나보다 먼저 가려 하오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:traveler:길 안내 포수 범 서방",
+        "role_type": "npc",
+        "text": "주막 국도 챙겨 가오.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_CITY_GILJUMOK",
+      "cast": [
+       "hero",
+       "npc:traveler:길 안내 포수 범 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:길 안내 포수 범 서방",
+        "role_type": "npc",
+        "text": "내 다리는 이래도 셈은 하오. 나무 세 짐은 지고 가야 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GILJUMOK",
+     "action": "battle",
+     "who": "enemy:en_wolf",
+     "text": "골짜기에서 늑대 떼가 숯막을 에워싸고 있다.",
+     "scene_desc": "눈 위에 발자국이 둥글게 돌아 있다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf",
+       "en_wolf_black"
+      ],
+      [
+       "en_wolf_black",
+       "en_wolf_black"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:merchant:소금 짐 우두머리 황 객",
+        "role_type": "npc",
+        "text": "불씨가 다 됐을 때 왔소!",
+        "emotion": "warm"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:merchant:소금 짐 우두머리 황 객",
+        "role_type": "npc",
+        "text": "…살았다.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "눈에 발이 빠졌어. 바위를 등지고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "불부터 살려 놓고 다시.",
+         "eosa": "일행을 막 안에 들이고 다시 맞서겠소.",
+         "dosa": "저녁상은 우리가 아니라고 일러 줘야겠소. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_CITY_GILJUMOK",
+      "cast": [
+       "hero",
+       "npc:merchant:소금 짐 우두머리 황 객"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:소금 짐 우두머리 황 객",
+        "role_type": "npc",
+        "text": "여기요! 여기 있소!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GILJUMOK",
+     "action": "minigame",
+     "who": "npc:merchant:소금 짐 우두머리 황 객",
+     "text": "불을 살펴 언 발을 녹일 약탕을 달인다.",
+     "scene_desc": "다섯 중 막내의 발가락이 희다.",
+     "minigame": "mg_herbal_fire",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불을 낮춰 미지근하게 데우겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "땔감을 아끼며 오래 가게 지피지요.",
+         "eosa": "서두르다 상하게 하지 않겠소.",
+         "dosa": "약탕이 사람 마음처럼 끓어오르면 곤란하지."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "한 식경 뒤 막내가 발가락을 꼼지락거린다. 다섯 사내가 그제야 국을 뜬다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:소금 짐 우두머리 황 객",
+        "role_type": "npc",
+        "text": "너무 뜨겁소! 식혀서 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_CITY_GILJUMOK",
+      "cast": [
+       "hero",
+       "npc:merchant:소금 짐 우두머리 황 객"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:소금 짐 우두머리 황 객",
+        "role_type": "npc",
+        "text": "뜨거운 데 바로 넣으면 안 된다 들었소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GILJUMOK",
+     "action": "choice",
+     "who": "npc:merchant:소금 짐 우두머리 황 객",
+     "text": "남은 소금 짐과 앞길을 정한다.",
+     "scene_desc": "눈은 그쳤다. 소금 섬 다섯이 골에 묻혀 있다.",
+     "choices": [
+      {
+       "id": "back",
+       "text": "사람을 먼저 내려보내고 짐은 날이 풀린 뒤 찾게 한다",
+       "effects": {
+        "flag": [
+         "fl_u20_done",
+         "fl_u20_safe"
+        ],
+        "reputation": 60,
+        "note": "보름 뒤 소금 넉 섬을 건졌다. 발가락은 열 개씩 다 남았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "carry",
+       "text": "성한 셋과 함께 짐을 나눠 지고 넘는다",
+       "effects": {
+        "flag": [
+         "fl_u20_done",
+         "fl_u20_carry"
+        ],
+        "reputation": 60,
+        "note": "해 질 녘 고개를 넘었다. 황 객은 소금 한 말을 떼어 내밀었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "food_rice_mal": 2
+        }
+       }
+      },
+      {
+       "id": "mark",
+       "text": "〔공 지식 2〕 골 어귀에 눈에 안 묻히는 돌 표식을 세워 둔다",
+       "effects": {
+        "flag": [
+         "fl_u20_done",
+         "fl_u20_cairn"
+        ],
+        "reputation": 75,
+        "note": "소금은 눈이 녹은 뒤 찾았다. 그 겨울 이후 그 골에서 길 잃었다는 말이 없다. 사람들은 지날 때마다 돌 하나를 얹는다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 45
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_CITY_GILJUMOK",
+      "cast": [
+       "hero",
+       "npc:merchant:소금 짐 우두머리 황 객"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:소금 짐 우두머리 황 객",
+        "role_type": "npc",
+        "text": "이걸 못 가져가면 다섯 집이 겨울을 못 나오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "눈이 녹은 뒤에야 숯막 문이 열렸다."
+   },
+   "codex": "길주는 마천령 너머 북쪽 길목의 고을이다.",
+   "reward": {
+    "item": "rec_her_099",
+    "knowledge_xp": {
+     "gong": 10,
+     "nong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

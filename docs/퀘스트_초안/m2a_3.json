@@ -1,0 +1,641 @@
+{
+ "events": [
+  {
+   "id": "ev_her_int_jongmyo_music",
+   "name": "열여섯째 소리",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "req_flag": "fl_m2a_2"
+   },
+   "stages": [
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "talk",
+     "who": "npc:elder:장악원 전악 성 노인",
+     "text": "장악원 뒤뜰에서 늙은 전악에게 빈 종 자리의 까닭을 듣고 마주 선다.",
+     "scene_desc": "틀에 놋종 열다섯 개가 두 줄로 걸리고 한 자리가 비었다. 윤만복이 문턱을 넘지 못한다.",
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:elder:장악원 전악 성 노인",
+       "npc:scholar:장악원 악생 윤만복"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:장악원 전악 성 노인",
+        "role_type": "npc",
+        "text": "윤가야. 내가 눈은 어두워도 귀는 안 어둡다. 사흘째 아랫단 소리가 하나 빈다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:장악원 악생 윤만복",
+        "role_type": "npc",
+        "text": "전악 어른…",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:장악원 전악 성 노인",
+        "role_type": "npc",
+        "text": "옆의 손님은 누구냐. 네 빚쟁이냐?",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "떨어진 고리를 주운 아이의 말동무쯤 됩니다. 사정은 오는 길에 들었습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빚쟁이는 아니고, 이 선비 셈이 안 맞아 거들러 온 장사꾼입니다.",
+         "eosa": "사정을 들은 사람이오. 감추러 온 것은 아니오.",
+         "dosa": "빚이라면 이 종이 어르신께 진 빚이겠지요. 업혀 왔습니다."
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:elder:장악원 전악 성 노인",
+        "role_type": "npc",
+        "text": "보태평은 선왕들의 글의 덕을, 정대업은 무의 공을 기리는 음악이다. 한 음이 비면 절 한 번이 비는 것이야.",
+        "emotion": "serious",
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "choice",
+     "who": "npc:scholar:장악원 악생 윤만복",
+     "text": "제향까지 남은 날을 두고, 깨진 일을 어찌 다룰지 정한다.",
+     "scene_desc": "전악이 문을 닫고 앉는다. 윤만복의 손이 무릎 위에서 떤다.",
+     "choices": [
+      {
+       "id": "tell",
+       "text": "지금 바로 아뢰게 한다. 숨긴 죄까지 얹히면 동무들이 더 다친다",
+       "effects": {
+        "flag": [
+         "fl_m2a_a",
+         "fl_m2a_3"
+        ],
+        "reputation": 40,
+        "note": "윤만복이 그 자리에서 사실을 적어 올렸다. 넉 달 치 급료가 깎이는 대신, 고쳐 올 말미와 허가장을 얻었다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "mend",
+       "text": "먼저 종을 살려 놓고, 제향이 끝난 뒤 함께 아뢰게 한다",
+       "effects": {
+        "flag": [
+         "fl_m2a_b",
+         "fl_m2a_3"
+        ],
+        "reputation": 35,
+        "note": "전악이 말없이 일지를 덮었다. 책임도 반쯤 나눠 진 셈이다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 2〕 제 발로 아뢴 사람의 벌을 낮춘 전례가 있는지 옛 등록부터 뒤진다",
+       "effects": {
+        "flag": [
+         "fl_m2a_rec",
+         "fl_m2a_a",
+         "fl_m2a_3"
+        ],
+        "reputation": 50,
+        "note": "먼지 속에서 비슷한 일이 두 건 나왔다. 전례를 붙여 아뢰니 동무 셋은 꾸지람으로 끝났다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 45
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 2〕 놋값과 품삯을 낱낱이 장부에 올려 두고 고치게 한다",
+       "effects": {
+        "flag": [
+         "fl_m2a_b",
+         "fl_m2a_3"
+        ],
+        "reputation": 45,
+        "note": "들어간 것과 낸 사람을 한 장에 적었다. 뒤에 아뢸 때 그 종이가 방패가 된다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "sang": 45
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:scholar:장악원 악생 윤만복",
+       "npc:elder:장악원 전악 성 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:장악원 악생 윤만복",
+        "role_type": "npc",
+        "text": "당번 동무 셋은 그날 먼 데 있었소. 내 손에서 떨어진 걸, 왜 넷이 벌을 받아야 하오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:장악원 전악 성 노인",
+        "role_type": "npc",
+        "text": "법은 당번 모두를 묻는다. 다만 내가 일지에 적기 전까지 며칠은 있지.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOWN_ANSEONG",
+     "action": "deliver",
+     "who": "npc:merchant:안성 유기전 마 주인",
+     "text": "안성 유기전에 새로 부을 놋쇠를 건넨다.",
+     "scene_desc": "마 주인이 가게 문을 반쯤 닫고 풀무 곁에서 거푸집 흙을 갠다.",
+     "item": "mat_brass",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "놋쇠 석 덩이입니다. 처음 것과 빛깔이 가까운 것으로 골랐습니다.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "놋쇠 석 덩이, 흥정 없이 샀습니다. 깎으면 섞은 걸 주거든요.",
+         "eosa": "놋쇠 석 덩이오. 산 곳과 값은 적어 두었소.",
+         "dosa": "놋쇠 석 덩이 대령이오. 둘은 종에, 하나는 망칠 때 쓰시오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:merchant:안성 유기전 마 주인",
+        "role_type": "npc",
+        "text": "좋아. 옛 쇠를 녹이는 데 새 쇠를 살짝만 보태야 목소리가 안 갈려.",
+        "emotion": "determined"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TOWN_ANSEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:안성 유기전 마 주인",
+       "npc:scholar:장악원 악생 윤만복"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:안성 유기전 마 주인",
+        "role_type": "npc",
+        "text": "나라 종에 손댔다가 잘못되면 우리 집 솥까지 뜯겨 가네.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:안성 유기전 마 주인",
+        "role_type": "npc",
+        "text": "허가장을 받아 왔다고? 진작 말하지. 그럼 마음 놓고 땀을 흘리지.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_m2a_a"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:안성 유기전 마 주인",
+        "role_type": "npc",
+        "text": "허가장이 없다고? …문을 마저 닫게. 나는 오늘 밥그릇을 붓는 거야. 아주 소리 좋은 밥그릇.",
+        "emotion": "humorous",
+        "req": {
+         "flag": "fl_m2a_b"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:scholar:장악원 악생 윤만복",
+        "role_type": "npc",
+        "text": "옛 쇠를 버리지 말아 주오. 저 소리에 절한 사람이 많소.",
+        "emotion": "serious",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOWN_ANSEONG",
+     "action": "minigame",
+     "who": "npc:merchant:안성 유기전 마 주인",
+     "text": "녹인 놋을 붓고, 식기 전에 두드려 두께를 잡는다.",
+     "scene_desc": "풀무가 숨을 몰아쉰다. 상쇠 막순 어멈이 꽹과리채를 들고 문간에 앉았다.",
+     "minigame": "mg_forge",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어디를 얼마나 쳐야 하는지 일러 주십시오.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "한 번 잘못 치면 놋값이 날아갑니다. 셈하듯 치지요.",
+         "eosa": "시키는 대로 하겠소. 여기선 그대가 상관이오.",
+         "dosa": "풀무 바람, 망치 장단. 이것도 굿판이구먼."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:traveler:상쇠 막순 어멈",
+        "role_type": "npc",
+        "text": "됐다! 울음 끝이 안 갈라져. 얘가 이제 딸꾹질을 안 해.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:안성 유기전 마 주인",
+        "role_type": "npc",
+        "text": "얇아졌어. 다시 녹이게. 놋은 용서가 있는 쇠야.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TOWN_ANSEONG",
+      "cast": [
+       "hero",
+       "npc:traveler:상쇠 막순 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:상쇠 막순 어멈",
+        "role_type": "npc",
+        "text": "나는 귀만 빌려주러 왔어. 때리는 건 자네들이 해.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_STATION_YANGJAEYEOK",
+     "action": "battle",
+     "who": "enemy:en_city_pickpocket_boss",
+     "text": "한양으로 올라가는 길, 종 보따리를 노린 왈패를 막는다.",
+     "scene_desc": "양재역 말죽거리. 저녁 짐꾼들 틈에서 사내 셋이 길을 좁힌다.",
+     "waves": [
+      [
+       "en_city_pickpocket",
+       "en_city_pickpocket_swift"
+      ],
+      [
+       "en_city_pickpocket_boss"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_city_pickpocket_boss",
+        "role_type": "boss",
+        "text": "밥그릇이 아니면 더 비싸겠네!",
+        "emotion": "humorous"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_city_pickpocket_boss",
+        "role_type": "boss",
+        "text": "보따리 하나에 목숨 거는 놈들은 처음 본다…",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "보따리부터 감싸느라 손이 모자라. 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "종 하나 감싸느라 손이 셋은 모자라네. 다시.",
+         "eosa": "보따리를 먼저 뒤로 물리고 다시 맞서겠소.",
+         "dosa": "종을 업고 싸우려니 춤이 안 나오는구먼. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_STATION_YANGJAEYEOK",
+      "cast": [
+       "hero",
+       "enemy:en_city_pickpocket_boss",
+       "npc:traveler:남사당 삐리 꼭지"
+      ],
+      "lines": [
+       {
+        "who": "enemy:en_city_pickpocket_boss",
+        "role_type": "boss",
+        "text": "그 보따리, 아까부터 무겁게 흔들리더군. 놋이면 내려놓고 가.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:남사당 삐리 꼭지",
+        "role_type": "npc",
+        "text": "아저씨, 이건 밥그릇 아니에요! …아, 말하면 안 되지.",
+        "emotion": "surprised",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "minigame",
+     "who": "npc:elder:장악원 전악 성 노인",
+     "text": "새로 부은 종을 걸고 정간보 장단에 맞춰 열여섯 소리를 확인한다.",
+     "scene_desc": "장악원 뒤뜰. 악생 셋이 윤만복 곁에 말없이 와 선다.",
+     "minigame": "mg_jeonggan",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장단은 제가 짚을 테니 귀는 어르신이 맡아 주십시오.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "박자도 셈이지요. 한 칸에 한 소리, 어긋나면 손해입니다.",
+         "eosa": "틀리면 바로 멈춰 주시오. 눈감아 줄 일이 아니오.",
+         "dosa": "어깨춤이 나오면 말려 주시오. 여긴 놀이판이 아니니."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:elder:장악원 전악 성 노인",
+        "role_type": "npc",
+        "text": "…열여섯째가 돌아왔다.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:장악원 전악 성 노인",
+        "role_type": "npc",
+        "text": "빠르다. 제례의 걸음은 장터 걸음이 아니야. 다시.",
+        "emotion": "serious"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:elder:장악원 전악 성 노인",
+       "npc:scholar:장악원 악생 윤만복"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:장악원 전악 성 노인",
+        "role_type": "npc",
+        "text": "종 하나만 듣는 게 아니다. 앞 소리와 뒷 소리 사이에 앉아야 제자리야.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:장악원 악생 윤만복",
+        "role_type": "npc",
+        "text": "동무들이 왔소. 내가 말하기도 전에.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_HANYANGGYEONGJO",
+     "action": "choice",
+     "who": "npc:elder:장악원 전악 성 노인",
+     "text": "제향 날, 담장 밖에서 첫 음을 기다리며 뒷일을 정한다.",
+     "scene_desc": "새벽 종묘 담 밖. 안에서 낮게 편종이 울리기 시작한다. 아이와 놀이패는 들어갈 수 없다.",
+     "choices": [
+      {
+       "id": "four",
+       "text": "당번 넷의 이름을 나란히 적어 주기를 청한다",
+       "effects": {
+        "flag": [
+         "fl_m2a_done",
+         "fl_m2a_four"
+        ],
+        "reputation": 60,
+        "note": "네 이름이 한 줄에 올랐다. 윤만복은 혼자 진 것이 아니었다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "ye": 40
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "troupe",
+       "text": "놀이판 상쇠의 귀가 종을 살렸다고 꼭 적어 달라고 한다",
+       "effects": {
+        "flag": [
+         "fl_m2a_done",
+         "fl_m2a_troupe"
+        ],
+        "reputation": 60,
+        "note": "전악이 한참 붓을 멈추었다가 적었다. ‘안성의 광대 한 사람이 음을 가려 주었다.’",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "late",
+       "text": "〔예 지식 3 또는 어사〕 뒷사람이 같은 금을 알아보도록 깨진 자리와 고친 법을 그림까지 남기게 한다",
+       "effects": {
+        "flag": [
+         "fl_m2a_done",
+         "fl_m2a_record"
+        ],
+        "reputation": 70,
+        "note": "한 장짜리 그림 기록이 종틀 곁에 걸렸다. 전악이 제 벼루를 내주었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 3
+          }
+         },
+         {
+          "class": [
+           "eosa"
+          ]
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "quiet",
+       "text": "아무 말 없이 끝까지 소리를 듣는다",
+       "effects": {
+        "flag": [
+         "fl_m2a_done"
+        ],
+        "reputation": 45,
+        "note": "해가 뜰 때까지 담 밖에 서 있었다. 꼭지는 선 채로 졸았다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_CITY_HANYANGGYEONGJO",
+      "cast": [
+       "hero",
+       "npc:traveler:남사당 삐리 꼭지",
+       "npc:traveler:상쇠 막순 어멈",
+       "npc:scholar:장악원 악생 윤만복",
+       "npc:elder:장악원 전악 성 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:남사당 삐리 꼭지",
+        "role_type": "npc",
+        "text": "안 보여요. 그래도 들려요. 우리 종이에요?",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:상쇠 막순 어멈",
+        "role_type": "npc",
+        "text": "우리 종은 무슨. 나라 종이지. …그래도 저 딸꾹질 고친 소리는 내가 알지.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:장악원 악생 윤만복",
+        "role_type": "npc",
+        "text": "아뢸 것은 이미 아뢰었소. 처음으로 손을 떨지 않고 채를 잡았소.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_m2a_a"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:scholar:장악원 악생 윤만복",
+        "role_type": "npc",
+        "text": "제향이 끝났으니 이제 아뢸 차례요. 그 전에 한마디만 들어 주오.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m2a_b"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:elder:장악원 전악 성 노인",
+        "role_type": "npc",
+        "text": "이 일을 적을 때 너희 이름을 어찌 두랴?",
+        "emotion": "neutral",
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "윤만복은 열다섯 소리로 제향을 맞았고, 당번 넷은 먼 고을로 흩어졌다."
+   },
+   "codex": "종묘제례악은 세종 때 지은 보태평·정대업을 바탕으로, 세조 때부터 종묘의 제사 음악으로 쓰였다. 편종은 한 틀에 열여섯 개의 종을 건다.",
+   "reward": {
+    "item": "rec_her_int_jongmyo_music",
+    "knowledge_xp": {
+     "ye": 40,
+     "yu": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

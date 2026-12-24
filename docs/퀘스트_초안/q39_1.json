@@ -1,0 +1,323 @@
+{
+ "events": [
+  {
+   "id": "ev_her_061",
+   "name": "북이 우는 차례",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_HEUNGYANGHYEONCHISOGOHEUNG",
+     "action": "talk",
+     "who": "npc:child_girl:천석의 손녀 방실",
+     "text": "흥양에서 할아버지를 업다시피 걷는 아이를 만난다.",
+     "scene_desc": "아이가 제 키만 한 북채 두 자루를 등에 꽂고 있다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_HEUNGYANGHYEONCHISOGOHEUNG",
+      "cast": [
+       "hero",
+       "npc:child_girl:천석의 손녀 방실",
+       "npc:soldier:늙은 고수 천석"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:천석의 손녀 방실",
+        "role_type": "npc",
+        "text": "할아부지가 죽기 전에 좌수영 북을 한 번만 더 치겄대요. 걸음은 거북이만 한디.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "거북이가 어때서. 여그 바다에선 거북이가 제일 셌어야.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "좌수영까지 함께 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "가마 삯은 있으십니까?",
+         "eosa": "몸이 상하면 북이 무슨 소용이겠소.",
+         "dosa": "거북이 걸음에 맞춰 드리리다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_FORT_YEOSUJWASUYEONG",
+     "action": "talk",
+     "who": "npc:soldier:늙은 고수 천석",
+     "text": "좌수영에서 오래 쓰지 않은 북을 찾는다.",
+     "scene_desc": "창고 구석의 큰 북은 테가 벌어지고 고리가 녹슬었다.",
+     "dialogue": {
+      "bg": "ND_08_FORT_YEOSUJWASUYEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:늙은 고수 천석"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "내가 서른 해를 친 북이여. 윗대 어른은 이 소리 듣고 명량으로 노를 저었다고 혔어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "근디 꼴이 나랑 똑같구먼.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "고리부터 갈아 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "고치는 값은 영에서 내줍니까?",
+         "eosa": "영의 물건이니 허락부터 받겠소.",
+         "dosa": "북도 영감님도 기름칠이 필요하겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_FORT_YEOSUJWASUYEONG",
+     "action": "deliver",
+     "who": "npc:soldier:늙은 고수 천석",
+     "text": "벌어진 테를 조일 쇠를 마련한다.",
+     "scene_desc": "군졸 하나가 모른 척 문을 열어 준다.",
+     "item": "mat_iron",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쇠를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "녹 없는 것으로 골랐습니다.",
+         "eosa": "영의 대장장이를 부르겠소.",
+         "dosa": "북님 새 이빨이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "좋다. 조여라!",
+        "emotion": "determined"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_FORT_YEOSUJWASUYEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:늙은 고수 천석"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "테 못이랑 고리를 새로 치려면 쇠 두 덩이면 돼.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_FORT_YEOSUJWASUYEONG",
+     "action": "minigame",
+     "who": "npc:soldier:늙은 고수 천석",
+     "text": "천석의 입장단을 따라 북의 군호를 익힌다.",
+     "scene_desc": "영감이 무릎을 손바닥으로 치며 눈을 감는다.",
+     "minigame": "mg_jeonggan",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "따라 쳐 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 번도 헛치지 않겠소.",
+         "eosa": "군호는 엄해야 하오.",
+         "dosa": "거북님, 들으시오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "북이 운다. 군졸들이 저도 모르게 고개를 든다. 영감은 북채를 쥐지도 못한 손으로 끝까지 장단을 센다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "그건 도망가는 소리여. 다시.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_FORT_YEOSUJWASUYEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:늙은 고수 천석"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "나아갈 때 치는 것, 물러날 때 치는 것. 바꿔 치면 배가 뒤집혀.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_FORT_YEOSUJWASUYEONG",
+     "action": "choice",
+     "who": "npc:soldier:늙은 고수 천석",
+     "text": "이 북의 군호를 누구에게 남길지 정한다.",
+     "scene_desc": "방실이 북채를 뽑아 들었다가 도로 꽂는다.",
+     "choices": [
+      {
+       "id": "girl",
+       "text": "방실에게 직접 가르치게 한다",
+       "effects": {
+        "flag": [
+         "fl_q39_1",
+         "fl_q39_girl"
+        ],
+        "reputation": 60,
+        "note": "계집아이가 무슨 북이냐던 군졸이 사흘 뒤에 장단을 물으러 왔다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      },
+      {
+       "id": "army",
+       "text": "영의 군졸에게 전해 영에 남게 한다",
+       "effects": {
+        "flag": [
+         "fl_q39_1",
+         "fl_q39_army"
+        ],
+        "reputation": 60,
+        "note": "젊은 군졸은 손바닥이 터지도록 쳤다. 도망가는 소리는 안 냈다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "rest",
+       "text": "전하는 일은 미루고 명량부터 가자고 한다",
+       "effects": {
+        "flag": [
+         "fl_q39_1",
+         "fl_q39_road"
+        ],
+        "reputation": 60,
+        "note": "영감은 북채를 손녀 등에 도로 꽂았다. ‘가면서 입으로 하제.’",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 3〕 장단을 정간에 옮겨 적어 누구나 읽게 한다",
+       "effects": {
+        "flag": [
+         "fl_q39_1",
+         "fl_q39_score"
+        ],
+        "reputation": 85,
+        "note": "종이 석 장에 칸이 채워졌다. 영감이 글자를 몰라 거꾸로 들고 흐뭇해했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 60
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 3
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_FORT_YEOSUJWASUYEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:늙은 고수 천석"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "내가 가면 이 장단은 무덤까지 갈 것인디.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "북은 창고에 남았고 영감은 흥양으로 돌아갔다."
+   },
+   "codex": "여수 좌수영은 전라좌수영이 있던 곳이다. 이순신은 이곳 수사로 있으면서 전쟁에 대비했다.",
+   "reward": {
+    "item": "rec_her_061",
+    "knowledge_xp": {
+     "sa": 20,
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

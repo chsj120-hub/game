@@ -1,0 +1,367 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n349",
+   "name": "밭머리의 빗돌",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "req_flag": "fl_q73_2"
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_YEONGHEUNG",
+     "action": "talk",
+     "who": "npc:scholar:북청 향교 유사",
+     "text": "영흥 장에서 종이를 사는 향교 유사를 만난다.",
+     "scene_desc": "유사가 탁본 종이를 품에 안고 값을 깎는다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_YEONGHEUNG",
+      "cast": [
+       "hero",
+       "npc:scholar:북청 향교 유사"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:북청 향교 유사",
+        "role_type": "npc",
+        "text": "북청 밭머리에 이끼 낀 빗돌이 기울어 섰소. 임진년에 왜적을 친 의병의 일을 새긴 비라 전하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:북청 향교 유사",
+        "role_type": "npc",
+        "text": "금 간 사자를 그대로 쓰게 한 분이라 들었소. 옛것을 아끼는 분이구려.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q73_keep"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:북청 향교 유사",
+        "role_type": "npc",
+        "text": "새 사자 코를 두고 말이 많소. 당신 말로 깎았다지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q73_new"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:scholar:북청 향교 유사",
+        "role_type": "npc",
+        "text": "아이 사자 셋, 그거 볼 만했소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q73_small"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:scholar:북청 향교 유사",
+        "role_type": "npc",
+        "text": "탈을 아교로 살린 분이라지요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q73_glue"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 비를 함께 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "종이 값은 제가 보태겠습니다.",
+         "eosa": "의병의 일은 바로 전해야 하오.",
+         "dosa": "빗돌이 다리를 쉬고 있구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "action": "talk",
+     "who": "npc:artisan:탈 고치는 용쇠",
+     "text": "북청 밭머리의 빗돌 앞에서 용쇠를 다시 만난다.",
+     "scene_desc": "용쇠가 기운 받침 둘레의 진흙을 맨손으로 걷어 낸다.",
+     "dialogue": {
+      "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:artisan:탈 고치는 용쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "여기 고인 물이 받침을 갉소. 해마다 조금씩 더 눕습메.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "할마이 말로는 우리 윗대도 그때 따라나섰다 함메. 이름은 모르오.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "물부터 빼 냅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "고치는 품값을 셈해 봅시다.",
+         "eosa": "함부로 손대지 말고 살펴서 해야 하오.",
+         "dosa": "탈도 고치고 빗돌도 고치는구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "action": "deliver",
+     "who": "npc:artisan:탈 고치는 용쇠",
+     "text": "받침 둘레에 물길을 돌릴 나무 홈통을 마련한다.",
+     "scene_desc": "고인 물이 빠질 길이 없다.",
+     "item": "mat_wood",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "썩지 않는 것으로 골랐소.",
+         "eosa": "물부터 빼 냅시다.",
+         "dosa": "돌이 발을 말리겠구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "물이 빠짐메.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:artisan:탈 고치는 용쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "널 석 짐이면 홈통 되오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "action": "minigame",
+     "who": "npc:scholar:북청 향교 유사",
+     "text": "씻어 낸 받침 옆면의 잔글씨를 먹으로 떠낸다.",
+     "scene_desc": "흙을 씻어 내자 옆면에 잔글씨가 드러난다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "떠 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "먹을 아끼지 않겠소.",
+         "eosa": "보이는 것만 읽겠소.",
+         "dosa": "돌아, 한마디만 해라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "언젠가 받침을 다시 괼 때 힘을 보탠 이들의 성이 줄지어 뜬다. 용쇠네 성이 그 가운데 있다. 싸움에 나섰던 집안인지, 뒷날 돌을 받친 것뿐인지는 알 수 없다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:북청 향교 유사",
+        "role_type": "npc",
+        "text": "먹이 번졌소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:scholar:북청 향교 유사"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:북청 향교 유사",
+        "role_type": "npc",
+        "text": "가볍게 두드리시오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "action": "choice",
+     "who": "npc:artisan:탈 고치는 용쇠",
+     "text": "빗돌을 어찌 돌볼지 정한다.",
+     "scene_desc": "용쇠가 종이의 제 성 위에 손가락을 올려놓는다.",
+     "choices": [
+      {
+       "id": "fact",
+       "text": "종이에 뜬 대로만 전하고 둘레에 말뚝을 박아 밭과 가른다",
+       "effects": {
+        "flag": [
+         "fl_q73_done",
+         "fl_q73_fence"
+        ],
+        "reputation": 95,
+        "note": "빗돌 둘레에 말뚝이 섰다. 용쇠는 놀음이 없는 철마다 말뚝을 고쳤다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "rite",
+       "text": "보름에 사자가 이 비 앞에도 들러 절하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q73_done",
+         "fl_q73_lion"
+        ],
+        "reputation": 95,
+        "note": "이듬해 보름, 사자가 눈 덮인 밭머리에서 오래 고개를 숙였다. 마 노인의 퉁소가 길게 울었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "own",
+       "text": "기운 받침을 바로 괴고 마을이 돌아가며 물길을 치게 한다",
+       "effects": {
+        "flag": [
+         "fl_q73_done",
+         "fl_q73_prop"
+        ],
+        "reputation": 90,
+        "note": "장정 여섯이 받침을 괴었다. 비가 바로 서자 지나는 이가 걸음을 멈췄다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 고을에 남은 의병 기록과 성씨를 맞춰 할마이 말을 가늠해 적는다",
+       "effects": {
+        "flag": [
+         "fl_q73_done",
+         "fl_q73_record"
+        ],
+        "reputation": 115,
+        "note": "명단에 같은 성이 두 줄 있었다. 같은 집안인지는 더 따져야 한다고 덧붙였다. 용쇠가 그 두 줄을 열 번 읽어 달라 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 70
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:artisan:탈 고치는 용쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "싸운 이인지 받친 이인지… 어느 쪽이면 좋갔소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "빗돌은 그 겨울 한 뼘 더 기울었다."
+   },
+   "codex": "북관대첩비는 임진왜란 때 함경도 의병이 왜적을 물리친 일을 기린 비다.",
+   "reward": {
+    "item": "rec_her_n349",
+    "knowledge_xp": {
+     "sa": 45,
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

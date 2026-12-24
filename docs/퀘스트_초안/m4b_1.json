@@ -1,0 +1,136 @@
+{
+ "events": [
+  {
+   "id": "ev_her_160",
+   "name": "그물에 걸린 것",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_04",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_04_STATION_PYEONGHAEYEOK",
+     "action": "talk",
+     "who": "npc:fisher:대게잡이 할매 끝분",
+     "text": "평해역에서 그물에 걸려 올라온 물건 이야기를 듣는다.",
+     "scene_desc": "게 비린내 밴 평상. 할매가 손가락을 펴 크기를 보인다.",
+     "dialogue": {
+      "bg": "ND_04_STATION_PYEONGHAEYEOK",
+      "cast": [
+       "hero",
+       "npc:fisher:대게잡이 할매 끝분"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:대게잡이 할매 끝분",
+        "role_type": "npc",
+        "text": "그물에 부처님이 걸렸니더. 팔뚝만 한 금빛 부처님이. 남 서방 배에.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "지금은 어디에 모셨습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "금빛이라면 임자가 여럿 나서겠습니다. 누가 가졌지요?",
+         "eosa": "건진 물건은 관에 알려야 하오. 알렸소?",
+         "dosa": "용왕이 빌려 가셨다가 돌려주시는 모양이오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:대게잡이 할매 끝분",
+        "role_type": "npc",
+        "text": "남 서방이 울진 장승 밑 당집에 두고 못 나오게 문을 걸었니더. 부자 된다꼬.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TOWN_ULJIN",
+     "action": "talk",
+     "who": "npc:fisher:울진 선주 남 서방",
+     "text": "당집 문 앞을 지키는 선주를 만나 부처를 본다.",
+     "scene_desc": "장승 곁 작은 당집. 선주가 문고리를 잡은 채 잠을 못 잔 눈이다.",
+     "effects": {
+      "flag": [
+       "fl_m4b_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "bul": 15
+      },
+      "give": {
+       "gift_misori": 1
+      },
+      "note": "부처 받침에 새겨진 신흥사를 찾아가 보기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_04_TOWN_ULJIN",
+      "cast": [
+       "hero",
+       "npc:fisher:울진 선주 남 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:울진 선주 남 서방",
+        "role_type": "npc",
+        "text": "내 그물에 걸렸으면 내 거 아이껴? 바다가 준 기라.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "부처의 받침에는 작은 글자가 새겨져 있다. ‘삼척 신흥사.’ 그 밑에 시주한 사람의 이름 셋.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바다가 옮겨 놓았을 뿐, 적힌 주인이 있군요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "받침에 상호가 찍힌 물건은 주인한테 가야 뒤탈이 없습니다.",
+         "eosa": "이름이 새겨진 이상 임자 없는 물건이 아니오.",
+         "dosa": "바다가 주긴 줬는데 배달이 덜 끝났나 보오."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:울진 선주 남 서방",
+        "role_type": "npc",
+        "text": "…올해 흉어라, 저거 하나면 배 빚을 갚는데.",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "선주는 당집 문에 자물쇠를 하나 더 달았다."
+   },
+   "codex": "울진은 동해의 고기잡이 고을로, 망양정의 경치로도 이름났다.",
+   "reward": {
+    "item": "rec_her_160",
+    "knowledge_xp": {
+     "bul": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

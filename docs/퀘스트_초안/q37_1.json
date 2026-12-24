@@ -1,0 +1,342 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n045",
+   "name": "이 빠진 무지개",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_08_STATION_NAKANEUPSEONGIYANGYEOKCHAM",
+     "action": "talk",
+     "who": "npc:child_boy:동자승 두리",
+     "text": "낙안 길에서 울상이 된 동자승을 만난다.",
+     "scene_desc": "아이가 흙 묻은 바랑을 끌어안고 있다.",
+     "dialogue": {
+      "bg": "ND_08_STATION_NAKANEUPSEONGIYANGYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:child_boy:동자승 두리"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:동자승 두리",
+        "role_type": "npc",
+        "text": "승선교 배 밑에서 돌 하나가 내려앉았어요. 제가 그 위에서 뛰었거든요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "네 몸무게로 내려앉을 돌은 아닐 것이다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "고치는 품삯이 걱정이냐?",
+         "eosa": "먼저 사람이 못 건너게 해야 한다.",
+         "dosa": "네가 도깨비만 한 힘을 지녔구나."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_boy:동자승 두리",
+        "role_type": "npc",
+        "text": "바우 할아버지 모시러 가는 길인데, 뛰었단 말은 하지 마세요.",
+        "emotion": "surprised",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_SUNCHEONDOHOBU",
+     "action": "talk",
+     "who": "npc:artisan:돌 놓는 바우 영감",
+     "text": "순천 저자에서 늙은 석수를 만난다.",
+     "scene_desc": "영감이 돌 두드리는 작은 망치로 제 무릎을 톡톡 친다.",
+     "dialogue": {
+      "bg": "ND_08_CITY_SUNCHEONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:artisan:돌 놓는 바우 영감",
+       "npc:child_boy:동자승 두리"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:돌 놓는 바우 영감",
+        "role_type": "npc",
+        "text": "무지개다리는 돌이 서로 밀어서 서 있는 거여. 하나가 처지면 다 헐거워져.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:돌 놓는 바우 영감",
+        "role_type": "npc",
+        "text": "니 얼굴에 다 써 있다. 애가 뛰어서가 아니여. 지난 큰물이 밑을 팠제.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_boy:동자승 두리",
+        "role_type": "npc",
+        "text": "…휴.",
+        "emotion": "warm",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "밑부터 살핍시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "비계 매는 데 무엇이 듭니까?",
+         "eosa": "다 고칠 때까지 길을 막아야 하오.",
+         "dosa": "아이 죄는 큰물이 뒤집어썼구려."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_SUNCHEONDOHOBU",
+     "action": "deliver",
+     "who": "npc:artisan:돌 놓는 바우 영감",
+     "text": "돌을 받칠 틀을 동여맬 새끼를 마련한다.",
+     "scene_desc": "영감을 따라 승선교 아래로 올라왔다. 개울에 통나무 틀이 반쯤 세워졌다.",
+     "item": "mat_straw_rope",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "새끼를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "질긴 것으로 골라 샀습니다.",
+         "eosa": "두 겹으로 맵시다.",
+         "dosa": "이 새끼면 용도 묶겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:돌 놓는 바우 영감",
+        "role_type": "npc",
+        "text": "손에 착 감기는구먼.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_CITY_SUNCHEONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:artisan:돌 놓는 바우 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:돌 놓는 바우 영감",
+        "role_type": "npc",
+        "text": "틀이 벌어지면 사람이 깔려. 굵은 새끼 석 타래.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_SUNCHEONDOHOBU",
+     "action": "minigame",
+     "who": "npc:artisan:돌 놓는 바우 영감",
+     "text": "틀 위를 건너 처진 돌에 밧줄을 건다.",
+     "scene_desc": "통나무 하나가 개울을 가로질렀다. 밑으로 물이 빠르다.",
+     "minigame": "mg_tightrope",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "천천히 건너 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빠지면 약값이 더 듭니다.",
+         "eosa": "아래를 보지 않겠소.",
+         "dosa": "물귀신과 눈만 안 맞추면 되오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "고리가 돌에 걸린다. 영감이 구령을 붙이고 마을 사람 여섯이 당기자 돌이 덜컥 제자리에 앉는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:돌 놓는 바우 영감",
+        "role_type": "npc",
+        "text": "발밑이 흔들렸어. 돌아와서 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_CITY_SUNCHEONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:artisan:돌 놓는 바우 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:돌 놓는 바우 영감",
+        "role_type": "npc",
+        "text": "내 무릎으론 못 가. 가운데까지만 가서 고리를 걸어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_SUNCHEONDOHOBU",
+     "action": "choice",
+     "who": "npc:artisan:돌 놓는 바우 영감",
+     "text": "다시 선 다리를 어찌 지킬지 정한다.",
+     "scene_desc": "아이가 다리 앞에서 발을 들었다 내려놓는다.",
+     "choices": [
+      {
+       "id": "kid",
+       "text": "동자승이 큰물 뒤마다 다리 밑을 살피게 한다",
+       "effects": {
+        "flag": [
+         "fl_q37_1",
+         "fl_q37_child"
+        ],
+        "reputation": 90,
+        "note": "두리는 비만 그치면 개울로 갔다. 뛰지는 않았다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "rec",
+       "text": "돌마다 번호를 적은 그림을 절에 남기게 한다",
+       "effects": {
+        "flag": [
+         "fl_q37_1",
+         "fl_q37_chart"
+        ],
+        "reputation": 90,
+        "note": "영감은 그림에 돌 얼굴 모양까지 그려 넣었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "toll",
+       "text": "건너는 사람이 돌 한 개씩 개울가에 모아 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q37_1",
+         "fl_q37_pile"
+        ],
+        "reputation": 85,
+        "note": "여름이 오기 전에 둑 하나 쌓을 돌이 모였다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 3〕 물길이 휘는 자리를 짚어 위쪽 여울에 돌을 놓아 물살을 돌리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q37_1",
+         "fl_q37_flow"
+        ],
+        "reputation": 115,
+        "note": "다음 큰물은 다리 밑을 비껴 갔다. 영감이 여울을 한참 보았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 70
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 3
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_CITY_SUNCHEONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:artisan:돌 놓는 바우 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:돌 놓는 바우 영감",
+        "role_type": "npc",
+        "text": "내가 가면 이 다리 배 밑을 누가 들여다보겠나.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "다리는 한 해 동안 가로대를 걸어 막아 두었다."
+   },
+   "codex": "조계산 선암사 들머리의 승선교는 돌을 둥글게 쌓아 올린 무지개다리다.",
+   "reward": {
+    "item": "rec_her_n045",
+    "knowledge_xp": {
+     "gong": 35,
+     "seon": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

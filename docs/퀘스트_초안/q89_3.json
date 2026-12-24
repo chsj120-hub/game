@@ -1,0 +1,348 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n391",
+   "name": "여덟 모를 도는 불",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_q89_2"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_MYEONGCHEONHYEONCHILBOSAN",
+     "action": "talk",
+     "who": "npc:child_boy:개심사 동자승",
+     "text": "명천 장에서 석수를 찾는 동자승을 만난다.",
+     "scene_desc": "동자승이 돌가루 묻은 사람만 보면 쫓아간다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_MYEONGCHEONHYEONCHILBOSAN",
+      "cast": [
+       "hero",
+       "npc:child_boy:개심사 동자승"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:개심사 동자승",
+        "role_type": "npc",
+        "text": "이제 바람은 안 드는데 석등 지붕돌이 기울었어요. 불집에 눈이 들어가요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_boy:개심사 동자승",
+        "role_type": "npc",
+        "text": "새 문이 삐걱거려서 주지 스님이 좋아하세요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q89_old"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_boy:개심사 동자승",
+        "role_type": "npc",
+        "text": "덧문 덕에 요새 나한전에서 낮잠… 아니, 공부해요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q89_shut"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:child_boy:개심사 동자승",
+        "role_type": "npc",
+        "text": "문 안쪽에 제 이름 있어요. 두 번이요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q89_names"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:child_boy:개심사 동자승",
+        "role_type": "npc",
+        "text": "살창으로 별이 보여요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q89_lattice"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "석수를 함께 찾자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "품삯 흥정은 내가 하마.",
+         "eosa": "돌 다루는 일은 솜씨 있는 이에게 맡겨야 한다.",
+         "dosa": "지붕이 삐딱하니 멋을 부리는구나."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TEMPLE_GAESIMSA",
+     "action": "talk",
+     "who": "npc:artisan:칠보산 석수",
+     "text": "개심사 마당에서 석수를 만난다.",
+     "scene_desc": "여덟 모 석등의 지붕돌이 한쪽으로 쏠려 있다.",
+     "dialogue": {
+      "bg": "ND_16_TEMPLE_GAESIMSA",
+      "cast": [
+       "hero",
+       "npc:artisan:칠보산 석수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:칠보산 석수",
+        "role_type": "npc",
+        "text": "받침돌 밑이 얼었다 녹았다 하며 주저앉았소. 들어 올리고 괴어야 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TEMPLE_GAESIMSA",
+     "action": "deliver",
+     "who": "npc:artisan:칠보산 석수",
+     "text": "돌을 괼 쐐기와 지렛대 쇠를 마련한다.",
+     "scene_desc": "나무 쐐기로는 돌 무게를 못 견딘다.",
+     "item": "mat_iron",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쇠를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "무른 것은 빼고 샀소.",
+         "eosa": "조심해 들어 올립시다.",
+         "dosa": "돌님 의자를 고칩시다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:칠보산 석수",
+        "role_type": "npc",
+        "text": "됐소.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TEMPLE_GAESIMSA",
+      "cast": [
+       "hero",
+       "npc:artisan:칠보산 석수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:칠보산 석수",
+        "role_type": "npc",
+        "text": "쇠 두 덩이.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TEMPLE_GAESIMSA",
+     "action": "minigame",
+     "who": "npc:artisan:칠보산 석수",
+     "text": "스님들의 북소리에 맞춰 지붕돌을 들어 올린다.",
+     "scene_desc": "장정 여섯이 지렛대를 잡았다.",
+     "minigame": "mg_bell",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "소리에 맞추겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 치도 어긋나지 않겠소.",
+         "eosa": "모두 한 호흡이오.",
+         "dosa": "돌아, 살짝만 엉덩이를 들어라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "마지막 소리에 지붕돌이 제자리에 앉는다. 여덟 모가 반듯하다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:칠보산 석수",
+        "role_type": "npc",
+        "text": "박이 어긋났소. 내려놓고 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TEMPLE_GAESIMSA",
+      "cast": [
+       "hero",
+       "npc:artisan:칠보산 석수"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:칠보산 석수",
+        "role_type": "npc",
+        "text": "북이 울릴 때만 힘을 주시오!",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TEMPLE_GAESIMSA",
+     "action": "choice",
+     "who": "npc:granny:불 지키던 공양주 보살",
+     "text": "모자란 기름으로 석등을 언제 밝힐지 정한다.",
+     "scene_desc": "해가 진다. 보살이 기름병을 흔들어 본다.",
+     "choices": [
+      {
+       "id": "night",
+       "text": "심지를 가늘게 꼬아 날마다 잠깐씩 켜게 한다",
+       "effects": {
+        "flag": [
+         "fl_q89_done",
+         "fl_q89_nightly"
+        ],
+        "reputation": 95,
+        "note": "콩알만 한 불이 저녁마다 섰다. 기름은 정월까지 갔고, 그 뒤는 보살이 장에 다녀왔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "snow",
+       "text": "눈 오는 밤에만 켜서 길 잃은 이가 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_q89_done",
+         "fl_q89_snow"
+        ],
+        "reputation": 95,
+        "note": "눈 오는 밤 약초꾼 하나가 그 빛을 보고 올라왔다. 기름은 봄까지 남았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "many",
+       "text": "산 아래 사람들이 기름을 한 종지씩 보태 날마다 켜게 한다",
+       "effects": {
+        "flag": [
+         "fl_q89_done",
+         "fl_q89_many"
+        ],
+        "reputation": 90,
+        "note": "종지 열셋이 모였다. 그 밤 골짜기 아래에서도 빛이 보였다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 3〕 꺼지는 날도 불의 일임을 한 구절로 지어 석등 앞에서 함께 왼다",
+       "effects": {
+        "flag": [
+         "fl_q89_done",
+         "fl_q89_verse"
+        ],
+        "reputation": 115,
+        "note": "‘꺼지면 다시’ 네 글자였다. 보살은 기름이 있는 날만 켜고, 없는 날은 그 네 글자를 외었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 80
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 3
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TEMPLE_GAESIMSA",
+      "cast": [
+       "hero",
+       "npc:granny:불 지키던 공양주 보살"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:불 지키던 공양주 보살",
+        "role_type": "npc",
+        "text": "겨울을 날 기름이 한 병뿐이오. 날마다 켜면 섣달을 못 넘기오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "지붕돌은 봄눈에 더 기울었다."
+   },
+   "codex": "경성 개심사 팔각석등은 여덟 모로 다듬은 돌등이다.",
+   "reward": {
+    "item": "rec_her_n391",
+    "knowledge_xp": {
+     "bul": 40,
+     "gong": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

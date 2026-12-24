@@ -1,0 +1,342 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n150",
+   "name": "따라 쓴 봄",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_06",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_06_SPRING_YUSEONGONCHEON",
+     "action": "talk",
+     "who": "npc:merchant:글씨 파는 마 첨정",
+     "text": "온천장에서 동춘당 현판 글씨를 판다는 장수를 만난다.",
+     "scene_desc": "탕치 온 손님들 앞에 ‘동춘당’ 족자가 세 폭 걸렸다.",
+     "dialogue": {
+      "bg": "ND_06_SPRING_YUSEONGONCHEON",
+      "cast": [
+       "hero",
+       "npc:merchant:글씨 파는 마 첨정"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:글씨 파는 마 첨정",
+        "role_type": "npc",
+        "text": "큰 선비의 글씨올시다. 집안이 어려워 내놓은 것이라 값이 헐하지.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "같은 것이 어째서 세 폭입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "원본 하나에 값이 셋이면 셈이 이상하군요.",
+         "eosa": "남의 집 이름을 팔면서 허락은 받았소?",
+         "dosa": "봄이 셋이나 왔구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:글씨 파는 마 첨정",
+        "role_type": "npc",
+        "text": "…봄은 해마다 오지 않소.",
+        "emotion": "humorous",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+     "action": "talk",
+     "who": "npc:scholar:종갓집 종손 제 진사",
+     "text": "회덕 종택에서 종손을 만난다.",
+     "scene_desc": "별당 처마의 현판 아래에서 선비가 팔짱을 끼고 섰다.",
+     "dialogue": {
+      "bg": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+      "cast": [
+       "hero",
+       "npc:scholar:종갓집 종손 제 진사",
+       "npc:child_boy:먹 가는 아이 귀남"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:종갓집 종손 제 진사",
+        "role_type": "npc",
+        "text": "동춘, 만물과 더불어 봄이라는 뜻이오. 현판 글씨는 우암 선생의 것이라 전하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:종갓집 종손 제 진사",
+        "role_type": "npc",
+        "text": "요즘 저 글씨가 저자에 굴러다닌다 하니 조상 뵐 낯이 없소.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_boy:먹 가는 아이 귀남",
+        "role_type": "npc",
+        "text": "…",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "저 아이 손톱이 먹빛이군요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "누가 여기서 본을 떠 갔는지부터 셈해 봅시다.",
+         "eosa": "아이를 다그치기 전에 증거를 봅시다.",
+         "dosa": "먹을 손톱으로 가는 모양이오."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+     "action": "deliver",
+     "who": "npc:scholar:종갓집 종손 제 진사",
+     "text": "현판을 본떠 견줄 기름종이를 마련한다.",
+     "scene_desc": "바람이 처마 밑을 지난다.",
+     "item": "mat_oil_paper",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "기름종이를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "비침 좋은 것으로 골랐습니다.",
+         "eosa": "현판은 다치지 않게 하겠소.",
+         "dosa": "사다리는 내가 잡지 않고 타겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:scholar:종갓집 종손 제 진사",
+        "role_type": "npc",
+        "text": "조심하시오. 이백 년 가까운 나무요.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+      "cast": [
+       "hero",
+       "npc:scholar:종갓집 종손 제 진사"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:종갓집 종손 제 진사",
+        "role_type": "npc",
+        "text": "원본에 먹이 닿아서는 안 되오. 비치는 기름종이 두 장이면 되겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+     "action": "minigame",
+     "who": "npc:child_boy:먹 가는 아이 귀남",
+     "text": "떠낸 본과 저자의 족자를 겹쳐 본다.",
+     "scene_desc": "아이가 곁눈으로 족자를 보다가 고개를 숙인다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "획마다 겹쳐 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "세 폭을 차례로 대 봅시다.",
+         "eosa": "한 획도 넘겨짚지 않겠소.",
+         "dosa": "봄 셋 중에 진짜 봄을 찾아봅시다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "세 폭이 서로는 꼭 맞는데 현판과는 마지막 획이 다르다. 세 폭 모두 붓을 왼쪽으로 뺐다. 아이가 왼손을 등 뒤로 감춘다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:child_boy:먹 가는 아이 귀남",
+        "role_type": "npc",
+        "text": "종이가 밀렸어요.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+      "cast": [
+       "hero",
+       "npc:child_boy:먹 가는 아이 귀남"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:먹 가는 아이 귀남",
+        "role_type": "npc",
+        "text": "획 끝을 보면 알아요. …그냥, 그럴 것 같아요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+     "action": "choice",
+     "who": "npc:scholar:종갓집 종손 제 진사",
+     "text": "왼손으로 글씨를 따라 쓴 아이의 일을 정한다.",
+     "scene_desc": "아이가 마당에 꿇어앉는다. 장수가 시킨 값은 한 폭에 엿 한 가락이었다.",
+     "choices": [
+      {
+       "id": "teach",
+       "text": "종손이 아이에게 제 이름으로 쓰는 글씨를 가르치게 한다",
+       "effects": {
+        "flag": [
+         "fl_q31_done",
+         "fl_q31_pupil"
+        ],
+        "reputation": 95,
+        "note": "진사는 내키지 않는 얼굴로 먹을 내주었다. 한 달 뒤엔 종이를 먼저 내주었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       }
+      },
+      {
+       "id": "law",
+       "text": "장수를 관에 넘기고 아이는 시킨 일이었음을 밝혀 둔다",
+       "effects": {
+        "flag": [
+         "fl_q31_done",
+         "fl_q31_court"
+        ],
+        "reputation": 90,
+        "note": "장수의 봄은 옥에서 났다. 아이 이름은 문서 끝에 작게 남았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "back",
+       "text": "판 족자를 되사고 값을 장수에게서 받아 내게 한다",
+       "effects": {
+        "flag": [
+         "fl_q31_done",
+         "fl_q31_buyback"
+        ],
+        "reputation": 85,
+        "note": "손님 셋 가운데 둘은 내놓고 하나는 그냥 걸어 두겠다 했다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 4〕 본떠 쓴 글에는 본떴다고 적는 법도를 세워 아이의 솜씨를 살린다",
+       "effects": {
+        "flag": [
+         "fl_q31_done",
+         "fl_q31_mark"
+        ],
+        "reputation": 115,
+        "note": "이듬해 저자에 ‘귀남 본떠 씀’이라 적힌 족자가 걸렸다. 값을 쳐주는 이가 있었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 70
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 4
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+      "cast": [
+       "hero",
+       "npc:child_boy:먹 가는 아이 귀남"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:먹 가는 아이 귀남",
+        "role_type": "npc",
+        "text": "종갓집 심부름이라고 하셨어요. 저는 엿만 받았어요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "장수는 다른 고을로 떠났고 족자는 계속 팔렸다."
+   },
+   "codex": "회덕 동춘당은 송준길이 지은 별당이다. 현판 글씨는 송시열이 썼다고 전한다.",
+   "reward": {
+    "item": "rec_her_n150",
+    "knowledge_xp": {
+     "yu": 40,
+     "ye": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,335 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n292",
+   "name": "흙 속의 웃는 기와",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_13_TOWN_GANGSEO",
+     "action": "talk",
+     "who": "npc:child_girl:기와집 딸 오월",
+     "text": "강서 장에서 깨진 기와를 안은 아이를 만난다.",
+     "scene_desc": "아이 품의 둥근 기와에 꽃잎이 새겨져 있다.",
+     "dialogue": {
+      "bg": "ND_13_TOWN_GANGSEO",
+      "cast": [
+       "hero",
+       "npc:child_girl:기와집 딸 오월"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:기와집 딸 오월",
+        "role_type": "npc",
+        "text": "아버지 가마 흙 파는데 이게 나왔소. 아버지는 도로 묻으랍네다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_girl:기와집 딸 오월",
+        "role_type": "npc",
+        "text": "근데 웃는 것 같디 않소?",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "아버지께 함께 가 보자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값을 물은 이가 있었니?",
+         "eosa": "옛 물건은 관에 알려야 하오.",
+         "dosa": "기와가 웃으면 따라 웃어야지."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "talk",
+     "who": "npc:artisan:평양 기와장이 떡쇠",
+     "text": "평양성 밖 옛 궁터 곁 가마에서 기와장이를 만난다.",
+     "scene_desc": "풀밭에 옛 주춧돌이 줄지어 있고 그 너머 가마 연기가 오른다.",
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:artisan:평양 기와장이 떡쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:평양 기와장이 떡쇠",
+        "role_type": "npc",
+        "text": "예가 고구려 궁터라 전하는 자리디. 내 아비도 여기 흙을 팠고, 나오면 묻었소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:평양 기와장이 떡쇠",
+        "role_type": "npc",
+        "text": "관에 알리면 가마를 헐라 할까 겁이 난단 말이오.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "가마를 지키면서 알릴 길을 찾아봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "가마가 서면 식구가 굶겠지요.",
+         "eosa": "숨기는 것이 오래가지는 않소.",
+         "dosa": "기와가 기와장이를 찾아온 게요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "deliver",
+     "who": "npc:artisan:평양 기와장이 떡쇠",
+     "text": "새 기와를 구워 가마를 살릴 숯을 마련한다.",
+     "scene_desc": "가마 앞에 땔감이 바닥났다.",
+     "item": "mat_charcoal",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "화력 좋은 것으로 샀소.",
+         "eosa": "불이 꺼지기 전에 넣읍시다.",
+         "dosa": "가마가 배가 고팠구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:평양 기와장이 떡쇠",
+        "role_type": "npc",
+        "text": "불 붙었다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:artisan:평양 기와장이 떡쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:평양 기와장이 떡쇠",
+        "role_type": "npc",
+        "text": "숯 세 섬이면 한 가마 굽디.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "minigame",
+     "who": "npc:child_girl:기와집 딸 오월",
+     "text": "흩어진 기와 조각을 맞춰 무늬를 되살린다.",
+     "scene_desc": "흙을 씻은 조각들이 멍석에 깔렸다.",
+     "minigame": "mg_pottery_shard",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 조각도 버리지 않겠소.",
+         "eosa": "억지로 끼우지 않겠소.",
+         "dosa": "꽃잎 먼저 모셔 옵시다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "여덟 잎이 둥글게 모인다. 떡쇠가 오래 들여다보더니 제 손을 본다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:child_girl:기와집 딸 오월",
+        "role_type": "npc",
+        "text": "그 잎은 저쪽 거야요.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:child_girl:기와집 딸 오월"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:기와집 딸 오월",
+        "role_type": "npc",
+        "text": "꽃잎이 여덟 장이야요. 내가 세어 봤소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "choice",
+     "who": "npc:artisan:평양 기와장이 떡쇠",
+     "text": "맞춘 수막새와 가마의 앞일을 정한다.",
+     "scene_desc": "아이가 기와를 햇빛에 비춘다.",
+     "choices": [
+      {
+       "id": "report",
+       "text": "관에 올리고 가마는 터 밖으로 옮길 말미를 청한다",
+       "effects": {
+        "flag": [
+         "fl_q67_1",
+         "fl_q67_report"
+        ],
+        "reputation": 95,
+        "note": "가마는 봄까지 말미를 얻어 언덕 너머로 옮겼다. 흙이 조금 더 거칠었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "mat_charcoal": 3,
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "copy",
+       "text": "조각은 관에 올리되 무늬를 본떠 새 기와를 굽게 한다",
+       "effects": {
+        "flag": [
+         "fl_q67_1",
+         "fl_q67_copy"
+        ],
+        "reputation": 95,
+        "note": "새 수막새가 장에서 먼저 팔렸다. 아이가 하나를 제 지붕에 올렸다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "girl",
+       "text": "본뜬 틀을 아이 손에 맡겨 제 무늬를 새겨 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_q67_1",
+         "fl_q67_child"
+        ],
+        "reputation": 90,
+        "note": "첫 기와는 한쪽 눈이 컸다. 떡쇠가 아무 말 없이 가마에 넣었다. 옛 조각은 관에 맡겼다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 옛 기와의 흙과 불 먹은 빛을 살펴 굽는 법을 되짚게 한다",
+       "effects": {
+        "flag": [
+         "fl_q67_1",
+         "fl_q67_fire"
+        ],
+        "reputation": 115,
+        "note": "불을 늦게 올리니 빛이 비슷해졌다. 옛 조각과 새 기와를 나란히 관에 올렸다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 80
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:artisan:평양 기와장이 떡쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:평양 기와장이 떡쇠",
+        "role_type": "npc",
+        "text": "이걸 어카면 좋갔소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "수막새는 도로 묻혔고 가마는 식었다."
+   },
+   "codex": "평양 안학궁터는 고구려의 궁궐 자리로 전한다. 꽃무늬를 새긴 수막새 기와가 나온다.",
+   "reward": {
+    "item": "spr_her_n292",
+    "knowledge_xp": {
+     "gong": 40,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

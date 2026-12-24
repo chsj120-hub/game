@@ -1,0 +1,317 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n333",
+   "name": "기운 부처",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_13_STATION_HYANGSANYEOKMYOHYANGSANIPGU",
+     "action": "talk",
+     "who": "npc:elder:불공 드리러 다니는 반달 할미",
+     "text": "향산에서 장마에 석불이 기울었다는 말을 듣는다.",
+     "scene_desc": "할미가 쌀 주머니를 차고 길가에 쉬고 있다.",
+     "dialogue": {
+      "bg": "ND_13_STATION_HYANGSANYEOKMYOHYANGSANIPGU",
+      "cast": [
+       "hero",
+       "npc:elder:불공 드리러 다니는 반달 할미"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:불공 드리러 다니는 반달 할미",
+        "role_type": "npc",
+        "text": "부처님이 고개를 외로 꼬셨수다. 노하신 게야.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "절에 누가 남아 있습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "일꾼을 사려면 품삯이 들겠습니다.",
+         "eosa": "놀랄 일이 아니라 살필 일이오.",
+         "dosa": "오래 서 계셨으니 다리가 저리신 게지요."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:불공 드리러 다니는 반달 할미",
+        "role_type": "npc",
+        "text": "중 하나가 밤낮 혼자 떠받치고 있대두.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TEMPLE_BAKCHEONSAMSUNGSAGORYEOSEOKBUL",
+     "action": "talk",
+     "who": "npc:monk:홀로 남은 상좌 보운",
+     "text": "삼숭사에서 상좌의 사정을 듣는다.",
+     "scene_desc": "돌부처 등 뒤에 통나무 하나가 괴여 있다. 상좌의 어깨가 벗겨졌다.",
+     "dialogue": {
+      "bg": "ND_13_TEMPLE_BAKCHEONSAMSUNGSAGORYEOSEOKBUL",
+      "cast": [
+       "hero",
+       "npc:monk:홀로 남은 상좌 보운",
+       "npc:merchant:대장장이 마치 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:홀로 남은 상좌 보운",
+        "role_type": "npc",
+        "text": "스승님 오실 때까지 지키라 하셨는데, 흙이 자꾸 빠집니다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:대장장이 마치 서방",
+        "role_type": "npc",
+        "text": "지렛대만 있으면 세우디. 헌데 쇠가 없소.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쇠는 내가 구해 보리다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "쇠 값은 치를 테니 두드려 주시오.",
+         "eosa": "혼자 지게 두지 않겠소.",
+         "dosa": "부처님 모시는 데 지렛대라니, 불경은 아니겠지요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TEMPLE_BAKCHEONSAMSUNGSAGORYEOSEOKBUL",
+     "action": "deliver",
+     "who": "npc:merchant:대장장이 마치 서방",
+     "text": "지렛대를 벼릴 쇠를 가져다준다.",
+     "scene_desc": "마치 서방이 풀무 자리를 고른다.",
+     "item": "mat_iron",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쇠를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값을 치른 쇠요.",
+         "eosa": "청한 쇠를 가져왔소.",
+         "dosa": "무거운 시주를 지고 왔소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:merchant:대장장이 마치 서방",
+        "role_type": "npc",
+        "text": "좋은 쇠요. 달굽세.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_TEMPLE_BAKCHEONSAMSUNGSAGORYEOSEOKBUL",
+      "cast": [
+       "hero",
+       "npc:merchant:대장장이 마치 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:대장장이 마치 서방",
+        "role_type": "npc",
+        "text": "쇠 두 덩이면 되갔소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TEMPLE_BAKCHEONSAMSUNGSAGORYEOSEOKBUL",
+     "action": "minigame",
+     "who": "npc:merchant:대장장이 마치 서방",
+     "text": "쇠를 두드려 휘지 않는 지렛대를 벼린다.",
+     "scene_desc": "불꽃이 돌부처 얼굴에 일렁인다.",
+     "minigame": "mg_forge",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "박자를 맞춰 두드리겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 번에 잘 벼려야 두 번 값이 안 들지요.",
+         "eosa": "허술하게 하지 않겠소.",
+         "dosa": "부처님 귀 따가우시겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:merchant:대장장이 마치 서방",
+        "role_type": "npc",
+        "text": "됐소! 이놈이면 집채도 들갔어.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:대장장이 마치 서방",
+        "role_type": "npc",
+        "text": "한쪽이 얇소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_TEMPLE_BAKCHEONSAMSUNGSAGORYEOSEOKBUL",
+      "cast": [
+       "hero",
+       "npc:merchant:대장장이 마치 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:대장장이 마치 서방",
+        "role_type": "npc",
+        "text": "고르게 때려야 안 부러지오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TEMPLE_BAKCHEONSAMSUNGSAGORYEOSEOKBUL",
+     "action": "choice",
+     "who": "npc:monk:홀로 남은 상좌 보운",
+     "text": "석불을 어떻게 세울지 정한다.",
+     "scene_desc": "지렛대를 대자 흙 속에서 옛 받침돌이 드러난다.",
+     "choices": [
+      {
+       "id": "base",
+       "text": "옛 받침돌을 찾아 다져 놓고 그 위에 세운다",
+       "effects": {
+        "flag": [
+         "fl_u15_done",
+         "fl_u15_base"
+        ],
+        "reputation": 65,
+        "note": "닷새가 걸렸다. 부처는 제자리에서 고개를 바로 들었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "folk",
+       "text": "마을 사람을 모아 비 오기 전에 함께 일으킨다",
+       "effects": {
+        "flag": [
+         "fl_u15_done",
+         "fl_u15_folk"
+        ],
+        "reputation": 60,
+        "note": "스무 손이 밧줄을 잡았다. 반달 할미는 구령만 넣고 제일 생색을 냈다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 2〕 빗물이 빠질 도랑을 둘러 다시 기울지 않게 한다",
+       "effects": {
+        "flag": [
+         "fl_u15_done",
+         "fl_u15_drain"
+        ],
+        "reputation": 75,
+        "note": "이듬해 장마에도 발밑이 말랐다. 상좌는 어깨가 아문 손으로 도랑을 쓸었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 50
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_13_TEMPLE_BAKCHEONSAMSUNGSAGORYEOSEOKBUL",
+      "cast": [
+       "hero",
+       "npc:monk:홀로 남은 상좌 보운"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:홀로 남은 상좌 보운",
+        "role_type": "npc",
+        "text": "빨리 세우고 싶습니다. 비구름이 또 옵니다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "석불은 비에 넘어가 목이 상했다."
+   },
+   "codex": "박천의 삼숭사에는 고려 때 돌부처가 전한다.",
+   "reward": {
+    "item": "eq_her_n333",
+    "knowledge_xp": {
+     "bul": 15,
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

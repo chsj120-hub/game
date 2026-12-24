@@ -1,0 +1,326 @@
+{
+ "events": [
+  {
+   "id": "ev_her_gyeongsang_02",
+   "name": "강가의 젯밥",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_10_STATION_SAMRANGJINYEOKCHAM",
+     "action": "talk",
+     "who": "npc:elder:늙은 기생 금순",
+     "text": "삼랑진 역참에서 제수거리를 이고 가는 노파를 만난다.",
+     "scene_desc": "곱게 빗은 흰머리에 은비녀를 꽂았다.",
+     "dialogue": {
+      "bg": "ND_10_STATION_SAMRANGJINYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:elder:늙은 기생 금순"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:늙은 기생 금순",
+        "role_type": "npc",
+        "text": "진주 의암에 해마다 밥 한 그릇 올렸는데, 올해는 이 무릎이 말을 안 듣는다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:늙은 기생 금순",
+        "role_type": "npc",
+        "text": "논개라는 이가 왜장을 안고 뛰었다 전해 온다. 나는 그 이야기 듣고 컸다.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "짐을 대신 지고 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "제수 값은 누가 냅니까?",
+         "eosa": "뜻이 귀하니 관에도 알립시다.",
+         "dosa": "무릎은 여기 두고 마음만 가실 순 없으니 업어 드리리다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_JINJUMOK",
+     "action": "talk",
+     "who": "npc:official:진주목 강 이방",
+     "text": "진주목 이방에게 제사 일을 묻는다.",
+     "scene_desc": "이방이 장부 모서리를 손톱으로 긁는다.",
+     "dialogue": {
+      "bg": "ND_10_CITY_JINJUMOK",
+      "cast": [
+       "hero",
+       "npc:official:진주목 강 이방",
+       "npc:elder:늙은 기생 금순"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:진주목 강 이방",
+        "role_type": "npc",
+        "text": "관의 제사는 사당에 있소. 강바위에 올리는 사사로운 제까지 챙길 곡식은 없소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:늙은 기생 금순",
+        "role_type": "npc",
+        "text": "바위에 올려야 하는 기라. 거기서 뛰었으니까.",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "저희가 올리겠습니다. 막지만 마십시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "쌀 값은 제가 치릅니다.",
+         "eosa": "관의 예와 백성의 정이 서로 다투지 않게 합시다.",
+         "dosa": "바위는 장부에 없는 모양이구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_JINJUMOK",
+     "action": "deliver",
+     "who": "npc:elder:늙은 기생 금순",
+     "text": "젯밥을 지을 쌀을 마련한다.",
+     "scene_desc": "강바람에 무릎 덮개가 펄럭인다.",
+     "item": "food_rice_mal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "햅쌀로 골랐습니다.",
+         "eosa": "정성껏 씻겠소.",
+         "dosa": "강물도 입맛을 다시겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:늙은 기생 금순",
+        "role_type": "npc",
+        "text": "곱다. 밥물은 내가 잡는다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_CITY_JINJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:늙은 기생 금순"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:늙은 기생 금순",
+        "role_type": "npc",
+        "text": "흰 쌀 두 말. 묵은 쌀은 안 된다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_JINJUMOK",
+     "action": "minigame",
+     "who": "npc:elder:늙은 기생 금순",
+     "text": "바위 위 좁은 자리에 제상을 차린다.",
+     "scene_desc": "바위는 겨우 한 사람이 설 만하다.",
+     "minigame": "mg_jesa_table",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차례대로 놓겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "자리가 좁으니 아껴 놓지요.",
+         "eosa": "예를 갖춰 놓겠소.",
+         "dosa": "물귀신 몫은 따로 두리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "밥 한 그릇, 술 한 잔, 나물 한 접시. 금순이 앉은 채로 두 번 고개를 숙인다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:늙은 기생 금순",
+        "role_type": "npc",
+        "text": "잔이 뒤에 갔다. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_CITY_JINJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:늙은 기생 금순"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:늙은 기생 금순",
+        "role_type": "npc",
+        "text": "법도는 있는 대로 다 못 한다. 그래도 놓는 차례는 지켜라.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_JINJUMOK",
+     "action": "choice",
+     "who": "npc:elder:늙은 기생 금순",
+     "text": "내년부터 이 상을 누가 차릴지 정한다.",
+     "scene_desc": "식은 밥을 강물에 조금 덜며 노파가 묻는다.",
+     "choices": [
+      {
+       "id": "women",
+       "text": "강가 빨래터 아낙들이 돌아가며 차리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q50_1",
+         "fl_q50_wash"
+        ],
+        "reputation": 65,
+        "note": "열두 아낙이 달마다 돌아가기로 했다. 첫 달부터 둘이 같이 왔다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "gov",
+       "text": "이방을 설득해 관 제사 뒤에 한 그릇을 덜어 보내게 한다",
+       "effects": {
+        "flag": [
+         "fl_q50_1",
+         "fl_q50_office"
+        ],
+        "reputation": 60,
+        "note": "이방은 장부 맨 끝에 ‘밥 한 그릇’을 적었다. 지우지 않았다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "song",
+       "text": "상 대신 해마다 그 이야기를 아이들에게 들려주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q50_1",
+         "fl_q50_story"
+        ],
+        "reputation": 60,
+        "note": "아이들이 바위에 꽃을 던졌다. 밥보다 꽃이 많았다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 3〕 오래된 진혼의 소리를 되살려 상 앞에서 한 자락 올린다",
+       "effects": {
+        "flag": [
+         "fl_q50_1",
+         "fl_q50_chant"
+        ],
+        "reputation": 85,
+        "note": "금순이 젊을 적 목소리로 받았다. 강 건너 빨래 방망이가 멎었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 60
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 3
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_CITY_JINJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:늙은 기생 금순"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:늙은 기생 금순",
+        "role_type": "npc",
+        "text": "나 가고 나면 이 바위에 누가 오겠노.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "올해 의암에는 아무것도 오르지 않았다."
+   },
+   "codex": "진주 촉석루 아래 의암은 논개가 왜장을 안고 몸을 던졌다고 전하는 바위다.",
+   "reward": {
+    "item": "rec_her_gyeongsang_02",
+    "knowledge_xp": {
+     "sa": 20,
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

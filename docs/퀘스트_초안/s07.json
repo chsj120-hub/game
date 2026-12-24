@@ -1,0 +1,276 @@
+{
+ "events": [
+  {
+   "id": "ev_her_057",
+   "name": "젖은 실록 궤",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_07",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_07_TOWN_MUJU",
+     "action": "talk",
+     "who": "npc:farmer:짐 나르는 갑쇠",
+     "text": "무주에서 산성 사고에 탈이 났다는 말을 듣는다.",
+     "scene_desc": "지게꾼이 막걸리 사발을 쥐고 산을 올려다본다.",
+     "dialogue": {
+      "bg": "ND_07_TOWN_MUJU",
+      "cast": [
+       "hero",
+       "npc:farmer:짐 나르는 갑쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:짐 나르는 갑쇠",
+        "role_type": "npc",
+        "text": "책 말리는 날인디 궤 하나가 축축허드랑께. 누가 손댔다고 중들이 곤욕을 치르고 있어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "궤를 지고 오르내린 사람은 누구입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "상한 책 값은 누가 지게 됩니까?",
+         "eosa": "나라의 기록이면 가볍게 넘길 수 없소.",
+         "dosa": "책이 혼자 땀을 흘렸을지도 모르오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:짐 나르는 갑쇠",
+        "role_type": "npc",
+        "text": "참봉 어른이 승장님을 의심허고 있제.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_FORT_JEOKSANGSANSEONG",
+     "action": "talk",
+     "who": "npc:soldier:사고 참봉 배 씨",
+     "text": "산성 안 사고에서 참봉과 승장의 말을 듣는다.",
+     "scene_desc": "붉은 절벽 위, 돌담 안 누각. 책장마다 바람이 넘긴다.",
+     "dialogue": {
+      "bg": "ND_07_FORT_JEOKSANGSANSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:사고 참봉 배 씨",
+       "npc:monk:수직 승장 혜각"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:사고 참봉 배 씨",
+        "role_type": "npc",
+        "text": "열쇠는 나와 승장만 만지오. 내가 아니면 누구겠소.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:수직 승장 혜각",
+        "role_type": "npc",
+        "text": "열지 않았소. 승군 마흔이 밤새 돌았소.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "열지 않아도 젖을 길이 있는지 보아야겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "사람보다 누각의 돈 덜 든 곳부터 봅시다.",
+         "eosa": "의심만으로 가두어서는 안 되오.",
+         "dosa": "두 분이 다투는 동안 책은 말리셔야지요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_FORT_JEOKSANGSANSEONG",
+     "action": "minigame",
+     "who": "npc:monk:수직 승장 혜각",
+     "text": "바람길을 살펴 궤에 습기가 찬 까닭을 찾는다.",
+     "scene_desc": "누각 아래 창살이 판자로 막혀 있다.",
+     "minigame": "mg_janggyeong_vent",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바람길을 하나씩 열어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "돈 들이지 않고 말리는 게 상책이지요.",
+         "eosa": "원래 지은 뜻대로 되돌리겠소.",
+         "dosa": "바람 어른, 이쪽으로 드시지요."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "막힌 창살 안쪽에 물기가 맺혀 있다. 지난겨울 참봉이 눈 들이친다고 직접 못을 쳐 두었다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:수직 승장 혜각",
+        "role_type": "npc",
+        "text": "그리하면 바람이 되돌아 나오. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_07_FORT_JEOKSANGSANSEONG",
+      "cast": [
+       "hero",
+       "npc:monk:수직 승장 혜각"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:수직 승장 혜각",
+        "role_type": "npc",
+        "text": "바람이 들 길과 날 길이 있어야 종이가 사오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_FORT_JEOKSANGSANSEONG",
+     "action": "choice",
+     "who": "npc:soldier:사고 참봉 배 씨",
+     "text": "상한 책과 책임을 어떻게 적을지 정한다.",
+     "scene_desc": "참봉이 뽑아낸 못을 손바닥에 놓고 내려다본다.",
+     "choices": [
+      {
+       "id": "truth",
+       "text": "까닭을 그대로 장계에 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_s07_done",
+         "fl_s07_truth"
+        ],
+        "reputation": 60,
+        "note": "참봉은 석 달 녹을 깎였고, 승장에게 먼저 허리를 굽혔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "both",
+       "text": "함께 책을 말리고, 있었던 일과 고친 일을 같이 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_s07_done",
+         "fl_s07_copy"
+        ],
+        "reputation": 60,
+        "note": "두 사람은 보름 동안 번갈아 바람길을 지켰다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 춘추관에 알려 다른 사고의 본과 대조하게 한다",
+       "effects": {
+        "flag": [
+         "fl_s07_done",
+         "fl_s07_check"
+        ],
+        "reputation": 80,
+        "note": "한 글자도 잃지 않았다. 그 뒤 궤마다 말린 날을 적은 표가 붙었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_07_FORT_JEOKSANGSANSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:사고 참봉 배 씨",
+       "npc:monk:수직 승장 혜각"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:사고 참봉 배 씨",
+        "role_type": "npc",
+        "text": "…내가 친 못이었군.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:수직 승장 혜각",
+        "role_type": "npc",
+        "text": "못 뽑는 데는 중도 손이 있소.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "승장이 갇힌 채 책은 썩어 갔다."
+   },
+   "codex": "적상산성 안에는 조선왕조실록을 보관하던 사고가 있었다.",
+   "reward": {
+    "item": "rec_her_057",
+    "knowledge_xp": {
+     "sa": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

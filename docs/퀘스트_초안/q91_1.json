@@ -1,0 +1,327 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n003",
+   "name": "그릇을 건 화살",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_17_FORT_HWABUKJIN",
+     "action": "talk",
+     "who": "npc:farmer:오름 사냥꾼 군삼",
+     "text": "화북진 어귀에서 활을 메고 선 사냥꾼을 만난다.",
+     "scene_desc": "사냥꾼의 활 시위가 헝겊으로 감겨 있다.",
+     "dialogue": {
+      "bg": "ND_17_FORT_HWABUKJIN",
+      "cast": [
+       "hero",
+       "npc:farmer:오름 사냥꾼 군삼"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:오름 사냥꾼 군삼",
+        "role_type": "npc",
+        "text": "관덕정에서 군관 나리하고 활 내기를 했수다. 지면 내 활을 내놓기로.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:오름 사냥꾼 군삼",
+        "role_type": "npc",
+        "text": "나리는 관아 잔치에 쓰는 고운 대접을 걸었주. 활 없으면 겨울 노루는 뭘로 잡으쿠과.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "관덕정에 함께 갑시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "대접 한 벌과 활 한 자루라, 셈이 안 맞소.",
+         "eosa": "관아 물건을 내기에 걸다니.",
+         "dosa": "노루가 이 소식 들으면 좋아하겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "talk",
+     "who": "npc:soldier:내기 좋아하는 군관 양 씨",
+     "text": "제주읍성 관덕정 마당에서 군관을 만난다.",
+     "scene_desc": "마당 끝에 과녁이 삐뚜름하게 섰다.",
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:내기 좋아하는 군관 양 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:내기 좋아하는 군관 양 씨",
+        "role_type": "npc",
+        "text": "사내가 한 번 말했으면 쏘는 게지! 대접? 광에 그런 게 수두룩한데 하나쯤이야.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "과녁부터 바로 세웁시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "수두룩해도 임자는 있지요.",
+         "eosa": "이기고 지는 것보다 건 물건이 문제요.",
+         "dosa": "과녁이 벌써 한잔한 모양이오."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "deliver",
+     "who": "npc:soldier:내기 좋아하는 군관 양 씨",
+     "text": "과녁을 바로 세울 나무를 마련한다.",
+     "scene_desc": "삐뚠 과녁으로는 승부가 안 난다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값을 깎아 샀소.",
+         "eosa": "바른 과녁에 쏘시오.",
+         "dosa": "이제 과녁이 술이 깼소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:오름 사냥꾼 군삼",
+        "role_type": "npc",
+        "text": "바로 섰수다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:내기 좋아하는 군관 양 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:내기 좋아하는 군관 양 씨",
+        "role_type": "npc",
+        "text": "널 두 짐이면 반듯하지.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "minigame",
+     "who": "npc:farmer:오름 사냥꾼 군삼",
+     "text": "바람 센 마당에서 사냥꾼 편에 서서 함께 쏜다.",
+     "scene_desc": "바닷바람이 옆에서 친다.",
+     "minigame": "mg_pyeonjeon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "거들어 쏘겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 발도 헛되이 안 쏘겠소.",
+         "eosa": "숨을 고르겠소.",
+         "dosa": "바람아, 잠깐 쉬어라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "마지막 살이 과녁 한가운데를 친다. 군관이 턱을 벌린 채 한참 섰다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:오름 사냥꾼 군삼",
+        "role_type": "npc",
+        "text": "바람에 밀렸수다. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:내기 좋아하는 군관 양 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:내기 좋아하는 군관 양 씨",
+        "role_type": "npc",
+        "text": "손님도 한 순 쏘시게. 셋 중에 둘이면 저쪽 승이야.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "choice",
+     "who": "npc:soldier:내기 좋아하는 군관 양 씨",
+     "text": "이긴 쪽의 대접을 어찌할지 정한다.",
+     "scene_desc": "군관이 푸르스름한 대접을 내밀면서도 손을 놓지 못한다.",
+     "choices": [
+      {
+       "id": "back",
+       "text": "대접은 돌려주고 군관에게 겨울 화살 값을 내게 한다",
+       "effects": {
+        "flag": [
+         "fl_q91_1",
+         "fl_q91_arrow"
+        ],
+        "reputation": 95,
+        "note": "군관이 화살 스무 대 값을 냈다. 대접은 제자리로 돌아갔고 노루는 한동안 바빴다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "keep",
+       "text": "내기대로 사냥꾼이 받아 가고 군관이 스스로 고하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q91_1",
+         "fl_q91_take"
+        ],
+        "reputation": 95,
+        "note": "군관은 광지기 앞에서 머리를 긁었다. 대접은 군삼의 짚 둥구미에 담겨 갔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "feast",
+       "text": "잔치 날까지만 빌려주고 그 값을 고기로 받게 한다",
+       "effects": {
+        "flag": [
+         "fl_q91_1",
+         "fl_q91_lend"
+        ],
+        "reputation": 90,
+        "note": "군삼은 잔치 고기 한 다리를 메고 갔다. 대접은 상 위에 올랐다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 오래 구운 그릇의 내력을 일러 내기에 걸 물건이 아님을 알게 한다",
+       "effects": {
+        "flag": [
+         "fl_q91_1",
+         "fl_q91_know"
+        ],
+        "reputation": 115,
+        "note": "군관은 대접 바닥을 한참 보더니 두 손으로 안고 들어갔다. 대신 제 돈으로 활줄을 사 주었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 70
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:내기 좋아하는 군관 양 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:내기 좋아하는 군관 양 씨",
+        "role_type": "npc",
+        "text": "약속은 약속이지. 헌데 모레 잔치에 이게 비면….",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "군삼은 활을 내놓고 빈손으로 오름에 올랐다."
+   },
+   "codex": "관덕정은 제주목의 활쏘기와 모임이 열리던 정자다.",
+   "reward": {
+    "item": "rec_her_n003",
+    "knowledge_xp": {
+     "ye": 25,
+     "sa": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

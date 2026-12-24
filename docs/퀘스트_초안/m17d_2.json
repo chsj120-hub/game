@@ -1,0 +1,248 @@
+{
+ "events": [
+  {
+   "id": "ev_her_106",
+   "name": "영실의 방울 소리",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "req_flag": "fl_m17d_1"
+   },
+   "stages": [
+    {
+     "node": "ND_17_TEMPLE_JONJAAM",
+     "action": "talk",
+     "who": "npc:monk:존자암 늙은 스님 무착",
+     "text": "존자암 터에서 아이와 말을 찾는다.",
+     "scene_desc": "기암이 안개 속에 늘어섰다. 암자 마루에 젖은 버선이 널렸다.",
+     "dialogue": {
+      "bg": "ND_17_TEMPLE_JONJAAM",
+      "cast": [
+       "hero",
+       "npc:monk:존자암 늙은 스님 무착",
+       "npc:farmer:화전 일구는 고 서방",
+       "npc:farmer:말몰이 아이 돌마"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:존자암 늙은 스님 무착",
+        "role_type": "npc",
+        "text": "아이는 이제 막 깼네. 말은 다리를 삐었고.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:존자암 늙은 스님 무착",
+        "role_type": "npc",
+        "text": "밤길을 올라왔는가. 아이가 헛소리하며 사람을 찾았네.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_m17d_night"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:화전 일구는 고 서방",
+        "role_type": "npc",
+        "text": "다섯 집이 다 걱정핸 올라왔수다!",
+        "emotion": "surprised",
+        "req": {
+         "flag": "fl_m17d_dawn"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:monk:존자암 늙은 스님 무착",
+        "role_type": "npc",
+        "text": "물 있는 풀밭부터 살핀 모양이군. 거기서 말을 끌어 왔네.",
+        "emotion": "surprised",
+        "req": {
+         "flag": "fl_m17d_grass"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무사하니 다행입니다. 좁쌀은 어찌 되었습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "사람과 말은 찾았고, 짐 한 섬이 남았군요.",
+         "eosa": "아이가 어째서 이 길로 왔는지 들어야겠소.",
+         "dosa": "말은 절을 헷갈린 모양이구려."
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:farmer:말몰이 아이 돌마",
+        "role_type": "npc",
+        "text": "안개에 길을 잃었수다. 한 섬은… 굴에 사는 사람들한테 주었수다.",
+        "emotion": "sad",
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TEMPLE_JONJAAM",
+     "action": "minigame",
+     "who": "npc:monk:존자암 늙은 스님 무착",
+     "text": "안개가 걷히기를 기다려 별로 방향을 잡고 굴을 찾는다.",
+     "scene_desc": "밤하늘이 잠깐 트인다.",
+     "minigame": "mg_chilseong",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "별을 따라 짚어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "길삯 없는 길잡이군요. 따라가지요.",
+         "eosa": "방향을 분명히 하겠소.",
+         "dosa": "북두 어른, 한 번만 더 고개를 드시오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:farmer:말몰이 아이 돌마",
+        "role_type": "npc",
+        "text": "저 바위우다! 연기 나던 데!",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:존자암 늙은 스님 무착",
+        "role_type": "npc",
+        "text": "안개가 도로 덮었네. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TEMPLE_JONJAAM",
+      "cast": [
+       "hero",
+       "npc:monk:존자암 늙은 스님 무착"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:존자암 늙은 스님 무착",
+        "role_type": "npc",
+        "text": "저 국자 끝에서 아래로 눈을 내려 보게.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TEMPLE_JONJAAM",
+     "action": "choice",
+     "who": "npc:farmer:말몰이 아이 돌마",
+     "text": "굴의 사람들을 만나기 전에 마음을 정한다.",
+     "scene_desc": "아이가 무릎을 안고 말한다.",
+     "choices": [
+      {
+       "id": "go",
+       "text": "함께 굴로 가서 사정을 직접 본다",
+       "effects": {
+        "flag": [
+         "fl_m17d_2",
+         "fl_m17d_see"
+        ],
+        "reputation": 30,
+        "note": "아이가 앞장섰다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "owner",
+       "text": "좁쌀 임자들에게 먼저 알리고 뜻을 묻는다",
+       "effects": {
+        "flag": [
+         "fl_m17d_2",
+         "fl_m17d_ask"
+        ],
+        "reputation": 30,
+        "note": "고 서방은 한참 말이 없다가 ‘보고 정허주’ 했다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 2〕 굶는 이에게 간 것도 공양이라는 말로 아이의 죄를 덜어 준다",
+       "effects": {
+        "flag": [
+         "fl_m17d_2",
+         "fl_m17d_alms"
+        ],
+        "reputation": 45,
+        "note": "아이가 처음으로 소리 내어 울었다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "bul": 30
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 2
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_TEMPLE_JONJAAM",
+      "cast": [
+       "hero",
+       "npc:farmer:말몰이 아이 돌마"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:말몰이 아이 돌마",
+        "role_type": "npc",
+        "text": "흉년에 집을 버린 사람들이우다. 아이가 셋 있었수다. 그냥 지나칠 수가 없언…",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "아이는 죄를 진 채 산을 내려갔다."
+   },
+   "codex": "존자암은 한라산 영실 가까이에 있던 암자로 전한다.",
+   "reward": {
+    "item": "rec_her_106",
+    "knowledge_xp": {
+     "bul": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

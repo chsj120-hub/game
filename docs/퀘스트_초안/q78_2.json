@@ -1,0 +1,368 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n390",
+   "name": "망루의 눈 먼 새벽",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "req_flag": "fl_q78_1"
+   },
+   "stages": [
+    {
+     "node": "ND_15_SCENIC_GAEMAGOWONSAMSUGAPSAN",
+     "action": "talk",
+     "who": "npc:child_girl:군졸의 딸 곱단이",
+     "text": "너와집 앞에서 서성이는 아이를 만난다.",
+     "scene_desc": "아이가 숯 조각으로 바위에 글자를 쓴다.",
+     "dialogue": {
+      "bg": "ND_15_SCENIC_GAEMAGOWONSAMSUGAPSAN",
+      "cast": [
+       "hero",
+       "npc:child_girl:군졸의 딸 곱단이"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:군졸의 딸 곱단이",
+        "role_type": "npc",
+        "text": "선비 할아바이한테 글 배우는데, 첫 글자가 감자였슴메.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q78_school"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_girl:군졸의 딸 곱단이",
+        "role_type": "npc",
+        "text": "선비 할아바이가 밭 갈다 넘어지는 걸 봤슴메.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q78_farm"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_girl:군졸의 딸 곱단이",
+        "role_type": "npc",
+        "text": "선비 할아바이가 우리 아바이 얘기도 적고 싶대.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q78_record"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:child_girl:군졸의 딸 곱단이",
+        "role_type": "npc",
+        "text": "서리 오기 전에 감자 캤슴메. 당신이 날을 가려 줬다지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q78_seed"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:child_girl:군졸의 딸 곱단이",
+        "role_type": "npc",
+        "text": "아바이가 망루에서 눈이 부셔 앞이 안 보인대. 밥 가지고 가야 하는데 혼자 못 가오.",
+        "emotion": "sad",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함께 가자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "길삯은 안 받으마.",
+         "eosa": "번 서는 이를 홀로 둘 수 없소.",
+         "dosa": "밥이 식기 전에 가자."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_GAPSANDOHOBUCHISO",
+     "action": "talk",
+     "who": "npc:soldier:망루 군졸 곱단이 아비",
+     "text": "갑산 관방 초소 망루에서 군졸을 만난다.",
+     "scene_desc": "눈밭이 햇빛을 되쏘아 눈을 뜰 수 없다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_GAPSANDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:soldier:망루 군졸 곱단이 아비",
+       "npc:child_girl:군졸의 딸 곱단이"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:망루 군졸 곱단이 아비",
+        "role_type": "npc",
+        "text": "눈에 덴 게요. 이틀째 흰 것만 보임메. 고개 너머에 불씨가 보였는지도 모르겠고.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_girl:군졸의 딸 곱단이",
+        "role_type": "npc",
+        "text": "아바이, 밥이오.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "눈이 나을 때까지 대신 보겠소.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "번을 바꿔 줄 이는 없습니까?",
+         "eosa": "망루를 비울 수 없소.",
+         "dosa": "내 눈이라도 빌려 드리리다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_GAPSANDOHOBUCHISO",
+     "action": "deliver",
+     "who": "npc:soldier:망루 군졸 곱단이 아비",
+     "text": "눈을 가릴 검은 가리개를 지을 무명을 마련한다.",
+     "scene_desc": "흰 눈을 가려야 낫는다.",
+     "item": "mat_cotton",
+     "qty": 1,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "짙게 물든 것으로 골랐소.",
+         "eosa": "눈부터 쉬게 합시다.",
+         "dosa": "밤을 한 필 사 왔소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:child_girl:군졸의 딸 곱단이",
+        "role_type": "npc",
+        "text": "내가 묶어 줄게.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TOWN_GAPSANDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:soldier:망루 군졸 곱단이 아비"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:망루 군졸 곱단이 아비",
+        "role_type": "npc",
+        "text": "한 필이면 되오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_GAPSANDOHOBUCHISO",
+     "action": "minigame",
+     "who": "npc:soldier:망루 군졸 곱단이 아비",
+     "text": "군졸의 말을 따라 고개 쪽 표적에 신호살을 쏜다.",
+     "scene_desc": "해가 지고 고개에 정말 불씨 하나가 보인다.",
+     "minigame": "mg_pyeonjeon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "말씀대로 겨누겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "살을 아껴 쏘겠소.",
+         "eosa": "숨을 고르겠소.",
+         "dosa": "바위야, 가만있거라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "불살이 말뚝에 서자 고개 쪽 불씨가 흔들린다. 길 잃은 소금 장수가 손을 흔들며 내려온다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:망루 군졸 곱단이 아비",
+        "role_type": "npc",
+        "text": "소리가 빗나갔소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TOWN_GAPSANDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:soldier:망루 군졸 곱단이 아비"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:망루 군졸 곱단이 아비",
+        "role_type": "npc",
+        "text": "왼쪽 두 번째 바위, 거기 말뚝임메.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_GAPSANDOHOBUCHISO",
+     "action": "choice",
+     "who": "npc:soldier:망루 군졸 곱단이 아비",
+     "text": "눈이 낫는 동안의 망루를 어찌할지 정한다.",
+     "scene_desc": "가리개 밑에서 군졸이 딸의 손을 더듬는다.",
+     "choices": [
+      {
+       "id": "tell",
+       "text": "사정을 알리고 며칠 대신 설 이를 청하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q78_done",
+         "fl_q78_report"
+        ],
+        "reputation": 95,
+        "note": "대신 올라온 군졸이 감자를 얻어먹고 사흘을 섰다. 아비의 눈은 나흘째 트였다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "girl",
+       "text": "아이가 눈이 되어 낮 동안 곁에서 일러 주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q78_done",
+         "fl_q78_eyes"
+        ],
+        "reputation": 95,
+        "note": "곱단이가 ‘연기 없소, 새 두 마리’ 하고 외쳤다. 아비는 그 말을 그대로 고했다. 해 지면 눈이 조금씩 돌아왔다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "rest",
+       "text": "눈이 다 나을 때까지 집으로 내려보내고 마을에 번을 부탁한다",
+       "effects": {
+        "flag": [
+         "fl_q78_done",
+         "fl_q78_home"
+        ],
+        "reputation": 90,
+        "note": "두만네 영감이 망루에 올라 졸았다. 아비는 아랫목에서 사흘을 잤다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 눈에 덴 것은 찬 물수건과 어둠으로 낫는 것을 일러 주고 눈가리개 쓰는 법을 남긴다",
+       "effects": {
+        "flag": [
+         "fl_q78_done",
+         "fl_q78_shade"
+        ],
+        "reputation": 115,
+        "note": "가는 틈만 낸 나무 가리개를 깎았다. 그 뒤로 망루에 눈 덴 이가 없었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 70
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_TOWN_GAPSANDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:soldier:망루 군졸 곱단이 아비"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:망루 군졸 곱단이 아비",
+        "role_type": "npc",
+        "text": "당장 대신 설 이는 없고, 비우면 고개를 놓치오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "망루의 눈은 늦게야 나았고 고개의 장수는 길을 잃었다."
+   },
+   "codex": "갑산에는 국경의 산길을 살피던 초소와 망루가 있었다.",
+   "reward": {
+    "item": "rec_her_n390",
+    "knowledge_xp": {
+     "sa": 40,
+     "nong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

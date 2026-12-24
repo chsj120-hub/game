@@ -232,6 +232,23 @@ static func resolve_stage(eid: String, result: Dictionary) -> void:
 	gs.stats_changed.emit()
 
 
+## 기한이 지나 끝난 이야기도 연작의 다음 편은 열려야 한다. 결말이 무엇이든 세워지는 표시(단계 효과, 모든 선택지에 공통인 표시)만 세우고 갈래 표시는 세우지 않는다
+static func _grant_chain_flags(d: Dictionary) -> void:
+	var out := []
+	for s in d.get("stages", []):
+		out.append_array(DialogueSystem._as_list(s.get("effects", {}).get("flag", [])))
+		var choices: Array = s.get("choices", [])
+		if choices.is_empty():
+			continue
+		var common: Array = DialogueSystem._as_list(choices[0].get("effects", {}).get("flag", [])).duplicate()
+		for c in choices:
+			var fl: Array = DialogueSystem._as_list(c.get("effects", {}).get("flag", []))
+			common = common.filter(func(f): return f in fl)
+		out.append_array(common)
+	if not out.is_empty():
+		DialogueSystem.apply_effects({"flag": out})
+
+
 ## low = true: 기한 안에 마치지 못해 가장 적은 보상(엽전 절반, 물품·지식 보너스 없음)으로 마무리한다(실패해도 이야기와 유산 길은 열린다)
 static func complete(eid: String, low: bool = false) -> void:
 	var gs := GameState
@@ -242,6 +259,7 @@ static func complete(eid: String, low: bool = false) -> void:
 	if low:
 		mm = 0.5
 		gs.events_state[eid]["low"] = true
+		_grant_chain_flags(d)
 	var stg: Array = d.get("stages", [])
 	var reg := DataDB.region_of_node(String(stg[-1]["node"])) if stg.size() > 0 else gs.current_region
 	var rep := gs.add_reputation(Balance.quest_reward(tier, qtype, "rep"), reg)
@@ -463,6 +481,7 @@ static func daily(d: int) -> void:
 				complete(String(eid), true)
 				continue
 			gs.events_state[eid]["status"] = "resolved_by_court"
+			_grant_chain_flags(dd)
 			gs.note("[포고문] %s" % fs.get("text", _fs().get("time_decay_text", "")))
 			if _fs().get("codex_via_proclamation", true):
 				gs.codex_add(eid, String(dd.get("lore", "역사")))

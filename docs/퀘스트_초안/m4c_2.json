@@ -1,0 +1,342 @@
+{
+ "events": [
+  {
+   "id": "ev_her_int_gangneung_danoje",
+   "name": "말 없는 탈",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_04",
+    "req_flag": "fl_m4c_1"
+   },
+   "stages": [
+    {
+     "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+     "action": "talk",
+     "who": "npc:elder:늙은 탈꾼 달막 할매",
+     "text": "성 밖 움막에서 늙은 탈꾼을 찾는다.",
+     "scene_desc": "관솔불 아래 노인이 갈라진 탈에 아교를 먹인다. 시시딱딱이의 얼룩 낯이다.",
+     "dialogue": {
+      "bg": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:늙은 탈꾼 달막 할매",
+       "npc:farmer:관노 탈꾼 돌석"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:늙은 탈꾼 달막 할매",
+        "role_type": "npc",
+        "text": "금이 갔어. 내가 젊어 쓰던 낯인데, 저 아가 쓰다 깨지면 저 아 볼기가 남아나겠나.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:관노 탈꾼 돌석",
+        "role_type": "npc",
+        "text": "할매… 말을 하지 그랬드래요.",
+        "emotion": "surprised",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:관노 탈꾼 돌석",
+        "role_type": "npc",
+        "text": "움막에서 아교 냄새가 난대서 와 봤드래요. 보증 서 주신 분한테 폐는 안 끼쳐야 하니까요.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m4c_vouch"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:관노 탈꾼 돌석",
+        "role_type": "npc",
+        "text": "궤 열렸던 날에 할매 이름이 적혀 있었드래요. 그래 와 본 거래요.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m4c_log"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "뜻은 좋으셨으나 그 때문에 아이가 매를 맞을 뻔했습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "말 한마디를 아껴 큰 값을 치를 뻔했습니다.",
+         "eosa": "관의 물건을 말없이 낸 것은 알려야 하오.",
+         "dosa": "탈놀이가 말이 없다고 할매까지 말이 없으셨구려."
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:elder:늙은 탈꾼 달막 할매",
+        "role_type": "npc",
+        "text": "손이 떨려 마저 못 붙이겠네. 장단이라도 맞춰 주면 손이 따라갈 텐데.",
+        "emotion": "serious",
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+     "action": "minigame",
+     "who": "npc:elder:늙은 탈꾼 달막 할매",
+     "text": "탈 붙이는 손에 장단을 넣어 준다.",
+     "scene_desc": "돌석이 무릎을 북 삼아 친다. 박이 자꾸 앞선다.",
+     "minigame": "mg_jeonggan",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장단을 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "박 하나 어긋나면 아교값이 날아갑니다. 정확히 가지요.",
+         "eosa": "처음부터 끝까지 고르게 치겠소.",
+         "dosa": "덩덕쿵은 도술보다 어렵구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:elder:늙은 탈꾼 달막 할매",
+        "role_type": "npc",
+        "text": "됐다. 금이 안 보인다.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:관노 탈꾼 돌석",
+        "role_type": "npc",
+        "text": "빨랐드래요. 할매 손이 못 따라왔어요.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:늙은 탈꾼 달막 할매"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:늙은 탈꾼 달막 할매",
+        "role_type": "npc",
+        "text": "느리게, 그다음 잦게. 풀이 마르기 전에.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+     "action": "battle",
+     "who": "enemy:en_dokkaebi",
+     "text": "단옷날 밤, 탈판의 흥에 끼어든 도깨비들을 몰아낸다.",
+     "scene_desc": "횃불이 늘어선 남대천 가. 낯 없는 광대가 하나 더 섞였다.",
+     "waves": [
+      [
+       "en_dokkaebi_small",
+       "en_dokkaebi_small"
+      ],
+      [
+       "en_dokkaebi"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:farmer:관노 탈꾼 돌석",
+        "role_type": "npc",
+        "text": "탈 쓴 채로 밀어낼게요! 장단 놓지 마세요!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:elder:늙은 탈꾼 달막 할매",
+        "role_type": "npc",
+        "text": "도깨비도 구경값은 내고 가야지.",
+        "emotion": "humorous"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "횃불이 흔들려 놓쳤어. 판 가운데를 잡고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "구경꾼이 다치면 판이 깨진다. 다시.",
+         "eosa": "사람들을 물리고 다시 맞서겠소.",
+         "dosa": "저 광대는 탈이 따로 필요 없구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:scholar:강릉 예방 아전 심 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:강릉 예방 아전 심 씨",
+        "role_type": "npc",
+        "text": "저건 우리 패가 아니다!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+     "action": "choice",
+     "who": "npc:scholar:강릉 예방 아전 심 씨",
+     "text": "놀이가 끝난 뒤 탈을 몰래 낸 일을 어찌 적을지 정한다.",
+     "scene_desc": "돌석이 탈을 벗는다. 땀에 젖은 얼굴이 웃다가 아전을 보고 굳는다.",
+     "choices": [
+      {
+       "id": "repair",
+       "text": "‘고치러 내어 갔다’고 있는 대로 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_m4c_done",
+         "fl_m4c_true"
+        ],
+        "reputation": 55,
+        "note": "있는 대로 적으니 벌할 조목이 없었다. 아전이 붓을 한참 물고 있었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "mine",
+       "text": "할매 대신 자신의 이름을 올린다",
+       "effects": {
+        "flag": [
+         "fl_m4c_done",
+         "fl_m4c_shield"
+        ],
+        "reputation": 60,
+        "note": "벌로 탈 궤 옻칠 값을 물었다. 할매가 감자떡을 한 광주리 들고 왔다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "food_geonryang": 2
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 백성의 놀이를 돌보는 것도 수령의 일이라 하여, 탈 손질 몫을 해마다 내게 한다",
+       "effects": {
+        "flag": [
+         "fl_m4c_done",
+         "fl_m4c_fund"
+        ],
+        "reputation": 80,
+        "note": "이듬해부터 단오 전에 아교와 옻이 내려왔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "let",
+       "text": "적는 일은 아전에게 맡기고 구경꾼 틈에 섞인다",
+       "effects": {
+        "flag": [
+         "fl_m4c_done"
+        ],
+        "reputation": 40,
+        "note": "아전은 결국 아무것도 적지 않았다. 단오 떡은 달았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_04_CITY_GANGREUNGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:scholar:강릉 예방 아전 심 씨",
+       "npc:elder:늙은 탈꾼 달막 할매"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:강릉 예방 아전 심 씨",
+        "role_type": "npc",
+        "text": "궤에서 탈이 나간 건 사실이야. 누구 이름을 적어야 하나.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:늙은 탈꾼 달막 할매",
+        "role_type": "npc",
+        "text": "내 이름 적게. 살 만큼 살았어.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "그해 단오 놀이는 시시딱딱이 한 사람이 빠진 채 열렸다."
+   },
+   "codex": "강릉 단오제의 관노가면극은 말 없이 춤과 몸짓으로만 하는 탈놀이다.",
+   "reward": {
+    "item": "rec_her_int_gangneung_danoje",
+    "knowledge_xp": {
+     "yu": 15,
+     "seon": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

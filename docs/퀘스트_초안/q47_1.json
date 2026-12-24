@@ -1,0 +1,318 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n127",
+   "name": "밤에 우는 책판",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_09",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_09_CITY_ANDONGDAEDOHOBU",
+     "action": "talk",
+     "who": "npc:elder:책판 지키는 겁 많은 김 재직",
+     "text": "안동 읍에서 밤번을 바꿔 줄 사람을 찾는 재직을 만난다.",
+     "scene_desc": "노인이 팥 한 줌을 소매에 넣었다 뺐다 한다.",
+     "dialogue": {
+      "bg": "ND_09_CITY_ANDONGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:책판 지키는 겁 많은 김 재직"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:책판 지키는 겁 많은 김 재직",
+        "role_type": "npc",
+        "text": "장판각에서 밤마다 딱, 딱 소리가 납니더. 도깨비 아이면 뭡니꺼.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:책판 지키는 겁 많은 김 재직",
+        "role_type": "npc",
+        "text": "하회 탈은 턱 없이 두라 캤다매요. 옛것 건드리면 안 되는 거 아시는 분 아입니꺼.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m9b_keep"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:책판 지키는 겁 많은 김 재직",
+        "role_type": "npc",
+        "text": "총각한테 탈 턱을 깎아 보라 캤다는 간 큰 분이시라꼬.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m9b_carve"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:elder:책판 지키는 겁 많은 김 재직",
+        "role_type": "npc",
+        "text": "금줄 다시 치고 제 올렸다매요. 우리 장판각에도 좀 해 주이소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m9b_rite"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:elder:책판 지키는 겁 많은 김 재직",
+        "role_type": "npc",
+        "text": "분이랑 같이 정하게 했다매요. 나도 혼자 정하기 싫심더.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m9b_pair"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함께 밤을 지켜 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "밤번 삯은 서원에서 냅니까?",
+         "eosa": "책판에 탈이 나면 안 되니 확인합시다.",
+         "dosa": "도깨비도 글 읽으러 온 게지요."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_SEOWON_ANDONGDOSANSEOWON",
+     "action": "deliver",
+     "who": "npc:elder:책판 지키는 겁 많은 김 재직",
+     "text": "어두운 마당을 밝힐 홰를 마련한다.",
+     "scene_desc": "전교당 마루 밑까지 캄캄하다.",
+     "item": "item_torch",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "홰를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "오래 타는 것으로 골랐습니다.",
+         "eosa": "판각에서 멀리 세우겠소.",
+         "dosa": "도깨비 눈 부시라고 밝은 걸 가져왔소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:책판 지키는 겁 많은 김 재직",
+        "role_type": "npc",
+        "text": "아이고, 살 것 같네.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_09_SEOWON_ANDONGDOSANSEOWON",
+      "cast": [
+       "hero",
+       "npc:elder:책판 지키는 겁 많은 김 재직"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:책판 지키는 겁 많은 김 재직",
+        "role_type": "npc",
+        "text": "불은 마당에만 두고 판각 가까이는 안 됩니데이. 홰 세 자루.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_SEOWON_ANDONGDOSANSEOWON",
+     "action": "battle",
+     "who": "enemy:en_dokkaebi_small",
+     "text": "책판 둘레에서 장난치는 것들을 몰아낸다.",
+     "scene_desc": "자정 무렵 판가 위에서 작은 그림자들이 책판을 두드리며 논다.",
+     "waves": [
+      [
+       "en_dokkaebi_small",
+       "en_dokkaebi_small"
+      ],
+      [
+       "en_dokkaebi_small",
+       "en_dalgyal_gwisin"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:elder:책판 지키는 겁 많은 김 재직",
+        "role_type": "npc",
+        "text": "책판 놓그라! 그거 몇십 년 새긴 긴데!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:elder:책판 지키는 겁 많은 김 재직",
+        "role_type": "npc",
+        "text": "갔네… 한 놈은 글자 하나 외우고 가더만.",
+        "emotion": "humorous"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "판가 사이가 좁았어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "홰가 너무 멀었소. 다시.",
+         "eosa": "판부터 지키고 다시.",
+         "dosa": "놀아 달라는 걸 몰랐구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_SEOWON_ANDONGDOSANSEOWON",
+     "action": "choice",
+     "who": "npc:elder:책판 지키는 겁 많은 김 재직",
+     "text": "책판 지키는 밤번을 앞으로 어찌할지 정한다.",
+     "scene_desc": "새벽빛에 판목이 줄지어 마른 빛을 낸다.",
+     "choices": [
+      {
+       "id": "pair",
+       "text": "유생들이 둘씩 돌아가며 함께 지키게 한다",
+       "effects": {
+        "flag": [
+         "fl_q47a_done",
+         "fl_q47a_pair"
+        ],
+        "reputation": 95,
+        "note": "첫 당번 둘은 밤새 글을 외웠다. 도깨비는 지루해서 안 왔다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "rite",
+       "text": "그믐마다 마당에 메밀묵을 놓아 장난꾼을 달랜다",
+       "effects": {
+        "flag": [
+         "fl_q47a_done",
+         "fl_q47a_muk"
+        ],
+        "reputation": 90,
+        "note": "묵은 아침마다 없어졌고 판은 조용했다. 가끔 재직도 먹었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "own",
+       "text": "재직이 겁나는 밤에는 종을 울려 사람을 부르게 한다",
+       "effects": {
+        "flag": [
+         "fl_q47a_done",
+         "fl_q47a_bell"
+        ],
+        "reputation": 90,
+        "note": "첫 종에 마을 사람 열이 뛰어왔다. 고양이였다. 그래도 화내는 이는 없었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 판이 벌어지는 소리와 장난 소리를 가려 듣는 법을 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q47a_done",
+         "fl_q47a_ear"
+        ],
+        "reputation": 115,
+        "note": "날이 마를 때 나는 딱 소리는 겁낼 것이 아니었다. 재직이 그날 처음 푹 잤다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 70
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_09_SEOWON_ANDONGDOSANSEOWON",
+      "cast": [
+       "hero",
+       "npc:elder:책판 지키는 겁 많은 김 재직"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:책판 지키는 겁 많은 김 재직",
+        "role_type": "npc",
+        "text": "내가 이 일 스무 해 했는데, 혼자는 인자 못 하겠심더.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "재직은 밤번을 그만두었고 판각은 한동안 비었다."
+   },
+   "codex": "안동 도산서원은 퇴계 이황을 기리는 서원이다. 서원에서는 책판을 따로 간직해 책을 찍었다.",
+   "reward": {
+    "item": "rec_her_n127",
+    "knowledge_xp": {
+     "yu": 35,
+     "sa": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,376 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n367",
+   "name": "동헌 마루의 잠",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "req_flag": "fl_m14a_done"
+   },
+   "stages": [
+    {
+     "node": "ND_14_TOWN_NYEONGWON",
+     "action": "talk",
+     "who": "npc:soldier:강계 젊은 포수",
+     "text": "녕원 장에서 쫓기듯 두리번거리는 젊은 포수를 만난다.",
+     "scene_desc": "청년의 총집이 비어 있다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_NYEONGWON",
+      "cast": [
+       "hero",
+       "npc:soldier:강계 젊은 포수"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:강계 젊은 포수",
+        "role_type": "npc",
+        "text": "범 가죽을 빼돌렸다고 고발당했디. 내가 잡긴 했는데 가죽은 구경도 못 했소.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:강계 젊은 포수",
+        "role_type": "npc",
+        "text": "곳간지기가 거저 일하는 곳간에서 가죽이 사라졌다디.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m14a_repay"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:강계 젊은 포수",
+        "role_type": "npc",
+        "text": "곳간 물건을 다시 셌는데 그때는 가죽이 있었소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m14a_law"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:강계 젊은 포수",
+        "role_type": "npc",
+        "text": "당신이 통마다 표 달게 했잖소. 그 법대로면 가죽에도 표가 있어야디.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m14a_check"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:soldier:강계 젊은 포수",
+        "role_type": "npc",
+        "text": "포수계가 약값 빌려준 그 뒤로 사냥 몫을 다 적어 두오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m14a_share"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "동헌에 함께 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "가죽 값이 얼마길래.",
+         "eosa": "죄 없는 이를 벌할 수 없소.",
+         "dosa": "도망 다니는 낯이 제일 수상해 보이오."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_GANGGYE",
+     "action": "talk",
+     "who": "npc:official:강계 부사",
+     "text": "강계 동헌에서 송사를 맡은 부사를 만난다.",
+     "scene_desc": "마루 끝에서 부사가 졸다 깬다. 송사가 사흘째다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_GANGGYE",
+      "cast": [
+       "hero",
+       "npc:official:강계 부사",
+       "npc:soldier:강계 젊은 포수"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:강계 부사",
+        "role_type": "npc",
+        "text": "고발한 이는 가죽 장수요. 포수가 판 것을 봤다 하오. 증좌는 그의 말뿐.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:강계 젊은 포수",
+        "role_type": "npc",
+        "text": "나는 그날 산에 있었소. 혼자.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "증좌를 하나씩 따져 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "가죽 장수의 매매 장부를 봅시다.",
+         "eosa": "말 하나로 죄를 정할 수 없소.",
+         "dosa": "범에게 물어볼 수도 없고."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_GANGGYE",
+     "action": "deliver",
+     "who": "npc:official:강계 부사",
+     "text": "추운 동헌에서 송사를 이을 숯을 마련한다.",
+     "scene_desc": "부사의 붓끝이 얼었다.",
+     "item": "mat_charcoal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "좋은 숯으로 샀소.",
+         "eosa": "졸지 않고 들어 주시오.",
+         "dosa": "법도 손이 녹아야 쓰지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:official:강계 부사",
+        "role_type": "npc",
+        "text": "허, 따뜻하군. 이어 보자.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_TOWN_GANGGYE",
+      "cast": [
+       "hero",
+       "npc:official:강계 부사"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:강계 부사",
+        "role_type": "npc",
+        "text": "숯 두 섬이면 끝까지 듣갔소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_GANGGYE",
+     "action": "minigame",
+     "who": "npc:official:강계 부사",
+     "text": "양쪽 말의 어긋난 데를 짚어 송사를 가린다.",
+     "scene_desc": "가죽 장수가 마루에 선다.",
+     "minigame": "mg_amhaeng_trial",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "하나씩 묻겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "날짜와 값을 맞춰 보겠소.",
+         "eosa": "증좌 없는 말은 덜어 내겠소.",
+         "dosa": "범 가죽 무늬부터 물어봅시다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "장수는 눈 온 날 보았다 했는데, 그날은 눈이 오지 않았다. 장수의 광에서 그 가죽이 나온다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:official:강계 부사",
+        "role_type": "npc",
+        "text": "그 말은 증좌가 되지 않소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_TOWN_GANGGYE",
+      "cast": [
+       "hero",
+       "npc:official:강계 부사"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:강계 부사",
+        "role_type": "npc",
+        "text": "말을 맞춰 보시라. 어디가 어긋나는지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_GANGGYE",
+     "action": "choice",
+     "who": "npc:soldier:강계 젊은 포수",
+     "text": "거짓 고발한 장수와 풀려난 포수의 일을 정한다.",
+     "scene_desc": "장수가 마루 아래 엎드린다.",
+     "choices": [
+      {
+       "id": "law",
+       "text": "법대로 죄를 묻고 가죽은 포수계에 돌려준다",
+       "effects": {
+        "flag": [
+         "fl_q72_done",
+         "fl_q72_law"
+        ],
+        "reputation": 95,
+        "note": "장수는 옥에 갇혔다. 포수는 가죽을 지고 마을로 갔고 아무도 눈을 피하지 않았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "pay",
+       "text": "장수가 가죽을 돌려주고 마을 앞에서 거짓을 말하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q72_done",
+         "fl_q72_confess"
+        ],
+        "reputation": 95,
+        "note": "장수는 장날 한복판에서 세 번 말했다. 포수가 네 번째는 말렸다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "debt",
+       "text": "장수의 빚 사정을 함께 살펴 갚을 길을 열고 죄를 가볍게 청한다",
+       "effects": {
+        "flag": [
+         "fl_q72_done",
+         "fl_q72_mercy"
+        ],
+        "reputation": 90,
+        "note": "장수는 가죽 다루는 솜씨로 포수계 일을 맡아 빚을 갚기로 했다. 포수는 한참 말이 없었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 3〕 잡은 짐승의 가죽마다 표와 값을 적는 장부를 만들어 고을에 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q72_done",
+         "fl_q72_ledger"
+        ],
+        "reputation": 115,
+        "note": "그 겨울부터 가죽에는 표가 달렸다. 장수는 죄를 받고 나와 첫 줄에 제 이름을 적었다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "sang": 70
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_TOWN_GANGGYE",
+      "cast": [
+       "hero",
+       "npc:soldier:강계 젊은 포수",
+       "npc:official:강계 부사"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:강계 젊은 포수",
+        "role_type": "npc",
+        "text": "저 사람도 빚에 몰렸답디다. 그렇다고 나를…",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:강계 부사",
+        "role_type": "npc",
+        "text": "법대로면 거짓 고발한 죄로 되갚게 되오.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "포수는 판결 없이 마을을 떠났다."
+   },
+   "codex": "강계는 서북 국경의 큰 고을로 산이 깊어 포수가 많았다. 동헌에서는 고을의 송사를 맡았다.",
+   "reward": {
+    "item": "rec_her_n367",
+    "knowledge_xp": {
+     "sa": 25,
+     "yu": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

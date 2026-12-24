@@ -1,0 +1,363 @@
+{
+ "events": [
+  {
+   "id": "ev_her_int_jindo_ganggang",
+   "name": "보름달 둥근 줄",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "req_flag": "fl_m8a_2"
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_JINDO",
+     "action": "talk",
+     "who": "npc:farmer:선소리꾼 순임",
+     "text": "보름 저녁, 선소리꾼에게 놀이판의 걱정거리를 듣는다.",
+     "scene_desc": "해가 기울고 아낙들이 머리를 새로 땋는다. 순임의 목이 잔뜩 쉬어 있다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_JINDO",
+      "cast": [
+       "hero",
+       "npc:farmer:선소리꾼 순임"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:선소리꾼 순임",
+        "role_type": "npc",
+        "text": "선소리 할 년이 목이 가 부렀어. 사흘 연습하다가.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:선소리꾼 순임",
+        "role_type": "npc",
+        "text": "굿 끝내고 그 마당에서 돌기로 했응께, 첫 소리는 나직하게 열어야 쓰겄는디.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m8a_a"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:선소리꾼 순임",
+        "role_type": "npc",
+        "text": "갯가 굿 소리에 안 묻히게 뛰어야 쓰겄는디, 목이 이 모양이여.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m8a_b"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "소리를 받아 줄 사람이 있으면 되겠습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "대신 메길 사람을 사면 얼마를 드려야 합니까? 농담이고, 거들 일을 말씀하시지요.",
+         "eosa": "목이 상했으면 쉬어야 하오. 누가 메길 수 있소?",
+         "dosa": "내 목은 멀쩡한데 쓸 데가 없었소. 빌려 가시오."
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:farmer:선소리꾼 순임",
+        "role_type": "npc",
+        "text": "손님이 메겨 봐. 틀리면 열두 마을이 웃어 줄 것잉께.",
+        "emotion": "humorous",
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_JINDO",
+     "action": "battle",
+     "who": "enemy:en_pirate",
+     "text": "달놀이로 집이 빈 틈을 노려 포구로 들어온 해적을 막는다.",
+     "scene_desc": "갯가 쪽에서 낯선 노 젓는 소리. 뛰어온 아이가 숨을 몰아쉰다.",
+     "waves": [
+      [
+       "en_pirate",
+       "en_pirate"
+      ],
+      [
+       "en_pirate_harpoon",
+       "en_pirate_captain"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:farmer:선소리꾼 순임",
+        "role_type": "npc",
+        "text": "손 놓지 말고 빙 둘러! 저놈들 눈에는 백 명으로 보여야 써.",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_pirate",
+        "role_type": "boss",
+        "text": "불이 저리 많은디 군사가 없을 리 없제… 배 돌려라!",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "갯바위 뒤를 내줬어. 횃불을 늘리고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "포구 창고부터 지켜야겠군. 횃불 값은 아끼지 말고 다시.",
+         "eosa": "뒷길이 비었소. 사람을 나눠 세우고 다시 맞서겠소.",
+         "dosa": "저쪽은 노 젓느라 팔이 풀렸을 텐데 내가 먼저 풀렸네. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_JINDO",
+      "cast": [
+       "hero",
+       "enemy:en_pirate",
+       "npc:farmer:선소리꾼 순임"
+      ],
+      "lines": [
+       {
+        "who": "enemy:en_pirate",
+        "role_type": "boss",
+        "text": "여자들만 모여 노래하는 밤이라더니 참말이구먼.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:선소리꾼 순임",
+        "role_type": "npc",
+        "text": "여자들만? 손에 쥔 게 빨랫방망이여, 이놈아.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_JINDO",
+     "action": "minigame",
+     "who": "npc:farmer:선소리꾼 순임",
+     "text": "놀이판 한가운데에서 선소리를 메기며 장단을 이끈다.",
+     "scene_desc": "손에 손을 잡은 둥근 줄이 천천히 돌기 시작한다. 만석이 북채를 든다.",
+     "minigame": "mg_jeonggan",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장단을 따라가다 놓치면 북소리를 더 크게 주게.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "박자 셈은 자신 있습니다. 숨 셈은 모르겠고요.",
+         "eosa": "앞장선 이상 끝까지 메기겠소.",
+         "dosa": "달님, 가사를 까먹거든 구름 뒤로 잠깐 숨어 주시오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:farmer:선소리꾼 순임",
+        "role_type": "npc",
+        "text": "옳다! 발이 땅에 안 붙는다. 더 몰아!",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:선소리꾼 순임",
+        "role_type": "npc",
+        "text": "줄이 엉켰다! 다들 웃지 말고 손 다시 잡어.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_JINDO",
+      "cast": [
+       "hero",
+       "npc:traveler:고수 만석"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:고수 만석",
+        "role_type": "npc",
+        "text": "내가 북으로 받칠 팅께, 느리게 열고 차차 몰아가시오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_JINDO",
+     "action": "choice",
+     "who": "npc:fisher:갯골댁",
+     "text": "줄 밖에 선 갯골댁을 어떻게 맞을지 정한다.",
+     "scene_desc": "달이 머리 위에 왔다. 흰 수건을 벗은 아낙이 마당 끝에 서 있다.",
+     "choices": [
+      {
+       "id": "hand",
+       "text": "말없이 다가가 손을 내민다",
+       "effects": {
+        "flag": [
+         "fl_m8a_done",
+         "fl_m8a_hand"
+        ],
+        "reputation": 60,
+        "note": "갯골댁은 두 바퀴째에 울고 세 바퀴째에 뛰었다. 아무도 묻지 않았다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "seon": 40
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "song",
+       "text": "그 서방 이름을 넣은 소리 한 마디를 메긴다",
+       "effects": {
+        "flag": [
+         "fl_m8a_done",
+         "fl_m8a_song"
+        ],
+        "reputation": 70,
+        "note": "여럿이 그 이름을 받아 불렀다. 갯골댁이 줄 안으로 걸어 들어왔다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "ye": 40
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "flag": "fl_m8a_a"
+         },
+         {
+          "knowledge": {
+           "ye": 2
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "sit",
+       "text": "줄에서 빠져나와 갯골댁 곁에 앉아 같이 구경한다",
+       "effects": {
+        "flag": [
+         "fl_m8a_done",
+         "fl_m8a_sit"
+        ],
+        "reputation": 55,
+        "note": "달이 기울도록 둘이 떡을 나눠 먹었다. 갯골댁이 먼저 서방 흉을 보았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "call",
+       "text": "아낙들에게 저이를 가운데 세우고 돌아 달라고 청한다",
+       "effects": {
+        "flag": [
+         "fl_m8a_done",
+         "fl_m8a_center"
+        ],
+        "reputation": 55,
+        "note": "둥근 줄이 갯골댁을 가운데 두고 느리게 돌았다. 순임의 쉰 목이 끝까지 따라왔다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_rice_mal": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_TOWN_JINDO",
+      "cast": [
+       "hero",
+       "npc:fisher:갯골댁",
+       "npc:farmer:선소리꾼 순임"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:갯골댁",
+        "role_type": "npc",
+        "text": "굿하고 나니 속이 텅 비어서… 구경만 할라요.",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_m8a_a"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:갯골댁",
+        "role_type": "npc",
+        "text": "갯가에서 보내고 오는 길이오. 여기 불이 환해서 발이 절로 왔네.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m8a_b"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:선소리꾼 순임",
+        "role_type": "npc",
+        "text": "어쩔 거여, 오늘 선소리 임자.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "순임은 쉰 목으로 판을 열었고, 갯골댁은 끝내 나오지 않았다."
+   },
+   "codex": "강강술래는 여럿이 손을 잡고 둥글게 돌며 부르는 남해안의 놀이다. 왜적을 속이려 시작했다는 이야기가 전한다.",
+   "reward": {
+    "item": "rec_her_int_jindo_ganggang",
+    "knowledge_xp": {
+     "ye": 20,
+     "seon": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

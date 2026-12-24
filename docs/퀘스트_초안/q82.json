@@ -1,0 +1,322 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n419",
+   "name": "할마이의 푸른 밥그릇",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_BURYEONG",
+     "action": "talk",
+     "who": "npc:fisher:소금막 며느리 솔개댁",
+     "text": "부령 읍에서 사발을 사러 온 며느리를 만난다.",
+     "scene_desc": "며느리가 질그릇 전 앞에서 한참 망설인다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_BURYEONG",
+      "cast": [
+       "hero",
+       "npc:fisher:소금막 며느리 솔개댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:소금막 며느리 솔개댁",
+        "role_type": "npc",
+        "text": "시어마이 사발에 이가 나가 입술을 베셨꼬마. 새로 사려니 지붕도 새서 돈 들 데가 많소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:소금막 며느리 솔개댁",
+        "role_type": "npc",
+        "text": "헌데 새 그릇에는 숟가락도 안 대시니.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:소금막 며느리 솔개댁",
+        "role_type": "npc",
+        "text": "고갯마루에서 직접 바꾸게 한 분이라지비? 금녀 아주망이 소금이 제값을 받꼬마.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m16a_meet"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:소금막 며느리 솔개댁",
+        "role_type": "npc",
+        "text": "거간은 짐삯만 받게 한 분이라지비? 금녀 아주망이가 그 얘기를 합데.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m16a_porter"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:fisher:소금막 며느리 솔개댁",
+        "role_type": "npc",
+        "text": "나무쪽을 쪼개 갖게 한 분이라지비? 우리 소금막도 그리 하꼬마.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m16a_tally"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:fisher:소금막 며느리 솔개댁",
+        "role_type": "npc",
+        "text": "그 거간을 관에 넘긴 분이라지비? 그 뒤로 고갯길이 조용하꼬마.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m16a_law"
+        },
+        "line_id": "ln_06"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "집에 함께 가 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "지금 그릇이 귀한 것인가 봅니다.",
+         "eosa": "어른 밥상 일은 가볍지 않소.",
+         "dosa": "그릇이 사람을 가리는구려."
+        },
+        "line_id": "ln_07"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+     "action": "talk",
+     "who": "npc:merchant:서울서 온 그릇 거간",
+     "text": "청진포 집에서 사발을 두고 흥정하는 거간을 만난다.",
+     "scene_desc": "할마이가 푸른 사발을 두 손으로 감싸고 있다. 거간이 엽전 꾸러미를 흔든다.",
+     "dialogue": {
+      "bg": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+      "cast": [
+       "hero",
+       "npc:merchant:서울서 온 그릇 거간",
+       "npc:granny:푸른 사발 할마이"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:서울서 온 그릇 거간",
+        "role_type": "npc",
+        "text": "옛 가마터에서 난 청자요. 쌀 열 섬 값을 쳐 주겠소.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:granny:푸른 사발 할마이",
+        "role_type": "npc",
+        "text": "이 사발에 영감 밥도 담고 아들 밥도 담았다. 섬이 다 무시기요.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "거간이 사발을 받아 보려다 손이 엇갈리고, 사발이 갯물 웅덩이로 풍덩 빠진다.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+     "action": "minigame",
+     "who": "npc:fisher:소금막 며느리 솔개댁",
+     "text": "차오르는 갯물에서 사발을 건진다.",
+     "scene_desc": "밀물이 들어온다. 사발 테두리가 물속에서 희미하게 푸르다.",
+     "minigame": "mg_salvage",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "살살 건지겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "금 하나 안 가게 건지겠소.",
+         "eosa": "서두르지 않겠소.",
+         "dosa": "사발아, 헤엄은 그만."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "사발이 온전히 올라온다. 할마이가 치맛자락으로 닦는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:granny:푸른 사발 할마이",
+        "role_type": "npc",
+        "text": "에구, 놓쳤다. 다시.",
+        "emotion": "sad"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+      "cast": [
+       "hero",
+       "npc:fisher:소금막 며느리 솔개댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:소금막 며느리 솔개댁",
+        "role_type": "npc",
+        "text": "갈고리로는 깨지꼬마. 살살.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+     "action": "choice",
+     "who": "npc:granny:푸른 사발 할마이",
+     "text": "사발을 어찌할지 정한다.",
+     "scene_desc": "거간이 꾸러미를 아직 들고 있다.",
+     "choices": [
+      {
+       "id": "keep",
+       "text": "사발은 할마이 밥상에 그대로 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q82_done",
+         "fl_q82_keep"
+        ],
+        "reputation": 65,
+        "note": "거간이 빈손으로 갔다. 저녁 밥이 푸른 사발에 소복했다. 지붕은 봄에 억새를 베어 잇기로 했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "sell",
+       "text": "할마이가 손수 값을 정하면 팔아 지붕을 잇게 한다",
+       "effects": {
+        "flag": [
+         "fl_q82_done",
+         "fl_q82_sell"
+        ],
+        "reputation": 65,
+        "note": "할마이는 열다섯 섬을 불렀다. 거간이 한참 끙끙대다 냈다. 할마이는 그날 밥을 천천히 먹었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "patch",
+       "text": "팔지 말고 소금막 일을 거들어 지붕값을 모으게 한다",
+       "effects": {
+        "flag": [
+         "fl_q82_done",
+         "fl_q82_work"
+        ],
+        "reputation": 60,
+        "note": "며느리와 함께 소금 석 가마를 구웠다. 지붕은 반만 이었고 사발은 그대로였다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 2〕 가마터 사발이 어떤 것인지 일러 주어 헐값에 넘기지 않게 한다",
+       "effects": {
+        "flag": [
+         "fl_q82_done",
+         "fl_q82_know"
+        ],
+        "reputation": 90,
+        "note": "할마이는 팔지 않았다. 대신 손자에게 그릇 굽 보는 법을 일러 두었다. 지붕은 며느리가 소금막 품을 팔아 잇기로 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 60
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_CITY_BURYEONGDOHOBUCHEONGJINPO",
+      "cast": [
+       "hero",
+       "npc:granny:푸른 사발 할마이"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:푸른 사발 할마이",
+        "role_type": "npc",
+        "text": "며늘아, 네 생각은 어떠냐. 지붕이 새는 건 나도 안다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "사발은 갯물에 잠겼고 할마이는 그날 밥을 걸렀다."
+   },
+   "codex": "부령 일대의 옛 가마터에서 푸른 사발이 났다고 전한다.",
+   "reward": {
+    "item": "spr_her_n419",
+    "knowledge_xp": {
+     "sa": 25,
+     "sang": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

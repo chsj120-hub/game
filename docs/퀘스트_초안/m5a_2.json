@@ -1,0 +1,320 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n173",
+   "name": "바위는 두 말을 한다",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_05",
+    "req_flag": "fl_m5a_1"
+   },
+   "stages": [
+    {
+     "node": "ND_05_STATION_DANSEONGYEOKCHAMJUKRYEONGYEOK",
+     "action": "talk",
+     "who": "npc:scholar:글씨 임자 후손 황 생원",
+     "text": "구담봉 아래에서 사공과 후손의 다툼을 듣는다.",
+     "scene_desc": "거북 무늬 절벽이 물에 비친다. 도포 차림이 바위를 등지고 팔을 벌렸다.",
+     "dialogue": {
+      "bg": "ND_05_STATION_DANSEONGYEOKCHAMJUKRYEONGYEOK",
+      "cast": [
+       "hero",
+       "npc:scholar:글씨 임자 후손 황 생원",
+       "npc:fisher:단양 뱃사공 오 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:글씨 임자 후손 황 생원",
+        "role_type": "npc",
+        "text": "고조부께서 이 봉우리에 시를 남기셨소. 밧줄에 쓸려 획이 뭉개지는 걸 두고 보란 말이오?",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:단양 뱃사공 오 영감",
+        "role_type": "npc",
+        "text": "시가 밥을 주남유? 저 여울에서 셋이 빠졌슈.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "우선 글씨를 온전히 떠서 읽어 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "다투는 품이 하루면 뜨고도 남습니다. 읽고 흥정합시다.",
+         "eosa": "읽지 않은 글을 두고 옳고 그름을 가릴 수 없소.",
+         "dosa": "바위는 아까부터 말하고 싶어 입을 벌리고 있소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_STATION_DANSEONGYEOKCHAMJUKRYEONGYEOK",
+     "action": "battle",
+     "who": "enemy:en_salt_smuggler",
+     "text": "다투는 사이 매어 둔 짐배를 노린 강도 패를 막는다.",
+     "scene_desc": "하류에서 거룻배 둘이 소리 없이 올라온다.",
+     "waves": [
+      [
+       "en_salt_smuggler",
+       "en_reed_waterghost"
+      ],
+      [
+       "en_bandit",
+       "en_salt_smuggler"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:fisher:단양 뱃사공 오 영감",
+        "role_type": "npc",
+        "text": "저짝은 여울을 몰러! 물살 센 데로 몰어유!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:scholar:글씨 임자 후손 황 생원",
+        "role_type": "npc",
+        "text": "…그 삿대질, 시보다 낫소.",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "물가에서 발이 빠졌어. 바위 턱을 딛고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "짐배부터 묶어야 손해가 없지. 다시.",
+         "eosa": "생원부터 물리고 다시 맞서겠소.",
+         "dosa": "거북 등에 올라타면 좀 낫겠소. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_05_STATION_DANSEONGYEOKCHAMJUKRYEONGYEOK",
+      "cast": [
+       "hero",
+       "enemy:en_salt_smuggler"
+      ],
+      "lines": [
+       {
+        "who": "enemy:en_salt_smuggler",
+        "role_type": "boss",
+        "text": "양반하고 사공이 싸워 주니 고맙구먼.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_STATION_DANSEONGYEOKCHAMJUKRYEONGYEOK",
+     "action": "minigame",
+     "who": "npc:scholar:글씨 임자 후손 황 생원",
+     "text": "이끼 낀 획을 종이에 떠서 두 줄을 읽어 낸다.",
+     "scene_desc": "생원이 도포 소매를 걷고 먹솜을 든다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "획이 상하지 않게 살살 두드리겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 장에 끝냅시다. 바위도 닳는 물건입니다.",
+         "eosa": "있는 대로 뜨겠소. 보태지 않겠소.",
+         "dosa": "바위야, 긁는 게 아니라 긁어 주는 거다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:scholar:글씨 임자 후손 황 생원",
+        "role_type": "npc",
+        "text": "‘산은 옛 산이요’… 그 밑에 ‘거북 머리에서 배를 매라’? 고조부께서 뱃길 걱정을 하셨구려.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:단양 뱃사공 오 영감",
+        "role_type": "npc",
+        "text": "물방울이 튀었슈. 다시 떠유.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_05_STATION_DANSEONGYEOKCHAMJUKRYEONGYEOK",
+      "cast": [
+       "hero",
+       "npc:scholar:글씨 임자 후손 황 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:글씨 임자 후손 황 생원",
+        "role_type": "npc",
+        "text": "고조부 글씨를 내 손으로 두드리게 될 줄이야.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_STATION_DANSEONGYEOKCHAMJUKRYEONGYEOK",
+     "action": "choice",
+     "who": "npc:scholar:글씨 임자 후손 황 생원",
+     "text": "시와 뱃길 표시가 한 바위에 있음을 알고 방법을 정한다.",
+     "scene_desc": "종이 두 장이 돌 위에서 마른다. 생원이 오래 말이 없다.",
+     "choices": [
+      {
+       "id": "post",
+       "text": "글씨 아래에 말뚝을 따로 박아 밧줄을 매게 한다",
+       "effects": {
+        "flag": [
+         "fl_m5a_done",
+         "fl_m5a_post"
+        ],
+        "reputation": 55,
+        "note": "말뚝 값은 생원이 냈다. 사공들은 그 말뚝을 ‘생원 말뚝’이라 불렀다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       }
+      },
+      {
+       "id": "teach",
+       "text": "생원이 뱃사람 아이들에게 그 글을 가르치게 한다",
+       "effects": {
+        "flag": [
+         "fl_m5a_done",
+         "fl_m5a_teach"
+        ],
+        "reputation": 55,
+        "note": "여름내 강가에서 글 읽는 소리가 났다. 첫 글자는 ‘배’였다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "yu": 40
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 2〕 탁본과 뱃노래를 함께 적어 고을 기록에 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_m5a_done",
+         "fl_m5a_record"
+        ],
+        "reputation": 65,
+        "note": "읍지 귀퉁이에 사공의 이름이 양반의 이름 곁에 적혔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 50
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "own",
+       "text": "둘이 알아서 정하도록 종이를 한 장씩 나눠 주고 물러난다",
+       "effects": {
+        "flag": [
+         "fl_m5a_done",
+         "fl_m5a_self"
+        ],
+        "reputation": 40,
+        "note": "저녁 강에서 두 사람이 탁주를 나눠 마시는 것이 보였다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "food_rice_mal": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_05_STATION_DANSEONGYEOKCHAMJUKRYEONGYEOK",
+      "cast": [
+       "hero",
+       "npc:scholar:글씨 임자 후손 황 생원",
+       "npc:fisher:단양 뱃사공 오 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:글씨 임자 후손 황 생원",
+        "role_type": "npc",
+        "text": "밧줄을 매라 쓰신 분이 조상인데, 내가 매지 말라 했소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:단양 뱃사공 오 영감",
+        "role_type": "npc",
+        "text": "시는 참 좋던디유. 뭔 소린지는 몰러도.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "밧줄에 쓸려 글씨 한 줄이 사라졌다."
+   },
+   "codex": "구담봉은 바위 모양이 거북을 닮았다 하여 붙은 이름이다. 옛사람들은 명승의 바위에 글씨를 새기곤 했다.",
+   "reward": {
+    "item": "rec_her_n173",
+    "knowledge_xp": {
+     "yu": 25,
+     "sa": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,275 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n004",
+   "name": "세 부처 앞의 셈",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "req_flag": "fl_m17d_2"
+   },
+   "stages": [
+    {
+     "node": "ND_17_TEMPLE_JONJAAM",
+     "action": "talk",
+     "who": "npc:monk:존자암 늙은 스님 무착",
+     "text": "삼존석불이 선 바위 아래 굴에서 숨어 사는 사람들을 만난다.",
+     "scene_desc": "이끼 낀 부처 셋 아래로 연기가 샌다. 아이 셋이 좁쌀 죽을 핥는다.",
+     "dialogue": {
+      "bg": "ND_17_TEMPLE_JONJAAM",
+      "cast": [
+       "hero",
+       "npc:farmer:화전 일구는 고 서방",
+       "npc:monk:존자암 늙은 스님 무착",
+       "npc:farmer:말몰이 아이 돌마"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:화전 일구는 고 서방",
+        "role_type": "npc",
+        "text": "저거 우리 좁쌀이우다…",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "굴의 가장이 엎드려 고개를 들지 못한다. 솥은 거의 비었다.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:monk:존자암 늙은 스님 무착",
+        "role_type": "npc",
+        "text": "직접 보러 왔으니 더 말할 것 없구먼.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_m17d_see"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:화전 일구는 고 서방",
+        "role_type": "npc",
+        "text": "보고 정허젠 했주. 봤수다.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m17d_ask"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:farmer:말몰이 아이 돌마",
+        "role_type": "npc",
+        "text": "공양이라 해 준 말, 잊지 않았수다.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_m17d_alms"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "벌할 일인지 도울 일인지 함께 정합시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 섬을 어떻게 셈할지 다 같이 놓아 봅시다.",
+         "eosa": "숨어 사는 까닭부터 듣겠소.",
+         "dosa": "부처님 셋이 증인이시니 거짓 셈은 못 하겠소."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TEMPLE_JONJAAM",
+     "action": "minigame",
+     "who": "npc:monk:존자암 늙은 스님 무착",
+     "text": "절과 마을과 굴, 세 쪽의 도리를 견주어 말을 고른다.",
+     "scene_desc": "노승이 돌 셋을 늘어놓는다.",
+     "minigame": "mg_three_teachings",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "세 말을 차례로 헤아려 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "세 쪽 다 손해를 덜 보는 길이 있겠지요.",
+         "eosa": "어느 쪽에도 치우치지 않겠소.",
+         "dosa": "돌 세 개에 세상 이치가 다 들었구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:farmer:화전 일구는 고 서방",
+        "role_type": "npc",
+        "text": "그 말이면 우리 집사람도 알아듣겠수다.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:존자암 늙은 스님 무착",
+        "role_type": "npc",
+        "text": "한쪽 돌이 비었네. 다시 생각하게.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TEMPLE_JONJAAM",
+      "cast": [
+       "hero",
+       "npc:monk:존자암 늙은 스님 무착"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:존자암 늙은 스님 무착",
+        "role_type": "npc",
+        "text": "절의 말, 마을의 말, 배고픈 이의 말. 어느 하나만 들으면 탈이 나네.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TEMPLE_JONJAAM",
+     "action": "choice",
+     "who": "npc:farmer:화전 일구는 고 서방",
+     "text": "좁쌀과 굴 사람들의 앞날을 정한다.",
+     "scene_desc": "안개가 걷힌다. 고 서방이 솥을 들여다본다.",
+     "choices": [
+      {
+       "id": "share",
+       "text": "남은 좁쌀은 굴에 두고, 봄에 함께 밭을 일구게 한다",
+       "effects": {
+        "flag": [
+         "fl_m17d_done",
+         "fl_m17d_field"
+        ],
+        "reputation": 80,
+        "note": "굴의 가장이 따비를 들었다. 가을에 여섯 집이 시주를 올렸다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "temple",
+       "text": "절의 일손으로 들여 죽을 먹이고 값을 갚게 한다",
+       "effects": {
+        "flag": [
+         "fl_m17d_done",
+         "fl_m17d_work"
+        ],
+        "reputation": 65,
+        "note": "암자 지붕이 새로 덮였다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 3〕 산의 약초를 캐 다섯 집에 갚을 길을 짜 준다",
+       "effects": {
+        "flag": [
+         "fl_m17d_done",
+         "fl_m17d_herb"
+        ],
+        "reputation": 85,
+        "note": "이태 뒤 다섯 집은 한 섬을 다 돌려받고도 남았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sang": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "home",
+       "text": "관에 알려 호적을 되찾고 돌아갈 집을 마련하게 한다",
+       "effects": {
+        "flag": [
+         "fl_m17d_done",
+         "fl_m17d_register"
+        ],
+        "reputation": 60,
+        "note": "밀린 세는 흉년이라 덜어 주었다. 절반만이었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_TEMPLE_JONJAAM",
+      "cast": [
+       "hero",
+       "npc:farmer:화전 일구는 고 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:화전 일구는 고 서방",
+        "role_type": "npc",
+        "text": "우리도 배고픈 집이우다. 그래도 이 아이들은…",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "굴은 비었고 사람들은 더 깊은 산으로 갔다."
+   },
+   "codex": "영실 일대의 바위와 절터에는 부처와 나한에 얽힌 이야기가 전한다.",
+   "reward": {
+    "item": "eq_her_n004",
+    "knowledge_xp": {
+     "bul": 30
+    }
+   }
+  }
+ ],
+ "notes": []
+}

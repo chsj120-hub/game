@@ -1,0 +1,343 @@
+{
+ "events": [
+  {
+   "id": "ev_her_065",
+   "name": "지게 진 시객",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_08_STATION_CHEONGAMYEOK",
+     "action": "talk",
+     "who": "npc:farmer:시 짓고 싶은 나무꾼 억수",
+     "text": "청암역에서 혼자 중얼대는 나무꾼을 만난다.",
+     "scene_desc": "사내가 지게를 받쳐 놓고 손가락을 꼽는다.",
+     "dialogue": {
+      "bg": "ND_08_STATION_CHEONGAMYEOK",
+      "cast": [
+       "hero",
+       "npc:farmer:시 짓고 싶은 나무꾼 억수"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:시 짓고 싶은 나무꾼 억수",
+        "role_type": "npc",
+        "text": "달, 달, 밝은 달… 쌍계루 시회에 낄라는디 석 달째 첫 줄이여.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:시 짓고 싶은 나무꾼 억수",
+        "role_type": "npc",
+        "text": "나무하다 보면 말이 막 떠오르는디, 적을 줄을 몰라서 다 흘러 부러.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "제가 받아 적어 드리겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "시회에 드는 회비가 있습니까?",
+         "eosa": "누구나 뜻을 말할 수는 있어야 하오.",
+         "dosa": "흘린 시는 개울이 다 주워 갔겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TEMPLE_JANGSEONGBAEKYANGSA",
+     "action": "talk",
+     "who": "npc:scholar:시회 좌장 서봉 선생",
+     "text": "백양사 쌍계루 아래에서 시회 좌장을 만난다.",
+     "scene_desc": "두 물이 만나는 못에 누각이 거꾸로 비친다. 갓 쓴 이들이 붓을 고른다.",
+     "dialogue": {
+      "bg": "ND_08_TEMPLE_JANGSEONGBAEKYANGSA",
+      "cast": [
+       "hero",
+       "npc:scholar:시회 좌장 서봉 선생",
+       "npc:farmer:시 짓고 싶은 나무꾼 억수"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:시회 좌장 서봉 선생",
+        "role_type": "npc",
+        "text": "시회는 글을 아는 이의 자리요. 나무꾼을 막자는 것이 아니라, 운을 맞출 줄 알아야 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:시 짓고 싶은 나무꾼 억수",
+        "role_type": "npc",
+        "text": "운이 뭐여. 재수 말이여?",
+        "emotion": "surprised",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "운 맞추는 법을 함께 익혀 오겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "자리 값을 치르면 들여 주시겠습니까?",
+         "eosa": "문턱은 법도이지 벽이 되어서는 아니 되오.",
+         "dosa": "재수라면 오늘 넘치는 모양이오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TEMPLE_JANGSEONGBAEKYANGSA",
+     "action": "deliver",
+     "who": "npc:scholar:시회 좌장 서봉 선생",
+     "text": "시회 손님의 손을 녹일 숯을 마련해 자리를 얻는다.",
+     "scene_desc": "골바람에 벼루의 먹물이 얼어붙는다.",
+     "item": "mat_charcoal",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "말석 값치고는 비쌉니다.",
+         "eosa": "약조하신 자리를 청하오.",
+         "dosa": "시보다 화로가 먼저 뜨겁구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:시 짓고 싶은 나무꾼 억수",
+        "role_type": "npc",
+        "text": "숯은 내가 져 올랐구먼. 숯 지는 건 일등이여.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TEMPLE_JANGSEONGBAEKYANGSA",
+      "cast": [
+       "hero",
+       "npc:scholar:시회 좌장 서봉 선생"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:시회 좌장 서봉 선생",
+        "role_type": "npc",
+        "text": "화로가 꺼졌소. 숯 석 섬을 대는 이가 있다면 말석 하나는 내지요.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TEMPLE_JANGSEONGBAEKYANGSA",
+     "action": "minigame",
+     "who": "npc:farmer:시 짓고 싶은 나무꾼 억수",
+     "text": "억수의 말에 맞는 글귀를 골라 짝을 지어 준다.",
+     "scene_desc": "억수가 본 것을 말하면 옆에서 글귀를 댄다.",
+     "minigame": "mg_idiom",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어울리는 말을 찾아보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값나가는 말로 골라 드리리다.",
+         "eosa": "뜻이 어긋나지 않게 하겠소.",
+         "dosa": "사돈 만난 물이라, 좋소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "억수의 말이 일곱 글자 두 줄이 된다. 갓 쓴 이 하나가 무심코 따라 읊다가 멈춘다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:시회 좌장 서봉 선생",
+        "role_type": "npc",
+        "text": "뜻이 겉돌았소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TEMPLE_JANGSEONGBAEKYANGSA",
+      "cast": [
+       "hero",
+       "npc:farmer:시 짓고 싶은 나무꾼 억수"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:시 짓고 싶은 나무꾼 억수",
+        "role_type": "npc",
+        "text": "저 물 두 개가 만나는 것이 꼭 장날에 사돈 만난 것 같어.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TEMPLE_JANGSEONGBAEKYANGSA",
+     "action": "choice",
+     "who": "npc:scholar:시회 좌장 서봉 선생",
+     "text": "나무꾼의 시를 시회에서 어찌할지 정한다.",
+     "scene_desc": "좌장이 종이를 들고 한참 말이 없다.",
+     "choices": [
+      {
+       "id": "name",
+       "text": "억수 이름으로 올리고 받아 적은 이를 곁에 밝힌다",
+       "effects": {
+        "flag": [
+         "fl_q42_done",
+         "fl_q42_both"
+        ],
+        "reputation": 95,
+        "note": "두루마리에 ‘나무꾼 억수 말하고 길손이 받아 적다’가 남았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "voice",
+       "text": "적지 말고 억수가 제 말 그대로 읊게 한다",
+       "effects": {
+        "flag": [
+         "fl_q42_done",
+         "fl_q42_sing"
+        ],
+        "reputation": 95,
+        "note": "사투리 시에 웃던 이들이 셋째 줄에서 웃음을 거두었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "learn",
+       "text": "겨울 동안 글을 배우고 내년 봄에 제 손으로 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q42_done",
+         "fl_q42_study"
+        ],
+        "reputation": 90,
+        "note": "억수는 ‘달 월’ 자를 지게 작대기로 눈밭에 썼다. 백 번쯤.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 예부터 백성의 노래를 거두어 정사를 살핀 뜻을 들어 시회의 문을 넓히게 한다",
+       "effects": {
+        "flag": [
+         "fl_q42_done",
+         "fl_q42_gate"
+        ],
+        "reputation": 115,
+        "note": "억수의 시는 그날 두루마리 끝에 올랐다. 다음 시회 방문에는 ‘글 모르는 이는 입으로’라는 줄이 붙었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 70
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_TEMPLE_JANGSEONGBAEKYANGSA",
+      "cast": [
+       "hero",
+       "npc:scholar:시회 좌장 서봉 선생",
+       "npc:farmer:시 짓고 싶은 나무꾼 억수"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:시회 좌장 서봉 선생",
+        "role_type": "npc",
+        "text": "글귀는 빌렸으나 본 것은 이 사람 것이구려.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:시 짓고 싶은 나무꾼 억수",
+        "role_type": "npc",
+        "text": "나는 인제 밑천이 떨어졌어라.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "억수는 누각 아래에서 물만 보고 돌아갔다."
+   },
+   "codex": "장성 백양사 들머리의 쌍계루는 두 골짜기 물이 만나는 곳에 선 누각이다. 여러 선비가 시를 남겼다.",
+   "reward": {
+    "item": "rec_her_065",
+    "knowledge_xp": {
+     "yu": 35,
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

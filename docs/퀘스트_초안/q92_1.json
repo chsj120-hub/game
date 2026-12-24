@@ -1,0 +1,290 @@
+{
+ "events": [
+  {
+   "id": "ev_her_009",
+   "name": "할망 가시는 날",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_17_FORT_HWABUKJIN",
+     "action": "talk",
+     "who": "npc:child_girl:북 메는 아이",
+     "text": "화북진에서 제 몸만 한 북을 멘 아이를 만난다.",
+     "scene_desc": "아이가 열 걸음마다 북을 내려놓는다.",
+     "dialogue": {
+      "bg": "ND_17_FORT_HWABUKJIN",
+      "cast": [
+       "hero",
+       "npc:child_girl:북 메는 아이"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:북 메는 아이",
+        "role_type": "npc",
+        "text": "영등할망 보내는 날인디 북 치는 하르방이 고뿔에 눕었수다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_girl:북 메는 아이",
+        "role_type": "npc",
+        "text": "서당에 판 찍은 거 걸어 준 삼춘 아니우꽈? 우리 오라방이 그걸로 글 배웁주.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17c_school"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_girl:북 메는 아이",
+        "role_type": "npc",
+        "text": "삼성혈에 판 고한 삼춘 아니우꽈?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17c_two"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:child_girl:북 메는 아이",
+        "role_type": "npc",
+        "text": "도령이 섬 이야기 적는 글 쓰게 한 삼춘 아니우꽈?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17c_preface"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "북을 같이 들고 가자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "북 삯은 누가 주느냐?",
+         "eosa": "마을의 큰일이니 거들어야지.",
+         "dosa": "북이 너를 메고 가는구나."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SHRINE_JEJUCHILMEORIDANG",
+     "action": "talk",
+     "who": "npc:shaman:칠머리당 심방",
+     "text": "칠머리당에서 심방을 만난다.",
+     "scene_desc": "바닷바람에 깃발이 눕는다. 잠녀와 뱃사람들이 모여 있다.",
+     "dialogue": {
+      "bg": "ND_17_SHRINE_JEJUCHILMEORIDANG",
+      "cast": [
+       "hero",
+       "npc:shaman:칠머리당 심방"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:칠머리당 심방",
+        "role_type": "npc",
+        "text": "음력 이월에 온 영등할망은 바당에 씨 뿌리고 가신다 전하주. 보내는 장단이 끊기면 안 되어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SHRINE_JEJUCHILMEORIDANG",
+     "action": "minigame",
+     "who": "npc:shaman:칠머리당 심방",
+     "text": "심방의 사설에 맞춰 북 장단을 이어 친다.",
+     "scene_desc": "아이가 북을 붙들고 앉았다.",
+     "minigame": "mg_jeonggan",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장단을 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "박 하나도 거르지 않겠소.",
+         "eosa": "정성껏 치겠소.",
+         "dosa": "북아, 고뿔 옮지 마라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "북소리가 물결 소리에 얹힌다. 잠녀들이 손을 비비며 고개를 숙인다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:shaman:칠머리당 심방",
+        "role_type": "npc",
+        "text": "박이 흩어졌저. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_SHRINE_JEJUCHILMEORIDANG",
+      "cast": [
+       "hero",
+       "npc:shaman:칠머리당 심방"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:칠머리당 심방",
+        "role_type": "npc",
+        "text": "빨라지지 말고, 처지지 말고.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SHRINE_JEJUCHILMEORIDANG",
+     "action": "choice",
+     "who": "npc:shaman:칠머리당 심방",
+     "text": "짚배에 실을 것을 두고 정한다.",
+     "scene_desc": "작은 짚배가 물가에 놓였다. 올해는 실을 것이 적다.",
+     "choices": [
+      {
+       "id": "little",
+       "text": "집집이 한 줌씩 모아 싣게 한다",
+       "effects": {
+        "flag": [
+         "fl_q92_1",
+         "fl_q92_share"
+        ],
+        "reputation": 65,
+        "note": "좁쌀 한 줌, 마른 톳 한 가닥이 쌓였다. 짚배가 묵직하게 떠났다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "child",
+       "text": "아이들이 만든 조개 노리개를 싣게 한다",
+       "effects": {
+        "flag": [
+         "fl_q92_1",
+         "fl_q92_child"
+        ],
+        "reputation": 65,
+        "note": "북 메는 아이가 제일 고운 조개를 내놓고 배가 안 보일 때까지 서 있었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       }
+      },
+      {
+       "id": "keep",
+       "text": "곡식은 아픈 집에 주고 배에는 절만 실어 보내게 한다",
+       "effects": {
+        "flag": [
+         "fl_q92_1",
+         "fl_q92_sick"
+        ],
+        "reputation": 60,
+        "note": "심방이 잠깐 눈을 감았다가 ‘할망도 그게 좋댄 허신다’ 하였다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 2〕 보내는 마음이 곧 제물임을 사설에 한 구절 보태자고 청한다",
+       "effects": {
+        "flag": [
+         "fl_q92_1",
+         "fl_q92_word"
+        ],
+        "reputation": 90,
+        "note": "심방이 그 구절을 제 가락에 얹었다. 잠녀들이 따라 불렀다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 60
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_SHRINE_JEJUCHILMEORIDANG",
+      "cast": [
+       "hero",
+       "npc:shaman:칠머리당 심방"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:칠머리당 심방",
+        "role_type": "npc",
+        "text": "흉어라 다들 빈손인디, 무얼 실어 보낼꼬.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "장단이 끊긴 채 짚배가 물가에 남았다."
+   },
+   "codex": "칠머리당 영등굿은 음력 2월 영등신을 맞고 보내며 바다의 무사함과 풍어를 비는 마을굿이다.",
+   "reward": {
+    "item": "eq_c2_yeongdeung",
+    "knowledge_xp": {
+     "seon": 20,
+     "ye": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,371 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n011",
+   "name": "바위에 남는 이름",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "req_flag": "fl_q99_1"
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_SEOGWIPO",
+     "action": "talk",
+     "who": "npc:elder:한라산 길잡이 병수 하르방",
+     "text": "달포 뒤, 서귀포에서 지팡이를 새로 깎는 병수 하르방을 만난다.",
+     "scene_desc": "하르방의 낯빛이 돌아왔다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_SEOGWIPO",
+      "cast": [
+       "hero",
+       "npc:elder:한라산 길잡이 병수 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:한라산 길잡이 병수 하르방",
+        "role_type": "npc",
+        "text": "달포를 쉬었더니 다리가 돌아왔저. 산방산은 한라산 꼭대기를 뽑아 던진 거랜 전해. 그 물을 먹었으니 뽑힌 자리도 한 번 더 봐사주.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:한라산 길잡이 병수 하르방",
+        "role_type": "npc",
+        "text": "그날 첫 물을 양보헌 할망한티 인사도 허고 왔저.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q99_first"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:한라산 길잡이 병수 하르방",
+        "role_type": "npc",
+        "text": "뚜껑 덮은 돌확에 물이 잘 고인댄.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q99_lid"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:elder:한라산 길잡이 병수 하르방",
+        "role_type": "npc",
+        "text": "자네 등은 편치 않아. 이번엔 내 발로 가크라.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q99_carry"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:elder:한라산 길잡이 병수 하르방",
+        "role_type": "npc",
+        "text": "돌래가 요새 뭐든 백까지 세영 기다려.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q99_wait"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:elder:한라산 길잡이 병수 하르방",
+        "role_type": "npc",
+        "text": "마침 목에서 온 아전이 백록담까지 길잡이를 찾암서.",
+        "emotion": "neutral",
+        "line_id": "ln_06"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "저도 함께 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "길잡이 삯은 먼저 받으시지요.",
+         "eosa": "혼자 오르실 몸은 아니오.",
+         "dosa": "하르방보다 지팡이가 먼저 지치겠소."
+        },
+        "line_id": "ln_07"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_SEOGWIPO",
+     "action": "deliver",
+     "who": "npc:elder:한라산 길잡이 병수 하르방",
+     "text": "산에서 하룻밤을 날 마른 먹을거리를 마련한다.",
+     "scene_desc": "하르방이 짚신을 여러 켤레 엮어 둔다.",
+     "item": "food_geonryang",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "먹을 것을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "넉넉히 셈해 왔소.",
+         "eosa": "탈 없이 다녀옵시다.",
+         "dosa": "짚신보다 먹을 게 먼저요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:한라산 길잡이 병수 하르방",
+        "role_type": "npc",
+        "text": "됐저. 가게.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_SEOGWIPO",
+      "cast": [
+       "hero",
+       "npc:elder:한라산 길잡이 병수 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:한라산 길잡이 병수 하르방",
+        "role_type": "npc",
+        "text": "산 위에선 해가 금방 져. 하룻밤 먹을 거 두 몫은 지어사주.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
+     "action": "talk",
+     "who": "npc:official:목관아 아전 남 씨",
+     "text": "백록담 바위 앞에서 아전이 정을 꺼낸다.",
+     "scene_desc": "못을 둘러싼 바위에 옛 이름들이 빽빽하다. 바람이 차다.",
+     "dialogue": {
+      "bg": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
+      "cast": [
+       "hero",
+       "npc:official:목관아 아전 남 씨",
+       "npc:elder:한라산 길잡이 병수 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:목관아 아전 남 씨",
+        "role_type": "npc",
+        "text": "목사 영감의 이름을 가장 잘 보이는 바위에 새기라는 분부요. 저기 흐릿한 글자는 갈아 내야겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:한라산 길잡이 병수 하르방",
+        "role_type": "npc",
+        "text": "흐려도 누가 올라왔단 자국이우다.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
+     "action": "minigame",
+     "who": "npc:elder:한라산 길잡이 병수 하르방",
+     "text": "바람 치는 바위턱을 건너 흐릿한 글자 앞까지 간다.",
+     "scene_desc": "글자는 못 쪽으로 튀어나온 바위에 있다.",
+     "minigame": "mg_tightrope",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조심히 건너겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 발도 헛디디지 않겠소.",
+         "eosa": "길잡이 말대로 디디겠소.",
+         "dosa": "바람아, 나 먼저 가자."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "글자 앞에 닿아 서기가 한 자씩 옮겨 적는다. ‘눈에 갇혀 사흘. 길잡이가 제 밥을 덜어 주어 살았다.’ 앞의 이름은 닳아 읽히지 않는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:한라산 길잡이 병수 하르방",
+        "role_type": "npc",
+        "text": "물러서라. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
+      "cast": [
+       "hero",
+       "npc:official:목관아 아전 남 씨",
+       "npc:elder:한라산 길잡이 병수 하르방"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:목관아 아전 남 씨",
+        "role_type": "npc",
+        "text": "갈아 내더라도 무엇을 지우는지는 베껴 둬야겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:한라산 길잡이 병수 하르방",
+        "role_type": "npc",
+        "text": "바람 불 땐 서고, 자면 디디라.",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
+     "action": "choice",
+     "who": "npc:official:목관아 아전 남 씨",
+     "text": "목사의 이름을 어디에 어떻게 남길지 정한다.",
+     "scene_desc": "아전이 정을 쥔 채 베낀 종이와 바위를 번갈아 본다.",
+     "choices": [
+      {
+       "id": "side",
+       "text": "옛 글자는 두고 옆의 빈 바위에 작게 새기게 한다",
+       "effects": {
+        "flag": [
+         "fl_q99_done",
+         "fl_q99_side"
+        ],
+        "reputation": 65,
+        "note": "눈에 덜 띄는 자리였다. 아전은 ‘빈 바위 가운데 가장 잘 보이는 데’였다고 고하기로 했다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "paper",
+       "text": "베낀 글을 먼저 목사에게 보이고 새길지를 다시 여쭙게 한다",
+       "effects": {
+        "flag": [
+         "fl_q99_done",
+         "fl_q99_ask"
+        ],
+        "reputation": 65,
+        "note": "목사는 베낀 글을 오래 보더니 ‘내 이름은 종이에 두어라’ 하였다. 정은 쓰이지 않고 내려갔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "guide",
+       "text": "새긴다면 이번 길을 이끈 병수 하르방의 이름도 곁에 넣게 한다",
+       "effects": {
+        "flag": [
+         "fl_q99_done",
+         "fl_q99_guide"
+        ],
+        "reputation": 60,
+        "note": "옛 글자는 그대로 두고, 옆 빈 바위에 두 이름이 나란히 앉았다. 하르방은 ‘남사스럽게’ 하고서 세 번 돌아보았다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 2〕 이름을 오래 남기는 것은 돌이 아니라 행실이라는 옛말을 적어 목사에게 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q99_done",
+         "fl_q99_word"
+        ],
+        "reputation": 90,
+        "note": "아전은 그 글을 베낀 것에 덧붙여 올렸다. 목사는 제 이름을 거두고 ‘옛 글자 위에는 누구도 새기지 말라’는 분부를 내렸다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 60
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
+      "cast": [
+       "hero",
+       "npc:official:목관아 아전 남 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:목관아 아전 남 씨",
+        "role_type": "npc",
+        "text": "분부를 안 따를 수는 없고, 이걸 갈아 내자니 손이 안 가오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "옛 글자는 갈려 나갔고 하르방은 내려오는 길에 말이 없었다."
+   },
+   "codex": "백록담 둘레 바위에는 산에 오른 이들이 새긴 글이 남아 있다.",
+   "reward": {
+    "item": "rec_her_n011",
+    "knowledge_xp": {
+     "yu": 25,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

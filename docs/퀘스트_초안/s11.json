@@ -1,0 +1,350 @@
+{
+ "events": [
+  {
+   "id": "ev_her_074",
+   "name": "저울에 앉은 은",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_10_STATION_HWANGSANYEOK",
+     "action": "talk",
+     "who": "npc:merchant:초량 장터 생선 아지매",
+     "text": "황산역에서 은값이 모자랐다는 장사꾼을 만난다.",
+     "scene_desc": "광주리를 인 아지매가 손가락을 꼽는다.",
+     "dialogue": {
+      "bg": "ND_10_STATION_HWANGSANYEOK",
+      "cast": [
+       "hero",
+       "npc:merchant:초량 장터 생선 아지매"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:초량 장터 생선 아지매",
+        "role_type": "npc",
+        "text": "왜관에 마른 생선 넘기고 은 닷 냥 받았다 아이가. 달아 보이 넉 냥이라.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "은은 누구 손을 거쳐 왔습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 냥이 어디서 빠졌는지 장부를 봅시다.",
+         "eosa": "속임이 있었다면 가려야 하오.",
+         "dosa": "은도 뱃길에 살이 빠지는 모양이오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:초량 장터 생선 아지매",
+        "role_type": "npc",
+        "text": "곰보 영감이 거간을 섰는데, 왜인 탓을 하데.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_DONGRAEHYEON",
+     "action": "talk",
+     "who": "npc:scholar:왜학 역관 현 주부",
+     "text": "동래에서 역관에게 왜관 거래 문서를 확인받는다.",
+     "scene_desc": "읍성 남문 안. 역관이 두 나라 글씨가 섞인 장부를 넘긴다.",
+     "dialogue": {
+      "bg": "ND_10_CITY_DONGRAEHYEON",
+      "cast": [
+       "hero",
+       "npc:scholar:왜학 역관 현 주부",
+       "npc:merchant:은 다는 거간 곰보 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:왜학 역관 현 주부",
+        "role_type": "npc",
+        "text": "저쪽 문서에는 닷 냥을 주었다 되어 있소. 함부로 따졌다간 시장이 닫히오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:은 다는 거간 곰보 영감",
+        "role_type": "npc",
+        "text": "저쪽 저울을 우예 믿노. 아지매가 운이 없었제.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "양쪽 말을 다 셈해 본 뒤에 따지겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "저울과 장부를 나란히 놓으면 나옵니다.",
+         "eosa": "증거 없이 이웃 나라를 탓할 수 없소.",
+         "dosa": "영감님 주머니 저울도 한번 봅시다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_DONGRAEHYEON",
+     "action": "minigame",
+     "who": "npc:scholar:왜학 역관 현 주부",
+     "text": "여러 날의 거래를 셈해 모자란 은이 어디서 샜는지 찾는다.",
+     "scene_desc": "주판알이 장부 위에 놓인다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "하루씩 차근차근 놓아 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "새는 돈은 합계에서 들키지요.",
+         "eosa": "빠짐없이 헤아리겠소.",
+         "dosa": "주판알은 뇌물을 안 받으니 믿겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "열흘 동안 거간을 거친 거래마다 꼭 다섯에 하나가 빈다. 왜관에서 바로 받은 날은 한 푼도 모자라지 않다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:왜학 역관 현 주부",
+        "role_type": "npc",
+        "text": "합이 맞지 않소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_CITY_DONGRAEHYEON",
+      "cast": [
+       "hero",
+       "npc:scholar:왜학 역관 현 주부"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:왜학 역관 현 주부",
+        "role_type": "npc",
+        "text": "한 사람 것만 보지 말고 열흘 치를 다 놓으시오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_DONGRAEHYEON",
+     "action": "battle",
+     "who": "enemy:en_city_pickpocket",
+     "text": "들통난 거간의 패거리가 장부를 빼앗으려 든다.",
+     "scene_desc": "남문 골목이 갑자기 붐빈다.",
+     "waves": [
+      [
+       "en_city_pickpocket",
+       "en_city_pickpocket_swift"
+      ],
+      [
+       "en_city_pickpocket_boss"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:merchant:초량 장터 생선 아지매",
+        "role_type": "npc",
+        "text": "광주리 맛 좀 봐라 이 도둑놈아!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:merchant:은 다는 거간 곰보 영감",
+        "role_type": "npc",
+        "text": "아이고, 생선 비늘이 눈에!",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "골목이 좁아 몰렸어. 큰길로 나가 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장부부터 품에 넣고 다시.",
+         "eosa": "장꾼들을 물리고 다시 맞서겠소.",
+         "dosa": "아지매 광주리가 창보다 낫구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_CITY_DONGRAEHYEON",
+      "cast": [
+       "hero",
+       "npc:merchant:은 다는 거간 곰보 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:은 다는 거간 곰보 영감",
+        "role_type": "npc",
+        "text": "그 책 이리 내라!",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_CITY_DONGRAEHYEON",
+     "action": "choice",
+     "who": "npc:merchant:초량 장터 생선 아지매",
+     "text": "거간의 일과 장터의 저울을 정한다.",
+     "scene_desc": "영감의 저울추 밑에 몰래 파낸 자국이 있다.",
+     "choices": [
+      {
+       "id": "law",
+       "text": "저울추를 동래부에 바치고 피해 본 이를 모두 부른다",
+       "effects": {
+        "flag": [
+         "fl_s11_done",
+         "fl_s11_law"
+        ],
+        "reputation": 65,
+        "note": "열일곱 사람이 왔다. 영감은 집을 팔아 갚았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "quiet",
+       "text": "시장이 닫히지 않게 조용히 갚게 하고 거간을 그만두게 한다",
+       "effects": {
+        "flag": [
+         "fl_s11_done",
+         "fl_s11_quiet"
+        ],
+        "reputation": 55,
+        "note": "은은 돌아왔고 개시는 그대로 섰다. 영감은 생선 비늘 치는 일을 얻었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_rice_mal": 2
+        }
+       }
+      },
+      {
+       "id": "own",
+       "text": "모두가 쓰는 저울 하나를 장터에 걸고 누구든 달아 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_s11_done",
+         "fl_s11_scale"
+        ],
+        "reputation": 65,
+        "note": "아지매가 제일 먼저 영감의 새 추를 달아 보았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 2〕 이 성을 지킨 이들 이야기를 꺼내, 이웃을 탓해 제 잘못을 덮지 말라 이른다",
+       "effects": {
+        "flag": [
+         "fl_s11_done",
+         "fl_s11_memory"
+        ],
+        "reputation": 70,
+        "note": "영감은 한참 성벽을 보았다. ‘우리 윗대도 그날 저 안에 있었다’ 하고 추를 내놓았다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "sa": 45
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_CITY_DONGRAEHYEON",
+      "cast": [
+       "hero",
+       "npc:merchant:초량 장터 생선 아지매"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:초량 장터 생선 아지매",
+        "role_type": "npc",
+        "text": "저 영감한테 당한 사람이 내만은 아닐 끼라.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "장부는 사라지고 장터에는 왜인이 속였다는 소문만 남았다."
+   },
+   "codex": "동래에는 왜관이 있어 두 나라의 장사가 이루어졌고, 왜란 때 읍성에서 큰 싸움이 있었다.",
+   "reward": {
+    "item": "rec_her_074",
+    "knowledge_xp": {
+     "sang": 15,
+     "sa": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

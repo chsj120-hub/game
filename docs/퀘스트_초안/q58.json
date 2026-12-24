@@ -1,0 +1,326 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n109",
+   "name": "바람 드는 쪽문",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+     "action": "talk",
+     "who": "npc:artisan:성질 급한 목수 판개",
+     "text": "대구 저자에서 문짝 일로 투덜대는 목수를 만난다.",
+     "scene_desc": "목수가 돌쩌귀를 손바닥에 굴린다.",
+     "dialogue": {
+      "bg": "ND_10_CITY_DAEGUGYEONGSANGGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:성질 급한 목수 판개"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:성질 급한 목수 판개",
+        "role_type": "npc",
+        "text": "성주 어느 댁 북쪽 문이 바람에 덜컹거려. 막아 버리면 그만인데 마님이 안 된다 카네.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 까닭을 들어 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "막는 삯과 고치는 삯 중 어느 쪽이 쌉니까?",
+         "eosa": "남의 집 문은 주인 뜻이 먼저요.",
+         "dosa": "바람도 드나들 곳은 있어야지요."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_SEONGJUMOKCHISO",
+     "action": "talk",
+     "who": "npc:elder:북비 댁 종부 마님",
+     "text": "성주 한개마을 북비고택에서 종부를 만난다.",
+     "scene_desc": "담에 난 작은 문이 북쪽을 향해 있다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_SEONGJUMOKCHISO",
+      "cast": [
+       "hero",
+       "npc:elder:북비 댁 종부 마님",
+       "npc:artisan:성질 급한 목수 판개"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:북비 댁 종부 마님",
+        "role_type": "npc",
+        "text": "윗대 어른이 사도세자를 지키려다 뜻을 못 이루고, 이 문을 북으로 내어 아침마다 절하셨다 전합니다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:북비 댁 종부 마님",
+        "role_type": "npc",
+        "text": "겨울이면 온 집이 춥지요. 시어머니도 떨며 지키셨고 나도 떨며 지킵니다.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:성질 급한 목수 판개",
+        "role_type": "npc",
+        "text": "…그런 줄은 몰랐심더.",
+        "emotion": "surprised",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "막지 말고 바람만 덜 드는 길을 찾겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "고치는 값은 제가 알아보겠습니다.",
+         "eosa": "뜻이 깊은 문이니 함부로 손댈 수 없소.",
+         "dosa": "충성에도 문풍지는 필요하겠소."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_SEONGJUMOKCHISO",
+     "action": "deliver",
+     "who": "npc:artisan:성질 급한 목수 판개",
+     "text": "덜컹거리는 문을 잡을 돌쩌귀 쇠를 마련한다.",
+     "scene_desc": "녹슨 돌쩌귀 하나가 반쯤 빠졌다.",
+     "item": "mat_iron",
+     "qty": 1,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쇠를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "좋은 것으로 골랐습니다.",
+         "eosa": "옛것은 버리지 말고 두시오.",
+         "dosa": "문이 이 갈기를 멈추겠구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:성질 급한 목수 판개",
+        "role_type": "npc",
+        "text": "옛 거는 마님 드리께.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_TOWN_SEONGJUMOKCHISO",
+      "cast": [
+       "hero",
+       "npc:artisan:성질 급한 목수 판개"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:성질 급한 목수 판개",
+        "role_type": "npc",
+        "text": "쇠 한 덩이면 돌쩌귀 두 벌 친다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_SEONGJUMOKCHISO",
+     "action": "minigame",
+     "who": "npc:elder:북비 댁 종부 마님",
+     "text": "어른의 기일에 올릴 상을 차려 문 앞에 놓는다.",
+     "scene_desc": "종부가 상보를 걷는다.",
+     "minigame": "mg_jesa_table",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차례대로 놓겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빠짐없이 놓겠소.",
+         "eosa": "법도를 따르겠소.",
+         "dosa": "어른 입맛을 여쭙는 마음으로 놓으리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "상이 북쪽 문 앞에 선다. 종부가 문을 열자 찬 바람이 촛불을 눕히고, 판개가 말없이 몸으로 막는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:북비 댁 종부 마님",
+        "role_type": "npc",
+        "text": "자리가 바뀌었소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_TOWN_SEONGJUMOKCHISO",
+      "cast": [
+       "hero",
+       "npc:elder:북비 댁 종부 마님"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:북비 댁 종부 마님",
+        "role_type": "npc",
+        "text": "마침 내일이 기일입니다. 손이 모자라니 거들어 주겠소?",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_SEONGJUMOKCHISO",
+     "action": "choice",
+     "who": "npc:elder:북비 댁 종부 마님",
+     "text": "문을 앞으로 어찌 지킬지 정한다.",
+     "scene_desc": "새로 단 돌쩌귀가 소리 없이 돈다.",
+     "choices": [
+      {
+       "id": "keep",
+       "text": "문은 그대로 두고 문풍지와 덧문을 달게 한다",
+       "effects": {
+        "flag": [
+         "fl_q58_done",
+         "fl_q58_shutter"
+        ],
+        "reputation": 65,
+        "note": "그 겨울 안채가 처음으로 덜 추웠다. 절은 그대로였다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "why",
+       "text": "며느리에게 까닭을 먼저 들려주고 스스로 정하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q58_done",
+         "fl_q58_heir"
+        ],
+        "reputation": 65,
+        "note": "며느리는 이야기를 다 듣고 문을 한 번 열었다 닫았다. 지키겠다고 했다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      },
+      {
+       "id": "write",
+       "text": "문 곁에 까닭을 적은 널판을 걸게 한다",
+       "effects": {
+        "flag": [
+         "fl_q58_done",
+         "fl_q58_board"
+        ],
+        "reputation": 65,
+        "note": "판개가 널을 깎고 삯을 받지 않았다. 두 번 사양하고서.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 절하는 마음은 문의 방향보다 잊지 않음에 있다는 뜻을 함께 새긴다",
+       "effects": {
+        "flag": [
+         "fl_q58_done",
+         "fl_q58_mind"
+        ],
+        "reputation": 90,
+        "note": "종부는 오래 문을 보았다. 그러고는 덧문을 달고도 아침마다 북쪽에 섰다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 60
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_TOWN_SEONGJUMOKCHISO",
+      "cast": [
+       "hero",
+       "npc:elder:북비 댁 종부 마님"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:북비 댁 종부 마님",
+        "role_type": "npc",
+        "text": "며느리에게도 떨며 지키라 해야 할지…",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "문은 널로 막혔고 종부는 그 앞에서 절했다."
+   },
+   "codex": "성주 한개마을 북비고택은 사도세자를 기려 북쪽으로 문을 냈다고 전하는 옛집이다.",
+   "reward": {
+    "item": "rec_her_n109",
+    "knowledge_xp": {
+     "yu": 35,
+     "sa": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

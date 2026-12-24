@@ -1,0 +1,353 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n330",
+   "name": "암자에 남은 불 하나",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_GOWON",
+     "action": "talk",
+     "who": "npc:monk:백운암 노승",
+     "text": "고원 장에서 향을 사는 노승을 만난다.",
+     "scene_desc": "노승이 향 한 묶음을 사고 동전을 두 번 센다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_GOWON",
+      "cast": [
+       "hero",
+       "npc:monk:백운암 노승"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백운암 노승",
+        "role_type": "npc",
+        "text": "백운암에 나 혼자요. 올겨울은 못 넘길 듯해 금동보살을 큰 절로 모시려 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:백운암 노승",
+        "role_type": "npc",
+        "text": "영흥 풍어당에서 보리쇠가 제 입으로 말했다지요. 곁에 서 준 이가 있었다고.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u19_confess"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:monk:백운암 노승",
+        "role_type": "npc",
+        "text": "풍어당 신상이 조용히 돌아왔다더이다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u19_quiet"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:monk:백운암 노승",
+        "role_type": "npc",
+        "text": "고기 떼 길을 다시 찾아 준 분이라지요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u19_route"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:monk:백운암 노승",
+        "role_type": "npc",
+        "text": "어부에게 고기 드는 때를 적게 한 분이라지요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_u19_calendar"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "모시는 길을 거들겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "옮기는 품과 삯을 먼저 셈합시다.",
+         "eosa": "성상은 예를 갖춰 옮겨야 하오.",
+         "dosa": "부처님도 이사를 하시는구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_STUPA_HAMHEUNGBAEKUNAMGEUMDONGBOSAL",
+     "action": "talk",
+     "who": "npc:monk:백운암 노승",
+     "text": "함흥 백운암에서 금동보살을 뵙는다.",
+     "scene_desc": "눈 쌓인 암자 법당에 작은 보살상 하나가 앉아 있다.",
+     "dialogue": {
+      "bg": "ND_15_STUPA_HAMHEUNGBAEKUNAMGEUMDONGBOSAL",
+      "cast": [
+       "hero",
+       "npc:monk:백운암 노승"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백운암 노승",
+        "role_type": "npc",
+        "text": "이 빛을 보고 올라오는 이가 있었소. 몇 해 전부터는 도적도 올라오더이다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "떠나기 전까지 지키겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "도적이 값을 아는 모양이군요.",
+         "eosa": "법당을 비워 둘 수 없소.",
+         "dosa": "손님을 가려 받으셔야겠소."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_STUPA_HAMHEUNGBAEKUNAMGEUMDONGBOSAL",
+     "action": "deliver",
+     "who": "npc:monk:백운암 노승",
+     "text": "보살상을 감쌀 무명을 마련한다.",
+     "scene_desc": "맨살로 지고 가면 흠이 난다.",
+     "item": "mat_cotton",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "새 필로 샀소.",
+         "eosa": "정성껏 싸 드립시다.",
+         "dosa": "보살님 솜이불이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:백운암 노승",
+        "role_type": "npc",
+        "text": "고맙소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_STUPA_HAMHEUNGBAEKUNAMGEUMDONGBOSAL",
+      "cast": [
+       "hero",
+       "npc:monk:백운암 노승"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백운암 노승",
+        "role_type": "npc",
+        "text": "두 필이면 겹겹이 싸오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_STUPA_HAMHEUNGBAEKUNAMGEUMDONGBOSAL",
+     "action": "battle",
+     "who": "enemy:en_bandit_veteran",
+     "text": "싸 둔 보살상을 노린 도적을 막는다.",
+     "scene_desc": "밤에 눈 밟는 소리가 여럿이다.",
+     "waves": [
+      [
+       "en_bandit_red",
+       "en_bandit"
+      ],
+      [
+       "en_bandit_veteran",
+       "en_bandit_axe"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:monk:백운암 노승",
+        "role_type": "npc",
+        "text": "법당 문턱을 넘지 못하게 하시오.",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:monk:백운암 노승",
+        "role_type": "npc",
+        "text": "갔구려. 다친 데는 없소? 저들도 춥겠지.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "법당까지 밀렸어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "짐부터 지키다 늦었소. 다시.",
+         "eosa": "스님을 안에 두고 다시.",
+         "dosa": "밤손님이 끈질기오. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_STUPA_HAMHEUNGBAEKUNAMGEUMDONGBOSAL",
+     "action": "choice",
+     "who": "npc:monk:백운암 노승",
+     "text": "내려가기 전 암자를 어찌할지 정한다.",
+     "scene_desc": "새벽에 노승이 빈 좌대를 바라본다.",
+     "choices": [
+      {
+       "id": "light",
+       "text": "산 아래 나무꾼에게 기름값을 맡겨 겨울 동안 등을 켜게 한다",
+       "effects": {
+        "flag": [
+         "fl_q76_1",
+         "fl_q76_lamp"
+        ],
+        "reputation": 95,
+        "note": "산 아래에서도 암자에 불빛이 보였다. 길 잃은 나무꾼 하나가 그 빛으로 내려왔다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "close",
+       "text": "문을 닫아걸고 내려온 까닭을 문에 적어 둔다",
+       "effects": {
+        "flag": [
+         "fl_q76_1",
+         "fl_q76_note"
+        ],
+        "reputation": 95,
+        "note": "‘보살은 귀주사에 계시오’ 열 자가 문에 붙었다. 눈이 반쯤 덮었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "shelter",
+       "text": "지나는 이가 쉬어 가게 문을 열고 땔감을 쌓아 둔다",
+       "effects": {
+        "flag": [
+         "fl_q76_1",
+         "fl_q76_open"
+        ],
+        "reputation": 90,
+        "note": "봄에 올라가 보니 땔감이 반으로 줄고 문 앞에 마른 나물 한 두름이 놓였다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 3〕 빛은 상에 있지 않다는 뜻을 함께 새겨 노승의 마음을 가볍게 한다",
+       "effects": {
+        "flag": [
+         "fl_q76_1",
+         "fl_q76_mind"
+        ],
+        "reputation": 115,
+        "note": "노승은 등을 제 손으로 끄고 합장했다. 내려가는 걸음이 빨랐다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "bul": 80
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 3
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_STUPA_HAMHEUNGBAEKUNAMGEUMDONGBOSAL",
+      "cast": [
+       "hero",
+       "npc:monk:백운암 노승"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백운암 노승",
+        "role_type": "npc",
+        "text": "보살은 귀주사로 모시오. 헌데 이 등은 끄고 가야 하나.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "보살상은 눈 속 암자에서 겨울을 났다."
+   },
+   "codex": "함흥 백운암의 금동보살은 산속 암자에 모셔졌던 상이다.",
+   "reward": {
+    "item": "eq_her_n330",
+    "knowledge_xp": {
+     "bul": 45,
+     "sa": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

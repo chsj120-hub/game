@@ -1,0 +1,129 @@
+{
+ "events": [
+  {
+   "id": "ev_her_046",
+   "name": "암자에 남은 뱃노래",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_05",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_05_TOWN_DANYANG",
+     "action": "talk",
+     "who": "npc:fisher:단양 뱃사공 오 영감",
+     "text": "단양 나루에서 바위 글씨 때문에 배를 못 띄운다는 사공을 만난다.",
+     "scene_desc": "맑은 강에 배가 묶였다. 사공이 삿대로 모래에 획을 그어 보인다.",
+     "dialogue": {
+      "bg": "ND_05_TOWN_DANYANG",
+      "cast": [
+       "hero",
+       "npc:fisher:단양 뱃사공 오 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:단양 뱃사공 오 영감",
+        "role_type": "npc",
+        "text": "어느 양반이 와서 그 바위에 손대지 말래유. 제 조상 시를 새긴 데라구. 우린 거기다 밧줄 매고 여울 넘는디.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 글씨가 무슨 뜻인지는 아십니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "밧줄을 못 매면 하루 벌이가 얼마나 줄어듭니까?",
+         "eosa": "바위의 임자를 가릴 문서가 있소?",
+         "dosa": "글씨 읽는 사람이 없으면 시인지 낙서인지 누가 알겠소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:단양 뱃사공 오 영감",
+        "role_type": "npc",
+        "text": "산 위 암자 공양주가 안다대유. 우리 할아부지가 거기다 뱃노래를 맡겼거든.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_TEMPLE_GUINSA",
+     "action": "talk",
+     "who": "npc:monk:암자 공양주 정각 보살",
+     "text": "산속 암자에서 사공 집안의 뱃노래를 듣는다.",
+     "scene_desc": "연화봉 그늘 암자. 보살이 콩을 고르며 낮게 흥얼거린다.",
+     "effects": {
+      "flag": [
+       "fl_m5a_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "yu": 15
+      },
+      "give": {
+       "gift_misori": 1
+      },
+      "note": "뱃노래를 외워 구담봉 바위 글씨를 확인하러 가기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_05_TEMPLE_GUINSA",
+      "cast": [
+       "hero",
+       "npc:monk:암자 공양주 정각 보살"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:암자 공양주 정각 보살",
+        "role_type": "npc",
+        "text": "‘거북 머리 보이면 노를 걷고, 입만 남으면 밧줄 매라.’ 뱃노래가 그렇지.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "거북 머리는 바위를 말하는 것이군요. 물 깊이를 재는 눈금입니다.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "그 노래가 뱃사람의 장부였군요. 외상 대신 목숨을 적은.",
+         "eosa": "글씨와 노래가 맞는지 현장에서 확인해야겠소.",
+         "dosa": "거북이 머리를 내밀면 쉬라니, 거북보다 부지런할 것 없겠소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:monk:암자 공양주 정각 보살",
+        "role_type": "npc",
+        "text": "바위에 새긴 것도 그 말일 게야. 이끼를 걷고 떠 봐.",
+        "emotion": "warm",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "사공은 밧줄을 다른 데 매다가 배 밑창을 긁었다."
+   },
+   "codex": "단양은 남한강 물길이 산 사이를 굽이치는 고을로, 여덟 경치가 이름났다.",
+   "reward": {
+    "item": "rec_her_046",
+    "knowledge_xp": {
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

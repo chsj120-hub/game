@@ -1,0 +1,316 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n426",
+   "name": "항아리 속의 씨",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "talk",
+     "who": "npc:farmer:항아리 집 아낙 보배 어멈",
+     "text": "회령 장에서 씨 조를 구하는 아낙을 만난다.",
+     "scene_desc": "아낙의 손바닥에 곰팡이 핀 낟알이 있다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_HOERYEONG",
+      "cast": [
+       "hero",
+       "npc:farmer:항아리 집 아낙 보배 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:항아리 집 아낙 보배 어멈",
+        "role_type": "npc",
+        "text": "시아바이가 아끼는 청화 항아리에 씨를 넣었더니 이 모양이우. 아바이는 항아리 탓이 아니라 하고.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "항아리를 함께 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "씨를 새로 사면 값이 갑절이지요.",
+         "eosa": "한 해 농사가 걸린 일이오.",
+         "dosa": "항아리 속에 안개가 낀 모양이오."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_MUSANDOYOJIBAEKJACHEONGHWAHANGARI",
+     "action": "talk",
+     "who": "npc:elder:항아리 집 늙은 아바이",
+     "text": "무산의 옛 가마 마을에서 아바이를 만난다.",
+     "scene_desc": "흰 바탕에 푸른 꽃을 그린 항아리가 구들 윗목에 앉아 있다.",
+     "dialogue": {
+      "bg": "ND_16_SCENIC_MUSANDOYOJIBAEKJACHEONGHWAHANGARI",
+      "cast": [
+       "hero",
+       "npc:elder:항아리 집 늙은 아바이",
+       "npc:farmer:항아리 집 아낙 보배 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:항아리 집 늙은 아바이",
+        "role_type": "npc",
+        "text": "어마이 때부터 씨를 여기 넣었다. 그때는 안 썩었다.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:항아리 집 아낙 보배 어멈",
+        "role_type": "npc",
+        "text": "그때는 광에 두셨잖수. 올해는 구들에 올렸고.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_MUSANDOYOJIBAEKJACHEONGHWAHANGARI",
+     "action": "deliver",
+     "who": "npc:farmer:항아리 집 아낙 보배 어멈",
+     "text": "광의 습기를 잡을 숯을 마련한다.",
+     "scene_desc": "광 바닥이 눅눅하다.",
+     "item": "mat_charcoal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "참숯으로 샀소.",
+         "eosa": "씨부터 살립시다.",
+         "dosa": "숯이 물을 마셔 줄 게요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:항아리 집 아낙 보배 어멈",
+        "role_type": "npc",
+        "text": "고맙수.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_SCENIC_MUSANDOYOJIBAEKJACHEONGHWAHANGARI",
+      "cast": [
+       "hero",
+       "npc:farmer:항아리 집 아낙 보배 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:항아리 집 아낙 보배 어멈",
+        "role_type": "npc",
+        "text": "숯 두 섬이면 바닥에 깔겠수.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_MUSANDOYOJIBAEKJACHEONGHWAHANGARI",
+     "action": "minigame",
+     "who": "npc:farmer:항아리 집 아낙 보배 어멈",
+     "text": "광의 바람길을 내 항아리 자리를 잡는다.",
+     "scene_desc": "벽의 작은 구멍들이 흙으로 막혀 있다.",
+     "minigame": "mg_janggyeong_vent",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바람길을 내 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "씨 한 톨도 버리지 않겠소.",
+         "eosa": "차근차근 살피겠소.",
+         "dosa": "바람 손님, 이리 드시오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "아래 구멍과 위 구멍이 트이자 광에 서늘한 바람이 돈다. 항아리 겉의 물방울이 마른다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:항아리 집 아낙 보배 어멈",
+        "role_type": "npc",
+        "text": "바람이 고였수. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_SCENIC_MUSANDOYOJIBAEKJACHEONGHWAHANGARI",
+      "cast": [
+       "hero",
+       "npc:farmer:항아리 집 아낙 보배 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:항아리 집 아낙 보배 어멈",
+        "role_type": "npc",
+        "text": "어느 구멍을 트면 좋겠수.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_MUSANDOYOJIBAEKJACHEONGHWAHANGARI",
+     "action": "choice",
+     "who": "npc:elder:항아리 집 늙은 아바이",
+     "text": "남은 씨와 항아리를 어찌할지 정한다.",
+     "scene_desc": "성한 씨는 반 바가지다.",
+     "choices": [
+      {
+       "id": "jar",
+       "text": "성한 씨는 말려 다시 항아리에 넣고 광에 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q87_1",
+         "fl_q87_jar"
+        ],
+        "reputation": 65,
+        "note": "아바이가 항아리를 안아 광으로 옮겼다. 모자란 씨는 장에서 조금 사 보태 밭을 채웠다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "split",
+       "text": "씨를 둘로 나눠 항아리와 짚 둥구미에 따로 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q87_1",
+         "fl_q87_split"
+        ],
+        "reputation": 65,
+        "note": "봄에 둘 다 성했다. 씨가 모자란 이랑에는 콩을 섞어 뿌렸다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "kind",
+       "text": "아바이 탓이 아니라 하고 이웃에게 씨 한 되를 꾸게 한다",
+       "effects": {
+        "flag": [
+         "fl_q87_1",
+         "fl_q87_borrow"
+        ],
+        "reputation": 60,
+        "note": "이웃이 씨를 내주며 항아리 구경을 청했다. 아바이 어깨가 펴졌다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 2〕 씨를 물에 띄워 성한 것만 고르는 법을 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q87_1",
+         "fl_q87_sort"
+        ],
+        "reputation": 90,
+        "note": "반 바가지가 한 줌 줄었으나 싹은 빠짐없이 났다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 60
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 2
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SCENIC_MUSANDOYOJIBAEKJACHEONGHWAHANGARI",
+      "cast": [
+       "hero",
+       "npc:elder:항아리 집 늙은 아바이"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:항아리 집 늙은 아바이",
+        "role_type": "npc",
+        "text": "내가 고집해서 반을 버렸구나.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "씨는 모두 썩었고 그해 밭은 남의 씨로 반만 뿌렸다."
+   },
+   "codex": "무산 일대의 도요지에서는 푸른 그림을 올린 백자가 전한다.",
+   "reward": {
+    "item": "spr_her_n426",
+    "knowledge_xp": {
+     "nong": 30,
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,360 @@
+{
+ "events": [
+  {
+   "id": "ev_her_008",
+   "name": "깨진 조개빛",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "req_flag": "fl_q51_1"
+   },
+   "stages": [
+    {
+     "node": "ND_10_TOWN_GEOJEHYEONGISEONGGWAN",
+     "action": "talk",
+     "who": "npc:fisher:전복 따는 막례",
+     "text": "거제에서 전복 껍데기를 골라 쌓는 잠녀를 만난다.",
+     "scene_desc": "젖은 머리를 동여맨 여인이 껍데기를 햇빛에 비춘다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_GEOJEHYEONGISEONGGWAN",
+      "cast": [
+       "hero",
+       "npc:fisher:전복 따는 막례"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:전복 따는 막례",
+        "role_type": "npc",
+        "text": "통영 점이 어멈한테 갈 껍데기다. 올해는 빛 고운 게 열에 하나라.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "통영까지 함께 지고 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "열에 하나면 값이 열 배겠습니다.",
+         "eosa": "물속 일이 위험하니 몸부터 챙기시오.",
+         "dosa": "바다가 아끼는 모양이오."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+     "action": "talk",
+     "who": "npc:artisan:자개 붙이는 점이 어멈",
+     "text": "통제영 나전 공방에서 어멈을 만난다.",
+     "scene_desc": "검은 옻칠 판 위에 조개 조각이 별처럼 놓였다.",
+     "dialogue": {
+      "bg": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:자개 붙이는 점이 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:자개 붙이는 점이 어멈",
+        "role_type": "npc",
+        "text": "영에 바칠 함이다. 기한이 코앞인데 손이 둘이라.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:자개 붙이는 점이 어멈",
+        "role_type": "npc",
+        "text": "요새 영에서 차례 정하는 게 유행이라. 벽마다 종이가 붙었다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q51_order"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:자개 붙이는 점이 어멈",
+        "role_type": "npc",
+        "text": "종팔 영감이 밥 먹다 국 간을 따진다 카데. 그 뒤로 공방이 시끄럽다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q51_meal"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:artisan:자개 붙이는 점이 어멈",
+        "role_type": "npc",
+        "text": "종팔 영감 경첩이 누런 채로 달려 오더라. 내 함에도 그리 할까.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q51_split"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:artisan:자개 붙이는 점이 어멈",
+        "role_type": "npc",
+        "text": "경첩에 옻을 얇게 먹이는 수를 냈다매. 그 손으로 내 판도 좀 봐 다오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q51_thin"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "아교 녹이는 일을 거들겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "기한을 넘기면 품삯이 깎입니까?",
+         "eosa": "급해도 바칠 물건은 바로 해야 하오.",
+         "dosa": "별을 붙이는 일이구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+     "action": "deliver",
+     "who": "npc:artisan:자개 붙이는 점이 어멈",
+     "text": "아교를 녹일 불씨 숯을 마련한다.",
+     "scene_desc": "아교 단지가 굳어 간다.",
+     "item": "mat_charcoal",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "연기 적은 것으로 샀습니다.",
+         "eosa": "불을 고르게 지키겠소.",
+         "dosa": "아교 귀신이 될 참이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:자개 붙이는 점이 어멈",
+        "role_type": "npc",
+        "text": "됐다. 조각 집는 건 내가 한다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:자개 붙이는 점이 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:자개 붙이는 점이 어멈",
+        "role_type": "npc",
+        "text": "숯 석 섬. 불이 고르지 않으면 조개가 들뜬다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+     "action": "battle",
+     "who": "enemy:en_bandit_red",
+     "text": "진상 함에 금이 들었다고 넘겨짚은 패거리를 막는다.",
+     "scene_desc": "번이 바뀌는 틈에 공방 문살이 소리 없이 흔들린다.",
+     "waves": [
+      [
+       "en_bandit",
+       "en_bandit_red"
+      ],
+      [
+       "en_bandit_veteran",
+       "en_bandit_axe"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:artisan:자개 붙이는 점이 어멈",
+        "role_type": "npc",
+        "text": "옻 안 말랐다! 손대면 옻 오른다!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:fisher:전복 따는 막례",
+        "role_type": "npc",
+        "text": "갔다. 한 놈은 벌써 얼굴이 부었더라.",
+        "emotion": "humorous"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불 꺼진 틈에 밀렸어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "함부터 옮기고 다시.",
+         "eosa": "문을 닫고 다시.",
+         "dosa": "옻에게 맡길 걸 그랬소. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+     "action": "choice",
+     "who": "npc:artisan:자개 붙이는 점이 어멈",
+     "text": "마지막 조각 하나 자리를 어찌할지 정한다.",
+     "scene_desc": "바닷빛이 도는 조각 하나가 남았는데 자리는 둘이다.",
+     "choices": [
+      {
+       "id": "top",
+       "text": "뚜껑의 가장 잘 보이는 자리에 붙이게 한다",
+       "effects": {
+        "flag": [
+         "fl_q51_2",
+         "fl_q51_lid"
+        ],
+        "reputation": 95,
+        "note": "뚜껑의 학이 눈을 떴다. 감관이 한참 말을 잊었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       }
+      },
+      {
+       "id": "under",
+       "text": "밑바닥에 붙여 아는 사람만 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_q51_2",
+         "fl_q51_base"
+        ],
+        "reputation": 95,
+        "note": "막례가 뒤집어 보고 소리 없이 웃었다. 제가 딴 조개였다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "keep",
+       "text": "남겨 두었다가 제자의 첫 작품에 쓰게 한다",
+       "effects": {
+        "flag": [
+         "fl_q51_2",
+         "fl_q51_apprentice"
+        ],
+        "reputation": 90,
+        "note": "조각은 작은 함에 담겨 선반에 올랐다. 점이 어멈 딸이 날마다 열어 보았다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 3〕 조개 공급과 품삯을 따져 막례와 해마다의 약조를 맺게 한다",
+       "effects": {
+        "flag": [
+         "fl_q51_2",
+         "fl_q51_pact"
+        ],
+        "reputation": 115,
+        "note": "고운 조각은 약조의 표로 뚜껑에 붙였다. 값은 빛깔 따라 셋으로 나눴다. 막례가 처음으로 선금을 받았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sang": 70
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:자개 붙이는 점이 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:자개 붙이는 점이 어멈",
+        "role_type": "npc",
+        "text": "빛 고운 건 이거 하나고, 남는 자리는 여느 조각으로 메울 끼다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:자개 붙이는 점이 어멈",
+        "role_type": "npc",
+        "text": "하나는 뚜껑, 하나는 밑바닥. 어데다 붙이노.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "함은 기한을 넘겨 조각이 빈 채로 올려졌다."
+   },
+   "codex": "통영의 나전칠기는 통제영 공방에서 자라난 솜씨로 전한다.",
+   "reward": {
+    "item": "spr_tongyeong_najeon",
+    "knowledge_xp": {
+     "gong": 40,
+     "sang": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,414 @@
+{
+ "events": [
+  {
+   "id": "ev_her_246",
+   "name": "능에 올리는 편지",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "req_flag": "fl_q11_2"
+   },
+   "stages": [
+    {
+     "node": "ND_02_TOWN_ICHEON",
+     "action": "talk",
+     "who": "npc:traveler:글 배운 아낙 새뜸",
+     "text": "이천에서 세종대왕 능에 편지를 올리겠다는 아낙을 만난다.",
+     "scene_desc": "아낙이 접은 종이를 저고리 속에서 꺼냈다 넣었다 한다.",
+     "dialogue": {
+      "bg": "ND_02_TOWN_ICHEON",
+      "cast": [
+       "hero",
+       "npc:traveler:글 배운 아낙 새뜸"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:글 배운 아낙 새뜸",
+        "role_type": "npc",
+        "text": "친정 어머니한테 평생 말로만 전하다가, 이 글을 배워 처음 편지를 썼어요. 어머니는 벌써 돌아가셨고.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:글 배운 아낙 새뜸",
+        "role_type": "npc",
+        "text": "그래서 이 글 만드신 임금님께라도 올리려고요.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:traveler:글 배운 아낙 새뜸",
+        "role_type": "npc",
+        "text": "감고당 빈집에서 진천댁하고 같이 배웠어요. 귀신 난다는 소문 덕에 아직 아무도 안 들여다봐요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m2b_ghost"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:traveler:글 배운 아낙 새뜸",
+        "role_type": "npc",
+        "text": "감고당에서 배웠어요. 이제는 낮에 문 열어 놓고 배워요.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_m2b_open"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:traveler:글 배운 아낙 새뜸",
+        "role_type": "npc",
+        "text": "감고당에서 배웠어요. 집안 문서 읽는다니까 시아버지도 보내 주시더라고요.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_m2b_elder"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:traveler:글 배운 아낙 새뜸",
+        "role_type": "npc",
+        "text": "감고당에서 배웠어요. 진천댁 편지 부치던 날, 저도 쓰고 싶어졌어요.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_m2b_letter"
+        },
+        "line_id": "ln_06"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "참봉께 함께 말씀드려 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "편지를 올리는 데 드는 것이 있는지 알아보지요.",
+         "eosa": "능의 법도를 살펴 길을 찾겠소.",
+         "dosa": "임금님이 답장을 하시면 나도 구경합시다."
+        },
+        "line_id": "ln_07"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOWN_YEOJU",
+     "action": "talk",
+     "who": "npc:official:영릉 국 참봉",
+     "text": "영릉 참봉에게 청한다.",
+     "scene_desc": "너른 잔디 위에 봉분 하나. 참봉이 홀로 마른 잎을 줍는다.",
+     "dialogue": {
+      "bg": "ND_02_TOWN_YEOJU",
+      "cast": [
+       "hero",
+       "npc:official:영릉 국 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:영릉 국 참봉",
+        "role_type": "npc",
+        "text": "아니 되오. 능에는 아무나 글을 올릴 수 없소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:영릉 국 참봉",
+        "role_type": "npc",
+        "text": "…내 솔직히 말하면, 이번 달에만 셋째요. 다 돌려보내고 밤마다 잠이 안 오오.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:official:영릉 국 참봉",
+        "role_type": "npc",
+        "text": "신륵사 탑은 헐지 않고 해마다 재 보기로 했다지요. 법도도 그리 손봐 가며 쓰면 좋으련만.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q11_patch"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:official:영릉 국 참봉",
+        "role_type": "npc",
+        "text": "벽돌마다 번호를 매겨 다시 쌓았다더이다. 법도도 차례를 새로 매길 수 있을는지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q11_number"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:official:영릉 국 참봉",
+        "role_type": "npc",
+        "text": "편수가 복남이한테 탑을 맡겼다지요. 나도 누가 함께 맡아 주면 좋겠소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q11_pupil"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:official:영릉 국 참봉",
+        "role_type": "npc",
+        "text": "탑에 물구멍을 냈다더이다. 재실 지붕에도 하나 내야겠소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q11_drain"
+        },
+        "line_id": "ln_06"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "돌려보내는 분도 편치 않으시군요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "셋이면 앞으로도 올 것입니다. 방도를 세워야지요.",
+         "eosa": "금하는 것과 받아 주는 것의 경계를 정합시다.",
+         "dosa": "참봉 나리 잠부터 되찾아 드립시다."
+        },
+        "line_id": "ln_07"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOWN_YEOJU",
+     "action": "deliver",
+     "who": "npc:official:영릉 국 참봉",
+     "text": "빗물 새는 재실 문을 바를 기름종이를 마련한다.",
+     "scene_desc": "재실 창호가 너덜거린다. 참봉이 겸연쩍어한다.",
+     "item": "mat_oil_paper",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "기름종이를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두꺼운 것으로 샀습니다.",
+         "eosa": "함께 바릅시다.",
+         "dosa": "참봉 나리 풀 솜씨를 보겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:official:영릉 국 참봉",
+        "role_type": "npc",
+        "text": "풀은 내가 쑤겠소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TOWN_YEOJU",
+      "cast": [
+       "hero",
+       "npc:official:영릉 국 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:영릉 국 참봉",
+        "role_type": "npc",
+        "text": "편지를 둘 데가 있어야 말이지. 저 문부터 발라야 젖지 않소. 기름종이 석 장.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOWN_YEOJU",
+     "action": "minigame",
+     "who": "npc:traveler:글 배운 아낙 새뜸",
+     "text": "번지고 틀린 글자를 바로잡아 편지를 새로 쓴다.",
+     "scene_desc": "재실 마루에 엎드려 아낙이 붓을 잡는다.",
+     "minigame": "mg_hangul_jamo",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한 자씩 같이 맞춰 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "종이 값은 걱정 말고 다시 쓰시오.",
+         "eosa": "또박또박 돕겠소.",
+         "dosa": "번진 글자도 임금님은 읽으실 게요."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "‘어머니 저 이제 글 씁니다.’ 첫 줄이 반듯하게 선다. 참봉이 마른 잎을 든 채 문간에 서 있다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:traveler:글 배운 아낙 새뜸",
+        "role_type": "npc",
+        "text": "또 틀렸네요. 다시 할게요.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TOWN_YEOJU",
+      "cast": [
+       "hero",
+       "npc:traveler:글 배운 아낙 새뜸"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:글 배운 아낙 새뜸",
+        "role_type": "npc",
+        "text": "‘어머니’에서 자꾸 눈물이 떨어져 번져요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOWN_YEOJU",
+     "action": "choice",
+     "who": "npc:official:영릉 국 참봉",
+     "text": "백성의 편지를 어찌할지 정한다.",
+     "scene_desc": "참봉이 편지를 두 손으로 받았다가 내려놓지 못한다.",
+     "choices": [
+      {
+       "id": "outside",
+       "text": "능 밖 길가에 글 태우는 자리를 마련해 마음만 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q11_done",
+         "fl_q11_burn"
+        ],
+        "reputation": 90,
+        "note": "연기가 능 쪽으로 누웠다. 새뜸은 그걸 답장이라 했다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "keep",
+       "text": "참봉이 재실에 맡아 두는 편지함을 만든다",
+       "effects": {
+        "flag": [
+         "fl_q11_done",
+         "fl_q11_box"
+        ],
+        "reputation": 90,
+        "note": "첫 해에 일곱 통이 들었다. 참봉은 잠을 잤다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "mother",
+       "text": "어머니 무덤에서 소리 내어 읽게 함께 간다",
+       "effects": {
+        "flag": [
+         "fl_q11_done",
+         "fl_q11_mother"
+        ],
+        "reputation": 90,
+        "note": "산비둘기가 한 번 울었다. 새뜸은 끝까지 울지 않고 읽었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 백성이 글로 뜻을 펴게 하려 했다는 반포의 뜻을 들어 조정에 여쭙게 한다",
+       "effects": {
+        "flag": [
+         "fl_q11_done",
+         "fl_q11_petition"
+        ],
+        "reputation": 115,
+        "note": "참봉은 밤새 글을 썼다. 첫머리에 그 뜻을 그대로 옮겨 적었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 80
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_TOWN_YEOJU",
+      "cast": [
+       "hero",
+       "npc:official:영릉 국 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:영릉 국 참봉",
+        "role_type": "npc",
+        "text": "받으면 법을 어기고, 돌려주면… 이 글을 만드신 분 앞에서 말이 되오?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "새뜸은 편지를 품은 채 돌아갔다."
+   },
+   "codex": "여주 영릉은 세종대왕과 소헌왕후를 함께 모신 능이다. 세종은 백성이 쉽게 익혀 뜻을 펴게 하려 새 글자를 만들었다.",
+   "reward": {
+    "item": "eq_her_246",
+    "knowledge_xp": {
+     "sa": 30,
+     "ye": 30
+    }
+   }
+  }
+ ],
+ "notes": []
+}

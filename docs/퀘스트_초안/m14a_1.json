@@ -1,0 +1,136 @@
+{
+ "events": [
+  {
+   "id": "ev_her_208",
+   "name": "불발",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_14_TOWN_CHOSANHYEONCHISO",
+     "action": "talk",
+     "who": "npc:merchant:초산 모피 장수 갈 서방",
+     "text": "초산에서 강계 포수들의 화약이 터지지 않는다는 말을 듣는다.",
+     "scene_desc": "담비 가죽을 말던 장수가 목소리를 낮춘다.",
+     "dialogue": {
+      "bg": "ND_14_TOWN_CHOSANHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:merchant:초산 모피 장수 갈 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:초산 모피 장수 갈 서방",
+        "role_type": "npc",
+        "text": "강계 포수가 범 앞에서 방아쇠를 당겼는데 ‘픽’ 하고 말았다디. 그래 한 사람이 다리를 물렸수다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "화약이 젖었던 것입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "화약은 어느 곳간에서 나온 것입니까?",
+         "eosa": "다친 이는 지금 어디 있소?",
+         "dosa": "범이 그 ‘픽’ 소리에 더 화가 났겠구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:초산 모피 장수 갈 서방",
+        "role_type": "npc",
+        "text": "그 집 안사람이 강계 장승 앞에서 사냥 나가디 말라구 빌구 있다우.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_TOWN_GANGGYE",
+     "action": "talk",
+     "who": "npc:farmer:포수의 아내 순덕",
+     "text": "강계 장승 앞에서 다친 포수의 아내를 만난다.",
+     "scene_desc": "장승 발치에 화약통 하나가 놓였다. 여인이 그것을 노려본다.",
+     "effects": {
+      "flag": [
+       "fl_m14a_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "gong": 15
+      },
+      "give": {
+       "gift_oiled_umbrella": 1
+      },
+      "note": "풀어진 종이를 들고 강계 포수 우두머리를 찾기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_14_TOWN_GANGGYE",
+      "cast": [
+       "hero",
+       "npc:farmer:포수의 아내 순덕"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:포수의 아내 순덕",
+        "role_type": "npc",
+        "text": "비도 안 왔는데 속이 눅눅하웨다. 애 아바이는 늘 간수를 잘했다구요.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "통 안쪽에 덧댄 종이가 손끝에서 풀어진다. 기름을 먹인 종이라면 이렇게 풀리지 않는다.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "간수 탓이 아닐지도 모릅니다. 통 안 종이를 보십시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "기름 먹인 종이 자리에 맨 종이가 들어갔습니다. 누가 바꿔 남겼군요.",
+         "eosa": "이 통은 증거로 삼겠소. 포수 우두머리에게 보이리다.",
+         "dosa": "종이가 물을 이리 좋아하는 줄 화약은 몰랐겠소."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:포수의 아내 순덕",
+        "role_type": "npc",
+        "text": "함 포수한테 가 주시라요. 모레 또 범 사냥이우다.",
+        "emotion": "serious",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "포수들은 같은 통을 메고 다시 산에 들었다."
+   },
+   "codex": "강계는 포수가 많고 솜씨가 좋기로 이름난 서북의 큰 고을이었다.",
+   "reward": {
+    "item": "rec_her_208",
+    "knowledge_xp": {
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

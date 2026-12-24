@@ -1,0 +1,277 @@
+{
+ "events": [
+  {
+   "id": "ev_her_034",
+   "name": "뗏목에서 사라진 삼",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_03",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_03_TOWN_HWACHEON",
+     "action": "talk",
+     "who": "npc:farmer:약초꾼 홍 노인",
+     "text": "화천에서 뗏목에 실은 산삼이 없어졌다는 노인을 만난다.",
+     "scene_desc": "강가에 갓 엮은 통나무가 출렁인다.",
+     "dialogue": {
+      "bg": "ND_03_TOWN_HWACHEON",
+      "cast": [
+       "hero",
+       "npc:farmer:약초꾼 홍 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:약초꾼 홍 노인",
+        "role_type": "npc",
+        "text": "삼 일곱 뿌리를 이끼에 싸서 실었어요. 춘천 닿으니 보퉁이째 없어졌어요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "누가 뗏목을 몰았습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "일곱 뿌리면 값이 적지 않겠습니다.",
+         "eosa": "실을 때 본 사람이 있소?",
+         "dosa": "삼이 헤엄을 쳤으면 그것도 영물이오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:약초꾼 홍 노인",
+        "role_type": "npc",
+        "text": "팔바우. 착한 놈인데, 다들 그놈이랬어요. 짐은 염씨가 화천까지 와서 묶어 줬고요.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_CITY_CHUNCHEONBU",
+     "action": "talk",
+     "who": "npc:fisher:앞사공 팔바우",
+     "text": "춘천 나루에서 앞사공의 말을 듣는다.",
+     "scene_desc": "소양강과 북한강이 만나는 물목. 팔바우가 젖은 삿대를 세운다.",
+     "dialogue": {
+      "bg": "ND_03_CITY_CHUNCHEONBU",
+      "cast": [
+       "hero",
+       "npc:fisher:앞사공 팔바우",
+       "npc:merchant:나루 약재상 염씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:앞사공 팔바우",
+        "role_type": "npc",
+        "text": "여울에서 뗏목이 뒤틀릴 때 짐이 쏠렸어요. 물에 든 게 있을지 몰라요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:나루 약재상 염씨",
+        "role_type": "npc",
+        "text": "도둑놈 말을 믿으시게? 삼은 물에 들면 끝이야.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 여울에 다시 가 볼 수 있겠습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "찾으면 제값을 쳐 드리지요. 가 봅시다.",
+         "eosa": "말이 맞는지 현장에서 가리겠소.",
+         "dosa": "염씨 어른은 물속 일을 어찌 그리 잘 아시오?"
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_CITY_CHUNCHEONBU",
+     "action": "minigame",
+     "who": "npc:fisher:앞사공 팔바우",
+     "text": "흔들리는 뗏목 위에서 균형을 잡아 여울 바위틈을 살핀다.",
+     "scene_desc": "물살이 통나무를 들었다 놓는다.",
+     "minigame": "mg_tightrope",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "중심을 낮추고 가 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "빠지면 삼보다 내가 먼저 떠내려가겠군.",
+         "eosa": "흔들리지 않고 살피겠소.",
+         "dosa": "용왕님, 오늘 목욕은 사양하오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "바위틈에 이끼 보퉁이가 끼어 있다. 안에는 도라지 일곱 뿌리. 끈은 나루 약재상에서 쓰는 노란 노끈이다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:앞사공 팔바우",
+        "role_type": "npc",
+        "text": "어이쿠, 발이 먼저 나갔어요. 다시!",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_CITY_CHUNCHEONBU",
+      "cast": [
+       "hero",
+       "npc:fisher:앞사공 팔바우"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:앞사공 팔바우",
+        "role_type": "npc",
+        "text": "발바닥으로 강을 읽어야 해요. 눈으로 보면 늦어요.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_CITY_CHUNCHEONBU",
+     "action": "choice",
+     "who": "npc:merchant:나루 약재상 염씨",
+     "text": "삼을 바꿔치기한 일을 어떻게 풀지 정한다.",
+     "scene_desc": "염씨의 손이 약장 셋째 서랍 앞을 가린다.",
+     "choices": [
+      {
+       "id": "open",
+       "text": "사람들 앞에서 셋째 서랍을 열게 한다",
+       "effects": {
+        "flag": [
+         "fl_s04_done",
+         "fl_s04_open"
+        ],
+        "reputation": 55,
+        "note": "이끼 묻은 삼 일곱 뿌리가 나왔다. 팔바우는 삿대를 한 번 내리쳤다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       }
+      },
+      {
+       "id": "deal",
+       "text": "조용히 돌려주면 관에는 알리지 않겠다고 흥정한다",
+       "effects": {
+        "flag": [
+         "fl_s04_done",
+         "fl_s04_deal"
+        ],
+        "reputation": 45,
+        "note": "삼은 돌아왔다. 염씨는 팔바우에게 술 한 말을 보냈고, 팔바우는 돌려보냈다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "mat_wood": 6
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 2〕 노인의 삼에 남는 캔 자리 흙과 뇌두를 말해 진짜를 가려낸다",
+       "effects": {
+        "flag": [
+         "fl_s04_done",
+         "fl_s04_root"
+        ],
+        "reputation": 65,
+        "note": "흙빛까지 맞았다. 그 뒤 나루에서는 팔바우 뗏목에 먼저 짐을 실었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 45
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 2
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_03_CITY_CHUNCHEONBU",
+      "cast": [
+       "hero",
+       "npc:merchant:나루 약재상 염씨",
+       "npc:farmer:약초꾼 홍 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:나루 약재상 염씨",
+        "role_type": "npc",
+        "text": "도라지를 삼이라 실어 보낸 건 저 노인일 수도 있지.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:약초꾼 홍 노인",
+        "role_type": "npc",
+        "text": "내가 사십 년을 캤소!",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "팔바우는 도둑 소리를 들으며 강을 떠났다."
+   },
+   "codex": "춘천은 두 물줄기가 만나는 곳으로, 산의 나무와 약초가 뗏목에 실려 한양으로 갔다.",
+   "reward": {
+    "item": "rec_her_034",
+    "knowledge_xp": {
+     "nong": 15,
+     "sang": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

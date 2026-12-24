@@ -1,0 +1,334 @@
+{
+ "events": [
+  {
+   "id": "ev_her_238",
+   "name": "길을 비키는 값",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_07",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_07_STATION_SAMRYEYEOK",
+     "action": "talk",
+     "who": "npc:merchant:길가 떡장수 동이 어멈",
+     "text": "삼례역에서 자리를 빼앗기게 생겼다는 떡장수를 만난다.",
+     "scene_desc": "아낙이 떡시루를 이고도 내려놓지 않고 서서 말한다.",
+     "dialogue": {
+      "bg": "ND_07_STATION_SAMRYEYEOK",
+      "cast": [
+       "hero",
+       "npc:merchant:길가 떡장수 동이 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:길가 떡장수 동이 어멈",
+        "role_type": "npc",
+        "text": "경기전 어진을 바람 쐬러 뫼신다고 그 앞길 장사치를 다 치우라는디, 나는 거그서 십오 년을 팔았당께.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:merchant:길가 떡장수 동이 어멈",
+        "role_type": "npc",
+        "text": "내 떡 이름이 ‘임금님 떡’인디, 임금님 지나가신다고 내가 쫓겨나는 것이 말이 되오?",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "별감을 만나 사정을 전해 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "하루 장사를 못 하면 얼마나 손해입니까?",
+         "eosa": "어명이라 해도 물러날 자리는 마련해야 하오.",
+         "dosa": "임금님께 떡을 파신 적은 있소?"
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "talk",
+     "who": "npc:official:경기전 지키는 표 별감",
+     "text": "경기전 앞에서 어진 모시는 일을 맡은 별감을 만난다.",
+     "scene_desc": "별감이 하늘을 한 번, 흙길을 한 번 번갈아 본다.",
+     "dialogue": {
+      "bg": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:official:경기전 지키는 표 별감"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:경기전 지키는 표 별감",
+        "role_type": "npc",
+        "text": "장사치가 미워서가 아니오. 연기와 김이 어진에 닿으면 그림이 상하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:경기전 지키는 표 별감",
+        "role_type": "npc",
+        "text": "게다가 구름이 낮소. 덮개 감도 모자라는데 떡시루 걱정까지 하게 생겼소.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "덮개는 제가 구해 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "값을 치를 테니 덮개와 자리를 맞바꿉시다.",
+         "eosa": "그림을 지키는 일과 백성의 끼니를 함께 봅시다.",
+         "dosa": "떡 김이 구름을 부른 모양이구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "deliver",
+     "who": "npc:official:경기전 지키는 표 별감",
+     "text": "비를 막을 덮개 감을 마련한다.",
+     "scene_desc": "가마 곁에 낡은 덮개가 구멍 난 채 놓여 있다.",
+     "item": "mat_oil_paper",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "기름종이를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두꺼운 것으로 값을 더 치렀습니다.",
+         "eosa": "비 들기 전에 두릅시다.",
+         "dosa": "용왕님도 이건 못 뚫겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:official:경기전 지키는 표 별감",
+        "role_type": "npc",
+        "text": "되었소. 솔기를 아래로 하시오.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:official:경기전 지키는 표 별감"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:경기전 지키는 표 별감",
+        "role_type": "npc",
+        "text": "기름 먹인 종이 석 장이면 가마를 두를 수 있겠소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "minigame",
+     "who": "npc:official:경기전 지키는 표 별감",
+     "text": "지난 일들의 앞뒤를 맞춰 옛 행차의 전례를 찾는다.",
+     "scene_desc": "아전들이 뒤섞인 옛 기록 뭉치를 마루에 쏟아 놓는다.",
+     "minigame": "mg_history_timeline",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "앞뒤를 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "앞뒤가 서야 품이 덜 들지요.",
+         "eosa": "기록에 있는 대로만 세우겠소.",
+         "dosa": "옛 종이는 귀신도 차례를 모른다오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "해가 맞춰지자 옛 행차 기록이 나온다. 길 한쪽만 쓰고 담장 밑은 비워 두었다고 적혀 있다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:official:경기전 지키는 표 별감",
+        "role_type": "npc",
+        "text": "해가 어긋났소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:official:경기전 지키는 표 별감"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:경기전 지키는 표 별감",
+        "role_type": "npc",
+        "text": "어느 일이 먼저인지 알아야 어느 해 행차를 본받을지 알겠소. 앞뒤를 잡아 주시오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+     "action": "choice",
+     "who": "npc:official:경기전 지키는 표 별감",
+     "text": "남은 담장 밑 자리를 장사치에게 어찌 내줄지 정한다.",
+     "scene_desc": "동이 어멈이 시루를 안고 별감의 입만 본다.",
+     "choices": [
+      {
+       "id": "cold",
+       "text": "불을 끄고 식은 떡만 담장 밑에서 팔게 한다",
+       "effects": {
+        "flag": [
+         "fl_q32_1",
+         "fl_q32_cold"
+        ],
+        "reputation": 90,
+        "note": "식은 떡은 덜 팔렸지만 행렬을 본 값이라며 하나씩 사 갔다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "back",
+       "text": "하루는 뒷골목으로 옮기고 관에서 품값을 쳐 주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q32_1",
+         "fl_q32_paid"
+        ],
+        "reputation": 90,
+        "note": "별감이 장부에 ‘떡 한 시루 값’이라 적고 한숨을 쉬었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "serve",
+       "text": "떡장수에게 행렬 사람들의 요기를 맡긴다",
+       "effects": {
+        "flag": [
+         "fl_q32_1",
+         "fl_q32_feed"
+        ],
+        "reputation": 90,
+        "note": "가마꾼들이 먼저 먹고 별감도 뒤돌아 하나 먹었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 임금의 행차에 백성 살림을 해치지 않은 옛 전례를 들어 자리를 청한다",
+       "effects": {
+        "flag": [
+         "fl_q32_1",
+         "fl_q32_rite"
+        ],
+        "reputation": 115,
+        "note": "별감은 한참 듣더니 금줄을 한 발 안으로 당겨 쳤다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "yu": 70
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:길가 떡장수 동이 어멈"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:길가 떡장수 동이 어멈",
+        "role_type": "npc",
+        "text": "찬 떡만 팔라면 팔겄소. 쫓지만 마씨요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "어멈은 하루를 통째로 쉬었다."
+   },
+   "codex": "전주 경기전은 조선 태조의 초상인 어진을 모신 곳이다. 어진은 상하지 않도록 때때로 바람을 쐬고 살폈다.",
+   "reward": {
+    "item": "eq_her_238",
+    "knowledge_xp": {
+     "yu": 30,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

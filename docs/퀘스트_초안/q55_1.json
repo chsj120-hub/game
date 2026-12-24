@@ -1,0 +1,335 @@
+{
+ "events": [
+  {
+   "id": "ev_her_077",
+   "name": "목이 쉰 유학승",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_10_STATION_SAMRANGJINYEOKCHAM",
+     "action": "talk",
+     "who": "npc:monk:논산 쌍계사에서 온 명석 스님",
+     "text": "삼랑진 역참에서 남쪽으로 가는 스님을 만난다.",
+     "scene_desc": "스님이 쉰 목으로 물만 거푸 마신다.",
+     "dialogue": {
+      "bg": "ND_10_STATION_SAMRANGJINYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:monk:논산 쌍계사에서 온 명석 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:논산 쌍계사에서 온 명석 스님",
+        "role_type": "npc",
+        "text": "논산 쌍계사에서 열흘 걸어왔슈. 이름은 같은디 우리 절엔 범패 부를 사람이 다 가고 없슈.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:논산 쌍계사에서 온 명석 스님",
+        "role_type": "npc",
+        "text": "배워 가야 올겨울 재를 올리는디 목이 이 모양이유.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "화개골까지 함께 가시지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "노잣돈은 넉넉하십니까?",
+         "eosa": "먼 길에 몸부터 돌보셔야 하오.",
+         "dosa": "쉰 목으로 논산까지 들리겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TEMPLE_SSANGGYESA",
+     "action": "talk",
+     "who": "npc:monk:범패 어장 쇠돌 스님",
+     "text": "쌍계사에서 범패를 가르치는 어장 스님을 만난다.",
+     "scene_desc": "진감선사의 비 곁에서 노스님이 눈을 감고 긴 소리를 낸다.",
+     "dialogue": {
+      "bg": "ND_10_TEMPLE_SSANGGYESA",
+      "cast": [
+       "hero",
+       "npc:monk:범패 어장 쇠돌 스님",
+       "npc:monk:논산 쌍계사에서 온 명석 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:범패 어장 쇠돌 스님",
+        "role_type": "npc",
+        "text": "옛 진감선사께서 이 골에서 범패를 가르치셨다 전하오. 그 소리는 석 달에 못 배우오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:논산 쌍계사에서 온 명석 스님",
+        "role_type": "npc",
+        "text": "한 마디만이라도 배워 갈 거유.",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "배우는 동안 뒷바라지를 하겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "삯 대신 무엇을 드리면 되겠습니까?",
+         "eosa": "한 마디라도 바르게 배우는 것이 옳소.",
+         "dosa": "나도 옆에서 흥얼거려 보리다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TEMPLE_SSANGGYESA",
+     "action": "deliver",
+     "who": "npc:monk:범패 어장 쇠돌 스님",
+     "text": "해진 가사를 기울 무명을 마련해 배움을 청한다.",
+     "scene_desc": "노스님의 가사 어깨가 다 닳았다.",
+     "item": "mat_cotton",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "물 고른 것으로 샀습니다.",
+         "eosa": "예를 갖춰 올리겠소.",
+         "dosa": "노래 값치고는 포근하오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:범패 어장 쇠돌 스님",
+        "role_type": "npc",
+        "text": "고맙소. 내일 새벽부터요.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_TEMPLE_SSANGGYESA",
+      "cast": [
+       "hero",
+       "npc:monk:범패 어장 쇠돌 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:범패 어장 쇠돌 스님",
+        "role_type": "npc",
+        "text": "무명 두 필이면 겨울을 나겠구려.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TEMPLE_SSANGGYESA",
+     "action": "minigame",
+     "who": "npc:monk:범패 어장 쇠돌 스님",
+     "text": "긴 소리의 마디를 칸에 옮겨 익힌다.",
+     "scene_desc": "명석 스님이 소리를 못 내니 손가락으로 마디를 짚는다.",
+     "minigame": "mg_jeonggan",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "마디를 옮겨 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 칸도 건너뛰지 않겠소.",
+         "eosa": "들은 대로만 적겠소.",
+         "dosa": "긴 소리를 칸에 가두어 보리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "종이 두 장에 마디가 찬다. 명석 스님이 소리 없이 입 모양으로 따라 부른다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:범패 어장 쇠돌 스님",
+        "role_type": "npc",
+        "text": "숨 자리가 틀렸소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_TEMPLE_SSANGGYESA",
+      "cast": [
+       "hero",
+       "npc:monk:범패 어장 쇠돌 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:범패 어장 쇠돌 스님",
+        "role_type": "npc",
+        "text": "글로 적어 가면 목이 나은 뒤에도 남지.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TEMPLE_SSANGGYESA",
+     "action": "choice",
+     "who": "npc:monk:논산 쌍계사에서 온 명석 스님",
+     "text": "논산으로 가져갈 것을 정한다.",
+     "scene_desc": "떠날 아침, 목은 반만 돌아왔다.",
+     "choices": [
+      {
+       "id": "one",
+       "text": "한 마디를 온전히 익혀 그것만 바르게 부르게 한다",
+       "effects": {
+        "flag": [
+         "fl_q55_1",
+         "fl_q55_one"
+        ],
+        "reputation": 95,
+        "note": "겨울 재에 한 마디가 세 번 울렸다는 기별이 봄에 왔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "paper",
+       "text": "칸에 적은 것을 통째로 가져가 마을 절에서 함께 익히게 한다",
+       "effects": {
+        "flag": [
+         "fl_q55_1",
+         "fl_q55_paper"
+        ],
+        "reputation": 95,
+        "note": "보따리 속 종이가 젖을까 스님은 품에 넣고 잤다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "stay",
+       "text": "겨울 재를 놓치더라도 남아 끝까지 배우게 한다",
+       "effects": {
+        "flag": [
+         "fl_q55_1",
+         "fl_q55_stay"
+        ],
+        "reputation": 90,
+        "note": "논산에 편지를 보냈다. 답장은 ‘내년 재에 보자’였다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 3〕 소리의 뜻이 마음을 모으는 데 있음을 일러 쉰 목으로도 부를 용기를 준다",
+       "effects": {
+        "flag": [
+         "fl_q55_1",
+         "fl_q55_heart"
+        ],
+        "reputation": 115,
+        "note": "명석 스님이 갈라진 목으로 한 자락을 불렀다. 어장 스님이 끊지 않았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "bul": 70
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 3
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_TEMPLE_SSANGGYESA",
+      "cast": [
+       "hero",
+       "npc:monk:논산 쌍계사에서 온 명석 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:논산 쌍계사에서 온 명석 스님",
+        "role_type": "npc",
+        "text": "겨울 재까지 석 달이유. 뭘 안고 가야 쓰겄슈?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "스님은 빈손으로 돌아가는 길에 올랐다."
+   },
+   "codex": "하동 쌍계사는 진감선사 혜소가 범패를 가르친 곳으로 전한다.",
+   "reward": {
+    "item": "rec_her_077",
+    "knowledge_xp": {
+     "bul": 35,
+     "ye": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

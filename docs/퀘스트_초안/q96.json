@@ -1,0 +1,348 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n002",
+   "name": "탑을 도는 발",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_JOCHEON",
+     "action": "talk",
+     "who": "npc:granny:양순의 시어멍",
+     "text": "조천에서 흰 무명을 고르는 노파를 만난다.",
+     "scene_desc": "노파가 천을 햇빛에 비춰 본다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_JOCHEON",
+      "cast": [
+       "hero",
+       "npc:granny:양순의 시어멍"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:양순의 시어멍",
+        "role_type": "npc",
+        "text": "며느리가 밤마다 원당봉 탑을 돔서. 아들 비는 건디, 발이 다 텄저.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:granny:양순의 시어멍",
+        "role_type": "npc",
+        "text": "연북정 유배객한테 편지 그대로 건넨 삼춘이렌 들었수다. 말을 곱게 헌댄.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17b_tell"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:granny:양순의 시어멍",
+        "role_type": "npc",
+        "text": "슬픈 사람 밥부터 먹인 삼춘이주?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17b_meal"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:granny:양순의 시어멍",
+        "role_type": "npc",
+        "text": "정자에서 곡하게 해 준 삼춘이렌.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17b_rite"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:granny:양순의 시어멍",
+        "role_type": "npc",
+        "text": "방사탑 쌓으멍 말 걸어 준 삼춘이주?",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17b_tower"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "며느리를 함께 만나 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "발약 값이 더 들겠소.",
+         "eosa": "몸을 상해 가며 빌 일은 아니오.",
+         "dosa": "탑이 어지럽다 하겠소."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TEMPLE_JEJUWONDANGBONGBULTAPSA",
+     "action": "talk",
+     "who": "npc:farmer:탑 도는 며느리 양순",
+     "text": "원당봉 불탑사에서 탑을 도는 며느리를 만난다.",
+     "scene_desc": "검은 현무암 탑 둘레에 맨발 자국이 둥글게 났다. 다른 아낙 몇도 돌고 있다.",
+     "dialogue": {
+      "bg": "ND_17_TEMPLE_JEJUWONDANGBONGBULTAPSA",
+      "cast": [
+       "hero",
+       "npc:farmer:탑 도는 며느리 양순"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:탑 도는 며느리 양순",
+        "role_type": "npc",
+        "text": "어멍이 바라시난 돔수다. 내가 바라는 건… 글쎄 마씸.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TEMPLE_JEJUWONDANGBONGBULTAPSA",
+     "action": "deliver",
+     "who": "npc:farmer:탑 도는 며느리 양순",
+     "text": "밤길을 밝힐 홰를 마련한다.",
+     "scene_desc": "산길이 어둡다.",
+     "item": "item_torch",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "홰를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "오래 타는 걸로 골랐소.",
+         "eosa": "발밑을 살피시오.",
+         "dosa": "탑도 눈이 밝아지겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:farmer:탑 도는 며느리 양순",
+        "role_type": "npc",
+        "text": "환햄수다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TEMPLE_JEJUWONDANGBONGBULTAPSA",
+      "cast": [
+       "hero",
+       "npc:farmer:탑 도는 며느리 양순"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:탑 도는 며느리 양순",
+        "role_type": "npc",
+        "text": "세 자루민 내려갈 길까지 봐집니다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TEMPLE_JEJUWONDANGBONGBULTAPSA",
+     "action": "minigame",
+     "who": "npc:farmer:탑 도는 며느리 양순",
+     "text": "아낙들이 저마다의 바람을 언문으로 적는 것을 돕는다.",
+     "scene_desc": "글을 아는 이가 없어 다들 손가락만 꼼지락거린다.",
+     "minigame": "mg_hangul_jamo",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "말씀하십시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 자도 빼지 않고 적겠소.",
+         "eosa": "말한 그대로 적겠소.",
+         "dosa": "바람이 길면 종이가 모자라오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "‘서방 배가 무사하게.’ ‘어멍 기침 낫게.’ 마지막 장 앞에서 며느리가 오래 머뭇거리다 말한다. ‘밤에 잠 좀 자게.’",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:탑 도는 며느리 양순",
+        "role_type": "npc",
+        "text": "글자가 틀렸수다. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TEMPLE_JEJUWONDANGBONGBULTAPSA",
+      "cast": [
+       "hero",
+       "npc:farmer:탑 도는 며느리 양순"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:탑 도는 며느리 양순",
+        "role_type": "npc",
+        "text": "내 것부터 말고 저 삼춘들 것부터 써 줍서.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TEMPLE_JEJUWONDANGBONGBULTAPSA",
+     "action": "choice",
+     "who": "npc:granny:양순의 시어멍",
+     "text": "시어멍에게 며느리의 종이를 어찌 전할지 정한다.",
+     "scene_desc": "산 밑에서 시어멍이 숨차게 올라온다. 며느리가 종이를 쥔 손을 뒤로 한다.",
+     "choices": [
+      {
+       "id": "read",
+       "text": "며느리가 좋다 하면 시어멍 앞에서 읽어 준다",
+       "effects": {
+        "flag": [
+         "fl_q96_done",
+         "fl_q96_read"
+        ],
+        "reputation": 95,
+        "note": "시어멍은 ‘잠 좀 자게’를 두 번 듣고 돌바닥에 앉았다. ‘오늘은 내가 돌크메 너는 내려가라.’",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "own",
+       "text": "종이는 며느리 것이라 하고 스스로 말할 때를 기다리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q96_done",
+         "fl_q96_wait"
+        ],
+        "reputation": 95,
+        "note": "며칠 뒤 며느리가 밥상머리에서 먼저 말을 꺼냈다. 그날 밤은 아무도 산에 오르지 않았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "feet",
+       "text": "종이 얘기는 두고 튼 발부터 보여 드린다",
+       "effects": {
+        "flag": [
+         "fl_q96_done",
+         "fl_q96_feet"
+        ],
+        "reputation": 90,
+        "note": "시어멍이 말없이 며느리 발을 무릎에 올렸다. 돌아가는 길은 업다시피 했다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 3〕 비는 공덕은 몸을 상하는 데 있지 않다고 시어멍에게 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q96_done",
+         "fl_q96_teach"
+        ],
+        "reputation": 115,
+        "note": "시어멍이 탑을 올려다보다 합장했다. ‘보름에 한 번이민 되겠수광.’ 둘이 같이 오기로 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "bul": 80
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 3
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_TEMPLE_JEJUWONDANGBONGBULTAPSA",
+      "cast": [
+       "hero",
+       "npc:granny:양순의 시어멍"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:양순의 시어멍",
+        "role_type": "npc",
+        "text": "무신 걸 적었댜?",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "며느리는 겨울 내내 맨발로 탑을 돌다 몸져누웠다."
+   },
+   "codex": "원당봉 불탑사의 현무암 오층석탑에는 아들을 비는 발길이 이어졌다고 전한다.",
+   "reward": {
+    "item": "rec_her_n002",
+    "knowledge_xp": {
+     "bul": 40,
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

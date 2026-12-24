@@ -1,0 +1,245 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n017",
+   "name": "바다 위의 세 불빛",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "req_flag": "fl_m17e_1"
+   },
+   "stages": [
+    {
+     "node": "ND_17_SCENIC_SEONGSANILCHULBONG",
+     "action": "talk",
+     "who": "npc:soldier:성산 망지기 늙은 현 씨",
+     "text": "성산 망루터에서 망지기에게 그 밤 본 것을 묻는다.",
+     "scene_desc": "분화구 벼랑 끝. 늙은 망지기가 눈을 비빈다.",
+     "dialogue": {
+      "bg": "ND_17_SCENIC_SEONGSANILCHULBONG",
+      "cast": [
+       "hero",
+       "npc:soldier:성산 망지기 늙은 현 씨",
+       "npc:soldier:별방진 방군 부 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:성산 망지기 늙은 현 씨",
+        "role_type": "npc",
+        "text": "셋 올린 건 나우다. 바다에 불 든 배가 셋 보였주.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:성산 망지기 늙은 현 씨",
+        "role_type": "npc",
+        "text": "도장 찍힌 셈을 가져왔구먼. 별방 탓은 아니라는 거주.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m17e_seal"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:별방진 방군 부 서방",
+        "role_type": "npc",
+        "text": "하르방, 내 볼기가 걸렸수다!",
+        "emotion": "angry",
+        "req": {
+         "flag": "fl_m17e_with"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:성산 망지기 늙은 현 씨",
+        "role_type": "npc",
+        "text": "셋이 무슨 불인지 아는 낯이구먼. 나도 알고 올렸주.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m17e_law"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "세 척이었습니까, 한 척에 불 셋이었습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "보신 것만 값을 칩시다. 배였습니까, 불빛이었습니까?",
+         "eosa": "본 대로 정확히 말해 주시오.",
+         "dosa": "밤눈이 한 척을 셋으로 쳐 주었는지도 모르오."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SCENIC_SEONGSANILCHULBONG",
+     "action": "minigame",
+     "who": "npc:soldier:성산 망지기 늙은 현 씨",
+     "text": "바람을 읽어 화살에 줄을 묶어 벼랑 아래 걸린 물건을 끌어 올린다.",
+     "scene_desc": "벼랑 아래 바위틈에 찢어진 천이 걸려 펄럭인다.",
+     "minigame": "mg_pyeonjeon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바람을 보고 쏘겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 대에 걸어야 살값을 안 버리지요.",
+         "eosa": "흔들림 없이 쏘겠소.",
+         "dosa": "천 자락아, 거기 가만있거라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "끌어 올린 천은 낯선 돛 조각이다. 불에 그을렸고, 한자로 ‘살려 달라’고 급히 적혀 있다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:성산 망지기 늙은 현 씨",
+        "role_type": "npc",
+        "text": "바람에 밀렸수다. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_SCENIC_SEONGSANILCHULBONG",
+      "cast": [
+       "hero",
+       "npc:soldier:성산 망지기 늙은 현 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:성산 망지기 늙은 현 씨",
+        "role_type": "npc",
+        "text": "저게 그 밤 떠내려온 거우다. 짧은 살로 감아 올려 봅주.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SCENIC_SEONGSANILCHULBONG",
+     "action": "choice",
+     "who": "npc:soldier:성산 망지기 늙은 현 씨",
+     "text": "불빛의 임자가 도적이 아니라 표류한 배였음을 어찌 알릴지 정한다.",
+     "scene_desc": "돛 조각이 바람에 마른다.",
+     "choices": [
+      {
+       "id": "run",
+       "text": "곧장 차귀진으로 달려간다",
+       "effects": {
+        "flag": [
+         "fl_m17e_2",
+         "fl_m17e_run"
+        ],
+        "reputation": 30,
+        "note": "잠녀들이 뱃길을 일러 주었다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "fire",
+       "text": "봉대를 이어 ‘적 아님’을 먼저 알리게 한다",
+       "effects": {
+        "flag": [
+         "fl_m17e_2",
+         "fl_m17e_signal"
+        ],
+        "reputation": 30,
+        "note": "불은 하나만 올랐다. 그래도 서쪽은 창을 거두지 않았다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 2 또는 어사〕 표류민은 해치지 않고 돌려보내는 법을 문서로 써 간다",
+       "effects": {
+        "flag": [
+         "fl_m17e_2",
+         "fl_m17e_paper"
+        ],
+        "reputation": 45,
+        "note": "망지기가 그 종이를 기름종이에 싸 주었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "yu": 30
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "class": [
+           "eosa"
+          ]
+         },
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_SCENIC_SEONGSANILCHULBONG",
+      "cast": [
+       "hero",
+       "npc:soldier:성산 망지기 늙은 현 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:성산 망지기 늙은 현 씨",
+        "role_type": "npc",
+        "text": "배는 서쪽으로 흘러갔을 거우다. 차귀 쪽 진에선 도적으로 알고 활을 메고 있주.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "망지기는 헛것을 본 늙은이로 적혔다."
+   },
+   "codex": "성산일출봉은 바다로 솟은 봉우리로, 동쪽 바다를 살피기에 좋은 곳이었다.",
+   "reward": {
+    "item": "rec_her_n017",
+    "knowledge_xp": {
+     "sa": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

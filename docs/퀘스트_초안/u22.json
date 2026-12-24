@@ -1,0 +1,300 @@
+{
+ "events": [
+  {
+   "id": "ev_her_102",
+   "name": "관덕정 마당의 빈 테왁",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_JOCHEON",
+     "action": "talk",
+     "who": "npc:fisher:물질 배우는 손녀 미여",
+     "text": "조천에서 할망이 테왁을 지고 읍성에 간다는 손녀를 만난다.",
+     "scene_desc": "불턱의 불이 꺼져 간다. 아이가 젖은 눈으로 서쪽을 본다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_JOCHEON",
+      "cast": [
+       "hero",
+       "npc:fisher:물질 배우는 손녀 미여"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:물질 배우는 손녀 미여",
+        "role_type": "npc",
+        "text": "할망이 물질 그만두켄 허멍 테왁 지고 성에 감수다. 혼자서.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "진상할 전복이 모자란 것이냐?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "올해 바쳐야 할 수가 얼마냐?",
+         "eosa": "억울한 일이면 함께 아뢰겠다.",
+         "dosa": "테왁을 바치러 가시는 건 아니겠지."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:물질 배우는 손녀 미여",
+        "role_type": "npc",
+        "text": "바당에 전복은 줄었는디 받는 수는 늘었수다.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "talk",
+     "who": "npc:fisher:조천 잠녀 홍 할망",
+     "text": "관덕정 마당에서 할망과 이방을 만난다.",
+     "scene_desc": "너른 마당에서 활 쏘는 소리가 난다. 할망이 빈 테왁을 내려놓고 앉았다.",
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:fisher:조천 잠녀 홍 할망",
+       "npc:official:목관아 이방 문 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:조천 잠녀 홍 할망",
+        "role_type": "npc",
+        "text": "목사 나리 뵐 때까지 안 일어나쿠다.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:목관아 이방 문 씨",
+        "role_type": "npc",
+        "text": "말로는 안 되오. 글을 올려야지. 글 없는 하소연은 바람이오.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "글은 제가 받아 적겠습니다. 말씀하시지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "글 값은 받지 않겠습니다. 셈부터 불러 주시지요.",
+         "eosa": "사실만 적어 올리겠소.",
+         "dosa": "바람도 관덕정에서는 귀를 얻어야지요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "minigame",
+     "who": "npc:official:목관아 이방 문 씨",
+     "text": "할망의 말을 글로 옮긴다.",
+     "scene_desc": "먹을 갈고 종이를 편다. 할망의 말은 파도처럼 길다.",
+     "minigame": "mg_idiom",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한 줄씩 다듬어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 자도 헛돈 안 쓰듯 고르지요.",
+         "eosa": "말씀의 뜻을 바꾸지 않겠소.",
+         "dosa": "파도를 네 글자에 담아 보겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "‘바다는 줄고 셈은 늘었다.’ 첫 줄을 읽자 할망이 고개를 끄덕인다. 그 아래에 달마다의 물질 날수와 잡은 수가 가지런히 놓인다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:조천 잠녀 홍 할망",
+        "role_type": "npc",
+        "text": "그건 나 말이 아니우다. 다시 헙서.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:official:목관아 이방 문 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:목관아 이방 문 씨",
+        "role_type": "npc",
+        "text": "길면 안 읽으시오. 뼈만 남기되 살은 버리지 마시오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+     "action": "choice",
+     "who": "npc:official:제주 목사",
+     "text": "목사 앞에서 어떤 길을 청할지 정한다.",
+     "scene_desc": "목사가 글을 두 번 읽는다. 활 소리가 멎었다.",
+     "choices": [
+      {
+       "id": "cut",
+       "text": "잡힌 수에 맞춰 올해 몫을 덜어 달라 청한다",
+       "effects": {
+        "flag": [
+         "fl_u22_done",
+         "fl_u22_cut"
+        ],
+        "reputation": 65,
+        "note": "목사는 장계를 쓰겠다고 했다. 올해 몫은 열에 셋이 덜어졌다. 열에 셋만이었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_rice_mal": 2
+        }
+       }
+      },
+      {
+       "id": "rest",
+       "text": "전복이 다시 자라도록 몇 해 쉬는 바다를 정해 달라 청한다",
+       "effects": {
+        "flag": [
+         "fl_u22_done",
+         "fl_u22_rest"
+        ],
+        "reputation": 70,
+        "note": "돌담으로 표를 한 바다가 생겼다. 미여는 거기서 새끼 전복을 처음 보았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       }
+      },
+      {
+       "id": "stand",
+       "text": "할망 곁에 함께 앉아 대답을 들을 때까지 일어서지 않는다",
+       "effects": {
+        "flag": [
+         "fl_u22_done",
+         "fl_u22_sit"
+        ],
+        "reputation": 75,
+        "note": "해가 지자 잠녀 열둘이 와 앉았다. 이튿날 아침 목사가 마당으로 내려왔다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3 또는 어사〕 백성의 형편을 살펴 거두는 것이 목민의 도리임을 들어 조정에 올릴 글을 함께 짓는다",
+       "effects": {
+        "flag": [
+         "fl_u22_done",
+         "fl_u22_memorial"
+        ],
+        "reputation": 90,
+        "note": "목사는 제 이름을 먼저 적었다. 이듬해 봄, 진상 수를 줄인다는 답이 바다를 건너왔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "yu": 70
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "class": [
+           "eosa"
+          ]
+         },
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_CITY_JEJUMOKJEJUEUPSEONG",
+      "cast": [
+       "hero",
+       "npc:official:제주 목사",
+       "npc:fisher:조천 잠녀 홍 할망"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:제주 목사",
+        "role_type": "npc",
+        "text": "진상은 내 마음대로 없앨 수 있는 것이 아니다. 무엇을 바라느냐.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:조천 잠녀 홍 할망",
+        "role_type": "npc",
+        "text": "미여까지 이 셈을 물려받게는 못 허쿠다.",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "할망은 빈 테왁을 지고 돌아갔고 미여는 이듬해 그 셈을 물려받았다."
+   },
+   "codex": "제주읍성 안 관덕정은 군사를 익히던 마당이었고, 제주는 전복을 진상하는 부담이 컸다.",
+   "reward": {
+    "item": "rec_her_102",
+    "knowledge_xp": {
+     "yu": 20,
+     "nong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

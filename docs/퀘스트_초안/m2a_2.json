@@ -1,0 +1,220 @@
+{
+ "events": [
+  {
+   "id": "ev_her_int_anseong_namsadang",
+   "name": "놀이판의 귀",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "req_flag": "fl_m2a_1"
+   },
+   "stages": [
+    {
+     "node": "ND_02_TOWN_ANSEONG",
+     "action": "talk",
+     "who": "npc:traveler:꼭두쇠 곰배",
+     "text": "놀이판에서 꼭두쇠에게 놋조각을 보이고, 보따리를 든 사람의 일을 묻는다.",
+     "scene_desc": "타작마당에 외줄이 걸려 있다. 새벽에 빠져나간 삐리가 돌아오자 패거리의 눈이 한꺼번에 쏠린다.",
+     "dialogue": {
+      "bg": "ND_02_TOWN_ANSEONG",
+      "cast": [
+       "hero",
+       "npc:traveler:꼭두쇠 곰배"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:꼭두쇠 곰배",
+        "role_type": "npc",
+        "text": "꼭지 이놈! 버나 접시는 누가 닦으라고 새벽부터 사라져!",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "야단은 조금 미뤄 주시지요. 이 아이가 잃은 물건 하나를 찾아 주려다 늦었습니다.",
+        "emotion": "warm",
+        "hero_variants": {
+         "merchant": "늦은 만큼은 제가 갚지요. 구경값을 곱으로 낼 테니 말씀 좀 여쭙시다.",
+         "eosa": "아이를 벌하기 전에 사정부터 들으시오. 관에 알려야 할 일일 수도 있소.",
+         "dosa": "접시는 제가 닦으리다. 깨뜨려도 좋다면 말이오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:traveler:꼭두쇠 곰배",
+        "role_type": "npc",
+        "text": "보따리 든 샌님이라면 봤지. 안성에서 놋을 제일 잘 붓는 집이 어디냐고 묻더군. 낯빛이 상 당한 사람 같았어.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:traveler:꼭두쇠 곰배",
+        "role_type": "npc",
+        "text": "대답을 듣기도 전에 순라 도는 소리에 놀라 진위 쪽 길로 내뺐고. 죄지은 놈 걸음이거나, 죄질까 겁난 놈 걸음이지.",
+        "emotion": "neutral",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOWN_JINWIHYEONCHISOPYEONGTAEK",
+     "action": "talk",
+     "who": "npc:scholar:장악원 악생 윤만복",
+     "text": "진위 길목 객줏집 뒷방에서 보따리의 임자를 찾아낸다.",
+     "scene_desc": "들창을 닫은 방. 젊은 선비가 짚으로 싼 놋종 하나를 무릎에 안고 있다. 걸이 고리가 부러져 있다.",
+     "dialogue": {
+      "bg": "ND_02_TOWN_JINWIHYEONCHISOPYEONGTAEK",
+      "cast": [
+       "hero",
+       "npc:scholar:장악원 악생 윤만복"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:장악원 악생 윤만복",
+        "role_type": "npc",
+        "text": "관에서 왔소? …아니라면 문부터 닫아 주오.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "놀이판 아이가 주운 것이 그 종의 고리 같아서 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "잃은 물건을 돌려드리러 왔습니다. 사례는 사정 이야기로 받지요.",
+         "eosa": "나라의 물건처럼 보이는데, 어찌 객줏집 뒷방에 있는지 말해 보시오.",
+         "dosa": "종이 상주보다 더 서럽게 안겨 있구려. 무슨 곡절이오?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:장악원 악생 윤만복",
+        "role_type": "npc",
+        "text": "장악원 악생 윤가요. 종묘에 쓰는 편종이오. 닦다가 떨어뜨렸소. 열여섯 가운데 하나를.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:scholar:장악원 악생 윤만복",
+        "role_type": "npc",
+        "text": "알려지면 나 하나 매 맞고 끝나지 않소. 당번이던 동무 셋이 함께 쫓겨나오. 그래서 몰래 붙여 오려 했는데, 어느 유기장이 나라 물건에 손을 대겠소.",
+        "emotion": "serious",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "붙인다고 소리까지 돌아올지는 먼저 따져 봐야겠습니다. 쇳소리를 아는 사람이 놀이판에 있습니다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "고친 값을 치르고도 소리가 틀리면 헛장사지요. 쇳소리를 아는 사람이 놀이판에 있습니다.",
+         "eosa": "겉만 붙여 놓으면 속이는 일이 되오. 쇳소리를 아는 사람이 놀이판에 있소.",
+         "dosa": "고리는 붙여도 울음까지는 못 붙이지요. 귀 밝은 사람이 놀이판에 있습니다."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TOWN_ANSEONG",
+     "action": "talk",
+     "who": "npc:traveler:상쇠 막순 어멈",
+     "text": "상쇠에게 종을 쳐 보이고 소리가 상했는지 듣는다.",
+     "scene_desc": "해가 지고 마당에 횃불이 선다. 늙은 상쇠가 꽹과리를 내려놓고 종 앞에 쪼그려 앉는다.",
+     "effects": {
+      "flag": [
+       "fl_m2a_2"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "ye": 20
+      },
+      "give": {
+       "gift_misori": 1
+      },
+      "note": "금 간 편종을 안고 악생 윤만복과 한양으로 향하기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_02_TOWN_ANSEONG",
+      "cast": [
+       "hero",
+       "npc:traveler:상쇠 막순 어멈",
+       "npc:scholar:장악원 악생 윤만복",
+       "npc:traveler:남사당 삐리 꼭지"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:상쇠 막순 어멈",
+        "role_type": "npc",
+        "text": "어디, 때려 봐. …아이고, 얘가 울다가 딸꾹질을 하네.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:장악원 악생 윤만복",
+        "role_type": "npc",
+        "text": "딸꾹질이라니, 이건 음이 반의반 처진 거요.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:traveler:상쇠 막순 어멈",
+        "role_type": "npc",
+        "text": "그 말이 그 말이지, 선비. 고리만 붙여선 안 돼. 금이 안으로 먹었어. 부어서 다시 다듬어야 제 소리가 나.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:traveler:남사당 삐리 꼭지",
+        "role_type": "npc",
+        "text": "제향이 며칠 남았는데요?",
+        "emotion": "neutral",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:scholar:장악원 악생 윤만복",
+        "role_type": "npc",
+        "text": "…열이틀.",
+        "emotion": "sad",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "열이틀이면 한양에 가서 누구에게 어디까지 말할지부터 정해야 합니다. 함께 올라갑시다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "열이틀이면 놋값, 품삯, 오가는 길까지 셈이 섭니다. 한양서 판부터 짭시다.",
+         "eosa": "숨겨서 될 일인지 고해야 할 일인지, 장악원 어른을 뵙고 가려야겠소.",
+         "dosa": "열이틀이면 도깨비도 종 하나는 붓겠소. 한양부터 갑시다."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "윤만복은 종을 안고 홀로 한양으로 돌아갔다."
+   },
+   "codex": "남사당은 여러 고을을 떠돌며 풍물·버나·살판·어름·덧뵈기·덜미를 놀던 유랑 예인 집단이다. 우두머리를 꼭두쇠라 불렀다.",
+   "reward": {
+    "item": "rec_her_int_anseong_namsadang",
+    "knowledge_xp": {
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

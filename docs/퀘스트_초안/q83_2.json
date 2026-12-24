@@ -1,0 +1,376 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n374",
+   "name": "승첩비 앞의 두 제상",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_q83_1"
+   },
+   "stages": [
+    {
+     "node": "ND_16_CITY_GYEONGSEONGDOHOBU",
+     "action": "talk",
+     "who": "npc:scholar:향청의 박 좌수 댁 맏손",
+     "text": "경성 읍에서 제수를 사러 온 선비를 만난다.",
+     "scene_desc": "선비가 명태포를 고르며 값을 묻지 않는다.",
+     "dialogue": {
+      "bg": "ND_16_CITY_GYEONGSEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:scholar:향청의 박 좌수 댁 맏손"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:향청의 박 좌수 댁 맏손",
+        "role_type": "npc",
+        "text": "승첩비 앞에 올리는 제사는 우리 집안이 모셔 왔소. 올해는 밭 갈던 집에서도 상을 놓겠다 하오.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:향청의 박 좌수 댁 맏손",
+        "role_type": "npc",
+        "text": "고인돌 밭을 둥글게 갈게 한 분이 당신이라지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q83_ring"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:향청의 박 좌수 댁 맏손",
+        "role_type": "npc",
+        "text": "그 집이 돌에 술 올리더니 이제 비석에도 올리겠다 하오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q83_seat"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:scholar:향청의 박 좌수 댁 맏손",
+        "role_type": "npc",
+        "text": "그 집 콩이 잘됐다더니 살림이 펴서 그러는가.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q83_bean"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:scholar:향청의 박 좌수 댁 맏손",
+        "role_type": "npc",
+        "text": "그 집 고랑을 새로 잡아 준 분이라 들었소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q83_furrow"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "양쪽 말을 다 듣겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "제사 비용은 누가 냅니까?",
+         "eosa": "공을 기리는 자리에 문을 닫아선 안 되오.",
+         "dosa": "명태가 두 배로 팔리겠구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GILJUMOK",
+     "action": "talk",
+     "who": "npc:granny:순돌 할마이",
+     "text": "길주 영동관 승첩비 앞에서 할마이를 만난다.",
+     "scene_desc": "비각 앞에 할마이가 보자기를 안고 서 있다.",
+     "dialogue": {
+      "bg": "ND_16_CITY_GILJUMOK",
+      "cast": [
+       "hero",
+       "npc:granny:순돌 할마이",
+       "npc:scholar:향청의 박 좌수 댁 맏손",
+       "npc:farmer:고인돌 밭 임자 순돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:순돌 할마이",
+        "role_type": "npc",
+        "text": "우리 윗대 어른도 그 싸움에 밥을 지어 날랐다고 집안에 전한다. 이름이야 어디 남았겠니.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:향청의 박 좌수 댁 맏손",
+        "role_type": "npc",
+        "text": "군사로 나섰던 어른과 밥 지은 이가 같은 상이란 말이오?",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:고인돌 밭 임자 순돌",
+        "role_type": "npc",
+        "text": "밥 안 먹고 싸웠답니까?",
+        "emotion": "angry",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "두 상을 먼저 차려 보지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "밥 없는 싸움은 셈이 안 섭니다.",
+         "eosa": "공의 크고 작음과 기리는 마음은 다른 것이오.",
+         "dosa": "어른들께서 겸상하셨을지도 모르오."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GILJUMOK",
+     "action": "deliver",
+     "who": "npc:granny:순돌 할마이",
+     "text": "제상에 올릴 메 지을 쌀을 마련한다.",
+     "scene_desc": "할마이의 보자기에는 좁쌀뿐이다.",
+     "item": "food_rice_mal",
+     "qty": 1,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "좋은 쌀로 골랐소.",
+         "eosa": "정성껏 지읍시다.",
+         "dosa": "따끈한 메가 제일이지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:granny:순돌 할마이",
+        "role_type": "npc",
+        "text": "고맙구나.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_CITY_GILJUMOK",
+      "cast": [
+       "hero",
+       "npc:granny:순돌 할마이"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:순돌 할마이",
+        "role_type": "npc",
+        "text": "쌀 한 말이면 된다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GILJUMOK",
+     "action": "minigame",
+     "who": "npc:scholar:향청의 박 좌수 댁 맏손",
+     "text": "두 집안의 상을 법도에 맞게 차린다.",
+     "scene_desc": "한쪽은 놋그릇, 한쪽은 바가지다.",
+     "minigame": "mg_jesa_table",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "차려 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두 상 다 빠짐없이 차리겠소.",
+         "eosa": "법도대로 놓겠소.",
+         "dosa": "바가지도 상에선 점잖구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "두 상이 나란히 선다. 그릇은 달라도 놓이는 자리는 같다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:향청의 박 좌수 댁 맏손",
+        "role_type": "npc",
+        "text": "자리가 바뀌었소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_CITY_GILJUMOK",
+      "cast": [
+       "hero",
+       "npc:scholar:향청의 박 좌수 댁 맏손"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:향청의 박 좌수 댁 맏손",
+        "role_type": "npc",
+        "text": "상 차림만은 틀리면 안 되오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_CITY_GILJUMOK",
+     "action": "choice",
+     "who": "npc:scholar:향청의 박 좌수 댁 맏손",
+     "text": "올해부터의 제사를 어찌할지 정한다.",
+     "scene_desc": "두 집 사람들이 서로 눈치를 본다.",
+     "choices": [
+      {
+       "id": "order",
+       "text": "집안의 상을 먼저 올리고 밥 지은 이들의 상을 이어 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q83_done",
+         "fl_q83_order"
+        ],
+        "reputation": 95,
+        "note": "선비가 잔을 올리고 물러섰다. 할마이가 뒤이어 메를 놓았다. 아무도 말이 없었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       }
+      },
+      {
+       "id": "one",
+       "text": "큰 상 하나에 함께 올리고 마을이 같이 음복하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q83_done",
+         "fl_q83_one"
+        ],
+        "reputation": 95,
+        "note": "선비는 순돌 옆에 앉아 떡을 받았다. 처음엔 손끝으로, 나중엔 손바닥으로.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "each",
+       "text": "날을 나누지 말고 각자 제 상을 제 뜻대로 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q83_done",
+         "fl_q83_each"
+        ],
+        "reputation": 90,
+        "note": "놋상과 바가지 상이 비각 앞에 나란히 남았다. 지나던 아이가 두 상 모두에 절했다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 제사는 공에 보답하는 뜻이 먼저임을 글로 지어 함께 읽게 한다",
+       "effects": {
+        "flag": [
+         "fl_q83_done",
+         "fl_q83_text"
+        ],
+        "reputation": 115,
+        "note": "선비가 읽다가 ‘밥 지어 나른 이’ 대목에서 잠깐 멈췄다. 그러고는 소리를 높였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 80
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_CITY_GILJUMOK",
+      "cast": [
+       "hero",
+       "npc:scholar:향청의 박 좌수 댁 맏손"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:향청의 박 좌수 댁 맏손",
+        "role_type": "npc",
+        "text": "내 할아버지께서 보셨으면 뭐라 하셨을지.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "올해 비각 앞에는 상이 하나도 오르지 못했다."
+   },
+   "codex": "길주 일대에는 임진왜란 때 함경도 의병의 승리를 기린 자취가 전한다.",
+   "reward": {
+    "item": "rec_her_n374",
+    "knowledge_xp": {
+     "sa": 40,
+     "yu": 25
+    }
+   }
+  }
+ ],
+ "notes": []
+}

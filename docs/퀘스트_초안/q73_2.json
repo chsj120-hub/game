@@ -1,0 +1,360 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n350",
+   "name": "금 간 사자 낯",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "req_flag": "fl_q73_1"
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_JEONGPYEONG",
+     "action": "talk",
+     "who": "npc:artisan:탈 고치는 용쇠",
+     "text": "정평 장에서 털실 타래를 고르는 장인을 만난다.",
+     "scene_desc": "사내의 팔에 누런 삼실이 감겨 있다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_JEONGPYEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:탈 고치는 용쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "사자 낯에 금이 갔소. 마흔 집을 돌며 부딪친 게지.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "앓는 집부터 든 분이구만. 우리 할매도 그날 웃었슴메.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q73_sick"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "빈손 집까지 다 돈 게 당신 말이었다지비? 탈이 그래서 닳았소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q73_every"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "아이들이 꼬리 잡고 따라다닌 통에 꼬리가 반이오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q73_kids"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "가락 골라 준 분이라지비? 사자가 덜 헐떡였다 하오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q73_tune"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "고치는 데 거들겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "삯은 누가 냅니까?",
+         "eosa": "옛 탈은 함부로 바꿔선 안 되오.",
+         "dosa": "사자가 이마를 다쳤구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "action": "talk",
+     "who": "npc:artisan:탈 고치는 용쇠",
+     "text": "북청 탈방에서 벗겨 놓은 사자 탈과 옷을 살핀다.",
+     "scene_desc": "벽에 삼실 갈기와 누비 옷이 걸려 있다.",
+     "dialogue": {
+      "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:artisan:탈 고치는 용쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "아바이가 쓰던 탈이오. 눈썹 획이 다 지워져 새 그려야 하는데 내 손은 굵어서.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "옛 획을 함께 살펴봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "칠 값부터 셈합시다.",
+         "eosa": "옛 모습을 따라야 하오.",
+         "dosa": "눈썹 없는 사자라, 순해 보이긴 하오."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "action": "deliver",
+     "who": "npc:artisan:탈 고치는 용쇠",
+     "text": "헤진 사자 옷을 기울 무명을 마련한다.",
+     "scene_desc": "어깨 누비가 터졌다.",
+     "item": "mat_cotton",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "질긴 것으로 샀소.",
+         "eosa": "촘촘히 누벼 주시오.",
+         "dosa": "사자에게 새 겨울옷이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "좋다. 바늘 꿰갔소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:artisan:탈 고치는 용쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "두 필이면 기우고 남소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "action": "minigame",
+     "who": "npc:artisan:탈 고치는 용쇠",
+     "text": "탈의 눈썹과 입 둘레 획을 다시 긋는다.",
+     "scene_desc": "붓이 먹을 머금었다.",
+     "minigame": "mg_talisman_stroke",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "획을 그어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "칠 한 방울 버리지 않겠소.",
+         "eosa": "옛 획을 따라 긋겠소.",
+         "dosa": "사납게, 그러나 밉지 않게."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "마지막 획이 올라가자 사자가 눈을 치뜬 듯하다. 지나던 귀분이 한 발 물러선다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "순한 개가 됐소. 다시.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:artisan:탈 고치는 용쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "한 번에 그어야 사납소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_CITY_BUKCHEONGDOHOBU",
+     "action": "choice",
+     "who": "npc:artisan:탈 고치는 용쇠",
+     "text": "고친 탈을 어떻게 둘지 정한다.",
+     "scene_desc": "탈에 금을 메운 자국이 한 줄 남았다.",
+     "choices": [
+      {
+       "id": "keep",
+       "text": "금 자국을 남긴 채 다음 놀음에도 쓰게 한다",
+       "effects": {
+        "flag": [
+         "fl_q73_2",
+         "fl_q73_keep"
+        ],
+        "reputation": 65,
+        "note": "이듬해 사자가 금 간 이마로 마당에 들었다. 마 노인이 그 금을 먼저 쓰다듬었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "rest",
+       "text": "옛 탈은 걸어 두고 새 탈을 깎아 마당에 내게 한다",
+       "effects": {
+        "flag": [
+         "fl_q73_2",
+         "fl_q73_new"
+        ],
+        "reputation": 65,
+        "note": "새 사자는 코가 컸다. 옛 탈은 방 벽에서 그것을 내려다보았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "kid",
+       "text": "아이들이 쓸 작은 탈을 함께 만들게 한다",
+       "effects": {
+        "flag": [
+         "fl_q73_2",
+         "fl_q73_small"
+        ],
+        "reputation": 60,
+        "note": "다음 놀음에 큰 사자 뒤로 손바닥만 한 사자가 셋 따라왔다. 옛 탈은 금을 메운 채 앞장섰다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 2〕 금 간 자리를 삼실과 아교로 덧대 다시는 벌어지지 않게 한다",
+       "effects": {
+        "flag": [
+         "fl_q73_2",
+         "fl_q73_glue"
+        ],
+        "reputation": 90,
+        "note": "용쇠가 탈을 바닥에 툭 내려놓아 보고 다시 들었다. 멀쩡했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 60
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_CITY_BUKCHEONGDOHOBU",
+      "cast": [
+       "hero",
+       "npc:artisan:탈 고치는 용쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:탈 고치는 용쇠",
+        "role_type": "npc",
+        "text": "금은 남았소. 새 탈을 깎으면 매끈하긴 하오만.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "사자는 금 간 낯으로 광에 들어갔다."
+   },
+   "codex": "북청 사자놀음의 사자는 나무 탈에 삼실 갈기를 달고 누비 옷을 두른다.",
+   "reward": {
+    "item": "eq_her_n350",
+    "knowledge_xp": {
+     "gong": 30,
+     "ye": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

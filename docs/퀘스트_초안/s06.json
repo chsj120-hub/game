@@ -1,0 +1,317 @@
+{
+ "events": [
+  {
+   "id": "ev_her_044",
+   "name": "밭에서 나온 쇠 글자",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_05",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_05_STATION_YULBONGYEOK",
+     "action": "talk",
+     "who": "npc:merchant:놋쇠 장수 땜쟁이 도 씨",
+     "text": "율봉역에서 작은 쇠토막을 근으로 달아 사는 장수를 만난다.",
+     "scene_desc": "땜쟁이의 자루에서 짤랑짤랑 소리가 난다.",
+     "dialogue": {
+      "bg": "ND_05_STATION_YULBONGYEOK",
+      "cast": [
+       "hero",
+       "npc:merchant:놋쇠 장수 땜쟁이 도 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:놋쇠 장수 땜쟁이 도 씨",
+        "role_type": "npc",
+        "text": "밭에서 나온 쇠 부스러기유. 녹여서 숟갈이나 만들 겨.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 토막에 새긴 것이 글자 아닙니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "근으로 달면 손해일지 모릅니다. 좀 봅시다.",
+         "eosa": "녹이기 전에 무엇인지 살펴야 하오.",
+         "dosa": "숟갈에서 글 읽는 맛이 나겠구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:놋쇠 장수 땜쟁이 도 씨",
+        "role_type": "npc",
+        "text": "글자면 워떠유. 쇠는 쇠지. 육 서방네 밭에 더 있다던디.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_CITY_CHEONGJUMOK",
+     "action": "talk",
+     "who": "npc:monk:떠돌이 각수승 운허",
+     "text": "청주에서 옛 글자를 아는 각수승에게 보인다.",
+     "scene_desc": "읍성 밖, 기와 조각이 널린 밭둑. 승려가 흙을 턴다.",
+     "dialogue": {
+      "bg": "ND_05_CITY_CHEONGJUMOK",
+      "cast": [
+       "hero",
+       "npc:monk:떠돌이 각수승 운허",
+       "npc:farmer:밭 가는 육 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:떠돌이 각수승 운허",
+        "role_type": "npc",
+        "text": "뒤집힌 글자외다. 찍는 데 쓰던 것일지 모르오. 이 고을 옛 절에서 쇠 글자로 책을 찍었다 전하니.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:밭 가는 육 서방",
+        "role_type": "npc",
+        "text": "책은 모르겄고, 땜쟁이가 두 푼 더 준대유.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "찍어 보면 알 수 있지 않겠습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두 푼보다 비쌀 물건이면 어쩌시렵니까?",
+         "eosa": "확인될 때까지 녹이지 마시오.",
+         "dosa": "두 푼에 옛사람 말씀을 팔 뻔하셨소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_CITY_CHEONGJUMOK",
+     "action": "deliver",
+     "who": "npc:monk:떠돌이 각수승 운허",
+     "text": "글자를 찍을 먹을 만들 숯을 가져다준다.",
+     "scene_desc": "각수승이 빈 벼루를 내보인다.",
+     "item": "mat_charcoal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 구해 왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "좋은 숯으로 골라 왔습니다.",
+         "eosa": "청하신 숯이오.",
+         "dosa": "시커먼 선물을 가져왔소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:떠돌이 각수승 운허",
+        "role_type": "npc",
+        "text": "숯가루가 곱게 갈리겠소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_05_CITY_CHEONGJUMOK",
+      "cast": [
+       "hero",
+       "npc:monk:떠돌이 각수승 운허"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:떠돌이 각수승 운허",
+        "role_type": "npc",
+        "text": "먹부터 있어야겠소. 숯을 곱게 갈면 급한 대로 먹이 되오. 두 덩이면 되오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_CITY_CHEONGJUMOK",
+     "action": "minigame",
+     "who": "npc:monk:떠돌이 각수승 운허",
+     "text": "쇠 글자를 찍어 내어 읽는다.",
+     "scene_desc": "글자에 먹을 바르고 종이를 덮는다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "살살 두드려 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 획이라도 상하면 값이 깎이지요.",
+         "eosa": "남은 획 그대로 뜨겠소.",
+         "dosa": "수백 년 만의 첫 인사니 살살 하겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "종이 위에 ‘마음’ 심(心) 자가 또렷이 떠오른다. 육 서방이 제 가슴을 짚어 본다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:떠돌이 각수승 운허",
+        "role_type": "npc",
+        "text": "먹이 뭉쳤소. 다시 뜹시다.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_05_CITY_CHEONGJUMOK",
+      "cast": [
+       "hero",
+       "npc:monk:떠돌이 각수승 운허"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:떠돌이 각수승 운허",
+        "role_type": "npc",
+        "text": "세게 치면 낡은 획이 부러지오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_CITY_CHEONGJUMOK",
+     "action": "choice",
+     "who": "npc:farmer:밭 가는 육 서방",
+     "text": "나온 글자들을 어디에 둘지 정한다.",
+     "scene_desc": "밭고랑에 쇠 글자가 여남은 개 더 반짝인다.",
+     "choices": [
+      {
+       "id": "buy",
+       "text": "종자 값을 치러 주고 글자를 한데 모아 절에 맡긴다",
+       "effects": {
+        "flag": [
+         "fl_s06_done",
+         "fl_s06_temple"
+        ],
+        "reputation": 60,
+        "note": "운허는 글자를 솜에 하나씩 눕혔다. 육 서방은 그해 콩을 심었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "owner",
+       "text": "밭 임자의 것이니, 값어치를 알려 주고 스스로 정하게 한다",
+       "effects": {
+        "flag": [
+         "fl_s06_done",
+         "fl_s06_own"
+        ],
+        "reputation": 55,
+        "note": "육 서방은 한 개만 품에 남기고 나머지를 관에 가져갔다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "food_rice_mal": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 쇠 글자를 부어 만든 솜씨를 짚어 기록으로 남긴다",
+       "effects": {
+        "flag": [
+         "fl_s06_done",
+         "fl_s06_craft"
+        ],
+        "reputation": 80,
+        "note": "거푸집 자국과 쇳물 구멍을 그린 종이가 향교에 걸렸다. 땜쟁이가 제일 오래 들여다보았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_05_CITY_CHEONGJUMOK",
+      "cast": [
+       "hero",
+       "npc:farmer:밭 가는 육 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:밭 가는 육 서방",
+        "role_type": "npc",
+        "text": "올해 종자 값이 없어서 팔려던 거여유.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "쇠 글자는 숟가락이 되었다."
+   },
+   "codex": "청주 흥덕사에서는 고려 때 쇠 활자로 책을 찍었다.",
+   "reward": {
+    "item": "rec_her_044",
+    "knowledge_xp": {
+     "gong": 15,
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

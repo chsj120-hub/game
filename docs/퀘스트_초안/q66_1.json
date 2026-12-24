@@ -1,0 +1,367 @@
+{
+ "events": [
+  {
+   "id": "ev_her_021",
+   "name": "얼음 위의 물지게",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_13_TOWN_JINNAMPO",
+     "action": "talk",
+     "who": "npc:innkeeper:문루 아래 국밥집 오마니",
+     "text": "진남포 장에서 소금을 사 가는 국밥집 오마니를 만난다.",
+     "scene_desc": "오마니가 소금 자루를 이고 한숨을 쉰다.",
+     "dialogue": {
+      "bg": "ND_13_TOWN_JINNAMPO",
+      "cast": [
+       "hero",
+       "npc:innkeeper:문루 아래 국밥집 오마니"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:문루 아래 국밥집 오마니",
+        "role_type": "npc",
+        "text": "우리 집 물 대는 석쇠가 발을 삐었디. 국밥은 끓여야 하는데 물이 없소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:innkeeper:문루 아래 국밥집 오마니",
+        "role_type": "npc",
+        "text": "계월이 소리를 한 자리 청해 준 분 아니오? 그날 밤 평양이 다 울었디.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m13a_song"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:innkeeper:문루 아래 국밥집 오마니",
+        "role_type": "npc",
+        "text": "박수 놈 관아에 넘긴 분이구만. 노파가 돈을 찾았대요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m13a_law"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:innkeeper:문루 아래 국밥집 오마니",
+        "role_type": "npc",
+        "text": "팔득이가 요새 북 메고 다니오. 당신 덕이라디.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m13a_drum"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:innkeeper:문루 아래 국밥집 오마니",
+        "role_type": "npc",
+        "text": "그 노파가 요새 밥을 자신다오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m13a_farewell"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "물은 제가 거들겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "하루에 몇 지게입니까?",
+         "eosa": "다친 이부터 살펴야 하오.",
+         "dosa": "국밥이 식기 전에 갑시다."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "talk",
+     "who": "npc:porter:대동문 물장수 석쇠",
+     "text": "평양 대동문 아래에서 발을 싸맨 물장수를 만난다.",
+     "scene_desc": "문루 현판 아래로 지게 줄이 언 강까지 이어진다.",
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:porter:대동문 물장수 석쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:porter:대동문 물장수 석쇠",
+        "role_type": "npc",
+        "text": "강 얼음 깨고 긷는 물이디. 이 문으로 하루 서른 지게 드나들었소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:porter:대동문 물장수 석쇠",
+        "role_type": "npc",
+        "text": "내 자리를 비우면 단골을 다 뺏기오.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "단골 자리를 지켜 드리겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "단골 명부를 일러 주시오.",
+         "eosa": "약조한 집은 거르지 않겠소.",
+         "dosa": "지게가 나를 알아보기를 바라오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "deliver",
+     "who": "npc:porter:대동문 물장수 석쇠",
+     "text": "새는 물통을 고칠 나무를 마련한다.",
+     "scene_desc": "통 바닥이 얼어 터졌다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "싼 값에 옹이 없는 걸 골랐소.",
+         "eosa": "새지 않게 맞춰 주시오.",
+         "dosa": "통이 새 이를 얻었소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:porter:대동문 물장수 석쇠",
+        "role_type": "npc",
+        "text": "됐다. 이제 긷기만 하면 되디.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:porter:대동문 물장수 석쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:porter:대동문 물장수 석쇠",
+        "role_type": "npc",
+        "text": "널 두 짐.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "minigame",
+     "who": "npc:innkeeper:문루 아래 국밥집 오마니",
+     "text": "언 비탈을 물지게 지고 오른다.",
+     "scene_desc": "새벽, 강에서 문까지 비탈이 반질반질하다.",
+     "minigame": "mg_tightrope",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "천천히 오르겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 바가지도 흘리지 않겠소.",
+         "eosa": "발밑을 살피겠소.",
+         "dosa": "얼음과 화친을 맺어 보리다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "서른 지게가 문을 지난다. 마지막 지게를 내려놓자 국밥 김이 문루까지 오른다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:innkeeper:문루 아래 국밥집 오마니",
+        "role_type": "npc",
+        "text": "에그, 비탈에 국물길 났네. 다시.",
+        "emotion": "humorous"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:innkeeper:문루 아래 국밥집 오마니"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:문루 아래 국밥집 오마니",
+        "role_type": "npc",
+        "text": "흘리면 그 자리가 또 얼디. 조심하라우.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_CITY_PYEONGYANGBU",
+     "action": "choice",
+     "who": "npc:porter:대동문 물장수 석쇠",
+     "text": "석쇠가 낫기까지 단골 물길을 어찌할지 정한다.",
+     "scene_desc": "석쇠가 지게를 쓰다듬는다.",
+     "choices": [
+      {
+       "id": "rival",
+       "text": "다른 물장수에게 맡기되 낫면 돌려받기로 약조한다",
+       "effects": {
+        "flag": [
+         "fl_q66_1",
+         "fl_q66_pact"
+        ],
+        "reputation": 65,
+        "note": "경쟁하던 물장수가 받아 갔다. 한 달 뒤 정말 돌려주었고 국밥을 얻어먹었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "cart",
+       "text": "단골들이 한 달만 스스로 긷고 석쇠 자리는 비워 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_q66_1",
+         "fl_q66_self"
+        ],
+        "reputation": 65,
+        "note": "단골들이 비탈에서 두 번 넘어지고 석쇠 값을 올려 주겠다 했다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "care",
+       "text": "국밥집에서 끼니를 대며 낫기를 기다리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q66_1",
+         "fl_q66_soup"
+        ],
+        "reputation": 60,
+        "note": "물은 오마니네 아들이 길었다. 석쇠는 한 달 국밥을 먹고 살이 올랐다. 지게가 좁아졌다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 2〕 삔 발에 쓸 찜질 약초를 짚어 일주일 만에 걷게 한다",
+       "effects": {
+        "flag": [
+         "fl_q66_1",
+         "fl_q66_heal"
+        ],
+        "reputation": 90,
+        "note": "이레 뒤 석쇠가 빈 지게로 비탈을 올랐다. 여드레째 물을 채웠다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 60
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 2
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_13_CITY_PYEONGYANGBU",
+      "cast": [
+       "hero",
+       "npc:porter:대동문 물장수 석쇠"
+      ],
+      "lines": [
+       {
+        "who": "npc:porter:대동문 물장수 석쇠",
+        "role_type": "npc",
+        "text": "한 달은 못 메갔소. 그 사이 단골을 누구한테 맡기나.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "국밥집은 한 달 문을 닫았다."
+   },
+   "codex": "평양 대동문은 대동강가에 선 평양성의 동문이다. 문루에는 읍호루라는 현판도 걸렸다.",
+   "reward": {
+    "item": "rec_daedongmun",
+    "knowledge_xp": {
+     "ye": 20,
+     "sang": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

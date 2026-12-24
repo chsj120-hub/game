@@ -1,0 +1,367 @@
+{
+ "events": [
+  {
+   "id": "ev_her_247",
+   "name": "솔 아래 한 상",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "req_flag": "fl_q09_2"
+   },
+   "stages": [
+    {
+     "node": "ND_02_TOWN_NAMYANG",
+     "action": "talk",
+     "who": "npc:elder:품패 간직한 맹 할머니",
+     "text": "맹 할머니가 솔 심은 이들에게 상 한 번 차리고 싶다고 한다.",
+     "scene_desc": "할머니가 보퉁이에 놋숟가락을 싸고 있다.",
+     "dialogue": {
+      "bg": "ND_02_TOWN_NAMYANG",
+      "cast": [
+       "hero",
+       "npc:elder:품패 간직한 맹 할머니"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:품패 간직한 맹 할머니",
+        "role_type": "npc",
+        "text": "임금님 능에는 제사가 끊기지 않는데, 그 둘레 솔 심은 어른들은 제삿날도 잊혔어.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:품패 간직한 맹 할머니",
+        "role_type": "npc",
+        "text": "해마다 벌레 잡으러 구역 도는 김에 상을 놓자는 말도 나왔지.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_q09_turns"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:품패 간직한 맹 할머니",
+        "role_type": "npc",
+        "text": "벌레한테도 염불해 준 마당에 사람을 빼면 되나.",
+        "emotion": "humorous",
+        "req": {
+         "flag": "fl_q09_prayer"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:elder:품패 간직한 맹 할머니",
+        "role_type": "npc",
+        "text": "벌레 잡은 품을 그날그날 받으니, 옛날 생각이 더 나더라.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q09_daily"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:elder:품패 간직한 맹 할머니",
+        "role_type": "npc",
+        "text": "솔 사이에 딴 나무를 심더니 벌레가 덜하대. 옛 어른들이 봤으면 좋아했겠지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q09_mixed"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "능을 지키는 참봉께 먼저 여쭙겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "쌀과 일손이 얼마나 드는지부터 셈해 보지요.",
+         "eosa": "능 안의 법도를 어기지 않는 길을 찾읍시다.",
+         "dosa": "어른들이 오래 기다리셨겠소."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_YONGJUSA",
+     "action": "talk",
+     "who": "npc:official:건릉 순 참봉",
+     "text": "능 어귀에서 참봉에게 허락을 구한다.",
+     "scene_desc": "소나무가 빽빽한 길 끝에 붉은 홍살문이 섰다.",
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_YONGJUSA",
+      "cast": [
+       "hero",
+       "npc:official:건릉 순 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:건릉 순 참봉",
+        "role_type": "npc",
+        "text": "능역 안에서는 나라 제사 말고 다른 상은 못 놓소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:건릉 순 참봉",
+        "role_type": "npc",
+        "text": "다만 홍살문 밖 길은 누구의 길이지요. 내가 거기까지는 못 봤다 하겠소.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "홍살문 밖, 솔 그늘에 차리겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "못 보신 값은 떡으로 치르지요.",
+         "eosa": "법도 안에서 하겠소.",
+         "dosa": "참봉께서 눈이 밝지 않아 다행이오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_YONGJUSA",
+     "action": "deliver",
+     "who": "npc:elder:품패 간직한 맹 할머니",
+     "text": "서른 사람 몫의 메를 지을 쌀을 마련한다.",
+     "scene_desc": "마을 솥 세 개가 솔밭 어귀에 걸린다.",
+     "item": "food_rice_mal",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "햇곡으로 골라 왔습니다.",
+         "eosa": "정성껏 지으시오.",
+         "dosa": "어른들 입맛은 내가 모르니 많이 가져왔소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:품패 간직한 맹 할머니",
+        "role_type": "npc",
+        "text": "아이고, 뜸 들일 자리도 없겠네.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_YONGJUSA",
+      "cast": [
+       "hero",
+       "npc:elder:품패 간직한 맹 할머니"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:품패 간직한 맹 할머니",
+        "role_type": "npc",
+        "text": "서른 그릇은 못 떠도 한 솥 그득은 해야지. 쌀 석 말.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_YONGJUSA",
+     "action": "minigame",
+     "who": "npc:elder:품패 간직한 맹 할머니",
+     "text": "가진 것으로 상을 차려 차례대로 올린다.",
+     "scene_desc": "솔잎 사이로 볕이 든다.",
+     "minigame": "mg_jesa_table",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "일러 주시는 대로 놓겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "있는 것이 가장 알맞게 보이도록 놓지요.",
+         "eosa": "차례를 지키겠소.",
+         "dosa": "떡은 손 닿는 데 놓읍시다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "서른 이름을 하나씩 부르는 동안 아무도 앉지 않는다. 마지막 이름 뒤에 솔바람이 길게 지나간다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:품패 간직한 맹 할머니",
+        "role_type": "npc",
+        "text": "거꾸로 놨네. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_YONGJUSA",
+      "cast": [
+       "hero",
+       "npc:elder:품패 간직한 맹 할머니"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:품패 간직한 맹 할머니",
+        "role_type": "npc",
+        "text": "귀한 건 없어도 제자리는 있어야 해.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_YONGJUSA",
+     "action": "choice",
+     "who": "npc:official:건릉 순 참봉",
+     "text": "이 상을 앞으로 어찌 이을지 정한다.",
+     "scene_desc": "참봉이 멀찍이 서서 보고 있다가 다가온다.",
+     "choices": [
+      {
+       "id": "record",
+       "text": "수원부에 글을 올려 해마다의 일로 허락받는다",
+       "effects": {
+        "flag": [
+         "fl_q09_done",
+         "fl_q09_permit"
+        ],
+        "reputation": 90,
+        "note": "글 끝에 서른 이름이 붙었다. 관의 글에 처음 올라 본 이름들이었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "quiet",
+       "text": "이름 없이 마을의 풍습으로 조용히 잇게 한다",
+       "effects": {
+        "flag": [
+         "fl_q09_done",
+         "fl_q09_custom"
+        ],
+        "reputation": 85,
+        "note": "이듬해에는 솥이 다섯이었다. 아무도 누가 시작했는지 따지지 않았다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "children",
+       "text": "아이들에게 솔 한 그루씩을 맡겨 그 솔 아래에서 잇게 한다",
+       "effects": {
+        "flag": [
+         "fl_q09_done",
+         "fl_q09_heirs"
+        ],
+        "reputation": 90,
+        "note": "아이들은 제 나무에 이름을 붙였다. 몇은 제 집안 어른의 이름이었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 4〕 임금의 효가 빛나려면 그 솔 심은 손도 기려야 한다는 글을 지어 바친다",
+       "effects": {
+        "flag": [
+         "fl_q09_done",
+         "fl_q09_memorial"
+        ],
+        "reputation": 120,
+        "note": "참봉은 글을 읽고 홍살문을 한 번 보았다가 고개를 숙였다. 이 글은 위로 올라갔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 80
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 4
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_YONGJUSA",
+      "cast": [
+       "hero",
+       "npc:official:건릉 순 참봉"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:건릉 순 참봉",
+        "role_type": "npc",
+        "text": "올해는 내가 못 봤소. 내년 참봉은 볼지도 모르오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "솥은 걸리지 않았고 서른 이름은 장부 속에 남았다."
+   },
+   "codex": "융릉은 사도세자의, 건릉은 정조의 능이다. 두 능은 화산 솔숲 속에 나란히 있다.",
+   "reward": {
+    "item": "eq_her_247",
+    "knowledge_xp": {
+     "ye": 30,
+     "sa": 30
+    }
+   }
+  }
+ ],
+ "notes": []
+}

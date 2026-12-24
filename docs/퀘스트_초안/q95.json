@@ -1,0 +1,275 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n019",
+   "name": "무덤가의 방울 소리",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_SEOGWIPO",
+     "action": "talk",
+     "who": "npc:elder:늙은 테우리",
+     "text": "서귀포에서 새끼줄 값을 묻는 늙은 말치기를 만난다.",
+     "scene_desc": "하르방이 새끼줄을 당겨 질긴지 본다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_SEOGWIPO",
+      "cast": [
+       "hero",
+       "npc:elder:늙은 테우리"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:늙은 테우리",
+        "role_type": "npc",
+        "text": "왕자묘 쪽에서 밤마다 방울 소리가 난댄 마을이 시끄러워. 우리 손녀가 밤에 자꾸 나감서.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "손녀를 만나 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "소문에 방울값이 붙겠소.",
+         "eosa": "아이를 밤에 홀로 두어선 안 되오.",
+         "dosa": "방울이 잠이 없구려."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_RUIN_HAWONDONGTAMRAWANGJAMYOCHULTOGEUMDONGRYEONG",
+     "action": "talk",
+     "who": "npc:child_girl:테우리네 손녀 금덕",
+     "text": "하원동 옛 무덤가에서 아이를 만난다.",
+     "scene_desc": "돌로 두른 옛 무덤들 사이에 아이가 방울을 쥐고 섰다.",
+     "dialogue": {
+      "bg": "ND_17_RUIN_HAWONDONGTAMRAWANGJAMYOCHULTOGEUMDONGRYEONG",
+      "cast": [
+       "hero",
+       "npc:child_girl:테우리네 손녀 금덕",
+       "npc:elder:늙은 테우리"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:테우리네 손녀 금덕",
+        "role_type": "npc",
+        "text": "망아지를 잃어부런. 어미 말 목에 걸었던 방울을 흔들민 올 줄 알안.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:늙은 테우리",
+        "role_type": "npc",
+        "text": "어이구, 무덤 귀신이 너였구나.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_girl:테우리네 손녀 금덕",
+        "role_type": "npc",
+        "text": "헌디 내 방울 말고 땅속에서도 소리가 나는 것 닮아.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_RUIN_HAWONDONGTAMRAWANGJAMYOCHULTOGEUMDONGRYEONG",
+     "action": "minigame",
+     "who": "npc:child_girl:테우리네 손녀 금덕",
+     "text": "어미 말이 걸던 가락대로 방울을 울려 망아지를 부른다.",
+     "scene_desc": "안개 너머에서 작은 울음이 들린다.",
+     "minigame": "mg_bell",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "가락을 맞춰 보자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "헛흔들지 않으마.",
+         "eosa": "차분히 울려 보자.",
+         "dosa": "망아지야, 밥때다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "안개 속에서 다리 긴 망아지가 걸어 나온다. 방울을 멈추자 무덤 쪽의 소리도 멎는다. 돌 틈에 되울린 것이었을까, 아닐까.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:child_girl:테우리네 손녀 금덕",
+        "role_type": "npc",
+        "text": "안 옴수다. 다시.",
+        "emotion": "sad"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_RUIN_HAWONDONGTAMRAWANGJAMYOCHULTOGEUMDONGRYEONG",
+      "cast": [
+       "hero",
+       "npc:elder:늙은 테우리"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:늙은 테우리",
+        "role_type": "npc",
+        "text": "어미는 두 번 짧게, 한 번 길게 울렸저.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_RUIN_HAWONDONGTAMRAWANGJAMYOCHULTOGEUMDONGRYEONG",
+     "action": "choice",
+     "who": "npc:elder:늙은 테우리",
+     "text": "무덤가의 소문을 어찌할지 정한다.",
+     "scene_desc": "망아지가 아이 소매를 문다.",
+     "choices": [
+      {
+       "id": "tell",
+       "text": "손녀의 방울이었다고 그대로 말하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q95_done",
+         "fl_q95_tell"
+        ],
+        "reputation": 65,
+        "note": "마을이 한바탕 웃었다. 금덕은 얼굴이 빨개졌고 망아지는 국 냄새를 맡았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "quiet",
+       "text": "망아지를 찾았다고만 하고 땅속 소리 얘기는 덮게 한다",
+       "effects": {
+        "flag": [
+         "fl_q95_done",
+         "fl_q95_quiet"
+        ],
+        "reputation": 65,
+        "note": "마을은 밤마실을 다시 다녔다. 하르방은 무덤 앞을 지날 때 걸음을 늦췄다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "bow",
+       "text": "옛 무덤 임자에게 시끄럽게 한 인사를 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q95_done",
+         "fl_q95_bow"
+        ],
+        "reputation": 60,
+        "note": "아이가 좁쌀 한 줌을 놓고 절했다. 망아지도 따라 고개를 숙였는데, 좁쌀 때문이었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 2〕 옛 무덤에는 방울을 함께 묻은 일이 있었다는 말을 전하며 파지 않게 당부한다",
+       "effects": {
+        "flag": [
+         "fl_q95_done",
+         "fl_q95_guard"
+        ],
+        "reputation": 90,
+        "note": "하르방이 무덤 둘레에 돌을 한 줄 더 쌓았다. 아무도 파지 않았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 60
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_RUIN_HAWONDONGTAMRAWANGJAMYOCHULTOGEUMDONGRYEONG",
+      "cast": [
+       "hero",
+       "npc:elder:늙은 테우리"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:늙은 테우리",
+        "role_type": "npc",
+        "text": "마을에 가서 뭐랜 허코.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "망아지는 끝내 돌아오지 않았고 소문만 남았다."
+   },
+   "codex": "하원동의 옛 탐라 무덤에서는 금동 방울이 났다고 전한다.",
+   "reward": {
+    "item": "eq_her_n019",
+    "knowledge_xp": {
+     "sa": 25,
+     "nong": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

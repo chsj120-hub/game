@@ -1,0 +1,342 @@
+{
+ "events": [
+  {
+   "id": "ev_her_014",
+   "name": "법전에 적힌 품삯",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_02_STATION_YANGJAEYEOK",
+     "action": "talk",
+     "who": "npc:farmer:품팔이 달수",
+     "text": "양재역에서 품삯을 떼였다는 품팔이를 만난다.",
+     "scene_desc": "말죽 쑤는 솥 곁에서 사내가 빈 지게를 발로 찬다.",
+     "dialogue": {
+      "bg": "ND_02_STATION_YANGJAEYEOK",
+      "cast": [
+       "hero",
+       "npc:farmer:품팔이 달수"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:품팔이 달수",
+        "role_type": "npc",
+        "text": "석 달을 옹기 날랐는데 깨진 값을 제하면 남는 게 없답디다. 법에 그리 돼 있대요.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 법을 직접 보신 적이 있습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "깨진 것과 품삯은 따로 셈해야지요.",
+         "eosa": "어느 법 어느 조목인지 따져 봅시다.",
+         "dosa": "법이 옹기 편을 드는 줄은 몰랐소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:품팔이 달수",
+        "role_type": "npc",
+        "text": "까막눈이 보면 뭘 압니까. 조계사 원주 스님이 옛 법책을 갖고 계시다던데.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_JOGYESA",
+     "action": "talk",
+     "who": "npc:monk:원주 스님 법해",
+     "text": "조계사 원주 스님에게 옛 법책을 보여 달라고 청한다.",
+     "scene_desc": "공양간 뒤 마루. 스님이 보자기를 푼다.",
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_JOGYESA",
+      "cast": [
+       "hero",
+       "npc:monk:원주 스님 법해",
+       "npc:merchant:옹기전 주인 피 첨지"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:원주 스님 법해",
+        "role_type": "npc",
+        "text": "선대부터 맡아 둔 베낀 책이오. 나라를 처음 세울 때 지은 법의 큰 줄거리라 전하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:원주 스님 법해",
+        "role_type": "npc",
+        "text": "쌀 한 되 일로 손님 말을 들은 적이 있지요. 또 셈할 일이 생겼구려.",
+        "emotion": "warm",
+        "req": {
+         "flag": "fl_s02_done"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:monk:원주 스님 법해",
+        "role_type": "npc",
+        "text": "내 눈에는 깨진 값을 품삯에서 다 빼라는 줄은 없었소. 허나 달수가 알아듣게 새겨 줘야지.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:merchant:옹기전 주인 피 첨지",
+        "role_type": "npc",
+        "text": "옳거니, 거기 ‘물건을 맡은 자는 책임진다’ 하지 않았겠소?",
+        "emotion": "neutral",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한 줄만 떼지 말고 앞뒤를 함께 읽어 주십시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "책임에도 한도가 있어야 거래가 됩니다.",
+         "eosa": "지금 쓰는 법과 옛 책은 구별해야 하오.",
+         "dosa": "첨지께서는 그 책을 어디까지 읽으셨소?"
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_JOGYESA",
+     "action": "deliver",
+     "who": "npc:monk:원주 스님 법해",
+     "text": "삭은 책을 싸 둘 기름종이를 마련한다.",
+     "scene_desc": "책장 모서리가 손끝에서 바스러진다.",
+     "item": "mat_oil_paper",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "책 옷값은 제가 치르지요.",
+         "eosa": "조심히 싸 주시오.",
+         "dosa": "법도 비는 피해야지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:원주 스님 법해",
+        "role_type": "npc",
+        "text": "이제 마음 놓고 넘기겠소.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_JOGYESA",
+      "cast": [
+       "hero",
+       "npc:monk:원주 스님 법해"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:원주 스님 법해",
+        "role_type": "npc",
+        "text": "넘기기 전에 쌀 것부터 있어야겠소. 기름종이 두 장이면 되오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_JOGYESA",
+     "action": "minigame",
+     "who": "npc:monk:원주 스님 법해",
+     "text": "어려운 옛 글귀를 달수가 알아듣게 풀어 준다.",
+     "scene_desc": "스님이 손가락으로 글줄을 따라간다.",
+     "minigame": "mg_idiom",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "한 구절씩 새겨 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "글에도 안팎 장부가 있지요.",
+         "eosa": "뜻을 넘겨짚지 않겠소.",
+         "dosa": "옛 어른 글씨가 눈을 비비게 하는구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "‘백성’과 ‘살림’이 나올 때마다 달수의 고개가 들린다. 끝까지 듣고 난 첨지가 먼저 헛기침을 한다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:원주 스님 법해",
+        "role_type": "npc",
+        "text": "한 글자를 건너뛰었소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_JOGYESA",
+      "cast": [
+       "hero",
+       "npc:monk:원주 스님 법해"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:원주 스님 법해",
+        "role_type": "npc",
+        "text": "글은 듣는 사람 귀에 닿아야 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_TEMPLE_JOGYESA",
+     "action": "choice",
+     "who": "npc:farmer:품팔이 달수",
+     "text": "품삯을 어떻게 받게 할지 정한다.",
+     "scene_desc": "첨지가 헛기침을 한다. 달수가 지게 끈을 만지작거린다.",
+     "choices": [
+      {
+       "id": "split",
+       "text": "깨진 옹기 값은 둘이 반씩 지고 남은 품삯을 치르게 한다",
+       "effects": {
+        "flag": [
+         "fl_q07_1",
+         "fl_q07_half"
+        ],
+        "reputation": 60,
+        "note": "첨지는 투덜대며 엽전 꿰미를 풀었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_rice_mal": 2
+        }
+       }
+      },
+      {
+       "id": "full",
+       "text": "길이 험했던 것을 증언해 줄 짐꾼들을 모아 품삯을 다 받게 한다",
+       "effects": {
+        "flag": [
+         "fl_q07_1",
+         "fl_q07_full"
+        ],
+        "reputation": 60,
+        "note": "역마을 짐꾼 다섯이 와서 그 고갯길 흉을 보았다. 첨지가 손을 들었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 법은 백성 살림을 먼저 보라 한 뜻을 들어 첨지가 스스로 정하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q07_1",
+         "fl_q07_heart"
+        ],
+        "reputation": 80,
+        "note": "첨지는 한참 말이 없더니 품삯에 옹기 하나를 얹어 주었다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "yu": 60
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_TEMPLE_JOGYESA",
+      "cast": [
+       "hero",
+       "npc:merchant:옹기전 주인 피 첨지",
+       "npc:farmer:품팔이 달수"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:옹기전 주인 피 첨지",
+        "role_type": "npc",
+        "text": "깨뜨린 건 깨뜨린 거요. 나도 흙값은 치렀소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:품팔이 달수",
+        "role_type": "npc",
+        "text": "다 안 주면 겨울을 못 납니다.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "달수는 품삯을 못 받고 겨울 품을 팔러 떠났다."
+   },
+   "codex": "『조선경국전』은 나라를 세운 초기에 정도전이 통치의 큰 틀을 정리해 바친 책이다.",
+   "reward": {
+    "item": "eq_b3_gyeonggukjeon",
+    "knowledge_xp": {
+     "yu": 30,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

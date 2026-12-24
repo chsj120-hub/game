@@ -1,0 +1,582 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n393",
+   "name": "산신이 비석을 달란다",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_GAPSANDOHOBUCHISO",
+     "action": "talk",
+     "who": "npc:soldier:갑산 진영 초관 남기훈",
+     "text": "갑산 치소에서 초관 남기훈에게 산신당 소동을 듣는다.",
+     "scene_desc": "높은 고원의 찬 바람. 초관이 언 손을 비비며 지렛대 여러 개를 내려다본다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_GAPSANDOHOBUCHISO",
+      "cast": [
+       "hero",
+       "npc:soldier:갑산 진영 초관 남기훈"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:갑산 진영 초관 남기훈",
+        "role_type": "npc",
+        "text": "산신께서 국경 비석을 산신당 옆으로 모시라 했답네다. 장정 서른이 지렛대를 깎았소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "국경을 새긴 비석을 옮기면 경계가 따라 움직이는 셈이지요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "땅문서를 지고 이사 가는 격이군요.",
+         "eosa": "척경비는 나라의 것이오. 사사로이 옮길 수 없소.",
+         "dosa": "산신이 땅 욕심이 생기셨나."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:갑산 진영 초관 남기훈",
+        "role_type": "npc",
+        "text": "말은 맞디. 허나 당골 말을 거스르면 올겨울 산에 든 사람이 안 돌아온다고들 하오.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_SHRINE_GAPSANMANDEOKSANSANSINDANSINWI",
+     "action": "talk",
+     "who": "npc:shaman:갑산 당골 윤달래",
+     "text": "만덕산 산신당에서 당골 윤달래에게 신탁의 사정을 묻는다.",
+     "scene_desc": "돌단 위 낡은 신위. 방울 소리 끝에 당골이 기침을 한다.",
+     "dialogue": {
+      "bg": "ND_15_SHRINE_GAPSANMANDEOKSANSANSINDANSINWI",
+      "cast": [
+       "hero",
+       "npc:shaman:갑산 당골 윤달래",
+       "npc:farmer:심마니 어인마니 방 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:갑산 당골 윤달래",
+        "role_type": "npc",
+        "text": "신령이 ‘돌 곁으로 가고 싶다’ 하셨수다. 내가 지어낸 말이 아니오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:심마니 어인마니 방 영감",
+        "role_type": "npc",
+        "text": "작년에 내 아들이 비석 아래 눈구덩이에서 살아왔소. 그날부터 사람들이 그 돌이 영험하다 하디.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "돌이 아니라 그 자리가 사람을 살린 걸 수도 있겠습니다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "돌이 아니라 그 자리가 사람을 살린 걸 수도 있겠습니다.",
+         "eosa": "돌이 아니라 그 자리가 사람을 살린 걸 수도 있겠습니다.",
+         "dosa": "돌이 아니라 그 자리가 사람을 살린 걸 수도 있겠습니다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_SHRINE_GAPSANMANDEOKSANSANSINDANSINWI",
+     "action": "battle",
+     "who": "enemy:en_wolf_white",
+     "text": "당집 뒤를 맴도는 설원 늑대를 쫓아낸다.",
+     "scene_desc": "눈 덮인 비탈에 흰 갈기들이 반원으로 선다.",
+     "waves": [
+      [
+       "en_wolf_white",
+       "en_wolf"
+      ],
+      [
+       "en_wolf_white",
+       "en_wolf_alpha"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:farmer:심마니 어인마니 방 영감",
+        "role_type": "npc",
+        "text": "저놈들이 올해는 당집까지 내려왔소. 산에 먹을 것이 없는 게야.",
+        "emotion": "serious"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:farmer:심마니 어인마니 방 영감",
+        "role_type": "npc",
+        "text": "갔소. 저놈들도 살자고 온 것이디… 고수레나 넉넉히 해 둬야갔소.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "눈에 발이 빠져 둘러싸였어. 다시 올라오자.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "눈에 발이 빠져 둘러싸였어. 다시 올라오자.",
+         "eosa": "눈에 발이 빠져 둘러싸였어. 다시 올라오자.",
+         "dosa": "눈에 발이 빠져 둘러싸였어. 다시 올라오자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_SHRINE_GAPSANMANDEOKSANSANSINDANSINWI",
+     "action": "choice",
+     "who": "npc:shaman:갑산 당골 윤달래",
+     "text": "비석을 옮기자는 신탁에 어떻게 답할지 정한다.",
+     "scene_desc": "당골이 신위 앞에 쌀을 흩고 답을 기다린다.",
+     "choices": [
+      {
+       "id": "seon_read",
+       "text": "〔선 지식 1〕 ‘돌 곁’이라는 말을 새겨, 돌을 옮길 것이 아니라 작은 신위를 돌 곁에 하나 더 모시자고 푼다",
+       "effects": {
+        "flag": [
+         "fl_hs3_seon",
+         "fl_hs3_1"
+        ],
+        "reputation": 20,
+        "note": "신위를 하나 더 깎아 비석 곁에 두기로 했다. 당골은 신령이 흡족해하신다고 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 30
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 1
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "jabi_hut",
+       "text": "비석 아래 눈 피할 움막을 지어 산에 든 사람이 쉬게 하자고 한다",
+       "effects": {
+        "flag": [
+         "fl_hs3_hut",
+         "fl_hs3_1"
+        ],
+        "reputation": 25,
+        "note": "움막을 짓기로 했다. 방 영감이 제일 먼저 통나무를 졌다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "herb_yeongji": 1
+        }
+       }
+      },
+      {
+       "id": "plain",
+       "text": "비석은 나라의 경계라 옮길 수 없다고 잘라 말한다",
+       "effects": {
+        "flag": [
+         "fl_hs3_1"
+        ],
+        "reputation": 20,
+        "note": "비석은 두기로 했다. 당골은 입을 다물었고 장정들은 지렛대를 거두었다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_SHRINE_GAPSANMANDEOKSANSANSINDANSINWI",
+      "cast": [
+       "hero",
+       "npc:shaman:갑산 당골 윤달래"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:갑산 당골 윤달래",
+        "role_type": "npc",
+        "text": "길손이 신령께 여쭐 말이 있으면 해 보시오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "장정들이 비석을 반쯤 들었다가 눈이 와 그만두었다."
+   },
+   "codex": "갑산의 산신당은 깊은 산에 드는 사람들이 무사를 빌던 자리다.",
+   "reward": {
+    "item": "rec_her_n393",
+    "knowledge_xp": {
+     "seon": 15,
+     "sa": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n388",
+   "name": "척경비가 선 자리",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "req_flag": "fl_hs3_1"
+   },
+   "stages": [
+    {
+     "node": "ND_15_SCENIC_GAPSANJINYEONGCHEOKGYEONGBI",
+     "action": "talk",
+     "who": "npc:soldier:갑산 진영 초관 남기훈",
+     "text": "척경비 앞에서 누군가 비석 밑을 파헤친 흔적을 확인한다.",
+     "scene_desc": "비좌 둘레의 언 흙이 파였다. 지렛대 자국이 산신당 쪽이 아니라 강 쪽을 향한다.",
+     "dialogue": {
+      "bg": "ND_15_SCENIC_GAPSANJINYEONGCHEOKGYEONGBI",
+      "cast": [
+       "hero",
+       "npc:soldier:갑산 진영 초관 남기훈"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:갑산 진영 초관 남기훈",
+        "role_type": "npc",
+        "text": "당골 사람들 짓이 아니오. 강 건너 쪽으로 끌고 가려 했디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "산신 소동에 묻어 누가 경계를 밀어 보려 했군요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "산신 소동에 묻어 누가 경계를 밀어 보려 했군요.",
+         "eosa": "이는 소동이 아니라 변경의 변고요.",
+         "dosa": "신령 이름 뒤에 숨은 손이 따로 있었구먼."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_SCENIC_GAPSANJINYEONGCHEOKGYEONGBI",
+     "action": "battle",
+     "who": "enemy:en_majeok",
+     "text": "비석을 노리고 다시 온 북방 마적을 막는다.",
+     "scene_desc": "눈안개 속에서 말 콧김이 먼저 보인다.",
+     "waves": [
+      [
+       "en_majeok",
+       "en_wolf_black"
+      ],
+      [
+       "en_majeok",
+       "en_bandit_axe"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_majeok",
+        "role_type": "boss",
+        "text": "돌 하나 십 리만 옮기면 그 땅 모피가 다 우리 거다!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_majeok",
+        "role_type": "boss",
+        "text": "돌은 무겁고 값은 눈앞이라… 밑에 뭐가 적혔는지도 못 읽는데.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "말발굽에 흩어지면 안 돼. 비석을 등지고 다시 맞서자.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "말발굽에 흩어지면 안 돼. 비석을 등지고 다시 맞서자.",
+         "eosa": "말발굽에 흩어지면 안 돼. 비석을 등지고 다시 맞서자.",
+         "dosa": "말발굽에 흩어지면 안 돼. 비석을 등지고 다시 맞서자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_SCENIC_GAPSANJINYEONGCHEOKGYEONGBI",
+     "action": "minigame",
+     "who": "npc:farmer:심마니 어인마니 방 영감",
+     "text": "흩어진 받침돌 조각을 맞춰 원래 서 있던 방향을 찾는다.",
+     "scene_desc": "방 영감이 눈을 쓸며 돌조각을 하나씩 내민다.",
+     "minigame": "mg_pottery_shard",
+     "minigame_dialogue": {
+      "on_success": [
+       {
+        "who": "npc:farmer:심마니 어인마니 방 영감",
+        "role_type": "npc",
+        "text": "딱 맞았소! 본래 이 면이 강을 보고 섰던 게야.",
+        "emotion": "surprised",
+        "reaction": {
+         "anim": "gasp"
+        }
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:심마니 어인마니 방 영감",
+        "role_type": "npc",
+        "text": "그리 놓으면 이끼가 해를 보디. 다시 하시라요.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_SCENIC_GAPSANJINYEONGCHEOKGYEONGBI",
+      "cast": [
+       "hero",
+       "npc:farmer:심마니 어인마니 방 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:심마니 어인마니 방 영감",
+        "role_type": "npc",
+        "text": "이끼가 북쪽에만 끼디. 그걸 보고 맞춰 보시라요.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_SCENIC_GAPSANJINYEONGCHEOKGYEONGBI",
+     "action": "deliver",
+     "who": "npc:soldier:갑산 진영 초관 남기훈",
+     "text": "다시 세운 비석 둘레를 다질 판재를 건넨다.",
+     "scene_desc": "장정들이 달구를 들고 둘러선다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "판재를 둘러 흙이 얼었다 녹아도 밀리지 않게 하지요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "판재를 둘러 흙이 얼었다 녹아도 밀리지 않게 하지요.",
+         "eosa": "판재를 둘러 흙이 얼었다 녹아도 밀리지 않게 하지요.",
+         "dosa": "판재를 둘러 흙이 얼었다 녹아도 밀리지 않게 하지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:갑산 진영 초관 남기훈",
+        "role_type": "npc",
+        "text": "이제 서른이 아니라 삼백이 와도 티 없이는 못 뽑디요.",
+        "emotion": "determined"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_SCENIC_GAPSANJINYEONGCHEOKGYEONGBI",
+     "action": "choice",
+     "who": "npc:soldier:갑산 진영 초관 남기훈",
+     "text": "이 일을 어떻게 남길지 정한다.",
+     "scene_desc": "비석 그림자가 눈 위에 길게 눕는다.",
+     "choices": [
+      {
+       "id": "sa_measure",
+       "text": "〔사 지식 2〕 비석의 방향과 거리를 재어 그림으로 남기고, 움직이면 누구든 알게 한다",
+       "effects": {
+        "flag": [
+         "fl_hs3_map",
+         "fl_hs3_2"
+        ],
+        "reputation": 40,
+        "note": "거리와 방향을 적은 도본을 치소에 두었다. 초관이 귀한 먹을 내주었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sa": 45
+        },
+        "give": {
+         "mat_songyeon": 2
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "yu_report",
+       "text": "〔유 지식 2〕 신탁은 백성의 두려움에서 나온 말이니 죄를 묻지 말아 달라는 글을 덧붙인다",
+       "effects": {
+        "flag": [
+         "fl_hs3_plea",
+         "fl_hs3_2"
+        ],
+        "reputation": 40,
+        "note": "당골의 죄를 묻지 않는다는 답이 내려왔다. 윤달래가 귀한 석청을 보냈다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "yu": 45
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "value_tamgu",
+       "text": "〔탐구 성향 3〕 비석 글을 처음부터 끝까지 읽어 당골과 심마니들에게 뜻을 풀어 준다",
+       "effects": {
+        "flag": [
+         "fl_hs3_read",
+         "fl_hs3_2"
+        ],
+        "reputation": 45,
+        "note": "글의 뜻을 들은 윤달래가 신령께 새로 아뢰겠다고 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 30,
+         "seon": 20
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "value": {
+         "tamgu": 3
+        }
+       }
+      },
+      {
+       "id": "plain",
+       "text": "마적의 일만 적고 신탁 얘기는 빼게 한다",
+       "effects": {
+        "flag": [
+         "fl_hs3_2"
+        ],
+        "reputation": 25,
+        "note": "보고에는 마적만 올랐다. 당골은 다음 굿에 초관의 이름을 빌어 주었다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_SCENIC_GAPSANJINYEONGCHEOKGYEONGBI",
+      "cast": [
+       "hero",
+       "npc:soldier:갑산 진영 초관 남기훈"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:갑산 진영 초관 남기훈",
+        "role_type": "npc",
+        "text": "보고를 올려야 하는데, 당골 신탁 얘기를 적으면 그 여자가 다치고 안 적으면 내가 거짓말쟁이가 되오.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "비석은 조금 비뚤게 선 채 겨울을 났다."
+   },
+   "codex": "척경비는 넓힌 경계를 새겨 세운 비석이다. 그 자리가 곧 뜻이라 함부로 옮길 수 없다.",
+   "reward": {
+    "item": "rec_her_n388",
+    "knowledge_xp": {
+     "sa": 30,
+     "seon": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

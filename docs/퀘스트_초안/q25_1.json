@@ -1,0 +1,266 @@
+{
+ "events": [
+  {
+   "id": "ev_her_chungcheong_01",
+   "name": "바보가 되는 법",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_05",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_05_TOWN_DANYANG",
+     "action": "talk",
+     "who": "npc:merchant:나루 주막 새롬",
+     "text": "단양 주막에서 장군 흉내를 내는 사내 이야기를 듣는다.",
+     "scene_desc": "주모가 막걸리 사발을 내려놓으며 산 쪽을 턱으로 가리킨다.",
+     "dialogue": {
+      "bg": "ND_05_TOWN_DANYANG",
+      "cast": [
+       "hero",
+       "npc:merchant:나루 주막 새롬"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:나루 주막 새롬",
+        "role_type": "npc",
+        "text": "구룡이 저 사람, 나한테 장가들겠다고 온달 장군이 되겠대. 맨발로 산성을 뛰어다녀유.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "온달이 되면 받아 주시겠습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "짐삯은 누가 벌고 있습니까?",
+         "eosa": "다치기 전에 말려야 하지 않소?",
+         "dosa": "바보 노릇이라면 나도 소질이 있소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:나루 주막 새롬",
+        "role_type": "npc",
+        "text": "나는 장군 말고 밥때에 들어오는 사람이 좋다고 했는데, 그건 안 들려.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_FORT_DANYANGONDALSANSEONG",
+     "action": "talk",
+     "who": "npc:porter:온달 되겠다는 짐꾼 구룡",
+     "text": "산성 위에서 구룡을 만난다.",
+     "scene_desc": "덩치 큰 사내가 제 키만 한 작대기를 창처럼 휘두른다.",
+     "dialogue": {
+      "bg": "ND_05_FORT_DANYANGONDALSANSEONG",
+      "cast": [
+       "hero",
+       "npc:porter:온달 되겠다는 짐꾼 구룡"
+      ],
+      "lines": [
+       {
+        "who": "npc:porter:온달 되겠다는 짐꾼 구룡",
+        "role_type": "npc",
+        "text": "온달 장군은 바보 소리 듣다가 장군이 됐슈. 바보는 벌써 됐으니 반은 온 거유.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:porter:온달 되겠다는 짐꾼 구룡",
+        "role_type": "npc",
+        "text": "평강공주가 글도 가르치고 말도 사 줬다는데… 새롬이는 외상값만 적어유.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "남의 길을 그대로 밟는다고 그 사람이 되지는 않습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "먼저 외상부터 갚는 것이 공주 마음을 얻는 길이오.",
+         "eosa": "장수가 되려면 지킬 것이 있어야 하오.",
+         "dosa": "작대기 끝이 내 코에 닿겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_FORT_DANYANGONDALSANSEONG",
+     "action": "battle",
+     "who": "enemy:en_boar_herd",
+     "text": "비탈밭을 뒤엎고 산성으로 올라온 멧돼지를 함께 막는다.",
+     "scene_desc": "억새가 흔들리더니 검은 등이 줄지어 올라온다.",
+     "waves": [
+      [
+       "en_boar_herd"
+      ],
+      [
+       "en_boar_red",
+       "en_wolf"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:porter:온달 되겠다는 짐꾼 구룡",
+        "role_type": "npc",
+        "text": "장군 나가신다! …어이쿠, 먼저 좀 나가 주슈.",
+        "emotion": "surprised"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:porter:온달 되겠다는 짐꾼 구룡",
+        "role_type": "npc",
+        "text": "밭은 지켰슈. 저 아래가 할매네 콩밭이거든.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "앞만 보다 옆을 놓쳤어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "길목에 지게를 세우고 다시.",
+         "eosa": "아랫집을 먼저 피하게 하고 다시.",
+         "dosa": "장군은 뒤로, 바보부터 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_FORT_DANYANGONDALSANSEONG",
+     "action": "choice",
+     "who": "npc:porter:온달 되겠다는 짐꾼 구룡",
+     "text": "구룡에게 무슨 말을 해 줄지 정한다.",
+     "scene_desc": "사내가 긁힌 정강이를 내려다본다. 아래 콩밭에서 할매가 손을 흔든다.",
+     "choices": [
+      {
+       "id": "home",
+       "text": "돌아가 밥때를 지키는 것부터 하라고 한다",
+       "effects": {
+        "flag": [
+         "fl_q25_1",
+         "fl_q25_home"
+        ],
+        "reputation": 55,
+        "note": "그날 저녁 구룡은 해 지기 전에 주막에 들어왔다. 새롬이 두 번 쳐다봤다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "guard",
+       "text": "마을 밭 지키는 일을 맡아 보라고 권한다",
+       "effects": {
+        "flag": [
+         "fl_q25_1",
+         "fl_q25_guard"
+        ],
+        "reputation": 60,
+        "note": "구룡은 밤마다 꽹과리를 들고 비탈에 섰다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "letter",
+       "text": "제 말로 마음을 적어 건네 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_q25_1",
+         "fl_q25_letter"
+        ],
+        "reputation": 55,
+        "note": "‘밥 먹었소’ 네 글자를 쓰는 데 반나절이 걸렸다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 온달이 귀해진 것은 흉내가 아니라 맡은 일을 끝낸 데 있다고 풀어 준다",
+       "effects": {
+        "flag": [
+         "fl_q25_1",
+         "fl_q25_duty"
+        ],
+        "reputation": 80,
+        "note": "구룡은 한참 듣더니 지게를 챙겼다. 밀린 짐이 열두 짐이었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "yu": 60
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_05_FORT_DANYANGONDALSANSEONG",
+      "cast": [
+       "hero",
+       "npc:porter:온달 되겠다는 짐꾼 구룡"
+      ],
+      "lines": [
+       {
+        "who": "npc:porter:온달 되겠다는 짐꾼 구룡",
+        "role_type": "npc",
+        "text": "콩밭 할매가 고맙대유. 장군 되겠다는 말은 비웃더니.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "구룡은 산성에서 굴러 한 달을 누워 지냈다."
+   },
+   "codex": "단양 온달산성은 남한강 가 절벽 위의 돌성이다. 바보 온달과 평강공주의 이야기가 이 고장에 전한다.",
+   "reward": {
+    "item": "rec_her_chungcheong_01",
+    "knowledge_xp": {
+     "sa": 20,
+     "yu": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,345 @@
+{
+ "events": [
+  {
+   "id": "ev_her_126",
+   "name": "대숲 아래 막힌 보",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "req_flag": "fl_m8c_1"
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_DAMYANG",
+     "action": "talk",
+     "who": "npc:scholar:원림 지기 선비 양 생원",
+     "text": "담양 읍에서 원림의 물길 내력을 듣고 골짜기로 향한다.",
+     "scene_desc": "선비가 부채로 골짜기 위쪽을 가리킨다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_DAMYANG",
+      "cast": [
+       "hero",
+       "npc:scholar:원림 지기 선비 양 생원",
+       "npc:farmer:아랫논 임자 순천댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:원림 지기 선비 양 생원",
+        "role_type": "npc",
+        "text": "담장 밑으로 계곡을 그대로 흘린 것이 우리 원림의 자랑이오. 막은 적이 없소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:아랫논 임자 순천댁",
+        "role_type": "npc",
+        "text": "자랑은 되았고, 물이나 보러 갑시다.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "누구 탓인지는 물길을 끝까지 따라가 보고 정합시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "연못과 논, 어디서 물이 새는지부터 봅시다.",
+         "eosa": "현장을 보기 전에는 어느 편도 들지 않겠소.",
+         "dosa": "물은 거짓말을 못 하니 따라가 보지요."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:아랫논 임자 순천댁",
+        "role_type": "npc",
+        "text": "주먹밥 얻어묵은 것은 셈에 안 넣을 텡께 똑바로 봅시다.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m8c_both"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:scholar:원림 지기 선비 양 생원",
+        "role_type": "npc",
+        "text": "‘가뭄에는 번갈아’라는 옛 문서는 나도 처음 보았소.",
+        "emotion": "surprised",
+        "req": {
+         "flag": "fl_m8c_paper"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "npc:farmer:아랫논 임자 순천댁",
+        "role_type": "npc",
+        "text": "보름 전 하룻밤 새에 끊겼응께, 그날 뭔 일이 있었는지 봅시다.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_m8c_soil"
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_DAMYANGSOSWAEWON",
+     "action": "battle",
+     "who": "enemy:en_boar_red",
+     "text": "골짜기를 파헤치던 멧돼지들을 몰아낸다.",
+     "scene_desc": "대숲이 눕고 흙탕이 튄다. 물길 옆 돌담이 무너져 있다.",
+     "waves": [
+      [
+       "en_boar_herd"
+      ],
+      [
+       "en_boar_red",
+       "en_boar_herd"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:farmer:아랫논 임자 순천댁",
+        "role_type": "npc",
+        "text": "논에 내려오던 놈들이여! 여그서 끝을 봅시다!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:scholar:원림 지기 선비 양 생원",
+        "role_type": "npc",
+        "text": "…그대 농군의 작대기질이 매섭소.",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "젖은 돌에 미끄러졌어. 다리 위를 잡고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "담까지 더 무너지면 손해가 불어난다. 다시.",
+         "eosa": "두 사람을 정자에 올리고 다시 맞서겠소.",
+         "dosa": "멧돼지도 원림 구경은 문으로 하지. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_SCENIC_DAMYANGSOSWAEWON",
+      "cast": [
+       "hero",
+       "npc:scholar:원림 지기 선비 양 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:원림 지기 선비 양 생원",
+        "role_type": "npc",
+        "text": "저놈들이 담 밑을!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_DAMYANGSOSWAEWON",
+     "action": "minigame",
+     "who": "npc:farmer:아랫논 임자 순천댁",
+     "text": "무너진 돌과 흙을 치우며 옛 보의 몫을 셈한다.",
+     "scene_desc": "무너진 담돌 아래 물이 고여 엉뚱한 골로 빠진다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "흐르는 폭을 재어 몫을 셈해 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "물도 되로 셀 수 있습니다. 놓아 보지요.",
+         "eosa": "치우침 없이 재겠소.",
+         "dosa": "물을 주판에 올리긴 처음이오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:scholar:원림 지기 선비 양 생원",
+        "role_type": "npc",
+        "text": "아랫논 몫이 셋 가운데 둘이었구려. 내 연못이 셋 가운데 하나고.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:아랫논 임자 순천댁",
+        "role_type": "npc",
+        "text": "셈이 틀렸어라. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_SCENIC_DAMYANGSOSWAEWON",
+      "cast": [
+       "hero",
+       "npc:scholar:원림 지기 선비 양 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:원림 지기 선비 양 생원",
+        "role_type": "npc",
+        "text": "원래 몫이 얼마씩이었는지 알아야 다시 쌓지.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_SCENIC_DAMYANGSOSWAEWON",
+     "action": "choice",
+     "who": "npc:scholar:원림 지기 선비 양 생원",
+     "text": "보를 다시 쌓으며 물 몫을 정한다.",
+     "scene_desc": "흙탕이 가라앉는다. 양 생원이 갓끈을 풀고 돌 위에 앉았다.",
+     "choices": [
+      {
+       "id": "old",
+       "text": "옛 몫대로 셋 가운데 둘을 아랫논에 흘린다",
+       "effects": {
+        "flag": [
+         "fl_m8c_done",
+         "fl_m8c_old"
+        ],
+        "reputation": 55,
+        "note": "연못 물이 한 뼘 낮아졌다. 선비는 낮아진 연못에도 시를 지었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "turn",
+       "text": "가뭄에는 아랫논이 다 쓰고, 비 온 뒤에 연못을 채운다",
+       "effects": {
+        "flag": [
+         "fl_m8c_done",
+         "fl_m8c_turn"
+        ],
+        "reputation": 65,
+        "note": "모가 살았다. 가을에 떡이 담 너머로 올라왔다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "food_rice_mal": 2
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 물을 두 번 쓰도록 연못 넘침을 논으로 받는 홈통을 놓는다",
+       "effects": {
+        "flag": [
+         "fl_m8c_done",
+         "fl_m8c_pipe"
+        ],
+        "reputation": 80,
+        "note": "대나무 홈통 하나로 둘 다 물이 남았다. 이웃 마을이 보러 왔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 60
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "self",
+       "text": "몫은 두 사람이 정해 문서로 남기게 한다",
+       "effects": {
+        "flag": [
+         "fl_m8c_done"
+        ],
+        "reputation": 45,
+        "note": "해가 져서야 손도장 둘이 찍혔다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_SCENIC_DAMYANGSOSWAEWON",
+      "cast": [
+       "hero",
+       "npc:scholar:원림 지기 선비 양 생원",
+       "npc:farmer:아랫논 임자 순천댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:원림 지기 선비 양 생원",
+        "role_type": "npc",
+        "text": "막은 것은 멧돼지였으나, 물이 말라 간 것을 모른 것은 나요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:아랫논 임자 순천댁",
+        "role_type": "npc",
+        "text": "…나도 도둑이라고 헌 건 미안허요.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "보는 무너진 채였고 두 집은 말을 섞지 않았다."
+   },
+   "codex": "소쇄원은 조선 중종 때 양산보가 계곡을 살려 가꾼 원림이다.",
+   "reward": {
+    "item": "rec_her_126",
+    "knowledge_xp": {
+     "yu": 20,
+     "nong": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

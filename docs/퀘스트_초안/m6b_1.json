@@ -1,0 +1,136 @@
+{
+ "events": [
+  {
+   "id": "ev_her_239",
+   "name": "미륵이 땀을 흘린다",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_06",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_06_TOWN_BUYEO",
+     "action": "talk",
+     "who": "npc:merchant:강경 새우젓 장수 맹 씨",
+     "text": "부여 나루에서 은진 미륵이 땀을 흘린다는 소문을 듣는다.",
+     "scene_desc": "젓독 냄새 나는 나룻배. 장수가 소금 묻은 손을 휘젓는다.",
+     "dialogue": {
+      "bg": "ND_06_TOWN_BUYEO",
+      "cast": [
+       "hero",
+       "npc:merchant:강경 새우젓 장수 맹 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:강경 새우젓 장수 맹 씨",
+        "role_type": "npc",
+        "text": "미륵님이 땀을 줄줄 흘리신대유. 난리 날 징조라구 강경 장이 다 술렁거려유.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "직접 보셨습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그 소문 뒤에 값이 오른 물건이 있습니까?",
+         "eosa": "본 사람이 누구인지부터 알아야겠소.",
+         "dosa": "돌부처도 더위를 타시는가 보오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:강경 새우젓 장수 맹 씨",
+        "role_type": "npc",
+        "text": "보진 못했는디 시주함은 봤슈. 엽전이 넘칩디다.",
+        "emotion": "humorous",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_EUNJINHYEONGWANCHOKSANONSAN",
+     "action": "talk",
+     "who": "npc:elder:미륵 앞 공양 할머니",
+     "text": "관촉사 장승 앞에서 할머니와 미륵의 얼굴을 살핀다.",
+     "scene_desc": "거대한 돌부처 뺨에 번들거리는 줄이 있다. 사람들이 엎드려 있다.",
+     "effects": {
+      "flag": [
+       "fl_m6b_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "bul": 15
+      },
+      "give": {
+       "gift_misori": 1
+      },
+      "note": "기름 장대를 들고 감영으로 가 장계를 막기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_06_TOWN_EUNJINHYEONGWANCHOKSANONSAN",
+      "cast": [
+       "hero",
+       "npc:elder:미륵 앞 공양 할머니"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:미륵 앞 공양 할머니",
+        "role_type": "npc",
+        "text": "마흔 해 절했지만 저런 땀은 처음이유. 헌디 냄새가… 들기름 냄새가 나.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "장승 밑에 기름 묻은 긴 장대가 눕혀져 있다. 끝에 헝겊이 감겼다.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "땀이 아니라 누가 바른 것 같습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "들기름 값을 들여 시주함을 채운 장사로군요.",
+         "eosa": "민심을 흔든 일이오. 감영에 알려야겠소.",
+         "dosa": "부처님께 기름칠이라니, 전 부치는 줄 알았나 보오."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:elder:미륵 앞 공양 할머니",
+        "role_type": "npc",
+        "text": "감영에서 벌써 장계를 올린다구 혀. 잘못 올라가면 이 동네가 다 문초받어.",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "장계는 그대로 올라갔고 마을 사람 여럿이 불려 다녔다."
+   },
+   "codex": "관촉사의 돌미륵은 고려 때 세운 큰 불상으로 ‘은진미륵’이라 불린다.",
+   "reward": {
+    "item": "rec_her_239",
+    "knowledge_xp": {
+     "bul": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

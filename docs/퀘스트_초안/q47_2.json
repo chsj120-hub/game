@@ -1,0 +1,292 @@
+{
+ "events": [
+  {
+   "id": "ev_her_071",
+   "name": "울다 만 종",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_09",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_09_TOWN_UISEONG",
+     "action": "talk",
+     "who": "npc:artisan:종 만지는 칠성 영감",
+     "text": "의성 읍에서 놋 조각을 사 모으는 영감을 만난다.",
+     "scene_desc": "영감이 놋그릇을 귀에 대고 손톱으로 튕긴다.",
+     "dialogue": {
+      "bg": "ND_09_TOWN_UISEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:종 만지는 칠성 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:종 만지는 칠성 영감",
+        "role_type": "npc",
+        "text": "고운사 새벽종이 울다가 꺼진다 안 카나. 금이 간 기라.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:종 만지는 칠성 영감",
+        "role_type": "npc",
+        "text": "새로 부을 돈은 없고, 때울 솜씨는 내 손에 있고, 눈이 어둡고.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "눈은 제가 빌려 드리겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "때우는 삯은 얼마나 받으십니까?",
+         "eosa": "절의 종이니 주지께 먼저 여쭙시다.",
+         "dosa": "귀로 보는 분이시구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_TEMPLE_GOUNSA",
+     "action": "deliver",
+     "who": "npc:artisan:종 만지는 칠성 영감",
+     "text": "금을 때울 놋쇠를 마련한다.",
+     "scene_desc": "솔숲 사이 종각에 영감이 귀를 대고 있다.",
+     "item": "mat_brass",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "놋쇠를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "흠 없는 것으로 골랐습니다.",
+         "eosa": "아끼지 말고 쓰시오.",
+         "dosa": "맑은 놈으로 모셔 왔소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:artisan:종 만지는 칠성 영감",
+        "role_type": "npc",
+        "text": "튕겨 보이 맑네. 됐다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_09_TEMPLE_GOUNSA",
+      "cast": [
+       "hero",
+       "npc:artisan:종 만지는 칠성 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:종 만지는 칠성 영감",
+        "role_type": "npc",
+        "text": "놋 두 덩이면 된다. 잡쇠 섞인 건 소리가 탁해.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_TEMPLE_GOUNSA",
+     "action": "minigame",
+     "who": "npc:artisan:종 만지는 칠성 영감",
+     "text": "때운 종을 차례대로 쳐 소리를 가늠한다.",
+     "scene_desc": "식은 이음매를 손으로 쓸어 본다.",
+     "minigame": "mg_bell",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "고르게 쳐 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 번에 끝내겠소.",
+         "eosa": "귀를 열고 치겠소.",
+         "dosa": "산이 따라 울면 성공이오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "소리가 솔숲을 넘어가 한참 뒤에 돌아온다. 영감이 손가락으로 무릎을 세다가 ‘아홉’ 하고 눈을 뜬다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:종 만지는 칠성 영감",
+        "role_type": "npc",
+        "text": "어깨에 힘 들어갔다. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_09_TEMPLE_GOUNSA",
+      "cast": [
+       "hero",
+       "npc:artisan:종 만지는 칠성 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:종 만지는 칠성 영감",
+        "role_type": "npc",
+        "text": "첫 소리는 내지 말고 둘째 소리를 들어라. 거기서 다 난다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_TEMPLE_GOUNSA",
+     "action": "choice",
+     "who": "npc:artisan:종 만지는 칠성 영감",
+     "text": "때운 자리가 굳는 한 달 동안의 새벽을 어찌할지 정한다.",
+     "scene_desc": "종각 아래 아랫마을 지붕들이 보인다. 영감이 종에 손을 대지 못하게 팔을 벌린다.",
+     "choices": [
+      {
+       "id": "moktak",
+       "text": "스님이 새벽마다 목탁을 들고 골목을 돌게 한다",
+       "effects": {
+        "flag": [
+         "fl_q47b_done",
+         "fl_q47b_moktak"
+        ],
+        "reputation": 95,
+        "note": "첫 새벽에는 개가 다 따라나섰다. 마을은 종보다 일찍 일어났다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "knock",
+       "text": "이웃끼리 먼저 깬 집이 다음 집을 깨우게 한다",
+       "effects": {
+        "flag": [
+         "fl_q47b_done",
+         "fl_q47b_wake"
+        ],
+        "reputation": 90,
+        "note": "맨 끝 집 총각만 늘 늦었다. 그 집에는 둘이 가기 시작했다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "dusk",
+       "text": "저녁에만 작게 한 번 치고 새벽은 거른다",
+       "effects": {
+        "flag": [
+         "fl_q47b_done",
+         "fl_q47b_dusk"
+        ],
+        "reputation": 90,
+        "note": "영감은 첫 저녁에 숨을 참고 들었다. 금은 더 가지 않았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 4〕 남은 놋으로 작은 종을 부어 그동안 대신 걸게 한다",
+       "effects": {
+        "flag": [
+         "fl_q47b_done",
+         "fl_q47b_small"
+        ],
+        "reputation": 115,
+        "note": "주먹만 한 종에서 뜻밖에 맑은 소리가 났다. 큰 종이 돌아온 뒤에도 작은 종은 공양간에 걸렸다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 70
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 4
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_09_TEMPLE_GOUNSA",
+      "cast": [
+       "hero",
+       "npc:artisan:종 만지는 칠성 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:종 만지는 칠성 영감",
+        "role_type": "npc",
+        "text": "한 달은 손도 대지 마라. 그란데 아랫마을은 저 종 듣고 일어난다 아이가.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "종은 금이 더 벌어져 소리를 잃었다."
+   },
+   "codex": "의성 고운사는 등운산의 오래된 절이다. 최치원과 인연이 있다고 전한다.",
+   "reward": {
+    "item": "rec_her_071",
+    "knowledge_xp": {
+     "bul": 30,
+     "gong": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,286 @@
+{
+ "events": [
+  {
+   "id": "ev_her_chungcheong_04",
+   "name": "빈 활터 값",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_06",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_06_SPRING_ONYANGONCHEON",
+     "action": "talk",
+     "who": "npc:traveler:놀고먹는 한량 나 도령",
+     "text": "온천에서 무과를 다섯 번 떨어졌다는 한량을 만난다.",
+     "scene_desc": "사내가 탕에 몸을 담근 채 활시위를 당기는 시늉을 한다.",
+     "dialogue": {
+      "bg": "ND_06_SPRING_ONYANGONCHEON",
+      "cast": [
+       "hero",
+       "npc:traveler:놀고먹는 한량 나 도령"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:놀고먹는 한량 나 도령",
+        "role_type": "npc",
+        "text": "장군 댁 옛 활터에서 쏘면 붙는댜. 그런데 문지기 노인이 안 빌려줘.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "다섯 번 떨어진 까닭은 아십니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "활터 삯은 내겠다고 했습니까?",
+         "eosa": "남의 사당 마당이오. 함부로 청할 일이 아니오.",
+         "dosa": "탕 속에서 쏘면 백발백중이겠소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:traveler:놀고먹는 한량 나 도령",
+        "role_type": "npc",
+        "text": "바람이 안 좋았고, 해가 눈에 들었고, 배가 아팠고, 모기가 물었고… 다섯째는 생각 중이여.",
+        "emotion": "humorous",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_ASAN",
+     "action": "talk",
+     "who": "npc:elder:사당 마당 쓰는 온 노인",
+     "text": "현충사 앞에서 마당 쓰는 노인을 만난다.",
+     "scene_desc": "노인이 은행잎을 쓸다 허리를 편다.",
+     "dialogue": {
+      "bg": "ND_06_TOWN_ASAN",
+      "cast": [
+       "hero",
+       "npc:elder:사당 마당 쓰는 온 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:사당 마당 쓰는 온 노인",
+        "role_type": "npc",
+        "text": "활터는 빌리는 데가 아니여. 쓸고 가는 데지. 저 양반은 쏘러만 오고 한 번을 안 쓸었어.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:사당 마당 쓰는 온 노인",
+        "role_type": "npc",
+        "text": "장군도 말에서 떨어져 다리가 부러진 채 버들가지로 싸매고 일어나셨다 전해. 떨어진 건 흠이 아니여.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "먼저 함께 쓸겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "비질 삯으로 활터를 사는 셈이군요.",
+         "eosa": "어른 말씀이 옳소.",
+         "dosa": "비를 쥐면 팔심이 붙겠구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_ASAN",
+     "action": "minigame",
+     "who": "npc:traveler:놀고먹는 한량 나 도령",
+     "text": "쓸어 낸 활터에서 한량과 나란히 짧은 살을 쏜다.",
+     "scene_desc": "마당 끝 과녁이 햇볕에 바랬다. 한량의 손이 떨린다.",
+     "minigame": "mg_pyeonjeon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숨을 고르고 쏘겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 살도 헛돈 쓰지 않겠소.",
+         "eosa": "곧게 쏘겠소.",
+         "dosa": "맞으면 내 덕, 빗나가면 모기 탓이오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "살이 과녁에 박힌다. 한량은 웃으려다 말고 손을 털더니, 처음으로 발 디딘 자리를 내려다본다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:사당 마당 쓰는 온 노인",
+        "role_type": "npc",
+        "text": "바람 탓 말고 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_06_TOWN_ASAN",
+      "cast": [
+       "hero",
+       "npc:traveler:놀고먹는 한량 나 도령"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:놀고먹는 한량 나 도령",
+        "role_type": "npc",
+        "text": "옆에서 먼저 쏴 봐. 보고 배우게. 아니, 보고 웃게.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_06_TOWN_ASAN",
+     "action": "choice",
+     "who": "npc:elder:사당 마당 쓰는 온 노인",
+     "text": "한량에게 활터를 어찌 내줄지 정한다.",
+     "scene_desc": "노인이 비를 내밀지 말지 쥐고 있다.",
+     "choices": [
+      {
+       "id": "broom",
+       "text": "새벽마다 쓸고 난 뒤에 열 살만 쏘게 한다",
+       "effects": {
+        "flag": [
+         "fl_q28_done",
+         "fl_q28_broom"
+        ],
+        "reputation": 75,
+        "note": "석 달 뒤 마당이 먼저 반듯해지고 살이 뒤따랐다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "kid",
+       "text": "동네 아이들에게 활 쥐는 법을 가르치는 값으로 쓰게 한다",
+       "effects": {
+        "flag": [
+         "fl_q28_done",
+         "fl_q28_teach"
+        ],
+        "reputation": 80,
+        "note": "가르치다 보니 제 자세가 먼저 고쳐졌다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "rest",
+       "text": "과거가 다가 아니라고 말하고 제 길을 다시 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_q28_done",
+         "fl_q28_other"
+        ],
+        "reputation": 70,
+        "note": "한량은 한참 있다가 비질을 마저 했다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 3〕 장군의 옛 일기에 활 연습을 꼬박꼬박 적은 대목을 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q28_done",
+         "fl_q28_diary"
+        ],
+        "reputation": 100,
+        "note": "한량은 그날 저녁부터 쏜 수를 벽에 금으로 그었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 60
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 3
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_06_TOWN_ASAN",
+      "cast": [
+       "hero",
+       "npc:traveler:놀고먹는 한량 나 도령"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:놀고먹는 한량 나 도령",
+        "role_type": "npc",
+        "text": "…다섯째는 연습을 안 한 거였어.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "한량은 온천에서 여섯 번째 까닭을 찾았다."
+   },
+   "codex": "아산의 옛집은 이순신이 무과에 오르기 전 살던 곳이고, 현충사는 뒤에 그를 기려 세운 사당이다.",
+   "reward": {
+    "item": "eq_her_chungcheong_04",
+    "knowledge_xp": {
+     "sa": 20,
+     "ye": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

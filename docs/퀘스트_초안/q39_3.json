@@ -1,0 +1,341 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n037",
+   "name": "비석에 없는 이름",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "req_flag": "fl_q39_2"
+   },
+   "stages": [
+    {
+     "node": "ND_08_STATION_JEONRAUSUYEONG",
+     "action": "talk",
+     "who": "npc:child_girl:천석의 손녀 방실",
+     "text": "우수영 역참에서 방실이 급히 부른다.",
+     "scene_desc": "영감이 지게에 기대어 숨을 몰아쉰다.",
+     "dialogue": {
+      "bg": "ND_08_STATION_JEONRAUSUYEONG",
+      "cast": [
+       "hero",
+       "npc:soldier:늙은 고수 천석",
+       "npc:child_girl:천석의 손녀 방실"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "섬에서 한 절이 내 평생 제일 긴 절이었어.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q39_bow"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "앉아서 한 절도 절이라 했제. 또 앉아서 해야 쓰겄네.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q39_sit"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "섬에서 친 뱃전 소리가 아직 귀에 있어.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q39_call"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "썰물 때 손 씻은 뒤로 손이 안 저려. 다리가 저려서 문제제.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q39_tide"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:child_girl:천석의 손녀 방실",
+        "role_type": "npc",
+        "text": "이제 해남 비석만 남았는디, 할아부지가 못 걷는대요.",
+        "emotion": "sad",
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "지게에 모시고 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "수레를 빌리는 것이 낫겠습니다.",
+         "eosa": "가시겠다는 뜻부터 다시 여쭙겠소.",
+         "dosa": "거북이를 지게에 지는 날이 왔구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_HAENAM",
+     "action": "deliver",
+     "who": "npc:soldier:늙은 고수 천석",
+     "text": "비석 앞에 모인 노꾼 후손들과 나눌 밥을 마련한다.",
+     "scene_desc": "소문을 듣고 노꾼 집안 사람들이 하나둘 모인다.",
+     "item": "food_rice_mal",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "서 말 값에 덤까지 얹어 받았습니다.",
+         "eosa": "솥을 겁시다.",
+         "dosa": "노꾼 귀신들 몫은 따로 푸리다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:child_girl:천석의 손녀 방실",
+        "role_type": "npc",
+        "text": "할아부지, 밥 냄새 나요.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_HAENAM",
+      "cast": [
+       "hero",
+       "npc:soldier:늙은 고수 천석"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "이 사람들도 윗대가 노를 저었대. 빈속으로 보낼 수 있간. 쌀 서 말만.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_HAENAM",
+     "action": "minigame",
+     "who": "npc:soldier:늙은 고수 천석",
+     "text": "글 모르는 사람들에게 비문을 떠서 읽어 준다.",
+     "scene_desc": "비석 앞에 종이를 대고 먹방망이를 두드린다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "또렷이 떠 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "종이 한 장도 아끼지 않겠소.",
+         "eosa": "있는 글자만 읽겠소.",
+         "dosa": "돌님, 입을 여시오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "글자가 종이에 또렷이 올라온다. 한 줄씩 읽어 주는 동안 사람들이 오래 조용하다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "먹이 뭉쳤어. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_HAENAM",
+      "cast": [
+       "hero",
+       "npc:soldier:늙은 고수 천석"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "뭐라고 써 있는가. 우리 어른 이름도 있는가.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_HAENAM",
+     "action": "choice",
+     "who": "npc:soldier:늙은 고수 천석",
+     "text": "비석에 없는 이름을 어찌할지 정한다.",
+     "scene_desc": "노꾼의 후손들이 저마다 윗대 이름을 입에 올린다.",
+     "choices": [
+      {
+       "id": "paper",
+       "text": "아는 이름을 모두 적어 마을에서 해마다 읽게 한다",
+       "effects": {
+        "flag": [
+         "fl_q39_done",
+         "fl_q39_roll"
+        ],
+        "reputation": 95,
+        "note": "스물세 이름이었다. 끝에 ‘이름 잊은 이들’을 적었다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       }
+      },
+      {
+       "id": "stone",
+       "text": "돌 하나를 따로 세워 ‘노를 저은 이들’이라고만 새긴다",
+       "effects": {
+        "flag": [
+         "fl_q39_done",
+         "fl_q39_marker"
+        ],
+        "reputation": 95,
+        "note": "큰 비석 곁에 무릎만 한 돌이 섰다. 영감이 손바닥으로 쓸었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "drum",
+       "text": "이름 대신 해마다 북을 쳐 군호를 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q39_done",
+         "fl_q39_beat"
+        ],
+        "reputation": 90,
+        "note": "방실이 첫 북을 쳤다. 영감은 지게에 앉아 끝까지 셌다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 4〕 고을의 옛 군적을 찾아 확인되는 이름과 전해 오는 이름을 나눠 적는다",
+       "effects": {
+        "flag": [
+         "fl_q39_done",
+         "fl_q39_muster"
+        ],
+        "reputation": 115,
+        "note": "군적에서 셋이 나왔다. 그중 하나가 천석의 윗대였다. 영감은 그 줄을 오래 짚었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 80
+        },
+        "give": {
+         "mat_samhan_cheongdong_ingot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 4
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_TOWN_HAENAM",
+      "cast": [
+       "hero",
+       "npc:child_girl:천석의 손녀 방실",
+       "npc:soldier:늙은 고수 천석"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:천석의 손녀 방실",
+        "role_type": "npc",
+        "text": "싸움이랑 장수 이름은 있는디, 노 저은 사람 이름은 없어요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:늙은 고수 천석",
+        "role_type": "npc",
+        "text": "돌에는 없어도 여그 입에는 있구먼.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_girl:천석의 손녀 방실",
+        "role_type": "npc",
+        "text": "그럼 어디다 적어요?",
+        "emotion": "surprised",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "영감은 비석을 보지 못하고 겨울을 맞았다."
+   },
+   "codex": "해남 명량대첩비는 명량 해전의 승리를 기려 세운 비석이다.",
+   "reward": {
+    "item": "rec_her_n037",
+    "knowledge_xp": {
+     "sa": 40,
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

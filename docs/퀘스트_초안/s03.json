@@ -1,0 +1,285 @@
+{
+ "events": [
+  {
+   "id": "ev_her_033",
+   "name": "옛 도읍의 미륵",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_03",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_03_STATION_YEONCHEONYEOK",
+     "action": "talk",
+     "who": "npc:farmer:콩밭 아낙 순개",
+     "text": "연천에서 미륵에게 곡식을 바치러 간다는 사람을 만난다.",
+     "scene_desc": "아낙이 콩자루를 이고 북쪽으로 걷는다.",
+     "dialogue": {
+      "bg": "ND_03_STATION_YEONCHEONYEOK",
+      "cast": [
+       "hero",
+       "npc:farmer:콩밭 아낙 순개"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:콩밭 아낙 순개",
+        "role_type": "npc",
+        "text": "옛 임금 터에 미륵이 났대요. 곡식을 바친 집만 난리를 피한대요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "난리가 난다고 누가 그럽디까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그 콩이면 올겨울 끼니가 아닙니까?",
+         "eosa": "겁을 주어 거두는 것은 살펴야 하오.",
+         "dosa": "미륵께서 콩을 그리 좋아하시는 줄은 몰랐소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:콩밭 아낙 순개",
+        "role_type": "npc",
+        "text": "미륵님이 직접 그러셨지요. 안 바친 집은 이름을 적는대요.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_CITY_CHEOLWONDOHOBU",
+     "action": "talk",
+     "who": "npc:soldier:철원부 늙은 군졸 마 씨",
+     "text": "철원부에서 옛 성터의 사정을 묻는다.",
+     "scene_desc": "무너진 흙담이 들판을 길게 가른다. 늙은 군졸이 창을 지팡이 삼았다.",
+     "dialogue": {
+      "bg": "ND_03_CITY_CHEOLWONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:soldier:철원부 늙은 군졸 마 씨",
+       "npc:shaman:자칭 미륵 애꾸 도사"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:철원부 늙은 군졸 마 씨",
+        "role_type": "npc",
+        "text": "저 터는 궁예 때 도읍 자리래요. 그때도 스스로 미륵이라 했다고 전하지요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:shaman:자칭 미륵 애꾸 도사",
+        "role_type": "npc",
+        "text": "나는 천 년을 기다려 돌아왔노라! 곡식을 쌓아라!",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "천 년을 기다리신 분이 콩은 왜 올해 것을 찾습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "쌓은 곡식은 어디로 실려 갑니까?",
+         "eosa": "그 말의 근거를 대시오.",
+         "dosa": "돌아오신 김에 비나 한 번 내려 보시오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_CITY_CHEOLWONDOHOBU",
+     "action": "battle",
+     "who": "enemy:en_bandit",
+     "text": "곡식을 실어 내던 패거리가 막아선다.",
+     "scene_desc": "성터 뒤편에 소 달구지 셋이 숨어 있다.",
+     "waves": [
+      [
+       "en_bandit",
+       "en_bandit"
+      ],
+      [
+       "en_bandit_red",
+       "en_bandit_veteran"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:철원부 늙은 군졸 마 씨",
+        "role_type": "npc",
+        "text": "이 늙은이 창 아직 안 녹슬었소!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:shaman:자칭 미륵 애꾸 도사",
+        "role_type": "npc",
+        "text": "아이고, 눈! 안 가린 쪽이야!",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "흙담에 걸렸어. 평지로 끌어내고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "달구지를 먼저 막아야 해. 다시.",
+         "eosa": "아낙들을 물리고 다시 맞서겠소.",
+         "dosa": "미륵의 졸개치고는 주먹이 맵구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_CITY_CHEOLWONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:shaman:자칭 미륵 애꾸 도사"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:자칭 미륵 애꾸 도사",
+        "role_type": "npc",
+        "text": "불신자를 쳐라!",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_CITY_CHEOLWONDOHOBU",
+     "action": "choice",
+     "who": "npc:farmer:콩밭 아낙 순개",
+     "text": "거둬들인 곡식과 도사를 어찌할지 정한다.",
+     "scene_desc": "안대를 벗긴 도사의 두 눈이 멀쩡하다. 곡식 자루에는 이름표가 없다.",
+     "choices": [
+      {
+       "id": "count",
+       "text": "집집이 낸 되를 물어 적어 고루 돌려준다",
+       "effects": {
+        "flag": [
+         "fl_s03_done",
+         "fl_s03_return"
+        ],
+        "reputation": 55,
+        "note": "해가 지도록 되질을 했다. 한 집도 모자라지 않았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "food_geonryang": 2
+        }
+       }
+      },
+      {
+       "id": "work",
+       "text": "도사도 제 입은 제가 벌게 성터 밭일을 시킨다",
+       "effects": {
+        "flag": [
+         "fl_s03_done",
+         "fl_s03_work"
+        ],
+        "reputation": 55,
+        "note": "미륵은 김을 매며 허리가 아프다고 했다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_rice_mal": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 2〕 옛 도읍의 끝이 어떠했는지 들려주어 다시 속지 않게 한다",
+       "effects": {
+        "flag": [
+         "fl_s03_done",
+         "fl_s03_tale"
+        ],
+        "reputation": 65,
+        "note": "마을 사람들은 흙담에 앉아 이야기를 끝까지 들었다. 아이 하나가 ‘그럼 미륵은 콩 안 먹겠네’ 했다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 45
+        },
+        "give": {
+         "gift_jongmyo_jade": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_03_CITY_CHEOLWONDOHOBU",
+      "cast": [
+       "hero",
+       "npc:farmer:콩밭 아낙 순개",
+       "npc:shaman:자칭 미륵 애꾸 도사"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:콩밭 아낙 순개",
+        "role_type": "npc",
+        "text": "어느 자루가 누구 것인지 모르겠네…",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:shaman:자칭 미륵 애꾸 도사",
+        "role_type": "npc",
+        "text": "나도 흉년에 쫓겨나기 전엔 남의 땅 부치던 놈이오.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "겨울 양식이 성터 밖으로 실려 나갔다."
+   },
+   "codex": "철원 들판에는 궁예가 도읍했던 태봉의 성터가 전한다.",
+   "reward": {
+    "item": "rec_her_033",
+    "knowledge_xp": {
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

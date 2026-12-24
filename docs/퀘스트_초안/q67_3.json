@@ -1,0 +1,327 @@
+{
+ "events": [
+  {
+   "id": "ev_her_264",
+   "name": "능지기의 긴 밤",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_13",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_13_TOWN_SEONGCHEON",
+     "action": "talk",
+     "who": "npc:shaman:성천 소원 비는 분녀",
+     "text": "성천 장에서 능에 빌러 가려는 여인을 만난다.",
+     "scene_desc": "여인이 흰 무명에 싼 메를 안았다.",
+     "dialogue": {
+      "bg": "ND_13_TOWN_SEONGCHEON",
+      "cast": [
+       "hero",
+       "npc:shaman:성천 소원 비는 분녀"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:성천 소원 비는 분녀",
+        "role_type": "npc",
+        "text": "주몽 임금 능에 가서 아이 하나 점지해 달라 빌라오. 헌데 요새 밤에 산짐승이 능을 파헤친대.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "능까지 함께 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "제물 값이 만만치 않겠군요.",
+         "eosa": "능에서는 예를 갖춰야 하오.",
+         "dosa": "산짐승도 소원이 있는 모양이오."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TOMB_GOGURYEODONGMYEONGWANGREUNG",
+     "action": "talk",
+     "who": "npc:soldier:능지기 박 노인",
+     "text": "동명왕릉 아래 초막에서 능지기를 만난다.",
+     "scene_desc": "흙이 헤쳐진 자리가 봉분 둘레에 여럿이다.",
+     "dialogue": {
+      "bg": "ND_13_TOMB_GOGURYEODONGMYEONGWANGREUNG",
+      "cast": [
+       "hero",
+       "npc:soldier:능지기 박 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:능지기 박 노인",
+        "role_type": "npc",
+        "text": "멧돼지 떼요. 늙어서 밤에 혼자는 못 쫓디. 사흘을 못 잤소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:능지기 박 노인",
+        "role_type": "npc",
+        "text": "능 앞에선 누구도 밤에 소리를 못 지르게 되어 있는데, 저놈들은 모른단 말이오.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "오늘 밤은 함께 지키겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "몰이꾼 삯부터 정합시다.",
+         "eosa": "법도를 지키며 몰아내겠소.",
+         "dosa": "돼지에게 법도를 가르쳐 보리다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TOMB_GOGURYEODONGMYEONGWANGREUNG",
+     "action": "deliver",
+     "who": "npc:soldier:능지기 박 노인",
+     "text": "밤을 밝힐 홰를 마련한다.",
+     "scene_desc": "초막에는 관솔 한 토막뿐이다.",
+     "item": "item_torch",
+     "qty": 4,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "홰를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "오래 타는 것으로 샀소.",
+         "eosa": "봉분에서 멀찍이 세웁시다.",
+         "dosa": "능에 별을 네 개 둡니다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:soldier:능지기 박 노인",
+        "role_type": "npc",
+        "text": "환하네. 눈이 좀 뜨이는군.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_13_TOMB_GOGURYEODONGMYEONGWANGREUNG",
+      "cast": [
+       "hero",
+       "npc:soldier:능지기 박 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:능지기 박 노인",
+        "role_type": "npc",
+        "text": "홰 네 자루면 새벽까지 가디.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TOMB_GOGURYEODONGMYEONGWANGREUNG",
+     "action": "battle",
+     "who": "enemy:en_boar_red",
+     "text": "능을 파헤치는 멧돼지 떼를 몰아낸다.",
+     "scene_desc": "자정 무렵 솔숲이 흔들린다.",
+     "waves": [
+      [
+       "en_boar_herd"
+      ],
+      [
+       "en_boar_red",
+       "en_boar_herd"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:soldier:능지기 박 노인",
+        "role_type": "npc",
+        "text": "소리 낮추고! 봉분 쪽으로는 몰지 말라!",
+        "emotion": "serious"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:soldier:능지기 박 노인",
+        "role_type": "npc",
+        "text": "갔다. 능 앞이 이리 조용한 게 얼마 만인가.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "봉분 쪽으로 밀렸어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "홰가 넘어졌소. 다시.",
+         "eosa": "여인을 초막에 두고 다시.",
+         "dosa": "법도를 모르는 놈들이오. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_13_TOMB_GOGURYEODONGMYEONGWANGREUNG",
+     "action": "choice",
+     "who": "npc:shaman:성천 소원 비는 분녀",
+     "text": "동틀 무렵 여인의 비손과 능지기의 밤을 정한다.",
+     "scene_desc": "여인이 메를 올리고도 한참 일어나지 못한다.",
+     "choices": [
+      {
+       "id": "pray",
+       "text": "여인의 비손이 끝날 때까지 곁에서 함께 지켜 준다",
+       "effects": {
+        "flag": [
+         "fl_q67_3done",
+         "fl_q67_pray"
+        ],
+        "reputation": 95,
+        "note": "여인은 해가 다 뜬 뒤에 일어났다. 점지는 모르나 돌아가는 걸음이 가벼웠다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "fence",
+       "text": "능 둘레에 울을 치도록 관아에 청해 능지기를 쉬게 한다",
+       "effects": {
+        "flag": [
+         "fl_q67_3done",
+         "fl_q67_fence"
+        ],
+        "reputation": 95,
+        "note": "보름 뒤 말뚝이 왔다. 박 노인이 처음으로 밤새 잤다. 여인은 메를 올리고 먼저 돌아갔다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "home",
+       "text": "시집 어른을 찾아 아이 일이 여인 탓만이 아니라고 말해 준다",
+       "effects": {
+        "flag": [
+         "fl_q67_3done",
+         "fl_q67_family"
+        ],
+        "reputation": 90,
+        "note": "시어미가 문을 닫았다가 저녁에 다시 열었다. 파인 흙은 이튿날 다 메웠다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 3〕 주몽이 알에서 났다 전하는 이야기를 들려 조급함을 풀어 준다",
+       "effects": {
+        "flag": [
+         "fl_q67_3done",
+         "fl_q67_egg"
+        ],
+        "reputation": 115,
+        "note": "여인이 웃었다. 알이라면 더 오래 품어야겠다 하고 내려갔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 70
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 3
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_13_TOMB_GOGURYEODONGMYEONGWANGREUNG",
+      "cast": [
+       "hero",
+       "npc:shaman:성천 소원 비는 분녀",
+       "npc:soldier:능지기 박 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:성천 소원 비는 분녀",
+        "role_type": "npc",
+        "text": "아이를 못 낳으면 시집에서 쫓겨난대요. 임금님이 들어 주실까.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:능지기 박 노인",
+        "role_type": "npc",
+        "text": "나는 비는 것은 모르고, 파인 흙이나 메우갔소.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "봉분 둘레는 겨우내 파헤쳐졌다."
+   },
+   "codex": "평양 동남쪽의 동명왕릉은 고구려 시조 주몽의 무덤으로 전한다.",
+   "reward": {
+    "item": "eq_her_264",
+    "knowledge_xp": {
+     "sa": 35,
+     "seon": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

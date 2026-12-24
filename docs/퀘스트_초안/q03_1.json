@@ -1,0 +1,327 @@
+{
+ "events": [
+  {
+   "id": "ev_her_024",
+   "name": "비어 가는 보장처",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_01",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_01_TOWN_MUNSANPOGU",
+     "action": "talk",
+     "who": "npc:fisher:조운선 사공 허 도사공",
+     "text": "문산 포구에서 강화로 간 군량이 장부와 다르다는 말을 듣는다.",
+     "scene_desc": "빈 배를 뒤집어 말리던 사공이 손가락 셋을 편다.",
+     "dialogue": {
+      "bg": "ND_01_TOWN_MUNSANPOGU",
+      "cast": [
+       "hero",
+       "npc:fisher:조운선 사공 허 도사공"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:조운선 사공 허 도사공",
+        "role_type": "npc",
+        "text": "내가 삼백 섬 실어 냈는데 창고에는 이백이 들었답디다. 그럼 내가 도둑이오?",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "배에서 내린 것을 누가 세었습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "실은 섬과 받은 섬의 임자가 다르군요.",
+         "eosa": "군량이 비면 섬을 지킬 수 없소.",
+         "dosa": "바다가 백 섬을 드셨다면 배가 부르셨겠소."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:조운선 사공 허 도사공",
+        "role_type": "npc",
+        "text": "감관 나리가 되를 센다 하니 가서 따져 주시오.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GANGHWAYUSUBU",
+     "action": "talk",
+     "who": "npc:official:강화 창고 남 감관",
+     "text": "강화유수부 창고에서 감관의 장부를 본다.",
+     "scene_desc": "두꺼운 돌벽 안, 섬이 층층이 쌓였다. 안쪽은 어둡다.",
+     "dialogue": {
+      "bg": "ND_01_CITY_GANGHWAYUSUBU",
+      "cast": [
+       "hero",
+       "npc:official:강화 창고 남 감관"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:강화 창고 남 감관",
+        "role_type": "npc",
+        "text": "장부대로 이백이오. 사공이 물에 적셔 불려 왔겠지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "섬을 하나 헐어 보아도 되겠습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "장부가 맞다면 헐어 보는 것이 손해는 아니지요.",
+         "eosa": "확인을 막을 까닭이 없을 것이오.",
+         "dosa": "쌀은 말이 없으니 되에게 물어봅시다."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:official:강화 창고 남 감관",
+        "role_type": "npc",
+        "text": "나라 곡식에 손대려면 유수 영감의 허락이 있어야 하오.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GANGHWAYUSUBU",
+     "action": "deliver",
+     "who": "npc:official:강화 창고 남 감관",
+     "text": "허락을 기다리는 동안 헐어 본 섬을 새로 묶을 새끼줄을 마련한다.",
+     "scene_desc": "아랫단 섬에서 쉰내가 난다.",
+     "item": "mat_straw_rope",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "가져왔습니다. 이제 헐겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "묶을 값까지 냈으니 셉시다.",
+         "eosa": "준비되었소.",
+         "dosa": "풀었다 묶는 값도 안 받겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:official:강화 창고 남 감관",
+        "role_type": "npc",
+        "text": "…마음대로 하시오.",
+        "emotion": "sad"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_CITY_GANGHWAYUSUBU",
+      "cast": [
+       "hero",
+       "npc:official:강화 창고 남 감관"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:강화 창고 남 감관",
+        "role_type": "npc",
+        "text": "헐려면 다시 묶어야지. 묶을 것부터 가져오시오. 새끼줄 두 타래.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GANGHWAYUSUBU",
+     "action": "minigame",
+     "who": "npc:fisher:조운선 사공 허 도사공",
+     "text": "섬을 헐어 되로 달아 실제 곡식을 셈한다.",
+     "scene_desc": "사공이 소매를 걷는다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "하나씩 달아 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "겉 섬과 속 쌀은 값이 다르지요.",
+         "eosa": "본 대로 적겠소.",
+         "dosa": "쌀 세다 눈이 쌀알이 되겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "올해 섬은 이백이 아니라 삼백이다. 백 섬은 ‘묵은 곡식’ 줄에 햇짚 그대로 쌓여 있다. 사공은 한 섬도 빼지 않았다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:조운선 사공 허 도사공",
+        "role_type": "npc",
+        "text": "셈이 흐트러졌소. 다시 답시다.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_CITY_GANGHWAYUSUBU",
+      "cast": [
+       "hero",
+       "npc:fisher:조운선 사공 허 도사공"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:조운선 사공 허 도사공",
+        "role_type": "npc",
+        "text": "한 섬이 열닷 말. 속이지 않는 것은 되뿐이오.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_CITY_GANGHWAYUSUBU",
+     "action": "choice",
+     "who": "npc:official:강화 창고 남 감관",
+     "text": "왕겨 섬과 감관의 일을 어찌할지 정한다.",
+     "scene_desc": "감관이 주저앉는다.",
+     "choices": [
+      {
+       "id": "clear",
+       "text": "사공의 누명부터 벗기고 진에 사실을 확인하러 간다",
+       "effects": {
+        "flag": [
+         "fl_q03_1",
+         "fl_q03_verify"
+        ],
+        "reputation": 45,
+        "note": "감관이 떨리는 손으로 사공의 이름 옆에 ‘무’ 자를 적었다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "report",
+       "text": "유수 영감에게 있는 그대로 고하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q03_1",
+         "fl_q03_report"
+        ],
+        "reputation": 45,
+        "note": "감관은 갓을 고쳐 쓰고 동헌으로 걸어갔다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 2 또는 어사〕 꾸어 준 곡식을 문서로 세워 갚을 길을 열어 둔다",
+       "effects": {
+        "flag": [
+         "fl_q03_1",
+         "fl_q03_loan"
+        ],
+        "reputation": 60,
+        "note": "없던 문서가 뒤늦게 생겼다. 날짜는 속이지 않고 오늘로 적었다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "yu": 45
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "class": [
+           "eosa"
+          ]
+         },
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_01_CITY_GANGHWAYUSUBU",
+      "cast": [
+       "hero",
+       "npc:official:강화 창고 남 감관",
+       "npc:fisher:조운선 사공 허 도사공"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:강화 창고 남 감관",
+        "role_type": "npc",
+        "text": "지난 흉년에 묵은 곡식 백 섬을 진에 먼저 꾸어 주었소. 문서 없이. 빈 자리는 왕겨 섬으로 가렸다가, 올해 온 것으로 메우고 장부엔 이백만 적었소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:조운선 사공 허 도사공",
+        "role_type": "npc",
+        "text": "그럼 내 누명은?",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:official:강화 창고 남 감관",
+        "role_type": "npc",
+        "text": "치운 왕겨 섬은… 하인이 모르고 진에 실어 보낸 모양이오.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "사공은 곡식 도둑으로 적혀 뱃일을 잃었다."
+   },
+   "codex": "강화는 난리 때 조정이 옮겨 가 버틸 보장처로 여겨 곡식을 쌓아 두던 섬이다.",
+   "reward": {
+    "item": "rec_her_024",
+    "knowledge_xp": {
+     "yu": 20,
+     "sang": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

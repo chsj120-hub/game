@@ -1,0 +1,289 @@
+{
+ "events": [
+  {
+   "id": "ev_her_039",
+   "name": "내가 한 말이 아니오",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_04",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_04_STATION_ANCHANGYEOKWONJUCHUNGJUYEOKCHAM",
+     "action": "talk",
+     "who": "npc:elder:소장 낸 과부 최씨",
+     "text": "안창역에서 감영에 낸 소장 때문에 잡혀가게 된 여인을 만난다.",
+     "scene_desc": "여인이 구겨진 종이를 거꾸로 들고 있다.",
+     "dialogue": {
+      "bg": "ND_04_STATION_ANCHANGYEOKWONJUCHUNGJUYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:elder:소장 낸 과부 최씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:소장 낸 과부 최씨",
+        "role_type": "npc",
+        "text": "송아지를 찾아 달랬는데, 내가 감사 어른을 욕했대요.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 종이는 누가 써 주었습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "삯을 주고 쓰셨습니까?",
+         "eosa": "본뜻과 글이 다르다면 바로잡아야 하오.",
+         "dosa": "송아지 찾다 큰 호랑이를 만나셨구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:소장 낸 과부 최씨",
+        "role_type": "npc",
+        "text": "감영 앞 봉 서방이요. 나는 글을 몰라서.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+     "action": "talk",
+     "who": "npc:scholar:감영 책방 윤 비장",
+     "text": "선화당 앞에서 소장의 사본을 확인한다.",
+     "scene_desc": "포정루 그늘. 비장이 두루마리를 편다.",
+     "dialogue": {
+      "bg": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:감영 책방 윤 비장",
+       "npc:scholar:글품 파는 봉 서방",
+       "npc:elder:소장 낸 과부 최씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:감영 책방 윤 비장",
+        "role_type": "npc",
+        "text": "‘감사가 눈이 있어도 보지 못한다’ 적혔소. 도장은 이 여인 손가락이고.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:글품 파는 봉 서방",
+        "role_type": "npc",
+        "text": "부르는 대로 받아 적었을 뿐이오.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:elder:소장 낸 과부 최씨",
+        "role_type": "npc",
+        "text": "우리 딸이 언문으로 적어 둔 게 있어요. 다 젖어서…",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 쪽지를 함께 보아 주십시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "삯 받은 장부와 글을 맞춰 보지요.",
+         "eosa": "원뜻을 적은 것이 있으면 대조하겠소.",
+         "dosa": "글이 저 혼자 화를 낸 모양이오."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+     "action": "minigame",
+     "who": "npc:elder:소장 낸 과부 최씨",
+     "text": "번진 언문 쪽지의 글자를 되살려 읽는다.",
+     "scene_desc": "젖은 종이에 자모가 흩어져 있다.",
+     "minigame": "mg_hangul_jamo",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "보이는 획만 맞춰 읽겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 자 값이 사람 볼기 값이니 꼼꼼히 가지요.",
+         "eosa": "지어 보태지 않겠소.",
+         "dosa": "아이 글씨가 관원보다 정직하구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "‘송아지를 잃었으니 눈 있는 분이 보아 주시오.’ 봉 서방이 토씨를 바꾸어 뜻을 뒤집어 놓았다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:감영 책방 윤 비장",
+        "role_type": "npc",
+        "text": "그리 읽으면 말이 안 되오. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:감영 책방 윤 비장"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:감영 책방 윤 비장",
+        "role_type": "npc",
+        "text": "한 자라도 지어내면 당신도 죄요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+     "action": "choice",
+     "who": "npc:scholar:글품 파는 봉 서방",
+     "text": "뜻을 바꾼 글품꾼을 어찌할지 정한다.",
+     "scene_desc": "봉 서방이 붓대를 만지작거린다.",
+     "choices": [
+      {
+       "id": "punish",
+       "text": "바꿔 쓴 대목을 낱낱이 고해 죄를 묻는다",
+       "effects": {
+        "flag": [
+         "fl_s05_done",
+         "fl_s05_law"
+        ],
+        "reputation": 55,
+        "note": "봉 서방은 붓을 빼앗겼다. 송아지는 이튿날 찾아졌다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "redo",
+       "text": "봉 서방에게 삯 없이 다시 쓰게 하고 읽어 드리게 한다",
+       "effects": {
+        "flag": [
+         "fl_s05_done",
+         "fl_s05_read"
+        ],
+        "reputation": 55,
+        "note": "봉 서방은 그 뒤 한 줄 쓸 때마다 소리 내어 읽었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 2 또는 어사〕 언문 소장도 그대로 받아 달라고 감영에 청한다",
+       "effects": {
+        "flag": [
+         "fl_s05_done",
+         "fl_s05_eonmun"
+        ],
+        "reputation": 75,
+        "note": "책방 앞에 언문 소장을 받는 궤가 하나 놓였다.",
+        "value": {
+         "jayu": 1
+        },
+        "knowledge_xp": {
+         "yu": 50
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "class": [
+           "eosa"
+          ]
+         },
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_04_CITY_WONJUGANGWONGAMYEONG",
+      "cast": [
+       "hero",
+       "npc:scholar:글품 파는 봉 서방",
+       "npc:elder:소장 낸 과부 최씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:글품 파는 봉 서방",
+        "role_type": "npc",
+        "text": "감사를 건드리는 글이라야 빨리 읽어 주오. 도우려던 거요.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:소장 낸 과부 최씨",
+        "role_type": "npc",
+        "text": "내 목을 걸고요?",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "여인은 감사를 욕한 죄로 매를 맞았다."
+   },
+   "codex": "원주에는 강원도 관찰사가 일을 보던 감영이 있었고, 선화당과 포정루가 남아 있다.",
+   "reward": {
+    "item": "rec_her_039",
+    "knowledge_xp": {
+     "yu": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

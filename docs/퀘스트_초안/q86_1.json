@@ -1,0 +1,315 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n439",
+   "name": "푸른 사발 열두 개",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_GYEONGWONDOHOBUASANBO",
+     "action": "talk",
+     "who": "npc:soldier:수자리 온 남도 군졸",
+     "text": "아산보 길에서 배를 움켜쥔 군졸을 만난다.",
+     "scene_desc": "군졸의 솜옷이 얇다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_GYEONGWONDOHOBUASANBO",
+      "cast": [
+       "hero",
+       "npc:soldier:수자리 온 남도 군졸"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:수자리 온 남도 군졸",
+        "role_type": "npc",
+        "text": "수자리 양식이 열흘 늦소. 경원 주막 할마이 밥이 아니었으면 벌써 누웠을 게요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 주막에 가 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "외상은 누가 갚습니까?",
+         "eosa": "번 서는 이를 굶겨선 안 되오.",
+         "dosa": "할마이가 성 하나를 먹이시는구려."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_GYEONGWON",
+     "action": "talk",
+     "who": "npc:innkeeper:경원 주막 어진 할마이",
+     "text": "경원 주막에서 할마이를 만난다.",
+     "scene_desc": "시렁에 푸른 사발 열두 개가 가지런하다. 하나만 이가 빠졌다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_GYEONGWON",
+      "cast": [
+       "hero",
+       "npc:innkeeper:경원 주막 어진 할마이"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:경원 주막 어진 할마이",
+        "role_type": "npc",
+        "text": "시집올 때 가져온 사발이오. 가마터에서 구운 거라 합데. 군졸 열둘이 오면 딱 맞았지.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:innkeeper:경원 주막 어진 할마이",
+        "role_type": "npc",
+        "text": "올해는 스물이 오니 사발을 두 번 돌리오. 쌀독이 먼저 바닥났소.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_GYEONGWON",
+     "action": "deliver",
+     "who": "npc:innkeeper:경원 주막 어진 할마이",
+     "text": "주막 쌀독을 채울 쌀을 마련한다.",
+     "scene_desc": "바가지가 독 바닥을 긁는다.",
+     "item": "food_rice_mal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쌀을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "좋은 값에 구했소.",
+         "eosa": "군졸들 몫이오.",
+         "dosa": "독이 배부르다 하오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:innkeeper:경원 주막 어진 할마이",
+        "role_type": "npc",
+        "text": "아이고, 숨이 트이오.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_GYEONGWON",
+      "cast": [
+       "hero",
+       "npc:innkeeper:경원 주막 어진 할마이"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:경원 주막 어진 할마이",
+        "role_type": "npc",
+        "text": "두 말이면 닷새는 버티오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_GYEONGWON",
+     "action": "minigame",
+     "who": "npc:innkeeper:경원 주막 어진 할마이",
+     "text": "벽에 그어 둔 금으로 그동안 나간 밥을 셈한다.",
+     "scene_desc": "벽 한 면이 먹금으로 새까맣다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "세어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 그릇도 빠뜨리지 않겠소.",
+         "eosa": "있는 대로 세겠소.",
+         "dosa": "금이 눈앞에서 헤엄치오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "삼백일흔 그릇. 할마이가 제 입으로 두 번 되뇐다. 양식이 올 때까지 남은 닷새에 백 그릇이 더 든다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:innkeeper:경원 주막 어진 할마이",
+        "role_type": "npc",
+        "text": "셈이 안 맞소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_GYEONGWON",
+      "cast": [
+       "hero",
+       "npc:innkeeper:경원 주막 어진 할마이"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:경원 주막 어진 할마이",
+        "role_type": "npc",
+        "text": "받자는 게 아니우. 얼마를 더 먹여야 하는지 알자는 게지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_GYEONGWON",
+     "action": "choice",
+     "who": "npc:innkeeper:경원 주막 어진 할마이",
+     "text": "남은 닷새를 어찌 먹일지 정한다.",
+     "scene_desc": "문밖에 군졸들이 서성인다.",
+     "choices": [
+      {
+       "id": "ask",
+       "text": "보에 알려 양식을 앞당겨 달라 청하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q86_1",
+         "fl_q86_ask"
+        ],
+        "reputation": 65,
+        "note": "만호가 군량에서 좁쌀 한 섬을 먼저 내주었다. 주막 사발은 하루 한 번만 돌았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "town",
+       "text": "이웃집들이 사발 하나씩 맡아 먹이게 한다",
+       "effects": {
+        "flag": [
+         "fl_q86_1",
+         "fl_q86_town"
+        ],
+        "reputation": 65,
+        "note": "푸른 사발 옆에 나무 사발과 바가지가 섞였다. 아무도 어느 것이 좋은 그릇인지 따지지 않았다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "work",
+       "text": "군졸들이 번 없는 날 땔감과 물을 대게 한다",
+       "effects": {
+        "flag": [
+         "fl_q86_1",
+         "fl_q86_labor"
+        ],
+        "reputation": 60,
+        "note": "장작이 처마까지 쌓였다. 할마이는 죽을 묽게 쑤지 않아도 되었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 2〕 좁쌀에 귀리와 감자를 섞어 오래 가는 밥 짓는 법을 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q86_1",
+         "fl_q86_mix"
+        ],
+        "reputation": 90,
+        "note": "닷새 치 쌀로 이레를 버텼다. 남도 군졸은 감자밥이 싫다면서 두 그릇을 비웠다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 60
+        },
+        "give": {
+         "herb_seokcheong": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 2
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TOWN_GYEONGWON",
+      "cast": [
+       "hero",
+       "npc:innkeeper:경원 주막 어진 할마이"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:경원 주막 어진 할마이",
+        "role_type": "npc",
+        "text": "내 혼자는 더 못 하오. 그렇다고 문을 닫아?",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "주막은 문을 닫았고 군졸 둘이 앓아누웠다."
+   },
+   "codex": "경원 일대의 옛 가마터에서 푸른 그릇이 났다고 전한다.",
+   "reward": {
+    "item": "spr_her_n439",
+    "knowledge_xp": {
+     "sang": 20,
+     "nong": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

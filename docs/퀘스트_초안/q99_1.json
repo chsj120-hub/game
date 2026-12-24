@@ -1,0 +1,316 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n016",
+   "name": "고이지 않는 돌확",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_DAEJEONGHYEON",
+     "action": "talk",
+     "who": "npc:child_girl:표주박 든 아이 돌래",
+     "text": "대정현 어귀에서 빈 표주박을 든 아이를 만난다.",
+     "scene_desc": "아이가 표주박을 거꾸로 털어 본다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_DAEJEONGHYEON",
+      "cast": [
+       "hero",
+       "npc:child_girl:표주박 든 아이 돌래"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:표주박 든 아이 돌래",
+        "role_type": "npc",
+        "text": "우리 하르방, 한라산 길잡이 병수 하르방이 누웡 산방굴 물 한 모금만 허는디, 돌확이 바닥이우다.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "같이 올라가 보자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "물값은 안 받을 테니 앞장서거라.",
+         "eosa": "어른이 원하시는 물이면 서둘러야지.",
+         "dosa": "표주박이 배가 고픈 얼굴이구나."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SPRING_SANBANGSANTANSANONCHEON",
+     "action": "talk",
+     "who": "npc:monk:산방굴사 노스님",
+     "text": "산방산 중턱 굴에서 노스님을 만난다.",
+     "scene_desc": "굴 천장에서 물방울이 뜸하게 떨어진다. 아래 돌확이 말라 있다.",
+     "dialogue": {
+      "bg": "ND_17_SPRING_SANBANGSANTANSANONCHEON",
+      "cast": [
+       "hero",
+       "npc:monk:산방굴사 노스님",
+       "npc:child_girl:표주박 든 아이 돌래"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:산방굴사 노스님",
+        "role_type": "npc",
+        "text": "산방덕 여신의 눈물이라 전하는 물이외다. 물은 여태 떨어지는데 돌확에 금이 갔소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_girl:표주박 든 아이 돌래",
+        "role_type": "npc",
+        "text": "여신도 울기 힘든 날이 이신가 봐마씸.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SPRING_SANBANGSANTANSANONCHEON",
+     "action": "deliver",
+     "who": "npc:monk:산방굴사 노스님",
+     "text": "금 간 자리를 메울 흙에 섞을 숯을 마련한다.",
+     "scene_desc": "스님이 진흙을 개어 놓았다.",
+     "item": "mat_charcoal",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "잘 마른 것으로 골랐소.",
+         "eosa": "물이 새기 전에 합시다.",
+         "dosa": "돌그릇 약값이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:산방굴사 노스님",
+        "role_type": "npc",
+        "text": "고맙소이다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_SPRING_SANBANGSANTANSANONCHEON",
+      "cast": [
+       "hero",
+       "npc:monk:산방굴사 노스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:산방굴사 노스님",
+        "role_type": "npc",
+        "text": "숯 두 덩이면 넉넉하오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SPRING_SANBANGSANTANSANONCHEON",
+     "action": "minigame",
+     "who": "npc:child_girl:표주박 든 아이 돌래",
+     "text": "깨져 떨어진 돌 조각을 제자리에 맞춘다.",
+     "scene_desc": "돌확 가장자리에서 떨어진 조각들이 흩어져 있다.",
+     "minigame": "mg_pottery_shard",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "하나씩 맞춰 보자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "부스러기 하나도 버리지 않으마.",
+         "eosa": "이가 맞는 데를 찾자.",
+         "dosa": "돌멩이야, 네 집이 어디냐."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "마지막 조각이 들어가고 숯 섞은 흙이 금을 메운다. 한나절이 지나자 바닥에 손톱만 한 물이 고인다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:산방굴사 노스님",
+        "role_type": "npc",
+        "text": "틈이 남았소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_SPRING_SANBANGSANTANSANONCHEON",
+      "cast": [
+       "hero",
+       "npc:child_girl:표주박 든 아이 돌래"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_girl:표주박 든 아이 돌래",
+        "role_type": "npc",
+        "text": "이건 여기 아니우꽈? 아닌가?",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SPRING_SANBANGSANTANSANONCHEON",
+     "action": "choice",
+     "who": "npc:monk:산방굴사 노스님",
+     "text": "표주박 하나를 채우기까지의 일을 정한다.",
+     "scene_desc": "물은 더디게 고인다. 다른 이들도 물그릇을 들고 올라온다.",
+     "choices": [
+      {
+       "id": "first",
+       "text": "올라온 이들에게 사정을 말하고 첫 표주박을 하르방에게 보낸다",
+       "effects": {
+        "flag": [
+         "fl_q99_1",
+         "fl_q99_first"
+        ],
+        "reputation": 65,
+        "note": "물 뜨러 온 할망이 제 그릇을 거두며 ‘병수 말이우꽈? 어서 가라’ 하였다. 하르방은 두 모금을 마셨다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "lid",
+       "text": "돌확에 나무 뚜껑을 해 덮고 밤새 고인 물을 아침에 나눈다",
+       "effects": {
+        "flag": [
+         "fl_q99_1",
+         "fl_q99_lid"
+        ],
+        "reputation": 65,
+        "note": "아침 돌확은 반이 찼다. 하르방의 표주박을 채우고도 세 그릇이 남았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "carry",
+       "text": "하르방을 업고 굴까지 올라 떨어지는 물을 직접 받게 한다",
+       "effects": {
+        "flag": [
+         "fl_q99_1",
+         "fl_q99_carry"
+        ],
+        "reputation": 60,
+        "note": "하르방은 업혀 오는 내내 길이 틀렸다고 타박했다. 입에 물방울을 받고는 한참 말이 없었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 2〕 고이는 것을 재촉하지 않는 법을 아이에게 일러 함께 기다린다",
+       "effects": {
+        "flag": [
+         "fl_q99_1",
+         "fl_q99_wait"
+        ],
+        "reputation": 90,
+        "note": "아이는 물방울을 백까지 세다 잠들었고, 깨니 표주박이 차 있었다. 하르방은 그 물을 두 번에 나눠 마셨다. 스님이 아이더러 ‘나보다 낫소’ 하였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 60
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_SPRING_SANBANGSANTANSANONCHEON",
+      "cast": [
+       "hero",
+       "npc:monk:산방굴사 노스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:산방굴사 노스님",
+        "role_type": "npc",
+        "text": "해 지기 전에는 한 표주박이 고작이오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "돌확은 마른 채였고 아이는 빈 표주박을 들고 내려갔다."
+   },
+   "codex": "산방굴사의 천장에서 떨어지는 물은 산방덕 여신의 눈물이라 전한다.",
+   "reward": {
+    "item": "rec_her_n016",
+    "knowledge_xp": {
+     "seon": 20,
+     "bul": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,259 @@
+{
+ "events": [
+  {
+   "id": "ev_her_105",
+   "name": "돌아오지 않은 시주 말",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_JEONGUIHYEON",
+     "action": "talk",
+     "who": "npc:farmer:화전 일구는 고 서방",
+     "text": "정의현에서 절에 올라간 시주 말이 사라졌다는 말을 듣는다.",
+     "scene_desc": "화전 밭둑. 고 서방이 빈 고삐를 손에 감고 있다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_JEONGUIHYEON",
+      "cast": [
+       "hero",
+       "npc:farmer:화전 일구는 고 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:화전 일구는 고 서방",
+        "role_type": "npc",
+        "text": "좁쌀 한 섬 실은 말이 관음사에 안 닿았댄 마씸. 우리 다섯 집 시주우다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "말은 누가 몰았습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 섬이면 다섯 집이 허리띠를 졸라 모은 것이 아닙니까?",
+         "eosa": "도둑이 든 것인지 길을 잃은 것인지 가려야겠소.",
+         "dosa": "말이 먼저 공양을 드셨을지도 모르오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:화전 일구는 고 서방",
+        "role_type": "npc",
+        "text": "돌마라는 아이주. 그 아이도 안 내려왔수다.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TEMPLE_GWANEUMSA",
+     "action": "talk",
+     "who": "npc:monk:관음사 공양주 법련",
+     "text": "관음사에서 말의 자취를 묻는다.",
+     "scene_desc": "산 안개가 마당까지 내려왔다. 공양주가 빈 말구유를 씻는다.",
+     "dialogue": {
+      "bg": "ND_17_TEMPLE_GWANEUMSA",
+      "cast": [
+       "hero",
+       "npc:monk:관음사 공양주 법련"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:관음사 공양주 법련",
+        "role_type": "npc",
+        "text": "말은 안 왔고, 어젯밤 산 위에서 방울 소리만 들렸수다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "산 위라면 길이 어디로 이어집니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "방울이 위로 갔다면 말이 스스로 갔겠습니까?",
+         "eosa": "방울 소리가 난 때를 일러 주시오.",
+         "dosa": "말이 도를 닦으러 올라간 모양이오."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TEMPLE_GWANEUMSA",
+     "action": "battle",
+     "who": "enemy:en_wolf",
+     "text": "말 발자국을 좇다 들짐승 떼를 만난다.",
+     "scene_desc": "조릿대 숲에 발자국이 뒤엉켰다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf"
+      ],
+      [
+       "en_boar_herd"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:monk:관음사 공양주 법련",
+        "role_type": "npc",
+        "text": "부지깽이도 쓸모가 있수다!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:monk:관음사 공양주 법련",
+        "role_type": "npc",
+        "text": "…말 핏자국은 없수다. 살아 올라갔주.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조릿대에 발이 감겼어. 트인 데로 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "먹을 것을 지켜야지. 다시.",
+         "eosa": "공양주를 뒤로 하고 다시 맞서겠소.",
+         "dosa": "산 주인들이 시주를 탐하는구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TEMPLE_GWANEUMSA",
+      "cast": [
+       "hero",
+       "npc:monk:관음사 공양주 법련"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:관음사 공양주 법련",
+        "role_type": "npc",
+        "text": "짐승이 따라붙은 자국이우다.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TEMPLE_GWANEUMSA",
+     "action": "choice",
+     "who": "npc:monk:관음사 공양주 법련",
+     "text": "어떻게 뒤쫓을지 정한다.",
+     "scene_desc": "해가 기운다. 영실 쪽 하늘이 붉다.",
+     "choices": [
+      {
+       "id": "night",
+       "text": "아이가 걱정되니 밤길이라도 올라간다",
+       "effects": {
+        "flag": [
+         "fl_m17d_1",
+         "fl_m17d_night"
+        ],
+        "reputation": 30,
+        "note": "공양주가 주먹밥과 관솔을 싸 주었다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "dawn",
+       "text": "날이 밝기를 기다려 마을 사람을 모아 오른다",
+       "effects": {
+        "flag": [
+         "fl_m17d_1",
+         "fl_m17d_dawn"
+        ],
+        "reputation": 30,
+        "note": "다섯 집에서 장정 셋이 올라왔다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 2〕 말이 좋아하는 풀밭이 어디인지 짚어 길을 좁힌다",
+       "effects": {
+        "flag": [
+         "fl_m17d_1",
+         "fl_m17d_grass"
+        ],
+        "reputation": 45,
+        "note": "고 서방이 무릎을 쳤다. 영실 아래 물 있는 풀밭이었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 30
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 2
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_TEMPLE_GWANEUMSA",
+      "cast": [
+       "hero",
+       "npc:monk:관음사 공양주 법련"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:관음사 공양주 법련",
+        "role_type": "npc",
+        "text": "존자암 터로 가는 길은 밤에 위험허주.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "말과 아이의 소식은 끊겼다."
+   },
+   "codex": "관음사는 한라산 북쪽 기슭의 절이다.",
+   "reward": {
+    "item": "rec_her_105",
+    "knowledge_xp": {
+     "bul": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

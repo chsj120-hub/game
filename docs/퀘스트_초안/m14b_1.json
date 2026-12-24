@@ -1,0 +1,258 @@
+{
+ "events": [
+  {
+   "id": "ev_her_089",
+   "name": "장군의 칼 값",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_14",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_14_STATION_UISUNGWAN",
+     "action": "talk",
+     "who": "npc:merchant:만상 객주 차 행수",
+     "text": "의순관에서 임 장군의 칼이 팔린다는 말을 듣는다.",
+     "scene_desc": "사행 짐을 꾸리는 마당. 행수가 은자를 세다 말고 웃는다.",
+     "dialogue": {
+      "bg": "ND_14_STATION_UISUNGWAN",
+      "cast": [
+       "hero",
+       "npc:merchant:만상 객주 차 행수"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:만상 객주 차 행수",
+        "role_type": "npc",
+        "text": "임경업 장군 칼이 나왔다디. 벌써 세 자루째 팔렸수다.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장군께서 칼을 몇 자루나 쓰셨답니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "세 자루가 다 진품이면 값이 떨어져야 맞지요.",
+         "eosa": "속여 파는 것이면 그냥 둘 수 없소.",
+         "dosa": "장군께서 손이 여럿이셨던 모양이오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:만상 객주 차 행수",
+        "role_type": "npc",
+        "text": "의주 대장간 업순이가 낯이 하얘져서 다닙데. 무슨 까닭인지.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "talk",
+     "who": "npc:farmer:대장간 딸 업순",
+     "text": "의주 대장간에서 딸의 사정을 듣는다.",
+     "scene_desc": "화덕이 식었다. 처녀가 모루 곁에 녹슨 쇳조각을 늘어놓았다.",
+     "dialogue": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "cast": [
+       "hero",
+       "npc:farmer:대장간 딸 업순"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:대장간 딸 업순",
+        "role_type": "npc",
+        "text": "아바이가 벼린 칼이우다. 봉가가 녹을 올려 옛것이라구 팔아.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:대장간 딸 업순",
+        "role_type": "npc",
+        "text": "들통나면 아바이가 사기꾼이 되디요. 아바이는 낫값으로 알고 벼렸는데.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "아버님이 모르고 벼리신 것부터 밝혀야겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "낫값을 받고 장군 값에 팔았군요. 차액이 누구 것인지 봅시다.",
+         "eosa": "벼린 이와 판 이를 가려 보겠소.",
+         "dosa": "칼이 낫 값으로 태어나 장군이 되었구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "minigame",
+     "who": "npc:farmer:대장간 딸 업순",
+     "text": "화덕을 살려 칼의 쇠를 달궈 새것인지 살핀다.",
+     "scene_desc": "업순이 풀무를 잡는다.",
+     "minigame": "mg_forge",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "조심해서 두드려 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "쇳값을 가늠하려면 속을 봐야지요.",
+         "eosa": "본 대로 말하겠소.",
+         "dosa": "칼아, 몇 살이냐."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:farmer:대장간 딸 업순",
+        "role_type": "npc",
+        "text": "아바이 매질 자국이 그대로우다!",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:대장간 딸 업순",
+        "role_type": "npc",
+        "text": "너무 달궜어. 다시 합세.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "cast": [
+       "hero",
+       "npc:farmer:대장간 딸 업순"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:대장간 딸 업순",
+        "role_type": "npc",
+        "text": "녹은 겉만이우다. 두드려 보면 속이 말하디.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_14_CITY_UIJUMOK",
+     "action": "choice",
+     "who": "npc:farmer:대장간 딸 업순",
+     "text": "봉가를 어떻게 붙들지 정한다.",
+     "scene_desc": "봉가는 내일 백마산사에서 ‘장군의 마지막 칼’을 내놓고 값을 부르게 한다고 한다.",
+     "choices": [
+      {
+       "id": "buy",
+       "text": "살 사람인 척하고 먼저 흥정을 건다",
+       "effects": {
+        "flag": [
+         "fl_m14b_1",
+         "fl_m14b_buyer"
+        ],
+        "reputation": 30,
+        "note": "봉가는 은자 냄새에 입이 가벼워졌다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "father",
+       "text": "대장장이 아버지를 모시고 함께 간다",
+       "effects": {
+        "flag": [
+         "fl_m14b_1",
+         "fl_m14b_father"
+        ],
+        "reputation": 30,
+        "note": "아버지는 말없이 망치를 보자기에 쌌다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "sa",
+       "text": "〔사 지식 2〕 장군 때의 칼 모양과 다른 점을 먼저 적어 둔다",
+       "effects": {
+        "flag": [
+         "fl_m14b_1",
+         "fl_m14b_note"
+        ],
+        "reputation": 45,
+        "note": "자루 감은 법부터가 요즘 의주식이었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sa": 30
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sa": 2
+          }
+         },
+         {
+          "kin": [
+           "sa"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_14_CITY_UIJUMOK",
+      "cast": [
+       "hero",
+       "npc:farmer:대장간 딸 업순"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:대장간 딸 업순",
+        "role_type": "npc",
+        "text": "절에서 판다면 다들 참말로 믿을 거우다.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "네 번째 칼이 팔렸다."
+   },
+   "codex": "의주는 압록강을 사이에 둔 국경 고을로, 만상이라 불린 상인들이 오갔다.",
+   "reward": {
+    "item": "rec_her_089",
+    "knowledge_xp": {
+     "sang": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

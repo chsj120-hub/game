@@ -1,0 +1,354 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n010",
+   "name": "바당에 빠진 도장",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "req_flag": "fl_m17a_1"
+   },
+   "stages": [
+    {
+     "node": "ND_17_TOWN_SEOGWIPO",
+     "action": "talk",
+     "who": "npc:soldier:서귀진 방군 양돌이",
+     "text": "서귀진 방군에게 허가증의 도장을 보인다.",
+     "scene_desc": "진지 창고 앞. 방군이 빈 궤를 열었다 닫았다 하며 안절부절못한다.",
+     "dialogue": {
+      "bg": "ND_17_TOWN_SEOGWIPO",
+      "cast": [
+       "hero",
+       "npc:soldier:서귀진 방군 양돌이",
+       "npc:fisher:해녀 고 삼춘"
+      ],
+      "lines": [
+       {
+        "who": "npc:soldier:서귀진 방군 양돌이",
+        "role_type": "npc",
+        "text": "그 도장 맞수다. 옛 조방장 인장. …지난 장날까지는 이 궤에 있었주.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "인장이 없어진 것을 윗사람도 압니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "궤 열쇠는 값을 받고 빌려주셨습니까, 그냥 빌려주셨습니까?",
+         "eosa": "관인을 잃고도 고하지 않은 것이오?",
+         "dosa": "빈 궤를 그리 열었다 닫으면 도장이 다시 생깁니까?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:soldier:서귀진 방군 양돌이",
+        "role_type": "npc",
+        "text": "술 한 병에 구경만 시켜 줬는디… 알려지면 나 물고 납니다. 도장만 찾아 줍서.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:해녀 고 삼춘",
+        "role_type": "npc",
+        "text": "그 장사치, 지금 포구에서 배 구하는 중이우다. 바당에 눈 달린 건 우리라.",
+        "emotion": "determined",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_SEOGWIPO",
+     "action": "battle",
+     "who": "enemy:en_jeju_mulgwisin",
+     "text": "달아나던 장사치가 빠뜨린 인장을 쫓다 물밑의 것들과 마주친다.",
+     "scene_desc": "포구 방죽 끝. 장사치의 자루가 물에 떨어지자 검은 물이 둥글게 솟는다.",
+     "waves": [
+      [
+       "en_jeju_dochaebi_blue",
+       "en_jeju_dochaebi"
+      ],
+      [
+       "en_jeju_mulgwisin"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:fisher:해녀 고 삼춘",
+        "role_type": "npc",
+        "text": "숨비소리 크게 냅서! 물것은 산 숨을 싫어해.",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:fisher:해녀 고 삼춘",
+        "role_type": "npc",
+        "text": "됐저. 도장은 저 바위틈에 걸렸을 거라.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "갯바위가 미끄러워. 발 디딜 데부터 잡고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "도장 건지기 전에 내가 건져지겠군. 밧줄 묶고 다시.",
+         "eosa": "물가를 벗어나 맞서야겠소. 다시.",
+         "dosa": "귀신도 도장이 탐나는 모양이오. 다시 놀아 줍시다."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_SEOGWIPO",
+      "cast": [
+       "hero",
+       "npc:merchant:뭍 장사치 왕 서방",
+       "npc:fisher:해녀 고 삼춘"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:뭍 장사치 왕 서방",
+        "role_type": "npc",
+        "text": "난 모르오! 손이 미끄러진 게요!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:해녀 고 삼춘",
+        "role_type": "npc",
+        "text": "물귀신이 깼저. 뭍 사람이 바당에 쇠붙이 던지니 성이 났주.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_SEOGWIPO",
+     "action": "minigame",
+     "who": "npc:fisher:해녀 고 삼춘",
+     "text": "해녀의 신호를 따라 바위틈의 인장을 건져 올린다.",
+     "scene_desc": "삼춘이 테왁을 띄우고 물속으로 두 번 손짓한다.",
+     "minigame": "mg_salvage",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "신호를 주시면 천천히 올리겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "건지면 삼춘 몫의 품삯도 셈하겠습니다.",
+         "eosa": "관의 물건이오. 상하지 않게 올리겠소.",
+         "dosa": "낚싯대는 잡아 봤어도 도장 낚기는 처음이오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:fisher:해녀 고 삼춘",
+        "role_type": "npc",
+        "text": "올라왔저! 청동이라 녹도 곱다.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:해녀 고 삼춘",
+        "role_type": "npc",
+        "text": "줄이 걸렸주. 늦춰서 다시 합서.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_TOWN_SEOGWIPO",
+      "cast": [
+       "hero",
+       "npc:fisher:해녀 고 삼춘"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:해녀 고 삼춘",
+        "role_type": "npc",
+        "text": "내가 자리를 짚을 테니 줄을 내립서. 급하게 당기면 다시 빠져.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_TOWN_SEOGWIPO",
+     "action": "choice",
+     "who": "npc:soldier:서귀진 방군 양돌이",
+     "text": "건진 인장과 붙잡은 장사치를 어찌할지 정한다.",
+     "scene_desc": "젖은 장사치가 모래밭에 앉아 재채기를 한다. 방군의 손이 떨린다.",
+     "choices": [
+      {
+       "id": "report",
+       "text": "방군이 제 입으로 고하게 하고 함께 가서 말을 거든다",
+       "effects": {
+        "flag": [
+         "fl_m17a_a",
+         "fl_m17a_2"
+        ],
+        "reputation": 40,
+        "note": "양돌이는 곤장 대신 두 달 번을 더 섰다. 조방장이 폭포 지킬 군사를 내주겠다고 했다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "quiet",
+       "text": "도장을 조용히 궤에 돌려놓고, 사흘 뒤의 배를 함께 기다리기로 한다",
+       "effects": {
+        "flag": [
+         "fl_m17a_b",
+         "fl_m17a_2"
+        ],
+        "reputation": 30,
+        "note": "궤가 닫혔다. 양돌이는 그 뒤로 궤를 베고 잤다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "bait",
+       "text": "〔공 또는 상 지식 2〕 장사치에게 약속을 그대로 지키게 해 배 임자까지 끌어낸다",
+       "effects": {
+        "flag": [
+         "fl_m17a_b",
+         "fl_m17a_bait",
+         "fl_m17a_2"
+        ],
+        "reputation": 45,
+        "note": "장사치는 벌벌 떨며 고개를 끄덕였다. 선금은 탑을 다시 쌓는 품삯이 되었다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "sang": 40
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "law",
+       "text": "〔유 지식 2 또는 어사〕 관인을 거짓으로 쓴 죄를 따져 문서를 꾸미고 장사치를 넘긴다",
+       "effects": {
+        "flag": [
+         "fl_m17a_a",
+         "fl_m17a_law",
+         "fl_m17a_2"
+        ],
+        "reputation": 50,
+        "note": "죄목이 또박또박 적혔다. 양돌이의 허물은 ‘스스로 찾아 바침’ 한 줄로 가벼워졌다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "yu": 40
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "class": [
+           "eosa"
+          ]
+         },
+         {
+          "knowledge": {
+           "yu": 2
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_TOWN_SEOGWIPO",
+      "cast": [
+       "hero",
+       "npc:merchant:뭍 장사치 왕 서방",
+       "npc:soldier:서귀진 방군 양돌이"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:뭍 장사치 왕 서방",
+        "role_type": "npc",
+        "text": "도장은 내가 빌린 거요. 절벽 글씨를 사겠다는 배가 사흘 뒤에 오는데, 선금을 받았소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:soldier:서귀진 방군 양돌이",
+        "role_type": "npc",
+        "text": "보고하면 나도 곤장이우다…",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "도장은 끝내 바당 밑에 남았고 양돌이는 진지에서 쫓겨났다."
+   },
+   "codex": "서귀진은 왜구를 막으려 둔 제주의 방어 진지였고, 공문에는 맡은 관원의 도장을 찍었다.",
+   "reward": {
+    "item": "eq_her_n010",
+    "knowledge_xp": {
+     "sa": 20,
+     "yu": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

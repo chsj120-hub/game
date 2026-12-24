@@ -1,0 +1,338 @@
+{
+ "events": [
+  {
+   "id": "ev_her_144",
+   "name": "담 너머로 배운 글씨",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_17",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_17_SPRING_SANBANGSANTANSANONCHEON",
+     "action": "talk",
+     "who": "npc:scholar:대정 서당 훈장",
+     "text": "산방산 온천에서 언 손을 녹이는 훈장을 만난다.",
+     "scene_desc": "훈장의 소매에 먹 자국이 많다.",
+     "dialogue": {
+      "bg": "ND_17_SPRING_SANBANGSANTANSANONCHEON",
+      "cast": [
+       "hero",
+       "npc:scholar:대정 서당 훈장"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:대정 서당 훈장",
+        "role_type": "npc",
+        "text": "유배 오신 어른이 살던 집터 곁에 할망이 하나 사는데, 글씨 한 장을 고팡에 감춰 두었다 하오.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:대정 서당 훈장",
+        "role_type": "npc",
+        "text": "그 어른 것이라면 섬의 큰 보배요.",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "할망을 뵈러 갑시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그런 말이 돌면 값부터 뜁니다.",
+         "eosa": "임자의 뜻을 먼저 들어야 하오.",
+         "dosa": "고팡에 보물이 잠을 자는구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SEOWON_CHUSAYUBAEJI",
+     "action": "talk",
+     "who": "npc:granny:담 너머 사는 옥순 할망",
+     "text": "추사 유배지 곁에서 옥순 할망을 만난다.",
+     "scene_desc": "가시 울타리 자취 너머 낮은 초가가 있다.",
+     "dialogue": {
+      "bg": "ND_17_SEOWON_CHUSAYUBAEJI",
+      "cast": [
+       "hero",
+       "npc:granny:담 너머 사는 옥순 할망",
+       "npc:scholar:대정 서당 훈장"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:담 너머 사는 옥순 할망",
+        "role_type": "npc",
+        "text": "그 어른 글이 아니라. 우리 아들놈이 담 너머로 보고 따라 쓴 거주.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:granny:담 너머 사는 옥순 할망",
+        "role_type": "npc",
+        "text": "배 타고 나가 안 돌아온 지 여러 해라. 좀이 슬어 조각이 났저.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:대정 서당 훈장",
+        "role_type": "npc",
+        "text": "…그랬구려.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SEOWON_CHUSAYUBAEJI",
+     "action": "deliver",
+     "who": "npc:granny:담 너머 사는 옥순 할망",
+     "text": "좀 슨 종이를 감쌀 무명을 마련한다.",
+     "scene_desc": "맨손에 들면 부서진다.",
+     "item": "mat_cotton",
+     "qty": 1,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "고운 것으로 골랐소.",
+         "eosa": "조심히 감쌉시다.",
+         "dosa": "글씨에게 새 저고리요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:granny:담 너머 사는 옥순 할망",
+        "role_type": "npc",
+        "text": "곱다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_SEOWON_CHUSAYUBAEJI",
+      "cast": [
+       "hero",
+       "npc:granny:담 너머 사는 옥순 할망"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:담 너머 사는 옥순 할망",
+        "role_type": "npc",
+        "text": "한 필이민 족하주.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SEOWON_CHUSAYUBAEJI",
+     "action": "minigame",
+     "who": "npc:scholar:대정 서당 훈장",
+     "text": "조각난 습자를 제자리에 맞춘다.",
+     "scene_desc": "‘배울 학’ 자를 줄줄이 쓴 자국이 조각마다 남았다.",
+     "minigame": "mg_hanji_sliding",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 조각도 흘리지 않겠소.",
+         "eosa": "정성껏 맞추겠소.",
+         "dosa": "글자야, 헤어지지 마라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "조각이 맞는다. ‘배울 학(學)’ 자가 처음엔 삐뚤다가 점점 반듯해지고, 맨 끝에 ‘어미 모(母)’ 한 자가 앉았다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:scholar:대정 서당 훈장",
+        "role_type": "npc",
+        "text": "획이 어긋났소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_17_SEOWON_CHUSAYUBAEJI",
+      "cast": [
+       "hero",
+       "npc:scholar:대정 서당 훈장"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:대정 서당 훈장",
+        "role_type": "npc",
+        "text": "획의 끝을 보고 이으시오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_17_SEOWON_CHUSAYUBAEJI",
+     "action": "choice",
+     "who": "npc:granny:담 너머 사는 옥순 할망",
+     "text": "맞춘 습자를 어찌할지 정한다.",
+     "scene_desc": "할망이 ‘모’ 자를 손끝으로 따라 긋는다.",
+     "choices": [
+      {
+       "id": "mother",
+       "text": "할망 방에 붙여 두고 훈장이 와서 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_q94_1",
+         "fl_q94_home"
+        ],
+        "reputation": 95,
+        "note": "방 벽에 그 종이가 붙었다. 훈장이 아이 셋을 데리고 문턱에 앉았다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_honey_yakgwa": 1
+        }
+       }
+      },
+      {
+       "id": "school",
+       "text": "할망이 좋다 하면 한 벌 베껴 주고 원본은 간직하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q94_1",
+         "fl_q94_copy"
+        ],
+        "reputation": 95,
+        "note": "훈장이 베낀 것은 아들 글씨만 못했다. 할망이 그걸 알고 웃었다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       }
+      },
+      {
+       "id": "give",
+       "text": "할망 스스로 서당에 내주게 하고 아들 이름을 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_q94_1",
+         "fl_q94_name"
+        ],
+        "reputation": 90,
+        "note": "끝에 아들 이름 석 자가 들어갔다. 할망은 그 이름을 훈장에게 두 번 일러 주었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "yu",
+       "text": "〔유 지식 3〕 배움은 스승의 이름보다 배우려는 마음에 있다는 글을 곁에 붙이게 한다",
+       "effects": {
+        "flag": [
+         "fl_q94_1",
+         "fl_q94_word"
+        ],
+        "reputation": 115,
+        "note": "훈장이 그 글을 읽고 한참 만에 고개를 끄덕였다. ‘내가 이름을 좇았구려.’",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "yu": 80
+        },
+        "give": {
+         "gift_misori": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "yu": 3
+          }
+         },
+         {
+          "kin": [
+           "yu"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_17_SEOWON_CHUSAYUBAEJI",
+      "cast": [
+       "hero",
+       "npc:granny:담 너머 사는 옥순 할망",
+       "npc:scholar:대정 서당 훈장"
+      ],
+      "lines": [
+       {
+        "who": "npc:granny:담 너머 사는 옥순 할망",
+        "role_type": "npc",
+        "text": "훈장은 이걸 어따 쓰젠?",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:대정 서당 훈장",
+        "role_type": "npc",
+        "text": "어른 글이 아니어도, 아이들 본보기로는 이만한 게 없소.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "종이는 바스러져 할망의 손에 가루만 남았다."
+   },
+   "codex": "대정에는 유배 온 학자가 머물며 글과 글씨를 남긴 집터가 전한다.",
+   "reward": {
+    "item": "eq_her_144",
+    "knowledge_xp": {
+     "yu": 45,
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

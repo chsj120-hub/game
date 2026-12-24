@@ -1,0 +1,335 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n332",
+   "name": "저울이 둘인 광산",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_15_SPRING_YANGDEOKONCHEONONJEONG",
+     "action": "talk",
+     "who": "npc:farmer:광 품팔이 점득",
+     "text": "양덕 온정에서 허리를 지지는 광 품팔이를 만난다.",
+     "scene_desc": "사내의 손바닥에 굳은살이 누렇다.",
+     "dialogue": {
+      "bg": "ND_15_SPRING_YANGDEOKONCHEONONJEONG",
+      "cast": [
+       "hero",
+       "npc:farmer:광 품팔이 점득"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:광 품팔이 점득",
+        "role_type": "npc",
+        "text": "석 달 캔 금이 두 돈이라오. 내 눈엔 닷 돈은 돼 보였는데.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:광 품팔이 점득",
+        "role_type": "npc",
+        "text": "바우네가 살 때 쓰는 추를 손에 얹어 보니 팔 때 것보다 묵직합데.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "저울을 함께 보러 갑시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "석 달에 두 돈이면 쌀도 못 사겠소.",
+         "eosa": "저울이 다르면 죄가 크오.",
+         "dosa": "저울도 두 살림을 하는구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_RUIN_UNSANGEUMGWANGYETCHAEGULDORYANGHYEONGGI",
+     "action": "talk",
+     "who": "npc:merchant:사금 거간 바우네",
+     "text": "운산 옛 채굴터에서 거간을 만난다.",
+     "scene_desc": "허물어진 갱 입구에 녹슨 추와 되가 굴러 있다.",
+     "dialogue": {
+      "bg": "ND_15_RUIN_UNSANGEUMGWANGYETCHAEGULDORYANGHYEONGGI",
+      "cast": [
+       "hero",
+       "npc:merchant:사금 거간 바우네",
+       "npc:farmer:광 품팔이 점득"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:사금 거간 바우네",
+        "role_type": "npc",
+        "text": "이 골에선 예부터 쓰던 추를 씀메. 내가 만든 게 아니오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:광 품팔이 점득",
+        "role_type": "npc",
+        "text": "그럼 관에서 내준 바른 추를 빌려다 대 봅시다!",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "바른 추부터 빌려 옵시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두 저울을 다 내놓으시지요.",
+         "eosa": "말로 말고 무게로 가립시다.",
+         "dosa": "바른 추는 거짓말을 안 하겠지요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_RUIN_UNSANGEUMGWANGYETCHAEGULDORYANGHYEONGGI",
+     "action": "deliver",
+     "who": "npc:farmer:광 품팔이 점득",
+     "text": "바른 추를 본떠 광에 걸어 둘 추를 뜰 쇠를 마련한다.",
+     "scene_desc": "광에 남은 옛 추들은 녹슬어 깎여 나갔다.",
+     "item": "mat_iron",
+     "qty": 1,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "쇠를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "좋은 쇠로 샀소.",
+         "eosa": "공평하게 떠 주시오.",
+         "dosa": "저울의 살이 되겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:merchant:사금 거간 바우네",
+        "role_type": "npc",
+        "text": "…해 보자우.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_RUIN_UNSANGEUMGWANGYETCHAEGULDORYANGHYEONGGI",
+      "cast": [
+       "hero",
+       "npc:farmer:광 품팔이 점득"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:광 품팔이 점득",
+        "role_type": "npc",
+        "text": "쇠 한 덩이면 되오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_RUIN_UNSANGEUMGWANGYETCHAEGULDORYANGHYEONGGI",
+     "action": "minigame",
+     "who": "npc:merchant:사금 거간 바우네",
+     "text": "바른 추로 다시 단 무게로 석 달 치 금을 셈한다.",
+     "scene_desc": "바닥에 추를 무게 차례로 놓는다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "셈해 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "푼까지 맞추겠소.",
+         "eosa": "있는 그대로 세겠소.",
+         "dosa": "금가루야, 숨지 마라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "석 달 치를 다시 합치니 점득의 금은 두 돈이 아니라 석 돈이다. 닷 돈은 아니다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:사금 거간 바우네",
+        "role_type": "npc",
+        "text": "셈이 어긋났소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_RUIN_UNSANGEUMGWANGYETCHAEGULDORYANGHYEONGGI",
+      "cast": [
+       "hero",
+       "npc:farmer:광 품팔이 점득"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:광 품팔이 점득",
+        "role_type": "npc",
+        "text": "천천히 세 주오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_RUIN_UNSANGEUMGWANGYETCHAEGULDORYANGHYEONGGI",
+     "action": "choice",
+     "who": "npc:farmer:광 품팔이 점득",
+     "text": "무거운 추와 빠진 금을 어찌할지 정한다.",
+     "scene_desc": "바우네가 추를 손에 쥐고 놓지 못한다.",
+     "choices": [
+      {
+       "id": "law",
+       "text": "무거운 추를 관에 바치고 모자란 값을 치르게 한다",
+       "effects": {
+        "flag": [
+         "fl_q79_done",
+         "fl_q79_law"
+        ],
+        "reputation": 65,
+        "note": "바우네는 값을 치르고 새 추를 받았다. 옛 추는 관아 마루 밑에 들어갔다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       }
+      },
+      {
+       "id": "pay",
+       "text": "모자란 금을 돌려주고 새 추로만 사게 약조한다",
+       "effects": {
+        "flag": [
+         "fl_q79_done",
+         "fl_q79_pact"
+        ],
+        "reputation": 65,
+        "note": "점득이 한 돈을 받아 손바닥에 올려놓고 오래 보았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "open",
+       "text": "저울을 광 입구에 걸어 누구나 먼저 달아 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_q79_done",
+         "fl_q79_open"
+        ],
+        "reputation": 60,
+        "note": "품팔이들이 제 금을 두 번씩 달았다. 바우네는 모자란 값을 그 자리에서 냈다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 2〕 그동안 산 금의 장부를 되짚어 다른 품팔이 몫까지 셈해 돌려주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q79_done",
+         "fl_q79_ledger"
+        ],
+        "reputation": 90,
+        "note": "열두 사람 몫이 나왔다. 바우네는 소를 팔았다. 다음 날 광에 아무도 욕하지 않았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sang": 60
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_RUIN_UNSANGEUMGWANGYETCHAEGULDORYANGHYEONGGI",
+      "cast": [
+       "hero",
+       "npc:merchant:사금 거간 바우네"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:사금 거간 바우네",
+        "role_type": "npc",
+        "text": "아바이 때부터 쓰던 추요. 무거운 줄은… 알았소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "점득은 두 돈을 받고 골을 떠났다."
+   },
+   "codex": "운산은 금이 나던 고을로, 옛 채굴터에 금을 되고 달던 도구가 남아 있다.",
+   "reward": {
+    "item": "eq_her_n332",
+    "knowledge_xp": {
+     "sang": 30,
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

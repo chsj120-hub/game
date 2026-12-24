@@ -1,0 +1,259 @@
+{
+ "events": [
+  {
+   "id": "ev_her_060",
+   "name": "목에 올라온 물 송사",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_08_STATION_BYEOLJEONYEOK",
+     "action": "talk",
+     "who": "npc:merchant:죽세공 장수 방 서방",
+     "text": "역참에서 물길 송사가 났다는 말을 듣는다.",
+     "scene_desc": "대바구니를 겹겹이 진 장수가 지게를 받쳐 놓는다.",
+     "dialogue": {
+      "bg": "ND_08_STATION_BYEOLJEONYEOK",
+      "cast": [
+       "hero",
+       "npc:merchant:죽세공 장수 방 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:죽세공 장수 방 서방",
+        "role_type": "npc",
+        "text": "담양 원림 선비허고 아랫논 순천댁이 물 땜시 광주목까장 갔당께. 모가 타들어 가는디.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "물이 모자라는 것입니까, 막힌 것입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "모가 타면 올해 소출이 통째로 걸렸군요.",
+         "eosa": "송사라면 양쪽 말을 다 들어야겠소.",
+         "dosa": "선비도 연못에 발 담글 물은 있어야겠지요."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:죽세공 장수 방 서방",
+        "role_type": "npc",
+        "text": "선비네 연못 물길 바꾼 뒤로 말랐다던디.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_GWANGJUMOK",
+     "action": "talk",
+     "who": "npc:scholar:광주목 형방 고 씨",
+     "text": "목의 동헌 마당에서 두 사람의 말을 듣는다.",
+     "scene_desc": "형방이 소장 두 장을 번갈아 넘긴다. 하품이 잦다.",
+     "dialogue": {
+      "bg": "ND_08_CITY_GWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:farmer:아랫논 임자 순천댁",
+       "npc:scholar:원림 지기 선비 양 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:아랫논 임자 순천댁",
+        "role_type": "npc",
+        "text": "내 논이 다 말라 부렀어라! 저 양반 연못만 찰랑거려!",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:scholar:원림 지기 선비 양 생원",
+        "role_type": "npc",
+        "text": "선대부터 흐르던 길로 흘릴 뿐이오. 내가 바꾼 것은 없소.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "말로는 안 되니 물길을 직접 보아야겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "누가 손해를 봤는지는 현장이 말해 줍니다.",
+         "eosa": "현장을 살펴 아뢰겠으니 판결을 미루시오.",
+         "dosa": "물한테 물어보는 게 제일 빠르겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_GWANGJUMOK",
+     "action": "minigame",
+     "who": "npc:farmer:아랫논 임자 순천댁",
+     "text": "두 사람의 말을 견주어 물이 끊긴 차례를 맞춘다.",
+     "scene_desc": "순천댁은 손가락을 꼽고, 양 생원은 일기장을 넘긴다.",
+     "minigame": "mg_history_timeline",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "있었던 일을 차례로 놓아 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "날짜부터 맞춰야 누가 손해를 봤는지 나옵니다.",
+         "eosa": "두 사람 말을 똑같이 놓고 보겠소.",
+         "dosa": "세월을 거꾸로 감는 도술은 없으니 차근차근 가지요."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:farmer:아랫논 임자 순천댁",
+        "role_type": "npc",
+        "text": "맞어라. 큰비 오고, 모내고, 그 뒤에 물이 끊겼당께.",
+        "emotion": "surprised"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:farmer:아랫논 임자 순천댁",
+        "role_type": "npc",
+        "text": "아녀라, 모낸 것이 먼저여. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_08_CITY_GWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:scholar:원림 지기 선비 양 생원"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:원림 지기 선비 양 생원",
+        "role_type": "npc",
+        "text": "비 온 날과 모낸 날은 적어 두었소.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_CITY_GWANGJUMOK",
+     "action": "choice",
+     "who": "npc:scholar:광주목 형방 고 씨",
+     "text": "형방에게서 현장을 살필 방법을 얻어 낸다.",
+     "scene_desc": "형방이 소장을 덮는다.",
+     "choices": [
+      {
+       "id": "both",
+       "text": "두 사람을 함께 데리고 가겠다고 한다",
+       "effects": {
+        "flag": [
+         "fl_m8c_1",
+         "fl_m8c_both"
+        ],
+        "reputation": 30,
+        "note": "가는 내내 말이 없다가, 주먹밥은 나눠 먹었다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "paper",
+       "text": "선대의 물길 문서가 있는지 먼저 찾는다",
+       "effects": {
+        "flag": [
+         "fl_m8c_1",
+         "fl_m8c_paper"
+        ],
+        "reputation": 30,
+        "note": "묵은 문서에 ‘보 셋, 가뭄에는 번갈아’라는 줄이 있었다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 2〕 마른 논의 흙을 보고 언제부터 물이 끊겼는지 짚는다",
+       "effects": {
+        "flag": [
+         "fl_m8c_1",
+         "fl_m8c_soil"
+        ],
+        "reputation": 45,
+        "note": "흙 갈라진 깊이가 말해 주었다. 끊긴 것은 보름 전, 하룻밤 새였다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "nong": 30
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 2
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_08_CITY_GWANGJUMOK",
+      "cast": [
+       "hero",
+       "npc:scholar:광주목 형방 고 씨"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:광주목 형방 고 씨",
+        "role_type": "npc",
+        "text": "닷새 주지. 그 안에 못 가리면 원래대로 선비 쪽 손을 들겠네.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "판결은 선비 쪽으로 났고 아랫논은 갈아엎었다."
+   },
+   "codex": "조선 시대에는 논물을 둘러싼 다툼이 잦아 관아에 소장이 올라왔다.",
+   "reward": {
+    "item": "rec_her_060",
+    "knowledge_xp": {
+     "nong": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

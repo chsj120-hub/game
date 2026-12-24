@@ -1,0 +1,320 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n231",
+   "name": "주춧돌 값",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_01",
+    "req_flag": "fl_m1a_1"
+   },
+   "stages": [
+    {
+     "node": "ND_01_TOWN_PAJUMOK",
+     "action": "talk",
+     "who": "npc:merchant:집 짓는 도편수 허가",
+     "text": "혜음원 터에서 돌을 실어 내는 도편수를 막아선다.",
+     "scene_desc": "풀 우거진 계단식 터. 일꾼들이 지렛대로 돌을 젖히고, 승 하나가 그 앞에 주저앉아 있다.",
+     "dialogue": {
+      "bg": "ND_01_TOWN_PAJUMOK",
+      "cast": [
+       "hero",
+       "npc:merchant:집 짓는 도편수 허가",
+       "npc:monk:떠돌이 승 묵암"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:집 짓는 도편수 허가",
+        "role_type": "npc",
+        "text": "임자 없는 돌이야. 풀밭에 굴러다니는 걸 집 기둥 밑에 괴어 주면 돌도 호강이지.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:떠돌이 승 묵암",
+        "role_type": "npc",
+        "text": "이 터는 길손 재워 주던 원이었소. 빈 절터가 아니라 빈 방이오.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장승 밑의 돌까지 가져간 것도 그쪽입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "공짜 돌을 얼마에 넘기기로 했습니까?",
+         "eosa": "옛 관의 터에서 돌을 내는 것을 누가 허락했소?",
+         "dosa": "돌더러 호강하라 하시니, 돌한테 물어는 보셨소?"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:merchant:집 짓는 도편수 허가",
+        "role_type": "npc",
+        "text": "장승? …그건 일꾼 놈이 급해서. 새 집 상량이 닷새 뒤라고.",
+        "emotion": "surprised",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TOWN_PAJUMOK",
+     "action": "battle",
+     "who": "enemy:en_bandit_axe",
+     "text": "도편수 몰래 돌을 빼돌려 팔던 패거리가 막아선다.",
+     "scene_desc": "해 질 녘 터 아래 숲길. 도끼를 든 사내가 수레를 등지고 선다.",
+     "waves": [
+      [
+       "en_bandit_red",
+       "en_bandit_axe"
+      ],
+      [
+       "en_bandit_axe",
+       "en_wolf"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:monk:떠돌이 승 묵암",
+        "role_type": "npc",
+        "text": "돌 위에 서지 마시오! 발밑이 무너지오.",
+        "emotion": "surprised"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:merchant:집 짓는 도편수 허가",
+        "role_type": "npc",
+        "text": "내 품삯까지 떼어먹던 놈들이었군…",
+        "emotion": "angry"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "풀에 가린 돌계단에 걸렸어. 터를 살피고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "수레부터 붙들어야 돌이 안 새지. 다시.",
+         "eosa": "높은 단을 먼저 차지하고 다시 맞서겠소.",
+         "dosa": "옛 손님 재우던 터에서 내가 먼저 누울 뻔했소. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_TOWN_PAJUMOK",
+      "cast": [
+       "hero",
+       "enemy:en_bandit_axe"
+      ],
+      "lines": [
+       {
+        "who": "enemy:en_bandit_axe",
+        "role_type": "boss",
+        "text": "도편수는 겁나서 못 팔지. 우리는 겁 안 나.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TOWN_PAJUMOK",
+     "action": "deliver",
+     "who": "npc:elder:장승 돌보는 밤골 할머니",
+     "text": "장승을 바로 세울 버팀목을 할머니에게 건넨다.",
+     "scene_desc": "되찾은 받침돌을 앞에 놓고 할머니가 새끼줄로 키를 잰다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "굵은 것으로 두 토막 구했습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "두 토막, 썩지 않는 놈으로 골랐습니다.",
+         "eosa": "두 토막이오. 세우는 일도 거들겠소.",
+         "dosa": "장승 어른 지팡이 두 개 대령이오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:장승 돌보는 밤골 할머니",
+        "role_type": "npc",
+        "text": "아이고, 우리 영감 이제 허리 펴겄네.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_TOWN_PAJUMOK",
+      "cast": [
+       "hero",
+       "npc:elder:장승 돌보는 밤골 할머니"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:장승 돌보는 밤골 할머니",
+        "role_type": "npc",
+        "text": "돌은 찾았는데 흙이 물러졌어. 버팀목 없인 또 눕겄어.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TOWN_PAJUMOK",
+     "action": "choice",
+     "who": "npc:merchant:집 짓는 도편수 허가",
+     "text": "빼낸 돌과 도편수를 어찌할지 정한다.",
+     "scene_desc": "터에 돌들이 어지럽게 놓였다. 도편수가 갓을 벗어 손에 쥔다.",
+     "choices": [
+      {
+       "id": "back",
+       "text": "돌을 모두 제자리에 되돌리게 한다",
+       "effects": {
+        "flag": [
+         "fl_m1a_done",
+         "fl_m1a_back"
+        ],
+        "reputation": 45,
+        "note": "도편수는 투덜거리며 지렛대를 되잡았다. 저녁때 승이 죽을 나눠 주었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "sa": 30
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "river",
+       "text": "터의 돌은 두고, 강가 냇돌을 골라 주춧돌로 쓰도록 거든다",
+       "effects": {
+        "flag": [
+         "fl_m1a_done",
+         "fl_m1a_river"
+        ],
+        "reputation": 45,
+        "note": "냇돌은 못생겼지만 단단했다. 상량날 떡이 터까지 올라왔다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 2〕 돌을 괴지 않고 기둥을 세우는 다른 방법을 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_m1a_done",
+         "fl_m1a_craft"
+        ],
+        "reputation": 55,
+        "note": "도편수가 땅바닥에 그림을 따라 그렸다. ‘이걸 왜 이제 말해.’",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 45
+        },
+        "give": {
+         "gift_inkstone": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "rest",
+       "text": "승에게 원 터를 다시 쓸 수 있게 작은 쉼터를 함께 짓자고 한다",
+       "effects": {
+        "flag": [
+         "fl_m1a_done",
+         "fl_m1a_inn"
+        ],
+        "reputation": 55,
+        "note": "돌 여섯 개 위에 지붕이 올랐다. 첫 손님은 비 맞은 옹기 장수였다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "food_rice_mal": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_01_TOWN_PAJUMOK",
+      "cast": [
+       "hero",
+       "npc:merchant:집 짓는 도편수 허가",
+       "npc:monk:떠돌이 승 묵암"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:집 짓는 도편수 허가",
+        "role_type": "npc",
+        "text": "상량은 닷새 남았고 주춧돌은 없고. 내 신용이 거기 걸렸수.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:떠돌이 승 묵암",
+        "role_type": "npc",
+        "text": "돌은 제자리를 기억하오. 사람이 잊을 뿐이오.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "돌은 새 집 기둥 밑으로 들어갔고, 장승은 비스듬히 선 채 겨울을 났다."
+   },
+   "codex": "혜음원은 고려 때 개성과 남쪽을 오가는 길에 길손을 재우려 세운 원으로, 임금이 머무는 행궁도 함께 있었다.",
+   "reward": {
+    "item": "rec_her_n231",
+    "knowledge_xp": {
+     "sa": 25,
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

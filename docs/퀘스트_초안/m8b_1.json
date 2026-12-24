@@ -1,0 +1,136 @@
+{
+ "events": [
+  {
+   "id": "ev_her_233",
+   "name": "가벼워진 짐",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_08",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_08_TOWN_GWANGYANGHYEONCHISO",
+     "action": "talk",
+     "who": "npc:merchant:구례 지게꾼 도 서방",
+     "text": "광양 포구에서 약초 짐이 자꾸 가벼워진다는 지게꾼을 만난다.",
+     "scene_desc": "섬진강 하구. 지게꾼이 제 지게를 몇 번이고 달아 본다.",
+     "dialogue": {
+      "bg": "ND_08_TOWN_GWANGYANGHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:merchant:구례 지게꾼 도 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:구례 지게꾼 도 서방",
+        "role_type": "npc",
+        "text": "산에서 질 때는 스무 근인디 순천 가면 열네 근이랑께. 내가 귀신을 지고 다니나.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "길에서 흘리신 것은 아닙니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "저울은 누구 것을 썼습니까? 산 저울과 파는 저울이 같습니까?",
+         "eosa": "누가 덜어 냈는지 살펴야겠소.",
+         "dosa": "약초가 걷다가 살이 빠진 모양이오."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:구례 지게꾼 도 서방",
+        "role_type": "npc",
+        "text": "흘리긴. 말순이 아짐이 산에서 달아 준 거여. 구례 장승 밑에서 만나기로 했응께 가 보더라고.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_08_TOWN_GURYEHYEONCHISO",
+     "action": "talk",
+     "who": "npc:farmer:지리산 약초꾼 말순",
+     "text": "구례 장승 아래에서 약초꾼과 저울을 견준다.",
+     "scene_desc": "장승 발치에 멍석을 깔았다. 말순이 손때 묻은 대저울을 무릎에 올린다.",
+     "effects": {
+      "flag": [
+       "fl_m8b_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sang": 15
+      },
+      "give": {
+       "gift_misori": 1
+      },
+      "note": "말순의 저울을 들고 순천 객주에게 가기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_08_TOWN_GURYEHYEONCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:지리산 약초꾼 말순"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:지리산 약초꾼 말순",
+        "role_type": "npc",
+        "text": "내 저울은 시어머니 적부터 쓴 거여. 눈금 하나 안 틀려.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "순천 약재 가게에서 받아 온 ‘셈표’에는 열네 근, 값은 열두 근어치만 적혀 있다.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "저울이 둘이면 하나는 거짓말을 합니다. 순천 저울을 보지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "근수에서 한 번, 값에서 또 한 번. 두 번 떼었군요.",
+         "eosa": "저울을 속이는 것은 중한 죄요.",
+         "dosa": "저울추가 배탈이 났는지 가 봅시다."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:지리산 약초꾼 말순",
+        "role_type": "npc",
+        "text": "겨울 약값이 거기 달렸어. 우리 손자 기침약.",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "말순은 올해 약초를 산에서 말려 버렸다."
+   },
+   "codex": "구례는 지리산 자락의 고을로, 산에서 난 약초가 섬진강을 따라 팔려 나갔다.",
+   "reward": {
+    "item": "rec_her_233",
+    "knowledge_xp": {
+     "sang": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

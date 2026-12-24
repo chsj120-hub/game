@@ -1,0 +1,307 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n436",
+   "name": "끼워 주는 값",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_q85_1"
+   },
+   "stages": [
+    {
+     "node": "ND_16_FORT_HOERYEONG6JIN",
+     "action": "talk",
+     "who": "npc:child_boy:덕쇠네 큰아이",
+     "text": "아바이 번 서는 유원에 따라갔다 온 덕쇠네 아이를 만난다.",
+     "scene_desc": "아이가 보따리를 뒤로 감춘다.",
+     "dialogue": {
+      "bg": "ND_16_FORT_HOERYEONG6JIN",
+      "cast": [
+       "hero",
+       "npc:child_boy:덕쇠네 큰아이"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:덕쇠네 큰아이",
+        "role_type": "npc",
+        "text": "유원 아이들이 당집 나무패를 가져오면 끼워 준댔어요. 그래서… 가져왔어요.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_boy:덕쇠네 큰아이",
+        "role_type": "npc",
+        "text": "이웃이 좁쌀도 줬는데 이러면 다들 뭐라 하겠어요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q85_lend"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_boy:덕쇠네 큰아이",
+        "role_type": "npc",
+        "text": "아버지가 번 서는데 내가 도둑 소리 들으면 안 되잖아요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q85_equal"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:child_boy:덕쇠네 큰아이",
+        "role_type": "npc",
+        "text": "한 해를 지켜본댔는데 이러면 쫓겨나요.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q85_year"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:child_boy:덕쇠네 큰아이",
+        "role_type": "npc",
+        "text": "옆집 할아버지가 겨우 웃기 시작했는데….",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q85_teach"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함께 돌려 드리러 가자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그 값에 끼워 주는 동무라면 비싸게 샀구나.",
+         "eosa": "잘못은 제 입으로 말하는 게 낫다.",
+         "dosa": "방망이가 따라왔구나."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SHRINE_ONSEONGYUWONBYEONBANGDOKKAEBIBANGMANGIMINGANSINANGPAE",
+     "action": "talk",
+     "who": "npc:shaman:유원 당집 지킴이",
+     "text": "온성 유원 당집에서 지킴이를 만난다.",
+     "scene_desc": "패가 걸렸던 자리에 못만 남았다. 지붕에서 돌 구르는 소리가 난다.",
+     "dialogue": {
+      "bg": "ND_16_SHRINE_ONSEONGYUWONBYEONBANGDOKKAEBIBANGMANGIMINGANSINANGPAE",
+      "cast": [
+       "hero",
+       "npc:shaman:유원 당집 지킴이",
+       "npc:child_boy:덕쇠네 큰아이"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:유원 당집 지킴이",
+        "role_type": "npc",
+        "text": "패가 없으니 밤마다 솥뚜껑이 솥 안에 들어가오. 도깨비 짓이라고들 하오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:child_boy:덕쇠네 큰아이",
+        "role_type": "npc",
+        "text": "제가… 가져갔어요.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:shaman:유원 당집 지킴이",
+        "role_type": "npc",
+        "text": "말했으니 됐다. 허나 저것들은 말만으론 안 물러간다.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SHRINE_ONSEONGYUWONBYEONBANGDOKKAEBIBANGMANGIMINGANSINANGPAE",
+     "action": "battle",
+     "who": "enemy:en_dokkaebi",
+     "text": "당집을 뒤집어 놓는 도깨비 장난을 물리친다.",
+     "scene_desc": "지붕 위에서 방망이 두드리는 소리가 난다.",
+     "waves": [
+      [
+       "en_dokkaebi_small",
+       "en_dokkaebi_small"
+      ],
+      [
+       "en_dokkaebi"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:shaman:유원 당집 지킴이",
+        "role_type": "npc",
+        "text": "패를 걸 때까지 문을 지켜 주오!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:shaman:유원 당집 지킴이",
+        "role_type": "npc",
+        "text": "갔다. 솥뚜껑도 제자리요.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "아이를 뒤에 두고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "솥까지 잃을 뻔했소. 다시.",
+         "eosa": "문을 비우지 말고 다시.",
+         "dosa": "장난에 넘어갔구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SHRINE_ONSEONGYUWONBYEONBANGDOKKAEBIBANGMANGIMINGANSINANGPAE",
+     "action": "choice",
+     "who": "npc:shaman:유원 당집 지킴이",
+     "text": "아이들 내기의 뒷일을 정한다.",
+     "scene_desc": "당집 담 너머로 아이 머리 몇이 들여다본다.",
+     "choices": [
+      {
+       "id": "together",
+       "text": "부추긴 아이들까지 불러 함께 패를 걸게 한다",
+       "effects": {
+        "flag": [
+         "fl_q85_2",
+         "fl_q85_together"
+        ],
+        "reputation": 65,
+        "note": "패를 함께 걸고 나니 ‘남쪽 것’ 소리가 쑥 들어갔다. 아이들은 덕쇠네 아이를 이름으로 불렀다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "carve",
+       "text": "새로 온 집 문에 걸 패를 하나 더 깎게 한다",
+       "effects": {
+        "flag": [
+         "fl_q85_2",
+         "fl_q85_carve"
+        ],
+        "reputation": 65,
+        "note": "토박이 영감이 칼을 빌려주었다. 그 뒤로 마을은 ‘남쪽 것’ 대신 ‘새 패 단 집’이라 불렀다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "story",
+       "text": "지킴이가 아이들을 모두 모아 패의 내력을 들려주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q85_2",
+         "fl_q85_story"
+        ],
+        "reputation": 60,
+        "note": "아이들이 졸다 깨다 들었다. 끝에 지킴이가 ‘패 앞에선 남쪽도 북쪽도 없다’ 하였고, 어른들도 그 말을 옮겼다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 2〕 훔쳐서 얻는 동무가 무엇인지 아이 스스로 묻게 한다",
+       "effects": {
+        "flag": [
+         "fl_q85_2",
+         "fl_q85_heart"
+        ],
+        "reputation": 90,
+        "note": "아이가 ‘다시는 안 가져와. 그래도 같이 놀래’ 했다. 부추긴 아이가 먼저 미안하다 했고, ‘남쪽 것’ 소리는 그날로 그쳤다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 60
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SHRINE_ONSEONGYUWONBYEONBANGDOKKAEBIBANGMANGIMINGANSINANGPAE",
+      "cast": [
+       "hero",
+       "npc:shaman:유원 당집 지킴이"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:유원 당집 지킴이",
+        "role_type": "npc",
+        "text": "벌써 ‘남쪽 것이 패를 훔쳤다’는 소리가 도오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "패는 못에 걸리지 못했고 마을은 덕쇠네를 손가락질했다."
+   },
+   "codex": "온성 일대에는 도깨비 방망이를 새긴 패를 걸던 민간신앙이 전한다.",
+   "reward": {
+    "item": "eq_her_n436",
+    "knowledge_xp": {
+     "seon": 20,
+     "ye": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

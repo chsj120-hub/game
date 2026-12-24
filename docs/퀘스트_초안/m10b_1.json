@@ -1,0 +1,136 @@
+{
+ "events": [
+  {
+   "id": "ev_her_236",
+   "name": "젖은 약봉지",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_10_TOWN_CHEONGDOGUNCHISO",
+     "action": "talk",
+     "who": "npc:merchant:약 심부름꾼 덕칠",
+     "text": "청도 길에서 비 맞은 약 심부름꾼을 만난다.",
+     "scene_desc": "지게 위 약봉지들이 눅눅하다. 총각이 하나씩 뒤집어 보며 울상이다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_CHEONGDOGUNCHISO",
+      "cast": [
+       "hero",
+       "npc:merchant:약 심부름꾼 덕칠"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:약 심부름꾼 덕칠",
+        "role_type": "npc",
+        "text": "비를 쫄딱 맞아가 봉지에 쓴 이름이 다 번졌심더. 그래도 눈대중으로 돌렸는데…",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "눈대중으로 약을 돌리셨다는 말입니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "봉지 하나가 잘못 가면 약값이 아니라 목숨값입니다.",
+         "eosa": "어느 집에 무엇을 주었는지 적어 두었소?",
+         "dosa": "약이 제 주인을 알아보고 걸어가면 좋겠구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:merchant:약 심부름꾼 덕칠",
+        "role_type": "npc",
+        "text": "성주 성산댁 아가 그 약 묵고 밤새 더 보챘다 캅니더. 장승 앞에 가 계실 낍니더.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_SEONGJUMOKCHISO",
+     "action": "talk",
+     "who": "npc:farmer:아이 엄마 성산댁",
+     "text": "성주 장승 앞에서 아이 엄마와 남은 약첩을 살핀다.",
+     "scene_desc": "아이를 업은 여인이 펼친 약첩에서 매운 냄새가 난다.",
+     "effects": {
+      "flag": [
+       "fl_m10b_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "gong": 15
+      },
+      "give": {
+       "gift_oiled_umbrella": 1
+      },
+      "note": "바뀐 약첩을 들고 대구 약령 장의 약전을 찾기로 했다."
+     },
+     "dialogue": {
+      "bg": "ND_10_TOWN_SEONGJUMOKCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:아이 엄마 성산댁"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:아이 엄마 성산댁",
+        "role_type": "npc",
+        "text": "우리 아는 배앓이라 캤는데, 이 약은 맵싸해가 아가 울기만 합니더.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "약첩 귀퉁이에 번지다 만 글자 한 획이 남았다. 아이 이름의 획은 아니다.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "다른 집 약이 온 듯합니다. 남은 것은 먹이지 마십시오.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "바뀐 물건은 쓰지 말고 그대로 두십시오. 지은 곳에 가져갑니다.",
+         "eosa": "약첩은 내가 보관하겠소. 지은 약전에 확인하리다.",
+         "dosa": "아이가 맛을 알아 울었으니 어른보다 낫구려."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:아이 엄마 성산댁",
+        "role_type": "npc",
+        "text": "대구 약전 현 주부한테 가 주이소. 내는 아를 두고 못 갑니더.",
+        "emotion": "serious",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "아이는 사흘을 더 앓고서야 가라앉았다."
+   },
+   "codex": "성주는 왕실의 태를 묻은 태실이 있는 고을이다.",
+   "reward": {
+    "item": "rec_her_236",
+    "knowledge_xp": {
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

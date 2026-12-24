@@ -1,0 +1,336 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n372",
+   "name": "탑 밑의 은",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "req_flag": "fl_m15a_1"
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+     "action": "talk",
+     "who": "npc:farmer:은 캐는 사내 마 서방",
+     "text": "절터에서 탑 밑을 파는 사내를 붙든다.",
+     "scene_desc": "삼층 돌탑 아래 구덩이가 허리 깊이다. 탑이 눈에 띄게 기울었다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+      "cast": [
+       "hero",
+       "npc:farmer:은 캐는 사내 마 서방",
+       "npc:elder:절터 곁에 사는 노파 오 할마이"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:은 캐는 사내 마 서방",
+        "role_type": "npc",
+        "text": "꿈에 할아바이가 탑 밑이라 했소. 단천이 어떤 땅이오, 은이 나는 땅이 아니오.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:절터 곁에 사는 노파 오 할마이",
+        "role_type": "npc",
+        "text": "그 탑은 우리 어마이도 빌던 탑이오. 밑에 든 건 빈 것뿐이지비.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "우선 삽을 놓으십시오. 기운 쪽부터 괴어야 합니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "캐기 전에 무너지면 은도 빚도 다 묻힙니다. 먼저 괴지요.",
+         "eosa": "손을 멈추시오. 탑이 넘어가면 돌이킬 수 없소.",
+         "dosa": "할아버님께서 손자더러 깔리라 하시진 않았을 게요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+     "action": "battle",
+     "who": "enemy:en_bear",
+     "text": "파헤친 흙 냄새에 내려온 곰이 구덩이 쪽으로 다가온다.",
+     "scene_desc": "덤불이 눕는다. 구덩이 속 사내는 올라오지 못한다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf"
+      ],
+      [
+       "en_bear"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:elder:절터 곁에 사는 노파 오 할마이",
+        "role_type": "npc",
+        "text": "솥뚜껑 두드려라! 그놈 시끄러운 걸 싫어해!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:farmer:은 캐는 사내 마 서방",
+        "role_type": "npc",
+        "text": "…밑에서 보니 탑이 내 쪽으로 기울어 있더꼬마.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "구덩이에 발이 걸렸어. 구덩이에서 떨어져 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "사람부터 끌어올려야 손해가 없지. 다시.",
+         "eosa": "탑에서 먼 쪽으로 유인해 다시 맞서겠소.",
+         "dosa": "곰도 은 캐러 왔나 보오. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+      "cast": [
+       "hero",
+       "npc:farmer:은 캐는 사내 마 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:은 캐는 사내 마 서방",
+        "role_type": "npc",
+        "text": "아이구, 사다리, 사다리!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+     "action": "minigame",
+     "who": "npc:elder:절터 곁에 사는 노파 오 할마이",
+     "text": "구덩이에서 나온 깨진 기와를 맞춰 새긴 글을 읽는다.",
+     "scene_desc": "흙 묻은 조각이 광주리에 담겼다.",
+     "minigame": "mg_pottery_shard",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "깨진 결을 따라 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "조각 값보다 적힌 내용이 궁금하군요.",
+         "eosa": "있는 조각만으로 읽겠소.",
+         "dosa": "기와 어른, 조각조각 모시겠습니다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "맞춘 기와에는 ‘쌀 두 말, 탑 고치는 데’라는 시주 글이 남아 있다. 은 이야기는 없다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:절터 곁에 사는 노파 오 할마이",
+        "role_type": "npc",
+        "text": "그 조각은 거기가 아이오. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+      "cast": [
+       "hero",
+       "npc:elder:절터 곁에 사는 노파 오 할마이"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:절터 곁에 사는 노파 오 할마이",
+        "role_type": "npc",
+        "text": "아까 그 흙에서 글자 박힌 기와가 나왔지비. 맞춰 보라.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+     "action": "choice",
+     "who": "npc:farmer:은 캐는 사내 마 서방",
+     "text": "기운 탑과 사내의 빚을 어찌할지 정한다.",
+     "scene_desc": "사내가 구덩이 가에 앉아 손바닥을 들여다본다.",
+     "choices": [
+      {
+       "id": "fill",
+       "text": "사내와 함께 구덩이를 메우고 탑을 바로 괸다",
+       "effects": {
+        "flag": [
+         "fl_m15a_done",
+         "fl_m15a_fill"
+        ],
+        "reputation": 55,
+        "note": "돌과 흙을 다져 넣는 데 하루가 걸렸다. 노파가 감자를 삶아 왔다.",
+        "value": {
+         "uiri": 1
+        },
+        "knowledge_xp": {
+         "bul": 40
+        },
+        "give": {
+         "food_geonryang": 2
+        }
+       }
+      },
+      {
+       "id": "work",
+       "text": "진짜 은광에서 품을 팔 수 있게 광 주인에게 말을 넣어 준다",
+       "effects": {
+        "flag": [
+         "fl_m15a_done",
+         "fl_m15a_mine"
+        ],
+        "reputation": 55,
+        "note": "사내는 낮에 굴에 들어갔다. 밤에는 잤다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 2〕 물 빠질 도랑을 내고 지대석을 다시 다져 탑을 오래 서게 한다",
+       "effects": {
+        "flag": [
+         "fl_m15a_done",
+         "fl_m15a_base"
+        ],
+        "reputation": 70,
+        "note": "탑은 곧게 섰다. 사내에게 돌 다루는 손이 있다는 것이 드러났다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 55
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "vow",
+       "text": "〔불 지식 2〕 시주 기와의 뜻을 일러, 마을이 다시 한 말씩 모아 탑을 돌보게 한다",
+       "effects": {
+        "flag": [
+         "fl_m15a_done",
+         "fl_m15a_alms"
+        ],
+        "reputation": 65,
+        "note": "쌀이 모였고, 남은 몫은 언년네 빚을 조금 덜었다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "bul": 50
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 2
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+      "cast": [
+       "hero",
+       "npc:farmer:은 캐는 사내 마 서방",
+       "npc:farmer:광꾼의 딸 언년"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:은 캐는 사내 마 서방",
+        "role_type": "npc",
+        "text": "은은 없구, 빚은 있구.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:광꾼의 딸 언년",
+        "role_type": "npc",
+        "text": "아바이, 밥은 있슴다.",
+        "emotion": "warm",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "이듬해 봄 탑은 한쪽으로 주저앉았다."
+   },
+   "codex": "단천은 조선 때 은이 많이 나기로 이름난 고을이었다. 옛 절터에는 탑만 남은 곳이 많다.",
+   "reward": {
+    "item": "rec_her_n372",
+    "knowledge_xp": {
+     "bul": 20,
+     "gong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}

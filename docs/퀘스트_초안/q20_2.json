@@ -1,0 +1,431 @@
+{
+ "events": [
+  {
+   "id": "ev_her_gangwon_01",
+   "name": "새벽에 세 번",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_04",
+    "req_flag": "fl_q20_1"
+   },
+   "stages": [
+    {
+     "node": "ND_04_STATION_ANHEUNGYEOK",
+     "action": "talk",
+     "who": "npc:traveler:과거 보러 가는 금 서생",
+     "text": "안흥역에서 산에 가기를 망설이는 서생을 만난다.",
+     "scene_desc": "젊은 선비가 짚신을 신었다 벗었다 한다.",
+     "dialogue": {
+      "bg": "ND_04_STATION_ANHEUNGYEOK",
+      "cast": [
+       "hero",
+       "npc:traveler:과거 보러 가는 금 서생"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:과거 보러 가는 금 서생",
+        "role_type": "npc",
+        "text": "꿩이 머리로 종을 쳐 은혜를 갚았다는 절에 빌러 가려는데… 나는 꿩 한 마리 살린 적이 없소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:과거 보러 가는 금 서생",
+        "role_type": "npc",
+        "text": "감영에 탁본 날 붙인 분이시오? 방에서 보았소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q20_days"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:traveler:과거 보러 가는 금 서생",
+        "role_type": "npc",
+        "text": "탁본 지기가 이 절 얘기를 하더이다.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q20_keeper"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:traveler:과거 보러 가는 금 서생",
+        "role_type": "npc",
+        "text": "콩 한 말로 사람 살렸다는 소문을 들었소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q20_stop"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:traveler:과거 보러 가는 금 서생",
+        "role_type": "npc",
+        "text": "탁본 장수가 글을 읽어 주기에 한 장 샀소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_q20_learn"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "빌러 가는 데 자격이 필요하겠소? 같이 갑시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "은혜는 갚을 때보다 베풀 때가 싸게 먹히오.",
+         "eosa": "요행보다 공부가 먼저요. 그래도 동행은 하겠소.",
+         "dosa": "올라가다 꿩을 만나면 얼른 살리시오."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TEMPLE_WONJUCHIAKSANSANGWONSA",
+     "action": "talk",
+     "who": "npc:monk:상원사 노스님 도원",
+     "text": "치악산 상원사에서 노스님을 만난다.",
+     "scene_desc": "구름 위 좁은 마당에 작은 종이 걸렸다.",
+     "dialogue": {
+      "bg": "ND_04_TEMPLE_WONJUCHIAKSANSANGWONSA",
+      "cast": [
+       "hero",
+       "npc:monk:상원사 노스님 도원"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:상원사 노스님 도원",
+        "role_type": "npc",
+        "text": "선비가 꿩을 살렸더니 어미 꿩이 밤에 종을 세 번 울려 선비를 살렸다 하오. 머리가 깨지도록.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:상원사 노스님 도원",
+        "role_type": "npc",
+        "text": "요새 그 말 듣고 꿩 알을 둥지에서 꺼내다 ‘살려 주는’ 이들이 있소. 기가 막혀서.",
+        "emotion": "angry",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "살릴 것을 만들어서 살릴 수는 없지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "은혜를 사려는 셈은 늘 밑집니다.",
+         "eosa": "산짐승을 해치는 일은 막아야 하오.",
+         "dosa": "꿩이 종을 치기는커녕 알 값을 받으러 오겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TEMPLE_WONJUCHIAKSANSANGWONSA",
+     "action": "battle",
+     "who": "enemy:en_bandit_red",
+     "text": "둥지를 뒤지고 꿩을 잡으러 온 패를 쫓는다.",
+     "scene_desc": "숲에서 푸드덕 소리와 낄낄거리는 소리가 섞인다.",
+     "waves": [
+      [
+       "en_bandit",
+       "en_bandit_red"
+      ],
+      [
+       "en_bandit_red",
+       "en_bandit_axe"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:monk:상원사 노스님 도원",
+        "role_type": "npc",
+        "text": "산문 안에서 살생은 안 된다!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:traveler:과거 보러 가는 금 서생",
+        "role_type": "npc",
+        "text": "내가 막아서다니, 내가.",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "서생이 앞에 나섰어. 뒤로 두고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그물부터 뺏고 다시.",
+         "eosa": "산문을 막고 다시.",
+         "dosa": "꿩 보기 부끄럽게 졌소. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_TEMPLE_WONJUCHIAKSANSANGWONSA",
+      "cast": [
+       "hero",
+       "npc:traveler:과거 보러 가는 금 서생"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:과거 보러 가는 금 서생",
+        "role_type": "npc",
+        "text": "멈추시오! …멈추라 했소!",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TEMPLE_WONJUCHIAKSANSANGWONSA",
+     "action": "deliver",
+     "who": "npc:monk:상원사 노스님 도원",
+     "text": "둥지 둘레에 칠 그물 울을 엮을 무명을 마련한다.",
+     "scene_desc": "흩어진 알을 낙엽으로 덮어 둔다.",
+     "item": "mat_cotton",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "질긴 것으로 샀습니다.",
+         "eosa": "어서 둘러 주시오.",
+         "dosa": "꿩에게 솜이불도 한 채."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:상원사 노스님 도원",
+        "role_type": "npc",
+        "text": "꿩이 종 대신 울겠구먼.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_TEMPLE_WONJUCHIAKSANSANGWONSA",
+      "cast": [
+       "hero",
+       "npc:monk:상원사 노스님 도원"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:상원사 노스님 도원",
+        "role_type": "npc",
+        "text": "사람 발길을 돌릴 금줄이라도 쳐야지. 무명 두 필.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TEMPLE_WONJUCHIAKSANSANGWONSA",
+     "action": "minigame",
+     "who": "npc:monk:상원사 노스님 도원",
+     "text": "새벽 예불에 맞춰 종을 세 번 친다.",
+     "scene_desc": "동트기 전, 골짜기가 아직 검다.",
+     "minigame": "mg_bell",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "마음을 모아 치겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "세 번이면 더도 덜도 아니지요.",
+         "eosa": "고르게 울리겠소.",
+         "dosa": "내 머리로 치지는 않겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "세 번째 소리가 골을 돌아오자 덤불에서 꿩 한 마리가 길게 운다. 서생이 봇짐을 고쳐 멘다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:상원사 노스님 도원",
+        "role_type": "npc",
+        "text": "급했소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_04_TEMPLE_WONJUCHIAKSANSANGWONSA",
+      "cast": [
+       "hero",
+       "npc:monk:상원사 노스님 도원"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:상원사 노스님 도원",
+        "role_type": "npc",
+        "text": "세게 치지 말고 길게 치시오. 산이 되받게.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_04_TEMPLE_WONJUCHIAKSANSANGWONSA",
+     "action": "choice",
+     "who": "npc:traveler:과거 보러 가는 금 서생",
+     "text": "서생의 마음과 산의 앞날을 정한다.",
+     "scene_desc": "서생이 종 아래에서 빌지 않고 서 있다.",
+     "choices": [
+      {
+       "id": "study",
+       "text": "빌지 말고 내려가 공부한 만큼 보고 오라 한다",
+       "effects": {
+        "flag": [
+         "fl_q20_done",
+         "fl_q20_study"
+        ],
+        "reputation": 85,
+        "note": "서생은 낙방했고, 이듬해 또 보러 갔다. 그때는 절에 들르지 않았다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "keep",
+       "text": "시험 뒤 돌아와 이 산 꿩을 지키기로 약조하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q20_done",
+         "fl_q20_vow"
+        ],
+        "reputation": 90,
+        "note": "서생은 그해 겨울 콩을 지고 올라왔다. 급제 여부는 묻지 않기로 했다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "free",
+       "text": "아무것도 약조하지 말고 오늘 살린 것으로 되었다 한다",
+       "effects": {
+        "flag": [
+         "fl_q20_done",
+         "fl_q20_free"
+        ],
+        "reputation": 85,
+        "note": "서생은 오래 웃었다. 고개를 내려가며 노래를 했다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 3〕 갚음을 바라지 않은 일이 가장 멀리 간다는 뜻을 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q20_done",
+         "fl_q20_way"
+        ],
+        "reputation": 110,
+        "note": "노스님이 ‘내 할 말을 가져갔군’ 하고 차를 더 따랐다.",
+        "value": {
+         "jabi": 1
+        },
+        "knowledge_xp": {
+         "seon": 70
+        },
+        "give": {
+         "herb_seokcheong": 2
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 3
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_04_TEMPLE_WONJUCHIAKSANSANGWONSA",
+      "cast": [
+       "hero",
+       "npc:traveler:과거 보러 가는 금 서생"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:과거 보러 가는 금 서생",
+        "role_type": "npc",
+        "text": "빌려던 말을 잊었소.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "둥지는 비었고 새벽 종만 울렸다."
+   },
+   "codex": "치악산 상원사에는 목숨을 구해 준 선비를 위해 꿩이 머리로 종을 울렸다는 이야기가 전한다.",
+   "reward": {
+    "item": "rec_her_gangwon_01",
+    "knowledge_xp": {
+     "seon": 30,
+     "bul": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,367 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n368",
+   "name": "옮겨 적은 열흘",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_IWONHYEONMAUNRYEONGCHISO",
+     "action": "talk",
+     "who": "npc:farmer:은 캐는 사내 마 서방",
+     "text": "마운령 고개에서 빈 망태를 멘 사내를 만난다.",
+     "scene_desc": "사내가 고갯마루에 주저앉아 신을 턴다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_IWONHYEONMAUNRYEONGCHISO",
+      "cast": [
+       "hero",
+       "npc:farmer:은 캐는 사내 마 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:은 캐는 사내 마 서방",
+        "role_type": "npc",
+        "text": "나는 스무 날을 팠는데 은광진 장부에는 열 날이라 하오.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:은 캐는 사내 마 서방",
+        "role_type": "npc",
+        "text": "그때 탑 밑 구덩이 같이 메워 준 분이구만. 그 뒤로 광에서 착실히 팠소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m15a_fill"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:은 캐는 사내 마 서방",
+        "role_type": "npc",
+        "text": "광 주인한테 말 넣어 준 덕에 품을 팔았는데 이 꼴이오.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m15a_mine"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:은 캐는 사내 마 서방",
+        "role_type": "npc",
+        "text": "탑 도랑 내 주신 분 아니오? 탑은 멀쩡하오. 내 품삯이 안 멀쩡하지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m15a_base"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:farmer:은 캐는 사내 마 서방",
+        "role_type": "npc",
+        "text": "마을 기와 시주에 나도 한 말 냈소. 품삯 받아서. 올해는 받을지.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_m15a_alms"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장부를 함께 확인하겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "열흘 치면 얼마나 차이가 납니까?",
+         "eosa": "장부가 틀렸다면 바로잡아야 하오.",
+         "dosa": "신부터 마저 터시오."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+     "action": "talk",
+     "who": "npc:official:은광진 늙은 색리",
+     "text": "단천 은광진 감영 창고에서 색리를 만난다.",
+     "scene_desc": "벽에 장부를 찍던 목판이 줄지어 걸렸다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+      "cast": [
+       "hero",
+       "npc:official:은광진 늙은 색리"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:은광진 늙은 색리",
+        "role_type": "npc",
+        "text": "…내가 옮겼소. 마 서방 열흘을 돌에 다리를 깔린 사람 줄에 적었소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:은광진 늙은 색리",
+        "role_type": "npc",
+        "text": "그 집에 어린것이 셋이오. 헌데 어느 날을 옮겼는지 내 눈이 어두워 다시 못 맞추겠소.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장부부터 바로 맞춰 봅시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "남의 품을 옮기면 셈이 둘 다 틀어집니다.",
+         "eosa": "뜻이 딱해도 장부는 바르게 적어야 하오.",
+         "dosa": "착한 일을 몰래 하다 들키셨구려."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+     "action": "deliver",
+     "who": "npc:official:은광진 늙은 색리",
+     "text": "어두운 창고를 밝힐 홰를 마련한다.",
+     "scene_desc": "창 없는 창고다.",
+     "item": "item_torch",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "홰를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "연기 적은 것으로 샀소.",
+         "eosa": "장부에 불똥이 안 튀게 드시오.",
+         "dosa": "글씨들아, 다 보인다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:official:은광진 늙은 색리",
+        "role_type": "npc",
+        "text": "이제 좀 보이네.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+      "cast": [
+       "hero",
+       "npc:official:은광진 늙은 색리"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:은광진 늙은 색리",
+        "role_type": "npc",
+        "text": "홰 세 자루.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+     "action": "minigame",
+     "who": "npc:official:은광진 늙은 색리",
+     "text": "흩어진 장부 낱장을 목판 칸에 맞춰 놓는다.",
+     "scene_desc": "날짜가 섞인 낱장이 바닥에 깔렸다.",
+     "minigame": "mg_hanji_sliding",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "낱장 하나도 버리지 않겠소.",
+         "eosa": "판의 칸을 따르겠소.",
+         "dosa": "종이야, 제 집을 찾아라."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "낱장이 제 칸에 들어맞는다. 옮겨 적은 열흘이 어느 날들인지 드러나고, 마 서방의 줄은 스무 날이 된다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:official:은광진 늙은 색리",
+        "role_type": "npc",
+        "text": "칸이 어긋났소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+      "cast": [
+       "hero",
+       "npc:official:은광진 늙은 색리"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:은광진 늙은 색리",
+        "role_type": "npc",
+        "text": "칸이 맞아야 날이 맞소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+     "action": "choice",
+     "who": "npc:farmer:은 캐는 사내 마 서방",
+     "text": "마 서방의 품삯과 다친 이 집의 일을 정한다.",
+     "scene_desc": "마 서방이 한참 장부를 들여다본다.",
+     "choices": [
+      {
+       "id": "right",
+       "text": "장부는 바로 적고 다친 이 집의 구휼은 감영에 따로 청한다",
+       "effects": {
+        "flag": [
+         "fl_q80_done",
+         "fl_q80_right"
+        ],
+        "reputation": 95,
+        "note": "마 서방은 스무 날 품삯을 받았다. 청원서에는 색리가 제 잘못까지 적었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "food_geonryang": 4
+        }
+       }
+      },
+      {
+       "id": "share",
+       "text": "광 품팔이들이 하루치씩 거두어 그 집을 돕게 한다",
+       "effects": {
+        "flag": [
+         "fl_q80_done",
+         "fl_q80_share"
+        ],
+        "reputation": 95,
+        "note": "열두 사람이 하루치를 냈다. 마 서방도 냈다. 색리는 말없이 석 달 녹을 보탰다.",
+        "value": {
+         "uiri": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      },
+      {
+       "id": "own",
+       "text": "품삯을 다 돌려받은 마 서방이 얼마를 나눌지 스스로 정하게 한다",
+       "effects": {
+        "flag": [
+         "fl_q80_done",
+         "fl_q80_own"
+        ],
+        "reputation": 90,
+        "note": "마 서방은 엽전을 오래 세었다. 사흘 치를 떼어 그 집 문 앞에 두고 왔다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 1
+        }
+       }
+      },
+      {
+       "id": "sang",
+       "text": "〔상 지식 3〕 광의 은에서 다친 이 몫을 떼어 장부에 드러내 적는 셈을 짠다",
+       "effects": {
+        "flag": [
+         "fl_q80_done",
+         "fl_q80_fund"
+        ],
+        "reputation": 115,
+        "note": "장부에 새 칸 하나가 생겼다. 누구의 날도 옮기지 않고 그 집에 쌀이 갔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "sang": 80
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 3
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+      "cast": [
+       "hero",
+       "npc:farmer:은 캐는 사내 마 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:은 캐는 사내 마 서방",
+        "role_type": "npc",
+        "text": "그 사람이 누운 줄은 알았소. 헌데 우리 집도 굶소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "마 서방은 열흘 품삯만 받았다."
+   },
+   "codex": "단천은 은이 나던 고을이다. 광의 일은 관에서 장부로 적어 관리했다.",
+   "reward": {
+    "item": "eq_her_n368",
+    "knowledge_xp": {
+     "sang": 40,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

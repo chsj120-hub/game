@@ -1,0 +1,319 @@
+{
+ "events": [
+  {
+   "id": "ev_her_gyeongsang_01",
+   "name": "바람 새는 피리",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_09",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_09_CITY_GYEONGJUBU",
+     "action": "talk",
+     "who": "npc:child_boy:두만의 손자 석이",
+     "text": "경주 장에서 대나무를 고르는 아이를 만난다.",
+     "scene_desc": "아이가 제 팔뚝만 한 대를 입에 대 보고 있다.",
+     "dialogue": {
+      "bg": "ND_09_CITY_GYEONGJUBU",
+      "cast": [
+       "hero",
+       "npc:child_boy:두만의 손자 석이"
+      ],
+      "lines": [
+       {
+        "who": "npc:child_boy:두만의 손자 석이",
+        "role_type": "npc",
+        "text": "할배 피리에 금이 갔심더. 대왕암 용한테 불어 줄 끼 없다꼬 밥도 안 드십니더.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함께 할아버지께 가 보자.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "좋은 대는 값이 나가는데 돈은 있느냐?",
+         "eosa": "어른 끼니부터 챙겨야겠구나.",
+         "dosa": "용이 귀가 밝으면 좋겠구나."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
+     "action": "talk",
+     "who": "npc:fisher:이 빠진 어부 두만",
+     "text": "장기진 갯가에서 늙은 어부를 만난다.",
+     "scene_desc": "영감이 갈라진 피리를 무릎에 올려놓고 바다를 본다.",
+     "dialogue": {
+      "bg": "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
+      "cast": [
+       "hero",
+       "npc:fisher:이 빠진 어부 두만",
+       "npc:child_boy:두만의 손자 석이"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:이 빠진 어부 두만",
+        "role_type": "npc",
+        "text": "젊을 적에 풍랑에 빠졌다가 대왕암 앞에서 살아났다. 그래서 해마다 불어 드리기로 했다 아이가.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:fisher:이 빠진 어부 두만",
+        "role_type": "npc",
+        "text": "이가 빠져서 바람이 다 샌다. 올해는 저놈한테 넘길라 카는데.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:child_boy:두만의 손자 석이",
+        "role_type": "npc",
+        "text": "나는 소리가 하나밖에 안 납니더.",
+        "emotion": "surprised",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "배를 내어 함께 가시지요.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "뱃삯과 대나무 값은 제가 셈해 보겠습니다.",
+         "eosa": "약조는 지켜야 하나 무리하시면 안 되오.",
+         "dosa": "소리 하나면 용도 외우기 좋겠소."
+        },
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
+     "action": "deliver",
+     "who": "npc:fisher:이 빠진 어부 두만",
+     "text": "대왕암에 갈 배의 바닥을 때울 나무를 마련한다.",
+     "scene_desc": "뒤집어 놓은 배 바닥에 틈이 벌어졌다. 석이는 고른 대를 칼로 다듬는다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "물 안 먹는 것으로 골랐습니다.",
+         "eosa": "틈을 꼼꼼히 메웁시다.",
+         "dosa": "용궁까지 새지 않을 게요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:fisher:이 빠진 어부 두만",
+        "role_type": "npc",
+        "text": "됐다. 배는 띄우겠다. 피리 구멍은 내가 뚫는다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_09_TOWN_YEONGILHYEONJANGGIJINPOHANG",
+      "cast": [
+       "hero",
+       "npc:fisher:이 빠진 어부 두만"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:이 빠진 어부 두만",
+        "role_type": "npc",
+        "text": "배 바닥 때울 널 두 짐만 다오. 피리는 저놈이 고른 대로 깎는다.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_SCENIC_GYEONGJUMUNMUWANGREUNG",
+     "action": "battle",
+     "who": "enemy:en_waegu_scout",
+     "text": "대왕암 앞바다를 엿보는 낯선 정탐선의 무리를 막는다.",
+     "scene_desc": "안개 속에서 낮은 배 한 척이 뭍에 코를 댄다.",
+     "waves": [
+      [
+       "en_waegu_scout",
+       "en_waegu_scout"
+      ],
+      [
+       "en_pirate_harpoon",
+       "en_waegu_scout"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:fisher:이 빠진 어부 두만",
+        "role_type": "npc",
+        "text": "저기 대왕께서 지키는 바다다. 어데 발을 들이노!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:child_boy:두만의 손자 석이",
+        "role_type": "npc",
+        "text": "갔심더! 할배가 피리로 한 놈 때렸심더.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "갯바위가 미끄러워 밀렸어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "배를 먼저 묶고 다시.",
+         "eosa": "아이를 뒤로 보내고 다시.",
+         "dosa": "용님이 낮잠 중이었나 보오. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_SCENIC_GYEONGJUMUNMUWANGREUNG",
+     "action": "choice",
+     "who": "npc:fisher:이 빠진 어부 두만",
+     "text": "올해의 소리를 누가 어떻게 올릴지 정한다.",
+     "scene_desc": "파도 사이에 검은 바위가 솟았다. 새 피리에서 대 냄새가 난다.",
+     "choices": [
+      {
+       "id": "boy",
+       "text": "손자가 소리 하나라도 직접 불게 한다",
+       "effects": {
+        "flag": [
+         "fl_q46_done",
+         "fl_q46_boy"
+        ],
+        "reputation": 60,
+        "note": "하나뿐인 소리가 길게 갔다. 영감은 눈을 감고 끝까지 들었다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      },
+      {
+       "id": "both",
+       "text": "영감이 손을 짚어 주고 아이가 바람을 불게 한다",
+       "effects": {
+        "flag": [
+         "fl_q46_done",
+         "fl_q46_both"
+        ],
+        "reputation": 65,
+        "note": "손은 늙고 숨은 어렸다. 가락이 두 마디까지 났다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "sit",
+       "text": "피리는 내려놓고 할아버지의 그날 이야기를 바다에 대고 들려주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q46_done",
+         "fl_q46_tale"
+        ],
+        "reputation": 60,
+        "note": "아이는 용보다 먼저 이야기를 다 외웠다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 3〕 소리 하나로 이어지는 짧은 가락을 지어 아이에게 맞춰 준다",
+       "effects": {
+        "flag": [
+         "fl_q46_done",
+         "fl_q46_tune"
+        ],
+        "reputation": 85,
+        "note": "한 구멍만 여닫는 가락이 생겼다. 영감이 새는 입으로 따라 흥얼거렸다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 60
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 3
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_09_SCENIC_GYEONGJUMUNMUWANGREUNG",
+      "cast": [
+       "hero",
+       "npc:fisher:이 빠진 어부 두만"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:이 빠진 어부 두만",
+        "role_type": "npc",
+        "text": "야야, 니가 불래, 내가 새는 소리라도 낼까.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "올해는 아무도 피리를 불지 못했다."
+   },
+   "codex": "경주 앞바다의 대왕암은 문무왕의 바다 무덤으로 전한다. 곁의 감은사에는 피리 만파식적 이야기가 얽혀 있다.",
+   "reward": {
+    "item": "rec_her_gyeongsang_01",
+    "knowledge_xp": {
+     "sa": 25,
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

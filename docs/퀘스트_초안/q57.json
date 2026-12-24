@@ -1,0 +1,310 @@
+{
+ "events": [
+  {
+   "id": "ev_her_018",
+   "name": "현판에 적을 이름",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_10",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_10_STATION_SAMRANGJINYEOKCHAM",
+     "action": "talk",
+     "who": "npc:scholar:현판 글 청 받은 종구 서생",
+     "text": "삼랑진 역참에서 글이 안 나온다는 서생을 만난다.",
+     "scene_desc": "구긴 종이가 발치에 수북하다.",
+     "dialogue": {
+      "bg": "ND_10_STATION_SAMRANGJINYEOKCHAM",
+      "cast": [
+       "hero",
+       "npc:scholar:현판 글 청 받은 종구 서생"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:현판 글 청 받은 종구 서생",
+        "role_type": "npc",
+        "text": "영남루에 걸 아랑 이야기 현판 글을 맡았는데, 쓸 때마다 귀신 이야기가 되어 버리니.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이야기를 지켜 온 분께 먼저 여쭙시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "글값은 받으셨습니까?",
+         "eosa": "사람을 귀신으로만 적어선 안 되오.",
+         "dosa": "종이가 먼저 겁을 먹었구려."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_MILYANG",
+     "action": "talk",
+     "who": "npc:elder:아랑각 지키는 을녀 할매",
+     "text": "밀양 영남루 아래에서 아랑각을 지키는 할매를 만난다.",
+     "scene_desc": "강물 위 누각 그늘에 작은 사당이 있다.",
+     "dialogue": {
+      "bg": "ND_10_TOWN_MILYANG",
+      "cast": [
+       "hero",
+       "npc:elder:아랑각 지키는 을녀 할매"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:아랑각 지키는 을녀 할매",
+        "role_type": "npc",
+        "text": "억울하게 간 처녀라 전해 온다. 원님 앞에 나타나 한을 풀었다꼬.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:아랑각 지키는 을녀 할매",
+        "role_type": "npc",
+        "text": "사람들은 귀신 대목만 좋아하제. 그 아이가 무엇을 바랐는지는 안 묻고.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무엇을 바랐다고 전합니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "그 대목이 팔리는 대목이겠지요.",
+         "eosa": "바라던 것이 바로잡는 일이었다면 그것을 적어야 하오.",
+         "dosa": "귀 기울이면 들릴지도 모르오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_MILYANG",
+     "action": "deliver",
+     "who": "npc:scholar:현판 글 청 받은 종구 서생",
+     "text": "현판을 새길 나무를 마련한다.",
+     "scene_desc": "글은 아직이나 나무는 말려 두어야 한다.",
+     "item": "mat_wood",
+     "qty": 2,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나무를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "옹이 없는 것으로 샀습니다.",
+         "eosa": "그늘에서 말립시다.",
+         "dosa": "귀신이 좋아할 오동은 아니오."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:scholar:현판 글 청 받은 종구 서생",
+        "role_type": "npc",
+        "text": "이제 글만 남았구려.",
+        "emotion": "sad"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_10_TOWN_MILYANG",
+      "cast": [
+       "hero",
+       "npc:scholar:현판 글 청 받은 종구 서생"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:현판 글 청 받은 종구 서생",
+        "role_type": "npc",
+        "text": "결 고운 널 두 짐이면 되오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_MILYANG",
+     "action": "battle",
+     "who": "enemy:en_dalgyal_gwisin",
+     "text": "귀신 구경을 하겠다던 소리에 몰려든 것들을 몰아낸다.",
+     "scene_desc": "밤에 누각 마루가 저 혼자 삐걱거린다.",
+     "waves": [
+      [
+       "en_dalgyal_gwisin"
+      ],
+      [
+       "en_dalgyal_gwisin",
+       "en_ghost"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:elder:아랑각 지키는 을녀 할매",
+        "role_type": "npc",
+        "text": "아랑이 아니다! 이름만 빌린 잡것들이다. 쫓아라!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:elder:아랑각 지키는 을녀 할매",
+        "role_type": "npc",
+        "text": "갔다. 조용하네. 그 아이는 원래 조용했을 끼다.",
+        "emotion": "warm"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "난간에 몰렸어. 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "나무부터 챙기다 늦었소. 다시.",
+         "eosa": "할매를 안으로 모시고 다시.",
+         "dosa": "낯 없는 손님은 인사도 없구려. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_10_TOWN_MILYANG",
+     "action": "choice",
+     "who": "npc:scholar:현판 글 청 받은 종구 서생",
+     "text": "현판의 첫 줄을 어떻게 적을지 정한다.",
+     "scene_desc": "새벽에 서생이 붓을 든다.",
+     "choices": [
+      {
+       "id": "wish",
+       "text": "억울함을 바로잡고자 했던 뜻부터 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_q57_done",
+         "fl_q57_justice"
+        ],
+        "reputation": 65,
+        "note": "첫 줄에는 귀신이라는 글자가 없었다. 읽은 이들이 오래 서 있었다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "name",
+       "text": "이야기보다 아랑이라는 이름을 크게 적게 한다",
+       "effects": {
+        "flag": [
+         "fl_q57_done",
+         "fl_q57_name"
+        ],
+        "reputation": 65,
+        "note": "아이들이 현판을 보고 이름부터 배웠다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "heard",
+       "text": "전해 들은 것이라 밝히고 할매의 말을 그대로 옮긴다",
+       "effects": {
+        "flag": [
+         "fl_q57_done",
+         "fl_q57_oral"
+        ],
+        "reputation": 60,
+        "note": "글 끝에 ‘을녀 할매에게 들음’이라 적혔다. 할매가 손사래를 치다 말았다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 3〕 강과 누각의 노랫말을 빌려 슬픔을 탓하지 않는 글로 엮어 준다",
+       "effects": {
+        "flag": [
+         "fl_q57_done",
+         "fl_q57_verse"
+        ],
+        "reputation": 90,
+        "note": "서생은 구긴 종이를 펴서 한 줄을 다시 살렸다. 그 줄이 첫 줄이 되었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 60
+        },
+        "give": {
+         "gift_pansori_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 3
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_10_TOWN_MILYANG",
+      "cast": [
+       "hero",
+       "npc:scholar:현판 글 청 받은 종구 서생"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:현판 글 청 받은 종구 서생",
+        "role_type": "npc",
+        "text": "첫 줄이 전부요. 무엇으로 열겠소?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "현판은 귀신 이야기로 걸렸다."
+   },
+   "codex": "밀양 영남루 아래에는 아랑을 기리는 사당이 있다. 억울함을 풀었다는 아랑의 이야기가 전한다.",
+   "reward": {
+    "item": "rec_yeongnamru",
+    "knowledge_xp": {
+     "ye": 20,
+     "yu": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

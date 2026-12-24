@@ -1,0 +1,331 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n185",
+   "name": "나무 품패",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_02",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_02_TOWN_NAMYANG",
+     "action": "talk",
+     "who": "npc:farmer:나무 심는 집 빈 서방",
+     "text": "남양에서 조상이 받지 못했다는 품삯 패를 든 농부를 만난다.",
+     "scene_desc": "사내가 닳은 나무패 열두 개를 끈에 꿰어 들고 있다.",
+     "dialogue": {
+      "bg": "ND_02_TOWN_NAMYANG",
+      "cast": [
+       "hero",
+       "npc:farmer:나무 심는 집 빈 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:나무 심는 집 빈 서방",
+        "role_type": "npc",
+        "text": "우리 할아버지가 화산에 솔을 심고 받은 패래유. 한 개가 하루. 열두 개는 끝내 쌀로 못 바꿨대유.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "패를 내준 곳이 어딥니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "패가 곧 어음이군요. 발행처를 찾읍시다.",
+         "eosa": "나라 일의 품삯이 밀렸다면 살펴야 하오.",
+         "dosa": "손자가 받으면 이자는 누가 셈하오?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:나무 심는 집 빈 서방",
+        "role_type": "npc",
+        "text": "수원 성에 가서 말하면 웃습디다. 할머니 한 분이 같은 패를 갖고 계신대유.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_SUWONHWASEONG",
+     "action": "talk",
+     "who": "npc:elder:품패 간직한 맹 할머니",
+     "text": "서장대 아래에서 같은 패를 지닌 할머니와 수원부 색리를 만난다.",
+     "scene_desc": "팔달산 꼭대기 장대에서 성과 들판이 한눈에 든다.",
+     "dialogue": {
+      "bg": "ND_02_CITY_SUWONHWASEONG",
+      "cast": [
+       "hero",
+       "npc:elder:품패 간직한 맹 할머니",
+       "npc:official:수원부 은 색리"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:품패 간직한 맹 할머니",
+        "role_type": "npc",
+        "text": "저기 푸른 데가 다 그때 심은 솔이야. 솔은 저리 컸는데 패는 그대로지.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:수원부 은 색리",
+        "role_type": "npc",
+        "text": "오래된 일이오. 장부가 없으면 줄 수도 없소.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "장부가 있는지부터 함께 찾아보십시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "패에 새긴 표와 장부의 표를 맞추면 되겠습니다.",
+         "eosa": "찾지도 않고 없다 할 수는 없소.",
+         "dosa": "솔에게 물어볼 수는 없으니 종이를 뒤집시다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_SUWONHWASEONG",
+     "action": "deliver",
+     "who": "npc:official:수원부 은 색리",
+     "text": "어두운 문서고를 뒤질 횃불을 마련한다.",
+     "scene_desc": "색리가 마지못해 열쇠를 꺼낸다.",
+     "item": "item_torch",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "홰를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "밤새 볼 만큼 샀습니다.",
+         "eosa": "갑시다.",
+         "dosa": "책 태우지 않게 내가 들겠소."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:official:수원부 은 색리",
+        "role_type": "npc",
+        "text": "불똥 조심하시오. 내 목이 걸렸소.",
+        "emotion": "surprised"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_CITY_SUWONHWASEONG",
+      "cast": [
+       "hero",
+       "npc:official:수원부 은 색리"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:수원부 은 색리",
+        "role_type": "npc",
+        "text": "창도 없는 곳이오. 홰 세 자루는 있어야 하오.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_SUWONHWASEONG",
+     "action": "minigame",
+     "who": "npc:official:수원부 은 색리",
+     "text": "찾아낸 품삯 장부를 셈해 밀린 날을 가려낸다.",
+     "scene_desc": "먼지 앉은 장부에 점과 획이 빽빽하다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "하루씩 세어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "점 하나가 쌀 몇 홉이지요.",
+         "eosa": "있는 그대로 세겠소.",
+         "dosa": "파리 선생의 가필은 빼고 셉시다."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "빈 씨 할아버지의 이름 옆에 점 없는 날이 열이틀이다. 패의 수와 같다. 같은 장에 점 없는 이름이 서른이 넘는다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:official:수원부 은 색리",
+        "role_type": "npc",
+        "text": "셈이 맞지 않소. 다시 놓으시오.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_02_CITY_SUWONHWASEONG",
+      "cast": [
+       "hero",
+       "npc:official:수원부 은 색리"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:수원부 은 색리",
+        "role_type": "npc",
+        "text": "준 날에는 점을 찍었소. 점 없는 날을 세면 되는데, 점인지 파리똥인지.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_02_CITY_SUWONHWASEONG",
+     "action": "choice",
+     "who": "npc:official:수원부 은 색리",
+     "text": "서른 집의 밀린 품삯을 어찌할지 정한다.",
+     "scene_desc": "색리의 얼굴에서 웃음이 사라졌다.",
+     "choices": [
+      {
+       "id": "pay",
+       "text": "유수에게 올려 해마다 나눠 갚게 한다",
+       "effects": {
+        "flag": [
+         "fl_q09_1",
+         "fl_q09_pay"
+        ],
+        "reputation": 70,
+        "note": "첫해 몫이 나오는 날 서른 집이 지게를 지고 왔다.",
+        "value": {
+         "uiri": 1
+        }
+       }
+      },
+      {
+       "id": "name",
+       "text": "갚을 길을 찾는 동안 서른 사람의 이름부터 새겨 세우게 한다",
+       "effects": {
+        "flag": [
+         "fl_q09_1",
+         "fl_q09_names"
+        ],
+        "reputation": 70,
+        "note": "맹 할머니는 새긴 이름을 손끝으로 읽었다. 글은 몰라도 그 자리는 외웠다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "land",
+       "text": "품삯 대신 화산 솔밭의 마른 가지를 거둘 몫을 주게 한다",
+       "effects": {
+        "flag": [
+         "fl_q09_1",
+         "fl_q09_wood"
+        ],
+        "reputation": 70,
+        "note": "겨울 땔감이 서른 집에 돌았다. 솔밭을 돌보는 손도 서른 집이 늘었다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 성 쌓을 때 품을 낱낱이 적고 치르던 법식을 들어 빚을 분명히 한다",
+       "effects": {
+        "flag": [
+         "fl_q09_1",
+         "fl_q09_rule"
+        ],
+        "reputation": 90,
+        "note": "색리는 더는 ‘오래된 일’이라 하지 못했다.",
+        "value": {
+         "wonchik": 1
+        },
+        "knowledge_xp": {
+         "gong": 70
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_02_CITY_SUWONHWASEONG",
+      "cast": [
+       "hero",
+       "npc:official:수원부 은 색리",
+       "npc:elder:품패 간직한 맹 할머니"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:수원부 은 색리",
+        "role_type": "npc",
+        "text": "한 집이면 어찌 해 보겠으나 서른 집이면 창고가 흔들리오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:품패 간직한 맹 할머니",
+        "role_type": "npc",
+        "text": "나는 쌀보다, 우리 시아버님이 그 일을 했다는 게 적혔으면 좋겠어.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "패는 끈에 꿰인 채 다음 대로 넘어갔다."
+   },
+   "codex": "수원 화성 서장대는 팔달산 마루에서 성 안팎을 살피던 장수의 지휘 자리다. 성을 쌓을 때 품과 물건을 낱낱이 적은 기록이 전한다.",
+   "reward": {
+    "item": "rec_her_n185",
+    "knowledge_xp": {
+     "gong": 30,
+     "sa": 20
+    }
+   }
+  }
+ ],
+ "notes": []
+}

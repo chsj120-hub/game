@@ -1,0 +1,347 @@
+{
+ "events": [
+  {
+   "id": "ev_her_int_andong_hahoetal",
+   "name": "이매의 턱",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_09",
+    "req_flag": "fl_m9b_1"
+   },
+   "stages": [
+    {
+     "node": "ND_09_CITY_ANDONGDAEDOHOBU",
+     "action": "talk",
+     "who": "npc:farmer:탈 깎는 총각 업동",
+     "text": "돌아온 총각에게서 턱을 못 깎는 까닭을 듣는다.",
+     "scene_desc": "문에 금줄이 쳐졌다. 총각이 끌을 쥐고 마루에 앉아 있다.",
+     "dialogue": {
+      "bg": "ND_09_CITY_ANDONGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:farmer:탈 깎는 총각 업동",
+       "npc:farmer:이웃 처녀 분이"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:탈 깎는 총각 업동",
+        "role_type": "npc",
+        "text": "허도령 이야기 아시능교. 탈 깎는 걸 누가 엿봐서 피를 토하고 죽었다 카는. 그때 못 깎은 기 이매 턱이라 카데예.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:이웃 처녀 분이",
+        "role_type": "npc",
+        "text": "지가 어제 문틈으로 봤심더. …지 때문에 저 카는 거라예.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:farmer:탈 깎는 총각 업동",
+        "role_type": "npc",
+        "text": "마흔 분 손도장 덕에 나왔는데, 이래 손을 놓고 있으이 면목이 없심더.",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_m9b_plead"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:탈 깎는 총각 업동",
+        "role_type": "npc",
+        "text": "대신 내주신 벌금은 꼭 갚을라 캤는데, 손이 안 나갑니더.",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_m9b_fine"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:farmer:탈 깎는 총각 업동",
+        "role_type": "npc",
+        "text": "나무는 떳떳하다 카는데, 손이 안 나갑니더.",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_m9b_date"
+        },
+        "line_id": "ln_05"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "옛이야기는 옛이야기입니다. 지금 멀쩡하지 않습니까.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "겁에 질린 손으로는 좋은 물건이 안 나옵니다. 쉬고 합시다.",
+         "eosa": "전하는 말이 사람을 해치게 두지는 않겠소.",
+         "dosa": "피 토할 기색은 없고 콧물만 있구려."
+        },
+        "line_id": "ln_06"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_CITY_ANDONGDAEDOHOBU",
+     "action": "battle",
+     "who": "enemy:en_dalgyal_gwisin",
+     "text": "밤에 금줄을 넘어온 낯 없는 것들을 물리친다.",
+     "scene_desc": "호롱이 꺼진다. 눈코 없는 얼굴이 창호지에 비친다.",
+     "waves": [
+      [
+       "en_dalgyal_gwisin",
+       "en_dalgyal_gwisin"
+      ],
+      [
+       "en_dalgyal_gwisin_dusk",
+       "en_ghost"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:farmer:이웃 처녀 분이",
+        "role_type": "npc",
+        "text": "업동아, 눈 감지 말고 내 봐라!",
+        "emotion": "determined"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:farmer:탈 깎는 총각 업동",
+        "role_type": "npc",
+        "text": "…갔다. 지 안 죽었지예?",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어둠에 밀렸어. 불을 밝히고 다시.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "깎아 둔 탈이 상하면 끝이야. 챙기고 다시.",
+         "eosa": "두 사람을 방에 들이고 다시 맞서겠소.",
+         "dosa": "낯 없는 것들이 낯을 가지러 왔구려. 다시."
+        }
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_09_CITY_ANDONGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:farmer:탈 깎는 총각 업동"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:탈 깎는 총각 업동",
+        "role_type": "npc",
+        "text": "지 탈을 달라 카는갑다!",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_CITY_ANDONGDAEDOHOBU",
+     "action": "minigame",
+     "who": "npc:elder:마을 도감 류 노인",
+     "text": "놀라 떨어뜨려 갈라진 탈 조각을 맞춘다.",
+     "scene_desc": "이마와 볼이 세 조각 났다.",
+     "minigame": "mg_pottery_shard",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "나뭇결을 따라 맞춰 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 번에 붙여야 아교 자국이 안 남습니다.",
+         "eosa": "본래 모양대로 맞추겠소.",
+         "dosa": "낯을 조각조각 모으니 점잖지 못하구려."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:farmer:탈 깎는 총각 업동",
+        "role_type": "npc",
+        "text": "웃는 눈이 살았니더!",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:elder:마을 도감 류 노인",
+        "role_type": "npc",
+        "text": "결이 어긋났다. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_09_CITY_ANDONGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:elder:마을 도감 류 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:마을 도감 류 노인",
+        "role_type": "npc",
+        "text": "결을 맞춰 붙이모 흉이 덜 지니더.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_09_CITY_ANDONGDAEDOHOBU",
+     "action": "choice",
+     "who": "npc:farmer:탈 깎는 총각 업동",
+     "text": "남은 턱을 어찌할지 정한다.",
+     "scene_desc": "새벽이다. 총각이 턱 자리를 엄지로 쓸어 본다.",
+     "choices": [
+      {
+       "id": "keep",
+       "text": "전해 온 대로 턱 없이 두게 한다",
+       "effects": {
+        "flag": [
+         "fl_m9b_done",
+         "fl_m9b_keep"
+        ],
+        "reputation": 55,
+        "note": "굿판에서 이매가 고개를 젖히자 마당이 뒤집어졌다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_talchum_charm": 1
+        }
+       }
+      },
+      {
+       "id": "carve",
+       "text": "겁을 떨치고 턱을 깎아 보게 한다",
+       "effects": {
+        "flag": [
+         "fl_m9b_done",
+         "fl_m9b_carve"
+        ],
+        "reputation": 55,
+        "note": "업동은 턱을 깎아 따로 궤에 넣었다. 보여 준 사람은 분이뿐이었다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 2〕 금줄을 새로 치고 두려움을 푸는 제를 함께 올린 뒤 스스로 정하게 한다",
+       "effects": {
+        "flag": [
+         "fl_m9b_done",
+         "fl_m9b_rite"
+        ],
+        "reputation": 75,
+        "note": "제를 올린 뒤 총각의 손이 떨리지 않았다. 턱은 두기로 했다. 겁이 나서가 아니었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 55
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "pair",
+       "text": "분이와 함께 정하게 하고 물러난다",
+       "effects": {
+        "flag": [
+         "fl_m9b_done",
+         "fl_m9b_pair"
+        ],
+        "reputation": 50,
+        "note": "둘이 한참 소곤거렸다. 엿본 일은 그것으로 셈이 끝났다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_silk_knot": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_09_CITY_ANDONGDAEDOHOBU",
+      "cast": [
+       "hero",
+       "npc:farmer:탈 깎는 총각 업동",
+       "npc:elder:마을 도감 류 노인"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:탈 깎는 총각 업동",
+        "role_type": "npc",
+        "text": "깎아야 할까예, 두어야 할까예.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:마을 도감 류 노인",
+        "role_type": "npc",
+        "text": "이매는 턱이 없어서 더 잘 웃는다 카는 사람도 있니더.",
+        "emotion": "humorous",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "그해 별신굿에서는 이매 마당이 빠졌다."
+   },
+   "codex": "하회탈 가운데 이매탈은 턱이 없는데, 깎던 허도령이 일을 마치지 못하고 죽었기 때문이라는 이야기가 전한다.",
+   "reward": {
+    "item": "rec_her_int_andong_hahoetal",
+    "knowledge_xp": {
+     "yu": 15,
+     "seon": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,954 @@
+{
+ "events": [
+  {
+   "id": "ev_her_268",
+   "name": "일곱 보물 국밥",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_MYEONGCHEONHYEONCHILBOSAN",
+     "action": "talk",
+     "who": "npc:innkeeper:명천 주막 태 서방",
+     "text": "보물 소문을 퍼뜨린 주막 주인의 넉살을 듣는다.",
+     "scene_desc": "칠보산 들머리. 새로 쓴 간판에 ‘일곱 보물 국밥’.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_MYEONGCHEONHYEONCHILBOSAN",
+      "cast": [
+       "hero",
+       "npc:innkeeper:명천 주막 태 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:명천 주막 태 서방",
+        "role_type": "npc",
+        "text": "어서 오시라요! 칠보산 보물 지도 덤으로 드리는 국밥이오.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "지도 먹빛이 아직 덜 말랐습니다.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "지도 먹빛이 아직 덜 말랐습니다.",
+         "eosa": "지도 먹빛이 아직 덜 말랐습니다.",
+         "dosa": "보물 지도를 솥 옆에서 말리셨군."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:innkeeper:명천 주막 태 서방",
+        "role_type": "npc",
+        "text": "…명태 장사가 올해 시원찮아서. 손님이 좀 오라고 그렸는데, 너무 많이 왔디.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_MYEONGCHEONHYEONCHILBOSAN",
+     "action": "talk",
+     "who": "npc:innkeeper:명천 주막 태 서방",
+     "text": "산으로 들어간 사람들의 행방을 듣는다.",
+     "scene_desc": "태 서방이 신발 자국을 가리킨다.",
+     "effects": {
+      "flag": [
+       "fl_h6_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sang": 15
+      },
+      "give": {
+       "food_geonryang": 1
+      },
+      "note": "칠보산 보물 소문은 주막 주인이 손님을 끌려고 지어낸 것에서 시작됐다."
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_MYEONGCHEONHYEONCHILBOSAN",
+      "cast": [
+       "hero",
+       "npc:innkeeper:명천 주막 태 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:명천 주막 태 서방",
+        "role_type": "npc",
+        "text": "삽 든 치들이 어랑천 어살까지 헤집는다 하오. 말려 주면 내 국밥은 평생…",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "평생은 됐고 오늘 것만 받지요.",
+        "emotion": "humorous",
+        "hero_variants": {
+         "merchant": "평생은 됐고 오늘 것만 받지요.",
+         "eosa": "평생은 됐고 오늘 것만 받지요.",
+         "dosa": "평생은 됐고 오늘 것만 받지요."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "지도는 열두 장이 더 팔렸다."
+   },
+   "codex": "칠보산은 일곱 보물이 숨었다는 말이 전하는 명산이다.",
+   "reward": {
+    "item": "rec_her_268",
+    "knowledge_xp": {
+     "sang": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n415",
+   "name": "망가진 어살",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h6_1"
+   },
+   "stages": [
+    {
+     "node": "ND_16_SHRINE_CHEONGJINEORANGCHEONEORODOGU",
+     "action": "talk",
+     "who": "npc:fisher:어랑천 어살꾼 고부덕",
+     "text": "어살이 파헤쳐진 어랑천의 사정을 듣는다.",
+     "scene_desc": "강바닥의 발이 뽑혀 떠내려간다.",
+     "dialogue": {
+      "bg": "ND_16_SHRINE_CHEONGJINEORANGCHEONEORODOGU",
+      "cast": [
+       "hero",
+       "npc:fisher:어랑천 어살꾼 고부덕",
+       "npc:traveler:보물 찾는 사내 표만득",
+       "npc:innkeeper:명천 주막 태 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:어랑천 어살꾼 고부덕",
+        "role_type": "npc",
+        "text": "보물이 고기 밑에 있다나. 내 보물은 고기였디!",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:traveler:보물 찾는 사내 표만득",
+        "role_type": "npc",
+        "text": "난 고향 논 팔고 왔소. 빈손으론 못 가오.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:innkeeper:명천 주막 태 서방",
+        "role_type": "npc",
+        "text": "손님이 온 건 좋은데 어살까지 팔라고는 안 그렸소. 점 하나가 번진 거디.",
+        "emotion": "surprised",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:fisher:어랑천 어살꾼 고부덕",
+        "role_type": "npc",
+        "text": "그 점 하나에 내 겨울이 떠내려갔소!",
+        "emotion": "angry",
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "떠내려간 발부터 세어 보지요. 책임은 그다음에 나눕시다.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "부서진 어살 값이 국밥 몇 그릇인지는 금방 나옵니다.",
+         "eosa": "지어낸 지도로 생업이 상했으니 책임을 물어야 하오.",
+         "dosa": "명당은 지도에 없고 어살에 있었구먼."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SHRINE_CHEONGJINEORANGCHEONEORODOGU",
+     "action": "battle",
+     "who": "enemy:en_bandit",
+     "text": "삽을 빼앗아 휘두르는 패를 말린다.",
+     "scene_desc": "진흙탕에서 삽날이 번뜩인다.",
+     "waves": [
+      [
+       "en_bandit",
+       "en_bandit_red"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_bandit",
+        "role_type": "boss",
+        "text": "먼저 판 놈이 임자다!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:traveler:보물 찾는 사내 표만득",
+        "role_type": "npc",
+        "text": "저놈들은 내 일행 아니오. 진짜요.",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "진흙에 빠졌어. 둑에서 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "진흙에 빠졌어. 둑에서 다시.",
+         "eosa": "진흙에 빠졌어. 둑에서 다시.",
+         "dosa": "진흙에 빠졌어. 둑에서 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SHRINE_CHEONGJINEORANGCHEONEORODOGU",
+     "action": "choice",
+     "who": "npc:fisher:어랑천 어살꾼 고부덕",
+     "text": "몰려든 외지인을 어떻게 할지 정한다.",
+     "scene_desc": "만득이 빈 자루를 쥐고 서 있다.",
+     "choices": [
+      {
+       "id": "quash",
+       "text": "지도가 국밥 덤이었다고 알려 소문을 잠재우게 한다",
+       "effects": {
+        "flag": [
+         "fl_h6_a",
+         "fl_h6_2"
+        ],
+        "reputation": 25,
+        "note": "태 서방이 제 입으로 털어놓았다. 국밥 솥이 사흘 비었다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "guide",
+       "text": "빈손인 이들을 길잡이와 일꾼으로 붙여 어살부터 고치게 한다",
+       "effects": {
+        "flag": [
+         "fl_h6_b",
+         "fl_h6_2"
+        ],
+        "reputation": 25,
+        "note": "만득이 물속에 들어가 발을 세웠다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "nong",
+       "text": "〔농 지식 1〕 물살과 고기 길을 짚어 어살을 다시 앉히고 일한 이에게 몫을 나누게 한다",
+       "effects": {
+        "flag": [
+         "fl_h6_b",
+         "fl_h6_2"
+        ],
+        "reputation": 30,
+        "note": "첫 물에 고기가 들었다. 부덕이 염장 소금을 나눠 주었다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "nong": 30
+        },
+        "give": {
+         "mat_jayeom": 2
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "nong": 1
+          }
+         },
+         {
+          "kin": [
+           "nong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SHRINE_CHEONGJINEORANGCHEONEORODOGU",
+      "cast": [
+       "hero",
+       "npc:fisher:어랑천 어살꾼 고부덕"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:어랑천 어살꾼 고부덕",
+        "role_type": "npc",
+        "text": "삽 든 사람이 아직 고개 너머에 줄을 섰소. 어쩔 셈이오?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "어살은 봄까지 부서진 채였다."
+   },
+   "codex": "어랑천 사람들은 강에 발을 세워 고기를 잡았다.",
+   "reward": {
+    "item": "eq_her_n415",
+    "knowledge_xp": {
+     "nong": 15
+    }
+   }
+  },
+  {
+   "id": "ev_her_141",
+   "name": "칠보산의 일곱 번째",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h6_2"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_MYEONGCHEONHYEONCHILBOSAN",
+     "action": "talk",
+     "who": "npc:traveler:보물 찾는 사내 표만득",
+     "text": "소문에도 산에 오른 만득이 돌아오지 않았다는 말을 듣는다.",
+     "scene_desc": "해 질 녘 암봉 그림자가 길다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_MYEONGCHEONHYEONCHILBOSAN",
+      "cast": [
+       "hero",
+       "npc:innkeeper:명천 주막 태 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:명천 주막 태 서방",
+        "role_type": "npc",
+        "text": "지도가 가짜라 했는데도 올라갔소. 가짜라는 말이 진짜를 숨기는 거라나.",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_h6_a"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:innkeeper:명천 주막 태 서방",
+        "role_type": "npc",
+        "text": "길잡이를 하다가 혼자 벼랑 쪽을 더 보러 갔소.",
+        "emotion": "serious",
+        "req": {
+         "flag": "fl_h6_b"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "어두워지기 전에 찾아야 합니다.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "어두워지기 전에 찾아야 합니다.",
+         "eosa": "어두워지기 전에 찾아야 합니다.",
+         "dosa": "어두워지기 전에 찾아야 합니다."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_CHILBOSAN",
+     "action": "battle",
+     "who": "enemy:en_tiger",
+     "text": "벼랑 아래의 만득을 노리는 산짐승을 막는다.",
+     "scene_desc": "바위틈에 빈 자루가 걸렸다.",
+     "waves": [
+      [
+       "en_wolf",
+       "en_wolf"
+      ],
+      [
+       "en_tiger"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:traveler:보물 찾는 사내 표만득",
+        "role_type": "npc",
+        "text": "여기요! 다리를 접질렀소! 저 누런 눈 좀…",
+        "emotion": "surprised"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:traveler:보물 찾는 사내 표만득",
+        "role_type": "npc",
+        "text": "갔소…? 보물이고 뭐고 집에 가고 싶소.",
+        "emotion": "sad"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "벼랑 끝이라 물러설 데가 없어. 다시.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "벼랑 끝이라 물러설 데가 없어. 다시.",
+         "eosa": "벼랑 끝이라 물러설 데가 없어. 다시.",
+         "dosa": "벼랑 끝이라 물러설 데가 없어. 다시."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_CHILBOSAN",
+     "action": "minigame",
+     "who": "npc:traveler:보물 찾는 사내 표만득",
+     "text": "벼랑의 좁은 턱을 건너 만득을 데려온다.",
+     "scene_desc": "바람이 옷자락을 잡아챈다.",
+     "minigame": "mg_tightrope",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "아래 보지 말고 내 등을 봐요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "아래 보지 말고 내 등을 봐요.",
+         "eosa": "아래 보지 말고 내 등을 봐요.",
+         "dosa": "아래 보지 말고 내 등을 봐요."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:traveler:보물 찾는 사내 표만득",
+        "role_type": "npc",
+        "text": "건넜다! 내 평생 이렇게 곧게 걸은 적이 없소.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:traveler:보물 찾는 사내 표만득",
+        "role_type": "npc",
+        "text": "흔들리오! 도로 가시오!",
+        "emotion": "surprised"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_CHILBOSAN",
+     "action": "deliver",
+     "who": "npc:traveler:보물 찾는 사내 표만득",
+     "text": "접질린 다리를 댈 판재를 건넨다.",
+     "scene_desc": "만득의 발목이 부었다.",
+     "item": "mat_wood",
+     "qty": 1,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "부목을 대지요. 움직이지 마세요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "부목을 대지요. 움직이지 마세요.",
+         "eosa": "부목을 대지요. 움직이지 마세요.",
+         "dosa": "부목을 대지요. 움직이지 마세요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:traveler:보물 찾는 사내 표만득",
+        "role_type": "npc",
+        "text": "보물 캐러 와서 나무 쪽을 얻어 가네.",
+        "emotion": "humorous"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_CHILBOSAN",
+     "action": "choice",
+     "who": "npc:traveler:보물 찾는 사내 표만득",
+     "text": "산의 경치를 두고 만득에게 말을 건넨다.",
+     "scene_desc": "노을이 기암을 일곱 빛으로 물들인다.",
+     "choices": [
+      {
+       "id": "ye",
+       "text": "〔예 지식 2〕 일곱 빛깔을 그림으로 남겨 팔 수 있게 가르쳐 준다",
+       "effects": {
+        "flag": [
+         "fl_h6_paint",
+         "fl_h6_3"
+        ],
+        "reputation": 40,
+        "note": "만득의 첫 그림은 무 같았고 셋째는 산 같았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 45
+        },
+        "give": {
+         "gift_bamboo_fan": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 2
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "value",
+       "text": "〔자유 성향 3〕 논은 잃었어도 산길을 아는 사람이 되었다며 새 생업을 권한다",
+       "effects": {
+        "flag": [
+         "fl_h6_path",
+         "fl_h6_3"
+        ],
+        "reputation": 45,
+        "note": "만득은 길잡이 이름패를 깎기 시작했다.",
+        "value": {
+         "jayu": 1
+        },
+        "give": {
+         "gift_misori": 2
+        }
+       },
+       "req": {
+        "value": {
+         "jayu": 3
+        }
+       }
+      },
+      {
+       "id": "home",
+       "text": "여비를 모아 고향으로 돌아가게 돕는다",
+       "effects": {
+        "flag": [
+         "fl_h6_3"
+        ],
+        "reputation": 30,
+        "note": "만득이 주운 수정 조각 대신 영지를 건넸다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "herb_yeongji": 1
+        }
+       }
+      },
+      {
+       "id": "plain",
+       "text": "산을 함께 내려간다",
+       "effects": {
+        "flag": [
+         "fl_h6_3"
+        ],
+        "reputation": 20,
+        "note": "내려가는 길에 만득은 자꾸 뒤를 돌아보았다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SCENIC_CHILBOSAN",
+      "cast": [
+       "hero",
+       "npc:traveler:보물 찾는 사내 표만득"
+      ],
+      "lines": [
+       {
+        "who": "npc:traveler:보물 찾는 사내 표만득",
+        "role_type": "npc",
+        "text": "…저게 일곱 가지였구만.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "만득은 이틀 뒤 나무꾼 등에 업혀 내려왔다."
+   },
+   "codex": "칠보산은 화산암 절벽과 기암이 펼쳐진 함경의 명산이다.",
+   "reward": {
+    "item": "rec_her_141",
+    "knowledge_xp": {
+     "sa": 20,
+     "ye": 15
+    }
+   }
+  },
+  {
+   "id": "ev_her_n409",
+   "name": "봉수대에 올린 가짜 불",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h6_3"
+   },
+   "stages": [
+    {
+     "node": "ND_16_SCENIC_CHEONGJINMANDEOKSANBONGSUDAE",
+     "action": "talk",
+     "who": "npc:fisher:어랑천 어살꾼 고부덕",
+     "text": "보물 지도의 마지막 표시가 봉수대를 가리켜 사람들이 몰린 일을 막는다.",
+     "scene_desc": "만덕산 마루. 연조 둘레가 파여 있다.",
+     "dialogue": {
+      "bg": "ND_16_SCENIC_CHEONGJINMANDEOKSANBONGSUDAE",
+      "cast": [
+       "hero",
+       "npc:fisher:어랑천 어살꾼 고부덕",
+       "npc:traveler:보물 찾는 사내 표만득",
+       "npc:innkeeper:명천 주막 태 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:어랑천 어살꾼 고부덕",
+        "role_type": "npc",
+        "text": "연조 밑에 금이 있다고 파 놨디. 불 못 올리면 온 고을이 눈 감은 거요.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "태 서방 지도의 일곱째 점이 하필 여기였군요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "태 서방 지도의 일곱째 점이 하필 여기였군요.",
+         "eosa": "태 서방 지도의 일곱째 점이 하필 여기였군요.",
+         "dosa": "태 서방 지도의 일곱째 점이 하필 여기였군요."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:fisher:어랑천 어살꾼 고부덕",
+        "role_type": "npc",
+        "text": "봉수지기가 그러는데 파낸 흙에 물이 차면 올겨울엔 불이 안 붙는다오.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:traveler:보물 찾는 사내 표만득",
+        "role_type": "npc",
+        "text": "내가 길은 압니다. 샛길로 가면 저놈들 뒤로 나옵니다.",
+        "emotion": "determined",
+        "req": {
+         "flag": "fl_h6_b"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "npc:innkeeper:명천 주막 태 서방",
+        "role_type": "npc",
+        "text": "지도가 가짜라고 골백번 외쳤는데 이젠 내 말을 안 믿소.",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_h6_a"
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_CHEONGJINMANDEOKSANBONGSUDAE",
+     "action": "battle",
+     "who": "enemy:en_bandit_veteran",
+     "text": "봉수대를 차지한 도굴패를 몰아낸다.",
+     "scene_desc": "연통 위에 삽이 꽂혔다.",
+     "waves": [
+      [
+       "en_bandit_axe",
+       "en_bandit"
+      ],
+      [
+       "en_bandit_veteran",
+       "en_bandit_red"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "enemy:en_bandit_veteran",
+        "role_type": "boss",
+        "text": "지도에 있는 걸 파는 게 죄냐?",
+        "emotion": "humorous"
+       }
+      ],
+      "victory": [
+       {
+        "who": "enemy:en_bandit_veteran",
+        "role_type": "boss",
+        "text": "…국밥집에서 그렸다고? 내가 그 지도에 닷 냥을 줬는데!",
+        "emotion": "surprised"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "좁은 마루에서 밀렸어. 다시 오르자.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "좁은 마루에서 밀렸어. 다시 오르자.",
+         "eosa": "좁은 마루에서 밀렸어. 다시 오르자.",
+         "dosa": "좁은 마루에서 밀렸어. 다시 오르자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_CHEONGJINMANDEOKSANBONGSUDAE",
+     "action": "minigame",
+     "who": "npc:fisher:어랑천 어살꾼 고부덕",
+     "text": "무너진 연조에 불길 드는 길을 다시 낸다.",
+     "scene_desc": "돌을 하나씩 괸다.",
+     "minigame": "mg_janggyeong_vent",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "npc:fisher:어랑천 어살꾼 고부덕",
+        "role_type": "npc",
+        "text": "바람구멍이 남쪽이오.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_success": [
+       {
+        "who": "npc:fisher:어랑천 어살꾼 고부덕",
+        "role_type": "npc",
+        "text": "불이 선다! 눈이 다시 떠졌소.",
+        "emotion": "warm"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:fisher:어랑천 어살꾼 고부덕",
+        "role_type": "npc",
+        "text": "연기만 도로 먹었소.",
+        "emotion": "humorous"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_CHEONGJINMANDEOKSANBONGSUDAE",
+     "action": "deliver",
+     "who": "npc:fisher:어랑천 어살꾼 고부덕",
+     "text": "새로 올릴 땔감 숯을 채운다.",
+     "scene_desc": "빈 광.",
+     "item": "mat_charcoal",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯입니다. 비 맞지 않게 안쪽에 두지요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "숯입니다. 비 맞지 않게 안쪽에 두지요.",
+         "eosa": "숯입니다. 비 맞지 않게 안쪽에 두지요.",
+         "dosa": "숯입니다. 비 맞지 않게 안쪽에 두지요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:innkeeper:명천 주막 태 서방",
+        "role_type": "npc",
+        "text": "숯값은 내가 내갔소. …국밥으로.",
+        "emotion": "humorous"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_SCENIC_CHEONGJINMANDEOKSANBONGSUDAE",
+     "action": "choice",
+     "who": "npc:innkeeper:명천 주막 태 서방",
+     "text": "소문을 낸 태 서방의 뒷감당을 정한다.",
+     "scene_desc": "태 서방이 간판을 떼어 들고 왔다.",
+     "choices": [
+      {
+       "id": "fuel",
+       "text": "한 해 동안 봉수 땔감을 대게 한다",
+       "effects": {
+        "flag": [
+         "fl_h6_fuel",
+         "fl_h6_4"
+        ],
+        "reputation": 40,
+        "note": "간판은 첫 불쏘시개가 되었다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "mat_charcoal": 2
+        }
+       }
+      },
+      {
+       "id": "closed",
+       "text": "봉수지기들에게 국밥을 대게 하고 소문 일은 고을 안에서 덮는다",
+       "effects": {
+        "flag": [
+         "fl_h6_soup",
+         "fl_h6_4"
+        ],
+        "reputation": 45,
+        "note": "국밥은 보물보다 맛있다는 평이었다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_sesame_dasik": 2
+        }
+       },
+       "req": {
+        "flag": "fl_h6_a"
+       }
+      },
+      {
+       "id": "inn",
+       "text": "길잡이가 된 이들과 ‘가짜 없는 산길’ 객줏집을 꾸리게 한다",
+       "effects": {
+        "flag": [
+         "fl_h6_guides",
+         "fl_h6_4"
+        ],
+        "reputation": 45,
+        "note": "간판에서 ‘보물’ 두 자가 빠졌다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "gift_najeon_box": 1
+        }
+       },
+       "req": {
+        "flag": "fl_h6_b"
+       }
+      },
+      {
+       "id": "plain",
+       "text": "고을 어른들의 처분에 맡긴다",
+       "effects": {
+        "flag": [
+         "fl_h6_4"
+        ],
+        "reputation": 30,
+        "note": "태 서방은 볼기 대신 눈을 쓸게 됐다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_SCENIC_CHEONGJINMANDEOKSANBONGSUDAE",
+      "cast": [
+       "hero",
+       "npc:innkeeper:명천 주막 태 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:innkeeper:명천 주막 태 서방",
+        "role_type": "npc",
+        "text": "지도는 내가 그렸소. 벌을 받아도 국밥 솥은 안 뺏겼으면…",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "봉수대는 눈이 올 때까지 파인 채였다."
+   },
+   "codex": "만덕산 봉수는 북변의 소식을 남쪽으로 이어 주던 불이다.",
+   "reward": {
+    "item": "rec_her_n409",
+    "knowledge_xp": {
+     "sa": 25,
+     "sang": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

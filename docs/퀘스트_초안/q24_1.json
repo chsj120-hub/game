@@ -1,0 +1,297 @@
+{
+ "events": [
+  {
+   "id": "ev_her_chungcheong_03",
+   "name": "뺄 수 없는 돌",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_05",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_05_CITY_CHEONGJUMOK",
+     "action": "talk",
+     "who": "npc:official:성 고치는 감독 견 도감",
+     "text": "청주 저자에서 성 고치는 감독의 하소연을 듣는다.",
+     "scene_desc": "감독이 떡 광주리 옆에 앉아 장부를 부채 삼아 부친다.",
+     "dialogue": {
+      "bg": "ND_05_CITY_CHEONGJUMOK",
+      "cast": [
+       "hero",
+       "npc:official:성 고치는 감독 견 도감"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:성 고치는 감독 견 도감",
+        "role_type": "npc",
+        "text": "장마에 산성 서쪽이 배가 불렀소. 헐고 새로 쌓아야 하는데 석수 하나가 돌 하나를 끝내 안 빼.",
+        "emotion": "angry",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:official:성 고치는 감독 견 도감",
+        "role_type": "npc",
+        "text": "밭에서 나온 쇠 글자를 절에 맡기게 한 사람이 당신이오? 글자라면 밝겠구먼.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_s06_temple"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:official:성 고치는 감독 견 도감",
+        "role_type": "npc",
+        "text": "밭 임자더러 쇠 글자를 스스로 정하게 했다던 사람이오? 남의 고집을 들어줄 줄 알겠구먼.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_s06_own"
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:official:성 고치는 감독 견 도감",
+        "role_type": "npc",
+        "text": "쇠 글자 부은 솜씨를 적어 두었다던 사람이오? 솜씨 따지는 석수와는 말이 통하겠소.",
+        "emotion": "neutral",
+        "req": {
+         "flag": "fl_s06_craft"
+        },
+        "line_id": "ln_04"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그 석수는 무슨 까닭을 댑니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "하루 늦으면 품삯이 얼마나 더 나갑니까?",
+         "eosa": "감독이 까닭도 묻지 않았소?",
+         "dosa": "돌하고 정이 든 모양이구려."
+        },
+        "line_id": "ln_05"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_FORT_CHEONGJUSANGDANGSANSEONG",
+     "action": "talk",
+     "who": "npc:artisan:석수 갑돌",
+     "text": "산성 서쪽 성벽에서 석수를 만난다.",
+     "scene_desc": "석수가 배부른 성벽에 등을 대고 앉아 주먹밥을 먹는다.",
+     "dialogue": {
+      "bg": "ND_05_FORT_CHEONGJUSANGDANGSANSEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:석수 갑돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:석수 갑돌",
+        "role_type": "npc",
+        "text": "이 돌 보슈. 누가 정으로 ‘막손’이라 쪼아 놨슈. 우리 집안 윗대 어른 이름이 막손이유. 몇 대 위인지는 아무도 몰라유.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:artisan:석수 갑돌",
+        "role_type": "npc",
+        "text": "임진년에 청주성 되찾을 적에 조헌 나리 따라갔다가 안 오셨다고, 집에선 그것밖에 몰라유.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "이름부터 온전히 떠 놓읍시다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "돌을 빼더라도 글자는 남길 수 있지요.",
+         "eosa": "사실인지는 가려야 하오. 먼저 글자를 보존합시다.",
+         "dosa": "돌아가신 분이 돌을 붙들고 계신 모양이오."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_FORT_CHEONGJUSANGDANGSANSEONG",
+     "action": "minigame",
+     "who": "npc:artisan:석수 갑돌",
+     "text": "쪼아 새긴 글자를 먹으로 떠낸다.",
+     "scene_desc": "이끼 낀 돌에 젖은 종이가 달라붙는다.",
+     "minigame": "mg_takbon",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "살살 두드리겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "종이 값보다 귀한 글자군요.",
+         "eosa": "획 하나도 보태지 않겠소.",
+         "dosa": "울보 석수는 저만치 가 있으시오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "종이를 떼자 ‘막손’ 두 글자 아래 작은 획이 더 올라온다. 해를 적은 것 같은데 반은 비에 닳았다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:artisan:석수 갑돌",
+        "role_type": "npc",
+        "text": "번졌슈. 한 장 더.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_05_FORT_CHEONGJUSANGDANGSANSEONG",
+      "cast": [
+       "hero",
+       "npc:artisan:석수 갑돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:artisan:석수 갑돌",
+        "role_type": "npc",
+        "text": "종이 찢으면 나 울어유. 다 큰 놈이 우는 거 보기 싫으면 살살.",
+        "emotion": "humorous",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_05_FORT_CHEONGJUSANGDANGSANSEONG",
+     "action": "choice",
+     "who": "npc:official:성 고치는 감독 견 도감",
+     "text": "배부른 성벽과 이름 새긴 돌을 어찌할지 정한다.",
+     "scene_desc": "감독이 장부를 덮고 돌을 오래 들여다본다.",
+     "choices": [
+      {
+       "id": "same",
+       "text": "돌에 번호를 매겨 헐었다가 같은 자리에 되놓게 한다",
+       "effects": {
+        "flag": [
+         "fl_q24_1",
+         "fl_q24_back"
+        ],
+        "reputation": 60,
+        "note": "막손의 돌은 사흘 뒤 제 자리로 돌아갔다. 갑돌이 직접 얹었다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "face",
+       "text": "튼튼한 새 돌로 쌓되 글자 있는 돌은 눈높이에 옮겨 보이게 한다",
+       "effects": {
+        "flag": [
+         "fl_q24_1",
+         "fl_q24_show"
+        ],
+        "reputation": 60,
+        "note": "지나가던 아이들이 까치발을 하고 글자를 읽었다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      },
+      {
+       "id": "carry",
+       "text": "글자 돌만 갑돌에게 내주어 집에 모시게 한다",
+       "effects": {
+        "flag": [
+         "fl_q24_1",
+         "fl_q24_home"
+        ],
+        "reputation": 60,
+        "note": "갑돌은 그 돌을 지고 내려가다 세 번 쉬었다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "gong",
+       "text": "〔공 지식 3〕 안쪽 물길을 터 배부른 곳만 고쳐 쌓는 법을 일러 준다",
+       "effects": {
+        "flag": [
+         "fl_q24_1",
+         "fl_q24_drain"
+        ],
+        "reputation": 85,
+        "note": "돌 하나 빼지 않고 성벽의 배가 들어갔다. 감독이 장부에 두 번 적었다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 60
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 3
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_05_FORT_CHEONGJUSANGDANGSANSEONG",
+      "cast": [
+       "hero",
+       "npc:official:성 고치는 감독 견 도감"
+      ],
+      "lines": [
+       {
+        "who": "npc:official:성 고치는 감독 견 도감",
+        "role_type": "npc",
+        "text": "성은 사람 살자고 쌓는 것이니 마냥 둘 수는 없소. 어찌하면 좋겠소?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "감독은 다른 석수를 불러 돌을 모두 갈았다."
+   },
+   "codex": "청주 상당산성은 상당산 능선을 두른 돌성이다. 임진왜란 때 조헌의 의병과 영규의 승병이 청주성을 되찾았다.",
+   "reward": {
+    "item": "rec_her_chungcheong_03",
+    "knowledge_xp": {
+     "gong": 25,
+     "sa": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

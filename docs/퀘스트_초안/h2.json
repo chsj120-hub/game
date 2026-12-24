@@ -1,0 +1,606 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n425",
+   "name": "어사의 순력기 여백",
+   "lore": "창작",
+   "type": "event",
+   "tier": 1,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "talk",
+     "who": "npc:farmer:소 잃은 농부 함서방",
+     "text": "개시에서 소를 헐값에 넘겼다는 함서방의 말을 듣는다.",
+     "scene_desc": "장터 한쪽, 빈 코뚜레를 든 농부가 주저앉아 있다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_HOERYEONG",
+      "cast": [
+       "hero",
+       "npc:farmer:소 잃은 농부 함서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:소 잃은 농부 함서방",
+        "role_type": "npc",
+        "text": "통사가 그러는데 저쪽에서 ‘병든 소’ 라 했다디. 말을 몰라 고개만 끄덕였소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "저쪽이 정말 그리 말했는지 들은 사람이 있습니까?",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "통역 한 마디에 소 한 마리 값이 움직였군요.",
+         "eosa": "개시는 관이 여는 장이오. 속임이 있었다면 살펴야 하오.",
+         "dosa": "저쪽이 정말 그리 말했는지 들은 사람이 있습니까?"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "객사에 맡겨진 옛 순력기 한 권. 여백에 ‘통사가 두 입을 가졌다’ 는 잔글씨가 있다.",
+        "emotion": "neutral",
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:farmer:소 잃은 농부 함서방",
+        "role_type": "npc",
+        "text": "두 입이라… 내 소는 하나였는데.",
+        "emotion": "sad",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "talk",
+     "who": "npc:farmer:소 잃은 농부 함서방",
+     "text": "순력기의 글을 함서방에게 읽어 주고 통사를 지켜보기로 한다.",
+     "scene_desc": "객사 툇마루에 책을 펴 놓는다.",
+     "effects": {
+      "flag": [
+       "fl_h2_1"
+      ],
+      "reputation": 10,
+      "knowledge_xp": {
+       "sang": 15
+      },
+      "give": {
+       "mat_straw_rope": 2
+      },
+      "note": "순력기 여백에서 통사의 속임수를 짚은 글을 보았다. 함서방이 남은 고삐줄을 건넸다."
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_HOERYEONG",
+      "cast": [
+       "hero",
+       "npc:farmer:소 잃은 농부 함서방"
+      ],
+      "lines": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "옛날에도 통사 말만 믿다 손해 본 사람이 있었다고 적혀 있습니다.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "옛날에도 통사 말만 믿다 손해 본 사람이 있었다고 적혀 있습니다.",
+         "eosa": "옛날에도 통사 말만 믿다 손해 본 사람이 있었다고 적혀 있습니다.",
+         "dosa": "옛날에도 통사 말만 믿다 손해 본 사람이 있었다고 적혀 있습니다."
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:farmer:소 잃은 농부 함서방",
+        "role_type": "npc",
+        "text": "옛날 사람도 고개만 끄덕였갔디. 이번엔 손가락을 세어 보갔소.",
+        "emotion": "determined",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "다음 장날 흥정 자리에 함께 서지요.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "다음 장날 흥정 자리에 함께 서지요.",
+         "eosa": "다음 장날 흥정 자리에 함께 서지요.",
+         "dosa": "다음 장날 흥정 자리에 함께 서지요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "함서방은 씨 뿌릴 소 없이 봄을 맞았다."
+   },
+   "codex": "어사의 순력기는 고을을 돌며 살핀 일을 적은 기록이다.",
+   "reward": {
+    "item": "eq_her_n425",
+    "knowledge_xp": {
+     "sa": 10,
+     "sang": 10
+    }
+   }
+  },
+  {
+   "id": "ev_her_n412",
+   "name": "패 하나 두 장수",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h2_1"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "talk",
+     "who": "npc:merchant:개시 통사 배삼돌",
+     "text": "개시 통사 배삼돌이 내보이는 오래된 교역 패를 살핀다.",
+     "scene_desc": "통사의 좌판. 닳은 뼈패에 두 나라 글자가 앞뒤로 새겨져 있다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_HOERYEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:개시 통사 배삼돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:개시 통사 배삼돌",
+        "role_type": "npc",
+        "text": "이 패를 보면 아무도 나를 안 의심하디. 조상 때부터 믿고 바꾼 증표라.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "앞뒤 새김의 먹 빛이 다릅니다. 한 면은 근래에 판 것 같군요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "앞뒤 새김의 먹 빛이 다릅니다. 한 면은 근래에 판 것 같군요.",
+         "eosa": "앞뒤 새김의 먹 빛이 다릅니다. 한 면은 근래에 판 것 같군요.",
+         "dosa": "조상님이 지난달에 새기셨나 보네."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "minigame",
+     "who": "npc:merchant:개시 통사 배삼돌",
+     "text": "통사가 옮긴 값과 실제 거래한 값을 주판으로 맞춘다.",
+     "scene_desc": "함서방과 강 건너 상인이 손가락을 펴 보인다. 손가락 수가 통사의 말과 다르다.",
+     "minigame": "mg_abacus",
+     "minigame_dialogue": {
+      "on_success": [
+       {
+        "who": "npc:farmer:소 잃은 농부 함서방",
+        "role_type": "npc",
+        "text": "저쪽은 무명 열 필을 냈는데 내겐 네 필이 왔구만! 여섯 필이 통사 볼에 들었어.",
+        "emotion": "angry"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:merchant:개시 통사 배삼돌",
+        "role_type": "npc",
+        "text": "거보라, 셈이 안 맞디. 생사람 잡디 말라.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_16_TOWN_HOERYEONG",
+      "cast": [
+       "hero",
+       "npc:farmer:소 잃은 농부 함서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:farmer:소 잃은 농부 함서방",
+        "role_type": "npc",
+        "text": "손가락은 통역이 필요 없디.",
+        "emotion": "determined",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "choice",
+     "who": "npc:farmer:소 잃은 농부 함서방",
+     "text": "들통난 통사를 어떻게 할지 정한다.",
+     "scene_desc": "배삼돌이 패를 품에 넣으려다 떨어뜨린다.",
+     "choices": [
+      {
+       "id": "sang_repay",
+       "text": "〔상 지식 2〕 빼돌린 필 수를 장부로 뽑아, 피해자별로 무명을 나눠 갚게 한다",
+       "effects": {
+        "flag": [
+         "fl_h2_b",
+         "fl_h2_2"
+        ],
+        "reputation": 30,
+        "note": "장부대로 무명이 돌아갔다. 통사는 겨우내 빚을 갚기로 했다.",
+        "value": {
+         "silri": 1
+        },
+        "knowledge_xp": {
+         "sang": 45
+        },
+        "give": {
+         "mat_silk_thread": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "sang": 2
+          }
+         },
+         {
+          "kin": [
+           "sang"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "punish",
+       "text": "관에 넘겨 개시에서 다시는 통사 노릇을 못 하게 한다",
+       "effects": {
+        "flag": [
+         "fl_h2_a",
+         "fl_h2_2"
+        ],
+        "reputation": 25,
+        "note": "배삼돌은 묶여 갔다. 다음 장에는 손짓 발짓이 한동안 늘었다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "goods",
+       "text": "말은 계속 옮기게 하되, 빼돌린 만큼 물건으로 갚게 한다",
+       "effects": {
+        "flag": [
+         "fl_h2_b",
+         "fl_h2_2"
+        ],
+        "reputation": 25,
+        "note": "배삼돌이 제 털가죽을 내놓았다. 함서방은 송아지 값을 되찾았다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TOWN_HOERYEONG",
+      "cast": [
+       "hero",
+       "npc:merchant:개시 통사 배삼돌"
+      ],
+      "lines": [
+       {
+        "who": "npc:merchant:개시 통사 배삼돌",
+        "role_type": "npc",
+        "text": "나도 양쪽 눈치 보며 사는 놈이오. 내가 없으면 말은 누가 옮기갔소.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "통사는 패를 흔들며 다음 장에도 나타났다."
+   },
+   "codex": "회령의 개시는 두 나라 사람이 관의 살핌 아래 물건을 바꾸던 장이었다.",
+   "reward": {
+    "item": "eq_her_n412",
+    "knowledge_xp": {
+     "sang": 20
+    }
+   }
+  },
+  {
+   "id": "ev_her_142",
+   "name": "검은 오지그릇의 셈",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_16",
+    "req_flag": "fl_h2_2"
+   },
+   "stages": [
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "talk",
+     "who": "npc:elder:오지 가마 옹기장 염 영감",
+     "text": "옹기장 염 영감이 개시에 내놓을 그릇 값을 걱정한다.",
+     "scene_desc": "두만강 바람 속의 가마. 검은 유약 그릇이 볏짚 위에 늘어섰다.",
+     "dialogue": {
+      "bg": "ND_16_TOWN_HOERYEONG",
+      "cast": [
+       "hero",
+       "npc:elder:오지 가마 옹기장 염 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:오지 가마 옹기장 염 영감",
+        "role_type": "npc",
+        "text": "통사가 끌려간 뒤로 내 그릇을 뭐라 옮겨 줄 사람이 없어. 손가락으로는 ‘안 샌다’ 를 못 하디.",
+        "emotion": "sad",
+        "req": {
+         "flag": "fl_h2_a"
+        },
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:elder:오지 가마 옹기장 염 영감",
+        "role_type": "npc",
+        "text": "그 통사 놈이 빚 갚는다고 내 그릇 자랑을 두 배로 하디. 두 배는 또 거짓말 아이가.",
+        "emotion": "humorous",
+        "req": {
+         "flag": "fl_h2_b"
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그릇이 제 말을 하게 하면 됩니다. 물을 부어 보이지요.",
+        "emotion": "determined",
+        "hero_variants": {
+         "merchant": "그릇이 제 말을 하게 하면 됩니다. 물을 부어 보이지요.",
+         "eosa": "그릇이 제 말을 하게 하면 됩니다. 물을 부어 보이지요.",
+         "dosa": "그릇이 제 말을 하게 하면 됩니다. 물을 부어 보이지요."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "battle",
+     "who": "enemy:en_boar_herd",
+     "text": "가마터를 들이받는 멧돼지 떼를 쫓는다.",
+     "scene_desc": "식지 않은 가마 곁으로 멧돼지들이 몸을 비비러 온다.",
+     "waves": [
+      [
+       "en_boar_herd"
+      ],
+      [
+       "en_boar_herd",
+       "en_wolf"
+      ]
+     ],
+     "battle_dialogue": {
+      "intro_banter": [
+       {
+        "who": "npc:elder:오지 가마 옹기장 염 영감",
+        "role_type": "npc",
+        "text": "저놈들이 가마에 등 긁으러 왔소! 그릇 깨면 저녁은 저놈들이오!",
+        "emotion": "angry"
+       }
+      ],
+      "victory": [
+       {
+        "who": "npc:elder:오지 가마 옹기장 염 영감",
+        "role_type": "npc",
+        "text": "살았다. 그릇 셋 깨지고 고기 두 관 생겼으니 밑지진 않았디.",
+        "emotion": "humorous"
+       }
+      ],
+      "defeat": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "그릇 사이에서는 몸을 못 놀려. 다시 가자.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "그릇 사이에서는 몸을 못 놀려. 다시 가자.",
+         "eosa": "그릇 사이에서는 몸을 못 놀려. 다시 가자.",
+         "dosa": "그릇 사이에서는 몸을 못 놀려. 다시 가자."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "deliver",
+     "who": "npc:elder:오지 가마 옹기장 염 영감",
+     "text": "마지막 불을 땔 참숯을 보탠다.",
+     "scene_desc": "가마 입이 붉게 벌어진다.",
+     "item": "mat_charcoal",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯 여기 있습니다. 불길이 죽기 전에요.",
+        "emotion": "serious",
+        "hero_variants": {
+         "merchant": "숯 여기 있습니다. 불길이 죽기 전에요.",
+         "eosa": "숯 여기 있습니다. 불길이 죽기 전에요.",
+         "dosa": "숯 여기 있습니다. 불길이 죽기 전에요."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:elder:오지 가마 옹기장 염 영감",
+        "role_type": "npc",
+        "text": "이 불이면 한겨울 얼음에도 안 터지는 놈이 나오디.",
+        "emotion": "warm"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_16_TOWN_HOERYEONG",
+     "action": "choice",
+     "who": "npc:elder:오지 가마 옹기장 염 영감",
+     "text": "그릇을 개시에 내는 방법을 정한다.",
+     "scene_desc": "갓 꺼낸 그릇에서 김이 오른다.",
+     "choices": [
+      {
+       "id": "gong_mark",
+       "text": "〔공 지식 2〕 그릇 바닥에 가마 표와 크기를 새겨, 말이 없어도 값이 서게 한다",
+       "effects": {
+        "flag": [
+         "fl_h2_mark",
+         "fl_h2_3"
+        ],
+        "reputation": 30,
+        "note": "표 찍힌 그릇은 묻지 않고도 팔렸다. 영감이 귀한 흙덩이 대신 옻을 건넸다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "gong": 45
+        },
+        "give": {
+         "mat_lacquer": 2
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "gong": 2
+          }
+         },
+         {
+          "kin": [
+           "gong"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "value_silri",
+       "text": "〔실리 성향 2〕 물 담은 그릇을 하룻밤 바깥에 두어 안 터지는 것을 보인 뒤 값을 부르게 한다",
+       "effects": {
+        "flag": [
+         "fl_h2_ice",
+         "fl_h2_3"
+        ],
+        "reputation": 35,
+        "note": "아침까지 멀쩡한 그릇 앞에 줄이 섰다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "mat_brass": 1
+        }
+       },
+       "req": {
+        "value": {
+         "silri": 2
+        }
+       }
+      },
+      {
+       "id": "direct",
+       "text": "농부와 옹기장이 함께 좌판을 열어 서로 셈을 봐 주게 한다",
+       "effects": {
+        "flag": [
+         "fl_h2_together",
+         "fl_h2_3"
+        ],
+        "reputation": 25,
+        "note": "함서방이 셈을, 영감이 그릇을 맡았다. 첫날부터 거스름돈으로 다퉜다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "food_bean": 2
+        }
+       }
+      },
+      {
+       "id": "plain",
+       "text": "손가락 셈이라도 제 손으로 하라고 이르고 떠난다",
+       "effects": {
+        "flag": [
+         "fl_h2_3"
+        ],
+        "reputation": 20,
+        "note": "영감은 열 손가락에 발가락까지 동원했다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_16_TOWN_HOERYEONG",
+      "cast": [
+       "hero",
+       "npc:elder:오지 가마 옹기장 염 영감"
+      ],
+      "lines": [
+       {
+        "who": "npc:elder:오지 가마 옹기장 염 영감",
+        "role_type": "npc",
+        "text": "그릇은 식었는데 값은 아직 안 정했디. 어디다 어찌 내놓으까?",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "그릇은 헐값에 넘어갔고 가마는 일찍 식었다."
+   },
+   "codex": "회령의 오지그릇은 두꺼운 흙에 검은 유약을 입힌 함경도의 생활 그릇이다.",
+   "reward": {
+    "item": "spr_her_142",
+    "knowledge_xp": {
+     "gong": 25,
+     "sang": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

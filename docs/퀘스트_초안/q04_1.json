@@ -1,0 +1,322 @@
+{
+ "events": [
+  {
+   "id": "ev_her_025",
+   "name": "사라진 제향",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_01",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_01_TOWN_GYODONG",
+     "action": "talk",
+     "who": "npc:scholar:제관으로 온 오 정랑",
+     "text": "교동 나루에서 제천에 쓸 향이 없어졌다며 발을 구르는 제관을 만난다.",
+     "scene_desc": "관복 보따리를 안은 사내가 나룻배 앞에서 서성인다.",
+     "dialogue": {
+      "bg": "ND_01_TOWN_GYODONG",
+      "cast": [
+       "hero",
+       "npc:scholar:제관으로 온 오 정랑"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:제관으로 온 오 정랑",
+        "role_type": "npc",
+        "text": "나라의 제사요. 향은 전등사에서 대 오던 것인데 올해는 빈 함만 왔소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함을 누가 마지막으로 열었습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "향은 무엇으로 값을 치러 왔습니까?",
+         "eosa": "제삿날까지 며칠입니까?",
+         "dosa": "냄새로 찾을 수 있다면 좋겠구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:scholar:제관으로 온 오 정랑",
+        "role_type": "npc",
+        "text": "닷새요. 못 올리면 내 벼슬은 연기가 되오.",
+        "emotion": "sad",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TEMPLE_JEONDEUNGSA",
+     "action": "talk",
+     "who": "npc:monk:전등사 향 맡은 현묵",
+     "text": "전등사에서 향 맡은 승려를 만난다.",
+     "scene_desc": "정족산성 안 절 마당. 승려가 말라 가는 향나무 앞에 섰다.",
+     "dialogue": {
+      "bg": "ND_01_TEMPLE_JEONDEUNGSA",
+      "cast": [
+       "hero",
+       "npc:monk:전등사 향 맡은 현묵"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:전등사 향 맡은 현묵",
+        "role_type": "npc",
+        "text": "향은 훔쳐 간 이가 없소. 올해는 깎지 않았소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:전등사 향 맡은 현묵",
+        "role_type": "npc",
+        "text": "지난겨울 나무가 얼어 속이 상했소. 더 깎으면 죽소.",
+        "emotion": "sad",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "왜 미리 알리지 않으셨습니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "죽은 나무에서는 내년 향도 없겠군요.",
+         "eosa": "사정을 문서로 남겼습니까?",
+         "dosa": "나무도 병가를 낼 수 있어야지요."
+        },
+        "line_id": "ln_03"
+       },
+       {
+        "who": "npc:monk:전등사 향 맡은 현묵",
+        "role_type": "npc",
+        "text": "글을 올렸소. 어느 책상에서 자는 게지.",
+        "emotion": "neutral",
+        "line_id": "ln_04"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TEMPLE_JEONDEUNGSA",
+     "action": "deliver",
+     "who": "npc:monk:전등사 향 맡은 현묵",
+     "text": "언 나무의 밑동을 감쌀 무명을 마련한다.",
+     "scene_desc": "밤에 서리가 온다.",
+     "item": "mat_cotton",
+     "qty": 3,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "무명을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "나무 옷값으로 샀습니다.",
+         "eosa": "함께 감겠소.",
+         "dosa": "나무에게 솜옷을 지어 주게 되었구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:전등사 향 맡은 현묵",
+        "role_type": "npc",
+        "text": "나무가 고맙다 할 것이오.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_TEMPLE_JEONDEUNGSA",
+      "cast": [
+       "hero",
+       "npc:monk:전등사 향 맡은 현묵"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:전등사 향 맡은 현묵",
+        "role_type": "npc",
+        "text": "향보다 나무가 먼저요. 무명 석 필로 밑동을 감아 주시오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TEMPLE_JEONDEUNGSA",
+     "action": "minigame",
+     "who": "npc:monk:전등사 향 맡은 현묵",
+     "text": "지난해 남은 향 부스러기를 골라 불을 다스려 다시 빚는다.",
+     "scene_desc": "법당 뒤 작은 화로에 숯이 붉다.",
+     "minigame": "mg_herbal_fire",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "불을 낮게 지키겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "한 줌도 태워 버리면 안 되지요.",
+         "eosa": "정성을 다하겠소.",
+         "dosa": "향 앞에서는 재채기도 못 하겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "해 질 녘, 손가락 마디만 한 향 일곱 개가 굳는다. 모자라지만, 지난해의 나무가 남긴 것이다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:monk:전등사 향 맡은 현묵",
+        "role_type": "npc",
+        "text": "탔소. 다시 합시다.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_01_TEMPLE_JEONDEUNGSA",
+      "cast": [
+       "hero",
+       "npc:monk:전등사 향 맡은 현묵"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:전등사 향 맡은 현묵",
+        "role_type": "npc",
+        "text": "센 불에는 향이 아니라 연기만 남소.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_01_TEMPLE_JEONDEUNGSA",
+     "action": "choice",
+     "who": "npc:scholar:제관으로 온 오 정랑",
+     "text": "모자란 향을 어떻게 할지 정한다.",
+     "scene_desc": "제관이 향을 세어 보고 또 센다.",
+     "choices": [
+      {
+       "id": "honest",
+       "text": "일곱 개와 함께 나무의 사정을 그대로 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q04_1",
+         "fl_q04_truth"
+        ],
+        "reputation": 45,
+        "note": "제관은 한숨을 쉬고 붓을 들었다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "buy",
+       "text": "모자란 만큼을 포구의 향 장사에게서 내 돈으로 사 보탠다",
+       "effects": {
+        "flag": [
+         "fl_q04_1",
+         "fl_q04_bought"
+        ],
+        "reputation": 40,
+        "note": "바다 건너온 향은 냄새가 달랐다. 수는 맞았다.",
+        "value": {
+         "silri": 1
+        }
+       }
+      },
+      {
+       "id": "ye",
+       "text": "〔예 지식 3〕 정성이 수보다 먼저라는 옛 예의 뜻을 들어 일곱 개로 올릴 길을 연다",
+       "effects": {
+        "flag": [
+         "fl_q04_1",
+         "fl_q04_seven"
+        ],
+        "reputation": 60,
+        "note": "제관은 옛 글을 받아 적으며 얼굴빛이 돌아왔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "ye": 50
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "ye": 3
+          }
+         },
+         {
+          "kin": [
+           "ye"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_01_TEMPLE_JEONDEUNGSA",
+      "cast": [
+       "hero",
+       "npc:scholar:제관으로 온 오 정랑",
+       "npc:monk:전등사 향 맡은 현묵"
+      ],
+      "lines": [
+       {
+        "who": "npc:scholar:제관으로 온 오 정랑",
+        "role_type": "npc",
+        "text": "정한 수는 서른이오. 일곱으로는…",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:전등사 향 맡은 현묵",
+        "role_type": "npc",
+        "text": "하늘이 개수를 세시겠소?",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "빈 함이 제상에 올랐고 제관은 파직되었다."
+   },
+   "codex": "전등사는 강화 정족산성 안에 자리한 오래된 절이다.",
+   "reward": {
+    "item": "rec_her_025",
+    "knowledge_xp": {
+     "bul": 20,
+     "ye": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

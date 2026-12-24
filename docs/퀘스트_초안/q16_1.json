@@ -1,0 +1,330 @@
+{
+ "events": [
+  {
+   "id": "ev_her_036",
+   "name": "못 백 개의 살림",
+   "lore": "창작",
+   "type": "event",
+   "tier": 3,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_03",
+    "rank_min": 2
+   },
+   "stages": [
+    {
+     "node": "ND_03_TOWN_INJE",
+     "action": "talk",
+     "who": "npc:porter:짐꾼 함 서방",
+     "text": "인제에서 큰물에 절 살림이 떠내려갔다는 짐꾼을 만난다.",
+     "scene_desc": "흙탕이 빠진 길가에서 사내가 찌그러진 놋대야를 지고 온다.",
+     "dialogue": {
+      "bg": "ND_03_TOWN_INJE",
+      "cast": [
+       "hero",
+       "npc:porter:짐꾼 함 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:porter:짐꾼 함 서방",
+        "role_type": "npc",
+        "text": "어젯밤 물에 절 곳간이 통째로 갔드래. 이건 십 리 아래서 주웠소.",
+        "emotion": "surprised",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "스님들은 무사합니까?",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "건진 것과 잃은 것부터 적어야겠군요.",
+         "eosa": "주운 물건은 임자에게 돌아가야 하오.",
+         "dosa": "대야가 먼저 하산했구려."
+        },
+        "line_id": "ln_02"
+       },
+       {
+        "who": "npc:porter:짐꾼 함 서방",
+        "role_type": "npc",
+        "text": "사람은 살았소. 헌데 동네엔 벌써 ‘물에 뜬 건 임자 없다’는 말이 도오.",
+        "emotion": "serious",
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_BAEKDAMSA",
+     "action": "talk",
+     "who": "npc:monk:백담사 공양주 설운 스님",
+     "text": "계곡 깊은 절에서 공양주를 만난다.",
+     "scene_desc": "못마다 진흙이 찼다. 스님이 맨발로 솥을 닦는다.",
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_BAEKDAMSA",
+      "cast": [
+       "hero",
+       "npc:monk:백담사 공양주 설운 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백담사 공양주 설운 스님",
+        "role_type": "npc",
+        "text": "이 골에 못이 백이라 백담이라 한다오. 백 번째 못까지 다 뒤져야 하나.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:monk:백담사 공양주 설운 스님",
+        "role_type": "npc",
+        "text": "쌀은 잊었소. 헌데 시주 적은 책이 갔소. 누가 무얼 냈는지 모르면 갚을 수가 없지.",
+        "emotion": "serious",
+        "line_id": "ln_02"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "물길 따라 못을 차례로 살피겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "책이 없으면 사람에게 물어 다시 지으면 됩니다.",
+         "eosa": "흩어진 물건을 모으는 데 고을의 도움을 청하시오.",
+         "dosa": "스님 발이 먼저 떠내려가겠소."
+        },
+        "line_id": "ln_03"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_BAEKDAMSA",
+     "action": "minigame",
+     "who": "npc:porter:짐꾼 함 서방",
+     "text": "못 바닥에 가라앉은 절 살림을 건져 올린다.",
+     "scene_desc": "차가운 물 속에 그릇 테두리가 어른거린다.",
+     "minigame": "mg_salvage",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "하나씩 건지겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "성한 것부터 올립시다.",
+         "eosa": "조심해서 살피겠소.",
+         "dosa": "물고기가 시주받은 줄 알겠소."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "종 방망이, 바리때 열둘, 젖어 뭉친 책 한 권. 책장을 하나씩 떼어 너럭바위에 널자 이름들이 볕에 돌아온다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:porter:짐꾼 함 서방",
+        "role_type": "npc",
+        "text": "물살에 놓쳤소. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_BAEKDAMSA",
+      "cast": [
+       "hero",
+       "npc:porter:짐꾼 함 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:porter:짐꾼 함 서방",
+        "role_type": "npc",
+        "text": "바위 밑에 소용돌이가 있소. 발을 넓게 디디시오.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_BAEKDAMSA",
+     "action": "deliver",
+     "who": "npc:monk:백담사 공양주 설운 스님",
+     "text": "젖은 책장과 살림을 말릴 숯을 마련한다.",
+     "scene_desc": "아궁이가 흙에 메워져 불씨가 없다.",
+     "item": "mat_charcoal",
+     "qty": 4,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "숯을 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "마른 것으로 골랐습니다.",
+         "eosa": "어서 말리시오.",
+         "dosa": "이름들이 따뜻해하겠구려."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:monk:백담사 공양주 설운 스님",
+        "role_type": "npc",
+        "text": "불이 도니 절 같구먼.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_BAEKDAMSA",
+      "cast": [
+       "hero",
+       "npc:monk:백담사 공양주 설운 스님"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백담사 공양주 설운 스님",
+        "role_type": "npc",
+        "text": "볕만으론 곰팡이가 앉아. 숯 넉 덩이만 있으면.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_03_TEMPLE_BAEKDAMSA",
+     "action": "choice",
+     "who": "npc:monk:백담사 공양주 설운 스님",
+     "text": "동네로 흘러간 살림을 어찌 거둘지 정한다.",
+     "scene_desc": "건너편 마을 아낙이 절 놋대접에 나물을 담고 가다 멈춰 선다.",
+     "choices": [
+      {
+       "id": "ask",
+       "text": "주운 것은 가져오게 청하되 지붕 일을 절이 함께 거든다",
+       "effects": {
+        "flag": [
+         "fl_q16_1",
+         "fl_q16_trade"
+        ],
+        "reputation": 60,
+        "note": "대접 일곱 개가 돌아오고 승려 셋이 지붕에 올라갔다.",
+        "value": {
+         "jabi": 1
+        }
+       }
+      },
+      {
+       "id": "list",
+       "text": "물건 목록을 마을에 내걸어 임자 있는 것임을 알린다",
+       "effects": {
+        "flag": [
+         "fl_q16_1",
+         "fl_q16_list"
+        ],
+        "reputation": 60,
+        "note": "밤사이 절 마루에 말없이 놓고 간 것들이 쌓였다.",
+        "value": {
+         "wonchik": 1
+        }
+       }
+      },
+      {
+       "id": "give",
+       "text": "살림살이는 물난리 난 집에 주고 책과 법구만 돌려받는다",
+       "effects": {
+        "flag": [
+         "fl_q16_1",
+         "fl_q16_give"
+        ],
+        "reputation": 60,
+        "note": "공양주는 솥 하나만 붙들고 나머지는 손을 저었다.",
+        "value": {
+         "jayu": 1
+        }
+       }
+      },
+      {
+       "id": "bul",
+       "text": "〔불 지식 3〕 절의 물건은 여럿의 것이라는 뜻을 마을 사람에게 풀어 준다",
+       "effects": {
+        "flag": [
+         "fl_q16_1",
+         "fl_q16_common"
+        ],
+        "reputation": 80,
+        "note": "‘그럼 내 것이기도 하네’ 하던 이가 대접을 닦아서 가져왔다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "bul": 60
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "bul": 3
+          }
+         },
+         {
+          "kin": [
+           "bul"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_03_TEMPLE_BAEKDAMSA",
+      "cast": [
+       "hero",
+       "npc:monk:백담사 공양주 설운 스님",
+       "npc:porter:짐꾼 함 서방"
+      ],
+      "lines": [
+       {
+        "who": "npc:monk:백담사 공양주 설운 스님",
+        "role_type": "npc",
+        "text": "저 댁도 지붕이 날아갔소. 대접을 내놓으라 하기가.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:porter:짐꾼 함 서방",
+        "role_type": "npc",
+        "text": "주운 놈이 임자라던데.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "살림은 흩어졌고 시주 책은 진흙 속에 묻혔다."
+   },
+   "codex": "내설악의 백담사는 여러 번 자리를 옮기고 다시 지은 절로, 못 백 개에서 이름이 왔다는 이야기가 전한다.",
+   "reward": {
+    "item": "rec_her_036",
+    "knowledge_xp": {
+     "bul": 30,
+     "sang": 15
+    }
+   }
+  }
+ ],
+ "notes": []
+}

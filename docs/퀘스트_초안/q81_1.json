@@ -1,0 +1,315 @@
+{
+ "events": [
+  {
+   "id": "ev_her_n290",
+   "name": "명사십리의 새벽 별",
+   "lore": "창작",
+   "type": "event",
+   "tier": 2,
+   "route_free": true,
+   "trigger": {
+    "region": "MAP_15",
+    "rank_min": 1
+   },
+   "stages": [
+    {
+     "node": "ND_15_TOWN_MUNCHEON",
+     "action": "talk",
+     "who": "npc:fisher:뱃사람 덕팔",
+     "text": "문천 장에서 그물 추를 사는 뱃사람을 만난다.",
+     "scene_desc": "사내가 추를 손바닥에 올려 무게를 본다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_MUNCHEON",
+      "cast": [
+       "hero",
+       "npc:fisher:뱃사람 덕팔"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:뱃사람 덕팔",
+        "role_type": "npc",
+        "text": "아우 배가 사흘째 안 돌아옴메. 해신비 앞에 가서 빌자고 할마이가 그럽데.",
+        "emotion": "sad",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "함께 가겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "배 찾는 삯이라도 보태지요.",
+         "eosa": "비는 것과 찾는 것을 함께 해야 하오.",
+         "dosa": "바다가 귀를 열기를."
+        },
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_DEOKWON",
+     "action": "talk",
+     "who": "npc:shaman:덕원 당골 할마이",
+     "text": "덕원 명사십리 해신비 앞에서 당골 할마이를 만난다.",
+     "scene_desc": "흰 모래 끝에 비 하나가 바다를 보고 섰다.",
+     "dialogue": {
+      "bg": "ND_15_TOWN_DEOKWON",
+      "cast": [
+       "hero",
+       "npc:shaman:덕원 당골 할마이"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:덕원 당골 할마이",
+        "role_type": "npc",
+        "text": "바다 임자께 뱃길 열어 달라 세운 비요. 빌되 눈은 뜨고 빌어야 함메.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       },
+       {
+        "who": "npc:shaman:덕원 당골 할마이",
+        "role_type": "npc",
+        "text": "새벽 별을 보고 돌아올 방향을 짚어 보오.",
+        "emotion": "neutral",
+        "line_id": "ln_02"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_DEOKWON",
+     "action": "deliver",
+     "who": "npc:fisher:뱃사람 덕팔",
+     "text": "밤새 모래밭에 켤 홰를 마련한다.",
+     "scene_desc": "배가 보고 올 불이 필요하다.",
+     "item": "item_torch",
+     "qty": 5,
+     "deliver_dialogue": {
+      "on_hand_over": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "홰를 가져왔습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "오래 타는 것으로 샀소.",
+         "eosa": "불을 끊지 맙시다.",
+         "dosa": "모래밭에 길을 놓습니다."
+        }
+       }
+      ],
+      "on_complete": [
+       {
+        "who": "npc:shaman:덕원 당골 할마이",
+        "role_type": "npc",
+        "text": "불이 곱다.",
+        "emotion": "warm"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TOWN_DEOKWON",
+      "cast": [
+       "hero",
+       "npc:fisher:뱃사람 덕팔"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:뱃사람 덕팔",
+        "role_type": "npc",
+        "text": "홰 다섯 자루.",
+        "emotion": "neutral",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_DEOKWON",
+     "action": "minigame",
+     "who": "npc:shaman:덕원 당골 할마이",
+     "text": "새벽 별을 짚어 배가 돌아올 방위를 가늠한다.",
+     "scene_desc": "북두가 바다 위로 기운다.",
+     "minigame": "mg_chilseong",
+     "minigame_dialogue": {
+      "before": [
+       {
+        "who": "hero",
+        "role_type": "hero",
+        "text": "짚어 보겠습니다.",
+        "emotion": "neutral",
+        "hero_variants": {
+         "merchant": "별 하나도 빼지 않겠소.",
+         "eosa": "보이는 대로 말하겠소.",
+         "dosa": "칠성님, 귀띔 좀 주시오."
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "who": "narration",
+        "role_type": "narration",
+        "text": "자루 끝이 남쪽을 가리킨다. 덕팔이 거룻배를 내고, 반나절 뒤 키가 부러진 아우의 배를 끌고 온다.",
+        "emotion": "neutral"
+       }
+      ],
+      "on_fail": [
+       {
+        "who": "npc:shaman:덕원 당골 할마이",
+        "role_type": "npc",
+        "text": "구름이 가렸다. 다시.",
+        "emotion": "neutral"
+       }
+      ]
+     },
+     "dialogue": {
+      "bg": "ND_15_TOWN_DEOKWON",
+      "cast": [
+       "hero",
+       "npc:shaman:덕원 당골 할마이"
+      ],
+      "lines": [
+       {
+        "who": "npc:shaman:덕원 당골 할마이",
+        "role_type": "npc",
+        "text": "자루 끝을 따라가 보라.",
+        "emotion": "serious",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    },
+    {
+     "node": "ND_15_TOWN_DEOKWON",
+     "action": "choice",
+     "who": "npc:fisher:뱃사람 덕팔",
+     "text": "돌아온 아우와 함께 해신비 앞에서 할 일을 정한다.",
+     "scene_desc": "아우가 젖은 채 비 앞에 주저앉는다.",
+     "choices": [
+      {
+       "id": "thank",
+       "text": "당골과 함께 고마움의 상을 올리게 한다",
+       "effects": {
+        "flag": [
+         "fl_q81_1",
+         "fl_q81_rite"
+        ],
+        "reputation": 65,
+        "note": "아우가 절을 하다 졸았다. 할마이가 깨우지 않았다.",
+        "value": {
+         "jabi": 1
+        },
+        "give": {
+         "gift_incense_pouch": 1
+        }
+       }
+      },
+      {
+       "id": "fix",
+       "text": "키를 고쳐 주는 것이 먼저라 하여 나무를 함께 깎는다",
+       "effects": {
+        "flag": [
+         "fl_q81_1",
+         "fl_q81_rudder"
+        ],
+        "reputation": 65,
+        "note": "새 키를 달고 첫 고기는 비 앞에 놓았다.",
+        "value": {
+         "silri": 1
+        },
+        "give": {
+         "food_geonryang": 3
+        }
+       }
+      },
+      {
+       "id": "rule",
+       "text": "배마다 불씨와 여벌 노를 싣기로 포구에서 약조한다",
+       "effects": {
+        "flag": [
+         "fl_q81_1",
+         "fl_q81_pact"
+        ],
+        "reputation": 60,
+        "note": "여벌 노가 모자라 한 집이 빌렸다. 약조는 지켜졌다.",
+        "value": {
+         "wonchik": 1
+        },
+        "give": {
+         "gift_oiled_umbrella": 1
+        }
+       }
+      },
+      {
+       "id": "seon",
+       "text": "〔선 지식 2〕 물때와 별자리를 맞춰 돌아올 때를 적는 법을 할마이에게 배워 전한다",
+       "effects": {
+        "flag": [
+         "fl_q81_1",
+         "fl_q81_chart"
+        ],
+        "reputation": 90,
+        "note": "할마이의 말이 처음으로 종이에 올랐다. 할마이가 거꾸로 들고 한참 보았다.",
+        "value": {
+         "tamgu": 1
+        },
+        "knowledge_xp": {
+         "seon": 60
+        },
+        "give": {
+         "gift_arirang_flute": 1
+        }
+       },
+       "req": {
+        "any": [
+         {
+          "knowledge": {
+           "seon": 2
+          }
+         },
+         {
+          "kin": [
+           "seon"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "dialogue": {
+      "bg": "ND_15_TOWN_DEOKWON",
+      "cast": [
+       "hero",
+       "npc:fisher:뱃사람 덕팔"
+      ],
+      "lines": [
+       {
+        "who": "npc:fisher:뱃사람 덕팔",
+        "role_type": "npc",
+        "text": "빌어서 온 건지 저어서 온 건지.",
+        "emotion": "warm",
+        "line_id": "ln_01"
+       }
+      ]
+     }
+    }
+   ],
+   "deadline_days": 30,
+   "fail_safe": {
+    "mode": "time_decay",
+    "low_reward": true,
+    "text": "배는 끝내 제 힘으로도 돌아오지 못했다."
+   },
+   "codex": "덕원 명사십리에는 바다의 신에게 뱃길을 빌던 비가 전한다.",
+   "reward": {
+    "item": "rec_her_n290",
+    "knowledge_xp": {
+     "seon": 25,
+     "nong": 10
+    }
+   }
+  }
+ ],
+ "notes": []
+}
