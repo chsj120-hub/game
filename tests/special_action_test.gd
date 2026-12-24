@@ -79,10 +79,11 @@ func _run() -> void:
 	await _items()
 	await _boss()
 	await _minigame()
+	await _minigame_flow()
 	_flee()
 	_lore()
 	_shop_and_save()
-	check(_finished == 10, "열 항목이 모두 끝까지 돌았다 (%d)" % _finished)
+	check(_finished == 11, "열한 항목이 모두 끝까지 돌았다 (%d)" % _finished)
 	print("[SPECIAL] ", "실패 있음" if fail else "모두 통과")
 	quit(1 if fail else 0)
 
@@ -240,6 +241,57 @@ func _minigame() -> void:
 	_finished += 1
 
 
+func _open_minigame() -> Control:
+	for ch in bt.get_children():
+		if ch.has_signal("finished") and "time_left" in ch and not ch.is_queued_for_deletion():
+			return ch
+	return null
+
+
+## 문답·장단 단추를 누르면 미니게임이 실제로 열리고, 끝나면 결과가 그 적에게만 걸린 채 명령 창으로 돌아온다
+func _minigame_flow() -> void:
+	var MB = load("res://scripts/minigames/MinigameBase.gd")
+	var ids := {}
+	for e in db.table("12_enemies.json", "enemies"):
+		for g in SP.methods(String(e["id"])):
+			if String(g.get("minigame", "rhythm")) != "rhythm":
+				ids[g["minigame"]] = true
+	for mid in ids:
+		var made = MB.create_from_catalog(mid)
+		check(made != null, "미니게임 %s 이(가) 만들어진다" % mid)
+		if made:
+			made.free()
+	for row in [["en_ghost", "purify", true], ["en_dokkaebi", "riddle", false], ["en_cultist", "debate", true]]:
+		_new()
+		gs.rank = 5
+		var g := _g(row[0], row[1])
+		SP.learn(row[0], g)
+		await _fight([[row[0], row[0]]], {}, {"enemy_scale": 0.2})
+		var foe = bt.engine.enemies[0]
+		BS.use(bt, foe, g)
+		await process_frame
+		var mg := _open_minigame()
+		check(mg != null and foe.is_alive() and bt.current.ap == 5, "%s: 단추를 누르면 미니게임이 열리고 아직 아무것도 들지 않는다" % row[1])
+		if mg == null:
+			continue
+		var ev := InputEventMouseButton.new()  # 미니게임 밑의 적을 눌러도 명령 창이 다시 열리지 않는다
+		ev.button_index = MOUSE_BUTTON_LEFT
+		ev.pressed = true
+		ev.position = bt._slot_rect(bt.engine.enemies[1]).get_center()
+		root.push_input(ev, true)
+		await process_frame
+		check(_texts() == "" and bt.selected_target != bt.engine.enemies[1], "%s: 하는 동안에는 뒤의 적이 눌리지 않는다" % row[1])
+		mg._end(row[2])
+		for i in 200:
+			if _open_minigame() == null:
+				break
+			await process_frame
+		await process_frame
+		check(foe.is_alive() != row[2] and bt.engine.enemies[1].is_alive() and "특수 행동" in _texts(), "%s: %s 뒤 명령 창으로 돌아온다" % [row[1], "성공" if row[2] else "실패"])
+		await _end()
+	_finished += 1
+
+
 func _flee() -> void:
 	_new()
 	for row in [["road", "", 60, 5.0], ["mountain", "", 120, 10.0], ["mountain", "pass_x", 0, 0.0]]:
@@ -312,6 +364,15 @@ func _shop_and_save() -> void:
 			if not TR.shop_list().any(func(e): return e["id"] == "food_buckwheat"):
 				miss.append(n["id"])
 	check(miss.is_empty(), "도회 장터마다 메밀을 판다 %s" % str(miss))
+	var towns := 0
+	var has := 0
+	for n in db.nodes():
+		if "market5" in n.get("facilities", []):
+			gs.current_node = String(n["id"])
+			gs.current_region = String(db.region_of_node(gs.current_node))
+			towns += 1
+			has += 1 if TR.shop_list().any(func(e): return e["id"] == "food_buckwheat") else 0
+	check(has > 0, "5일장은 고을마다 달라 일부에서만 메밀을 판다 (%d/%d)" % [has, towns])
 	var raw := FileAccess.get_file_as_string("res://data/19_classes_knowledge.json") + FileAccess.get_file_as_string("res://data/13_companions.json")
 	check(not ("설득 성공률" in raw) and "설득 피로" in raw, "설득 설명이 실제 규칙(피로·신분)과 같다")
 	_finished += 1

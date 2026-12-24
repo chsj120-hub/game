@@ -180,6 +180,7 @@ static func open_bag(host, e: Combatant) -> void:
 	if clue != "":
 		_hint(host, "실마리: " + clue)
 	var ids := bag_items(host)
+	host._add_btn("← 뒤로", open.bind(host), Vector2(286, 50))  # 물건이 많으면 목록이 길어지므로 맨 앞에 둔다
 	for id in ids:
 		var no := SpecialSystem.refused(e.id, id)
 		var b: Button = host._add_btn("%s ×%d%s" % [GameState.item_display_name(id), int(host.engine.items[id]), " · 안 통함" if no else ""], offer_item.bind(host, e, id), Vector2(286, 50), 19)
@@ -187,7 +188,6 @@ static func open_bag(host, e: Combatant) -> void:
 		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	if ids.is_empty():
 		host.info_label.text = "내밀 만한 재료·음식·약초·교역품이 배낭에 없습니다"
-	host._add_btn("← 뒤로", open.bind(host), Vector2(286, 50))
 
 
 static func bag_items(host) -> Array:
