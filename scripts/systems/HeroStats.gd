@@ -15,6 +15,9 @@ static func hero_combat_stats() -> Dictionary:
 		"aff": String(c.get("affinity", "none")), "skills": [GameState.hero_basic_skill()],
 		"crit": float(DataDB.overview.get("battle", {}).get("crit", {}).get("base_rate", 0.05)), "def_ignore": 0.0, "flat_red": 0.0,
 		"damage_vs": GameState.class_passive().get("damage_vs", {}).duplicate(), "affinity_bonus": {}}
+	var perk := NewGamePlusSystem.perk_values("stats")  # 다회차 특전 [백전의 몸](체력은 hp_max 에서)
+	s["atk"] += float(perk.get("atk", 0.0))
+	s["def"] += float(perk.get("def", 0.0))
 	var max_slots := GameState.active_skill_slots()
 	var gear_act := GameState.gear_skill_ids("active")
 	for sid in GameState.equipped_active_skills:

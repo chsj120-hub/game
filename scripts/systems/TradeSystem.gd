@@ -59,14 +59,55 @@ static func buy_price(id: String) -> int:
 		var m := float(_t().get("buy_at_origin", 0.72)) if String(r.get("region", "")) == reg else float(_t().get("buy_elsewhere", 1.1))
 		m *= MarketEventSystem.price_mult(id, reg, true)
 		return maxi(1, int(round(float(r["base_price"]) * m * _sang_buy())))
-	var p := 0
+	return maxi(1, int(round(base_value(id) * _fine_mult(id, r) * _sang_buy())))
+
+
+## 기본값(할인·되팔기 비율을 빼기 전): price > acquire.price > 등급 공식
+static func base_value(id: String) -> int:
+	var r := DataDB.get_row(id)
 	if r.has("price") and typeof(r["price"]) != TYPE_STRING:
-		p = int(r["price"])
-	elif r.get("acquire", {}).has("price"):
-		p = int(r["acquire"]["price"])
-	else:
-		p = Balance.price_formula(_price_cat(r), int(r.get("tier", 1)))
-	return maxi(1, int(round(p * _sang_buy())))
+		return int(r["price"])
+	if r.get("acquire", {}).has("price"):
+		return int(r["acquire"]["price"])
+	return Balance.price_formula(_price_cat(r), int(r.get("tier", 1)))
+
+
+## 3등급 이상 약재·재료는 살 때만 웃돈이 붙는다(economy.fine_buy_mult). 되파는 값은 그대로
+static func _fine_mult(id: String, r: Dictionary) -> float:
+	if not (DataDB.sheet_of(id) in ["10_herbs.json:herbs", "05_materials.json:materials"]):
+		return 1.0
+	return float(DataDB.overview.get("economy", {}).get("fine_buy_mult", {}).get(str(int(r.get("tier", 1))), 1.0))
+
+
+## 만들 수 있는 장비(단조·모작)의 재료값. 살 수 있는 가장 싼 재료 기준. 제작법이 없는 물건은 -1
+static func craft_cost(id: String) -> int:
+	var r := DataDB.get_row(id)
+	var mats: Array = []
+	match DataDB.sheet_of(id):
+		"16_mojak_gear.json:mojak":
+			mats = r.get("materials", [])
+		"02_equipment.json:items":
+			mats = r["craft"].get("materials", []) if r.has("craft") else (r.get("acquire", {}).get("materials", []) if String(r.get("acquire", {}).get("type", "")) == "forge" else [])
+	if mats.is_empty():
+		return -1
+	var mult := CraftingSystem.material_mult()
+	var total := 0
+	for m in mats:
+		var best := -1
+		for x in GameState.material_candidates(m)["items"]:
+			var c := buy_price(String(x))
+			if best < 0 or c < best:
+				best = c
+		if best < 0:
+			return -1
+		total += best * maxi(1, int(ceil(float(m.get("qty", 1)) * mult)))
+	return total
+
+
+## 만들 수 있는 장비를 되팔 때의 상한(재료값 × resale_craft_cap). 상한이 없으면 -1
+static func resale_cap(id: String) -> int:
+	var cost := craft_cost(id)
+	return -1 if cost < 0 else maxi(1, int(floor(float(cost) * float(DataDB.overview.get("economy", {}).get("resale_craft_cap", 0.8)))))
 
 
 static func _price_cat(r: Dictionary) -> String:
@@ -82,7 +123,7 @@ static func sell_price_at(id: String, reg: String, extra: int = 0) -> int:
 		return sell_price(id)
 	var hops := region_hops(String(r.get("region", reg)), reg)
 	var fresh := float(GameState.freshness.get(id, 100.0)) / 100.0 if r.get("perishable", false) else 1.0
-	return maxi(1, int(round(float(r["base_price"]) * Balance.trade_sell_mult(hops) * fresh * _sang_sell() * seasonal_mult(id) * saturation_mult(id, extra) * MarketEventSystem.price_mult(id, reg, false))))
+	return maxi(1, int(round(float(r["base_price"]) * Balance.trade_sell_mult(hops) * fresh * _sang_sell() * seasonal_mult(id) * saturation_mult(id, extra) * MarketEventSystem.price_mult(id, reg, false) * (1.0 + PassSystem.road_trade_bonus()))))
 
 
 ## extra = 이미 같은 물건을 몇 개 더 판 것으로 칠지(포화 미리 계산용)
@@ -95,14 +136,9 @@ static func sell_price(id: String, extra: int = 0) -> int:
 		return maxi(1, int(round(sell_price(String(r["unit_of"])) * float(r.get("unit_ratio", 0.1)))))
 	if DataDB.sheet_of(id) == "03_specialties.json:specialties":
 		return sell_price_at(id, reg, extra)
-	var base := 0
-	if r.has("price") and typeof(r["price"]) != TYPE_STRING:
-		base = int(r["price"])
-	elif r.get("acquire", {}).has("price"):
-		base = int(r["acquire"]["price"])
-	else:
-		base = Balance.price_formula(_price_cat(r), int(r.get("tier", 1)))
-	return maxi(1, int(round(base * float(_t().get("sell_spread_general", 0.5)) * _sang_sell())))
+	var p := maxi(1, int(round(base_value(id) * float(_t().get("sell_spread_general", 0.5)) * _sang_sell())))
+	var cap := resale_cap(id)  # 만들어 되팔아 남기는 일이 없게, 할인·웃돈을 다 매긴 뒤 마지막에 막는다
+	return p if cap < 0 else mini(p, cap)
 
 
 ## 5일장 주기(물량 갱신) 표시용
@@ -389,6 +425,7 @@ static func sell(id: String, qty: int = 1) -> bool:
 	gs.remove_item(id, qty)
 	gs.add_money(total)
 	gs.note("매각: %s ×%d (+%d냥)" % [DataDB.display_name(id), qty, total])
+	CallingSystem.on_sell(id, total)
 	AudioManager.play_sfx("coin")
 	gs.bump("sell")
 	var mj := String(DataDB.get_row(id).get("mojak_recipe", ""))

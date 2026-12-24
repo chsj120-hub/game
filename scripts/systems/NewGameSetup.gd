@@ -81,6 +81,7 @@ static func _reset_world(cls: String) -> void:
 	GameState.field_statuses = {}
 	GameState.discovered = {}
 	GameState.sighted = {}
+	GameState.spotted = {}
 	GameState.rumors = {}
 	GameState.visited_nodes = {}
 	GameState.heritage_state = {}

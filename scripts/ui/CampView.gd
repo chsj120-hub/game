@@ -10,8 +10,9 @@ const FIRE := Vector2(868, 540)
 const ACTIVITIES := [
 	["rest", "푹 쉬기", "친밀도 +3"],
 	["perform", "풍류 공연", "예 +28 · 하루 1번"],
-	["meditate", "명상", "선 +25 · 피로 −8 더"],
-	["tinker", "행장 손질", "공 +16 · 내구 +15%"],
+	["meditate", "명상", "선 +25 · 피로 −8"],
+	["tinker", "행장 손질", "공 +16·내구 15%"],
+	["guard", "싸움 채비", "내일 공·방 +8%"],
 ]
 const INK := Color(0.17, 0.11, 0.05)
 const GOLD := Color(1.0, 0.91, 0.72)
@@ -270,7 +271,7 @@ func _build_choices() -> void:
 	_label(self, "② 밤에 할 일", Rect2(568, 880, 300, 34), 24, GOLD)
 	for i in ACTIVITIES.size():
 		var id: String = ACTIVITIES[i][0]
-		var b := _button("", Rect2(564 + i * 211, 916, 201, 148), 21, pick_activity.bind(id))
+		var b := _button("", Rect2(564 + i * 169, 916, 161, 148), 18, pick_activity.bind(id))
 		_card(b)
 		_card_icon(b, id, 66, true)
 		act_buttons[id] = b

@@ -106,7 +106,7 @@ func _entries() -> Array:
 		var qr: Array = q.get("route", [])
 		out.append({"key": "q:" + qid, "kind": "quest", "id": qid, "section": "의뢰",
 			"title": "[%d등급] %s%s" % [int(q.get("tier", 1)), String(q.get("name", qid)), " ★추천" if RouteQueue.is_hero_recommended(q) else ""],
-			"sub": "출발: " + (DataDB.display_name(String(qr[0])) if not qr.is_empty() else "-"), "q": q})
+			"sub": ("들은 소문 · " if bool(q.get("avail", {}).get("rumor_required", false)) else "") + "출발: " + (DataDB.display_name(String(qr[0])) if not qr.is_empty() else "-"), "q": q})
 	return out
 
 

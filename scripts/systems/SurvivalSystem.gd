@@ -289,6 +289,8 @@ static func camp(food_id: String = "", activity: String = "rest") -> String:
 		gs.daily_limits["camp_act"] = gs.day()  # 자정 전 마킹하여 익일 오잠금 방지
 	gs.advance_minutes(int(c.get("hours", 8)) * 60)
 	gs.note("야영 — 피로 −%d" % int(rec))
+	if act == "guard":  # 자고 일어난 뒤부터 하루
+		gs.add_field_status("BUFF_CAMP_READY", 1)
 	var bond_gain := 3
 	if act == "perform":
 		bond_gain += 2

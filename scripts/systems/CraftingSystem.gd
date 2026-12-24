@@ -386,7 +386,27 @@ static func check(card: Dictionary) -> String:
 		return "%s 이(가) 있는 곳에서만 제작" % FacilitySystem.name_of(String(card["facility"]))
 	if not gs.has_materials(card.get("materials", []), material_mult()):
 		return "재료 부족: " + materials_text(card.get("materials", []))
+	var fee := labor_fee(card)
+	if gs.money < fee:
+		return "품삯 부족 (%d냥 필요)" % fee
 	return ""
+
+
+static func _craft_cfg() -> Dictionary:
+	return DataDB.overview.get("crafting", {})
+
+
+## 품삯: 2등급 이상 장비(단조·모작)를 만들 때 장인에게 주는 돈 = 그 장비 값 × rate. 공(工) 지식이 높으면 준다.
+## 1등급·음식·약·도구·수선은 없고, 제작법을 모르고 해 보는 [새 조합]도 받지 않는다(품삯을 물으면 정답이 드러난다)
+static func labor_fee(card: Dictionary) -> int:
+	if not (String(card.get("kind", "")) in ["forge", "mojak"]) or bool(card.get("from_combo", false)):
+		return 0
+	var cfg: Dictionary = _craft_cfg().get("labor", {})
+	var out := String(card.get("output", ""))
+	if int(DataDB.get_row(out).get("tier", 1)) <= int(cfg.get("free_tier", 1)):
+		return 0
+	var cut := maxf(0.5, 1.0 + GameState.life_effect("gong", "repair_cost"))
+	return int(round(float(TradeSystem.base_value(out)) * float(cfg.get("rate", 0.3)) * cut / 5.0)) * 5
 
 
 ## quality: 대장간 미니게임 결과(0~1). 1.0 이상이면 명품(스탯 +10% 는 표시만, 추후 품질 시스템)
@@ -415,6 +435,9 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 	if quality <= 0.0:
 		gs.note("단조 실패 — 재료가 상했습니다.")
 		return "실패"
+	var fee := labor_fee(card)  # 못 만들면 품삯도 받지 않는다
+	if fee > 0:
+		gs.spend_money(fee)
 	var double_p := (0.15 if gs.has_life_passive("pas_gong") else 0.0) + float(gs.class_passive().get("craft_double_bonus", 0.0))
 	if DataDB.node_has_archetype(gs.current_node, "master_gongbang"):
 		double_p += 0.10
@@ -432,7 +455,8 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 	else:
 		gs.add_item(out_id, qty)
 	_gain_craft_xp(card, out_id)
-	gs.note("제작 완료: %s%s%s" % [gs.item_display_name(out_id), " ×%d" % qty if qty > 1 else "", mod_note])
+	CallingSystem.on_craft(String(card["kind"]), int(DataDB.get_row(String(card["output"])).get("tier", 1)))
+	gs.note("제작 완료: %s%s%s%s" % [gs.item_display_name(out_id), " ×%d" % qty if qty > 1 else "", mod_note, " (품삯 −%d냥)" % fee if fee > 0 else ""])
 	if register_recipe(card) and card.get("from_combo", false):
 		gs.note("「%s」 제작법을 도감에 등록했습니다 — 이제 제작법 목록에서 실패 없이 만들 수 있습니다." % card["name"])
 	gs.advance_minutes(int(card.get("minutes", 60)))
@@ -645,7 +669,8 @@ static func upgrade_cost(item_id: String) -> Dictionary:
 		return {"err": "신분 Rank %d 이상 필요" % next_lv}
 	var tier := maxi(1, int(r.get("tier", 1)))
 	var grp := "metal" if sl == "weapon" else ("stone" if sl == "accessory" else "leather")
-	return {"next_lv": next_lv, "money": 50 * tier * next_lv * next_lv, "materials": [{"group": grp, "qty": next_lv}], "err": ""}
+	var lv_mult := float(_craft_cfg().get("upgrade_level_mult", {}).get(str(next_lv), 1.0))  # +4·+5 는 더 비싸다(신분 4·5 의 엽전 쓸 곳)
+	return {"next_lv": next_lv, "money": int(round(50.0 * tier * next_lv * next_lv * lv_mult)), "materials": [{"group": grp, "qty": next_lv}], "err": ""}
 
 
 ## 번호 없는 장비(상점·획득품)를 번호 붙은 개체로 바꾼다. 이미 개체면 그대로. 장착 중이던 칸도 옮긴다.
@@ -694,7 +719,7 @@ static func reforge_cost(item_id: String, mat_id: String) -> Dictionary:
 	if not tr.has("prefix"):
 		return {"err": "접두 특성이 있는 재료가 필요합니다"}
 	var tier := maxi(1, int(DataDB.get_row(item_id).get("tier", 1)))
-	return {"money": 40 * tier, "err": ""}
+	return {"money": int(round(Balance.curve(_craft_cfg().get("reforge_money", {"base": 40, "growth": 2.2}), tier) / 5.0)) * 5, "err": ""}
 
 
 ## 재료 1개로 접두·능력치를 갈아 끼운다. 강화 단계는 그대로 둔다.

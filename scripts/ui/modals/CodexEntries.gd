@@ -43,7 +43,13 @@ static func heritage(hid: String) -> Dictionary:
 	if not found:
 		var title := String(h.get("name", hid)) if known else "???"
 		var lock := HeritageSystem.lore_lock(hid)
-		var hint := lock if lock != "" else ("%s 거점을 방문해 답사할 수 있습니다." % DataDB.display_name(nid) if known else "은닉지 소문·탐색으로 위치를 찾아내세요.")
+		var hint := "%s 거점을 방문해 답사할 수 있습니다." % DataDB.display_name(nid)
+		if not known:
+			hint = "주막 소문이나 사람들 이야기, [탐색]으로 어디쯤인지 알아내세요."
+		elif HiddenSystem.is_off_map(nid):
+			hint = "들은 곳: %s — 그 부근으로 걸어가 찾아보세요." % HiddenSystem.clue_text(nid)
+		if lock != "":
+			hint = lock
 		var tag := "미발견 · 은닉" if hidden else "미발견"
 		return _entry(title, "%s · %d등급" % [tag, tier], "[%s · %d등급 · %s] %s\n%s%s" % [tag, tier, reg, title, hint, credit if known else ""],
 			paths if known else [], Assets.any_icon(hid), 1 if known else 2, nid if known else "")

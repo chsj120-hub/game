@@ -16,7 +16,7 @@ func _process(_d: float) -> bool:
 	if t == 4:
 		var db = root.get_node("/root/DataDB")
 		var gs2 = root.get_node("/root/GameState")
-		gs2.sighted["ND_17_SHRINE_SAMSEONGHYEOL"] = true
-		gs2.sighted["ND_17_SEOWON_CHUSAYUBAEJI"] = true
+		gs2.spotted["ND_17_SHRINE_SAMSEONGHYEOL"] = true  # 지도 '?' 는 가까이 가서 본 곳(spotted)만
+		gs2.spotted["ND_17_SEOWON_CHUSAYUBAEJI"] = true
 		main.map_modal._select("ND_17_SHRINE_SAMSEONGHYEOL")
 	return false

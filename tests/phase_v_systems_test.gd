@@ -85,16 +85,16 @@ func _run() -> void:
 	var blist: Array = RQ.board_quests(gs.current_node, "jumak")
 	check(blist.size() >= 1 and blist.size() <= 5, "주막 의뢰 게시판 선별 (%d건)" % blist.size())
 
-	# 소문 3/3 상한 테스트
+	# 소문 상한 테스트(칸 수는 신분에 따라 3~5)
 	var rumor_ids := []
 	for sq in quests:
 		if bool(sq.get("avail", {}).get("rumor_required", false)):
 			rumor_ids.append(String(sq["id"]))
-			if rumor_ids.size() >= 3:
+			if rumor_ids.size() >= RQ.max_rumor_active():
 				break
 	for rid in rumor_ids:
 		gs.unlock_quest(String(rid))
-	check(RQ.active_rumor_count() >= 3 and RQ.try_rumor_quest("inn") == "", "미결 소문 %d/%d건 시 새 풍문 차단" % [RQ.active_rumor_count(), RQ.max_rumor_active()])
+	check(RQ.active_rumor_count() >= RQ.max_rumor_active() and RQ.try_rumor_quest("inn") == "", "미결 소문 %d/%d건 시 새 풍문 차단" % [RQ.active_rumor_count(), RQ.max_rumor_active()])
 
 	# 단일 추적 핀 + MapModal._get_targets()
 	gs.new_game("cls_merchant")

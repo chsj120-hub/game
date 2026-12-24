@@ -159,8 +159,16 @@ func _read_json(path: String) -> Dictionary:
 func _build_graph() -> void:
 	graph.clear()
 	var w: Dictionary = docs.get("regions.json", {})
+	var passes: Dictionary = overview.get("movement", {}).get("passes", {})
+	var pass_of := {}
+	for p in passes.get("list", []):
+		pass_of["%s|%s" % [p["a"], p["b"]]] = String(p["id"])
 	for e in w.get("edges", []) + w.get("border_links", []):
-		_link(String(e["a"]), String(e["b"]), {"li": float(e["li"]), "terrain": String(e["terrain"]), "kind": String(e["kind"])})
+		var pid := String(pass_of.get("%s|%s" % [e["a"], e["b"]], ""))
+		# 산을 넘는 국경은 두 갈래: 관도로 돌아가는 길(기본)과 고개로 질러가는 길(pass, 고를 때만)
+		_link(String(e["a"]), String(e["b"]), {"li": float(e["li"]), "terrain": "road" if pid != "" else String(e["terrain"]), "kind": String(e["kind"])})
+		if pid != "":
+			_link(String(e["a"]), String(e["b"]), {"li": snappedf(float(e["li"]) * float(passes.get("li_mult", 0.45)), 0.1), "terrain": "mountain", "kind": String(e["kind"]), "pass": pid})
 	for s in w.get("sea_routes", []):
 		_link(String(s["a"]), String(s["b"]), {"li": 0.0, "terrain": "water", "kind": "ferry", "fare": int(s["fare"]), "days": int(s["days"]), "wind": s.get("wind_sensitive", false)})
 

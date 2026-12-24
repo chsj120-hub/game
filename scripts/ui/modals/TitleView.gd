@@ -221,7 +221,7 @@ func _show_hero_select() -> void:
 	for i in HEROES.size():
 		var h: Dictionary = HEROES[i]
 		var b := Button.new()
-		b.text = "%s  ·  %s\n첫 여정　%s" % [h["name"], h["job"], h["start"]]
+		b.text = _hero_line(h, false)
 		b.custom_minimum_size = Vector2(900, 92)
 		b.add_theme_font_size_override("font_size", 26)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -250,15 +250,19 @@ func _show_hero_select() -> void:
 	show_clip(_title_clip)
 
 
+func _hero_line(h: Dictionary, picked: bool) -> String:
+	return "%s%s  ·  %s  ·  난이도 %s\n첫 여정　%s" % ["▶ " if picked else "", h["name"], h["job"], DataDB.class_row(String(h["cls"])).get("difficulty", "보통"), h["start"]]
+
+
 func _pick_hero(i: int, btns: Array) -> void:
 	_sel = i
 	var h: Dictionary = HEROES[i]
 	for k in btns.size():
 		var b: Button = btns[k]
 		var hh: Dictionary = HEROES[k]
-		b.text = "%s%s  ·  %s\n첫 여정　%s" % ["▶ " if k == i else "", hh["name"], hh["job"], hh["start"]]
+		b.text = _hero_line(hh, k == i)
 	if _detail:
-		_detail.text = String(h["desc"])
+		_detail.text = "%s\n난이도 %s — %s\n%s" % [h["desc"], DataDB.class_row(String(h["cls"])).get("difficulty", "보통"), DataDB.class_row(String(h["cls"])).get("difficulty_note", ""), CallingSystem.desc(String(h["cls"]))]
 	var go := list_box.find_child("go", true, false)
 	if go is Button:
 		go.disabled = false

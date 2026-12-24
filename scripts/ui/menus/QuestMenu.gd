@@ -44,9 +44,9 @@ static func _open_events(host) -> void:
 		if EventSystem.is_offered(es):
 			var onode := EventSystem.offer_node(es)
 			if onode == gs.current_node:
-				e.append({"text": "★ " + title_s, "hint": "이곳 사람에게 말을 걸어 시작합니다", "cb": func(): _event_stage(host, es)})
+				e.append({"text": "★ " + title_s, "hint": "%s · 이곳 사람에게 말을 걸어 시작합니다" % EventSystem.brief(es), "cb": func(): _event_stage(host, es)})
 			else:
-				e.append({"text": title_s + " — " + DataDB.display_name(onode) + "에서 들을 수 있음"})
+				e.append({"text": "%s — %s에서 들을 수 있음 · %s" % [title_s, HiddenSystem.place_text(onode), EventSystem.brief(es)]})
 		elif status == "active" and String(EventSystem.current_stage(es).get("node", "")) == gs.current_node:
 			var blk := EventSystem.rank_block(es)
 			e.append({"text": "★ " + title_s, "hint": blk if blk != "" else ("지금 진행: " + s_txt), "disabled": blk != "", "cb": func(): _event_stage(host, es)})

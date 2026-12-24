@@ -14,6 +14,11 @@ const FALLBACK_PERKS := [
 	{"id": "ng_start_caravan", "name": "선대 행단 인수", "cost": 25, "desc": "시작부터 짐꾼 행렬(행단 1단계 · 적재 +20)을 갖추고 출발합니다."},
 	{"id": "ng_bond_charm", "name": "인연의 향낭", "cost": 15, "desc": "동료 친밀도 획득량이 +25% 증가합니다."},
 	{"id": "ng_trade_license", "name": "어용 상권 허가", "cost": 20, "desc": "상점 매입 −5%, 매도 +5% 교역 우대를 받습니다."},
+	{"id": "ng_veteran", "name": "백전의 몸", "cost": 20, "desc": "체력과 방어가 오른 채로 시작합니다. 어사와 도사에게 더 크게 듭니다.",
+		"stats": {"default": {"hp": 5}, "cls_eosa": {"hp": 20, "atk": 1, "def": 3}, "cls_dosa": {"hp": 20, "def": 4}}},
+	{"id": "ng_workshop", "name": "장인의 손때", "cost": 20, "desc": "제작 재료가 덜 들고 덤과 품질이 늘어납니다. 도사에게 더 크게 듭니다.",
+		"passive": {"default": {"craft_material_discount": 0.05, "craft_double_bonus": 0.08, "craft_quality_bonus": 0.05},
+			"cls_dosa": {"craft_material_discount": 0.07, "craft_double_bonus": 0.15, "craft_quality_bonus": 0.1}}},
 ]
 ## 추억의 가보(은퇴 때 지정한 장비 1점)는 특전 점수 없이 항상 지니고 시작한다. 거점 단계·발전도는 회차를 넘어 남고(HomesteadDepot),
 ## 은퇴 때 남긴 장비는 거점의 택배로 받아온다.
@@ -48,6 +53,20 @@ static func perk_cost(pid: String) -> int:
 		if String(p.get("id", "")) == pid:
 			return int(p.get("cost", 20))
 	return 999
+
+
+## 켜진 특전이 이 주인공에게 주는 값의 합. block = "stats"(체력·공격·방어) 또는 "passive"(직업 고유 효과에 더함)
+static func perk_values(block: String) -> Dictionary:
+	var out := {}
+	if GameState.ng_perks.is_empty():
+		return out
+	for p in perks():
+		if not (String(p["id"]) in GameState.ng_perks) or not p.has(block):
+			continue
+		var row: Dictionary = p[block].get(GameState.class_id, p[block].get("default", {}))
+		for k in row:
+			out[k] = float(out.get(k, 0.0)) + float(row[k])
+	return out
 
 
 static func can_retire_here() -> String:
@@ -274,6 +293,7 @@ static func start_ng_plus(cls: String, scenario: String, chosen_perks: Array) ->
 			gs.knowledge[k] = mini(mx, int(gs.knowledge.get(k, 0)) + 1)
 	if "ng_start_caravan" in gs.ng_perks:
 		gs.caravan_level = maxi(gs.caravan_level, 1)
+	gs.hp = gs.hp_max()  # [백전의 몸] 늘어난 체력까지 채우고 떠난다
 	var h: Dictionary = sanitize_heirloom(meta.get("heirloom", {}))
 	if not h.is_empty():  # 은퇴 때 지정한 가보 1점은 점수 없이 가져온다
 		var hid := String(h["id"])

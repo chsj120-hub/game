@@ -19,7 +19,8 @@ func _run() -> void:
 	var db = root.get_node("/root/DataDB")
 	var travel = load("res://scripts/systems/TravelSystem.gd")
 	load("res://scripts/systems/NewGameSetup.gd").new_game("cls_eosa", "")
-	gs.rank = 2
+	gs.rank = 3
+	db.overview["movement"]["encounter"].erase("early")  # 신분·지형별 덮어쓰기(early_ease_test.gd)를 떼고 바탕 규칙(정예 간격·역속성)만 본다
 	gs.current_region = "MAP_02"
 	gs.rng.seed = 7
 	var gaps := []

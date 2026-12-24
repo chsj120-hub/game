@@ -157,6 +157,7 @@ func _begin(mg_effects: Dictionary, boss_scale: float) -> void:
 	_hitstop = 0.0
 	_cam_shake = 0.0
 	engine.instance_id = String(instance.get("id", ""))
+	engine.enemy_scale = float(instance.get("enemy_scale", 1.0))
 	if not mg_effects.is_empty():
 		engine.set_minigame(mg_effects, String(instance.get("minigame_applies_to", "final_wave")), boss_scale)
 	_busy = false  # 끝나기 전에 닫힌 전투의 대기 상태를 물려받지 않게
@@ -449,6 +450,11 @@ func _show_result() -> void:
 		for d2 in ([] if rematch else instance.get("rewards", {}).get("items", [])):
 			if GameState.rng.randf() < float(d2["rate"]):
 				summary["drops"].append(d2["id"])
+		if GameState.rng.randf() < float(instance.get("loot_chance", 0.0)) and not engine.defeated.is_empty():  # 산길 싸움의 덤: 그 고장 재료 하나
+			var spoil := SideSystems.mountain_spoil(engine.defeated)
+			if spoil != "":
+				summary["drops"].append(spoil)
+				GameState.note("산길에서 귀한 재료를 챙겼습니다 — %s" % DataDB.display_name(spoil))
 		if String(instance.get("id", "")) == "hunt":
 			GameState.add_knowledge_xp("nong", int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("hunt_nong", 12)) + 3)
 	elif engine.state == CTBEngine.State.DEFEAT:

@@ -23,6 +23,7 @@ var minigame_effects: Dictionary = {}
 var minigame_applies_to: String = "final_wave"
 var minigame_boss_scale: float = 1.0
 var instance_id: String = ""
+var enemy_scale: float = 1.0  ## 초반 길 위 싸움의 적 체력·공격 배율(보스 제외). setup 전에 넣는다
 var rng := RandomNumberGenerator.new()
 var log_lines: PackedStringArray = []
 var _uid := 0
@@ -75,7 +76,11 @@ func _spawn_wave(idx: int) -> void:
 		var row := DataDB.get_row(String(eid))
 		if row.is_empty():
 			continue
-		var c := Combatant.from_stats(Combatant.enemy_stats(row), "enemy")
+		var est := Combatant.enemy_stats(row)
+		if int(est["boss_tier"]) == 0:
+			est["hp"] = float(est["hp"]) * enemy_scale
+			est["atk"] = float(est["atk"]) * enemy_scale
+		var c := Combatant.from_stats(est, "enemy")
 		_uid += 1
 		c.uid = _uid
 		enemies.append(c)

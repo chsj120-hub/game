@@ -134,13 +134,32 @@ static func _hint(role: Dictionary) -> String:
 
 
 static func _dir_li(from: String, to: String) -> String:
-	var v := DataDB.node_pos(to) - DataDB.node_pos(from)
-	var i := int(round(fposmod(atan2(v.y, v.x), TAU) / (TAU / 8.0))) % 8
-	var li := v.length() / float(DataDB.docs.get("regions.json", {}).get("px_per_li", 20.0))
-	return "%s쪽으로 %d리쯤" % [DIR8[i], int(round(li / 5.0)) * 5 if li > 7 else int(round(li))]
+	return dir_li(from, to)
 
 
-## 이 권역에서 아직 모르는 은닉지 하나 → 소문 +1('?' 표시)
+## 방향·거리 말하기. HiddenSystem 의 숨은 장소 단서도 같은 말투를 쓴다
+static func dir_of(from: String, to: String) -> String:
+	return _dir_name(DataDB.node_pos(to) - DataDB.node_pos(from))
+
+
+static func _dir_name(v: Vector2) -> String:
+	return DIR8[int(round(fposmod(atan2(v.y, v.x), TAU) / (TAU / 8.0))) % 8]
+
+
+static func round_li(li: float) -> int:
+	return int(round(li / 5.0)) * 5 if li >= 10.0 else maxi(1, int(round(li)))
+
+
+static func dir_li(from: String, to: String) -> String:
+	return dir_li_from(DataDB.node_pos(from), DataDB.node_pos(to))
+
+
+static func dir_li_from(from: Vector2, to: Vector2) -> String:
+	var v := to - from
+	return "%s쪽으로 %d리쯤" % [_dir_name(v), round_li(v.length() / float(DataDB.docs.get("regions.json", {}).get("px_per_li", 20.0)))]
+
+
+## 이 권역에서 아직 모르는 은닉지 하나 → 소문 +1
 static func _rumor(role: Dictionary) -> String:
 	var gs := GameState
 	var here := gs.current_node
@@ -159,11 +178,8 @@ static func _rumor(role: Dictionary) -> String:
 	if best == "":
 		return ""
 	HiddenSystem.add_rumor(best, "%s에게 들은 이야기:" % String(role["name"]))
-	var row := DataDB.get_row(best)
-	var clue := String(row.get("discover", {}).get("clue", ""))
-	if clue == "":
-		clue = "%s 같은 곳이라는데, 사(士) 지식이 있어야 제대로 알아본다더군요." % String(row.get("type_label", "옛 자취"))
-	return "%s, 아무도 모르는 곳이 있다더군요. %s" % [_dir_li(here, best), clue]
+	var talk := String(HiddenSystem.PLACE_TALK.get(String(DataDB.get_row(best).get("type", "")), "옛 자취라는"))
+	return "%s에 아무도 모르는 곳이 있다더군요. %s 말도 있는데, 가 본 사람을 못 봤소." % [HiddenSystem.clue_text(best), talk]
 
 
 ## 진행 중인 이야기(이벤트)의 다음 장소

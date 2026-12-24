@@ -302,6 +302,7 @@ static func resolve(her_id: String, choice: String) -> String:
 			var got := gs.add_reputation(v, String(her["region"]))
 			gs.bump("donate")
 			gs.note("%s에 보고·봉납했습니다. 명성이 올랐습니다. (+%d)" % ["관아" if pv["donate_venue"] == "gwana" else "향교", got])
+			CallingSystem.on_gwana_work(int(her.get("tier", 1)))
 		"sell", "sell_black":
 			var venue := "black_market" if choice == "sell_black" else "antique"
 			if not DataDB.node_has(gs.current_node, venue):

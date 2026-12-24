@@ -93,6 +93,8 @@ static func _on_battle_finished(host, result: String, summary: Dictionary) -> vo
 			var rep = gs.add_reputation(int(summary["reputation"]), gs.current_region, true)  # 일반 처치 = 반복 원천
 			rep += gs.add_reputation(int(summary.get("rep_boss", 0)), gs.current_region)     # 보스 = 1회성, 도 명성 적립
 			gs.note("전투 보상: 명성 +%d · 엽전 +%d냥" % [rep, int(summary["money"])])
+			if gs.is_night() or String(inst.get("pass", "")) != "" or (inst.get("resume_travel", false) and host.traveler.terrain_now == "mountain"):
+				CallingSystem.on_battle(int(summary["reputation"]))
 			gs.bump("battle_win")
 			var killed_boss = bool(inst.get("is_hidden_boss", false))
 			for k in summary["killed"]:
@@ -113,6 +115,8 @@ static func _on_battle_finished(host, result: String, summary: Dictionary) -> vo
 			if inst.has("event"):
 				EventSystem.resolve_stage(String(inst["event"]), {"ok": true})
 			EventSystem.check_true_ending()
+			if String(inst.get("pass", "")) != "":
+				PassSystem.on_cleared(String(inst["pass"]))
 			if inst.get("resume_travel", false):
 				host.traveler.resume()
 		"defeat":
@@ -122,7 +126,9 @@ static func _on_battle_finished(host, result: String, summary: Dictionary) -> vo
 				EventSystem.resolve_stage(String(inst["event"]), {"ok": false})
 		_:
 			gs.note("전장에서 이탈했습니다.")
-			if inst.get("resume_travel", false):
+			if String(inst.get("pass", "")) != "":  # 도망쳐서는 고개를 넘지 못한다
+				host.traveler.retreat()
+			elif inst.get("resume_travel", false):
 				host.traveler.resume()
 	gs.stats_changed.emit()
 	host._pump_dialogue.call_deferred()

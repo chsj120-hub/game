@@ -65,17 +65,9 @@ static func check_triggers() -> void:
 			start(String(m["id"]))
 
 
+## 다음 장소가 숨은 곳이면 어디쯤인지 들은 것으로 친다(지도에는 찍지 않고 글로만 알려 준다)
 static func _sight_stage_node(eid: String) -> void:
-	var s := current_stage(eid)
-	if s.is_empty():
-		return
-	var nid := String(s.get("node", ""))
-	if nid == "":
-		return
-	var n := DataDB.get_row(nid)
-	if bool(n.get("hidden", false)) and not GameState.discovered.has(nid):
-		GameState.sighted[nid] = true
-		GameState.rumors[nid] = maxi(1, int(GameState.rumors.get(nid, 0)))
+	HiddenSystem.lead(String(current_stage(eid).get("node", "")), 2)
 
 
 ## 메인 시나리오·영웅 필수는 바로 시작하고, 그 밖의 이벤트는 수락·거절을 묻는다
@@ -99,8 +91,35 @@ static func offer(eid: String) -> void:
 	if d.is_empty():
 		return
 	gs.events_state[eid] = {"status": "offered", "offered": gs.day()}
-	gs.note("【새 이야기】 %s — %s에서 들어 볼 수 있습니다 (수락·거절은 마음대로)" % [d["name"], DataDB.display_name(offer_node(eid))])
+	HiddenSystem.lead(offer_node(eid), 2)  # 첫 장소가 숨은 곳이면 길부터 알려 주어야 제안을 들으러 갈 수 있다
+	gs.note("【새 이야기】 %s [%s] — %s에서 들어 볼 수 있습니다 (수락·거절은 마음대로)" % [d["name"], brief(eid), HiddenSystem.place_text(offer_node(eid))])
 	gs.stats_changed.emit()
+
+
+## 이야기에 싸움이 끼어 있는가
+static func has_battle(eid: String) -> bool:
+	for s in definition(eid).get("stages", []):
+		if String(s.get("action", "")) in ["battle", "instance"]:
+			return true
+	return false
+
+
+static func advised_rank(eid: String) -> int:
+	var d := definition(eid)
+	return clampi(maxi(int(d.get("tier", 1)), int(d.get("min_rank", 1))), 1, 5)
+
+
+## 맡기 전에 알려 줄 한 줄: "2등급 · 싸움 있음 · 권장 신분 Rank 2" (싸움이 없으면 권장 신분을 붙이지 않는다)
+static func brief(eid: String) -> String:
+	var out := "%d등급" % int(definition(eid).get("tier", 1))
+	return out + " · 싸움 있음 · 권장 신분 Rank %d" % advised_rank(eid) if has_battle(eid) else out + " · 싸움 없음"
+
+
+## 지금 신분으로 버거운 싸움이면 경고, 아니면 ""
+static func brief_warning(eid: String) -> String:
+	if not has_battle(eid) or GameState.rank >= advised_rank(eid):
+		return ""
+	return "지금 신분(Rank %d)으로는 버거운 싸움이 있습니다. 동료와 약을 갖추거나 나중에 다시 들어도 됩니다." % GameState.rank
 
 
 static func accept(eid: String) -> void:
@@ -123,6 +142,7 @@ static func offer_scene(eid: String) -> Dictionary:
 	var node := String(s0.get("node", GameState.current_node))
 	var who := String(s0.get("who", DialogueSystem.npc_for(node)))
 	var lines := [{"who": who, "text": "%s — %s" % [d.get("name", ""), String(s0.get("text", ""))]},
+		{"who": "narration", "text": ("【%s】 %s" % [brief(eid), brief_warning(eid)]).strip_edges()},
 		{"who": who, "text": "이 일을 맡아 주시겠소?"}]
 	return {"bg": node, "lines": lines, "cast": ["hero", who], "title": String(d.get("name", "")), "key": "offer:%s" % eid,
 		"choices": [{"id": "accept", "text": "맡는다"}, {"id": "decline", "text": "지금은 사양한다"}]}
@@ -160,7 +180,7 @@ static func stage_text(eid: String) -> String:
 	var s := current_stage(eid)
 	if s.is_empty():
 		return ""
-	return "%s — %s" % [DataDB.display_name(String(s["node"])), s.get("text", "")]
+	return "%s — %s" % [HiddenSystem.place_text(String(s["node"])), s.get("text", "")]
 
 
 static func on_node(node_id: String) -> void:

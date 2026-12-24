@@ -210,7 +210,7 @@ static func _open_facility(host, fac: String) -> void:
 ## 행동 아이콘: 행동 id → 그림 (없으면 시설 그림, 그것도 없으면 물음표)
 const ACTION_ICONS := {
 	"shop": "fac:shop", "sell": "fac:market", "trade": "ui:ledger", "quest_board": "ui:quest", "bounty_board": "fac:police",
-	"inn": "act:sleep", "rumor": "act:search", "save": "ui:codex", "load": "ui:codex", "craft": "ui:craft", "upgrade": "fac:forge",
+	"inn": "act:sleep", "rumor": "act:search", "pass_news": "act:guard", "save": "ui:codex", "load": "ui:codex", "craft": "ui:craft", "upgrade": "fac:forge",
 	"barracks": "act:party", "outpost": "ui:expedition", "give_gift": "act:gift", "city_perform": "act:perform", "promote": "fac:palace",
 	"heritage_pending": "fac:pagoda", "gwana_doc": "ui:quest", "takbon": "fac:books", "seasonal": "act:special", "retire_cycle": "fac:gate",
 	"caravan_upgrade": "ui:compass", "caravan_rivals": "ui:ledger","branch_setup": "fac:shop", "invest": "ui:ledger", "temple_rest": "act:rest", "blessing": "fac:pagoda",
@@ -349,6 +349,10 @@ static func _facility_action(host, fac: String, aid: String) -> void:
 				if err == "":
 					AudioManager.play_sfx("camp_fire")
 			"rumor": err = HiddenSystem.hear_rumor()
+			"pass_news":
+				err = PassSystem.ask_news()
+				if err == "":
+					host.open_menu("고개 소식", PassSystem.news_entries() + [{"text": "← 돌아가기", "cb": host._open_facility.bind(fac), "keep": true}])
 			"save": gs.save_game()
 			"load":
 				if not gs.load_game():
@@ -414,6 +418,6 @@ static func _facility_action(host, fac: String, aid: String) -> void:
 			"hazard_fight":
 				var w = TravelSystem.roll_encounter("mountain", gs.current_node)
 				if not w.is_empty():
-					host._begin_battle({"id": "hazard", "name": "고개 돌파", "waves": w}, "")
+					host._begin_battle({"id": "hazard", "name": "고개 돌파", "waves": w, "enemy_scale": TravelSystem.early_enemy_scale(Vector2.INF, "mountain")}, "")
 	if err != "":
 		gs.note(err)

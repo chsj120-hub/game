@@ -12,6 +12,14 @@ static func _as_list(v) -> Array:
 	return []
 
 
+## 앞 의뢰를 마쳤는지. 그 의뢰가 열어 줄 유산을 다른 길로 이미 답사했으면 의뢰는 사라지므로 마친 것으로 친다(뒤 의뢰가 영영 막히지 않게)
+static func prereq_met(qid: String) -> bool:
+	if qid == "" or qid in GameState.completed_quests:
+		return true
+	var opened := String(DataDB.get_row(qid).get("avail", {}).get("heritage_unvisited", ""))
+	return opened != "" and GameState.heritage_state.has(opened)
+
+
 static func check_landmarks(req: Dictionary) -> String:
 	var gs := GameState
 	for lid in _as_list(req.get("landmark_unlocked", [])):
@@ -56,7 +64,7 @@ static func check(req: Dictionary, opts: Dictionary = {}) -> String:
 				return "선행 조건 미충족"
 	if req.has("prereq_quest"):
 		var pq := String(req["prereq_quest"])
-		if pq != "" and not (pq in gs.completed_quests):
+		if not prereq_met(pq):
 			return "선행 의뢰 완료 필요: %s" % DataDB.display_name(pq)
 	if req.has("heritage_resolved"):
 		var hid := String(req["heritage_resolved"])

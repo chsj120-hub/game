@@ -534,7 +534,7 @@ func _on_command(cmd: String) -> void:
 			SideSystems.reveal_by_skill("hunt")
 			var w := SideSystems.hunt_waves()
 			if not w.is_empty():
-				_begin_battle({"id": "hunt", "name": "사냥", "waves": w}, "")
+				_begin_battle({"id": "hunt", "name": "사냥", "waves": w, "enemy_scale": TravelSystem.early_enemy_scale(Vector2.INF, "hunt")}, "")
 			else:
 				FieldReport.show(self, SideSystems.last_report)
 		"here": _open_facilities()
@@ -551,8 +551,9 @@ func _on_command(cmd: String) -> void:
 
 
 # ================================================================ 이동
-func _start_travel(dest: String) -> void:
-	var legs := TravelSystem.find_path(GameState.current_node, dest)
+## by_pass: 지도에서 [고개로 질러가기]를 골랐을 때만 참. 기본은 관도
+func _start_travel(dest: String, by_pass: bool = false) -> void:
+	var legs := TravelSystem.find_path(GameState.current_node, dest, by_pass)
 	if legs.is_empty():
 		GameState.note("경로를 찾을 수 없습니다.")
 		return
@@ -610,8 +611,11 @@ func _on_stopped(reason: String) -> void:
 
 
 func _on_encounter(waves: Array, near: String) -> void:
-	GameState.note("%s 부근에서 적과 조우했습니다!" % DataDB.display_name(near))
-	_begin_battle({"id": "encounter", "name": "노상 조우", "waves": waves, "resume_travel": true}, "")
+	var pid: String = traveler.pass_now()
+	var rule := TravelSystem.early_rule(traveler.pos, traveler.terrain_now) if pid == "" else PassSystem.fight_rule(pid)
+	GameState.note("%s 부근에서 적과 조우했습니다!" % DataDB.display_name(near) if pid == "" else "%s 길목을 지키던 무리가 앞을 막아섭니다!" % PassSystem.title(pid))
+	_begin_battle({"id": "encounter", "name": "노상 조우" if pid == "" else PassSystem.title(pid), "waves": waves, "resume_travel": true, "pass": pid,
+		"enemy_scale": float(rule.get("enemy_scale", 1.0)), "loot_chance": float(rule.get("loot_chance", 0.0))}, "")
 
 
 # ================================================================ 시설 모달 (상태 머신)

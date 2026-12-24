@@ -164,6 +164,8 @@ static func _fill_sell(host) -> void:
 	var sm = TradeSystem.saturation_mult(sid2)
 	if sm < 0.999:
 		note += " · 많이 팔아 −%d%%" % int(round((1.0 - sm) * 100))
+	if TradeSystem.resale_cap(sid2) == TradeSystem.sell_price(sid2):
+		note += " · 만들 수 있는 장비라 재료값만 쳐 줌"
 	if inc2 > 0:
 		note += " · 담음 %d" % inc2
 	host._detail_head(sid2, gs.item_display_name(sid2), note)

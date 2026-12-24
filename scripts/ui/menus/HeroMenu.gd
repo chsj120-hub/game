@@ -153,7 +153,7 @@ static func _open_ngplus_hero(host, chosen_perks: Array) -> void:
 	for sc in DataDB.table("23_tutorial.json", "scenarios"):
 		var cls := String(sc["class"])
 		var sid := String(sc["id"])
-		e.append({"text": "★ %s" % sc["name"], "hint": String(sc.get("desc", "")), "icon": Assets.class_icon(cls), "cb": func():
+		e.append({"text": "★ %s · 난이도 %s" % [sc["name"], DataDB.class_row(cls).get("difficulty", "보통")], "hint": String(sc.get("desc", "")), "icon": Assets.class_icon(cls), "cb": func():
 			var err := NewGamePlusSystem.start_ng_plus(cls, sid, chosen_perks)
 			if err != "":
 				GameState.note(err)
@@ -163,7 +163,7 @@ static func _open_ngplus_hero(host, chosen_perks: Array) -> void:
 		})
 	for c in DataDB.table("19_classes_knowledge.json", "classes"):
 		var cid := String(c["id"])
-		e.append({"text": "[%s] 한양 출발" % String(c["name"]), "hint": String(c.get("desc", "")), "icon": Assets.class_icon(cid), "cb": func():
+		e.append({"text": "[%s] 한양 출발 · 난이도 %s" % [String(c["name"]), c.get("difficulty", "보통")], "hint": String(c.get("desc", "")), "icon": Assets.class_icon(cid), "cb": func():
 			var err := NewGamePlusSystem.start_ng_plus(cid, "", chosen_perks)
 			if err != "":
 				GameState.note(err)

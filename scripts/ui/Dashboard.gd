@@ -347,6 +347,8 @@ func refresh() -> void:
 	lines.append("엽전 [b]%d냥[/b]" % gs.money)
 	lines.append("이동 [b]%s[/b] · 걸음 [b]%s[/b]" % [DataDB.display_name(String(gs.equipped.get("mount", ""))) if gs.mounted() else "도보", _pace_word(SurvivalSystem.speed_now("road"), ap - base_ap)])
 	lines.append("명성 [b]%s[/b]%s · %s [b]%s[/b]" % [_fame_word(prog), " [color=#a01010]▲승급 가능[/color]" if gs.promotion_available() else "", pv.get("name", ""), _province_word(pv)])
+	if CallingSystem.got() >= 1.0:
+		lines.append(CallingSystem.progress_text())
 	if _weight_stage >= 1:
 		lines.append("[color=#a01010]%s 걸음 ×%.2f[/color]" % ["짐이 한도를 넘어 크게 느려짐!" if _weight_stage == 2 else "짐이 무거워 느려짐", Balance.weight_mult(gs.weight_ratio())])
 	if ill.size() > 0:

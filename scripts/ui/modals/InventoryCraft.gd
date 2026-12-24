@@ -114,6 +114,9 @@ static func _fill_craft(host) -> void:
 	host._detail_icon(icon_id)
 	host._detail_text(String(card["name"]), Color(0.45, 0.2, 0.04), 25)
 	host._detail_text("%s에서 만듭니다" % CraftingSystem.place_text(card), Color(0.4, 0.3, 0.15), 16)
+	var fee: int = CraftingSystem.labor_fee(card)
+	if fee > 0:
+		host._detail_text("장인 품삯 %d냥 (가진 돈 %d냥)" % [fee, gs.money], Color(0.45, 0.25, 0.02) if gs.money >= fee else Color(0.65, 0.15, 0.05), 17)
 	var st = host._stats_text(String(card.get("output", "")))
 	if st != "":
 		host._detail_text(st, Color(0.12, 0.35, 0.15), 18)

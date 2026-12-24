@@ -3,9 +3,9 @@
  "rank": {
   "formula": {
    "type": "power",
-   "a": 4294.4,
+   "a": 6000.0,
    "k": 2.245,
-   "note": "Threshold(L) = 4,294·(L−1)^2.245. R5 = 균형형이 콘텐츠 1/3 을 찾았을 때(중앙값) 도달하도록 진행 시뮬로 보정"
+   "note": "Threshold(L) = 6,000·(L−1)^2.245 (2026-12-24 유산 450·이야기 430편으로 늘어난 뒤 진행 시뮬로 다시 맞춤). R5 = 균형형이 콘텐츠 1/3 을 찾았을 때(중앙값) 도달"
   },
   "table": [
    {
@@ -22,7 +22,7 @@
    },
    {
     "rank": 2,
-    "threshold": 4300,
+    "threshold": 6000,
     "titles": {
      "cls_eosa": "향촌 유생",
      "cls_merchant": "보부상",
@@ -36,7 +36,7 @@
    },
    {
     "rank": 3,
-    "threshold": 20500,
+    "threshold": 28500,
     "titles": {
      "cls_eosa": "진사",
      "cls_merchant": "객주 대행수",
@@ -52,7 +52,7 @@
    },
    {
     "rank": 4,
-    "threshold": 50500,
+    "threshold": 71000,
     "titles": {
      "cls_eosa": "종사관·어사",
      "cls_merchant": "대방",
@@ -66,7 +66,7 @@
    },
    {
     "rank": 5,
-    "threshold": 96500,
+    "threshold": 135000,
     "titles": {
      "cls_eosa": "판서",
      "cls_merchant": "팔도 도대행수",
@@ -81,6 +81,32 @@
   "promotion": {
    "requires_facility": "gwana",
    "note": "완전판 5장: 명성이 임계값에 도달하면 관아에서 '승급 심사'를 받아야 신분이 오른다"
+  },
+  "calling": {
+   "_note": "본업 명성(CallingSystem.gd): 주인공마다 제 일로 얻는 덤 명성. 장날(5일)마다 신분별 상한 cap 까지만 쌓인다. cap = 신분별로 닷새 동안 얻는 명성(진행 시뮬 1030·1340·1600·1790)의 12% 남짓. sell_ratio = 산지 밖에서 판 특산물이 본값의 몇 배인지 × 그 등급 의뢰 명성에, work_ratio·craft_ratio = 그 등급 의뢰 명성에, battle_ratio = 처치 명성에 곱한다",
+   "cap": [
+    120,
+    160,
+    190,
+    220,
+    250
+   ],
+   "cls_merchant": {
+    "name": "장사",
+    "desc": "산지를 떠나 특산물을 팔면 명성이 더 쌓입니다.",
+    "sell_ratio": 0.012
+   },
+   "cls_eosa": {
+    "name": "관아 일",
+    "desc": "유산을 봉납하거나 관아 의뢰·현상수배를 마치면 명성이 더 쌓입니다.",
+    "work_ratio": 0.35
+   },
+   "cls_dosa": {
+    "name": "도술 수행",
+    "desc": "산길과 밤의 싸움에서 이기거나 단조·약·부적을 만들면 명성이 더 쌓입니다.",
+    "battle_ratio": 1.8,
+    "craft_ratio": 0.07
+   }
   },
   "donate_min_rank": {
    "1": 1,
@@ -194,8 +220,8 @@
     "normal_kill",
     "town_invest"
    ],
-   "r5_share_of_max": 0.178,
-   "r5_share_of_reference": 0.233
+   "r5_share_of_max": 0.249,
+   "r5_share_of_reference": 0.326
   },
   "calibration_basis": {
    "basis": "actual",
@@ -260,6 +286,14 @@
   }
  },
  "economy": {
+  "resale_craft_cap": 0.8,
+  "_resale_note": "만들 수 있는 장비를 되팔 때 상한 = 재료값 × resale_craft_cap (만들어 되팔아 남기는 일을 막음)",
+  "fine_buy_mult": {
+   "3": 1.3,
+   "4": 1.6,
+   "5": 1.6
+  },
+  "_fine_note": "3등급 이상 약재·재료를 살 때만 곱하는 값. 되파는 값은 그대로",
   "heritage_rep": {
    "base": 100,
    "growth": 2.15,
@@ -712,6 +746,134 @@
   "_normal_enemy_note": "보스가 아닌 적의 전투 배율. 동료 통합으로 모든 적이 주인공 1명만 노리므로 다수 조우 난도를 보정"
  },
  "movement": {
+  "passes": {
+   "_note": "권역을 넘는 산길 국경 16곳에 나란히 놓는 지름길(고갯길). 관도(regions.json 의 거리, 지형은 road 로 친다)로 돌아가거나 고개(li_mult 배 거리, 산길)로 질러간다. tier = 고개 등급: 길목의 적과 규칙이 주인공 신분이 아니라 이 값에 매인다. 옛 이름을 확인하지 못한 곳은 양 끝 고을 이름으로 적었다. 코드 PassSystem.gd, 설명 docs/적_등장_규칙.md 7. news_edge·heritage_edge = 고개 소식을 듣거나 양쪽 권역 유산을 답사했을 때 길목의 적 체력·공격이 줄어드는 비율, road_trade = 고개를 두고 관도로 넘어왔을 때 이튿날까지 특산물 판매 덤",
+   "li_mult": 0.45,
+   "elite_chance": 0.15,
+   "first_rep_ratio": 0.5,
+   "news_minutes": 30,
+   "news_edge": 0.05,
+   "heritage_edge_each": 0.01,
+   "heritage_edge_max": 0.05,
+   "road_trade": {
+    "default": 0.05,
+    "cls_merchant": 0.08
+   },
+   "list": [
+    {
+     "id": "pass_yeoncheon",
+     "name": "연천 북쪽 고갯길",
+     "a": "ND_01_TOWN_YEONCHEON",
+     "b": "ND_03_STATION_YEONCHEONYEOK",
+     "tier": 2
+    },
+    {
+     "id": "pass_yangpyeong",
+     "name": "양평–연천 고갯길",
+     "a": "ND_02_TOWN_YANGPYEONG",
+     "b": "ND_03_STATION_YEONCHEONYEOK",
+     "tier": 2
+    },
+    {
+     "id": "pass_yeoju_east",
+     "name": "여주–원주 고갯길",
+     "a": "ND_02_TOWN_YEOJU",
+     "b": "ND_04_STATION_ANCHANGYEOKWONJUCHUNGJUYEOKCHAM",
+     "tier": 1
+    },
+    {
+     "id": "pass_yeoju_south",
+     "name": "여주–청주 고갯길",
+     "a": "ND_02_TOWN_YEOJU",
+     "b": "ND_05_CITY_CHEONGJUMOK",
+     "tier": 1
+    },
+    {
+     "id": "pass_guryongnyeong",
+     "name": "구룡령",
+     "a": "ND_03_TOWN_YANGYANGDOHOBUNAKSANSA",
+     "b": "ND_04_STATION_ANHEUNGYEOK",
+     "tier": 3
+    },
+    {
+     "id": "pass_cheorwon",
+     "name": "철원–곡산 고갯길",
+     "a": "ND_03_CITY_CHEOLWONDOHOBU",
+     "b": "ND_11_TOWN_GOKSAN",
+     "tier": 3
+    },
+    {
+     "id": "pass_cheollyeong",
+     "name": "철령",
+     "a": "ND_03_TOWN_TONGCHEON",
+     "b": "ND_15_STATION_GOSANYEOK",
+     "tier": 3
+    },
+    {
+     "id": "pass_chiakjae",
+     "name": "치악재",
+     "a": "ND_04_STATION_ANCHANGYEOKWONJUCHUNGJUYEOKCHAM",
+     "b": "ND_05_TOWN_DANYANG",
+     "tier": 2
+    },
+    {
+     "id": "pass_gochiryeong",
+     "name": "고치령",
+     "a": "ND_04_TOWN_YEONGWOL",
+     "b": "ND_09_TOWN_YEONGJUPUNGGIDOHOBU",
+     "tier": 2
+    },
+    {
+     "id": "pass_pibanryeong",
+     "name": "피반령",
+     "a": "ND_05_CITY_CHEONGJUMOK",
+     "b": "ND_06_TOWN_GONGJUMOKHOEDEOKHYEONCHISODAEJEON",
+     "tier": 2
+    },
+    {
+     "id": "pass_domaryeong",
+     "name": "도마령",
+     "a": "ND_05_STATION_JEUNGYAKYEOK",
+     "b": "ND_07_FORT_JEOKSANGSANSEONG",
+     "tier": 3
+    },
+    {
+     "id": "pass_beoljae",
+     "name": "벌재",
+     "a": "ND_05_STATION_DANSEONGYEOKCHAMJUKRYEONGYEOK",
+     "b": "ND_09_TOWN_MUNGYEONG",
+     "tier": 2
+    },
+    {
+     "id": "pass_hyangsan",
+     "name": "묘향산 고갯길",
+     "a": "ND_13_STATION_HYANGSANYEOKMYOHYANGSANIPGU",
+     "b": "ND_14_STATION_SALSUANHEUNGYEOKCHAM",
+     "tier": 4
+    },
+    {
+     "id": "pass_huicheon",
+     "name": "희천–영흥 고갯길",
+     "a": "ND_13_TOWN_HUICHEONHYEONCHISO",
+     "b": "ND_15_TOWN_YEONGHEUNG",
+     "tier": 4
+    },
+    {
+     "id": "pass_geomsanryeong",
+     "name": "검산령",
+     "a": "ND_14_TOWN_NYEONGWON",
+     "b": "ND_15_TOWN_YEONGHEUNG",
+     "tier": 4
+    },
+    {
+     "id": "pass_dancheon",
+     "name": "단천–삼수 고갯길",
+     "a": "ND_15_TOWN_DANCHEONHYEONEUNGWANGJIN",
+     "b": "ND_16_TOWN_SAMSUGUNCHISO",
+     "tier": 5
+    }
+   ]
+  },
   "v_base": 80.0,
   "v_min": 15.0,
   "terrain": {
@@ -772,6 +934,213 @@
     "station": {
      "radius_li": 2,
      "reduce": 0.4
+    }
+   },
+   "region_rank": {
+    "_note": "권역마다 [산길 적 등급의 하한, 관도·평지·오솔길 적 등급의 상한]. 관도의 적은 신분을 끝없이 따라오지 않아 옛길은 점점 쉬워지고, 산길은 신분만큼 세다. 물길·사냥은 신분 그대로. 세 주인공의 시작 권역(02·09·17)은 2: 갓 3등급이 된 때에도 고향 관도는 편하다. 관도에서만 나오는 4·5등급 적(황해 바다늑대 11·12, 탐관 호위 10)을 만날 수 있어야 하므로 그 권역의 상한을 내리지 않는다",
+    "MAP_01": [
+     1,
+     3
+    ],
+    "MAP_02": [
+     1,
+     2
+    ],
+    "MAP_03": [
+     1,
+     4
+    ],
+    "MAP_04": [
+     1,
+     3
+    ],
+    "MAP_05": [
+     1,
+     3
+    ],
+    "MAP_06": [
+     1,
+     3
+    ],
+    "MAP_07": [
+     1,
+     3
+    ],
+    "MAP_08": [
+     1,
+     4
+    ],
+    "MAP_09": [
+     1,
+     2
+    ],
+    "MAP_10": [
+     1,
+     5
+    ],
+    "MAP_11": [
+     1,
+     4
+    ],
+    "MAP_12": [
+     1,
+     4
+    ],
+    "MAP_13": [
+     1,
+     4
+    ],
+    "MAP_14": [
+     2,
+     4
+    ],
+    "MAP_15": [
+     2,
+     4
+    ],
+    "MAP_16": [
+     2,
+     4
+    ],
+    "MAP_17": [
+     1,
+     2
+    ]
+   },
+   "early": {
+    "_note": "신분별 길 위 싸움(노상·고개·사냥). by_rank = 관도·평지·물길·오솔길, by_terrain 이 그 위에 덮어쓴다(mountain = 직접 고른 산길, hunt = 사냥), start_zone 이 마지막. 신분 자리에는 그 길의 적 등급(region_rank 로 정해짐)을 쓴다. 의뢰·이야기·보스 싸움은 그대로. 규칙 설명은 docs/적_등장_규칙.md 6",
+    "by_rank": {
+     "1": {
+      "count": [
+       55,
+       35,
+       10
+      ],
+      "over_chance": 0.1,
+      "enemy_scale": 0.8,
+      "wanted_cap": true
+     },
+     "2": {
+      "count": [
+       50,
+       38,
+       12
+      ],
+      "over_chance": 0.1,
+      "enemy_scale": 0.8,
+      "wanted_cap": true
+     },
+     "3": {
+      "count": [
+       45,
+       40,
+       15
+      ],
+      "over_chance": 0.1,
+      "low_weight": 3.0,
+      "enemy_scale": 0.85
+     },
+     "4": {
+      "count": [
+       40,
+       40,
+       20
+      ],
+      "over_chance": 0.0,
+      "low_weight": 2.0
+     }
+    },
+    "by_terrain": {
+     "mountain": {
+      "1": {
+       "count": [
+        45,
+        38,
+        17
+       ],
+       "over_chance": 0.3,
+       "enemy_scale": 0.85,
+       "loot_chance": 0.6
+      },
+      "2": {
+       "count": [
+        45,
+        38,
+        17
+       ],
+       "over_chance": 0.25,
+       "enemy_scale": 0.8,
+       "loot_chance": 0.6
+      },
+      "3": {
+       "count": [
+        40,
+        40,
+        20
+       ],
+       "over_chance": 0.3,
+       "low_weight": 1.0,
+       "enemy_scale": 0.9,
+       "loot_chance": 0.6
+      },
+      "4": {
+       "count": [
+        35,
+        40,
+        25
+       ],
+       "over_chance": 0.3,
+       "low_weight": 1.0,
+       "over_elite": true,
+       "loot_chance": 0.6
+      },
+      "5": {
+       "loot_chance": 0.6
+      }
+     },
+     "hunt": {
+      "1": {
+       "over_chance": 0.2
+      },
+      "2": {
+       "over_chance": 0.2
+      },
+      "3": {
+       "over_chance": 1.0,
+       "over_elite": true,
+       "enemy_scale": 1.0
+      },
+      "4": {
+       "over_chance": 1.0,
+       "over_elite": true
+      }
+     }
+    },
+    "start_zone": {
+     "radius_li": 30,
+     "by_rank": {
+      "1": {
+       "count": [
+        65,
+        35,
+        0
+       ],
+       "over_chance": 0.0,
+       "no_elite": true,
+       "enemy_scale": 0.8,
+       "loot_chance": 0.0
+      },
+      "2": {
+       "count": [
+        55,
+        45,
+        0
+       ],
+       "over_chance": 0.0,
+       "enemy_scale": 0.8,
+       "loot_chance": 0.0
+      }
+     }
     }
    },
    "grace_minutes": 240,
@@ -1094,7 +1463,7 @@
    "radius_li_per_sa": 1,
    "chance_per_tick": 0.12,
    "chance_per_sa": 0.02,
-   "note": "행군 10리 틱마다 주변 은닉지 소문 — 발견 시 지도에 '?' 표시(탐색 없이도 가끔 발견)"
+   "note": "행군 10리 틱마다 주변 은닉지 소문 — 들으면 방향 글(○○ 부근 동쪽)만 알려 주고 지도에는 찍지 않음. 지도 '?' 는 가까이 걸어갔을 때만"
   },
   "knowledge_caps": {
    "bookstore_max_rank": 5,
@@ -1553,11 +1922,11 @@
    ],
    "capital": "ND_15_CITY_HAMHEUNGBU",
    "standing_req": [
-    6400,
-    15750,
-    26700,
-    38850,
-    51900
+    4500,
+    11000,
+    18700,
+    27200,
+    36350
    ],
    "standing_max": 122380,
    "standing_ref": 95966
@@ -2030,7 +2399,20 @@
    "mat_cinnabar"
   ],
   "upgrade_max_level": 5,
-  "upgrade_cost_quad": true
+  "upgrade_cost_quad": true,
+  "upgrade_level_mult": {
+   "4": 1.5,
+   "5": 2.5
+  },
+  "labor": {
+   "_note": "품삯: 단조·모작 장비 값 × rate (free_tier 등급까지는 없음, 공 지식으로 최대 절반까지 준다)",
+   "rate": 0.3,
+   "free_tier": 1
+  },
+  "reforge_money": {
+   "base": 40,
+   "growth": 2.2
+  }
  },
  "lore_quest_rules": {
   "_note": "국보급 전설 퀘스트 동선: 같은 권역, 마지막 노드 = 유산",
@@ -2061,7 +2443,51 @@
   "rumor_chance_inn": 0.65,
   "rumor_chance_field": 0.35,
   "rumor_per_knowledge": 0.05,
-  "max_rumor_active": 3,
+  "rumor_slots_by_rank": [
+   3,
+   3,
+   4,
+   4,
+   5
+  ],
+  "rumor_drop_days": 10,
+  "rumor_tier_weight": {
+   "1": [
+    1.0,
+    1.0,
+    0.7,
+    0.6,
+    0.5
+   ],
+   "2": [
+    0.6,
+    1.0,
+    1.0,
+    0.7,
+    0.6
+   ],
+   "3": [
+    0.3,
+    0.5,
+    1.0,
+    1.3,
+    1.0
+   ],
+   "4": [
+    0.15,
+    0.25,
+    0.5,
+    1.3,
+    1.6
+   ],
+   "5": [
+    0.1,
+    0.15,
+    0.3,
+    1.0,
+    2.0
+   ]
+  },
   "hero_bias_bonus": 0.15
  },
  "side_quest_rules": {
@@ -2155,13 +2581,13 @@
     "id": "ng_carry_money",
     "name": "노잣돈 계승",
     "cost": 20,
-    "desc": "이전 회차 보유 엽전의 30%(최대 5,000냥)를 지니고 출발합니다."
+    "desc": "지난 회차 엽전의 30%(최대 5,000냥)를 지니고 떠납니다."
    },
    {
     "id": "ng_cross_relics",
     "name": "전용 유물 해방",
     "cost": 25,
-    "desc": "다른 주인공 전용 장비·유물 제한을 풀어 자유롭게 장착합니다."
+    "desc": "다른 주인공의 전용 장비·유물도 장착할 수 있습니다."
    },
    {
     "id": "ng_knowledge_boost",
@@ -2173,7 +2599,7 @@
     "id": "ng_start_caravan",
     "name": "선대 행단 인수",
     "cost": 25,
-    "desc": "시작부터 짐꾼 행렬(행단 1단계 · 적재 +20)을 갖추고 출발합니다."
+    "desc": "짐꾼 행렬(행단 1단계 · 적재 +20)을 갖추고 떠납니다."
    },
    {
     "id": "ng_bond_charm",
@@ -2186,6 +2612,44 @@
     "name": "어용 상권 허가",
     "cost": 20,
     "desc": "상점 매입 −5%, 매도 +5% 교역 우대를 받습니다."
+   },
+   {
+    "id": "ng_veteran",
+    "name": "백전의 몸",
+    "cost": 20,
+    "desc": "체력과 방어가 오른 채 시작합니다(어사·도사에게 더 큼).",
+    "stats": {
+     "default": {
+      "hp": 5
+     },
+     "cls_eosa": {
+      "hp": 20,
+      "atk": 1,
+      "def": 3
+     },
+     "cls_dosa": {
+      "hp": 20,
+      "def": 4
+     }
+    }
+   },
+   {
+    "id": "ng_workshop",
+    "name": "장인의 손때",
+    "cost": 20,
+    "desc": "제작 재료가 덜 들고 덤·품질이 늘어납니다(도사에게 더 큼).",
+    "passive": {
+     "default": {
+      "craft_material_discount": 0.05,
+      "craft_double_bonus": 0.08,
+      "craft_quality_bonus": 0.05
+     },
+     "cls_dosa": {
+      "craft_material_discount": 0.07,
+      "craft_double_bonus": 0.15,
+      "craft_quality_bonus": 0.1
+     }
+    }
    }
   ]
  }

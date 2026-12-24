@@ -41,10 +41,10 @@ static func _reveal(skill: String, sp: Dictionary) -> Array:
 		var nid := String(n["id"])
 		if here.distance_to(DataDB.node_pos(nid)) > reach or gs.rng.randf() >= float(sp["chance"]):
 			continue
-		# v2 은닉지 3단계: 반경 안이면 '?' + 소문, 조건·방법이 맞으면 발견 (HiddenSystem)
+		# 반경 안이면 방향 단서 + 소문, 조건·방법이 맞으면 발견 (HiddenSystem). 지도의 '?' 는 직접 걸어가야 찍힌다
 		if not HiddenSystem.try_discover(nid, skill, true):
 			if skill == "search" or String(HiddenSystem.reqs(nid)["skill"]) == skill:
-				HiddenSystem.add_rumor(nid, "살펴보다 알게 된 곳:")
+				HiddenSystem.add_rumor(nid, "살펴보다 알게 된 곳:", here)
 			continue
 		found.append(nid)
 	return found
@@ -84,8 +84,7 @@ static func search() -> Array:
 					bd = d
 					best = String(n["id"])
 		if best != "":
-			var dc: Dictionary = DataDB.get_row(best)["discover"]
-			gs.note("풍문: %s — [%s] · 사 지식 %d 필요" % [String(dc.get("clue", "")), {"search": "탐색", "gather": "채집", "camp": "야영", "hunt": "사냥"}.get(String(dc.get("skill", "search")), "탐색"), int(dc.get("sa", 0))])
+			gs.note("가까이에 무언가 있는 듯하다. %s" % HiddenSystem.status_text(best))
 	return found
 
 
@@ -185,11 +184,11 @@ static func _pick_weighted(ids: Array) -> String:
 
 
 ## 적 처치 추가 전리품 — 고정 드롭 말고도 재료·약초(등급 ≤ 적 등급)가 낮은 확률로 더 나온다. 상점이 없는 지역 재료·희귀 재료 포함, 지역 산물 우선.
-static func bonus_drop(enemy: Dictionary) -> String:
+static func bonus_drop(enemy: Dictionary, sure: bool = false) -> String:
 	var gs := GameState
 	var tier := int(enemy.get("tier", 1))
 	var chance := 0.10 + 0.04 * tier + (0.25 if int(enemy.get("boss_tier", 0)) > 0 else 0.0)
-	if gs.rng.randf() > chance:
+	if not sure and gs.rng.randf() > chance:
 		return ""
 	# 그 지역 산지의 귀한 것(3등급 이상: 고동·철광석·약초·맹수 고기 등)을 절반쯤은 먼저 노린다 — 지역 보스·정예를 잡는 보람
 	var reach := tier + (1 if int(enemy.get("boss_tier", 0)) > 0 else 0)
@@ -217,6 +216,14 @@ static func bonus_drop(enemy: Dictionary) -> String:
 	return _pick_weighted(pool)
 
 
+## 산길에서 이겼을 때의 덤: 물리친 적 가운데 가장 높은 등급(적어도 2등급)까지의 재료·약초 하나, 그 고장 산물 우선
+static func mountain_spoil(defeated: Array) -> String:
+	var top := 2
+	for row in defeated:
+		top = maxi(top, int(row.get("tier", 1)))
+	return bonus_drop({"tier": top}, true)
+
+
 ## [사냥] 맹수 조우 웨이브 반환 (전투는 UI 가 시작)
 static func hunt_waves() -> Array:
 	var gs := GameState
@@ -226,7 +233,8 @@ static func hunt_waves() -> Array:
 		if String(e.get("kind", "")) == "beast" and int(e.get("boss_tier", 0)) == 0 and int(e["tier"]) <= gs.rank + 1:
 			var regs: Array = e.get("spawn_conditions", {}).get("regions", ["*"])
 			if "*" in regs or gs.current_region in regs:
-				beasts.append(e["id"])
+				beasts.append(e)
+	beasts = TravelSystem.early_filter(beasts, TravelSystem.early_rule(Vector2.INF, "hunt")).map(func(e): return e["id"])  # 신분 1·2에는 윗등급 정예 짐승을 뺀다
 	if beasts.is_empty() or gs.rng.randf() > float(_fac().get("hunt", {}).get("encounter_beast_chance", 0.6)):
 		var got := _hunt_game()
 		gs.add_item(got)
@@ -346,12 +354,21 @@ static func take_snapshot(entry: Dictionary) -> bool:
 
 
 # ================================================================ 현상수배
+## 현상수배·토벌 청부에 붙일 적: 신분 1·2(wanted_cap)는 신분 이하만, 그 위로는 산길에서 실제로 만날 수 있는 적만
+static func _wanted_pool(pool: Array) -> Array:
+	if bool(TravelSystem.early_rule().get("wanted_cap", false)):
+		return pool.filter(func(e): return int(e["tier"]) <= GameState.rank)
+	var rule := TravelSystem.early_rule(Vector2(-1.0e6, -1.0e6), "mountain")  # 시작 고장 둘레 값이 섞이지 않게 먼 자리로 본다
+	return TravelSystem.early_filter(pool, rule) if rule.has("over_chance") else pool
+
+
 static func refresh_bounties() -> void:
 	var gs := GameState
 	var cfg: Dictionary = _sd().get("bounty", {})
 	gs.bounties = gs.bounties.filter(func(b): return int(b["expire"]) > gs.day() and not b.get("done", false))
 	var tw: Array = cfg.get("tier_window", [-1, 1])
 	var pool := DataDB.table("12_enemies.json", "enemies").filter(func(e): return int(e.get("boss_tier", 0)) == 0 and int(e["tier"]) >= gs.rank + int(tw[0]) and int(e["tier"]) <= gs.rank + int(tw[1]))
+	pool = _wanted_pool(pool)
 	var kc: Array = cfg.get("kill_count", [1, 3])
 	while gs.bounties.size() < int(cfg.get("board_size", 3)) and pool.size() > 0:
 		var e: Dictionary = pool[gs.rng.randi_range(0, pool.size() - 1)]
@@ -437,7 +454,7 @@ static func _make_commission(board: String, kind: String, cfg: Dictionary, seq: 
 
 static func _job_hunt_bounty() -> Dictionary:
 	var gs := GameState
-	var pool := DataDB.table("12_enemies.json", "enemies").filter(func(e): return int(e.get("boss_tier", 0)) == 0 and int(e.get("tier", 1)) <= gs.rank + 1)
+	var pool := _wanted_pool(DataDB.table("12_enemies.json", "enemies").filter(func(e): return int(e.get("boss_tier", 0)) == 0 and int(e.get("tier", 1)) <= gs.rank + 1))
 	var row: Dictionary = pool[gs.rng.randi_range(0, pool.size() - 1)] if not pool.is_empty() else DataDB.get_row("en_bandit")
 	var target_id := String(row.get("id", "en_bandit"))
 	var target_tier := int(row.get("tier", 1))
@@ -642,6 +659,8 @@ static func complete_commission(cid: String) -> String:
 		gs.add_money(mon)
 		gs.add_knowledge_xp(String(c.get("xp_key", "sa")), int(c.get("xp_val", 15)))
 		gs.note("【청부 완료】 %s — 명성 +%d, +%d냥%s" % [String(c.get("title", "")), rep, mon, " (성향 +15%)" if bonus > 1.0 else ""])
+		if String(c.get("board", "")) == "gwana":
+			CallingSystem.on_gwana_work(int(c.get("target_tier", gs.rank)))
 		gs.stats_changed.emit()
 		return ""
 	return "의뢰를 찾을 수 없습니다."
@@ -656,6 +675,7 @@ static func claim_bounties() -> int:
 			var r := gs.add_reputation(int(b["rep"]), gs.current_region, true)
 			gs.add_money(int(b["money"]))
 			gs.note("현상금 수령: %s ×%d — 명성 +%d, %d냥" % [DataDB.display_name(String(b["enemy"])), int(b["count"]), r, int(b["money"])])
+			CallingSystem.on_gwana_work(int(DataDB.get_row(String(b["enemy"])).get("tier", 1)))
 			n += 1
 	return n
 
@@ -759,9 +779,9 @@ static func takbon_done(ok: bool) -> void:
 	var ps: Dictionary = t.get("per_sheet", {})
 	gs.add_reputation(int(ps.get("reputation", 0)), gs.current_region)
 	if ps.get("reveal_region_nodes", false):
-		# v3 §2.5 원복: 권역 은닉지를 1단계 단서('?'·소문)로 해금하되, 제주 튜토리얼·초반(Rank 1~2) 입문 은닉지(sa 0) 최대 2곳은 발견 완화
+		# v3 §2.5 원복: 권역 은닉지를 1단계 단서(소문·방향 글)로 해금하되, 제주 튜토리얼·초반(Rank 1~2) 입문 은닉지(sa 0) 최대 2곳은 발견 완화
 		var direct_left := 2 if (gs.current_region == "MAP_17" or gs.rank <= 2) else 0
-		var sighted_n := 0
+		var ways := PackedStringArray()
 		var direct_n := 0
 		for n in DataDB.nodes_in(gs.current_region):
 			if not bool(n.get("hidden", false)):
@@ -775,11 +795,12 @@ static func takbon_done(ok: bool) -> void:
 				direct_left -= 1
 				direct_n += 1
 			else:
-				gs.sighted[nid] = true
-				gs.rumors[nid] = maxi(1, int(gs.rumors.get(nid, 0)))
-				sighted_n += 1
-		if direct_n > 0 or sighted_n > 0:
-			gs.note("【탁본 지형 단서】 은닉지 1단계 단서('?') %d곳%s 확보!" % [sighted_n, (" · 입문 은닉지 %d곳 발견" % direct_n) if direct_n > 0 else ""])
+				HiddenSystem.lead(nid)
+				ways.append(HiddenSystem.clue_text(nid))
+		if direct_n > 0 or not ways.is_empty():
+			gs.note("【탁본 지형 단서】 숨은 곳 %d군데의 방향%s 확보!" % [ways.size(), (" · 입문 은닉지 %d곳 발견" % direct_n) if direct_n > 0 else ""])
+			if not ways.is_empty():
+				gs.add_hint("탁본", "%s 판목에 이름 없이 표시된 자리: %s" % [DataDB.display_name(gs.current_region), " · ".join(ways)])
 	gs.note("대동여지도 제%d첩 인출 (%d/22)" % [sheet, takbon_count()])
 	if takbon_count() >= int(t.get("sheets", 22)) and not gs.takbon.has("_complete"):
 		gs.takbon["_complete"] = gs.day()

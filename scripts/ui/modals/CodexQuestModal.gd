@@ -200,7 +200,7 @@ func refresh() -> void:
 		for t in CODEX_TABS:
 			var b := Button.new()
 			b.text = t
-			b.custom_minimum_size = Vector2(104, 38)
+			b.custom_minimum_size = Vector2(0, 38)
 			if t == sub_tab:
 				b.modulate = Color(1.2, 1.05, 0.7)
 			b.pressed.connect(_set_tab.bind(t))
@@ -217,7 +217,7 @@ func refresh() -> void:
 		for pair in [["main", "메인"], ["region", "지역·유산"], ["bond", "동료·인연"], ["trade", "무역·의뢰"], ["hint", "단서 (%d)" % GameState.hint_log().size()]]:
 			var b := Button.new()
 			b.text = pair[1]
-			b.custom_minimum_size = Vector2(140, 38)
+			b.custom_minimum_size = Vector2(0, 38)  # 너비를 고정하면 단추 줄이 창(1440)보다 길어져 [닫기]가 화면 밖으로 밀린다
 			if pair[0] == sub_tab:
 				b.modulate = Color(1.2, 1.05, 0.7)
 			b.pressed.connect(_set_tab.bind(pair[0]))
@@ -228,7 +228,7 @@ func refresh() -> void:
 		for stp in [["all", "전체"], ["active", "진행 (%d)" % GameState.active_quests.size()], ["avail", "맡을 수 있는 곳"], ["done", "완료 (%d)" % GameState.completed_quests.size()]]:
 			var sb := Button.new()
 			sb.text = stp[1]
-			sb.custom_minimum_size = Vector2(115, 38)
+			sb.custom_minimum_size = Vector2(0, 38)
 			if stp[0] == quest_status:
 				sb.modulate = Color(0.95, 1.18, 0.9)
 			sb.pressed.connect(_set_quest_status.bind(stp[0]))
@@ -238,7 +238,7 @@ func refresh() -> void:
 		tabs_row.add_child(sp2)
 		var hl := Button.new()
 		hl.text = "전체 보기" if hide_locked_quests else "잠긴 의뢰 숨기기"
-		hl.custom_minimum_size = Vector2(140, 38)
+		hl.custom_minimum_size = Vector2(0, 38)
 		if hide_locked_quests:
 			hl.modulate = Color(0.9, 1.15, 0.95)
 		hl.pressed.connect(_toggle_hide_locked)
@@ -495,6 +495,7 @@ func _build_quests() -> void:
 		int(cnt_q["global"]), int(cnt_q["max_global"]),
 		RouteQueue.active_rumor_count(), RouteQueue.max_rumor_active(), pin_name, gs.completed_quests.size()]
 	if sub_tab == "hint":  # 소문·대화로 들은 단서 모음 — 다시 읽는 곳
+		_rumor_cards()
 		var log := GameState.hint_log()
 		for i in range(log.size() - 1, -1, -1):
 			var h: Dictionary = log[i]
@@ -509,6 +510,30 @@ func _build_quests() -> void:
 	shown += _quest_cards_done()
 	if shown == 0:
 		_add_card("이 분류에 표시할 퀘스트가 없습니다. 다른 탭이나 필터를 확인해 보세요.")
+
+
+## 듣기만 하고 아직 맡지 않은 소문 의뢰(전국). 여기서 내려놓아 자리를 비운다
+func _rumor_cards() -> void:
+	for q in RouteQueue.heard_rumors():
+		var qid := String(q["id"])
+		var route: Array = q.get("route", [])
+		var start := String(route[0]) if not route.is_empty() else ""
+		var lock := RouteQueue.lock_reason(q)
+		var p := _add_card_row("【들은 소문】 [%d등급] %s\n출발: %s · 맡는 곳: %s의 %s 의뢰 게시판%s" % [int(q.get("tier", 1)), String(q["name"]), DataDB.display_name(start), DataDB.display_name(String(q.get("avail", {}).get("region", DataDB.region_of_node(start)))), RouteQueue.board_name(q),"" if lock == "" else "\n✕ " + lock], Assets.ui_icon("quest"))
+		var mb := Button.new()
+		mb.text = "지도에서 보기"
+		mb.disabled = start == ""
+		mb.pressed.connect(func():
+			close()
+			track_on_map.emit(DataDB.node_of(start)))
+		p.add_child(mb)
+		var db := Button.new()
+		db.text = "소문 내려놓기"
+		db.tooltip_text = "소문 자리를 비웁니다. %d일 뒤부터 다시 들을 수 있습니다" % int(RouteQueue.quest_limits().get("rumor_drop_days", 10))
+		db.pressed.connect(func():
+			RouteQueue.drop_rumor(qid)
+			refresh())
+		p.add_child(db)
 
 
 ## 제6장 진엔딩 목표. 붙인 카드 수를 돌려준다
@@ -529,6 +554,12 @@ func _quest_cards_ending() -> int:
 	return shown
 
 
+## 목적지 이름. 아직 지도에 없는 숨은 곳이면 방향 단서를 붙인다
+static func _target_text(tgt: String) -> String:
+	var way := HiddenSystem.way_text(DataDB.node_of(tgt))
+	return DataDB.display_name(tgt) if way == "" else "%s (%s)" % [DataDB.display_name(tgt), way]
+
+
 ## 진행 중 퀘스트. 붙인 카드 수를 돌려준다
 func _quest_cards_active() -> int:
 	var gs := GameState
@@ -545,7 +576,7 @@ func _quest_cards_active() -> int:
 			var is_pinned := gs.tracked_quest_id == qs_id
 			var bias_tag := " ★추천(+15%)" if RouteQueue.is_hero_recommended(q) else ""
 			var pin_tag := "【추적 중】 " if is_pinned else ""
-			var p := _add_card_row("%s[%d등급] %s%s\n다음 목적지: %s" % [pin_tag, int(q.get("tier", 1)), q["name"], bias_tag, DataDB.display_name(tgt)], Assets.ui_icon("quest"))
+			var p := _add_card_row("%s[%d등급] %s%s\n다음 목적지: %s" % [pin_tag, int(q.get("tier", 1)), q["name"], bias_tag, _target_text(tgt)], Assets.ui_icon("quest"))
 			var pin_b := Button.new()
 			pin_b.text = "★ 추적 중" if is_pinned else "추적 핀"
 			pin_b.modulate = Color(1.15, 1.0, 0.55) if is_pinned else Color(1, 1, 1)

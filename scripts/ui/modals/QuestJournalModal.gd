@@ -123,10 +123,15 @@ func _entries() -> Array:
 				"title": String(d.get("name", eid)), "sub": "이야기 · " + DataDB.display_name(String(EventSystem.current_stage(String(eid)).get("node", "")))})
 		elif st in ["offered", "declined"]:
 			out.append({"key": "o:" + String(eid), "kind": "offer", "id": String(eid), "section": "새 제안·사양한 이야기",
-				"title": String(d.get("name", eid)), "sub": ("새 제안" if st == "offered" else "사양함") + " · " + DataDB.display_name(EventSystem.offer_node(String(eid)))})
+				"title": String(d.get("name", eid)), "sub": "%s · %d등급%s · %s" % ["새 제안" if st == "offered" else "사양함", int(d.get("tier", 1)),
+					" · 싸움" if EventSystem.has_battle(String(eid)) else "", DataDB.display_name(EventSystem.offer_node(String(eid)))]})
 		elif st in ["done", "resolved_by_court"]:
 			out.append({"key": "d:" + String(eid), "kind": "done_event", "id": String(eid), "section": "끝낸 일",
 				"title": "✔ " + String(d.get("name", eid)), "sub": "관군 수습" if st == "resolved_by_court" else "완료"})
+	for rq in RouteQueue.heard_rumors():  # 듣기만 하고 아직 맡지 않은 소문(다른 권역 것까지)
+		var rroute: Array = rq.get("route", [])
+		out.append({"key": "r:" + String(rq["id"]), "kind": "rumor", "id": String(rq["id"]), "section": "들은 소문",
+			"title": String(rq.get("name", rq["id"])), "sub": "%d등급 · 출발: %s" % [int(rq.get("tier", 1)), DataDB.display_name(String(rroute[0])) if not rroute.is_empty() else "이 권역"]})
 	var shown_done := 0
 	for qid in gs.completed_quests:
 		if shown_done >= 30:
@@ -134,7 +139,7 @@ func _entries() -> Array:
 		shown_done += 1
 		out.append({"key": "c:" + String(qid), "kind": "done_quest", "id": String(qid), "section": "끝낸 일",
 			"title": "✔ " + DataDB.display_name(String(qid)), "sub": "완료"})
-	var order := {"진행 중": 0, "새 제안·사양한 이야기": 1, "끝낸 일": 2}
+	var order := {"진행 중": 0, "들은 소문": 1, "새 제안·사양한 이야기": 2, "끝낸 일": 3}
 	var idx := 0
 	for e in out:
 		e["_o"] = int(order.get(String(e["section"]), 9)) * 10000 + idx
@@ -161,6 +166,8 @@ func refresh() -> void:
 			last_section = String(e["section"])
 			var h := Label.new()
 			h.text = "▣ " + last_section
+			if last_section == "들은 소문":  # 진행 중인 소문 의뢰도 자리를 차지한다
+				h.text += " (소문 자리 %d/%d)" % [RouteQueue.active_rumor_count(), RouteQueue.max_rumor_active()]
 			h.add_theme_font_size_override("font_size", 22)
 			h.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 			list_box.add_child(h)
@@ -207,6 +214,8 @@ func _build_detail(entries: Array) -> void:
 			_detail_event(String(e["id"]))
 		"offer":
 			_detail_offer(String(e["id"]))
+		"rumor":
+			_detail_rumor(String(e["id"]))
 		_:
 			_label(String(e["title"]), 26, Color(0.45, 0.2, 0.04))
 			_label("끝낸 일입니다. 도감에 기록이 남아 있습니다.", 20)
@@ -288,6 +297,7 @@ func _detail_quest(qid: String) -> void:
 		_label("보상: " + rt, 20)
 	var tgt := RouteQueue.current_target(qid)
 	var tgt_node := DataDB.node_of(tgt)
+	_way_label(tgt_node)
 	var pinned := gs.tracked_quest_id == qid
 	var br := _button_row()
 	_btn(br, "★ 추적 중 (해제)" if pinned else "추적 핀 꽂기", func():
@@ -328,10 +338,42 @@ func _detail_event(eid: String) -> void:
 		var txt := String(s.get("text", "")) if i <= si else "(아직 모릅니다)"
 		_label("%s %s — %s" % [mark, DataDB.display_name(String(s.get("node", ""))) if i <= si else "???", txt], 20, Color(0.2, 0.5, 0.2) if i < si else (Color(0.7, 0.3, 0.05) if i == si else Color(0.4, 0.35, 0.3)))
 	var node := String(EventSystem.current_stage(eid).get("node", ""))
+	_way_label(node)
 	var br := _button_row()
 	_btn(br, "지도에서 보기", func():
 		close()
 		track_on_map.emit(node), node == "")
+
+
+## 갈 곳이 아직 지도에 없는 숨은 곳이면 들은 길을 적어 준다
+func _way_label(node: String) -> void:
+	var way := HiddenSystem.way_text(node)
+	if way != "":
+		_label("들은 길: %s\n지도에는 없는 곳입니다. 그 부근으로 걸어가면 눈에 띕니다." % way, 20, Color(0.1, 0.25, 0.55))
+
+
+func _detail_rumor(qid: String) -> void:
+	var q := DataDB.get_row(qid)
+	var route: Array = q.get("route", [])
+	var start := String(route[0]) if not route.is_empty() else ""
+	_label(String(q.get("name", qid)), 28, Color(0.45, 0.2, 0.04))
+	_label("들은 소문 · %s · %d등급%s" % [CAT_KO.get(_cat_of(q), "의뢰"), int(q.get("tier", 1)), " · ★추천(성향 +15%)" if RouteQueue.is_hero_recommended(q) else ""], 19, Color(0.4, 0.3, 0.2))
+	if String(q.get("summary", "")) != "":
+		_label(String(q["summary"]), 20)
+	if start != "":
+		_label("시작하는 곳: %s\n맡는 곳: %s의 %s 의뢰 게시판" % [DataDB.display_name(start), DataDB.display_name(String(q.get("avail", {}).get("region", DataDB.region_of_node(start)))), RouteQueue.board_name(q)], 21)
+		_way_label(start)
+	var lock := RouteQueue.lock_reason(q)
+	if lock != "":
+		_label("✕ " + lock, 20, Color(0.6, 0.25, 0.1))
+	_label("소문은 한 번에 %d건까지 품을 수 있습니다. 내려놓은 소문은 %d일 뒤부터 다시 들을 수 있습니다." % [RouteQueue.max_rumor_active(), int(RouteQueue.quest_limits().get("rumor_drop_days", 10))], 19, Color(0.4, 0.3, 0.2))
+	var br := _button_row()
+	_btn(br, "지도에서 보기", func():
+		close()
+		track_on_map.emit(DataDB.node_of(start)), start == "")
+	_btn(br, "소문 내려놓기", func():
+		RouteQueue.drop_rumor(qid)
+		refresh())
 
 
 func _detail_offer(eid: String) -> void:
@@ -341,10 +383,15 @@ func _detail_offer(eid: String) -> void:
 	var node := EventSystem.offer_node(eid)
 	_label(String(d.get("name", eid)), 28, Color(0.45, 0.2, 0.04))
 	_label("새 제안 — 아직 맡지 않았습니다" if st == "offered" else "사양한 이야기 — 언제든 다시 들을 수 있습니다", 19, Color(0.4, 0.3, 0.2))
+	_label(EventSystem.brief(eid), 20, Color(0.6, 0.25, 0.1) if EventSystem.has_battle(eid) else Color(0.2, 0.5, 0.2))
+	var warn := EventSystem.brief_warning(eid)
+	if warn != "":
+		_label(warn, 19, Color(0.6, 0.25, 0.1))
 	var stages: Array = d.get("stages", [])
 	if not stages.is_empty():
 		_label(String(stages[0].get("text", "")), 20)
 	_label("들을 수 있는 곳: %s" % DataDB.display_name(node), 21)
+	_way_label(node)
 	var br := _button_row()
 	_btn(br, "지도에서 보기", func():
 		close()

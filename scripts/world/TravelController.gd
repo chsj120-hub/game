@@ -25,7 +25,7 @@ var speed_now: float = 0.0
 var terrain_now: String = "road"
 var near_water := ""  ## 바다("sea")·강("river") 옆을 걷는 중(길 그림 고르기)
 var danger_now: float = 0.0
-var _mask_cache: Dictionary = {} ## region -> Image | null  ([P2] 최근 MASK_CACHE_MAX 권역만 — 4K Image 하나가 ~33MB)
+static var _mask_cache: Dictionary = {} ## region -> Image | null  ([P2] 최근 MASK_CACHE_MAX 권역만 — 4K Image 하나가 ~33MB)
 const MASK_CACHE_MAX := 3
 const SEA_REGIONS := ["MAP_01", "MAP_02", "MAP_03", "MAP_04", "MAP_06", "MAP_07", "MAP_08", "MAP_10", "MAP_12", "MAP_15", "MAP_16", "MAP_17"]  ## 바다에 닿는 권역
 var _last_mask_key := ""
@@ -51,6 +51,8 @@ func pace_mult(leg: Dictionary) -> float:
 
 
 func _edge_key(leg: Dictionary) -> String:
+	if leg.has("pass"):
+		return "pass:" + String(leg["pass"])
 	var a := String(leg["from"])
 	var b := String(leg["to"])
 	return a + "|" + b if a < b else b + "|" + a
@@ -66,6 +68,9 @@ func start(path: Array) -> void:
 	leg_i = 0
 	leg_px = 0.0
 	_tick_from = DataDB.node_pos(String(legs[0]["from"])) if not legs.is_empty() else Vector2(-1, -1)
+	for l in legs:
+		if l.has("pass"):
+			l["guard"] = [] if PassSystem.is_open(String(l["pass"])) else PassSystem.pack(String(l["pass"]))  # 떠날 때 지도에서 본 무리를 그대로 만난다
 	moving = not legs.is_empty()
 	pos = DataDB.node_pos(GameState.current_node)
 	GameState.inside_node = false
@@ -170,12 +175,37 @@ func _process(delta: float) -> void:
 	while tick_acc >= tick_px and moving:
 		tick_acc -= tick_px
 		_on_tick(String(leg["from"]))
+	if moving and not leg.get("guard", []).is_empty() and leg_px >= length * 0.5:  # 고갯마루: 길목을 지키는 무리(한 번)
+		var guard: Array = leg["guard"]
+		leg["guard"] = []
+		GameState.flags["enc_grace_until"] = GameState.minutes + int(DataDB.overview.get("movement", {}).get("encounter", {}).get("grace_minutes", 0))
+		moving = false
+		encounter.emit([guard], String(leg["from"]))
 	progress_changed.emit()
 	if not moving:
 		return
 	var arrive_px := float(DataDB.overview.get("movement", {}).get("arrive_distance_px", 5.0))
 	if length - leg_px <= arrive_px:
 		_reach_node(String(leg["to"]))
+
+
+## 지금 넘고 있는 고개 id("" = 고갯길이 아님)
+func pass_now() -> String:
+	return String(_leg().get("pass", "")) if not free_mode and leg_i < legs.size() else ""
+
+
+## 고개에서 물러남: 떠난 곳으로 되돌아온다
+func retreat() -> void:
+	var from := String(_leg()["from"])
+	moving = false
+	legs = []
+	leg_i = 0
+	leg_px = 0.0
+	tick_acc = 0.0
+	terrain_now = "road"
+	pos = DataDB.node_pos(from)
+	GameState.note("고개를 넘지 못하고 %s(으)로 물러났습니다." % DataDB.display_name(from))
+	stopped.emit("retreat")
 
 
 func _on_tick(near: String) -> void:
@@ -187,8 +217,9 @@ func _on_tick(near: String) -> void:
 	var hazard := String(DataDB.get_row(near).get("type", "")) == "hazard"
 	var calm := TravelSystem.settlement_calm_along(_tick_from if _tick_from.x >= 0.0 else pos, pos)
 	_tick_from = pos
-	if GameState.rng.randf() < TravelSystem.encounter_chance(terrain_now, danger_now, hazard, calm):
-		var waves := TravelSystem.roll_encounter(terrain_now, near)
+	# 고갯길의 싸움은 고갯마루의 무리 하나뿐이라 우연한 조우는 없다
+	if pass_now() == "" and GameState.rng.randf() < TravelSystem.encounter_chance(terrain_now, danger_now, hazard, calm):
+		var waves := TravelSystem.roll_encounter(terrain_now, near, pos)
 		if not waves.is_empty():
 			var grace := int(DataDB.overview.get("movement", {}).get("encounter", {}).get("grace_minutes", 0))
 			GameState.flags["enc_grace_until"] = GameState.minutes + grace  # 이번 전투 뒤 일정 시간은 조우 없음
@@ -201,6 +232,11 @@ func _on_tick(near: String) -> void:
 
 
 func _reach_node(node_id: String) -> void:
+	var pid := pass_now()
+	if pid != "":
+		PassSystem.on_crossed(pid)
+	elif PassSystem.has_pass_beside(_leg()):
+		PassSystem.on_road_taken()
 	GameState.walked_edges[_edge_key(legs[leg_i])] = true
 	leg_i += 1
 	leg_px = 0.0
@@ -389,6 +425,7 @@ func _reveal_nearby() -> void:
 		if not n.get("hidden", false) or GameState.discovered.has(n["id"]):
 			continue
 		if pos.distance_to(DataDB.node_pos(n["id"])) > rad:
+			_hinted.erase(String(n["id"]))  # 멀어졌으면 다음에 다가갈 때 다시 판정(나중에 의뢰를 받고 다시 온 경우)
 			continue
 		var nid := String(n["id"])
 		HiddenSystem.sight(nid, "걷다가 눈에 띈 곳: ")
@@ -419,12 +456,8 @@ func continue_march() -> void:
 
 # ------------------------------------------------------------ 마스크맵 (완전판 2.2 → 채널 인코딩 보정안)
 ## R: 0–31 통행불가 · 32–95 수계 · 96–191 산악 · 192–255 평지/관로  |  G: 위험도(0~255)  |  B: ≥128 나루·도하 지점
-func _sample_mask(kind: String) -> void:
-	terrain_now = ""
-	danger_now = 0.0
-	if kind == "border" or kind == "ferry":
-		return
-	var reg := GameState.current_region
+## 권역 마스크 그림(없으면 null). 행군과 지도 안내가 같은 그림을 읽는다
+static func mask_image(reg: String) -> Image:
 	if not _mask_cache.has(reg):
 		var path := String(DataDB.get_row(reg).get("mask_texture", ""))
 		var img: Image = null
@@ -443,7 +476,16 @@ func _sample_mask(kind: String) -> void:
 			var keep = _mask_cache[reg]
 			_mask_cache.erase(reg)
 			_mask_cache[reg] = keep
-	var im = _mask_cache[reg]
+	return _mask_cache[reg]
+
+
+func _sample_mask(kind: String) -> void:
+	terrain_now = ""
+	danger_now = 0.0
+	if kind == "border" or kind == "ferry":
+		return
+	var reg := GameState.current_region
+	var im := mask_image(reg)
 	if im == null:
 		return
 	var ms: Array = DataDB.docs.get("regions.json", {}).get("map_size", [3840, 2160])

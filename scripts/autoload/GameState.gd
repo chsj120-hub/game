@@ -48,7 +48,8 @@ var barracks: Array = []            ## 막사 대기 동료 id
 var dispatch: Dictionary = {}       ## id -> {type, node, since}
 var field_statuses: Dictionary = {} ## field status/buff id -> 만료 분
 var discovered: Dictionary = {}     ## 은닉 노드 id -> true
-var sighted: Dictionary = {}        ## 위치만 아는 은닉지(지도 '?') id -> true
+var sighted: Dictionary = {}        ## 들어서 아는 은닉지(방향 글만, 지도 표시 없음) id -> true
+var spotted: Dictionary = {}        ## 가까이 걸어가 눈으로 본 은닉지(지도 '?') id -> true
 var rumors: Dictionary = {}         ## 은닉지 id -> 모은 소문 수
 var visited_nodes: Dictionary = {}
 var heritage_state: Dictionary = {} ## her id -> pending|use|donate|sell
@@ -441,7 +442,14 @@ func has_life_passive(pid: String) -> bool:
 
 
 func class_passive() -> Dictionary:
-	return DataDB.class_row(class_id).get("passive", {}).get("effects", {})
+	var base: Dictionary = DataDB.class_row(class_id).get("passive", {}).get("effects", {})
+	var perk := NewGamePlusSystem.perk_values("passive")
+	if perk.is_empty():
+		return base
+	var out := base.duplicate()
+	for k in perk:
+		out[k] = float(out.get(k, 0.0)) + float(perk[k])
+	return out
 
 
 # ================================================================ 장비 · 행장 · 탈것 (Inventory 위임)
@@ -522,7 +530,7 @@ func hp_max() -> float:
 		v += float(DataDB.get_row(eid).get("stats", {}).get("hp", 0)) * upg_mult
 		v += float(item_mods.get(eid, {}).get("stats", {}).get("hp", 0))
 	var bt := buff_totals()
-	v += float(bt.get("codex_flat_hp", 0.0))
+	v += float(bt.get("codex_flat_hp", 0.0)) + float(NewGamePlusSystem.perk_values("stats").get("hp", 0.0))
 	v *= 1.0 + float(bt.get("hp_pct", 0.0))
 	return minf(v, float(cd.get("hp_cap", 250)))
 
@@ -748,7 +756,7 @@ func can_save_here() -> String:
 
 const SAVE_FIELDS := ["encounter_log", "class_id", "reputation", "money", "rank", "hp", "fatigue", "satiety", "permanent_hp", "current_region",
 	"current_node", "inside_node", "minutes", "weather", "inventory", "freshness", "equipped", "life_gear", "gear_durability",
-	"mount_stamina", "knowledge", "knowledge_xp", "companions", "party", "barracks", "dispatch", "field_statuses", "discovered", "sighted", "rumors",
+	"mount_stamina", "knowledge", "knowledge_xp", "companions", "party", "barracks", "dispatch", "field_statuses", "discovered", "sighted", "spotted", "rumors",
 	"visited_nodes", "heritage_state", "investigate_retry", "town_dev", "active_quests", "completed_quests",
 	"mojak_unlocked", "trade_cargo", "events_state", "bounties", "bounty_refresh_day", "hwacheop", "takbon", "seasonal_done", "bestiary",
 	"codex", "market_cycle", "food_buff", "auto_eat", "substitute_mode", "scenario_id", "hero_name", "tutorial_id", "tutorial_step", "counters", "last_checkpoint", "province_rep", "ending_seen", "walked_edges", "flags",

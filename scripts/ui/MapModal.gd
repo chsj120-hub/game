@@ -7,7 +7,7 @@ extends Control
 ##  · [전국 지도] 토글: 17권역 조망, 권역 클릭 시 그 권역 대표 거점(hub)을 목적지로
 ## 닫혀 있을 때 visible=false · process_mode=DISABLED (완전판 11.3)
 
-signal travel_requested(dest: String)
+signal travel_requested(dest: String, by_pass: bool)  ## by_pass: 고갯길로 질러간다(카드에서 골랐을 때만)
 signal fast_travel_requested(dest: String)
 signal free_travel_requested(pts: PackedVector2Array, dest_node: String)  ## 자유 이동(오른쪽 클릭)
 
@@ -28,6 +28,7 @@ var snap_node := ""
 var dest := ""
 var path: Array = []
 var free_pts: PackedVector2Array = PackedVector2Array()  ## 자유 이동 경로 미리보기
+var _runs: Dictionary = {}  ## 길 미리보기 구간 -> [[시작, 끝, 산길인가]] (한 번만 잰다)
 var free_target: Vector2 = Vector2.INF
 var overworld := false
 var t := 0.0
@@ -40,6 +41,9 @@ var card: PanelContainer      ## 목적지 카드(고르면 오른쪽에 뜸)
 var card_title: Label
 var card_body: Label
 var card_go: Button
+var card_pass_body: Label     ## 고갯길 지름길 안내(있을 때만)
+var card_pass_go: Button
+var pass_text := ""           ## 고갯길로 질러갈 수 있으면 그 안내, 없으면 ""
 var _card_key := ""
 var _labels: Array = []       ## 이번 프레임에 그릴 이름표 [우선순위, 위치, 이름, 꼬리표, 꼬리표색]
 
@@ -103,6 +107,18 @@ func _build_card() -> void:
 	card_go.add_theme_font_size_override("font_size", 32)
 	card_go.pressed.connect(_go)
 	v.add_child(card_go)
+	card_pass_body = Label.new()
+	card_pass_body.add_theme_font_size_override("font_size", 23)
+	card_pass_body.add_theme_color_override("font_color", Color(0.45, 0.13, 0.05))
+	card_pass_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	card_pass_body.custom_minimum_size = Vector2(350, 0)
+	v.add_child(card_pass_body)
+	card_pass_go = Button.new()
+	card_pass_go.text = "고개로 질러가기 ▶"
+	card_pass_go.custom_minimum_size = Vector2(350, 72)
+	card_pass_go.add_theme_font_size_override("font_size", 29)
+	card_pass_go.pressed.connect(_go_pass)
+	v.add_child(card_pass_go)
 	var cancel := Button.new()
 	cancel.text = "선택 취소"
 	cancel.custom_minimum_size = Vector2(350, 52)
@@ -112,7 +128,12 @@ func _build_card() -> void:
 	add_child(card)
 
 
+var clue_at := ""  ## 방향 단서의 기준 고을(지도에 고리 표시)
+
+
 func _clear_dest() -> void:
+	clue_at = ""
+	pass_text = ""
 	dest = ""
 	path = []
 	free_pts = PackedVector2Array()
@@ -123,8 +144,11 @@ func _clear_dest() -> void:
 
 ## 목적지를 고른 상태면 카드에 이름·거리·시간을 크게 보여 준다(내용은 아래 안내 줄과 같음)
 func _refresh_card() -> void:
-	var has: bool = not overworld and (free_pts.size() >= 2 or (dest != "" and not path.is_empty()))
-	var key := "%s|%s|%s" % [has, dest, info.text]
+	var way: bool = clue_at != "" and dest == "" and free_pts.is_empty()  # 숨은 곳의 길 안내: 이름과 방향만, 출발 단추는 없음
+	var has: bool = not overworld and (way or free_pts.size() >= 2 or (dest != "" and not path.is_empty()))
+	card_go.visible = not way
+	var by_pass := pass_text != "" and dest != "" and not path.is_empty()
+	var key := "%s|%s|%s|%s" % [has, dest, info.text, pass_text if by_pass else ""]
 	if key == _card_key:
 		return
 	_card_key = key
@@ -138,6 +162,10 @@ func _refresh_card() -> void:
 		if not parts[i].begins_with("오른쪽 클릭"):
 			body.append(parts[i])
 	card_body.text = "\n".join(body)
+	card_go.text = "관도로 돌아가기 ▶" if by_pass else "여기로 가기 ▶"
+	card_pass_body.visible = by_pass
+	card_pass_go.visible = by_pass
+	card_pass_body.text = pass_text
 	card.reset_size()
 
 
@@ -151,7 +179,8 @@ func _cycle_filter() -> void:
 
 
 func focus_node(nid: String) -> void:
-	if nid == "" or not DataDB.has(nid):
+	nid = DataDB.node_of(nid)
+	if nid == "":
 		open()
 		return
 	var reg := DataDB.region_of_node(nid)
@@ -160,6 +189,12 @@ func focus_node(nid: String) -> void:
 	if reg != "":
 		region_view = reg
 	_vis_key = ""
+	if HiddenSystem.is_off_map(nid):  # 아직 못 찾은 숨은 곳: 자리를 짚어 주지 않고, 기준이 되는 고을을 가운데 두고 글로만 알려 준다
+		_clear_dest()
+		clue_at = HiddenSystem.clue_anchor(nid)
+		info.text = "%s │ 들은 길: %s │ 지도에는 없는 곳입니다. 그 부근 빈 땅을 오른쪽 클릭해 걸어가면 눈에 띕니다" % [DataDB.display_name(nid), HiddenSystem.clue_text(nid)]
+		_center_on(clue_at if clue_at != "" else String(DataDB.get_row(reg).get("hub", nid)))
+		return
 	_select(nid)
 	_center_on(nid)
 
@@ -169,6 +204,7 @@ func open() -> void:
 	_targets_dirty = true
 	_booms_dirty = true
 	_dirty = true
+	clue_at = ""
 	visible = true
 	process_mode = Node.PROCESS_MODE_INHERIT
 	overworld = false  # 열 때는 늘 지금 있는 권역, 주인공 자리가 가운데
@@ -278,10 +314,10 @@ func _get_boom_regions() -> Dictionary:
 
 
 func _visible_nodes() -> Array:  # [P4] 매 프레임 필터링 대신 키(권역·발견·'?' 수)가 바뀔 때만
-	var key := "%s|%d|%d" % [region_view, GameState.discovered.size(), GameState.sighted.size()]
+	var key := "%s|%d|%d" % [region_view, GameState.discovered.size(), GameState.spotted.size()]
 	if key != _vis_key:
 		_vis_key = key
-		_vis_cache = DataDB.nodes_in(region_view).filter(func(n): return GameState.node_visible(n["id"]) or HiddenSystem.is_sighted(n["id"]))
+		_vis_cache = DataDB.nodes_in(region_view).filter(func(n): return GameState.node_visible(n["id"]) or HiddenSystem.is_spotted(n["id"]))
 	return _vis_cache
 
 
@@ -369,7 +405,7 @@ func _right_click(mp: Vector2) -> void:
 		return
 	var target := DataDB.node_pos(snap_node) if snap_node != "" else _to_map(mp)
 	var go_node := snap_node
-	if snap_node != "" and HiddenSystem.is_sighted(snap_node):
+	if snap_node != "" and HiddenSystem.is_spotted(snap_node):
 		go_node = ""  # '?' 는 그 자리(들판)까지 걸어가 도착 시 발견 판정
 	if snap_node == "" and not FreePath.walkable(region_view, target):
 		info.text = "그곳은 바다·강·절벽이라 디딜 수 없습니다 (강은 다리·나루·여울목에서만 건넙니다)"
@@ -398,11 +434,11 @@ func _preview_free(target: Vector2, nid: String) -> void:
 	if free_pts.size() < 2:
 		free_pts = PackedVector2Array()
 		return
-	var li := FreePath.length_li(free_pts)
-	var per_sec := float(DataDB.overview.get("movement", {}).get("game_minutes_per_walk_second", 24))
-	var eta := int(li * float(DataDB.docs.get("regions.json", {}).get("px_per_li", 20.0)) / maxf(SurvivalSystem.speed_now("road"), 1.0) * per_sec)
-	var nm := "들판" if nid == "" else ("미발견 은닉지 (근처 탐색 필요)" if HiddenSystem.is_sighted(nid) or not GameState.node_visible(nid) else DataDB.display_name(nid))  # [M6]
-	info.text = "목적지 %s │ 걸어서 약 %.0f리 │ 소요 약 %d시간 %d분 │ 오른쪽 클릭 = 바로 출발" % [nm, li, eta / 60, eta % 60]
+	var look := TravelSystem.route_outlook(region_view, free_pts)
+	var li := float(look["li"])
+	var eta := int(look["minutes"])
+	var nm := "들판" if nid == "" else ("미발견 은닉지 (근처 탐색 필요)" if not GameState.node_visible(nid) else DataDB.display_name(nid))  # [M6]
+	info.text = "목적지 %s │ 걸어서 약 %.0f리 │ 소요 약 %d시간 %d분 │ %s │ 오른쪽 클릭 = 바로 출발" % [nm, li, eta / 60, eta % 60, TravelSystem.route_note(float(look["mountain_li"]))]
 
 
 func _center_on(nid: String) -> void:
@@ -413,8 +449,10 @@ func _center_on(nid: String) -> void:
 
 func _select(nid: String) -> void:
 	_dirty = true
+	clue_at = ""
+	pass_text = ""
 	dest = nid
-	if HiddenSystem.is_sighted(nid):  # '?' 는 이름 대신 조건
+	if HiddenSystem.is_spotted(nid):  # '?' 는 이름 대신 조건
 		_preview_free(DataDB.node_pos(nid), "")
 		info.text = "「?」 %s │ 오른쪽 클릭 = 그곳으로 가기" % HiddenSystem.status_text(nid)
 		dest = ""
@@ -432,7 +470,28 @@ func _select(nid: String) -> void:
 	var li := TravelSystem.path_li(path)
 	var fare := TravelSystem.path_fare(path)
 	var eta := TravelSystem.eta_minutes(path)
-	info.text = "목적지 %s │ 예상 행군 %.0f리 │ 소요 약 %d시간 %d분 │ 뱃삯 %d냥 │ 노드 %d곳 경유" % [DataDB.display_name(dest), li, eta / 60, eta % 60, fare, path.size()]
+	info.text = "목적지 %s │ 예상 행군 %.0f리 │ 소요 약 %d시간 %d분 │ %s │ 뱃삯 %d냥 │ 노드 %d곳 경유" % [DataDB.display_name(dest), li, eta / 60, eta % 60, TravelSystem.route_note(TravelSystem.legs_mountain_li(path)), fare, path.size()]
+	pass_text = _pass_offer(eta)
+
+
+## 고갯길로 질러가면 더 빠를 때 그 안내(거리·시간·길목의 적·채비), 아니면 ""
+func _pass_offer(road_eta: int) -> String:
+	var short := TravelSystem.find_path(GameState.current_node, dest, true)
+	var ids := PassSystem.in_legs(short)
+	var eta := TravelSystem.eta_minutes(short)
+	if ids.is_empty() or eta >= road_eta:
+		return ""
+	var out := PackedStringArray(["지름길 %.0f리 · 약 %d시간 %d분 (%s 빠름)" % [TravelSystem.path_li(short), eta / 60, eta % 60, "%d시간" % ((road_eta - eta) / 60) if road_eta - eta >= 60 else "%d분" % (road_eta - eta)]])
+	for id in ids:
+		out.append_array(PassSystem.card_lines(id))
+	return "\n".join(out)
+
+
+func _go_pass() -> void:
+	if dest == "" or pass_text == "":
+		return
+	travel_requested.emit(dest, true)
+	close()
 
 
 func _go() -> void:
@@ -442,7 +501,7 @@ func _go() -> void:
 		return
 	if dest == "" or path.is_empty():
 		return
-	travel_requested.emit(dest)
+	travel_requested.emit(dest, false)
 	close()
 
 
@@ -591,19 +650,32 @@ func _draw_route_preview() -> void:
 		var b := _to_screen(DataDB.node_pos(String(leg["to"])))
 		if DataDB.region_of_node(String(leg["from"])) != DataDB.region_of_node(String(leg["to"])):
 			b = a + (b - a).normalized() * 60.0
-		_dashed(a, b, Color(1.0, 0.55, 0.1, pulse), 6.0, fmod(t * 60.0, 24.0))
+			_dashed(a, b, Color(1.0, 0.55, 0.1, pulse), 6.0, fmod(t * 60.0, 24.0))
+			continue
+		_dashed_terrain(DataDB.node_pos(String(leg["from"])), DataDB.node_pos(String(leg["to"])), pulse)
 	if free_pts.size() >= 2 and region_view == GameState.current_region:
 		for i in range(1, free_pts.size()):
-			_dashed(_to_screen(free_pts[i - 1]), _to_screen(free_pts[i]), Color(1.0, 0.55, 0.1, pulse), 6.0, fmod(t * 60.0, 24.0))
+			_dashed_terrain(free_pts[i - 1], free_pts[i], pulse)
 		if free_target != Vector2.INF:
 			var ft := _to_screen(free_target)
 			draw_line(ft, ft + Vector2(0, -34), Color(0.3, 0.15, 0.05), 3)
 			draw_colored_polygon(PackedVector2Array([ft + Vector2(0, -34), ft + Vector2(22, -27), ft + Vector2(0, -20)]), Color(0.95, 0.4, 0.1))
 
 
+## 길 미리보기 한 구간: 관도·평지는 주황, 실제로 산길인 곳은 붉은색(그림의 산과 지형이 조금 다를 수 있어 지형대로 칠한다)
+func _dashed_terrain(a: Vector2, b: Vector2, pulse: float) -> void:
+	var key := "%s|%s|%s" % [region_view, a, b]
+	if not _runs.has(key):
+		if _runs.size() > 200:
+			_runs.clear()
+		_runs[key] = TravelSystem.terrain_runs(region_view, a, b)
+	for r in _runs[key]:
+		_dashed(_to_screen(r[0]), _to_screen(r[1]), Color(0.85, 0.12, 0.08, pulse) if r[2] else Color(1.0, 0.55, 0.1, pulse), 6.0, fmod(t * 60.0, 24.0))
+
+
 func _draw_node(n: Dictionary, targets: Array) -> void:
 	var p := _to_screen(DataDB.node_pos(n["id"]))
-	if HiddenSystem.is_sighted(n["id"]):  # 위치만 아는 은닉지: 물음표 핀
+	if HiddenSystem.is_spotted(n["id"]):  # 가까이 가서 본 은닉지: 물음표 핀
 		var qp := _to_screen(DataDB.node_pos(n["id"]))
 		var ok := HiddenSystem.missing(n["id"]).is_empty()
 		draw_circle(qp + Vector2(0, -22), 18, Color(0.95, 0.75, 0.2) if ok else Color(0.55, 0.5, 0.45))
@@ -637,6 +709,8 @@ func _draw_node(n: Dictionary, targets: Array) -> void:
 			draw_arc(p, 22, 0, TAU, 24, Color(0.95, 0.78, 0.2), 3)
 	if n["id"] == dest:
 		draw_arc(p, 20, 0, TAU, 24, Color(1, 0.5, 0.1), 3)
+	if n["id"] == clue_at:  # 방향 단서의 기준 고을
+		draw_arc(p, 24, 0, TAU, 24, Color(0.2, 0.45, 0.85), 4)
 	var show_name: bool = zoom >= NAMES_ZOOM or String(n["type"]) in ["city", "station"] or n["id"] == snap_node or n["id"] == dest or n["id"] in targets
 	if show_name:
 		var tag := ""

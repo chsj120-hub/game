@@ -54,8 +54,9 @@ static func _cost(leg: Dictionary) -> float:
 	return float(leg["li"]) / maxf(0.3, t)
 
 
-## Dijkstra → legs [{from, to, li, terrain, kind, fare, days, wind}] (실패 시 [])
-static func find_path(from: String, to: String) -> Array:
+## Dijkstra → legs [{from, to, li, terrain, kind, fare, days, wind, pass}] (실패 시 [])
+## allow_pass: 고갯길 지름길까지 쓴다. 기본은 관도로만(역참·귀환·오른쪽 클릭은 늘 안전한 길)
+static func find_path(from: String, to: String, allow_pass: bool = false) -> Array:
 	if from == to:
 		return []
 	var blocked_now := EventSystem.blocked_nodes()
@@ -73,6 +74,8 @@ static func find_path(from: String, to: String) -> Array:
 			continue
 		done[cur] = true
 		for leg in DataDB.neighbors(cur):
+			if leg.has("pass") and not allow_pass:
+				continue
 			if leg_passable(leg, to, blocked_now, has_water_now) != "":
 				continue
 			var nx := String(leg["to"])
@@ -221,14 +224,14 @@ static func arrive(node_id: String, enter: bool) -> void:
 	if not gs.visited_nodes.has(node_id):
 		gs.visited_nodes[node_id] = true
 	if gs.current_region != prev_region:
-		gs.note("%s 권역에 들어섰습니다." % DataDB.display_name(gs.current_region))
+		gs.note("%s 권역에 들어섰습니다.%s" % [DataDB.display_name(gs.current_region), region_threat_text(gs.current_region)])
 		if gs.has_life_passive("pas_sa"):
 			for hn in DataDB.nodes_in(gs.current_region):
 				var hnid := String(hn["id"])
 				if hn.get("hidden", false) and not gs.discovered.has(hnid) and not gs.sighted.has(hnid):
-					gs.sighted[hnid] = true
-					gs.rumors[hnid] = maxi(1, int(gs.rumors.get(hnid, 0)))
-					gs.note("【선비의 안목】 %s 권역 비경 「%s」의 실마리를 포착했습니다." % [DataDB.display_name(gs.current_region), hn.get("name", hnid)])
+					HiddenSystem.lead(hnid)
+					gs.note("【선비의 안목】 %s 권역 비경 「%s」의 실마리를 포착했습니다 — %s." % [DataDB.display_name(gs.current_region), hn.get("name", hnid), HiddenSystem.clue_text(hnid)])
+					gs.add_hint("안목", "「%s」 — %s" % [hn.get("name", hnid), HiddenSystem.clue_text(hnid)])
 					break
 		if IntroView.REGION_CLIPS.has(gs.current_region):
 			var clip: String = IntroView.REGION_CLIPS[gs.current_region]
@@ -295,14 +298,35 @@ const ELITE_GAP := [6, 8]        ## 일반 전투가 이만큼 지나면 정예 
 const REPEAT_WEIGHT := 0.15      ## 직전 전투에 나온 원종의 가중치
 
 
-## 출현 조건(권역·지형·시간·절기·노드)에 맞는 일반·정예 적
+## 이 길의 적 등급(1~5). 적은 주인공을 따라 끝없이 강해지지 않고 권역에 매인다(movement.encounter.region_rank = {권역: [산 하한, 관도 상한]}).
+## 관도·평지·오솔길은 신분과 권역 상한 중 낮은 쪽, 산길은 신분과 권역 하한 중 높은 쪽. 물길·사냥과 지형을 모를 때는 신분 그대로
+static func threat_rank(terrain: String = "", region: String = "") -> int:
+	var r := GameState.rank
+	var band: Array = DataDB.overview.get("movement", {}).get("encounter", {}).get("region_rank", {}).get(region if region != "" else GameState.current_region, [])
+	if band.size() < 2 or terrain in ["", "hunt", "water"]:
+		return r
+	return maxi(r, int(band[0])) if terrain == "mountain" else mini(r, int(band[1]))
+
+
+## 권역에 들어설 때 덧붙일 말: 신분보다 관도가 쉬우면, 산길이 버거우면 알린다
+static func region_threat_text(region: String) -> String:
+	var out := ""
+	if threat_rank("road", region) < GameState.rank:
+		out += " 관도의 적은 이제 손쉬운 상대입니다."
+	if threat_rank("mountain", region) > GameState.rank:
+		out += " 산길에는 신분에 버거운 적이 있습니다."
+	return out
+
+
+## 출현 조건(권역·지형·시간·절기·노드)에 맞는 일반·정예 적. 등급은 그 길의 적 등급 ±1
 static func encounter_pool(terrain: String, near_node: String) -> Array:
 	var gs := GameState
 	var pool := []
+	var tr := threat_rank(terrain)
 	for e in DataDB.table("12_enemies.json", "enemies"):
 		if int(e.get("boss_tier", 0)) > 0:
 			continue
-		if absi(int(e["tier"]) - gs.rank) > 1:
+		if absi(int(e["tier"]) - tr) > 1:
 			continue
 		var sc: Dictionary = e.get("spawn_conditions", {})
 		var regs: Array = sc.get("regions", ["*"])
@@ -324,6 +348,130 @@ static func encounter_pool(terrain: String, near_node: String) -> Array:
 	return pool
 
 
+## 신분별 길 위 싸움 규칙. movement.encounter.early 의 by_rank(관도·평지·물길·오솔길) 위에
+## by_terrain(mountain = 산길, hunt = 사냥) 값을 덮어쓰고, 처음 떠난 고장 둘레(start_zone.radius_li)에서는
+## start_zone.by_rank 값을 마지막에 덮어쓴다. 빈 사전이면 평소대로. 신분 자리에는 그 길의 적 등급(threat_rank)을 쓴다
+static func early_rule(pos: Vector2 = Vector2.INF, terrain: String = "") -> Dictionary:
+	var rule := tier_rule(threat_rank(terrain), terrain)
+	var zone: Dictionary = DataDB.overview.get("movement", {}).get("encounter", {}).get("early", {}).get("start_zone", {})
+	if in_start_zone(pos, float(zone.get("radius_li", 0))):
+		rule.merge(zone.get("by_rank", {}).get(str(GameState.rank), {}), true)
+	return rule
+
+
+## 적 등급 tr 인 길의 싸움 규칙(자리와 상관없는 부분)
+static func tier_rule(tr: int, terrain: String) -> Dictionary:
+	var cfg: Dictionary = DataDB.overview.get("movement", {}).get("encounter", {}).get("early", {})
+	var rule: Dictionary = cfg.get("by_rank", {}).get(str(tr), {}).duplicate()
+	rule.merge(cfg.get("by_terrain", {}).get(terrain, {}).get(str(tr), {}), true)
+	return rule
+
+
+## 처음 길을 떠난 고장(시나리오 시작 장소, 없으면 직업별 시작 마을)에서 이 거리(리) 안인가
+static func in_start_zone(pos: Vector2, radius_li: float) -> bool:
+	var home := String(DataDB.get_row(GameState.scenario_id).get("start_node", NewGameSetup.START_NODES.get(GameState.class_id, "")))
+	if home == "" or DataDB.region_of_node(home) != GameState.current_region:
+		return false
+	var at := pos if pos != Vector2.INF else GameState.here_pos()
+	return at.distance_to(DataDB.node_pos(home)) / float(DataDB.docs.get("regions.json", {}).get("px_per_li", 20.0)) <= radius_li
+
+
+## 길 위 싸움의 적 체력·공격 배율(1.0 = 그대로). 의뢰·이야기 싸움에는 쓰지 않는다
+static func early_enemy_scale(pos: Vector2 = Vector2.INF, terrain: String = "") -> float:
+	return float(early_rule(pos, terrain).get("enemy_scale", 1.0))
+
+
+## 규칙이 있으면 길의 적 등급(tr, 비우면 신분)보다 높은 정예는 over_elite 가 켜진 곳(4등급 산길)에서만, 높은 일반 적은 over_chance 가 0 보다 클 때만 남긴다
+static func early_filter(pool: Array, rule: Dictionary, tr: int = 0) -> Array:
+	if rule.is_empty():
+		return pool
+	var base := tr if tr > 0 else GameState.rank
+	return pool.filter(func(e):
+		var over: bool = int(e["tier"]) > base
+		if String(e.get("enemy_tier", "NORMAL")) == "ELITE":
+			return not bool(rule.get("no_elite", false)) and (not over or bool(rule.get("over_elite", false)))
+		return not over or float(rule.get("over_chance", 1.0)) > 0.0)
+
+
+## 권역 지도의 그 자리가 산길인가. 행군(TravelController._sample_mask)과 같은 그림을 같은 기준으로 읽는다
+## (길 찾기용 격자는 16px 로 뭉쳐 있어 산 가장자리를 지나는 거리를 크게 적게 센다)
+static func is_mountain(region: String, p: Vector2) -> bool:
+	var im := TravelController.mask_image(region)
+	if im == null:
+		return false
+	var ms: Array = DataDB.docs.get("regions.json", {}).get("map_size", [3840, 2160])
+	var x := clampi(int(p.x / float(ms[0]) * im.get_width()), 0, im.get_width() - 1)
+	var y := clampi(int(p.y / float(ms[1]) * im.get_height()), 0, im.get_height() - 1)
+	var r := int(im.get_pixel(x, y).r8)
+	return r < 32 or (r >= 96 and r < 192)
+
+
+## 두 점 사이를 산길과 아닌 곳으로 나눈 토막들 [[시작, 끝, 산길인가]]. 1리 단위로 보고, 2리가 안 되는 토막은 앞 토막에 붙인다
+static func terrain_runs(region: String, a: Vector2, b: Vector2) -> Array:
+	var n := maxi(1, int(ceilf(a.distance_to(b) / float(DataDB.docs.get("regions.json", {}).get("px_per_li", 20.0)))))
+	var cuts := []  # [시작 칸, 산길인가]
+	for k in n:
+		var hill := is_mountain(region, a.lerp(b, (float(k) + 0.5) / n))
+		if cuts.is_empty() or cuts[-1][1] != hill:
+			cuts.append([k, hill])
+	var kept := []
+	for i in cuts.size():
+		var end: int = int(cuts[i + 1][0]) if i + 1 < cuts.size() else n
+		if not kept.is_empty() and (end - int(cuts[i][0]) < 2 or kept[-1][1] == cuts[i][1]):
+			continue
+		kept.append(cuts[i])
+	var out := []
+	for i in kept.size():
+		var to: float = float(kept[i + 1][0]) / n if i + 1 < kept.size() else 1.0
+		out.append([a.lerp(b, float(kept[i][0]) / n), a.lerp(b, to), kept[i][1]])
+	return out
+
+
+## 걸어갈 길(지도 좌표 점들)의 앞날: {li, mountain_li, minutes}. 산길은 산길 속도로 시간을 잰다
+static func route_outlook(region: String, pts: PackedVector2Array) -> Dictionary:
+	var ppl := float(DataDB.docs.get("regions.json", {}).get("px_per_li", 20.0))
+	var li := 0.0
+	var hill := 0.0
+	for i in range(1, pts.size()):
+		var seg := pts[i - 1].distance_to(pts[i]) / ppl
+		var n := maxi(1, int(ceilf(seg)))  # 1리마다 한 번씩 본다
+		li += seg
+		for k in n:
+			if is_mountain(region, pts[i - 1].lerp(pts[i], (float(k) + 0.5) / n)):
+				hill += seg / n
+	var per_sec := float(DataDB.overview.get("movement", {}).get("game_minutes_per_walk_second", 24))
+	var mins := ((li - hill) / maxf(SurvivalSystem.speed_now("road"), 1.0) + hill / maxf(SurvivalSystem.speed_now("mountain"), 1.0)) * ppl * per_sec
+	return {"li": li, "mountain_li": hill, "minutes": int(mins)}
+
+
+## 거점을 이어 가는 길에서 산을 지나는 거리(리). 권역을 넘는 구간은 관도이거나 따로 보여 주는 고갯길이라 세지 않는다
+static var _leg_hill: Dictionary = {}  ## "from>to" -> 산길 비율. 지형은 바뀌지 않으므로 한 번만 잰다
+
+
+static func legs_mountain_li(legs: Array) -> float:
+	var hill := 0.0
+	for l in legs:
+		var reg := DataDB.region_of_node(String(l["from"]))
+		if String(l["kind"]) in ["border", "ferry"] or reg != DataDB.region_of_node(String(l["to"])):
+			continue
+		var key := "%s>%s" % [l["from"], l["to"]]
+		if not _leg_hill.has(key):
+			var a := DataDB.node_pos(String(l["from"]))
+			var b := DataDB.node_pos(String(l["to"]))
+			var n := maxi(1, int(ceilf(float(l["li"]))))
+			var hits := 0
+			for k in n:
+				hits += 1 if is_mountain(reg, a.lerp(b, (float(k) + 0.5) / n)) else 0
+			_leg_hill[key] = float(hits) / n
+		hill += float(l["li"]) * float(_leg_hill[key])
+	return hill
+
+
+## 지도 안내 문구: 산을 거의 안 지나면 "관도·평지", 지나면 "산길 12리(위험 · 재료 덤)"
+static func route_note(mountain_li: float) -> String:
+	return "산길 %.0f리(위험 · 재료 덤)" % mountain_li if mountain_li >= 1.0 else "관도·평지(적이 드묾)"
+
+
 static func _base_of(e: Dictionary) -> String:
 	var v := String(e.get("variant_of", ""))
 	return v if v != "" else String(e["id"])
@@ -336,13 +484,15 @@ static func is_counter(e: Dictionary, hero: Dictionary) -> bool:
 	return float(e.get("res", {}).get(String(hero.get("element", "none")), 0.0)) > 0.0
 
 
-static func _pick(list: Array, last_bases: Array) -> Dictionary:
+static func _pick(list: Array, last_bases: Array, low_weight: float = 1.0, tr: int = 0) -> Dictionary:
 	var total := 0.0
 	var weights := []
 	var night_w: Dictionary = DataDB.overview.get("movement", {}).get("encounter", {}).get("night_kind_weight", {}) if GameState.is_night() else {}
 	for e in list:
 		var w := REPEAT_WEIGHT if _base_of(e) in last_bases else 1.0
 		w *= float(night_w.get(String(e.get("kind", "")), 1.0))  # 밤에는 짐승·요괴·귀신이 더 자주
+		if int(e["tier"]) < tr:
+			w *= low_weight  # 관도에서는 길의 등급보다 낮은 적이 더 자주
 		weights.append(w)
 		total += w
 	var r := GameState.rng.randf() * total
@@ -353,9 +503,28 @@ static func _pick(list: Array, last_bases: Array) -> Dictionary:
 	return list[list.size() - 1]
 
 
-static func roll_encounter(terrain: String, near_node: String) -> Array:
+## 규칙에 따른 일반 전투 편성: count(1·2·3마리 비중)만큼 길의 적 등급(tr) 이하 적을 뽑고, over_chance 확률로 그중 하나만 윗등급.
+## 윗등급밖에 없는 길에서는 한 마리만 나온다
+static func _early_pack(normals: Array, last_bases: Array, rule: Dictionary, tr: int) -> Array:
+	var rng := GameState.rng
+	var low := normals.filter(func(e): return int(e["tier"]) <= tr)
+	var ups := normals.filter(func(e): return int(e["tier"]) > tr)
+	if low.is_empty():
+		return [_pick(ups, last_bases)]
+	var picked := []
+	if not ups.is_empty() and rng.randf() < float(rule.get("over_chance", 0.0)):
+		picked.append(_pick(ups, last_bases))
+	var count := rng.rand_weighted(PackedFloat32Array(rule.get("count", [1, 1, 1]))) + 1
+	while picked.size() < count:
+		picked.append(_pick(low, last_bases, float(rule.get("low_weight", 1.0)), tr))
+	return picked
+
+
+static func roll_encounter(terrain: String, near_node: String, pos: Vector2 = Vector2.INF) -> Array:
 	var gs := GameState
-	var pool := encounter_pool(terrain, near_node)
+	var rule := early_rule(pos, terrain)
+	var tr := threat_rank(terrain)
+	var pool := early_filter(encounter_pool(terrain, near_node), rule, tr)
 	if pool.is_empty():
 		return []
 	var hist: Dictionary = gs.encounter_log
@@ -376,9 +545,12 @@ static func roll_encounter(terrain: String, near_node: String) -> Array:
 	if want_elite:
 		var seasonal := elites.filter(func(e): return not e.get("spawn_conditions", {}).get("seasonal_trigger", []).is_empty())
 		picked.append(_pick(seasonal if not seasonal.is_empty() else elites, last_bases))
-	var count := gs.rng.randi_range(1, 3)
-	while picked.size() < count and not normals.is_empty():
-		picked.append(_pick(normals, last_bases))
+	if not rule.has("count"):  # 신분 5: 평소 편성
+		var count := gs.rng.randi_range(1, 3)
+		while picked.size() < count and not normals.is_empty():
+			picked.append(_pick(normals, last_bases))
+	elif not want_elite and not normals.is_empty():  # 초반에는 정예가 혼자 나온다
+		picked = _early_pack(normals, last_bases, rule, tr)
 	if picked.is_empty():  # 정예만 있는데 차례가 아닌 경우
 		picked.append(_pick(pool, last_bases))
 	gs.encounter_log = {

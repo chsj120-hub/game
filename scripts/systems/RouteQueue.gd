@@ -126,7 +126,7 @@ static func unlock_req_reason(q: Dictionary) -> String:
 	return ""
 
 
-## 수락 잠금 사유(빈 문자열 = 수락 가능). 승급 퀘스트는 신분·동행·지식·시작 장소까지 검사
+## 동시 진행 한도와 소문 설정(00 시트 quest_limits)
 static func quest_limits() -> Dictionary:
 	return DataDB.overview.get("quest_limits", {"per_region": 3, "global": 6, "exempt_types": ["hero_mandatory", "post_ending", "intro"], "rumor_chance_inn": 0.65, "rumor_chance_field": 0.35, "rumor_per_knowledge": 0.05})
 
@@ -156,6 +156,20 @@ static func active_counts(region_id: String = "") -> Dictionary:
 	}
 
 
+## 주인공이 갖춰야 하는 시작 조건(신분·지식·앞 의뢰·보물). 동시 진행 한도는 뺀다 — 소문을 들려줄지 정할 때도 이것만 본다
+static func condition_reason(q: Dictionary) -> String:
+	var av_err := ConditionEval.check(q.get("avail", {}), {"skip_location": true})
+	if av_err != "":
+		return av_err
+	var ur_lock := unlock_req_reason(q)
+	if ur_lock != "":
+		return ur_lock
+	if GameState.rank < int(q.get("min_rank", 1)):
+		return "Rank %d 필요" % int(q.get("min_rank", 1))
+	return ""
+
+
+## 수락 잠금 사유(빈 문자열 = 수락 가능). 승급 퀘스트는 신분·동행·지식·시작 장소까지 검사
 static func lock_reason(q: Dictionary) -> String:
 	if String(q.get("type", "")) == "companion" and q.get("reward", {}).has("companion"):
 		var xb := CompanionSystem.exclusive_block(String(q["reward"]["companion"]))
@@ -165,18 +179,12 @@ static func lock_reason(q: Dictionary) -> String:
 		return CompanionSystem.promotion_lock(String(q["companion"]), q)
 	if q.has("bond_companion"):
 		return CompanionSystem.bond_quest_lock(String(q["bond_companion"]), q)
-	var av: Dictionary = q.get("avail", {})
-	var av_err := ConditionEval.check(av, {"skip_location": true})
-	if av_err != "":
-		return av_err
-	var ur_lock := unlock_req_reason(q)
-	if ur_lock != "":
-		return ur_lock
-	if GameState.rank < int(q.get("min_rank", 1)):
-		return "Rank %d 필요" % int(q.get("min_rank", 1))
+	var cond := condition_reason(q)
+	if cond != "":
+		return cond
 	var qtype := String(q.get("type", ""))
 	if not is_limit_exempt(qtype) and not GameState.active_quests.has(q.get("id", "")):
-		var qreg := String(av.get("region", ""))
+		var qreg := String(q.get("avail", {}).get("region", ""))
 		if qreg == "" and q.get("route", []).size() > 0:
 			qreg = DataDB.region_of_node(String(q["route"][0]))
 		var cnt := active_counts(qreg)
@@ -266,14 +274,13 @@ static func on_node_visited(node_id: String) -> Array:
 	return finished
 
 
-## 다음 목표가 은닉 노드면 서사 단서로 자동 발견(지도에 표시)
+## 다음 목표가 숨은 곳이면 어디쯤인지 글로 알려 준다. 지도에는 찍지 않고, 그 부근으로 걸어가면 눈에 띈다
 static func _reveal_target(qid: String) -> void:
 	var gs := GameState
 	var nid := DataDB.node_of(current_target(qid))
-	var n := DataDB.get_row(nid)
-	if n.get("hidden", false) and not gs.discovered.has(nid):
-		gs.discovered[nid] = true
-		gs.note("[단서] 숨은 장소 %s 이(가) 지도에 드러났습니다." % DataDB.display_name(nid))
+	if HiddenSystem.is_off_map(nid):
+		HiddenSystem.lead(nid, 2)
+		gs.note("[단서] %s — %s. 그 부근으로 걸어가 찾아보자." % [DataDB.display_name(nid), HiddenSystem.clue_text(nid)])
 
 
 static func _complete(qid: String) -> void:
@@ -343,6 +350,8 @@ static func complete_external(qid: String) -> void:
 	var bias_mult := 1.0 + (float(quest_limits().get("hero_bias_bonus", 0.15)) if is_hero_recommended(q) else 0.0)
 	grant(q["reward"], int(q["tier"]), String(q["type"]), DataDB.region_of_node(String(q["route"][-1])), bias_mult)
 	gs.note("퀘스트 완료: %s" % q["name"])
+	if String(q.get("board_group", "")) == "gwana" or String(q["type"]) in ["gwana_doc", "bounty"]:
+		CallingSystem.on_gwana_work(int(q["tier"]))
 	EventSystem.check_true_ending()
 
 
@@ -533,8 +542,10 @@ static func story_available(q: Dictionary) -> bool:
 	return true
 
 
+## 한 번에 품을 수 있는 소문 수. 신분이 오를수록 는다
 static func max_rumor_active() -> int:
-	return int(quest_limits().get("max_rumor_active", 3))
+	var slots: Array = quest_limits().get("rumor_slots_by_rank", [3])
+	return int(slots[clampi(GameState.rank, 1, slots.size()) - 1])
 
 
 static func _is_rumor_dead(sq: Dictionary) -> bool:
@@ -549,19 +560,69 @@ static func _is_rumor_dead(sq: Dictionary) -> bool:
 	return false
 
 
-static func active_rumor_count() -> int:
+## 들었지만 아직 끝내지 않은 소문 의뢰(전국). 소문 자리를 차지하는 것과 같다
+static func open_rumors() -> Array:
 	var gs := GameState
-	var rumor_map := {}
+	var out := []
 	for sq in DataDB.story_quests():
-		if bool(sq.get("avail", {}).get("rumor_required", false)):
-			rumor_map[String(sq["id"])] = sq
-	var cnt := 0
-	for qid in gs.unlocked_quests.keys():
-		var s := String(qid)
-		if rumor_map.has(s) and not (s in gs.completed_quests):
-			if not _is_rumor_dead(rumor_map[s]):
-				cnt += 1
-	return cnt
+		var qid := String(sq["id"])
+		if not bool(sq.get("avail", {}).get("rumor_required", false)) or not gs.unlocked_quests.has(qid):
+			continue
+		if qid in gs.completed_quests or _is_rumor_dead(sq):
+			continue
+		out.append(sq)
+	return out
+
+
+static func active_rumor_count() -> int:
+	return open_rumors().size()
+
+
+## 듣기만 하고 아직 맡지 않은 소문(전국) — 장부·저널에서 내려놓을 수 있다
+static func heard_rumors() -> Array:
+	return open_rumors().filter(func(q): return not GameState.active_quests.has(String(q["id"])))
+
+
+## 들은 소문 내려놓기: 자리를 비운다. 며칠 뒤 다시 들을 수 있다. 맡은 의뢰는 먼저 포기해야 한다
+static func drop_rumor(qid: String) -> bool:
+	for q in heard_rumors():
+		if String(q["id"]) != qid:
+			continue
+		GameState.unlocked_quests.erase(qid)
+		GameState.flags["rumor_drop_" + qid] = GameState.day()
+		GameState.note("소문을 내려놓았습니다: %s (소문 %d/%d)" % [String(q["name"]), active_rumor_count(), max_rumor_active()])
+		GameState.stats_changed.emit()
+		return true
+	return false
+
+
+static func _just_dropped(qid: String) -> bool:
+	var key := "rumor_drop_" + qid
+	return GameState.flags.has(key) and GameState.day() - int(GameState.flags[key]) < int(quest_limits().get("rumor_drop_days", 10))
+
+
+static var _next_quests: Dictionary = {}  ## 앞 의뢰 id → 뒤에 이어지는 의뢰들
+
+
+## 연계 의뢰의 마지막 편 등급(여러 갈래면 가장 높은 것). 혼자인 의뢰는 자기 등급
+static func chain_end_tier(q: Dictionary, seen: Array = []) -> int:
+	if _next_quests.is_empty():
+		for sq in DataDB.story_quests():
+			var prev := String(sq.get("avail", {}).get("prereq_quest", ""))
+			if prev != "":
+				_next_quests[prev] = _next_quests.get(prev, []) + [sq]
+	var id := String(q.get("id", ""))
+	var best := 0
+	for nx in _next_quests.get(id, []):
+		if not (String(nx["id"]) in seen):
+			best = maxi(best, chain_end_tier(nx, seen + [id]))
+	return best if best > 0 else int(q.get("tier", 1))
+
+
+## 신분별 소문 가중치. 연계 의뢰는 마지막 편의 등급으로 잰다
+static func rumor_weight(q: Dictionary) -> float:
+	var row: Array = quest_limits().get("rumor_tier_weight", {}).get(str(GameState.rank), [])
+	return float(row[clampi(chain_end_tier(q), 1, row.size()) - 1]) if not row.is_empty() else 1.0
 
 
 ## 주막·관아·장터 의뢰 게시판 선별 목록 (3~5건 · 주인공 성향 우선 정렬)
@@ -596,6 +657,11 @@ static func offer_scene(q: Dictionary) -> Dictionary:
 		"choices": [{"id": "accept", "text": "맡는다"}, {"id": "decline", "text": "지금은 사양한다"}]}
 
 
+## 이 의뢰가 붙는 게시판 이름(갈래가 없으면 어느 게시판이든)
+static func board_name(q: Dictionary) -> String:
+	return String({"jumak": "주막", "gwana": "관아", "market": "장터"}.get(String(q.get("board_group", "")), "주막·관아·장터"))
+
+
 static func board_quests(node_id: String, fac: String = "") -> Array:
 	var gs := GameState
 	var reg := DataDB.region_of_node(node_id)
@@ -628,7 +694,10 @@ static func board_quests(node_id: String, fac: String = "") -> Array:
 			return ta < tb
 		return String(a.get("id", "")) < String(b.get("id", ""))
 	)
-	return pool.slice(0, mini(5, pool.size()))
+	# 들은 소문은 여기서만 맡을 수 있으므로 다섯 건 제한에 밀리지 않게 언제나 맨 위에 붙인다
+	var heard := pool.filter(func(q): return bool(q.get("avail", {}).get("rumor_required", false)))
+	var rest := pool.filter(func(q): return not bool(q.get("avail", {}).get("rumor_required", false)))
+	return heard + rest.slice(0, 5)
 
 
 ## 주막 소문 듣기 / 필드 탐색으로 현재 권역 소문 필요(rumor_required) 퀘스트 1건 영구 해금
@@ -637,9 +706,10 @@ static func try_rumor_quest(source: String = "inn") -> String:
 	var cur_r := active_rumor_count()
 	var max_r := max_rumor_active()
 	if cur_r >= max_r:
-		gs.note("미결 소문 의뢰가 %d/%d건입니다. 진행 중인 소문 의뢰를 마친 뒤 새 풍문을 들을 수 있습니다." % [cur_r, max_r])
+		gs.note("미결 소문 의뢰가 %d/%d건입니다. 의뢰를 마치거나, 저널의 '들은 소문'에서 하나를 내려놓으면 새 풍문을 들을 수 있습니다." % [cur_r, max_r])
 		return ""
 	var pool := []
+	var missing := ""  # 이 신분에 들을 만한 소문인데 모자란 것
 	for sq in DataDB.story_quests():
 		var qid := String(sq["id"])
 		var av: Dictionary = sq.get("avail", {})
@@ -649,23 +719,17 @@ static func try_rumor_quest(source: String = "inn") -> String:
 			continue
 		if av.has("region") and String(av["region"]) != gs.current_region:
 			continue
-		if av.has("scenario") and String(av["scenario"]) != gs.scenario_id:
+		if _is_rumor_dead(sq) or _just_dropped(qid):
 			continue
-		if bool(av.get("ending_done", false)) and not gs.ending_seen:
-			continue
-		if int(sq.get("min_rank", 1)) > gs.rank:
-			continue
-		var pre := String(sq.get("prereq_quest", ""))
-		if pre != "" and not (pre in gs.completed_quests):
-			continue
-		if _is_rumor_dead(sq):
-			continue
-		if av.has("heritage_resolved") and not gs.heritage_state.has(String(av["heritage_resolved"])):
-			continue
-		if unlock_req_reason(sq) != "":
+		var cond := condition_reason(sq)  # 시작 조건을 다 갖춘 소문만 들려준다(시작도 못 하면서 소문 자리만 차지하지 않게)
+		if cond != "":
+			if missing == "" and av.has("min_knowledge") and int(sq.get("min_rank", 1)) <= gs.rank and ConditionEval.check({"min_knowledge": av["min_knowledge"]}) == cond:
+				missing = cond
 			continue
 		pool.append(sq)
 	if pool.is_empty():
+		if missing != "" and source == "inn":
+			gs.note("이 고장에는 아직 알아듣기 어려운 소문이 남았습니다 (%s)" % missing)
 		return ""
 	var lim := quest_limits()
 	var base := float(lim.get("rumor_chance_inn", 0.65)) if source == "inn" else float(lim.get("rumor_chance_field", 0.35))
@@ -674,7 +738,8 @@ static func try_rumor_quest(source: String = "inn") -> String:
 	var chance := minf(0.95, base + float(lim.get("rumor_per_knowledge", 0.05)) * float(k_lv))
 	if gs.rng.randf() >= chance:
 		return ""
-	var picked: Dictionary = pool[gs.rng.randi_range(0, pool.size() - 1)]
+	var weights := PackedFloat32Array(pool.map(func(q): return rumor_weight(q)))
+	var picked: Dictionary = pool[gs.rng.rand_weighted(weights)]
 	var pid := String(picked["id"])
 	gs.unlock_quest(pid)
 	var start_nm := DataDB.display_name(String(picked["route"][0])) if not picked.get("route", []).is_empty() else "이 권역"

@@ -139,6 +139,7 @@ static func _actions_city_core(fac: String, gs, out: Array) -> void:
 		"jumak":
 			out.append({"id": "rumor", "text": "주막 손님에게 소문 듣기", "hint": "1시간 · 소문 %d/%d" % [RouteQueue.active_rumor_count(), RouteQueue.max_rumor_active()]})
 			out.append({"id": "quest_board", "text": "주막 의뢰 게시판 (추천·청부)", "hint": "%d건" % (RouteQueue.board_quests(gs.current_node, "jumak").size() + SideSystems.board_commissions_for("jumak").size())})
+			out.append_array(PassSystem.news_action())
 			out.append({"id": "inn", "text": "온돌방 숙박(피로 완전 회복)", "hint": "여정 자동 기록" if gs.can_save_here() == "" else ""})
 			var se: String = gs.can_save_here()
 			out.append({"id": "save", "text": "여정 기록(저장)", "disabled": se != "", "hint": se})
@@ -171,6 +172,7 @@ static func _actions_homestead(gs, out: Array) -> void:
 	out.append({"id": "craft", "text": "가마솥 조리", "hint": "익힌 조리법으로 요리"})
 	out.append({"id": "shop", "text": "조리서 사기", "hint": "사서 읽어 익히면 제작법이 등록됩니다"})
 	out.append({"id": "rumor", "text": "드나드는 손님에게 소문 듣기", "hint": "1시간 · 소문 %d/%d" % [RouteQueue.active_rumor_count(), RouteQueue.max_rumor_active()]})
+	out.append_array(PassSystem.news_action())
 	out.append({"id": "give_gift", "text": "동료에게 선물 건네기", "disabled": gs.companions.is_empty(),
 		"hint": "동료가 없습니다" if gs.companions.is_empty() else "선물/특산물로 친밀도 상승 (동료당 일 1회)"})
 	out.append({"id": "home_chat", "text": "동료와 안부 나누기", "disabled": gs.companions.is_empty() or HomesteadLife.chat_open_count() == 0,
