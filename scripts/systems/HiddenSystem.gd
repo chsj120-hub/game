@@ -48,10 +48,6 @@ static func reqs(nid: String) -> Dictionary:
 	}
 
 
-static func is_sighted(nid: String) -> bool:
-	return GameState.sighted.has(nid) and not GameState.discovered.has(nid)
-
-
 ## 가까이 가서 눈으로 본 곳(지도에 '?' 를 그리는 유일한 조건)
 static func is_spotted(nid: String) -> bool:
 	return GameState.spotted.has(nid) and not GameState.discovered.has(nid)

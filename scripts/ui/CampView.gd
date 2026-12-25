@@ -101,19 +101,6 @@ func _label(parent: Control, text: String, rect: Rect2, fs: int, color: Color) -
 	return l
 
 
-func _framed(rect: Rect2, frame: String, corner: int) -> Panel:
-	var p := Panel.new()
-	p.position = rect.position
-	p.size = rect.size
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var st: StyleBox = Assets.frame_style(frame, corner, 0, 0)
-	if st == null:
-		st = Assets.panel_style("hud", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18))
-	p.add_theme_stylebox_override("panel", st)
-	add_child(p)
-	return p
-
-
 func _button(text: String, rect: Rect2, fs: int, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
@@ -163,7 +150,7 @@ func _card(b: Button) -> void:
 
 
 func _build_top() -> void:
-	var p := _framed(Rect2(20, 16, 380, 108), "lattice_panel", 34)
+	var p := Assets.framed(self, Rect2(20, 16, 380, 108), "lattice_panel", 34)
 	var fire := TextureRect.new()
 	fire.texture = Assets.act_icon("camp")
 	fire.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -178,7 +165,7 @@ func _build_top() -> void:
 
 
 func _build_chat() -> void:
-	chat = _framed(Rect2(300, 180, 700, 150), "lattice_panel", 34)
+	chat = Assets.framed(self, Rect2(300, 180, 700, 150), "lattice_panel", 34)
 	chat_face = TextureRect.new()
 	chat_face.position = Vector2(34, 24)
 	chat_face.size = Vector2(102, 102)
@@ -223,7 +210,7 @@ func _pick_chat() -> void:
 
 
 func _build_forecast() -> void:
-	var p := _framed(Rect2(14, 734, 536, 334), "lattice_panel", 34)
+	var p := Assets.framed(self, Rect2(14, 734, 536, 334), "lattice_panel", 34)
 	_label(p, "자고 일어나면", Rect2(42, 32, 440, 34), 25, Color(0.6, 0.39, 0.13))
 	var y := 86.0
 	for k in [["hp", "체력", Color(0.84, 0.24, 0.17), "heart"], ["satiety", "포만", Color(0.85, 0.6, 0.1), "rice"], ["fatigue", "피로", Color(0.18, 0.5, 0.82), "drop"]]:

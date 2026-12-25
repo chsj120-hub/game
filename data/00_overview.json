@@ -712,9 +712,10 @@
    "grace_minutes": 120
   },
   "special": {
-   "_note": "특수 행동(SpecialSystem). talk_ap·persuade_fatigue = 적 등급 1~5 별 행동력·피로. 보스는 물러나지 않고 boss_turns 턴 동안 boss_debuff 만큼 약해진다. lore_fights = 몇 번 싸우면 방법 하나/전부를 알게 되나",
+   "_note": "특수 행동(SpecialSystem). talk_ap·persuade_fatigue = 적 등급 1~5 별 행동력·피로. crowd_mult = 한 싸움에서 둘째로 물러나게 하는 적부터 돈·물건에 곱하는 값. 보스는 물러나지 않고 boss_turns 턴 동안 boss_debuff 만큼 약해진다. lore_fights = 몇 번 싸우면 방법 하나/전부를 알게 되나",
    "talk_ap": [1, 2, 2, 3, 3],
    "persuade_fatigue": [5, 8, 12, 16, 20],
+   "crowd_mult": 1.5,
    "boss_turns": 3,
    "boss_debuff": {"atk_pct": -0.2, "def_pct": -0.15},
    "lore_fights": [3, 6],
@@ -1277,7 +1278,12 @@
     "min": 100,
     "max": 100,
     "name": "탈진",
-    "immobile": true
+    "immobile": true,
+    "speed": 0.4,
+    "def_pct": -0.4,
+    "start_ap": -2,
+    "gauge_rate": -0.4,
+    "disease_chance_bad_weather": 0.1
    }
   ],
   "satiety_per_tick": 2.5,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""사건 삽화 64건을 Codex(ChatGPT 이미지)로 만든다. 목록: docs/사건_삽화_ChatGPT_목록.md
+"""사건 삽화 64건을 Codex(ChatGPT 이미지)로 만든다. 목록: docs/archive/2026-12-정리/사건_삽화_ChatGPT_목록.md
 결과는 assets/_drafts/event_chatgpt/<파일명>.png 에만(게임 폴더는 건드리지 않음).
   python tools/art/event_illust_gen.py              없는 것 전부
   python tools/art/event_illust_gen.py 1-8          번호 범위(없는 것만)
@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 GEN = Path.home() / ".codex" / "generated_images"
 OUT = ROOT / "assets" / "_drafts" / "event_chatgpt"
-LIST = ROOT / "docs" / "사건_삽화_ChatGPT_목록.md"
+LIST = ROOT / "docs" / "archive" / "2026-12-정리" / "사건_삽화_ChatGPT_목록.md"
 MODEL = "gpt-6.2-sol"
 HEAD = "Use your image generation tool to make exactly ONE image. Do not run shell commands, do not read, write, save or copy any file.\n"
 

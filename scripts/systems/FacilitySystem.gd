@@ -205,7 +205,7 @@ static func _actions_homestead(gs, out: Array) -> void:
 static func _actions_trade_craft(fac: String, gs, out: Array) -> void:
 	match fac:
 		"gaekju":
-			out.append({"id": "barracks", "text": "객주 막사(동료 보관·파티 편성)", "hint": "%d/%d 슬롯" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
+			out.append({"id": "barracks", "text": "객주 막사(동료 보관·일행 편성)", "hint": "%d/%d 슬롯" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
 			out.append({"id": "outpost", "text": "거점 파견소", "hint": OutpostSystem.menu_hint()})
 			out.append({"id": "trade", "text": "무역 의뢰", "hint": ""})
 			out.append({"id": "caravan_rivals", "text": "상단 계약·소문 (송상·만상·내상)", "hint": "납품하면 돈과 명성"})
@@ -310,7 +310,7 @@ static func _actions_study_field(fac: String, gs, out: Array) -> void:
 			var jq := _used_today("drill_joint")
 			out.append({"id": "drill_joint", "text": "[%s] 동행 동료 합동 수련" % JOINT_NAMES[js], "disabled": jq or gs.party.is_empty(),
 				"hint": "오늘 합동 수련 완료" if jq else ("동행 동료가 있어야 합니다" if gs.party.is_empty() else "%d냥 · 3시간 · 병법·사+%d · 동행 동료 친밀도+%d" % [joint_cost(js), JOINT_XP[js], JOINT_BOND[js]])})
-			out.append({"id": "barracks", "text": "병영 막사(파티 편성·파견 보고)", "hint": "%d/%d 슬롯" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
+			out.append({"id": "barracks", "text": "병영 막사(일행 편성·파견 보고)", "hint": "%d/%d 슬롯" % [gs.barracks.size(), CompanionSystem.barracks_slots()]})
 			out.append({"id": "outpost", "text": "거점 파견소(편지로 의뢰)", "hint": OutpostSystem.menu_hint()})
 		"bounty":
 			out.append({"id": "bounty_board", "text": "토벌 현상수배", "hint": "%d건" % gs.bounties.size()})

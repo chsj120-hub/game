@@ -118,9 +118,10 @@ var ng_cycle: int = 1                   ## Phase V 현재 회차 번호 (1~)
 var ng_perks: Array = []                ## Phase V 다회차 활성 특전 id 목록
 var legacy_items: Dictionary = {}       ## Phase V '추억의 가보' legacy_* 커스텀 아이템 사전
 var visited_trade_hubs: Dictionary = {} ## Phase V 직접 방문해 상권을 확인한 거점 node_id -> true
-var board_commissions: Array = []       ## 게시판 반복 의뢰 8종 목록
+var board_commissions: Array = []       ## 게시판 반복 의뢰 9종 목록
 var board_refresh_day: int = 0          ## 게시판 반복 의뢰 마지막 갱신일
 var dialogue_queue: Array = []          ## 재생 대기 대화 [{dialogue, cb}] (저장하지 않음)
+var credits_due: String = ""            ## 대화가 끝나면 틀 엔딩 크레딧: "" | ending | true (저장하지 않음, Main 이 보고 튼다)
 var rng := RandomNumberGenerator.new()
 
 
@@ -186,6 +187,7 @@ func item_display_name(id: String) -> String:
 func _reset_transient() -> void:
 	field_pos = Vector2.INF
 	dialogue_queue = []
+	credits_due = ""
 	_memo = {}
 	DataDB.clear_runtime_links()
 	DataDB.field_buffs.erase("BUFF_SEASONAL")

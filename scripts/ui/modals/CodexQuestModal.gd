@@ -170,17 +170,6 @@ func _set_quest_status(s: String) -> void:
 	refresh()
 
 
-func _quest_category(q: Dictionary) -> String:
-	var qt := String(q.get("type", ""))
-	if qt in ["hero_mandatory", "intro", "post_ending", "main", "event"]:
-		return "main"
-	if qt in ["companion", "companion_promo", "companion_bond", "bond"] or q.has("companion") or q.has("bond_companion"):
-		return "bond"
-	if qt in ["trade", "trade_story", "trade_comedy", "bounty", "gwana_doc", "daily_custom", "recipe", "recipe_comedy", "gear", "mount"]:
-		return "trade"
-	return "region"
-
-
 func _toggle_hide_locked() -> void:
 	hide_locked_quests = not hide_locked_quests
 	AudioManager.play_sfx("page_turn")
@@ -568,7 +557,7 @@ func _quest_cards_active() -> int:
 		for qid in gs.active_quests.keys():
 			var qs_id := String(qid)
 			var q: Dictionary = gs.active_quests[qid]
-			if _quest_category(q) != sub_tab:
+			if QuestJournalModal.cat_of(q) != sub_tab:
 				continue
 			shown += 1
 			var tgt := RouteQueue.current_target(qs_id)
@@ -630,7 +619,7 @@ func _quest_cards_available() -> int:
 			var q2_id := String(q2["id"])
 			if gs.active_quests.has(q2_id) or (q2_id in gs.completed_quests):
 				continue
-			if _quest_category(q2) != sub_tab:
+			if QuestJournalModal.cat_of(q2) != sub_tab:
 				continue
 			var lock := RouteQueue.lock_reason(q2)
 			if hide_locked_quests and lock != "":
@@ -686,6 +675,17 @@ func _quest_cards_trade() -> int:
 				close()
 				track_on_map.emit(tnode))
 			t_row.add_child(tmb)
+		for h in (SideSystems.hauls() if quest_status != "avail" else []):
+			shown += 1
+			var h_row := _add_card_row("[무역 · 진행 중] %s\n남은 날 %d일 · 짐 무게 %d · %d냥" % [
+				String(h["title"]), int(h["expire"]) - gs.day(), int(h["load_weight"]), int(h["money"])], Assets.any_icon(String(h["item"])))
+			var hb := Button.new()
+			hb.text = "지도에서 보기"
+			var hnode := String(h["target_id"])
+			hb.pressed.connect(func():
+				close()
+				track_on_map.emit(hnode))
+			h_row.add_child(hb)
 		for b in gs.bounties:
 			shown += 1
 			_add_card("[포도청 현상수배] %s ×%d (%d/%d) — 명성 %d · %d냥" % [
@@ -701,7 +701,7 @@ func _quest_cards_done() -> int:
 	if quest_status in ["all", "done"]:
 		for qid in gs.completed_quests:
 			var qrow := DataDB.get_row(String(qid))
-			if sub_tab != "main" and not qrow.is_empty() and _quest_category(qrow) != sub_tab:
+			if sub_tab != "main" and not qrow.is_empty() and QuestJournalModal.cat_of(qrow) != sub_tab:
 				continue
 			if quest_status == "all" and sub_tab != "done" and gs.completed_quests.size() > 8:
 				continue

@@ -710,6 +710,17 @@ for j in load("29_outpost_jobs.json").get("jobs", []):
             E(f"29 {j.get('id')}: 없는 아이템 {x}")
     if not (j.get("reward_items") or j.get("money_per_tier") or j.get("xp")) or not j.get("name") or not j.get("desc"):
         E(f"29 {j.get('id')}: name/desc/보상 누락")
+_sits = load("29_outpost_jobs.json").get("situations", [])
+for s in _sits:
+    if not s.get("name") or not s.get("line") or not 1.0 <= s.get("mult", 1.0) <= 1.5:
+        E(f"29 situations {s.get('id')}: name/line 누락 또는 배율 범위(1.0~1.5) 밖")
+for sea in range(4):  # 어느 철·어느 종류의 의뢰든 사정이 셋 이상
+    for kind in ("items", "money", "xp"):
+        if sum(1 for s in _sits if sea in s.get("seasons", [sea]) and kind in s.get("kinds", [kind])) < 3:
+            E(f"29 situations: 계절 {sea}·{kind} 의뢰에 쓸 사정이 셋보다 적음")
+for k, t in load("22_side_systems.json").get("board_commissions", {}).get("types", {}).items():
+    if sum(1 for x in t.get("lines", []) if x.get("t") and not x.get("seasons")) < 3:
+        E(f"22 board_commissions {k}: 늘 쓰는 첫 문장(lines)이 셋보다 적음")
 REQ_KEYS = {"rank", "money", "items", "knowledge", "party", "class", "flag", "visited",
             "landmark_unlocked", "landmark_visited", "not_landmark_visited", "archetype_here", "has_archetype",
             "value", "job", "bond"}   # value=가치관 횟수, job=직능, bond=동료 친밀도

@@ -22,6 +22,12 @@ static func _entry(name: String, sub: String, detail: String, paths: Array, icon
 	return {"name": name, "sub": sub, "detail": detail, "paths": paths.filter(func(p): return ResourceLoader.exists(p)), "icon": icon, "dim": dim, "node": node}
 
 
+## 글 끝에 붙는 〔각색〕·〔창작〕 안내
+static func _note(id: String, q: Dictionary = {}) -> String:
+	var t := LoreNote.text(id, q)
+	return "\n\n" + t if t != "" else ""
+
+
 static func _scroll_icon() -> Texture2D:
 	return Assets.tex(A + "icons/common/icon_scroll_jokja.png")
 
@@ -59,7 +65,7 @@ static func heritage(hid: String) -> Dictionary:
 	var reward := String(h.get("reward", ""))
 	var exhibit := {
 		"meta": "%s · %d등급 · %s · %s" % [h.get("designation", "국가유산"), tier, reg, state],
-		"body": String(h.get("desc", "")),
+		"body": String(h.get("desc", "")) + _note(hid) + LoreNote.heritage_stories(hid),
 		"reward": "보상: %s %s" % [HeritageSystem.reward_type_label(HeritageSystem.reward_type(h)), DataDB.display_name(reward)],
 		"source": (src + credit).strip_edges()
 	}
@@ -93,8 +99,8 @@ static func lore_tab(tab: String, show_all: bool) -> Array:
 		var r := DataDB.get_row(id)
 		var pd: Dictionary = r.get("public_data", {})
 		var src := "\n출처: %s (%s) %s" % [pd.get("provider", ""), pd.get("license", ""), pd.get("source_url", "")] if not pd.is_empty() else ""
-		var text := String(r.get("desc", r.get("era_note", "")))
-		var e := _entry(DataDB.display_name(id), "", "%s\n%s%s" % [DataDB.display_name(id), text, src], [], Assets.any_icon(id))
+		var text := String(r.get("desc", r.get("codex", r.get("era_note", ""))))  # 이벤트 글은 codex, 본편은 era_note
+		var e := _entry(DataDB.display_name(id), "", "%s\n%s%s%s" % [DataDB.display_name(id), text, src, _note(id)], [], Assets.any_icon(id))
 		if id.begins_with("cp_"):
 			e["paths"] = [A + "portraits/%s.png" % id].filter(func(p): return ResourceLoader.exists(p))
 			people.append(e)
@@ -113,7 +119,13 @@ static func lore_tab(tab: String, show_all: bool) -> Array:
 			var hid := String(h["id"])
 			if String(h.get("lore", "역사")) == tab and not seen.has(hid) and not gs.heritage_state.has(hid):
 				relics.append(heritage(hid))
-	return _groups([["인물", people], ["사건", events], ["유산", relics], ["기타", others]])
+	var quests := []
+	for q in LoreNote.finished_quests(tab):  # 마친 의뢰: 어디까지가 전해 오는 이야기인지 여기서 확인한다
+		var qid := String(q["id"])
+		var sub := String(DialogueSystem.narrative(qid).get("title", ""))
+		quests.append(_entry(String(q["name"]), "%d등급 의뢰" % int(q.get("tier", 1)),
+			("%s\n%s" % [q["name"], String(q.get("summary", sub if sub != String(q["name"]) else ""))]).strip_edges() + _note(qid, q), [], _scroll_icon()))
+	return _groups([["인물", people], ["사건", events], ["유산", relics], ["마친 의뢰", quests], ["기타", others]])
 
 
 # ------------------------------------------------------------ 인물 도감
@@ -146,7 +158,7 @@ static func people(show_all: bool) -> Array:
 		var sub := "%s · %s" % [e.get("kind", ""), e.get("era", "")]
 		var entry: Dictionary
 		if open:
-			var detail := "%s (%s · %s)\n%s\n\n%s%s" % [e["name"], e.get("kind", ""), e.get("era", ""), e.get("intro", ""), e.get("desc", ""), _trace_lines(pid, show_all)]
+			var detail := "%s (%s · %s)\n%s\n\n%s%s%s" % [e["name"], e.get("kind", ""), e.get("era", ""), e.get("intro", ""), e.get("desc", ""), _trace_lines(pid, show_all), _note(pid)]
 			entry = _entry(String(e["name"]), sub, detail, paths, null, 0)
 		elif show_all:
 			entry = _entry(String(e["name"]), sub, "%s (%s)\n아직 만나지 못했습니다.%s" % [e["name"], e.get("kind", ""), _trace_lines(pid, true)], paths, null, 1)
@@ -168,7 +180,7 @@ static func people(show_all: bool) -> Array:
 		if seen:
 			var st := "동행한 적 있는 동료" if owned else "만난 적 있는 인물"
 			var sig := String(r.get("signature_item", ""))
-			var detail := "%s (%s · %s)\n%s%s\n\n%s" % [r.get("name", cid), cat, r.get("era", ""), r.get("desc", ""), "\n애장품: %s" % sig if sig != "" else "", st]
+			var detail := "%s (%s · %s)\n%s%s\n\n%s%s" % [r.get("name", cid), cat, r.get("era", ""), r.get("desc", ""), "\n애장품: %s" % sig if sig != "" else "", st, _note(cid)]
 			item = _entry(String(r.get("name", cid)), "%s · %s" % [cat, r.get("era", "")], detail, cp, null, 0)
 		elif show_all:
 			item = _entry(String(r.get("name", cid)), cat, "%s (%s)\n아직 만나지 못했습니다." % [r.get("name", cid), cat], cp, null, 1)
@@ -225,6 +237,8 @@ static func enemies(show_all: bool) -> Array:
 				detail = "%s (%d등급 · %s)\n아직 물리치거나 사로잡지 못했습니다." % [nm, int(r.get("tier", 1)), kind[1]]
 			if (met or heard) and not SpecialSystem.methods(id).is_empty():
 				detail += "\n\n【특수 행동】\n" + "\n".join(SpecialSystem.codex_lines(id))
+			if met or show_all or heard:
+				detail += _note(id)
 			out.append(_entry(nm, "%d등급" % int(r.get("tier", 1)), detail, enemy_paths(id), null, 0 if met else (1 if heard else 2)))
 		groups.append([kind[1], out])
 	return _groups(groups)

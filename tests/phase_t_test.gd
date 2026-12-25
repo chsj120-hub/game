@@ -95,8 +95,9 @@ func _run() -> void:
 			missing_files += 1
 		elif DS.illust_tex(v12_ills[iid]) == null:
 			failed_tex += 1
-	check(v12_ills.size() == 63 and missing_files == 0 and failed_tex == 0,
-		"V12 신규 일러스트 63종 등록·파일 존재·텍스처 로드 (%d종, 파일누락=%d, 텍스처실패=%d)" % [v12_ills.size(), missing_files, failed_tex])
+	# 처음 63종에 2026-12-25 풍습·탐험 그림을 더해 72종. 더 늘어나는 것은 괜찮고, 줄어들면 실패한다.
+	check(v12_ills.size() >= 72 and missing_files == 0 and failed_tex == 0,
+		"V12 일러스트 72종 이상 등록·파일 존재·텍스처 로드 (%d종, 파일누락=%d, 텍스처실패=%d)" % [v12_ills.size(), missing_files, failed_tex])
 
 	# 3. 18개 시나리오 story_narration_mode · V12 illust_sfx
 	var mains: Array = db.main_scenarios()

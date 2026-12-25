@@ -248,7 +248,8 @@ func _btn(row: HBoxContainer, text: String, cb: Callable, disabled: bool = false
 	return b
 
 
-static func _cat_of(q: Dictionary) -> String:
+## 의뢰 갈래(장부·도감 공용)
+static func cat_of(q: Dictionary) -> String:
 	var qt := String(q.get("type", ""))
 	if qt in ["hero_mandatory", "intro", "post_ending", "main", "event"]:
 		return "main"
@@ -282,7 +283,7 @@ func _detail_quest(qid: String) -> void:
 	var route: Array = q.get("route", [])
 	var idx := int(q.get("index", 0))
 	_label("%s" % q.get("name", qid), 28, Color(0.45, 0.2, 0.04))
-	_label("%s · %d등급%s" % [CAT_KO.get(_cat_of(q), "의뢰"), int(q.get("tier", 1)), " · ★추천(성향 +15%)" if RouteQueue.is_hero_recommended(q) else ""], 19, Color(0.4, 0.3, 0.2))
+	_label("%s · %d등급%s" % [CAT_KO.get(cat_of(q), "의뢰"), int(q.get("tier", 1)), " · ★추천(성향 +15%)" if RouteQueue.is_hero_recommended(q) else ""], 19, Color(0.4, 0.3, 0.2))
 	var row := DataDB.get_row(qid)
 	var summ := String(row.get("summary", q.get("summary", "")))
 	if summ != "":
@@ -295,6 +296,7 @@ func _detail_quest(qid: String) -> void:
 	var rt := reward_text(q.get("reward", {}))
 	if rt != "":
 		_label("보상: " + rt, 20)
+	_lore_note(qid, q)
 	var tgt := RouteQueue.current_target(qid)
 	var tgt_node := DataDB.node_of(tgt)
 	_way_label(tgt_node)
@@ -337,12 +339,20 @@ func _detail_event(eid: String) -> void:
 		var mark := "☑" if i < si else ("▶" if i == si else "☐")
 		var txt := String(s.get("text", "")) if i <= si else "(아직 모릅니다)"
 		_label("%s %s — %s" % [mark, DataDB.display_name(String(s.get("node", ""))) if i <= si else "???", txt], 20, Color(0.2, 0.5, 0.2) if i < si else (Color(0.7, 0.3, 0.05) if i == si else Color(0.4, 0.35, 0.3)))
+	_lore_note(eid)
 	var node := String(EventSystem.current_stage(eid).get("node", ""))
 	_way_label(node)
 	var br := _button_row()
 	_btn(br, "지도에서 보기", func():
 		close()
 		track_on_map.emit(node), node == "")
+
+
+## 설명 끝의 〔각색〕·〔창작〕 안내
+func _lore_note(id: String, q: Dictionary = {}) -> void:
+	var t := LoreNote.text(id, q)
+	if t != "":
+		_label(t, 18, Color(0.38, 0.3, 0.42))
 
 
 ## 갈 곳이 아직 지도에 없는 숨은 곳이면 들은 길을 적어 준다
@@ -357,7 +367,7 @@ func _detail_rumor(qid: String) -> void:
 	var route: Array = q.get("route", [])
 	var start := String(route[0]) if not route.is_empty() else ""
 	_label(String(q.get("name", qid)), 28, Color(0.45, 0.2, 0.04))
-	_label("들은 소문 · %s · %d등급%s" % [CAT_KO.get(_cat_of(q), "의뢰"), int(q.get("tier", 1)), " · ★추천(성향 +15%)" if RouteQueue.is_hero_recommended(q) else ""], 19, Color(0.4, 0.3, 0.2))
+	_label("들은 소문 · %s · %d등급%s" % [CAT_KO.get(cat_of(q), "의뢰"), int(q.get("tier", 1)), " · ★추천(성향 +15%)" if RouteQueue.is_hero_recommended(q) else ""], 19, Color(0.4, 0.3, 0.2))
 	if String(q.get("summary", "")) != "":
 		_label(String(q["summary"]), 20)
 	if start != "":
@@ -366,6 +376,7 @@ func _detail_rumor(qid: String) -> void:
 	var lock := RouteQueue.lock_reason(q)
 	if lock != "":
 		_label("✕ " + lock, 20, Color(0.6, 0.25, 0.1))
+	_lore_note(qid, q)
 	_label("소문은 한 번에 %d건까지 품을 수 있습니다. 내려놓은 소문은 %d일 뒤부터 다시 들을 수 있습니다." % [RouteQueue.max_rumor_active(), int(RouteQueue.quest_limits().get("rumor_drop_days", 10))], 19, Color(0.4, 0.3, 0.2))
 	var br := _button_row()
 	_btn(br, "지도에서 보기", func():
@@ -390,6 +401,7 @@ func _detail_offer(eid: String) -> void:
 	var stages: Array = d.get("stages", [])
 	if not stages.is_empty():
 		_label(String(stages[0].get("text", "")), 20)
+	_lore_note(eid)
 	_label("들을 수 있는 곳: %s" % DataDB.display_name(node), 21)
 	_way_label(node)
 	var br := _button_row()

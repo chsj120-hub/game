@@ -171,7 +171,7 @@ static func add_companion(cid: String, captured: bool) -> void:
 		if spirit_blocked:
 			gs.note("%s — 일행에는 영령·신령을 1명까지만 동행할 수 있어 막사로 모셨습니다." % row.get("name", cid))
 		else:
-			gs.note("%s — 파티가 가득 차 객주 막사로 보냈습니다." % row.get("name", cid))
+			gs.note("%s — 일행이 가득 차 객주 막사로 보냈습니다." % row.get("name", cid))
 	else:
 		gs.note("막사가 가득 찼습니다(%d슬롯). %s 은(는) 합류하지 못했습니다." % [barracks_slots(), row.get("name", cid)])
 		gs.companions.erase(cid)
@@ -202,7 +202,7 @@ static func to_party(cid: String) -> String:
 	if not can_use_barracks():
 		return "객주·주막·병영에서만 가능"
 	if gs.party.size() >= GameState.MAX_PARTY:
-		return "파티 3인 가득 참"
+		return "일행 세 자리가 모두 찼습니다"
 	if is_spirit(cid) and party_spirit_count() >= 1:
 		return "일행에는 영령·신령을 최대 1명까지만 동행할 수 있습니다."
 	OutpostSystem.settle_due()

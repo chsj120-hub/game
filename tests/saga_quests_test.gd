@@ -63,7 +63,7 @@ func _run() -> void:
 		for sc in _scenes(n):
 			check(DB_node_ok(String(sc.get("bg", ""))), "%s: 장면 배경 노드 %s" % [qid, sc.get("bg", "")])
 			for ln in sc.get("lines", []):
-				var who := String(ln.get("who", ""))
+				var who := String(ln.get("who", "")).get_slice("@", 0)   # hero@joy 처럼 붙은 표정은 떼고 본다
 				check(who == "hero" or who == "narration" or who.begins_with("npc:") or who.begins_with("cp_"), "%s: 화자 %s" % [qid, who])
 				if who == "hero":
 					var hv: Dictionary = ln.get("hero_variants", {})

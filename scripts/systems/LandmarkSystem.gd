@@ -41,14 +41,6 @@ const ARCHETYPE_NPC := {
 }
 
 
-static func _as_list(v) -> Array:
-	if typeof(v) == TYPE_ARRAY:
-		return v
-	if typeof(v) == TYPE_STRING and String(v) != "":
-		return [v]
-	return []
-
-
 ## 명소 해금 여부: always / rumor / rank / knowledge / flag / event_done / heritage
 static func is_unlocked(lm: Dictionary) -> bool:
 	var lid := String(lm.get("id", ""))

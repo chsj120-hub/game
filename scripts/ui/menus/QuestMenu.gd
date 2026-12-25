@@ -111,12 +111,13 @@ static func _event_after_dialogue(host, choice: String, eid: String) -> void:
 
 static func _open_bounties(host) -> void:
 	var gs := GameState
-	if gs.bounties.is_empty():
-		SideSystems.refresh_bounties()
 	var n := SideSystems.claim_bounties()
+	if gs.bounties.is_empty() or SideSystems.bounties_stale():
+		SideSystems.refresh_bounties()
 	var e := [{"text": "현상수배지 (%d일마다 갱신) — 수령 %d건" % [int(DataDB.side_doc.get("bounty", {}).get("refresh_days", 5)), n]}]
 	for b in gs.bounties:
-		e.append({"text": "%s ×%d (%d/%d) — 명성 %d · %d냥 · ~%d일" % [DataDB.display_name(String(b["enemy"])), int(b["count"]), int(b["killed"]), int(b["count"]), int(b["rep"]), int(b["money"]), int(b["expire"])]})
+		e.append({"text": "%s ×%d (%d/%d) — 명성 %d · %d냥 · %d일 남음\n%s: %s" % [DataDB.display_name(String(b["enemy"])), int(b["count"]), int(b["killed"]), int(b["count"]), int(b["rep"]), int(b["money"]), int(b["expire"]) - gs.day(),
+			DataDB.display_name(String(b.get("region", gs.current_region))), SideSystems.enemy_where(String(b["enemy"]))]})
 	host.open_menu("포도청 현상수배", e)
 
 
@@ -228,9 +229,13 @@ static func _open_outpost(host, fac: String) -> void:
 	if OutpostSystem.has_home() and OutpostSystem.lv() > 0:
 		es.append({"text": "발전 지원 현황: 거점 %s 발전도 %d/5 · 지원 −%d%%  (파견 '발전 지원'으로 다음 단계 비용·명성 요건을 최대 50%%까지 덜어 줍니다)" % [
 			OutpostSystem.home_name(), OutpostSystem.home_dev(), int(round(TradeSystem.dev_aid_of(gs.home_node) * 100.0))]})
-	var job := OutpostSystem.city_job(gs.home_node)
-	if not job.is_empty():
-		es.append({"text": "★ 이 거점 전용 의뢰 【%s】 %s" % [job["name"], job["desc"]]})
+	for nid in ([gs.home_node] if gs.current_node == gs.home_node else [gs.current_node, gs.home_node]):
+		var job := OutpostSystem.city_job(String(nid))
+		if job.is_empty():
+			continue
+		var lock := "" if OutpostSystem.type_open(String(job["id"])) else " — 파견소 Lv.%d부터" % int(job["min_lv"])
+		es.append({"text": "★ %s 의뢰 【%s】%s\n%s\n%s" % [DataDB.display_name(String(nid)), job["name"], lock, job["desc"], OutpostSystem.situation_text(job)]})
+	es.append({"text": "고을마다 그 고을만의 파견 의뢰가 하나씩 있습니다. 들른 고을의 객주·주막에서 맡기면 편지 요금이 없습니다. 사정과 보상은 장날(5일)마다 바뀝니다."})
 	for cid in gs.dispatch.keys():
 		es.append({"text": "  · %s — %s" % [DataDB.display_name(String(cid)), OutpostSystem.status_text(String(cid))]})
 	es.append({"text": "막사 열기 (파견 보내기)", "cb": func(): host._open_barracks()})

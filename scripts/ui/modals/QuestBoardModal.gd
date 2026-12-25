@@ -97,6 +97,8 @@ func _entries() -> Array:
 			sub = "반복 청부 · %d냥" % int(c.get("money", 0))
 		elif SideSystems.can_complete_commission(c):
 			sub = "★ 완료 보고 가능"
+		elif not SideSystems.commission_here(c):
+			sub = "수락함 · %s" % ("%s까지 나르는 중" % DataDB.display_name(String(c.get("target_id", ""))) if SideSystems.is_haul(c) else "%s에서 보고" % DataDB.display_name(String(c.get("region", ""))))
 		else:
 			sub = "수락함 · 진행 중"
 		out.append({"key": "c:" + cid, "kind": "commission", "id": cid, "section": "반복 청부",
@@ -199,19 +201,29 @@ func _detail_commission(cid: String) -> void:
 	_label("[%s] %s" % [String(c.get("kind_name", "청부")), String(c.get("title", ""))], 28, Color(0.45, 0.2, 0.04))
 	_label("반복해서 올라오는 청부입니다." + (" · ★주인공 성향 특화(+15%)" if String(c.get("hero_bonus_class", "")) == GameState.class_id else ""), 19, Color(0.4, 0.3, 0.2))
 	_label(String(c.get("desc", "")), 21)
-	_label("보상: %d냥 · 명성 %d" % [int(c.get("money", 0)), int(c.get("rep", 0))], 21)
-	if not is_kill:
+	var haul := SideSystems.is_haul(c)
+	_label("보상: %d냥 · 명성 %d · 남은 날 %d일 · %s" % [int(c.get("money", 0)), int(c.get("rep", 0)), int(c.get("expire", 0)) - GameState.day(),
+		"짐 넘길 곳: %s" % DataDB.display_name(String(c.get("target_id", ""))) if haul else "보고할 곳: %s 게시판" % DataDB.display_name(String(c.get("region", "")))], 21)
+	if haul:
+		_label("맡은 짐 무게: %d · 지금 짐 %.1f / %.0f" % [int(c.get("load_weight", 0)), GameState.carry_weight(), GameState.carry_capacity()], 20)
+	elif not is_kill:
 		_label("납품: %s ×%d (보유 %d)" % [DataDB.display_name(String(c.get("target_id", ""))), need, prog], 20)
 	else:
 		_label("진행: %d / %d" % [mini(prog, need), need], 20)
 	if not bool(c.get("accepted", false)):
 		_button("이 청부를 수락한다", func():
-			SideSystems.accept_commission(cid)
+			var err := SideSystems.accept_commission(cid)
+			if err != "":
+				GameState.note(err)
 			refresh())
 	elif SideSystems.can_complete_commission(c):
 		_button("완료 보고 · 보상 받기", func():
 			SideSystems.complete_commission(cid)
 			refresh())
+	elif haul:
+		_label("짐을 나르는 중입니다. %s에 닿으면 바로 삯을 받습니다. 기한이 지나면 화주가 짐을 도로 찾아갑니다." % DataDB.display_name(String(c.get("target_id", ""))), 20, Color(0.4, 0.3, 0.2))
+	elif not SideSystems.commission_here(c):
+		_label("이 청부는 %s의 게시판에서만 보고할 수 있습니다." % DataDB.display_name(String(c.get("region", ""))), 20, Color(0.4, 0.3, 0.2))
 	else:
 		_label("이미 수락했습니다. 조건을 채운 뒤 이곳에서 완료 보고하세요.", 20, Color(0.4, 0.3, 0.2))
 

@@ -183,5 +183,6 @@ static func trace_visit() -> String:
 	gs.add_item("food_barley", 2 * st)
 	gs.add_item("herb_gamcho", st)
 	gs.daily_limits["home_trace"] = gs.day()
+	gs.note(trace_text(cls))
 	gs.note("선대의 곳간에서 보리 %d·감초 %d을(를) 얻었습니다." % [2 * st, st])
 	return ""

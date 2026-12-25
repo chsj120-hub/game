@@ -4,7 +4,7 @@ extends RefCounted
 ## 그림이 없으면 null 을 돌려주고 FieldView 가 지금 흙길을 그린다. 규격은 docs/길_그림_지침.md
 
 const DIR := "res://assets/parallax/road/"
-const KINDS := {"highway": "관도", "dirt": "흙길", "grass": "수풀길", "forest": "숲길", "sea": "해안길", "river": "강변길", "basalt": "현무암 돌길", "pass": "고갯길", "wall": "돌담길", "paddy": "논둑길"}
+## 종류: highway 관도 · dirt 흙길 · grass 수풀길 · forest 숲길 · sea 해안길 · river 강변길 · basalt 현무암 돌길 · pass 고갯길 · wall 돌담길 · paddy 논둑길
 const PASS_NODES := ["temple", "fort", "beacon", "stupa", "shrine"]
 const PADDY_REGIONS := ["MAP_02", "MAP_05", "MAP_06", "MAP_07", "MAP_08", "MAP_11", "MAP_12"]
 const JEJU := "MAP_17"

@@ -45,16 +45,21 @@ static func _tier_val(name: String, tier: int, fallback: int) -> int:
 	return int(a[clampi(tier, 1, a.size()) - 1]) if not a.is_empty() else fallback
 
 
-## 이 적에게 이 방법을 쓸 때 드는 것 {ap, money, item, qty, fatigue, rank}
-static func cost(g: Dictionary, row: Dictionary) -> Dictionary:
+## 같은 싸움에서 이미 한 무리를 물러나게 했으면, 다음 적은 값을 더 부른다(돈·물건만)
+static func crowd_mult(engine: CTBEngine) -> float:
+	return float(cfg().get("crowd_mult", 1.5)) if engine != null and engine.driven_off > 0 else 1.0
+
+
+## 이 적에게 이 방법을 쓸 때 드는 것 {ap, money, item, qty, fatigue, rank}. 싸움 중이면 engine 을 함께 넘긴다
+static func cost(g: Dictionary, row: Dictionary, engine: CTBEngine = null) -> Dictionary:
 	var c := {"ap": 1, "money": 0, "item": "", "qty": 0, "fatigue": 0, "rank": 0}
 	var t := String(g.get("type", ""))
 	var tier := int(row.get("tier", 1))
 	if t == "bribe":
-		c["money"] = int(round(int(g.get("money", 0)) * float(GameState.class_passive().get("bribe_mult", 1.0))))
+		c["money"] = int(round(int(g.get("money", 0)) * float(GameState.class_passive().get("bribe_mult", 1.0)) * crowd_mult(engine)))
 	elif t in ITEM_TYPES:
 		c["item"] = String(g.get("item", ""))
-		c["qty"] = int(g.get("qty", 1))
+		c["qty"] = int(ceil(int(g.get("qty", 1)) * crowd_mult(engine)))
 	else:
 		c["ap"] = _tier_val("talk_ap", tier, 1)
 	if t == "persuade":
@@ -91,7 +96,7 @@ static func method_name(g: Dictionary, row: Dictionary) -> String:
 
 ## 지금 쓸 수 있는가. {ok, why, cost}. used = 이 싸움에서 이미 쓴 방법({"uid:방법": true})
 static func check(g: Dictionary, target: Combatant, engine: CTBEngine, ap: int, used: Dictionary) -> Dictionary:
-	var c := cost(g, DataDB.get_row(target.id))
+	var c := cost(g, DataDB.get_row(target.id), engine)
 	var why := ""
 	var item := String(c["item"])
 	var have := int(engine.items.get(item, 0)) if item != "" else 0

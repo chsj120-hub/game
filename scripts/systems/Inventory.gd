@@ -104,7 +104,7 @@ static func consume_materials(mats: Array, mult: float = 1.0) -> bool:
 
 
 static func carry_weight() -> float:
-	var sig := hash([GameState.inventory, GameState.equipped, GameState.life_gear, GameState.trade_cargo])
+	var sig := hash([GameState.inventory, GameState.equipped, GameState.life_gear, GameState.trade_cargo, SideSystems.haul_weight()])
 	var hit = GameState._memo_get("cw", sig)
 	if hit != null:
 		return float(hit)
@@ -114,7 +114,7 @@ static func carry_weight() -> float:
 
 
 static func _carry_weight_calc() -> float:
-	var w := 0.0
+	var w := SideSystems.haul_weight()  # 장터 게시판에서 맡은 위탁 운송 짐
 	for q in DataDB.consign_quests:  # 보부상 위탁 짐
 		if String(GameState.trade_cargo.get(q["id"], "")) == "accepted":
 			w += GameState.item_weight(String(q["item"])) * int(q["qty"])

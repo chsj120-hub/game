@@ -12,7 +12,7 @@ static func _open_knowledge(host) -> void:
 			"hint": "주인공 기술·패시브 교체 장착", "cb": host._open_skill_loadout, "keep": true},
 		{"text": "📜 팔도 강론 수료록 (향교·사찰·명상·병영)",
 			"hint": "권역별 기초·심화 수료 현황 및 해설 열람", "cb": host._open_curriculum_log, "keep": true},
-		{"text": "8대 지식 랭크(본인 / 파티 합산) — 학식(유·불·선)은 상성 +8%/랭크, 생활(사·농·공·상·예)은 무상성·필드 효과"},
+		{"text": "8대 지식 랭크(본인 / 일행 합산) — 학식(유·불·선)은 상성 +8%/랭크, 생활(사·농·공·상·예)은 무상성·필드 효과"},
 	]
 	for k in GameState.KNOWLEDGE_KEYS:
 		var r := int(gs.knowledge.get(k, 0))
@@ -102,17 +102,18 @@ static func _open_retire_cycle(host) -> void:
 		e.append({"text": "   · " + String(line)})
 	e.append({"text": "거점 %s의 단계(파견소 Lv.%d)와 발전도는 그대로 남습니다. 보관함·가방의 장비는 다음 회차 거점에서 택배(택배비·날짜)로 받아올 수 있고, 재료·음식 등은 사라집니다." % [OutpostSystem.home_name(), OutpostSystem.lv()]})
 	e.append({"text": "── 가보('추억의 ○○') 1점 지정 — 점수 없이 다음 회차를 지니고 시작합니다(강화 수치 승계)"})
-	e.append({"text": "가보 없이 여정 마감", "cb": func():
-		NewGamePlusSystem.retire_to_ngplus("")
-		host._title_screen()
-	})
+	e.append({"text": "가보 없이 여정 마감", "cb": func(): _retire(host, "")})
 	for hid in NewGamePlusSystem.eligible_heirlooms():
 		var sid := String(hid)
-		e.append({"text": "추억의 %s 계승" % DataDB.display_name(sid), "icon": Assets.any_icon(sid), "cb": func():
-			NewGamePlusSystem.retire_to_ngplus(sid)
-			host._title_screen()
-		})
+		e.append({"text": "추억의 %s 계승" % DataDB.display_name(sid), "icon": Assets.any_icon(sid), "cb": func(): _retire(host, sid)})
 	host.open_menu("여정 마감 · 다음 회차 계승", e)
+
+
+## 여정 마감 → 엔딩 크레딧 → 시작 화면. 기록은 상태가 지워지기 전에 떠 둔다
+static func _retire(host, heirloom: String) -> void:
+	var snap := CreditsRoll.snapshot()
+	NewGamePlusSystem.retire_to_ngplus(heirloom)
+	CreditsRoll.roll(host, "retire", snap, host._title_screen)
 
 
 static func _open_ngplus_setup(host, selected_perks: Array = []) -> void:

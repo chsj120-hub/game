@@ -42,6 +42,7 @@ var choice_box: VBoxContainer
 var choice_scroll: ScrollContainer
 var choice_buttons: Array = []
 var cg: TextureRect          ## 하이라이트 일러스트(줄 단위)
+var relic: PanelContainer    ## 유산 이야기 첫 장면에 띄우는 유산 그림(scene.relic)
 var follow_lbl: Label        ## reaction.follow_up
 var last_line: Dictionary = {}
 
@@ -196,6 +197,7 @@ func start(scene: Dictionary) -> void:
 		cast.push_front("hero")
 	cast = cast.slice(0, 3)
 	_build_busts()
+	_build_relic(String(d.get("relic", "")))
 	li = 0
 	if lines.is_empty():
 		_after_lines()
@@ -229,6 +231,45 @@ func _build_busts() -> void:
 		busts[String(cast[i])] = b
 
 
+## 유산 그림 액자: 두 사람이면 그 사이 가운데에 크게, 셋이면 왼쪽 위 구석에 작게(인물 뒤)
+func _build_relic(hid: String) -> void:
+	if relic != null:
+		relic.queue_free()
+		relic = null
+	var tex: Texture2D = Assets.tex(Assets.ROOT + "icons/heritage/%s.png" % hid) if hid != "" else null
+	if tex == null:
+		return
+	var big := cast.size() < 3
+	var px := 288.0 if big else 144.0
+	relic = PanelContainer.new()
+	relic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	relic.add_theme_stylebox_override("panel", Assets.panel_style("modal", Assets.PAPER, Assets.BRASS))
+	var v := VBoxContainer.new()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	relic.add_child(v)
+	var pic := TextureRect.new()
+	pic.texture = tex
+	pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.custom_minimum_size = Vector2(px, px)
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(pic)
+	var cap := Label.new()
+	cap.text = DataDB.display_name(hid)
+	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cap.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	cap.custom_minimum_size = Vector2(px, 0)
+	cap.add_theme_font_size_override("font_size", 24 if big else 18)
+	cap.add_theme_color_override("font_color", Color(0.35, 0.2, 0.06))
+	v.add_child(cap)
+	add_child(relic)
+	move_child(relic, 2)  # 배경 바로 위, 인물 뒤
+	var sz := relic.get_combined_minimum_size()
+	relic.size = sz
+	relic.position = Vector2((W - sz.x) / 2.0, 120.0) if big else Vector2(24.0, 24.0)
+
+
 func _focus(who: String) -> void:
 	for w in busts.keys():
 		var on: bool = w == who
@@ -258,6 +299,8 @@ func _show_line() -> void:
 	cg.visible = ill != null
 	for b in busts.values():
 		b.visible = ill == null
+	if relic != null:
+		relic.visible = ill == null
 	var rc := DialogueSystem.reaction(ln)
 	var sfx := DialogueSystem.sfx_key(String(rc.get("sfx", "")))
 	if sfx != "":

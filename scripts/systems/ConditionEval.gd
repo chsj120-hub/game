@@ -4,14 +4,6 @@ extends RefCounted
 ## 반환값: "" = 충족, 비어 있지 않은 문자열 = 미충족 사유.
 
 
-static func _as_list(v) -> Array:
-	if typeof(v) == TYPE_ARRAY:
-		return v
-	if typeof(v) == TYPE_STRING and String(v) != "":
-		return [v]
-	return []
-
-
 ## 앞 의뢰를 마쳤는지. 그 의뢰가 열어 줄 유산을 다른 길로 이미 답사했으면 의뢰는 사라지므로 마친 것으로 친다(뒤 의뢰가 영영 막히지 않게)
 static func prereq_met(qid: String) -> bool:
 	if qid == "" or qid in GameState.completed_quests:
@@ -22,16 +14,16 @@ static func prereq_met(qid: String) -> bool:
 
 static func check_landmarks(req: Dictionary) -> String:
 	var gs := GameState
-	for lid in _as_list(req.get("landmark_unlocked", [])):
+	for lid in DialogueSystem.as_list(req.get("landmark_unlocked", [])):
 		var s := String(lid)
 		var lm := DataDB.landmark(s)
 		if not (gs.is_landmark_unlocked(s) or (not lm.is_empty() and LandmarkSystem.is_unlocked(lm))):
 			return "%s 해금 필요" % String(lm.get("name", s))
-	for lid2 in _as_list(req.get("landmark_visited", [])):
+	for lid2 in DialogueSystem.as_list(req.get("landmark_visited", [])):
 		var s2 := String(lid2)
 		if not gs.is_landmark_visited(s2):
 			return "%s 방문 필요" % String(DataDB.landmark(s2).get("name", s2))
-	for lid3 in _as_list(req.get("not_landmark_visited", [])):
+	for lid3 in DialogueSystem.as_list(req.get("not_landmark_visited", [])):
 		var s3 := String(lid3)
 		if gs.is_landmark_visited(s3):
 			return "이미 방문한 명소입니다"

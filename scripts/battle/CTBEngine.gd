@@ -19,6 +19,7 @@ var defeated: Array = []     ## 격파·제압한 적 전투 스탯(보상 계�
 var captured: Array = []     ## 포획한 적 id
 var items: Dictionary = {}   ## 전투 중 소모품 잔량 (id -> qty) — 종료 후 GameState 에 반영
 var money_spent: int = 0
+var driven_off: int = 0      ## 특수 행동으로 물러나게 한 적 수(둘째부터 돈·물건이 더 든다)
 var met: Dictionary = {}     ## 이 싸움에서 마주친 적 id (도감: 싸운 횟수)
 var escape: String = ""      ## 어떻게 빠져나왔나: flee 도주 · retreat 웨이브 사이 물러남 · smoke 연막통(벌칙 없음)
 var minigame_effects: Dictionary = {}
@@ -162,6 +163,7 @@ func apply_special(target: Combatant, g: Dictionary) -> void:
 		_emit("%s의 기세가 흔들린다 — %s" % [target.name, SpecialSystem.effect_text(g, target.row)])
 	else:
 		target.hp = 0.0
+		driven_off += 1
 		defeated.append(target.row)
 		_emit("%s 물러남 (싸우지 않고 물리침)" % target.name)
 	_check_end()

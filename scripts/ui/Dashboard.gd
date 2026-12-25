@@ -42,22 +42,9 @@ func _ready() -> void:
 	refresh()
 
 
-func _framed(rect: Rect2, frame: String, corner: int) -> Panel:
-	var p := Panel.new()
-	p.position = rect.position
-	p.size = rect.size
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var st: StyleBox = Assets.frame_style(frame, corner, 0, 0)
-	if st == null:
-		st = Assets.panel_style("hud", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18))
-	p.add_theme_stylebox_override("panel", st)
-	add_child(p)
-	return p
-
-
 ## ① 초상 · 칭호 | 상태 게이지 4 · 상태 글
 func _build_status() -> void:
-	var p := _framed(Rect2(14, 14, 562, 334), "lattice_panel", 34)
+	var p := Assets.framed(self, Rect2(14, 14, 562, 334), "lattice_panel", 34)
 	portrait = Control.new()
 	portrait.position = Vector2(30, 32)
 	portrait.size = Vector2(138, 232)
@@ -127,7 +114,7 @@ func _build_actions() -> void:
 	for i in ACTIONS.size():
 		var c: Array = ACTIONS[i]
 		_place(_icon_btn(c, 27, true), Rect2(590 + i * 134, 16, 128, 168))
-	var p := _framed(Rect2(590, 192, 798, 156), "scroll_box", 52)
+	var p := Assets.framed(self, Rect2(590, 192, 798, 156), "scroll_box", 52)
 	log_box = RichTextLabel.new()
 	log_box.position = Vector2(60, 34)
 	log_box.size = Vector2(678, 90)
@@ -149,7 +136,7 @@ func _build_quick() -> void:
 
 ## [≡ 메뉴]: 가운데 칸(행동·기록) 위에 3×3 — 거점 화면 아래에서도 보이도록 창 안에서 연다
 func _build_menu_pop() -> void:
-	menu_pop = _framed(Rect2(582, 8, 814, 346), "lattice_panel", 34)
+	menu_pop = Assets.framed(self, Rect2(582, 8, 814, 346), "lattice_panel", 34)
 	menu_pop.mouse_filter = Control.MOUSE_FILTER_STOP
 	for i in MENU.size():
 		var b := _plain_btn(MENU[i][1], 26)

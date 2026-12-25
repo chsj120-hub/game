@@ -25,6 +25,20 @@ const NAMED_NPC_PORTRAIT := {
 	"monk:용주사 노승": "npc_yongjusa_monk",
 	"monk:불국사 노승": "npc_bulguk_monk",
 	"monk:불국사 스님": "npc_bulguk_monk",
+	"market_girl:콩쥐": "npc_kongjwi",
+	"market_girl:도미 부인": "npc_domi_wife",
+	"fisher:도미": "npc_domi",
+	"sanggung:허황옥": "npc_heohwangok",
+	"sanggung:평강공주": "npc_pyeonggang",
+	"elder:평강공주": "npc_pyeonggang",
+	"market_girl:단야": "npc_danya",
+	"child_boy:서동": "npc_seodong",
+	"market_girl:김정호의 딸": "npc_kimjeongho_daughter",
+	"scholar:김정호": "cp_c12",
+	"hyeongam:안핵사 박규수": "npc_parkgyusu",
+	"gisaeng:선녀 무용수": "npc_seonnyeo",
+	"scholar:최제우": "npc_choejeu",
+	"market_girl:아랑": "npc_arang",  # 한을 다 풀어낸 뒤의 모습(그 전에는 원혼 en_arang)
 }
 
 const NPC_COLOR := {
@@ -243,14 +257,14 @@ static func check_req(req: Dictionary) -> String:
 		var names: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("names", {})
 		for k in kn.keys():
 			if int(pk.get(k, 0)) < int(kn[k]):
-				return "%s 지식 %d 필요(파티 %d)" % [names.get(k, k), int(kn[k]), int(pk.get(k, 0))]
-	for cid in _as_list(req.get("party", [])):
+				return "%s 지식 %d 필요(일행 %d)" % [names.get(k, k), int(kn[k]), int(pk.get(k, 0))]
+	for cid in as_list(req.get("party", [])):
 		if not (cid in gs.party):
 			return "%s 동행 필요" % DataDB.display_name(String(cid))
-	var cls := _as_list(req.get("class", []))
+	var cls := as_list(req.get("class", []))
 	if not cls.is_empty() and not (gs.class_id in cls):
 		return "%s 전용" % " · ".join(PackedStringArray(cls.map(func(c): return String(DataDB.class_row(String(c)).get("name", c)))))
-	for f in _as_list(req.get("flag", [])):
+	for f in as_list(req.get("flag", [])):
 		var fs := String(f)
 		var neg := fs.begins_with("!")
 		var key := fs.substr(1) if neg else fs
@@ -266,7 +280,7 @@ static func check_req(req: Dictionary) -> String:
 			return "%s 동행 필요" % DataDB.display_name(String(cid))
 		if CompanionSystem.bond_of(String(cid)) < int(bq[cid]):
 			return "%s와(과) 친밀도 %d 필요" % [DataDB.display_name(String(cid)), int(bq[cid])]
-	var jb := _as_list(req.get("job", []))  # 동행 중인 동료의 직능(job id) 중 하나
+	var jb := as_list(req.get("job", []))  # 동행 중인 동료의 직능(job id) 중 하나
 	if not jb.is_empty():
 		var have := false
 		for cid in gs.party:
@@ -274,10 +288,10 @@ static func check_req(req: Dictionary) -> String:
 				have = true
 		if not have:
 			return "%s 직능 동료 필요" % " · ".join(PackedStringArray(jb.map(func(j): return String(j))))
-	for nd in _as_list(req.get("visited", [])):
+	for nd in as_list(req.get("visited", [])):
 		if not gs.visited_nodes.has(String(nd)):
 			return "%s 방문 필요" % DataDB.display_name(String(nd))
-	var kin := _as_list(req.get("kin", []))  # 동행 동료 중 같은 계통(계열 유·불·선 또는 주 지식 키)이 한 명이라도 있으면 충족
+	var kin := as_list(req.get("kin", []))  # 동행 동료 중 같은 계통(계열 유·불·선 또는 주 지식 키)이 한 명이라도 있으면 충족
 	if not kin.is_empty():
 		var kin_ok := false
 		for cid in gs.party:
@@ -287,7 +301,7 @@ static func check_req(req: Dictionary) -> String:
 		if not kin_ok:
 			var kn_names: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("names", {})
 			return "%s 계통 동료 필요" % " · ".join(PackedStringArray(kin.map(func(k): return String(kn_names.get(String(k), k)))))
-	var alts := _as_list(req.get("any", []))  # 대안 조건 묶음: 하나라도 충족하면 열린다(직업 전용·지식·동료 혼합용)
+	var alts := as_list(req.get("any", []))  # 대안 조건 묶음: 하나라도 충족하면 열린다(직업 전용·지식·동료 혼합용)
 	if not alts.is_empty():
 		var any_ok := false
 		var why := []
@@ -305,7 +319,8 @@ static func check_req(req: Dictionary) -> String:
 	return ""
 
 
-static func _as_list(v) -> Array:
+## 하나만 적힌 값도 목록으로(조건 공용 — ConditionEval · EventSystem 도 씀)
+static func as_list(v) -> Array:
 	if typeof(v) == TYPE_ARRAY:
 		return v
 	if typeof(v) == TYPE_STRING and String(v) != "":
@@ -335,7 +350,7 @@ static func apply_effects(fx: Dictionary) -> Dictionary:
 	for id in gv.keys():
 		gs.add_item(String(id), int(gv[id]))
 		gs.note("획득: %s ×%d" % [DataDB.display_name(String(id)), int(gv[id])])
-	for f in _as_list(fx.get("flag", [])):
+	for f in as_list(fx.get("flag", [])):
 		var fs := String(f)
 		if fs.begins_with("!"):
 			gs.flags.erase(fs.substr(1))
@@ -358,13 +373,13 @@ static func apply_effects(fx: Dictionary) -> Dictionary:
 			gs.note(he)
 	if fx.has("reputation"):
 		gs.note("명성 +%d" % gs.add_reputation(int(fx["reputation"]), gs.current_region))
-	for cid in _as_list(fx.get("recruit", [])):
+	for cid in as_list(fx.get("recruit", [])):
 		CompanionSystem.add_companion(String(cid), false)
-	for ntxt in _as_list(fx.get("note", [])):  # 선택 결과 한 줄 기록(소문·여운 등 자유 문장)
+	for ntxt in as_list(fx.get("note", [])):  # 선택 결과 한 줄 기록(소문·여운 등 자유 문장)
 		gs.note(String(ntxt))
-	for nid in _as_list(fx.get("rumor", [])):
+	for nid in as_list(fx.get("rumor", [])):
 		HiddenSystem.add_rumor(String(nid), "이야기 속 소문:")
-	for lid in _as_list(fx.get("unlock_landmark", [])):
+	for lid in as_list(fx.get("unlock_landmark", [])):
 		gs.unlock_landmark(String(lid))
 		EventSystem.check_triggers()
 	if fx.has("money_mult"):
@@ -391,7 +406,9 @@ static func from_stage(eid: String, s: Dictionary) -> Dictionary:
 	var node := String(s.get("node", GameState.current_node))
 	if d.is_empty():
 		var who := String(s.get("who", npc_for(node)))
-		d = {"bg": node, "lines": [{"who": who, "text": String(s.get("text", ""))}]}
+		# 단계 글("…를 막는다")은 해설이다. 상대가 제 입으로 읽지 않게 하고, 묻는 말인 선택 단계만 상대가 말한다
+		var teller := who if String(s.get("action", "talk")) == "choice" else "narration"
+		d = {"bg": node, "lines": [{"who": teller, "text": String(s.get("text", ""))}]}
 		if s.has("illust"):  # 대사 묶음 없이 글만 있는 장면의 삽화
 			d["lines"][0]["illust"] = s["illust"]
 		if s.has("choices"):
@@ -414,6 +431,8 @@ static func from_stage(eid: String, s: Dictionary) -> Dictionary:
 			shown.append(ln)
 	d["lines"] = shown
 	d["title"] = String(EventSystem.definition(eid).get("name", ""))
+	if eid.begins_with("ev_her_") and int(EventSystem.state(eid).get("stage", 0)) == 0:  # 유산 이야기 첫 장면: 그 유산 그림을 함께 보인다
+		d["relic"] = eid.trim_prefix("ev_")
 	d["key"] = "event:%s:%d" % [eid, int(EventSystem.state(eid).get("stage", 0))]
 	return d
 

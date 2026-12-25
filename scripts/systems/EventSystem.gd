@@ -43,12 +43,17 @@ static func blocked_nodes() -> Array:
 	return out
 
 
+## 해마다 되풀이되는 세시 이야기(yearly)는 마친 뒤 반년이 지나면 같은 절기에 다시 나온다
+static func _yearly_again(e: Dictionary, st: Dictionary) -> bool:
+	return bool(e.get("yearly", false)) and String(st.get("status", "")) == "done" and GameState.day() - int(st.get("done_day", GameState.day())) > 180
+
+
 ## 트리거 확인 (권역 진입·절기·시간·신분·클래스)
 static func check_triggers() -> void:
 	var gs := GameState
 	for e in DataDB.events():
 		var eid := String(e["id"])
-		if gs.events_state.has(eid) and String(gs.events_state[eid].get("status", "")) != "expired_recurring":
+		if gs.events_state.has(eid) and not _yearly_again(e, gs.events_state[eid]):
 			continue
 		var t: Dictionary = e.get("trigger", {})
 		if ConditionEval.check(t) != "":
@@ -105,8 +110,8 @@ static func has_battle(eid: String) -> bool:
 
 
 static func advised_rank(eid: String) -> int:
-	var d := definition(eid)
-	return clampi(maxi(int(d.get("tier", 1)), int(d.get("min_rank", 1))), 1, 5)
+	var d := definition(eid)  # advised_rank: 싸움이 등급보다 버거운 이야기에 따로 적어 둔 권장 신분
+	return clampi(maxi(int(d.get("advised_rank", d.get("tier", 1))), int(d.get("min_rank", 1))), 1, 5)
 
 
 ## 맡기 전에 알려 줄 한 줄: "2등급 · 싸움 있음 · 권장 신분 Rank 2" (싸움이 없으면 권장 신분을 붙이지 않는다)
@@ -198,27 +203,26 @@ static func rank_block(eid: String) -> String:
 	return "" if GameState.rank >= need else "신분 Rank %d 필요(관아 승급 심사)" % need
 
 
+## 하던 이야기를 앞에, 새로 맡을 이야기를 뒤에 놓는다
 static func actionable_here() -> Array:
 	var out := []
+	var offers := []
 	for eid in GameState.events_state.keys():
 		if is_active(eid) and String(current_stage(eid).get("node", "")) == GameState.current_node:
 			out.append({"eid": eid, "stage": current_stage(eid), "block": rank_block(eid)})
 		elif is_offered(eid) and offer_node(eid) == GameState.current_node:
 			var who: String = _first_who(eid)
 			var nm: String = who.split(":")[-1] if who != "" else ""
-			out.append({"eid": eid, "stage": {"who": who, "text": ("%s에게 말을 걸어 새 이야기를 시작한다" % nm) if nm != "" else "말을 걸어 새 이야기를 시작한다"}, "block": rank_block(eid), "offer": true})
-	return out
+			offers.append({"eid": eid, "stage": {"who": who, "text": ("%s에게 말을 걸어 새 이야기를 시작한다" % nm) if nm != "" else "말을 걸어 새 이야기를 시작한다"}, "block": rank_block(eid), "offer": true})
+	return out + offers
 
 
 ## 이벤트 첫 단계의 말하는 사람(npc:역할:이름). 없으면 ""
 static func _first_who(eid: String) -> String:
-	var d := definition(eid)
-	for ch in d.get("chapters", []):
-		for st in ch.get("stages", []):
-			var w := String(st.get("who", ""))
-			if w.begins_with("npc:"):
-				return w
-		break
+	for st in definition(eid).get("stages", []):  # definition() 은 메인도 지금 장의 stages 로 펴 준다
+		var w := String(st.get("who", "")).get_slice("@", 0)
+		if w.begins_with("npc:"):
+			return w
 	return ""
 
 
@@ -256,33 +260,36 @@ static func resolve_stage(eid: String, result: Dictionary) -> void:
 static func _grant_chain_flags(d: Dictionary) -> void:
 	var out := []
 	for s in d.get("stages", []):
-		out.append_array(DialogueSystem._as_list(s.get("effects", {}).get("flag", [])))
+		out.append_array(DialogueSystem.as_list(s.get("effects", {}).get("flag", [])))
 		var choices: Array = s.get("choices", [])
 		if choices.is_empty():
 			continue
-		var common: Array = DialogueSystem._as_list(choices[0].get("effects", {}).get("flag", [])).duplicate()
+		var common: Array = DialogueSystem.as_list(choices[0].get("effects", {}).get("flag", [])).duplicate()
 		for c in choices:
-			var fl: Array = DialogueSystem._as_list(c.get("effects", {}).get("flag", []))
+			var fl: Array = DialogueSystem.as_list(c.get("effects", {}).get("flag", []))
 			common = common.filter(func(f): return f in fl)
 		out.append_array(common)
 	if not out.is_empty():
 		DialogueSystem.apply_effects({"flag": out})
 
 
-## low = true: 기한 안에 마치지 못해 가장 적은 보상(엽전 절반, 물품·지식 보너스 없음)으로 마무리한다(실패해도 이야기와 유산 길은 열린다)
+## low = true: 기한 안에 마치지 못해 가장 적은 보상(엽전·명성 절반, 물품·지식 보너스 없음)으로 마무리한다(실패해도 이야기와 유산 길은 열린다).
+## 맡기만 하고 한 단계도 나아가지 않았으면 엽전도 명성도 없다
 static func complete(eid: String, low: bool = false) -> void:
 	var gs := GameState
 	var d := definition(eid)
 	var qtype := "main" if String(d.get("type", "")) == "main" else "event"
 	var tier := int(d.get("tier", 1))
 	var mm := float(gs.events_state[eid].get("money_mult", 1.0))
+	var rm := 1.0
 	if low:
-		mm = 0.5
+		rm = 0.5 if int(gs.events_state[eid].get("stage", 0)) > 0 else 0.0
+		mm = rm
 		gs.events_state[eid]["low"] = true
 		_grant_chain_flags(d)
 	var stg: Array = d.get("stages", [])
 	var reg := DataDB.region_of_node(String(stg[-1]["node"])) if stg.size() > 0 else gs.current_region
-	var rep := gs.add_reputation(Balance.quest_reward(tier, qtype, "rep"), reg)
+	var rep := gs.add_reputation(int(Balance.quest_reward(tier, qtype, "rep") * rm), reg) if rm > 0.0 else 0
 	var mon := int(Balance.quest_reward(tier, qtype, "money") * mm)
 	gs.add_money(mon)
 	var erw: Dictionary = d.get("reward", {}) if typeof(d.get("reward")) == TYPE_DICTIONARY else {}
@@ -293,9 +300,10 @@ static func complete(eid: String, low: bool = false) -> void:
 		for k in erw["knowledge_xp"].keys():
 			gs.add_knowledge_xp(String(k), int(erw["knowledge_xp"][k]))
 	gs.codex_add(eid, String(d.get("lore", "역사")))
-	gs.note("【%s】 완료 — 명성 +%d, 엽전 +%d냥" % [d["name"], rep, mon])
+	gs.note(("【%s】 완료 — 명성 +%d, 엽전 +%d냥" % [d["name"], rep, mon]) if rm > 0.0 else "【%s】 맡기만 하고 손대지 못해 받은 보상이 없습니다" % d["name"])
 	for q in DataDB.get_row(eid).get("unlocks", []):
-		gs.note("새 탐색 퀘스트 해금: %s" % q)
+		if not DataDB.get_row(String(q)).is_empty():
+			gs.note("새로 들을 수 있는 의뢰: %s" % DataDB.display_name(String(q)))
 	if qtype == "main":
 		gs.events_state[eid]["chapter"] = int(gs.events_state[eid].get("chapter", 0)) + 1
 		HomesteadLife.on_chapter_done(eid, int(gs.events_state[eid]["chapter"]))
@@ -303,6 +311,8 @@ static func complete(eid: String, low: bool = false) -> void:
 		gs.events_state[eid]["money_mult"] = 1.0
 		if definition(eid).is_empty():
 			gs.events_state[eid]["status"] = "done"
+			if not gs.ending_seen:
+				gs.credits_due = "ending"
 			gs.ending_seen = true
 			gs.note("【엔딩】 %s 완결 — 삼한팔도 유람기의 한 장이 닫혔습니다. 남은 유산과 도시 발전은 계속 이어서 즐길 수 있습니다." % DataDB.display_name(eid))
 			var hcfg := hero_6ch_config()
@@ -320,6 +330,7 @@ static func complete(eid: String, low: bool = false) -> void:
 			gs.note("다음 장: %s — %s" % [definition(eid)["name"], stage_text(eid)])
 	else:
 		gs.events_state[eid]["status"] = "done"
+		gs.events_state[eid]["done_day"] = gs.day()
 		if DataDB.get_row(eid).has("blockade"):
 			DataDB.clear_runtime_links()
 			rebuild_runtime_links()
@@ -477,9 +488,10 @@ static func check_true_ending() -> bool:
 	gs.flags["ch6_unlocked"] = true
 	gs.flags["ch6_completed"] = true
 	gs.ending_seen = true
+	gs.credits_due = "true"
 	var t := String(st["title"])
 	gs.flags["title:진엔딩 달성"] = true
-	gs.note("【제6장 진엔딩 완결】 %s — 모든 영웅 목표를 완수했습니다! (대도시 관아·주막에서 다음 회차 계승 가능)" % t)
+	gs.note("【제6장 진엔딩 완결】 %s — 모든 영웅 목표를 완수했습니다! (거점 건물에서 여정을 마감하고 다음 회차로 이어 갈 수 있습니다)" % t)
 	gs.stats_changed.emit()
 	return true
 
@@ -505,7 +517,7 @@ static func daily(d: int) -> void:
 			gs.note("[포고문] %s" % fs.get("text", _fs().get("time_decay_text", "")))
 			if _fs().get("codex_via_proclamation", true):
 				gs.codex_add(eid, String(dd.get("lore", "역사")))
-			if String(eid) == "ev_yagwanggwi":  # 해마다 반복되는 세시 설화
+			if bool(DataDB.get_row(eid).get("yearly", false)):  # 해마다 반복되는 세시 설화
 				gs.events_state.erase(eid)
 			if DataDB.get_row(eid).has("blockade"):
 				DataDB.clear_runtime_links()

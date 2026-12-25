@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """1장 개편(소도시 오프닝)용 일러스트 5장 — ChatGPT(Codex). 설치 안 함, 사용자가 보고 고른 뒤 설치.
-근거: docs/인수인계_1장개편_안티그래비티_2026-12-20.md §4-A
+근거: docs/archive/2026-12-정리/인수인계_1장개편_안티그래비티_2026-12-20.md §4-A
 
   python tools/art/opening_illust_gen.py --list
   python tools/art/opening_illust_gen.py --all                  없는 시안 전부(하나씩)

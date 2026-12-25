@@ -580,6 +580,20 @@ func frame_style(name: String, corner: int, pad_h: int, pad_v: int) -> StyleBoxT
 	return sb
 
 
+## 테두리 그림을 두른 판을 host 위에 놓는다(아래 메뉴·야영 화면 공용)
+func framed(host: Control, rect: Rect2, frame: String, corner: int) -> Panel:
+	var p := Panel.new()
+	p.position = rect.position
+	p.size = rect.size
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var st: StyleBox = frame_style(frame, corner, 0, 0)
+	if st == null:
+		st = panel_style("hud", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18))
+	p.add_theme_stylebox_override("panel", st)
+	host.add_child(p)
+	return p
+
+
 ## 건물 아이콘(ui/fac/<name>.png)
 func fac_icon(name: String) -> Texture2D:
 	return tex(ROOT + "ui/fac/%s.png" % name) if name != "" else null

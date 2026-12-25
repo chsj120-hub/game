@@ -164,7 +164,7 @@ func _run() -> void:
 	var kinds_seen := {}
 	for bc in gs.board_commissions:
 		kinds_seen[String(bc.get("kind", ""))] = true
-	check(kinds_seen.size() == 8, "게시판 반복 청부 8종 생성 확인 (%d/8)" % kinds_seen.size())
+	check(kinds_seen.size() == 9, "게시판 반복 청부 9종 생성 확인 (%d/9)" % kinds_seen.size())
 	var target_bc: Dictionary = {}
 	for bc2 in gs.board_commissions:
 		if not (String(bc2.get("kind", "")) in ["hunt_bounty", "escort_patrol"]):
@@ -345,7 +345,7 @@ func _run() -> void:
 	var torch_ok: bool = Surv.has_torch()
 	var rep_ye0: int = Bal.heritage_reward_expect({"tier": 3, "category": "metal", "hidden": false}, "discover", "", 3, {"sa": 0, "ye": 0})
 	var rep_ye5: int = Bal.heritage_reward_expect({"tier": 3, "category": "metal", "hidden": false}, "discover", "", 3, {"sa": 0, "ye": 5})
-	check(int(OSys.LEVEL_COST[1]) == 150 and int(OSys.TYPES["bobusang"]["money_per_tier"]) == 12
+	check(int(OSys.LEVEL_COST[1]) == 150 and int(OSys.MONEY_BASE) + int(OSys.TYPES["bobusang"]["money_per_tier"]) == 12
 		and not sk40.get("effects", {}).has("status")
 		and int(sk_joun.get("effects", {}).get("buff_turns", 0)) == 2
 		and int(sk_jeju.get("effects", {}).get("buff_turns", 0)) == 2

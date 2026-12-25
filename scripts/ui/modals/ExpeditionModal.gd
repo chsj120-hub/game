@@ -74,7 +74,7 @@ func _ready() -> void:
 	body.add_theme_constant_override("separation", 10)
 	scroll.add_child(body)
 	var h1 := Label.new()
-	h1.text = "▣ 동행 파티 (최대 3인)"
+	h1.text = "▣ 함께 걷는 일행 (최대 3인)"
 	Assets.title(h1, 26)
 	h1.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 	body.add_child(h1)
@@ -381,7 +381,7 @@ func _add_barracks_row(cid: String, here: bool) -> void:
 		var q := OutpostSystem.quote(String(dt), _days)
 		var db_btn := Button.new()
 		db_btn.text = "%s%s %d냥" % ["★ " if def.has("node") else "", def["name"], int(q["total"])]
-		db_btn.tooltip_text = "%s수당 %d + 편지 %d냥 · %d일간 묶임" % [String(def.get("desc", "")) + "\n" if def.has("desc") else "", int(q["fee"]), int(q["letter"]), _days]
+		db_btn.tooltip_text = "%s수당 %d + 편지 %d냥 · %d일간 묶임" % [String(def.get("desc", "")) + "\n" + OutpostSystem.situation_text(def) + "\n" if def.has("desc") else "", int(q["fee"]), int(q["letter"]), _days]
 		db_btn.pressed.connect(func():
 			var err := CompanionSystem.send_dispatch(cid, String(dt), _days)
 			if err != "":

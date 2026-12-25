@@ -97,6 +97,32 @@ static func find_path(from: String, to: String, allow_pass: bool = false) -> Arr
 	return legs
 
 
+const WALK_MINUTES_PER_DAY := 720.0  ## 하루에 걷는 시간(나머지는 쉬고 볼일 보는 시간)
+
+
+## 여기서 관도로 갈 수 있는 거점들까지의 날수 {거점: 날}. max_days 를 넘으면 더 가지 않는다. 뱃길은 배 타는 날수 그대로
+static func days_from(from: String, max_days: float) -> Dictionary:
+	var blocked_now := EventSystem.blocked_nodes()
+	var has_water_now := GameState.has_water_mount()
+	var out := {from: 0.0}
+	var heap := [[0.0, from]]
+	var done := {}
+	while heap.size() > 0:
+		var cur: String = _heap_pop(heap)[1]
+		if done.has(cur):
+			continue
+		done[cur] = true
+		for leg in DataDB.neighbors(cur):
+			var nx := String(leg["to"])
+			if leg.has("pass") or done.has(nx) or leg_passable(leg, "", blocked_now, has_water_now) != "":
+				continue
+			var nd: float = float(out[cur]) + eta_minutes([leg]) / (1440.0 if String(leg["kind"]) == "ferry" else WALK_MINUTES_PER_DAY)
+			if nd <= max_days and (not out.has(nx) or nd < float(out[nx])):
+				out[nx] = nd
+				_heap_push(heap, [nd, nx])
+	return out
+
+
 static func _heap_push(h: Array, item: Array) -> void:
 	h.append(item)
 	var i := h.size() - 1
@@ -296,6 +322,7 @@ static func encounter_chance(terrain: String, danger_mask: float, at_hazard: boo
 ## 노상 조우 편성. 규칙은 docs/적_등장_규칙.md
 const ELITE_GAP := [6, 8]        ## 일반 전투가 이만큼 지나면 정예 1회
 const REPEAT_WEIGHT := 0.15      ## 직전 전투에 나온 원종의 가중치
+const WANTED_WEIGHT := 3.0       ## 이 고장에서 토벌을 맡았거나 수배된 적의 가중치
 
 
 ## 이 길의 적 등급(1~5). 적은 주인공을 따라 끝없이 강해지지 않고 권역에 매인다(movement.encounter.region_rank = {권역: [산 하한, 관도 상한]}).
@@ -488,8 +515,11 @@ static func _pick(list: Array, last_bases: Array, low_weight: float = 1.0, tr: i
 	var total := 0.0
 	var weights := []
 	var night_w: Dictionary = DataDB.overview.get("movement", {}).get("encounter", {}).get("night_kind_weight", {}) if GameState.is_night() else {}
+	var wanted := SideSystems.wanted_ids()
 	for e in list:
 		var w := REPEAT_WEIGHT if _base_of(e) in last_bases else 1.0
+		if _base_of(e) in wanted:
+			w *= WANTED_WEIGHT
 		w *= float(night_w.get(String(e.get("kind", "")), 1.0))  # 밤에는 짐승·요괴·귀신이 더 자주
 		if int(e["tier"]) < tr:
 			w *= low_weight  # 관도에서는 길의 등급보다 낮은 적이 더 자주

@@ -377,11 +377,7 @@ func _run() -> void:
 	if not await expect_step(16, "여정 기록"): return _end()
 
 	# 17. 설화 사이드 퀘스트 (탐라의 숨결)
-	here_list()
-	await frames(3)
-	say("  메뉴: " + menu_dump())
-	await press("말을 걸어 본다")  # 맡기 전에는 이름을 드러내지 않는다
-	await clear_dialogue()
+	await talk_story("제주 심방")  # 안내대로 관아 [대화하기]에서 말을 건다(맡기 전에는 이야기 이름을 드러내지 않는다)
 	if not await expect_step(17, "설화 사이드 퀘스트"): return _end()
 
 	# 18. 완료 (마지막 안내 대화를 끝까지 넘기면 끝)
@@ -390,26 +386,25 @@ func _run() -> void:
 
 
 ## 시설을 차례로 열어 [대화하기] → 【이야기】 카드를 누른다. 눌렀으면 true
-func talk_story() -> bool:
+func talk_story(want := "김만덕") -> bool:
 	if not main.city.visible:
 		main._on_command("here")
 	var FS = load("res://scripts/systems/FacilitySystem.gd")
-	for f in FS.facilities_here():
-		main._open_facility(String(f))
-		await frames(3)
-		if find_button("대화하기"):
-			await press("대화하기")
-			var b := find_button("이야기", main.menu_list)
-			if b == null:
-				b = find_button("김만덕", main.menu_list)
-			if b and not b.disabled:
-				say("  · 이야기: " + b.text.left(50))
-				b.pressed.emit()
-				await frames(3)
-				await clear_dialogue()
-				main._close_menu()
-				return true
-		main._close_menu()
+	for key in [want, "이야기"]:  # 다른 사람의 새 이야기도 함께 나오므로 모든 시설에서 본편부터 찾는다
+		for f in FS.facilities_here():
+			main._open_facility(String(f))
+			await frames(3)
+			if find_button("대화하기"):
+				await press("대화하기")
+				var b := find_button(key, main.menu_list)
+				if b and not b.disabled:
+					say("  · 이야기: " + b.text.left(50))
+					b.pressed.emit()
+					await frames(3)
+					await clear_dialogue()
+					main._close_menu()
+					return true
+			main._close_menu()
 	return false
 
 

@@ -2,14 +2,16 @@ class_name OutpostSystem
 extends RefCounted
 ## 거점 도시 파견소 — 막사에 쉬는 동료를 일정 기간 맡겨 수당(경험치·물자·엽전)을 받는 보충 시설.
 ## 거점(한 번 정하면 바꿀 수 없는 고을 1곳)에 파견소를 짓고 키울수록 정원·효과·파견 종류가 늘고, 한 번 보내면 7일/30일 묶인다.
-## 거점 밖에서는 편지(전령)로 시킬 수 있지만 요금이 더 든다. 수치는 임시값(밸런스 일괄 조정 대기).
+## 거점 밖에서는 편지(전령)로 시킬 수 있지만 요금이 더 든다. 
+## 수치(2026-12-25 조정): 1단계 기준 하루 순이득이 둔전 약 5 · 대장간 7.5 · 거점 전용 물자 7 · 보부상 8냥(1등급 동료)~36냥(5등급).
 
 const MAX_LV := 5
 const LEVEL_COST := [0, 150, 400, 1000, 2500, 5000]  ## 목표 레벨별 건설·확장비 (Phase 2 반감 조정)
 const SLOTS := [0, 1, 1, 2, 2, 3]                        ## 레벨별 동시 파견 정원
 const XP_MULT := [0.0, 1.0, 1.15, 1.3, 1.5, 1.75]        ## 레벨별 경험치·보상 배율
 const LEVEL_DEV := [0, 0, 1, 2, 3, 4]                    ## 목표 레벨에 필요한 거점 도시 발전도 (마을이 커야 파견소도 커진다)
-const CITY_JOB_VALUE := 1.3                              ## 전용 의뢰 물자: 낸 수당의 1.3배 값어치
+const CITY_JOB_VALUE := 1.7                              ## 전용 의뢰 물자: 낸 수당의 1.7배 값어치 (어디서나 되는 둔전보다 나아야 한다)
+const MONEY_BASE := 5                                    ## 엽전 파견의 하루 수입 = MONEY_BASE + money_per_tier × 동료 등급
 const PERIODS := {7: {"name": "일주일", "mult": 1.0, "fee_mult": 1.0, "bond": 2}, 30: {"name": "한 달", "mult": 1.25, "fee_mult": 0.9, "bond": 6}}
 
 ## 클래스별 거점 마을 (1장 뒤 open_home 으로 연다). 상인=조천 · 도사=영천 · 어사=진위현
@@ -22,8 +24,8 @@ const AID_CAP := 0.5         ## 한 단계에 지원으로 채울 수 있는 상
 const TYPES := {
 	"seodang": {"name": "서당 훈도", "min_lv": 1, "fee": 8, "xp": {"yu": 4}},
 	"dunjeon": {"name": "둔전 경작", "min_lv": 1, "fee": 6, "items": [["herb_gamcho", 0.5], ["food_barley", 0.3]]},
-	"forge": {"name": "대장간 보조", "min_lv": 2, "fee": 10, "items": [["mat_iron", 0.5]]},
-	"bobusang": {"name": "5일장 보부상", "min_lv": 2, "fee": 4, "money_per_tier": 12},
+	"forge": {"name": "대장간 보조", "min_lv": 2, "fee": 10, "items": [["mat_iron", 0.7]]},
+	"bobusang": {"name": "5일장 보부상", "min_lv": 2, "fee": 4, "money_per_tier": 7},
 	"guard": {"name": "병영 교관", "min_lv": 3, "fee": 14, "xp": {"sa": 5}},
 	"home_aid": {"name": "거점 발전 지원", "min_lv": 1, "fee": 12, "aid": "home"},
 	"city_aid": {"name": "이 도시 발전 지원", "min_lv": 2, "fee": 12, "aid": "here"},
@@ -72,7 +74,8 @@ static func menu_hint() -> String:
 		return "1장을 마치면 거점이 열립니다(주인공 본편 전용)"
 	if lv() <= 0:
 		return "거점 %s · 파견소 미건설" % home_name()
-	return "거점 %s · Lv.%d · 파견 %d/%d" % [home_name(), lv(), active_count(), slots()]
+	var here := city_job(GameState.current_node)
+	return "거점 %s · Lv.%d · 파견 %d/%d%s" % [home_name(), lv(), active_count(), slots(), " · ★이 고을 의뢰" if not here.is_empty() and type_open(String(here["id"])) else ""]
 
 
 ## 도시별 전용 의뢰 (data/29_outpost_jobs.json)
@@ -108,20 +111,42 @@ static func type_def(dtype: String) -> Dictionary:
 	return {}
 
 
+## 고을 의뢰는 거점의 것과, 지금 들른 고을의 것만 맡을 수 있다
 static func type_open(dtype: String) -> bool:
 	var t := type_def(dtype)
-	if t.is_empty() or (t.has("node") and String(t["node"]) != GameState.home_node):
+	if t.is_empty() or (t.has("node") and not (String(t["node"]) in [GameState.home_node, GameState.current_node])):
 		return false
 	return lv() >= int(t["min_lv"])
 
 
-## 지금 고를 수 있는 파견 (공통 + 거점 전용)
+## 지금 고를 수 있는 파견 (공통 + 거점 의뢰 + 지금 있는 고을 의뢰)
 static func open_ids() -> Array:
 	var ids: Array = TYPES.keys()
-	var j := city_job(GameState.home_node)
-	if not j.is_empty():
-		ids.append(String(j["id"]))
+	for n in [GameState.home_node, GameState.current_node]:
+		var j := city_job(String(n))
+		if not j.is_empty() and not (String(j["id"]) in ids):
+			ids.append(String(j["id"]))
 	return ids.filter(func(i): return type_open(String(i)))
+
+
+## 고을 의뢰의 이번 장(5일) 사정. 난수 없이 고을·장날로 정해져 화면을 다시 열어도 같다. 보낼 때의 사정은 dispatch 에 적어 둔다
+static func situation(job: Dictionary) -> Dictionary:
+	if not job.has("node"):
+		return {}
+	var kind := "xp" if job.has("xp") else ("money" if job.has("money_per_tier") else "items")
+	var season := GameState.season()
+	var pool: Array = DataDB.docs.get("29_outpost_jobs.json", {}).get("situations", []).filter(func(s):
+		return (not s.has("seasons") or s["seasons"].any(func(x): return int(x) == season)) and (not s.has("kinds") or kind in s["kinds"]))
+	return {} if pool.is_empty() else pool[absi(hash("%s:%d" % [String(job["node"]), TradeSystem.market_cycle_id()])) % pool.size()]
+
+
+## 의뢰 사정 한 줄: "【가을걷이 철】 … (보상 +30%)"
+static func situation_text(job: Dictionary) -> String:
+	var s := situation(job)
+	if s.is_empty():
+		return ""
+	var up := int(round((float(s.get("mult", 1.0)) - 1.0) * 100.0))
+	return "【%s】 %s%s" % [String(s["name"]), String(s["line"]), (" (보상 +%d%%)" % up) if up > 0 else ""]
 
 
 ## 다음 단계 확장을 막는 발전도 조건 ("" = 충족)
@@ -486,7 +511,8 @@ static func quote(dtype: String, days: int) -> Dictionary:
 		var tgt := GameState.home_node if String(t["aid"]) == "home" else GameState.current_node
 		per_day = maxf(per_day, AID_FEE_RATE * float(Balance.town_dev_cost(int(GameState.town_dev.get(tgt, 0)))))
 	var fee := int(round(per_day * days * float(p["fee_mult"])))
-	var letter := 0 if String(t.get("aid", "")) == "here" else letter_fee(fee)  # 지금 있는 도시 일은 편지가 필요 없음
+	var is_here := String(t.get("aid", "")) == "here" or (t.has("node") and String(t["node"]) == GameState.current_node)
+	var letter := 0 if is_here else letter_fee(fee)  # 지금 있는 고을 일은 편지가 필요 없음
 	return {"fee": fee, "letter": letter, "total": fee + letter}
 
 
@@ -507,8 +533,9 @@ static func send(cid: String, dtype: String, days: int) -> String:
 	var q := quote(dtype, days)
 	if q.is_empty():
 		return "알 수 없는 파견"
-	var target := gs.home_node
 	var def := type_def(dtype)
+	var target := String(def.get("node", gs.home_node))
+	var sit := situation(def)
 	if String(def.get("aid", "")) != "":
 		if String(def["aid"]) == "here":
 			target = gs.current_node
@@ -519,6 +546,9 @@ static func send(cid: String, dtype: String, days: int) -> String:
 	if not gs.spend_money(int(q["total"])):
 		return "비용(%d냥) 부족" % int(q["total"])
 	gs.dispatch[cid] = {"type": dtype, "node": target, "since": gs.day(), "until": gs.day() + days, "days": days}
+	if not sit.is_empty():  # 돌아올 때 장날이 바뀌어도 맡을 때의 사정대로 셈한다
+		gs.dispatch[cid]["sit"] = String(sit["name"])
+		gs.dispatch[cid]["mult"] = float(sit.get("mult", 1.0))
 	var how := "" if int(q["letter"]) == 0 else " (편지 요금 %d냥 포함)" % int(q["letter"])
 	gs.note("%s → %s %s 파견 (-%d냥%s) · %d일 뒤 복귀" % [DataDB.display_name(cid), String(def["name"]), String(PERIODS[days]["name"]), int(q["total"]), how, days])
 	gs.stats_changed.emit()
@@ -559,7 +589,7 @@ static func _settle(cid: String, dp: Dictionary) -> void:
 	var t := type_def(String(dp.get("type", "")))
 	var days := int(dp.get("days", 7))
 	var p: Dictionary = PERIODS.get(days, PERIODS[7])
-	var m: float = float(XP_MULT[maxi(1, lv())]) * float(p["mult"]) * (1.0 + 0.04 * home_dev())  # 거점이 클수록 보상 +4%/단계
+	var m: float = float(XP_MULT[maxi(1, lv())]) * float(p["mult"]) * (1.0 + 0.04 * home_dev()) * float(dp.get("mult", 1.0))  # 거점이 클수록 보상 +4%/단계, 고을 사정에 따라 덤
 	var parts: Array = []
 	for k in t.get("xp", {}).keys():
 		var xp := int(round(float(t["xp"][k]) * days * m))
@@ -584,10 +614,10 @@ static func _settle(cid: String, dp: Dictionary) -> void:
 			gs.add_item(String(id), n)
 			parts.append("%s ×%d" % [DataDB.display_name(String(id)), n])
 	if t.has("money_per_tier"):
-		var mon := int(round(float(t["money_per_tier"]) * CompanionSystem.tier_of(cid) * days * m))
+		var mon := int(round((MONEY_BASE + float(t["money_per_tier"]) * CompanionSystem.tier_of(cid)) * days * m))
 		gs.money += mon
 		parts.append("엽전 +%d냥" % mon)
 	CompanionSystem.add_bond(cid, int(p["bond"]), "파견 복귀")
-	gs.note("【파견 복귀】 %s — %s 완료: %s" % [DataDB.display_name(cid), String(t.get("name", "파견")), ", ".join(parts) if not parts.is_empty() else "무사 귀환"])
+	gs.note("【파견 복귀】 %s — %s 완료: %s" % [DataDB.display_name(cid), String(t.get("name", "파견")) + (" (%s)" % String(dp["sit"]) if dp.has("sit") else ""), ", ".join(parts) if not parts.is_empty() else "무사 귀환"])
 	if String(t.get("done", "")) != "":
 		gs.note(String(t["done"]))

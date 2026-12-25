@@ -45,6 +45,7 @@ static func _open_settings(host, from_title := false) -> void:
 
 static func _open_credits(host, from_title: bool) -> void:
 	var rows := [
+		{"text": "▶ 크레딧 영상으로 보기", "hint": "그림과 음악이 함께 나옵니다. ESC 로 닫습니다", "keep": true, "cb": func(): CreditsRoll.roll(host, "replay", {})},
 		{"text": "대동여지도 어드벤처 — 외부 리소스 출처 · 라이선스"},
 		{"text": "전투 도트 이펙트: pixelfx (patch-gg, MIT License) · github.com/patch-gg/pixelfx", "hint": "14종 도트 전투 이펙트"},
 		{"text": "엔진: Godot Engine 4.7.2 (MIT License)", "hint": "게임 엔진"},

@@ -119,7 +119,9 @@ static func open(host) -> void:
 	if clue != "":
 		_hint(host, "실마리: " + clue)
 	elif e.is_boss():
-		_hint(host, "우두머리는 물러나지 않습니다. 통하면 %d턴 동안 약해집니다" % SpecialSystem.boss_turns())
+		_hint(host, "우두머리는 물러나지 않고 %d턴 약해집니다. 첫 차례보다 큰 기술이 오기 직전에 쓰면 좋습니다" % SpecialSystem.boss_turns())
+	elif host.engine.driven_off > 0:
+		_hint(host, "먼저 물러난 이를 본 적은 더 많이 바랍니다 — 돈과 물건이 1.5배 듭니다")
 	for g in SpecialSystem.known(e.id):
 		var r := _check(host, e, g)
 		var ct := SpecialSystem.cost_text(r["cost"])
@@ -128,7 +130,7 @@ static func open(host) -> void:
 			txt = "%s%s · %s" % [SpecialSystem.method_name(g, row), " " + ct if ct != "" else "", r["why"]]
 		var b: Button = host._add_btn(txt, use.bind(host, e, g))
 		b.disabled = not r["ok"]
-		b.tooltip_text = "%s\n통하면: %s" % [String(g.get("note", "")), SpecialSystem.effect_text(g, row)]
+		b.tooltip_text = "%s\n통하면: %s%s" % [String(g.get("note", "")), SpecialSystem.effect_text(g, row), "\n큰 기술이 오기 직전에 쓰면 좋습니다" if e.is_boss() else ""]
 		style(b, "ready" if r["ok"] else "lack")
 	var left := SpecialSystem.unknown(e.id)
 	if not left.is_empty():
@@ -218,7 +220,7 @@ static func offer_money(host, e: Combatant, amount: int) -> void:
 	for g in SpecialSystem.methods(e.id):
 		if String(g["type"]) != "bribe":
 			continue
-		var c := SpecialSystem.cost(g, DataDB.get_row(e.id))
+		var c := SpecialSystem.cost(g, DataDB.get_row(e.id), host.engine)
 		var need := int(c["money"])
 		if amount < need:
 			SpecialSystem.spend_ap(host.current, 1)
@@ -238,7 +240,7 @@ static func offer_item(host, e: Combatant, item: String) -> void:
 	for g in SpecialSystem.methods(e.id):
 		if not (String(g["type"]) in SpecialSystem.ITEM_TYPES) or String(g["item"]) != item:
 			continue
-		var c := SpecialSystem.cost(g, DataDB.get_row(e.id))
+		var c := SpecialSystem.cost(g, DataDB.get_row(e.id), host.engine)
 		if int(host.engine.items.get(item, 0)) < int(c["qty"]):  # 맞는 물건이지만 모자라다: 물건·기회는 그대로, 도감에는 적는다
 			SpecialSystem.spend_ap(host.current, 1)
 			SpecialSystem.learn(e.id, g)

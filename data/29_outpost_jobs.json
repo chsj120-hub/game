@@ -1,5 +1,19 @@
 {
- "_schema": "도시별 전용 파견 의뢰(거점 파견소). 수동 시트 — 생성기가 덮어쓰지 않는다. node=거점 도시, reward_items(수당×1.3 값어치만큼 수량 자동 계산) 또는 money_per_tier(동료 등급당·일) 또는 xp(지식 경험치·일) 중 하나.",
+ "_schema": "고을별 파견 의뢰. 수동 시트 — 생성기가 덮어쓰지 않는다. 거점 고을의 것은 늘, 다른 고을의 것은 그 고을에 들렀을 때 맡을 수 있다. reward_items(수당×1.7 값어치만큼 수량 자동 계산), money_per_tier(동료 등급당·일), xp(지식 경험치·일) 중 하나. situations = 장날(5일)마다 바뀌는 고을 사정: seasons 0봄 1여름 2가을 3겨울(없으면 늘), kinds items|money|xp(없으면 모두), mult 보상 배율. 보낼 때의 사정으로 돌아올 때 셈한다.",
+ "situations": [
+  {"id": "plain", "name": "늘 하던 일", "line": "고을이 평소처럼 돌아간다. 서두르지 않고 찬찬히 하면 된다.", "mult": 1.0},
+  {"id": "short", "name": "일손이 모자람", "line": "일하던 사람이 앓아누워 자리가 비었다. 와 주기만 해도 고맙다고 한다.", "mult": 1.15},
+  {"id": "rush", "kinds": ["items", "money"], "name": "급한 주문", "line": "한양에서 주문이 한꺼번에 들어왔다. 밤에도 등불을 켜고 일한다.", "mult": 1.2},
+  {"id": "guest", "kinds": ["xp"], "name": "이름난 스승이 옴", "line": "이웃 고을에서 솜씨 좋은 이가 와 있다. 어깨너머로 배울 것이 많다.", "mult": 1.2},
+  {"id": "calm", "kinds": ["xp"], "name": "한가한 날", "line": "일이 많지 않아 하나하나 물어 가며 배울 수 있다.", "mult": 1.1},
+  {"id": "fair", "kinds": ["money"], "name": "큰 장날", "line": "큰 장이 서서 길이 사람으로 가득하다. 심부름값도 넉넉하다.", "mult": 1.25},
+  {"id": "spring", "seasons": [0], "name": "봄맞이 준비", "line": "겨우내 밀린 일을 한꺼번에 시작했다. 모두 바쁘지만 얼굴은 밝다.", "mult": 1.1},
+  {"id": "rain", "seasons": [1], "kinds": ["items", "money"], "name": "장마 대비", "line": "큰비가 오기 전에 끝내야 한다. 젖으면 안 되는 것부터 옮긴다.", "mult": 1.2},
+  {"id": "heat", "seasons": [1], "kinds": ["xp"], "name": "무더위", "line": "한낮에는 쉬고 아침저녁에만 일한다. 그늘에서 듣는 옛이야기가 더 재미있다.", "mult": 1.05},
+  {"id": "harvest", "seasons": [2], "kinds": ["items", "money"], "name": "가을걷이 철", "line": "거두어들일 것이 많아 손이 열 개라도 모자란다. 몫도 두둑하다.", "mult": 1.3},
+  {"id": "feast", "seasons": [2], "kinds": ["xp"], "name": "명절 앞", "line": "명절에 보일 것을 다 함께 준비한다. 구경만 해도 배우는 것이 있다.", "mult": 1.15},
+  {"id": "cold", "seasons": [3], "name": "매서운 추위", "line": "손이 곱아 일이 더디다. 대신 따뜻한 국밥과 웃돈을 얹어 준다.", "mult": 1.2}
+ ],
  "jobs": [
   {
    "id": "job_17_town_jocheon",
@@ -34,7 +48,7 @@
    "min_lv": 1,
    "fee": 10,
    "reward_items": [
-    "mat_pine",
+    "mat_mulberry",
     "herb_ssuk"
    ],
    "done": "잘 마른 약초와 고운 한지가 쌓이니 영천 암자 시렁이 한결 든든하오."
@@ -70,8 +84,8 @@
    "name": "송상 장부 대조",
    "desc": "개성 송상의 사개치부 장부를 꼼꼼히 맞춰 셈을 정리한다.",
    "min_lv": 2,
-   "fee": 6,
-   "money_per_tier": 4,
+   "fee": 4,
+   "money_per_tier": 8,
    "done": "장부 끝자락까지 딱 맞아떨어지니 개성 상단의 신용이 한층 굳건해졌소."
   },
   {
@@ -82,7 +96,7 @@
    "min_lv": 3,
    "fee": 14,
    "xp": {
-    "sa": 5
+    "sa": 6
    },
    "done": "해협 수직을 무사히 마쳤으니 서해 길목의 하루가 한결 든든하오."
   },
@@ -92,8 +106,8 @@
    "name": "육의전 물목 정리",
    "desc": "운종가 시전의 물목을 나르고 셈을 거들어 장터 일을 돕는다.",
    "min_lv": 2,
-   "fee": 6,
-   "money_per_tier": 4,
+   "fee": 4,
+   "money_per_tier": 8,
    "done": "복잡하던 시전 물목이 가지런히 정리되니 한양 장터가 활기를 되찾았소."
   },
   {
@@ -130,7 +144,7 @@
    "min_lv": 1,
    "fee": 10,
    "reward_items": [
-    "food_chestnut",
+    "sp_chuncheon_jat",
     "food_wild_greens"
    ],
    "done": "산골 잣과 나물을 한가득 모았으니 춘천 고을 상이 풍성해졌소."
@@ -143,7 +157,7 @@
    "min_lv": 3,
    "fee": 14,
    "xp": {
-    "sa": 5
+    "sa": 6
    },
    "done": "감영 문서가 깔끔히 정리되었으니 고을 행정의 갈피가 또렷해졌소."
   },
@@ -155,7 +169,7 @@
    "min_lv": 1,
    "fee": 10,
    "xp": {
-    "seon": 5
+    "ye": 5
    },
    "done": "단오 마당 차림이 갖춰졌으니 고을 사람들의 흥겨운 웃음이 피어나겠소."
   },
@@ -191,8 +205,8 @@
    "name": "금강 나루 길잡이",
    "desc": "충청감영 오가는 길손과 짐을 금강 나루에서 안내한다.",
    "min_lv": 2,
-   "fee": 6,
-   "money_per_tier": 4,
+   "fee": 4,
+   "money_per_tier": 8,
    "done": "금강 나루 길손들을 차질 없이 건네었으니 고을 나들이가 한결 편해졌소."
   },
   {
@@ -212,12 +226,12 @@
    "id": "job_07_city_jeonjujeonragamyeong",
    "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
    "name": "전주 한지 뜨기",
-   "desc": "전주 지소에서 닥을 삶고 물질틀로 한지를 뜬다.",
+   "desc": "전주 지소에서 닥을 삶고 발틀로 한지를 뜬다.",
    "min_lv": 1,
    "fee": 10,
    "reward_items": [
     "mat_mulberry",
-    "gth_mulberry_hanji_sheet"
+    "sp_jeonju_hanji"
    ],
    "done": "맑은 물과 닥섬유로 고운 한지를 떠냈으니 전주 종이의 품격이 살아났소."
   },
@@ -229,7 +243,7 @@
    "min_lv": 1,
    "fee": 10,
    "xp": {
-    "seon": 5
+    "ye": 5
    },
    "done": "장단과 사설이 어우러진 판을 잘 거들었으니 남원의 저녁이 깊어 가오."
   },
@@ -279,7 +293,7 @@
    "min_lv": 1,
    "fee": 10,
    "reward_items": [
-    "food_chestnut",
+    "sp_sangju_gotgam",
     "herb_daechu"
    ],
    "done": "감 과육이 고르게 말라 가고 있으니 상주 곶감의 단맛이 익어가오."
@@ -317,7 +331,7 @@
    "min_lv": 3,
    "fee": 14,
    "xp": {
-    "sa": 5
+    "sa": 6
    },
    "done": "성벽 아래 구슬땀을 흘렸으니 남강 고을의 수비 기세가 단단해졌소."
   },
@@ -327,8 +341,8 @@
    "name": "왜관 교역 통사 보조",
    "desc": "동래 왜관 주변에서 교역 물목과 셈을 꼼꼼히 거든다.",
    "min_lv": 2,
-   "fee": 6,
-   "money_per_tier": 4,
+   "fee": 4,
+   "money_per_tier": 8,
    "done": "교역 물목과 장부를 차질 없이 살폈으니 남쪽 포구의 발걸음이 가볍소."
   },
   {
@@ -352,7 +366,7 @@
    "min_lv": 1,
    "fee": 10,
    "xp": {
-    "seon": 5
+    "ye": 5
    },
    "done": "탈과 복식을 정성껏 손보았으니 신명 나는 탈춤 마당이 열리겠소."
   },
@@ -388,8 +402,8 @@
    "name": "대동강 짐배 부리기",
    "desc": "대동강 나루에서 짐배를 부리고 물자를 실어 나른다.",
    "min_lv": 2,
-   "fee": 6,
-   "money_per_tier": 4,
+   "fee": 4,
+   "money_per_tier": 8,
    "done": "대동강 물길 짐을 무사히 부렸으니 서북 도회의 하루가 활기차오."
   },
   {
@@ -400,7 +414,7 @@
    "min_lv": 3,
    "fee": 14,
    "xp": {
-    "sa": 5
+    "sa": 6
    },
    "done": "청천강 길목을 빈틈없이 살폈으니 오가는 길손들이 마음을 놓겠소."
   },
@@ -410,8 +424,8 @@
    "name": "의주 만상 짐말 몰기",
    "desc": "의주 만상의 국경 짐말을 이끌며 행장을 살핀다.",
    "min_lv": 2,
-   "fee": 6,
-   "money_per_tier": 4,
+   "fee": 4,
+   "money_per_tier": 8,
    "done": "국경 길목에서 짐말을 잘 이끌었으니 사행과 상단의 발걸음이 든든하오."
   },
   {
@@ -435,7 +449,7 @@
    "min_lv": 1,
    "fee": 10,
    "reward_items": [
-    "food_anchovy",
+    "sp_hamgyeong_myeongtae",
     "mat_salt"
    ],
    "done": "차가운 바닷바람에 명태를 고르게 널었으니 북관 덕장이 활기를 띠오."
@@ -446,8 +460,8 @@
    "name": "북청 물지게 나르기",
    "desc": "북청 고을에서 맑은 물을 길어 나르며 일손을 돕는다.",
    "min_lv": 2,
-   "fee": 6,
-   "money_per_tier": 4,
+   "fee": 4,
+   "money_per_tier": 8,
    "done": "물지게를 쉼 없이 날랐으니 고을 집집마다 맑은 물이 닿았소."
   },
   {
@@ -484,8 +498,8 @@
    "min_lv": 1,
    "fee": 10,
    "reward_items": [
-    "mat_basalt",
-    "food_anchovy"
+    "sp_jeju_malchong",
+    "mat_straw_rope"
    ],
    "done": "고른 말총을 한데 모았으니 갓방 공예에 귀하게 쓰이겠소."
   },

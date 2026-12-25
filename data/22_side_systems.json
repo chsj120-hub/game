@@ -392,6 +392,11 @@
     }
   },
   "board_commissions": {
+    "max_accepted": 6,
+    "urgent_chance": 0.2,
+    "urgent_mult": 1.25,
+    "urgent_days": 6,
+    "_lines": "types.*.lines = 게시판 글 첫 문장(고을 사정). seasons 0봄 1여름 2가을 3겨울, 없으면 늘 나온다.",
     "refresh_days": 5,
     "per_board": 3,
     "expire_days": 10,
@@ -408,7 +413,8 @@
       ],
       "market": [
         "craft_order",
-        "local_trade"
+        "local_trade",
+        "consign_haul"
       ]
     },
     "types": {
@@ -417,56 +423,142 @@
         "xp_key": "sa",
         "rep_mult": 0.45,
         "money_mult": 0.7,
-        "hero_bonus_class": "cls_dosa"
+        "hero_bonus_class": "cls_dosa",
+        "lines": [
+          {"t": "밤마다 문을 두드리는 소리에 마을 사람들이 잠을 설친다."},
+          {"t": "장에 가던 사람들이 무서워서 먼 길로 돌아간다."},
+          {"t": "지난 장날에 짐을 빼앗긴 사람이 셋이나 된다."},
+          {"seasons": [0], "t": "밭에 씨를 뿌려야 하는데 무서워서 아무도 나가지 못한다."},
+          {"seasons": [1], "t": "풀이 우거지자 숨을 곳이 많아져 더 자주 나타난다."},
+          {"seasons": [2], "t": "거두어 둔 곡식을 노리고 마을 가까이 내려왔다."},
+          {"seasons": [3], "t": "먹을 것이 떨어지는 겨울이 되자 더 사나워졌다."}
+        ]
       },
       "escort_patrol": {
         "name": "권역 순찰",
         "xp_key": "sa",
-        "rep_mult": 0.5,
+        "rep_mult": 0.4,
         "money_mult": 0.55,
-        "hero_bonus_class": "cls_eosa"
+        "hero_bonus_class": "cls_eosa",
+        "lines": [
+          {"t": "요즘 그쪽 소식이 뚝 끊겨 고을에서 걱정한다."},
+          {"t": "길이 안전한지 직접 보고 올 사람이 필요하다."},
+          {"t": "세금을 두 번 걷는다는 소문이 있어 사정을 알아보려 한다."},
+          {"seasons": [0], "t": "얼음이 녹아 길이 무너진 곳이 없는지 살펴야 한다."},
+          {"seasons": [1], "t": "큰비가 지나간 뒤라 다리와 둑이 괜찮은지 걱정이다."},
+          {"seasons": [2], "t": "곡식을 나르는 수레가 많아져 길을 살필 사람이 모자란다."},
+          {"seasons": [3], "t": "눈길에 갇힌 집이 없는지 둘러보아야 한다."}
+        ]
       },
       "official_supply": {
         "name": "관수 조달",
         "xp_key": "gong",
         "rep_mult": 0.4,
         "money_mult": 0.75,
-        "hero_bonus_class": "cls_merchant"
+        "hero_bonus_class": "cls_merchant",
+        "lines": [
+          {"t": "창고를 세어 보니 장부보다 물건이 모자란다."},
+          {"t": "관아 담장과 지붕을 고치는 데 쓸 물건이다."},
+          {"t": "가까이에서 구하기 어려운 물건이라 도와줄 사람을 찾는다."},
+          {"seasons": [0], "t": "봄에 배와 수레를 고쳐 두려고 미리 모은다."},
+          {"seasons": [1], "t": "장마가 오기 전에 창고를 채워 두려 한다."},
+          {"seasons": [2], "t": "추수 잔치에 쓸 물건을 챙기는 중이다."},
+          {"seasons": [3], "t": "추운 겨울을 날 준비가 아직 덜 되었다."}
+        ]
       },
       "gather_herb": {
         "name": "약초 채집",
         "xp_key": "nong",
         "rep_mult": 0.35,
         "money_mult": 0.65,
-        "hero_bonus_class": "cls_merchant"
+        "hero_bonus_class": "cls_merchant",
+        "lines": [
+          {"t": "약방 서랍이 텅 비어 의원이 발을 구른다."},
+          {"t": "아픈 아이가 있는 집에서 급히 찾는다."},
+          {"t": "멀리서 온 손님이 약을 지어 달라고 기다린다."},
+          {"seasons": [0], "t": "봄감기가 돌아 약을 찾는 사람이 줄을 섰다."},
+          {"seasons": [1], "t": "더위를 먹고 배탈 난 사람이 많다."},
+          {"seasons": [2], "t": "날이 서늘해져 어르신들 기침이 잦다."},
+          {"seasons": [3], "t": "산에 눈이 쌓여 약초를 캐기 어렵다. 약방에서 사 와도 된다."}
+        ]
       },
       "cook_brew": {
         "name": "음식·탕약",
         "xp_key": "nong",
         "rep_mult": 0.4,
         "money_mult": 0.8,
-        "hero_bonus_class": "cls_dosa"
+        "hero_bonus_class": "cls_dosa",
+        "lines": [
+          {"t": "부엌 할멈이 허리를 다쳐 솥을 맡을 사람이 없다."},
+          {"t": "먼 길을 걸어온 손님들이 배가 고프다고 한다."},
+          {"t": "내일 혼례가 있어 음식 한 가지가 더 필요하다."},
+          {"seasons": [0], "t": "모내기 나갈 사람들의 새참으로 낼 것이다."},
+          {"seasons": [1], "t": "더위에 지친 뱃사공들에게 먹일 것이다."},
+          {"seasons": [2], "t": "추수를 마친 마을 사람들이 함께 나누어 먹으려 한다."},
+          {"seasons": [3], "t": "눈길을 걸어온 나그네들에게 따뜻하게 내려 한다."}
+        ]
       },
       "hunt_game": {
         "name": "수렵 납품",
         "xp_key": "nong",
         "rep_mult": 0.4,
         "money_mult": 0.75,
-        "hero_bonus_class": "cls_dosa"
+        "hero_bonus_class": "cls_dosa",
+        "lines": [
+          {"t": "단골손님이 꼭 그것을 먹고 싶다고 한다."},
+          {"t": "내일 큰 상을 차려야 하는데 재료가 모자란다."},
+          {"t": "사냥꾼이 산에서 아직 내려오지 않았다."},
+          {"seasons": [0], "t": "봄이 되니 입맛을 돋울 것을 찾는 손님이 많다."},
+          {"seasons": [1], "t": "더운 날에는 금방 상하니 갓 구한 것이 필요하다."},
+          {"seasons": [2], "t": "잔치가 많은 철이라 부엌이 쉴 틈이 없다."},
+          {"seasons": [3], "t": "겨울 부엌이 텅 비어 뭐라도 구해 와야 한다."}
+        ]
       },
       "craft_order": {
         "name": "제작 주문",
         "xp_key": "gong",
         "rep_mult": 0.45,
         "money_mult": 0.85,
-        "hero_bonus_class": "cls_dosa"
+        "hero_bonus_class": "cls_dosa",
+        "lines": [
+          {"t": "쓰던 것이 닳아서 새것이 필요하다고 한다."},
+          {"t": "솜씨 좋은 사람이 왔다는 소문을 듣고 주문이 들어왔다."},
+          {"t": "산에 들어가는 사람이 꼭 챙겨 가고 싶어 한다."},
+          {"seasons": [1], "t": "장마에 젖어 못 쓰게 된 것을 바꾸려 한다."},
+          {"seasons": [3], "t": "일이 없는 겨울에 미리 장만해 두려 한다."}
+        ]
       },
       "local_trade": {
         "name": "인근 교역",
         "xp_key": "sang",
         "rep_mult": 0.4,
         "money_mult": 0.9,
-        "hero_bonus_class": "cls_merchant"
+        "hero_bonus_class": "cls_merchant",
+        "lines": [
+          {"t": "이웃 고을 물건을 찾는 손님이 자꾸 온다."},
+          {"t": "늘 물건을 대던 장수가 이번 장에는 오지 못했다."},
+          {"t": "객주 창고에 빈자리가 생겨 새 물건을 들이려 한다."},
+          {"seasons": [0], "t": "봄 장이 크게 서서 물건이 일찍 떨어졌다."},
+          {"seasons": [1], "t": "큰비로 수레가 끊겨 물건이 귀해졌다."},
+          {"seasons": [2], "t": "명절 선물로 찾는 사람이 많다."},
+          {"seasons": [3], "t": "눈이 내려 장수들 발길이 뜸해졌다."}
+        ]
+      },
+      "consign_haul": {
+        "name": "위탁 운송",
+        "xp_key": "sang",
+        "rep_mult": 0.22,
+        "money_mult": 0.45,
+        "hero_bonus_class": "cls_merchant",
+        "lines": [
+          {"t": "짐을 지고 갈 보부상이 발을 다쳐 대신 갈 사람을 찾는다."},
+          {"t": "다른 고장 객주와 약속한 짐이 아직 떠나지 못했다."},
+          {"t": "이번 장에 다 팔지 못한 물건을 다른 장으로 보내려 한다."},
+          {"seasons": [0], "t": "봄 장에 맞추어 보낼 짐이 밀려 있다."},
+          {"seasons": [1], "t": "비가 잦아 짐꾼들이 길 나서기를 꺼린다."},
+          {"seasons": [2], "t": "가을걷이로 바빠 짐을 나를 일손이 없다."},
+          {"seasons": [3], "t": "길이 얼기 전에 짐을 보내 두려 한다."}
+        ]
       }
     }
   },

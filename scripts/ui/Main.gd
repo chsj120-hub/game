@@ -350,12 +350,14 @@ func _play_opening() -> void:
 		if not pro.is_empty() and opening_seq != null:
 			opening_seq.play(pro, talk)
 		else:
+			d["lines"] = OpeningSequence.DISCLAIMER_LINES + Array(d["lines"])  # 삽화 프롤로그가 없으면 첫 안내를 대화로 보인다
 			talk.call()
 		return
 	var here := DataDB.display_name(gs.current_node)
 	var hero := gs.hero_name if gs.hero_name != "" else "나그네"
 	var lines := []
 	lines.append({"who": "narration", "text": "【%s】" % String(sc.get("name", ""))})
+	lines.append_array(OpeningSequence.DISCLAIMER_LINES)
 	if main_ev.has("era_note"):
 		lines.append({"who": "narration", "text": String(main_ev["era_note"])})
 	elif String(sc.get("desc", "")) != "":
@@ -441,7 +443,7 @@ func _mg_active() -> bool:
 
 
 func _is_modal_blocked() -> bool:
-	return title_active or in_battle or _mg_active() or dlg != null or camp_open() or (intro_view != null and intro_view.visible)
+	return title_active or in_battle or _mg_active() or dlg != null or camp_open() or (intro_view != null and intro_view.visible) or CreditsRoll.active()
 
 
 func camp_open() -> bool:
@@ -470,6 +472,10 @@ func _sync_mode() -> void:
 
 func _process(_d: float) -> void:
 	_sync_mode()
+	if GameState.credits_due != "" and GameState.dialogue_queue.is_empty() and not _is_modal_blocked():
+		var kind := GameState.credits_due  # 마지막 대화·영상이 모두 끝난 뒤에 튼다
+		GameState.credits_due = ""
+		CreditsRoll.roll(self, kind, CreditsRoll.snapshot(), _pump_dialogue)
 	var lock := _is_modal_blocked()
 	if lock != _hud_locked:
 		_hud_locked = lock
