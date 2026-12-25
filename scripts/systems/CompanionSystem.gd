@@ -166,6 +166,7 @@ static func add_companion(cid: String, captured: bool) -> void:
 	if gs.party.size() < GameState.MAX_PARTY and not spirit_blocked:
 		gs.party.append(cid)
 		gs.note("동료 합류: %s" % row.get("name", cid))
+		JointSystem.discover()
 	elif gs.barracks.size() < barracks_slots():
 		gs.barracks.append(cid)
 		if spirit_blocked:
@@ -210,6 +211,7 @@ static func to_party(cid: String) -> String:
 		return "파견 중입니다 (%s)" % OutpostSystem.status_text(cid)
 	gs.barracks.erase(cid)
 	gs.party.append(cid)
+	JointSystem.discover()
 	gs.stats_changed.emit()
 	return ""
 

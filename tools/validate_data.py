@@ -6,6 +6,7 @@
       · 스킬 상태이상 · 미니게임 구현/문항 · 세시 24절기 · 신분 임계 단조성
       · 24 대화·서사: 퀘스트 동선·보상 · 서사 키/동선 길이 · 화자(who) · 선택지 조건(req)/효과(effects) 키 · 전설 잠금 · 유산별 미니게임 변형
 """
+import itertools
 import json
 import re
 import sys
@@ -467,6 +468,39 @@ for e in S["enemies"]:
         ref(n, w, {"nodes"})
     if e.get("capturable") and "capture_profile" not in e:
         E(f"{w}: 포획 가능 적은 capture_profile 필요")
+# 협동 기술: 꼬리표가 모두 실제로 있고, 영령·신령 1명 규칙과 exclusive_with 안에서 짤 수 있어야 한다
+_JOBS = {c.get("job", {}).get("id") for c in S["companions"]}
+_STORY = {t for c in S["companions"] for t in c.get("story_tags", [])}
+
+
+def _tag_ok(c, tag):
+    k, v = tag.split(":", 1)
+    return {"job": c.get("job", {}).get("id") == v, "story": v in c.get("story_tags", []), "family": c.get("family") == v}.get(k, False)
+
+
+def _party_ok(cs):
+    ids = [c["id"] for c in cs]
+    return (len(set(ids)) == len(ids) and sum(c.get("companion_kind", "mortal") != "mortal" for c in cs) <= 1
+            and not any(x in ids for c in cs for x in c.get("exclusive_with") or []))
+
+
+for sk in [s for s in S["skills"] if s.get("owner") == "joint"]:
+    w = f"14 {sk['id']}"
+    j = sk.get("joint", {})
+    need = j.get("need", [])
+    if not sk["id"].startswith("sk_jt_") or not 2 <= len(need) <= 3 or not j.get("line") or not j.get("cond"):
+        E(f"{w}: 협동 기술은 sk_jt_ 이름, 꼬리표 2~3개, line·cond 가 있어야 한다")
+    if j.get("ai") not in ("open", "heal", "guard", "break"):
+        E(f"{w}: 자동 전투 쓰임 {j.get('ai')}")
+    for tag in need:
+        k, v = tag.split(":", 1)
+        if v not in {"job": _JOBS, "story": _STORY, "family": {"yu", "bul", "seon"}}.get(k, set()):
+            E(f"{w}: 없는 꼬리표 {tag}")
+    seats = [[c for c in S["companions"] if _tag_ok(c, tag)] for tag in need]
+    if not any(_party_ok(cs) for cs in itertools.product(*seats)):
+        E(f"{w}: 이 조건으로 짤 수 있는 일행이 없다")
+    if "trio" in sk and not any(_party_ok(cs) for x in seats for cs in itertools.product(*seats, x)):
+        E(f"{w}: 셋이 맞는 일행을 짤 수 없는데 trio 가 있다")
 for c in S["companions"]:
     w = f"13 {c['id']}"
     for s in c["skills"]:
@@ -560,6 +594,9 @@ def check_stages(stages, tier, w, free=False):
         if s["action"] == "deliver":
             ref(s["item"], w)
         if s["action"] == "battle":
+            _sc = s.get("enemy_scale", 1.0)
+            if _sc != 1.0 and not (tier <= 2 and 0.4 <= _sc < 1.0 or tier == 3 and 1.0 < _sc <= 1.5 or tier >= 4 and 1.0 < _sc <= 3.0):
+                E(f"{w}: enemy_scale {_sc} (1·2등급은 0.4~1, 3등급은 1~1.5, 4·5등급은 1~3)")
             for wv in s["waves"]:
                 for eid in wv:
                     ref(eid, w, {"enemies"})

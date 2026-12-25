@@ -192,7 +192,23 @@ static func people(show_all: bool) -> Array:
 	var groups := [["주인공", mains], ["역사 인물·NPC", others]]
 	for cat in by_cat.keys():
 		groups.append(["동료 · %s" % cat, by_cat[cat]])
+	groups.append(["협동 기술", joints(show_all)])
 	return _groups(groups)
+
+
+## 협동 기술: 아직 못 찾은 것은 어울리는 사람의 실마리만 보여 준다
+static func joints(show_all: bool) -> Array:
+	var out := []
+	for r in JointSystem.rows():
+		var sid := String(r["id"])
+		var cond := String(r["joint"].get("cond", ""))
+		if JointSystem.known(sid) or show_all:
+			var trio := "\n셋이 맞으면: %s" % r["trio"]["desc"] if r.has("trio") else ""
+			out.append(_entry(String(r["name"]), cond, "%s\n함께할 사람: %s\n\n“%s”\n\n%s%s%s" % [r["name"], cond, r["joint"].get("line", ""), r["desc"], trio, _note(sid)],
+				[JointSystem.bg_path(sid)], _scroll_icon(), 0 if JointSystem.known(sid) else 1))
+		else:
+			out.append(_entry("???", cond, "아직 찾지 못한 협동 기술입니다.\n실마리: %s 함께 걸으면 알게 됩니다." % (cond + (" —" if cond != "" else "")), [], _scroll_icon(), 2))
+	return out
 
 
 static func goods() -> Array:

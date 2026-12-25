@@ -92,6 +92,7 @@ class C:
         self.elem_bonus = dict(s.get("elem_bonus", {}))
         self.enrage = s.get("enrage", {})
         self.enraged = False
+        self.guarding = False
         self.ward, self.ward_turns, self.charge = {}, 0, {}  # 보스 기믹(Combatant 미러)
         self.pattern, self.pattern_i = list(s.get("pattern", [])), 0
         n = int(s.get("n_companions", 0))
@@ -232,6 +233,7 @@ class Engine:
             c.ap = min(c.ap_max, c.ap + c.ap_regen)
         c.first_turn = False
         c.spent = 0
+        c.guarding = False
         c.used_comp = set()
         c.used_basic = set()
         c.tick_ward()
@@ -340,6 +342,8 @@ class Engine:
                 elif we["kind"] == "absorb":
                     t.heal(min(0.5, dmg / max(t.max_hp, 1) * t.ward.get("heal", 0.6)))
                 else:
+                    if t.guarding:
+                        dmg = max(1, int(dmg * B["guard_mult"]))
                     t.take(dmg)
                     t.min_ratio = min(t.min_ratio, t.ratio)
                     if we["reflect"] > 0 and actor.alive:
@@ -394,7 +398,7 @@ class Engine:
         self.items[iid] -= 1
 
     def defend(self, actor):
-        actor.buffs.append(["def_pct", 0.5, 1, "defend"])
+        actor.guarding = actor.side == "ally"  # 적은 행동력이 없을 때 쉬기만 한다
         self.finish(actor)
 
     def enemy_act(self, a):

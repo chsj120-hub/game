@@ -339,7 +339,7 @@ def money_supply_style(sell_share, qm_base=None, parts=None):
         q0 = tot
         for k in ("gear_quest", "mount_quest", "companion", "companion_promo", "instance", "event", "main", "bounty", "recipe_quest"):
             qt = {"gear_quest": "gear", "mount_quest": "mount", "recipe_quest": "recipe"}.get(k, k)
-            tot += P[k][i] * qm["base"] * qm["growth"] ** i * E["quest_type_mult"][qt]["money"]
+            tot += P[k][i] * qm["base"] * qm["growth"] ** i * E["quest_type_mult"][qt]["money"] * E.get("challenge_mult", {}).get(qt, {}).get(str(i + 1), 1.0)
         parts["퀘스트·이벤트"] = parts.get("퀘스트·이벤트", 0) + tot - q0
         tr = P["trade"][i] * price("specialty", t) * 10 * (OV["trade"]["specialty_quest_margin"] - OV["trade"]["buy_at_origin"])
         kl = P["kills"][i] * enemy_reward(OV, t, False, "money") + P["boss"][i] * enemy_reward(OV, t, True, "money")

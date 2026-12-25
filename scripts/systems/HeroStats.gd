@@ -99,6 +99,7 @@ static func party_combat_stats() -> Array:
 	var pm := Balance.party_merge()
 	var excl: Array = pm.get("exclude_companion_skills", ["sk_basic_strike"])
 	var comp := {}
+	var mults := {}
 	for cid in GameState.party:
 		var c := String(cid)
 		var row := DataDB.get_row(c)
@@ -106,6 +107,7 @@ static func party_combat_stats() -> Array:
 		var mult := Balance.companion_skill_mult(CompanionSystem.tier_of(c), int(info.get("star", 1)))  # 현재(승급) 등급
 		if not CompanionSystem.is_spirit(c) and CompanionSystem.bond_of(c) >= 80:
 			mult *= 1.15  # 인간 동료 고친밀도(80+) 전투 위력 +15%
+		mults[c] = mult
 		var sk := CompanionSystem.selected_skill(c)
 		if sk != "" and not (sk in excl) and not (sk in s["skills"]):
 			s["skills"].append(sk)
@@ -117,6 +119,12 @@ static func party_combat_stats() -> Array:
 		if msk != "" and not mrow.is_empty() and String(mrow.get("target", "field")) != "field" and not (msk in s["skills"]):
 			s["skills"].append(msk)
 	s["comp_skills"] = comp
+	var joint := JointSystem.for_party(GameState.party)  # 협동 기술: 숙련 보정은 함께 쓰는 사람들의 평균
+	for sid in joint.keys():
+		var who: Array = joint[sid]["cids"]
+		joint[sid]["mult"] = who.reduce(func(a, c): return a + float(mults[c]), 0.0) / who.size()
+		s["skills"].append(sid)
+	s["joint_skills"] = joint
 	s["n_companions"] = GameState.party.size()
 	return [s]
 

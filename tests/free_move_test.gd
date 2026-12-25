@@ -39,6 +39,11 @@ func _walk(max_frames := 20000) -> void:
 		if main.in_battle:
 			encounters += 1
 			main._on_battle_finished("fled", {"money": 0, "reputation": 0, "drops": [], "killed": [], "captured": [], "hero_turns": 0})
+		elif main.dlg != null and main.dlg.in_choice:  # 길 위 선택지: 고를 수 있는 첫 답
+			for b in main.dlg.choice_buttons:
+				if not b.disabled:
+					b.pressed.emit()
+					break
 		elif main.dlg != null:
 			main.dlg._skip()
 		elif load("res://scripts/ui/RevealFlow.gd").active():  # 발견 창(걸음을 멈추고 보여 준다)은 닫고 계속 걷는다

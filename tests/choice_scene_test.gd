@@ -18,6 +18,60 @@ func check(ok: bool, what: String) -> void:
 		fail = true
 
 
+## 걷다가 길 위 사건을 만나면 멈추고, 어떤 답을 골라도 가던 길을 다시 걷는다(길 위 사건·장면 × 답 전부)
+func _check_resume(gs, DataDB, RES) -> void:
+	var FP = load("res://scripts/world/FreePath.gd")
+	gs.current_region = "MAP_02"
+	gs.current_node = "ND_02_CITY_HANYANGGYEONGJO"
+	gs.field_pos = Vector2.INF
+	gs.inside_node = false
+	gs.dialogue_queue.clear()
+	main._close_menu()
+	gs.road_event_cd = 1 << 40  # 여기서 넣는 장면만 본다
+	gs.flags["enc_grace_until"] = 1 << 40
+	var pts: PackedVector2Array = FP.find("MAP_02", gs.here_pos(), DataDB.node_pos("ND_02_TOWN_NORYANGJIN"))
+	var stuck := []
+	var n := 0
+	var pool: Array = RES.doc().get("road_events", []) + RES.doc().get("choice_scenes", []).filter(func(s): return String(s.get("kind", "")) == "road")
+	for sc in pool:
+		for ci in maxi(1, sc["dialogue"].get("choices", []).size()):
+			gs.hp = gs.hp_max()
+			gs.satiety = 100.0
+			gs.fatigue = 0.0
+			gs.current_node = "ND_02_CITY_HANYANGGYEONGJO"
+			gs.field_pos = Vector2.INF
+			main.traveler.fast_forward = 0.0  # 자리는 그대로 두고 걷는 상태만 본다
+			main._start_free_travel(pts, "ND_02_TOWN_NORYANGJIN")
+			var dd: Dictionary = sc["dialogue"].duplicate(true)
+			dd["resume_travel"] = true
+			gs.request_dialogue(dd)
+			main.traveler.stop("road_event")
+			n += 1
+			var seen := false
+			for f in 40:
+				await process_frame
+				if main.dlg == null:
+					if seen and main.traveler.moving:
+						break
+					continue
+				seen = true
+				if main.dlg.in_choice:
+					var open: Array = main.dlg.choice_buttons.filter(func(b): return not b.disabled)
+					if open.is_empty():
+						break
+					open[mini(ci, open.size() - 1)].pressed.emit()
+				else:
+					main.dlg._skip()
+			if not (seen and main.traveler.moving and main.dlg == null):
+				stuck.append("%s/%d" % [sc["id"], ci])
+				if main.dlg != null:
+					main.dlg.queue_free()
+					main.dlg = null
+			gs.dialogue_queue.clear()
+			main.traveler.drop_route()
+	check(n >= 60 and stuck.is_empty(), "길 위 선택지 %d가지 모두 답을 고르면 다시 걷는다 (멈춤: %s)" % [n, stuck])
+
+
 func _run() -> void:
 	for i in 5:
 		await process_frame
@@ -98,5 +152,6 @@ func _run() -> void:
 		for c in sc["dialogue"]["choices"]:
 			DS.apply_effects(c.get("effects", {}))
 	check(true, "모든 선택지 효과 적용 완료(오류 없음)")
+	await _check_resume(gs, DataDB, RES)
 	print("[CSC] ", "PASS" if not fail else "FAIL")
 	quit(1 if fail else 0)

@@ -346,6 +346,28 @@ func _scale() -> void:
 	check(float(main.battle.instance["loot_chance"]) == 0.0, "관도 싸움에는 덤이 없다")
 	var again := _enemy_of({"id": "ev_test2", "name": "이야기 싸움", "waves": [["en_bandit"]]})
 	check(again == plain, "바로 뒤의 이야기 싸움은 그대로")
+	# 1·2등급 이야기 싸움은 데이터에 적힌 만큼 적이 약하다(막혀서 그만두지 않게)
+	var stages: Array = load("res://scripts/systems/EventSystem.gd").definition("ev_her_104")["stages"]
+	for i in stages.size():
+		if String(stages[i]["action"]) == "battle":
+			gs.events_state["ev_her_104"] = {"status": "active", "stage": i, "started": gs.day()}
+			load("res://scripts/ui/menus/QuestMenu.gd")._event_after_dialogue(main, "", "ev_her_104")
+			var weak: float = main.battle.engine.enemies[0].max_hp
+			var full: float = _enemy_of({"id": "ev_test3", "name": "그대로", "waves": stages[i]["waves"]})[0]
+			check(float(stages[i]["enemy_scale"]) < 1.0 and is_equal_approx(weak, full * float(stages[i]["enemy_scale"])), "초반 이야기 싸움은 적이 약해져 나온다 (%.0f → %.0f)" % [full, weak])
+	gs.events_state.erase("ev_her_104")
+	# 4·5등급 이야기는 적이 세지고 명성·엽전도 더 준다. 본편은 그대로
+	for st in load("res://scripts/systems/EventSystem.gd").definition("ev_her_136")["stages"]:
+		if String(st["action"]) == "battle":
+			check(float(st["enemy_scale"]) > 1.0, "4등급 이야기 싸움은 적이 세다")
+	var bal = root.get_node("Balance")
+	var ec: Dictionary = db.overview["economy"]
+	for t in [3, 4, 5]:
+		var mult: float = {3: 1.0, 4: 1.5, 5: 2.0}[t]
+		for key in ["rep", "money"]:
+			var plain_r: float = bal.curve(ec["quest_" + key], t) * float(ec["quest_type_mult"]["event"][key])
+			check(absf(bal.quest_reward(t, "event", key) - plain_r * mult) <= 1.0, "%d등급 이야기 보상(%s)은 %.1f배" % [t, key, mult])
+		check(absf(bal.quest_reward(t, "main", "money") - bal.curve(ec["quest_money"], t) * float(ec["quest_type_mult"]["main"]["money"])) <= 1.0, "본편 %d등급 보상은 그대로" % t)
 	var boss := ""
 	for e in db.table("12_enemies.json", "enemies"):
 		if int(e.get("boss_tier", 0)) > 0:

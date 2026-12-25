@@ -131,6 +131,7 @@ func standing_required(province: Dictionary, level: int) -> int:
 func quest_reward(tier: int, qtype: String, key: String) -> int:
 	var e := _econ()
 	var m := float(e.get("quest_type_mult", {}).get(qtype, {}).get(key, 1.0))
+	m *= float(e.get("challenge_mult", {}).get(qtype, {}).get(str(tier), 1.0))  # 4·5등급 이야기·토벌전: 어려운 만큼 더 준다
 	return int(round(curve(e.get("quest_" + key, {}), tier) * m))
 
 
@@ -222,6 +223,11 @@ func restart_gauge(ap_spent: int) -> float:
 	for k in t.keys():
 		mx = maxi(mx, int(k))
 	return float(t.get(str(clampi(ap_spent, 0, mx)), 0))
+
+
+## [방어] 중에 받는 피해 배율
+func guard_mult() -> float:
+	return float(_b().get("guard_mult", 0.5))
 
 
 func party_merge() -> Dictionary:

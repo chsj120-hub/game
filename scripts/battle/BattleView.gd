@@ -32,10 +32,6 @@ var bar_scroll: ScrollContainer
 var last_boss_cutin: String = ""
 var last_skill_cutin: String = ""
 var _comp_cutin: Control
-## 한 장에 두 자세가 든 전투 그림 → 컷인에는 기술 자세만 (그림 크기에 대한 비율)
-const CUTIN_CROP := {"cp_bari": Rect2(0.47, 0, 0.53, 1), "cp_c10": Rect2(0.46, 0, 0.54, 1)}
-## 두 자세가 겹쳐 잘라 낼 수 없는 것은 일반 인물 그림을 쓴다
-const CUTIN_PLAIN := ["cp_c56"]
 var _cutin_skip := false
 var _fx_state: Dictionary = {}  ## uid -> {ox, oy, sx, sy, flash, shake, tilt, pose, pose_t}
 var _vfx_list: Array = []       ## [{kind, elem, from_pos, to_pos, t, dur, col}]
@@ -159,6 +155,8 @@ func _begin(mg_effects: Dictionary, boss_scale: float) -> void:
 	_cam_shake = 0.0
 	engine.instance_id = String(instance.get("id", ""))
 	engine.enemy_scale = float(instance.get("enemy_scale", 1.0))
+	engine.at_sea = bool(instance.get("sea", false))
+	JointSystem.discover()
 	if not mg_effects.is_empty():
 		engine.set_minigame(mg_effects, String(instance.get("minigame_applies_to", "final_wave")), boss_scale)
 	_busy = false  # 끝나기 전에 닫힌 전투의 대기 상태를 물려받지 않게
@@ -359,7 +357,7 @@ func _capture(id: String, t: Combatant) -> void:
 		return
 	GameState.remove_item(id)
 	engine.items[id] = GameState.count(id)
-	var ok: bool = engine.try_capture(current, r, t, CompanionSystem.capture_bonus(r))
+	var ok: bool = engine.try_capture(current, r, t, CompanionSystem.capture_bonus(r) + engine.capture_bonus)
 	if ok:  # 반환값으로만 판정(같은 종을 이미 잡았어도 실패면 동료 중복 획득 없음)
 		CompanionSystem.on_captured(t.id, r)
 	_continue_turn()
@@ -408,6 +406,7 @@ func _show_result() -> void:
 			var extra := SideSystems.bonus_drop(DataDB.get_row(String(row.get("id", ""))))
 			if extra != "":
 				summary["drops"].append(extra)
+		summary["money"] = int(summary["money"] * (1.0 + engine.money_bonus))  # 협동 기술 [장터 한판]
 		for d2 in ([] if rematch else instance.get("rewards", {}).get("items", [])):
 			if GameState.rng.randf() < float(d2["rate"]):
 				summary["drops"].append(d2["id"])

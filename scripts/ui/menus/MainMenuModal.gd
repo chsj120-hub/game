@@ -270,9 +270,9 @@ static func party_cmd(host, kind: String, cid: String, arg: String) -> void:
 static func on_toast_log(host, t: String) -> void:
 	if host.toast_overlay == null or host.title_active:
 		return
-	for kw in ["답사 완료", "신분 승급", "행단 배치", "동료 인연", "납품 경쟁", "숨은 장소 발견", "구매:", "매각:", "여정 기록 완료"]:
+	for kw in ["답사 완료", "신분 승급", "행단 배치", "동료 인연", "납품 경쟁", "숨은 장소 발견", "구매:", "매각:", "여정 기록 완료", "【협동 기술】"]:
 		if kw in t:
-			var tone := "gold" if ("답사" in t or "승급" in t or "인연" in t or "납품" in t) else "info"
+			var tone := "gold" if ("협동 기술" in t or "답사" in t or "승급" in t or "인연" in t or "납품" in t) else "info"
 			host.toast_overlay.show_toast(t, tone)
 			return
 

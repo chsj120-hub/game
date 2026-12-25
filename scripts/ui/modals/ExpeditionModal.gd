@@ -11,6 +11,7 @@ var barracks_btn: Button
 var info_lbl: Label
 var party_box: VBoxContainer
 var barracks_box: VBoxContainer
+var _joint_label: Label
 var pick_layer: PanelContainer
 var pick_title: Label
 var pick_list: VBoxContainer
@@ -165,6 +166,7 @@ func refresh() -> void:
 		party_box.add_child(el)
 	for cid in gs.party:
 		_add_party_row(String(cid), here)
+	_add_joint_lines()
 	for c in barracks_box.get_children():
 		c.queue_free()
 	if gs.barracks.is_empty():
@@ -176,6 +178,25 @@ func refresh() -> void:
 			_add_barracks_brief(String(cid))
 		else:
 			_add_barracks_row(String(cid), here)
+
+
+## 지금 일행이 전투에서 함께 쓸 수 있는 협동 기술
+func _add_joint_lines() -> void:
+	JointSystem.discover()
+	var got := JointSystem.for_party(GameState.party)
+	if _joint_label == null:
+		_joint_label = Label.new()
+		_joint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_joint_label.add_theme_font_size_override("font_size", 20)
+		_joint_label.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
+		party_box.add_sibling(_joint_label)
+	_joint_label.visible = party_box.visible
+	var lines := PackedStringArray()
+	for sid in got.keys():
+		lines.append("★ 협동 기술 「%s」 (%s) — %s" % [got[sid]["row"]["name"], JointSystem.names(got[sid]["cids"]), got[sid]["row"]["desc"]])
+	if lines.is_empty():
+		lines.append("협동 기술: 직업이나 이야기가 어울리는 두 사람이 함께 걸으면 생깁니다. 도감 [인물]에 실마리가 있습니다.")
+	_joint_label.text = "\n".join(lines)
 
 
 func _clear_pick_list() -> void:

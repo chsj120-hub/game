@@ -282,7 +282,7 @@ func _big_category(path: String) -> String:
 		return "scenes"
 	if "/illust/" in path:
 		return "illust"
-	if "/battle/bg_" in path or "/battle/boss/" in path:
+	if "/battle/bg_" in path or "/battle/boss/" in path or "/battle/joint/" in path:
 		return "battle"
 	return ""
 

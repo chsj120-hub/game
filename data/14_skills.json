@@ -1,5 +1,5 @@
 {
- "_schema": "14_전체스킬. owner=hero|companion|enemy|common|passive|life_gear|capture|mount. target=enemy|enemies|ally|allies|self|field. ap_cost=AP 소모(게이지 재시작: 00.battle.restart_gauge_by_ap). element=원소(weapon=무기 원소), affinity=유불선 상성(weapon=시전자). effects: heal_pct, cleanse, stun_turns(+stun_kinds), status{id,turns,chance}(18 시트), buff/debuff{atk_pct,def_pct,res_all,speed_pct}, buff_turns, taunt_turns, party_heal_pct, gauge_push(대상 게이지 −), gauge_boost(아군 +), def_ignore, money_cost, passive{...,knowledge,damage_vs}, field_*=필드 효과.",
+ "_schema": "14_전체스킬. owner=hero|companion|joint(협동 기술: joint.need 꼬리표가 모두 맞는 일행이 싸움마다 한 번, trio=셋이 맞을 때 덮어쓰는 값, JointSystem.gd)|enemy|common|passive|life_gear|capture|mount. target=enemy|enemies|ally|allies|self|field. ap_cost=AP 소모(게이지 재시작: 00.battle.restart_gauge_by_ap). element=원소(weapon=무기 원소), affinity=유불선 상성(weapon=시전자). effects: heal_pct, cleanse, stun_turns(+stun_kinds), status{id,turns,chance}(18 시트), buff/debuff{atk_pct,def_pct,res_all,speed_pct}, buff_turns, taunt_turns, party_heal_pct, gauge_push(대상 게이지 −), gauge_boost(아군 +), def_ignore, money_cost, passive{...,knowledge,damage_vs}, field_*=필드 효과.",
  "skills": [
   {
    "id": "sk_basic_strike",
@@ -2657,7 +2657,7 @@
     "party_heal_pct": 0.3,
     "cleanse": true,
     "death_ward": {
-     "turns": 2
+     "turns": 3
     }
    },
    "desc": "[각성] 서천 생명수로 아군 전체 상태이상 해제 + HP 30% 회복 + 2턴 불사 보호. (3AP · 대기 4턴)"
@@ -6744,6 +6744,752 @@
     "buff_turns": 2
    },
    "desc": "[각성] 거북선이 적진 한가운데로 돌격해 적 전체 타격(1.20) 및 2턴 방어 -15%. (3AP · 대기 3턴)"
+  },
+  {
+   "id": "sk_awk_munikjeom",
+   "name": "온 나라 솜옷",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "none",
+   "affinity": "yu",
+   "cooldown": 4,
+   "effects": {
+    "heal_pct": 0.24,
+    "buff": {
+     "def_pct": 0.18
+    },
+    "buff_turns": 3
+   },
+   "desc": "[각성] 작은 씨앗에서 퍼진 목화가 온 나라의 솜옷이 된다. 아군 전체 24% 회복 및 3턴 방어 +18%. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_awk_jeongdojeon",
+   "name": "한양 도성 설계도",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "none",
+   "affinity": "yu",
+   "cooldown": 4,
+   "effects": {
+    "buff": {
+     "atk_pct": 0.22
+    },
+    "buff_turns": 3,
+    "gauge_boost": 250
+   },
+   "desc": "[각성] 궁궐과 성문의 자리를 정하듯 진을 짠다. 3턴 아군 공격 +22%, 다음 차례가 크게 빨라진다. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_awk_kimjeongho",
+   "name": "스물두 첩 펼치기",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.15,
+   "element": "earth",
+   "affinity": "yu",
+   "cooldown": 4,
+   "effects": {
+    "debuff": {
+     "def_pct": -0.2,
+     "speed_pct": -0.15
+    },
+    "buff_turns": 3
+   },
+   "desc": "[각성] 대동여지도 스물두 첩을 펼쳐 길목을 모두 막는다. 적 전체 타격(1.15) 및 3턴 방어 -20%, 속도 -15%. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_awk_gwonyul",
+   "name": "행주산성 화차 일제사격",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.35,
+   "element": "fire",
+   "affinity": "yu",
+   "cooldown": 4,
+   "effects": {
+    "status": {
+     "id": "burn",
+     "turns": 2,
+     "chance": 0.6
+    }
+   },
+   "desc": "[각성] 산성 위의 화차가 한꺼번에 불을 뿜는다. 적 전체 화염 타격(1.35) 및 60% 확률로 2턴 화상. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_awk_saimdang",
+   "name": "초충도 여덟 폭",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "wood",
+   "affinity": "yu",
+   "cooldown": 4,
+   "effects": {
+    "heal_pct": 0.28,
+    "cleanse": true,
+    "buff": {
+     "res_all": 0.12
+    },
+    "buff_turns": 3
+   },
+   "desc": "[각성] 풀과 벌레가 화폭에서 나와 상처를 덮는다. 아군 전체 28% 회복, 나쁜 상태를 모두 풀고 3턴 저항 +12%. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_awk_seosan",
+   "name": "팔도 승군 총궐기",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.4,
+   "element": "holy",
+   "affinity": "bul",
+   "cooldown": 4,
+   "effects": {
+    "debuff": {
+     "atk_pct": -0.12
+    },
+    "buff_turns": 2
+   },
+   "desc": "[각성] 일흔셋의 노승이 띄운 격문에 팔도의 승군이 일어선다. 적 전체 신성 타격(1.40) 및 2턴 공격 -12%. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_awk_joheon",
+   "name": "청주성 되찾기",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.2,
+   "element": "fire",
+   "affinity": "yu",
+   "cooldown": 4,
+   "effects": {
+    "party_heal_pct": 0.12
+   },
+   "desc": "[각성] 의병과 승군이 함께 성을 되찾은 날의 함성. 적 전체 화염 타격(1.20) 및 아군 전체 12% 회복. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_awk_toegye",
+   "name": "성학십도",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "none",
+   "affinity": "yu",
+   "cooldown": 4,
+   "effects": {
+    "heal_pct": 0.18,
+    "cleanse": true,
+    "buff": {
+     "res_all": 0.25,
+     "def_pct": 0.12
+    },
+    "buff_turns": 3
+   },
+   "desc": "[각성] 열 폭의 그림으로 마음을 바로 세운다. 아군 전체 18% 회복, 나쁜 상태를 모두 풀고 3턴 저항 +25%, 방어 +12%. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_awk_yulgok",
+   "name": "아홉 번의 장원",
+   "owner": "companion",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "none",
+   "affinity": "yu",
+   "cooldown": 4,
+   "effects": {
+    "buff": {
+     "atk_pct": 0.18,
+     "def_pct": 0.12,
+     "speed_pct": 0.12
+    },
+    "buff_turns": 3,
+    "gauge_boost": 120
+   },
+   "desc": "[각성] 아홉 번 장원한 선비의 거침없는 답안. 3턴 아군 공격 +18%, 방어 +12%, 속도 +12%, 다음 차례가 빨라진다. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_awk_kimjongseo",
+   "name": "삭풍의 긴 칼",
+   "owner": "companion",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.25,
+   "element": "wind",
+   "affinity": "yu",
+   "cooldown": 4,
+   "effects": {
+    "debuff": {
+     "atk_pct": -0.2
+    },
+    "buff_turns": 3
+   },
+   "desc": "[각성] 북쪽 끝 성 위에서 긴 칼을 짚고 크게 한 번 외친다. 적 전체 바람 타격(1.25) 및 3턴 공격 -20%. (3AP · 대기 4턴)"
+  },
+  {
+   "id": "sk_jt_table",
+   "name": "약이 되는 밥상",
+   "owner": "joint",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "joint": {
+    "need": [
+     "job:medic",
+     "job:larder"
+    ],
+    "cond": "의원 + 갈무리",
+    "ai": "heal",
+    "line": "약과 밥은 뿌리가 같다고 했소. 한 상 차려 올리리다."
+   },
+   "effects": {
+    "heal_pct": 0.3,
+    "cleanse": true
+   },
+   "desc": "약초를 아는 손과 솥을 아는 손이 한 상을 차린다. 체력 30% 회복, 나쁜 상태를 모두 푼다. (3AP · 싸움마다 한 번)",
+   "trio": {
+    "effects": {
+     "heal_pct": 0.38,
+     "buff": {
+      "def_pct": 0.15
+     },
+     "buff_turns": 3
+    },
+    "desc": "세 사람이 차린 큰 상. 체력 38% 회복, 나쁜 상태를 모두 풀고 3턴 방어 +15%. (3AP · 싸움마다 한 번)"
+   }
+  },
+  {
+   "id": "sk_jt_drive",
+   "name": "몰이사냥",
+   "owner": "joint",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.0,
+   "element": "weapon",
+   "affinity": "none",
+   "cooldown": 0,
+   "joint": {
+    "need": [
+     "job:hunter",
+     "job:guide"
+    ],
+    "cond": "포획꾼 + 길잡이",
+    "ai": "open",
+    "line": "내가 길목을 막을 테니, 자네는 그쪽으로 몰게!"
+   },
+   "effects": {
+    "stun_turns": 1,
+    "stun_kinds": [
+     "beast"
+    ],
+    "capture_bonus": 0.15
+   },
+   "desc": "한쪽이 몰고 한쪽이 길목을 지킨다. 적 전체 타격(1.00), 짐승은 1턴 기절. 이 싸움 동안 포획 확률 +15%. (3AP · 싸움마다 한 번)",
+   "trio": {
+    "power": 1.2,
+    "effects": {
+     "capture_bonus": 0.25
+    },
+    "desc": "세 사람이 에워싼 큰 몰이. 적 전체 타격(1.20), 짐승은 1턴 기절. 이 싸움 동안 포획 확률 +25%. (3AP · 싸움마다 한 번)"
+   }
+  },
+  {
+   "id": "sk_jt_market",
+   "name": "장터 한판",
+   "owner": "joint",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "joint": {
+    "need": [
+     "job:haggle",
+     "job:vendor"
+    ],
+    "cond": "흥정꾼 + 장사꾼",
+    "ai": "open",
+    "line": "자, 자! 날이면 날마다 오는 물건이 아니올시다!"
+   },
+   "effects": {
+    "gauge_push": 150,
+    "gauge_push_vs": {
+     "human": 400
+    },
+    "money_bonus": 0.3
+   },
+   "desc": "싸움터에 좌판이 벌어져 적이 저도 모르게 흥정을 한다. 적의 차례가 늦어지고(사람은 더 많이), 이기면 엽전 +30%. (3AP · 싸움마다 한 번)",
+   "trio": {
+    "effects": {
+     "gauge_push": 220,
+     "gauge_push_vs": {
+      "human": 500
+     },
+     "money_bonus": 0.45
+    },
+    "desc": "세 사람이 벌인 큰 장. 적의 차례가 많이 늦어지고(사람은 더 많이), 이기면 엽전 +45%. (3AP · 싸움마다 한 번)"
+   }
+  },
+  {
+   "id": "sk_jt_waterway",
+   "name": "물길 산길",
+   "owner": "joint",
+   "target": "self",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "joint": {
+    "need": [
+     "job:boat",
+     "job:guide"
+    ],
+    "cond": "사공 + 길잡이",
+    "ai": "open",
+    "line": "물은 내가, 뭍은 자네가. 이보다 빠른 길은 없지."
+   },
+   "effects": {
+    "gauge_boost": 350,
+    "gauge_boost_sea": 550,
+    "buff": {
+     "speed_pct": 0.2
+    },
+    "buff_turns": 3
+   },
+   "desc": "물길과 산길을 이어 가장 빠른 길을 낸다. 다음 차례가 크게 빨라지고 3턴 속도 +20%. 배 위에서는 더 빠르다. (3AP · 싸움마다 한 번)",
+   "trio": {
+    "effects": {
+     "gauge_boost": 450,
+     "gauge_boost_sea": 650,
+     "buff": {
+      "speed_pct": 0.28
+     }
+    },
+    "desc": "세 사람이 이어 준 길. 다음 차례가 아주 크게 빨라지고 3턴 속도 +28%. 배 위에서는 더 빠르다. (3AP · 싸움마다 한 번)"
+   }
+  },
+  {
+   "id": "sk_jt_geomancy",
+   "name": "산천을 읽다",
+   "owner": "joint",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "joint": {
+    "need": [
+     "job:scout",
+     "job:seer"
+    ],
+    "cond": "답사꾼 + 풍수가",
+    "ai": "open",
+    "line": "저 언덕의 맥이 끊겼소. 저기가 빈틈이오."
+   },
+   "effects": {
+    "debuff": {
+     "def_pct": -0.25,
+     "res_all": -0.2
+    },
+    "buff_turns": 3
+   },
+   "desc": "땅을 걸어 본 눈과 땅의 기운을 보는 눈이 빈틈을 찾는다. 3턴 적 전체 방어 -25%, 저항 -20%. (3AP · 싸움마다 한 번)",
+   "trio": {
+    "effects": {
+     "debuff": {
+      "def_pct": -0.32,
+      "res_all": -0.26
+     },
+     "buff_turns": 4
+    },
+    "desc": "세 사람이 함께 읽은 땅. 4턴 적 전체 방어 -32%, 저항 -26%. (3AP · 싸움마다 한 번)"
+   }
+  },
+  {
+   "id": "sk_jt_rumor",
+   "name": "소문은 바람처럼",
+   "owner": "joint",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "joint": {
+    "need": [
+     "job:fame",
+     "job:orator"
+    ],
+    "cond": "소문꾼 + 달변가",
+    "ai": "open",
+    "line": "그 이야기 들었소? 저들이 벌써 진 싸움이라던데."
+   },
+   "effects": {
+    "debuff": {
+     "atk_pct": -0.28
+    },
+    "buff_turns": 3,
+    "status": {
+     "id": "charm",
+     "turns": 1,
+     "chance": 0.65
+    }
+   },
+   "desc": "소문을 내는 이와 말 잘하는 이가 적의 기를 꺾는다. 3턴 적 전체 공격 -28%, 65% 확률로 1턴 홀림(우두머리 제외). (3AP · 싸움마다 한 번)",
+   "trio": {
+    "effects": {
+     "debuff": {
+      "atk_pct": -0.34
+     },
+     "status": {
+      "id": "charm",
+      "turns": 2,
+      "chance": 0.75
+     }
+    },
+    "desc": "세 입에서 나온 소문. 3턴 적 전체 공격 -34%, 75% 확률로 2턴 홀림(우두머리 제외). (3AP · 싸움마다 한 번)"
+   }
+  },
+  {
+   "id": "sk_jt_debate",
+   "name": "밤샘 토론",
+   "owner": "joint",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 0.9,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "joint": {
+    "need": [
+     "job:scholar",
+     "job:orator"
+    ],
+    "cond": "학자 + 달변가",
+    "ai": "break",
+    "line": "그 말에는 틀린 데가 셋 있소. 첫째로…"
+   },
+   "effects": {
+    "dispel": true
+   },
+   "desc": "촛불이 다 닳도록 따져 적의 허울을 벗긴다. 적의 강화와 보호막을 모두 풀고 전체 타격(0.90). (3AP · 싸움마다 한 번)",
+   "trio": {
+    "power": 1.15,
+    "desc": "세 사람이 밤새 따진다. 적의 강화와 보호막을 모두 풀고 전체 타격(1.15). (3AP · 싸움마다 한 번)"
+   }
+  },
+  {
+   "id": "sk_jt_imjin",
+   "name": "임진년의 맹세",
+   "owner": "joint",
+   "target": "self",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "joint": {
+    "need": [
+     "story:imjin",
+     "story:imjin"
+    ],
+    "cond": "임진왜란을 함께 겪은 두 사람",
+    "ai": "guard",
+    "line": "그해 봄에도 우리는 물러서지 않았소."
+   },
+   "effects": {
+    "death_ward": {
+     "turns": 3
+    },
+    "buff": {
+     "def_pct": 0.3
+    },
+    "buff_turns": 3
+   },
+   "desc": "임진년을 함께 버틴 이들의 맹세. 적의 공격이 두 번 돌아오는 동안 쓰러지지 않고 체력 1로 버티며 방어 +30%. (3AP · 싸움마다 한 번)",
+   "trio": {
+    "effects": {
+     "party_heal_pct": 0.15,
+     "buff": {
+      "def_pct": 0.38
+     }
+    },
+    "desc": "세 사람의 맹세. 적의 공격이 두 번 돌아오는 동안 쓰러지지 않고 버티며 방어 +38%, 체력 15% 회복. (3AP · 싸움마다 한 번)"
+   }
+  },
+  {
+   "id": "sk_jt_sejong",
+   "name": "세종의 사람들",
+   "owner": "joint",
+   "target": "self",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "joint": {
+    "need": [
+     "story:sejong",
+     "story:sejong"
+    ],
+    "cond": "세종 때의 두 사람",
+    "ai": "open",
+    "line": "전하께서 물으시면, 우리는 밤을 새워 답을 만들었지요."
+   },
+   "effects": {
+    "gauge_boost": 200,
+    "empower": {
+     "mult": 1.8,
+     "n": 2
+    }
+   },
+   "desc": "한 임금 아래에서 하늘과 소리와 글자를 만든 이들. 다음 공격 기술 두 번의 위력 ×1.8, 다음 차례도 빨라진다. (3AP · 싸움마다 한 번)",
+   "trio": {
+    "effects": {
+     "empower": {
+      "mult": 1.9,
+      "n": 3
+     }
+    },
+    "desc": "세 사람이 머리를 맞댄다. 다음 공격 기술 세 번의 위력 ×1.9, 다음 차례도 빨라진다. (3AP · 싸움마다 한 번)"
+   }
+  },
+  {
+   "id": "sk_jt_silhak",
+   "name": "실사구시",
+   "owner": "joint",
+   "target": "enemy",
+   "ap_cost": 3,
+   "power": 2.3,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "joint": {
+    "need": [
+     "story:silhak",
+     "story:silhak"
+    ],
+    "cond": "실학의 뜻을 품은 두 사람",
+    "ai": "break",
+    "line": "있는 그대로 보면, 저 갑옷은 이음매가 약하오."
+   },
+   "effects": {
+    "def_ignore": 0.5,
+    "break_charge": true
+   },
+   "desc": "눈으로 본 것만 믿는 학자들이 급소를 짚는다. 적 하나 타격(2.30), 방어 50% 무시, 모으던 기운을 흐트러뜨린다. (3AP · 싸움마다 한 번)",
+   "trio": {
+    "power": 2.8,
+    "desc": "세 학자가 짚은 급소. 적 하나 타격(2.80), 방어 50% 무시, 모으던 기운을 흐트러뜨린다. (3AP · 싸움마다 한 번)"
+   }
+  },
+  {
+   "id": "sk_jt_painting",
+   "name": "그림 속으로",
+   "owner": "joint",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "joint": {
+    "need": [
+     "story:painter",
+     "story:painter"
+    ],
+    "cond": "화가 두 사람",
+    "ai": "open",
+    "line": "저 산은 내가 그렸소. 들어가면 길을 잃을 게요."
+   },
+   "effects": {
+    "whiff": {
+     "n": 1,
+     "boss": 0.6
+    }
+   },
+   "desc": "두 화가의 그림이 싸움터를 덮는다. 적의 다음 공격이 빗나간다(우두머리는 60%). (3AP · 싸움마다 한 번)",
+   "trio": {
+    "effects": {
+     "whiff": {
+      "n": 2,
+      "boss": 0.6
+     }
+    },
+    "desc": "세 화가가 이어 그린 그림. 적의 다음 공격 두 번이 빗나간다(우두머리는 60%). (3AP · 싸움마다 한 번)"
+   }
+  },
+  {
+   "id": "sk_jt_story",
+   "name": "전기수의 한 대목",
+   "owner": "joint",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "joint": {
+    "need": [
+     "story:tale",
+     "story:tale"
+    ],
+    "cond": "옛 소설 속 두 사람",
+    "ai": "open",
+    "line": "다음 이야기가 궁금하면, 엽전부터 놓으시오!"
+   },
+   "effects": {
+    "one_of": [
+     {
+      "label": "박 타는 대목",
+      "target": "self",
+      "power": 0,
+      "effects": {
+       "heal_pct": 0.3,
+       "buff": {
+        "atk_pct": 0.15
+       },
+       "buff_turns": 3
+      }
+     },
+     {
+      "label": "싸우는 대목",
+      "target": "enemies",
+      "power": 1.35,
+      "effects": {}
+     },
+     {
+      "label": "웃기는 대목",
+      "target": "enemies",
+      "power": 0,
+      "effects": {
+       "gauge_push": 300,
+       "debuff": {
+        "atk_pct": -0.2
+       },
+       "buff_turns": 3
+      }
+     }
+    ]
+   },
+   "desc": "소설 속 두 사람이 만나면 이야기가 뒤섞인다. 회복(30%, 공격 +15%) · 전체 타격(1.35) · 적 차례 늦추기 가운데 하나가 나온다. (3AP · 싸움마다 한 번)",
+   "trio": {
+    "effects": {
+     "one_of": [
+      {
+       "label": "박 타는 대목",
+       "target": "self",
+       "power": 0,
+       "effects": {
+        "heal_pct": 0.38,
+        "buff": {
+         "atk_pct": 0.2
+        },
+        "buff_turns": 3
+       }
+      },
+      {
+       "label": "싸우는 대목",
+       "target": "enemies",
+       "power": 1.6,
+       "effects": {}
+      },
+      {
+       "label": "웃기는 대목",
+       "target": "enemies",
+       "power": 0,
+       "effects": {
+        "gauge_push": 400,
+        "debuff": {
+         "atk_pct": -0.26
+        },
+        "buff_turns": 3
+       }
+      }
+     ]
+    },
+    "desc": "세 사람의 이야기가 뒤섞인다. 회복(38%, 공격 +20%) · 전체 타격(1.60) · 적 차례 크게 늦추기 가운데 하나가 나온다. (3AP · 싸움마다 한 번)"
+   }
+  },
+  {
+   "id": "sk_jt_gut",
+   "name": "넋을 달래는 굿",
+   "owner": "joint",
+   "target": "enemies",
+   "ap_cost": 3,
+   "power": 1.2,
+   "element": "holy",
+   "affinity": "seon",
+   "cooldown": 0,
+   "joint": {
+    "need": [
+     "story:gut",
+     "story:gut"
+    ],
+    "cond": "탐라 심방 + 굿과 이어진 신령 한 분",
+    "ai": "open",
+    "line": "맺힌 것은 풀고 가시오. 길은 우리가 닦아 두었으니."
+   },
+   "effects": {
+    "kind_power": {
+     "ghost": 1.8
+    },
+    "debuff": {
+     "atk_pct": -0.15,
+     "def_pct": -0.15
+    },
+    "buff_turns": 3
+   },
+   "desc": "심방의 노래에 신령이 춤을 보탠다. 적 전체 신성 타격(1.20, 귀신에게는 1.8배), 3턴 공격과 방어 -15%. (3AP · 싸움마다 한 번)"
+  },
+  {
+   "id": "sk_jt_threeways",
+   "name": "세 갈래 길, 한마음",
+   "owner": "joint",
+   "target": "allies",
+   "ap_cost": 3,
+   "power": 0,
+   "element": "none",
+   "affinity": "none",
+   "cooldown": 0,
+   "joint": {
+    "need": [
+     "family:yu",
+     "family:bul",
+     "family:seon"
+    ],
+    "cond": "유가 · 불가 · 선가 한 사람씩",
+    "ai": "heal",
+    "line": "가는 길은 달라도 닿는 곳은 하나이지요."
+   },
+   "effects": {
+    "heal_pct": 0.35,
+    "buff": {
+     "atk_pct": 0.2,
+     "def_pct": 0.2
+    },
+    "buff_turns": 3,
+    "empower": {
+     "mult": 1.3,
+     "n": 1,
+     "weak": true
+    }
+   },
+   "desc": "유·불·선 세 사람이 마음을 모은다. 체력 35% 회복, 3턴 공격과 방어 +20%, 다음 공격 기술은 위력 ×1.3에 상성까지 맞는다. (3AP · 싸움마다 한 번)"
   }
  ]
 }

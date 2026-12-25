@@ -32,6 +32,9 @@ func check(ok: bool, what: String) -> void:
 func _walk_to(nid: String) -> void:
 	var FP = load("res://scripts/world/FreePath.gd")
 	var pts: PackedVector2Array = FP.find(gs.current_region, gs.here_pos(), db.node_pos(nid))
+	# 이 시험은 뱃삯만 본다: 길 위 사건·싸움은 엽전을 바꾸고, 지면 출발지로 돌아가므로 걷는 동안 끈다
+	gs.road_event_cd = 1 << 40
+	gs.flags["enc_grace_until"] = 1 << 40
 	main._start_free_travel(pts, nid)
 	main.traveler.fast_forward = 20.0
 	for i in 20000:
@@ -40,6 +43,11 @@ func _walk_to(nid: String) -> void:
 				var x = _find(main.battle, b)
 				if x:
 					x.pressed.emit()
+					break
+		elif main.dlg != null and main.dlg.in_choice:  # 선택지는 건너뛸 수 없다: 고를 수 있는 첫 답을 누른다
+			for b in main.dlg.choice_buttons:
+				if not b.disabled:
+					b.pressed.emit()
 					break
 		elif main.dlg != null:
 			main.dlg._skip()

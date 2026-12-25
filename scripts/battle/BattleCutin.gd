@@ -76,11 +76,89 @@ static func _maybe_boss_cutin(host) -> void:
 			return
 
 
+## 협동 기술: 배경 그림 띠 위에 함께 나선 두세 사람이 양쪽에서 들어온다. 배경이 없으면 어두운 띠만
+static func play_joint(host, cids: Array, sid: String, skill_name: String) -> void:
+	host.last_skill_cutin = sid
+	if DisplayServer.get_name() == "headless" or not host.is_inside_tree():
+		return
+	if host._comp_cutin and is_instance_valid(host._comp_cutin):
+		host._comp_cutin.queue_free()
+	var box := Control.new()
+	box.size = host.SCENE
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.clip_contents = true
+	var top := 70.0
+	var h := 576.0
+	var dim := ColorRect.new()
+	dim.position = Vector2(0, top)
+	dim.size = Vector2(host.SCENE.x, h)
+	dim.color = Color(0.08, 0.05, 0.03, 0.9)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(dim)
+	var bg := JointSystem.bg_path(sid)
+	if ResourceLoader.exists(bg):
+		var scene := TextureRect.new()
+		scene.texture = Assets.tex(bg)
+		scene.position = dim.position
+		scene.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		scene.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		scene.size = dim.size
+		scene.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(scene)
+	var tw := box.create_tween()
+	tw.set_parallel(true)
+	var spots := [0.2, 0.8] if cids.size() == 2 else [0.17, 0.83, 0.5]
+	for i in cids.size():
+		var tex: Texture2D = Assets.battle_portrait(String(cids[i]))
+		if tex == null:
+			continue
+		var pic := TextureRect.new()
+		pic.texture = tex
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.size = Vector2(560, h - 24.0)
+		var to_x: float = host.SCENE.x * float(spots[i]) - 280.0
+		pic.position = Vector2(-620.0 if i == 0 else (host.SCENE.x + 60.0 if i == 1 else to_x), top + 12.0 + (h if i == 2 else 0.0))
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(pic)
+		tw.tween_property(pic, "position", Vector2(to_x, top + 12.0), 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).set_delay(0.06 * i)
+	for y in [top, top + h - 4.0]:
+		var edge := ColorRect.new()
+		edge.position = Vector2(0, y)
+		edge.size = Vector2(host.SCENE.x, 4)
+		edge.color = Color(0.95, 0.78, 0.35)
+		edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(edge)
+	var plate := ColorRect.new()
+	plate.position = Vector2(0, top + h - 150.0)
+	plate.size = Vector2(host.SCENE.x, 128)
+	plate.color = Color(0.08, 0.05, 0.03, 0.72)
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(plate)
+	for w in [[JointSystem.names(cids), 30, Color(1.0, 0.86, 0.5), 6.0], ["「%s」" % skill_name, 58, Color.WHITE, 42.0]]:
+		var l := Label.new()
+		l.text = w[0]
+		l.position = Vector2(0, w[3])
+		l.size = Vector2(host.SCENE.x, 70)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.add_theme_font_size_override("font_size", w[1])
+		l.add_theme_color_override("font_color", w[2])
+		l.add_theme_color_override("font_outline_color", Color(0.15, 0.08, 0.03))
+		l.add_theme_constant_override("outline_size", 8)
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		plate.add_child(l)
+	host.add_child(box)
+	host._comp_cutin = box
+	tw.chain().tween_interval(1.3)
+	tw.chain().tween_property(box, "modulate:a", 0.0, 0.25)
+	tw.chain().tween_callback(box.queue_free)
+
+
 ## 동료는 평소 화면에 없고, 기술을 쓸 때만 크게 나타났다 사라진다
 static func _play_skill_cutin(host, cid: String, skill_name: String = "") -> void:
 	if cid == "":
 		return
-	var tex = Assets.portrait(cid) if cid in host.CUTIN_PLAIN else Assets.battle_portrait(cid)
+	var tex = Assets.battle_portrait(cid)
 	if tex == null:
 		return
 	host.last_skill_cutin = cid
@@ -104,12 +182,6 @@ static func _play_skill_cutin(host, cid: String, skill_name: String = "") -> voi
 		edge.color = Color(0.95, 0.78, 0.35)
 		edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.add_child(edge)
-	if host.CUTIN_CROP.has(cid):
-		var part = AtlasTexture.new()
-		part.atlas = tex
-		var r: Rect2 = host.CUTIN_CROP[cid]
-		part.region = Rect2(r.position * tex.get_size(), r.size * tex.get_size())
-		tex = part
 	var pic = TextureRect.new()
 	pic.texture = tex
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

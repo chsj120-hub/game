@@ -152,7 +152,7 @@ def content_income(L):
     tot = P["heritage"][i] * h * ES.STYLES["균형형"][2]
     for k in ("gear_quest", "mount_quest", "companion", "companion_promo", "instance", "event", "main", "bounty"):
         qt = {"gear_quest": "gear", "mount_quest": "mount"}.get(k, k)
-        tot += P[k][i] * E["quest_money"]["base"] * E["quest_money"]["growth"] ** i * E["quest_type_mult"][qt]["money"]
+        tot += P[k][i] * E["quest_money"]["base"] * E["quest_money"]["growth"] ** i * E["quest_type_mult"][qt]["money"] * E.get("challenge_mult", {}).get(qt, {}).get(str(i + 1), 1.0)
     tot += P["trade"][i] * price("specialty", L) * 10 * (T["specialty_quest_margin"] - T["buy_at_origin"])
     tot += P["kills"][i] * ES.enemy_reward(OV, L, False, "money") + P["boss"][i] * ES.enemy_reward(OV, L, True, "money")
     return tot

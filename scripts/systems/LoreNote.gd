@@ -48,6 +48,8 @@ static func note(id: String, q: Dictionary = {}) -> Array:
 	var c := _cfg()
 	if c.get("by_id", {}).has(id):
 		return c["by_id"][id]
+	if id.begins_with("sk_jt_"):  # 협동 기술
+		return c.get("joint", [])
 	var g := _group(id, q)
 	if g == "quest":
 		var cp := _companion_of(id, q)

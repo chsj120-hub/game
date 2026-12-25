@@ -148,7 +148,7 @@ def rank_gap_mult(e, tier, rank):
 
 def quest_reward(ov, tier, qtype, key):
     e = ov["economy"]
-    return tier_curve(e["quest_" + key], tier) * e["quest_type_mult"][qtype][key]
+    return tier_curve(e["quest_" + key], tier) * e["quest_type_mult"][qtype][key] * e.get("challenge_mult", {}).get(qtype, {}).get(str(tier), 1.0)
 
 
 def enemy_reward(ov, tier, boss, key):

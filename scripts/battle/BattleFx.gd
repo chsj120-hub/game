@@ -29,7 +29,9 @@ static func _on_action_performed(host, info: Dictionary) -> void:
 	if actor == null:
 		return
 	var used = String(info.get("skill_id", ""))
-	if actor.comp_skills.has(used):
+	if actor.joint_skills.has(used):
+		BattleCutin.play_joint(host, actor.joint_skills[used]["cids"], used, String(info.get("skill_name", "")))
+	elif actor.comp_skills.has(used):
 		var act_cid := String(actor.comp_skills[used].get("cid", ""))
 		if _cutin_worthy(host, used):
 			host._play_skill_cutin(act_cid, String(info.get("skill_name", "")))

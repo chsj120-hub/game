@@ -37,7 +37,11 @@ var ap: int = 3
 var ap_max: int = 5
 var ap_regen: int = 2
 var comp_skills: Dictionary = {}  ## 동료 통합: sid -> {cid, name, mult}
-var used_comp: Dictionary = {}    ## 이번 턴에 스킬을 쓴 동료 id
+var joint_skills: Dictionary = {} ## 협동 기술: sid -> {cids, trio, mult, row}
+var empower: Dictionary = {}      ## 다음 공격 기술 n번: {mult, n, weak} — 협동 기술이 건다
+var whiff: Dictionary = {}        ## 다음 공격 n번이 빗나갈 확률: {n, chance}
+var guarding := false             ## [방어] 중: 다음 자기 차례가 올 때까지 맞는 공격의 피해가 준다(Balance.guard_mult)
+var used_comp: Dictionary = {}   ## 이번 턴에 스킬을 쓴 동료 id
 var used_basic: Dictionary = {}   ## 이번 턴에 쓴 1AP 기본기
 var spent: int = 0                ## 이번 턴에 쓴 AP 총합(게이지 재시작 산정)
 var pending_gauge: float = 0.0
@@ -97,6 +101,7 @@ static func from_stats(s: Dictionary, side_: String) -> Combatant:
 	c.ap_max = int(a.get("max", 5)) + int(pm.get("ap_max_per_companion", 1)) * n
 	c.ap_regen = int(a.get("per_turn", 2)) + int(pm.get("ap_regen_per_companion", 1)) * n
 	c.comp_skills = s.get("comp_skills", {}).duplicate()
+	c.joint_skills = s.get("joint_skills", {}).duplicate()
 	if side_ == "ally":
 		c.ap = mini(c.ap_max, Balance.start_ap(float(s.get("move_speed", 80)), int(s.get("ap_penalty", 0))) + int(pm.get("ap_start_per_companion", 0)) * n)
 	else:
@@ -120,8 +125,10 @@ static func enemy_stats(e: Dictionary) -> Dictionary:
 		"gimmicks": e.get("gimmicks", []), "capture_profile": e.get("capture_profile", {})}
 
 
-## HUD 에 보일 이름표(방어막·기 모으기)
+## HUD 에 보일 이름표(방어·방어막·기 모으기)
 func ward_label() -> String:
+	if guarding:
+		return "방어 중"
 	if not charge.is_empty():
 		return "기 모으는 중"
 	if ward.is_empty() or ward_turns <= 0:
