@@ -3,6 +3,9 @@ extends RefCounted
 ## 27_road_events.json 기반 비전투 노상 돌발 이벤트 & 동료 명소/야영 한마디(Banter).
 
 
+const RECENT_KEEP := 8  ## 다시 나오지 않게 기억해 두는 최근 길 위 사건 수
+
+
 static func doc() -> Dictionary:
 	return DataDB.docs.get("27_road_events.json", {})
 
@@ -43,7 +46,16 @@ static func try_road_event(terrain: String, near_node: String, force: bool = fal
 		pool.append(sc)
 	if pool.is_empty():
 		return {}
+	var recent: Array = gs.flags.get("road_recent", [])
+	var fresh := pool.filter(func(x): return not (String(x["id"]) in recent))
+	if not fresh.is_empty():  # 얼마 전에 본 일은 뒤로 미룬다(모두 본 것뿐이면 그대로 고른다)
+		pool = fresh
+	var meet := pool.filter(func(x): return x.has("after"))
+	if not meet.is_empty():  # 도와준 사람을 다시 만나는 장면이 먼저
+		pool = meet
 	var picked: Dictionary = pool[gs.rng.randi_range(0, pool.size() - 1)]
+	recent.append(String(picked["id"]))
+	gs.flags["road_recent"] = recent.slice(maxi(0, recent.size() - RECENT_KEEP))
 	gs.road_event_cd = gs.minutes + int(d.get("cooldown_minutes", 360))
 	if picked.has("kind"):
 		gs.banter_seen["scene:" + String(picked["id"])] = gs.day()
@@ -65,6 +77,13 @@ static func scene_ok(sc: Dictionary) -> bool:
 		return false
 	if gs.rank < int(sc.get("rank_min", 1)) or gs.rank > int(sc.get("rank_max", 99)):
 		return false
+	if sc.has("req") and DialogueSystem.check_req(sc["req"]) != "":
+		return false
+	var af: Dictionary = sc.get("after", {})  # 앞 장면을 본 뒤 며칠이 지나야 나오는 이어지는 만남
+	if not af.is_empty():
+		var first := "scene:" + String(af["scene"])
+		if not gs.banter_seen.has(first) or gs.day() - int(gs.banter_seen[first]) < int(af.get("days", 0)):
+			return false
 	var sid := "scene:" + String(sc.get("id", ""))
 	if gs.banter_seen.has(sid):
 		if bool(sc.get("once", false)):
@@ -113,6 +132,30 @@ static func try_arrival_scene(node_id: String, force_id: String = "") -> bool:
 	if String(dlg.get("bg", "")) == "":
 		dlg["bg"] = node_id
 	dlg["title"] = String(picked.get("title", "이야기"))
+	gs.request_dialogue(dlg)
+	return true
+
+
+## 물 위의 일: kind = sea(뱃길) | river(나루 도선). regs 가운데 한 곳이라도 맞으면 나온다. resume 이면 대화 뒤 가던 길을 잇는다
+static func try_water_scene(kind: String, near_node: String, regs: Array, resume := true) -> bool:
+	var gs := GameState
+	var pool: Array = doc().get("choice_scenes", []).filter(func(sc):
+		if String(sc.get("kind", "")) != kind or not scene_ok(sc):
+			return false
+		var want: Array = sc.get("regions", ["*"])
+		return "*" in want or regs.any(func(r): return r in want))
+	if pool.is_empty():
+		return false
+	var picked: Dictionary = pool[gs.rng.randi_range(0, pool.size() - 1)]
+	gs.banter_seen["scene:" + String(picked["id"])] = gs.day()
+	if kind == "river":
+		gs.road_event_cd = gs.minutes + int(doc().get("cooldown_minutes", 360))
+	var dlg: Dictionary = picked["dialogue"].duplicate(true)
+	if String(dlg.get("bg", "")) == "":
+		dlg["bg"] = near_node
+	dlg["title"] = String(picked.get("title", "물 위의 일"))
+	if resume:
+		dlg["resume_travel"] = true
 	gs.request_dialogue(dlg)
 	return true
 

@@ -183,7 +183,7 @@ func _run() -> void:
 			if sizes[i] > sizes[big]:
 				big = i
 		for nd in db.nodes_in(rid):
-			if not nd.get("hidden", false):
+			if not nd.get("hidden", false) or nd.get("by_sea", false):  # 배로만 가는 섬은 sea_test 가 본다
 				continue
 			var p: Vector2 = db.node_pos(String(nd["id"]))
 			var c: Vector2i = FP._cell(g, p)

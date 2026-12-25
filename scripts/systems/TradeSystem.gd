@@ -41,7 +41,7 @@ static func _sang_sell() -> float:
 			comp_sang += 1
 	var comp_bonus := minf(0.12, 0.04 * float(comp_sang))
 	var bt := GameState.buff_totals()
-	var boat_b := 0.03 if String(GameState.equipped.get("mount", "")) == "mt_hwangpo_boat" else 0.0
+	var boat_b := 0.03 if SeaSystem.owned().any(func(b): return String(SeaSystem.boat(String(b))["port"]) == GameState.current_node) else 0.0  # 내 배가 매인 항구: 뱃짐을 바로 내려 판다
 	var m := 1.0 + GameState.life_effect("sang", "sell_price") + float(bt.get("trade_price", 0.0)) + float(bt.get("sell_bonus", 0.0)) + Balance.dev_benefit("sell_bonus", GameState.current_node) + perk + comp_bonus + boat_b
 	if GameState.has_life_passive("pas_sang"):
 		m += 0.10
@@ -263,9 +263,11 @@ static func shop_list() -> Array:
 		for s in DataDB.table("03_specialties.json", "specialties"):
 			if String(s["region"]) != reg or String(s["kind"]) == "crafted":
 				continue
+			if s.get("only_here", false) and String(s["node"]) != gs.current_node:  # 섬 물건은 그 섬에서만 판다
+				continue
 			if String(s.get("node", "")) != gs.current_node and not ("market" in fac) and not ShopSupply.town_carries(gs.current_node, reg, String(s["id"])):
 				continue
-			var lv := int(gs.town_dev.get(String(s.get("node", "")), 0))
+			var lv := int(gs.town_dev.get(String(s.get("node", "")), 0)) + RegionStamps.dev_bonus(reg)
 			var lock := "" if lv >= int(s["dev_level"]) else "도시 발전도 %d 필요" % int(s["dev_level"])
 			if lock == "" and int(s.get("grade", 0)) > 0 and _t().get("grade_rank_gate", true) and gs.rank < int(s["tier"]):
 				lock = "Rank %d 필요" % int(s["tier"])

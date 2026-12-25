@@ -200,13 +200,7 @@ static func menu_back(host) -> void:
 
 
 static func open_ferry(host) -> void:
-	var e := []
-	_home_entry(host, e)
-	for leg in DataDB.neighbors(GameState.current_node):
-		if String(leg["kind"]) == "ferry":
-			var to := String(leg["to"])
-			e.append({"text": "%s 행 (%d일 · %d냥%s)" % [DataDB.display_name(to), int(leg.get("days", 1)), int(leg.get("fare", 0)), " · 풍향 영향" if leg.get("wind", false) else ""], "cb": host._start_travel.bind(to)})
-	host.open_menu("나루터 뱃길", e)
+	FerryMenu.open(host)
 
 
 ## 거점 귀환 항목(역참·나루터 목록 맨 위에 붙는다). 거점이 없거나 이미 거점이면 아무것도 붙지 않는다
@@ -284,7 +278,7 @@ static func on_toast_log(host, t: String) -> void:
 
 
 static func pump_dialogue(host) -> void:
-	if host.dlg != null or host.in_battle or host.traveler.moving or GameState.dialogue_queue.is_empty() or (host.intro_view != null and host.intro_view.visible):
+	if RevealFlow.active() or not GameState.reveal_queue.is_empty() or host.dlg != null or host.in_battle or host.traveler.moving or GameState.dialogue_queue.is_empty() or (host.intro_view != null and host.intro_view.visible):
 		return
 	for c in host.mg_host.get_children():
 		if not c.is_queued_for_deletion():

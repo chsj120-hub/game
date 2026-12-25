@@ -1,0 +1,100 @@
+class_name SeaVoyage
+extends Control
+## 뱃길 장면: 배가 물결을 타고 건너간다. 몇 초 뒤 저절로 닫히고, 누르면 바로 닫힌다.
+
+const SECONDS := 6.0
+const INK := Color("20303f")
+
+var _t := 0.0
+var _boat: Texture2D
+var _title := ""
+var _sub := ""
+var _night := false
+var _on_close := Callable()
+var _closing := false
+
+
+static func open(host, e: Dictionary, on_close: Callable) -> void:
+	var v := SeaVoyage.new()
+	v._on_close = on_close
+	v._title = "%s → %s" % [DataDB.display_name(String(e["from"])), DataDB.display_name(String(e["to"]))]
+	v._sub = "뱃길 %d일" % int(e["days"])
+	v._boat = Assets.tex("res://assets/ui/boats/%s.png" % ("joun" if String(e.get("boat", "")) == "mt_joun_ship" else "hwangpo"))
+	v._night = GameState.is_night()
+	host.overlay.add_child(v)
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	v.mouse_filter = Control.MOUSE_FILTER_STOP
+	v.move_to_front()
+	AudioManager.play_sfx("ferry_water")
+
+
+func _process(d: float) -> void:
+	_t += d
+	modulate.a = minf(1.0, minf(_t * 3.0, (SECONDS - _t) * 3.0 + 0.05))
+	queue_redraw()
+	if _t >= SECONDS:
+		_close()
+
+
+func _draw() -> void:
+	var w := size.x
+	var h := size.y
+	var sea_y := h * 0.6
+	var top := Color("1d2b4a") if _night else Color("8ec5e6")
+	var low := Color("4b5b86") if _night else Color("f6e3bd")
+	for i in 12:
+		draw_rect(Rect2(0, sea_y * i / 12.0, w, sea_y / 12.0 + 1), top.lerp(low, i / 11.0))
+	draw_circle(Vector2(w * 0.78, h * 0.2), 54, Color("f5efd8") if _night else Color("ffd98a"))
+	for k in 2:  # 멀어지는 섬 그림자
+		var pts := PackedVector2Array([Vector2(0, sea_y)])
+		var shift := _t * (14.0 + 18.0 * k)
+		for x in range(0, int(w) + 41, 40):
+			pts.append(Vector2(x, minf(sea_y - 3, sea_y - 26 - 22 * k - 26 * sin((x + shift) * 0.004 + k * 2.1) - 12 * sin((x + shift) * 0.011))))
+		pts.append(Vector2(pts[-1].x, sea_y))
+		draw_colored_polygon(pts, low.lerp(Color("3f6f86"), 0.45 + 0.2 * k))
+	var deep := Color("16304f") if _night else Color("2f7f9f")
+	draw_rect(Rect2(0, sea_y, w, h - sea_y), deep)
+	_waves(sea_y, deep.lightened(0.18), 0)
+	if _boat != null:
+		var bw := w * 0.42
+		var bh := bw * _boat.get_height() / _boat.get_width()
+		var x := lerpf(w * 0.08, w * 0.5, _t / SECONDS)
+		draw_set_transform(Vector2(x + bw * 0.5, sea_y + 74 + 7 * sin(_t * 1.9)), 0.022 * sin(_t * 1.5))
+		draw_texture_rect(_boat, Rect2(-bw * 0.5, -bh, bw, bh), false)
+		draw_set_transform(Vector2.ZERO)
+	for i in range(1, 6):
+		_waves(sea_y + 34 + i * 46, deep.lightened(0.14 - 0.03 * i), i)
+	var f: Font = Assets.font_bold if Assets.font_bold != null else get_theme_default_font()
+	draw_string_outline(f, Vector2(0, h * 0.14), _title, HORIZONTAL_ALIGNMENT_CENTER, w, 46, 10, Color(1, 1, 1, 0.85))
+	draw_string(f, Vector2(0, h * 0.14), _title, HORIZONTAL_ALIGNMENT_CENTER, w, 46, INK)
+	draw_string_outline(f, Vector2(0, h * 0.2), _sub, HORIZONTAL_ALIGNMENT_CENTER, w, 28, 8, Color(1, 1, 1, 0.85))
+	draw_string(f, Vector2(0, h * 0.2), _sub, HORIZONTAL_ALIGNMENT_CENTER, w, 28, INK)
+
+
+func _waves(y: float, c: Color, seed_i: int) -> void:
+	var pts := PackedVector2Array([Vector2(0, size.y)])
+	for x in range(0, int(size.x) + 25, 24):
+		pts.append(Vector2(x, y + (5.0 + seed_i) * sin((x + _t * (60 + 26 * seed_i)) * 0.018 + seed_i * 1.7)))
+	pts.append(Vector2(pts[-1].x, size.y))
+	draw_colored_polygon(pts, c)
+
+
+func _gui_input(ev: InputEvent) -> void:
+	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+		accept_event()
+		_close()
+
+
+func _unhandled_key_input(ev: InputEvent) -> void:
+	if ev is InputEventKey and ev.pressed and not ev.echo and ev.keycode in [KEY_SPACE, KEY_ENTER, KEY_ESCAPE]:
+		get_viewport().set_input_as_handled()
+		_close()
+
+
+func _close() -> void:
+	if _closing:
+		return
+	_closing = true
+	queue_free()
+	if _on_close.is_valid():
+		_on_close.call()

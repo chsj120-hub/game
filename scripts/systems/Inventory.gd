@@ -14,6 +14,8 @@ static func add_item(id: String, qty: int = 1) -> void:
 	GameState.inventory[id] = had + qty
 	if GameState._perishable(id):  # 가중 평균 신선도
 		GameState.freshness[id] = (float(GameState.freshness.get(id, 100.0)) * had + 100.0 * qty) / float(had + qty)
+	if had == 0 and SeaSystem.is_boat(id):
+		SeaSystem.on_gain(id)
 	if DataDB.get_row(id).has("real_name"):
 		GameState.codex_add(DataDB.base_id(id), "물산")
 	GameState.stats_changed.emit()
@@ -190,6 +192,8 @@ static func can_equip(id: String, slot: String = "") -> String:
 		return "보유하지 않음"
 	if slot != "" and not fits_slot(id, slot):
 		return "이 칸에는 낄 수 없는 종류"
+	if SeaSystem.is_boat(id):
+		return "배는 나루에 매어 둡니다 — 나루터의 [뱃길 선택]에서 몰고 나갑니다"
 	var is_heirloom := id.begins_with("legacy_") or bool(row.get("is_heirloom", false))
 	var need := int(row.get("min_rank", row.get("acquire", {}).get("min_rank", 1)))
 	if not is_heirloom and DataDB.sheet_of(id) == "02_equipment.json:items" and int(row.get("tier", 1)) >= 4:

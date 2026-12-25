@@ -338,7 +338,7 @@ static func take_snapshot(entry: Dictionary) -> bool:
 		var cap := float(DataDB.classes_doc.get("hp_cap", 250))
 		if gs.hp_max() < cap:
 			gs.permanent_hp += int(DataDB.classes_doc.get("permanent_hp_per_scenic", 1))
-			gs.note("절경의 기운 — 최대 체력 영구 +1")
+			gs.note("%s — 최대 체력 영구 +1" % ("옛사람의 자취" if TravelogueSystem.is_historic(gs.current_node) else "절경의 기운"))
 		gs.fatigue = 0.0
 	gs.note("화첩 기록: 「%s」(%s)" % [sc["title"], sc["painter"]])
 	var total := 0
@@ -563,7 +563,7 @@ static func _node_sells(n: Dictionary, row: Dictionary) -> bool:
 		return false
 	var carries := "market" in fac or ShopSupply.town_carries(nid, reg, id)
 	if sheet == "03_specialties.json:specialties":
-		var open := int(GameState.town_dev.get(String(row.get("node", "")), 0)) >= int(row.get("dev_level", 0)) and (int(row.get("grade", 0)) == 0 or GameState.rank >= int(row["tier"]))
+		var open := int(GameState.town_dev.get(String(row.get("node", "")), 0)) + RegionStamps.dev_bonus(reg) >= int(row.get("dev_level", 0)) and (int(row.get("grade", 0)) == 0 or GameState.rank >= int(row["tier"]))
 		return open and String(row["region"]) == reg and String(row["kind"]) != "crafted" and (String(row.get("node", "")) == nid or carries)
 	if regs.is_empty():
 		return ShopSupply.stock_of(nid).has(id)
@@ -761,7 +761,7 @@ static func _job_craft_order() -> Dictionary:
 static func _job_local_trade(reg: String) -> Dictionary:
 	var gs := GameState
 	# 이웃 권역 특산물. 도시를 키우거나 신분이 오르면 상품·진상품도 나온다(가게 잠금과 같은 조건)
-	var goods := DataDB.table("03_specialties.json", "specialties").filter(func(s): return String(s.get("region", "")) != reg)
+	var goods := DataDB.table("03_specialties.json", "specialties").filter(func(s): return String(s.get("region", "")) != reg and not s.get("only_here", false))
 	var spool := _buyable_nearby(goods)
 	if spool.is_empty():  # 외진 고을은 더 멀리 보고, 기한도 그만큼 늘려 준다(_make_commission)
 		spool = _buyable_nearby(goods, 10.0)
@@ -805,7 +805,7 @@ static func _job_consign_haul(reg: String) -> Dictionary:
 			break
 	if pick.is_empty():
 		pick = [DataDB.get_row("ND_02_CITY_HANYANGGYEONGJO"), 0.0]
-	var goods := _fit_rank(DataDB.table("03_specialties.json", "specialties").filter(func(s): return String(s.get("region", "")) == reg and String(s["name"]).length() <= 12).map(func(s): return [s]))
+	var goods := _fit_rank(DataDB.table("03_specialties.json", "specialties").filter(func(s): return String(s.get("region", "")) == reg and String(s["name"]).length() <= 12 and not s.get("only_here", false)).map(func(s): return [s]))
 	var srow: Dictionary = _draw(_or_else(goods, "sp_jeonju_hanji"))[0]
 	var target_id := String(pick[0]["id"])
 	var place := DataDB.display_name(target_id)
@@ -922,6 +922,7 @@ static func complete_commission(cid: String) -> String:
 				return "납품 물품이 부족합니다."
 		c["done"] = true
 		gs.bump("commission")
+		RivalSystem.on_job_done(String(c.get("region", gs.current_region)))
 		var bonus := 1.15 if String(c.get("hero_bonus_class", "")) == gs.class_id else 1.0
 		var rep := gs.add_reputation(int(round(float(c.get("rep", 0)) * bonus)), gs.current_region, true)
 		var mon := int(round(float(c.get("money", 0)) * bonus))
@@ -1031,7 +1032,7 @@ static func takbon_can() -> String:
 		return "봉수대·관아·서점에서 판목을 빌릴 수 있습니다"
 	if takbon_sheets_here().is_empty():
 		return "이 권역의 첩은 모두 인출했습니다"
-	if not gs.has_materials(t.get("materials", [])):
+	if not MapRecord.complete(gs.current_region) and not gs.has_materials(t.get("materials", [])):
 		return "재료 부족(닥나무 껍질 2, 참숯 1)"
 	return ""
 
@@ -1039,7 +1040,8 @@ static func takbon_can() -> String:
 static func takbon_done(ok: bool) -> void:
 	var gs := GameState
 	var t: Dictionary = _sd().get("takbon", {})
-	gs.consume_materials(t.get("materials", []))
+	if not MapRecord.complete(gs.current_region):  # 지도를 완성한 고장에서는 종이와 숯을 내어 준다
+		gs.consume_materials(t.get("materials", []))
 	if not ok:
 		gs.note("탁본이 번졌습니다… 다시 시도하세요.")
 		return
@@ -1104,7 +1106,8 @@ static func daily(d: int) -> void:
 	var gs := GameState
 	if d - gs.bounty_refresh_day >= int(_sd().get("bounty", {}).get("refresh_days", 5)):
 		refresh_bounties()
-	for c in gs.board_commissions.filter(func(x): return is_haul(x) and bool(x.get("accepted", false)) and not bool(x.get("done", false)) and int(x.get("expire", 0)) <= d):
+	for c in gs.board_commissions.filter(func(x): return bool(x.get("accepted", false)) and not bool(x.get("done", false)) and int(x.get("expire", 0)) <= d):
 		gs.board_commissions.erase(c)
-		gs.note("【운송 기한 지남】 %s — 화주가 짐을 도로 찾아갔습니다. 삯은 없습니다." % String(c.get("title", "")))
+		gs.note("【%s 기한 지남】 %s — %s 삯은 없습니다." % ["운송" if is_haul(c) else "청부", String(c.get("title", "")), RivalSystem.expired_line(c)])
+	RivalSystem.daily(d)
 	# 게시판 청부는 게시판을 볼 때(board_commissions_for) 그 고을을 기준으로 갈아 붙인다. 길 위에서 미리 만들면 거리와 파는 곳이 어긋난다

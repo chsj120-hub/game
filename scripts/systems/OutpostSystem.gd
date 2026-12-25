@@ -439,7 +439,7 @@ static func return_quote() -> Dictionary:
 		if String(l["kind"]) == "ferry":
 			if gs.weather == "storm":
 				return {"err": "풍랑으로 뱃길이 끊겨 귀환할 수 없습니다"}
-			fare += int(l.get("fare", 0))
+			fare += int(SeaSystem.fare_quote(l)["fare"])
 	var cfg: Dictionary = DataDB.overview.get("movement", {}).get("station_fast_travel", {})
 	var li := TravelSystem.path_li(legs)
 	var cost := int(ceil(li * float(cfg.get("money_per_li", 0.4)) * maxf(0.2, 1.0 - Balance.dev_benefit("fast_travel_discount", gs.current_node))))

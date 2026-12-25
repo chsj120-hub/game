@@ -1270,6 +1270,84 @@ for ev in ROAD.get("road_events", []):
         if rg != "*" and rg not in adj:
             E(f"{w}: 권역 {rg} 없음")
     check_scene(ev.get("dialogue", {}), w)
+cs_ids = {s.get("id") for s in ROAD.get("choice_scenes", [])}
+for s in ROAD.get("choice_scenes", []):
+    w = f"27 choice_scene {s.get('id')}"
+    if s.get("enabled", True):
+        check_scene(s.get("dialogue", {}), w)
+        for rls in s.get("dialogue", {}).get("result_lines", {}).values():
+            check_scene({"lines": rls}, w + " 결과")
+    if s.get("after") and s["after"].get("scene") not in cs_ids:
+        E(f"{w}: after.scene {s['after'].get('scene')} 없음")
+RIVALS = load("32_rivals.json")   # 경쟁자
+_job_kinds = set(load("22_side_systems.json").get("board_commissions", {}).get("types", {}))
+for k_, g_ in RIVALS.get("kinds", {}).items():
+    if k_ not in _job_kinds or (g_ != "trade" and g_ not in RIVALS.get("groups", {})):
+        E(f"32 kinds {k_}: 청부 종류나 무리 이름 {g_} 없음")
+for k_ in _job_kinds - set(RIVALS.get("kinds", {})):
+    E(f"32 kinds: 청부 {k_} 을 두고 겨루는 무리가 없음")
+for rg in RIVALS.get("guilds", {}):
+    if rg not in adj:
+        E(f"32 guilds: 권역 {rg} 없음")
+for k_, t_ in RIVALS.get("expired", {}).items():
+    if t_.count("%s") != 1:
+        E(f"32 expired {k_}: 이름 자리 %s 하나 필요")
+for p_ in load("33_story_paths.json").get("paths", []):   # 이야기로 열리는 길
+    w = f"33 {p_.get('id')}"
+    ref(p_.get("a", ""), w, {"nodes"})
+    ref(p_.get("b", ""), w, {"nodes"})
+    if p_.get("kind") not in ("border", "ferry") or not p_.get("req") or not p_.get("lines"):
+        E(f"{w}: 종류·여는 조건·알림 글 확인")
+MOUNTAINS = load("34_mountains.json")   # 큰 산 답사
+for m_ in MOUNTAINS.get("mountains", []):
+    w = f"34 {m_.get('id')}"
+    for nd in m_["starts"] + ([] if m_["bg"].startswith("res://") else [m_["bg"]]):
+        ref(nd, w, {"nodes"})
+    if m_["bg"].startswith("res://") and not (ROOT / m_["bg"][6:]).exists():
+        E(f"{w}: 배경 그림 없음 {m_['bg']}")
+    for s_ in m_["stories"]:
+        if s_ not in {q_.get("id") for q_ in load("24_story.json").get("quests", [])}:
+            ref(s_, w)
+    if m_["page"] not in {p_.get("id") for p_ in load("30_travelogue.json").get("pages", [])}:
+        E(f"{w}: 유람록 쪽 {m_['page']} 없음")
+    for rn_, r_ in m_["routes"].items():
+        for h_ in r_.get("herbs", {}):
+            ref(h_, w)
+        if "fight" in r_ and not r_["fight"].get("won"):
+            E(f"{w} {rn_}: 싸움에 이긴 뒤 글(won) 없음")
+        for wv_ in r_.get("fight", {}).get("waves", []):
+            for en_ in wv_:
+                ref(en_, w)
+        for fk_ in r_["forks"]:
+            if len(fk_["choices"]) != 2 or any(c_["ease"] not in MOUNTAINS["preps"] for c_ in fk_["choices"]):
+                E(f"{w} {rn_}: 갈림길은 두 길이고 채비 이름이 맞아야 함")
+SEA = load("31_sea.json")   # 항구와 물길
+for nd in SEA.get("ports", []):
+    ref(nd, f"31 ports {nd}", {"nodes"})
+for l_ in SEA.get("links", []):
+    if l_[0] not in SEA["ports"] or l_[1] not in SEA["ports"] or not l_[2] > 0:
+        E(f"31 links {l_}: 항구 목록에 없거나 거리가 0")
+for b_ in SEA.get("boats", {}):
+    ref(b_, f"31 boats {b_}")
+TRAVELOGUE = load("30_travelogue.json")   # 숨은 곳 발견 글 · 유람록
+for nd in TRAVELOGUE.get("reveals", {}):
+    ref(nd, f"30 reveals {nd}", {"nodes"})
+_tl_ids = set()
+for p_ in TRAVELOGUE.get("pages", []):
+    w = f"30 유람록 {p_.get('id')}"
+    _tl_node = None if p_.get("climb") else p_.get("node")  # 산에 올라 쓰는 쪽은 걸어가서 쓰는 쪽과 장소가 같아도 된다
+    if p_.get("id") in _tl_ids or (_tl_node and _tl_node in _tl_ids):
+        E(f"{w}: id 또는 장소 중복")
+    _tl_ids |= {p_.get("id"), _tl_node}
+    ref(p_.get("node", ""), w, {"nodes"})
+    check_scene({"cast": p_.get("cast", []), "lines": p_.get("lines", [])}, w)
+    if len(p_.get("records", [])) != 3:
+        E(f"{w}: 남길 한 줄은 셋이어야 함")
+    if len(p_.get("note", [])) != 2:
+        E(f"{w}: 각색 안내(note) 없음")
+    for k in p_.get("knowledge_xp", {}):
+        if k not in KNOW:
+            E(f"{w}: 지식 키 {k}")
 bn_ids = set()
 for bn in ROAD.get("banter", []):
     bid = bn.get("id", "")

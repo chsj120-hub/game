@@ -121,6 +121,7 @@ var visited_trade_hubs: Dictionary = {} ## Phase V 직접 방문해 상권을 �
 var board_commissions: Array = []       ## 게시판 반복 의뢰 9종 목록
 var board_refresh_day: int = 0          ## 게시판 반복 의뢰 마지막 갱신일
 var dialogue_queue: Array = []          ## 재생 대기 대화 [{dialogue, cb}] (저장하지 않음)
+var reveal_queue: Array = []            ## 발견·유람록 창 대기열 (저장하지 않음, RevealFlow 가 한가할 때 하나씩 연다)
 var credits_due: String = ""            ## 대화가 끝나면 틀 엔딩 크레딧: "" | ending | true (저장하지 않음, Main 이 보고 튼다)
 var rng := RandomNumberGenerator.new()
 
@@ -187,6 +188,8 @@ func item_display_name(id: String) -> String:
 func _reset_transient() -> void:
 	field_pos = Vector2.INF
 	dialogue_queue = []
+	reveal_queue = []
+	RevealFlow.reset()
 	credits_due = ""
 	_memo = {}
 	DataDB.clear_runtime_links()
@@ -693,6 +696,7 @@ func discover(node_id: String) -> void:
 		return
 	discovered[node_id] = true
 	note("숨은 장소 발견: %s" % DataDB.display_name(node_id))
+	TravelogueSystem.queue_discovery(node_id)
 	stats_changed.emit()
 
 

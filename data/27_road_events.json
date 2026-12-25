@@ -371,7 +371,7 @@
         "choices": [
           {
             "id": "trade_salt",
-            "text": "10냥을 내고 천일 소금 2개를 구한다",
+            "text": "10냥을 내고 소금 두 되를 산다",
             "req": {
               "money": 10
             },
@@ -384,7 +384,7 @@
                 "sang": 8
               }
             },
-            "result": "포구 어부: 햇볕에 잘 말린 소금이오!"
+            "result": "포구 어부: 가마에 오래 고아 낸 소금이오!"
           },
           {
             "id": "chat_tide",
@@ -519,7 +519,7 @@
         "lines": [
           {
             "who": "npc:granny:제주 할망",
-            "text": "아이고, 먼 육지에서 온 나그네양? 한라산 바람 쐬면 목 마르주, 이거라도 들고 가우다!"
+            "text": "아이고, 먼 육지에서 온 나그네우꽈? 이 바람을 맞고 걸으면 금방 배가 꺼지우다. 이거라도 들고 가시오."
           }
         ],
         "choices": [
@@ -536,7 +536,7 @@
               },
               "reputation": 8
             },
-            "result": "제주 할망: 고맙긴 뭘, 조심해서 다닙써!"
+            "result": "제주 할망: 고맙긴 뭘. 조심해서 다니시오!"
           },
           {
             "id": "give_coin",
@@ -551,7 +551,7 @@
               },
               "reputation": 15
             },
-            "result": "제주 할망: 허허, 마음씨가 참 곱구만. 하나 더 챙겨 가우다!"
+            "result": "제주 할망: 마음씨가 참 곱수다. 하나 더 챙겨 가시오!"
           }
         ]
       }
@@ -2539,7 +2539,7 @@
         "lines": [
           {
             "who": "npc:farmer:밭주인",
-            "text": "돌담 틈에 감귤 바구니가 꽉 끼었수다. 억지로 빼면 귤이 다 터질 텐데 좀 봐 주시겠수과?",
+            "text": "돌담 틈에 감귤 바구니가 꽉 끼었수다. 억지로 빼면 귤이 다 터질 텐데 좀 봐 주겠소?",
             "emotion": "serious"
           }
         ],
@@ -5606,6 +5606,2876 @@
     }
   ],
   "choice_scenes": [
+  {
+   "id": "rival_songsang",
+   "title": "길 위의 일 · 송상 행수",
+   "kind": "road",
+   "regions": [
+    "MAP_01",
+    "MAP_02",
+    "MAP_11",
+    "MAP_12"
+   ],
+   "once": true,
+   "node_types": [],
+   "terrains": [
+    "road",
+    "trail"
+   ],
+   "rank_min": 2,
+   "rank_max": 10,
+   "cooldown_days": 30,
+   "enabled": true,
+   "req": {
+    "flag": [
+     "homestead_open"
+    ]
+   },
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:songsang:송상 행수 임씨"
+    ],
+    "key": "rival_songsang",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "짐을 가득 실은 말 다섯 마리가 길을 비켜섰다. 맨 앞 사람이 갓을 고쳐 쓰고 다가왔다.",
+      "emotion": "neutral"
+     },
+     {
+      "who": "npc:songsang:송상 행수 임씨",
+      "role_type": "npc",
+      "text": "이 길에서 자주 듣는 이름이 있어 누군가 했더니, 바로 그대구려. 나는 개성에서 온 임가요.",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "nod"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "송상이시군요. 저도 가는 장마다 그 이름을 먼저 들었어요.",
+      "emotion": "neutral",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "송상이시군요. 제가 가는 장마다 늘 한발 먼저 다녀가셨더군요.",
+       "eosa": "송상이시군요. 장부를 두 벌로 적어 서로 맞춰 본다는 이야기를 들었습니다.",
+       "dosa": "송상이시군요! 저보다 걸음 빠른 분들은 처음 봤어요."
+      }
+     },
+     {
+      "who": "npc:songsang:송상 행수 임씨",
+      "role_type": "npc",
+      "text": "마침 잘 만났소. 이 짐이 오늘 장에서 얼마에 팔릴지 서로 맞혀 보겠소? 아니면 듣고 온 소식이나 나눕시다.",
+      "emotion": "humorous",
+      "reaction": {
+       "anim": "strike_pose"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "bet",
+      "text": "장터 값을 맞혀 보자고 한다",
+      "effects": {
+       "reputation": 40,
+       "knowledge_xp": {
+        "sang": 18
+       },
+       "flag": "rival_songsang_met"
+      },
+      "note": "송상 행수와 값을 겨루어 이겼다.",
+      "req": {
+       "knowledge": {
+        "sang": 2
+       }
+      }
+     },
+     {
+      "id": "news",
+      "text": "듣고 온 장터 소식을 나눈다",
+      "effects": {
+       "knowledge_xp": {
+        "sang": 10,
+        "sa": 6
+       },
+       "flag": "rival_songsang_met"
+      },
+      "note": "송상 행수와 장터 소식을 나누었다."
+     },
+     {
+      "id": "help",
+      "text": "기운 말 짐을 함께 고쳐 싣는다",
+      "effects": {
+       "bond": {
+        "party": 2
+       },
+       "value": {
+        "jabi": 1
+       },
+       "flag": [
+        "rival_songsang_met",
+        "rival_songsang_helped"
+       ]
+      },
+      "note": "송상의 짐을 함께 고쳐 실어 주었다."
+     }
+    ],
+    "result_lines": {
+     "bet": [
+      {
+       "who": "npc:songsang:송상 행수 임씨",
+       "role_type": "npc",
+       "text": "석 냥 차이라니. 내가 졌소. 다음 장에서는 이렇게 쉽게 져 주지 않을 거요.",
+       "emotion": "surprised",
+       "reaction": {
+        "anim": "sigh"
+       }
+      }
+     ],
+     "news": [
+      {
+       "who": "npc:songsang:송상 행수 임씨",
+       "role_type": "npc",
+       "text": "좋은 소식은 나누어도 줄지 않는다오. 다음에 만나면 내가 먼저 풀어 놓겠소.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "help": [
+      {
+       "who": "npc:songsang:송상 행수 임씨",
+       "role_type": "npc",
+       "text": "겨루는 사이에 짐을 받쳐 주다니. 송상은 받은 것을 꼭 장부에 적어 둔다오.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rival_songsang_2",
+   "title": "길 위의 일 · 다시 만난 송상",
+   "kind": "road",
+   "regions": [
+    "MAP_01",
+    "MAP_02",
+    "MAP_11",
+    "MAP_12"
+   ],
+   "once": true,
+   "node_types": [],
+   "terrains": [
+    "road",
+    "trail"
+   ],
+   "rank_min": 2,
+   "rank_max": 10,
+   "cooldown_days": 30,
+   "enabled": true,
+   "after": {
+    "scene": "rival_songsang",
+    "days": 10
+   },
+   "req": {
+    "flag": [
+     "homestead_open",
+     "rival_songsang_helped"
+    ]
+   },
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:songsang:송상 행수 임씨"
+    ],
+    "key": "rival_songsang_2",
+    "lines": [
+     {
+      "who": "npc:songsang:송상 행수 임씨",
+      "role_type": "npc",
+      "text": "또 만났구려. 장부를 펴 보니 그대에게 갚을 것이 한 줄 남아 있었소.",
+      "emotion": "humorous",
+      "reaction": {
+       "anim": "nod"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "짐 한번 받친 일을 정말 적어 두셨어요?",
+      "emotion": "surprised",
+      "reaction": {
+       "anim": "gasp"
+      },
+      "hero_variants": {
+       "merchant": "그 짐 이야기를 정말 장부에 적으셨어요? 저도 배워야겠네요.",
+       "eosa": "그 일을 정말 적어 두셨습니까. 관아 장부도 이랬으면 좋겠습니다.",
+       "dosa": "그걸 정말 적으셨어요? 저는 어제 먹은 밥도 잊는데요."
+      }
+     },
+     {
+      "who": "npc:songsang:송상 행수 임씨",
+      "role_type": "npc",
+      "text": "작은 빚을 잊는 사람은 큰 빚도 잊는 법이오. 돈으로 받겠소, 아니면 장사하는 법을 하나 듣겠소?",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "nod"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "coin",
+      "text": "노자를 받는다",
+      "effects": {
+       "flag": "path_songsang",
+       "money": 60
+      },
+      "note": "송상 행수에게 노자를 받았다."
+     },
+     {
+      "id": "learn",
+      "text": "장부 적는 법을 배운다",
+      "effects": {
+       "flag": "path_songsang",
+       "knowledge_xp": {
+        "sang": 30
+       }
+      },
+      "note": "송상의 장부 적는 법을 배웠다."
+     }
+    ],
+    "result_lines": {
+     "coin": [
+      {
+       "who": "npc:songsang:송상 행수 임씨",
+       "role_type": "npc",
+       "text": "이걸로 한 줄 지웠소. 이제 다시 마음 편히 겨루어 봅시다.",
+       "emotion": "humorous",
+       "reaction": {
+        "anim": "strike_pose"
+       }
+      }
+     ],
+     "learn": [
+      {
+       "who": "npc:songsang:송상 행수 임씨",
+       "role_type": "npc",
+       "text": "준 사람과 받은 사람을 나란히 적으시오. 두 쪽이 맞지 않으면 어딘가 거짓이 있는 거요.",
+       "emotion": "serious",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rival_mansang",
+   "title": "길 위의 일 · 만상 행수",
+   "kind": "road",
+   "regions": [
+    "MAP_13",
+    "MAP_14"
+   ],
+   "once": true,
+   "node_types": [],
+   "terrains": [
+    "road",
+    "trail"
+   ],
+   "rank_min": 2,
+   "rank_max": 10,
+   "cooldown_days": 30,
+   "enabled": true,
+   "req": {
+    "flag": [
+     "homestead_open"
+    ]
+   },
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:pyeongan_merchant:만상 행수 최씨"
+    ],
+    "key": "rival_mansang",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "털모자를 쓴 상인들이 길가에서 인삼 짐을 풀어 말리고 있었다.",
+      "emotion": "neutral"
+     },
+     {
+      "who": "npc:pyeongan_merchant:만상 행수 최씨",
+      "role_type": "npc",
+      "text": "거기 길손, 국경 쪽에서 오는 길이오? 압록강 나루가 열렸는지 모르겠소.",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "shake_head"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "무슨 일이 있나요? 짐이 꽤 많아 보여요.",
+      "emotion": "neutral",
+      "hero_variants": {
+       "merchant": "인삼은 습기를 먹으면 값이 반으로 떨어지지요. 급하시겠어요.",
+       "eosa": "나라의 허락을 받은 짐이라면 숨길 것이 없을 텐데, 무엇이 걱정입니까?",
+       "dosa": "인삼 냄새가 여기까지 나요. 무슨 일이 있나요?"
+      }
+     },
+     {
+      "who": "npc:pyeongan_merchant:만상 행수 최씨",
+      "role_type": "npc",
+      "text": "비를 맞은 짐이 있소. 오늘 안에 말려야 하는데 손도 모자라고, 어느 것부터 볼지도 막막하구려.",
+      "emotion": "sad",
+      "reaction": {
+       "anim": "sigh"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "sort",
+      "text": "젖은 인삼을 골라내는 법을 알려 준다",
+      "effects": {
+       "reputation": 45,
+       "knowledge_xp": {
+        "nong": 12
+       },
+       "flag": "rival_mansang_helped"
+      },
+      "note": "젖은 인삼을 골라내어 만상의 짐을 살렸다.",
+      "req": {
+       "knowledge": {
+        "nong": 2
+       }
+      }
+     },
+     {
+      "id": "dry",
+      "text": "해가 질 때까지 함께 말린다",
+      "effects": {
+       "money": 35,
+       "bond": {
+        "party": 1
+       },
+       "flag": "rival_mansang_helped"
+      },
+      "note": "만상 사람들과 함께 인삼을 말렸다."
+     },
+     {
+      "id": "go",
+      "text": "나루 소식만 전하고 간다",
+      "effects": {
+       "knowledge_xp": {
+        "sa": 8
+       }
+      },
+      "note": "만상에게 나루 소식을 전해 주었다."
+     }
+    ],
+    "result_lines": {
+     "sort": [
+      {
+       "who": "npc:pyeongan_merchant:만상 행수 최씨",
+       "role_type": "npc",
+       "text": "무른 것부터 빼라니, 그 말이 맞았소. 그대 같은 이와 겨루려니 마음이 바빠지는구려.",
+       "emotion": "surprised",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "dry": [
+      {
+       "who": "npc:pyeongan_merchant:만상 행수 최씨",
+       "role_type": "npc",
+       "text": "품삯이오. 넣어 두시오. 만상은 남의 하루를 거저 쓰지 않소.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "go": [
+      {
+       "who": "npc:pyeongan_merchant:만상 행수 최씨",
+       "role_type": "npc",
+       "text": "나루가 열렸다니 한시름 놓았소. 조심해서 가시오.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rival_naesang",
+   "title": "길 위의 일 · 내상 행수",
+   "kind": "road",
+   "regions": [
+    "MAP_09",
+    "MAP_10"
+   ],
+   "once": true,
+   "node_types": [],
+   "terrains": [
+    "road",
+    "trail"
+   ],
+   "rank_min": 2,
+   "rank_max": 10,
+   "cooldown_days": 30,
+   "enabled": true,
+   "req": {
+    "flag": [
+     "homestead_open"
+    ]
+   },
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:merchant:내상 행수 박씨"
+    ],
+    "key": "rival_naesang",
+    "lines": [
+     {
+      "who": "npc:merchant:내상 행수 박씨",
+      "role_type": "npc",
+      "text": "그 고을 일을 맡으려던 참이었는데, 벌써 다녀가셨다지요? 한발 늦었습니다.",
+      "emotion": "humorous",
+      "reaction": {
+       "anim": "sigh"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "내상 분들도 그 일을 보고 계셨군요.",
+      "emotion": "surprised",
+      "hero_variants": {
+       "merchant": "내상도 그 일을 노리셨군요. 이번에는 제가 빨랐네요.",
+       "eosa": "내상도 그 일을 보고 있었군요. 고을에는 손이 많을수록 좋습니다.",
+       "dosa": "내상도 보고 계셨어요? 먼저 간 사람이 임자지요!"
+      }
+     },
+     {
+      "who": "npc:merchant:내상 행수 박씨",
+      "role_type": "npc",
+      "text": "서로 같은 곳으로 달려가면 다른 고을은 비게 됩니다. 이번 장에는 나누어 맡으면 어떨까요?",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "nod"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "share",
+      "text": "고을을 나누어 맡는다",
+      "effects": {
+       "reputation": 35,
+       "money": 25,
+       "value": {
+        "uiri": 1
+       },
+       "flag": "rival_naesang_met"
+      },
+      "note": "내상과 고을을 나누어 맡기로 했다."
+     },
+     {
+      "id": "race",
+      "text": "이번에도 먼저 가겠다고 한다",
+      "effects": {
+       "knowledge_xp": {
+        "sang": 14
+       },
+       "flag": "rival_naesang_met"
+      },
+      "note": "내상 행수와 다음 장을 두고 겨루기로 했다."
+     }
+    ],
+    "result_lines": {
+     "share": [
+      {
+       "who": "npc:merchant:내상 행수 박씨",
+       "role_type": "npc",
+       "text": "좋습니다. 바닷가는 우리가 보고, 산골은 그쪽에 맡기겠습니다.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "race": [
+      {
+       "who": "npc:merchant:내상 행수 박씨",
+       "role_type": "npc",
+       "text": "하하, 그래야 저도 신발 끈을 다시 묶지요. 다음 장에서 봅시다.",
+       "emotion": "humorous",
+       "reaction": {
+        "anim": "strike_pose"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rival_eosa",
+   "title": "주막에서 · 허름한 나그네",
+   "kind": "node_enter",
+   "regions": [
+    "*"
+   ],
+   "once": true,
+   "node_types": [
+    "city",
+    "town",
+    "station"
+   ],
+   "terrains": [],
+   "rank_min": 2,
+   "rank_max": 10,
+   "cooldown_days": 30,
+   "enabled": true,
+   "req": {
+    "flag": [
+     "homestead_open"
+    ]
+   },
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:official:암행어사 윤씨"
+    ],
+    "key": "rival_eosa",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "주막 구석에서 낡은 옷을 입은 나그네가 국밥은 식는 줄도 모르고 무언가를 적고 있었다.",
+      "emotion": "neutral"
+     },
+     {
+      "who": "npc:official:암행어사 윤씨",
+      "role_type": "npc",
+      "text": "쉿. 앉으시오. 이 고을 창고 이야기를 듣고 있소. 나도 나라의 일을 보는 사람이오.",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "nod"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "저도 창고 앞에서 이상한 것을 보았어요.",
+      "emotion": "surprised",
+      "reaction": {
+       "anim": "gasp"
+      },
+      "hero_variants": {
+       "merchant": "창고 이야기라면 저도 들은 것이 있어요. 나간 쌀과 들어온 쌀이 달라요.",
+       "eosa": "같은 길을 걷는 분이셨군요. 저도 그 창고를 살피던 참입니다.",
+       "dosa": "창고라면 저도 봤어요. 자물쇠는 새것인데 문은 텅 빈 소리가 나던걸요."
+      }
+     },
+     {
+      "who": "npc:official:암행어사 윤씨",
+      "role_type": "npc",
+      "text": "먼저 밝히는 사람이 공을 세우겠지. 하지만 급한 것은 공이 아니라 굶는 사람들이오. 어찌하겠소?",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "sigh"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "tell",
+      "text": "본 것을 모두 알려 준다",
+      "effects": {
+       "reputation": 50,
+       "value": {
+        "uiri": 1
+       }
+      },
+      "note": "본 것을 모두 알려 주어 창고 일이 빨리 풀렸다."
+     },
+     {
+      "id": "split",
+      "text": "한 사람은 창고, 한 사람은 장부를 맡자고 한다",
+      "effects": {
+       "reputation": 35,
+       "knowledge_xp": {
+        "sa": 15
+       }
+      },
+      "note": "다른 어사와 일을 나누어 창고를 살폈다.",
+      "req": {
+       "knowledge": {
+        "sa": 2
+       }
+      }
+     },
+     {
+      "id": "meal",
+      "text": "식은 국밥부터 데워 준다",
+      "effects": {
+       "money": -3,
+       "knowledge_xp": {
+        "sa": 8
+       },
+       "value": {
+        "jabi": 1
+       }
+      },
+      "note": "국밥을 데워 주고 나그네의 이야기를 들었다.",
+      "req": {
+       "money": 3
+      }
+     }
+    ],
+    "result_lines": {
+     "tell": [
+      {
+       "who": "npc:official:암행어사 윤씨",
+       "role_type": "npc",
+       "text": "고맙소. 보고서에 그대 이름은 적지 못하지만, 이 고을 밥상이 달라질 거요.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "split": [
+      {
+       "who": "npc:official:암행어사 윤씨",
+       "role_type": "npc",
+       "text": "둘이 나누니 사흘 걸릴 일이 하루에 끝났소. 다음에도 이렇게 겨룹시다.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "meal": [
+      {
+       "who": "npc:official:암행어사 윤씨",
+       "role_type": "npc",
+       "text": "따뜻하구려. 남의 끼니를 챙기러 다니면서 내 끼니를 잊었소.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "sigh"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rival_hunter",
+   "title": "산길에서 · 산포수 패",
+   "kind": "road",
+   "regions": [
+    "*"
+   ],
+   "once": true,
+   "node_types": [],
+   "terrains": [
+    "mountain",
+    "trail"
+   ],
+   "rank_min": 2,
+   "rank_max": 10,
+   "cooldown_days": 30,
+   "enabled": true,
+   "req": {
+    "flag": [
+     "homestead_open"
+    ]
+   },
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:hamgyeong_hunter:산포수 두령 덕쇠"
+    ],
+    "key": "rival_hunter",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "바위 뒤에서 휘파람 소리가 세 번 났다. 활과 창을 든 사람들이 하나둘 모습을 드러냈다.",
+      "emotion": "neutral"
+     },
+     {
+      "who": "npc:hamgyeong_hunter:산포수 두령 덕쇠",
+      "role_type": "npc",
+      "text": "놀라지 마시오. 짐승인 줄 알았소. 요즘 산일마다 먼저 다녀간 사람이 있다더니 그쪽이구먼.",
+      "emotion": "humorous",
+      "reaction": {
+       "anim": "nod"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "저도 발자국을 여러 번 보았어요. 늘 바람을 등지지 않으시더군요.",
+      "emotion": "neutral",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "덕분에 가죽 값이 내렸다고 장터 사람들이 투덜대던데요?",
+       "eosa": "산길이 조용해진 데에는 그쪽 공도 큽니다.",
+       "dosa": "발자국만 보고 곰인 줄 알았잖아요!"
+      }
+     },
+     {
+      "who": "npc:hamgyeong_hunter:산포수 두령 덕쇠",
+      "role_type": "npc",
+      "text": "새끼 밴 짐승이 이 골짜기에 들었소. 우리는 돌아갈 참인데, 그쪽은 어쩌겠소?",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "shake_head"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "leave",
+      "text": "함께 골짜기를 비켜 간다",
+      "effects": {
+       "flag": "path_hunter",
+       "reputation": 40,
+       "value": {
+        "jabi": 1
+       }
+      },
+      "note": "새끼 밴 짐승을 두고 골짜기를 비켜 갔다."
+     },
+     {
+      "id": "track",
+      "text": "발자국 읽는 법을 배운다",
+      "effects": {
+       "knowledge_xp": {
+        "nong": 16,
+        "sa": 6
+       }
+      },
+      "note": "산포수에게 발자국 읽는 법을 배웠다."
+     }
+    ],
+    "result_lines": {
+     "leave": [
+      {
+       "who": "npc:hamgyeong_hunter:산포수 두령 덕쇠",
+       "role_type": "npc",
+       "text": "그 마음이면 산이 다음에도 길을 내줄 거요.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "track": [
+      {
+       "who": "npc:hamgyeong_hunter:산포수 두령 덕쇠",
+       "role_type": "npc",
+       "text": "앞발이 깊으면 내려가는 놈, 뒷발이 깊으면 오르는 놈이오. 이제 그쪽도 반은 포수요.",
+       "emotion": "humorous",
+       "reaction": {
+        "anim": "strike_pose"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rival_troupe",
+   "title": "장터에서 · 사당패",
+   "kind": "node_enter",
+   "regions": [
+    "*"
+   ],
+   "once": true,
+   "node_types": [
+    "city",
+    "town"
+   ],
+   "terrains": [],
+   "rank_min": 2,
+   "rank_max": 10,
+   "cooldown_days": 30,
+   "enabled": true,
+   "req": {
+    "flag": [
+     "homestead_open"
+    ]
+   },
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:namsadang:사당패 꼭두쇠 바우"
+    ],
+    "key": "rival_troupe",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "장터 한가운데에 멍석이 깔리고 꽹과리 소리가 울렸다. 구경꾼들이 벌써 담을 이루었다.",
+      "emotion": "neutral"
+     },
+     {
+      "who": "npc:namsadang:사당패 꼭두쇠 바우",
+      "role_type": "npc",
+      "text": "어이쿠, 이 고을에서 인기 있다는 길손이 오셨네! 오늘 구경꾼을 반으로 나눕시다.",
+      "emotion": "humorous",
+      "reaction": {
+       "anim": "strike_pose"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "제가 무슨 재주가 있다고요.",
+      "emotion": "surprised",
+      "reaction": {
+       "anim": "shake_head"
+      },
+      "hero_variants": {
+       "merchant": "구경꾼은 양보할게요. 대신 엿장수 자리는 제가 볼게요.",
+       "eosa": "나는 재주가 없습니다. 멍석 끝에서 손뼉이나 치겠습니다.",
+       "dosa": "피리라면 한 곡조 할 수 있지요! 멍석 좀 비켜 봐요."
+      }
+     },
+     {
+      "who": "npc:namsadang:사당패 꼭두쇠 바우",
+      "role_type": "npc",
+      "text": "재주가 없으면 어떻소. 흥이 있으면 되지! 같이 놀겠소, 아니면 구경하겠소?",
+      "emotion": "humorous",
+      "reaction": {
+       "anim": "nod"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "play",
+      "text": "멍석에 올라 함께 논다",
+      "effects": {
+       "reputation": 40,
+       "money": 20,
+       "bond": {
+        "party": 1
+       }
+      },
+      "note": "사당패와 한바탕 놀아 장터가 떠들썩했다."
+     },
+     {
+      "id": "clap",
+      "text": "맨 앞에서 손뼉을 친다",
+      "effects": {
+       "bond": {
+        "party": 2
+       },
+       "knowledge_xp": {
+        "sa": 6
+       }
+      },
+      "note": "손뼉을 치며 고단함을 잊었다."
+     }
+    ],
+    "result_lines": {
+     "play": [
+      {
+       "who": "npc:namsadang:사당패 꼭두쇠 바우",
+       "role_type": "npc",
+       "text": "이거 큰일 났네. 다음 장에는 우리가 구경꾼이 되겠구려!",
+       "emotion": "humorous",
+       "reaction": {
+        "anim": "gasp"
+       }
+      }
+     ],
+     "clap": [
+      {
+       "who": "npc:namsadang:사당패 꼭두쇠 바우",
+       "role_type": "npc",
+       "text": "앞줄 손뼉이 좋으면 줄 타는 아이도 겁을 안 낸다오. 고맙소!",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rival_invite",
+   "title": "길 위의 일 · 함께 가자는 사람들",
+   "kind": "road",
+   "regions": [
+    "*"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [
+    "road",
+    "trail"
+   ],
+   "rank_min": 2,
+   "rank_max": 10,
+   "cooldown_days": 40,
+   "enabled": true,
+   "req": {
+    "turf": 60,
+    "flag": [
+     "homestead_open"
+    ]
+   },
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:merchant:객주 행수 한씨"
+    ],
+    "key": "rival_invite",
+    "lines": [
+     {
+      "who": "npc:merchant:객주 행수 한씨",
+      "role_type": "npc",
+      "text": "이 고장 사람들은 이제 일이 생기면 그대부터 찾습니다. 겨루어 봐야 우리만 숨이 찹니다.",
+      "emotion": "humorous",
+      "reaction": {
+       "anim": "sigh"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "저 혼자 한 일이 아니에요. 다들 도와주셨지요.",
+      "emotion": "warm",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "장사는 혼자 못 하지요. 다들 도와주신 덕이에요.",
+       "eosa": "혼자 한 일이 아닙니다. 고을 사람들이 먼저 움직여 주었습니다.",
+       "dosa": "저 혼자 했으면 벌써 도망갔을걸요."
+      }
+     },
+     {
+      "who": "npc:merchant:객주 행수 한씨",
+      "role_type": "npc",
+      "text": "그래서 드리는 말씀인데, 이번 짐은 함께 나르면 어떻겠습니까? 이문도 반씩 나누지요.",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "nod"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "join",
+      "text": "함께 나르고 이문을 나눈다",
+      "effects": {
+       "money": 70,
+       "bond": {
+        "party": 1
+       }
+      },
+      "note": "객주들과 짐을 함께 날라 이문을 나누었다."
+     },
+     {
+      "id": "give",
+      "text": "내 몫은 고을 창고에 넣어 달라고 한다",
+      "effects": {
+       "reputation": 60,
+       "value": {
+        "uiri": 1
+       }
+      },
+      "note": "내 몫을 고을 창고에 넣어 달라고 했다."
+     }
+    ],
+    "result_lines": {
+     "join": [
+      {
+       "who": "npc:merchant:객주 행수 한씨",
+       "role_type": "npc",
+       "text": "셈이 딱 맞습니다. 다음 장에도 기다리겠습니다.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "give": [
+      {
+       "who": "npc:merchant:객주 행수 한씨",
+       "role_type": "npc",
+       "text": "그러니 사람들이 그대부터 찾는 겁니다. 제가 꼭 전하겠습니다.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sea_jeju_dolphins",
+   "title": "바다에서 · 뱃머리의 돌고래",
+   "kind": "sea",
+   "regions": [
+    "MAP_17"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 1,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:fisher:사공 고씨"
+    ],
+    "key": "sea_jeju_dolphins",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "뱃머리 앞에서 물이 갈라지더니 매끈한 등이 하나둘 솟았다. 돌고래 떼였다.",
+      "emotion": "surprised",
+      "reaction": {
+       "sfx": "se_water_wave"
+      }
+     },
+     {
+      "who": "npc:fisher:사공 고씨",
+      "role_type": "npc",
+      "text": "곰새기우다. 저것들이 배를 따라오면 그날 물길은 순하다고들 하우다.",
+      "emotion": "warm",
+      "reaction": {
+       "anim": "nod"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "우리를 구경하는 것 같은데요.",
+      "emotion": "warm",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "돈도 안 받고 길잡이를 해 주네요.",
+       "eosa": "먼 길에 이런 배웅을 다 받는군요.",
+       "dosa": "날 알아보나 봐요. 눈이 마주쳤거든요."
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "watch",
+      "text": "노를 멈추고 가만히 지켜본다",
+      "effects": {
+       "knowledge_xp": {
+        "nong": 10
+       }
+      },
+      "note": "돌고래가 배 둘레를 한 바퀴 돌고 떠났다."
+     },
+     {
+      "id": "ask",
+      "text": "사공에게 물때와 돌고래 이야기를 묻는다",
+      "effects": {
+       "knowledge_xp": {
+        "sa": 10
+       }
+      },
+      "note": "돌고래가 드는 물목을 배웠다."
+     }
+    ],
+    "result_lines": {
+     "watch": [
+      {
+       "who": "narration",
+       "role_type": "narration",
+       "text": "새끼 한 마리가 어미 옆에서 서툴게 뛰어올랐다. 배 안의 사람들이 한꺼번에 웃었다.",
+       "emotion": "warm"
+      }
+     ],
+     "ask": [
+      {
+       "who": "npc:fisher:사공 고씨",
+       "role_type": "npc",
+       "text": "고기 떼 드는 자리를 저것들이 먼저 압니다. 우리는 그 뒤만 따라가면 되우다.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sea_jeju_tangerine",
+   "title": "바다에서 · 기울어진 귤 상자",
+   "kind": "sea",
+   "regions": [
+    "MAP_17"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 1,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:porter:짐꾼 양씨"
+    ],
+    "key": "sea_jeju_tangerine",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "큰 물결 하나에 배가 기울었다. 임금께 올릴 귤 상자가 밧줄을 풀고 뱃전으로 미끄러졌다.",
+      "emotion": "surprised",
+      "reaction": {
+       "sfx": "se_water_wave"
+      }
+     },
+     {
+      "who": "npc:porter:짐꾼 양씨",
+      "role_type": "npc",
+      "text": "저 귤은 낱개까지 세어 장부에 올린 거우다. 하나라도 비면 마을이 물어내야 하는데!",
+      "emotion": "sad",
+      "reaction": {
+       "anim": "gasp"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "상자부터 붙잡읍시다.",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "한 개까지 센다면 떨어진 것도 다시 세면 됩니다. 붙잡아요!",
+       "eosa": "백성이 귤 한 알에 떨어서야 되겠소. 어서 붙잡읍시다.",
+       "dosa": "바람아, 이쪽 말고 저쪽으로! …안 듣네. 몸으로 막을게요!"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "rope",
+      "text": "밧줄을 다시 걸어 상자를 묶는다",
+      "effects": {
+       "knowledge_xp": {
+        "gong": 10
+       },
+       "reputation": 8
+      },
+      "note": "상자가 제자리에 묶였다."
+     },
+     {
+      "id": "count",
+      "text": "쏟아진 귤을 함께 주워 장부와 맞춘다",
+      "effects": {
+       "knowledge_xp": {
+        "sang": 10
+       },
+       "reputation": 8
+      },
+      "note": "귤 수가 장부와 꼭 맞았다."
+     }
+    ],
+    "result_lines": {
+     "rope": [
+      {
+       "who": "npc:porter:짐꾼 양씨",
+       "role_type": "npc",
+       "text": "매듭이 야무지우다. 이제 물결이 쳐도 끄떡없겠수다.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "count": [
+      {
+       "who": "npc:porter:짐꾼 양씨",
+       "role_type": "npc",
+       "text": "아흔여덟, 아흔아홉, 백! 다 맞수다. 이제야 숨이 쉬어지우다.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "sigh"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sea_jeju_taewak",
+   "title": "바다에서 · 떠내려온 태왁",
+   "kind": "sea",
+   "regions": [
+    "MAP_17"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 1,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:haenyeo:해녀 옥련"
+    ],
+    "key": "sea_jeju_taewak",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "물 위에 둥근 박 하나가 떠내려왔다. 해녀가 물질할 때 가슴에 안고 쉬는 태왁이었다.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_water_wave"
+      }
+     },
+     {
+      "who": "npc:haenyeo:해녀 옥련",
+      "role_type": "npc",
+      "text": "거기 배! 그거 내 거우다. 물살에 끈이 풀렸수다!",
+      "emotion": "serious"
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "지금 건져 드릴게요!",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "남의 장사 밑천이 떠내려가는데 그냥 갈 수 없지요.",
+       "eosa": "숨 고를 곳이 없으면 큰일이오. 어서 건집시다.",
+       "dosa": "박이 도망을 다 치네. 거기 서!"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "hook",
+      "text": "갈고리 장대로 태왁을 끌어당긴다",
+      "effects": {
+       "knowledge_xp": {
+        "nong": 10
+       },
+       "reputation": 8
+      },
+      "note": "태왁을 주인에게 돌려주었다."
+     },
+     {
+      "id": "mend",
+      "text": "건져서 끊어진 끈까지 새로 매어 준다",
+      "req": {
+       "items": {
+        "mat_hemp": 1
+       }
+      },
+      "effects": {
+       "knowledge_xp": {
+        "gong": 14
+       },
+       "take": {
+        "mat_hemp": 1
+       },
+       "reputation": 14,
+       "give": {
+        "sp_jeju_miyeok": 1
+       }
+      },
+      "note": "삼베 끈으로 태왁을 고쳐 주었다."
+     }
+    ],
+    "result_lines": {
+     "hook": [
+      {
+       "who": "npc:haenyeo:해녀 옥련",
+       "role_type": "npc",
+       "text": "고맙수다. 이거 없으면 물 위에서 쉴 데가 없수다.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "mend": [
+      {
+       "who": "npc:haenyeo:해녀 옥련",
+       "role_type": "npc",
+       "text": "끈이 전보다 더 튼튼하우다. 이거면 올겨울도 나겠수다. 미역이라도 가져가시오.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sea_jeju_wind",
+   "title": "바다에서 · 추자도에서 기다린 바람",
+   "kind": "sea",
+   "regions": [
+    "MAP_17"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 1,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:fisher:도사공 부씨"
+    ],
+    "key": "sea_jeju_wind",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "바람이 뚝 끊겼다. 돛이 축 처지고 배는 추자도 그늘에 닻을 내렸다.",
+      "emotion": "neutral"
+     },
+     {
+      "who": "npc:fisher:도사공 부씨",
+      "role_type": "npc",
+      "text": "여기서는 바람이 주인이우다. 옛날부터 다들 이 섬에서 바람을 기다렸수다.",
+      "emotion": "neutral",
+      "reaction": {
+       "anim": "sigh"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "서두른다고 될 일이 아니군요.",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "하루 늦으면 값이 떨어지는데… 바람하고는 흥정이 안 되네요.",
+       "eosa": "급한 마음은 물 위에 내려놓읍시다.",
+       "dosa": "바람 부르는 건 자신 있는데, 여기 바람은 고집이 세네요."
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "rest",
+      "text": "뱃전에 누워 푹 쉰다",
+      "effects": {
+       "knowledge_xp": {
+        "sa": 6
+       }
+      },
+      "note": "물결에 흔들리며 한숨 잤다."
+     },
+     {
+      "id": "fish",
+      "text": "낚싯줄을 빌려 저녁거리를 낚는다",
+      "effects": {
+       "knowledge_xp": {
+        "nong": 10
+       },
+       "give": {
+        "food_jeju_okdom": 1
+       }
+      },
+      "note": "옥돔 한 마리를 낚았다."
+     }
+    ],
+    "result_lines": {
+     "rest": [
+      {
+       "who": "narration",
+       "role_type": "narration",
+       "text": "눈을 뜨니 돛이 다시 배부르게 부풀어 있었다.",
+       "emotion": "warm",
+       "reaction": {
+        "sfx": "se_wind_chime"
+       }
+      }
+     ],
+     "fish": [
+      {
+       "who": "npc:fisher:도사공 부씨",
+       "role_type": "npc",
+       "text": "첫 낚시에 옥돔이라니, 바다가 손님을 알아보는 모양이우다.",
+       "emotion": "humorous",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sea_fog",
+   "title": "바다에서 · 안개 속 징 소리",
+   "kind": "sea",
+   "regions": [
+    "*"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 1,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:fisher:사공 방씨"
+    ],
+    "key": "sea_fog",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "안개가 바다를 덮었다. 뱃머리도 보이지 않는데 어디선가 징 소리가 띄엄띄엄 들렸다.",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_drum_hit"
+      }
+     },
+     {
+      "who": "npc:fisher:사공 방씨",
+      "role_type": "npc",
+      "text": "다른 배가 가까이 있다는 소립니다. 이럴 때 부딪히면 둘 다 끝입니다.",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "shake_head"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "우리도 소리를 내야겠습니다.",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "저쪽도 우리가 무서울 겁니다. 소리로 알려 줍시다.",
+       "eosa": "눈이 막혔으면 귀로 길을 찾읍시다.",
+       "dosa": "안개 걷는 부적은 젖어 버렸고… 두드리는 게 낫겠어요."
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "gong",
+      "text": "징을 쳐서 우리 자리를 알린다",
+      "effects": {
+       "knowledge_xp": {
+        "sa": 10
+       },
+       "reputation": 6
+      },
+      "note": "두 배가 소리를 주고받으며 비켜 갔다."
+     },
+     {
+      "id": "sound",
+      "text": "추를 내려 물 깊이를 재며 간다",
+      "effects": {
+       "knowledge_xp": {
+        "gong": 12
+       }
+      },
+      "note": "물 깊이로 뱃길을 찾아 안개를 벗어났다."
+     }
+    ],
+    "result_lines": {
+     "gong": [
+      {
+       "who": "narration",
+       "role_type": "narration",
+       "text": "세 번 치면 세 번 돌아왔다. 커다란 그림자가 옆을 스치더니 고맙다는 외침이 들렸다.",
+       "emotion": "warm",
+       "reaction": {
+        "sfx": "se_drum_hit"
+       }
+      }
+     ],
+     "sound": [
+      {
+       "who": "npc:fisher:사공 방씨",
+       "role_type": "npc",
+       "text": "깊이를 재며 가는 게 가장 느리고 가장 틀림없지요. 뱃일을 아시는군요.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sea_drifter",
+   "title": "바다에서 · 부러진 돛대",
+   "kind": "sea",
+   "regions": [
+    "*"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 1,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:fisher:떠내려온 어부"
+    ],
+    "key": "sea_drifter",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "돛대가 부러진 작은 배가 물결에 떠 있었다. 안에서 누군가 옷을 벗어 흔들었다.",
+      "emotion": "surprised",
+      "reaction": {
+       "sfx": "se_water_wave"
+      }
+     },
+     {
+      "who": "npc:fisher:떠내려온 어부",
+      "role_type": "npc",
+      "text": "사흘을 떠다녔습니다. 물 한 모금만 주십시오.",
+      "emotion": "sad",
+      "reaction": {
+       "anim": "sigh"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "어서 이쪽으로 오르세요.",
+      "emotion": "warm",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "값 이야기는 나중에 합시다. 먼저 드세요.",
+       "eosa": "잘 버티셨소. 이제 살았으니 천천히 말하시오.",
+       "dosa": "사흘이나요? 물부터 천천히 마셔요."
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "food",
+      "text": "누룽지를 나눠 주고 배를 끌고 간다",
+      "req": {
+       "items": {
+        "food_nurungji": 1
+       }
+      },
+      "effects": {
+       "take": {
+        "food_nurungji": 1
+       },
+       "reputation": 18,
+       "knowledge_xp": {
+        "nong": 6
+       }
+      },
+      "note": "어부를 살리고 배까지 끌어다 주었다."
+     },
+     {
+      "id": "mast",
+      "text": "부러진 돛대를 덧대어 고쳐 준다",
+      "effects": {
+       "knowledge_xp": {
+        "gong": 14
+       },
+       "reputation": 10
+      },
+      "note": "어부의 배가 다시 돛을 올렸다."
+     },
+     {
+      "id": "tow",
+      "text": "우리 배에 태워 다음 나루까지 간다",
+      "effects": {
+       "reputation": 10
+      },
+      "note": "어부를 나루까지 데려다주었다."
+     }
+    ],
+    "result_lines": {
+     "food": [
+      {
+       "who": "npc:fisher:떠내려온 어부",
+       "role_type": "npc",
+       "text": "누룽지가 이렇게 단 줄 처음 알았습니다. 집에 가면 아이들에게 꼭 말하겠습니다.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "mast": [
+      {
+       "who": "npc:fisher:떠내려온 어부",
+       "role_type": "npc",
+       "text": "부러진 자리가 오히려 더 단단해졌습니다. 고맙습니다, 정말 고맙습니다.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "tow": [
+      {
+       "who": "narration",
+       "role_type": "narration",
+       "text": "나루에 닿자 울면서 달려오는 사람들이 있었다. 사흘 내내 물가를 지킨 식구들이었다.",
+       "emotion": "warm"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sea_market",
+   "title": "바다에서 · 물 위의 장터",
+   "kind": "sea",
+   "regions": [
+    "*"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 1,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:merchant:뱃장수 봉씨"
+    ],
+    "key": "sea_market",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "고기잡이배와 장삿배가 바다 한가운데 다닥다닥 붙어 있었다. 물 위에 장이 선 것이다.",
+      "emotion": "surprised"
+     },
+     {
+      "who": "npc:merchant:뱃장수 봉씨",
+      "role_type": "npc",
+      "text": "뭍에 닿으면 값이 뜁니다. 여기서 사면 바다 값이에요!",
+      "emotion": "humorous",
+      "reaction": {
+       "anim": "nod"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "구경만 해도 재미있네요.",
+      "emotion": "humorous",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "바다 값이라… 그 말은 제가 먼저 하고 싶었는데요.",
+       "eosa": "장이 선다면 저울도 바르겠지요?",
+       "dosa": "흔들리는 데서 돈을 세다니, 재주꾼들이네요."
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "salt",
+      "text": "소금 한 됫박을 바다 값에 산다",
+      "req": {
+       "money": 8
+      },
+      "effects": {
+       "money": -8,
+       "give": {
+        "mat_salt": 2
+       }
+      },
+      "note": "소금을 싸게 샀다."
+     },
+     {
+      "id": "squid",
+      "text": "갓 말린 오징어를 산다",
+      "req": {
+       "money": 10
+      },
+      "effects": {
+       "money": -10,
+       "give": {
+        "food_squid": 2
+       }
+      },
+      "note": "오징어를 싸게 샀다."
+     },
+     {
+      "id": "learn",
+      "text": "값이 어떻게 정해지는지 지켜본다",
+      "effects": {
+       "knowledge_xp": {
+        "sang": 12
+       }
+      },
+      "note": "물 위 장터의 셈법을 배웠다."
+     }
+    ],
+    "result_lines": {
+     "salt": [
+      {
+       "who": "npc:merchant:뱃장수 봉씨",
+       "role_type": "npc",
+       "text": "손님 눈이 매섭습니다. 덤으로 한 줌 더 얹지요.",
+       "emotion": "humorous",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "squid": [
+      {
+       "who": "npc:merchant:뱃장수 봉씨",
+       "role_type": "npc",
+       "text": "볕에 이틀 말린 겁니다. 씹을수록 바다 맛이 나요.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "learn": [
+      {
+       "who": "npc:merchant:뱃장수 봉씨",
+       "role_type": "npc",
+       "text": "고기는 해가 지면 반값입니다. 그러니 다들 해를 보고 부르지요.",
+       "emotion": "neutral",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sea_rope",
+   "title": "바다에서 · 끊어진 돛줄",
+   "kind": "sea",
+   "regions": [
+    "*"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 1,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:fisher:사공 차씨"
+    ],
+    "key": "sea_rope",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "팽팽하던 돛줄이 소리를 내며 끊어졌다. 돛이 미친 듯이 펄럭이고 배가 옆으로 돌았다.",
+      "emotion": "surprised",
+      "reaction": {
+       "sfx": "se_water_wave"
+      }
+     },
+     {
+      "who": "npc:fisher:사공 차씨",
+      "role_type": "npc",
+      "text": "돛을 잡아야 합니다! 이대로면 배가 눕습니다!",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "gasp"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "제가 줄을 잡겠습니다!",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "짐보다 배가 먼저지요. 줄 이리 주세요!",
+       "eosa": "모두 자리에 앉으시오. 줄은 내가 잡겠소!",
+       "dosa": "높은 데는 내가 잘 올라가요. 맡겨요!"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "climb",
+      "text": "돛대에 올라 줄을 다시 건다",
+      "effects": {
+       "knowledge_xp": {
+        "gong": 12
+       },
+       "reputation": 8
+      },
+      "note": "줄을 다시 걸어 돛을 바로 세웠다."
+     },
+     {
+      "id": "lower",
+      "text": "모두 함께 돛을 내린다",
+      "effects": {
+       "knowledge_xp": {
+        "sa": 10
+       },
+       "reputation": 6
+      },
+      "note": "힘을 모아 돛을 내리고 노를 저었다."
+     }
+    ],
+    "result_lines": {
+     "climb": [
+      {
+       "who": "npc:fisher:사공 차씨",
+       "role_type": "npc",
+       "text": "원숭이도 그보다는 느리겠소! 덕분에 살았습니다.",
+       "emotion": "humorous",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "lower": [
+      {
+       "who": "npc:fisher:사공 차씨",
+       "role_type": "npc",
+       "text": "겁먹지 않고 한 박자로 당겨 주셔서 됐습니다. 배는 혼자 모는 게 아니지요.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sea_night",
+   "title": "바다에서 · 불 밝힌 밤바다",
+   "kind": "sea",
+   "regions": [
+    "*"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 1,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:child_boy:뱃아이 돌이"
+    ],
+    "key": "sea_night",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "해가 지자 멀리 불빛이 하나둘 켜졌다. 고기를 부르려고 배마다 횃불을 든 것이었다.",
+      "emotion": "warm",
+      "reaction": {
+       "sfx": "camp_fire"
+      }
+     },
+     {
+      "who": "npc:child_boy:뱃아이 돌이",
+      "role_type": "npc",
+      "text": "저기 세 번째 불이 우리 아버지 배예요. 불만 봐도 알아요.",
+      "emotion": "warm"
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "저렇게 많은데 어떻게 알아보니?",
+      "emotion": "warm",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "저 많은 불에서 하나를 알아보다니, 눈썰미가 장사꾼감이네.",
+       "eosa": "아버지를 알아보는 눈이 참 밝구나.",
+       "dosa": "나도 하나 맞혀 볼까? 음… 전부 똑같은데."
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "wave",
+      "text": "등불을 흔들어 인사를 보낸다",
+      "effects": {
+       "reputation": 8
+      },
+      "note": "세 번째 불이 위아래로 흔들렸다."
+     },
+     {
+      "id": "stars",
+      "text": "아이에게 별로 방향 찾는 법을 알려 준다",
+      "effects": {
+       "knowledge_xp": {
+        "sa": 12
+       }
+      },
+      "note": "아이와 함께 북쪽 별을 찾았다."
+     }
+    ],
+    "result_lines": {
+     "wave": [
+      {
+       "who": "npc:child_boy:뱃아이 돌이",
+       "role_type": "npc",
+       "text": "봤어요? 우리 아버지도 흔들었어요! 진짜로 봤어요!",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "stars": [
+      {
+       "who": "npc:child_boy:뱃아이 돌이",
+       "role_type": "npc",
+       "text": "그럼 불이 다 꺼져도 집에 갈 수 있겠네요. 아버지한테도 알려 줄래요.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sea_song",
+   "title": "바다에서 · 노 젓는 소리",
+   "kind": "sea",
+   "regions": [
+    "*"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 1,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:traveler:늙은 노꾼"
+    ],
+    "key": "sea_song",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "바람이 약해지자 노꾼들이 자리에 앉았다. 한 사람이 소리를 메기면 모두가 받았다.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_water_wave"
+      }
+     },
+     {
+      "who": "npc:traveler:늙은 노꾼",
+      "role_type": "npc",
+      "text": "노래가 없으면 노가 제각각 놉니다. 손님도 받는소리 한번 해 보시겠소?",
+      "emotion": "humorous",
+      "reaction": {
+       "anim": "nod"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "음치라도 괜찮습니까?",
+      "emotion": "humorous",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "품삯은 안 받겠습니다. 노래 값도 안 받을게요.",
+       "eosa": "글 읽는 소리밖에 못 냅니다만, 해 보지요.",
+       "dosa": "목청 하나는 자신 있어요!"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "sing",
+      "text": "큰 소리로 받는소리를 한다",
+      "effects": {
+       "reputation": 8,
+       "knowledge_xp": {
+        "sa": 6
+       }
+      },
+      "note": "노가 한 박자로 물을 갈랐다."
+     },
+     {
+      "id": "row",
+      "text": "빈자리에 앉아 함께 노를 젓는다",
+      "effects": {
+       "knowledge_xp": {
+        "nong": 10
+       },
+       "money": 6
+      },
+      "note": "노 젓기를 거들고 품삯을 조금 받았다."
+     }
+    ],
+    "result_lines": {
+     "sing": [
+      {
+       "who": "npc:traveler:늙은 노꾼",
+       "role_type": "npc",
+       "text": "박자는 틀렸는데 신은 나는구려! 그거면 됐소.",
+       "emotion": "humorous",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "row": [
+      {
+       "who": "npc:traveler:늙은 노꾼",
+       "role_type": "npc",
+       "text": "손바닥에 물집이 잡혔구려. 그게 뱃사람 도장이오.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "river_raft",
+   "title": "나루에서 · 강을 메운 뗏목",
+   "kind": "river",
+   "regions": [
+    "*"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 1,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:porter:뗏목꾼 우씨"
+    ],
+    "key": "river_raft",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "통나무를 엮은 긴 뗏목이 강을 가로막고 천천히 떠내려왔다. 나룻배가 멈춰 섰다.",
+      "emotion": "neutral",
+      "reaction": {
+       "sfx": "se_water_wave"
+      }
+     },
+     {
+      "who": "npc:porter:뗏목꾼 우씨",
+      "role_type": "npc",
+      "text": "미안하오! 앞머리가 모래에 걸렸소. 장대 하나만 거들어 주시오!",
+      "emotion": "serious"
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "같이 밀어 봅시다.",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "길이 막히면 장사도 막히지요. 함께 밉시다.",
+       "eosa": "급할수록 함께 미는 게 빠르겠소.",
+       "dosa": "하나, 둘, 셋 하면 미는 거예요!"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "push",
+      "text": "장대를 잡고 함께 민다",
+      "effects": {
+       "knowledge_xp": {
+        "gong": 10
+       },
+       "reputation": 6
+      },
+      "note": "뗏목이 모래를 벗어나 흘러갔다."
+     },
+     {
+      "id": "wait",
+      "text": "물살이 바뀌는 때를 알려 준다",
+      "effects": {
+       "knowledge_xp": {
+        "nong": 10
+       }
+      },
+      "note": "물살이 바뀌자 뗏목이 저절로 풀렸다."
+     }
+    ],
+    "result_lines": {
+     "push": [
+      {
+       "who": "npc:porter:뗏목꾼 우씨",
+       "role_type": "npc",
+       "text": "한양에 닿으면 이 나무가 누군가의 기둥이 될 거요. 손님 힘도 들어간 셈이지.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "wait": [
+      {
+       "who": "npc:porter:뗏목꾼 우씨",
+       "role_type": "npc",
+       "text": "허, 정말 저절로 떠오르네. 강을 읽을 줄 아시는구려.",
+       "emotion": "surprised",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "river_wedding",
+   "title": "나루에서 · 나룻배를 탄 가마",
+   "kind": "river",
+   "regions": [
+    "*"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 1,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:granny:혼주 할머니"
+    ],
+    "key": "river_wedding",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "꽃가마 한 채가 나룻배에 올랐다. 사람은 많고 자리는 좁아 다들 발끝으로 섰다.",
+      "emotion": "neutral"
+     },
+     {
+      "who": "npc:granny:혼주 할머니",
+      "role_type": "npc",
+      "text": "우리 손녀 시집가는 날이라오. 물 건너면 자주 못 볼 텐데… 배가 천천히 갔으면 좋겠소.",
+      "emotion": "sad",
+      "reaction": {
+       "anim": "sigh"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "좋은 날에 함께 건너게 되어 기쁩니다.",
+      "emotion": "warm",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "혼수보다 할머니 마음이 더 무겁겠습니다.",
+       "eosa": "강 하나 사이입니다. 마음은 늘 건너다닐 것이오.",
+       "dosa": "가마 안에서 훌쩍이는 소리가 들려요. 웃겨 줘야겠는데요."
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "bless",
+      "text": "신부에게 축하의 말을 건넨다",
+      "effects": {
+       "reputation": 10
+      },
+      "note": "가마 안에서 작은 웃음소리가 났다."
+     },
+     {
+      "id": "slow",
+      "text": "사공에게 조금 천천히 가자고 부탁한다",
+      "effects": {
+       "knowledge_xp": {
+        "sa": 10
+       }
+      },
+      "note": "할머니와 손녀가 강을 건너는 동안 손을 놓지 않았다."
+     }
+    ],
+    "result_lines": {
+     "bless": [
+      {
+       "who": "narration",
+       "role_type": "narration",
+       "text": "가마 문이 한 뼘 열리고 붉은 소매가 쑥 나와 떡 한 조각을 건넸다.",
+       "emotion": "warm",
+       "reaction": {
+        "sfx": "se_chime_bell"
+       }
+      }
+     ],
+     "slow": [
+      {
+       "who": "npc:granny:혼주 할머니",
+       "role_type": "npc",
+       "text": "고맙소. 이 짧은 물길이 오늘은 참 넉넉하구려.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "river_letter",
+   "title": "나루에서 · 젖은 편지",
+   "kind": "river",
+   "regions": [
+    "*"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 1,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:child_girl:편지 든 아이"
+    ],
+    "key": "river_letter",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "아이 하나가 물에 젖은 종이를 들고 울상을 짓고 있었다. 글씨가 번져 반쯤 사라졌다.",
+      "emotion": "sad",
+      "reaction": {
+       "sfx": "se_paper_rustle"
+      }
+     },
+     {
+      "who": "npc:child_girl:편지 든 아이",
+      "role_type": "npc",
+      "text": "오라버니한테 갈 편지예요. 어머니가 밤새 쓰셨는데 제가 물에 빠뜨렸어요.",
+      "emotion": "sad",
+      "reaction": {
+       "anim": "sigh"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "아직 읽을 수 있는 글자가 있어. 같이 보자.",
+      "emotion": "warm",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "종이는 젖어도 마음은 안 젖는단다. 같이 보자.",
+       "eosa": "남은 글자를 이어 보면 뜻이 살아날 게다.",
+       "dosa": "물귀신이 읽고 싶었나 보다. 어디, 같이 보자."
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "write",
+      "text": "남은 글자를 살려 새로 써 준다",
+      "effects": {
+       "knowledge_xp": {
+        "sa": 12
+       },
+       "reputation": 6
+      },
+      "note": "편지를 새로 써서 아이 손에 쥐여 주었다."
+     },
+     {
+      "id": "dry",
+      "text": "기름 먹인 종이에 싸서 말려 준다",
+      "req": {
+       "items": {
+        "mat_oil_paper": 1
+       }
+      },
+      "effects": {
+       "take": {
+        "mat_oil_paper": 1
+       },
+       "knowledge_xp": {
+        "gong": 12
+       },
+       "reputation": 12
+      },
+      "note": "편지를 말려 기름종이에 싸 주었다."
+     }
+    ],
+    "result_lines": {
+     "write": [
+      {
+       "who": "npc:child_girl:편지 든 아이",
+       "role_type": "npc",
+       "text": "‘밥은 굶지 말아라.’ 맞아요, 어머니가 그렇게 쓰셨어요!",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "dry": [
+      {
+       "who": "npc:child_girl:편지 든 아이",
+       "role_type": "npc",
+       "text": "이제 비가 와도 괜찮겠다! 어머니 글씨가 그대로 있어요.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    }
+   }
+  },
+    {
+      "id": "cs_jeju_bulteok",
+      "title": "길 위의 일 · 꺼져 가는 불턱",
+      "kind": "road",
+      "regions": [
+        "MAP_17"
+      ],
+      "once": true,
+      "node_types": [],
+      "terrains": [
+        "road",
+        "trail"
+      ],
+      "rank_min": 1,
+      "rank_max": 10,
+      "cooldown_days": 7,
+      "enabled": true,
+      "dialogue": {
+        "bg": "",
+        "cast": [
+          "hero",
+          "npc:haenyeo:해녀 순덕"
+        ],
+        "key": "cs_jeju_bulteok",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "돌을 둥글게 쌓은 불턱에서 연기가 가늘게 올랐다. 물질을 마친 해녀가 젖은 채로 떨고 있었다.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "camp_fire"
+            }
+          },
+          {
+            "who": "npc:haenyeo:해녀 순덕",
+            "role_type": "npc",
+            "text": "땔감이 바닥나서 불이 다 죽어 가우다. 아직 물속에 동생들이 있는데 큰일이우다.",
+            "emotion": "sad",
+            "reaction": {
+              "anim": "sigh"
+            }
+          },
+          {
+            "who": "hero",
+            "role_type": "hero",
+            "text": "젖은 몸으로 이 바람을 맞으면 병이 나겠어요. 불부터 살려요.",
+            "emotion": "serious",
+            "reaction": {
+              "anim": "nod"
+            },
+            "hero_variants": {
+              "merchant": "물건은 나중에 팔아도 되지만 사람 몸은 그렇지 않지요. 불부터 살려요.",
+              "eosa": "이 바람에 젖은 몸으로 있으면 안 됩니다. 우선 불부터 살립시다.",
+              "dosa": "바람은 내가 막아 볼게요. 우선 불부터 살리자고요."
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "wood",
+            "text": "지고 온 장작 한 단을 불턱에 내려놓는다",
+            "req": {
+              "items": {
+                "mat_firewood": 1
+              }
+            },
+            "effects": {
+              "take": {
+                "mat_firewood": 1
+              },
+              "reputation": 14,
+              "flag": "jeju_bulteok_helped"
+            },
+            "note": "장작 한 단을 나누어 불을 살렸다."
+          },
+          {
+            "id": "wall",
+            "text": "무너진 돌담을 함께 쌓아 바람을 막는다",
+            "effects": {
+              "knowledge_xp": {
+                "gong": 10
+              },
+              "reputation": 8,
+              "flag": "jeju_bulteok_helped"
+            },
+            "note": "돌담을 다시 쌓으니 불이 되살아났다."
+          },
+          {
+            "id": "pass",
+            "text": "옷가지를 여며 주고 길을 잇는다",
+            "effects": {
+              "knowledge_xp": {
+                "nong": 4
+              }
+            },
+            "note": "해녀의 어깨에 마른 옷을 덮어 주고 길을 나섰다."
+          }
+        ],
+        "result_lines": {
+          "wood": [
+            {
+              "who": "npc:haenyeo:해녀 순덕",
+              "role_type": "npc",
+              "text": "이 귀한 장작을 우리한테 주는 거우꽈? 이 은혜는 바다가 갚을 거우다.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "camp_fire",
+                "anim": "nod"
+              }
+            },
+            {
+              "who": "narration",
+              "role_type": "narration",
+              "text": "물 위로 머리 셋이 차례로 떠올랐다. 긴 숨비소리가 바람을 갈랐다.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "se_wind_chime"
+              }
+            }
+          ],
+          "wall": [
+            {
+              "who": "npc:haenyeo:해녀 순덕",
+              "role_type": "npc",
+              "text": "돌 고르는 손이 제법이우다. 육지 사람 담은 금방 무너지는데 이건 오래가겠수다.",
+              "emotion": "humorous",
+              "reaction": {
+                "anim": "nod"
+              }
+            },
+            {
+              "who": "narration",
+              "role_type": "narration",
+              "text": "바람이 잦아들자 불꽃이 다시 붉게 일어섰다.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "camp_fire"
+              }
+            }
+          ],
+          "pass": [
+            {
+              "who": "npc:haenyeo:해녀 순덕",
+              "role_type": "npc",
+              "text": "고맙수다. 가는 길에 바람 조심하시오.",
+              "emotion": "warm",
+              "reaction": {
+                "anim": "nod"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cs_jeju_bulteok_2",
+      "title": "길 위의 일 · 다시 만난 해녀",
+      "kind": "road",
+      "regions": [
+        "MAP_17"
+      ],
+      "once": true,
+      "node_types": [],
+      "terrains": [
+        "road",
+        "trail"
+      ],
+      "rank_min": 1,
+      "rank_max": 10,
+      "cooldown_days": 7,
+      "enabled": true,
+      "after": {
+        "scene": "cs_jeju_bulteok",
+        "days": 4
+      },
+      "req": {
+        "flag": "jeju_bulteok_helped"
+      },
+      "dialogue": {
+        "bg": "",
+        "cast": [
+          "hero",
+          "npc:haenyeo:해녀 순덕"
+        ],
+        "key": "cs_jeju_bulteok_2",
+        "lines": [
+          {
+            "who": "npc:haenyeo:해녀 순덕",
+            "role_type": "npc",
+            "text": "아이고, 그때 불 살려 준 나그네 아니우꽈! 동생들도 다 무사하우다.",
+            "emotion": "surprised",
+            "reaction": {
+              "anim": "gasp"
+            }
+          },
+          {
+            "who": "hero",
+            "role_type": "hero",
+            "text": "다행이에요. 그날 숨비소리가 자꾸 생각났어요.",
+            "emotion": "warm",
+            "reaction": {
+              "anim": "nod"
+            },
+            "hero_variants": {
+              "merchant": "다행이에요. 장사꾼이 이문 없이 기쁜 날은 드문데, 오늘이 그날이네요.",
+              "eosa": "다행입니다. 그날 들은 숨비소리가 길에서도 자꾸 생각났습니다.",
+              "dosa": "다행이네요! 그날 숨비소리는 내 피리보다 낫던걸요."
+            }
+          },
+          {
+            "who": "npc:haenyeo:해녀 순덕",
+            "role_type": "npc",
+            "text": "우리가 딴 것이우다. 그냥 가면 섭섭하지요. 하나만 고르시오.",
+            "emotion": "warm",
+            "reaction": {
+              "anim": "nod"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "miyeok",
+            "text": "잘 말린 미역을 받는다",
+            "effects": {
+              "flag": "path_haenyeo",
+              "give": {
+                "sp_jeju_miyeok": 1
+              },
+              "bond": {
+                "party": 1
+              }
+            },
+            "note": "해녀가 말린 미역을 안겨 주었다."
+          },
+          {
+            "id": "story",
+            "text": "물질하다 본 신기한 이야기를 청한다",
+            "effects": {
+              "flag": "path_haenyeo",
+              "knowledge_xp": {
+                "sa": 12
+              },
+              "rumor": [
+                "ND_17_WRECK_CHAGWIDOHAEYEOKCHIMMOLSEONHAEJEOCHEONGJA"
+              ]
+            },
+            "note": "서쪽 바다 밑 이야기를 들었다."
+          }
+        ],
+        "result_lines": {
+          "miyeok": [
+            {
+              "who": "npc:haenyeo:해녀 순덕",
+              "role_type": "npc",
+              "text": "국 끓여서 따뜻하게 드시오. 배가 든든해야 먼 길도 가지요.",
+              "emotion": "warm",
+              "reaction": {
+                "anim": "nod"
+              }
+            }
+          ],
+          "story": [
+            {
+              "who": "npc:haenyeo:해녀 순덕",
+              "role_type": "npc",
+              "text": "서쪽 바다 밑에 푸른 그릇이 쌓여 있수다. 할망들 말로는 아주 옛날 장삿배라 하우다.",
+              "emotion": "serious",
+              "reaction": {
+                "anim": "nod"
+              }
+            },
+            {
+              "who": "hero",
+              "role_type": "hero",
+              "text": "그릇이 아직 바다 밑에 있다고요? 꼭 가 봐야겠어요.",
+              "emotion": "surprised",
+              "reaction": {
+                "anim": "gasp"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cs_jeju_teuri",
+      "title": "길 위의 일 · 안개 속 망아지",
+      "kind": "road",
+      "regions": [
+        "MAP_17"
+      ],
+      "once": true,
+      "node_types": [],
+      "terrains": [
+        "road",
+        "trail"
+      ],
+      "rank_min": 1,
+      "rank_max": 10,
+      "cooldown_days": 7,
+      "enabled": true,
+      "dialogue": {
+        "bg": "",
+        "cast": [
+          "hero",
+          "npc:teuri:말테우리"
+        ],
+        "key": "cs_jeju_teuri",
+        "lines": [
+          {
+            "who": "narration",
+            "role_type": "narration",
+            "text": "짙은 안개 속에서 말 울음소리가 들렸다. 곧이어 휘파람 소리가 따라왔다.",
+            "emotion": "neutral",
+            "reaction": {
+              "sfx": "horse"
+            }
+          },
+          {
+            "who": "npc:teuri:말테우리",
+            "role_type": "npc",
+            "text": "망아지 한 마리가 어미를 놓쳤수다. 저쪽은 구덩이투성이라 마음이 급하우다.",
+            "emotion": "serious",
+            "reaction": {
+              "anim": "shake_head"
+            }
+          },
+          {
+            "who": "hero",
+            "role_type": "hero",
+            "text": "제가 도울게요. 안개가 짙으니 소리부터 들어 봐요.",
+            "emotion": "determined",
+            "reaction": {
+              "anim": "nod"
+            },
+            "hero_variants": {
+              "merchant": "제가 도울게요. 말 한 마리면 한 집 살림이잖아요.",
+              "eosa": "돕겠습니다. 함부로 뛰면 망아지가 놀라니 천천히 가시지요.",
+              "dosa": "안개라면 내가 좀 알지요. 가만, 소리부터 들어 봐요."
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "track",
+            "text": "젖은 풀에 난 발자국을 살펴 따라간다",
+            "req": {
+              "knowledge": {
+                "sa": 2
+              }
+            },
+            "effects": {
+              "knowledge_xp": {
+                "sa": 12
+              },
+              "reputation": 12
+            },
+            "note": "발자국을 따라가 구덩이 앞에서 망아지를 찾았다."
+          },
+          {
+            "id": "mare",
+            "text": "어미 말을 앞세워 천천히 걷는다",
+            "effects": {
+              "knowledge_xp": {
+                "nong": 10
+              },
+              "reputation": 8
+            },
+            "note": "어미가 울자 안개 속에서 가는 울음이 대답했다."
+          },
+          {
+            "id": "pass",
+            "text": "본 것이 없다고 일러 주고 길을 잇는다",
+            "effects": {},
+            "note": "안개가 걷히기를 바라며 길을 나섰다."
+          }
+        ],
+        "result_lines": {
+          "track": [
+            {
+              "who": "npc:teuri:말테우리",
+              "role_type": "npc",
+              "text": "한 발만 더 갔으면 큰일 날 뻔했수다! 눈이 참 밝으우다.",
+              "emotion": "surprised",
+              "reaction": {
+                "anim": "gasp"
+              }
+            },
+            {
+              "who": "narration",
+              "role_type": "narration",
+              "text": "망아지는 어미 배 밑으로 파고들었다. 안개가 조금씩 옅어졌다.",
+              "emotion": "warm",
+              "reaction": {
+                "sfx": "horse"
+              }
+            }
+          ],
+          "mare": [
+            {
+              "who": "npc:teuri:말테우리",
+              "role_type": "npc",
+              "text": "그렇지, 새끼는 어미가 부르는 게 제일이우다. 내가 급해서 그걸 잊었수다.",
+              "emotion": "warm",
+              "reaction": {
+                "anim": "nod"
+              }
+            }
+          ],
+          "pass": [
+            {
+              "who": "npc:teuri:말테우리",
+              "role_type": "npc",
+              "text": "알겠수다. 구덩이 조심하시오.",
+              "emotion": "neutral",
+              "reaction": {
+                "anim": "nod"
+              }
+            }
+          ]
+        }
+      }
+    },
     {
       "id": "cs_beacon_smoke_22",
       "title": "해안 봉수대(연기 신호·후속 분기)",
@@ -5997,7 +8867,7 @@
               }
             },
             {
-              "who": "npc:villager:길손",
+              "who": "npc:farmer:길손",
               "text": "서두르지 않는 걸음도 나쁘지 않소.",
               "emotion": "warm",
               "reaction": {
@@ -6031,12 +8901,12 @@
         "bg": "",
         "cast": [
           "hero",
-          "npc:villager:목수"
+          "npc:farmer:목수"
         ],
         "key": "cs_bridge_repair_29",
         "lines": [
           {
-            "who": "npc:villager:목수",
+            "who": "npc:farmer:목수",
             "text": "목교 널판이 삭았소. 덧대고 건널지, 여울 징검다리로 갈지 고르시오.",
             "emotion": "serious",
             "reaction": {
@@ -6110,7 +8980,7 @@
         "result_lines": {
           "c_bridge_mender": [
             {
-              "who": "npc:villager:목수",
+              "who": "npc:farmer:목수",
               "text": "단단히 박혔소! 이제 수레도 건널 수 있구려.",
               "emotion": "warm",
               "reaction": {
@@ -6152,7 +9022,7 @@
               }
             },
             {
-              "who": "npc:villager:목수",
+              "who": "npc:farmer:목수",
               "text": "노련하구려.",
               "emotion": "warm",
               "reaction": {
@@ -6179,7 +9049,7 @@
               }
             },
             {
-              "who": "npc:villager:목수",
+              "who": "npc:farmer:목수",
               "text": "조심하시오.",
               "emotion": "warm",
               "reaction": {
@@ -7309,12 +10179,12 @@
         "bg": "",
         "cast": [
           "hero",
-          "npc:villager:마을 아낙"
+          "npc:farmer:마을 아낙"
         ],
         "key": "cs_festival_lantern_37",
         "lines": [
           {
-            "who": "npc:villager:마을 아낙",
+            "who": "npc:farmer:마을 아낙",
             "text": "강물에 등불을 띄우고 있소. 바람을 빌지, 소망을 적을지 정하시오.",
             "emotion": "warm",
             "reaction": {
@@ -7398,7 +10268,7 @@
               }
             },
             {
-              "who": "npc:villager:마을 아낙",
+              "who": "npc:farmer:마을 아낙",
               "text": "고맙소.",
               "emotion": "warm",
               "reaction": {
@@ -7410,7 +10280,7 @@
           ],
           "c_lantern_rep": [
             {
-              "who": "npc:villager:마을 아낙",
+              "who": "npc:farmer:마을 아낙",
               "text": "정성이 깊구려.",
               "emotion": "warm",
               "reaction": {
@@ -7452,7 +10322,7 @@
               }
             },
             {
-              "who": "npc:villager:마을 아낙",
+              "who": "npc:farmer:마을 아낙",
               "text": "편히 보시오.",
               "emotion": "warm",
               "reaction": {
@@ -7671,12 +10541,12 @@
         "bg": "",
         "cast": [
           "hero",
-          "npc:villager:숯굽는 노인"
+          "npc:farmer:숯굽는 노인"
         ],
         "key": "cs_forest_firewood_27",
         "lines": [
           {
-            "who": "npc:villager:숯굽는 노인",
+            "who": "npc:farmer:숯굽는 노인",
             "text": "가마 불이 꺼져 가오. 젖은 장작을 골라 낼지, 마른 숯을 챙길지 정하시오.",
             "emotion": "serious",
             "reaction": {
@@ -7755,7 +10625,7 @@
         "result_lines": {
           "c_charcoal_larder": [
             {
-              "who": "npc:villager:숯굽는 노인",
+              "who": "npc:farmer:숯굽는 노인",
               "text": "단단한 숯이구려! 불이 오래갈 거요.",
               "emotion": "warm",
               "reaction": {
@@ -7797,7 +10667,7 @@
               }
             },
             {
-              "who": "npc:villager:숯굽는 노인",
+              "who": "npc:farmer:숯굽는 노인",
               "text": "고맙소, 조심히 내려가시오.",
               "emotion": "warm",
               "reaction": {
@@ -7824,7 +10694,7 @@
               }
             },
             {
-              "who": "npc:villager:숯굽는 노인",
+              "who": "npc:farmer:숯굽는 노인",
               "text": "잘 가시오.",
               "emotion": "warm",
               "reaction": {
@@ -8041,12 +10911,12 @@
         "bg": "",
         "cast": [
           "hero",
-          "npc:villager:약초꾼"
+          "npc:farmer:약초꾼"
         ],
         "key": "cs_herb_ridge_21",
         "lines": [
           {
-            "who": "npc:villager:약초꾼",
+            "who": "npc:farmer:약초꾼",
             "text": "벼랑 틈에 귀한 뿌리가 돋았소. 바람이 세니 조심해서 다뤄야 하오.",
             "emotion": "serious",
             "reaction": {
@@ -8123,7 +10993,7 @@
         "result_lines": {
           "c_ridge_medic": [
             {
-              "who": "npc:villager:약초꾼",
+              "who": "npc:farmer:약초꾼",
               "text": "잔뿌리 하나 안 끊었구려! 이 정도면 상약이오.",
               "emotion": "warm",
               "reaction": {
@@ -8165,7 +11035,7 @@
               }
             },
             {
-              "who": "npc:villager:약초꾼",
+              "who": "npc:farmer:약초꾼",
               "text": "덕분에 다친 사람 없이 내려왔소. 고맙구려.",
               "emotion": "warm",
               "reaction": {
@@ -8192,7 +11062,7 @@
               }
             },
             {
-              "who": "npc:villager:약초꾼",
+              "who": "npc:farmer:약초꾼",
               "text": "현명한 걸음이오. 골짜기 들풀이라도 챙깁시다.",
               "emotion": "warm",
               "reaction": {
@@ -8226,12 +11096,12 @@
         "bg": "",
         "cast": [
           "hero",
-          "npc:villager:사냥꾼"
+          "npc:farmer:사냥꾼"
         ],
         "key": "cs_hunt_trap_13",
         "lines": [
           {
-            "who": "npc:villager:사냥꾼",
+            "who": "npc:farmer:사냥꾼",
             "text": "골짜기 어귀에 멧돼지 발자국이 선명하오. 덫을 손볼지 물러설지 고르시오.",
             "emotion": "serious",
             "reaction": {
@@ -8308,7 +11178,7 @@
         "result_lines": {
           "c_trap_capture": [
             {
-              "who": "npc:villager:사냥꾼",
+              "who": "npc:farmer:사냥꾼",
               "text": "바람을 읽는 솜씨가 대단하오! 오늘 저녁은 든든하겠소.",
               "emotion": "warm",
               "reaction": {
@@ -8350,7 +11220,7 @@
               }
             },
             {
-              "who": "npc:villager:사냥꾼",
+              "who": "npc:farmer:사냥꾼",
               "text": "기세가 대단하오. 조심히 내려가시오.",
               "emotion": "warm",
               "reaction": {
@@ -8377,7 +11247,7 @@
               }
             },
             {
-              "who": "npc:villager:사냥꾼",
+              "who": "npc:farmer:사냥꾼",
               "text": "산짐승은 건드리지 않는 게 상책일 때가 많소.",
               "emotion": "warm",
               "reaction": {
@@ -8992,7 +11862,7 @@
               }
             },
             {
-              "who": "npc:villager:길손",
+              "who": "npc:farmer:길손",
               "text": "서두르지 않는 걸음도 나쁘지 않소.",
               "emotion": "warm",
               "reaction": {
@@ -9228,7 +12098,7 @@
               }
             },
             {
-              "who": "npc:villager:길손",
+              "who": "npc:farmer:길손",
               "text": "서두르지 않는 걸음도 나쁘지 않소.",
               "emotion": "warm",
               "reaction": {
@@ -9470,7 +12340,7 @@
               }
             },
             {
-              "who": "npc:villager:길손",
+              "who": "npc:farmer:길손",
               "text": "서두르지 않는 걸음도 나쁘지 않소.",
               "emotion": "warm",
               "reaction": {
@@ -9691,12 +12561,12 @@
         "bg": "",
         "cast": [
           "hero",
-          "npc:villager:산나물꾼"
+          "npc:farmer:산나물꾼"
         ],
         "key": "cs_mountain_fog_11",
         "lines": [
           {
-            "who": "npc:villager:산나물꾼",
+            "who": "npc:farmer:산나물꾼",
             "text": "짙은 산안개가 내려앉아 벼랑 끝 이정표가 보이지 않소. 서두르면 발을 헛디딜 거요.",
             "emotion": "surprised",
             "reaction": {
@@ -9770,7 +12640,7 @@
         "result_lines": {
           "c_fog_seer": [
             {
-              "who": "npc:villager:산나물꾼",
+              "who": "npc:farmer:산나물꾼",
               "text": "구름 사이로 바위 끝이 보이오! 참으로 신묘한 눈썰미구려.",
               "emotion": "surprised",
               "reaction": {
@@ -9812,7 +12682,7 @@
               }
             },
             {
-              "who": "npc:villager:산나물꾼",
+              "who": "npc:farmer:산나물꾼",
               "text": "이렇게 빨리 내려오다니, 길잡이 솜씨가 대단하오!",
               "emotion": "warm",
               "reaction": {
@@ -9839,7 +12709,7 @@
               }
             },
             {
-              "who": "npc:villager:산나물꾼",
+              "who": "npc:farmer:산나물꾼",
               "text": "함께 기다려 준 덕에 바구니도 무사하오. 고맙소.",
               "emotion": "warm",
               "reaction": {
@@ -10243,12 +13113,12 @@
         "bg": "",
         "cast": [
           "hero",
-          "npc:villager:과수 농민"
+          "npc:farmer:과수 농민"
         ],
         "key": "cs_orchard_harvest_30",
         "lines": [
           {
-            "who": "npc:villager:과수 농민",
+            "who": "npc:farmer:과수 농민",
             "text": "서리 전에 감과 배를 거둬야 하오. 일손을 보탤지 시세를 살필지 정하시오.",
             "emotion": "warm",
             "reaction": {
@@ -10325,7 +13195,7 @@
         "result_lines": {
           "c_orchard_larder": [
             {
-              "who": "npc:villager:과수 농민",
+              "who": "npc:farmer:과수 농민",
               "text": "한 알도 안 멍들었구려! 고맙소.",
               "emotion": "warm",
               "reaction": {
@@ -10367,7 +13237,7 @@
               }
             },
             {
-              "who": "npc:villager:과수 농민",
+              "who": "npc:farmer:과수 농민",
               "text": "큰 시름 덜었소.",
               "emotion": "warm",
               "reaction": {
@@ -10394,7 +13264,7 @@
               }
             },
             {
-              "who": "npc:villager:과수 농민",
+              "who": "npc:farmer:과수 농민",
               "text": "조심히 가시오.",
               "emotion": "warm",
               "reaction": {
@@ -10771,7 +13641,7 @@
               }
             },
             {
-              "who": "npc:villager:길손",
+              "who": "npc:farmer:길손",
               "text": "서두르지 않는 걸음도 나쁘지 않소.",
               "emotion": "warm",
               "reaction": {
@@ -12313,7 +15183,7 @@
               }
             },
             {
-              "who": "npc:villager:길손",
+              "who": "npc:farmer:길손",
               "text": "서두르지 않는 걸음도 나쁘지 않소.",
               "emotion": "warm",
               "reaction": {
@@ -12532,12 +15402,12 @@
         "bg": "",
         "cast": [
           "hero",
-          "npc:villager:길손"
+          "npc:farmer:길손"
         ],
         "key": "cs_well_spring_31",
         "lines": [
           {
-            "who": "npc:villager:길손",
+            "who": "npc:farmer:길손",
             "text": "이 약수터 물맛이 맑소. 목을 축이고 갈지, 소문을 들을지 고르시오.",
             "emotion": "warm",
             "reaction": {
@@ -12627,7 +15497,7 @@
               }
             },
             {
-              "who": "npc:villager:길손",
+              "who": "npc:farmer:길손",
               "text": "솜씨가 좋소.",
               "emotion": "warm",
               "reaction": {
@@ -12639,7 +15509,7 @@
           ],
           "c_spring_rumor": [
             {
-              "who": "npc:villager:길손",
+              "who": "npc:farmer:길손",
               "text": "그 소식이라면 들은 게 있소.",
               "emotion": "humorous",
               "reaction": {
@@ -12681,7 +15551,7 @@
               }
             },
             {
-              "who": "npc:villager:길손",
+              "who": "npc:farmer:길손",
               "text": "잘 가시오.",
               "emotion": "warm",
               "reaction": {

@@ -103667,6 +103667,804 @@
       }
     },
     {
+      "id": "ev_island_chuja",
+      "name": "그물 한 코",
+      "lore": "창작",
+      "type": "event",
+      "tier": 2,
+      "route_free": true,
+      "trigger": {
+        "region": "MAP_08",
+        "rank_min": 1
+      },
+      "stages": [
+        {
+          "node": "ND_08_TOWN_HAENAM",
+          "action": "talk",
+          "who": "npc:merchant:그물실 장수 오씨",
+          "text": "해남 포구에서 두 달째 오지 않는 손님을 걱정하는 장수를 만난다.",
+          "scene_desc": "포구 한쪽에 삼실 꾸러미가 쌓여 있다.",
+          "dialogue": {
+            "bg": "ND_08_TOWN_HAENAM",
+            "cast": [
+              "hero",
+              "npc:merchant:그물실 장수 오씨"
+            ],
+            "lines": [
+              {
+                "who": "npc:merchant:그물실 장수 오씨",
+                "role_type": "npc",
+                "text": "추자도 노인이 봄마다 그물실을 사러 오는데, 올해는 두 달째 소식이 없소.",
+                "emotion": "sad",
+                "line_id": "ln_01"
+              },
+              {
+                "who": "hero",
+                "role_type": "hero",
+                "text": "무슨 일이 생긴 걸까요?",
+                "emotion": "serious",
+                "hero_variants": {
+                  "merchant": "단골이 안 오면 장사꾼은 잠을 못 자지요. 무슨 일일까요?",
+                  "eosa": "섬에 변고라도 있는 것이오?",
+                  "dosa": "노인이 용궁에 놀러 갔나? 농담이오, 걱정되는구려."
+                },
+                "line_id": "ln_02"
+              },
+              {
+                "who": "npc:merchant:그물실 장수 오씨",
+                "role_type": "npc",
+                "text": "멸치 철이 코앞인데 그물이 없으면 섬이 한 해를 굶소. 이 실을 추자도에 좀 전해 주시오. 배는 이 포구에서 뜬다오.",
+                "emotion": "determined",
+                "line_id": "ln_03"
+              }
+            ]
+          }
+        },
+        {
+          "node": "ND_08_ISLAND_CHUJADO",
+          "action": "talk",
+          "who": "npc:elder:그물 깁는 노인",
+          "text": "추자도에서 그물을 앞에 놓고 앉은 노인을 만난다.",
+          "scene_desc": "찢어진 그물이 바위 위에 널려 있다.",
+          "dialogue": {
+            "bg": "ND_08_ISLAND_CHUJADO",
+            "cast": [
+              "hero",
+              "npc:elder:그물 깁는 노인",
+              "npc:child_girl:노인의 손녀 달래"
+            ],
+            "lines": [
+              {
+                "who": "npc:elder:그물 깁는 노인",
+                "role_type": "npc",
+                "text": "실이 왔구려. 그런데 어쩌나. 손이 굳어서 그물코를 더는 못 짓겠소.",
+                "emotion": "sad",
+                "line_id": "ln_01"
+              },
+              {
+                "who": "npc:child_girl:노인의 손녀 달래",
+                "role_type": "npc",
+                "text": "제가 하겠다고 했는데, 할아버지가 그물은 아무나 만지는 게 아니래요.",
+                "emotion": "angry",
+                "line_id": "ln_02"
+              },
+              {
+                "who": "hero",
+                "role_type": "hero",
+                "text": "누가 처음 그물 짜는 법을 가르쳐 주었어요?",
+                "emotion": "neutral",
+                "hero_variants": {
+                  "merchant": "그 솜씨는 어디서 배우셨어요? 처음부터 아신 건 아니겠지요.",
+                  "eosa": "이 섬의 그물은 누구에게서 배운 것이오?",
+                  "dosa": "어르신도 처음엔 '아무나'였을 텐데요?"
+                },
+                "line_id": "ln_03"
+              },
+              {
+                "who": "npc:elder:그물 깁는 노인",
+                "role_type": "npc",
+                "text": "옛날 최영 장군이 풍랑을 피해 와서 가르쳐 주었다 하오. …그래, 장군도 처음 보는 섬사람들한테 가르쳤구려.",
+                "emotion": "surprised",
+                "line_id": "ln_04"
+              }
+            ]
+          }
+        },
+        {
+          "node": "ND_08_ISLAND_CHUJADO",
+          "action": "minigame",
+          "who": "npc:child_girl:노인의 손녀 달래",
+          "text": "달래와 박자를 맞추어 그물을 당긴다.",
+          "scene_desc": "섬사람들이 바닷가에 한 줄로 섰다.",
+          "dialogue": {
+            "bg": "ND_08_ISLAND_CHUJADO",
+            "cast": [
+              "hero",
+              "npc:child_girl:노인의 손녀 달래"
+            ],
+            "lines": [
+              {
+                "who": "npc:child_girl:노인의 손녀 달래",
+                "role_type": "npc",
+                "text": "그물은 힘으로 당기는 게 아니라 노래로 당기는 거예요. 박자가 틀리면 멸치가 다 도망가요!",
+                "emotion": "determined",
+                "line_id": "ln_01"
+              }
+            ]
+          },
+          "minigame": "mg_jeonggan",
+          "minigame_dialogue": {
+            "before": [
+              {
+                "who": "hero",
+                "role_type": "hero",
+                "text": "박자를 맞춰 볼게요. 하나, 둘!",
+                "emotion": "determined",
+                "hero_variants": {
+                  "merchant": "다 같이 당겨야 삯도 똑같이 나누지요. 하나, 둘!",
+                  "eosa": "구령은 내가 넣겠소. 하나, 둘!",
+                  "dosa": "노래라면 자신 있지! 하나, 둘!"
+                }
+              }
+            ],
+            "on_success": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "새로 기운 그물이 묵직하게 올라왔다. 은빛 멸치가 모래밭에서 팔딱거렸다.",
+                "emotion": "warm"
+              }
+            ],
+            "on_fail": [
+              {
+                "who": "npc:child_girl:노인의 손녀 달래",
+                "role_type": "npc",
+                "text": "노래가 엉켰어요! 처음부터 다시요.",
+                "emotion": "humorous"
+              }
+            ]
+          }
+        },
+        {
+          "node": "ND_08_ISLAND_CHUJADO",
+          "action": "choice",
+          "who": "npc:elder:그물 깁는 노인",
+          "text": "첫 멸치를 앞에 두고 노인이 묻는다.",
+          "scene_desc": "멸치 광주리가 줄지어 놓였다.",
+          "dialogue": {
+            "bg": "ND_08_ISLAND_CHUJADO",
+            "cast": [
+              "hero",
+              "npc:elder:그물 깁는 노인"
+            ],
+            "lines": [
+              {
+                "who": "npc:elder:그물 깁는 노인",
+                "role_type": "npc",
+                "text": "달래가 기운 그물에 멸치가 들었소. 이 섬에 온 손님이 한마디 해 주시오. 저 아이한테 무얼 맡기면 좋겠소?",
+                "emotion": "warm",
+                "line_id": "ln_01"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "teach",
+              "text": "섬 아이들 모두에게 그물 깁는 법을 가르치자고 한다",
+              "effects": {
+                "flag": [
+                  "fl_island_chuja"
+                ],
+                "reputation": 60,
+                "note": "이듬해 추자도에는 그물 깁는 아이가 일곱 명이 되었다.",
+                "value": {
+                  "jabi": 1
+                },
+                "give": {
+                  "sp_chuja_myeolchijeot": 2
+                }
+              }
+            },
+            {
+              "id": "own",
+              "text": "달래에게 노인의 바늘을 물려주라고 한다",
+              "effects": {
+                "flag": [
+                  "fl_island_chuja"
+                ],
+                "reputation": 60,
+                "note": "달래는 닳은 대바늘을 두 손으로 받았다. 손에 꼭 맞았다.",
+                "value": {
+                  "uiri": 1
+                },
+                "give": {
+                  "sp_chuja_myeolchijeot": 2
+                }
+              }
+            },
+            {
+              "id": "sang",
+              "text": "〔상 지식 2〕 남는 그물을 이웃 섬에 팔 길을 알려 준다",
+              "effects": {
+                "flag": [
+                  "fl_island_chuja"
+                ],
+                "reputation": 75,
+                "note": "추자도 그물이 진도와 완도로 팔려 나갔다. 오씨가 실을 두 배로 들였다.",
+                "value": {
+                  "silri": 1
+                },
+                "knowledge_xp": {
+                  "sang": 40
+                },
+                "give": {
+                  "sp_chuja_myeolchijeot": 3
+                }
+              },
+              "req": {
+                "any": [
+                  {
+                    "knowledge": {
+                      "sang": 2
+                    }
+                  },
+                  {
+                    "kin": [
+                      "sang"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "deadline_days": 30,
+      "fail_safe": {
+        "mode": "time_decay",
+        "low_reward": true,
+        "text": "그물실은 다음 배로 건너갔고, 멸치 철은 반쯤 지나 있었다."
+      },
+      "codex": "추자도에는 고려의 최영 장군이 풍랑을 피해 머물며 그물로 고기 잡는 법을 가르쳤다고 전하며, 그를 모신 사당이 있다.",
+      "reward": {
+        "knowledge_xp": {
+          "sa": 20,
+          "nong": 20
+        }
+      }
+    },
+    {
+      "id": "ev_island_heuksan",
+      "name": "이름을 묻는 섬",
+      "lore": "창작",
+      "type": "event",
+      "tier": 2,
+      "route_free": true,
+      "trigger": {
+        "region": "MAP_08",
+        "rank_min": 1
+      },
+      "stages": [
+        {
+          "node": "ND_08_TOWN_JINDO",
+          "action": "talk",
+          "who": "npc:scholar:책 베끼는 선비",
+          "text": "진도에서 물고기 책을 베끼다 막힌 선비를 만난다.",
+          "scene_desc": "선비의 책상에 비늘 묻은 종이가 흩어져 있다.",
+          "dialogue": {
+            "bg": "ND_08_TOWN_JINDO",
+            "cast": [
+              "hero",
+              "npc:scholar:책 베끼는 선비"
+            ],
+            "lines": [
+              {
+                "who": "npc:scholar:책 베끼는 선비",
+                "role_type": "npc",
+                "text": "바다 생물을 적은 책을 만들고 있소. 그런데 같은 고기를 두고 마을마다 이름이 다르니 적을 수가 없구려.",
+                "emotion": "sad",
+                "line_id": "ln_01"
+              },
+              {
+                "who": "hero",
+                "role_type": "hero",
+                "text": "그럼 직접 물어보러 가면 되지요. 어디로 갈까요?",
+                "emotion": "neutral",
+                "hero_variants": {
+                  "merchant": "물건 이름은 파는 사람한테 묻는 게 제일이지요. 어디로 갈까요?",
+                  "eosa": "아는 이를 찾아가 묻는 것이 옳소. 누가 가장 잘 아오?",
+                  "dosa": "물고기한테 직접 물어볼까요? 아니면 물고기 잘 아는 사람한테?"
+                },
+                "line_id": "ln_02"
+              },
+              {
+                "who": "npc:scholar:책 베끼는 선비",
+                "role_type": "npc",
+                "text": "흑산도에 고기 이름을 모조리 아는 소년이 있다 하오. 나는 뱃멀미가 심하니, 이 그림들을 가져가 물어봐 주시오.",
+                "emotion": "determined",
+                "line_id": "ln_03"
+              }
+            ]
+          }
+        },
+        {
+          "node": "ND_08_ISLAND_HEUKSANDO",
+          "action": "talk",
+          "who": "npc:child_boy:물질 잘하는 소년 돌이",
+          "text": "흑산도에서 고기 이름을 꿰는 소년을 만난다.",
+          "scene_desc": "소년이 물에서 막 나와 머리카락에서 물이 떨어진다.",
+          "dialogue": {
+            "bg": "ND_08_ISLAND_HEUKSANDO",
+            "cast": [
+              "hero",
+              "npc:child_boy:물질 잘하는 소년 돌이",
+              "npc:fisher:홍어잡이 어부"
+            ],
+            "lines": [
+              {
+                "who": "npc:child_boy:물질 잘하는 소년 돌이",
+                "role_type": "npc",
+                "text": "이 그림은 틀렸어요. 홍어는 이렇게 둥글지 않아요. 배가 이렇게 넓적하고, 꼬리에 가시가 있어요.",
+                "emotion": "determined",
+                "line_id": "ln_01"
+              },
+              {
+                "who": "npc:fisher:홍어잡이 어부",
+                "role_type": "npc",
+                "text": "저 녀석은 글은 한 자도 모르는데, 고기는 배 속까지 안다오.",
+                "emotion": "humorous",
+                "line_id": "ln_02"
+              },
+              {
+                "who": "hero",
+                "role_type": "hero",
+                "text": "그림이 다 젖었네. 조각을 맞추면서 알려 줄래?",
+                "emotion": "warm",
+                "hero_variants": {
+                  "merchant": "그 지식은 값을 매길 수가 없구나. 하나씩 알려 주겠니?",
+                  "eosa": "책에도 없는 것을 아는구나. 가르침을 청하마.",
+                  "dosa": "오호, 여기 진짜 선생님이 계셨네! 가르쳐 주시지요, 선생님!"
+                },
+                "line_id": "ln_03"
+              }
+            ]
+          }
+        },
+        {
+          "node": "ND_08_ISLAND_HEUKSANDO",
+          "action": "minigame",
+          "who": "npc:child_boy:물질 잘하는 소년 돌이",
+          "text": "물에 젖어 흩어진 물고기 그림을 소년과 맞춘다.",
+          "scene_desc": "넓적한 바위에 종이 조각을 펴 말린다.",
+          "dialogue": {
+            "bg": "ND_08_ISLAND_HEUKSANDO",
+            "cast": [
+              "hero",
+              "npc:child_boy:물질 잘하는 소년 돌이"
+            ],
+            "lines": [
+              {
+                "who": "npc:child_boy:물질 잘하는 소년 돌이",
+                "role_type": "npc",
+                "text": "지느러미부터 보면 돼요. 지느러미는 거짓말을 안 하거든요.",
+                "emotion": "humorous",
+                "line_id": "ln_01"
+              }
+            ]
+          },
+          "minigame": "mg_hanji_sliding",
+          "minigame_dialogue": {
+            "before": [
+              {
+                "who": "hero",
+                "role_type": "hero",
+                "text": "지느러미부터. 알았어요.",
+                "emotion": "neutral",
+                "hero_variants": {
+                  "merchant": "지느러미부터 셈하면 되겠군요.",
+                  "eosa": "지느러미를 먼저 살피겠소.",
+                  "dosa": "지느러미야, 어디 갔니?"
+                }
+              }
+            ],
+            "on_success": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "그림이 제 모습을 찾았다. 소년이 숯으로 꼬리에 가시 두 줄을 그려 넣었다.",
+                "emotion": "warm"
+              }
+            ],
+            "on_fail": [
+              {
+                "who": "npc:child_boy:물질 잘하는 소년 돌이",
+                "role_type": "npc",
+                "text": "그건 가오리 꼬리예요. 다시 봐요!",
+                "emotion": "humorous"
+              }
+            ]
+          }
+        },
+        {
+          "node": "ND_08_ISLAND_HEUKSANDO",
+          "action": "choice",
+          "who": "npc:child_boy:물질 잘하는 소년 돌이",
+          "text": "책에 누구의 이름을 적을지 정한다.",
+          "scene_desc": "바람에 종이가 펄럭이지 않게 조개껍데기로 눌러 놓았다.",
+          "dialogue": {
+            "bg": "ND_08_ISLAND_HEUKSANDO",
+            "cast": [
+              "hero",
+              "npc:child_boy:물질 잘하는 소년 돌이"
+            ],
+            "lines": [
+              {
+                "who": "npc:child_boy:물질 잘하는 소년 돌이",
+                "role_type": "npc",
+                "text": "선비님 책에 제 말이 들어가요? 저는 글을 모르는데요.",
+                "emotion": "surprised",
+                "line_id": "ln_01"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "name",
+              "text": "책 첫머리에 ‘섬 소년 돌이가 일러 주었다’고 적게 한다",
+              "effects": {
+                "flag": [
+                  "fl_island_heuksan"
+                ],
+                "reputation": 60,
+                "note": "선비는 첫 장에 돌이의 이름을 또박또박 적었다.",
+                "value": {
+                  "uiri": 1
+                },
+                "give": {
+                  "sp_heuksan_hongeo": 2
+                }
+              }
+            },
+            {
+              "id": "teach",
+              "text": "고기 이름을 알려 준 값으로 글을 가르쳐 달라고 전한다",
+              "effects": {
+                "flag": [
+                  "fl_island_heuksan"
+                ],
+                "reputation": 60,
+                "note": "돌이가 처음 쓴 글자는 ‘홍어’였다. 가시도 두 줄 그려져 있었다.",
+                "value": {
+                  "jabi": 1
+                },
+                "give": {
+                  "sp_heuksan_hongeo": 2
+                }
+              }
+            },
+            {
+              "id": "sa",
+              "text": "〔사 지식 2〕 섬 이름과 글 이름을 나란히 적는 법을 알려 준다",
+              "effects": {
+                "flag": [
+                  "fl_island_heuksan"
+                ],
+                "reputation": 75,
+                "note": "책에는 이름이 두 줄로 적혔다. 섬사람도 선비도 읽을 수 있는 책이 되었다.",
+                "value": {
+                  "tamgu": 1
+                },
+                "knowledge_xp": {
+                  "sa": 40
+                },
+                "give": {
+                  "sp_heuksan_hongeo": 3
+                }
+              },
+              "req": {
+                "any": [
+                  {
+                    "knowledge": {
+                      "sa": 2
+                    }
+                  },
+                  {
+                    "kin": [
+                      "sa"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "deadline_days": 30,
+      "fail_safe": {
+        "mode": "time_decay",
+        "low_reward": true,
+        "text": "선비의 책에는 빈칸이 하나 남았다."
+      },
+      "codex": "흑산도에 귀양 온 정약전은 섬사람 장창대의 도움을 받아 바다 생물을 적은 《자산어보》를 남겼다. 이 이야기는 그 일을 본떠 지었다.",
+      "reward": {
+        "knowledge_xp": {
+          "sa": 25,
+          "nong": 15
+        }
+      }
+    },
+    {
+      "id": "ev_island_baengnyeong",
+      "name": "밤마다 수군거리는 바위",
+      "lore": "창작",
+      "type": "event",
+      "tier": 2,
+      "route_free": true,
+      "trigger": {
+        "region": "MAP_12",
+        "rank_min": 1
+      },
+      "stages": [
+        {
+          "node": "ND_12_TOWN_JANGYEON",
+          "action": "talk",
+          "who": "npc:soldier:백령진 군졸 막동",
+          "text": "장연 포구에서 겁에 질린 군졸을 만난다.",
+          "scene_desc": "군졸이 창을 꼭 안고 앉아 있다.",
+          "dialogue": {
+            "bg": "ND_12_TOWN_JANGYEON",
+            "cast": [
+              "hero",
+              "npc:soldier:백령진 군졸 막동"
+            ],
+            "lines": [
+              {
+                "who": "npc:soldier:백령진 군졸 막동",
+                "role_type": "npc",
+                "text": "백령도 두무진 바위들이 밤마다 수군거립니다. 장수 귀신들이 싸움을 의논하는 거라고요!",
+                "emotion": "surprised",
+                "line_id": "ln_01"
+              },
+              {
+                "who": "hero",
+                "role_type": "hero",
+                "text": "소리를 들은 게 언제부터예요?",
+                "emotion": "neutral",
+                "hero_variants": {
+                  "merchant": "소리가 나고부터 없어진 물건은 없나요?",
+                  "eosa": "번을 서는 자가 자리를 비우다니. 언제부터 들렸소?",
+                  "dosa": "귀신이 의논을 해? 보통은 혼자 울던데. 언제부터요?"
+                },
+                "line_id": "ln_02"
+              },
+              {
+                "who": "npc:soldier:백령진 군졸 막동",
+                "role_type": "npc",
+                "text": "보름쯤 됐습니다. 그 뒤로 소금 창고에서 소금도 자꾸 줄어요. 귀신이 소금을 먹나 봅니다!",
+                "emotion": "sad",
+                "line_id": "ln_03"
+              }
+            ]
+          }
+        },
+        {
+          "node": "ND_12_ISLAND_BAENGNYEONGDO",
+          "action": "talk",
+          "who": "npc:salt_merchant:소금 굽는 이 최씨",
+          "text": "백령도 소금가마 앞에서 소금 굽는 이의 말을 듣는다.",
+          "scene_desc": "큰 가마솥에서 김이 오른다.",
+          "dialogue": {
+            "bg": "ND_12_ISLAND_BAENGNYEONGDO",
+            "cast": [
+              "hero",
+              "npc:salt_merchant:소금 굽는 이 최씨"
+            ],
+            "lines": [
+              {
+                "who": "npc:salt_merchant:소금 굽는 이 최씨",
+                "role_type": "npc",
+                "text": "귀신이 소금 섬을 지고 가면 발자국이 저리 깊게 남겠소? 저건 사람 발이오.",
+                "emotion": "serious",
+                "line_id": "ln_01"
+              },
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "모래밭의 발자국은 두무진 바위 사이로 이어졌다. 바위에 귀를 대자 정말로 수군거리는 소리가 났다.",
+                "emotion": "serious",
+                "line_id": "ln_02"
+              },
+              {
+                "who": "hero",
+                "role_type": "hero",
+                "text": "바람 소리에 사람 목소리가 섞여 있어요.",
+                "emotion": "determined",
+                "hero_variants": {
+                  "merchant": "소금값을 흥정하는 소리네요. 귀신은 흥정을 안 하지요.",
+                  "eosa": "군령이 아니라 장물을 나누는 소리요.",
+                  "dosa": "귀신치고는 숨소리가 거칠구먼!"
+                },
+                "line_id": "ln_03"
+              }
+            ]
+          }
+        },
+        {
+          "node": "ND_12_ISLAND_BAENGNYEONGDO",
+          "action": "battle",
+          "who": "enemy:en_salt_smuggler",
+          "text": "바위 뒤에 숨은 소금 밀수꾼을 몰아낸다.",
+          "scene_desc": "바위틈에 소금 섬이 쌓여 있다.",
+          "dialogue": {
+            "bg": "ND_12_ISLAND_BAENGNYEONGDO",
+            "cast": [
+              "hero"
+            ],
+            "lines": [
+              {
+                "who": "narration",
+                "role_type": "narration",
+                "text": "바위 뒤에서 횃불이 켜졌다. 소금 섬을 진 사내들이 놀라 몽둥이를 들었다.",
+                "emotion": "surprised",
+                "line_id": "ln_01"
+              }
+            ]
+          },
+          "waves": [
+            [
+              "en_salt_smuggler",
+              "en_salt_smuggler"
+            ]
+          ],
+          "battle_dialogue": {
+            "intro_banter": [
+              {
+                "who": "enemy:en_salt_smuggler",
+                "role_type": "boss",
+                "text": "들켰다! 귀신 흉내는 끝났다, 몽땅 싣고 튀어라!",
+                "emotion": "angry"
+              }
+            ],
+            "victory": [
+              {
+                "who": "enemy:en_salt_smuggler",
+                "role_type": "boss",
+                "text": "소금은 두고 간다! 두고 간다니까!",
+                "emotion": "surprised"
+              }
+            ],
+            "defeat": [
+              {
+                "who": "hero",
+                "role_type": "hero",
+                "text": "바위 사이가 너무 좁았어요. 다시 가 볼게요.",
+                "emotion": "serious",
+                "hero_variants": {
+                  "merchant": "좁은 데서는 숫자가 많은 쪽이 이기네요. 다시 가요.",
+                  "eosa": "길목을 먼저 막아야겠소. 다시 갑시다.",
+                  "dosa": "귀신인 척은 저놈들이 한 수 위네. 다시!"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "node": "ND_12_ISLAND_BAENGNYEONGDO",
+          "action": "choice",
+          "who": "npc:fisher:소금 훔친 어부",
+          "text": "달아나지 못한 어부 하나가 무릎을 꿇는다.",
+          "scene_desc": "어부의 손은 그물에 베인 자국투성이다.",
+          "dialogue": {
+            "bg": "ND_12_ISLAND_BAENGNYEONGDO",
+            "cast": [
+              "hero",
+              "npc:fisher:소금 훔친 어부",
+              "npc:salt_merchant:소금 굽는 이 최씨"
+            ],
+            "lines": [
+              {
+                "who": "npc:fisher:소금 훔친 어부",
+                "role_type": "npc",
+                "text": "밀수꾼들이 소금 한 되를 주겠다기에 짐을 졌습니다. 고기를 절이지 못하면 겨울에 아이들이 굶습니다.",
+                "emotion": "sad",
+                "line_id": "ln_01"
+              },
+              {
+                "who": "npc:salt_merchant:소금 굽는 이 최씨",
+                "role_type": "npc",
+                "text": "나라 소금에 손을 댔으니 그냥 둘 수도 없고, 이거 참.",
+                "emotion": "serious",
+                "line_id": "ln_02"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "work",
+              "text": "훔친 만큼 소금가마에서 일해 갚게 한다",
+              "effects": {
+                "flag": [
+                  "fl_island_baengnyeong"
+                ],
+                "reputation": 60,
+                "note": "어부는 겨울까지 장작을 팼다. 봄이 되어도 가마 곁에 남았다.",
+                "value": {
+                  "wonchik": 1
+                },
+                "give": {
+                  "sp_baengnyeong_jayeom": 2
+                }
+              }
+            },
+            {
+              "id": "share",
+              "text": "흉년에는 섬사람에게 소금을 먼저 꾸어 주자고 청한다",
+              "effects": {
+                "flag": [
+                  "fl_island_baengnyeong"
+                ],
+                "reputation": 60,
+                "note": "백령진 창고 앞에 외상 장부가 하나 생겼다. 떼어먹은 이는 없었다.",
+                "value": {
+                  "jabi": 1
+                },
+                "give": {
+                  "sp_baengnyeong_jayeom": 2
+                }
+              }
+            },
+            {
+              "id": "gong",
+              "text": "〔공 지식 2〕 버려지는 짠물을 한 번 더 졸이는 법을 가르쳐 준다",
+              "effects": {
+                "flag": [
+                  "fl_island_baengnyeong"
+                ],
+                "reputation": 75,
+                "note": "같은 장작으로 소금이 한 말 더 나왔다. 그 한 말이 섬사람 몫이 되었다.",
+                "value": {
+                  "silri": 1
+                },
+                "knowledge_xp": {
+                  "gong": 40
+                },
+                "give": {
+                  "sp_baengnyeong_jayeom": 3
+                }
+              },
+              "req": {
+                "any": [
+                  {
+                    "knowledge": {
+                      "gong": 2
+                    }
+                  },
+                  {
+                    "kin": [
+                      "gong"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "deadline_days": 30,
+      "fail_safe": {
+        "mode": "time_decay",
+        "low_reward": true,
+        "text": "소금 도둑은 다른 섬으로 옮겨 갔고, 군졸은 밤마다 귀를 막았다."
+      },
+      "codex": "백령도 두무진은 바위가 투구 쓴 장수의 머리를 닮아 붙은 이름이라고도 전한다. 섬에는 바닷물을 끓여 소금을 굽는 나라의 소금가마가 있었다.",
+      "reward": {
+        "knowledge_xp": {
+          "sa": 20,
+          "gong": 20
+        }
+      }
+    },
+    {
       "id": "ev_her_national_dokdo",
       "name": "본 대로 적기",
       "lore": "창작",

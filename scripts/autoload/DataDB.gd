@@ -98,6 +98,11 @@ func reload() -> void:
 	docs["27_road_events.json"] = _read_json(DATA_DIR + "27_road_events.json")
 	docs["28_audio.json"] = _read_json(DATA_DIR + "28_audio.json")
 	docs["29_outpost_jobs.json"] = _read_json(DATA_DIR + "29_outpost_jobs.json")
+	docs["30_travelogue.json"] = _read_json(DATA_DIR + "30_travelogue.json")
+	docs["31_sea.json"] = _read_json(DATA_DIR + "31_sea.json")
+	docs["32_rivals.json"] = _read_json(DATA_DIR + "32_rivals.json")
+	docs["33_story_paths.json"] = _read_json(DATA_DIR + "33_story_paths.json")
+	docs["34_mountains.json"] = _read_json(DATA_DIR + "34_mountains.json")
 	_build_graph()
 	_build_indexes()
 	for e in load_errors:

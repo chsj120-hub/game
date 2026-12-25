@@ -56,7 +56,8 @@ static func _cost(leg: Dictionary) -> float:
 
 ## Dijkstra → legs [{from, to, li, terrain, kind, fare, days, wind, pass}] (실패 시 [])
 ## allow_pass: 고갯길 지름길까지 쓴다. 기본은 관도로만(역참·귀환·오른쪽 클릭은 늘 안전한 길)
-static func find_path(from: String, to: String, allow_pass: bool = false) -> Array:
+## by_land: 뱃길을 빼고 걸어서만
+static func find_path(from: String, to: String, allow_pass: bool = false, by_land: bool = false) -> Array:
 	if from == to:
 		return []
 	var blocked_now := EventSystem.blocked_nodes()
@@ -74,7 +75,7 @@ static func find_path(from: String, to: String, allow_pass: bool = false) -> Arr
 			continue
 		done[cur] = true
 		for leg in DataDB.neighbors(cur):
-			if leg.has("pass") and not allow_pass:
+			if leg.has("pass") and not allow_pass or by_land and String(leg["kind"]) == "ferry":
 				continue
 			if leg_passable(leg, to, blocked_now, has_water_now) != "":
 				continue
@@ -167,10 +168,11 @@ static func path_li(legs: Array) -> float:
 	return t
 
 
+## 가는 길에 낼 뱃삯 합(짐·일행 웃돈과 깎는 값까지)
 static func path_fare(legs: Array) -> int:
 	var t := 0
 	for l in legs:
-		t += int(l.get("fare", 0))
+		t += int(SeaSystem.fare_quote(l)["fare"])
 	return t
 
 
@@ -221,20 +223,17 @@ static func ferry(leg: Dictionary) -> String:
 	var f: Dictionary = DataDB.overview.get("facilities", {}).get("ferry", {})
 	if leg.get("wind", false) and gs.weather in f.get("wind_cancel_weather", ["storm"]):
 		return "풍랑으로 결항 — 날씨가 개면 다시 오세요"
-	var fare := int(leg.get("fare", 0))
-	if gs.weather == "rain" and not CompanionSystem.has_boatman():
-		fare = int(fare * float(f.get("fare_mult_rain", 1.5)))
-	var per_sang := float(f.get("sang_discount_per_rank", 0.0))  # 상(商) 지식 랭크당 뱃삯 할인(제주 등 원거리 해로)
-	if per_sang > 0.0:
-		fare = int(fare * maxf(0.5, 1.0 - per_sang * float(gs.knowledge.get("sang", 0))))
-	var boat_disc := CompanionSystem.ferry_discount()
-	if boat_disc > 0.0:
-		fare = maxi(0, int(round(float(fare) * (1.0 - boat_disc))))
-	if not gs.spend_money(fare):
-		return "뱃삯 부족"
 	var days := maxi(1, int(leg.get("days", 1)) - CompanionSystem.ferry_days_reduction())
+	if leg.get("work", false):  # 돈이 없으면 짐을 나르고 얻어 탄다(하루 더 걸린다)
+		gs.advance_minutes((days + 1) * 1440)
+		gs.note("뱃짐을 나르고 얻어 탄 뱃길 %d일" % (days + 1))
+		return ""
+	var q := SeaSystem.fare_quote(leg)
+	var fare := int(q["fare"])
+	if not gs.spend_money(fare):
+		return "뱃삯 부족 (%d냥) — 나루터에서 짐을 나르고 얻어 탈 수 있습니다" % fare
 	gs.advance_minutes(days * 1440)
-	gs.note("뱃길 %d일 (−%d냥%s)" % [days, fare, " · 사공 동행" if boat_disc > 0.0 else ""])
+	gs.note("뱃길 %d일 (−%d냥%s)" % [days, fare, " · " + " · ".join(PackedStringArray(q["lines"])) if q["lines"].size() > 1 else ""])
 	return ""
 
 
@@ -249,6 +248,7 @@ static func arrive(node_id: String, enter: bool) -> void:
 	gs.decay_freshness()
 	if not gs.visited_nodes.has(node_id):
 		gs.visited_nodes[node_id] = true
+		TravelogueSystem.first_visit_note(node_id)
 	if gs.current_region != prev_region:
 		gs.note("%s 권역에 들어섰습니다.%s" % [DataDB.display_name(gs.current_region), region_threat_text(gs.current_region)])
 		if gs.has_life_passive("pas_sa"):
@@ -265,6 +265,9 @@ static func arrive(node_id: String, enter: bool) -> void:
 	RouteQueue.on_node_visited(node_id)
 	SideSystems.on_visit_node(node_id)
 	EventSystem.on_node(node_id)
+	MapRecord.light(gs.current_region, DataDB.node_pos(node_id))
+	RegionStamps.check(gs.current_region)
+	StoryPaths.check()
 	MarketEventSystem.record_ledger(node_id)
 	RoadEventSystem.check_banter("arrive", node_id)
 	RoadEventSystem.try_arrival_scene(node_id)

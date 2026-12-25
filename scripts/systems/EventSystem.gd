@@ -514,7 +514,7 @@ static func daily(d: int) -> void:
 				continue
 			gs.events_state[eid]["status"] = "resolved_by_court"
 			_grant_chain_flags(dd)
-			gs.note("[포고문] %s" % fs.get("text", _fs().get("time_decay_text", "")))
+			gs.note(("[포고문] %s %s" % [fs.get("text", _fs().get("time_decay_text", "")), RivalSystem.court_line(String(eid))]).strip_edges())
 			if _fs().get("codex_via_proclamation", true):
 				gs.codex_add(eid, String(dd.get("lore", "역사")))
 			if bool(DataDB.get_row(eid).get("yearly", false)):  # 해마다 반복되는 세시 설화
@@ -526,6 +526,7 @@ static func daily(d: int) -> void:
 
 ## [H7] 진행 중인 봉쇄 이벤트의 우회로를 다시 놓는다(불러오기 직후). 메시지 없이
 static func rebuild_runtime_links() -> void:
+	StoryPaths.lay()
 	for eid in GameState.events_state.keys():
 		if not is_active(String(eid)):
 			continue

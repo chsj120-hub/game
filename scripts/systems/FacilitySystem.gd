@@ -49,6 +49,10 @@ static func name_of(fac: String) -> String:
 		return "포구 진귀 물산"
 	if fac == "homestead":
 		return OutpostSystem.building_name()
+	if fac == "scenic" and TravelogueSystem.is_historic(GameState.current_node):
+		return "사적"
+	if fac == "investigate" and not _heritage_known_here():
+		return "산길 어귀"  # 유적은 아직 모르고 산에 오를 수만 있는 곳
 	return String(NAMES.get(fac, fac))
 
 
@@ -62,7 +66,7 @@ static func facilities_here() -> Array:
 	for f in raw:
 		if String(f) == "rematch" and not rematch_known():
 			continue  # 맞붙은 적 없는 결전지는 드러나지 않는다
-		if String(f) == "investigate" and not _heritage_known_here():
+		if String(f) == "investigate" and not _heritage_known_here() and MountainSystem.at(GameState.current_node).is_empty():
 			continue  # 소문·지식·퀘스트로 알기 전엔 유적 조사 칸도 없다
 		out.append(f)
 	return out
@@ -271,6 +275,7 @@ static func _actions_study_field(fac: String, gs, out: Array) -> void:
 		"yeokcham":
 			out.append({"id": "swap_horse", "text": "마필 교체(탈것 기력 회복)", "hint": "%d냥" % swap_horse_cost()})
 			out.append({"id": "fast_travel", "text": "역참 쾌속 이동", "hint": "경유 이벤트 생략"})
+			out.append_array(MountainSystem.menu_action())
 			out.append({"id": "shop", "text": "탈것 매매", "hint": ""})
 			var ct_y := TradeSystem.caravan_tiers()
 			var nxt_y: int = gs.caravan_level + 1
@@ -283,6 +288,7 @@ static func _actions_study_field(fac: String, gs, out: Array) -> void:
 			var w_used := _used_today("temple_haewon")
 			out.append({"id": "craft", "text": "염주·부적 만들기", "hint": "비전서 필요"})
 			out.append({"id": "temple_rest", "text": "요사채 휴식(피로 60~80 회복)", "hint": ""})
+			out.append_array(MountainSystem.menu_action())
 			out.append(_curriculum_action(gs.current_region, "temple", "temple_study", "사찰 법문·경전 수련", "불"))
 			var reg_has_shrine := false
 			for nd0 in DataDB.nodes_in(gs.current_region):
@@ -327,7 +333,9 @@ static func _actions_study_field(fac: String, gs, out: Array) -> void:
 			if not has_bath:
 				out.append(_curriculum_action(gs.current_region, "shrine", "shrine_meditate", "명산 선도 명상", "선"))
 		"investigate":
-			out.append({"id": "investigate", "text": "유적 정밀 조사", "hint": ""})
+			if _heritage_known_here():
+				out.append({"id": "investigate", "text": "유적 정밀 조사", "hint": ""})
+			out.append_array(MountainSystem.menu_action())
 		"ferry":
 			out.append({"id": "ferry", "text": "뱃길 선택", "hint": "풍향·요금"})
 		"hazard":

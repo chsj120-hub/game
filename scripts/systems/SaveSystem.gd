@@ -91,6 +91,7 @@ static func deserialize_state(d: Dictionary) -> bool:
 				GameState.set(k, val)
 	if DataDB.class_row(GameState.class_id).is_empty():
 		GameState.class_id = raw_cls
+	SeaSystem.unequip_boats()
 	# legacy_items 스키마·경로 화이트리스트 정제 (임의 리소스 로드 차단)
 	var safe_legacy := {}
 	if typeof(GameState.legacy_items) == TYPE_DICTIONARY:

@@ -1,0 +1,106 @@
+{
+ "_schema": "이야기로 열리는 길. req=여는 조건(DialogueSystem.check_req 와 같음), kind border=걸어 넘는 길(li 리) / ferry=뱃길(fare 냥, days 일). 처음 열릴 때 title·lines 가 한 번 나온다. 쓰는 곳 StoryPaths.gd",
+ "paths": [
+  {
+   "id": "sp_haenyeo",
+   "title": "해녀의 뱃길",
+   "a": "ND_17_FORT_BYEOLBANGJINSEONGJI",
+   "b": "ND_10_FORT_TONGYEONGTONGJEYEONG",
+   "kind": "ferry",
+   "fare": 90,
+   "days": 2,
+   "req": {
+    "flag": "path_haenyeo"
+   },
+   "lines": [
+    "해녀 순덕이 뭍으로 물질하러 가는 배에 자리를 하나 내어 주기로 했다.",
+    "이제 별방진에서 배를 타면 해남을 거치지 않고 통영으로 바로 갈 수 있다."
+   ]
+  },
+  {
+   "id": "sp_hunter",
+   "title": "산포수의 샛길",
+   "a": "ND_14_TOWN_NYEONGWON",
+   "b": "ND_16_TOWN_SAMSUGUNCHISO",
+   "kind": "border",
+   "li": 95,
+   "terrain": "mountain",
+   "req": {
+    "flag": "path_hunter"
+   },
+   "lines": [
+    "산포수 두령 덕쇠가 나무껍질에 북쪽 샛길을 그려 주었다. 짐승을 비켜 간 이에게만 알려 주는 길이라 했다.",
+    "이제 녕원에서 개마고원을 넘어 삼수로 바로 갈 수 있다."
+   ]
+  },
+  {
+   "id": "sp_temple",
+   "title": "스님의 산사 길",
+   "a": "ND_08_TEMPLE_HWAEOMSA",
+   "b": "ND_10_TEMPLE_SSANGGYESA",
+   "kind": "border",
+   "li": 45,
+   "terrain": "trail",
+   "req": {
+    "visited": [
+     "ND_08_TEMPLE_HWAEOMSA"
+    ],
+    "any": [
+     {
+      "bond": {
+       "cp_seosan": 40
+      }
+     },
+     {
+      "bond": {
+       "cp_samyeong": 40
+      }
+     },
+     {
+      "bond": {
+       "cp_doseon": 40
+      }
+     },
+     {
+      "bond": {
+       "cp_c30": 40
+      }
+     },
+     {
+      "bond": {
+       "cp_c31": 40
+      }
+     },
+     {
+      "bond": {
+       "cp_c33": 40
+      }
+     },
+     {
+      "flag": "choice_temple_healed"
+     }
+    ]
+   },
+   "lines": [
+    "화엄사 스님이 함께 온 스님을 알아보고 지리산 자락을 도는 길을 일러 주었다.",
+    "이제 화엄사와 쌍계사 사이를 산사 길로 오갈 수 있다."
+   ]
+  },
+  {
+   "id": "sp_songsang",
+   "title": "송상의 말길",
+   "a": "ND_01_CITY_GAESEONGBU",
+   "b": "ND_12_CITY_HAEJUMOK",
+   "kind": "border",
+   "li": 70,
+   "terrain": "road",
+   "req": {
+    "flag": "path_songsang"
+   },
+   "lines": [
+    "송상 행수 임씨가 상단만 쓰던 말길의 표식을 알려 주었다. 갈림길마다 돌 세 개가 쌓여 있다고 했다.",
+    "이제 개성에서 해주로 질러갈 수 있다."
+   ]
+  }
+ ]
+}

@@ -476,6 +476,7 @@ func _process(_d: float) -> void:
 		var kind := GameState.credits_due  # 마지막 대화·영상이 모두 끝난 뒤에 튼다
 		GameState.credits_due = ""
 		CreditsRoll.roll(self, kind, CreditsRoll.snapshot(), _pump_dialogue)
+	RevealFlow.tick(self)
 	var lock := _is_modal_blocked()
 	if lock != _hud_locked:
 		_hud_locked = lock

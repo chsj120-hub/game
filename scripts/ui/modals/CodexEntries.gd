@@ -308,7 +308,38 @@ static func records(show_all: bool) -> Array:
 		var nm := String(sc.get("title", sid)) if got or show_all else "???"
 		scrolls.append(_entry(nm, String(sc.get("painter", "")), "%s · %s\n%s" % [nm, sc.get("painter", ""), "화첩에 기록했습니다." if got else "조건이 맞는 곳에서 [화첩 기록]으로 남깁니다."],
 			[A + "codex/hwacheop/%s.png" % sid], _scroll_icon(), 0 if got else (1 if show_all else 2)))
-	return _groups([["《답사록》", recs], ["풍속 화첩", scrolls]])
+	return _groups([["고장 도장", [_stamp_map()]], ["《유람록》", travelogue(show_all)],["《답사록》", recs], ["풍속 화첩", scrolls]])
+
+
+## 도장 찍힌 전국 지도 한 장
+static func _stamp_map() -> Dictionary:
+	var list := StampMap.marks()
+	var n := StampMap.total(list)
+	var full := list.filter(func(m): return false not in m["done"]).map(func(m): return String(m["name"]))
+	var e := _entry("팔도 도장 지도", "도장 %d/%d" % [n, list.size() * 4], "팔도 도장 지도\n\n모은 도장 %d개 (모두 %d개)\n네 개를 모두 모은 고장: %s\n\n지 — 걸어서 갈 수 있는 땅을 모두 밝히면\n유 — 그 고장의 유산을 넉넉히 답사하면\n이 — 그 고장의 이야기를 여럿 마치면\n우 — 감영이 두 단계 자라면\n\n지도를 아래로 내리면 남쪽 고장이 보입니다." % [n, list.size() * 4, "아직 없음" if full.is_empty() else ", ".join(PackedStringArray(full))],
+		[A + "maps/overworld.png"], _scroll_icon())
+	e["stamp_map"] = true
+	return e
+
+
+## 유람록: 이름난 풍경 한 곳이 한 쪽. 아직 못 간 곳은 이름만 흐리게(숨은 곳은 ???)
+static func travelogue(show_all: bool) -> Array:
+	var out := []
+	for p in TravelogueSystem.pages():
+		var pid := String(p["id"])
+		var nid := String(p["node"])
+		var bg := String(p.get("bg", nid))
+		var pic := [bg if bg.begins_with("res://") else A + "scenes/nodes/%s.png" % bg]
+		if TravelogueSystem.written().has(pid):
+			var note: Array = p.get("note", [])
+			var tail := "\n\n〔%s〕 %s" % [note[0], note[1]] if note.size() == 2 else ""
+			out.append(_entry(String(p["title"]), String(TravelogueSystem.written()[pid].get("term", "")),
+				"“%s”\n%s%s" % [TravelogueSystem.recorded_line(pid), TravelogueSystem.memo(pid), tail], pic, _scroll_icon(), 0, nid))
+			continue
+		var secret := HiddenSystem.is_off_map(nid) and not show_all
+		out.append(_entry("???" if secret else String(p["title"]), "빈 쪽", "아직 비어 있는 쪽입니다. %s" % ("그 산의 이야기를 하나 마친 뒤 정상까지 오르면 채워집니다." if p.get("climb", false) else "직접 찾아가 풍경을 보면 채워집니다."),
+			[] if secret else pic, _scroll_icon(), 2 if secret else 1, "" if secret else nid))
+	return out
 
 
 static func _groups(pairs: Array) -> Array:

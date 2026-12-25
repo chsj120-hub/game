@@ -76,7 +76,7 @@ static func ensure_cycle() -> void:
 				break
 		var cand_specs := []
 		for sp in specs:
-			if String(sp.get("region", "")) != tgt_reg and String(sp.get("kind", "")) != "crafted":
+			if String(sp.get("region", "")) != tgt_reg and String(sp.get("kind", "")) != "crafted" and not sp.get("only_here", false):
 				cand_specs.append(sp)
 		if not cand_specs.is_empty():
 			var sp: Dictionary = cand_specs[absi(hash("rvs:%d:%s" % [cyc, rid])) % cand_specs.size()]

@@ -93,6 +93,9 @@ static func clue_anchor(nid: String) -> String:
 
 ## "안동대도호부 부근 북동쪽 어딘가" / "안동대도호부에서 북동쪽으로 15리쯤". 한 곳 기준으로 어긋남이 크면 둘째 기준을 붙인다
 static func clue_text(nid: String) -> String:
+	if bool(DataDB.get_row(nid).get("by_sea", false)):  # 섬: 걸어서는 못 가니 배가 뜨는 나루를 알려 준다
+		var docks := PackedStringArray(DataDB.neighbors(nid).filter(func(l): return String(l["kind"]) == "ferry").map(func(l): return DataDB.display_name(String(l["to"]))))
+		return "%s 나루에서 배로 가는 섬" % "·".join(docks)
 	var near := _anchors(nid)
 	if clue_level(nid) <= 0 or near.is_empty():
 		return "%s 어딘가" % DataDB.display_name(DataDB.region_of_node(nid))
@@ -182,7 +185,7 @@ static func add_rumor(nid: String, why: String, here: Vector2 = Vector2.INF) -> 
 		return
 	gs.rumors[nid] = rumor_count(nid) + 1
 	gs.sighted[nid] = true
-	var talk := String(PLACE_TALK.get(String(DataDB.get_row(nid).get("type", "")), ""))
+	var talk := "옛 자취가 남았다는" if TravelogueSystem.is_historic(nid) else String(PLACE_TALK.get(String(DataDB.get_row(nid).get("type", "")), ""))
 	var line := "%s에 사람들이 잘 모르는 곳이 있다%s." % [clue_text(nid), " — %s 말이 있다" % talk if talk != "" else ""]
 	var need := int(reqs(nid)["rumors"])
 	gs.note("【소문】 %s %s (소문 %d/%d)" % [why, line, mini(rumor_count(nid), maxi(1, need)), maxi(1, need)])

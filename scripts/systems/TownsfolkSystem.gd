@@ -100,6 +100,9 @@ static func talk(role: Dictionary) -> void:
 	var who := speaker(role)
 	var lines: Array = role.get("lines", ["…"])
 	var greet := String(lines[abs(hash("%s%d%d" % [role["id"], gs.day(), gs.minutes / 60])) % lines.size()])
+	var known := RegionStamps.greeting(gs.current_region, absi(hash(role["id"])) + gs.day())  # 고장 도장을 모은 곳에서는 알아본다
+	if known != "" and gs.day() % 2 == 0:
+		greet = known
 	var key := "talk:%s:%s" % [nid, role["id"]]
 	var hint := ""
 	var lore := {}
@@ -230,7 +233,7 @@ static func _trade() -> String:
 	var gs := GameState
 	var mine := []
 	for s in DataDB.table("03_specialties.json", "specialties"):
-		if String(s.get("region", "")) == gs.current_region:
+		if String(s.get("region", "")) == gs.current_region and (not s.get("only_here", false) or String(s["node"]) == gs.current_node):
 			mine.append(s)
 	if mine.is_empty():
 		return ""

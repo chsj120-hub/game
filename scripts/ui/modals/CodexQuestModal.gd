@@ -358,6 +358,11 @@ func _open_detail(e: Dictionary) -> void:
 		if t and t.get_width() <= 128:
 			tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		detail_pics.add_child(tr)
+	if e.get("stamp_map", false):  # 그림 대신 도장 찍힌 전국 지도
+		detail_pics.get_child(0).hide()
+		var sm := StampMap.new()
+		sm.setup(600)
+		detail_pics.add_child(sm)
 	detail_pics.columns = 1 if textures.size() == 1 else 2
 	detail_title.text = String(e["name"])
 	detail_meta.text = String(exhibit.get("meta", ""))

@@ -132,8 +132,11 @@ func _begin_leg() -> void:
 			return
 		AudioManager.play_sfx("ferry_water")
 		var to := String(_leg()["to"])
+		var from := String(_leg()["from"])
+		var sea_days := maxi(1, int(_leg().get("days", 1)) - CompanionSystem.ferry_days_reduction()) + int(_leg().get("work", false))
 		leg_i += 1
 		TravelSystem.arrive(to, false)
+		SeaSystem.after_voyage(from, to, sea_days)
 		pos = DataDB.node_pos(to)
 		if leg_i >= legs.size():
 			moving = false
@@ -171,6 +174,7 @@ func _process(delta: float) -> void:
 		pos = from_p.lerp(to_p, clampf(leg_px / maxf(length, 1.0), 0.0, 1.0)) if DataDB.region_of_node(String(leg["from"])) == DataDB.region_of_node(String(leg["to"])) else from_p
 	else:
 		pos = from_p.lerp(to_p, clampf(leg_px / maxf(length, 1.0), 0.0, 1.0))
+	_light_map(DataDB.region_of_node(String(leg["from"])))
 	var tick_px := float(DataDB.overview.get("survival", {}).get("tick_li", 10)) * px_per_li()
 	while tick_acc >= tick_px and moving:
 		tick_acc -= tick_px
@@ -187,6 +191,17 @@ func _process(delta: float) -> void:
 	var arrive_px := float(DataDB.overview.get("movement", {}).get("arrive_distance_px", 5.0))
 	if length - leg_px <= arrive_px:
 		_reach_node(String(leg["to"]))
+
+
+var _lit_at := Vector2.INF
+
+
+## 걸어간 둘레의 지도를 밝힌다(3리쯤마다 한 번)
+func _light_map(region: String) -> void:
+	if _lit_at != Vector2.INF and _lit_at.distance_to(pos) < MapRecord.CELL:
+		return
+	_lit_at = pos
+	MapRecord.light(region, pos)
 
 
 ## 지금 넘고 있는 고개 id("" = 고갯길이 아님)
@@ -325,6 +340,7 @@ func _process_free(delta: float) -> void:
 	if _reveal_acc >= px_per_li():  # 1리마다 근처 은닉지 확인
 		_reveal_acc = 0.0
 		_reveal_nearby()
+	_light_map(GameState.current_region)
 	var tick_px := float(DataDB.overview.get("survival", {}).get("tick_li", 10)) * px_per_li()
 	while tick_acc >= tick_px and moving:
 		tick_acc -= tick_px
@@ -414,6 +430,9 @@ func _check_ferry(trail: PackedVector2Array) -> void:
 	AudioManager.play_sfx("ferry_water")
 	GameState.advance_minutes(int(cfg.get("wait_minutes", 40)))
 	GameState.note("%s에서 뱃삯 %d냥을 내고 배로 건넜다 (배 기다림 %d분)." % [String(c.get("label", "나루")), fare, int(cfg.get("wait_minutes", 40))])
+	if GameState.minutes >= GameState.road_event_cd and GameState.rng.randf() < 0.15:
+		if RoadEventSystem.try_water_scene("river", nearest_node(), [GameState.current_region], true):
+			stop("event")
 
 
 ## 걸어가다 가까이 가면 은닉지를 발견: 반경 = 기본 + 사(士) 지식. 발견 방법이 [채집]·[야영] 등이면 힌트만

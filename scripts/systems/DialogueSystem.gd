@@ -245,6 +245,8 @@ static func check_req(req: Dictionary) -> String:
 		return ""
 	if req.has("rank") and gs.rank < int(req["rank"]):
 		return "신분 Rank %d 필요" % int(req["rank"])
+	if req.has("turf") and RivalSystem.turf(gs.current_region) < int(req["turf"]):  # 이 고장의 내 터(0~100)
+		return "이 고장의 %s %d 필요" % [RivalSystem.turf_name(), int(req["turf"])]
 	if req.has("money") and gs.money < int(req["money"]):
 		return "엽전 %d냥 필요(보유 %d)" % [int(req["money"]), gs.money]
 	var items: Dictionary = req.get("items", {})
@@ -459,7 +461,7 @@ static func background(bg: String) -> Texture2D:
 		var cur := GameState.current_node
 		var alt := Assets.tex("res://assets/scenes/nodes/%s.png" % cur)
 		if alt == null:
-			alt = Assets.tex("res://assets/scenes/%s.png" % String(DataDB.get_row(cur).get("type", "town")))
+			alt = type_background(cur)
 		return alt
 	var lm := DataDB.landmark(bg)
 	if not lm.is_empty():
@@ -473,8 +475,30 @@ static func background(bg: String) -> Texture2D:
 		if ill != "":
 			t = Assets.tex(ill)
 	if t == null:
-		t = Assets.tex("res://assets/scenes/%s.png" % String(DataDB.get_row(nid).get("type", "town")))
+		t = type_background(nid)
 	return t
+
+
+const MOUNTAIN_REGIONS := ["MAP_03", "MAP_04", "MAP_05", "MAP_14", "MAP_15", "MAP_16"]
+
+
+## 전용 그림이 없는 곳이 함께 쓰는 유형 배경. <유형>.png 는 검은 돌담이 있는 제주 풍경이라 뭍에서는 <유형>_1~3.png 를 쓴다
+static func type_background(nid: String) -> Texture2D:
+	var row := DataDB.get_row(nid)
+	var type := String(row.get("type", "town"))
+	if String(row.get("region", "")) != "MAP_17":
+		var no := absi(hash(nid)) % 3 + 1
+		if type == "town":  # 마을은 자리에 맞춘다: 포구 → 바닷가, 산이 많은 권역 → 산골, 나머지 → 들
+			no = 3 if "ferry" in row.get("facilities", []) else (2 if String(row.get("region", "")) in MOUNTAIN_REGIONS else 1)
+		elif type == "temple":  # 2번은 단풍 든 절, 온천 3번은 눈 온 온천이라 그 철에만 쓴다
+			no = 2 if GameState.season() == 2 else (1 if no == 2 else no)
+		elif type == "spring":
+			no = 3 if GameState.season() == 3 else (1 if no == 3 else no)
+		for k in [no, 1]:
+			var t := Assets.tex("res://assets/scenes/%s_%d.png" % [type, k])
+			if t != null:
+				return t
+	return Assets.tex("res://assets/scenes/%s.png" % type)
 
 
 const BG_COLOR := {"city": Color(0.22, 0.2, 0.26), "town": Color(0.26, 0.24, 0.18), "temple": Color(0.2, 0.24, 0.18), "stupa": Color(0.22, 0.22, 0.2),

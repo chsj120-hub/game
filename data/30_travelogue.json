@@ -1,0 +1,1657 @@
+{
+ "_schema": "30_숨은 곳 발견 장면과 유람록(TravelogueSystem). reveals{거점 id: 발견 글} 없으면 reveal_default{장소 유형}. companion_looks 의 %s = 동료 이름(받침과 상관없는 말로). pages: 풍경이 이름난 곳 한 쪽씩 {id,node,title,lines(대화 줄),best{hours[시작,끝),seasons[0봄~3겨울],line},records[남길 한 줄 셋],knowledge_xp,note[표시,설명]}. titles{쪽 수: 칭호}",
+ "bond": 2,
+ "best_bonus_xp": 8,
+ "titles": {
+  "3": "길 위의 나그네",
+  "7": "산수를 아는 이",
+  "13": "팔도 유람객",
+  "21": "산과 바다를 다 본 이"
+ },
+ "companion_looks": [
+  "%s, 걸음을 멈추고 한참을 말없이 둘러본다.",
+  "%s, 먼저 다가가 이끼 낀 돌을 손끝으로 쓸어 본다.",
+  "%s, 이런 곳이 있었느냐는 얼굴로 돌아본다.",
+  "%s, 목소리를 낮추고 발소리를 죽인다."
+ ],
+ "reveal_default": {
+  "scenic": "길에서 벗어나 한참을 들어간 끝에 눈앞이 트였다. 지도에는 없던 풍경이다.",
+  "stupa": "풀숲 사이로 오래된 돌이 모습을 드러냈다. 사람 손이 다듬은 돌이다.",
+  "shrine": "나뭇가지에 묶인 천이 바람에 흔들렸다. 누군가 오래 빌어 온 자리다.",
+  "tomb": "둥근 언덕인 줄 알았던 것이 옛 무덤이었다. 새소리만 들린다.",
+  "ruin": "무너진 돌들이 가지런히 줄을 이룬다. 예전에는 여기에도 사람이 살았다.",
+  "wreck": "물결이 물러난 자리에 검은 나무가 드러났다. 가라앉은 배의 뼈대다.",
+  "fort": "수풀에 덮인 돌담이 산등성이를 따라 이어진다. 잊힌 옛 성이다.",
+  "seowon": "대숲 너머로 글 읽던 집의 지붕이 보였다. 마당에 낙엽이 고요하다.",
+  "temple": "풍경 소리를 따라가니 작은 절집이 나왔다. 길손이 드문 곳이다.",
+  "historic": "풀숲을 헤치자 옛사람이 남긴 자취가 드러났다. 이름을 아는 이는 이제 드물다."
+ },
+ "reveals": {
+  "ND_17_SHRINE_JEJUCHILMEORIDANG": "바닷가 언덕에 돌로 쌓은 제단이 있다. 해마다 음력 이월이면 바람의 신 영등할망을 맞고 보내는 자리다. 해녀와 어부들이 여기서 한 해 바다가 순하기를 빈다.",
+  "ND_17_SHRINE_SAMSEONGHYEOL": "큰 나무들이 빙 둘러선 가운데 땅에 구멍 셋이 패어 있다. 고씨, 양씨, 부씨의 조상이 이 구멍에서 솟아났다고 전한다. 나무들도 그쪽으로 고개를 숙인 듯하다.",
+  "ND_17_SEOWON_CHUSAYUBAEJI": "가시나무 울타리가 작은 초가를 에워쌌다. 귀양 온 추사 김정희가 먹을 갈던 집이다. 울타리 밖으로는 나가지 못했지만, 글씨는 바다를 건너갔다.",
+  "ND_17_WRECK_CHAGWIDOHAEYEOKCHIMMOLSEONHAEJEOCHEONGJA": "맑은 물 아래로 푸른 그릇 조각이 반짝인다. 먼 옛날 송나라 장삿배가 이 앞바다에서 가라앉았다. 그릇은 아직도 주인에게 가지 못했다.",
+  "ND_08_ISLAND_CHUJADO": "안개가 걷히자 크고 작은 섬들이 물 위에 흩어져 있었다. 돛을 내린 배들이 조용히 바람을 기다렸다.",
+  "ND_08_ISLAND_HEUKSANDO": "하늘 끝에 검푸른 덩어리가 떠올랐다. 섬이었다. 숲이 너무 짙어 검게 보였다.",
+  "ND_12_ISLAND_BAENGNYEONGDO": "바다 위로 높은 바위들이 줄지어 섰다. 갑옷 입은 장수들이 배를 맞으러 나온 것 같았다."
+ },
+ "pages": [
+  {
+   "id": "tl_seongsan",
+   "node": "ND_17_SCENIC_SEONGSANILCHULBONG",
+   "title": "성산일출봉",
+   "cast": [
+    "hero",
+    "npc:elder:제주 노인"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "길이 바다 앞에서 끊겼다. 깎아지른 봉우리가 물 위에 성처럼 솟아 있었다.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "ferry_water"
+     }
+    },
+    {
+     "who": "npc:elder:제주 노인",
+     "role_type": "npc",
+     "text": "저기 홀로 선 바위 보이우꽈? 등경돌이라 하우다. 설문대할망이 바느질할 때 등잔을 올려놓던 돌이우다.",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "nod"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "저 높은 바위가 등잔걸이였다고요? 할머니 키가 얼마나 컸던 걸까요?",
+     "emotion": "surprised",
+     "reaction": {
+      "anim": "gasp"
+     },
+     "hero_variants": {
+      "merchant": "저 높은 바위가 등잔걸이였다고요? 그 할머니 옷 한 벌 지으려면 베가 몇 필이나 들까요?",
+      "eosa": "저 바위에 등잔을 올렸다니, 할머니의 키가 구름에 닿았겠습니다.",
+      "dosa": "저 바위가 등잔걸이라! 나도 구름깨나 타 보았지만, 그 할머니한테는 못 당하겠네요."
+     }
+    },
+    {
+     "who": "npc:elder:제주 노인",
+     "role_type": "npc",
+     "text": "한라산을 베고 누우면 발이 바다에 잠겼다 하지요. 그 큰 할망도 옷은 손수 기워 입었수다.",
+     "emotion": "humorous",
+     "reaction": {
+      "anim": "nod"
+     }
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "봉우리 끝에 올라서자 너른 풀밭이 큰 솥처럼 발아래 놓였다. 그 너머는 온통 바다였다.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "se_wind_chime"
+     }
+    }
+   ],
+   "best": {
+    "hours": [
+     5,
+     8
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "그때 바다 끝에서 붉은 해가 솟았다. 삐죽삐죽한 바위 끝이 하나씩 차례로 붉어졌다.",
+     "emotion": "warm",
+     "reaction": {
+      "sfx": "discover_gong"
+     }
+    }
+   },
+   "records": [
+    "할머니의 등잔은 꺼졌지만, 아침마다 해가 그 돌을 비춘다.",
+    "바위 끝을 하나하나 세다가 바람에 져서 그만두었다.",
+    "길이 끝난 곳에서 바다가 시작되었다."
+   ],
+   "knowledge_xp": {
+    "sa": 12,
+    "ye": 8
+   },
+   "note": [
+    "각색",
+    "등경돌과 설문대할망 이야기는 성산에 전해 옵니다. 노인과 나눈 말은 지어낸 것입니다."
+   ]
+  },
+  {
+   "id": "tl_halla",
+   "node": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
+   "climb": true,
+   "title": "한라산 백록담",
+   "cast": [
+    "hero"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "못가에 하얀 안개가 낮게 깔렸다. 어디선가 사슴 발소리 같은 것이 들리다 말았다.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "흰 사슴이 물을 마시러 온다더니, 정말 금방이라도 나올 것 같아요.",
+     "emotion": "surprised",
+     "reaction": {
+      "anim": "gasp"
+     },
+     "hero_variants": {
+      "merchant": "흰 사슴이 물을 마시러 온다더니, 오늘은 제가 먼저 왔네요.",
+      "eosa": "흰 사슴이 물을 마시러 온다 했지요. 발소리를 죽이게 됩니다.",
+      "dosa": "흰 사슴아, 나와 봐! 도망 안 갈게. 아니, 네가 도망가지 말라고!"
+     }
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "안개가 걷히자 섬이 한눈에 들어왔다. 오름과 밭담과 포구가 모두 손바닥 안에 있었다.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "걸어온 길이 다 보여요. 저렇게 작은 길을 그렇게 오래 걸었네요.",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "nod"
+     },
+     "hero_variants": {
+      "merchant": "장터가 콩알만 하네요. 저 안에서 한 푼 두 푼 다투었다니 웃음이 나요.",
+      "eosa": "고을이 모두 보입니다. 저 지붕마다 사람이 살고 있겠지요.",
+      "dosa": "섬이 손바닥만 해요! 바람 한 줄기면 다 돌아보겠는데요?"
+     }
+    }
+   ],
+   "records": [
+    "하늘을 담은 못 앞에서 말이 필요 없었다.",
+    "흰 사슴은 끝내 나오지 않았지만, 발소리는 분명히 들었다.",
+    "내가 걸은 길이 실 한 가닥처럼 보였다."
+   ],
+   "knowledge_xp": {
+    "sa": 20,
+    "ye": 10
+   },
+   "note": [
+    "각색",
+    "백록담에 흰 사슴이 물을 마시러 온다는 이야기는 제주에 전해 옵니다. 산을 오르며 겪은 일은 지어낸 것입니다."
+   ],
+   "bg": "ND_17_BEACON_JEJUSARABONGBONGSU"
+  },
+  {
+   "id": "tl_guryong",
+   "node": "ND_03_SCENIC_GEUMGANGSANGURYONGPOK",
+   "title": "금강산 구룡폭",
+   "cast": [
+    "hero",
+    "npc:monk:유점사 노스님"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "골짜기를 돌자 물소리가 말소리를 삼켰다. 흰 물기둥이 바위 한 장을 타고 곧장 떨어졌다.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "ferry_water"
+     }
+    },
+    {
+     "who": "npc:monk:유점사 노스님",
+     "role_type": "npc",
+     "text": "저 못에 용 아홉이 산다 하지요. 본래는 유점사 터의 연못이 저희 집이었답니다.",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "nod"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "그럼 이사를 온 거네요. 왜 집을 비워 주었을까요?",
+     "emotion": "surprised",
+     "reaction": {
+      "anim": "gasp"
+     },
+     "hero_variants": {
+      "merchant": "그럼 이사를 온 거네요. 집값은 제대로 받았을까요?",
+      "eosa": "살던 이를 내보냈다면 까닭이 있었겠지요. 무슨 일이었습니까?",
+      "dosa": "용이 아홉이나 있는데 집을 비워 줬다고요? 누가 그리 셌답니까?"
+     }
+    },
+    {
+     "who": "npc:monk:유점사 노스님",
+     "role_type": "npc",
+     "text": "바다를 건너온 부처님 쉰세 분과 자리를 다투다 졌지요. 진 쪽이 더 좋은 집을 얻었으니, 누가 이긴 건지.",
+     "emotion": "humorous",
+     "reaction": {
+      "anim": "sigh"
+     }
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "물보라가 얼굴에 닿았다. 못 바닥은 끝이 보이지 않았다.",
+     "emotion": "neutral"
+    }
+   ],
+   "best": {
+    "seasons": [
+     2
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "단풍잎 하나가 폭포 위에서 떨어졌다. 흰 물 위로 붉은 점이 맴돌다 사라졌다.",
+     "emotion": "warm"
+    }
+   },
+   "records": [
+    "진 용들이 더 좋은 집을 얻었다.",
+    "물소리가 너무 커서 하려던 말을 잊었다.",
+    "떨어지는 물도 못에 닿으면 고요해진다."
+   ],
+   "knowledge_xp": {
+    "bul": 12,
+    "sa": 8
+   },
+   "note": [
+    "각색",
+    "아홉 용이 유점사 터에서 쫓겨 구룡연으로 왔다는 이야기는 금강산에 전해 옵니다. 스님과 나눈 말은 지어낸 것입니다."
+   ]
+  },
+  {
+   "id": "tl_sambuyeon",
+   "node": "ND_03_SCENIC_CHEOLWONSAMBUYEON",
+   "title": "철원 삼부연",
+   "cast": [
+    "hero",
+    "npc:elder:갈말 마을 노인"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "검은 바위를 타고 물이 세 번 꺾여 내렸다. 꺾이는 자리마다 둥근 못이 하나씩 패어 있었다.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "ferry_water"
+     }
+    },
+    {
+     "who": "npc:elder:갈말 마을 노인",
+     "role_type": "npc",
+     "text": "가마솥 같지 않소? 그래서 이름이 삼부연, 가마솥 셋이 있는 못이라오.",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "nod"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "바위가 정말 솥처럼 둥글게 파였네요. 누가 파낸 걸까요?",
+     "emotion": "humorous",
+     "hero_variants": {
+      "merchant": "저만한 솥 셋이면 온 고을이 밥을 먹겠어요. 누가 걸어 두었을까요?",
+      "eosa": "물이 오래 떨어지면 바위도 솥이 되는군요. 다른 내력도 있습니까?",
+      "dosa": "솥이 셋이면 국, 밥, 떡이네! 누가 차리다 말고 갔답니까?"
+     }
+    },
+    {
+     "who": "npc:elder:갈말 마을 노인",
+     "role_type": "npc",
+     "text": "이무기 네 마리가 도를 닦다가, 셋이 하늘로 오르며 뚫은 자리라 하오. 가물면 우리는 남은 한 마리한테 비를 빌지요.",
+     "emotion": "serious"
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "혼자 남은 이무기가 마을 비를 맡은 거군요.",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "nod"
+     },
+     "hero_variants": {
+      "merchant": "남은 하나가 제일 바쁘게 일하고 있네요.",
+      "eosa": "오르지 못한 이가 남아 고을을 돌보는군요.",
+      "dosa": "야, 못 올라간 게 아니라 안 올라간 거 아니오? 여기가 좋아서!"
+     }
+    }
+   ],
+   "best": {
+    "seasons": [
+     1
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "장맛비 뒤라 물이 곱절로 불었다. 솥 세 개가 한꺼번에 끓어 넘쳤다.",
+     "emotion": "surprised",
+     "reaction": {
+      "sfx": "se_water_wave"
+     }
+    }
+   },
+   "records": [
+    "셋은 하늘로 가고 하나는 마을에 남았다.",
+    "솥 세 개가 다 끓는데 밥 냄새만 없다.",
+    "물은 천 년 동안 같은 자리를 두드렸다."
+   ],
+   "knowledge_xp": {
+    "seon": 12,
+    "sa": 8
+   },
+   "note": [
+    "각색",
+    "이무기 셋이 하늘로 오르며 못 세 개가 생겼다는 이야기는 철원에 전해 옵니다. 노인과 나눈 말은 지어낸 것입니다."
+   ]
+  },
+  {
+   "id": "tl_cheonji",
+   "node": "ND_16_SCENIC_BAEKDUSANCHEONJI",
+   "title": "백두산 천지",
+   "cast": [
+    "hero",
+    "npc:hamgyeong_hunter:산 아래 포수"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "마지막 비탈을 넘자 하늘이 발아래에 있었다. 봉우리들이 둥글게 둘러서서 푸른 물을 안고 있었다.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "se_wind_chime"
+     }
+    },
+    {
+     "who": "npc:hamgyeong_hunter:산 아래 포수",
+     "role_type": "npc",
+     "text": "오늘은 산이 문을 열어 주었구만. 열 번 올라와도 안개만 보고 가는 이가 많소.",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "nod"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "이 높은 곳에 어떻게 이런 물이 고였을까요?",
+     "emotion": "surprised",
+     "reaction": {
+      "anim": "gasp"
+     },
+     "hero_variants": {
+      "merchant": "이 높은 데까지 물을 길어 올 삯은 아무도 못 내겠어요. 어떻게 고였을까요?",
+      "eosa": "산꼭대기에 바다가 있다니, 글로만 읽을 때는 믿지 않았습니다.",
+      "dosa": "산이 머리에 물동이를 이고 섰네요! 흘리지도 않고!"
+     }
+    },
+    {
+     "who": "npc:hamgyeong_hunter:산 아래 포수",
+     "role_type": "npc",
+     "text": "검은 용이 물줄기를 다 말려 버리자, 한 장수가 나서서 싸우고 여기를 깊이 팠다 하오. 파낸 흙이 둘러선 봉우리가 되었고.",
+     "emotion": "serious"
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "바람이 한 번 불자 물빛이 검푸르게 바뀌었다. 두만강과 압록강이 모두 이 산에서 시작된다.",
+     "emotion": "neutral"
+    }
+   ],
+   "best": {
+    "seasons": [
+     1
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "눈이 녹은 자리마다 손톱만 한 노란 꽃이 피었다. 짧은 여름이 서두르고 있었다.",
+     "emotion": "warm"
+    }
+   },
+   "records": [
+    "하늘이 위에도 있고 아래에도 있었다.",
+    "산이 문을 열어 준 날에 왔다.",
+    "두 강의 첫 물 한 방울을 보았다."
+   ],
+   "knowledge_xp": {
+    "sa": 14,
+    "seon": 10
+   },
+   "note": [
+    "각색",
+    "장수가 검은 용과 싸우고 천지를 팠다는 이야기는 백두산에 전해 옵니다. 포수와 나눈 말은 지어낸 것입니다."
+   ]
+  },
+  {
+   "id": "tl_cheonhwang",
+   "node": "ND_06_SCENIC_GYERYONGSANCHEONHWANGBONG",
+   "title": "계룡산 천황봉",
+   "cast": [
+    "hero",
+    "npc:monk:탑을 쓰는 스님"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "봉우리에서 내려다보니 숲 사이로 돌탑 두 기가 나란히 서 있었다. 하나는 조금 크고 하나는 조금 작았다.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "npc:monk:탑을 쓰는 스님",
+     "role_type": "npc",
+     "text": "오누이탑입니다. 옛날 한 스님이 호랑이 목에 걸린 뼈를 빼 주셨지요. 며칠 뒤 호랑이가 은혜를 갚는다며 처녀를 물어 왔답니다.",
+     "emotion": "warm"
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "은혜 갚는 법을 단단히 잘못 배웠네요!",
+     "emotion": "surprised",
+     "reaction": {
+      "anim": "gasp"
+     },
+     "hero_variants": {
+      "merchant": "값을 치르려거든 받을 사람 뜻부터 물었어야지요!",
+      "eosa": "은혜를 갚는다고 남을 놀라게 하다니, 호랑이에게도 가르칠 것이 있었군요.",
+      "dosa": "고마우면 산삼이나 물어 올 것이지! 처녀는 얼마나 놀랐을까."
+     }
+    },
+    {
+     "who": "npc:monk:탑을 쓰는 스님",
+     "role_type": "npc",
+     "text": "눈이 녹자 스님이 집에 데려다주었지만, 처녀는 돌아와 함께 도를 닦겠다 했습니다. 두 사람은 오누이가 되어 늙도록 이 산에 살았지요.",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "nod"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "그래서 탑도 둘이 나란히 서 있군요.",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "nod"
+     },
+     "hero_variants": {
+      "merchant": "서로 다른 사람이 한집 식구가 되었네요. 참 좋은 인연이에요.",
+      "eosa": "약속을 끝까지 지킨 두 사람이군요. 탑이 나란할 만합니다.",
+      "dosa": "호랑이도 저 아래 어디 앉아서 뿌듯해했겠네요."
+     }
+    }
+   ],
+   "best": {
+    "hours": [
+     16,
+     20
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "저녁 해가 들자 두 탑의 그림자가 길게 늘어나 하나로 이어졌다.",
+     "emotion": "warm"
+    }
+   },
+   "records": [
+    "호랑이가 이어 준 오누이는 탑이 되어서도 나란하다.",
+    "큰 탑 그늘이 작은 탑을 덮지 않는다.",
+    "은혜는 받을 사람에게 물어보고 갚을 것."
+   ],
+   "knowledge_xp": {
+    "bul": 14,
+    "yu": 6
+   },
+   "note": [
+    "각색",
+    "호랑이가 맺어 준 오누이와 두 탑의 이야기는 계룡산에 전해 옵니다. 스님과 나눈 말은 지어낸 것입니다."
+   ]
+  },
+  {
+   "id": "tl_soswaewon",
+   "node": "ND_08_SCENIC_DAMYANGSOSWAEWON",
+   "title": "담양 소쇄원",
+   "cast": [
+    "hero",
+    "npc:scholar:양씨 집안 선비"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "대숲 길 끝에 담장이 나왔다. 개울이 담 밑으로 그냥 흘러들었다. 물이 다니라고 돌을 괴어 담을 들어 놓은 것이다.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "se_wind_chime"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "물길을 막지 않고 담이 비켜 주었네요.",
+     "emotion": "surprised",
+     "hero_variants": {
+      "merchant": "담을 쌓으면서도 물에게 길을 남겨 두었네요. 인심이 보여요.",
+      "eosa": "담은 막으려고 쌓는데, 이 담은 길을 내주었군요.",
+      "dosa": "담이 물한테 절을 하고 섰네! 이런 양반집은 처음이오."
+     }
+    },
+    {
+     "who": "npc:scholar:양씨 집안 선비",
+     "role_type": "npc",
+     "text": "우리 윗대 할아버지께서는 스승이신 조광조 어른이 쫓겨나 돌아가시자, 벼슬을 접고 여기로 오셨소. 물 한 줄기도 다치게 하지 말라 하셨지요.",
+     "emotion": "serious",
+     "reaction": {
+      "anim": "nod"
+     }
+    },
+    {
+     "who": "npc:scholar:양씨 집안 선비",
+     "role_type": "npc",
+     "text": "저 작은 초가는 봉황을 기다리는 자리요. 좋은 세상이 오면 봉황이 온다지 않소. 아직 안 왔지만, 자리는 매일 쓸어 둔다오.",
+     "emotion": "warm"
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "오지 않아도 자리를 비워 두는 마음이군요.",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "nod"
+     },
+     "hero_variants": {
+      "merchant": "손님을 기다리는 집은 마루부터 다르더라고요.",
+      "eosa": "그 자리를 채우는 것이 벼슬한 이들의 몫이겠습니다.",
+      "dosa": "봉황은 바쁘니 나라도 잠깐 앉았다 갑시다!"
+     }
+    }
+   ],
+   "best": {
+    "seasons": [
+     1
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "소나기가 대숲을 훑고 지나갔다. 잎마다 빗방울이 맺혀 온 뜰이 반짝였다.",
+     "emotion": "warm"
+    }
+   },
+   "records": [
+    "담이 물에게 길을 내주었다.",
+    "봉황의 자리는 오늘도 비어 있고, 깨끗하다.",
+    "대나무 소리를 듣다가 갈 길을 잊었다."
+   ],
+   "knowledge_xp": {
+    "yu": 16,
+    "ye": 8
+   },
+   "note": [
+    "각색",
+    "양산보가 스승 조광조를 잃고 소쇄원을 지었고, 봉황을 기다린다는 뜻의 대봉대가 있습니다. 선비와 나눈 말은 지어낸 것입니다."
+   ]
+  },
+  {
+   "id": "tl_cheonwang",
+   "node": "ND_10_SCENIC_JIRISANCHEONWANGBONG",
+   "title": "지리산 천왕봉",
+   "cast": [
+    "hero",
+    "npc:elder:산청 약초꾼"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "구름이 바다처럼 깔리고, 먼 산꼭대기들이 섬처럼 떠 있었다.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "npc:elder:산청 약초꾼",
+     "role_type": "npc",
+     "text": "여기서 해돋이를 보려면 삼 대가 덕을 쌓아야 한다오. 나는 마흔 해를 올라와서 다섯 번 보았소.",
+     "emotion": "humorous",
+     "reaction": {
+      "anim": "nod"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "마흔 해에 다섯 번이라니, 그래도 계속 오르시네요.",
+     "emotion": "surprised",
+     "hero_variants": {
+      "merchant": "마흔 해에 다섯 번이면 밑지는 장사인데도 오르시네요.",
+      "eosa": "마흔 해를 한결같이 오르셨다니, 덕은 이미 쌓으신 듯합니다.",
+      "dosa": "다섯 번이나? 할아버지의 할아버지가 큰일을 하셨구먼요!"
+     }
+    },
+    {
+     "who": "npc:elder:산청 약초꾼",
+     "role_type": "npc",
+     "text": "이 산에는 마고할미가 산다 하오. 떠난 이를 기다리며 나무껍질로 옷을 지었는데, 바람에 날린 옷 조각이 바위마다 붙어 풍란이 되었다지.",
+     "emotion": "serious",
+     "reaction": {
+      "anim": "sigh"
+     }
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "바위틈에 매달린 난초 잎이 바람에 흔들렸다. 정말 떨어져 나온 옷자락 같았다.",
+     "emotion": "neutral"
+    }
+   ],
+   "best": {
+    "hours": [
+     5,
+     8
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "구름 끝이 붉게 갈라지더니 해가 불쑥 솟았다. 약초꾼이 여섯 번째라며 모자를 벗었다.",
+     "emotion": "warm",
+     "reaction": {
+      "sfx": "discover_gong"
+     }
+    }
+   },
+   "records": [
+    "기다림이 바위마다 풀로 돋아 있었다.",
+    "구름 바다에 섬이 열두 개. 세다가 또 가려졌다.",
+    "해를 못 보아도 오른 만큼은 덕이 쌓인다."
+   ],
+   "knowledge_xp": {
+    "seon": 14,
+    "sa": 6
+   },
+   "note": [
+    "각색",
+    "마고할미의 옷이 풍란이 되었다는 이야기와 삼 대가 덕을 쌓아야 해돋이를 본다는 말은 지리산에 전해 옵니다. 약초꾼과 나눈 말은 지어낸 것입니다."
+   ]
+  },
+  {
+   "id": "tl_monggeumpo",
+   "node": "ND_12_SCENIC_JANGYEONMONGGEUMPO",
+   "title": "장연 몽금포",
+   "cast": [
+    "hero",
+    "npc:fisher:몽금포 어부 아내"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "흰 모래밭이 활처럼 휘었다. 모래 언덕을 따라 붉은 해당화가 피고 졌다.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "ferry_water"
+     }
+    },
+    {
+     "who": "npc:fisher:몽금포 어부 아내",
+     "role_type": "npc",
+     "text": "저기 툭 나온 데가 장산곶이라우. 배들이 저 물목을 못 넘으면 우리 포구로 들어와 바람을 기다리지요.",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "nod"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "그럼 이 포구는 기다리는 사람이 많겠네요.",
+     "emotion": "neutral",
+     "hero_variants": {
+      "merchant": "바람이 나쁘면 포구 장사는 되레 잘되겠네요. 그래도 마음은 무겁겠지요.",
+      "eosa": "저 물목이 험하다는 말은 뭍에서도 들었습니다. 기다리는 분들이 많겠군요.",
+      "dosa": "바람 녀석, 사람을 여기다 다 모아 놓고 어딜 갔답니까?"
+     }
+    },
+    {
+     "who": "npc:fisher:몽금포 어부 아내",
+     "role_type": "npc",
+     "text": "배에서는 뭍을 보고, 뭍에서는 배를 보지요. 심심하면 노래를 불러요. 장산곶에서 북소리가 나면 님이 온다는 노래라우.",
+     "emotion": "warm"
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "모래를 밟으면 발밑에서 사각사각 소리가 났다. 멀리서 누군가 노래 한 자락을 받아 불렀다.",
+     "emotion": "neutral"
+    }
+   ],
+   "best": {
+    "hours": [
+     17,
+     20
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "해가 바다에 닿자 흰 모래밭이 통째로 금빛이 되었다. 돌아오는 돛이 하나 보였다.",
+     "emotion": "warm"
+    }
+   },
+   "records": [
+    "바람을 기다리는 동안 노래가 하나 늘었다.",
+    "모래밭 발자국은 물이 와서 지워 주었다.",
+    "해당화는 바다 쪽으로만 고개를 돌리고 있었다."
+   ],
+   "knowledge_xp": {
+    "ye": 16,
+    "sa": 4
+   },
+   "note": [
+    "각색",
+    "장산곶과 뱃사람의 사랑을 노래한 몽금포타령이 전해 옵니다. 아낙과 나눈 말은 지어낸 것입니다."
+   ]
+  },
+  {
+   "id": "tl_samsu",
+   "node": "ND_15_SCENIC_GAEMAGOWONSAMSUGAPSAN",
+   "title": "개마고원 삼수갑산",
+   "cast": [
+    "hero",
+    "npc:scholar:귀양 온 선비"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "산을 넘으면 또 산이었다. 사람 사는 연기는 하루에 한 번 볼까 말까 했다.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "npc:scholar:귀양 온 선비",
+     "role_type": "npc",
+     "text": "삼수갑산을 가더라도 할 말은 한다. 내가 젊어서 자주 하던 큰소리요. 그랬더니 정말 삼수갑산으로 보내더군.",
+     "emotion": "humorous",
+     "reaction": {
+      "anim": "sigh"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "그럼 할 말은 다 하셨어요?",
+     "emotion": "surprised",
+     "hero_variants": {
+      "merchant": "큰소리 값을 톡톡히 치르셨네요. 그래도 할 말은 다 하셨어요?",
+      "eosa": "바른말을 하고 오신 것입니까? 그렇다면 부끄러울 일이 아닙니다.",
+      "dosa": "하하, 그럼 할 말은 다 하고 온 거요? 그러면 남는 장사지!"
+     }
+    },
+    {
+     "who": "npc:scholar:귀양 온 선비",
+     "role_type": "npc",
+     "text": "다 했지요. 와서 보니 하늘이 이렇게 넓은 데가 없습디다. 처음 한 해는 울었고, 다음 해부터는 귀리를 심었소.",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "nod"
+     }
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "고원의 바람이 풀밭을 쓸고 갔다. 별이 일찍 떴고, 손을 뻗으면 닿을 것 같았다.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "se_wind_chime"
+     }
+    }
+   ],
+   "best": {
+    "seasons": [
+     3
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "눈이 처마까지 쌓였다. 이웃끼리 눈 속에 굴을 뚫어 놓고 오갔다.",
+     "emotion": "surprised"
+    }
+   },
+   "records": [
+    "세상 끝인 줄 알았는데 하늘의 한가운데였다.",
+    "할 말을 다 한 사람의 얼굴은 편안했다.",
+    "산을 세다가 그만두었다. 산이 이겼다."
+   ],
+   "knowledge_xp": {
+    "yu": 10,
+    "sa": 10
+   },
+   "note": [
+    "각색",
+    "삼수와 갑산은 조선 때 이름난 귀양지였고, ‘삼수갑산을 가더라도’라는 말이 지금도 쓰입니다. 선비와 나눈 말은 지어낸 것입니다."
+   ]
+  },
+  {
+   "id": "tl_chilbo",
+   "node": "ND_16_SCENIC_CHILBOSAN",
+   "title": "칠보산",
+   "cast": [
+    "hero",
+    "npc:fisher:명천 어부"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "붉고 노란 바위들이 저마다 다른 모양으로 솟아 있었다. 절집 같은 바위, 부부 같은 바위, 밥그릇 같은 바위도 있었다.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "npc:fisher:명천 어부",
+     "role_type": "npc",
+     "text": "일곱 가지 보물이 묻혔다고 칠보산이오. 우리 할아버지도 파 보고 나도 파 보았는데, 나온 건 돌이오.",
+     "emotion": "humorous",
+     "reaction": {
+      "anim": "sigh"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "혹시 보물은 땅속이 아니라 저 바위들 아닐까요?",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "nod"
+     },
+     "hero_variants": {
+      "merchant": "안 나오는 보물보다 앞바다 고기가 더 값지지 않을까요?",
+      "eosa": "파내지 않아도 보이는 것이 진짜 보물이지요.",
+      "dosa": "돌이라니! 저렇게 웃기게 생긴 돌이면 보물이지요!"
+     }
+    },
+    {
+     "who": "npc:fisher:명천 어부",
+     "role_type": "npc",
+     "text": "허허, 앞바다라면 자랑할 게 있소. 명천 사는 태씨가 처음 잡아 올렸다고 이름이 명태라오. 그 고기로 온 나라가 겨울을 나지.",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "strike_pose"
+     }
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "바위 너머로 바다가 보였다. 덕장마다 생선이 줄줄이 걸려 바람을 맞고 있었다.",
+     "emotion": "neutral"
+    }
+   ],
+   "best": {
+    "seasons": [
+     2
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "바위 사이마다 단풍이 불붙었다. 산이 정말 보석 상자처럼 보였다.",
+     "emotion": "warm"
+    }
+   },
+   "records": [
+    "여덟 번째 보물은 덕장에 걸려 있었다.",
+    "바위마다 이름을 붙이다 해가 졌다.",
+    "파헤치지 않아도 보이는 것이 보물이다."
+   ],
+   "knowledge_xp": {
+    "sa": 10,
+    "sang": 10
+   },
+   "note": [
+    "각색",
+    "일곱 보물 이야기와, 명천의 태씨가 잡아 명태라 불렀다는 이야기는 옛글과 마을에 전해 옵니다. 어부와 나눈 말은 지어낸 것입니다."
+   ]
+  },
+  {
+   "id": "tl_mudeung",
+   "node": "ND_08_SCENIC_GWANGJUMUDEUNGSAN",
+   "title": "광주 무등산 서석대",
+   "cast": [
+    "hero",
+    "npc:child_boy:무등산 아이"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "모난 돌기둥 수백 개가 병풍처럼 서 있었다. 누가 자로 재어 깎은 것 같았다.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "npc:child_boy:무등산 아이",
+     "role_type": "npc",
+     "text": "여기서 김덕령 장군이 말을 길렀어요! 화살보다 빠른 말이었대요!",
+     "emotion": "determined",
+     "reaction": {
+      "anim": "strike_pose"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "화살보다 빠른 말이라니, 정말 겨루어 보았대요?",
+     "emotion": "surprised",
+     "hero_variants": {
+      "merchant": "화살보다 빠른 말이면 값을 못 매기겠네! 정말 겨루어 보았대?",
+      "eosa": "화살보다 빠르다니, 어찌 알았느냐? 겨루어 보았더냐?",
+      "dosa": "오호, 화살이랑 달리기를 했다고? 누가 이겼는데?"
+     }
+    },
+    {
+     "who": "npc:child_boy:무등산 아이",
+     "role_type": "npc",
+     "text": "화살을 쏘고 말을 달렸는데, 가 보니 화살이 없더래요. 졌다고 화를 내고 말을 베었는데… 그때야 화살이 날아와 꽂혔대요.",
+     "emotion": "sad",
+     "reaction": {
+      "anim": "sigh"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "조금만 기다렸으면 좋았을걸.",
+     "emotion": "sad",
+     "reaction": {
+      "anim": "nod"
+     },
+     "hero_variants": {
+      "merchant": "셈은 끝까지 해 보고 화를 내야 하는 건데.",
+      "eosa": "판단이 화살보다 빨랐구나. 나도 새겨 두마.",
+      "dosa": "에구, 말한테 미안해서 어쩌나. 성미가 화살보다 빨랐네."
+     }
+    }
+   ],
+   "best": {
+    "seasons": [
+     3
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "돌기둥마다 하얀 서리꽃이 피었다. 해가 비치자 병풍 전체가 반짝였다.",
+     "emotion": "surprised"
+    }
+   },
+   "records": [
+    "화살은 늦었고, 후회는 더 늦었다.",
+    "돌기둥을 세는 아이가 나보다 많이 셌다.",
+    "화가 날 때는 화살이 올 때까지 기다릴 것."
+   ],
+   "knowledge_xp": {
+    "sa": 14,
+    "yu": 6
+   },
+   "note": [
+    "각색",
+    "김덕령 장군과 화살보다 빠른 말의 이야기는 무등산 둘레에 전해 옵니다. 아이와 나눈 말은 지어낸 것입니다."
+   ]
+  },
+  {
+   "id": "tl_daewangam",
+   "node": "ND_09_SCENIC_GYEONGJUMUNMUWANGREUNG",
+   "title": "경주 대왕암",
+   "cast": [
+    "hero",
+    "npc:monk:감은사 터 스님"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "바다 가까이 검은 바위섬 하나가 떠 있었다. 파도가 들이쳐도 바위 안쪽 물은 잔잔했다.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "ferry_water"
+     }
+    },
+    {
+     "who": "npc:monk:감은사 터 스님",
+     "role_type": "npc",
+     "text": "삼국을 하나로 모은 문무왕께서 저기 계십니다. 죽어서도 용이 되어 이 바다를 지키겠다 하셨지요.",
+     "emotion": "serious",
+     "reaction": {
+      "anim": "nod"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "임금 자리를 내려놓고도 쉬지 않으셨네요.",
+     "emotion": "warm",
+     "hero_variants": {
+      "merchant": "평생 일하시고 돌아가셔서도 일하시네요. 좀 쉬셔도 되는데.",
+      "eosa": "죽어서도 백성을 지키겠다니, 신하 된 이가 부끄러워집니다.",
+      "dosa": "용이라면 하늘로 날아가도 될 텐데, 굳이 바다를 지킨다니. 멋진 분이네요."
+     }
+    },
+    {
+     "who": "npc:monk:감은사 터 스님",
+     "role_type": "npc",
+     "text": "아드님이 절을 지으면서 법당 마루 밑에 물길을 내셨습니다. 용이 되신 아버지가 드나드시라고요.",
+     "emotion": "warm"
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "감은사 터 쪽으로 바람이 불었다. 텅 빈 돌마루 밑에서 낮은 피리 소리 같은 것이 났다.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "se_wind_chime"
+     }
+    }
+   ],
+   "best": {
+    "hours": [
+     5,
+     8
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "바위섬 뒤에서 해가 떠올랐다. 갈매기 떼가 한꺼번에 날아올라 해를 가렸다.",
+     "emotion": "warm",
+     "reaction": {
+      "sfx": "discover_gong"
+     }
+    }
+   },
+   "records": [
+    "아들은 아버지가 다닐 문을 마루 밑에 내었다.",
+    "용은 보지 못했지만 바다는 잔잔했다.",
+    "빈 절터에서 바람이 피리를 불었다."
+   ],
+   "knowledge_xp": {
+    "sa": 14,
+    "bul": 8
+   },
+   "note": [
+    "각색",
+    "문무왕이 용이 되어 바다를 지키고, 감은사 금당 밑으로 용이 드나들게 했다는 이야기는 《삼국유사》에 실려 있습니다. 스님과 나눈 말은 지어낸 것입니다."
+   ]
+  },
+  {
+   "id": "tl_ulleung",
+   "node": "ND_04_ISLAND_ULLEUNGDOKDO",
+   "title": "울릉도와 독도",
+   "cast": [
+    "hero",
+    "npc:fisher:울릉도에 온 뱃사람"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "바다 한가운데에 산이 통째로 솟아 있었다. 배를 댈 만한 곳은 손바닥만 했다.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "ferry_water"
+     }
+    },
+    {
+     "who": "npc:fisher:울릉도에 온 뱃사람",
+     "role_type": "npc",
+     "text": "바람이 맑은 날엔 저쪽을 보시오. 뜨는 해 아래에 작은 섬이 하나 더 있소. 옛 책에도 적혀 있다오.",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "nod"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "옛사람들도 이 자리에서 같은 섬을 보았겠네요.",
+     "emotion": "surprised",
+     "hero_variants": {
+      "merchant": "글로 적어 둔 분께 고맙네요. 장부가 있어야 내 것인 줄 알지요.",
+      "eosa": "맑은 날 서로 바라보인다고 적혀 있지요. 눈으로 보니 글이 살아납니다.",
+      "dosa": "저 섬 심심하겠다! 갈매기한테 안부나 전해 볼까요?"
+     }
+    },
+    {
+     "who": "npc:fisher:울릉도에 온 뱃사람",
+     "role_type": "npc",
+     "text": "신라 이사부 장군은 나무로 깎은 사자를 싣고 와서, 항복하지 않으면 사자를 풀겠다 했답니다. 나무 사자가 이 섬을 얻은 거지요.",
+     "emotion": "humorous"
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "수평선에 흐릿한 점 하나가 떴다. 구름인가 했는데, 한참을 보아도 그 자리에 있었다.",
+     "emotion": "neutral"
+    }
+   ],
+   "best": {
+    "hours": [
+     5,
+     8
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "작은 섬 쪽에서 해가 솟았다. 바다 위로 붉은 길이 여기까지 이어졌다.",
+     "emotion": "warm",
+     "reaction": {
+      "sfx": "discover_gong"
+     }
+    }
+   },
+   "records": [
+    "맑은 날, 바다 끝의 점 하나를 보았다. 구름이 아니었다.",
+    "나무 사자는 한 번도 울지 않고 섬을 얻었다.",
+    "가장 먼저 해를 맞는 섬에 다녀왔다."
+   ],
+   "knowledge_xp": {
+    "sa": 18,
+    "yu": 4
+   },
+   "note": [
+    "각색",
+    "맑은 날 두 섬이 서로 보인다는 글은 《세종실록》 지리지에, 나무 사자 이야기는 《삼국사기》에 있습니다. 뱃사람과 나눈 말은 지어낸 것입니다."
+   ]
+  },
+  {
+   "id": "tl_geumgang",
+   "node": "ND_03_SCENIC_GEUMGANGSANGURYONGPOK",
+   "title": "금강산 비로봉",
+   "cast": [
+    "hero"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "만 이천 봉우리가 한꺼번에 발아래로 내려앉았다. 흰 바위들이 구름 위로 창끝처럼 솟았다.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "누가 저 많은 봉우리를 다 세어 보았을까요?",
+     "emotion": "surprised",
+     "reaction": {
+      "anim": "gasp"
+     },
+     "hero_variants": {
+      "merchant": "만 이천을 누가 세었을까요? 장부에 적다가 붓이 다 닳았겠어요.",
+      "eosa": "만 이천이라 적은 이도 여기서 한참 서 있었겠지요.",
+      "dosa": "만 이천까지 세다가 틀리면 처음부터 다시 세야 하잖소!"
+     }
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "꼭대기 아래에 돌무더기 하나가 있었다. 신라의 마지막 태자가 베옷을 입고 들어와 풀뿌리를 먹으며 살다 묻힌 자리라고 한다.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "나라를 잃고 이 높은 데까지 오셨군요. 춥지는 않으셨을까요.",
+     "emotion": "sad",
+     "reaction": {
+      "anim": "nod"
+     },
+     "hero_variants": {
+      "merchant": "비단옷을 벗고 베옷을 고르셨네요. 아무나 못 하는 셈이지요.",
+      "eosa": "나라를 내주지 말자고 끝까지 말한 분이라 들었습니다. 절을 올립니다.",
+      "dosa": "태자님, 여기 경치 하나는 대궐보다 낫네요. 술이나 한잔 올리고 갑니다."
+     }
+    }
+   ],
+   "records": [
+    "비단옷을 벗은 태자가 제일 높은 곳에 있었다.",
+    "만 이천 봉우리를 다 보고도 하나를 못 잊었다.",
+    "구름 위를 걷는 것 같다는 말이 거짓이 아니었다."
+   ],
+   "knowledge_xp": {
+    "sa": 20,
+    "ye": 10
+   },
+   "note": [
+    "각색",
+    "신라의 마지막 태자가 베옷을 입고 금강산에 들어갔다는 이야기는 《삼국사기》에 있고, 비로봉 아래의 무덤은 이 산에 전해 오는 말입니다. 산을 오르며 겪은 일은 지어낸 것입니다."
+   ],
+   "climb": true
+  },
+  {
+   "id": "tl_gyeryong",
+   "node": "ND_06_SCENIC_GYERYONGSANCHEONHWANGBONG",
+   "title": "계룡산 닭볏 능선",
+   "cast": [
+    "hero"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "능선이 물결치며 뻗어 나갔다. 바위 봉우리들이 닭의 볏처럼 삐죽삐죽 솟아 있었다.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "정말 닭의 볏을 쓴 용 같아요. 그래서 이름이 계룡이군요.",
+     "emotion": "humorous",
+     "reaction": {
+      "anim": "nod"
+     },
+     "hero_variants": {
+      "merchant": "닭이면서 용이라니, 이름을 두 몫으로 받은 산이네요.",
+      "eosa": "닭의 볏에 용의 몸이라. 이름 지은 이의 눈이 밝습니다.",
+      "dosa": "꼬끼오 하고 우는 용이라! 새벽마다 산이 시끄럽겠네."
+     }
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "산 아래 넓은 터에는 다듬다 만 주춧돌이 흩어져 있었다. 태조가 도읍을 지으려다 열 달 만에 그만둔 자리였다.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "한양이 될 뻔한 들판이네요. 지금은 콩밭이지만요.",
+     "emotion": "warm",
+     "hero_variants": {
+      "merchant": "대궐 대신 콩이 자라네요. 콩은 해마다 거두니 손해는 아니에요.",
+      "eosa": "대궐이 서지 않아 백성의 밭이 남았군요. 그것도 나쁘지 않습니다.",
+      "dosa": "임금님 대신 콩이 사네! 콩이 더 말을 잘 듣지요."
+     }
+    }
+   ],
+   "records": [
+    "도읍이 될 뻔한 들에서 콩이 잘 자란다.",
+    "용의 등을 밟고 닭의 볏까지 걸었다.",
+    "주춧돌은 아직도 기둥을 기다린다."
+   ],
+   "knowledge_xp": {
+    "seon": 15,
+    "sa": 15
+   },
+   "note": [
+    "각색",
+    "태조가 계룡산 신도안에 도읍을 지으려다 그만둔 일은 실제 있었던 일입니다. 산을 오르며 겪은 일은 지어낸 것입니다."
+   ],
+   "climb": true
+  },
+  {
+   "id": "tl_seorak",
+   "node": "ND_03_TEMPLE_SEOLAKSANSINHEUNGSA",
+   "title": "설악산 대청봉",
+   "cast": [
+    "hero"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "동쪽은 온통 바다였고, 북쪽 산줄기 앞에 커다란 바위 하나가 홀로 버티고 앉아 있었다.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "저 큰 바위는 왜 혼자 저기 있을까요?",
+     "emotion": "surprised",
+     "hero_variants": {
+      "merchant": "저 큰 바위는 짐을 내려놓고 쉬는 사람 같네요.",
+      "eosa": "저 바위만 어울리지 않게 크군요. 내력이 있을 법합니다.",
+      "dosa": "저 덩치 좀 봐요. 길 잃은 얼굴인데?"
+     }
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "울산에서 온 바위라고 한다. 금강산을 만들 때 잘생긴 바위를 부른다기에 길을 나섰는데, 너무 무거워 늦고 말았다는 것이다.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "늦었지만 여기도 참 좋은 자리예요. 이제는 이 산의 자랑이잖아요.",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "nod"
+     },
+     "hero_variants": {
+      "merchant": "늦게 온 물건이 임자를 만난 셈이네요. 자리값을 톡톡히 하고 있어요.",
+      "eosa": "뜻한 곳에 못 갔어도 제자리를 얻었으니, 헛걸음이 아니었습니다.",
+      "dosa": "잘 멈췄지! 금강산에 갔으면 만 이천 가운데 하나였을 텐데, 여기선 대장이잖아요."
+     }
+    }
+   ],
+   "records": [
+    "늦은 바위가 제일 좋은 자리에 앉아 있다.",
+    "바다와 산을 한자리에서 다 보았다.",
+    "가려던 곳에 못 가도, 머문 곳이 집이 된다."
+   ],
+   "knowledge_xp": {
+    "sa": 15,
+    "seon": 15
+   },
+   "note": [
+    "각색",
+    "금강산에 가다 늦어 설악산에 눌러앉았다는 울산바위 이야기는 이 고장에 전해 옵니다. 산을 오르며 겪은 일은 지어낸 것입니다."
+   ],
+   "climb": true,
+   "bg": "res://assets/scenes/temple_3.png"
+  },
+  {
+   "id": "tl_baekdu",
+   "node": "ND_16_SCENIC_BAEKDUSANCHEONJI",
+   "title": "백두산 꼭대기",
+   "cast": [
+    "hero"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "더 오를 곳이 없었다. 바람이 귀를 때렸고, 발밑의 돌은 속이 비어 물에 뜰 만큼 가벼웠다.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "남쪽으로 산줄기 하나가 끝없이 이어졌다. 함경을 지나, 금강을 지나, 지리산까지 한 번도 끊기지 않는다고 했다.",
+     "emotion": "neutral"
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "그럼 저 끝에서부터 여기까지, 우리가 걸은 산이 모두 한 줄기였네요.",
+     "emotion": "surprised",
+     "reaction": {
+      "anim": "gasp"
+     },
+     "hero_variants": {
+      "merchant": "내가 넘은 고개들이 모두 한 줄에 꿰인 구슬이었네요.",
+      "eosa": "팔도의 산이 한 뿌리에서 났습니다. 고을은 나뉘어도 땅은 하나였군요.",
+      "dosa": "산들이 전부 한 식구였잖아! 어쩐지 다 비슷하게 힘들더라니!"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "돌아가면 지도에 이 줄기를 가장 굵게 그릴래요.",
+     "emotion": "determined",
+     "reaction": {
+      "anim": "strike_pose"
+     },
+     "hero_variants": {
+      "merchant": "돌아가면 이 이야기부터 들려줄 거예요. 돈으로는 못 사는 이야기니까요.",
+      "eosa": "이 줄기를 본 사람은 함부로 땅을 나누자 하지 못할 것입니다.",
+      "dosa": "좋아, 이 줄기를 타고 끝까지 달려 봅시다. 물론 내일부터!"
+     }
+    }
+   ],
+   "records": [
+    "걸어온 모든 산이 한 줄기였다.",
+    "가장 높은 곳에서 가장 가벼운 돌을 주웠다가 도로 놓았다.",
+    "더 오를 곳이 없으니 이제 돌아갈 길이 보인다."
+   ],
+   "knowledge_xp": {
+    "sa": 25,
+    "seon": 15
+   },
+   "note": [
+    "각색",
+    "백두산에서 지리산까지 산줄기가 이어진다는 생각은 옛 지도와 옛글에 담겨 있습니다. 산을 오르며 겪은 일은 지어낸 것입니다."
+   ],
+   "climb": true
+  },
+  {
+   "id": "tl_chuja",
+   "node": "ND_08_ISLAND_CHUJADO",
+   "title": "추자도 큰 산",
+   "cast": [
+    "hero",
+    "npc:fisher:추자도 어부"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "등성이에 오르자 섬들이 물에 뜬 바둑돌처럼 흩어져 있었다. 남쪽 구름 위로 한라산 꼭대기가 떠 있었다.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "ferry_water"
+     }
+    },
+    {
+     "who": "npc:fisher:추자도 어부",
+     "role_type": "npc",
+     "text": "제주로 가는 배도, 뭍으로 가는 배도 여기서 바람을 기다린다오. 그래서 이 섬의 옛 이름이 바람 기다리는 섬, 후풍도요.",
+     "emotion": "warm",
+     "reaction": {
+      "anim": "nod"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "바람이 안 불면 며칠이나 기다려요?",
+     "emotion": "neutral",
+     "hero_variants": {
+      "merchant": "기다리는 동안 밥값은 어떻게 하나요?",
+      "eosa": "바람을 기다리는 데도 법도가 있습니까?",
+      "dosa": "바람을 부르는 재주라면 내가 조금 있는데, 불러 줄까요?"
+     }
+    },
+    {
+     "who": "npc:fisher:추자도 어부",
+     "role_type": "npc",
+     "text": "하루일 때도 있고 한 달일 때도 있소. 서두르는 배는 못 돌아오고, 기다릴 줄 아는 배는 돌아온다오.",
+     "emotion": "serious"
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "돛을 내린 배들이 포구에 나란히 쉬고 있었다. 아무도 서두르지 않았다.",
+     "emotion": "neutral"
+    }
+   ],
+   "best": {
+    "hours": [
+     5,
+     8
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "새벽바람이 돌아섰다. 포구의 돛이 하나둘 올라가더니 모두 같은 쪽으로 부풀었다.",
+     "emotion": "warm"
+    }
+   },
+   "records": [
+    "기다릴 줄 아는 배가 돌아온다.",
+    "한라산이 구름 위에 혼자 떠 있었다.",
+    "바람이 없는 날은 섬이 쉬는 날이다."
+   ],
+   "knowledge_xp": {
+    "sa": 10,
+    "sang": 10
+   },
+   "note": [
+    "각색",
+    "추자도는 뱃사람이 바람을 기다리던 섬이라 후풍도라고도 불렸습니다. 어부와 나눈 말은 지어낸 것입니다."
+   ],
+   "bg": "res://assets/scenes/town_3.png"
+  },
+  {
+   "id": "tl_heuksan",
+   "node": "ND_08_ISLAND_HEUKSANDO",
+   "title": "흑산도 검은 숲",
+   "cast": [
+    "hero",
+    "npc:child_boy:섬 소년"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "멀리서 볼 때 섬은 이름처럼 검었다. 가까이 오니 검은 것이 아니라 너무 짙은 푸른빛이었다.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "ferry_water"
+     }
+    },
+    {
+     "who": "npc:child_boy:섬 소년",
+     "role_type": "npc",
+     "text": "선비님들은 여기를 무서워해요. 이름이 검을 흑 자라서요. 그런데 우리 섬 숲은 겨울에도 안 시들어요. 그래서 검게 보이는 거예요.",
+     "emotion": "determined",
+     "reaction": {
+      "anim": "nod"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "무서운 이름이 사실은 가장 푸르다는 뜻이었네요.",
+     "emotion": "warm",
+     "hero_variants": {
+      "merchant": "겉만 보고 값을 깎을 뻔했네. 알려 줘서 고맙구나.",
+      "eosa": "이름만 듣고 겁낸 어른들이 부끄럽겠구나.",
+      "dosa": "그럼 푸른 섬이라고 불러야지! 누가 이름을 대충 지었담?"
+     }
+    },
+    {
+     "who": "npc:child_boy:섬 소년",
+     "role_type": "npc",
+     "text": "옛날에 귀양 오신 선비님도 그 글자가 무서워서 편지에는 다른 글자를 쓰셨대요. 그래도 물고기를 살필 때는 밤새는 줄 모르셨대요.",
+     "emotion": "humorous"
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "홍어를 실은 배가 들어왔다. 소년이 물고기 이름을 하나하나 부르며 달려갔다.",
+     "emotion": "neutral"
+    }
+   ],
+   "best": {
+    "seasons": [
+     3
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "동백꽃이 눈 위에 통째로 떨어져 있었다. 붉은 꽃이 땅에서 한 번 더 피었다.",
+     "emotion": "warm"
+    }
+   },
+   "records": [
+    "검은 섬은 가장 푸른 섬이었다.",
+    "이름을 무서워하지 않는 아이를 만났다.",
+    "겨울에도 시들지 않는 숲이 바다 끝에 있다."
+   ],
+   "knowledge_xp": {
+    "sa": 10,
+    "nong": 10
+   },
+   "note": [
+    "각색",
+    "귀양 온 정약전이 흑산이라는 이름이 어두워 ‘자산’이라 썼다는 글은 《자산어보》 머리말에 있습니다. 소년과 나눈 말은 지어낸 것입니다."
+   ],
+   "bg": "res://assets/scenes/town_3.png"
+  },
+  {
+   "id": "tl_baengnyeong",
+   "node": "ND_12_ISLAND_BAENGNYEONGDO",
+   "title": "백령도 두무진",
+   "cast": [
+    "hero",
+    "npc:soldier:백령진 군졸"
+   ],
+   "lines": [
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "바닷가에 키 큰 바위들이 둘러서 있었다. 갑옷 입은 장수들이 머리를 맞대고 무언가 의논하는 것 같았다.",
+     "emotion": "neutral",
+     "reaction": {
+      "sfx": "ferry_water"
+     }
+    },
+    {
+     "who": "npc:soldier:백령진 군졸",
+     "role_type": "npc",
+     "text": "그래서 이름이 두무진이오. 장수들 머리가 모인 나루라는 뜻이지. 밤에 번을 서면 정말 수군거리는 소리가 들린다오.",
+     "emotion": "serious",
+     "reaction": {
+      "anim": "nod"
+     }
+    },
+    {
+     "who": "hero",
+     "role_type": "hero",
+     "text": "파도 소리 아닐까요? 아니면 정말 회의 중일까요?",
+     "emotion": "humorous",
+     "hero_variants": {
+      "merchant": "저렇게 큰 분들이 지키면 도둑배는 얼씬도 못 하겠어요.",
+      "eosa": "나라의 서쪽 끝을 바위까지 나서서 지키는군요.",
+      "dosa": "무슨 이야기 하나 끼어 볼까? 거기 형님들, 나도 한자리 주시오!"
+     }
+    },
+    {
+     "who": "npc:soldier:백령진 군졸",
+     "role_type": "npc",
+     "text": "바위틈에 물범이 와서 누울 때가 있소. 장수님들 앞에서 낮잠을 자다니, 이 섬에서 제일 간 큰 놈이지.",
+     "emotion": "humorous"
+    },
+    {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "마침 매끈한 머리 하나가 물 위로 쏙 올라왔다. 이쪽을 한참 보더니 도로 들어갔다.",
+     "emotion": "neutral"
+    }
+   ],
+   "best": {
+    "hours": [
+     17,
+     20
+    ],
+    "line": {
+     "who": "narration",
+     "role_type": "narration",
+     "text": "해가 바위 장수들의 어깨에 걸렸다. 갑옷이 하나씩 붉게 물들었다.",
+     "emotion": "warm"
+    }
+   },
+   "records": [
+    "장수들의 회의는 아직도 끝나지 않았다.",
+    "물범이 나를 구경하고 갔다.",
+    "서쪽 끝에 서니 해가 오래도록 지지 않았다."
+   ],
+   "knowledge_xp": {
+    "sa": 14,
+    "gong": 6
+   },
+   "note": [
+    "각색",
+    "두무진이라는 이름은 바위가 투구 쓴 장수의 머리를 닮아 붙었다고도 전합니다. 군졸과 나눈 말은 지어낸 것입니다."
+   ],
+   "bg": "res://assets/scenes/town_3.png"
+  }
+ ]
+}

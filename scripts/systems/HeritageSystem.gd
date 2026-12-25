@@ -198,7 +198,7 @@ static func visit(her_id: String, ok: bool) -> String:
 	var perm := int(DataDB.get_row(String(her["reward"])).get("permanent_hp", 0))
 	if perm > 0 and gs.hp_max() < float(DataDB.classes_doc.get("hp_cap", 250)):
 		gs.permanent_hp += perm
-		gs.note("팔도 절경의 기운 — 최대 체력 영구 +%d" % perm)
+		gs.note("%s — 최대 체력 영구 +%d" % ["옛사람의 자취" if TravelogueSystem.is_historic(String(her.get("node", ""))) else "팔도 절경의 기운", perm])
 	gs.codex_add(her_id, String(her.get("lore", "역사")))
 	AudioManager.play_sfx("discover_gong")
 	gs.note("답사 완료: %s → %s %s 획득" % [her["name"], reward_type_label(reward_type(her)), DataDB.display_name(String(her["reward"]))])

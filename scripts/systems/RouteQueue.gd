@@ -391,7 +391,8 @@ static func grant(reward: Dictionary, tier: int, qtype: String, region: String =
 			gs.note("획득: %s" % DataDB.display_name(it_id))
 	if reward.has("mount"):
 		gs.add_item(String(reward["mount"]))
-		gs.equip(String(reward["mount"]), "mount")
+		if not SeaSystem.is_boat(String(reward["mount"])):
+			gs.equip(String(reward["mount"]), "mount")
 	if reward.has("companion"):
 		gs.recruit(String(reward["companion"]))
 	if reward.has("companion_tier"):

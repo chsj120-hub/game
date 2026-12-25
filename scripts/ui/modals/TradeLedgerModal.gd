@@ -161,9 +161,12 @@ func _build_news() -> void:
 	var fl := _flow()
 	for b in GameState.market_booms:
 		var reg := DataDB.display_name(String(b.get("region", "*"))) if String(b.get("region", "*")) != "*" else "팔도 전역"
-		_chip(fl, Assets.ui_icon("ledger"), "%s · %s" % [reg, b.get("name", "")], "매도 ×%.2f · 매입 ×%.2f" % [float(b.get("sell_mult", 1.0)), float(b.get("buy_mult", 1.0))], Color(0.55, 0.4, 0.22), 300)
+		_chip(fl, Assets.ui_icon("ledger"), "%s · %s" % [reg, b.get("name", "")], "매도 ×%.2f · 매입 ×%.2f\n%s" % [float(b.get("sell_mult", 1.0)), float(b.get("buy_mult", 1.0)), RivalSystem.boom_reason(b)], Color(0.55, 0.4, 0.22), 300)
 	if GameState.market_booms.is_empty():
 		_add_row("이번 장에는 특별한 소식이 없습니다.")
+	if RivalSystem.active():
+		var here := GameState.current_region
+		_add_row("%s의 %s %d/100 — %s" % [DataDB.display_name(here), RivalSystem.turf_name(), RivalSystem.turf(here), "겨루는 이들이 일을 가져가지 않습니다." if RivalSystem.secure(here) else "맡지 않은 청부는 장날에 다른 이들이 먼저 가져갈 수 있습니다."])
 	var term := GameState.solar_term()
 	_add_head("대형 장시 달력 (지금 절기: %s)" % term)
 	var fl2 := _flow()

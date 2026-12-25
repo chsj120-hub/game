@@ -41,6 +41,10 @@ func _walk(max_frames := 20000) -> void:
 			main._on_battle_finished("fled", {"money": 0, "reputation": 0, "drops": [], "killed": [], "captured": [], "hero_turns": 0})
 		elif main.dlg != null:
 			main.dlg._skip()
+		elif load("res://scripts/ui/RevealFlow.gd").active():  # 발견 창(걸음을 멈추고 보여 준다)은 닫고 계속 걷는다
+			for c in main.overlay.get_children():
+				if c.has_method("_set_shine"):
+					c._close()
 		elif not main.traveler.moving:
 			break
 		await process_frame

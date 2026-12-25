@@ -15,11 +15,11 @@ var traveler: TravelController
 var font: Font
 const OPEN_ZOOM := 2.0        ## 지도를 열 때 배율(현재 위치 중심)
 const NAMES_ZOOM := 1.5       ## 이보다 작게 보면 도시·역참·목적지 이름만
-const FOG_RADIUS := 520.0     ## 가 본 거점 둘레 안개가 걷히는 반경(지도 px)
-const FOG_CELL := 16.0
 const FOG_COLOR := Color(0.90, 0.83, 0.66, 0.88)  ## 아직 안 가 본 곳 = 빈 한지
 var _fog_tex: ImageTexture
 var _fog_key := ""
+var _stamp_key := ""
+var _stamp_st: Dictionary = {}
 var zoom := 1.0
 var pan := Vector2.ZERO
 var dragging := false
@@ -562,7 +562,12 @@ func _draw_overworld() -> void:
 		used.append(Rect2(spot + Vector2(0, -22), Vector2(w, 28)))
 		draw_string_outline(font, spot, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 23, 8, Color(0.15, 0.08, 0.02, 0.95))
 		draw_string(font, spot, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 23, Color(1, 0.93, 0.75))
-	draw_string(font, Vector2(30, 40), "전국 지도 — 권역을 클릭하면 그 권역 대표 거점으로 경로를 잡습니다", HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color.WHITE)
+	draw_rect(Rect2(0, 0, size.x, 52), Color(0.1, 0.07, 0.04, 0.85))
+	draw_string(font, Vector2(30, 36), "전국 지도 — 권역을 클릭하면 그 권역 대표 거점으로 경로를 잡습니다 · 마우스를 올리면 고장 도장", HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color.WHITE)
+	for r in DataDB.regions():
+		if _ow_screen(r["id"]).distance_to(mouse) < 36.0:
+			_draw_stamps(String(r["id"]), _ow_screen(r["id"]) + Vector2(40, 40))
+			break
 
 
 func _draw_region() -> void:
@@ -586,7 +591,7 @@ func _draw_region() -> void:
 		var sp := _to_screen(DataDB.node_pos(snap_node))
 		draw_line(sp, sp + Vector2(0, -42), Color(0.2, 0.1, 0.05), 3)
 		draw_colored_polygon(PackedVector2Array([sp + Vector2(0, -42), sp + Vector2(26, -34), sp + Vector2(0, -26)]), Color(0.85, 0.15, 0.1))
-	var head := "%s  ·  장소를 누르면 목적지  ·  오른쪽 클릭 = 바로 출발  ·  휠 = 확대" % DataDB.display_name(region_view)
+	var head := "%s  ·  지도 %d%%  ·  도장 %d/4  ·  장소를 누르면 목적지  ·  오른쪽 클릭 = 바로 출발  ·  휠 = 확대" % [DataDB.display_name(region_view), MapRecord.percent(region_view), RegionStamps.earned(region_view)]
 	draw_rect(Rect2(0, 0, size.x, 52), Color(0.1, 0.07, 0.04, 0.85))
 	draw_string_outline(font, Vector2(20, 36), head, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, 8, Color(0.1, 0.06, 0.02, 0.95))
 	draw_string(font, Vector2(20, 36), head, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(1, 0.9, 0.7))
@@ -609,7 +614,9 @@ func _draw_base_map() -> void:
 				draw_line(Vector2(tl.x, gy), Vector2(br.x, gy), Color(0.6, 0.5, 0.35, 0.18))
 	var fog := _fog_texture()
 	if fog:
-		draw_texture_rect(fog, Rect2(tl, br - tl), false)
+		draw_texture_rect(fog, Rect2(tl, (br - tl) * MapRecord.cover() / ms), false)
+	if MapRecord.hidden_all_found(region_view):  # 숨은 곳까지 다 찾은 고장은 금테를 두른다
+		draw_rect(Rect2(tl, br - tl).grow(-4), Assets.BRASS, false, 8)
 
 
 func _draw_paths(vis: Dictionary) -> void:
@@ -780,49 +787,37 @@ func _draw_road(a: Vector2, b: Vector2, col: Color) -> void:
 		d += step
 
 
-## 가 본 거점(visited_nodes)과 지금 위치 둘레만 걷힌 안개 그림. 저장 항목을 늘리지 않음
+## 걸어 다닌 둘레만 걷힌 안개 그림(MapRecord 의 칸과 같다)
 func _fog_texture() -> ImageTexture:
-	var pts: Array[Vector2] = []
-	for nid in GameState.visited_nodes:
-		if DataDB.region_of_node(String(nid)) == region_view:
-			pts.append(DataDB.node_pos(String(nid)))
-	var count := pts.size()
-	var here := Vector2.INF
 	if region_view == GameState.current_region:
-		here = traveler.pos if traveler and traveler.moving else GameState.here_pos()
-		pts.append(here)
-	var key := "%s|%d|%s" % [region_view, count, str(Vector2i(here / 64.0)) if here != Vector2.INF else "-"]
-	if key == _fog_key and _fog_tex:
-		return _fog_tex
-	_fog_key = key
-	var ms := _map_size()
-	var w := int(ms.x / FOG_CELL)
-	var h := int(ms.y / FOG_CELL)
-	var alpha := PackedFloat32Array()
-	alpha.resize(w * h)
-	alpha.fill(1.0)
-	var rad := FOG_RADIUS / FOG_CELL
-	for p in pts:
-		var c: Vector2 = p / FOG_CELL
-		for y in range(maxi(0, int(c.y - rad)), mini(h, int(c.y + rad) + 1)):
-			for x in range(maxi(0, int(c.x - rad)), mini(w, int(c.x + rad) + 1)):
-				var a := clampf((Vector2(x, y).distance_to(c) / rad - 0.65) / 0.35, 0.0, 1.0)
-				var i := y * w + x
-				if a < alpha[i]:
-					alpha[i] = a
-	var bytes := PackedByteArray()
-	bytes.resize(w * h * 4)
-	for i in w * h:
-		bytes[i * 4] = FOG_COLOR.r8
-		bytes[i * 4 + 1] = FOG_COLOR.g8
-		bytes[i * 4 + 2] = FOG_COLOR.b8
-		bytes[i * 4 + 3] = int(alpha[i] * FOG_COLOR.a8)
-	var img := Image.create_from_data(w, h, false, Image.FORMAT_RGBA8, bytes)
-	if _fog_tex != null and _fog_tex.get_width() == w and _fog_tex.get_height() == h:
-		_fog_tex.update(img)
-	else:
-		_fog_tex = ImageTexture.create_from_image(img)
+		MapRecord.light(region_view, traveler.pos if traveler and traveler.moving else GameState.here_pos())
+	MapRecord.seen(region_view)
+	var key := "%s|%d|%s" % [region_view, hash(GameState.flags["map_seen"][region_view]), MapRecord.complete(region_view)]
+	if key != _fog_key or _fog_tex == null:
+		_fog_key = key
+		_fog_tex = ImageTexture.create_from_image(MapRecord.fog_image(region_view, FOG_COLOR))
 	return _fog_tex
+
+
+## 고장 도장 네 칸(전국 지도에서 권역에 마우스를 올렸을 때)
+func _draw_stamps(region: String, at: Vector2) -> void:
+	if _stamp_key != region + str(GameState.minutes):
+		_stamp_key = region + str(GameState.minutes)
+		_stamp_st = RegionStamps.status(region)
+	var box := Rect2(at, Vector2(440, 132))
+	box.position.x = clampf(box.position.x, 10, size.x - box.size.x - 10)
+	box.position.y = clampf(box.position.y, 60, size.y - box.size.y - 150)
+	draw_rect(box, Color(0.97, 0.93, 0.83, 0.97))
+	draw_rect(box, Color(0.55, 0.36, 0.18), false, 3)
+	draw_string(font, box.position + Vector2(14, 30), "%s 도장" % DataDB.display_name(region), HORIZONTAL_ALIGNMENT_LEFT, -1, 23, Color(0.3, 0.15, 0.05))
+	for i in RegionStamps.KEYS.size():
+		var k: String = RegionStamps.KEYS[i]
+		var s: Dictionary = _stamp_st[k]
+		var c := box.position + Vector2(62 + i * 106, 70)
+		var ink := Color(0.75, 0.13, 0.1) if s["done"] else Color(0.55, 0.45, 0.35, 0.55)
+		draw_rect(Rect2(c - Vector2(42, 24), Vector2(84, 40)), ink, s["done"], -1.0 if s["done"] else 2.0)
+		draw_string(font, c + Vector2(-42, 6), String(RegionStamps.NAMES[k]), HORIZONTAL_ALIGNMENT_CENTER, 84, 22, Color.WHITE if s["done"] else ink)
+		draw_string(font, c + Vector2(-50, 48), ("%d%%" % int(s["have"])) if k == "map" else "%d/%d" % [int(s["have"]), int(s["need"])], HORIZONTAL_ALIGNMENT_CENTER, 100, 21, Color(0.3, 0.15, 0.05))
 
 
 func _dashed(a: Vector2, b: Vector2, col: Color, w: float, phase: float) -> void:

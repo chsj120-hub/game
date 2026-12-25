@@ -132,5 +132,7 @@ static func _on_battle_finished(host, result: String, summary: Dictionary) -> vo
 				host.traveler.retreat()
 			elif inst.get("resume_travel", false):
 				host.traveler.resume()
+	if inst.get("climb", false):  # 큰 산 답사 가운데 벌인 싸움
+		MountainSystem.after_fight(host, result == "victory")
 	gs.stats_changed.emit()
 	host._pump_dialogue.call_deferred()
