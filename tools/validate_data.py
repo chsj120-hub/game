@@ -380,7 +380,9 @@ for m in S["mounts"]:
     if a["type"] == "quest":
         route(a["route"], m["tier"], f"07 {m['id']}")
     if (m["tier"] <= 3) != (a["type"] == "shop"):
-        E(f"07 {m['id']}: 1~3 역참 판매 / 4~5 퀘스트 규칙 위반")
+        E(f"07 {m['id']}: 1~3 가게 판매 / 4~5 퀘스트 규칙 위반")
+    if a["type"] == "shop" and a.get("facility") != ("ferry" if m["terrain"] == "water" else "yeokcham"):
+        E(f"07 {m['id']}: 말은 역참(yeokcham), 배는 나루터(ferry)에서 팔아야 함")
     ref(m["skill"], f"07 {m['id']}", {"skills"})
 
 # ================================================================ 모작·포획구
@@ -1329,6 +1331,24 @@ for l_ in SEA.get("links", []):
         E(f"31 links {l_}: 항구 목록에 없거나 거리가 0")
 for b_ in SEA.get("boats", {}):
     ref(b_, f"31 boats {b_}")
+_sea_links = {frozenset(l_[:2]) for l_ in SEA.get("links", [])}
+for nd, ls_ in SEA["wrecks"].items():
+    if isinstance(ls_, list):
+        ref(nd, f"31 wrecks {nd}", {"nodes"})
+        if not ls_ or any(frozenset(l_) not in _sea_links for l_ in ls_):
+            E(f"31 wrecks {nd}: links 에 없는 물길")
+_ranks = len(SEA["fights"]["toll"])
+for k_, f_ in SEA["fights"]["foes"].items():
+    if len(f_["waves"]) != _ranks or len(f_["scale"]) != _ranks:
+        E(f"31 fights {k_}: 신분별 칸 수가 toll 과 다름")
+    for eid in (e_ for wv_ in f_["waves"] for e_ in wv_):
+        ref(eid, f"31 fights {k_}", {"enemies"})
+for s in ROAD.get("choice_scenes", []):
+    d_ = s.get("dialogue", {})
+    if (s.get("kind") == "sea_fight") != (d_.get("sea_fight") in SEA["fights"]["foes"]):
+        E(f"27 choice_scene {s.get('id')}: kind sea_fight 와 dialogue.sea_fight(31 fights.foes) 가 맞지 않음")
+    if s.get("kind") == "sea_fight" and [c_.get("act") for c_ in d_["choices"]] != ["fight", "flee", "pay"]:
+        E(f"27 choice_scene {s.get('id')}: 바다 싸움 선택지는 fight·flee·pay 차례")
 TRAVELOGUE = load("30_travelogue.json")   # 숨은 곳 발견 글 · 유람록
 for nd in TRAVELOGUE.get("reveals", {}):
     ref(nd, f"30 reveals {nd}", {"nodes"})

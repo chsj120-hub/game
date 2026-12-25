@@ -298,11 +298,13 @@ static func shop_list() -> Array:
 		if a.get("type", "") == "shop" and town_half and (f in fac or (f == "market5" and "market" in fac) or (f == "forge" and "forge_basic" in fac and int(e["tier"]) <= 1)):
 			var need2 := int(a.get("min_rank", e["tier"]))
 			_push(out, e["id"], f, "" if gs.rank >= need2 else "Rank %d 필요" % need2)
-	if "yeokcham" in fac:
-		for m2 in DataDB.table("07_mounts.json", "mounts"):
-			if m2.get("acquire", {}).get("type", "") == "shop":
-				var need3 := int(m2.get("min_rank", 1))
-				_push(out, m2["id"], "yeokcham", "" if gs.rank >= need3 else "Rank %d 필요" % need3)
+	for m2 in DataDB.table("07_mounts.json", "mounts"):
+		if m2.get("acquire", {}).get("type", "") != "shop":
+			continue
+		var seller := String(m2["acquire"].get("facility", "yeokcham"))
+		if seller in fac and (seller != "ferry" or SeaSystem.is_port(gs.current_node)):  # 말은 역참, 배는 항구의 나루터(강 나루는 제외)
+			var need3 := int(m2.get("min_rank", 1))
+			_push(out, m2["id"], seller, "" if gs.rank >= need3 else "Rank %d 필요" % need3)
 	for b in DataDB.table("15_recipe_books.json", "books"):
 		var sa: Dictionary = b.get("sold_at", {})
 		var bf := String(sa.get("facility", ""))
@@ -390,7 +392,7 @@ static func buy(entry: Dictionary, qty: int = 1) -> bool:
 		return false
 	gs.add_item(id, qty)
 	_take_stock(id, qty)
-	if DataDB.sheet_of(id) == "07_mounts.json:mounts":
+	if DataDB.sheet_of(id) == "07_mounts.json:mounts" and not SeaSystem.is_boat(id):
 		gs.equip(id, "mount")
 		gs.mount_stamina = 100.0
 	gs.note("구매: %s ×%d (−%d냥)" % [entry["name"], qty, total])

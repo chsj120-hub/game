@@ -50,6 +50,8 @@ func _run() -> void:
 				if DataDB.get_row(String(it)).is_empty():
 					bad += 1
 					print("  없는 아이템 ", sc["id"], it)
+			if String(c.get("act", "")) == "fight":  # 고르면 바로 바다 싸움으로 이어진다
+				continue
 			if not dd["result_lines"].has(c["id"]) or dd["result_lines"][c["id"]].is_empty():
 				bad += 1
 				print("  result_lines 없음 ", sc["id"], c["id"])

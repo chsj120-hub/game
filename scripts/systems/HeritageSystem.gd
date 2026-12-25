@@ -165,7 +165,7 @@ static func can_visit(her_id: String) -> String:
 		return "조사 흔적이 흐트러졌습니다 — 반나절 뒤 다시 시도하세요."
 	var mg := required_minigame(her)
 	if mg != "" and bool(DataDB.minigame(mg).get("params", {}).get("requires_water_mount", false)) and not gs.has_water_mount():
-		return "수중 인양에는 선박(황포돛배 등)이 필요합니다."
+		return "가라앉은 배는 앞바다 물 밑에 있어 내 배가 있어야 건져 올립니다. 황포돛배는 바닷가 항구의 나루터에서 팝니다."
 	return ""
 
 

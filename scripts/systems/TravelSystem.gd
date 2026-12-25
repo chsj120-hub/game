@@ -28,7 +28,7 @@ static func leg_passable(leg: Dictionary, dest: String, blocked_cache: Variant =
 		return "미발견"
 	if String(leg["terrain"]) == "water" and String(leg["kind"]) != "ferry":
 		var has_w: bool = bool(has_water_cache) if has_water_cache != null else GameState.has_water_mount()
-		if not has_w:
+		if not has_w and not (to == dest and is_shore_site(to)):
 			return "선박 필요"
 	var blk: Array = blocked_cache if blocked_cache != null else EventSystem.blocked_nodes()
 	if to in blk:
@@ -36,6 +36,11 @@ static func leg_passable(leg: Dictionary, dest: String, blocked_cache: Variant =
 	if String(DataDB.get_row(to).get("type", "")) == "fort" and to != dest and checkpoint_block(to) != "":
 		return "검문"
 	return ""
+
+
+## 침몰선·수로 유적: 물가 끝자리라 걸어서 드나든다(지나가는 길로는 쓰지 못함). 자유 이동으로는 닿는데 길 찾기만 막혀 있었다
+static func is_shore_site(node_id: String) -> bool:
+	return String(DataDB.get_row(node_id).get("type", "")) == "wreck"
 
 
 static func checkpoint_block(node_id: String) -> String:
@@ -77,7 +82,7 @@ static func find_path(from: String, to: String, allow_pass: bool = false, by_lan
 		for leg in DataDB.neighbors(cur):
 			if leg.has("pass") and not allow_pass or by_land and String(leg["kind"]) == "ferry":
 				continue
-			if leg_passable(leg, to, blocked_now, has_water_now) != "":
+			if leg_passable(leg, to, blocked_now, has_water_now or cur == from and is_shore_site(from)) != "":
 				continue
 			var nx := String(leg["to"])
 			var nd := float(dist[cur]) + _cost(leg)
@@ -115,7 +120,7 @@ static func days_from(from: String, max_days: float) -> Dictionary:
 		done[cur] = true
 		for leg in DataDB.neighbors(cur):
 			var nx := String(leg["to"])
-			if leg.has("pass") or done.has(nx) or leg_passable(leg, "", blocked_now, has_water_now) != "":
+			if leg.has("pass") or done.has(nx) or leg_passable(leg, "", blocked_now, has_water_now or cur == from and is_shore_site(from)) != "":
 				continue
 			var nd: float = float(out[cur]) + eta_minutes([leg]) / (1440.0 if String(leg["kind"]) == "ferry" else WALK_MINUTES_PER_DAY)
 			if nd <= max_days and (not out.has(nx) or nd < float(out[nx])):
@@ -210,7 +215,9 @@ static func station_fast_travel(to_station: String) -> String:
 		cost = maxi(0, int(round(float(cost) * 0.5)))
 	if not gs.spend_money(cost):
 		return "역마 삯 부족"
-	gs.advance_minutes(int(eta_minutes(legs) * float(cfg.get("time_ratio", 0.3))))
+	var minutes := int(eta_minutes(legs) * float(cfg.get("time_ratio", 0.3)))
+	gs.reveal_queue.append({"kind": "ride", "from": gs.current_node, "to": to_station, "li": li, "minutes": minutes, "mount": StationRide.pick_mount(has_cheonma)})  # 도착하며 생기는 발견 창보다 먼저 보인다
+	gs.advance_minutes(minutes)
 	gs.fatigue = minf(100.0, gs.fatigue + li * 0.05)
 	arrive(to_station, true)
 	gs.note("%s 쾌속 이동 %.0f리 (−%d냥)" % ["천마 비천" if has_cheonma else "역마", li, cost])
@@ -261,7 +268,10 @@ static func arrive(node_id: String, enter: bool) -> void:
 					break
 		if IntroView.REGION_CLIPS.has(gs.current_region):
 			var clip: String = IntroView.REGION_CLIPS[gs.current_region]
-			gs.cutscene_requested.emit([clip], clip)
+			if gs.reveal_queue.any(func(e): return String(e["kind"]) == "ride"):
+				gs.reveal_queue.append({"kind": "clip", "clip": clip})
+			else:
+				gs.cutscene_requested.emit([clip], clip)
 	RouteQueue.on_node_visited(node_id)
 	SideSystems.on_visit_node(node_id)
 	EventSystem.on_node(node_id)
@@ -383,6 +393,8 @@ static func encounter_pool(terrain: String, near_node: String) -> Array:
 ## start_zone.by_rank 값을 마지막에 덮어쓴다. 빈 사전이면 평소대로. 신분 자리에는 그 길의 적 등급(threat_rank)을 쓴다
 static func early_rule(pos: Vector2 = Vector2.INF, terrain: String = "") -> Dictionary:
 	var rule := tier_rule(threat_rank(terrain), terrain)
+	if rule.has("wild_scale"):  # 산길 노상 싸움에만 더하는 세기(고갯길·산 오르기는 tier_rule 을 바로 써서 받지 않는다)
+		rule["enemy_scale"] = float(rule.get("enemy_scale", 1.0)) * float(rule["wild_scale"])
 	var zone: Dictionary = DataDB.overview.get("movement", {}).get("encounter", {}).get("early", {}).get("start_zone", {})
 	if in_start_zone(pos, float(zone.get("radius_li", 0))):
 		rule.merge(zone.get("by_rank", {}).get(str(GameState.rank), {}), true)

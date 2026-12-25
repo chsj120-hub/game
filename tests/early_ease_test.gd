@@ -277,10 +277,14 @@ func _terrain_ranks() -> void:
 		check(road["elite_over"] == 0 and road["elite_pack"] == 0 and road["over_fights"] < hill["over_fights"], "신분%d: 관도는 윗등급 정예가 없고 산길보다 순하다 (%d < %d)" % [rk, road["over_fights"], hill["over_fights"]])
 		check((hill["elite_over"] > 0) == (rk == 4) and hill["elite_pack"] == 0, "신분%d 산길 윗등급 정예: %d번, 언제나 혼자" % [rk, hill["elite_over"]])
 		check(TS.early_enemy_scale(far, "hunt") == 1.0, "신분%d 사냥은 약해지지 않는다" % rk)
+	for w in [[4, 1.3], [5, 1.45]]:
+		gs.rank = w[0]
+		check(is_equal_approx(TS.early_enemy_scale(far, "mountain"), w[1]) and TS.early_enemy_scale(far, "road") <= 1.0, "신분%d 산길 적은 %.2f배, 관도는 세지지 않는다" % w)
+		check(float(TS.tier_rule(w[0], "mountain").get("enemy_scale", 1.0)) == 1.0, "%d등급 고갯길·산 오르기는 그대로" % w[0])
 	_new()
 	gs.rank = 5
 	gs.current_region = "MAP_10"  # 관도 적 등급의 상한이 5인 권역(다른 권역 관도는 2~4등급에 묶인다 → growth_path_test)
-	check(TS.early_rule(far, "road").is_empty() and TS.early_enemy_scale(far, "mountain") == 1.0 and _sample("mountain", far, 200)["max_n"] == 3, "신분 5는 평소 편성 그대로")
+	check(TS.early_rule(far, "road").is_empty() and _sample("mountain", far, 200)["max_n"] == 3, "신분 5는 평소 편성 그대로")
 	for rk in range(1, 6):
 		gs.rank = rk
 		check(float(TS.early_rule(far, "mountain").get("loot_chance", 0)) > 0.0 and float(TS.early_rule(far, "road").get("loot_chance", 0)) == 0.0, "신분%d: 덤은 산길에만" % rk)

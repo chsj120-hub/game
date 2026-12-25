@@ -191,6 +191,13 @@ func focus_node(nid: String) -> void:
 	_vis_key = ""
 	if HiddenSystem.is_off_map(nid):  # 아직 못 찾은 숨은 곳: 자리를 짚어 주지 않고, 기준이 되는 고을을 가운데 두고 글로만 알려 준다
 		_clear_dest()
+		var docks: Array = DataDB.neighbors(nid).filter(func(l): return String(l["kind"]) == "ferry").map(func(l): return String(l["to"])) if bool(DataDB.get_row(nid).get("by_sea", false)) else []
+		if not docks.is_empty():  # 섬: 걸어서는 못 가므로 배가 뜨는 나루를 가운데 두고 뱃길을 알려 준다
+			clue_at = String(docks[0])
+			region_view = DataDB.region_of_node(clue_at)
+			info.text = "%s │ %s │ 나루터의 [뱃길 선택]에서 고르면 배로 건너갑니다" % [DataDB.display_name(nid), HiddenSystem.clue_text(nid)]
+			_center_on(clue_at)
+			return
 		clue_at = HiddenSystem.clue_anchor(nid)
 		info.text = "%s │ 들은 길: %s │ 지도에는 없는 곳입니다. 그 부근 빈 땅을 오른쪽 클릭해 걸어가면 눈에 띕니다" % [DataDB.display_name(nid), HiddenSystem.clue_text(nid)]
 		_center_on(clue_at if clue_at != "" else String(DataDB.get_row(reg).get("hub", nid)))

@@ -26,8 +26,8 @@ const DESC := {
 	"yakryeongsi": "약령시. 약재 장터. 귀한 약초를 사고팝니다.",
 	"bookstore": "서점·학관. 책을 읽어 지식 경험(학문 숙련)을 쌓습니다.",
 	"hyanggyo": "향교. 유학을 공부하고 유물을 봉납하는 곳입니다.",
-	"ferry": "나루터. 강과 바다를 건너는 배를 탑니다.",
-	"yeokcham": "역참. 말을 바꿔 타고, 이미 가 본 거점으로 빠르게 이동합니다.",
+	"ferry": "나루터. 강과 바다를 건너는 배를 탑니다. 바닷가 항구에서는 내 배도 살 수 있습니다.",
+	"yeokcham": "역참. 말을 바꿔 타고, 이 고장과 이웃 고장의 다른 역참으로 빠르게 이동합니다.",
 	"temple": "절. 쉬며 기도하고 공부합니다. 스님들의 이야기도 듣습니다.",
 	"antique": "골동상. 모은 유물을 팔아 돈으로 바꿉니다.",
 	"black_market": "암시장. 구하기 어려운 물건을 은밀히 거래합니다.",
@@ -338,6 +338,8 @@ static func _actions_study_field(fac: String, gs, out: Array) -> void:
 			out.append_array(MountainSystem.menu_action())
 		"ferry":
 			out.append({"id": "ferry", "text": "뱃길 선택", "hint": "풍향·요금"})
+			if SeaSystem.is_port(gs.current_node):
+				out.append({"id": "shop", "text": "배 사기", "hint": "사면 이 나루에 매어 둠"})
 		"hazard":
 			out.append({"id": "hazard_fight", "text": "고개 돌파(조우)", "hint": "위험"})
 

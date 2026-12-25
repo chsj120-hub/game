@@ -4,7 +4,7 @@ extends RefCounted
 ## 파는 품목 자체는 바꾸지 않는다. 맞는 시설이 없는 품목은 장터에, 장터도 없으면 모든 가게에 놓는다.
 
 const SELLERS := ["market", "market5", "forge", "forge_basic", "gongbang", "carpenter", "bookstore",
-	"yakbang", "hyeminseo", "yakryeongsi", "restaurant", "yeokcham", "temple", "luxury", "waegwan", "jumak"]
+	"yakbang", "hyeminseo", "yakryeongsi", "restaurant", "yeokcham", "ferry", "temple", "luxury", "waegwan", "jumak"]
 const ALIAS := {"market5": "market", "forge_basic": "forge", "hyeminseo": "yakbang", "yakryeongsi": "yakbang"}
 const METAL := ["mat_iron", "mat_steel", "mat_copper", "mat_tin", "mat_bronze", "mat_brass", "mat_charcoal",
 	"mat_saltpeter", "mat_sulfur", "mat_gunpowder", "mat_dokkaebi_shard", "mat_yokai_charcoal"]
@@ -33,6 +33,8 @@ const THEME := {
 		"lines": ["찾으시는 서책이나 비전서가 있으시오?", "고르신 책은 거래창에 쌓아 두시오. 한꺼번에 셈하여 묶어 드리리다.", "비전서 한 권만 제대로 익혀도 손끝의 솜씨가 달라지지요.", "길눈도 글눈에서 트이는 법이니 천천히 살펴보시오."], "city_lines": ["멀리 사행길에서 들여온 귀한 책도 몇 권 놓아두었소."], "village_lines": ["서가는 작아도 한 자 한 자 정성껏 베껴 적은 책들이오."]},
 	"yeokcham": {"color": Color(0.46, 0.20, 0.12), "keeper": "역졸", "npc": "npc_soldier", "bg": "yeokcham",
 		"lines": ["다리 튼튼하고 길 잘 아는 놈들로만 매어 두었소.", "필요한 채비는 거래창에 담아 두시오. 출발 전에 한 번에 내어 드리리다.", "먼 길 갈 땐 두 발보다 말굽 빌리는 편이 훨씬 낫지 않소?", "해 떨어지기 전에 길을 잡아야 산길에서 고생을 덜 하오."], "city_lines": ["파발이 잦은 큰 역참이라 튼튼한 말이 넉넉히 준비되어 있소."], "village_lines": ["외진 역이라 말 수가 적소. 데려가시거든 살살 아껴 다뤄 주시오."]},
+	"ferry": {"color": Color(0.13, 0.34, 0.47), "keeper": "배 짓는 목수", "npc": "npc_fisher", "bg": "ferry",
+		"lines": ["물이 새는 배는 내 손으로 내보낸 적이 없소.", "사신 배는 이 나루에 매어 드리리다. 뱃길을 고를 때 몰고 나가시오.", "세워만 두어도 정박료가 드니, 자주 나가실 분이 사셔야 하오.", "배는 들고 다니는 물건이 아니오. 항구에서 항구로만 다닌다오."], "city_lines": ["큰 항구라 배 보러 오는 분이 많소. 천천히 둘러보시오."], "village_lines": ["작은 포구지만 배 짓는 솜씨는 큰 고을에 지지 않소."]},
 	"temple": {"color": Color(0.44, 0.36, 0.14), "keeper": "스님", "npc": "npc_monk", "bg": "temple",
 		"lines": ["나무아미타불. 먼 길 걸으시느라 고단하시지요.", "필요한 것만 거래창에 담아 두세요. 쓸 만큼만 정갈히 챙겨 드립니다.", "잠시 향 내음 맡으며 차 한 잔 들고 숨을 돌리시지요.", "욕심을 비우고 꼭 필요한 물건만 지니면 발걸음이 가벼워집니다.", "경내 샘물이 맑고 달답니다. 목 축이고 천천히 떠나세요."], "city_lines": ["큰 절이라 여러 고을에서 시주 들어온 귀한 물건도 놓여 있습니다."], "village_lines": ["산사라 조촐하지만 정성껏 마련한 것들이니 편히 살펴보세요."]},
 }
@@ -145,5 +147,5 @@ static func list_at(fac: String) -> Array:
 	return all.filter(func(e):
 		var want: Array = _wanted(e).filter(func(x): return x in here)
 		if want.is_empty():
-			want = ["market"] if "market" in here else here
+			want = ["market"] if "market" in here else here.filter(func(x): return x != "ferry")  # 나루터는 배만 판다
 		return me in want)

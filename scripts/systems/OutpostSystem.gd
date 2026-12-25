@@ -462,6 +462,11 @@ static func return_home() -> String:
 		return String(q["err"])
 	if not gs.spend_money(int(q["cost"])):
 		return "귀환 노잣돈 부족 (%d냥)" % int(q["cost"])
+	var sea := TravelSystem.find_path(gs.current_node, gs.home_node).filter(func(l): return String(l["kind"]) == "ferry")
+	if sea.is_empty():
+		gs.reveal_queue.append({"kind": "ride", "from": gs.current_node, "to": gs.home_node, "li": q["li"], "minutes": q["minutes"], "mount": StationRide.pick_mount(false)})
+	else:  # 섬 거점: 배를 타는 장면
+		gs.reveal_queue.append({"kind": "voyage", "from": sea[0]["from"], "to": sea[-1]["to"], "days": sea.reduce(func(t, l): return t + int(l.get("days", 1)), 0)})
 	gs.advance_minutes(int(q["minutes"]))
 	gs.fatigue = minf(100.0, gs.fatigue + float(q["li"]) * 0.05)
 	TravelSystem.arrive(gs.home_node, true)

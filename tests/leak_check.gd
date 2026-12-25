@@ -73,6 +73,73 @@ func _run() -> void:
 		main.battle.hide()
 		main.battle.queue_redraw()
 		await process_frame)
+	# 2026-12 에 늘어난 화면: 지도 · 도장 지도 · 뱃길 목록 · 배 장면 · 발견 창 · 산 오르기 · 오래 걷기
+	await _cycle("지도 열고 닫기", func():
+		main.map_modal.open()
+		await process_frame
+		main.map_modal._toggle_ow()
+		await process_frame
+		main.map_modal.close()
+		await process_frame)
+	var Entries = load("res://scripts/ui/modals/CodexEntries.gd")
+	await _cycle("도장 지도 펼치기", func():
+		main._open_codex()
+		main.codex_quest_modal._open_detail(Entries._stamp_map())
+		await process_frame
+		main._close_all_modals()
+		await process_frame)
+	gs.current_node = "ND_17_FORT_HWABUKJIN"
+	gs.current_region = "MAP_17"
+	await _cycle("뱃길 목록", func():
+		main._open_ferry()
+		await process_frame
+		main._close_menu()
+		await process_frame)
+	var Voyage = load("res://scripts/ui/modals/SeaVoyage.gd")
+	await _cycle("배 장면", func():
+		Voyage.open(main, {"from": "ND_17_FORT_HWABUKJIN", "to": "ND_08_TOWN_HAENAM", "days": 1}, Callable())
+		await process_frame
+		main.overlay.get_child(-1)._close()
+		await process_frame)
+	var Ride = load("res://scripts/ui/modals/StationRide.gd")
+	await _cycle("역참 말 장면", func():
+		Ride.open(main, {"from": "ND_17_FORT_HWABUKJIN", "to": "ND_17_TOWN_JOCHEON", "li": 20.0, "minutes": 30}, Callable())
+		await process_frame
+		main.overlay.get_child(-1)._close()
+		await process_frame)
+	await _cycle("바다 싸움", func():
+		main._begin_battle({"id": "sea_fight", "name": "t", "waves": [["en_pirate"]], "terrain": "water", "sea": true}, "")
+		await create_timer(0.2).timeout
+		main._on_battle_finished("flee", {})
+		main._close_all_modals()
+		main._close_menu()
+		await process_frame)
+	var Reveal = load("res://scripts/ui/modals/DiscoveryReveal.gd")
+	await _cycle("발견 창", func():
+		Reveal.show_reveal(main, "점검", "점검", null, ["한 줄"])
+		await process_frame
+		main.overlay.get_child(-1)._close()
+		await process_frame)
+	gs.current_node = "ND_17_TEMPLE_GWANEUMSA"
+	var Mount = load("res://scripts/systems/MountainSystem.gd")
+	await _cycle("산 오르기 목록", func():
+		Mount.open(main, "temple")
+		await process_frame
+		main._close_menu()
+		await process_frame)
+	await _cycle("행군(2초씩)", func():
+		gs.fatigue = 0.0
+		gs.satiety = 100.0
+		gs.dialogue_queue.clear()
+		gs.reveal_queue.clear()
+		gs.flags["enc_grace_until"] = gs.minutes + 100000
+		gs.road_event_cd = gs.minutes + 100000  # 길 위 사건 창이 섞이면 개수가 흔들린다
+		main._start_travel("ND_17_FORT_HWABUKJIN" if gs.current_node != "ND_17_FORT_HWABUKJIN" else "ND_17_TEMPLE_GWANEUMSA")
+		await create_timer(2.0).timeout
+		main.traveler.stop("test")
+		main._close_all_modals()
+		main._close_menu()
+		await process_frame)
 	var fin := _snap()
 	print("[LEAK] 종료: 노드 %d(%+d) · 고아 %d(%+d) · 객체 %d(%+d) · 리소스 %d(%+d)" % [fin["nodes"], fin["nodes"] - base["nodes"], fin["orphan"], fin["orphan"] - base["orphan"],
 		fin["objects"], fin["objects"] - base["objects"], fin["res"], fin["res"] - base["res"]])

@@ -15563,7 +15563,465 @@
           ]
         }
       }
+    },
+  {
+   "id": "sea_wreck",
+   "title": "바다에서 · 그물에 걸린 뱃조각",
+   "kind": "sea_wreck",
+   "regions": [
+    "*"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 1,
+   "rank_max": 10,
+   "cooldown_days": 0,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:fisher:고기잡이 어부"
+    ],
+    "key": "sea_wreck",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "그물을 걷던 고깃배가 우리 배를 불러 세웠다. 그물 끝에 시커먼 나무토막이 걸려 있었다.",
+      "emotion": "surprised",
+      "reaction": {
+       "sfx": "se_water_wave"
+      }
+     },
+     {
+      "who": "npc:fisher:고기잡이 어부",
+      "role_type": "npc",
+      "text": "이것 좀 보시오. 따개비 밑에 사람이 깎은 자국이 있소.",
+      "emotion": "surprised",
+      "reaction": {
+       "anim": "gasp"
+      }
+     },
+     {
+      "who": "npc:fisher:고기잡이 어부",
+      "role_type": "npc",
+      "text": "이 앞바다에 옛날 배가 가라앉아 있다고들 하오. 우리 할아버지도 들은 말이라오.",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "nod"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "오래 기다린 배로군요. 자리를 기억해 둘게요.",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "실려 있던 물건에도 임자가 있었겠지요. 자리를 적어 둘게요.",
+       "eosa": "기록에 없는 배일 수도 있겠소. 자리를 자세히 일러 주시오.",
+       "dosa": "물 밑에서 몇 해나 잠들어 있었을까요. 꼭 찾아가 볼게요."
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "ask",
+      "text": "배가 가라앉은 자리를 자세히 묻는다",
+      "effects": {
+       "knowledge_xp": {
+        "sa": 10
+       }
+      },
+      "note": "가라앉은 배의 자리를 들었다."
+     },
+     {
+      "id": "look",
+      "text": "나무토막을 살펴 어떤 배였는지 짚어 본다",
+      "effects": {
+       "knowledge_xp": {
+        "gong": 10
+       }
+      },
+      "note": "나무 이음새를 살피고 배가 있는 자리도 들었다."
+     }
+    ],
+    "result_lines": {
+     "ask": [
+      {
+       "who": "npc:fisher:고기잡이 어부",
+       "role_type": "npc",
+       "text": "가까운 갯가까지는 걸어서도 가오. 하지만 물 밑의 것을 건지려면 내 배가 있어야 하오.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "look": [
+      {
+       "who": "npc:fisher:고기잡이 어부",
+       "role_type": "npc",
+       "text": "가까운 갯가까지는 걸어서도 가오. 하지만 물 밑의 것을 건지려면 내 배가 있어야 하오.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
     }
+   }
+  },
+  {
+   "id": "sea_fight_pirate",
+   "title": "바다에서 · 뱃길을 막은 검은 돛",
+   "kind": "sea_fight",
+   "regions": [
+    "MAP_04",
+    "MAP_06",
+    "MAP_07",
+    "MAP_08",
+    "MAP_10",
+    "MAP_11",
+    "MAP_12"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 2,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:fisher:뱃사공",
+     "npc:pirate:해적 두목"
+    ],
+    "key": "sea_fight_pirate",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "포구가 눈앞인데, 섬 그늘에서 검은 돛을 단 배가 불쑥 나와 뱃길을 막았다.",
+      "emotion": "surprised",
+      "reaction": {
+       "sfx": "se_drum_hit"
+      }
+     },
+     {
+      "who": "npc:pirate:해적 두목",
+      "role_type": "npc",
+      "text": "돛을 내려라! 짐을 반만 내놓으면 곱게 보내 주마.",
+      "emotion": "angry",
+      "reaction": {
+       "anim": "strike_pose"
+      }
+     },
+     {
+      "who": "npc:fisher:뱃사공",
+      "role_type": "npc",
+      "text": "해적이오! 노를 저을지 맞설지 어서 정해 주시오.",
+      "emotion": "surprised",
+      "reaction": {
+       "anim": "gasp"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "다들 몸을 낮추고 제 뒤로 오세요.",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "nod"
+      },
+      "hero_variants": {
+       "merchant": "땀 흘려 모은 짐이에요. 말 한마디에 내줄 수는 없지요.",
+       "eosa": "나라의 뱃길을 막다니, 그 죄가 가볍지 않다.",
+       "dosa": "반이나 달라고요? 욕심이 돛보다 크군요."
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "fight",
+      "text": "갑판에서 맞선다",
+      "act": "fight"
+     },
+     {
+      "id": "flee",
+      "text": "노를 저어 달아난다",
+      "act": "flee",
+      "note": "해적의 배를 따돌리고 포구에 닿았다."
+     },
+     {
+      "id": "pay",
+      "text": "{toll}냥을 주고 길을 연다",
+      "act": "pay",
+      "note": "엽전을 건네고 뱃길을 열었다."
+     }
+    ],
+    "result_lines": {
+     "flee": [
+      {
+       "who": "npc:fisher:뱃사공",
+       "role_type": "npc",
+       "text": "휴, 이 앞 물살은 우리가 더 잘 아오. 이제 포구요.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "sigh"
+       }
+      }
+     ],
+     "pay": [
+      {
+       "who": "npc:pirate:해적 두목",
+       "role_type": "npc",
+       "text": "셈이 빠른 손님이군. 오늘은 그냥 보내 주마.",
+       "emotion": "humorous",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ]
+    },
+    "sea_fight": "pirate"
+   }
+  },
+  {
+   "id": "sea_fight_waegu",
+   "title": "바다에서 · 안개 속의 낯선 배",
+   "kind": "sea_fight",
+   "regions": [
+    "MAP_07",
+    "MAP_08",
+    "MAP_09",
+    "MAP_10",
+    "MAP_17"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 2,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:fisher:뱃사공"
+    ],
+    "key": "sea_fight_waegu",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "안개가 걷히자 낯선 배 한 척이 바짝 붙어 있었다. 뱃전마다 칼날이 번쩍였다.",
+      "emotion": "surprised",
+      "reaction": {
+       "sfx": "se_sword_draw"
+      }
+     },
+     {
+      "who": "npc:fisher:뱃사공",
+      "role_type": "npc",
+      "text": "왜구요! 갯마을을 털러 가는 놈들이 틀림없소.",
+      "emotion": "angry",
+      "reaction": {
+       "anim": "gasp"
+      }
+     },
+     {
+      "who": "npc:fisher:뱃사공",
+      "role_type": "npc",
+      "text": "맞서든 피하든 따르겠소. 다만 칼솜씨가 사나운 놈들이오.",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "nod"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "저 배가 마을에 닿게 두면 안 돼요.",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "strike_pose"
+      },
+      "hero_variants": {
+       "merchant": "저 마을 사람들도 제 손님이에요. 그냥 둘 수 없지요.",
+       "eosa": "백성을 해치러 온 자들이다. 여기서 막아야 한다.",
+       "dosa": "안개를 믿고 왔나 본데, 안개는 이미 걷혔어요."
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "fight",
+      "text": "뱃전에서 막아선다",
+      "act": "fight"
+     },
+     {
+      "id": "flee",
+      "text": "안개 쪽으로 배를 돌려 달아난다",
+      "act": "flee",
+      "note": "안개 속으로 숨어 왜구를 따돌렸다."
+     },
+     {
+      "id": "pay",
+      "text": "{toll}냥이 든 꾸러미를 던져 준다",
+      "act": "pay",
+      "note": "왜구가 꾸러미를 줍는 사이에 빠져나왔다."
+     }
+    ],
+    "result_lines": {
+     "flee": [
+      {
+       "who": "npc:fisher:뱃사공",
+       "role_type": "npc",
+       "text": "봉수대에 알렸으니 마을 사람들은 피했을 거요. 잘 빠져나왔소.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "pay": [
+      {
+       "who": "npc:fisher:뱃사공",
+       "role_type": "npc",
+       "text": "목숨이 먼저지요. 포구에 닿는 대로 봉수대에 알리겠소.",
+       "emotion": "serious",
+       "reaction": {
+        "anim": "sigh"
+       }
+      }
+     ]
+    },
+    "sea_fight": "waegu"
+   }
+  },
+  {
+   "id": "sea_fight_hwangdang",
+   "title": "바다에서 · 말이 통하지 않는 배",
+   "kind": "sea_fight",
+   "regions": [
+    "MAP_01",
+    "MAP_04",
+    "MAP_06",
+    "MAP_12",
+    "MAP_13",
+    "MAP_17"
+   ],
+   "once": false,
+   "node_types": [],
+   "terrains": [],
+   "rank_min": 2,
+   "rank_max": 10,
+   "cooldown_days": 25,
+   "enabled": true,
+   "dialogue": {
+    "bg": "",
+    "cast": [
+     "hero",
+     "npc:fisher:뱃사공"
+    ],
+    "key": "sea_fight_hwangdang",
+    "lines": [
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "처음 보는 돛을 단 배가 다가와 뭐라 소리쳤다. 한마디도 알아들을 수 없었다.",
+      "emotion": "surprised",
+      "reaction": {
+       "sfx": "se_water_wave"
+      }
+     },
+     {
+      "who": "npc:fisher:뱃사공",
+      "role_type": "npc",
+      "text": "황당선이오. 어디서 왔는지 모를 낯선 배를 그렇게 부른다오.",
+      "emotion": "serious",
+      "reaction": {
+       "anim": "shake_head"
+      }
+     },
+     {
+      "who": "narration",
+      "role_type": "narration",
+      "text": "손을 흔들어 보였지만 대답 대신 갈고리 달린 밧줄이 날아왔다.",
+      "emotion": "serious",
+      "reaction": {
+       "sfx": "se_drum_hit"
+      }
+     },
+     {
+      "who": "hero",
+      "role_type": "hero",
+      "text": "밧줄부터 끊어요! 배가 끌려가겠어요.",
+      "emotion": "determined",
+      "reaction": {
+       "anim": "strike_pose"
+      },
+      "hero_variants": {
+       "merchant": "흥정할 생각은 없나 봐요. 밧줄부터 끊어요!",
+       "eosa": "허락 없이 남의 배에 줄을 걸다니. 어서 끊으시오!",
+       "dosa": "인사가 참 거칠군요. 밧줄부터 끊읍시다!"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "id": "fight",
+      "text": "밧줄을 끊고 맞선다",
+      "act": "fight"
+     },
+     {
+      "id": "flee",
+      "text": "밧줄을 끊고 달아난다",
+      "act": "flee",
+      "note": "밧줄을 끊고 멀리 달아났다."
+     },
+     {
+      "id": "pay",
+      "text": "{toll}냥을 보이며 손짓으로 달랜다",
+      "act": "pay",
+      "note": "손짓이 통했는지 낯선 배가 줄을 거두었다."
+     }
+    ],
+    "result_lines": {
+     "flee": [
+      {
+       "who": "npc:fisher:뱃사공",
+       "role_type": "npc",
+       "text": "돛이 커도 방향은 우리가 빨리 바꾸지요. 다 왔소.",
+       "emotion": "warm",
+       "reaction": {
+        "anim": "nod"
+       }
+      }
+     ],
+     "pay": [
+      {
+       "who": "npc:fisher:뱃사공",
+       "role_type": "npc",
+       "text": "말은 안 통해도 엽전은 통하는구려. 별일을 다 겪소.",
+       "emotion": "humorous",
+       "reaction": {
+        "anim": "sigh"
+       }
+      }
+     ]
+    },
+    "sea_fight": "hwangdang"
+   }
+  }
   ],
-  "_choice_scenes_note": "선택지 장면(제미나이 초안→변환). kind=node_enter(도착) | road(노상). enabled=false 는 아직 쓰지 않는 후보. choices[].note=선택 결과 한 줄(알림), dialogue.result_lines[선택id]=선택 뒤 이어지는 대사."
+  "_choice_scenes_note": "선택지 장면(제미나이 초안→변환). kind=node_enter(도착) | road(노상) | sea(뱃길) | river(나루) | sea_wreck(침몰선 소문) | sea_fight(바다 싸움). choices[].act=fight|flee|pay 와 {toll} 값은 31_sea.json fights. enabled=false 는 아직 쓰지 않는 후보. choices[].note=선택 결과 한 줄(알림), dialogue.result_lines[선택id]=선택 뒤 이어지는 대사."
 }

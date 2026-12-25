@@ -132,6 +132,12 @@ static func _on_battle_finished(host, result: String, summary: Dictionary) -> vo
 				host.traveler.retreat()
 			elif inst.get("resume_travel", false):
 				host.traveler.resume()
+	if inst.get("sea", false):
+		if result == "defeat":
+			host.traveler.drop_route()
+			host.traveler.pos = DataDB.node_pos(gs.current_node)
+		elif not host.traveler.moving:  # 뱃길 끝에서 벌인 싸움: 닫혔던 도착 창을 다시 연다
+			host._on_arrived(gs.current_node, true)
 	if inst.get("climb", false):  # 큰 산 답사 가운데 벌인 싸움
 		MountainSystem.after_fight(host, result == "victory")
 	gs.stats_changed.emit()

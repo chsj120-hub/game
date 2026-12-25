@@ -84,5 +84,6 @@ static func _sail(host, id: String, to: String) -> void:
 		return
 	TravelSystem.arrive(to, false)
 	SeaSystem.after_voyage(from, to, maxi(1, gs.day() - t0), id)
+	host.traveler.drop_route()  # 전에 걷다 만 길이 바다에서 만난 일 뒤에 되살아나지 않게
 	host.traveler.pos = DataDB.node_pos(to)
 	host._on_arrived(to, true)

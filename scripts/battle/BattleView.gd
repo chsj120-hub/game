@@ -481,7 +481,9 @@ func _draw() -> void:
 	# 흔들리는 동안 배경의 가장자리를 고정하고 중앙만 미세하게 당긴다.
 	var kick := roundf(_cam_shake * sin(_cam_shake * 2.8))
 	var bgt := _bg_tex if _bg_tex else Assets.tex("res://assets/battle/bg_%s.png" % GameState.current_region.to_lower())
-	if bgt:
+	if instance.get("sea", false):
+		SeaVoyage.paint_deck(self, SCENE, GROUND_Y, GameState.is_night())
+	elif bgt:
 		var overscan := ceilf(_cam_shake)
 		draw_texture_rect(bgt, Rect2(Vector2(kick, 0), SCENE).grow(overscan), false)
 	else:

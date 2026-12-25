@@ -214,8 +214,102 @@ static func after_voyage(from: String, to: String, days: int, boat_id: String = 
 		gs.discover(to)
 	if gs.tutorial_id != "" and gs.tutorial_step < 11:
 		return
-	if gs.rng.randf() < minf(0.7, EVENT_BASE + EVENT_PER_DAY * float(days - 1)):
-		RoadEventSystem.try_water_scene("sea", to, [DataDB.region_of_node(from), DataDB.region_of_node(to)])
+	if gs.rng.randf() >= minf(0.7, EVENT_BASE + EVENT_PER_DAY * float(days - 1)):
+		return
+	var regs := [DataDB.region_of_node(from), DataDB.region_of_node(to)]
+	var wreck := wreck_on_way(from, to)
+	if wreck != "" and gs.rng.randf() < float(doc()["wrecks"]["chance"]) and wreck_scene(wreck, to):
+		return
+	if fight_ready() and gs.rng.randf() < float(doc()["fights"]["chance"]) and fight_scene(to, regs, boat_id != ""):
+		return
+	RoadEventSystem.try_water_scene("sea", to, regs)
+
+
+# ---------------------------------------------------------------- 침몰선 소문
+## 이 뱃길이 곁을 지나는, 아직 소문이 모자란 침몰선("" = 없음)
+static func wreck_on_way(from: String, to: String) -> String:
+	var a := _km_from(from, 9999.0)
+	var b := _km_from(to, 9999.0)
+	if not a.has(to):
+		return ""
+	var wr: Dictionary = doc().get("wrecks", {})
+	for nid in wr:
+		if not (wr[nid] is Array) or GameState.discovered.has(nid) or HiddenSystem.rumor_count(nid) >= int(HiddenSystem.reqs(nid)["rumors"]):
+			continue
+		for l in wr[nid]:
+			for p in [[l[0], l[1]], [l[1], l[0]]]:
+				if a.has(p[0]) and b.has(p[1]) and float(a[p[0]]) + _link_km(p[0], p[1]) + float(b[p[1]]) <= float(a[to]) + 0.5:
+					return String(nid)
+	return ""
+
+
+static func _link_km(x: String, y: String) -> float:
+	for l in doc()["links"]:
+		if (l[0] == x and l[1] == y) or (l[0] == y and l[1] == x):
+			return float(l[2])
+	return INF
+
+
+static func wreck_scene(wreck: String, near: String) -> bool:
+	var dlg := RoadEventSystem.pick_water_scene("sea_wreck", near, [])
+	if dlg.is_empty():
+		return false
+	for c in dlg["choices"]:
+		c["effects"]["rumor"] = wreck
+	GameState.request_dialogue(dlg)
+	return true
+
+
+# ---------------------------------------------------------------- 바다 싸움
+## 지금 해적 같은 무리를 만나도 되는가: 신분 2부터, 싸울 몸이고, 얼마 전에 만나지 않았을 때
+static func fight_ready() -> bool:
+	var gs := GameState
+	var f: Dictionary = doc()["fights"]
+	return gs.rank >= int(f["rank_min"]) and not surcharge_waived() and gs.hp >= gs.hp_max() * 0.5 \
+		and gs.day() - int(gs.flags.get("sea_fight_day", -999)) >= int(f["gap_days"])
+
+
+static func _by_rank(row: Array) -> Variant:
+	return row[clampi(GameState.rank - 2, 0, row.size() - 1)]
+
+
+## 내 배이거나 사공 동료가 있으면 달아날 때 잃는 것이 없다
+static func fight_scene(near: String, regs: Array, own_boat: bool) -> bool:
+	var gs := GameState
+	var dlg := RoadEventSystem.pick_water_scene("sea_fight", near, regs)
+	if dlg.is_empty():
+		return false
+	gs.flags["sea_fight_day"] = gs.day()
+	var toll := int(_by_rank(doc()["fights"]["toll"]))
+	var free := own_boat or CompanionSystem.has_boatman()
+	for c in dlg["choices"]:
+		match String(c.get("act", "")):
+			"pay":
+				c["text"] = String(c["text"]).replace("{toll}", str(toll))
+				c["req"] = {"money": toll}
+				c["effects"] = {"money": -toll}
+			"flee":
+				c["free"] = free
+				c["text"] += " (%s)" % ("잃는 것 없음" if free else SpecialSystem.flee_text(FLEE))
+	gs.request_dialogue(dlg)
+	return true
+
+
+const FLEE := {"terrain": "water"}  ## 남의 배로 달아날 때 잃는 것은 싸우다 도망칠 때와 같다(먼저 달아나는 쪽이 손해가 되지 않게)
+
+
+## 선택지의 act 를 처리한다. 싸움이 시작되면 true
+static func on_choice(host, dlg: Dictionary, choice: Dictionary) -> bool:
+	match String(choice.get("act", "")):
+		"flee":
+			if not bool(choice.get("free", false)):
+				SpecialSystem.apply_flee(FLEE)
+		"fight":
+			var foe: Dictionary = doc()["fights"]["foes"][String(dlg["sea_fight"])]
+			host._begin_battle({"id": "sea_fight", "name": String(foe["name"]), "waves": [_by_rank(foe["waves"])], "terrain": "water", "sea": true,
+				"enemy_scale": float(_by_rank(foe["scale"])), "resume_travel": bool(dlg.get("resume_travel", false))}, "")
+			return true
+	return false
 
 
 ## 나루터 목록에 붙이는 장사 귀띔: 이 고장 물건이 저쪽에서 얼마나 귀한가

@@ -302,6 +302,8 @@ static func on_dialogue_done(host, choice: String, entry: Dictionary) -> void:
 		for c in dd.get("choices", []):  # 선택 결과 한 줄 + 이어지는 대사(선택지 장면)
 			if String(c.get("id", "")) == choice and String(c.get("note", "")) != "":
 				GameState.note("【선택】 " + String(c["note"]))
+			if String(c.get("id", "")) == choice and SeaSystem.on_choice(host, dd, c):
+				return  # 바다 싸움이 시작됨: 가던 길은 싸움이 끝난 뒤 잇는다
 		var rl: Array = dd.get("result_lines", {}).get(choice, [])
 		if not rl.is_empty():
 			var fd := {"bg": String(dd.get("bg", "")), "cast": dd.get("cast", ["hero"]), "title": String(dd.get("title", "")), "lines": rl}

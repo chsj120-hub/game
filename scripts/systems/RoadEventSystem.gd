@@ -138,6 +138,15 @@ static func try_arrival_scene(node_id: String, force_id: String = "") -> bool:
 
 ## 물 위의 일: kind = sea(뱃길) | river(나루 도선). regs 가운데 한 곳이라도 맞으면 나온다. resume 이면 대화 뒤 가던 길을 잇는다
 static func try_water_scene(kind: String, near_node: String, regs: Array, resume := true) -> bool:
+	var dlg := pick_water_scene(kind, near_node, regs, resume)
+	if dlg.is_empty():
+		return false
+	GameState.request_dialogue(dlg)
+	return true
+
+
+## 물 위의 장면 하나를 골라 대화 사본으로 준다(없으면 {}). 띄우는 일은 부른 쪽에서 한다
+static func pick_water_scene(kind: String, near_node: String, regs: Array, resume := true) -> Dictionary:
 	var gs := GameState
 	var pool: Array = doc().get("choice_scenes", []).filter(func(sc):
 		if String(sc.get("kind", "")) != kind or not scene_ok(sc):
@@ -145,7 +154,7 @@ static func try_water_scene(kind: String, near_node: String, regs: Array, resume
 		var want: Array = sc.get("regions", ["*"])
 		return "*" in want or regs.any(func(r): return r in want))
 	if pool.is_empty():
-		return false
+		return {}
 	var picked: Dictionary = pool[gs.rng.randi_range(0, pool.size() - 1)]
 	gs.banter_seen["scene:" + String(picked["id"])] = gs.day()
 	if kind == "river":
@@ -156,8 +165,7 @@ static func try_water_scene(kind: String, near_node: String, regs: Array, resume
 	dlg["title"] = String(picked.get("title", "물 위의 일"))
 	if resume:
 		dlg["resume_travel"] = true
-	gs.request_dialogue(dlg)
-	return true
+	return dlg
 
 
 static func check_banter(trigger: String, node_id: String = "") -> Dictionary:

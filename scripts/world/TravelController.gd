@@ -104,6 +104,16 @@ func resume() -> void:
 		moving = true
 
 
+## 가던 길을 버린다(다른 수단으로 옮겨 갔거나 쓰러져 실려 갔을 때)
+func drop_route() -> void:
+	moving = false
+	free_mode = false
+	free_pts = PackedVector2Array()
+	legs = []
+	leg_i = 0
+	leg_px = 0.0
+
+
 func remaining_li() -> float:
 	if free_mode:
 		var d := 0.0

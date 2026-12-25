@@ -46,6 +46,11 @@ static func tick(host) -> void:
 				DialogueSystem.background(String(p.get("bg", p["node"]))), lines, after)
 		"voyage":
 			SeaVoyage.open(host, e, after)
+		"ride":
+			StationRide.open(host, e, after)
+		"clip":  # 말 장면 뒤로 미뤄 둔 새 권역 영상
+			gs.cutscene_requested.emit([e["clip"]], e["clip"])
+			after.call()
 		"plain":  # 그 밖의 한 번짜리 장면(지도 완성 등): {kicker, title, tex, lines}
 			var tx = e.get("tex", "")  # 그림 파일 경로 또는 이미 읽은 그림
 			DiscoveryReveal.show_reveal(host, String(e["kicker"]), String(e["title"]), tx if tx is Texture2D else Assets.tex(String(tx) if tx != null else ""), e.get("lines", []), after)

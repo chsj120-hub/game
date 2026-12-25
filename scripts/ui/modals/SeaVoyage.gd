@@ -71,6 +71,39 @@ func _draw() -> void:
 	draw_string(f, Vector2(0, h * 0.2), _sub, HORIZONTAL_ALIGNMENT_CENTER, w, 28, INK)
 
 
+## 바다 싸움의 배경: 수평선과 다가온 배, 그 앞에 우리 배의 갑판. ground = 발이 닿는 줄
+static func paint_deck(ci: CanvasItem, area: Vector2, ground: float, night: bool) -> void:
+	var sea_y := area.y * 0.46
+	var top := Color("1d2b4a") if night else Color("8ec5e6")
+	var low := Color("4b5b86") if night else Color("f6e3bd")
+	for i in 12:
+		ci.draw_rect(Rect2(0, sea_y * i / 12.0, area.x, sea_y / 12.0 + 1), top.lerp(low, i / 11.0))
+	ci.draw_circle(Vector2(area.x * 0.2, area.y * 0.2), 40, Color("f5efd8") if night else Color("ffd98a"))
+	var deep := Color("16304f") if night else Color("2f7f9f")
+	ci.draw_rect(Rect2(0, sea_y, area.x, area.y - sea_y), deep)
+	var foe := Assets.tex("res://assets/ui/boats/joun.png")
+	if foe != null:  # 맞은편에 바짝 붙은 배
+		var fw := area.x * 0.36
+		var fh := fw * foe.get_height() / foe.get_width()
+		ci.draw_texture_rect(foe, Rect2(area.x * 0.6, sea_y + 66 - fh, -fw, fh), false, Color(0.5, 0.55, 0.75) if night else Color(0.82, 0.82, 0.88))
+	for k in 5:  # 물결
+		var y := sea_y + 24.0 + k * 30.0
+		for x in range(-60 * (k % 2), int(area.x), 150):
+			ci.draw_rect(Rect2(x + 37 * k, y, 74, 4), deep.lightened(0.24 - 0.03 * k))
+	var wood := Color("4a3a34") if night else Color("9a6b42")
+	var rail := ground - 74.0
+	ci.draw_rect(Rect2(0, rail + 26, area.x, area.y - rail - 26), wood)
+	for x in range(40, int(area.x), 210):  # 난간 기둥
+		ci.draw_rect(Rect2(x, rail, 20, 60), wood.darkened(0.25))
+	ci.draw_rect(Rect2(0, rail, area.x, 16), wood.darkened(0.12))
+	ci.draw_rect(Rect2(0, rail + 26, area.x, 6), wood.darkened(0.45))
+	for k in 5:  # 갑판 널
+		var y2 := rail + 58.0 + k * 30.0
+		ci.draw_rect(Rect2(0, y2, area.x, 3), wood.darkened(0.32))
+		for x in range(90 + 130 * (k % 2), int(area.x), 390):
+			ci.draw_rect(Rect2(x, y2, 3, 30), wood.darkened(0.32))
+
+
 func _waves(y: float, c: Color, seed_i: int) -> void:
 	var pts := PackedVector2Array([Vector2(0, size.y)])
 	for x in range(0, int(size.x) + 25, 24):
