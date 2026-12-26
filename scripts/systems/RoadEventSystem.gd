@@ -10,7 +10,52 @@ static func doc() -> Dictionary:
 	return DataDB.docs.get("27_road_events.json", {})
 
 
-static func try_road_event(terrain: String, near_node: String, force: bool = false) -> Dictionary:
+## 장면에 적힌 자리·때가 지금과 맞는가.
+## seasons = [0 봄~3 겨울] · night = 밤에만 · day = 낮에만 · weathers = 날씨 · near = 이 곳들에서 near_li(기본 20리) 안을 걸을 때("@port" = 모든 항구)
+static func place_ok(ev: Dictionary, pos: Vector2 = Vector2.INF) -> bool:
+	var gs := GameState
+	var seas: Array = ev.get("seasons", [])
+	if not seas.is_empty() and not seas.any(func(s): return int(s) == gs.season()):
+		return false
+	if bool(ev.get("night", false)) and not gs.is_night():
+		return false
+	if bool(ev.get("day", false)) and gs.is_night():
+		return false
+	var wts: Array = ev.get("weathers", [])
+	if not wts.is_empty() and not (gs.weather in wts):
+		return false
+	var near: Array = spots(ev.get("near", []))
+	if near.is_empty():
+		return true
+	if pos == Vector2.INF:
+		return false
+	var far := float(ev.get("near_li", 20)) * float(DataDB.docs.get("regions.json", {}).get("px_per_li", 20.0))
+	return near.any(func(n): return DataDB.region_of_node(String(n)) == gs.current_region and DataDB.node_pos(String(n)).distance_to(pos) <= far)
+
+
+## 장소 목록 풀기: "@port" 는 31_sea.json 의 항구 전부
+static func spots(ids: Array) -> Array:
+	var out := ids.duplicate()
+	if "@port" in out:
+		out.erase("@port")
+		out.append_array(DataDB.docs.get("31_sea.json", {}).get("ports", []))
+	return out
+
+
+## 도착 장면이 이 장소에 어울리는가(종류·시설·정해 둔 곳)
+static func node_ok(sc: Dictionary, node_id: String) -> bool:
+	var row := DataDB.get_row(node_id)
+	var types: Array = sc.get("node_types", [])
+	if not types.is_empty() and not (String(row.get("type", "")) in types):
+		return false
+	var facs: Array = sc.get("facilities", [])
+	if not facs.is_empty() and not facs.any(func(f): return f in row.get("facilities", [])):
+		return false
+	var nds: Array = spots(sc.get("nodes", []))
+	return nds.is_empty() or node_id in nds
+
+
+static func try_road_event(terrain: String, near_node: String, force: bool = false, pos: Vector2 = Vector2.INF) -> Dictionary:
 	var d := doc()
 	if d.is_empty():
 		return {}
@@ -22,6 +67,8 @@ static func try_road_event(terrain: String, near_node: String, force: bool = fal
 			return {}
 		if gs.rng.randf() >= float(d.get("chance_per_tick", 0.14)):
 			return {}
+	if pos == Vector2.INF:
+		pos = DataDB.node_pos(near_node)
 	var pool := []
 	for ev in d.get("road_events", []):
 		var regs: Array = ev.get("regions", ["*"])
@@ -30,8 +77,7 @@ static func try_road_event(terrain: String, near_node: String, force: bool = fal
 		var terrs: Array = ev.get("terrains", [])
 		if not terrs.is_empty() and not (terrain in terrs):
 			continue
-		var wts: Array = ev.get("weathers", [])
-		if not wts.is_empty() and not (gs.weather in wts):
+		if not place_ok(ev, pos):
 			continue
 		pool.append(ev)
 	for sc in d.get("choice_scenes", []):  # 선택지 장면(노상형)
@@ -42,6 +88,8 @@ static func try_road_event(terrain: String, near_node: String, force: bool = fal
 			continue
 		var terrs2: Array = sc.get("terrains", [])
 		if not terrs2.is_empty() and not (terrain in terrs2):
+			continue
+		if not place_ok(sc, pos):
 			continue
 		pool.append(sc)
 	if pool.is_empty():
@@ -104,23 +152,18 @@ static func try_arrival_scene(node_id: String, force_id: String = "") -> bool:
 			return false
 		if gs.minutes < gs.road_event_cd or gs.rng.randf() >= float(d.get("arrival_scene_chance", 0.3)):
 			return false
-	var ntype := String(DataDB.get_row(node_id).get("type", ""))
 	var pool := []
 	for sc in d.get("choice_scenes", []):
 		if String(sc.get("kind", "")) != "node_enter":
 			continue
 		if force_id != "" and String(sc.get("id", "")) != force_id:
 			continue
-		if force_id == "" and not scene_ok(sc):
+		if force_id == "" and not (scene_ok(sc) and place_ok(sc)):
 			continue
 		var regs: Array = sc.get("regions", ["*"])
 		if not ("*" in regs or gs.current_region in regs):
 			continue
-		var types: Array = sc.get("node_types", [])
-		if not types.is_empty() and not (ntype in types):
-			continue
-		var nds: Array = sc.get("nodes", [])
-		if not nds.is_empty() and not (node_id in nds):
+		if not node_ok(sc, node_id):
 			continue
 		pool.append(sc)
 	if pool.is_empty():

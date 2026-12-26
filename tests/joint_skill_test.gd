@@ -176,7 +176,10 @@ func _run() -> void:
 	o = _open(DUO["sk_jt_painting"], pair)
 	o[0].use_skill(o[1], "sk_jt_painting", null)
 	hp0 = o[1].hp
+	var got_hits := []
+	o[0].action_performed.connect(func(info): got_hits.append_array(info["hits"]))
 	o[0].use_skill(o[0].enemies[0], "sk_basic_strike", o[1])
+	check(got_hits.size() == 1 and got_hits[0].get("whiff", false), "빗나간 공격은 화면에 '빗나감'으로 뜬다")
 	var dodged: bool = o[1].hp == hp0
 	o[0].use_skill(o[0].enemies[0], "sk_basic_strike", o[1])
 	check(dodged and o[1].hp < hp0, "그림 속으로: 다음 공격 한 번만 빗나간다")
@@ -213,12 +216,31 @@ func _run() -> void:
 	o[0].use_skill(o[1], "sk_jt_threeways", null)
 	check(o[1].hp_ratio() > 0.6 and bool(o[1].empower.get("weak", false)), "세 갈래 길: 회복 + 다음 공격 상성")
 
-	# 4. 각성기: 3등급 동료 전원, 바리공주 불사
+	# 4. 각성기: 동료 전원(같은 기술을 둘이 나눠 쓰면 전투에서 한 사람 것이 빠지므로 겹치지 않게), 바리공주 불사
 	var left := []
+	var awk_ids := {}
 	for c in db.table("13_companions.json", "companions"):
-		if int(c.get("start_tier", c.get("tier", 1))) == 3 and String(c.get("awakened_skill", "")) == "":
+		var awk := String(c.get("awakened_skill", ""))
+		if awk == "" or awk_ids.has(awk):
 			left.append(c["name"])
-	check(left.is_empty(), "3등급 동료 모두 각성기가 있다 %s" % [left])
+			continue
+		awk_ids[awk] = true
+		_party([c["id"]])
+		gs.awakened_companions[c["id"]] = true
+		load("res://scripts/systems/CompanionSystem.gd").set_selected_skill(c["id"], awk)
+		o = _open([c["id"]], pair)
+		o[1].hp = o[1].max_hp * 0.3
+		var foe_hp: float = o[0].enemies[0].hp
+		var my_hp: float = o[1].hp
+		if not o[0].can_use(o[1], awk):
+			left.append(String(c["name"]) + " 못 씀")
+			continue
+		o[0].use_skill(o[1], awk, o[0].enemies[0] if String(db.skill(awk)["target"]) in ["enemy", "enemies"] else o[1])
+		if o[0].enemies[0].hp >= foe_hp and o[1].hp <= my_hp and o[1].buffs.is_empty():
+			left.append(String(c["name"]) + " 효과 없음")
+	gs.awakened_companions = {}
+	gs.companion_active_skill = {}
+	check(left.is_empty() and awk_ids.size() == 79, "동료 %d명 모두 저마다의 각성기를 쓸 수 있다 %s" % [awk_ids.size(), left])
 	o = _open(["cp_bari"], pair)
 	o[1].skills.append("sk_awk_bari")
 	o[0].use_skill(o[1], "sk_awk_bari", null)

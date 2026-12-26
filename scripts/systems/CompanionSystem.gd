@@ -322,6 +322,14 @@ static func job_of(cid: String) -> Dictionary:
 	return DataDB.get_row(cid).get("job", {})
 
 
+## 직능 id → 화면에 보이는 이름("medic" → "의원")
+static func job_name(job_id: String) -> String:
+	for c in DataDB.table("13_companions.json", "companions"):
+		if String(c.get("job", {}).get("id", "")) == job_id:
+			return String(c["job"]["name"])
+	return job_id
+
+
 static func job_value(cid: String) -> float:
 	var j := job_of(cid)
 	if j.is_empty() or String(j.get("stat", "")) == "boat":

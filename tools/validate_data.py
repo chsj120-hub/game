@@ -1318,6 +1318,31 @@ for s in ROAD.get("choice_scenes", []):
             check_scene({"lines": rls}, w + " 결과")
     if s.get("after") and s["after"].get("scene") not in cs_ids:
         E(f"{w}: after.scene {s['after'].get('scene')} 없음")
+_ports = load("31_sea.json").get("ports", [])
+_nodes27 = [n_ for n_ in load("regions.json").get("nodes", [])]
+for s in ROAD.get("road_events", []) + ROAD.get("choice_scenes", []):   # 자리·때 조건
+    w = f"27 {s.get('id')}"
+    for k_ in ("near", "nodes"):
+        for nd in s.get(k_, []):
+            if nd != "@port":
+                ref(nd, f"{w} {k_}", {"nodes"})
+    for f_ in s.get("facilities", []):
+        if f_ not in FACILITIES:
+            E(f"{w}: 시설 {f_} 없음")
+    if s.get("day") and s.get("night"):
+        E(f"{w}: day 와 night 를 함께 쓸 수 없음")
+    if set(s.get("seasons", [])) - {0, 1, 2, 3}:
+        E(f"{w}: seasons 는 0~3")
+    if set(s.get("weathers", [])) - {"clear", "rain", "storm", "snow", "fog"}:
+        E(f"{w}: weathers {s['weathers']}")
+    if set(s.get("terrains", [])) - {"road", "trail", "mountain", "village_outskirt", "water"}:
+        E(f"{w}: terrains {s['terrains']}")
+    if s.get("kind") == "node_enter":   # 나올 곳이 한 군데도 없으면 오류
+        want_ = [x for nd in s.get("nodes", []) for x in (_ports if nd == "@port" else [nd])]
+        if not any((not s.get("node_types") or n_["type"] in s["node_types"]) and (not want_ or n_["id"] in want_)
+                   and (not s.get("facilities") or set(s["facilities"]) & set(n_.get("facilities", [])))
+                   and ("*" in s.get("regions", ["*"]) or n_["region"] in s["regions"]) for n_ in _nodes27):
+            E(f"{w}: 조건에 맞는 장소가 없음")
 RIVALS = load("32_rivals.json")   # 경쟁자
 _job_kinds = set(load("22_side_systems.json").get("board_commissions", {}).get("types", {}))
 for k_, g_ in RIVALS.get("kinds", {}).items():

@@ -251,7 +251,7 @@ func _on_tick(near: String) -> void:
 			moving = false
 			encounter.emit(waves, near)
 			return
-	var rev := RoadEventSystem.try_road_event(terrain_now, near)
+	var rev := RoadEventSystem.try_road_event(terrain_now, near, false, pos)
 	if not rev.is_empty():
 		stop("road_event")
 

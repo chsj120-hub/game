@@ -289,7 +289,7 @@ static func check_req(req: Dictionary) -> String:
 			if String(CompanionSystem.job_of(String(cid)).get("id", "")) in jb:
 				have = true
 		if not have:
-			return "%s 직능 동료 필요" % " · ".join(PackedStringArray(jb.map(func(j): return String(j))))
+			return "%s 직능 동료 필요" % " · ".join(PackedStringArray(jb.map(func(j): return CompanionSystem.job_name(String(j)))))
 	for nd in as_list(req.get("visited", [])):
 		if not gs.visited_nodes.has(String(nd)):
 			return "%s 방문 필요" % DataDB.display_name(String(nd))

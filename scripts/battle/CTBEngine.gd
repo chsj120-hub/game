@@ -382,6 +382,7 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 		var hit_info := {"target": t, "dmg": 0, "heal": 0, "crit": false, "died": false, "miss": false}
 		if whiffed and t.side != actor.side:
 			hit_info["miss"] = true
+			hit_info["whiff"] = true  # 화면에 "면역"이 아니라 "빗나감"
 			parts.append("%s 엉뚱한 곳을 친다" % actor.name)
 			hits.append(hit_info)
 			continue

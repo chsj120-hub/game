@@ -98,7 +98,7 @@ static func _on_action_performed(host, info: Dictionary) -> void:
 				host._vfx_list.append({"kind": "heal", "elem": "heal", "from_pos": from_p, "to_pos": tp, "t": 0.0, "dur": 0.42, "col": Color(0.35, 0.95, 0.52)})
 			host._popups.append({"pos": tp + Vector2(0, -45), "vy": -68.0, "text": "+%d" % heal, "col": Color(0.42, 0.98, 0.55), "t": 0.0, "dur": 0.85, "scale": 21})
 		elif bool(h.get("miss", false)):
-			host._popups.append({"pos": tp + Vector2(0, -40), "vy": -50.0, "text": "면역", "col": Color(0.85, 0.9, 1.0), "t": 0.0, "dur": 0.7, "scale": 17})
+			host._popups.append({"pos": tp + Vector2(0, -40), "vy": -50.0, "text": "빗나감" if h.get("whiff", false) else "면역", "col": Color(0.85, 0.9, 1.0), "t": 0.0, "dur": 0.7, "scale": 17})
 		elif kind in ["defend", "buff"]:
 			var sheet := "shield" if kind == "defend" else "buff"
 			if not BattleSheets.add(host._vfx_list, sheet, tp + Vector2(0, 110), tp, tgt.side == "enemy"):
