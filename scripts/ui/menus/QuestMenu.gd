@@ -30,7 +30,7 @@ static func _open_quest_board(host, fac: String) -> void:
 
 static func _open_events(host) -> void:
 	var gs := GameState
-	var e := []
+	var e := QuickStart.menu_entries(host)  # 빠른 테스트일 때만 채워진다
 	for eid in gs.events_state.keys():
 		var es := String(eid)
 		var st: Dictionary = gs.events_state[es]

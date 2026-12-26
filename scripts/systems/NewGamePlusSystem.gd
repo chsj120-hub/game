@@ -24,19 +24,27 @@ const FALLBACK_PERKS := [
 ## 은퇴 때 남긴 장비는 거점의 택배로 받아온다.
 
 
+const QUICK_META_PATH := "user://ngplus_meta_test.json"
+
+
+## 빠른 테스트의 여정 마감은 실제 회차 기록을 건드리지 않는다
+static func meta_path() -> String:
+	return QUICK_META_PATH if QuickStart.on() else META_PATH
+
+
 static func has_ng_meta() -> bool:
-	return FileAccess.file_exists(META_PATH)
+	return FileAccess.file_exists(meta_path())
 
 
 static func load_meta() -> Dictionary:
 	if not has_ng_meta():
 		return {}
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string(META_PATH))
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(meta_path()))
 	return parsed if typeof(parsed) == TYPE_DICTIONARY else {}
 
 
 static func save_meta(meta: Dictionary) -> bool:
-	var f := FileAccess.open(META_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(meta_path(), FileAccess.WRITE)
 	if f == null:
 		return false
 	f.store_string(JSON.stringify(meta, "\t"))
@@ -258,7 +266,7 @@ static func retire_to_ngplus(heirloom_item_id: String = "") -> Dictionary:
 	HomesteadDepot.store_from_run(meta, heirloom_item_id)
 	gs.flags["ng_retired"] = true
 	if SaveSystem.has_save():
-		var saved = JSON.parse_string(FileAccess.get_file_as_string(GameState.SAVE_PATH))
+		var saved = JSON.parse_string(FileAccess.get_file_as_string(SaveSystem.save_path()))
 		if typeof(saved) == TYPE_DICTIONARY:
 			var sf: Dictionary = saved.get("flags", {}) if typeof(saved.get("flags", {})) == TYPE_DICTIONARY else {}
 			sf["ng_retired"] = true
@@ -280,7 +288,9 @@ static func start_ng_plus(cls: String, scenario: String, chosen_perks: Array) ->
 	if cost > budget:
 		return "계승 점수가 부족합니다 (%d / %d점)" % [cost, budget]
 	var gs := GameState
+	var quick := QuickStart.on()
 	gs.new_game(cls, scenario)
+	QuickStart.set_on(quick)
 	gs.ng_cycle = int(meta.get("cycles_cleared", 1)) + 1
 	gs.ng_perks = chosen_perks.duplicate()
 	if "ng_carry_money" in gs.ng_perks:

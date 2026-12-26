@@ -7,6 +7,7 @@ extends Control
 signal continue_pressed
 signal new_game_pressed(cls: String, scenario: String)
 signal ngplus_pressed
+signal quick_pressed(cls: String, mode: String)
 signal settings_pressed
 signal help_pressed
 signal intro_pressed
@@ -281,7 +282,8 @@ func _show_test() -> void:
 	hero_pic.hide()
 	_place(Vector2(72, 64), Vector2(1000, 940))
 	_back_btn(_show_main)
-	_heading("테스트하기 — 인물 시나리오 · 직업 바로 시작")
+	_quick_rows()
+	_heading("인물 시나리오 바로 시작")
 	if NewGamePlusSystem.has_ng_meta():
 		var meta := NewGamePlusSystem.load_meta()
 		_add_btn("★ 다음 회차 시작 (NG+ · 계승 %d점)" % int(meta.get("legacy_points", 0)), "누적 %d회 완결 · 가보·특전 선택" % int(meta.get("cycles_cleared", 1)), func(): ngplus_pressed.emit())
@@ -291,6 +293,37 @@ func _show_test() -> void:
 		if sid in NewGameSetup.HERO_SCENARIOS.values():
 			continue  # 시작하기에서 고르는 주인공 3인은 여기서 빼고 이야기 시나리오만 보인다
 		_preview(_add_btn("★ %s" % sc["name"], String(sc.get("desc", "")), func(): new_game_pressed.emit(cls, sid)), cls)
+
+
+## 빠른 테스트: 신분 5·엽전·장비·동료를 갖추고 고른 대목에서 시작한다(QuickStart). 저장은 실제 여정과 따로 남는다
+func _quick_rows() -> void:
+	_heading("빠른 테스트 — 신분 5 · 엽전 10만 냥 · 최고 장비와 동료")
+	for h in HEROES:
+		var cls := String(h["cls"])
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		var nm := Label.new()
+		nm.text = "%s · %s" % [h["name"], h["job"]]
+		nm.custom_minimum_size = Vector2(200, 72)
+		nm.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		nm.add_theme_font_size_override("font_size", 24)
+		nm.add_theme_color_override("font_color", Color(0.25, 0.15, 0.08))
+		row.add_child(nm)
+		for m in QuickStart.MODES:
+			var id := String(m["id"])
+			var b := Button.new()
+			b.name = "quick_%s_%s" % [cls, id]
+			b.text = "%s\n%s" % [m["name"], m["hint"]]
+			b.custom_minimum_size = Vector2(222, 72)
+			b.add_theme_font_size_override("font_size", 20)
+			b.pressed.connect(func(): quick_pressed.emit(cls, id))
+			_preview(b, cls)
+			row.add_child(b)
+		list_box.add_child(row)
+	if FileAccess.file_exists(SaveSystem.QUICK_PATH):
+		_add_btn("★ 빠른 테스트 이어하기", "시험하다 저장한 곳부터 계속합니다", func(): quick_pressed.emit("", "load"))
+	if FileAccess.file_exists(NewGamePlusSystem.QUICK_META_PATH):
+		_add_btn("★ 빠른 테스트 다음 회차", "시험에서 여정을 마감한 기록으로 새 회차를 시작합니다", func(): quick_pressed.emit("", "ng"))
 
 
 ## 앨범: 삽화 모음 (눌러서 크게 보기, 화면을 누르면 닫힘)

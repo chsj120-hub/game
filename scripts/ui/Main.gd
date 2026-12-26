@@ -130,6 +130,7 @@ func _ready() -> void:
 	title_view.new_game_pressed.connect(_new_game_with_intro)
 	title_view.intro_pressed.connect(_watch_intro)
 	title_view.ngplus_pressed.connect(func(): _open_ngplus_setup())
+	title_view.quick_pressed.connect(_quick_start)
 	title_view.settings_pressed.connect(_open_settings.bind(true))
 	title_view.help_pressed.connect(_open_help.bind(true))
 	map_modal = MapModal.new()
@@ -273,6 +274,7 @@ func _title_screen() -> void:
 	if _dev_quick_start():
 		return
 	_close_all_modals()
+	QuickStart.set_on(false)  # 시작 화면의 [이어하기]·회차 기록은 언제나 실제 여정 것
 	title_active = true
 	AudioManager.play_bgm("title")
 	title_view.open()
@@ -282,6 +284,22 @@ func _continue_game() -> void:
 	if not GameState.load_game():  # 실패하면 새 캐릭터로 시작해 기존 기록을 덮어쓰지 않도록 타이틀에 머문다
 		toast_overlay.show_toast("저장된 여정을 불러오지 못했습니다. 파일이 손상되었을 수 있어 기존 기록은 그대로 두었습니다.", "warn")
 		return
+	_after_start()
+
+
+## 빠른 테스트: mode 가 "load" 면 시험 저장을 잇고, "ng" 면 시험 회차 기록으로 다음 회차를 고른다
+func _quick_start(cls: String, mode: String) -> void:
+	QuickStart.set_on(true)
+	if mode == "ng":
+		_open_ngplus_setup()
+		return
+	if mode == "load":
+		_continue_game()
+		if title_active:
+			QuickStart.set_on(false)
+		return
+	QuickStart.begin(cls, mode)
+	SideSystems.refresh_bounties()
 	_after_start()
 
 

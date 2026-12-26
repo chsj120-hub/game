@@ -164,13 +164,21 @@ static func save_game(checkpoint := false) -> bool:
 	return true
 
 
+const QUICK_PATH := "user://save_test.json"
+
+
+## 빠른 테스트 중에는 실제 여정을 덮지 않도록 다른 파일에 쓴다
+static func save_path() -> String:
+	return QUICK_PATH if QuickStart.on() else GameState.SAVE_PATH
+
+
 static func backup_path() -> String:
-	return GameState.SAVE_PATH + ".bak"
+	return save_path() + ".bak"
 
 
 ## 임시 파일에 쓰고 → 다시 읽어 검증하고 → 기존 저장을 .bak 으로 남긴 뒤 교체한다. 어느 단계든 실패하면 기존 저장은 건드리지 않고 이유를 돌려준다(성공은 "").
 static func _write_safely(text: String) -> String:
-	var tmp_path := GameState.SAVE_PATH + ".tmp"
+	var tmp_path := save_path() + ".tmp"
 	var f := FileAccess.open(tmp_path, FileAccess.WRITE)
 	if f == null:
 		return error_string(FileAccess.get_open_error())
@@ -183,11 +191,11 @@ static func _write_safely(text: String) -> String:
 	if validate(_parse_file(tmp_path)) != "":
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_path))
 		return "저장 내용 검증 실패"
-	var real := ProjectSettings.globalize_path(GameState.SAVE_PATH)
+	var real := ProjectSettings.globalize_path(save_path())
 	var bak := ProjectSettings.globalize_path(backup_path())
-	if FileAccess.file_exists(GameState.SAVE_PATH):
+	if FileAccess.file_exists(save_path()):
 		# 지금 저장이 온전할 때만 백업으로 올린다(손상본으로 좋은 백업을 덮지 않는다)
-		if validate(_parse_file(GameState.SAVE_PATH)) == "":
+		if validate(_parse_file(save_path())) == "":
 			DirAccess.copy_absolute(real, bak)
 	var tmp_real := ProjectSettings.globalize_path(tmp_path)
 	if DirAccess.rename_absolute(tmp_real, real) != OK:
@@ -206,7 +214,7 @@ static func _parse_file(path: String) -> Variant:
 
 
 static func has_save() -> bool:
-	return FileAccess.file_exists(GameState.SAVE_PATH) or FileAccess.file_exists(backup_path())
+	return FileAccess.file_exists(save_path()) or FileAccess.file_exists(backup_path())
 
 
 static func _read_valid(path: String) -> Dictionary:
@@ -222,7 +230,7 @@ static func _read_valid(path: String) -> Dictionary:
 static func load_game() -> bool:
 	if not GameState.has_save():
 		return false
-	var d := _read_valid(GameState.SAVE_PATH)
+	var d := _read_valid(save_path())
 	if d.is_empty():
 		d = _read_valid(backup_path())
 		if d.is_empty():
