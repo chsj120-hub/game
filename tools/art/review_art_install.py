@@ -47,6 +47,8 @@ def cut(im):
 
 
 def dest(jid, job):
+    if job.get("dir"):  # 표정 초상 등 넣을 폴더를 따로 적은 것(예: portraits/expr)
+        return A / job["dir"] / f"{jid}.png"
     if jid.startswith(("npc_", "cp_", "en_")):
         return A / "portraits" / f"{jid}.png"
     return A / "illust" / f"{jid}.png"

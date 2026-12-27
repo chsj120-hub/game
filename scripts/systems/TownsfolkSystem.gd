@@ -86,7 +86,7 @@ static func people_at(fac: String) -> Array:
 
 ## 목록 아이콘용 초상 id (이름이 정해진 인물은 전용 초상)
 static func portrait_id(role: Dictionary) -> String:
-	return String(DialogueSystem.NAMED_NPC_PORTRAIT.get("%s:%s" % [role["id"], role["name"]], "npc_" + String(role["id"])))
+	return DialogueSystem.npc_portrait_id(String(role["id"]), String(role["name"]))
 
 
 static func speaker(role: Dictionary) -> String:

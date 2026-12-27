@@ -41,6 +41,69 @@ const NAMED_NPC_PORTRAIT := {
 	"market_girl:아랑": "npc_arang",  # 한을 다 풀어낸 뒤의 모습(그 전에는 원혼 en_arang)
 }
 
+## 역할(하는 일)의 기본 초상이 이름·대사와 성별·나이가 다른 인물: 초상 → ["역할:이름"]. 역할은 그대로 두고 얼굴만 바꾼다.
+## 새 인물을 넣으면 tests/npc_portrait_test.gd 가 어긋난 이름을 알려 준다
+const PORTRAIT_FIX := {
+	"npc_granny": ["elder:골목 할머니", "elder:촉석루 노파", "elder:행주 할머니", "elder:강 건너 옥금 할멈", "elder:장승 돌보는 밤골 할머니",
+		"elder:빈집 곁 사는 진천댁", "elder:미륵 앞 공양 할머니", "elder:절터 곁에 사는 노파 오 할마이", "elder:늙은 탈꾼 달막 할매",
+		"elder:딸 잃은 평양 노파", "elder:새벽에 오는 할머니", "elder:소장 낸 과부 최씨", "elder:뱃노래 하는 갯할멈", "elder:쪽물 들이는 꽃분 어멈",
+		"elder:불공 드리러 다니는 반달 할미", "elder:문지기의 안사람 분이 할멈", "elder:마을 할머니 고비녀", "elder:강 가 김 씨 할멈",
+		"elder:불공 할머니 감 씨", "elder:품패 간직한 맹 할머니", "elder:어라연댁", "elder:늙은 미얄 광대 곱단", "elder:늙은 기생 금순",
+		"elder:아랑각 지키는 을녀 할매", "elder:늙은 기녀 삼월 할멈", "elder:성소 지키는 말숙 할멈", "elder:비석 곁 짚신 삼는 봉선 할멈",
+		"farmer:무산 탑골 노파 연실", "farmer:강변 밭 임자 옥녀 할미", "farmer:평양 할머니", "farmer:지리산 약초꾼 말순", "farmer:곶감 깎는 감골댁",
+		"farmer:행주산성의 아낙 넋", "fisher:대게잡이 할매 끝분", "fisher:삼양 해녀 고 할망", "fisher:조천 잠녀 홍 할망",
+		"merchant:개성 상단 대방 홍 노마님", "artisan:안동 베 짜는 할머니", "monk:암자 공양주 정각 보살", "salt_merchant:새우젓 할머니",
+		"jeju_elder:조천 할머니", "jeju_elder:애월 할머니", "jeju_elder:삼양 할망", "jeju_elder:이 아픈 할머니", "jeju_elder:용담 할머니",
+		"jeju_elder:구경하던 할머니", "jeju_elder:애월 할망", "jeju_elder:성산 할망", "haenyeo:해녀 할망", "haenyeo:제주 할망 해녀", "haenyeo:나주 늙은 잠녀"],
+	"npc_gangwon_hwajeon": ["farmer:아랫골 농부 금녀", "farmer:밀길 아낙 봉단", "farmer:둔전 내력 잇는 아낙 점례", "farmer:선소리꾼 순임",
+		"farmer:잣 따는 아낙 분이", "farmer:시주했던 집 며느리 윤씨", "farmer:두견주 빚는 복례", "farmer:아이 엄마 성산댁", "farmer:포수의 아내 순덕",
+		"farmer:탁본꾼의 아내 점례", "farmer:아랫논 임자 순천댁", "farmer:콩밭 아낙 순개", "farmer:성 쌓던 집 안골댁", "farmer:아랫말 채마밭 어멈",
+		"farmer:비석 곁 밭 임자 엄지댁", "farmer:물아랫논 보름 어멈", "farmer:비석 마당 쓰는 여인", "farmer:향산 숯 굽는 순분", "farmer:감자 밭 임자 두만네",
+		"farmer:항아리 집 아낙 보배 어멈", "farmer:탑 도는 며느리 양순", "farmer:진주 아낙", "farmer:삼례 며느리", "farmer:해남 아낙", "farmer:인제 산골 어머니",
+		"fisher:신미도 과수댁 금례", "fisher:나진 어미 태선", "fisher:거제 갯마을 아지매", "fisher:갯골댁", "fisher:청진 소금 굽는 아주망이 금녀",
+		"fisher:약 기다리는 섬 아낙 몽금네", "fisher:배 기다리는 매향 어멈", "fisher:갯가 어미 갑순", "fisher:몽금포 갯아낙 어진",
+		"fisher:소금막 며느리 솔개댁", "fisher:몽금포 어부 아내", "artisan:자개 붙이는 점이 어멈", "artisan:개금장이 버들네", "artisan:칠장이 방울네",
+		"artisan:진주 비단 짜는 아낙", "traveler:글 배운 아낙 새뜸", "granny:차귀도 여인", "granny:동래 여인", "granny:정선 아낙"],
+	"npc_market_girl": ["farmer:이웃 처녀 분이", "farmer:대장간 딸 업순", "farmer:시집갈 처녀 꽃분", "farmer:판쇠 딸 달래", "farmer:문경 베 짜는 색시",
+		"farmer:여주 새색시", "farmer:강진 언니", "fisher:선장의 딸 별이", "merchant:나루 주막 새롬", "artisan:강화 무명 자매",
+		"scholar:야학하는 처녀 소담", "scholar:맏손녀 허 난이", "scholar:동래 글방 아가씨", "traveler:심방네 소미 강돌래", "traveler:수복의 딸 새봄",
+		"granny:옻칠장의 누이"],
+	"npc_haenyeo": ["fisher:해녀 상군 고월선", "fisher:해녀 고 삼춘", "fisher:하도 잠녀 오 어멍", "fisher:전복 따는 막례", "fisher:잠녀 을생 어멍",
+		"fisher:차귀 잠녀 멜싹 어멍"],
+	"npc_innkeeper": ["merchant:콩장수 최막순", "merchant:오수 국밥집 성님", "merchant:서쪽 포구 여선주 곱분", "merchant:초량 장터 생선 아지매",
+		"merchant:주모", "traveler:상쇠 막순 어멈", "granny:할머니의 막내딸", "granny:상주 과부", "granny:옆집 아주머니"],
+	"npc_peddler": ["merchant:영흥 비단장수 홍 여인", "merchant:길가 떡장수 동이 어멈", "merchant:꿈 장수 삼순", "merchant:사금 거간 바우네"],
+	"npc_gisaeng": ["scholar:진주 교방 검무기 월향", "scholar:젊은 소리꾼 옥단", "scholar:서도 소리꾼 계월", "innkeeper:광한루 곁 소리꾼"],
+	"npc_sanggung": ["scholar:신사임당", "elder:녹우당 안주인 채옥 마님", "elder:사랑채 지키는 옥례 마님", "elder:북비 댁 종부 마님"],
+	"npc_shaman": ["elder:진도 당골"],
+	"npc_child_girl": ["farmer:광꾼의 딸 언년", "farmer:감골댁 손녀 분옥", "farmer:안 노인의 손녀 달래", "fisher:물질 배우는 손녀 미여",
+		"innkeeper:대관령 주막 막내 순덕", "market_girl:등불 든 아이"],
+	"npc_child_boy": ["farmer:심부름하는 아이 막봉", "farmer:석수 손자 돌이", "farmer:말몰이 아이 돌마", "fisher:여주 나루 아이 돌쇠",
+		"traveler:남사당 삐리 꼭지", "monk:건봉사 어린 사미 동자", "monk:동자 정안", "monk:용문사 동자승"],
+	"npc_elder": ["farmer:심마니 어인마니 방 영감", "farmer:약초 지게꾼 심 노인", "farmer:약초꾼 홍 노인", "farmer:마른 논 임자 천 노인",
+		"farmer:청주 노인", "farmer:의주 어귀 노인", "gangwon_hwajeon:숯 굽는 할아버지", "innkeeper:마운령 역참 할아범", "innkeeper:대관령 주막 할배",
+		"peddler:태안 늙은 파발장", "shaman:백두 산신제관", "shaman:지리산 산신제관"],
+	"npc_farmer": ["gangwon_hwajeon:회양 나무꾼", "innkeeper:명천 주막 태 서방", "innkeeper:객사 숙수 덕삼"],
+	"npc_porter": ["gangwon_hwajeon:고개 일꾼 용수"],
+	"npc_traveler": ["gangwon_hwajeon:단발령 길잡이", "peddler:태안 파발꾼", "peddler:용주사 가는 나그네", "shaman:자칭 미륵 애꾸 도사"],
+	"npc_merchant": ["peddler:조령 산길 보부상", "peddler:부상 두목", "peddler:길 잃은 보부상", "seodang_kid:젊은 부상"],
+	"npc_salt_merchant": ["peddler:희천 소금장수"],
+	"npc_scholar": ["elder:원님의 손자", "seodang_kid:졸린 유생", "seodang_kid:서원 유생", "seodang_kid:새신랑", "seodang_kid:젊은 손님"],
+	"npc_fisher": ["seodang_kid:젊은 사공"],
+}
+static var _fix_by_key: Dictionary = {}
+
+
+## 이 인물의 초상 파일 이름(전용 초상 → 사람별 바꿈 → 역할 기본)
+static func npc_portrait_id(role: String, nm: String) -> String:
+	if _fix_by_key.is_empty():
+		for pid in PORTRAIT_FIX:
+			for k in PORTRAIT_FIX[pid]:
+				_fix_by_key[k] = pid
+	var key := role + ":" + nm
+	return String(NAMED_NPC_PORTRAIT.get(key, _fix_by_key.get(key, "npc_" + role)))
+
+
 const NPC_COLOR := {
 	"official": Color(0.35, 0.42, 0.62), "monk": Color(0.55, 0.45, 0.3), "elder": Color(0.5, 0.48, 0.42), "soldier": Color(0.55, 0.3, 0.28),
 	"merchant": Color(0.42, 0.52, 0.35), "shaman": Color(0.65, 0.3, 0.45), "scholar": Color(0.3, 0.45, 0.5), "fisher": Color(0.28, 0.45, 0.58),
@@ -216,7 +279,7 @@ static func speaker(who: String) -> Dictionary:
 		var role := parts[1] if parts.size() > 1 else "elder"
 		var nm2 := parts[2] if parts.size() > 2 else role
 		PeopleSystem.meet_speaker(base, nm2)
-		var pid := String(NAMED_NPC_PORTRAIT.get(role + ":" + nm2, "npc_" + role))
+		var pid := npc_portrait_id(role, nm2)
 		return {"name": nm2, "portrait": Assets.portrait_expr(pid, expr), "color": NPC_COLOR.get(role, Color(0.45, 0.45, 0.45)), "role": role, "base": base, "expr": expr}
 	if base.begins_with("enemy:"):
 		base = base.substr(6)
