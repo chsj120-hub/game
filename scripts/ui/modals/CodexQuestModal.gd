@@ -396,9 +396,15 @@ func _open_detail(e: Dictionary) -> void:
 	detail_map.set_meta("node", node)
 	detail_link.visible = String(exhibit.get("url", "")) != ""
 	detail_link.set_meta("url", String(exhibit.get("url", "")))
-	detail_voice.setup(String(exhibit.get("voice", "")), bool(exhibit.get("voice_own", false)))
+	detail_text.add_theme_font_size_override("normal_font_size", Settings.fs(24))
+	detail_text.add_theme_font_size_override("bold_font_size", Settings.fs(22))
+	detail_meta.add_theme_font_size_override("font_size", Settings.fs(21))
+	detail_source.add_theme_font_size_override("font_size", Settings.fs(18))
+	photo_note.add_theme_font_size_override("font_size", mini(Settings.fs(18), 21))
 	list_panel.hide()
 	detail_layer.show()
+	var own_text := detail_text.get_parsed_text() if detail_text.bbcode_enabled else detail_text.text
+	detail_voice.setup(String(exhibit.get("voice", "")), bool(exhibit.get("voice_own", false)), "%s.\n%s" % [detail_title.text, own_text])
 
 
 ## 그림 자리에서 옛 사진과 게임 그림을 바꿔 보여 준다

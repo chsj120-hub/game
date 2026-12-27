@@ -122,6 +122,15 @@ func _draw_game() -> void:
 	pass
 
 
+## 맞음은 동그라미, 빗나감은 가위표: 색을 가리기 어려워도 모양으로 안다
+func _draw_ox(at: Vector2, ok: bool, r: float, col: Color) -> void:
+	if ok:
+		draw_arc(at, r, 0, TAU, 24, col, 3)
+	else:
+		draw_line(at - Vector2(r, r), at + Vector2(r, r), col, 3)
+		draw_line(at - Vector2(r, -r), at + Vector2(r, -r), col, 3)
+
+
 func _draw_center_text(text: String, y: float, fs: int, col: Color) -> void:
 	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	draw_string(font, Vector2((size.x - w) / 2.0, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)

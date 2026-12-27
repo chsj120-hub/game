@@ -64,4 +64,4 @@ func _draw_game() -> void:
 	draw_rect(Rect2(px - 5, y - 16, 10, 68), Color(1, 0.85, 0.3))
 	_draw_center_text("%s %.0f" % [label, value], y - 30, 28, Color.WHITE)
 	var ratio := inside_time / maxf(total_time, 0.01)
-	_draw_center_text("유지율 %.0f%% (목표 %d%%)" % [ratio * 100, int(hold_ratio * 100)], y + 110, 24, Color(0.9, 1, 0.8) if ratio >= hold_ratio else Color(1, 0.7, 0.6))
+	_draw_center_text("유지율 %.0f%% (목표 %d%%) · %s" % [ratio * 100, int(hold_ratio * 100), "충분" if ratio >= hold_ratio else "모자람"], y + 110, 24, Color(0.9, 1, 0.8) if ratio >= hold_ratio else Color(1, 0.7, 0.6))

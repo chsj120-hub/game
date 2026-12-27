@@ -45,8 +45,7 @@ func _draw_game() -> void:
 	draw_circle(target_pos, target_r * 0.33, Color(0.75, 0.2, 0.15))
 	for s in shots:
 		var col := Color(1, 1, 0.3) if s["hit"] else Color(0.6, 0.6, 0.6)
-		draw_line(s["pos"] - Vector2(10, 10), s["pos"] + Vector2(10, 10), col, 3)
-		draw_line(s["pos"] - Vector2(10, -10), s["pos"] + Vector2(10, -10), col, 3)
+		_draw_ox(s["pos"], s["hit"], 10.0, col)
 	var m := get_local_mouse_position()
 	draw_arc(m, 18, 0, TAU, 24, Color(1, 1, 1, 0.8), 2)
 	draw_string(font, Vector2(40, size.y - 30), "화살 %d  명중 %d/%d" % [arrows_left, hits, NEED_HITS], HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.WHITE)

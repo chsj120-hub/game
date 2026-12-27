@@ -72,6 +72,8 @@ func _draw_game() -> void:
 	draw_rect(Rect2(x, y, w, 30), Color(0.2, 0.18, 0.15))
 	draw_rect(Rect2(x + w * (zone_c - zone / 2.0), y, w * zone, 30), Color(0.95, 0.75, 0.2))
 	for m in marks:
-		draw_line(Vector2(x + w * float(m["p"]), y - 8), Vector2(x + w * float(m["p"]), y + 38), Color(0.4, 1, 0.4) if m["ok"] else Color(1, 0.3, 0.3), 3)
+		var col := Color(0.4, 1, 0.4) if m["ok"] else Color(1, 0.3, 0.3)
+		draw_line(Vector2(x + w * float(m["p"]), y - 8), Vector2(x + w * float(m["p"]), y + 38), col, 3)
+		_draw_ox(Vector2(x + w * float(m["p"]), y - 28), m["ok"], 9.0, col)
 	draw_rect(Rect2(x + w * pos - 4, y - 14, 8, 58), Color.WHITE)
 	_draw_center_text("명중 %d/%d · 남은 기회 %d" % [hits, hits_need, attempts - tries], y + 100, 26, Color.WHITE)

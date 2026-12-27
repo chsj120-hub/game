@@ -43,9 +43,9 @@ static func minigame_overrides(her_id: String) -> Dictionary:
 	var o: Dictionary = v.get("params", {}).duplicate()
 	o["_title"] = String(her.get("name", ""))
 	# 문제를 풀 단서: 현장 안내판(이름·지정·소재·설명) — 문항은 이 안내판과 고을 지식에서 나온다
-	var cat := String({"architecture": "건축·석조", "document": "전적·기록", "craft": "공예", "ceramic": "도자·특산", "metal": "금속 공예", "nature": "자연·명승", "ritual": "제례·풍속"}.get(String(her.get("category", "")), her.get("category", "")))
+	# category 는 보상 종류를 정하는 게임 안의 분류라 내걸지 않는다(왕릉·고인돌도 'metal' 이다)
 	var known: bool = String(her.get("public_data", {}).get("relation", "")) == "same"  # 공식 기록과 같은 유산만 지정을 내건다
-	o["_brief"] = "【안내판】 %s · %s%s · %s\n%s" % [String(her.get("name", "")), cat, (" · " + String(her["designation"])) if known else "", DataDB.display_name(String(her.get("region", ""))), String(her.get("desc", ""))]
+	o["_brief"] = "【안내판】 %s%s · %s\n%s" % [String(her.get("name", "")), (" · " + String(her["designation"])) if known else "", DataDB.display_name(String(her.get("region", ""))), String(her.get("desc", ""))]
 	if o.has("bank"):
 		o["bank"] = o["bank"] + fact_questions(her)
 	return o

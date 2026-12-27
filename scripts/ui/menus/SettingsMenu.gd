@@ -114,8 +114,18 @@ static func _setting_row(host, o: Array, from_title: bool) -> void:
 		host._setting_style(tg, on)
 		tg.pressed.connect(func():
 			Settings.set_value(key, not on)
+			if key == "read_aloud":
+				ReadAloud.stop()
+				ReadAloud.say("이제 글을 읽어 드립니다.")
 			host._open_settings(from_title))
 		row.add_child(tg)
+		if key == "read_aloud" and ReadAloud.voice() == "":
+			tg.disabled = not on
+			var no_voice := Label.new()
+			no_voice.text = "이 컴퓨터에 한국어 목소리가 없습니다"
+			no_voice.add_theme_font_size_override("font_size", 19)
+			no_voice.add_theme_color_override("font_color", Color(0.45, 0.3, 0.16))
+			row.add_child(no_voice)
 	else:
 		var opts: Array = o[2]
 		for v in opts:
@@ -133,6 +143,7 @@ static func _setting_row(host, o: Array, from_title: bool) -> void:
 static func _setting_label(host, key: String, v) -> String:
 	match key:
 		"ui_scale": return {0.9: "작게", 1.0: "보통", 1.1: "크게"}.get(v, str(v))
+		"read_size": return {1.0: "보통", 1.2: "크게", 1.4: "아주 크게"}.get(v, str(v))
 		"march_speed": return {0.75: "느리게", 1.0: "보통", 1.25: "빠르게", 1.5: "아주 빠르게"}.get(v, str(v))
 		"fast_forward": return "%d배" % int(v)
 		"confirm_substitute": return {"confirm": "물어보기", "auto": "자동", "off": "안 씀"}.get(v, str(v))

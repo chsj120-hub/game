@@ -25,9 +25,12 @@ func _setup() -> void:
 	add_child(box)
 	var brief := String(params.get("_brief", ""))
 	if brief != "":
-		_line(20, Color(0.8, 0.9, 1.0)).text = brief
+		_line(Settings.fs(20), Color(0.8, 0.9, 1.0)).text = brief
 		_line(18, Color(0.7, 0.7, 0.6)).text = "※ 안내판을 잘 읽으면 풀 수 있습니다. 모르면 주막 소문·서점에서 지식을 쌓은 뒤 다시 오세요."
-	ask = _line(26, Color(1, 0.95, 0.8))
+	ask = _line(Settings.fs(26), Color(1, 0.95, 0.8))
+	if ReadAloud.on():  # 듣고 풀 시간을 더 준다
+		time_limit *= 2.0
+		time_left = time_limit
 	var bank: Array = params.get("bank", []).duplicate()
 	bank.shuffle()
 	need = mini(int(params.get("need", 3)), bank.size())
@@ -73,13 +76,35 @@ func _show() -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		if b.text.length() > 40:  # 설명 고르기처럼 긴 보기
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			b.add_theme_font_size_override("font_size", 21)
+			b.add_theme_font_size_override("font_size", Settings.fs(21))
 		else:
 			b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-			b.add_theme_font_size_override("font_size", 25)
+			b.add_theme_font_size_override("font_size", Settings.fs(25))
 		b.pressed.connect(_pick.bind(order[i]))
 		box.add_child(b)
 		buttons.append(b)
+	_fit_text()
+	var brief := String(params.get("_brief", "")) if qi == 0 else ""
+	ReadAloud.say("\n".join([brief, feedback, ask.text] + buttons.map(func(b): return b.text)))
+
+
+## 글자를 키웠을 때 안내판과 보기가 화면 아래로 넘치면 들어올 때까지 조금씩 줄인다
+func _fit_text() -> void:
+	var labels: Array = box.get_children().filter(func(c): return not c.is_queued_for_deletion() and not c.has_meta("fs"))
+	for c in labels:
+		c.set_meta("fs", c.get_theme_font_size("font_size"))
+	for step in 8:
+		await get_tree().process_frame
+		if not is_inside_tree() or box.get_combined_minimum_size().y <= size.y - 210.0:
+			return
+		for c in box.get_children():
+			if c.has_meta("fs"):
+				c.add_theme_font_size_override("font_size", maxi(17, int(round(int(c.get_meta("fs")) * (0.94 - step * 0.06)))))
+
+
+func _exit_tree() -> void:
+	if ReadAloud.on():
+		ReadAloud.stop()
 
 
 func _pick(opt: int) -> void:
@@ -115,4 +140,11 @@ func _input(ev: InputEvent) -> void:  # [M9] 보기 버튼에 포커스가 있�
 
 
 func _draw_game() -> void:
-	draw_string(font, Vector2(80, size.y - 40), "정답 %d/%d   %s" % [correct, need, feedback], HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color(0.9, 0.9, 0.6))
+	# 긴 정답·한 줄 사실은 줄을 바꾸고, 보기 아래 빈자리(66px)에 들 때까지 글자를 줄인다
+	var line := "정답 %d/%d   %s" % [correct, need, feedback]
+	var fs := Settings.fs(25)
+	var w := size.x - 160.0
+	while fs > 15 and font.get_multiline_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, w, fs).y > 66.0:
+		fs -= 1
+	var h: float = font.get_multiline_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, w, fs).y
+	draw_multiline_string(font, Vector2(80, size.y - 4.0 - h + font.get_ascent(fs)), line, HORIZONTAL_ALIGNMENT_LEFT, w, fs, -1, Color(0.9, 0.9, 0.6))

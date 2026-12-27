@@ -58,13 +58,26 @@ func _search(n: Node, text: String, exact: bool) -> Control:
 	var found: Control = null
 	if n is Button and (n as Button).is_visible_in_tree() and not (n as Button).disabled:
 		var bt := (n as Button).text.strip_edges()
-		if (bt == text) if exact else bt.contains(text):
+		if ((bt == text) if exact else bt.contains(text)) and not _covered(n):
 			found = n
 	for ch in n.get_children():
 		var r := _search(ch, text, exact)
 		if r != null:
 			found = r
 	return found
+
+
+## 미니게임·지도·도감 같은 창에 가려 누를 수 없는 버튼인가(그 창 안의 버튼은 가려진 것이 아니다)
+func _covered(b: Control) -> bool:
+	var at := b.get_global_rect().get_center()
+	var tops: Array = []
+	if host.get("mg_host") != null and host._mg_active():
+		tops.append(host.mg_host)
+	for nm in ["map_modal", "discovery_modal", "grid_modal", "ledger_modal", "expedition_modal", "barracks_modal", "codex_quest_modal", "journal_modal", "board_modal"]:
+		var m = host.get(nm)
+		if m != null and m.visible:
+			tops.append(m)
+	return tops.any(func(m): return not m.is_ancestor_of(b) and (m as Control).get_global_rect().has_point(at))
 
 
 func _draw() -> void:

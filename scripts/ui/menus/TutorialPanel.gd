@@ -144,6 +144,7 @@ static func _refresh_tutorial(host) -> void:
 		return
 	host.tut_title.text = "지금 할 일 · %s" % st.get("title", "")
 	host.tut_body.text = "▶ %s" % st.get("hint", "")
+	host.tut_body.add_theme_font_size_override("font_size", Settings.fs(21))
 	host.tut_next.visible = ack
 	host.tut_close.visible = not ack and not DemoMode.on()  # 체험은 안내가 길잡이라 끌 수 없다
 	host.tut_close.get_parent().get_node("Skip").visible = not DemoMode.on()

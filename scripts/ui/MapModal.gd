@@ -685,6 +685,18 @@ func _dashed_terrain(a: Vector2, b: Vector2, pulse: float) -> void:
 		_runs[key] = TravelSystem.terrain_runs(region_view, a, b)
 	for r in _runs[key]:
 		_dashed(_to_screen(r[0]), _to_screen(r[1]), Color(0.85, 0.12, 0.08, pulse) if r[2] else Color(1.0, 0.55, 0.1, pulse), 6.0, fmod(t * 60.0, 24.0))
+		if r[2]:
+			_hill_marks(_to_screen(r[0]), _to_screen(r[1]))
+
+
+## 산길 토막 위에 작은 산 모양(∧)을 놓는다: 색을 가리기 어려워도 산길을 안다
+func _hill_marks(a: Vector2, b: Vector2) -> void:
+	var n := maxi(1, int(a.distance_to(b) / 56.0))
+	for i in n:
+		var p := a.lerp(b, (i + 0.5) / n) + Vector2(0, -8)
+		var pts := PackedVector2Array([p + Vector2(-9, 0), p + Vector2(0, -13), p + Vector2(9, 0)])
+		draw_polyline(pts, Color(1, 0.96, 0.86), 7.0)
+		draw_polyline(pts, Color(0.55, 0.08, 0.04), 3.5)
 
 
 func _draw_node(n: Dictionary, targets: Array) -> void:
@@ -694,6 +706,8 @@ func _draw_node(n: Dictionary, targets: Array) -> void:
 		var ok := HiddenSystem.missing(n["id"]).is_empty()
 		draw_circle(qp + Vector2(0, -22), 18, Color(0.95, 0.75, 0.2) if ok else Color(0.55, 0.5, 0.45))
 		draw_arc(qp + Vector2(0, -22), 18, 0, TAU, 24, Color(0.25, 0.15, 0.05), 3)
+		if ok:  # 갖출 것을 다 갖춘 은닉지는 테가 두 겹
+			draw_arc(qp + Vector2(0, -22), 24, 0, TAU, 28, Color(0.25, 0.15, 0.05), 3)
 		draw_string(font, qp + Vector2(-7, -13), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color(0.2, 0.1, 0.02))
 		return
 	var mk := Assets.node_marker(String(n["type"]))

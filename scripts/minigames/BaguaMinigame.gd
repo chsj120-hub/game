@@ -61,9 +61,13 @@ func _draw_game() -> void:
 	for i in sequence.size():
 		var col := Color(0.4, 0.9, 0.4) if i < progress else Color(1, 0.9, 0.6)
 		draw_string(font, Vector2(x, 170), TRIGRAMS[sequence[i]], HORIZONTAL_ALIGNMENT_LEFT, -1, 28, col)
+		if i < progress:  # 맞춘 것은 밑줄, 지금 누를 것은 화살표
+			draw_line(Vector2(x, 180), Vector2(x + 90, 180), col, 4)
+		elif i == progress:
+			draw_colored_polygon(PackedVector2Array([Vector2(x + 30, 196), Vector2(x + 54, 196), Vector2(x + 42, 180)]), col)
 		x += 130
 	draw_circle(_center(), 60, Color(0.9, 0.2, 0.2) if flash_bad > 0 else Color(0.15, 0.25, 0.6))
-	_draw_center_text("태극", _center().y + 10, 26, Color.WHITE)
+	_draw_center_text("틀림!" if flash_bad > 0 else "태극",_center().y + 10, 26, Color.WHITE)
 	for i in 8:
 		var p := _slot_pos(i)
 		draw_circle(p, 46, Color(0.18, 0.15, 0.1))

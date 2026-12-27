@@ -120,15 +120,18 @@ func _ready() -> void:
 	text_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text_lbl.custom_minimum_size = Vector2(W - 240, 110)
 	text_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	text_lbl.add_theme_font_size_override("font_size", 30)
+	text_lbl.add_theme_font_size_override("font_size", Settings.fs(30))
 	text_lbl.add_theme_color_override("font_color", Color(0.2, 0.12, 0.05))  # v2: 한지 대화창 위 짙은 글씨
 	v.add_child(text_lbl)
 	follow_lbl = Label.new()
 	follow_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	follow_lbl.add_theme_font_size_override("font_size", 24)
+	follow_lbl.add_theme_font_size_override("font_size", Settings.fs(24))
 	follow_lbl.add_theme_color_override("font_color", Color(0.42, 0.28, 0.12, 0.9))
+	follow_lbl.custom_minimum_size = Vector2(W - 240, 0)
+	follow_lbl.size = Vector2(W - 240, 0)  # 폭을 모르는 채 처음 나타나면 한 글자씩 줄이 바뀐 높이로 재어 대화창이 화면을 덮는다
 	follow_lbl.hide()
 	v.add_child(follow_lbl)
+	v.minimum_size_changed.connect(_fit_box, CONNECT_DEFERRED)
 	next_mark = Label.new()
 	next_mark.text = "▼ 클릭 · Space"
 	next_mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -377,6 +380,8 @@ func _type(t: String) -> void:
 	shown = 0.0
 	typing = true
 	next_mark.modulate.a = 0.0
+	var extra := String(DialogueSystem.reaction(last_line).get("follow_up", "")) if not showing_result else ""
+	ReadAloud.say("%s%s\n%s" % [name_lbl.text + ". " if name_plate.visible else "", t, extra])
 	_fit_box.call_deferred()
 
 
@@ -465,7 +470,7 @@ func _show_choices() -> void:
 		b.tooltip_text = reason
 		b.custom_minimum_size = Vector2(CHOICE_W, 58)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # 긴 선택지와 ✕ 조건이 화면 밖으로 안 나가게
-		b.add_theme_font_size_override("font_size", 24)
+		b.add_theme_font_size_override("font_size", Settings.fs(24))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.pressed.connect(_pick.bind(String(c.get("id", "")), String(c.get("result", ""))))
 		choice_box.add_child(b)
@@ -475,11 +480,12 @@ func _show_choices() -> void:
 		n += 1
 		fb.text = "%d. 지금은 조건이 맞지 않는다 (물러난다)" % n
 		fb.custom_minimum_size = Vector2(CHOICE_W, 58)
-		fb.add_theme_font_size_override("font_size", 24)
+		fb.add_theme_font_size_override("font_size", Settings.fs(24))
 		fb.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		fb.pressed.connect(_pick.bind("", ""))
 		choice_box.add_child(fb)
 		choice_buttons.append(fb)
+	ReadAloud.say("고르세요.\n" + "\n".join(choice_buttons.map(func(b): return b.text.replace("✕", ". 지금은 고를 수 없음,"))))
 	dim.show()
 	choice_box.show()
 	choice_box.size = Vector2(CHOICE_W, 0)
@@ -526,6 +532,8 @@ func _pick(cid: String, result: String) -> void:
 
 func _finish() -> void:
 	set_process(false)
+	if ReadAloud.on():
+		ReadAloud.stop()
 	finished.emit(picked)
 	queue_free()
 

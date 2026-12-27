@@ -9,6 +9,8 @@ const DEFAULTS := {
 	"sfx_volume": 0.8,        ## 0~1 (SFX 버스가 있을 때)
 	"fullscreen": false,
 	"ui_scale": 1.0,          ## 0.9 / 1.0 / 1.1 — 기본 글자 크기 배율만(화면 배치는 1920×1080 고정 — [H2] 배율로 UI가 화면 밖에 잘리던 문제)
+	"read_size": 1.0,         ## 1.0 / 1.2 / 1.4 — 이야기 글(대사·선택지·도감·유산 문답) 글자 배율. fs() 로 쓴다
+	"read_aloud": false,      ## 컴퓨터 목소리로 이야기 글을 읽어 준다(ReadAloud.gd)
 	"march_speed": 1.0,       ## 필드 행군 화면 속도 배율 0.75~1.5 (게임 시간·피로는 거리 기준이라 불변)
 	"fast_forward": 3.0,      ## [빨리] 버튼 배속 2 / 3 / 4
 	"tutorial": true,         ## 튜토리얼 안내 창 표시
@@ -26,7 +28,9 @@ const OPTIONS := [
 	["bgm_volume", "배경 음악", [0.0, 0.25, 0.5, 0.7, 1.0], "BGM 버스 음량(음원을 넣으면 적용)"],
 	["sfx_volume", "효과음", [0.0, 0.25, 0.5, 0.8, 1.0], "SFX 버스 음량(음원을 넣으면 적용)"],
 	["fullscreen", "전체 화면", [false, true], "창 모드 / 전체 화면"],
-	["ui_scale", "글자 크기", [0.9, 1.0, 1.1], "기본 글자 크기만 바꿉니다(창 배치는 그대로)"],
+	["read_size", "이야기 글자 크기", [1.0, 1.2, 1.4], "대사·선택지·도감·유산 문답의 글자를 키웁니다"],
+	["read_aloud", "글 읽어 주기", [false, true], "대사·선택지·도감·유산 문답을 컴퓨터 목소리로 읽어 줍니다"],
+	["ui_scale", "메뉴 글자 크기", [0.9, 1.0, 1.1], "단추와 메뉴의 기본 글자 크기만 바꿉니다(창 배치는 그대로)"],
 	["march_speed", "행군 화면 속도", [0.75, 1.0, 1.25, 1.5], "걷는 화면 속도만 바뀝니다(게임 시간·피로는 거리 기준)"],
 	["fast_forward", "[빨리] 배속", [2.0, 3.0, 4.0], "대시보드 [빨리] 버튼의 배속"],
 	["tutorial", "튜토리얼 안내", [true, false], "화면 위쪽 안내 창(단계마다 처음 한 번)"],
@@ -47,6 +51,11 @@ func _ready() -> void:
 
 func get_value(key: String):
 	return data.get(key, DEFAULTS.get(key))
+
+
+## 이야기 글자 크기: 설정 [이야기 글자 크기]를 곱한 값
+func fs(base: int) -> int:
+	return int(round(base * clampf(float(get_value("read_size")), 1.0, 1.4)))
 
 
 func set_value(key: String, v) -> void:

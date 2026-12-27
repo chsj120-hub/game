@@ -1,12 +1,17 @@
 class_name VoiceGuide
 extends Button
 ## 도감의 [녹음 해설 듣기]. 국가유산청이 공개한 녹음을 누를 때 인터넷에서 받아 튼다(게임에 소리 파일을 넣지 않는다).
+## 녹음이 없는 항목에서는 [글 읽어 주기]가 되어 컴퓨터 목소리로 도감 글을 읽는다(ReadAloud.gd, 인터넷 필요 없음).
 ## 다시 누르거나 도감을 닫으면 멈춘다. 듣는 동안 배경 음악은 잠시 멈춘다.
 
 const LIMIT_SEC := 15.0
 
 var url := ""
+var body_text := ""      ## 녹음이 없을 때 읽을 도감 글
 var idle_text := ""
+var reading := false     ## 컴퓨터 목소리로 도감 글을 읽는 중
+var _mine := ""          ## 내가 읽으라고 넘긴 글(기호를 뺀 것). 다른 글이 끼어들면 ReadAloud.last 가 달라진다
+var _held := false       ## 내가 배경 음악을 멈춰 두었는가
 var _http: HTTPRequest
 var _player: AudioStreamPlayer
 
@@ -14,7 +19,6 @@ var _player: AudioStreamPlayer
 func _ready() -> void:
 	custom_minimum_size = Vector2(0, 64)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tooltip_text = "국가유산청이 공개한 녹음 해설입니다. 인터넷 연결이 필요합니다"
 	_http = HTTPRequest.new()
 	_http.timeout = LIMIT_SEC
 	_http.request_completed.connect(_on_loaded)
@@ -28,23 +32,60 @@ func _ready() -> void:
 			stop())
 
 
-## own: 바로 그 유산의 해설인가(아니면 관련 지정유산의 해설)
-func setup(voice_url: String, own: bool) -> void:
+## own: 바로 그 유산의 해설인가(아니면 관련 지정유산의 해설). page: 도감 글
+func setup(voice_url: String, own: bool, page := "") -> void:
 	stop()
 	url = voice_url
-	idle_text = "녹음 해설 듣기" if own else "관련 유산 해설 듣기"
+	body_text = page
+	if url != "":
+		idle_text = "녹음 해설 듣기" if own else "관련 유산 해설 듣기"
+		tooltip_text = "국가유산청이 공개한 녹음 해설입니다. 인터넷 연결이 필요합니다"
+	else:
+		idle_text = "글 읽어 주기"
+		tooltip_text = "컴퓨터 목소리로 이 글을 읽어 줍니다"
 	text = idle_text
-	visible = url != ""
+	visible = url != "" or (body_text != "" and ReadAloud.voice() != "")
+	if ReadAloud.on():  # 설정을 켜 두면 누르지 않아도 읽는다
+		_read()
 
 
 func playing() -> bool:
 	return _player.playing
 
 
+func _process(_delta: float) -> void:
+	if _mine != "" and (ReadAloud.last != _mine or (reading and not ReadAloud.speaking())):
+		stop()
+
+
+func _hold(on: bool) -> void:
+	if on != _held:
+		_held = on
+		AudioManager.hold_bgm(on)
+
+
+func _read() -> void:
+	if not ReadAloud.speak(body_text):
+		return
+	_mine = ReadAloud.last
+	_hold(true)
+	# 첫 소리가 나기까지 잠깐 걸린다. 그 사이에 끝난 것으로 보지 않는다
+	get_tree().create_timer(0.5).timeout.connect(func(): reading = _mine != "" and ReadAloud.last == _mine)
+	if url == "":
+		text = "읽기 멈추기"
+
+
 func _toggle() -> void:
+	if url == "":
+		if text == idle_text:
+			_read()
+		else:
+			stop()
+		return
 	if _player.playing or _http.get_http_client_status() != HTTPClient.STATUS_DISCONNECTED:
 		stop()
 		return
+	stop()  # 도감 글을 읽던 중이면 멈추고 녹음을 튼다
 	text = "불러오는 중…"
 	if _http.request(url) != OK:
 		_fail()
@@ -61,7 +102,7 @@ func _on_loaded(result: int, code: int, _headers: PackedStringArray, body: Packe
 		return
 	_player.stream = s
 	_player.play()
-	AudioManager.hold_bgm(true)
+	_hold(true)
 	text = "해설 멈추기"
 
 
@@ -74,8 +115,12 @@ func stop() -> void:
 	if _http == null:
 		return
 	_http.cancel_request()
+	if body_text != "" and ReadAloud.last == ReadAloud.clean(body_text):  # 내가 읽던 글만 멈춘다(대사를 끊지 않는다)
+		ReadAloud.stop()
+	_mine = ""
+	reading = false
 	if _player.playing or _player.stream != null:
 		_player.stop()
 		_player.stream = null
-		AudioManager.hold_bgm(false)
+	_hold(false)
 	text = idle_text

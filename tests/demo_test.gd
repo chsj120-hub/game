@@ -87,7 +87,7 @@ func _run() -> void:
 	if not await step(6, "조천으로 돌아오기"): return _finish(st, tut_before)
 	check(String(gs.events_state.get("ev_her_n014", {}).get("status", "")) == "active", "조천에서 선비 이야기가 열린다")
 	# 7~8. 선비 이야기와 싸움, 편지
-	for i in 12:
+	for i in 24:  # 한 번에 이기면 9바퀴, 싸움에 질 때마다 두 바퀴씩 더 든다(져도 바로 다시 할 수 있다)
 		if String(gs.events_state.get("ev_her_n014", {}).get("status", "")) == "done":
 			break
 		await story()
