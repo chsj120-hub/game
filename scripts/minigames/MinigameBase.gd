@@ -50,6 +50,8 @@ static func create_from_catalog(mg_id: String, overrides: Dictionary = {}) -> Mi
 	for k in overrides.keys():
 		if not String(k).begins_with("_"):
 			p[k] = overrides[k]
+	if overrides.has("_brief"):  # 현장 안내판(문답형에서 보여 준다)
+		p["_brief"] = overrides["_brief"]
 	if String(overrides.get("_title", "")) != "":
 		mg.title += " — " + String(overrides["_title"])
 	mg.params = p

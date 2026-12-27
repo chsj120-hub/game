@@ -243,7 +243,7 @@ func _on_tick(near: String) -> void:
 	var calm := TravelSystem.settlement_calm_along(_tick_from if _tick_from.x >= 0.0 else pos, pos)
 	_tick_from = pos
 	# 고갯길의 싸움은 고갯마루의 무리 하나뿐이라 우연한 조우는 없다
-	if pass_now() == "" and GameState.rng.randf() < TravelSystem.encounter_chance(terrain_now, danger_now, hazard, calm):
+	if pass_now() == "" and not DemoMode.on() and GameState.rng.randf() < TravelSystem.encounter_chance(terrain_now, danger_now, hazard, calm):
 		var waves := TravelSystem.roll_encounter(terrain_now, near, pos)
 		if not waves.is_empty():
 			var grace := int(DataDB.overview.get("movement", {}).get("encounter", {}).get("grace_minutes", 0))

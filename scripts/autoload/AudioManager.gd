@@ -176,6 +176,11 @@ func play_sfx(key: String, pitch_jitter: float = 0.04) -> void:
 	p.play()
 
 
+func hold_bgm(on: bool) -> void:
+	for p in _bgm_players:
+		p.stream_paused = on
+
+
 func play_field_bgm() -> void:
 	var rkey := String(REGION_BGM.get(GameState.current_region, ""))
 	if rkey != "" and has_bgm_file(rkey):

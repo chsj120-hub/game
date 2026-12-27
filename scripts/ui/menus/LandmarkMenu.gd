@@ -148,6 +148,10 @@ static func _heritage_found(host, her_id: String) -> void:
 	var after := Callable()
 	if IntroView.HERITAGE_CLIPS.has(her_id):
 		after = func(): IntroView.cutscene([IntroView.HERITAGE_CLIPS[her_id]], her_id)
+	var photo := MuseumLink.photo(her_id)
+	if DemoMode.on() and her_id == DemoMode.HALL and not photo.is_empty():  # 체험: 문답을 마치면 옛 사진을 한 번 보여 준다
+		after = func(): DiscoveryReveal.show_reveal(host, "옛 사진으로 보는 관덕정", String(photo["name"]), Assets.tex(photo["path"]),
+			[String(photo["note"]).get_slice("\n", 1), "다른 유산의 옛 사진은 도감에서 [옛 사진 보기]로 볼 수 있습니다."])
 	DiscoveryReveal.show_reveal(host, "새 유산 발견", DataDB.display_name(her_id),
 		DiscoveryReveal.first_texture(["res://assets/codex/heritage/%s.png" % her_id, "res://assets/scenes/heritage/%s.png" % her_id, "res://assets/scenes/nodes/%s.png" % nid]), lines, after)
 

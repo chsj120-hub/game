@@ -37,6 +37,7 @@ static func _build_tutorial_panel(host) -> void:
 	host.tut_close.pressed.connect(host._tut_close_pressed)
 	h.add_child(host.tut_close)
 	var sk := Button.new()
+	sk.name = "Skip"
 	sk.text = "튜토리얼 끄기"
 	sk.pressed.connect(host._tut_skip_pressed)
 	h.add_child(sk)
@@ -120,7 +121,7 @@ static func _refresh_tutorial(host) -> void:
 		return
 	TutorialSystem.check()
 	var st := TutorialSystem.current()
-	if st.is_empty() or not bool(Settings.get_value("tutorial")) or TutorialSystem.seen(st):
+	if st.is_empty() or not (DemoMode.on() or bool(Settings.get_value("tutorial"))) or TutorialSystem.seen(st):
 		host.tut_panel.hide()
 		host.tut_pointer.set_keys([])
 		return
@@ -144,8 +145,9 @@ static func _refresh_tutorial(host) -> void:
 	host.tut_title.text = "지금 할 일 · %s" % st.get("title", "")
 	host.tut_body.text = "▶ %s" % st.get("hint", "")
 	host.tut_next.visible = ack
-	host.tut_close.visible = not ack
+	host.tut_close.visible = not ack and not DemoMode.on()  # 체험은 안내가 길잡이라 끌 수 없다
+	host.tut_close.get_parent().get_node("Skip").visible = not DemoMode.on()
 	host.tut_pointer.set_keys(st.get("point", []))
 	host.tut_panel.show()
-	if host.dlg == null and not host.map_modal.visible and not host.in_battle and not host._mg_active():  # [H10] 대화·지도·전투·미니게임 위로 올라오지 않게
+	if host.dlg == null and not host.map_modal.visible and not host.grid_modal.visible and not host.in_battle and not host._mg_active():  # [H10] 대화·지도·전투·미니게임 위로 올라오지 않게
 		host.tut_panel.move_to_front()

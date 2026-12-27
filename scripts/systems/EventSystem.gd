@@ -50,6 +50,9 @@ static func _yearly_again(e: Dictionary, st: Dictionary) -> bool:
 
 ## 트리거 확인 (권역 진입·절기·시간·신분·클래스)
 static func check_triggers() -> void:
+	if DemoMode.on():
+		DemoMode.check_events()
+		return
 	var gs := GameState
 	for e in DataDB.events():
 		var eid := String(e["id"])

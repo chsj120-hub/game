@@ -44,12 +44,48 @@ static func minigame_overrides(her_id: String) -> Dictionary:
 	o["_title"] = String(her.get("name", ""))
 	# 문제를 풀 단서: 현장 안내판(이름·지정·소재·설명) — 문항은 이 안내판과 고을 지식에서 나온다
 	var cat := String({"architecture": "건축·석조", "document": "전적·기록", "craft": "공예", "ceramic": "도자·특산", "metal": "금속 공예", "nature": "자연·명승", "ritual": "제례·풍속"}.get(String(her.get("category", "")), her.get("category", "")))
-	o["_brief"] = "【안내판】 %s · %s%s · %s\n%s" % [String(her.get("name", "")), cat, (" · " + String(her["designation"])) if her.has("designation") else "", DataDB.display_name(String(her.get("region", ""))), String(her.get("desc", ""))]
+	var known: bool = String(her.get("public_data", {}).get("relation", "")) == "same"  # 공식 기록과 같은 유산만 지정을 내건다
+	o["_brief"] = "【안내판】 %s · %s%s · %s\n%s" % [String(her.get("name", "")), cat, (" · " + String(her["designation"])) if known else "", DataDB.display_name(String(her.get("region", ""))), String(her.get("desc", ""))]
+	if o.has("bank"):
+		o["bank"] = o["bank"] + fact_questions(her)
 	return o
+
+
+const ERAS := ["선사 시대", "삼국 시대", "통일신라 시대", "고려 시대", "조선 시대"]
+
+
+## 국가유산청 기록에서 나오는 문제: 어느 시대 것인가 · 지금 어디에 있나. 답한 뒤 "why" 한 줄이 붙는다(QuizMinigame).
+## 공식 기록과 같은 유산에서만 내고, 이름만 보고 답이 보이면(경주 첨성대 → 경주시) 내지 않는다.
+static func fact_questions(her: Dictionary) -> Array:
+	var pd: Dictionary = her.get("public_data", {})
+	var out: Array = []
+	if String(pd.get("relation", "")) != "same":
+		return out
+	var name := String(her.get("name", ""))
+	var era := String(pd.get("era", ""))
+	var place := String(pd.get("place", ""))
+	var where := " 지금은 %s에 있습니다." % place if place != "" else ""
+	if era != "":
+		var ops := ERAS.filter(func(x): return x != era)
+		ops.shuffle()
+		ops = [era] + ops.slice(0, 3)
+		out.append({"q": "%s — 어느 시대에 만든 것일까?" % name, "options": ops, "answer": 0, "why": "%s의 %s입니다.%s" % [era, pd["official_kind"], where]})
+	var town := place.get_slice(" ", 1)
+	if place != "" and not name.contains(town.left(-1)) and not String(her.get("desc", "")).contains(town.left(-1)):
+		var others: Array = []
+		for h in DataDB.docs.get("01_heritage.json", {}).get("heritage", []):
+			var p := String(h.get("public_data", {}).get("place", ""))
+			if p != "" and p != place and not p in others:
+				others.append(p)
+		others.shuffle()
+		out.append({"q": "%s — 지금 직접 보려면 어디로 가야 할까?" % name, "options": [place] + others.slice(0, 3), "answer": 0, "why": "지금은 %s에서 볼 수 있습니다." % place})
+	return out
 
 
 ## 전설 퀘스트·대체 경로 잠금 사유("" = 없음)
 static func lore_lock(her_id: String) -> String:
+	if DemoMode.on() and her_id in [DemoMode.PAVILION, DemoMode.HALL]:  # 체험에서는 이야기보다 답사가 먼저 온다
+		return ""
 	var qid := DataDB.lore_gate(her_id)
 	if qid == "" or _gate_done(qid):
 		return ""
@@ -177,6 +213,9 @@ static func visit(her_id: String, ok: bool) -> String:
 		return err
 	var her := DataDB.get_row(her_id)
 	var xs: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {})
+	if not ok and DemoMode.on():  # 체험에서는 기다리지 않고 바로 다시 한다
+		gs.note("아쉽습니다. 바로 다시 도전할 수 있습니다.")
+		return ""
 	if not ok:
 		gs.investigate_retry[her_id] = gs.minutes + 720
 		gs.note("조사 실패… 반나절 뒤 다시 도전할 수 있습니다(영구 손실 없음).")

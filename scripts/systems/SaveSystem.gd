@@ -165,10 +165,13 @@ static func save_game(checkpoint := false) -> bool:
 
 
 const QUICK_PATH := "user://save_test.json"
+const DEMO_PATH := "user://save_demo.json"
 
 
 ## 빠른 테스트 중에는 실제 여정을 덮지 않도록 다른 파일에 쓴다
 static func save_path() -> String:
+	if DemoMode.on():
+		return DEMO_PATH
 	return QUICK_PATH if QuickStart.on() else GameState.SAVE_PATH
 
 

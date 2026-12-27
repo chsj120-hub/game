@@ -131,6 +131,7 @@ func _ready() -> void:
 	title_view.intro_pressed.connect(_watch_intro)
 	title_view.ngplus_pressed.connect(func(): _open_ngplus_setup())
 	title_view.quick_pressed.connect(_quick_start)
+	title_view.demo_pressed.connect(_demo_start)
 	title_view.settings_pressed.connect(_open_settings.bind(true))
 	title_view.help_pressed.connect(_open_help.bind(true))
 	map_modal = MapModal.new()
@@ -274,6 +275,7 @@ func _title_screen() -> void:
 	if _dev_quick_start():
 		return
 	_close_all_modals()
+	DemoMode.set_on(false)
 	QuickStart.set_on(false)  # 시작 화면의 [이어하기]·회차 기록은 언제나 실제 여정 것
 	title_active = true
 	AudioManager.play_bgm("title")
@@ -300,6 +302,14 @@ func _quick_start(cls: String, mode: String) -> void:
 		return
 	QuickStart.begin(cls, mode)
 	SideSystems.refresh_bounties()
+	_after_start()
+
+
+## 30분 체험: 정해진 이야기 하나를 처음부터 끝까지 따라간다
+func _demo_start() -> void:
+	DemoMode.begin()
+	SideSystems.refresh_bounties()
+	GameState.request_dialogue(DemoMode.opening(), func(_c): TutorialPanel._queue_tutorial(self))  # 여는 이야기가 끝나면 바로 첫 안내
 	_after_start()
 
 
@@ -494,6 +504,10 @@ func _process(_d: float) -> void:
 		var kind := GameState.credits_due  # 마지막 대화·영상이 모두 끝난 뒤에 튼다
 		GameState.credits_due = ""
 		CreditsRoll.roll(self, kind, CreditsRoll.snapshot(), _pump_dialogue)
+	if DemoMode.finished() and GameState.dialogue_queue.is_empty() and not _is_modal_blocked():
+		GameState.request_dialogue(DemoMode.ending(), func(choice: String):
+			if choice == "home":
+				_title_screen())
 	RevealFlow.tick(self)
 	var lock := _is_modal_blocked()
 	if lock != _hud_locked:

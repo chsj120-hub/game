@@ -28,6 +28,10 @@ var detail_source: Label
 var detail_pics: GridContainer
 var detail_text: RichTextLabel
 var detail_map: Button
+var detail_link: Button  ## 국가유산청 공식 설명을 인터넷 창으로 연다
+var detail_voice: VoiceGuide
+var photo_btn: Button    ## 그림 아래 [옛 사진 보기] ↔ [그림 보기]. 옛 사진이 있는 유산에만 나온다
+var photo_note: Label    ## 옛 사진의 이름·찍은 때·소장처
 
 const CODEX_TABS := ["역사", "설화", "창작", "인물", "적 도감", "세시풍속", "공예·탁본", "답사록·화첩", "패시브", "물산", "도별 현황", "용어 사전"]
 
@@ -364,6 +368,17 @@ func _open_detail(e: Dictionary) -> void:
 		sm.setup(600)
 		detail_pics.add_child(sm)
 	detail_pics.columns = 1 if textures.size() == 1 else 2
+	var photo: Dictionary = exhibit.get("photo", {})
+	photo_note.hide()
+	photo_btn.visible = not photo.is_empty() and single
+	if photo_btn.visible:
+		photo_btn.text = "옛 사진 보기"
+		photo_btn.set_meta("photo", photo)
+		photo_btn.set_meta("art", textures[0])
+		detail_pics.get_child(0).custom_minimum_size.y = 440  # 단추 자리를 남긴다
+		picture_scroll.custom_minimum_size.y = 440
+	else:
+		picture_scroll.custom_minimum_size.y = 512
 	detail_title.text = String(e["name"])
 	detail_meta.text = String(exhibit.get("meta", ""))
 	detail_text.bbcode_enabled = not exhibit.is_empty()
@@ -379,8 +394,25 @@ func _open_detail(e: Dictionary) -> void:
 	var node := String(e["node"])
 	detail_map.visible = node != ""
 	detail_map.set_meta("node", node)
+	detail_link.visible = String(exhibit.get("url", "")) != ""
+	detail_link.set_meta("url", String(exhibit.get("url", "")))
+	detail_voice.setup(String(exhibit.get("voice", "")), bool(exhibit.get("voice_own", false)))
 	list_panel.hide()
 	detail_layer.show()
+
+
+## 그림 자리에서 옛 사진과 게임 그림을 바꿔 보여 준다
+func _toggle_photo() -> void:
+	AudioManager.play_sfx("page_turn")
+	var photo: Dictionary = photo_btn.get_meta("photo")
+	var tr := detail_pics.get_child(0) as TextureRect
+	var to_photo := not photo_note.visible
+	tr.texture = Assets.tex(photo["path"]) if to_photo else photo_btn.get_meta("art")
+	tr.custom_minimum_size.y = 380 if to_photo else 440
+	picture_scroll.custom_minimum_size.y = tr.custom_minimum_size.y
+	photo_note.text = String(photo["note"])
+	photo_note.visible = to_photo
+	photo_btn.text = "그림 보기" if to_photo else "옛 사진 보기"
 
 
 func _on_detail_map() -> void:
@@ -417,7 +449,18 @@ func _build_detail_layer() -> void:
 	detail_pics.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	detail_pics.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	picture_scroll.add_child(detail_pics)
-	h.add_child(picture_scroll)
+	var left := VBoxContainer.new()
+	left.alignment = BoxContainer.ALIGNMENT_CENTER
+	left.add_theme_constant_override("separation", 10)
+	h.add_child(left)
+	left.add_child(picture_scroll)
+	photo_note = _detail_label(left, 18, Color("68533b"))
+	photo_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	photo_btn = Button.new()
+	photo_btn.custom_minimum_size = Vector2(220, 56)
+	photo_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	photo_btn.pressed.connect(_toggle_photo)
+	left.add_child(photo_btn)
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation", 16)
@@ -469,6 +512,15 @@ func _build_detail_layer() -> void:
 			detail_map.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color", Assets.PAPER)
 	detail_map.add_theme_color_override("font_focus_color", Assets.PAPER)
 	detail_map.pressed.connect(_on_detail_map)
+	detail_link = Button.new()
+	detail_link.text = "공식 설명 열기"
+	detail_link.tooltip_text = "인터넷 창으로 국가유산청 설명을 봅니다"
+	detail_link.custom_minimum_size = Vector2(0, 64)
+	detail_link.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	detail_link.pressed.connect(func(): OS.shell_open(String(detail_link.get_meta("url", ""))))
+	actions.add_child(detail_link)
+	detail_voice = VoiceGuide.new()
+	actions.add_child(detail_voice)
 	var back := Button.new()
 	back.text = "돌아가기"
 	back.custom_minimum_size = Vector2(0, 64)

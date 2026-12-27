@@ -92,6 +92,9 @@ static func ensure_cycle() -> void:
 				"rep_bonus": int(rv.get("rep_bonus", 120)),
 				"done": false,
 			}
+	if DemoMode.on():
+		contracts = DemoMode.ORDER.duplicate(true)
+		contracts["demo"]["done"] = int(gs.counters.get("rival_done", 0)) > 0
 	gs.rival_state = {"cycle": cyc, "contracts": contracts}
 
 
@@ -216,6 +219,7 @@ static func fulfill_rival(rival_id: String) -> String:
 	contracts[rival_id] = c
 	gs.rival_state["contracts"] = contracts
 	AudioManager.play_sfx("coin")
+	gs.bump("rival_done")
 	gs.note("【%s 납품 경쟁】 %s ×%d 납품 → +%d냥 · 명성 +%d" % [c["name"], DataDB.display_name(item_id), qty, pay, rep])
 	gs.stats_changed.emit()
 	return ""

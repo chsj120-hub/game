@@ -249,6 +249,10 @@ func _open(m: String) -> void:
 	cat_filter = ""  # 처음 열 때: 물건이 많으면 첫 종류, 적으면 전체
 	sel = ""
 	qty = 1
+	if m == "shop" and DemoMode.buying():  # 체험: 급한 주문에 쓸 미역을 골라 둔 채 연다
+		cat_filter = "specialty"
+		sel = "sp_jeju_miyeok"
+		qty = 10
 	if m == "shop" or (m == "sell" and not visible):
 		keeper_line = randi() % 1000 if keeper_line == 0 else keeper_line + 1
 	scroll.scroll_vertical = 0
@@ -674,7 +678,7 @@ func _detail_head(id: String, name_text: String, note: String) -> void:
 	var st := _stats_text(id)
 	if st != "":
 		_detail_text(st, Color(0.12, 0.35, 0.15), 19)
-	var desc := String(r.get("desc", r.get("note", "")))
+	var desc := (String(r.get("desc", r.get("note", ""))) + "\n" + MuseumLink.short(id)).strip_edges()
 	if desc.length() > 45:  # 긴 설명은 남는 자리에서만 스크롤해 아래 결정 버튼이 가려지지 않게 한다
 		if detail.get_child(0) is TextureRect:  # 설명이 길면 물건 그림을 줄여 자리를 낸다
 			(detail.get_child(0) as TextureRect).custom_minimum_size = Vector2(34, 34)

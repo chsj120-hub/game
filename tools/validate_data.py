@@ -648,7 +648,7 @@ for m in S["mains"]:  # 오프닝 프롤로그: 제목 카드 정보와 삽화·
         if not str(c.get("illust", "")).startswith("ill_") or not str(c.get("text", "")).strip():
             E(f"20 {m['id']}.opening_prologue 카드에 illust(ill_*)·text 필요")
 COUNTERS = {"open_facilities", "open_map", "buy", "sell", "craft", "unpack", "heritage", "battle_win", "trade_accept", "trade_done",
-            "save", "event_stage", "gather", "camp", "donate", "commission_accept", "commission"}
+            "save", "event_stage", "gather", "camp", "donate", "commission_accept", "commission", "rival_done"}
 for sc in TUT["scenarios"]:
     w = f"23 {sc['id']}"
     ref(sc["class"], w, {"classes"})
@@ -671,9 +671,11 @@ for st in TUT["steps"]:
         ref(c["node"], w, {"nodes"})
     elif t == "has_item":
         ref(c["item"], w)
+    elif t == "heritage":
+        ref(c["id"], w, {"heritage"})
     elif t == "event_progress" and c["event"] not in main_ids | {e["id"] for e in S["events"]}:
         E(f"{w}: 이벤트 {c['event']} 없음")
-    elif t not in ("ack", "counter", "visited", "at_node", "has_item", "event_progress", "equipped", "has_companion"):
+    elif t not in ("ack", "counter", "visited", "at_node", "has_item", "event_progress", "equipped", "has_companion", "heritage"):
         E(f"{w}: 조건 종류 {t}")
 if len({h["id"] for h in TUT["help"]}) != len(TUT["help"]):
     E("23 도움말 id 중복")
@@ -1362,6 +1364,19 @@ for p_ in load("33_story_paths.json").get("paths", []):   # 이야기로 열리�
     ref(p_.get("b", ""), w, {"nodes"})
     if p_.get("kind") not in ("border", "ferry") or not p_.get("req") or not p_.get("lines"):
         E(f"{w}: 종류·여는 조건·알림 글 확인")
+MUSEUM = load("35_museum.json")   # 박물관 소장품·녹음 해설 (tools/heritage/apply_links.py)
+for i_, m_ in MUSEUM["items"].items():
+    ref(i_, f"35 {i_}")
+    if m_.get("rel") not in ("same", "near", "kind", "tool", "about") or not all(m_.get(k) for k in ("name", "holder", "era", "material")):
+        E(f"35 {i_}: 관계·이름·소장·시대·재질 확인")
+for i_, p_ in MUSEUM["photos"].items():
+    ref(i_, f"35 photos {i_}", {"heritage"})
+    if len(p_["file"]) != 22 or not p_["name"] or p_["era"] not in ("대한제국", "일제강점기"):
+        E(f"35 photos {i_}: 번호·설명·시대 확인")
+for i_, u_ in MUSEUM["voice"].items():
+    ref(i_, f"35 voice {i_}", {"heritage"})
+    if not u_.startswith("http") or not u_.endswith(".mp3"):
+        E(f"35 voice {i_}: 주소 {u_}")
 MOUNTAINS = load("34_mountains.json")   # 큰 산 답사
 for m_ in MOUNTAINS.get("mountains", []):
     w = f"34 {m_.get('id')}"

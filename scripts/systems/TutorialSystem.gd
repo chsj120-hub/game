@@ -41,6 +41,8 @@ static func met(cond: Dictionary) -> bool:
 			return gs.count(String(cond["item"])) >= int(cond.get("n", 1))
 		"has_companion":
 			return (gs.party.size() + gs.barracks.size()) >= int(cond.get("n", 1))
+		"heritage":
+			return gs.heritage_state.has(String(cond["id"]))
 		"event_progress":
 			var st: Dictionary = gs.events_state.get(String(cond["event"]), {})
 			var done := int(st.get("stage", 0))

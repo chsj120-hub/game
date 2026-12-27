@@ -61,11 +61,15 @@ static func heritage(hid: String) -> Dictionary:
 			paths if known else [], Assets.any_icon(hid), 1 if known else 2, nid if known else "")
 	var state := String(CodexQuestModal.STATE_KO.get(String(gs.heritage_state.get(hid, "")), "답사"))
 	var pd: Dictionary = h.get("public_data", {})
-	var src := "\n출처: %s" % String(pd.get("provider", "")) if String(pd.get("provider", "")) != "" else ""
+	var src := "\n지정 정보: %s" % String(pd.get("provider", "")) if String(pd.get("provider", "")) != "" else ""
 	var reward := String(h.get("reward", ""))
 	var exhibit := {
 		"meta": "%s · %d등급 · %s · %s" % [h.get("designation", "국가유산"), tier, reg, state],
-		"body": String(h.get("desc", "")) + _note(hid) + LoreNote.heritage_stories(hid),
+		"body": String(h.get("desc", "")) + _note(hid) + visit_text(pd) + MuseumLink.text(hid) + LoreNote.heritage_stories(hid),
+		"url": String(pd.get("source_url", "")),
+		"voice": MuseumLink.voice(hid),
+		"photo": MuseumLink.photo(hid),
+		"voice_own": String(pd.get("relation", "")) == "same",
 		"reward": "보상: %s %s" % [HeritageSystem.reward_type_label(HeritageSystem.reward_type(h)), DataDB.display_name(reward)],
 		"source": (src + credit).strip_edges()
 	}
@@ -74,6 +78,23 @@ static func heritage(hid: String) -> Dictionary:
 	var entry := _entry(title, "%s · %d등급" % [state, tier], detail, paths, Assets.any_icon(hid), 0, nid)
 	entry["exhibit"] = exhibit
 	return entry
+
+
+## 도감 끝의 [실제로 보러 가기]: 국가유산청 기록의 이름과 지금 있는 곳. 이어진 기록이 없으면 ""
+## relation: same 같은 유산 · related 그 안이나 바로 이어지는 지정유산 · place 장소만 확인됨 (tools/heritage/links.txt)
+static func visit_text(pd: Dictionary) -> String:
+	var rel := String(pd.get("relation", ""))
+	if rel == "":
+		return ""
+	var living := String(pd["official_kind"]).contains("무형유산")
+	var lines := PackedStringArray(["【%s】" % ("지금도 이어지는 유산" if living else "실제로 보러 가기")])
+	var label: String = {"same": "공식 이름", "related": "관련 지정유산", "place": "관련 장소"}[rel]
+	lines.append("%s: %s (%s)" % [label, pd["official_name"], pd["official_kind"]])
+	if String(pd["address"]) != "":
+		lines.append("%s: %s" % ["전승 지역" if living else "있는 곳", pd["address"]])
+	if not living:
+		lines.append("가기 전에 문을 여는 때와 공개 여부를 확인하세요.")
+	return "\n\n" + "\n".join(lines)
 
 
 # ------------------------------------------------------------ 역사·설화·창작
@@ -98,7 +119,7 @@ static func lore_tab(tab: String, show_all: bool) -> Array:
 			continue
 		var r := DataDB.get_row(id)
 		var pd: Dictionary = r.get("public_data", {})
-		var src := "\n출처: %s (%s) %s" % [pd.get("provider", ""), pd.get("license", ""), pd.get("source_url", "")] if not pd.is_empty() else ""
+		var src := visit_text(pd) + MuseumLink.text(id)
 		var text := String(r.get("desc", r.get("codex", r.get("era_note", ""))))  # 이벤트 글은 codex, 본편은 era_note
 		var e := _entry(DataDB.display_name(id), "", "%s\n%s%s%s" % [DataDB.display_name(id), text, src, _note(id)], [], Assets.any_icon(id))
 		if id.begins_with("cp_"):
@@ -219,7 +240,7 @@ static func goods() -> Array:
 		var id := String(k)
 		var r := DataDB.get_row(id)
 		var nm := String(r.get("name", id))
-		out.append(_entry(nm, "%d등급" % int(r.get("tier", 1)), "%s (%d등급) — %s\n%s" % [nm, int(r.get("tier", 1)), r.get("real_name", ""), r.get("desc", "")], [], Assets.any_icon(id)))
+		out.append(_entry(nm, "%d등급" % int(r.get("tier", 1)), "%s (%d등급) — %s\n%s%s" % [nm, int(r.get("tier", 1)), r.get("real_name", ""), r.get("desc", ""), MuseumLink.text(id)], [], Assets.any_icon(id)))
 	return _groups([["물산", out]])
 
 

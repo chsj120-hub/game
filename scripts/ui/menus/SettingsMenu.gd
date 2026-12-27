@@ -49,7 +49,11 @@ static func _open_credits(host, from_title: bool) -> void:
 		{"text": "대동여지도 어드벤처 — 외부 리소스 출처 · 라이선스"},
 		{"text": "전투 도트 이펙트: pixelfx (patch-gg, MIT License) · github.com/patch-gg/pixelfx", "hint": "14종 도트 전투 이펙트"},
 		{"text": "엔진: Godot Engine 4.7.2 (MIT License)", "hint": "게임 엔진"},
-		{"text": "국가유산 공공데이터: 국가유산청 · 위키미디어 커먼즈 (공공누리 제1유형 / 퍼블릭 도메인)", "hint": "도감 유물·사적 정보"},
+		{"text": "국가유산 이름·종목·소재지: 국가유산청 공공데이터 (이용허락범위 제한 없음)", "hint": "도감의 '실제로 보러 가기'와 유산 문제"},
+		{"text": "녹음 해설: 국가유산청 음성 해설 (누를 때 인터넷으로 들음)", "hint": "도감의 [녹음 해설 듣기]"},
+		{"text": "옛 사진: 국립중앙박물관 소장 유리건판 (전국 박물관 e뮤지엄)", "hint": "도감의 [옛 사진 보기] · 테두리를 자르고 크기를 줄였습니다"},
+		{"text": "박물관 소장품 정보: 전국 박물관 e뮤지엄 · 국립중앙박물관 · 국립해양유산연구소 · 제주 민속자연사박물관", "hint": "도감과 물건 설명의 '박물관에서 보기'"},
+		{"text": "도감 참고 사진: 국가유산청 · 국립중앙박물관 · 위키미디어 커먼즈 (공공누리 제1유형 / 퍼블릭 도메인 / CC0)", "hint": "도감 유물 그림"},
 	]
 	for hid in CodexEntries.PICTURE_CREDITS.keys():
 		rows.append({"text": "  · %s: %s" % [DataDB.display_name(String(hid)), String(CodexEntries.PICTURE_CREDITS[hid])]})

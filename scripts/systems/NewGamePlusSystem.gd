@@ -29,7 +29,7 @@ const QUICK_META_PATH := "user://ngplus_meta_test.json"
 
 ## 빠른 테스트의 여정 마감은 실제 회차 기록을 건드리지 않는다
 static func meta_path() -> String:
-	return QUICK_META_PATH if QuickStart.on() else META_PATH
+	return QUICK_META_PATH if QuickStart.on() or DemoMode.on() else META_PATH
 
 
 static func has_ng_meta() -> bool:

@@ -121,7 +121,10 @@ static func _on_battle_finished(host, result: String, summary: Dictionary) -> vo
 				host.traveler.resume()
 		"defeat":
 			AudioManager.play_sfx("defeat")
-			SurvivalSystem.rescue_to_inn()
+			if DemoMode.on():
+				gs.note("고 할망이 해녀들을 불러와 왜구를 막아섰습니다. 몸을 추슬렀으니 다시 맞서 볼 수 있습니다.")
+			else:
+				SurvivalSystem.rescue_to_inn()
 			if inst.has("event"):
 				EventSystem.resolve_stage(String(inst["event"]), {"ok": false})
 		_:
@@ -138,6 +141,8 @@ static func _on_battle_finished(host, result: String, summary: Dictionary) -> vo
 			host.traveler.pos = DataDB.node_pos(gs.current_node)
 		elif not host.traveler.moving:  # 뱃길 끝에서 벌인 싸움: 닫혔던 도착 창을 다시 연다
 			host._on_arrived(gs.current_node, true)
+	if DemoMode.on() and result != "victory":  # 체험: 잃는 것 없이 온전한 몸으로 바로 다시 싸운다
+		QuickStart.heal()
 	if inst.get("climb", false):  # 큰 산 답사 가운데 벌인 싸움
 		MountainSystem.after_fight(host, result == "victory")
 	gs.stats_changed.emit()

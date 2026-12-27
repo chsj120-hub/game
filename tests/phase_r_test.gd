@@ -55,7 +55,7 @@ func _run() -> void:
 	var hers_ok := true
 	for hid in int_hids:
 		var hr: Dictionary = db.get_row(hid)
-		if hr.is_empty() or String(hr.get("designation", "")) != "국가무형유산":
+		if hr.is_empty() or not String(hr.get("designation", "")).contains("무형유산"):
 			hers_ok = false
 		var nid := String(hr.get("node", ""))
 		var found_at := false

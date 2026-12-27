@@ -10,15 +10,49 @@ var wrong := 0
 var need := 3
 var feedback := ""
 var buttons: Array = []
+var box: VBoxContainer   ## 안내판 → 문제 → 보기 → 풀이. 긴 글은 줄을 바꾼다
+var ask: Label
 
 
 func _setup() -> void:
+	box = VBoxContainer.new()
+	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	box.offset_left = 80
+	box.offset_right = -80
+	box.offset_top = 140
+	box.offset_bottom = -70
+	box.add_theme_constant_override("separation", 12)
+	add_child(box)
+	var brief := String(params.get("_brief", ""))
+	if brief != "":
+		_line(20, Color(0.8, 0.9, 1.0)).text = brief
+		_line(18, Color(0.7, 0.7, 0.6)).text = "※ 안내판을 잘 읽으면 풀 수 있습니다. 모르면 주막 소문·서점에서 지식을 쌓은 뒤 다시 오세요."
+	ask = _line(26, Color(1, 0.95, 0.8))
 	var bank: Array = params.get("bank", []).duplicate()
 	bank.shuffle()
 	need = mini(int(params.get("need", 3)), bank.size())
 	questions = bank.slice(0, mini(bank.size(), need + 1))
+	# 유산의 실제 사실을 묻는 문제("why" 가 붙은 것)가 있으면 꼭 하나는 낸다.
+	# 마지막 정답 뒤에는 창이 곧 닫혀 한 줄 사실을 읽을 수 없으므로 그 앞 문항에 둔다
+	var facts := bank.filter(func(q): return q.has("why"))
+	var early := maxi(1, need - 1)
+	if not facts.is_empty() and not questions.slice(0, early).any(func(q): return q.has("why")):
+		var at := randi() % early
+		var last := questions.find(facts[0])
+		if last >= 0:
+			questions[last] = questions[at]
+		questions[at] = facts[0]
 	instruction = "정답을 고르세요 — %d문항 정답 시 성공(오답 1회 허용). %s" % [need, String(params.get("note", ""))]
 	_show()
+
+
+func _line(fs: int, col: Color) -> Label:
+	var l := Label.new()
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", fs)
+	l.add_theme_color_override("font_color", col)
+	box.add_child(l)
+	return l
 
 
 func _show() -> void:
@@ -31,14 +65,20 @@ func _show() -> void:
 	var q: Dictionary = questions[qi]
 	order = range(q["options"].size())
 	order.shuffle()
+	ask.text = "문항 %d — %s" % [qi + 1, q["q"]]
 	for i in order.size():
 		var b := Button.new()
 		b.text = "%d. %s" % [i + 1, q["options"][order[i]]]
-		b.position = Vector2(80, 260 + i * 64)
 		b.custom_minimum_size = Vector2(760, 52)
-		b.add_theme_font_size_override("font_size", 25)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		if b.text.length() > 40:  # 설명 고르기처럼 긴 보기
+			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			b.add_theme_font_size_override("font_size", 21)
+		else:
+			b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			b.add_theme_font_size_override("font_size", 25)
 		b.pressed.connect(_pick.bind(order[i]))
-		add_child(b)
+		box.add_child(b)
 		buttons.append(b)
 
 
@@ -55,6 +95,8 @@ func _pick(opt: int) -> void:
 		if wrong > 1:
 			_end(false)
 			return
+	if String(q.get("why", "")) != "":  # 답 뒤에 붙는 한 줄 사실
+		feedback += "  " + String(q["why"])
 	qi += 1
 	if correct >= need:
 		_end(true)
@@ -73,10 +115,4 @@ func _input(ev: InputEvent) -> void:  # [M9] 보기 버튼에 포커스가 있�
 
 
 func _draw_game() -> void:
-	var brief := String(params.get("_brief", ""))
-	if brief != "":
-		draw_string(font, Vector2(80, 100), brief, HORIZONTAL_ALIGNMENT_LEFT, size.x - 160, 20, Color(0.8, 0.9, 1.0))
-		draw_string(font, Vector2(80, 180), "※ 안내판을 잘 읽으면 풀 수 있습니다. 모르면 주막 소문·서점에서 지식을 쌓은 뒤 다시 오세요.", HORIZONTAL_ALIGNMENT_LEFT, size.x - 160, 18, Color(0.7, 0.7, 0.6))
-	if qi < questions.size():
-		draw_string(font, Vector2(80, 210), "문항 %d — %s" % [qi + 1, questions[qi]["q"]], HORIZONTAL_ALIGNMENT_LEFT, size.x - 160, 26, Color(1, 0.95, 0.8))
 	draw_string(font, Vector2(80, size.y - 40), "정답 %d/%d   %s" % [correct, need, feedback], HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color(0.9, 0.9, 0.6))

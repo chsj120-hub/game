@@ -133,6 +133,8 @@ const STORY_ROLE_FAC := {"official": ["gwana"], "innkeeper": ["jumak", "restaura
 
 ## 지금 거점에서 이 이야기를 들려줄 시설("" = 특정 시설 없음 → 유산·이야기 목록에 둔다)
 static func story_fac(a: Dictionary) -> String:
+	if DemoMode.on():  # 체험에서는 시설을 뒤지지 않고 [답사록 · 화첩] 목록에서 바로 만난다
+		return ""
 	var parts := String(a.get("stage", {}).get("who", "")).split(":")
 	if parts.size() < 2 or parts[0] != "npc":
 		return ""

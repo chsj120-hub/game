@@ -8,6 +8,7 @@ signal continue_pressed
 signal new_game_pressed(cls: String, scenario: String)
 signal ngplus_pressed
 signal quick_pressed(cls: String, mode: String)
+signal demo_pressed
 signal settings_pressed
 signal help_pressed
 signal intro_pressed
@@ -179,8 +180,9 @@ func _show_main() -> void:
 	title_lbl.show()
 	sub_lbl.show()
 	foot.show()
-	_place(Vector2(660, 370), Vector2(600, 660))
+	_place(Vector2(660, 280), Vector2(600, 770))
 	_big_btn("시작하기", "주인공을 고르고 새 여정을 시작합니다", func(): _show_hero_select(), true)
+	_big_btn("30분 체험", "제주 조천의 유산과 이야기를 만납니다", func(): demo_pressed.emit(), true)
 	var cont := _big_btn("이어하기", "마지막으로 저장한 주막에서 계속합니다" if GameState.has_save() else "저장된 여정이 없습니다", func(): continue_pressed.emit(), GameState.has_save())
 	cont.tooltip_text = "저장은 주막(온돌방)에서 할 수 있습니다"
 	_big_btn("앨범보기", "모은 삽화를 다시 봅니다", func(): _show_album(0), true)
