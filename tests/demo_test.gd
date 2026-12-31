@@ -22,6 +22,7 @@ func _run() -> void:
 	gs = root.get_node("/root/GameState")
 	var st = root.get_node("/root/Settings")
 	var DM = load("res://scripts/systems/DemoMode.gd")
+	SF = load("res://scripts/ui/StoryFlow.gd")
 	var SV = load("res://scripts/systems/SaveSystem.gd")
 	var TU = load("res://scripts/systems/TutorialSystem.gd")
 	seen_before = Dictionary(st.get_value("tutorial_seen")).duplicate()
@@ -50,6 +51,52 @@ func _run() -> void:
 	check(main.tut_panel.visible and "연북정" in main.tut_title.text and not main.tut_pointer.keys.is_empty(), "여는 이야기 뒤에 첫 안내가 저절로 뜬다(설정에서 안내를 껐어도)")
 
 	check(find_button("튜토리얼 끄기") == null and find_button("확인 · 닫기", main.tut_panel) == null, "체험에서는 안내를 끌 수 없다")
+	var same: Array = main.tut_pointer.keys.duplicate()
+	main.tut_pointer._rects = [Rect2(0, 0, 10, 10)]
+	main._refresh_tutorial()
+	check(main.tut_pointer.keys == same and main.tut_pointer._rects.size() == 1, "같은 곳을 가리키는 동안 화살표를 지웠다 그리지 않는다(깜빡임)")
+	main.tut_fold.pressed.emit()
+	await frames(2)
+	check(not main.tut_panel.visible and main.tut_tab.visible, "안내 쪽지를 접을 수 있다")
+	main.tut_tab.pressed.emit()
+	await frames(2)
+	check(main.tut_panel.visible and not main.tut_tab.visible, "접은 쪽지를 다시 편다")
+	main._open_node_list()
+	await frames(3)
+	check(main.tut_pointer._find("t:연북정") != null and main.tut_pointer._find("t:답사록 · 화첩") == null, "화첩을 열면 화살표가 이미 누른 단추에 남지 않는다")
+	gs.request_dialogue({"cast": ["hero"], "lines": [{"who": "hero", "text": "시험"}], "title": "시험", "key": "test:tut"}, func(_c): pass)
+	await frames(4)
+	check(main.dlg != null and not main.tut_panel.visible and not main.tut_tab.visible and main.tut_pointer.keys.is_empty(), "대화 중에는 안내 쪽지와 화살표가 사라진다")
+	await clear_dialogue()
+	await frames(4)
+	check(main.tut_panel.visible and main.tut_pointer.keys == same, "대화가 끝나면 안내가 돌아온다")
+	var reveal := load("res://scripts/ui/modals/DiscoveryReveal.gd")  # 이름으로 바로 쓰면 이 시험이 자동 로드보다 먼저 읽혀 실패한다
+	reveal.show_reveal(main, "시험", "시험", null, [])
+	await frames(2)
+	check(not main.tut_panel.visible and main.tut_pointer.keys.is_empty(), "발견 화면에서도 안내가 사라진다")
+	gs.request_dialogue({"cast": ["hero"], "lines": [{"who": "hero", "text": "시험"}], "title": "시험", "key": "test:tut2"}, func(_c): pass)
+	await frames(4)
+	check(main.dlg == null, "발견 화면을 보는 동안에는 대화가 그 위를 덮지 않는다")
+	await confirm_reveals()
+	await frames(3)
+	check(main.dlg != null, "발견 화면을 닫으면 미뤄 둔 대화가 이어진다")
+	await clear_dialogue()
+	await frames(3)
+	check(main.tut_panel.visible, "발견 화면이 끝나면 안내가 돌아온다")
+	main._close_menu()
+	for k in 2:
+		find_button("주막", main.city.list).pressed.emit()
+		await frames(3)
+		check(main.menu.visible == (k == 0), "시설 단추를 %s" % ("누르면 열린다" if k == 0 else "다시 누르면 닫힌다"))
+		if k == 0:
+			check(not main.tut_panel.get_global_rect().intersects(main.menu.get_global_rect()), "안내 쪽지가 열린 창을 가리지 않는다")
+	for cmd in ["bag", "quest", "party", "codex", "help"]:
+		main._on_command(cmd)
+		await frames(2)
+		var opened: bool = load("res://scripts/ui/menus/MainMenuModal.gd").any_open(main)
+		main._on_command(cmd)
+		await frames(2)
+		check(opened and not load("res://scripts/ui/menus/MainMenuModal.gd").any_open(main), "아래 단추를 다시 누르면 닫힌다: %s" % cmd)
 	# 싸움에 져도 잃는 것 없이 다시 한다
 	var cash: int = gs.money
 	gs.hp = 1.0
@@ -92,7 +139,8 @@ func _run() -> void:
 			break
 		await story()
 	check(String(gs.events_state.get("ev_her_n014", {}).get("status", "")) == "done", "선비 이야기가 끝난다")
-	check(int(gs.counters.get("battle_win", 0)) == 1, "싸움은 이야기 속 한 번뿐이다 (%d)" % int(gs.counters.get("battle_win", 0)))
+	check(autos >= 2 and again >= 1, "이야기가 저절로 이어지고(%d번) 틀린 놀이만 단추로 다시 했다(%d번)" % [autos, again])
+	check(int(gs.counters.get("battle_win", 0)) == 1,"싸움은 이야기 속 한 번뿐이다 (%d)" % int(gs.counters.get("battle_win", 0)))
 	var others: Array = gs.events_state.keys().filter(func(k): return k != "ev_her_n014")
 	check(others.is_empty(), "다른 이야기는 열리지 않는다 %s" % str(others))
 	# 끝맺음
@@ -106,12 +154,13 @@ func _run() -> void:
 	await frames(10)
 	check(main.title_active and not DM.on(), "끝나면 처음 화면으로 돌아가고 체험이 꺼진다")
 
-	# 두 번째 사람
+	# 두 번째 사람 (앞사람이 안내를 접어 두고 갔어도 처음부터 펴져 있다)
+	main.tut_folded = "tut_demo_01"
 	btn = find_button("30분 체험", main.title_view)
 	if btn != null:
 		btn.pressed.emit()
 	await frames(5)
-	check(DM.on() and step_no() == 1 and gs.heritage_state.is_empty() and not TU.seen(TU.current()) and not gs.flags.has("demo_end"), "두 번째 사람도 처음부터 안내를 듣는다")
+	check(DM.on() and step_no() == 1 and gs.heritage_state.is_empty() and not TU.seen(TU.current()) and not gs.flags.has("demo_end") and main.tut_folded == "" and main.story_tried.is_empty(), "두 번째 사람도 처음부터 안내를 듣는다")
 	print("걸은 시간(빨리 감기 전) %.0f초" % walked)
 	_finish(st, tut_before)
 
@@ -159,9 +208,11 @@ func buy(name: String, n: int) -> void:
 
 func visit(name: String) -> void:
 	main._close_menu()
-	here_list()
 	await frames(3)
-	await press(name)
+	var b := find_button("%s 살피기" % name, main.city.side_list)
+	check(b != null, "거점 화면에서 바로 살핀다: %s" % name)
+	if b != null:
+		b.pressed.emit()
 	await frames(4)
 	await win_minigame()
 	await clear_dialogue()
@@ -205,6 +256,11 @@ func press(sub: String) -> bool:
 	return await super(sub)
 
 
+var SF = null
+var autos := 0
+var again := 0
+
+
 func story() -> void:
 	await clear_dialogue()
 	if main.in_battle:
@@ -212,12 +268,27 @@ func story() -> void:
 		return
 	if await win_minigame():
 		return
-	main._close_menu()
-	here_list()
-	await frames(3)
-	var b := find_button("사흘째 북쪽")
-	say("  이야기 단추: %s" % ("없음 — " + menu_dump() if b == null else b.text.left(60)))
+	# 누르지 않고 기다려 본다: 처음 여는 장면은 저절로 이어지고, 지거나 틀린 장면은 단추로만 다시 연다
+	var key: String = SF._key("ev_her_n014")
+	var first: bool = not main.story_tried.has(key)
+	await create_timer(1.0).timeout
+	var opened: bool = main.dlg != null or main.in_battle or main._mg_active() or key != SF._key("ev_her_n014")
+	if String(gs.events_state.get("ev_her_n014", {}).get("status", "")) == "done" or main.title_active:
+		return
+	if first:
+		autos += 1
+		check(opened, "장면이 저절로 이어진다: %s" % key)
+		return
+	check(not opened, "실패한 장면은 저절로 다시 열리지 않는다: %s" % key)
+	if opened:
+		return
+	var b: Button = null
+	for t in ["맞서러 나서기", "말 걸기", "이야기 이어 가기"]:
+		if b == null:
+			b = find_button(t, main.city.side_list)
+	check(b != null, "실패한 장면은 거점 화면의 단추로 다시 연다: %s" % key)
 	if b != null:
+		again += 1
 		b.pressed.emit()
 	await frames(5)
 

@@ -3,7 +3,7 @@ extends Control
 ## 대동여지도 인터랙티브 모달 (완전판 1.2)
 ##  · 마우스 휠 100~300% 줌(커서 기준) + 좌클릭 드래그 팬
 ##  · 거점 자석 흡착: 커서가 노드 반경 3.8%(화면 폭 기준) 이내면 가장 가까운 노드로 깃발 흡착
-##  · 목적지 지정 시 주황 펄스 점선 경로 + 예상 행군 거리(리)·소요 시간·뱃삯 표시 → [행군 시작]
+##  · 목적지 지정 시 흐르는 주황 점선 경로 + 예상 행군 거리(리)·소요 시간·뱃삯 표시 → [행군 시작]
 ##  · [전국 지도] 토글: 17권역 조망, 권역 클릭 시 그 권역 대표 거점(hub)을 목적지로
 ## 닫혀 있을 때 visible=false · process_mode=DISABLED (완전판 11.3)
 
@@ -655,8 +655,8 @@ func _draw_crossings() -> void:
 
 
 func _draw_route_preview() -> void:
-	# 경로 미리보기: 주황 펄스 점선
-	var pulse := 0.6 + 0.4 * sin(t * 5.0)
+	# 경로 미리보기: 목적지 쪽으로 천천히 흐르는 주황 점선. 밝기는 그대로 두고, 점선 무늬는 구간이 바뀌어도 이어진다
+	_route_px = 0.0
 	for leg in path:
 		if DataDB.region_of_node(String(leg["from"])) != region_view and DataDB.region_of_node(String(leg["to"])) != region_view:
 			continue
@@ -664,12 +664,12 @@ func _draw_route_preview() -> void:
 		var b := _to_screen(DataDB.node_pos(String(leg["to"])))
 		if DataDB.region_of_node(String(leg["from"])) != DataDB.region_of_node(String(leg["to"])):
 			b = a + (b - a).normalized() * 60.0
-			_dashed(a, b, Color(1.0, 0.55, 0.1, pulse), 6.0, fmod(t * 60.0, 24.0))
+			_route_dash(a, b, Color(1.0, 0.55, 0.1, 0.9))
 			continue
-		_dashed_terrain(DataDB.node_pos(String(leg["from"])), DataDB.node_pos(String(leg["to"])), pulse)
+		_dashed_terrain(DataDB.node_pos(String(leg["from"])), DataDB.node_pos(String(leg["to"])))
 	if free_pts.size() >= 2 and region_view == GameState.current_region:
 		for i in range(1, free_pts.size()):
-			_dashed_terrain(free_pts[i - 1], free_pts[i], pulse)
+			_dashed_terrain(free_pts[i - 1], free_pts[i])
 		if free_target != Vector2.INF:
 			var ft := _to_screen(free_target)
 			draw_line(ft, ft + Vector2(0, -34), Color(0.3, 0.15, 0.05), 3)
@@ -677,16 +677,25 @@ func _draw_route_preview() -> void:
 
 
 ## 길 미리보기 한 구간: 관도·평지는 주황, 실제로 산길인 곳은 붉은색(그림의 산과 지형이 조금 다를 수 있어 지형대로 칠한다)
-func _dashed_terrain(a: Vector2, b: Vector2, pulse: float) -> void:
+func _dashed_terrain(a: Vector2, b: Vector2) -> void:
 	var key := "%s|%s|%s" % [region_view, a, b]
 	if not _runs.has(key):
 		if _runs.size() > 200:
 			_runs.clear()
 		_runs[key] = TravelSystem.terrain_runs(region_view, a, b)
 	for r in _runs[key]:
-		_dashed(_to_screen(r[0]), _to_screen(r[1]), Color(0.85, 0.12, 0.08, pulse) if r[2] else Color(1.0, 0.55, 0.1, pulse), 6.0, fmod(t * 60.0, 24.0))
+		_route_dash(_to_screen(r[0]), _to_screen(r[1]), Color(0.85, 0.12, 0.08, 0.9) if r[2] else Color(1.0, 0.55, 0.1, 0.9))
 		if r[2]:
 			_hill_marks(_to_screen(r[0]), _to_screen(r[1]))
+
+
+var _route_px := 0.0  ## 이번 그리기에서 지금까지 이어 온 길 길이(화면 px)
+
+
+## 길 미리보기 점선 한 토막. 앞 토막에서 이어지는 무늬라 짧은 토막이 켜졌다 꺼졌다 하지 않는다
+func _route_dash(a: Vector2, b: Vector2, col: Color) -> void:
+	_dashed(a, b, col, 6.0, fposmod(_route_px - t * 24.0, 24.0))
+	_route_px += a.distance_to(b)
 
 
 ## 산길 토막 위에 작은 산 모양(∧)을 놓는다: 색을 가리기 어려워도 산길을 안다

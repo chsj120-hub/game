@@ -78,8 +78,10 @@ func clear_dialogue() -> void:
 	for i in 60:
 		if main.dlg == null:
 			await frames(2)
-			if main.dlg == null:
+			if main.dlg == null and not await confirm_reveals():
 				return
+			if main.dlg == null:
+				continue
 		var d = main.dlg
 		if d.has_method("_finish_typing"):
 			d._finish_typing()
@@ -92,6 +94,16 @@ func clear_dialogue() -> void:
 		else:
 			d._advance()
 		await frames(3)
+
+
+## 발견 화면의 [확인]을 사람처럼 누른다. 누른 것이 있으면 true
+func confirm_reveals() -> bool:
+	for c in main.overlay.get_children():
+		if c.get_script() != null and String(c.get_script().resource_path).ends_with("DiscoveryReveal.gd") and not c.is_queued_for_deletion():
+			find_button("확인", c).pressed.emit()
+			await frames(3)
+			return true
+	return false
 
 
 func _find_button(d: Node, key: String) -> Button:
@@ -282,25 +294,15 @@ func _run() -> void:
 	if not await expect_step(8, "제주목 도착"): return _end()
 
 	# 7. 관아에서 첫 이야기(김만덕 1장 1단계)
-	await talk_story()
+	await auto_story(1)
 	if not await expect_step(9, "관아 첫 이야기"): return _end()
 
 	# 8. 조천 이동
 	await travel_to("ND_17_TOWN_JOCHEON")
 	if not await expect_step(10, "조천 도착"): return _end()
 
-	# 9. 이야기 진행(김만덕 1장 2단계) — 제주목 1단계가 남았으면 되돌아가서 진행
-	for tries in 4:
-		if not await talk_story():
-			if gs.current_node != "ND_17_CITY_JEJUMOKJEJUEUPSEONG":
-				await travel_to("ND_17_CITY_JEJUMOKJEJUEUPSEONG")
-			else:
-				await travel_to("ND_17_TOWN_JOCHEON")
-			continue
-		if step_no() > 10:
-			break
-		if gs.current_node == "ND_17_CITY_JEJUMOKJEJUEUPSEONG":
-			await travel_to("ND_17_TOWN_JOCHEON")
+	# 9. 이야기 진행(김만덕 1장 2~3단계): 조천에 들어가면 저절로 이어져 1장이 끝난다
+	await auto_story(3)
 	if not await expect_step(11, "이야기 진행"): return _end()
 
 	# 12. 유산 답사
@@ -383,6 +385,19 @@ func _run() -> void:
 	# 18. 완료 (마지막 안내 대화를 끝까지 넘기면 끝)
 	await expect_step(18, "완료")
 	_end()
+
+
+## 본편은 아무것도 누르지 않아도 이어진다: 1장이 n단계까지 나아갈 때까지 대화만 넘긴다
+func auto_story(n: int) -> void:
+	for i in 40:
+		var st: Dictionary = gs.events_state.get("ev_main_mandeok", {})
+		if int(st.get("chapter", 0)) > 0 or int(st.get("stage", 0)) >= n:
+			say("  · 이야기가 저절로 이어짐: %d장 %d단계까지" % [int(st.get("chapter", 0)) + 1, int(st.get("stage", 0))])
+			return
+		await create_timer(0.2).timeout
+		await clear_dialogue()
+	say("  ✗ 이야기가 저절로 이어지지 않음")
+	failed = true
 
 
 ## 시설을 차례로 열어 [대화하기] → 【이야기】 카드를 누른다. 눌렀으면 true

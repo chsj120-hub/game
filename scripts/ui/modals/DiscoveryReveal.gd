@@ -29,9 +29,17 @@ func _set_shine(progress: float) -> void:
 ## kicker: 윗줄(예 "새 유산 발견"), lines: 얻은 것 줄들. tex 가 없으면 그림 없이 글만.
 static func show_reveal(host, kicker: String, title: String, tex: Texture2D, lines: Array, on_close: Callable = Callable()) -> void:
 	var r := DiscoveryReveal.new()
-	r._on_close = on_close
+	r._on_close = func():
+		if on_close.is_valid():
+			on_close.call()
+		host._pump_dialogue.call_deferred()  # 이 화면을 보는 동안 미뤄 둔 대화를 잇는다
 	host.overlay.add_child(r)
 	r._build(kicker, title, tex, lines)
+
+
+## 발견 화면이 떠 있는가(그동안 대화도 안내도 위를 덮지 않는다)
+static func open_in(host) -> bool:
+	return host.overlay.get_children().any(func(c): return c is DiscoveryReveal and not c.is_queued_for_deletion())
 
 
 static func first_texture(paths: Array) -> Texture2D:

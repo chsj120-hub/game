@@ -20,11 +20,7 @@ var _days: int = 7  ## 파견 기간(7=일주일, 30=한 달)
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	mouse_filter = Control.MOUSE_FILTER_STOP
-	var dim := ColorRect.new()
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0.05, 0.03, 0.02, 0.55)
-	add_child(dim)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE  # 창 바깥의 시설·아래 단추는 그대로 눌린다(같은 단추를 다시 누르면 닫힘)
 	var panel := PanelContainer.new()
 	panel.position = Vector2(416, 20)
 	panel.size = Vector2(1496, 684)

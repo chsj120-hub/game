@@ -8,6 +8,9 @@ const DIR := "res://assets/parallax/road/"
 const PASS_NODES := ["temple", "fort", "beacon", "stupa", "shrine"]
 const PADDY_REGIONS := ["MAP_02", "MAP_05", "MAP_06", "MAP_07", "MAP_08", "MAP_11", "MAP_12"]
 const JEJU := "MAP_17"
+## 양끝에 단색 사각형이 남은 그림은 길이 이어진 부분만 쓴다 [시작, 끝] (그림 폭에 대한 비율)
+const CLEAN_PART := {"basalt_1": [0.24, 0.83], "basalt_2": [0.24, 0.83], "basalt_3": [0.24, 0.83],
+	"river_1": [0.235, 0.965], "river_2": [0.075, 0.935], "paddy_2": [0.24, 1.0], "pass_1": [0.106, 0.905], "pass_3": [0.17, 0.81]}
 
 var _variants := {}  ## 종류 -> 그림 목록
 var _segments := {}  ## 화면 조각 번호 -> 그림 (한 번 정하면 지나갈 때까지 유지)
@@ -39,12 +42,12 @@ func variants(kind: String) -> Array:
 				var image := load(path) as Texture2D
 				if image == null:
 					continue
-				if kind == "basalt" and i <= 3:
-					# 제주 길 세 장은 양끝에 단색 사각형이 남아 있어 돌이 이어진 부분만 쓴다.
-					var stone := AtlasTexture.new()
-					stone.atlas = image
-					stone.region = Rect2(image.get_width() * 0.24, 0, image.get_width() * 0.59, image.get_height())
-					list.append(stone)
+				var part: Array = CLEAN_PART.get("%s_%d" % [kind, i], [])
+				if not part.is_empty():
+					var clean := AtlasTexture.new()
+					clean.atlas = image
+					clean.region = Rect2(image.get_width() * part[0], 0, image.get_width() * (part[1] - part[0]), image.get_height())
+					list.append(clean)
 				else:
 					list.append(image)
 		_variants[kind] = list

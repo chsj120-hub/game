@@ -33,7 +33,15 @@ var tut_title: Label
 var tut_body: Label
 var tut_next: Button
 var tut_close: Button
-var dlg: DialogueView = null   ## 재생 중인 대화(없으면 null)
+var tut_fold: Button           ## 안내 쪽지의 [접기 ✕]
+var tut_tab: Button            ## 접어 둔 쪽지를 다시 펴는 작은 [지금 할 일]
+var tut_busy := false          ## 대화·문답·전투 같은 장면이 떠 있어 안내를 치워 둔 상태
+var tut_folded := ""          ## 접어 둔 안내 단계 id(다음 단계로 넘어가면 저절로 다시 펴진다)
+var story_visit := ""         ## StoryFlow: 지금 들어와 있는 곳
+var story_tried := {}         ## StoryFlow: 이번 방문에서 저절로 열어 본 장면
+var story_chapter := {}       ## StoryFlow: 이번 방문에서 이어 온 장
+var story_wait := 0.0
+var dlg: DialogueView = null  ## 재생 중인 대화(없으면 null)
 var title_active := false     ## [H8] 시작 화면이 떠 있는 동안 HUD·단축키 막음
 var city: CityView             ## 거점 화면(세일링 에라식 — 왼쪽 시설 메뉴, 시설마다 배경·사람이 바뀜)
 var toast_overlay: ToastOverlay
@@ -399,7 +407,7 @@ func _play_opening() -> void:
 		var node := String(s0.get("node", ""))
 		var title := String(chs[0].get("title", ""))
 		if node == gs.current_node:
-			goal = "이곳 %s에서 「%s」의 첫걸음을 뗀다. 왼쪽 시설 가운데 이야기를 들려줄 사람이 있는 곳(관아·주막 등)에 들어가 [대화하기]를 누르자." % [here, title]
+			goal = "이곳 %s에서 「%s」의 첫걸음을 뗀다." % [here, title]
 		elif node != "":
 			goal = "「%s」의 첫걸음은 %s에서 시작된다. [지도]를 열어 그곳으로 가자." % [title, DataDB.display_name(node)]
 	if goal != "":
@@ -412,6 +420,8 @@ func _play_opening() -> void:
 
 func _after_start() -> void:
 	title_active = false
+	StoryFlow.reset(self)
+	tut_folded = ""  # 앞사람이 접어 둔 안내가 새로 시작한 사람에게 이어지지 않게
 	if title_view:
 		title_view.hide()
 	var gs := GameState
@@ -519,6 +529,8 @@ func _process(_d: float) -> void:
 		for m in [map_modal, discovery_modal, grid_modal, ledger_modal, expedition_modal, barracks_modal, codex_quest_modal, journal_modal, board_modal]:
 			covered = covered or (m != null and m.visible)
 		map_button.visible = not (covered or _is_modal_blocked())
+	StoryFlow.tick(self, _d)
+	TutorialPanel.place(self)
 
 
 func _on_command(cmd: String) -> void:
@@ -531,12 +543,17 @@ func _on_command(cmd: String) -> void:
 		return
 	if camp_open() and not (cmd in ["help", "settings"]):
 		return
+	if not title_active and MainMenuModal.showing(self, cmd):  # 이미 열린 창의 단추를 다시 누르면 닫는다
+		_close_menu()
+		return
 	if traveler.moving and not (cmd in ["stop", "ff", "map", "codex", "knowledge", "bag", "help", "settings"]):
 		GameState.note("행군 중입니다 — 먼저 정지(Space)하세요.")
 		return
 	if city != null and city.visible and cmd in Dashboard.CITY_OFF:
 		GameState.note("거점 안에서는 탐색만 할 수 있습니다. 쉬려면 주막, 그 밖의 일은 성 밖에서 하세요.")
 		return
+	if not title_active and not (cmd in ["map", "stop", "ff"]) and MainMenuModal.wide_open(self):
+		_close_menu()  # 다른 일을 고르면 떠 있던 넓은 창은 먼저 닫는다
 	match cmd:
 		"map":
 			if map_modal.visible:
@@ -547,9 +564,6 @@ func _on_command(cmd: String) -> void:
 		"help": _open_help()
 		"settings": _open_settings()
 		"bag":
-			if grid_modal.visible and grid_modal.mode == "bag":
-				grid_modal.close()
-				return
 			_open_bag()
 		"equip": _open_equip()
 		"codex": _open_codex()

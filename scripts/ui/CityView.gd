@@ -56,6 +56,7 @@ var facility_panel: PanelContainer
 var scenery_toggle: Button
 var side_panel: PanelContainer
 var side_list: VBoxContainer
+var story_sig := ""  ## 지금 놓인 이야기 단추들(StoryFlow 가 바뀐 것을 보고 다시 그린다)
 var _want := false
 var _last_node := ""
 var _arrival: Label
@@ -244,8 +245,6 @@ func _process(_d: float) -> void:
 		if not scenery_toggle.visible and not facility_panel.visible:
 			_set_scenery(false)
 			side_panel.visible = overview
-	if main != null and main.tut_panel != null:  # 길잡이 창이 오른쪽 명소 창을 가리지 않게 가운데로
-		main.tut_panel.position.x = 530.0 if visible and side_panel.visible else 1030.0
 	var want: bool = GameState.inside_node and not GameState.in_field() and main != null and not main.in_battle \
 		and not (main.traveler != null and main.traveler.moving)
 	# [H10] 역참 쾌속 이동·불러오기로 거점이 바뀌어도 바로 갱신
@@ -348,14 +347,18 @@ func refresh() -> void:
 			box.remove_child(c)
 			c.queue_free()
 	side_panel.visible = cur_fac == "" and cur_lm == ""
+	story_sig = StoryFlow.signature()
+	for a_v in StoryFlow.here():
+		_story_btn(a_v)
 	var lms := LandmarkSystem.visible_landmarks_here()
+	_heritage_btns(lms)
 	for lm_v in lms:
 		var lm: Dictionary = lm_v
 		var lid := String(lm.get("id", ""))
 		var visited := GameState.is_landmark_visited(lid)
 		var arch := String(lm.get("archetype", "monument"))
 		var prefix := "★ " if not visited else ("✦ " if arch != "monument" else "🏛 ")
-		var lb := _btn(prefix + String(lm.get("name", lid)), func(): main._open_landmark(lid), Assets.fac_icon(String(LM_ICON.get(arch, ""))), side_list)
+		var lb := _btn(prefix + String(lm.get("name", lid)), func(): _open_or_close(cur_lm == lid, func(): main._open_landmark(lid)), Assets.fac_icon(String(LM_ICON.get(arch, ""))), side_list)
 		if lid == cur_lm:
 			lb.modulate = Color(1.25, 1.1, 0.7)
 		elif not visited:
@@ -368,7 +371,8 @@ func refresh() -> void:
 			q.disabled = true
 			q.tooltip_text = "소문을 듣거나 답사를 하면 여기에 나타납니다"
 	var cnt: int = Array(HeritageSystem.status_at(GameState.current_node)["open"]).size() + SideSystems.hwacheop_available().size()
-	_btn("답사록 · 화첩" +(" (%d)" % cnt if cnt > 0 else ""), func(): main._open_node_list(), Assets.ui_icon("codex"), side_list)
+	var nb := _btn("답사록 · 화첩" +(" (%d)" % cnt if cnt > 0 else ""), func(): _open_or_close(_node_list_open(), func(): main._open_node_list()), Assets.ui_icon("codex"), side_list)
+	nb.set_meta("is_open", _node_list_open)
 	_btn("답사 도록 (그림 모음)", func(): main._open_codex("답사록·화첩"), Assets.ui_icon("codex"), side_list)
 	var others := []
 	for f in FacilitySystem.facilities_here():
@@ -385,6 +389,34 @@ func refresh() -> void:
 	_btn("성 밖으로 나가기", _leave, Assets.fac_icon("gate"))
 	_fit_list(list, 430.0)
 	_fit_list(side_list, 520.0)
+
+
+## 이어 갈 이야기: 목록을 거치지 않고 누르면 바로 대화가 시작된다
+func _story_btn(a: Dictionary) -> void:
+	var eid := String(a["eid"])
+	var why := StoryFlow.blocked_why(a)
+	var b := _btn(StoryFlow.label(a) if why == "" else why, func():
+		main._close_menu()
+		main._event_stage(eid), StoryFlow.icon(a), side_list)
+	b.disabled = why != ""
+	b.tooltip_text = String(EventSystem.definition(eid).get("name", "")) + ("" if why == "" else "\n" + why)
+	b.add_theme_stylebox_override("normal", _row_style(Color("ffdf94"), Color("b8431a")))
+
+
+## 알고 있지만 아직 살피지 않은 유산은 두 곳까지 이름으로 바로 보인다(나머지는 [답사록 · 화첩]). 같은 이름의 명소가 있으면 그쪽에 맡긴다
+func _heritage_btns(lms: Array) -> void:
+	if DataDB.landmarks_at(GameState.current_node).size() >= 3:
+		return  # 명소가 많은 큰 고을은 목록이 넘치므로 [답사록 · 화첩]에서만 본다
+	var n := 0
+	for h in HeritageSystem.status_at(GameState.current_node)["open"]:
+		var hid := String(h["id"])
+		var nm := String(h["name"])
+		if n >= 2 or HeritageSystem.lore_lock(hid) != "" or lms.any(func(lm): return hid in lm.get("heritage_ids", []) or String(lm.get("name", "")) in nm or nm in String(lm.get("name", ""))):
+			continue
+		n += 1
+		_btn("%s 살피기" % nm, func():
+			main._close_menu()
+			main._heritage_node(hid), Assets.fac_icon("pagoda"), side_list)
 
 
 ## 스크롤 없이 한 화면에 들어가도록 버튼 수에 맞춰 높이·글자를 줄인다
@@ -404,11 +436,31 @@ func _fit_list(box: VBoxContainer, avail: float) -> void:
 		(b as Button).add_theme_constant_override("icon_max_width", int(minf(42.0, h - 8.0)))
 
 
+## 이 목록 단추의 창이 이미 떠 있는가(안내 화살표가 이미 누른 단추를 다시 가리키지 않게 한다)
+func shows(b: Button) -> bool:
+	return b.has_meta("is_open") and MainMenuModal.any_open(main) and bool((b.get_meta("is_open") as Callable).call())
+
+
+func _node_list_open() -> bool:
+	return main.menu.visible and String(main.menu_title.text).begins_with("답사록 · 화첩")
+
+
+## 목록 단추: 지금 열려 있는 곳을 다시 누르면 닫고, 아니면 떠 있던 창을 치우고 연다
+func _open_or_close(is_open: bool, open: Callable) -> void:
+	if is_open and MainMenuModal.any_open(main):
+		main._close_menu()
+		return
+	if MainMenuModal.wide_open(main):
+		main._close_all_modals()
+	open.call()
+
+
 func _fac_btn(fid: String, parent: Control) -> void:
 	var ikey := String(FAC_ICON.get(fid, ""))
 	if fid == "ferry" and String(DataDB.get_row(GameState.current_node).get("type", "")) == "city":
 		ikey = "harbor"  # 대도시 나루는 큰 항구 그림
-	var b := _btn(FacilitySystem.name_of(fid), func(): main._open_facility(fid), Assets.fac_icon(ikey), parent)
+	var b := _btn(FacilitySystem.name_of(fid), func(): _open_or_close(cur_fac == fid, func(): main._open_facility(fid)), Assets.fac_icon(ikey), parent)
+	b.set_meta("is_open", func(): return cur_fac == fid)
 	b.tooltip_text = String(FacilitySystem.DESC.get(fid, b.text))
 	if fid == cur_fac:
 		b.modulate = Color(1.25, 1.1, 0.7)

@@ -60,8 +60,8 @@ static func _open_node_list(host) -> void:
 		entries.append({"icon": Assets.act_icon("unknown"), "text": "？ 아직 드러나지 않은 유적 %d곳" % int(hs["hidden"]),
 			"hint": "주막 소문을 듣거나 학문 지식을 쌓거나 퀘스트를 따라가면 알게 됩니다", "disabled": true, "cb": func(): pass})
 	for a in EventSystem.actionable_here():
-		if gs.inside_node and story_fac(a) != "":
-			continue  # 이 이야기는 해당 시설 사람(관아·주막·절…)에게 가서 듣는다
+		if gs.inside_node and (host.city.visible or story_fac(a) != ""):
+			continue  # 거점 화면에서는 오른쪽 이야기 단추(StoryFlow)나 해당 시설 사람(관아·주막·절…)에게서 듣는다
 		entries.append(_story_card(a, host))
 	for pq in RouteQueue.place_offers():
 		var plock := RouteQueue.lock_reason(pq)
@@ -131,9 +131,9 @@ const STORY_ROLE_FAC := {"official": ["gwana"], "innkeeper": ["jumak", "restaura
 	"monk": ["temple"], "scholar": ["hyanggyo", "bookstore"], "soldier": ["checkpoint", "drill", "yeokcham"], "fisher": ["ferry"]}
 
 
-## 지금 거점에서 이 이야기를 들려줄 시설("" = 특정 시설 없음 → 유산·이야기 목록에 둔다)
+## 지금 거점에서 이 이야기를 들려줄 시설("" = 거점 화면 오른쪽 이야기 단추로 바로 만난다). 본편은 시설을 뒤지지 않게 늘 ""
 static func story_fac(a: Dictionary) -> String:
-	if DemoMode.on():  # 체험에서는 시설을 뒤지지 않고 [답사록 · 화첩] 목록에서 바로 만난다
+	if StoryFlow.is_story(String(a.get("eid", ""))):
 		return ""
 	var parts := String(a.get("stage", {}).get("who", "")).split(":")
 	if parts.size() < 2 or parts[0] != "npc":

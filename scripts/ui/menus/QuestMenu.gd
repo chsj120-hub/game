@@ -81,7 +81,7 @@ static func _event_after_dialogue(host, choice: String, eid: String) -> void:
 			EventSystem.resolve_stage(eid, {"ok": true})
 		"choice":
 			if choice == "":
-				GameState.note("【%s】 결정을 미뤘습니다 — 다시 [≡ 메뉴 → 이벤트]에서 이어 갈 수 있습니다." % EventSystem.definition(eid).get("name", eid))
+				GameState.note("【%s】 결정을 미뤘습니다 — 다시 말을 걸면 이어 갈 수 있습니다." % EventSystem.definition(eid).get("name", eid))
 			else:
 				host._event_choice(eid, choice)
 		"minigame":

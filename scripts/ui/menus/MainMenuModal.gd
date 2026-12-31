@@ -176,10 +176,34 @@ static func close_all_modals(host) -> void:
 	if host.board_modal: host.board_modal.close()
 
 
+## 화면 위쪽을 거의 다 쓰는 넓은 창(장부·배낭·막사·도감…) 가운데 열린 것이 있는가
+static func wide_open(host) -> bool:
+	return [host.discovery_modal, host.grid_modal, host.ledger_modal, host.expedition_modal, host.barracks_modal, host.codex_quest_modal, host.journal_modal, host.board_modal].any(
+		func(m): return m != null and m.visible)
+
+
+static func any_open(host) -> bool:
+	return host.menu.visible or wide_open(host)
+
+
+## 아래 단추·[≡ 메뉴] 명령이 여는 창이 지금 이미 떠 있는가. 떠 있으면 같은 단추가 닫기가 된다
+const CMD_MENU_TITLE := {"event": "이벤트·시나리오", "knowledge": "지식 · 기예 편성", "help": "도움말", "settings": "설정", "recipes": "제작법"}
+
+
+static func showing(host, cmd: String) -> bool:
+	match cmd:
+		"bag", "equip": return host.grid_modal.visible and host.grid_modal.mode == cmd
+		"quest": return host.journal_modal.visible
+		"party": return host.expedition_modal.visible
+		"ledger": return host.ledger_modal.visible
+		"codex": return host.codex_quest_modal.visible
+	return CMD_MENU_TITLE.has(cmd) and host.menu.visible and String(host.menu_title.text).begins_with(String(CMD_MENU_TITLE[cmd]))
+
+
 static func close_menu(host) -> void:
-	var any_open: bool = host.menu.visible or (host.discovery_modal and host.discovery_modal.visible) or (host.grid_modal and host.grid_modal.visible) or (host.ledger_modal and host.ledger_modal.visible) or (host.expedition_modal and host.expedition_modal.visible) or (host.barracks_modal and host.barracks_modal.visible) or (host.codex_quest_modal and host.codex_quest_modal.visible) or (host.journal_modal and host.journal_modal.visible) or (host.board_modal and host.board_modal.visible)
+	var was_open := any_open(host)
 	close_all_modals(host)
-	if any_open and not host.title_active:
+	if was_open and not host.title_active:
 		AudioManager.play_sfx("ui_close")
 	host.fac_state = host.FacState.CLOSED
 	if host.city != null and host.city.visible:
@@ -278,7 +302,7 @@ static func on_toast_log(host, t: String) -> void:
 
 
 static func pump_dialogue(host) -> void:
-	if RevealFlow.active() or not GameState.reveal_queue.is_empty() or host.dlg != null or host.in_battle or host.traveler.moving or GameState.dialogue_queue.is_empty() or (host.intro_view != null and host.intro_view.visible):
+	if RevealFlow.active() or DiscoveryReveal.open_in(host) or not GameState.reveal_queue.is_empty() or host.dlg != null or host.in_battle or host.traveler.moving or GameState.dialogue_queue.is_empty() or (host.intro_view != null and host.intro_view.visible):
 		return
 	for c in host.mg_host.get_children():
 		if not c.is_queued_for_deletion():

@@ -1,6 +1,6 @@
 class_name TutorialPointer
 extends Control
-## 튜토리얼 '여기를 누르세요' 표시: 실제 버튼 위에 깜빡이는 빨간 테두리와 손가락.
+## 튜토리얼 '여기를 누르세요' 표시: 실제 버튼 둘레의 빨간 테두리와 천천히 움직이는 화살표.
 ## keys: "portrait"(대시보드 주인공 초상) 또는 "t:<버튼 글자 일부>"(지금 화면에서 보이는 첫 버튼). 비우면 숨는다.
 
 var keys: Array = []
@@ -17,6 +17,8 @@ func _init() -> void:
 
 
 func set_keys(k: Array) -> void:
+	if k == keys and visible == not k.is_empty():
+		return  # 행군 중에는 시각이 바뀔 때마다 다시 불린다. 같은 곳을 가리키면 지웠다 그리지 않는다(깜빡임)
 	keys = k.duplicate()
 	_rects.clear()
 	_scan = 0.0
@@ -26,6 +28,12 @@ func set_keys(k: Array) -> void:
 
 func _process(delta: float) -> void:
 	if keys.is_empty() or DisplayServer.get_name() == "headless":
+		return
+	if host != null and host.get("traveler") != null and host.traveler.moving:  # 걷는 동안은 누를 것이 없으니 쉰다
+		if not _rects.is_empty():
+			_rects.clear()
+			queue_redraw()
+		_scan = 0.0
 		return
 	_t += delta
 	_scan -= delta
@@ -58,7 +66,7 @@ func _search(n: Node, text: String, exact: bool) -> Control:
 	var found: Control = null
 	if n is Button and (n as Button).is_visible_in_tree() and not (n as Button).disabled:
 		var bt := (n as Button).text.strip_edges()
-		if ((bt == text) if exact else bt.contains(text)) and not _covered(n):
+		if ((bt == text) if exact else bt.contains(text)) and not _covered(n) and not host.city.shows(n):
 			found = n
 	for ch in n.get_children():
 		var r := _search(ch, text, exact)
@@ -83,12 +91,12 @@ func _covered(b: Control) -> bool:
 func _draw() -> void:
 	if keys.is_empty():
 		return
-	var pulse := 0.5 + 0.5 * sin(_t * 7.0)
+	# 테두리는 크기도 밝기도 그대로 두고 화살표만 천천히 오르내린다(버튼 전체가 번쩍이면 눈이 아프다)
+	var bob := 6.0 * sin(_t * 2.6)
 	for r in _rects:
-		var rr: Rect2 = (r as Rect2).grow(6.0 + 4.0 * pulse)
-		draw_rect(rr, Color(0.9, 0.12, 0.08, 0.10 + 0.12 * pulse), true)
-		draw_rect(rr, Color(0.92, 0.14, 0.08, 0.55 + 0.45 * pulse), false, 5.0)
-		var bob := 10.0 * sin(_t * 7.0)
+		var rr: Rect2 = (r as Rect2).grow(8.0)
+		draw_rect(rr, Color(0.9, 0.12, 0.08, 0.10), true)
+		draw_rect(rr, Color(0.92, 0.14, 0.08, 0.95), false, 5.0)
 		var p := Vector2(rr.get_center().x, rr.end.y + 34.0 + bob)
 		if rr.end.y + 90.0 > size.y:  # 아래쪽 끝이면 위에서 아래로 가리킨다
 			p = Vector2(rr.get_center().x, rr.position.y - 34.0 - bob)
