@@ -113,7 +113,7 @@ func _run() -> void:
 	if not await step(2, "미역 사기"): return _finish(st, tut_before)
 	var money: int = gs.money
 	# 3. 제주목
-	await walk(JEJUMOK)
+	await walk_map(JEJUMOK, true)
 	if not await step(3, "제주목 도착"): return _finish(st, tut_before)
 	# 4. 급한 주문
 	main._open_facility("gaekju")
@@ -129,8 +129,18 @@ func _run() -> void:
 	check(not gs.heritage_state.has("her_n003") and not gs.investigate_retry.has("her_n003"), "문답에 실패해도 기다리지 않는다")
 	await visit("관덕정")
 	if not await step(5, "관덕정 문답"): return _finish(st, tut_before)
-	# 6. 조천으로
-	await walk(JOCHEON)
+	# 6. 조천으로: 사람처럼 지도에서 눌러 간다(걸어온 길이 지도에 남아 제주목으로 되돌아가던 적이 있다)
+	main._close_menu()
+	var map = main.map_modal
+	main._on_command("map")
+	await frames(3)
+	check(map.dest == "" and map.free_pts.is_empty() and not map.card.visible, "지도를 새로 열면 지난번에 걸어온 길이 남아 있지 않다 (%s)" % map.dest)
+	map._go()
+	await frames(2)
+	check(not main.traveler.moving and gs.current_node == JEJUMOK, "고르지 않고 [행군 시작]을 누르면 아무 데도 가지 않는다")
+	main.traveler.stop("test")
+	map.close()
+	await walk_map(JOCHEON, false)
 	if not await step(6, "조천으로 돌아오기"): return _finish(st, tut_before)
 	check(String(gs.events_state.get("ev_her_n014", {}).get("status", "")) == "active", "조천에서 선비 이야기가 열린다")
 	# 7~8. 선비 이야기와 싸움, 편지
@@ -180,13 +190,43 @@ func step(n: int, what: String) -> bool:
 	return ok
 
 
-func walk(node: String) -> void:
+## 지도를 열어 거점을 눌러 간다. right: 오른쪽 클릭(바로 출발), 아니면 왼쪽 클릭 뒤 [여기로 가기]
+func walk_map(node: String, right: bool) -> void:
 	main._close_menu()
 	var t0: float = gs.minutes
 	var tick := Time.get_ticks_msec()
-	await travel_to(node)
+	var map = main.map_modal
+	var from: Vector2 = gs.here_pos()
+	main._on_command("map")
+	await frames(3)
+	check(main.tut_pointer._find("m:" + node) != null and main.tut_pointer.keys.has("m:" + node), "지도에서 화살표가 갈 고을을 가리킨다: %s" % node)
+	map.snap_node = node
+	if right:
+		map._right_click(map._to_screen(Vector2.ZERO))
+	else:
+		map._click(Vector2.ZERO)
+		await frames(3)
+		check(map.dest == node and map.card.visible, "왼쪽 클릭하면 %s 카드가 뜬다" % node)
+		check(main.tut_pointer._find("m:" + node) == null and main.tut_pointer._find("t:여기로 가기") != null, "고른 뒤에는 화살표가 [여기로 가기]로 옮겨 간다")
+		map.card_go.pressed.emit()
+	check(main.traveler.moving and main.traveler.pos.distance_to(from) < 60.0, "지금 있는 곳에서 떠난다")
+	main.traveler.fast_forward = 20.0
+	for i in 6000:
+		if not main.traveler.moving:
+			break
+		if i == 20 and not right:  # 걷는 도중 지도를 다시 열어 출발을 눌러도 처음 자리로 돌아가지 않는다
+			main._on_command("map")
+			await frames(2)
+			var at: Vector2 = main.traveler.pos
+			map._go()
+			check(at.distance_to(from) > 60.0 and main.traveler.pos.distance_to(at) < 60.0, "걷다가 다시 출발해도 걷던 자리에서 잇는다")
+		await frames(1)
+	await frames(3)
+	if main.menu.visible and find_button("거점 진입", main.menu_list):
+		await press("거점 진입")
+	main._close_menu()
 	walked += (Time.get_ticks_msec() - tick) / 1000.0 * 20.0
-	check(gs.current_node == node, "%s 에 닿는다" % node)
+	check(gs.current_node == node, "%s 에 닿는다 (%s)" % [node, gs.current_node])
 	say("  · 걸린 게임 시간 %.0f분" % (gs.minutes - t0))
 
 

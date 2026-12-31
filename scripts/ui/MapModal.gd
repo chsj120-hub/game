@@ -212,6 +212,8 @@ func open() -> void:
 	_booms_dirty = true
 	_dirty = true
 	clue_at = ""
+	if traveler == null or not traveler.moving:  # 지난번에 걸어온 길이 남아 있으면 [여기로 가기]가 떠난 고을로 되돌려 보낸다
+		_clear_dest()
 	visible = true
 	process_mode = Node.PROCESS_MODE_INHERIT
 	overworld = false  # 열 때는 늘 지금 있는 권역, 주인공 자리가 가운데
@@ -428,8 +430,7 @@ func _right_click(mp: Vector2) -> void:
 	if snap_node == "" and not FreePath.walkable(region_view, target):
 		info.text = "그곳은 바다·강·절벽이라 디딜 수 없습니다 (강은 다리·나루·여울목에서만 건넙니다)"
 		return
-	var start := traveler.pos if traveler and traveler.moving else GameState.here_pos()
-	var pts := FreePath.find(region_view, start, target)
+	var pts := FreePath.find(region_view, _walk_from(), target)
 	if pts.size() < 2:
 		if snap_node != "":  # 지형 길이 없으면(섬 건너기 등) 기존 길·뱃길로
 			_select(snap_node)
@@ -447,7 +448,7 @@ func _right_click(mp: Vector2) -> void:
 
 ## 왼쪽 클릭 미리보기(자유 이동 경로 계산만, 행군은 [행군 시작])
 func _preview_free(target: Vector2, nid: String) -> void:
-	free_pts = FreePath.find(region_view, GameState.here_pos(), target)
+	free_pts = FreePath.find(region_view, _walk_from(), target)
 	free_target = target
 	if free_pts.size() < 2:
 		free_pts = PackedVector2Array()
@@ -457,6 +458,28 @@ func _preview_free(target: Vector2, nid: String) -> void:
 	var eta := int(look["minutes"])
 	var nm := "들판" if nid == "" else ("미발견 은닉지 (근처 탐색 필요)" if not GameState.node_visible(nid) else DataDB.display_name(nid))  # [M6]
 	info.text = "목적지 %s │ 걸어서 약 %.0f리 │ 소요 약 %d시간 %d분 │ %s │ 오른쪽 클릭 = 바로 출발" % [nm, li, eta / 60, eta % 60, TravelSystem.route_note(float(look["mountain_li"]))]
+
+
+## 지금 서 있는(걷는 중이면 걷고 있는) 자리
+func _walk_from() -> Vector2:
+	return traveler.pos if traveler and traveler.moving else GameState.here_pos()
+
+
+var _mark: Control
+
+
+## 안내 화살표가 가리킬 거점 자리. 지도가 닫혔거나 이미 그곳을 골랐으면 null (화면 밖이면 그쪽 가장자리)
+func guide_mark(nid: String) -> Control:
+	if not visible or overworld or dest == nid or DataDB.region_of_node(nid) != region_view:
+		return null
+	if _mark == null:
+		_mark = Control.new()
+		_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_mark.size = Vector2(72, 72)
+		add_child(_mark)
+	var at := _to_screen(DataDB.node_pos(nid)) + Vector2(0, -20)  # 핀 그림의 가운데
+	_mark.position = at.clamp(Vector2(50, 100), Vector2(size.x - 50, 900)) - _mark.size / 2.0
+	return _mark
 
 
 func _center_on(nid: String) -> void:
@@ -514,10 +537,13 @@ func _go_pass() -> void:
 
 func _go() -> void:
 	if free_pts.size() >= 2:
-		free_travel_requested.emit(free_pts, dest)
-		close()
+		var pts := FreePath.find(GameState.current_region, _walk_from(), free_target)  # 고른 뒤 걸어온 만큼 자리가 바뀌었을 수 있다
+		if pts.size() >= 2:
+			free_travel_requested.emit(pts, dest)
+			close()
 		return
 	if dest == "" or path.is_empty():
+		info.text = "지도에서 가고 싶은 곳을 먼저 누르세요"
 		return
 	travel_requested.emit(dest, false)
 	close()

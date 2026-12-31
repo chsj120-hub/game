@@ -2,6 +2,7 @@ class_name TutorialPointer
 extends Control
 ## 튜토리얼 '여기를 누르세요' 표시: 실제 버튼 둘레의 빨간 테두리와 천천히 움직이는 화살표.
 ## keys: "portrait"(대시보드 주인공 초상) 또는 "t:<버튼 글자 일부>"(지금 화면에서 보이는 첫 버튼). 비우면 숨는다.
+## "e:<버튼 글자>"는 글자가 똑같은 버튼, "m:<거점 id>"는 펼친 지도에서 아직 고르지 않은 거점.
 
 var keys: Array = []
 var host: Node
@@ -54,6 +55,8 @@ func _find(key: String) -> Control:
 		if d != null and d.get("portrait") is Control and (d.portrait as Control).is_visible_in_tree():
 			return d.portrait
 		return null
+	if key.begins_with("m:") and host != null:  # 펼친 지도 위의 거점
+		return host.map_modal.guide_mark(key.substr(2)) if host.map_modal != null else null
 	if key.begins_with("t:") and host != null:
 		return _search(host.get_tree().root, key.substr(2), false)
 	if key.begins_with("e:") and host != null:  # 글자가 정확히 같은 버튼
