@@ -14,11 +14,13 @@ static func fmt_minutes(m: int) -> String:
 	return "%d시간" % h if h > 0 else "%d분" % r
 
 
-static func show(host: Control, rep: Dictionary) -> void:
+## host 는 Main 의 overlay(도시 화면·창과 같은 층). Main 에 바로 붙이면 도시 화면 뒤에 가려진다
+static func show(host: Node, rep: Dictionary) -> void:
 	if rep.is_empty():
 		return
 	var old := host.get_node_or_null("FieldReportPopup")
 	if old:
+		host.remove_child(old)  # 이름을 바로 비워 준다(다음 팝업이 같은 이름을 쓴다)
 		old.queue_free()
 	var panel := PanelContainer.new()
 	panel.name = "FieldReportPopup"

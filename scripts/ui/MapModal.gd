@@ -328,6 +328,9 @@ func _visible_nodes() -> Array:  # [P4] 매 프레임 필터링 대신 키(권�
 	return _vis_cache
 
 
+var _ow_hover := ""  ## 전국 지도에서 마우스가 올라가 있는 권역
+
+
 func _process(delta: float) -> void:
 	_refresh_card()
 	var need_anim := (not path.is_empty()) or (free_pts.size() >= 2) or (traveler != null and traveler.moving)
@@ -374,6 +377,14 @@ func _gui_input(ev: InputEvent) -> void:
 		_update_snap(ev.position)
 		if snap_node != prev_snap:
 			_dirty = true
+		if overworld:  # 마우스를 올린 권역이 바뀌면 쌀값·고장 도장을 다시 그린다
+			var hov := ""
+			for r in DataDB.regions():
+				if _ow_screen(r["id"]).distance_to(ev.position) < 36.0:
+					hov = String(r["id"])
+			if hov != _ow_hover:
+				_ow_hover = hov
+				_dirty = true
 
 
 func _update_snap(mp: Vector2) -> void:

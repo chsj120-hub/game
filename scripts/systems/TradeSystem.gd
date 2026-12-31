@@ -123,7 +123,8 @@ static func sell_price_at(id: String, reg: String, extra: int = 0) -> int:
 		return sell_price(id)
 	var hops := region_hops(String(r.get("region", reg)), reg)
 	var fresh := float(GameState.freshness.get(id, 100.0)) / 100.0 if r.get("perishable", false) else 1.0
-	return maxi(1, int(round(float(r["base_price"]) * Balance.trade_sell_mult(hops) * fresh * _sang_sell() * seasonal_mult(id) * saturation_mult(id, extra) * MarketEventSystem.price_mult(id, reg, false) * (1.0 + PassSystem.road_trade_bonus()))))
+	var sat := saturation_mult(id, extra) if reg == GameState.current_region else 1.0  # 포화는 지금 있는 장터 몫
+	return maxi(1, int(round(float(r["base_price"]) * Balance.trade_sell_mult(hops) * fresh * _sang_sell() * seasonal_mult(id, reg) * sat * MarketEventSystem.price_mult(id, reg, false) * (1.0 + PassSystem.road_trade_bonus()))))
 
 
 ## extra = 이미 같은 물건을 몇 개 더 판 것으로 칠지(포화 미리 계산용)
@@ -208,12 +209,12 @@ static func saturation_mult(id: String, extra := 0) -> float:
 
 
 ## 계절 교역(예: 겨울 동지사 사행 때 의주 매도가 +20%)
-static func seasonal_mult(id: String) -> float:
+static func seasonal_mult(id: String, reg: String) -> float:
 	if DataDB.sheet_of(id) != "03_specialties.json:specialties":
 		return 1.0
 	var m := 1.0
 	for b in _t().get("seasonal_sell_bonus", []):
-		if String(b["region"]) == GameState.current_region and int(b["season"]) == GameState.season():
+		if String(b["region"]) == reg and int(b["season"]) == GameState.season():
 			m *= float(b["mult"])
 	return m
 
@@ -365,11 +366,20 @@ static func is_fine(id: String) -> bool:
 static var _pushed: Dictionary = {}  ## shop_list 중복 방지(목록 선형 검색 대신)
 
 
+## 하나면 되는 물건: 제작서(읽으면 끝)와 배(한 척만 매어 둔다)
+static func one_only(id: String) -> bool:
+	return DataDB.sheet_of(id) == "15_recipe_books.json:books" or SeaSystem.is_boat(id)
+
+
 static func _push(out: Array, id: String, facility: String, lock: String) -> void:
 	if _pushed.has(id):
 		return
 	_pushed[id] = true
 	var st := stock_left(id)
+	if st > 0 and one_only(id):
+		st = 1
+		if lock == "" and GameState.count(id) > 0:
+			lock = "이미 지니고 있음"
 	out.append({"id": id, "name": DataDB.display_name(id), "price": buy_price(id), "facility": facility,
 		"lock": lock if st > 0 else "이번 장(5일) 물량 소진", "stock": st})
 
@@ -387,6 +397,11 @@ static func buy(entry: Dictionary, qty: int = 1) -> bool:
 		gs.note("구매 불가: 이번 장(5일) 물량 소진")
 		return false
 	qty = mini(qty, left)
+	if one_only(id):
+		if gs.count(id) > 0:
+			gs.note("구매 불가: 이미 지니고 있습니다")
+			return false
+		qty = 1
 	var total := int(entry["price"]) * qty
 	if not gs.spend_money(total):
 		return false
@@ -421,7 +436,7 @@ static func sell(id: String, qty: int = 1) -> bool:
 	if not can_sell_here():
 		gs.note("이 고을에는 장터/골동상이 없습니다.")
 		return false
-	if gs.count(id) < qty:
+	if qty <= 0 or gs.count(id) < qty:
 		return false
 	var total := 0
 	for k in qty:  # 포화: 한 개 팔 때마다 다음 값이 내려감

@@ -5,6 +5,8 @@ extends Control
 ##  1: 장터 소식 — 5일장 시세 변동 + 24절기 대형 장시
 ##  (라이벌 상단 계약·소문은 객주의 [상단 계약·소문]으로 옮겼다)
 
+signal close_requested  ## [닫기 ✕]: Main 이 받아 시설 선택까지 함께 푼다
+
 var tab: int = 0
 var title_lbl: Label
 var info_lbl: Label
@@ -42,7 +44,7 @@ func _ready() -> void:
 	var close_b := Button.new()
 	close_b.text = "닫기 ✕"
 	close_b.custom_minimum_size = Vector2(110, 40)
-	close_b.pressed.connect(close)
+	close_b.pressed.connect(close_requested.emit)
 	head.add_child(close_b)
 
 	var tabs := HBoxContainer.new()

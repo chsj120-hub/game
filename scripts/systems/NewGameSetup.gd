@@ -64,6 +64,7 @@ static func _reset_hero(c: Dictionary, cls: String, scenario: String, sc: Dictio
 	GameState.life_gear = {"nav": "lg_yundo", "carry": "lg_botjim"}
 	GameState.gear_durability = {}
 	for id in GameState.life_gear.values():
+		GameState.add_item(id, 1)  # 찬 물건도 배낭 수량에 있어야 풀었을 때 사라지지 않는다(찬 것은 무게로 안 친다)
 		GameState.gear_durability[id] = int(DataDB.get_row(id).get("durability", 100))
 	GameState.mount_stamina = 100.0
 	GameState.permanent_hp = 0

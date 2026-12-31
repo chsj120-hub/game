@@ -119,6 +119,7 @@ static func _retire(host, heirloom: String) -> void:
 static func _open_ngplus_setup(host, selected_perks: Array = []) -> void:
 	var meta := NewGamePlusSystem.load_meta()
 	if meta.is_empty():
+		QuickStart.set_on(false)  # 시험 회차를 열지 못했으면 시작 화면은 다시 실제 여정의 것
 		GameState.note("이전 회차 완결 기록이 없습니다.")
 		return
 	var budget := int(meta.get("legacy_points", 0))

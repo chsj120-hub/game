@@ -185,7 +185,7 @@ func _run() -> void:
 	check(int(meta.get("cycles_cleared", 0)) >= 1 and String(meta.get("heirloom", {}).get("name", "")).begins_with("추억의 "),
 		"여정 마감 시 계승 점수·추억의 가보('%s') 생성" % String(meta.get("heirloom", {}).get("name", "")))
 	var ng_err: String = NG.start_ng_plus("cls_merchant", "sc_jeju_mandeok", ["ng_carry_money", "ng_cross_relics", "ng_knowledge_boost", "ng_start_caravan"])
-	check(ng_err == "" and gs.ng_cycle >= 2 and gs.caravan_level >= 1 and gs.has_item("legacy_" + w_id),
+	check(ng_err == "" and gs.ng_cycle >= 2 and gs.caravan_level >= 1 and gs.has_item("legacy_" + db.base_id(w_id)),  # 가보 id 에는 개체 번호(#N)가 붙지 않는다
 		"NG+ 2회차 시작 및 특전·추억의 가보 지급 (%s)" % ng_err)
 	# 타 직업 전용 유물 장착 해제 확인
 	var eosa_only_id := ""
@@ -203,7 +203,7 @@ func _run() -> void:
 	var HD = load("res://scripts/systems/HomesteadDepot.gd")
 	var rec: Dictionary = HD.home_record("cls_eosa")
 	check(int(rec.get("lv", 0)) == 4 and int(rec.get("dev", 0)) == 2, "은퇴 때 주인공별 거점 단계·발전도 기록 (%s)" % str(rec))
-	check(HD.depot().has("eq_w1_birch_fan") and not HD.depot().has(w_id), "장비는 택배 창고에 남고 가보 지정본은 제외")
+	check(HD.depot().has("eq_w1_birch_fan") and int(HD.depot().get(db.base_id(w_id), {}).get("qty", 0)) == 1, "장비는 택배 창고에 남고 가보 지정본은 제외")
 	var OS = load("res://scripts/systems/OutpostSystem.gd")
 	gs.home_node = OS.start_home("cls_merchant")
 	gs.current_node = gs.home_node
@@ -219,7 +219,7 @@ func _run() -> void:
 
 	# 세이브/로드 라운드트립
 	var snap: Dictionary = JSON.parse_string(JSON.stringify(gs.serialize_state()))
-	check(gs.deserialize_state(snap) and gs.ng_cycle >= 2 and gs.has_item("legacy_" + w_id) and gs.caravan_level >= 1,
+	check(gs.deserialize_state(snap) and gs.ng_cycle >= 2 and gs.has_item("legacy_" + db.base_id(w_id)) and gs.caravan_level >= 1,
 		"세이브/로드 후 NG+ 필드·추억의 가보·행단 보존")
 
 	# 테스트용 ngplus_meta 복원/정리

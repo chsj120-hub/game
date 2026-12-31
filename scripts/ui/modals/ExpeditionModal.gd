@@ -4,6 +4,7 @@ extends Control
 ##  동료창: 지금 동행 중인 동료의 정보(등급·일급·친밀도·전용 유물·승급/인연 퀘스트·기예·선물). 편성은 못 한다.
 ##  막사창: 동행 편성(동행↔막사)·해고·파견. 객주·주막·병영에서만 편성할 수 있다.
 
+signal close_requested  ## [닫기 ✕]: Main 이 받아 시설 선택까지 함께 푼다
 signal open_barracks_requested
 
 var mode: String = "info"
@@ -54,7 +55,7 @@ func _ready() -> void:
 	var close_b := Button.new()
 	close_b.text = "닫기 ✕"
 	close_b.custom_minimum_size = Vector2(110, 40)
-	close_b.pressed.connect(close)
+	close_b.pressed.connect(close_requested.emit)
 	head.add_child(close_b)
 
 	info_lbl = Label.new()
@@ -97,7 +98,17 @@ func _build_picker() -> void:
 	pick_layer.size = Vector2(800, 460)
 	pick_layer.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
 	pick_layer.hide()
+	var shade := ColorRect.new()  # 고르는 동안 뒤 창의 단추가 눌리지 않게 덮는다. 바깥을 누르면 닫힘
+	shade.color = Color(0, 0, 0, 0.35)
+	shade.position = Vector2(416, 20)
+	shade.size = Vector2(1496, 684)
+	shade.gui_input.connect(func(ev):
+		if ev is InputEventMouseButton and ev.pressed:
+			pick_layer.hide())
+	shade.hide()
+	add_child(shade)
 	add_child(pick_layer)
+	pick_layer.visibility_changed.connect(func(): shade.visible = pick_layer.visible)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	pick_layer.add_child(v)

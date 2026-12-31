@@ -121,6 +121,13 @@ static func _fill_craft(host) -> void:
 	if st != "":
 		host._detail_text(st, Color(0.12, 0.35, 0.15), 18)
 
+	# 추가 재료는 개당 1개씩 더 드니, 고른 재료까지 넣고 한 번에 만들 수 있는 수를 먼저 정한다
+	if host.extra_sel != "" and not (host.extra_sel in CraftingSystem.extra_candidates(card)):
+		host.extra_sel = ""
+	var counted = card.duplicate()
+	counted["extra"] = host.extra_sel
+	var maxb: int = CraftingSystem.max_batch(counted)
+	host.craft_count = clampi(host.craft_count, 1, maxb)
 	host._detail_text("재료 %d가지 (아래 칸 위의 글이 역할입니다)" % mats.size(), Color(0.4, 0.3, 0.15), 16)
 	var row = HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -160,13 +167,11 @@ static func _fill_craft(host) -> void:
 			host.refresh())
 		row.add_child(xb)
 		if not extras.is_empty():
-			host._detail_text("추가 재료를 넣으면 성능이 오르고 특성이 붙습니다" if host.extra_sel == "" else "성능이 오릅니다 (1개 더 씀)", Color(0.1, 0.25, 0.55), 16)
+			host._detail_text("추가 재료를 넣으면 성능이 오르고 특성이 붙습니다" if host.extra_sel == "" else "성능이 오릅니다 (하나 만들 때마다 1개 더 씀)", Color(0.1, 0.25, 0.55), 16)
 			for pv in CraftingSystem.extra_preview(card, host.extra_sel):
 				host._detail_text("◇ " + pv, Color(0.12, 0.35, 0.15), 16)
 
-	var maxb: int = CraftingSystem.max_batch(card)
 	if maxb > 1:
-		host.craft_count = clampi(host.craft_count, 1, maxb)
 		var qrow = HBoxContainer.new()
 		qrow.alignment = BoxContainer.ALIGNMENT_CENTER
 		qrow.add_theme_constant_override("separation", 10)

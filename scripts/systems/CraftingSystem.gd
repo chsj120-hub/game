@@ -382,7 +382,8 @@ static func check(card: Dictionary) -> String:
 			return "주막 가마솥 또는 야영 모닥불(무쇠 노구솥) 필요"
 	elif card["kind"] == "medicine" and not PHARMACY.any(func(f): return _here_has(f)):
 		return "약방·혜민서·약령시에서만 조제"
-	elif not (String(card.get("facility", "")) in PHARMACY and PHARMACY.any(func(f): return _here_has(f))) and not _here_has(String(card.get("facility", ""))):
+	elif not (String(card.get("facility", "")) in PHARMACY and PHARMACY.any(func(f): return _here_has(f))) and not _here_has(String(card.get("facility", ""))) \
+			and not (made_at(card, "landmark") and DataDB.node_has_archetype(gs.current_node, "master_gongbang")):  # 명장 공방은 대장간·공방 일을 다 한다
 		return "%s 이(가) 있는 곳에서만 제작" % FacilitySystem.name_of(String(card["facility"]))
 	if not gs.has_materials(card.get("materials", []), material_mult()):
 		return "재료 부족: " + materials_text(card.get("materials", []))
@@ -445,14 +446,15 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 	var out_id := String(card["output"])
 	var mod_note := ""
 	if card["kind"] in ["food", "medicine"]:
-		mod_note = _apply_quality_and_trait(card, plan, extra, out_id, qty)
-		gs.add_item(out_id, qty)
+		mod_note = _apply_quality_and_trait(card, plan, extra, out_id, qty)  # 배낭에 넣는 것까지 한다
 	elif card["kind"] == "forge" and Inventory.is_gear(out_id):
 		# 장비는 만들 때마다 번호가 붙은 개체가 된다(접두·강화가 개체마다 따로 붙는다)
 		qty = 1
 		out_id = Inventory.mint_instance(out_id)
-		mod_note = _apply_forge_mods(plan, extra, out_id, quality if card.has("minigame") or card["kind"] == "mojak" else 0.5)
+		mod_note = _apply_forge_mods(plan, extra, out_id, quality if card.has("minigame") else 0.5)
 	else:
+		if card["kind"] == "mojak":  # 모작도 장비라 한 번에 하나만
+			qty = 1
 		gs.add_item(out_id, qty)
 	_gain_craft_xp(card, out_id)
 	CallingSystem.on_craft(String(card["kind"]), int(DataDB.get_row(String(card["output"])).get("tier", 1)))
@@ -468,9 +470,15 @@ static func craft(card: Dictionary, quality: float = 1.0) -> String:
 static func craft_many(card: Dictionary, count: int) -> int:
 	var made := 0
 	var n := maxi(1, count) if String(card.get("kind", "")) in ["food", "medicine", "material", "capture"] else 1
+	var extra := String(card.get("extra", ""))
+	var fine := not _food_fx(card, extra).is_empty()
 	for i in n:
 		var c := card.duplicate()
 		c["minutes"] = 60 if i == 0 else 20
+		# 귀한 재료가 중간에 떨어지면 거기서 멈춘다: 평범한 것이 이어지면 앞서 만든 것의 효과까지 지워진다
+		if i > 0 and ((extra != "" and not (extra in extra_candidates(card))) or (fine and _food_fx(card, extra).is_empty())):
+			GameState.note("귀한 재료가 떨어져 %d개에서 멈췄습니다." % made)
+			break
 		if craft(c) != "":
 			break
 		made += 1
@@ -490,6 +498,10 @@ static func max_batch(card: Dictionary) -> int:
 		for x in gs.material_candidates(m)["items"]:
 			have += gs.count(String(x))
 		best = mini(best, floori(float(have) / float(need)))
+	var extra := String(card.get("extra", ""))
+	if extra != "":  # 추가 재료는 하나 만들 때마다 1개씩 더 든다(제작법 재료로 쓰는 몫은 빼고)
+		var own := int(gs.material_plan(card.get("materials", []), mult).get("take", {}).get(extra, 0))
+		best = mini(best, floori(float(gs.count(extra)) / float(own + 1)))
 	return maxi(1, best)
 
 
@@ -508,7 +520,29 @@ static func _repair(card: Dictionary, mult: float) -> String:
 	return ""
 
 
-## 음식·약제: 상위 재료의 품질 보너스와 귀한 재료의 먹는 효과
+## 이 재료로 만들면 음식·약제에 붙는 귀한 재료 효과({} = 없음). 더 넣은 재료가 우선
+static func _food_fx(card: Dictionary, extra: String, plan: Dictionary = {}) -> Dictionary:
+	var kind := String(card.get("kind", ""))
+	if not (kind in ["food", "medicine"]):
+		return {}
+	if plan.is_empty():
+		plan = GameState.material_plan(card.get("materials", []), material_mult())
+	var best := {}
+	var best_tier := -1
+	for tid in plan.get("take", {}).keys():
+		var r := DataDB.get_row(String(tid))
+		var f: Dictionary = r.get("craft_trait", {}).get("fx", {}).get(kind, {})
+		if not f.is_empty() and int(r.get("tier", 1)) >= best_tier:
+			best = f
+			best_tier = int(r.get("tier", 1))
+	if extra != "":
+		var f2: Dictionary = DataDB.get_row(extra).get("craft_trait", {}).get("fx", {}).get(kind, {})
+		if not f2.is_empty():
+			best = f2
+	return best
+
+
+## 음식·약제: 배낭에 넣고, 상위 재료의 품질 보너스와 귀한 재료의 먹는 효과를 붙인다
 static func _apply_quality_and_trait(card: Dictionary, plan: Dictionary, extra: String, out_id: String, qty: int) -> String:
 	var gs := GameState
 	var mod_note := ""
@@ -523,24 +557,11 @@ static func _apply_quality_and_trait(card: Dictionary, plan: Dictionary, extra: 
 	q_add = minf(0.55, q_add)
 	if extra != "":
 		q_add = minf(0.75, q_add + 0.15 + 0.05 * float(int(DataDB.get_row(extra).get("tier", 1)) - 1))
+	gs.add_item(out_id, qty, q_add)
 	if q_add > 0.0:
-		var had := gs.count(out_id)
-		var prev_q := float(gs.item_quality.get(out_id, 0.0))
-		gs.item_quality[out_id] = (prev_q * float(had) + q_add * float(qty)) / float(had + qty)
 		mod_note = " (품질 +%d%%)" % int(round(q_add * 100.0))
 	# 귀한 재료의 고정 특성(음식·약제): 먹을 때 전투 버프가 더 붙는다
-	var fbest := {}
-	var fb_tier := -1
-	for tid2 in plan.get("take", {}).keys():
-		var fr: Dictionary = DataDB.get_row(String(tid2))
-		var f1: Dictionary = fr.get("craft_trait", {}).get("fx", {}).get(String(card["kind"]), {})
-		if not f1.is_empty() and int(fr.get("tier", 1)) >= fb_tier:
-			fbest = f1
-			fb_tier = int(fr.get("tier", 1))
-	if extra != "":
-		var f2: Dictionary = DataDB.get_row(extra).get("craft_trait", {}).get("fx", {}).get(String(card["kind"]), {})
-		if not f2.is_empty():
-			fbest = f2
+	var fbest := _food_fx(card, extra, plan)
 	if fbest.is_empty():
 		if gs.item_mods.get(out_id, {}).has("food_buff"):
 			gs.item_mods.erase(out_id)  # 이번엔 귀한 재료를 안 썼으면 지난 효과를 이어받지 않는다
@@ -729,6 +750,8 @@ static func reforge_equipment(item_id: String, mat_id: String) -> String:
 	if String(c.get("err", "")) != "":
 		gs.note("재제작 불가: " + String(c["err"]))
 		return String(c["err"])
+	if gs.count(item_id) < 1:  # 값을 치르기 전에 본다
+		return "보유하지 않음"
 	if gs.count(mat_id) < 1:
 		return "재료 부족"
 	if not gs.spend_money(int(c["money"])):
@@ -757,6 +780,8 @@ static func upgrade_equipment(item_id: String) -> String:
 	if String(c.get("err", "")) != "":
 		gs.note("개량 불가: " + String(c["err"]))
 		return String(c["err"])
+	if gs.count(item_id) < 1:  # 재료와 값을 치르기 전에 본다
+		return "보유하지 않음"
 	var mats: Array = c["materials"]
 	if not gs.has_materials(mats, material_mult()):
 		var msg := "재료 부족: " + materials_text(mats)

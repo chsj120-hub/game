@@ -345,10 +345,11 @@ static func stash_take(id: String, qty: int) -> String:
 		gs.stash_fresh.erase(id)
 		gs.stash_meta.erase(id)
 	gs.inventory[id] = had + n
-	if not meta.is_empty():  # 맡겼던 품질·효과를 돌려놓는다(가방에 이미 있으면 품질은 수량 가중 평균, 효과는 가방 것 우선)
-		var mq := float(meta.get("quality", 0.0))
-		if mq > 0.0:
-			gs.item_quality[id] = (float(gs.item_quality.get(id, 0.0)) * had + mq * n) / float(had + n)
+	# 맡겼던 품질·효과를 돌려놓는다(가방에 이미 있으면 품질은 수량 가중 평균 — 평범한 것을 꺼내도 섞인다, 효과는 가방 것 우선)
+	var q_mix := (float(gs.item_quality.get(id, 0.0)) * had + float(meta.get("quality", 0.0)) * n) / float(had + n)
+	if q_mix > 0.0:
+		gs.item_quality[id] = q_mix
+	if not meta.is_empty():
 		var mfx: Dictionary = meta.get("food_buff", {})
 		if not mfx.is_empty() and not gs.item_mods.get(id, {}).has("food_buff"):
 			gs.item_mods[id] = {"prefix": String(gs.item_mods.get(id, {}).get("prefix", "")), "stats": {}, "food_buff": mfx.duplicate()}

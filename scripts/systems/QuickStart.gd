@@ -74,7 +74,11 @@ static func _grow() -> void:
 		gs.barracks.append(cid)
 	gs.party = []
 	for cid in PARTY:
-		CompanionSystem.add_companion(cid, false)
+		if gs.companions.has(cid):  # 본편에서 이미 합류했으면 막사에서 불러온다
+			gs.barracks.erase(cid)
+			gs.party.append(cid)
+		else:
+			CompanionSystem.add_companion(cid, false)
 		gs.companions[cid]["tier"] = 5
 		gs.awakened_companions[cid] = true
 		gs.companions[cid]["bond"] = 100

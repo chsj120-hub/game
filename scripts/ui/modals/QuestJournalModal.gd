@@ -4,6 +4,7 @@ extends Control
 ## 왼쪽 목록에서 고르면 오른쪽에 목표(동선 체크)·보상·버튼이 나온다. 수락은 여기서 하지 않는다
 ## (의뢰 게시판·이야기꾼·동료 영입 등 각자의 자리에서 수락하고, 저널은 읽고 추적하는 곳).
 
+signal close_requested  ## [닫기 ✕]: Main 이 받아 시설 선택까지 함께 푼다
 signal track_on_map(node_id: String)
 signal start_instance_requested(inst_id: String, qid: String)
 signal start_hidden_boss_requested(boss: Dictionary, qid: String)
@@ -46,7 +47,7 @@ func _ready() -> void:
 	var close_b := Button.new()
 	close_b.text = "닫기 ✕"
 	close_b.custom_minimum_size = Vector2(110, 40)
-	close_b.pressed.connect(close)
+	close_b.pressed.connect(close_requested.emit)
 	head.add_child(close_b)
 
 	info_lbl = Label.new()

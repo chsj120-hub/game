@@ -11,7 +11,6 @@ static func can_save_here() -> String:
 
 
 static func serialize_state(checkpoint := false) -> Dictionary:
-	var prev_cp := GameState.last_checkpoint
 	var next_saves := int(GameState.counters.get("save", 0)) + 1
 	var d := {}
 	for k in GameState.SAVE_FIELDS:
@@ -124,6 +123,13 @@ static func deserialize_state(d: Dictionary) -> bool:
 		else:
 			GameState.note("세이브 호환: 사라진 아이템 %s ×%d 을(를) 정리했습니다." % [id, int(GameState.inventory[id])])
 	GameState.inventory = inv
+	for id in GameState.stash.keys():  # 거점 보관함도 정수로 되돌리고, 사라진 물건은 치운다
+		if DataDB.has(String(id)):
+			GameState.stash[id] = int(GameState.stash[id])
+		else:
+			GameState.stash.erase(id)
+			GameState.stash_fresh.erase(id)
+			GameState.stash_meta.erase(id)
 	for k in GameState.counters.keys():
 		GameState.counters[k] = int(GameState.counters[k])
 	if int(d.get("save_version", 1)) < GameState.SAVE_VERSION:
@@ -159,7 +165,7 @@ static func save_game(checkpoint := false) -> bool:
 		GameState.note("저장에 실패했습니다 — 기존 기록은 그대로 두었습니다. (%s)" % err_w)
 		return false
 	GameState.last_checkpoint = GameState.current_node
-	GameState.counters["save"] = int(GameState.counters.get("save", 0)) + 1
+	GameState.bump("save")  # 저장 횟수를 보는 화면(튜토리얼 등)에 알린다
 	GameState.note("여정 기록 완료%s" % (" (자동 체크포인트)" if checkpoint else ""))
 	return true
 

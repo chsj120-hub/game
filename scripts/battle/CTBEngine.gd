@@ -92,9 +92,11 @@ func _spawn_wave(idx: int) -> void:
 		c.uid = _uid
 		enemies.append(c)
 		met[c.id] = true
-	for a in allies:  # 웨이브 시작: 게이지·AP 초기화, HP 이월
+	for a in allies:  # 웨이브 시작: 게이지 초기화, HP·AP 이월. 둘째 웨이브부터는 첫 차례에도 행동력이 찬다
 		a.gauge = 0.0
-		a.first_turn = true
+		a.first_turn = idx == 0
+		a.guarding = false
+		a.pending_gauge = 0.0
 	var names := PackedStringArray()
 	for e in enemies:
 		if enemies.size() > 1:
@@ -207,7 +209,7 @@ func preview(n: int) -> Array:
 		var bt := 1.0e18
 		for c in pool:
 			var t: float = maxf(0.0, (Balance.gauge_max() - float(g[c.uid])) / c.rate())
-			if t < bt:
+			if t < bt - 1e-9 or (best != null and absf(t - bt) < 1e-9 and c.side == "ally" and best.side == "enemy"):  # _advance_to_next 와 같은 순서
 				best = c
 				bt = t
 		if best == null:
@@ -534,6 +536,7 @@ func _apply_self_effects(actor: Combatant, eff: Dictionary, mult: float, friends
 		var phm := 1.0 + float(GameState.buff_totals().get("heal_bonus", 0.0)) if actor.side == "ally" else 1.0
 		for f in friends:
 			var pheal := int(f.heal(float(eff["party_heal_pct"]) * mult * phm))
+			parts.append("%s +%d" % [f.name, pheal])
 			hits.append({"target": f, "dmg": 0, "heal": pheal, "crit": false, "died": false, "miss": false})
 
 
@@ -758,8 +761,9 @@ func choose(a: Combatant) -> Dictionary:
 	for s in usable:
 		var sk := skill_row(s)
 		var e: Dictionary = sk.get("effects", {})
-		if e.has("heal_pct") and String(sk.get("target", "")) in ["ally", "allies", "self"] and float(e["heal_pct"]) > best_h:
-			best_h = float(e["heal_pct"])
+		var h := maxf(float(e.get("heal_pct", 0.0)), float(e.get("party_heal_pct", 0.0)))
+		if String(sk.get("target", "")) in ["ally", "allies", "self"] and h > best_h:
+			best_h = h
 			best_heal = s
 	if best_heal != "" and a.hp_ratio() < 0.55:
 		return {"kind": "skill", "id": best_heal, "target": a}
@@ -798,7 +802,11 @@ func choose(a: Combatant) -> Dictionary:
 	if best != "":
 		return {"kind": "skill", "id": best, "target": focus}
 	if a.ap >= 1 and can_use(a, "basic"):
-		return {"kind": "skill", "id": "basic", "target": focus}
+		if String(focus.ward_effect("weapon", a.element)["kind"]) == "none":
+			return {"kind": "skill", "id": "basic", "target": focus}
+		var open := foes.filter(func(f): return String(f.ward_effect("weapon", a.element)["kind"]) == "none")
+		if not open.is_empty():  # 통하지 않는 적 대신 때릴 수 있는 적을 친다
+			return {"kind": "skill", "id": "basic", "target": _lowest_hp(open)}
 	return {}
 
 

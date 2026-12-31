@@ -111,7 +111,7 @@ static func unlock_req_reason(q: Dictionary) -> String:
 			var spec: Dictionary = SAMGUK_TREASURES.get(String(tk), {})
 			var ok := false
 			for iid in spec.get("items", []):
-				if gs.has_item(String(iid)):
+				if Inventory.count_matching(String(iid)) > 0:
 					ok = true
 					break
 			if not ok:
@@ -175,6 +175,9 @@ static func lock_reason(q: Dictionary) -> String:
 		var xb := CompanionSystem.exclusive_block(String(q["reward"]["companion"]))
 		if xb != "":
 			return xb
+		for other in DataDB.get_row(String(q["reward"]["companion"])).get("exclusive_with", []):
+			if GameState.active_quests.has("q_" + String(other)):  # 같은 일을 맡는 두 사람을 한꺼번에 찾아 나설 수 없다
+				return "%s을(를) 찾아 나선 의뢰가 먼저다" % DataDB.display_name(String(other))
 	if q.has("companion"):
 		return CompanionSystem.promotion_lock(String(q["companion"]), q)
 	if q.has("bond_companion"):
@@ -532,7 +535,7 @@ static func story_available(q: Dictionary) -> bool:
 		return false
 	if bool(av.get("ending_done", false)) and not gs.ending_seen:
 		return false
-	if av.has("not_has") and gs.has_item(String(av["not_has"])):
+	if av.has("not_has") and Inventory.count_matching(String(av["not_has"])) > 0:
 		return false
 	if av.has("heritage_unvisited") and gs.heritage_state.has(String(av["heritage_unvisited"])):
 		return false

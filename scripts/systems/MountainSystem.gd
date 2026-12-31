@@ -10,6 +10,11 @@ const DAY_COIN := [28, 43, 90, 163, 216]
 static var _run := {}  ## 지금 오르는 중인 기록(저장하지 않는다): {mt, route, i, miss, fought}
 
 
+## 새 게임·불러오기 때 오르던 기록을 버린다
+static func reset() -> void:
+	_run = {}
+
+
 static func doc() -> Dictionary:
 	return DataDB.docs.get("34_mountains.json", {})
 

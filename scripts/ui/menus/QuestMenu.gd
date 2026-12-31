@@ -25,6 +25,7 @@ static func _open_trade(host) -> void:
 
 
 static func _open_quest_board(host, fac: String) -> void:
+	host._close_all_modals()
 	host.board_modal.open_board(fac)
 
 
@@ -89,7 +90,7 @@ static func _event_after_dialogue(host, choice: String, eid: String) -> void:
 				DialogueSystem.play_situational(s, "minigame_dialogue", "on_success" if ok else "on_fail", bg, ttl)
 				EventSystem.resolve_stage(eid, {"ok": ok}))
 		"deliver":
-			var ok := GameState.remove_item(String(s["item"]), int(s.get("qty", 1)))
+			var ok := Inventory.remove_matching(String(s["item"]), int(s.get("qty", 1)))
 			if not ok:
 				GameState.note("필요 물품: %s ×%d" % [DataDB.display_name(String(s["item"])), int(s.get("qty", 1))])
 			else:
@@ -119,6 +120,14 @@ static func _open_bounties(host) -> void:
 		e.append({"text": "%s ×%d (%d/%d) — 명성 %d · %d냥 · %d일 남음\n%s: %s" % [DataDB.display_name(String(b["enemy"])), int(b["count"]), int(b["killed"]), int(b["count"]), int(b["rep"]), int(b["money"]), int(b["expire"]) - gs.day(),
 			DataDB.display_name(String(b.get("region", gs.current_region))), SideSystems.enemy_where(String(b["enemy"]))]})
 	host.open_menu("포도청 현상수배", e)
+
+
+static var _growth: CanvasLayer  ## 떠 있는 성장 연출(지워지면 저절로 무효)
+
+
+## 성장 연출이 화면을 덮고 있는가. 그동안 본편 대화가 뒤에서 시작되지 않게 한다
+static func growth_open() -> bool:
+	return is_instance_valid(_growth) and not _growth.is_queued_for_deletion()
 
 
 ## 거점 건물이 한 단계 자랐을 때의 연출: 이전 그림이 새 그림으로 서서히 바뀌고, 이름과 새로 열린 기능이 뜬다. [계속]으로 닫는다.
@@ -181,15 +190,19 @@ static func play_growth(host, from_stage: int, to_stage: int) -> void:
 	ok.custom_minimum_size = Vector2(160, 46)
 	ok.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	ok.pressed.connect(func():
+		ok.disabled = true  # 사라지는 동안 또 눌러 두 번 닫지 않게
 		var tw2 := layer.create_tween()
 		tw2.tween_property(layer, "modulate:a", 0.0, 0.4)
-		tw2.tween_callback(layer.get_parent().queue_free))  # 감싼 CanvasLayer 째로 지운다
+		tw2.tween_callback(func():
+			layer.get_parent().queue_free()  # 감싼 CanvasLayer 째로 지운다
+			host._pump_dialogue.call_deferred()))  # 연출이 도는 동안 미뤄 둔 대화를 잇는다
 	v.add_child(ok)
 	layer.add_child(box)
 	# Main 의 HUD·메뉴는 CanvasLayer 위에 그려지므로, 연출도 더 높은 CanvasLayer 에 얹어야 화면을 덮는다
 	var cl := CanvasLayer.new()
 	cl.layer = 100
 	host.add_child(cl)
+	_growth = cl
 	cl.add_child(layer)
 	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)  # 트리에 넣은 뒤 크기를 확정해야 화면을 덮는다
 	for ch in [black, old_t, new_t, flash]:

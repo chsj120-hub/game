@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 점검 스크립트 — 결과는 몇 줄만 출력. 세이브·설정은 시작할 때 백업하고 끝나면 되돌림(직접 복사할 필요 없음).
+# 점검 스크립트 — 결과는 몇 줄만 출력. 테스트마다 빈 임시 저장 폴더를 따로 쓴다(실제 세이브·설정은 읽지도 쓰지도 않고, 동시에 도는 테스트끼리도 섞이지 않는다).
 #
 #   bash tools/run_checks.sh quick [파일...]   바뀐 파일만: 데이터 검증 + 스크립트 읽기 점검 + 그 파일을 쓰는 테스트만 (보통 10~30초)
 #   bash tools/run_checks.sh area 이름         영역별: economy(경제·밸런스) battle(전투) companion(동료·파견) world(이동·지도) ui(화면) dialogue(대사)
@@ -16,38 +16,43 @@ G="${GODOT:-/c/Users/USER/AppData/Local/Programs/Godot/Godot_v4.7.2-stable_win64
 MODE="${1:-full}"; shift || true
 JOBS="${JOBS:-4}"
 
-U="$APPDATA/Godot/app_userdata/대동여지도 어드벤처- 삼한팔도 유람기"
-BAK="$(mktemp -d)"
-cp "$U/settings.json" "$U/save.json" "$BAK/" 2>/dev/null
-restore() { cp "$BAK/settings.json" "$BAK/save.json" "$U/" 2>/dev/null; rm -rf "$BAK"; }
-trap restore EXIT
+export TMP_ROOT="$(mktemp -d)" || exit 1
+trap 'rm -rf "$TMP_ROOT"' EXIT
+run_godot() { # Godot 를 새 임시 저장 폴더로 실행
+  local d; d=$(mktemp -d -p "$TMP_ROOT") || return 1
+  APPDATA="$(cygpath -w "$d")" timeout "${LIMIT:-300}" "$G" --headless --path . "$@" 2>&1
+}
 
 py() { "$P" -c "import sys,runpy; sys.path.insert(0,'tools'); sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')" "$@" 2>&1 | tail -1; }
 ALL_TESTS=$(ls tests/*_test.gd tests/crossing_check.gd tests/tutorial_bot.gd tests/grid_reach.gd 2>/dev/null)
 
-run_one() { # 하나 실행 → 통과 0 / 실패 1 (tutorial_bot 은 전투 난수라 한 번 더)
-  local t="$1" out rc
-  out=$(timeout 300 "$G" --headless --path . -s "$t" 2>&1); rc=$?
-  if [ $rc -ne 0 ] || grep -q "SCRIPT ERROR" <<<"$out"; then
-    if [ "$t" = tests/tutorial_bot.gd ]; then
-      out=$(timeout 300 "$G" --headless --path . -s "$t" 2>&1); rc=$?
-      [ $rc -eq 0 ] && ! grep -q "SCRIPT ERROR" <<<"$out" && return 0
-    fi
-    echo "$t"; return 1
-  fi
-  return 0
+run_one() { # 하나 실행 → 통과 0 / 실패 1 (tutorial_bot 은 전투 난수라 한 번 더). 종료 코드가 0 이어도 ✗ 가 찍혔으면 실패로 본다
+  local t="$1" out rc k
+  for k in 1 2; do
+    out=$(run_godot -s "$t"); rc=$?
+    [ $rc -eq 0 ] && ! grep -qE "SCRIPT ERROR|✗" <<<"$out" && return 0
+    [ "$t" = tests/tutorial_bot.gd ] || break
+  done
+  { echo "── $t (종료 코드 $rc)"; grep -E "SCRIPT ERROR|✗|FAIL" <<<"$out" | head -5; } >>"$TMP_ROOT/why.txt"
+  echo "$t"; return 1
 }
-export -f run_one; export G
+export -f run_one run_godot; export G
 
 run_tests() { # 인자: 테스트 목록 → "테스트: 통과 N · 실패: ..." 한 줄
   local list="$1" n failed
   n=$(wc -w <<<"$list")
   failed=$(tr ' ' '\n' <<<"$list" | grep . | xargs -P "$JOBS" -I{} bash -c 'run_one {}' 2>/dev/null | tr '\n' ' ')
   echo "테스트: $((n - $(wc -w <<<"$failed"))) / $n 통과 · 실패: ${failed:-없음}"
+  [ -z "${failed// /}" ] && return 0
+  cat "$TMP_ROOT/why.txt" 2>/dev/null
+  return 1
 }
 
-lint() { "$G" --headless --path . -s tests/lint_all.gd 2>&1 | grep "LINT" | tail -1; }
-import_all() { "$G" --headless --path . --import >/dev/null 2>&1; }
+lint() { run_godot -s tests/lint_all.gd | grep "LINT" | tail -1; }
+import_all() { LIMIT=900 run_godot --import >/dev/null; }
+have() { # 이름들 → 실제로 있는 테스트 파일 목록
+  local n; for n in "$@"; do [ -f "tests/$n.gd" ] && echo -n "tests/$n.gd "; done
+}
 
 case "$MODE" in
   full)
@@ -59,16 +64,16 @@ case "$MODE" in
     ;;
   leak)
     import_all
-    timeout 300 "$G" --headless --path . -s tests/leak_check.gd 2>&1 | grep "LEAK" | tail -16
+    run_godot -s tests/leak_check.gd | grep "LEAK" | tail -16
     ;;
   area)
     case "$1" in
-      economy)   echo "밸런스: $(py tools/balance_sim.py --trials 80)"; echo "검증: $(py tools/validate_data.py)"; import_all; run_tests "tests/phase_a_test.gd tests/phase_q_test.gd tests/phase_v_systems_test.gd tests/outpost_test.gd tests/phase_t_test.gd" ;;
-      battle)    import_all; run_tests "$(ls tests/phase1_test.gd tests/phase2_test.gd tests/phase_b_test.gd tests/phase_c_test.gd tests/tutorial_bot.gd 2>/dev/null | tr '\n' ' ')" ;;
-      companion) import_all; run_tests "tests/outpost_test.gd tests/phase_q_test.gd tests/phase_v_systems_test.gd" ;;
-      world)     import_all; run_tests "tests/free_move_test.gd tests/baedari_test.gd tests/crossing_check.gd tests/grid_reach.gd tests/phase_d_test.gd tests/fix_stage1_test.gd" ;;
-      ui)        import_all; echo "스크립트: $(lint)"; run_tests "tests/phase_v_visual_test.gd tests/phase5a_test.gd tests/phase5b2_test.gd" ;;
-      dialogue)  import_all; run_tests "tests/dialogue_schema_test.gd tests/townsfolk_test.gd" ;;
+      economy)   echo "밸런스: $(py tools/balance_sim.py --trials 80)"; echo "검증: $(py tools/validate_data.py)"; import_all; run_tests "$(have phase_a_test phase_q_test phase_v_systems_test outpost_test phase_t_test shop_cart_test repeat_jobs_test early_ease_test review_batch1_test)" ;;
+      battle)    import_all; run_tests "$(have phase1_test phase2_test phase_b_test phase_c_test guard_test joint_skill_test special_action_test encounter_test balance_fix_test review_batch1_test tutorial_bot)" ;;
+      companion) import_all; run_tests "$(have outpost_test phase_q_test phase_v_systems_test homestead_life_test people_test joint_skill_test)" ;;
+      world)     import_all; run_tests "$(have free_move_test baedari_test crossing_check grid_reach phase_d_test fix_stage1_test sea_test mountain_test pass_route_test map_record_test island_story_test road_strip_test)" ;;
+      ui)        import_all; echo "스크립트: $(lint)"; run_tests "$(have phase_v_visual_test phase5a_test phase5b2_test shop_cart_test read_access_test story_flow_test demo_test quick_start_test credits_test review_batch1_test)" ;;
+      dialogue)  import_all; run_tests "$(have dialogue_schema_test townsfolk_test choice_scene_test npc_portrait_test saga_quests_test explore_quest_test story_flow_test)" ;;
       *) echo "영역: economy battle companion world ui dialogue"; exit 2 ;;
     esac
     ;;

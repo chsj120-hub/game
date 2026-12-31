@@ -196,7 +196,7 @@ static func showing(host, cmd: String) -> bool:
 		"quest": return host.journal_modal.visible
 		"party": return host.expedition_modal.visible
 		"ledger": return host.ledger_modal.visible
-		"codex": return host.codex_quest_modal.visible
+		"codex": return host.codex_quest_modal.visible and host.codex_quest_modal.mode == "codex"
 	return CMD_MENU_TITLE.has(cmd) and host.menu.visible and String(host.menu_title.text).begins_with(String(CMD_MENU_TITLE[cmd]))
 
 
@@ -206,6 +206,8 @@ static func close_menu(host) -> void:
 	if was_open and not host.title_active:
 		AudioManager.play_sfx("ui_close")
 	host.fac_state = host.FacState.CLOSED
+	if host.title_active:  # 시험 회차 고르기를 그냥 닫으면 시작 화면은 다시 실제 여정의 것
+		QuickStart.set_on(false)
 	if host.city != null and host.city.visible:
 		host.city.select("")
 
@@ -302,8 +304,8 @@ static func on_toast_log(host, t: String) -> void:
 
 
 static func pump_dialogue(host) -> void:
-	if RevealFlow.active() or DiscoveryReveal.open_in(host) or not GameState.reveal_queue.is_empty() or host.dlg != null or host.in_battle or host.traveler.moving or GameState.dialogue_queue.is_empty() or (host.intro_view != null and host.intro_view.visible):
-		return
+	if RevealFlow.active() or DiscoveryReveal.open_in(host) or not GameState.reveal_queue.is_empty() or host.dlg != null or host.in_battle or host.traveler.moving or GameState.dialogue_queue.is_empty() or (host.intro_view != null and host.intro_view.visible) or (host.opening_seq != null and host.opening_seq.visible) or QuestMenu.growth_open():
+		return  # 영상·여는 장면·성장 연출이 닫히면 Main 이 다시 부른다
 	for c in host.mg_host.get_children():
 		if not c.is_queued_for_deletion():
 			return

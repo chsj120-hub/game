@@ -221,6 +221,8 @@ func _after_action() -> void:
 ## 주인공 턴 안에서의 한 수 뒤: 전투 상태가 바뀌었으면 진행, AP 가 다 떨어지면 자동 턴 종료, 아니면 계속 선택
 func _continue_turn() -> void:
 	if engine.state != CTBEngine.State.RUNNING or not current.is_alive():
+		if engine.state == CTBEngine.State.INTERMISSION and current.is_alive() and current.side == "ally":
+			engine._finish(current)  # 웨이브를 끝낸 차례도 한 차례로 친다(재사용 대기·강화 남은 턴이 자동 전투와 같게)
 		_after_action()
 		return
 	var any := false
@@ -269,13 +271,11 @@ func _cmd(kind: String) -> void:
 			if current and current.side == "ally" and engine.state == CTBEngine.State.RUNNING:
 				engine.auto_ally_turn(current)
 		"next_wave":
-			_cutin_busy = true
 			_clear_bar()
 			engine.remove_meta("im")
 			intermission_left = 0
 			engine.next_wave()
 			await _maybe_boss_cutin()
-			_cutin_busy = false
 		"retreat":
 			engine.escape = "retreat"
 			engine.state = CTBEngine.State.FLED
@@ -286,8 +286,8 @@ func _cmd(kind: String) -> void:
 
 func _do_skill(sid: String) -> void:
 	var sk := engine.skill_row(sid)
-	var sname := String(sk.get("name", ""))
-	if float(sk.get("heal", 0.0)) > 0.0 or "회복" in sname or "치유" in sname or "탕" in sname:
+	var fx: Dictionary = sk.get("effects", {})
+	if float(fx.get("heal_pct", 0.0)) > 0.0 or float(fx.get("party_heal_pct", 0.0)) > 0.0:
 		AudioManager.play_sfx("heal")
 	elif int(sk.get("ap_cost", 1)) >= 2:
 		AudioManager.play_sfx("crit")
@@ -299,7 +299,9 @@ func _do_skill(sid: String) -> void:
 
 
 func _maybe_boss_cutin() -> void:
+	_cutin_busy = true  # 연출이 도는 동안 적을 눌러 명령 창이 뜨지 않게
 	await BattleCutin._maybe_boss_cutin(self)
+	_cutin_busy = false
 
 
 ## 동료는 평소 화면에 없고, 기술을 쓸 때만 크게 나타났다 사라진다
@@ -325,7 +327,7 @@ func _use_item(id: String, free: bool) -> void:
 	else:
 		t = selected_target if selected_target and selected_target.side == "ally" else _most_wounded(false)  # 선단(불사)도 살아 있는 아군 대상
 	var alive_allies := engine.living(engine.allies)
-	if free and alive_allies.is_empty():
+	if free and (alive_allies.is_empty() or engine.state != CTBEngine.State.INTERMISSION or not BattleCommands.rest_usable(row)):
 		return
 	var actor: Combatant = current if not free else alive_allies[0]
 	engine.use_item(actor, id, t, free)
@@ -435,7 +437,7 @@ func _gui_input(ev: InputEvent) -> void:
 	for c in engine.allies + engine.enemies:
 		if c.is_alive() and _slot_rect(c).has_point(ev.position):
 			selected_target = c
-			if current and current.side == "ally" and engine.state == CTBEngine.State.RUNNING and not _busy:
+			if current and current.side == "ally" and engine.state == CTBEngine.State.RUNNING and not _busy and not _cutin_busy:
 				if sub_menu == "special" and c.side == "enemy":
 					_open_special()
 				else:
@@ -645,6 +647,7 @@ var _plate_box: StyleBoxFlat
 
 func _clear_bar() -> void:
 	for ch in bar.get_children():
+		ch.hide()  # 지워지기 전 한 장면 동안 새 단추 자리를 밀지 않게
 		ch.queue_free()
 
 

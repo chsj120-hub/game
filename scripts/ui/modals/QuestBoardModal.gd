@@ -3,6 +3,8 @@ extends Control
 ## 의뢰 게시판 창: 관아·주막·장터에 붙은 반복 청부와 퀘스트 의뢰를 목록으로 보고,
 ## 오른쪽 상세에서 조건·보상을 확인한 뒤 [수락]한다. 수락은 반드시 이 확인을 거친다.
 
+signal close_requested  ## [닫기 ✕]: Main 이 받아 시설 선택까지 함께 푼다
+
 var fac: String = ""
 var sel_key: String = ""
 var info_lbl: Label
@@ -33,7 +35,7 @@ func _ready() -> void:
 	var close_b := Button.new()
 	close_b.text = "닫기 ✕"
 	close_b.custom_minimum_size = Vector2(110, 40)
-	close_b.pressed.connect(close)
+	close_b.pressed.connect(close_requested.emit)
 	head.add_child(close_b)
 	info_lbl = Label.new()
 	info_lbl.add_theme_font_size_override("font_size", 21)

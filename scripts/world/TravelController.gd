@@ -148,6 +148,7 @@ func _begin_leg() -> void:
 		TravelSystem.arrive(to, false)
 		SeaSystem.after_voyage(from, to, sea_days)
 		pos = DataDB.node_pos(to)
+		_tick_from = pos  # 뭍에 내린 자리부터 다시 잰다
 		if leg_i >= legs.size():
 			moving = false
 			arrived.emit(to, true)
@@ -266,6 +267,7 @@ func _reach_node(node_id: String) -> void:
 	leg_i += 1
 	leg_px = 0.0
 	pos = DataDB.node_pos(node_id)
+	_tick_from = pos  # 권역이 바뀌면 지도 좌표도 달라진다
 	var final := leg_i >= legs.size()
 	var t := String(DataDB.get_row(node_id).get("type", ""))
 	TravelSystem.arrive(node_id, false)

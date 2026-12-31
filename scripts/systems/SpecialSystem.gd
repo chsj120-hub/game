@@ -108,7 +108,7 @@ static func check(g: Dictionary, target: Combatant, engine: CTBEngine, ap: int, 
 		why = "이미 약해져 있음(%d턴)" % debuff_turns(target)
 	elif int(c["rank"]) > GameState.rank:
 		why = "신분 %d 필요" % int(c["rank"])
-	elif req != "" and int(engine.items.get(req, 0)) <= 0:
+	elif req != "" and not engine.items.keys().any(func(k): return DataDB.base_id(String(k)) == req and int(engine.items[k]) > 0):
 		why = "%s 필요" % DataDB.display_name(req)
 	elif int(c["money"]) > money:
 		why = "엽전 %d냥 모자람" % (int(c["money"]) - money)

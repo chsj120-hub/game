@@ -126,12 +126,20 @@ static func flee_button(host, size: Vector2) -> Button:
 	return b
 
 
-static func battle_items(host) -> Array:
+## 웨이브 사이 정비에서도 쓸 수 있는 것: 적에게 쓰는 물건과 연막(달아나기)은 싸우는 중에만
+static func rest_usable(r: Dictionary) -> bool:
+	var eff: Dictionary = r.get("effect", {})
+	return not (String(r.get("target", "ally")) in ["enemy", "all_enemies"]) and not eff.has("damage") and not eff.has("flee_guaranteed")
+
+
+static func battle_items(host, free := false) -> Array:
 	var out := []
 	for id in host.engine.items.keys():
 		if int(host.engine.items[id]) <= 0:
 			continue
 		var r := DataDB.get_row(id)
+		if free and not rest_usable(r):
+			continue
 		var eff: Dictionary = r.get("effect", {})
 		var sh := String(r.get("_sheet", ""))
 		if sh == "09_herbal_recipes.json:recipes" and r.get("battle_usable", false):
@@ -146,7 +154,7 @@ static func battle_items(host) -> Array:
 static func open_items(host, free: bool) -> void:
 	host._clear_bar()
 	host.info_label.text = "소모품 선택 (아군/적군 선택 후 사용)"
-	for id in battle_items(host):
+	for id in battle_items(host, free):
 		host._add_btn("%s ×%d" % [GameState.item_display_name(String(id)), int(host.engine.items[id])], host._use_item.bind(String(id), free))
 	host._add_btn("← 뒤로", host._show_intermission if free else host._show_commands)
 

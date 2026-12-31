@@ -276,7 +276,7 @@ static func use(host, e: Combatant, g: Dictionary) -> void:
 
 ## 문답·장단은 실패하면 그 싸움에서 그 적에게 다시 쓸 수 없다(행동력도 든다)
 static func minigame_done(host, e: Combatant, g: Dictionary, ok: bool) -> void:
-	var c := SpecialSystem.cost(g, DataDB.get_row(e.id))
+	var c := SpecialSystem.cost(g, DataDB.get_row(e.id), host.engine)  # 단추에 적힌 값과 같게(먼저 물러난 이가 있으면 더 든다)
 	if ok:
 		_success(host, e, g, c)
 		return

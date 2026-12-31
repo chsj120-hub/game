@@ -3,6 +3,8 @@ extends Control
 ## 상점 · 매각 · 배낭 · 장착 공용 모달. 왼쪽은 작은 아이콘 칸, 오른쪽은 고른 물건 설명과 결정 버튼.
 ## 칸 아래에 물건 이름을 작게 남긴다(찾기·자동 테스트용).
 
+signal close_requested  ## [닫기 ✕]: Main 이 받아 시설 선택까지 함께 푼다
+
 const TIER_COLORS := {
 	1: Color(0.62, 0.52, 0.36),
 	2: Color(0.25, 0.6, 0.35),
@@ -94,7 +96,7 @@ func _ready() -> void:
 	head.add_child(gap)
 	auto_btn = _btn("", 200, _on_extra_action)
 	head.add_child(auto_btn)
-	head.add_child(_btn("닫기 ✕", 120, close))
+	head.add_child(_btn("닫기 ✕", 120, close_requested.emit))
 
 	var sub := HBoxContainer.new()
 	sub.add_theme_constant_override("separation", 16)

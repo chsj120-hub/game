@@ -204,11 +204,11 @@ static func _fill_depot(host) -> void:
 	for id in ids:
 		var sid := String(id)
 		var qn := int(HomesteadDepot.depot()[sid].get("qty", 1))
-		host._add_cell(sid, DataDB.display_name(sid), "×%d" % qn, "%s\n%d냥 · %d일" % [DataDB.display_name(sid), HomesteadDepot.fee_of(sid), HomesteadDepot.days_of(sid)], host._select.bind(sid), sid == host.sel)
+		host._add_cell(sid, HomesteadDepot.name_of(sid), "×%d" % qn, "%s\n%d냥 · %d일" % [HomesteadDepot.name_of(sid), HomesteadDepot.fee_of(sid), HomesteadDepot.days_of(sid)], host._select.bind(sid), sid == host.sel)
 	if host.sel == "":
 		return
 	var cur: String = host.sel
-	host._detail_head(cur, DataDB.display_name(cur), "남은 수 %d개" % int(HomesteadDepot.depot()[cur].get("qty", 1)))
+	host._detail_head(cur, HomesteadDepot.name_of(cur), "남은 수 %d개" % int(HomesteadDepot.depot()[cur].get("qty", 1)))
 	host._detail_text("택배비 %d냥 · %d일" % [HomesteadDepot.fee_of(cur), HomesteadDepot.days_of(cur)], Color(0.2, 0.1, 0.02), 26)
 	host._action("부치기", false, func():
 		var err := HomesteadDepot.order(cur)

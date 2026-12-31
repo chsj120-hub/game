@@ -171,8 +171,8 @@ func _init_fresh(id: String) -> void:
 		freshness[id] = 100.0
 
 
-func add_item(id: String, qty: int = 1) -> void:
-	Inventory.add_item(id, qty)
+func add_item(id: String, qty: int = 1, quality: float = 0.0) -> void:
+	Inventory.add_item(id, qty, quality)
 
 
 func remove_item(id: String, qty: int = 1) -> bool:
@@ -190,6 +190,7 @@ func _reset_transient() -> void:
 	dialogue_queue = []
 	reveal_queue = []
 	RevealFlow.reset()
+	MountainSystem.reset()
 	credits_due = ""
 	_memo = {}
 	DataDB.clear_runtime_links()
@@ -278,6 +279,8 @@ func add_money(amount: int) -> void:
 
 
 func spend_money(amount: int) -> bool:
+	if amount < 0:  # 음수 값으로 돈이 늘지 않게
+		return false
 	if money < amount:
 		note("엽전이 부족합니다 (필요 %d냥 / 보유 %d냥)" % [amount, money])
 		return false

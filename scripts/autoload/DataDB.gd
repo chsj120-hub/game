@@ -229,15 +229,15 @@ static func base_id(id: String) -> String:
 func get_row(id: String) -> Dictionary:
 	if id.begins_with("legacy_"):
 		var _gs: Node = get_node_or_null("/root/GameState")
-		if _gs != null and _gs.legacy_items.has(id):
-			return _gs.legacy_items[id]
+		if _gs != null and _gs.legacy_items.has(base_id(id)):  # 강화하면 가보에도 번호(#N)가 붙는다
+			return _gs.legacy_items[base_id(id)]
 	return by_id.get(base_id(id), {})
 
 
 func has(id: String) -> bool:
 	if id.begins_with("legacy_"):
 		var _gs: Node = get_node_or_null("/root/GameState")
-		if _gs != null and _gs.legacy_items.has(id):
+		if _gs != null and _gs.legacy_items.has(base_id(id)):
 			return true
 	return by_id.has(base_id(id))
 

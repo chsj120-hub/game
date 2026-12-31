@@ -45,7 +45,7 @@ static func blocked_nodes() -> Array:
 
 ## 해마다 되풀이되는 세시 이야기(yearly)는 마친 뒤 반년이 지나면 같은 절기에 다시 나온다
 static func _yearly_again(e: Dictionary, st: Dictionary) -> bool:
-	return bool(e.get("yearly", false)) and String(st.get("status", "")) == "done" and GameState.day() - int(st.get("done_day", GameState.day())) > 180
+	return bool(e.get("yearly", false)) and String(st.get("status", "")) in ["done", "resolved_by_court"] and GameState.day() - int(st.get("done_day", GameState.day())) > 180
 
 
 ## 트리거 확인 (권역 진입·절기·시간·신분·클래스)
@@ -461,11 +461,11 @@ static func hero_6ch_status() -> Dictionary:
 		for gid in gs.inventory.keys():
 			var sg := String(gid)
 			if int(gs.inventory[gid]) > 0 and DataDB.sheet_of(sg) == "02_equipment.json:items" and int(DataDB.get_row(sg).get("tier", 0)) >= 5:
-				gears[sg] = true
+				gears[DataDB.base_id(sg)] = true  # '종'을 센다: 번호만 다른 같은 장비는 하나
 		for gid in gs.equipped.values():
 			var sg2 := String(gid)
 			if sg2 != "" and DataDB.sheet_of(sg2) == "02_equipment.json:items" and int(DataDB.get_row(sg2).get("tier", 0)) >= 5:
-				gears[sg2] = true
+				gears[DataDB.base_id(sg2)] = true
 		var ok := gears.size() >= int(cfg["t5_gear"])
 		all_ok = all_ok and ok
 		items.append({"label": "5등급 전설 장비 %d / %d종" % [gears.size(), int(cfg["t5_gear"])], "done": ok})
@@ -516,12 +516,11 @@ static func daily(d: int) -> void:
 				complete(String(eid), true)
 				continue
 			gs.events_state[eid]["status"] = "resolved_by_court"
+			gs.events_state[eid]["done_day"] = d  # 해마다 되풀이되는 세시 설화는 여기서부터 반년 뒤에 다시 나온다(_yearly_again)
 			_grant_chain_flags(dd)
 			gs.note(("[포고문] %s %s" % [fs.get("text", _fs().get("time_decay_text", "")), RivalSystem.court_line(String(eid))]).strip_edges())
 			if _fs().get("codex_via_proclamation", true):
 				gs.codex_add(eid, String(dd.get("lore", "역사")))
-			if bool(DataDB.get_row(eid).get("yearly", false)):  # 해마다 반복되는 세시 설화
-				gs.events_state.erase(eid)
 			if DataDB.get_row(eid).has("blockade"):
 				DataDB.clear_runtime_links()
 				rebuild_runtime_links()

@@ -442,9 +442,12 @@ class Engine:
         usable = [s for s in a.skills if self.can_use(a, s)]
         if a.ratio < 0.30 and self.items.get("hr_sipjeon", 0) > 0 and a.ap >= 1:
             return ("item", "hr_sipjeon", a)
-        heals = [s for s in usable if "heal_pct" in self.skill(s).get("effects", {}) and self.skill(s).get("target") in ("ally", "allies", "self")]
+        def heal_of(s):
+            e = self.skill(s).get("effects", {})
+            return max(e.get("heal_pct", 0.0), e.get("party_heal_pct", 0.0))
+        heals = [s for s in usable if heal_of(s) > 0 and self.skill(s).get("target") in ("ally", "allies", "self")]
         if heals and a.ratio < 0.55:
-            return ("skill", max(heals, key=lambda s: self.skill(s)["effects"]["heal_pct"]), a)
+            return ("skill", max(heals, key=heal_of), a)
         for s in usable:
             sk = self.skill(s)
             eff = sk.get("effects", {})
@@ -477,7 +480,11 @@ class Engine:
         if best:
             return ("skill", best, focus)
         if a.ap >= 1 and self.can_use(a, "basic"):
-            return ("skill", "basic", focus)
+            if focus.ward_effect("weapon", a.element)["kind"] == "none":
+                return ("skill", "basic", focus)
+            open_foes = [f for f in foes if f.ward_effect("weapon", a.element)["kind"] == "none"]
+            if open_foes:
+                return ("skill", "basic", self.lowest(open_foes))
         return None
 
     def ally_turn(self, a):
@@ -807,9 +814,9 @@ def simulate_instance(inst_id, sc, trials, seed=11):
         allies = [C(hero_stats(sc), "ally")]
         items = dict(sc["items"])
         ok = True
-        for wave in inst["waves"]:
-            for a in allies:  # 웨이브 간: 게이지/AP 초기화, HP 이월
-                a.gauge, a.first_turn = 0.0, True
+        for wi, wave in enumerate(inst["waves"]):
+            for a in allies:  # 웨이브 간: 게이지·방어 자세 초기화, HP·행동력 이월(첫 턴 행동력은 첫 웨이브에만)
+                a.gauge, a.first_turn, a.guarding, a.pending_gauge = 0.0, wi == 0, False, 0.0
             eng = Engine(allies, [C(enemy_stats(e), "enemy") for e in wave], items, rng)
             eng.run()
             items = eng.items

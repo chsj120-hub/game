@@ -11,7 +11,8 @@ var body_text := ""      ## 녹음이 없을 때 읽을 도감 글
 var idle_text := ""
 var reading := false     ## 컴퓨터 목소리로 도감 글을 읽는 중
 var _mine := ""          ## 내가 읽으라고 넘긴 글(기호를 뺀 것). 다른 글이 끼어들면 ReadAloud.last 가 달라진다
-var _held := false       ## 내가 배경 음악을 멈춰 두었는가
+var _read_no := 0        ## 몇 번째 읽기인가
+var _held := false      ## 내가 배경 음악을 멈춰 두었는가
 var _http: HTTPRequest
 var _player: AudioStreamPlayer
 
@@ -70,7 +71,11 @@ func _read() -> void:
 	_mine = ReadAloud.last
 	_hold(true)
 	# 첫 소리가 나기까지 잠깐 걸린다. 그 사이에 끝난 것으로 보지 않는다
-	get_tree().create_timer(0.5).timeout.connect(func(): reading = _mine != "" and ReadAloud.last == _mine)
+	_read_no += 1
+	var no := _read_no
+	get_tree().create_timer(0.5).timeout.connect(func():
+		if no == _read_no:  # 그 사이 멈췄다 다시 켰으면 앞서 걸어 둔 시계는 무시한다
+			reading = _mine != "" and ReadAloud.last == _mine)
 	if url == "":
 		text = "읽기 멈추기"
 

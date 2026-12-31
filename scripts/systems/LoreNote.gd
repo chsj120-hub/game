@@ -37,7 +37,7 @@ static func _companion_of(id: String, q: Dictionary) -> String:
 	for k in ["bond_companion", "companion"]:
 		if String(q.get(k, "")).begins_with("cp_"):
 			return String(q[k])
-	for prefix in ["q_bond_", "q_recruit_"]:
+	for prefix in ["q_bond_", "q_recruit_", "q_"]:  # 영입 의뢰는 "q_cp_…"
 		if id.begins_with(prefix) and id.substr(prefix.length()).begins_with("cp_"):
 			return id.substr(prefix.length())
 	return id.substr(6).rsplit("_", true, 1)[0] if id.begins_with("promo_cp_") else ""

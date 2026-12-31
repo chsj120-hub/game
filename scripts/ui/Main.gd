@@ -132,12 +132,18 @@ func _ready() -> void:
 	journal_modal.open_board_requested.connect(func():
 		journal_modal.close()
 		codex_quest_modal.open_quests("avail"))
+	for m in [grid_modal, ledger_modal, expedition_modal, barracks_modal, codex_quest_modal, board_modal, journal_modal]:
+		m.close_requested.connect(_close_menu)
 	title_view = TitleView.new()
 	overlay.add_child(title_view)
-	title_view.continue_pressed.connect(_continue_game)
+	title_view.continue_pressed.connect(func():
+		QuickStart.set_on(false)
+		_continue_game())
 	title_view.new_game_pressed.connect(_new_game_with_intro)
 	title_view.intro_pressed.connect(_watch_intro)
-	title_view.ngplus_pressed.connect(func(): _open_ngplus_setup())
+	title_view.ngplus_pressed.connect(func():
+		QuickStart.set_on(false)
+		_open_ngplus_setup())
 	title_view.quick_pressed.connect(_quick_start)
 	title_view.demo_pressed.connect(_demo_start)
 	title_view.settings_pressed.connect(_open_settings.bind(true))
@@ -149,8 +155,12 @@ func _ready() -> void:
 	overlay.add_child(toast_overlay)
 	intro_view = IntroView.new()
 	overlay.add_child(intro_view)
+	intro_view.finished.connect(func(): _pump_dialogue.call_deferred())  # 영상이 도는 동안 미뤄 둔 대화를 잇는다
 	opening_seq = OpeningSequence.new()
 	overlay.add_child(opening_seq)
+	opening_seq.visibility_changed.connect(func():
+		if not opening_seq.visible:
+			_pump_dialogue.call_deferred())
 	traveler = TravelController.new()
 	add_child(traveler)
 	field.traveler = traveler
@@ -279,9 +289,30 @@ func _dev_quick_start() -> bool:
 	return true
 
 
+## 앞 여정의 화면 상태를 치운다(시작 화면으로 갈 때, 다른 기록을 불러올 때): 남은 대화·발견 창·이야기 시도 기록
+func _clear_journey() -> void:
+	traveler.stop("reset")
+	GameState.dialogue_queue.clear()
+	GameState.reveal_queue.clear()
+	GameState.credits_due = ""
+	if dlg != null:
+		dlg.queue_free()
+		dlg = null
+	for c in overlay.get_children():
+		if c is DiscoveryReveal or c is SeaVoyage or c is StationRide:
+			c.queue_free()
+	RevealFlow.reset()
+	StoryFlow.reset(self)
+	tut_folded = ""
+	map_modal.close()
+	camp_view.close()
+	fac_state = FacState.CLOSED
+
+
 func _title_screen() -> void:
 	if _dev_quick_start():
 		return
+	_clear_journey()
 	_close_all_modals()
 	DemoMode.set_on(false)
 	QuickStart.set_on(false)  # 시작 화면의 [이어하기]·회차 기록은 언제나 실제 여정 것
@@ -481,7 +512,12 @@ func _mg_active() -> bool:
 
 
 func _is_modal_blocked() -> bool:
-	return title_active or in_battle or _mg_active() or dlg != null or camp_open() or (intro_view != null and intro_view.visible) or CreditsRoll.active()
+	return title_active or in_battle or _mg_active() or dlg != null or camp_open() or (intro_view != null and intro_view.visible) or CreditsRoll.active() or QuestMenu.growth_open()
+
+
+## 발견·이동 장면이 떠 있거나 차례를 기다리는가. RevealFlow 가 스스로 막히지 않게 _is_modal_blocked 에는 넣지 않는다
+func _reveal_waiting() -> bool:
+	return RevealFlow.active() or not GameState.reveal_queue.is_empty() or DiscoveryReveal.open_in(self)
 
 
 func camp_open() -> bool:
@@ -510,11 +546,11 @@ func _sync_mode() -> void:
 
 func _process(_d: float) -> void:
 	_sync_mode()
-	if GameState.credits_due != "" and GameState.dialogue_queue.is_empty() and not _is_modal_blocked():
+	if GameState.credits_due != "" and GameState.dialogue_queue.is_empty() and not _is_modal_blocked() and not _reveal_waiting():
 		var kind := GameState.credits_due  # 마지막 대화·영상이 모두 끝난 뒤에 튼다
 		GameState.credits_due = ""
 		CreditsRoll.roll(self, kind, CreditsRoll.snapshot(), _pump_dialogue)
-	if DemoMode.finished() and GameState.dialogue_queue.is_empty() and not _is_modal_blocked():
+	if DemoMode.finished() and GameState.dialogue_queue.is_empty() and not _is_modal_blocked() and not _reveal_waiting():
 		GameState.request_dialogue(DemoMode.ending(), func(choice: String):
 			if choice == "home":
 				_title_screen())
@@ -573,14 +609,14 @@ func _on_command(cmd: String) -> void:
 			field.play_action("search")
 			SideSystems.last_report = {}
 			SideSystems.search()
-			FieldReport.show(self, SideSystems.last_report)
+			FieldReport.show(overlay, SideSystems.last_report)
 		"gather":
 			field.play_action("gather")
 			SideSystems.last_report = {}
 			SideSystems.gather()
 			GameState.bump("gather")
 			SideSystems.reveal_by_skill("gather")
-			FieldReport.show(self, SideSystems.last_report)
+			FieldReport.show(overlay, SideSystems.last_report)
 		"hunt":
 			field.play_action("hunt")
 			SideSystems.last_report = {}
@@ -589,7 +625,7 @@ func _on_command(cmd: String) -> void:
 			if not w.is_empty():
 				_begin_battle({"id": "hunt", "name": "사냥", "waves": w, "enemy_scale": TravelSystem.early_enemy_scale(Vector2.INF, "hunt")}, "")
 			else:
-				FieldReport.show(self, SideSystems.last_report)
+				FieldReport.show(overlay, SideSystems.last_report)
 		"here": _open_facilities()
 		"ledger": _open_ledger()
 		"event": _open_events()
@@ -632,6 +668,8 @@ func _fast_travel(dest: String) -> void:
 	var err := TravelSystem.station_fast_travel(dest)
 	if err != "":
 		GameState.note(err)
+	else:
+		_close_menu()  # 떠나온 역참의 시설 상태를 새 고을로 끌고 가지 않는다
 
 
 func _on_arrived(node_id: String, is_final: bool) -> void:

@@ -358,7 +358,11 @@ static func _facility_action(host, fac: String, aid: String) -> void:
 					host.open_menu("고개 소식", PassSystem.news_entries() + [{"text": "← 돌아가기", "cb": host._open_facility.bind(fac), "keep": true}])
 			"save": gs.save_game()
 			"load":
-				if not gs.load_game():
+				if gs.load_game():
+					host._clear_journey()  # 불러오기 전 여정의 화면 상태(열린 시설·이야기 시도 기록·접은 안내)를 남기지 않는다
+					host._close_menu()
+					host._after_start()
+				else:
 					err = "저장된 여정을 불러오지 못했습니다(기존 기록은 그대로입니다)"
 			"craft": host._open_craft("jumak" if fac == "homestead" else fac)
 			"stash": _open_stash(host)

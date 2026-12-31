@@ -278,6 +278,25 @@ static func _venue_here(venues: Array) -> String:
 	return ""
 
 
+## 봉납 명성에 붙는 직업·지식·궁궐·감정 보정. 미리보기와 실제 지급이 함께 쓴다
+static func _donate_bonus(v: int, venue: String) -> int:
+	var gs := GameState
+	if venue == "gwana":
+		v = int(v * float(gs.class_passive().get("gwana_rep_mult", 1.0)) * float(gs.buff_totals().get("gwana_rep_mult", 1.0)))  # _mult 는 모두 곱(1.0 = 그대로)
+	if DataDB.node_has_archetype(gs.current_node, "palace"):
+		v = int(round(v * 1.5))
+	return _appraised(v)
+
+
+## 매각 값에 붙는 직업·감정 보정. 미리보기와 실제 지급이 함께 쓴다
+static func _sell_bonus(m: int) -> int:
+	return _appraised(int(m * float(GameState.class_passive().get("sell_mult", 1.0))))
+
+
+static func _appraised(v: int) -> int:
+	return int(round(v * 1.15)) if int(GameState.flags.get("buff_appraisal_until", 0)) >= GameState.day() else v
+
+
 ## 선택지 미리보기: {use, donate, sell 사유("" = 가능), 기대 명성/엽전, venue}
 static func preview(her_id: String) -> Dictionary:
 	var gs := GameState
@@ -291,13 +310,9 @@ static func preview(her_id: String) -> Dictionary:
 	elif gs.rank < need:
 		donate_err = "관아가 감정을 거부 — 신분 Rank %d 필요(보관 또는 매각)" % need
 	var pk := gs.party_knowledge()
-	var rep_exp := Balance.heritage_reward_expect(her, "donate", dv if dv != "" else "gwana", gs.rank, pk)
-	if DataDB.node_has_archetype(gs.current_node, "palace"):
-		rep_exp = int(round(rep_exp * 1.5))
-	var money_exp := Balance.heritage_reward_expect(her, "sell", sv if sv != "" else "antique", gs.rank, pk)
-	if int(gs.flags.get("buff_appraisal_until", 0)) >= gs.day():
-		rep_exp = int(round(rep_exp * 1.15))
-		money_exp = int(round(money_exp * 1.15))
+	var rep_venue := dv if dv != "" else "gwana"
+	var rep_exp := _donate_bonus(Balance.heritage_reward_expect(her, "donate", rep_venue, gs.rank, pk), rep_venue)
+	var money_exp := _sell_bonus(Balance.heritage_reward_expect(her, "sell", sv if sv != "" else "antique", gs.rank, pk))
 	return {
 		"use": "",
 		"donate": donate_err, "donate_venue": dv,
@@ -329,14 +344,8 @@ static func resolve(her_id: String, choice: String) -> String:
 		"donate":
 			if String(pv["donate"]) != "":
 				return String(pv["donate"])
-			gs.remove_item(item_id)
-			var v := Balance.heritage_reward(her, "donate", String(pv["donate_venue"]), gs.rank, pk, gs.rng)
-			if String(pv["donate_venue"]) == "gwana":
-				v = int(v * (float(gs.class_passive().get("gwana_rep_mult", 1.0)) + float(gs.buff_totals().get("gwana_rep_mult", 0.0))))
-			if DataDB.node_has_archetype(gs.current_node, "palace"):
-				v = int(round(v * 1.5))
-			if int(gs.flags.get("buff_appraisal_until", 0)) >= gs.day():
-				v = int(round(v * 1.15))
+			Inventory.remove_matching(item_id)  # 강화해 번호가 붙은 유산도 함께 내놓는다
+			var v := _donate_bonus(Balance.heritage_reward(her, "donate", String(pv["donate_venue"]), gs.rank, pk, gs.rng), String(pv["donate_venue"]))
 			v += int(gs.flags.get("her_disc:" + her_id, 0))  # 답사 보고분
 			var got := gs.add_reputation(v, String(her["region"]))
 			gs.bump("donate")
@@ -346,11 +355,8 @@ static func resolve(her_id: String, choice: String) -> String:
 			var venue := "black_market" if choice == "sell_black" else "antique"
 			if not DataDB.node_has(gs.current_node, venue):
 				return "이 고을에 %s 이(가) 없습니다" % ("암시장" if venue == "black_market" else "골동상")
-			gs.remove_item(item_id)
-			var m := Balance.heritage_reward(her, "sell", venue, gs.rank, pk, gs.rng)
-			m = int(m * float(gs.class_passive().get("sell_mult", 1.0)))
-			if int(gs.flags.get("buff_appraisal_until", 0)) >= gs.day():
-				m = int(round(m * 1.15))
+			Inventory.remove_matching(item_id)
+			var m := _sell_bonus(Balance.heritage_reward(her, "sell", venue, gs.rank, pk, gs.rng))
 			gs.add_money(m)
 			gs.note("%s 매각: 엽전 +%d냥" % ["암시장" if venue == "black_market" else "골동상", m])
 			var bm: Dictionary = DataDB.overview.get("economy", {}).get("venue", {}).get("black_market", {})

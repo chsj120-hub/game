@@ -27,6 +27,9 @@ static func _open_settings(host, from_title := false) -> void:
 		tb.text = "시작 화면으로"
 		tb.custom_minimum_size = Vector2(200, 48)
 		tb.tooltip_text = "저장하지 않은 진행은 사라집니다"
+		if host.in_battle or host._mg_active():
+			tb.disabled = true
+			tb.tooltip_text = "싸움이나 놀이가 끝난 뒤에 나갈 수 있습니다"
 		tb.pressed.connect(func():
 			if tb.text == "시작 화면으로":
 				tb.text = "정말 나갈까요? (저장 안 한 진행은 사라짐)"

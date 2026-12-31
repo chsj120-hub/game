@@ -192,7 +192,7 @@ static func try_water_scene(kind: String, near_node: String, regs: Array, resume
 static func pick_water_scene(kind: String, near_node: String, regs: Array, resume := true) -> Dictionary:
 	var gs := GameState
 	var pool: Array = doc().get("choice_scenes", []).filter(func(sc):
-		if String(sc.get("kind", "")) != kind or not scene_ok(sc):
+		if String(sc.get("kind", "")) != kind or not scene_ok(sc) or not place_ok(sc, DataDB.node_pos(near_node)):  # 철·밤낮·날씨가 맞는 것만
 			return false
 		var want: Array = sc.get("regions", ["*"])
 		return "*" in want or regs.any(func(r): return r in want))

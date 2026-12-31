@@ -161,6 +161,11 @@ static func add_companion(cid: String, captured: bool) -> void:
 			gs.note("%s 중복 — 스택 %d/%d" % [row.get("name", cid), info["dupes"], need])
 		gs.stats_changed.emit()
 		return
+	var xb := exclusive_block(cid)  # 이벤트로 만난 경우처럼 의뢰 수락 검사를 거치지 않은 합류
+	if xb != "":
+		gs.note("%s 은(는) 합류하지 않고 제 길로 돌아갔습니다: %s" % [row.get("name", cid), xb])
+		gs.codex_add(cid, String(row.get("lore_tag", "창작")))
+		return
 	gs.companions[cid] = {"star": 1, "dupes": 0, "captured": captured, "tier": int(row.get("start_tier", row.get("tier", 1))), "bond": 0}
 	var spirit_blocked := is_spirit(cid) and party_spirit_count() >= 1
 	if gs.party.size() < GameState.MAX_PARTY and not spirit_blocked:

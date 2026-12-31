@@ -50,6 +50,8 @@ var last_line: Dictionary = {}
 class Bust extends Control:
 	var info: Dictionary = {}
 	var tex: Texture2D
+	var home_x := 0.0  ## 제자리(동작이 끊겨도 여기로 돌아온다)
+	var move: Tween    ## 지금 하는 동작
 
 	func _draw() -> void:
 		var r := Rect2(Vector2.ZERO, size)
@@ -228,6 +230,7 @@ func _build_busts() -> void:
 		b.tex = _bust_portrait(b.info)
 		b.size = BUST
 		b.position = Vector2(float(xs[i]) - BUST.x / 2.0, BOX_Y + 40 - BUST.y)
+		b.home_x = b.position.x
 		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(b)
 		move_child(b, 2 + i)  # 배경 바로 위
@@ -276,13 +279,25 @@ func _build_relic(hid: String) -> void:
 func _focus(who: String) -> void:
 	for w in busts.keys():
 		var on: bool = w == who
-		var b: Control = busts[w]
+		var b: Bust = busts[w]
+		if b.move != null:  # 앞 대사의 동작이 남아 있으면 끊고 제자리에서 시작한다
+			b.move.kill()
+			b.move = null
 		b.modulate = Color(1, 1, 1) if on else Color(0.42, 0.42, 0.48)
-		b.position = Vector2(b.position.x, BOX_Y + 40 - BUST.y - (12.0 if on else 0.0))
+		b.position = Vector2(b.home_x, BOX_Y + 40 - BUST.y - (12.0 if on else 0.0))
 
 
 func _show_line() -> void:
 	var ln: Dictionary = lines[li]
+	var il = ln.get("illust", {})
+	var iid = il.get("illust_id") if typeof(il) == TYPE_DICTIONARY else null  # 비어 있으면 null
+	if iid is String and IntroView.ILLUST_CLIPS.has(iid) and IntroView.cutscene(IntroView.ILLUST_CLIPS[iid]):
+		hide()  # 영상이 끝난 뒤에 이 대사를 시작한다(글·목소리·소리가 영상 뒤에서 지나가 버리지 않게)
+		await IntroView.current.finished
+		if not is_inside_tree() or is_queued_for_deletion():
+			return
+		show()
+		grab_focus()
 	last_line = ln
 	var who := DialogueSystem.line_who(ln)
 	var sp := DialogueSystem.speaker(who)
@@ -294,10 +309,6 @@ func _show_line() -> void:
 	_place_name(base)
 	_focus(base)
 	var ill := DialogueSystem.illust_tex(ln)
-	var il = ln.get("illust", {})
-	var iid = il.get("illust_id") if typeof(il) == TYPE_DICTIONARY else null  # 비어 있으면 null
-	if iid is String and IntroView.ILLUST_CLIPS.has(iid):
-		IntroView.cutscene(IntroView.ILLUST_CLIPS[iid])  # 진엔딩 영상 뒤에 대사가 이어짐
 	cg.texture = ill
 	cg.visible = ill != null
 	for b in busts.values():
@@ -319,9 +330,10 @@ func _show_line() -> void:
 
 
 ## reaction.anim — 말하는 초상의 짧은 동작(nod 끄덕 · shake_head 도리도리 · gasp 움찔 · strike_pose 앞으로 · sigh 가라앉음)
-func _anim(b: Control, anim: String) -> void:
+func _anim(b: Bust, anim: String) -> void:
 	var p0 := b.position
 	var tw := create_tween()
+	b.move = tw
 	match anim:
 		"nod":
 			tw.tween_property(b, "position:y", p0.y + 14, 0.12)

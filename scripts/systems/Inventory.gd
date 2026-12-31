@@ -7,11 +7,17 @@ static func has_item(id: String, qty: int = 1) -> bool:
 	return id != "" and GameState.count(id) >= qty
 
 
-static func add_item(id: String, qty: int = 1) -> void:
+## quality: 새로 들어오는 것의 품질(보통 0). 이미 가진 것과 수량으로 평균 낸다 — 품질을 섞는 일은 여기서만 한다
+static func add_item(id: String, qty: int = 1, quality: float = 0.0) -> void:
 	if qty <= 0:
 		return
 	var had := GameState.count(id)
 	GameState.inventory[id] = had + qty
+	var q := (float(GameState.item_quality.get(id, 0.0)) * had + quality * qty) / float(had + qty)
+	if q > 0.0:
+		GameState.item_quality[id] = q
+	else:
+		GameState.item_quality.erase(id)
 	if GameState._perishable(id):  # 가중 평균 신선도
 		GameState.freshness[id] = (float(GameState.freshness.get(id, 100.0)) * had + 100.0 * qty) / float(had + qty)
 	if had == 0 and SeaSystem.is_boat(id):
@@ -34,8 +40,10 @@ static func is_gear(id: String) -> bool:
 
 
 static func remove_item(id: String, qty: int = 1) -> bool:
-	if GameState.count(id) < qty:
+	if qty < 0 or GameState.count(id) < qty:
 		return false
+	if qty == 0:
+		return true
 	GameState.inventory[id] = GameState.count(id) - qty
 	if GameState.inventory[id] <= 0:
 		GameState.inventory.erase(id)
@@ -48,6 +56,41 @@ static func remove_item(id: String, qty: int = 1) -> bool:
 			GameState.item_mods.erase(id)  # 귀한 재료 음식·약제 효과는 그 재고와 함께 사라진다
 		GameState.unequip_if_depleted(id)
 	GameState.stats_changed.emit()
+	return true
+
+
+## 같은 종류로 치는 수: 장비는 번호 붙은 개체("eq_x#3")까지 센다. 이야기·의뢰가 물건 종류를 물을 때 쓴다
+## (개체 하나를 콕 집을 때는 count/has_item)
+static func count_matching(id: String) -> int:
+	if id == "" or not is_gear(id):
+		return GameState.count(id)
+	var base := DataDB.base_id(id)
+	var n := 0
+	for k in GameState.inventory.keys():
+		if DataDB.base_id(String(k)) == base:
+			n += GameState.count(String(k))
+	return n
+
+
+## 종류로 셈해 덜어 낸다: 차고 있지 않은 것, 강화하지 않은 것부터
+static func remove_matching(id: String, qty: int = 1) -> bool:
+	if not is_gear(id):
+		return remove_item(id, qty)
+	if count_matching(id) < qty:
+		return false
+	var base := DataDB.base_id(id)
+	var worn := GameState.equipped.values()
+	var units := []  # [찬 것인가, 강화, 번호 있는가, id] 한 개씩
+	for k in GameState.inventory.keys():
+		var sid := String(k)
+		if DataDB.base_id(sid) != base:
+			continue
+		var n := GameState.count(sid)
+		for i in n:
+			units.append([1 if sid in worn and i == n - 1 else 0, int(GameState.item_upgrades.get(sid, 0)), 1 if "#" in sid else 0, sid])
+	units.sort_custom(func(a, b): return a.slice(0, 3) < b.slice(0, 3))
+	for i in qty:
+		remove_item(String(units[i][3]), 1)
 	return true
 
 
@@ -152,8 +195,8 @@ static func decay_freshness() -> void:
 		GameState.freshness[id] = float(GameState.freshness[id]) - maxf(0.5, loss)
 		if float(GameState.freshness[id]) <= 0.0:
 			GameState.note("%s 이(가) 상해 버렸습니다(신선도 0%%)." % DataDB.display_name(id))
-			GameState.inventory.erase(id)
 			GameState.freshness.erase(id)
+			remove_item(String(id), GameState.count(id))  # 품질·귀한 재료 효과 기록도 함께 비운다
 
 
 static func owned_books() -> Array:

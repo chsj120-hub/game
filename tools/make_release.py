@@ -19,6 +19,7 @@ GODOT = os.environ.get('GODOT') or os.path.join(
     os.environ['LOCALAPPDATA'], 'Programs', 'Godot', 'Godot_v4.7.2-stable_win64_console.exe')
 EXE = 'DaedongAdventure.exe'
 LOSSY_DIRS = ('illust', 'scenes', 'portraits', 'maps', 'battle', 'parallax', 'minigames', 'codex', 'camp')
+MASKS = 'assets/maps/masks/'
 SKIP = {'.git', '.godot', 'build', 'docs', 'data_src', 'tests', 'tools', 'quest'}
 SKIP_ASSETS = {'_drafts', '_backup', 'concept', 'prompts'}
 QUALITY = '0.9'
@@ -36,6 +37,8 @@ def run_godot(path, *args):
 
 def is_lossy(rel):
     p = rel.split('/')
+    if rel.startswith(MASKS):  # 지형 마스크는 픽셀 색이 곧 데이터라 손실 압축하면 안 된다
+        return False
     return len(p) > 2 and p[0] == 'assets' and p[1] in LOSSY_DIRS and rel.endswith('.png.import')
 
 
@@ -55,6 +58,8 @@ def sync():
             r = f if rel == '.' else rel + '/' + f
             st = os.stat(src)
             new[r] = [st.st_size, st.st_mtime_ns]
+            if r.startswith(MASKS) and r.endswith('.import'):
+                new[r].append('raw')  # 예전에 손실 압축으로 복사해 둔 것을 다시 옮기게 한다
             dst = os.path.join(WORK, r)
             if old.get(r) == new[r] and os.path.exists(dst):
                 continue

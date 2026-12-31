@@ -314,7 +314,7 @@ static func check_req(req: Dictionary) -> String:
 		return "엽전 %d냥 필요(보유 %d)" % [int(req["money"]), gs.money]
 	var items: Dictionary = req.get("items", {})
 	for id in items.keys():
-		if not gs.has_item(String(id), int(items[id])):
+		if Inventory.count_matching(String(id)) < int(items[id]):
 			return "%s ×%d 필요" % [DataDB.display_name(String(id)), int(items[id])]
 	var kn: Dictionary = req.get("knowledge", {})
 	if not kn.is_empty():
@@ -410,7 +410,7 @@ static func apply_effects(fx: Dictionary) -> Dictionary:
 			gs.add_money(m)
 	var tk: Dictionary = fx.get("take", {})
 	for id in tk.keys():
-		gs.remove_item(String(id), int(tk[id]))
+		Inventory.remove_matching(String(id), int(tk[id]))
 	var gv: Dictionary = fx.get("give", {})
 	for id in gv.keys():
 		gs.add_item(String(id), int(gv[id]))

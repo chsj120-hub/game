@@ -133,7 +133,7 @@ static func sanitize_heirloom(raw: Variant) -> Dictionary:
 	if typeof(raw) != TYPE_DICTIONARY:
 		return {}
 	var h: Dictionary = raw
-	var hid := String(h.get("id", "")).strip_edges()
+	var hid := DataDB.base_id(String(h.get("id", "")).strip_edges())  # 개체 번호(#N)는 회차를 넘지 않는다
 	var sl := String(h.get("slot", "")).strip_edges()
 	if not hid.begins_with("legacy_") or "/" in hid or "\\" in hid or ".." in hid:
 		return {}
@@ -196,7 +196,7 @@ static func create_heirloom(orig_item_id: String) -> Dictionary:
 	var orig_name := DataDB.display_name(orig_item_id)
 	var clean_name := orig_name if orig_name.begins_with("추억의 ") else "추억의 %s" % orig_name
 	var row := {
-		"id": orig_item_id if already_legacy else ("legacy_" + orig_item_id),
+		"id": DataDB.base_id(orig_item_id) if already_legacy else ("legacy_" + DataDB.base_id(orig_item_id)),
 		"name": clean_name,
 		"_sheet": "02_equipment.json:items",
 		"slot": sl,
@@ -208,7 +208,7 @@ static func create_heirloom(orig_item_id: String) -> Dictionary:
 		"is_heirloom": true,
 		"weight": float(orig.get("weight", 1.0)),
 		"desc": "이전 회차 여정에서 물려받은 가보입니다. (%s +%d강 승계)" % [orig_name, upg],
-		"legacy_origin": String(orig.get("legacy_origin", orig_item_id)),
+		"legacy_origin": String(orig.get("legacy_origin", DataDB.base_id(orig_item_id))),
 	}
 	for opt_k in ["element", "affinity", "affinity_bonus", "passive_skill", "granted_skills", "req_knowledge"]:
 		if orig.has(opt_k):
@@ -232,7 +232,7 @@ static func eligible_heirlooms() -> Array:
 		if int(gs.inventory[raw_id]) <= 0 or seen.has(sid):
 			continue
 		var r2 := DataDB.get_row(sid)
-		if DataDB.sheet_of(sid) == "02_equipment.json:items" and String(r2.get("slot", "")) in ["weapon", "armor", "shoes", "accessory"]:
+		if DataDB.sheet_of(sid) in ["02_equipment.json:items", "16_mojak_gear.json:mojak"] and String(r2.get("slot", "")) in ["weapon", "armor", "shoes", "accessory"]:
 			seen[sid] = true
 			out.append(sid)
 	return out
@@ -266,8 +266,10 @@ static func retire_to_ngplus(heirloom_item_id: String = "") -> Dictionary:
 	HomesteadDepot.store_from_run(meta, heirloom_item_id)
 	gs.flags["ng_retired"] = true
 	if SaveSystem.has_save():
-		var saved = JSON.parse_string(FileAccess.get_file_as_string(SaveSystem.save_path()))
-		if typeof(saved) == TYPE_DICTIONARY:
+		var saved := SaveSystem._read_valid(SaveSystem.save_path())
+		if saved.is_empty():  # 본 파일이 없거나 깨졌으면 불러오기와 똑같이 백업을 본다
+			saved = SaveSystem._read_valid(SaveSystem.backup_path())
+		if not saved.is_empty():
 			var sf: Dictionary = saved.get("flags", {}) if typeof(saved.get("flags", {})) == TYPE_DICTIONARY else {}
 			sf["ng_retired"] = true
 			saved["flags"] = sf

@@ -93,7 +93,7 @@ static func _ask_scene(eid: String, s: Dictionary, act: String) -> Dictionary:
 	var go := "맞서러 간다"
 	var later := "채비를 마치고 온다"
 	if act == "deliver":
-		line = "%s %d개를 건넬 차례입니다. (가진 것 %d개)" % [DataDB.display_name(String(s.get("item", ""))), int(s.get("qty", 1)), gs.count(String(s.get("item", "")))]
+		line = "%s %d개를 건넬 차례입니다. (가진 것 %d개)" % [DataDB.display_name(String(s.get("item", ""))), int(s.get("qty", 1)), Inventory.count_matching(String(s.get("item", "")))]
 		go = "건넨다"
 		later = "나중에 건넨다"
 	return {"bg": String(s.get("node", gs.current_node)), "cast": ["hero"], "title": String(EventSystem.definition(eid).get("name", "")), "key": "ask:" + _key(eid),
@@ -108,8 +108,9 @@ static func blocked_why(a: Dictionary) -> String:
 	if not a.get("offer", false) and String(s.get("action", "")) == "deliver":
 		var item := String(s.get("item", ""))
 		var need := int(s.get("qty", 1))
-		if GameState.count(item) < need:
-			return "%s %d/%d개 필요" % [DataDB.display_name(item), GameState.count(item), need]
+		var have := Inventory.count_matching(item)
+		if have < need:
+			return "%s %d/%d개 필요" % [DataDB.display_name(item), have, need]
 	return ""
 
 

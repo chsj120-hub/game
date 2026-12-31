@@ -85,7 +85,16 @@ func _covered(b: Control) -> bool:
 		var m = host.get(nm)
 		if m != null and m.visible:
 			tops.append(m)
-	return tops.any(func(m): return not m.is_ancestor_of(b) and (m as Control).get_global_rect().has_point(at))
+	if tops.is_empty() and host.dlg == null and host.menu.visible:  # 넓은 창·대화가 없을 때는 범용 메뉴가 맨 앞
+		tops.append(host.menu)
+	return tops.any(func(m): return not m.is_ancestor_of(b) and _blocks(m, at))
+
+
+## 넓은 창의 뿌리는 화면 전체 크기지만 누름을 통과시킨다. 실제로 가리는 것은 그 안의 보이는 판이다
+func _blocks(m: Control, at: Vector2) -> bool:
+	if m.mouse_filter != Control.MOUSE_FILTER_IGNORE or m == host.get("mg_host"):
+		return m.get_global_rect().has_point(at)
+	return m.get_children().any(func(c): return c is Control and c.visible and c.mouse_filter != Control.MOUSE_FILTER_IGNORE and c.get_global_rect().has_point(at))
 
 
 func _draw() -> void:

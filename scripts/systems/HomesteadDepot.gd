@@ -33,9 +33,9 @@ static func store_from_run(meta: Dictionary, skip: String = "") -> void:
 			have[String(k)] = int(have.get(String(k), 0)) + int(src[k])
 	var depot: Dictionary = meta.get("depot", {}) if typeof(meta.get("depot", {})) == TYPE_DICTIONARY else {}
 	for id in have.keys():
-		var sid := String(id)
-		if sid == skip or int(have[id]) <= 0 or not _is_gear(sid):
+		if String(id) == skip or int(have[id]) <= 0 or not _is_gear(String(id)):
 			continue
+		var sid := DataDB.base_id(String(id))  # 개체 번호(#N)는 회차마다 새로 붙으므로 원본 id 로 맡긴다
 		var rec: Dictionary = depot.get(sid, {})
 		var e := {"qty": mini(MAX_QTY, int(rec.get("qty", 0)) + int(have[id]))}
 		if sid.begins_with("legacy_"):
@@ -85,12 +85,24 @@ static func available() -> bool:
 	return GameState.ng_cycle >= 2 and (not depot().is_empty() or not parcels().is_empty())
 
 
+## 창고에 있는 물건의 등급. 가보는 아직 받기 전이라 창고 기록(row)에서 읽는다
+static func _depot_tier(id: String) -> int:
+	var dp := depot()
+	return clampi(_tier_of_entry(dp, id), 1, 5) if dp.has(id) else _tier(id)
+
+
+static func name_of(id: String) -> String:
+	var rec = depot().get(id, {})
+	var row = rec.get("row", {}) if typeof(rec) == TYPE_DICTIONARY else {}
+	return String(row["name"]) if typeof(row) == TYPE_DICTIONARY and row.has("name") else DataDB.display_name(id)
+
+
 static func fee_of(id: String) -> int:
-	return FEE_BASE + FEE_PER_TIER * _tier(id)
+	return FEE_BASE + FEE_PER_TIER * _depot_tier(id)
 
 
 static func days_of(id: String) -> int:
-	return DAYS_BASE + _tier(id)
+	return DAYS_BASE + _depot_tier(id)
 
 
 static func parcels() -> Array:
@@ -112,13 +124,16 @@ static func order(id: String) -> String:
 		return "택배 창고에 없는 물건입니다"
 	if parcels().size() >= MAX_PENDING:
 		return "한 번에 %d건까지만 받을 수 있습니다 — 도착한 택배부터 찾으세요" % MAX_PENDING
-	if not gs.spend_money(fee_of(id)):
-		return "택배비가 모자랍니다 (%d냥)" % fee_of(id)
+	var fee := fee_of(id)  # 창고에서 빠지기 전에 정해 둔다
+	var days := days_of(id)
+	if not gs.spend_money(fee):
+		return "택배비가 모자랍니다 (%d냥)" % fee
 	var rec: Dictionary = dp[id]
+	var base := DataDB.base_id(id)
 	if id.begins_with("legacy_") and typeof(rec.get("row", null)) == TYPE_DICTIONARY:
 		var clean := NewGamePlusSystem.sanitize_heirloom(rec["row"])
-		if not clean.is_empty():
-			gs.legacy_items[id] = clean
+		if not clean.is_empty() and not gs.legacy_items.has(base):  # 이미 지닌 같은 가보의 성능은 바꾸지 않는다
+			gs.legacy_items[base] = clean
 	if int(rec.get("qty", 1)) <= 1:
 		dp.erase(id)
 	else:
@@ -126,9 +141,9 @@ static func order(id: String) -> String:
 	meta["depot"] = dp
 	NewGamePlusSystem.save_meta(meta)
 	var list := parcels()
-	list.append({"id": id, "due": gs.day() + days_of(id)})
+	list.append({"id": base, "due": gs.day() + days})
 	gs.flags["parcels"] = list
-	gs.note("택배를 부쳤습니다: %s (%d일 뒤 도착 · %d냥)" % [DataDB.display_name(id), days_of(id), fee_of(id)])
+	gs.note("택배를 부쳤습니다: %s (%d일 뒤 도착 · %d냥)" % [DataDB.display_name(base), days, fee])
 	return ""
 
 
@@ -139,7 +154,7 @@ static func collect() -> int:
 	var got := 0
 	for p in parcels():
 		if int(p.get("due", 0)) <= gs.day():
-			gs.add_item(String(p["id"]), 1)
+			gs.add_item(DataDB.base_id(String(p["id"])), 1)
 			gs.note("택배가 도착했습니다: %s" % DataDB.display_name(String(p["id"])))
 			got += 1
 		else:
