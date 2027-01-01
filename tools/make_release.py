@@ -110,10 +110,22 @@ def export(path, kind):
     print('%s: %s  %.0f MB' % (kind, out, size / 1048576))
 
 
+def check_free(kind):
+    """배포판이 켜져 있으면 Godot 은 새 .pck 를 바꿔 넣지 못하고도 성공이라고 한다. 시작 전에 막는다."""
+    pck = os.path.join(ROOT, 'build', kind, EXE.replace('.exe', '.pck'))
+    if os.path.exists(pck):
+        try:
+            os.rename(pck, pck)
+        except OSError:
+            sys.exit('%s 배포판이 켜져 있습니다. 게임을 끄고 다시 만드세요: %s' % (kind, pck))
+
+
 def main():
     kinds = sys.argv[1:] or ['full', 'small']
     if set(kinds) - {'full', 'small'}:
         sys.exit(__doc__)
+    for k in kinds:
+        check_free(k)
     if 'full' in kinds:
         export(ROOT, 'full')
     if 'small' in kinds:
