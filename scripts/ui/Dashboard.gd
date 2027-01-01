@@ -442,7 +442,7 @@ func refresh() -> void:
 	var ride := DataDB.display_name(String(gs.equipped.get("mount", ""))) if gs.mounted() else "도보"
 	status_box.text = "[color=#ffe9b4][b]%s[/b][/color]\n%s · %s\n엽전 [color=#ffe9b4][b]%d냥[/b][/color]\n%s · %s" % [
 		gs.hero_name if gs.hero_name != "" else cls, cls, rank, gs.money, fame, ride]
-	portrait.tooltip_text = "누르면 장착·능력치 창이 열립니다\n%s · %s\n명성 %s · %s에서는 %s\n이동 %s · 걸음 %s%s" % [cls, rank, fame, pv.get("name", ""), _province_word(pv),
+	portrait.tooltip_text = "누르면 장착·능력치 창이 열립니다\n%s · %s (%d단계 %s)\n명성 %s · %s에서는 %s\n이동 %s · 걸음 %s%s" % [cls, rank, gs.rank, rank_badge_name(gs.class_id, gs.rank), fame, pv.get("name", ""), _province_word(pv),
 		ride, _pace_word(SurvivalSystem.speed_now("road"), ap - base_ap), "\n" + _plain(CallingSystem.progress_text()) if CallingSystem.got() >= 1.0 else ""]
 	var warns := PackedStringArray()
 	if gs.promotion_available():
@@ -469,6 +469,15 @@ func _draw_portrait() -> void:
 	if ring:
 		portrait.draw_texture_rect(ring, Rect2(Vector2.ZERO, portrait.size), false)
 	UiKit.draw_face(portrait, c, 68.0,Assets.hero_face())
-	var seal := Assets.tex("res://assets/ui/seals/rank_%d.png" % GameState.rank)  # 품계 인장
+	var seal := Assets.tex(rank_badge(GameState.class_id, GameState.rank))
 	if seal:
-		portrait.draw_texture_rect(seal, Rect2(118, 116, 40, 40), false)
+		portrait.draw_texture_rect(seal, Rect2(107, 105, 62, 62), false)
+
+
+## 신분 배지 그림: 어사 마패 · 도사 관자 · 상인 엽전. 재질은 단계마다 나무·동·은·금·옥
+static func rank_badge(class_id: String, rank: int) -> String:
+	return "res://assets/ui/seals/%s_%d.png" % [class_id.trim_prefix("cls_"), rank]
+
+
+static func rank_badge_name(class_id: String, rank: int) -> String:
+	return "%s %s" % [["나무", "동", "은", "금", "옥"][clampi(rank, 1, 5) - 1], {"cls_eosa": "마패", "cls_dosa": "관자", "cls_merchant": "엽전"}.get(class_id, "패")]

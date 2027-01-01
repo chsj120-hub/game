@@ -32,6 +32,7 @@ func _run() -> void:
 		var g: Dictionary = Goal.current()
 		check(a[2] in String(g.get("text", "")), "%s: 할 일 줄에 갈 곳이 나온다 (%s)" % [a[0], g.get("text", "")])
 		check(Help.innate(a[0]) != "", "%s: 타고난 솜씨 설명" % a[0])
+		check(range(1, 6).all(func(r): return ResourceLoader.exists(main.dash.rank_badge(a[0], r))), "%s: 다섯 단계 신분 배지 그림" % a[0])
 		main.journal_modal.open_journal(String(g.get("key", "")))
 		check(String(main.journal_modal._entries()[0]["key"]) == String(g.get("key", "")), "%s: 퀘스트 창 맨 위가 본편" % a[0])
 		main.journal_modal.close()

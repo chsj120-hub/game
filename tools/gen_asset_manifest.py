@@ -182,8 +182,8 @@ def main():
         out.append(entry(f"res://assets/ui/status/{s['id']}.png", "marker", f"상태이상 {s['name']}", s["id"]))
         bp("markers", "marker", f"status_{s['id']}", f"res://assets/ui/status/{s['id']}.png", s["name"], f"status effect symbol meaning '{s['name']}'")
     for r in range(1, 6):
-        out.append(entry(f"res://assets/ui/seals/rank_{r}.png", "marker", f"신분 {r}등급 인장", str(r)))
-        bp("markers", "marker", f"rank_{r}", f"res://assets/ui/seals/rank_{r}.png", f"{r}등급 인장", f"red cinnabar square seal impression, rank {r} of 5, {r} ornamental borders")
+        for c in ("eosa", "dosa", "merchant"):
+            out.append(entry(f"res://assets/ui/seals/{c}_{r}.png", "marker", f"신분 {r}단계 배지({c})", str(r)))
     for name, use in (("modal", "모달 패널(한지 창 + 나무 틀)"), ("dashboard_frame", "하단 대시보드 프레임 1920x360"), ("dialogue", "대화창 패널 1840x290(9-패치)")):
         out.append(entry(f"res://assets/ui/panels/{name}.png", "ui_9patch", use, name))
     out.append(entry("res://assets/icons/common/icon_scroll_jokja.png", "icon", "두루마기 족자 답사록 공통 아이콘", "record"))
