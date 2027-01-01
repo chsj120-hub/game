@@ -179,10 +179,10 @@ func _build_actions() -> void:
 		add_child(b)
 
 
-## 카드 높이: 쓸 수 없음 = 내려감, 보통 = 띠 안, 마우스를 올림·거점의 [탐색] = 솟음
+## 카드 높이: 쓸 수 없음 = 내려감, 보통 = 띠 안, 마우스를 올림 = 솟음
 func _lift(b: Button) -> void:
-	var up: bool = not b.disabled and (b.is_hovered() or (_in_city and b == cmd_btns.get("search")))
-	b.position.y = 8.0 if b.disabled else (-32.0 if up else -12.0)
+	var up: bool = not b.disabled and b.is_hovered()
+	b.position.y = -32.0 if up else (8.0 if b.disabled or _in_city else -12.0)  # 거점에서는 [탐색]도 옆 카드와 나란히
 	UiKit.glow(b, up)
 
 

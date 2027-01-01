@@ -65,6 +65,10 @@ static func _open_credits(host, from_title: bool) -> void:
 	host.open_menu("출처 · 크레딧", rows)
 
 
+static func _pct(v: float) -> String:
+	return "꺼짐" if v <= 0.001 else "%d%%" % int(round(v * 100))
+
+
 static func _setting_row(host, o: Array, from_title: bool) -> void:
 	var key := String(o[0])
 	var row := HBoxContainer.new()
@@ -85,6 +89,7 @@ static func _setting_row(host, o: Array, from_title: bool) -> void:
 		sl.min_value = 0.0
 		sl.max_value = 1.0
 		sl.step = 0.05
+		sl.scrollable = false  # 목록을 휠로 내리다가 막대 위를 지나면 음량이 0까지 줄어 버린다
 		sl.value = float(cur)
 		sl.custom_minimum_size = Vector2(440, 40)
 		sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -100,7 +105,7 @@ static func _setting_row(host, o: Array, from_title: bool) -> void:
 		sl.add_theme_stylebox_override("grabber_area_highlight", fill)
 		row.add_child(sl)
 		var pct := Label.new()
-		pct.text = "%d%%" % int(round(float(cur) * 100))
+		pct.text = _pct(float(cur))
 		pct.custom_minimum_size = Vector2(90, 0)
 		pct.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		pct.add_theme_font_size_override("font_size", 23)
@@ -108,7 +113,7 @@ static func _setting_row(host, o: Array, from_title: bool) -> void:
 		row.add_child(pct)
 		sl.value_changed.connect(func(v):
 			Settings.set_value(key, v)
-			pct.text = "%d%%" % int(round(v * 100)))
+			pct.text = _pct(v))
 	elif cur is bool:
 		var on: bool = cur
 		var tg := Button.new()

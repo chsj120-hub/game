@@ -52,6 +52,7 @@ var _cue := 0
 var _cues: Array = []
 var _length := LENGTH
 var _queue: Array = []  ## 이어서 틀 클립 경로
+var last_frame: Texture2D  ## 끝까지 본 영상의 마지막 장면(건너뛰면 null). 이어지는 그림과 겹쳐 넘길 때 쓴다
 
 
 ## 컷신 재생. once 를 주면 그 이름으로는 한 번만(설정 파일에 기록)
@@ -124,6 +125,7 @@ func _start(path: String, cues: Array, length: float) -> void:
 	_cue = 0
 	_cues = cues
 	_length = length
+	last_frame = null
 	video.stream = load(path)
 	show()
 	move_to_front()
@@ -132,6 +134,9 @@ func _start(path: String, cues: Array, length: float) -> void:
 
 func _next() -> void:
 	if _queue.is_empty():
+		var tex := video.get_video_texture()
+		var img := tex.get_image() if tex else null
+		last_frame = ImageTexture.create_from_image(img) if img and not img.is_empty() else null
 		close()
 		return
 	var path: String = _queue.pop_front()

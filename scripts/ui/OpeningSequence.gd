@@ -135,16 +135,19 @@ func _run(pro: Dictionary) -> void:
 	_head.modulate.a = 0.0
 	await _disclaimer()
 	var flow := String(pro.get("flow", ""))
+	var held: Texture2D = null
 	if not _skip and flow != "" and IntroView.cutscene([flow]):
 		hide()
 		await IntroView.current.finished
+		held = IntroView.current.last_frame
+		IntroView.current.last_frame = null
 		show()
 		move_to_front()
 	var cards: Array = pro.get("cards", [])
 	for i in cards.size():
 		if _skip:
 			break
-		await _card(cards[i], pro if i == 0 else {})
+		await _card(cards[i], pro if i == 0 else {}, held if i == 0 else null)
 	if _stage.modulate.a > 0.0:
 		var tw := create_tween()
 		tw.tween_property(_stage, "modulate:a", 0.0, 0.4)
@@ -184,7 +187,8 @@ func _set_head(title: String, sub: String) -> void:
 	_head.queue_redraw()
 
 
-func _card(c: Dictionary, title: Dictionary) -> void:
+## held = 바로 앞 영상의 마지막 장면. 있으면 그 장면이 그림으로 겹치며 바뀐다(영상은 그림과 같은 자세로 끝나게 만들어 둔다)
+func _card(c: Dictionary, title: Dictionary, held: Texture2D = null) -> void:
 	var tex: Texture2D = Assets.tex("res://assets/illust/%s.png" % String(c.get("illust", "")))
 	_pic.texture = tex
 	_pic.modulate.a = 1.0 if tex != null else 0.0
@@ -201,8 +205,23 @@ func _card(c: Dictionary, title: Dictionary) -> void:
 	_zoom_tw = create_tween()
 	_zoom_tw.tween_property(_pic, "scale", Vector2(1.07, 1.07), 16.0)
 	var tw := create_tween()
-	tw.tween_property(_stage, "modulate:a", 1.0, 0.6)
-	await tw.finished
+	if held != null and tex != null:
+		var over := TextureRect.new()
+		over.texture = held
+		over.set_anchors_preset(Control.PRESET_FULL_RECT)
+		over.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		over.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		over.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_pic.add_child(over)
+		_stage.modulate.a = 1.0
+		_band.modulate.a = 0.0
+		tw.tween_property(over, "modulate:a", 0.0, 0.9)
+		tw.parallel().tween_property(_band, "modulate:a", 1.0, 0.5).set_delay(0.5)
+		await tw.finished
+		over.queue_free()
+	else:
+		tw.tween_property(_stage, "modulate:a", 1.0, 0.6)
+		await tw.finished
 	if not title.is_empty():
 		_set_head("%s · %s" % [String(title.get("place", "")), String(title.get("name", ""))], String(title.get("era", "")))
 		create_tween().tween_property(_head, "modulate:a", 1.0, 0.9)  # 첫 장이 끝날 때까지 걸려 있다
