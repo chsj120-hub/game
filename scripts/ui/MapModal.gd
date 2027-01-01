@@ -279,6 +279,7 @@ func open() -> void:
 	overworld = false  # 열 때는 늘 지금 있는 권역, 주인공 자리가 가운데
 	region_view = GameState.current_region
 	Assets.preload_async(Assets.hanji_path(region_view))
+	Assets.preload_async(Assets.hanji_path(""))  # [전국 지도]를 누를 때 기다리지 않게 지도를 보는 동안 읽어 둔다
 	_center_here()
 	move_to_front()
 

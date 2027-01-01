@@ -166,6 +166,9 @@ func _ready() -> void:
 	field.traveler = traveler
 	field.covers = [city, map_modal]  # [P4] 거점 화면·지도가 덮으면 들판 리드로우 멈춤
 	map_modal.traveler = traveler
+	var warm := WarmUp.new()  # 지도·가게·전투에서 곧 쓸 그림을 뒤에서 미리 읽는다
+	warm.host = self
+	add_child(warm)
 	traveler.arrived.connect(_on_arrived)
 	traveler.encounter.connect(_on_encounter)
 	traveler.stopped.connect(_on_stopped)

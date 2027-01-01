@@ -10,7 +10,7 @@ const BY_ELEMENT := {"weapon": "slash", "none": "slash", "fire": "fire", "water"
 
 static var _index: Dictionary = {}
 static var _loaded := false
-static var _textures: Dictionary = {}  ## 이름 -> 정수배 확대본(흐려지지 않게)
+static var _textures: Dictionary = {}  ## 이름 -> 원본을 도트 그대로 키워 그리는 그림(CanvasTexture)
 
 
 static func info(key: String) -> Dictionary:
@@ -24,21 +24,23 @@ static func info(key: String) -> Dictionary:
 	return _index.get(key, {})
 
 
+## 키운 사본을 만들지 않는다: 첫 기술마다 멈추고, 열네 장을 다 쓰면 그림 메모리를 117MB 먹었다
 static func texture(key: String) -> Texture2D:
 	if not _textures.has(key):
-		var big: Texture2D = null
-		var path := DIR + key + ".png"
-		if ResourceLoader.exists(path):
-			var loaded := load(path) as Texture2D
-			var img: Image = loaded.get_image() if loaded != null else null
-			if img != null:
-				if img.is_compressed():
-					img.decompress()
-				var k := maxi(1, int(info(key).get("scale", 1)))
-				img.resize(img.get_width() * k, img.get_height() * k, Image.INTERPOLATE_NEAREST)
-				big = ImageTexture.create_from_image(img)
-		_textures[key] = big
+		var crisp: CanvasTexture = null
+		var sheet := Assets.tex(DIR + key + ".png")
+		if sheet != null:
+			crisp = CanvasTexture.new()
+			crisp.diffuse_texture = sheet
+			crisp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_textures[key] = crisp
 	return _textures[key]
+
+
+## 미리 읽어 둘 그림(WarmUp)
+static func paths() -> Array:
+	info("")
+	return _index.keys().map(func(k): return DIR + String(k) + ".png")
 
 
 ## 이펙트 하나 추가. 발밑에 붙는 것은 feet, 몸에 붙는 것은 body 위치. 시트가 없으면 false.
@@ -61,11 +63,11 @@ static func draw(ci: CanvasItem, v: Dictionary) -> void:
 	var dur := maxf(0.01, float(v.get("dur", 0.4)))
 	var i := clampi(int(float(v["t"]) / dur * frames), 0, frames - 1)
 	var k := float(row.get("scale", 1.0))
-	var cell := Vector2(float(row["w"]), float(row["h"])) * k
+	var cell := Vector2(float(row["w"]), float(row["h"]))
 	var cols := maxi(1, int(row.get("cols", 1)))
 	var src := Rect2(Vector2(i % cols, floori(i / float(cols))) * cell, cell)
 	var anchor := Vector2(float(row["anchor"][0]), float(row["anchor"][1])) * k
 	var at: Vector2 = v["to_pos"]
 	ci.draw_set_transform(at, 0.0, Vector2(-1.0 if v.get("flip", false) else 1.0, 1.0))
-	ci.draw_texture_rect_region(tex, Rect2(-anchor, cell), src)
+	ci.draw_texture_rect_region(tex, Rect2(-anchor, cell * k), src)
 	ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

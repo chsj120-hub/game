@@ -53,15 +53,19 @@ static func land(region: String) -> Dictionary:
 			if cells[c] == 0:
 				cells[c] = 1
 				count += 1
-			for o in [[1, 0], [-1, 0], [0, 1], [0, -1]]:
-				var nx: int = x + o[0]
-				var ny: int = y + o[1]
-				if nx < 0 or ny < 0 or nx >= w or ny >= h:
-					continue
-				var j := ny * w + nx
-				if done[j] == 0 and cost[j] > 0.0:
-					done[j] = 1
-					todo.append(j)
+			# 네 이웃을 하나씩 적는다: 칸이 3만 개라 묶음으로 돌리면 지도를 열 때 걸린다
+			if x + 1 < w and done[i + 1] == 0 and cost[i + 1] > 0.0:
+				done[i + 1] = 1
+				todo.append(i + 1)
+			if x > 0 and done[i - 1] == 0 and cost[i - 1] > 0.0:
+				done[i - 1] = 1
+				todo.append(i - 1)
+			if y + 1 < h and done[i + w] == 0 and cost[i + w] > 0.0:
+				done[i + w] = 1
+				todo.append(i + w)
+			if y > 0 and done[i - w] == 0 and cost[i - w] > 0.0:
+				done[i - w] = 1
+				todo.append(i - w)
 	_land[region] = {"cells": cells, "n": count}
 	return _land[region]
 

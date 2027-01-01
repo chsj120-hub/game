@@ -404,9 +404,13 @@ func refresh() -> void:
 	weight_bar.value = minf(cw, cap)
 	var wr := cw / cap
 	var load_color := Color("983d28") if wr > 1.0 else (Color("a66b23") if wr > 0.7 else Assets.JADE)
-	weight_bar.add_theme_stylebox_override("background", _flat(Assets.INDIGO, Color("aa8246"), 2))
-	weight_bar.add_theme_stylebox_override("fill", _flat(load_color, Color("aa8246"), 2))
-	weight_bar.add_theme_color_override("font_color", Color("fff5da"))
+	if weight_bar.get_meta("load_color", Color.TRANSPARENT) != load_color:  # 빛깔이 바뀔 때만 다시 입힌다
+		weight_bar.set_meta("load_color", load_color)
+		weight_bar.begin_bulk_theme_override()
+		weight_bar.add_theme_stylebox_override("background", _flat(Assets.INDIGO, Color("aa8246"), 2))
+		weight_bar.add_theme_stylebox_override("fill", _flat(load_color, Color("aa8246"), 2))
+		weight_bar.add_theme_color_override("font_color", Color("fff5da"))
+		weight_bar.end_bulk_theme_override()
 	weight_bar.tooltip_text = "짐 %.1f / %.0f%s" % [cw, cap, _weight_tag(wr)]
 	var trading := mode in ["shop", "sell"]
 	var person := mode in ["equip", "skill"]

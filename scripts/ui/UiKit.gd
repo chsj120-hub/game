@@ -260,6 +260,9 @@ static func window_head(head: HBoxContainer, title: Label) -> void:
 ## 고른 단추·탭 표시: 쪽빛 바탕에 금줄, 크림 글씨. 끄면 원래 한지 단추로 돌아간다
 static func pick(b: Button, on: bool) -> void:
 	var cols := ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]
+	if on == b.has_theme_stylebox_override("normal") and (not on or b.get_theme_stylebox("normal") == _picked):
+		return  # 이미 그 모양이다(창을 새로 그릴 때마다 불린다)
+	b.begin_bulk_theme_override()
 	for st in ["normal", "hover", "pressed"]:
 		if on:
 			b.add_theme_stylebox_override(st, _picked)
@@ -270,6 +273,7 @@ static func pick(b: Button, on: bool) -> void:
 			b.add_theme_color_override(c, CREAM)
 		else:
 			b.remove_theme_color_override(c)
+	b.end_bulk_theme_override()
 
 
 static var _picked: StyleBoxFlat = _make_picked()

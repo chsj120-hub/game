@@ -29,12 +29,58 @@ const SCENES := {
 			"npc": [[1330, 760], [690, 760], [330, 760]], "hid": [[1040, 760]]}],
 }
 
-## 큰 고을(한양 밖)이 함께 쓰는 장터 구역(자리는 Assets 가 잘라 낸 1920×720 그림을 보이는 높이 908 에 맞춰 키운 모습 기준)
-const MARKET := {"name": "장터", "bg": "res://assets/scenes/facility/market.png",
-	"at": {"gaekju": [70, 280], "restaurant": [430, 350], "antique": [150, 430], "market": [420, 640], "black_market": [620, 520],
-		"luxury": [1500, 440], "yakbang": [1180, 360], "hyeminseo": [1520, 270], "yakryeongsi": [1240, 250],
-		"forge": [1130, 500], "gongbang": [1390, 640], "carpenter": [960, 620]},
-	"npc": [[760, 730], [1040, 740], [1290, 740]], "hid": [[900, 440]]}
+## 큰 고을이 함께 쓰는 장터 구역. 제 장터 그림이 있는 고을은 QUARTERS 를 쓴다
+const MARKET := {"name": "장터", "bg": "res://assets/scenes/district/common_market.png",
+	"at": {"gaekju": [80, 340], "restaurant": [520, 400], "antique": [120, 690], "market": [720, 620], "black_market": [460, 540],
+		"luxury": [1640, 420], "yakbang": [1230, 430], "hyeminseo": [1210, 560], "yakryeongsi": [1180, 690],
+		"forge": [930, 400], "gongbang": [1430, 380], "carpenter": [1500, 560]},
+	"npc": [[520, 730], [1040, 740], [1440, 740]], "hid": [[780, 480]]}
+
+## 제 구역 그림이 있는 큰 고을: [관아 앞](고을 그림) 다음에 붙는 구역들(장터, 이름난 곳)
+const QUARTERS := {
+	"ND_13_CITY_PYEONGYANGBU": [
+		{"name": "대동강 장터", "bg": "res://assets/scenes/district/pyeongyang_market.png",
+			"at": {"gaekju": [60, 380], "restaurant": [350, 480], "black_market": [560, 620], "market": [1040, 480], "antique": [1000, 610], "forge": [1360, 420],
+				"gongbang": [1280, 690], "yakbang": [1660, 340], "hyeminseo": [1640, 480], "luxury": [1060, 370]},
+			"npc": [[460, 740], [860, 740], [1160, 740]], "hid": [[800, 420]]},
+		{"name": "모란봉", "bg": "res://assets/scenes/district/pyeongyang_moranbong.png",
+			"at": {"lm_pyeongyang_garrison": [80, 400], "bounty": [60, 620], "drill": [420, 640], "lm_pyeongyang_wall": [520, 320], "lm_pyeongyang_eulmildae": [960, 280],
+				"lm_pyeongyang_bubyeokru": [1390, 440]},
+			"npc": [[760, 720], [1080, 740], [1400, 740]], "hid": [[820, 420]]}],
+	"ND_15_CITY_HAMHEUNGBU": [
+		{"name": "만세교 장터", "bg": "res://assets/scenes/district/hamheung_market.png",
+			"at": {"gaekju": [60, 400], "market": [400, 560], "antique": [180, 690], "lm_hamheung_mansegyo": [800, 480], "carpenter": [1160, 450], "gongbang": [1180, 600],
+				"forge": [1440, 440], "yakbang": [1660, 380], "hyeminseo": [1660, 520], "black_market": [1500, 690], "luxury": [140, 480]},
+			"npc": [[700, 720], [1000, 740], [1300, 740]], "hid": [[960, 380]]},
+		{"name": "함흥본궁", "bg": "res://assets/scenes/district/hamheung_bongung.png",
+			"at": {"lm_hamheung_bongung": [500, 410], "lm_hamheung_yukjin": [1420, 490], "drill": [1420, 690], "bounty": [1680, 610]},
+			"npc": [[560, 720], [900, 740], [1160, 740]], "hid": [[1020, 420]]}],
+	"ND_07_CITY_JEONJUJEONRAGAMYEONG": [
+		{"name": "풍남문 장터", "bg": "res://assets/scenes/district/jeonju_market.png",
+			"at": {"lm_jeonju_wanpanbon": [40, 400], "gongbang": [240, 520], "restaurant": [520, 500], "lm_jeonju_pungnammun": [830, 320], "yakryeongsi": [1090, 500],
+				"gaekju": [1310, 440], "forge": [1650, 440], "carpenter": [1660, 580], "market": [880, 660], "antique": [500, 640], "black_market": [1360, 660], "luxury": [1340, 550]},
+			"npc": [[420, 740], [780, 750], [1180, 740]], "hid": [[700, 400]]},
+		{"name": "경기전", "bg": "res://assets/scenes/district/jeonju_gyeonggijeon.png",
+			"at": {"lm_jeonju_gyeonggijeon": [420, 420], "hyeminseo": [1300, 480], "yakbang": [1630, 440]},
+			"npc": [[560, 720], [900, 740], [1240, 740]], "hid": [[1060, 420]]}],
+	"ND_01_CITY_GAESEONGBU": [
+		{"name": "송상 거리", "bg": "res://assets/scenes/district/gaeseong_market.png",
+			"at": {"market": [60, 450], "lm_gaeseong_songsang": [320, 390], "gaekju": [600, 540], "antique": [300, 680], "black_market": [760, 660], "yakbang": [1120, 420],
+				"gongbang": [1430, 440], "carpenter": [1160, 580], "forge": [1440, 590], "restaurant": [1660, 420], "luxury": [40, 340]},
+			"npc": [[640, 740], [1040, 740], [1340, 740]], "hid": [[940, 440]]},
+		{"name": "선죽교", "bg": "res://assets/scenes/district/gaeseong_seonjukgyo.png",
+			"at": {"lm_gaeseong_seonggyungwan": [240, 300], "lm_gaeseong_manwoldae": [1240, 330]},
+			"npc": [[500, 730], [860, 750], [1260, 740]], "hid": [[1000, 360]]}],
+	"ND_14_CITY_UIJUMOK": [
+		{"name": "만상 장터", "bg": "res://assets/scenes/district/uiju_market.png",
+			"at": {"gaekju": [60, 400], "market": [460, 550], "antique": [200, 690], "black_market": [760, 650], "forge": [1030, 480], "carpenter": [1160, 610],
+				"lm_uiju_sahaenggwan": [1380, 420], "yakbang": [1660, 540], "luxury": [280, 470]},
+			"npc": [[620, 740], [980, 740], [1400, 740]], "hid": [[820, 480]]},
+		{"name": "통군정", "bg": "res://assets/scenes/district/uiju_tonggunjeong.png",
+			"at": {"lm_uiju_uisungwan": [120, 440], "drill": [780, 620], "bounty": [860, 500], "lm_14_scenic_uijubaekmasanseongseongbyeokmitmugigo": [560, 350],
+				"lm_uiju_tonggunjeong": [1440, 300]},
+			"npc": [[600, 740], [960, 740], [1260, 740]], "hid": [[1120, 440]]}],
+}
 
 const PICS := {
 	# ---------- 여러 고을이 함께 쓰는 그림
@@ -92,7 +138,7 @@ const PICS := {
 	"ND_17_TEMPLE_JEJUWONDANGBONGBULTAPSA": {"at": {"temple": [320, 440], "gate": [780, 720]}, "spare": [[1040, 470], [1420, 540]]},
 	"ND_16_TOMB_BAEKDUSANCHEONJIJECHEONDAN": {"at": {"investigate": [800, 400], "gate": [820, 740]}, "spare": [[380, 480], [1280, 480]]},
 	# ---------- 큰 고을: 관아 앞(제 그림) + 장터
-	"ND_01_CITY_GAESEONGBU": {"at": {"gwana": [260, 430], "jumak": [1560, 460], "bookstore": [540, 560], "hyanggyo": [620, 660], "gate": [960, 700]},
+	"ND_01_CITY_GAESEONGBU": {"at": {"gwana": [260, 430], "jumak": [1560, 460], "bookstore": [540, 560], "hyanggyo": [620, 660], "gate": [960, 700], "lm_gaeseong_gyeongcheonsa": [1180, 330]},
 		"spare": [[1120, 440], [1060, 560], [880, 330], [1320, 620]]},
 	"ND_01_CITY_GANGHWAYUSUBU": {"at": {"gwana": [1420, 430], "jumak": [90, 560], "ferry": [620, 500], "hyanggyo": [1130, 560], "bookstore": [1200, 660], "gate": [700, 690]}, "spare": [[620, 380], [1120, 320]]},
 	"ND_02_CITY_GWANGJUYUSUBU": {"at": {"gwana": [1460, 480], "jumak": [40, 560], "hyanggyo": [1120, 590], "bookstore": [1180, 690], "gate": [640, 690]}, "spare": [[1380, 330], [480, 480]]},
@@ -126,7 +172,7 @@ const PICS := {
 	"ND_11_CITY_BONGSANGUN": {"at": {"gwana": [340, 500], "jumak": [1480, 480], "hyanggyo": [760, 560], "bookstore": [1240, 640], "gate": [840, 700]}, "spare": [[980, 440]]},
 	"ND_12_CITY_HAEJUMOK": {"at": {"gwana": [1420, 410], "gate": [1380, 630], "jumak": [60, 480], "hyanggyo": [700, 580], "bookstore": [960, 660]}, "spare": [[520, 460]]},
 	"ND_12_CITY_YEONANDOHOBU": {"at": {"gate": [320, 620], "gwana": [300, 430], "jumak": [1120, 480], "ferry": [1340, 570], "hyanggyo": [740, 540], "bookstore": [900, 660]}, "spare": [[780, 420], [1180, 680]]},
-	"ND_13_CITY_PYEONGYANGBU": {"at": {"gate": [290, 620], "gwana": [280, 330], "jumak": [30, 600], "hyanggyo": [620, 560], "bookstore": [620, 680]},
+	"ND_13_CITY_PYEONGYANGBU": {"at": {"gate": [290, 620], "gwana": [280, 330], "jumak": [30, 600], "hyanggyo": [620, 560], "bookstore": [620, 680], "lm_pyeongyang_botongmun": [620, 460]},
 		"spare": [[1420, 400], [860, 430], [1040, 640], [1380, 540], [240, 450], [1300, 700], [960, 540]]},
 	"ND_13_CITY_ANJUMOK": {"at": {"gwana": [1420, 430], "jumak": [1180, 560], "hyanggyo": [1440, 650], "bookstore": [1140, 680], "gate": [620, 740]}, "spare": [[240, 540], [680, 560]]},
 	"ND_14_CITY_UIJUMOK": {"at": {"gate": [1400, 660], "gwana": [340, 400], "jumak": [1560, 460], "hyanggyo": [560, 560], "bookstore": [600, 680]},
@@ -165,7 +211,7 @@ static func districts(nid: String) -> Array:
 			d["hid"] = HID_SPOT
 		if String(DataDB.get_row(nid).get("type", "")) == "city":
 			d["name"] = "관아 앞"
-			_memo[key] = [d, MARKET]
+			_memo[key] = [d] + QUARTERS.get(nid, [MARKET])
 		else:
 			_memo[key] = [d]
 	return _memo[key]

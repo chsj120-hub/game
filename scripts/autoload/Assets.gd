@@ -68,6 +68,13 @@ func _apply_fonts() -> void:
 	var dt := ThemeDB.get_default_theme()
 	if dt:
 		_game_theme(dt)
+		# 글꼴도 넣는다: 비워 두면 한글이 윈도 글꼴로 나오고, 이름표 하나에 0.5ms 가 들어 창이 늦게 열린다
+		var win := FontVariation.new()
+		win.base_font = font_ui
+		win.variation_embolden = 0.55
+		win.spacing_top = -1  # 고운돋움은 줄이 높아, 전에 맞춰 둔 칸을 넘치지 않게 줄인다
+		win.spacing_bottom = -1
+		dt.default_font = win
 
 
 ## v2 게임 UI 색 — 기준: 아이콘·거점 시트의 청록 배경, 목재 테두리, 감귤 주황 강조

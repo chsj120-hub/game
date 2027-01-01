@@ -101,7 +101,7 @@ static func _fill_shop(host) -> void:
 	var lock = String(cur["lock"])
 	var cid2: String = String(cur["id"])
 	var inc2: int = int(cart.get(cid2, 0))
-	var tot: Dictionary = buy_totals(host)
+	var tot: Dictionary = buy_totals(host, list)
 	# 거래창에 이미 담은 것을 뺀 나머지 한도: 재고 · 엽전 · 짐
 	var money_left: int = GameState.money - int(tot["money"])
 	var mx: int = mini(int(cur["stock"]) - inc2, floori(float(money_left) / maxi(1, pr)))
@@ -182,11 +182,14 @@ static func _fill_sell(host) -> void:
 
 # ---------------------------------------------------------------- 거래창(장바구니)
 ## 사기 거래창에 담은 것의 합계: money(냥)·weight(짐 무게, 탈것 제외)·n(가짓수)
-static func buy_totals(host) -> Dictionary:
+## stock = 방금 만든 진열 목록(있으면 다시 만들지 않는다)
+static func buy_totals(host, stock: Array = []) -> Dictionary:
 	var money := 0
 	var weight := 0.0
 	var cart: Dictionary = host.cart_buy
-	for e in ShopShelf.list_at(host.shop_fac):
+	if cart.is_empty():
+		return {"money": 0, "weight": 0.0, "n": 0}
+	for e in (stock if not stock.is_empty() else ShopShelf.list_at(host.shop_fac)):
 		var q: int = int(cart.get(String(e["id"]), 0))
 		if q <= 0:
 			continue

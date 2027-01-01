@@ -491,7 +491,7 @@ var _bg_tex: Texture2D
 
 func start(instance_row: Dictionary, q_id: String = "") -> void:
 	instance = instance_row
-	_bg_tex = _pick_background()
+	_bg_tex = null if backdrop else _pick_background()  # 길에서는 걷던 풍경을 쓰므로 전투 배경을 읽지 않는다
 	quest_id = q_id
 	used_gimmicks = {}
 	auto_mode = auto_on
@@ -941,7 +941,9 @@ func _slot_rect(c: Combatant) -> Rect2:
 func _draw() -> void:
 	# 흔들리는 동안 배경의 가장자리를 고정하고 중앙만 미세하게 당긴다.
 	var kick := roundf(_cam_shake * sin(_cam_shake * 2.8))
-	var bgt := _bg_tex if _bg_tex else Assets.tex("res://assets/battle/bg_%s.png" % GameState.current_region.to_lower())
+	var bgt: Texture2D = null
+	if not backdrop:
+		bgt = _bg_tex if _bg_tex else Assets.tex("res://assets/battle/bg_%s.png" % GameState.current_region.to_lower())
 	if backdrop:
 		pass  # 걷던 풍경이 뒤에 그대로 있다
 	elif instance.get("sea", false):
