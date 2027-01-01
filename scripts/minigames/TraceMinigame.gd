@@ -20,7 +20,7 @@ func _setup() -> void:
 
 
 func _area() -> Rect2:
-	return Rect2(size.x * 0.2, 150, size.x * 0.6, size.y - 210)
+	return Rect2(size.x * 0.2, 164, size.x * 0.6, size.y - 214)
 
 
 func _pt(i: int) -> Vector2:
@@ -97,7 +97,8 @@ func _tick(delta: float) -> void:
 
 func _draw_game() -> void:
 	var a := _area()
-	draw_rect(a, Color(0.93, 0.87, 0.6) if ordered else Color(0.05, 0.06, 0.15))
+	_draw_paper(a)
+	draw_rect(a, Color(0.93, 0.82, 0.42, 0.55) if ordered else Color(0.06, 0.09, 0.22))  # 누런 부적 종이 / 밤하늘
 	if fail_flash > 0:
 		draw_rect(a, Color(1, 0, 0, fail_flash * 0.4))
 	for i in range(1, path.size()):

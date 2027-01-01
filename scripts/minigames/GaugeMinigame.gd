@@ -58,7 +58,7 @@ func _draw_game() -> void:
 	var w := size.x * 0.7
 	var x := (size.x - w) / 2.0
 	var y := size.y / 2.0
-	draw_rect(Rect2(x, y, w, 36), Color(0.2, 0.2, 0.2))
+	_draw_groove(Rect2(x, y, w, 36))
 	draw_rect(Rect2(x + w * band.x / 100.0, y, w * (band.y - band.x) / 100.0, 36), Color(0.3, 0.7, 0.35, 0.8))
 	var px := x + w * value / 100.0
 	draw_rect(Rect2(px - 5, y - 16, 10, 68), Color(1, 0.85, 0.3))

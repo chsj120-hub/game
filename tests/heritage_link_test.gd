@@ -79,7 +79,19 @@ func _run() -> void:
 		if ids.size() != mg.need + 1 or not mg.questions.slice(0, mg.need - 1).any(func(q): return q.has("why")):
 			always = false
 		if i == 0:
-			check(String(mg.box.get_child(0).text).contains("한양 도성의 정남문"), "안내판이 문제 위에 보인다")
+			var plates := []
+			for q in mg.questions:  # 유산 문제는 안내판, 섞여 나오는 일반 문제는 그 문제의 실마리를 족자에 건다
+				mg._show_note(q)
+				plates.append(mg.note_body.text.contains("한양 도성의 정남문") != not mg.hint_of(String(q["q"])).is_empty() and mg.note_pic.texture != null)
+			check(not plates.has(false), "오른쪽 족자에 안내판이나 실마리가 걸린다 %s" % [plates])
+			var kept: String = mg.params["_brief"]
+			var leaks := []
+			for head in ["【안내판】 서울 숭례문 · 국보 · 경기 남부", "【안내판】 서울 숭례문 · 경기 남부"]:
+				mg.params["_brief"] = head + "\n설명"
+				mg._show_note({"q": "숭례문이 자리한 권역은?"})
+				leaks.append(mg.note_title.text.contains("경기") or not mg.note_title.text.contains("숭례문"))
+			mg.params["_brief"] = kept
+			check(not leaks.has(true), "고장을 묻는 문제의 족자에는 고장 이름이 없다 %s" % [leaks])
 			while not mg.questions[mg.qi].has("why"):
 				mg._pick(int(mg.questions[mg.qi]["answer"]))
 			mg._pick(int(mg.questions[mg.qi]["answer"]))

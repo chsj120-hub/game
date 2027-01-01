@@ -271,7 +271,7 @@ static func open_cards(host, title: String, entries: Array, intro := "") -> void
 		var off: bool = e.get("disabled", false)
 		b.disabled = off
 		if off:
-			b.modulate = Color(0.62, 0.62, 0.62)
+			b.modulate = Color(0.9, 0.9, 0.9)
 		b.pressed.connect(host._menu_pick.bind(e["cb"], e.get("keep", false)))
 		grid.add_child(b)
 	host.menu_list.add_child(grid)

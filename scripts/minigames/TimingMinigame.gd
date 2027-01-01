@@ -69,7 +69,7 @@ func _draw_game() -> void:
 	var w := size.x * 0.7
 	var x := (size.x - w) / 2.0
 	var y := size.y / 2.0
-	draw_rect(Rect2(x, y, w, 30), Color(0.2, 0.18, 0.15))
+	_draw_groove(Rect2(x, y, w, 30))
 	draw_rect(Rect2(x + w * (zone_c - zone / 2.0), y, w * zone, 30), Color(0.95, 0.75, 0.2))
 	for m in marks:
 		var col := Color(0.4, 1, 0.4) if m["ok"] else Color(1, 0.3, 0.3)

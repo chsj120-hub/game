@@ -20,7 +20,7 @@ func _ready() -> void:
 	var panel := PanelContainer.new()
 	panel.position = Vector2(424, 24)
 	panel.size = Vector2(1400, 676)
-	panel.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
+	panel.add_theme_stylebox_override("panel", Assets.panel_style("window",Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
 	add_child(panel)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
@@ -39,8 +39,8 @@ func _ready() -> void:
 	title_lbl.text = "팔도 무역 장부"
 	Assets.title(title_lbl, 32)
 	title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title_lbl.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 	head.add_child(title_lbl)
+	UiKit.window_head(head, title_lbl)
 	var close_b := Button.new()
 	close_b.text = "닫기 ✕"
 	close_b.custom_minimum_size = Vector2(110, 40)
@@ -95,7 +95,7 @@ func _set_tab(i: int) -> void:
 
 func refresh() -> void:
 	for i in _tab_btns.size():
-		(_tab_btns[i] as Button).modulate = Color(1.2, 1.05, 0.7) if i == tab else Color(1, 1, 1)
+		UiKit.pick(_tab_btns[i] as Button, i == tab)
 	for c in list_box.get_children():
 		c.queue_free()
 	var gs := GameState

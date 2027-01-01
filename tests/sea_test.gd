@@ -380,7 +380,7 @@ func _fights(main, gs, db, Sea, TS) -> void:
 		elif mid:
 			_check(main.traveler.moving, "%s 가던 길을 잇는다" % label)
 		else:
-			_check(not main.traveler.moving and main.menu.visible, "%s 도착 창이 다시 열린다" % label)
+			_check(not main.traveler.moving and main.get_node("/root/GameState").inside_node and not main.menu.visible, "%s 닿은 거점에 바로 들어간다" % label)
 	main.traveler.drop_route()
 	# 어느 항구에서 져도 살아난 곳에서 한양까지 돌아올 수 있다
 	var SV = load("res://scripts/systems/SurvivalSystem.gd")

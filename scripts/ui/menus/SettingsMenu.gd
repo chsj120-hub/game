@@ -95,7 +95,7 @@ static func _setting_row(host, o: Array, from_title: bool) -> void:
 		track.content_margin_bottom = 6
 		sl.add_theme_stylebox_override("slider", track)
 		var fill := track.duplicate() as StyleBoxFlat
-		fill.bg_color = Color(0.78, 0.33, 0.1)
+		fill.bg_color = Color("17566a")
 		sl.add_theme_stylebox_override("grabber_area", fill)
 		sl.add_theme_stylebox_override("grabber_area_highlight", fill)
 		row.add_child(sl)
@@ -149,16 +149,17 @@ static func _setting_label(host, key: String, v) -> String:
 		"read_size": return {1.0: "보통", 1.2: "크게", 1.4: "아주 크게"}.get(v, str(v))
 		"march_speed": return {0.75: "느리게", 1.0: "보통", 1.25: "빠르게", 1.5: "아주 빠르게"}.get(v, str(v))
 		"fast_forward": return "%d배" % int(v)
+		"battle_speed": return "바로" if int(v) == 0 else "%d배" % int(v)
 		"confirm_substitute": return {"confirm": "물어보기", "auto": "자동", "off": "안 씀"}.get(v, str(v))
 	return "%s줄" % str(int(v))
 
 
 static func _setting_style(host, b: Button, on: bool) -> void:
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.78, 0.33, 0.1) if on else Color(1.0, 0.96, 0.86)
-	sb.border_color = Color(1.0, 0.82, 0.4) if on else Color(0.7, 0.52, 0.28)
-	sb.set_border_width_all(3)
-	sb.set_corner_radius_all(10)
+	sb.bg_color = Color("17566a") if on else Color("fbf0d8")
+	sb.border_color = Color("e3bd68") if on else Color("b08a3c")
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(6)
 	var hv := sb.duplicate() as StyleBoxFlat
 	hv.bg_color = sb.bg_color.lightened(0.12) if on else Color(1.0, 0.88, 0.62)
 	b.add_theme_stylebox_override("normal", sb)

@@ -52,7 +52,13 @@ static func _begin_battle(host, inst: Dictionary, qid: String) -> void:
 	host._close_all_modals()
 	host.map_modal.close()
 	host.in_battle = true
-	host.field.hide()
+	# 길에서 만난 싸움은 걷던 풍경 위에서 그대로 벌인다. 거점 안·뱃길·결전은 전투 배경 그림
+	# 싸우기 전에 현장 미니게임을 묻는 결전은 묻는 동안 보일 그림이 있어야 하므로 이어 붙이지 않는다
+	var joined: bool = not host.city.visible and String(inst.get("minigame", "")) == ""
+	var on_road: bool = joined and host.battle.uses_road(inst) and host.field.enter_battle()
+	host.battle.backdrop = host.field if on_road else null
+	host.battle.under = host.field if joined and not on_road else null
+	host.field.visible = joined
 	host.battle.show()
 	host.dash.set_enabled(false)
 	GameState.note("전투 개시: %s" % inst.get("name", ""))
@@ -80,6 +86,7 @@ static func _on_battle_finished(host, result: String, summary: Dictionary) -> vo
 	host.in_battle = false
 	host.battle.hide()
 	host.field.show()
+	host.field.leave_battle()
 	host.dash.set_enabled(true)
 	AudioManager.play_field_bgm()
 	gs.tick_battle_buffs()

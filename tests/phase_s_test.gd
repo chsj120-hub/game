@@ -127,7 +127,9 @@ func _run() -> void:
 		if ch is Button:
 			btn_texts.append(String(ch.text))
 	var joined := " | ".join(PackedStringArray(btn_texts))
-	check(("기술 (" in joined) and ("협공" in joined) and ("특수 행동" in joined) and ("자동 전투" in joined),  # 이모지 대신 아이콘
+	check(("기술\n" in joined) and ("협공" in joined) and ("특수 행동" in joined) and btn_texts.size() == 6 and not ("AP" in joined)
+		and main.battle.flee_btn.text.begins_with("도주") and not main.battle.flee_btn.disabled and main.battle.end_btn.disabled  # 도주·턴 종료는 카드 옆 작은 단추
+		and main.battle.auto_btn.is_visible_in_tree() and main.battle.auto_btn.text == "자동 전투",  # 자동 전투는 명령칸 밖(왼쪽 위)
 		"BattleView 2단 명령 메뉴 렌더링 (%d버튼)" % btn_texts.size())
 	main._on_battle_finished("fled", {})
 	await process_frame

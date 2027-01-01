@@ -74,7 +74,9 @@ func _run() -> void:
 	var mer_coin: Dictionary = db.get_row("sk_mer_coin")
 	var dosa_fire: Dictionary = db.get_row("sk_dosa_fire")
 	var dosa_thun: Dictionary = db.get_row("sk_dosa_thunder")
-	check(float(mer_coin.get("power", 0.0)) >= 1.55 and float(mer_coin.get("effects", {}).get("def_ignore", 0.0)) >= 0.15, "상인 sk_mer_coin 위력·방관 상향 확인")
+	check(String(mer_coin.get("target", "")) == "enemies" and float(mer_coin.get("power", 0.0)) >= 0.7 and float(mer_coin.get("effects", {}).get("def_ignore", 0.0)) >= 0.15, "상인 엽전 뿌리기는 적 전체를 친다")
+	var CE = load("res://scripts/battle/CTBEngine.gd")
+	check(CE.base_power(mer_coin, 1) > 1.5 and CE.base_power(mer_coin, 2) == float(mer_coin["power"]), "적이 하나뿐이면 엽전이 한곳에 몰린다")
 	check(String(dosa_fire.get("element", "")) == "fire" and String(dosa_fire.get("effects", {}).get("status", {}).get("id", "")) == "burn", "도사 화룡 부적 화염·화상 부여 확인")
 	check(String(dosa_thun.get("element", "")) == "none" and String(dosa_thun.get("effects", {}).get("status", {}).get("id", "")) == "stun", "도사 오뢰정법 기절 부여 확인")
 

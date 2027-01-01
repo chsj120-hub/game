@@ -147,10 +147,7 @@ func travel_to(node_id: String) -> void:
 		await frames(3)
 		if gs.current_node == node_id:
 			break
-		if main.menu.visible and find_button("외곽 통과", main.menu_list):
-			say("  · 경유지 %s → 외곽 통과" % gs.current_node)
-			await press("외곽 통과")
-		elif not main.traveler.moving:
+		if not main.traveler.moving:
 			say("  ✗ 이동이 멈춤: %s (메뉴: %s) 알림: %s" % [gs.current_node, menu_dump(), str(gs.log[-1]) if "log" in gs and gs.log.size() > 0 else ""])
 			main.traveler.resume()
 	say("  · 도착 위치: %s" % gs.current_node)

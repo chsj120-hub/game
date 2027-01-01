@@ -1,20 +1,19 @@
 extends Control
 ## 메인 씬 — 완전판 11.3 CanvasLayer 분리:
-##   상단 월드/전투 뷰어: SubViewportContainer(1920×720) > SubViewport > FieldView | BattleView
-##   하단 대시보드 HUD : CanvasLayer(layer 1) > Dashboard(1920×360)
-##   모달 오버레이     : CanvasLayer(layer 5) > MapModal · 메뉴/시설 모달 · 도착 분기 · 필드 미니게임
+##   월드/전투 뷰어 : SubViewportContainer(1920×908) > SubViewport > FieldView | BattleView
+##   그 위의 층     : CanvasLayer(layer 5) > CityView · 아래 쪽빛 띠 Dashboard(1920×172) · 지도 버튼 · 메뉴/시설 창 · 대화 · 지도 · 미니게임
+##   (띠의 카드와 초상이 고을 그림 위로 솟으므로 띠는 고을 화면 바로 다음에 둔다)
 ## 시설 모달은 상태 머신(CLOSED→FACILITY_LIST→FACILITY→ACTION)으로 동작한다.
 
 enum FacState { CLOSED, FACILITY_LIST, FACILITY, ACTION }
 enum GameMode { TITLE, FIELD, CITY, BATTLE, DIALOGUE, MINIGAME }
 signal mode_changed(new_mode: int)
 
-const TOP := Vector2(1920, 720)
+const TOP := Vector2(1920, 1080 - Dashboard.H)  ## 아래 띠를 뺀 화면
 
 var top_vp: SubViewport
 var field: FieldView
 var battle: BattleView
-var hud: CanvasLayer
 var dash: Dashboard
 var overlay: CanvasLayer
 var map_modal: MapModal
@@ -79,13 +78,6 @@ func _ready() -> void:
 	top_vp.add_child(battle)
 	battle.hide()
 	battle.visibility_changed.connect(_layout_for_battle)
-	hud = CanvasLayer.new()
-	hud.layer = 1
-	add_child(hud)
-	dash = Dashboard.new()
-	dash.position = Vector2(0, TOP.y)
-	dash.size = Vector2(1920, 360)
-	hud.add_child(dash)
 	overlay = CanvasLayer.new()
 	overlay.layer = 5
 	add_child(overlay)
@@ -99,7 +91,12 @@ func _ready() -> void:
 	city = CityView.new()
 	city.main = self
 	overlay.add_child(city)  # 메뉴·지도·대화보다 아래
+	dash = Dashboard.new()
+	dash.position = Vector2(0, TOP.y)
+	dash.size = Vector2(1920, Dashboard.H)
+	overlay.add_child(dash)
 	_build_map_button()
+	_build_visit_button()
 	camp_view = CampView.new(self)
 	overlay.add_child(camp_view)  # 지도 버튼·거점 위, 메뉴·대화 아래
 	_build_menu()
@@ -175,6 +172,8 @@ func _ready() -> void:
 	traveler.arrived_field.connect(func(_p): _pump_dialogue())
 	dash.command.connect(_on_command)
 	battle.battle_finished.connect(_on_battle_finished)
+	battle.menu_command.connect(_on_command)
+	battle.hold = func(): return MainMenuModal.any_open(self)  # 설정·도감을 보는 동안 자동 전투도 기다린다
 	GameState.rank_up.connect(func(_r): field.queue_redraw())
 	GameState.log_message.connect(_on_toast_log)
 	_build_tutorial_panel()
@@ -189,34 +188,20 @@ func _ready() -> void:
 func _layout_for_battle() -> void:
 	var on := battle.visible
 	top_box.size = Vector2(TOP.x, 1080.0 if on else TOP.y)
-	if dash:
-		dash.visible = not on
+	if dash == null:
+		return
+	if on:  # 아래 띠는 같은 자리에 두고 카드만 바꾼다
+		dash.sink(map_button)
+	else:
+		dash.rise(map_button)
 
 
 ## 지도는 수시로 부르므로 도시·이동 화면 어디서나 같은 자리(하단 창 오른쪽 끝)에 크게 둔다
 func _build_map_button() -> void:
-	map_button = Button.new()
-	map_button.text = "지도 (M)"
-	map_button.position = Vector2(1614, 736)
-	map_button.size = Vector2(292, 332)
-	map_button.add_theme_font_size_override("font_size", 32)
-	map_button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	map_button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-	var scroll_frame := Assets.frame_style("scroll_btn", 24, 18, 12)  # 눈에 띄어야 하는 곳은 남색 족자
-	if scroll_frame:
-		var lit := scroll_frame.duplicate() as StyleBoxTexture
-		lit.modulate_color = Color(1.15, 1.08, 0.9)
-		map_button.add_theme_stylebox_override("normal", scroll_frame)
-		map_button.add_theme_stylebox_override("hover", lit)
-		map_button.add_theme_stylebox_override("pressed", lit)
 	var ic := Assets.fac_icon("fmap")
-	if ic == null:
-		ic = Assets.tex("res://assets/ui/icons/map.png")
-	if ic:
-		map_button.icon = ic
-		map_button.expand_icon = true
-		map_button.add_theme_constant_override("icon_max_width", 200)
-	map_button.focus_mode = Control.FOCUS_NONE
+	map_button = UiKit.medal("지도 (M)", ic if ic != null else Assets.tex("res://assets/ui/icons/map.png"), 132, 24)
+	map_button.position = Vector2(1772, 908)
+	map_button.size = Vector2(144, 168)
 	map_button.pressed.connect(func(): _on_command("map"))
 	overlay.add_child(map_button)
 
@@ -485,6 +470,12 @@ func _unhandled_input(ev: InputEvent) -> void:
 		if map_modal.visible:
 			map_modal.close()
 			get_viewport().set_input_as_handled()
+		elif in_battle and battle.visible and dlg == null and not _mg_active():
+			if MainMenuModal.any_open(self):
+				_close_menu()
+			else:
+				battle.toggle_menu()
+			get_viewport().set_input_as_handled()
 		elif not title_active and dlg == null and not in_battle:
 			if camp_open() and not menu.visible:
 				camp_view.close()
@@ -561,10 +552,9 @@ func _process(_d: float) -> void:
 		dash.set_enabled(not lock)
 	dash.set_context(city != null and city.visible, traveler != null and traveler.moving)
 	if map_button:
-		var covered := menu.visible
-		for m in [map_modal, discovery_modal, grid_modal, ledger_modal, expedition_modal, barracks_modal, codex_quest_modal, journal_modal, board_modal]:
-			covered = covered or (m != null and m.visible)
-		map_button.visible = not (covered or _is_modal_blocked())
+		map_button.visible = dash.visible
+		map_button.disabled = lock or (discovery_modal != null and discovery_modal.visible)
+	_sync_visit(lock)
 	StoryFlow.tick(self, _d)
 	TutorialPanel.place(self)
 
@@ -672,16 +662,47 @@ func _fast_travel(dest: String) -> void:
 		_close_menu()  # 떠나온 역참의 시설 상태를 새 고을로 끌고 가지 않는다
 
 
-func _on_arrived(node_id: String, is_final: bool) -> void:
-	var n := DataDB.get_row(node_id)
-	var entries := [{"text": "%s [%s] 도착 — %s" % [n["name"], n.get("type_label", ""), "목적지" if is_final else "경유지"]}]
-	entries.append({"text": "거점 진입하기", "cb": _enter_node})
-	if not is_final:
-		entries.append({"text": "외곽 통과 (계속 행군)", "cb": func(): traveler.continue_march()})
-	else:
-		entries.append({"text": "외곽에 머무르기", "cb": func(): pass})
-	open_menu("거점 도달", entries)
+## 가려던 곳(또는 [들르기]로 고른 곳)이면 묻지 않고 바로 들어간다. 나가려면 거점 화면의 [성 밖으로]
+func _on_arrived(_node_id: String, _is_final: bool) -> void:
+	_enter_node()
 	_pump_dialogue()
+
+
+var visit_btn: Button  ## 걷는 화면 왼쪽 위: 지나는 길의 다음 거점에 들르기
+var _visit_id := ""
+var _visit_goal := false
+
+
+func _build_visit_button() -> void:
+	visit_btn = UiKit.label("", Assets.fac_icon("gate"))
+	visit_btn.position = Vector2(28, 166)
+	visit_btn.add_theme_font_size_override("font_size", 24)
+	visit_btn.tooltip_text = "누르면 지나가지 않고 그 거점에 들어갑니다. 다시 누르면 취소합니다"
+	visit_btn.pressed.connect(func():
+		traveler.visit = "" if traveler.visit == _visit_id else _visit_id)
+	visit_btn.hide()
+	overlay.add_child(visit_btn)
+
+
+func _sync_visit(lock: bool) -> void:
+	if GameState.inside_node:  # 대화 끝에 실려 가거나 안으로 들어갔으면 길을 잇지 않는다
+		traveler.talk_pause = false
+	if traveler.talk_pause and not lock and GameState.dialogue_queue.is_empty() and not _reveal_waiting() and not menu.visible:
+		traveler.continue_march()
+	var stop := {} if lock or map_modal.visible else traveler.next_stop()
+	visit_btn.visible = not stop.is_empty()
+	if stop.is_empty():
+		return
+	if stop["id"] != _visit_id:
+		_visit_id = stop["id"]
+		_visit_goal = _visit_id in map_modal.targets_now()
+	var on := traveler.visit == _visit_id
+	var nm := DataDB.display_name(_visit_id)
+	var text := "%s에 들릅니다 · 취소" % nm if on else "%s에 들르기 · %d리 앞%s" % [nm, ceili(float(stop["li"])), " ★할 일" if _visit_goal else ""]
+	if visit_btn.text != text:
+		visit_btn.text = text
+		visit_btn.reset_size()
+		UiKit.glow(visit_btn, on)
 
 
 func _enter_node() -> void:

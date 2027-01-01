@@ -9,7 +9,7 @@ static func build_menu(host) -> void:
 	host.menu = PanelContainer.new()
 	host.menu.position = Vector2(460, 40)
 	host.menu.size = Vector2(1000, 660)
-	host.menu.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.12, 0.09, 0.06, 0.97), Color(0.85, 0.68, 0.35)))
+	host.menu.add_theme_stylebox_override("panel", Assets.panel_style("window",Color(0.12, 0.09, 0.06, 0.97), Color(0.85, 0.68, 0.35)))
 	var v := VBoxContainer.new()
 	host.menu.add_child(v)
 	var head := HBoxContainer.new()
@@ -19,6 +19,7 @@ static func build_menu(host) -> void:
 	Assets.title(host.menu_title, 34)
 	host.menu_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(host.menu_title)
+	UiKit.window_head(head, host.menu_title)
 	var back := Button.new()
 	back.text = "← 뒤로"
 	back.pressed.connect(host._menu_back)
@@ -28,7 +29,7 @@ static func build_menu(host) -> void:
 	close.pressed.connect(host._close_menu)
 	head.add_child(close)
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(960, 560)
+	scroll.custom_minimum_size = Vector2(960, 556)
 	v.add_child(scroll)
 	host.menu_list = VBoxContainer.new()
 	host.menu_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -116,7 +117,7 @@ static func _flush_tiles(host, group: Array, title: String) -> void:
 		var off: bool = e.get("disabled", false)
 		b.disabled = off
 		if off:
-			b.modulate = Color(0.62, 0.62, 0.62)
+			b.modulate = Color(0.9, 0.9, 0.9)
 		b.pressed.connect(host._menu_pick.bind(e["cb"], e.get("keep", false)))
 		grid.add_child(b)
 	host.menu_list.add_child(grid)

@@ -15,7 +15,7 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stack = VBoxContainer.new()
-	stack.position = Vector2(610, 18)
+	stack.position = Vector2(610, 158)  # 이름 천·구역 줄·남은 길 표시 아래
 	stack.custom_minimum_size = Vector2(700, 0)
 	stack.add_theme_constant_override("separation", 8)
 	stack.mouse_filter = Control.MOUSE_FILTER_IGNORE

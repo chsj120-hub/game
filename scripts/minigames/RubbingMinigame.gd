@@ -26,7 +26,7 @@ func _setup() -> void:
 
 
 func _area() -> Rect2:
-	return Rect2(size.x * 0.15, 150, size.x * 0.7, size.y - 200)
+	return Rect2(size.x * 0.15, 164, size.x * 0.7, size.y - 236)
 
 
 func _ratio() -> float:
@@ -82,9 +82,9 @@ func _on_timeout() -> bool:
 
 func _draw_game() -> void:
 	var a := _area()
-	draw_rect(a, Color(0.95, 0.92, 0.84))
+	_draw_paper(a)
 	if _cover_tex == null:  # [P4] 판목 1장 + 아직 안 찍힌 칸을 가리는 한지 덮개 1장 = 드로우 2회
 		_build_textures()
 	draw_texture_rect(_base_tex, a, false)
 	draw_texture_rect(_cover_tex, a, false)
-	_draw_center_text("인출 %.0f%% / %d%%" % [_ratio() * 100, int(need * 100)], size.y - 20, 24, Color.WHITE)
+	_draw_center_text("인출 %.0f%% / %d%%" % [_ratio() * 100, int(need * 100)], size.y - 26, 24, UiKit.GOLD)

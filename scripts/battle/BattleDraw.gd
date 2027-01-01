@@ -4,25 +4,21 @@ extends RefCounted
 
 
 static func _draw_bottom(host) -> void:
-	host.draw_rect(Rect2(0, host.SCENE.y, 1920, 1080 - host.SCENE.y), Color(0.29, 0.18, 0.09))
-	host.draw_rect(Rect2(0, host.SCENE.y, 1920, 6), Color(0.85, 0.65, 0.23))
-	if host._panel_style == null:  # [P1] 창 스타일은 한 번만 만듦(매 프레임 StyleBox 할당 제거)
-		host._panel_style = Assets.frame_style("lattice_panel", 34, 0, 0)
-		if host._panel_style == null:
-			host._panel_style = Assets.panel_style("battle", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18))
-		host._order_style = Assets.frame_style("scroll_btn", 24, 0, 0)
-		if host._order_style == null:
-			host._order_style = host._panel_style
-	host.draw_style_box(host._panel_style, host.PARTY_PANEL)
-	host.draw_style_box(host._panel_style, host.LOG_PANEL)
+	var cloth := UiKit.tex("bar")  # 마을·걷기 화면의 아래 띠와 같은 그림, 같은 자리
+	var r := Rect2(0, host.SCENE.y, 1920, 1080 - host.SCENE.y)
+	if cloth:
+		host.draw_texture_rect(cloth, r, false)
+	else:
+		host.draw_rect(r, UiKit.DEEP)
 
 
 ## 위쪽: 향후 7턴 행동 순서(둥근 말) + 웨이브. x 1030 부터는 튜토리얼 안내창 자리
 static func _draw_timeline(host) -> void:
-	if host._order_style == null:
-		host._draw_bottom()
+	if host._order_style == null:  # [P1] 창 스타일은 한 번만 만든다
+		host._order_style = Assets.frame_style("scroll_btn", 24, 0, 0)
+		if host._order_style == null:
+			host._order_style = UiKit.plate()
 	host.draw_style_box(host._order_style, Rect2(330, 10, 684, 106))
-	host.draw_rect(Rect2(351, 22, 642, 82), Assets.INDIGO)
 	host.draw_string(host.font, Vector2(360, 70), "차례", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Assets.BRASS)
 	if host._timeline_dirty:  # [P1] 행동 순서 시뮬레이션은 턴 상태가 바뀔 때만
 		host._timeline = host.engine.preview(host.TIMELINE_TURNS)
@@ -51,37 +47,96 @@ static func _draw_party(host) -> void:
 	if host.engine.allies.is_empty():
 		return
 	var hero: Combatant = host.engine.allies[0]
-	var o = host.PARTY_PANEL.position
-	var ink = Color(0.17, 0.11, 0.05)
-	var face := Assets.hero_face()
-	var box = Rect2(o + Vector2(34, 32), Vector2(78, 78))
-	host.draw_rect(box, Assets.PORTRAIT_BG)
-	if face:
-		var side = minf(face.get_width(), face.get_height())
-		host.draw_texture_rect_region(face, box, Rect2((face.get_width() - side) / 2.0, 0, side, side))
-	host.draw_string(host.font, o + Vector2(126, 62), hero.name, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, ink)
-	host.draw_string(host.font, o + Vector2(126, 96), "공격 %d · 방어 %d" % [int(hero.atk()), int(hero.defense())], HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color(0.36, 0.25, 0.12))
-	host.draw_string(host.font, o + Vector2(34, 148), "체력", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
-	Assets.draw_bar(host, Rect2(o + Vector2(104, 126), Vector2(340, 30)), hero.hp_ratio(), Color("d43d2b"), "%d / %d" % [int(hero.hp), int(hero.max_hp)], 19)
-	host.draw_string(host.font, o + Vector2(34, 188), "행동력", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
-	Assets.draw_ap(host, o + Vector2(122, 181), hero.ap, hero.ap_max, minf(40.0, 320.0 / maxf(1.0, hero.ap_max)), 13.0)
-	if GameState.party.is_empty():
-		host.draw_string(host.font, o + Vector2(34, 238), "동행 동료 없음", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color(0.45, 0.35, 0.22))
-		return
-	host.draw_string(host.font, o + Vector2(34, 222), "동행 동료 (행동력 +%d/턴)" % (hero.ap_regen - int(DataDB.overview.get("battle", {}).get("ap", {}).get("per_turn", 2))), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0.45, 0.25, 0.08))
-	var n = 0
-	for cid in GameState.party:
-		var c = String(cid)
-		var r = Rect2(o + Vector2(32 + (n % 2) * 212, 232 + (n / 2) * 34), Vector2(206, 31))
-		var acted = hero.used_comp.has(c)
-		host.draw_rect(r, Color(1.0, 0.97, 0.89) if not acted else Color(0.72, 0.68, 0.6))
-		host.draw_rect(r, Color(0.79, 0.6, 0.31), false, 2.0)
-		var pt = Assets.portrait(c)
-		if pt:
-			host.draw_texture_rect(pt, Rect2(r.position + Vector2(3, 2), Vector2(27, 27)), false)
-		var star = int(GameState.companions.get(c, {}).get("star", 1))
-		host.draw_string(host.font, r.position + Vector2(34, 22), "%s ★%d%s" % [DataDB.display_name(c), star, " 완료" if acted else ""], HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 38, 17, ink)
-		n += 1
+	var y: float = host.SCENE.y
+	var pale := Color("f8f2e2")
+	var bold: Font = Assets.font_bold if Assets.font_bold else host.font
+	# 초상과 막대는 걷기 화면(Dashboard)과 같은 자리, 같은 크기
+	var ring := UiKit.tex("medal_l")
+	if ring:
+		host.draw_texture_rect(ring, Rect2(26, y - 8, 166, 166), false)
+	UiKit.draw_face(host, Vector2(109, y + 75), 68.0, Assets.hero_face())
+	host.draw_string(bold, Vector2(204, y + 44), hero.name, HORIZONTAL_ALIGNMENT_LEFT, 218, UiKit.fit(bold, hero.name, 25, 218.0), UiKit.GOLD)
+	host.draw_string(host.font, Vector2(204, y + 78), "공격 %d · 방어 %d" % [int(hero.atk()), int(hero.defense())], HORIZONTAL_ALIGNMENT_LEFT, 218, 20, pale)
+	host.draw_string(host.font, Vector2(204, y + 108), "턴마다 행동력 +%d" % hero.ap_regen, HORIZONTAL_ALIGNMENT_LEFT, 218, 20, pale)
+	# 걷기 화면의 네 줄과 같은 자리: 체력 · 행동력 · 동료 두 줄
+	var heart := Assets.tex("res://assets/ui/stat/heart.png")
+	if heart:
+		host.draw_texture_rect(heart, Rect2(430, y + 18, 32, 32), false)
+	Assets.draw_bar(host, Rect2(474, y + 20, 224, 28), hero.hp_ratio(), Color("c43a2b"), "체력 %d / %d" % [int(hero.hp), int(hero.max_hp)], 19)
+	Assets.draw_ap(host, Vector2(446, y + 71), 1, 1, 0.0, 10.0)
+	var at := Rect2(474, y + 57, 224, 28)
+	Assets.draw_bar(host, at, float(hero.ap) / maxf(1.0, hero.ap_max), Color("c98a1b"))
+	for i in range(1, hero.ap_max):  # 한 칸 = 행동력 1
+		var x := at.position.x + at.size.x * i / hero.ap_max
+		host.draw_line(Vector2(x, at.position.y + 4), Vector2(x, at.end.y - 4), Color(0.05, 0.08, 0.12, 0.55), 2.0)
+	Assets.draw_bar_text(host, at, "행동력 %d / %d" % [hero.ap, hero.ap_max], 19)
+	_draw_companions(host, hero)
+
+
+## 동행 이름표(한 줄에 둘). 이번 턴에 나선 이는 흐려지고 "나섬"이 붙는다
+static func _draw_companions(host, hero: Combatant) -> void:
+	var y: float = host.SCENE.y + 94.0
+	var ic := Assets.act_icon("party")
+	if ic:
+		host.draw_texture_rect(ic, Rect2(430, y - 2, 32, 32), false)
+	var names: Array = GameState.party.slice(0, GameState.MAX_PARTY)
+	if host._name_box == null:
+		host._name_box = UiKit.box(Color("17566a"), Color("b99b5f"), 1, 3, 0, 0)
+	var w: float = (224.0 - 4.0 * (GameState.MAX_PARTY - 1)) / GameState.MAX_PARTY
+	for n in GameState.MAX_PARTY:
+		var here: bool = n < names.size()
+		var acted: bool = here and hero.used_comp.has(String(names[n]))
+		var r := Rect2(474 + n * (w + 4.0), y, w, 28)
+		host._name_box.bg_color = Color("17566a") if here and not acted else Color("16303a")
+		host.draw_style_box(host._name_box, r)
+		var nm := DataDB.display_name(String(names[n])) if here else "없음"
+		var fs := UiKit.fit(host.font, nm, 19, w - 8.0)
+		host.draw_string(host.font, Vector2(r.position.x + 4, r.position.y + 14 + fs * 0.36), nm, HORIZONTAL_ALIGNMENT_CENTER, w - 8, fs, UiKit.CREAM if here and not acted else Color("93a5a8"))
+	_draw_states(host, hero, y + 37.0)
+
+
+## 지금 걸려 있는 것들: [글, 이로운가]
+static func hero_states(hero: Combatant) -> Array:
+	var out := []
+	for sid in hero.statuses:
+		var st: Dictionary = DataDB.status_battle.get(sid, {})
+		out.append(["%s %d턴" % [String(st.get("name", sid)), int(hero.statuses[sid])], String(st.get("type", "debuff")) == "buff"])
+	var sums := {}
+	for b in hero.buffs:
+		sums[b["stat"]] = float(sums.get(b["stat"], 0.0)) + float(b["val"])
+	for k in [["atk_pct", "공격"], ["def_pct", "방어"], ["speed_pct", "빠르기"]]:
+		var v := roundi(float(sums.get(k[0], 0.0)) * 100.0)
+		if v != 0:
+			out.append(["%s %+d%%" % [k[1], v], v > 0])
+	var fatigue: Dictionary = GameState.fatigue_stage()
+	if not fatigue.is_empty():
+		out.append(["피로 " + String(fatigue["name"]), false])
+	if GameState.satiety <= 0.0:
+		out.append(["굶주림", false])
+	for sid in GameState.field_statuses:
+		var good: bool = DataDB.field_buffs.has(sid)
+		out.append([String(DataDB.field_buffs.get(sid, DataDB.status_field.get(sid, {})).get("name", sid)), good])
+	if not GameState.food_buff.is_empty():
+		out.append(["음식 힘 %d회" % int(GameState.food_buff.get("battles", 0)), true])
+	return out
+
+
+## 띠 맨 아래 한 줄: 상태와 버프. 자리가 모자라면 "외 N"
+static func _draw_states(host, hero: Combatant, y: float) -> void:
+	var f: Font = host.font
+	host.draw_string(f, Vector2(204, y + 21), "상태", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UiKit.GOLD)
+	var x := 254.0
+	var list := hero_states(hero)
+	if list.is_empty():
+		host.draw_string(f, Vector2(x, y + 21), "없음", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("93a5a8"))
+	for i in list.size():
+		var t := String(list[i][0])
+		var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+		if x + w > (698.0 if i == list.size() - 1 else 640.0):
+			host.draw_string(f, Vector2(x, y + 21), "외 %d" % (list.size() - i), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("b9c4c4"))
+			return
+		host.draw_string(f, Vector2(x, y + 21), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("a8e0b0") if list[i][1] else Color("ffb09a"))
+		x += w + 16.0
 
 
 static func _draw_vfx_and_popups(host) -> void:
@@ -194,15 +249,19 @@ static func _draw_fighter(host, c: Combatant) -> void:
 	var ts = tex.get_size()
 	var pixel = tex.has_meta("pixel")
 	var h = (host.PIXEL_H if pixel else host.FIGHTER_H) * (1.25 if c.is_boss() else 1.0)
+	var enter: Vector2 = BattleFx.enter_offset(host, c)
+	base.x += enter.x
+	if host.enter_k < 1.0 and host.backdrop and c.side == "ally":  # 걷던 크기에서 물러서며 조금 작아진다
+		h *= lerpf(FieldView.HERO_H / host.PIXEL_H, 1.0, smoothstep(0.0, 0.85, host.enter_k))
 	var w = h * ts.x / maxf(1.0, ts.y)
 	var breath = sin(Time.get_ticks_msec() / 280.0 + float(i) * 1.1) if c.is_alive() else 0.0
 	var sx = float(st["sx"]) * (1.0 - breath * 0.015)
 	var sy = float(st["sy"]) * (1.0 + breath * 0.025)
 	var shake_x := roundf(sin(float(st["shake"]) * 66.0) * float(st["shake"]) * 42.0)
-	var pos_foot = base + Vector2(float(st["ox"]) + shake_x, float(st["oy"]))
-	host.draw_ellipse_shadow(Vector2(base.x + float(st["ox"]) * 0.5, host.GROUND_Y), w * (0.3 if pixel else 0.4) * sx)
+	var pos_foot = base + Vector2(float(st["ox"]) + shake_x, float(st["oy"]) + enter.y)
+	host.draw_ellipse_shadow(Vector2(base.x + float(st["ox"]) * 0.5, host.ground_y), w * (0.3 if pixel else 0.4) * sx)
 	if c == host.selected_target and c.is_alive():
-		host.draw_set_transform(Vector2(base.x, host.GROUND_Y), 0.0, Vector2(1, 0.24))
+		host.draw_set_transform(Vector2(base.x, host.ground_y), 0.0, Vector2(1, 0.24))
 		host.draw_arc(Vector2.ZERO, 102, 0, TAU, 56, Assets.JADE, 15, true)
 		host.draw_arc(Vector2.ZERO, 94, 0, TAU, 56, Assets.PAPER, 7, true)
 		host.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
@@ -217,6 +276,8 @@ static func _draw_fighter(host, c: Combatant) -> void:
 		mod = Color(1.0 + f * 1.8, 1.0 + f * 1.8, 1.0 + f * 1.8, mod.a)
 	elif c == host.current:
 		mod = Color(1.12, 1.10, 0.96, 1.0)
+	if host.backdrop:  # 밤길·빗길에서는 풍경 빛깔을 반쯤 받는다
+		mod *= Color.WHITE.lerp(host.backdrop._layer_tint(), 0.5)
 	host.draw_set_transform(pos_foot, tilt, Vector2.ONE)
 	host.draw_texture_rect(tex, rect, false, mod)
 	host.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
@@ -240,7 +301,7 @@ static func _draw_companion_action(host) -> void:
 	if tex == null:
 		return
 	var rush := sin(prog * PI)
-	var pos_foot := Vector2(540.0 + 150.0 * rush, host.GROUND_Y - 12.0 * rush)
+	var pos_foot := Vector2(540.0 + 150.0 * rush, host.ground_y - 12.0 * rush)
 	var ts := tex.get_size()
 	var h := float(host.PIXEL_H) * 0.92
 	var w := h * ts.x / maxf(1.0, ts.y)
@@ -249,7 +310,7 @@ static func _draw_companion_action(host) -> void:
 	var alpha := minf(1.0, prog * 5.0) * minf(1.0, (1.0 - prog) * 4.5)
 	if bool(host._comp_act.get("is_spirit", false)):
 		host.draw_circle(pos_foot + Vector2(0, -h * 0.45), h * 0.42, Color(0.95, 0.85, 0.45, 0.25 * alpha))
-	host.draw_ellipse_shadow(Vector2(pos_foot.x, host.GROUND_Y), w * 0.28 * sx)
+	host.draw_ellipse_shadow(Vector2(pos_foot.x, host.ground_y), w * 0.28 * sx)
 	var mod := Color(1.08, 1.05, 0.98, alpha) if bool(host._comp_act.get("is_spirit", false)) else Color(1, 1, 1, alpha)
 	host.draw_set_transform(pos_foot, 0.0, Vector2.ONE)
 	host.draw_texture_rect(tex, Rect2(Vector2(-w * sx / 2.0, -h * sy), Vector2(w * sx, h * sy)), false, mod)

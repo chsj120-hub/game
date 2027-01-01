@@ -3,6 +3,11 @@ extends RefCounted
 ## 보스·필살기 컷인 연출 (BattleView 에서 분리).
 
 
+## 연출 자리는 높이 720 기준으로 적혀 있다. 전장이 더 높은 만큼 가운데로 내린다
+static func drop(host) -> float:
+	return (host.SCENE.y - 720.0) / 2.0
+
+
 static func _maybe_boss_cutin(host) -> void:
 	if host.engine == null:
 		return
@@ -32,7 +37,7 @@ static func _maybe_boss_cutin(host) -> void:
 			dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			overlay.add_child(dim)
 			var frame = PanelContainer.new()
-			frame.position = Vector2(260, 48)
+			frame.position = Vector2(260, 48 + drop(host))
 			frame.size = Vector2(1400, 624)
 			frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			var fs = StyleBoxFlat.new()
@@ -48,7 +53,7 @@ static func _maybe_boss_cutin(host) -> void:
 			frame.add_child(pic)
 			overlay.add_child(frame)
 			var plate = PanelContainer.new()
-			plate.position = Vector2(560, 592)
+			plate.position = Vector2(560, 592 + drop(host))
 			plate.size = Vector2(800, 64)
 			plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			var ps = StyleBoxFlat.new()
@@ -84,7 +89,8 @@ static func play_joint(host, cids: Array, sid: String, skill_name: String) -> vo
 	if host._comp_cutin and is_instance_valid(host._comp_cutin):
 		host._comp_cutin.queue_free()
 	var box := Control.new()
-	box.size = host.SCENE
+	box.position.y = drop(host)
+	box.size = Vector2(host.SCENE.x, 720)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.clip_contents = true
 	var top := 70.0
@@ -167,7 +173,8 @@ static func _play_skill_cutin(host, cid: String, skill_name: String = "") -> voi
 	if host._comp_cutin and is_instance_valid(host._comp_cutin):
 		host._comp_cutin.queue_free()
 	var box = Control.new()
-	box.size = host.SCENE
+	box.position.y = drop(host)
+	box.size = Vector2(host.SCENE.x, 720)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var band = ColorRect.new()
 	band.position = Vector2(0, 430)

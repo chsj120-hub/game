@@ -71,8 +71,9 @@ static func _fold(host, on: bool) -> void:
 	host._refresh_tutorial()
 
 
-const LOG_X := 590.0  ## 아래 기록창 자리(창이 떠 있을 때 쪽지가 비켜 있는 곳)
+const LOG_X := 590.0  ## 창이 떠 있을 때 쪽지가 비켜 있는 곳: 창과 아래 띠 사이
 const LOG_W := 798.0
+const LOG_END := 902.0
 
 
 ## 쪽지 자리(매 프레임): 창이 떠 있으면 그 [닫기 ✕]나 옆 단추를 가리지 않게 아래 기록창 위로 내려간다
@@ -84,8 +85,11 @@ static func place(host) -> void:
 		host.tut_busy = busy
 		_refresh_tutorial(host)
 	var below: bool = MainMenuModal.any_open(host)
-	var overview: bool = host.city != null and host.city.visible and host.city.side_panel.visible
-	var w := LOG_W if below else 860.0
+	var overview: bool = host.city != null and host.city.visible and host.city.scenery_toggle.visible
+	# 고을 그림에서는 이름 천과 오른쪽 위 둥근 단추 사이(구역 줄이 있으면 그 아래), 걸을 때는 남은 길 표시 아래
+	var x0: float = maxf(620.0, host.city.cloth.size.x - 10.0) if overview else 1030.0
+	var y0: float = (102.0 if host.city.tabs.visible else 10.0) if overview else 184.0
+	var w: float = LOG_W if below else (clampf(1470.0 - x0, 640.0, 860.0) if overview else 860.0)
 	var p: PanelContainer = host.tut_panel
 	if p.custom_minimum_size.x != w:
 		p.custom_minimum_size.x = w
@@ -94,11 +98,11 @@ static func place(host) -> void:
 	if p.size != p.get_combined_minimum_size():
 		p.reset_size()
 	if below:
-		p.position = Vector2(LOG_X, -2000.0 if host.dash.menu_pop.visible else 1072.0 - p.size.y)  # [≡ 메뉴]를 펼친 동안은 자리를 내준다
-		host.tut_tab.position = Vector2(LOG_X + LOG_W - 216.0, 1006.0)
+		p.position = Vector2(LOG_X, -2000.0 if host.dash.menu_pop.visible else LOG_END - p.size.y)  # [≡ 메뉴]를 펼친 동안은 자리를 내준다
+		host.tut_tab.position = Vector2(LOG_X + LOG_W - 216.0, LOG_END - 60.0)
 	else:
-		p.position = Vector2(530.0 if overview else 1030.0, 10.0)
-		host.tut_tab.position = Vector2(1060.0 if overview else 1700.0, 18.0)
+		p.position = Vector2(x0, y0)
+		host.tut_tab.position = Vector2(x0 if overview else 1690.0, y0 + 8.0)
 	host.tut_tab.visible = host.tut_folded != "" and not p.visible and not _quiet(host) and not busy \
 		and not host.dash.menu_pop.visible and not host.map_modal.visible and host.tut_folded == String(TutorialSystem.current().get("id", ""))
 

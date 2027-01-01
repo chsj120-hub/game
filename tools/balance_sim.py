@@ -51,6 +51,11 @@ def damage(raw, knowledge_rank, affinity_hit, bonus, crit, defense, def_ignore, 
     return max(int(math.floor(v + 0.5)), B["min_damage"])
 
 
+def base_power(sk, foes):
+    """CTBEngine.base_power: 광역 기술에 solo_power 가 있으면 적이 하나뿐일 때 그 값"""
+    return float(sk["solo_power"]) if foes == 1 and "solo_power" in sk else float(sk.get("power", 0.0))
+
+
 def restart_gauge(ap_spent):
     t = B["restart_gauge_by_ap"]
     return float(t[str(min(max(ap_spent, 0), max(int(k) for k in t)))])
@@ -327,7 +332,7 @@ class Engine:
             targets = friends
         else:
             targets = [actor]
-        power = float(sk.get("power", 0.0)) * mult * (actor.skill_mult if actor.side == "ally" else 1.0)
+        power = base_power(sk, len(foes)) * mult * (actor.skill_mult if actor.side == "ally" else 1.0)
         for t in targets:
             if t is None:
                 continue
@@ -474,7 +479,7 @@ class Engine:
                 continue
             n = len(foes) if sk["target"] == "enemies" else 1
             mult = a.comp_skills[s]["mult"] if s in a.comp_skills else 1.0
-            score = float(sk["power"]) * mult * n * (1 - focus.resist(elem)) * wfx["mult"] / max(1, sk.get("ap_cost", 1))
+            score = base_power(sk, len(foes)) * mult * n * (1 - focus.resist(elem)) * wfx["mult"] / max(1, sk.get("ap_cost", 1))
             if score > bs:
                 best, bs = s, score
         if best:

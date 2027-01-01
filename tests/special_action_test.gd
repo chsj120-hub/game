@@ -122,7 +122,7 @@ func _lacking() -> void:
 	bt.engine.items["item_torch"] = 4
 	bt._show_commands()
 	bt._refresh_state()
-	check("통함!" in _texts() and "횃불 4 [1AP]" in _texts(), "갖추면 '통함!'과 비용이 보인다 (%s)" % _texts())
+	check("통함!" in _texts() and "횃불 4 (행동력 1)" in _texts(), "갖추면 '통함!'과 비용이 보인다 (%s)" % _texts())
 	check(BS.plate_tag(bt, bt.engine.enemies[0]).get("ready", false), "이름판 꼬리표는 '통함'")
 	await _end()
 	_finished += 1

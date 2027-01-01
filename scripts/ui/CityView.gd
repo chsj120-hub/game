@@ -1,10 +1,10 @@
 class_name CityView
 extends Control
-## 거점 화면(세일링 에라식, v3 12-02): 거점에 들어가면 위쪽 화면 전체가 거점 그림이 된다.
-##  · 왼쪽: 자주 가는 곳(MAIN_FACS)  · 오른쪽(항상 고정): 명소·이야기와 가끔 가는 곳. 모르는 명소는 ？ 줄
-##  · 시설을 누르면 배경이 그 시설 그림으로 바뀌고, 오른쪽에 시설 사람이 서고, 가운데에 행동 모달이 열린다.
-##  · 모달을 닫으면 거점 전경으로 돌아온다. [성 밖으로]를 누르면 필드로 나간다.
-## 그림: 거점 = assets/scenes/nodes/<노드>.png(없으면 유형 배경), 시설 = assets/scenes/facility/<종류>.png(없으면 거점 그림)
+## 거점 화면(2026-12-31 새 모습): 고을 그림이 화면을 가득 채우고, 건물 위에 한지 이름표 단추가 붙는다.
+##  · 자리표(CityScenes)가 있는 고을은 건물 자리에, 없는 고을은 왼쪽(시설)·오른쪽(명소·이야기) 줄로 놓인다.
+##  · 큰 고을은 구역을 나눈다. 위쪽 구역 줄이나 양옆 화살표로 오가며, 시간은 흐르지 않는다.
+##  · 창을 열면(시설·메뉴·배낭) 단추가 두 줄로 비켜서고, 시설이면 배경과 사람이 바뀐다. 닫으면 고을 그림으로 돌아온다.
+## 그림: 거점 = assets/scenes/nodes/<노드>.png(없으면 유형 배경), 구역 = assets/scenes/district/, 시설 = assets/scenes/facility/<종류>.png
 
 const FAC_BG := {
 	"jumak": "inn", "gaekju": "inn", "restaurant": "inn",
@@ -45,206 +45,205 @@ const LM_ICON := {"palace": "palace", "gyujanggak": "books", "podocheong": "poli
 var main  ## Main.gd (시설 모달 열기)
 var cur_fac := ""
 var cur_lm := ""
+var district := 0
 var bg: TextureRect
 var npc: TextureRect
 var npc_plate: PanelContainer
 var npc_name: Label
+var cloth: Panel        ## 고을 이름을 얹은 쪽빛 천
 var title: Label
 var sub: Label
-var list: VBoxContainer
-var facility_panel: PanelContainer
+var list: Control       ## 시설 단추들(자리는 _layout 이 정한다)
+var side_list: Control  ## 이야기·명소·유산 단추와 오른쪽 위 둥근 단추
+var people: Control     ## 고을 사람들의 둥근 얼굴
+var tabs: PanelContainer
+var tab_row: HBoxContainer
+var arrows: Array = []
 var scenery_toggle: Button
-var side_panel: PanelContainer
-var side_list: VBoxContainer
 var story_sig := ""  ## 지금 놓인 이야기 단추들(StoryFlow 가 바뀐 것을 보고 다시 그린다)
+var _view_only := false
 var _want := false
 var _last_node := ""
-var _arrival: Label
-var _arrival_tween: Tween
+var _layout_key := ""
+var _cloth_tween: Tween
 
 
 func _ready() -> void:
 	position = Vector2.ZERO
-	size = Vector2(1920, 720)
+	size = Vector2(1920, 908)
+	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	bg = TextureRect.new()
-	bg.size = size
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	npc = TextureRect.new()
-	npc.position = Vector2(1430, 110)
-	npc.size = Vector2(470, 610)
+	npc.position = Vector2(1400, 150)
+	npc.size = Vector2(520, 700)
 	npc.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	npc.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	npc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(npc)
 	npc_plate = PanelContainer.new()
-	npc_plate.position = Vector2(1520, 650)
-	var ps := StyleBoxFlat.new()
-	ps.bg_color = Assets.INDIGO
-	ps.border_color = Assets.BRASS
-	ps.set_border_width_all(4)
-	ps.set_corner_radius_all(14)
-	ps.content_margin_left = 22
-	ps.content_margin_right = 22
-	ps.content_margin_top = 6
-	ps.content_margin_bottom = 6
-	npc_plate.add_theme_stylebox_override("panel", ps)
+	npc_plate.position = Vector2(1500, 770)
+	npc_plate.custom_minimum_size = Vector2(320, 0)
+	npc_plate.add_theme_stylebox_override("panel", UiKit.plate())
 	npc_name = Label.new()
-	Assets.title(npc_name, 30)
-	npc_name.add_theme_color_override("font_color", Color(1, 0.9, 0.65))
+	npc_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UiKit.bold(npc_name, 28)
+	UiKit.ink(npc_name, UiKit.GOLD)
 	npc_plate.add_child(npc_name)
 	add_child(npc_plate)
-	var panel := PanelContainer.new()
-	facility_panel = panel
-	panel.position = Vector2(16, 16)
-	panel.custom_minimum_size = Vector2(390, 688)
-	panel.size = Vector2(390, 688)  # [H10] 위 화면(720) 안에 고정 — 아래 대시보드 침범 금지
-	panel.clip_contents = true
-	var lattice: StyleBox = Assets.frame_style("lattice_panel", 34, 22, 28)  # 목록은 가벼운 한옥 창살
-	if lattice == null:
-		lattice = Assets.panel_style("modal", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18))
-	panel.add_theme_stylebox_override("panel", lattice)
-	add_child(panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	panel.add_child(v)
-	title = Label.new()
-	if Assets.font_bold:
-		title.add_theme_font_override("font", Assets.font_bold)
-	title.add_theme_font_size_override("font_size", 32)
-	title.add_theme_color_override("font_color", Assets.INDIGO)
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title.custom_minimum_size = Vector2(340, 0)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(title)
-	sub = Label.new()
-	sub.add_theme_font_size_override("font_size", 20)
-	sub.add_theme_color_override("font_color", Color(0.35, 0.24, 0.12))
-	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	sub.custom_minimum_size = Vector2(340, 0)
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(sub)
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(340, 440)
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	v.add_child(scroll)
-	list = VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 6)
-	scroll.add_child(list)
-	_build_side()
-	scenery_toggle = Button.new()
-	scenery_toggle.position = Vector2(1280, 18)
-	scenery_toggle.custom_minimum_size = Vector2(214, 58)
-	scenery_toggle.theme_type_variation = "TileButton"
-	scenery_toggle.icon = Assets.fac_icon("scenic")
-	scenery_toggle.expand_icon = true
-	scenery_toggle.add_theme_constant_override("icon_max_width", 38)
-	scenery_toggle.pressed.connect(func(): _set_scenery(facility_panel.visible))
-	add_child(scenery_toggle)
-	_set_scenery(false)
-	_arrival = Label.new()
-	_arrival.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_arrival.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_arrival.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_arrival.size = Vector2(580, 96)
-	_arrival.clip_text = true
-	_arrival.add_theme_font_size_override("font_size", 38)
-	if Assets.font_bold:
-		_arrival.add_theme_font_override("font", Assets.font_bold)
-	_arrival.add_theme_color_override("font_color", Assets.INDIGO)
-	var frame := Assets.frame_style("scroll_btn", 24, 20, 10)
-	if frame:
-		_arrival.add_theme_stylebox_override("normal", frame)
-	_arrival.hide()
-	add_child(_arrival)
+	people = _layer()
+	list = _layer()
+	side_list = _layer()
+	_build_cloth()
+	_build_tabs()
+	scenery_toggle = UiKit.medal("풍경 보기", Assets.fac_icon("scenic"), 88, 21)
+	scenery_toggle.position = Vector2(1786, 18)
+	scenery_toggle.size = Vector2(124, 136)
+	scenery_toggle.pressed.connect(func(): _set_scenery(not _view_only))
+	add_child(scenery_toggle)  # 늘 맨 마지막 자식(위쪽에 있어 아래 띠를 덮지 않는다)
 	GameState.stats_changed.connect(func(): if visible: _refresh_text())
 	hide()
 
 
-func _set_scenery(view_only: bool) -> void:
-	if view_only:
-		_arrival.hide()
-	facility_panel.visible = not view_only
-	side_panel.visible = not view_only and cur_fac == "" and cur_lm == ""
-	scenery_toggle.text = "시설 보기" if view_only else "풍경 보기"
+func _layer() -> Control:
+	var c := Control.new()
+	c.size = size
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(c)
+	return c
 
 
-## 실제로 고을에 들어올 때만 지명 족자를 잠깐 펼친다.
-func _announce_arrival() -> void:
-	if main.title_active or main.dlg or main.tut_panel.visible or main.menu.visible:
+## 고을 이름을 얹은 쪽빛 천
+func _build_cloth() -> void:
+	cloth = Panel.new()
+	cloth.position = Vector2(-24, 16)
+	cloth.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cloth.add_theme_stylebox_override("panel", UiKit.cloth_title())
+	add_child(cloth)
+	title = Label.new()
+	title.position = Vector2(64, 0)
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title.add_theme_font_override("font", UiKit.brush())
+	title.add_theme_color_override("font_color", UiKit.CREAM)
+	title.add_theme_color_override("font_shadow_color", UiKit.SHADE)
+	title.add_theme_constant_override("shadow_offset_y", 3)
+	cloth.add_child(title)
+	sub = Label.new()
+	sub.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	sub.add_theme_font_size_override("font_size", 25)
+	sub.add_theme_color_override("font_color", Color("e9f1ee"))
+	cloth.add_child(sub)
+
+
+## 구역 줄(위 가운데)과 양옆 화살표. 구역이 하나뿐인 고을에서는 숨는다
+func _build_tabs() -> void:
+	tabs = PanelContainer.new()
+	tabs.position = Vector2(700, 24)
+	tabs.add_theme_stylebox_override("panel", UiKit.plate())
+	add_child(tabs)
+	tab_row = HBoxContainer.new()
+	tab_row.add_theme_constant_override("separation", 2)
+	tabs.add_child(tab_row)
+	for d in [-1, 1]:
+		var b := Button.new()
+		b.focus_mode = Control.FOCUS_NONE
+		for st in [["normal", 0.86], ["hover", 1.0], ["pressed", 1.0]]:
+			var sb := UiKit.plate(st[1])
+			sb.content_margin_left = 22
+			sb.content_margin_right = 22
+			b.add_theme_stylebox_override(st[0], sb)
+		UiKit.bold(b, 26)
+		UiKit.ink(b, UiKit.CREAM)
+		b.pressed.connect(func(): go_district(district + d))
+		add_child(b)
+		arrows.append(b)
+
+
+func go_district(i: int) -> void:
+	var n := CityScenes.districts(GameState.current_node).size()
+	if i < 0 or i >= n or i == district:
 		return
-	if _arrival_tween:
-		_arrival_tween.kill()
-	_arrival.text = title.text
-	_arrival.position = Vector2(670, 4)
-	_arrival.modulate.a = 0.0
-	_arrival.show()
-	_arrival_tween = create_tween()
-	_arrival_tween.tween_property(_arrival, "position:y", 30.0, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_arrival_tween.parallel().tween_property(_arrival, "modulate:a", 1.0, 0.28)
-	_arrival_tween.tween_interval(1.45)
-	_arrival_tween.tween_property(_arrival, "modulate:a", 0.0, 0.4)
-	_arrival_tween.tween_callback(_arrival.hide)
+	district = i
+	AudioManager.play_sfx("ui_click")
+	bg.modulate.a = 0.35
+	create_tween().tween_property(bg, "modulate:a", 1.0, 0.25)
+	refresh()
 
 
-## 오른쪽 "명소와 이야기" 창 (시설 사람이 서는 자리라 거점 전경에서만 보인다)
-func _build_side() -> void:
-	side_panel = PanelContainer.new()
-	side_panel.position = Vector2(1514, 16)
-	side_panel.custom_minimum_size = Vector2(390, 688)
-	side_panel.size = Vector2(390, 688)
-	side_panel.clip_contents = true
-	var lattice: StyleBox = Assets.frame_style("lattice_panel", 34, 22, 28)
-	if lattice:
-		side_panel.add_theme_stylebox_override("panel", lattice)
-	add_child(side_panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	side_panel.add_child(v)
-	v.add_child(_header("명소와 이야기"))
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(340, 560)
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	v.add_child(scroll)
-	side_list = VBoxContainer.new()
-	side_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	side_list.add_theme_constant_override("separation", 6)
-	scroll.add_child(side_list)
+func _refresh_tabs(ds: Array) -> void:
+	for c in tab_row.get_children():
+		tab_row.remove_child(c)
+		c.queue_free()
+	if ds.size() < 2:
+		return
+	var calls := {}  # 이야기를 들려줄 사람이 있는 구역
+	for a in EventSystem.actionable_here():
+		var f := FacilityMenu.story_fac(a)
+		if f != "":
+			calls[CityScenes.district_of(GameState.current_node, f)] = true
+	for i in ds.size():
+		if i > 0:
+			var dot := Label.new()
+			dot.text = "◆"
+			dot.add_theme_font_size_override("font_size", 16)
+			dot.add_theme_color_override("font_color", UiKit.LINE)
+			tab_row.add_child(dot)
+		var b := Button.new()
+		b.text = String(ds[i]["name"])
+		b.focus_mode = Control.FOCUS_NONE
+		for st in ["normal", "hover", "pressed"]:
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Color(1, 1, 1, 0.1 if st != "normal" else 0.0)
+			sb.border_color = Color("ffd98a")
+			sb.border_width_bottom = 4 if i == district else 0
+			sb.content_margin_left = 16
+			sb.content_margin_right = 16
+			sb.content_margin_top = 5
+			sb.content_margin_bottom = 7
+			b.add_theme_stylebox_override(st, sb)
+		UiKit.bold(b, 25)
+		UiKit.ink(b, Color("ffe08a") if i == district else Color("dbe8e8"))
+		b.pressed.connect(go_district.bind(i))
+		if calls.has(i) and i != district:
+			var m := UiKit.badge("!")
+			_tag(b, m, Vector2(-22, -14))
+			b.tooltip_text = "이야기를 들려줄 사람이 있습니다"
+		tab_row.add_child(b)
+	for k in 2:
+		var j := district + (k * 2 - 1)
+		if j >= 0 and j < ds.size():
+			arrows[k].text = ("◀ %s" if k == 0 else "%s ▶") % ds[j]["name"]
+			arrows[k].reset_size()
+			arrows[k].size.y = 72
+			arrows[k].position = Vector2(-12.0 if k == 0 else 1932.0 - arrows[k].size.x, 560)
 
 
-func _header(text: String) -> Label:
-	var l := Label.new()
-	l.text = text
-	if Assets.font_bold:
-		l.add_theme_font_override("font", Assets.font_bold)
-	l.add_theme_font_size_override("font_size", 28)
-	l.add_theme_color_override("font_color", Assets.INDIGO)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.custom_minimum_size = Vector2(326, 0)
-	return l
+func _set_scenery(view_only: bool) -> void:
+	_view_only = view_only
+	scenery_toggle.text = "단추 보기" if view_only else "풍경 보기"
+	_layout_key = ""
+	_sync_layout()
+
+
+## 고을에 들어올 때 이름을 적은 천이 왼쪽에서 펼쳐진다
+func _announce_arrival() -> void:
+	if main.title_active or main.dlg:
+		return
+	if _cloth_tween:
+		_cloth_tween.kill()
+	cloth.position.x = -cloth.size.x
+	_cloth_tween = create_tween()
+	_cloth_tween.tween_property(cloth, "position:x", -24.0, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 ## 거점에 있고(성 안) 행군·전투·들판이 아닐 때만 보인다
 func _process(_d: float) -> void:
-	if main != null and visible:  # 넓은 창이 열리면 오른쪽 명소 창이 반쯤 비치지 않게 숨긴다
-		var wide := false
-		for m in [main.grid_modal, main.ledger_modal, main.codex_quest_modal, main.journal_modal, main.board_modal, main.discovery_modal, main.expedition_modal, main.barracks_modal]:
-			wide = wide or (m != null and m.visible)
-		# 시설·명소를 고르면 오른쪽 창을 접어 그 곳 사람(NPC)이 오른쪽 3분의 1에 또렷이 서게 한다. 모달을 닫으면 다시 나온다
-		var overview := not wide and cur_fac == "" and cur_lm == ""
-		side_panel.visible = overview and facility_panel.visible
-		scenery_toggle.visible = overview and not main.menu.visible and not (main.tut_panel and main.tut_panel.visible)
-		if not scenery_toggle.visible or main.dlg:
-			_arrival.hide()
-		if not scenery_toggle.visible and not facility_panel.visible:
-			_set_scenery(false)
-			side_panel.visible = overview
+	if main != null and visible:
+		_sync_layout()
 	var want: bool = GameState.inside_node and not GameState.in_field() and main != null and not main.in_battle \
 		and not (main.traveler != null and main.traveler.moving)
 	# [H10] 역참 쾌속 이동·불러오기로 거점이 바뀌어도 바로 갱신
@@ -258,6 +257,8 @@ func _process(_d: float) -> void:
 		elif was and not want and not main.title_active and not main.in_battle:  # 거점에서 길로: 어두운 막이 걷힌다
 			_veil_fade()
 		if want:
+			if _last_node != GameState.current_node:
+				district = 0
 			cur_fac = ""
 			cur_lm = ""
 			refresh()
@@ -286,9 +287,10 @@ func _veil_fade() -> void:
 	tw.tween_property(v, "modulate:a", 0.0, 0.5)
 	tw.tween_callback(v.queue_free)
 
-
 func open_city() -> void:
 	var entering := not _want or _last_node != GameState.current_node
+	if entering:
+		district = 0
 	_last_node = GameState.current_node
 	cur_fac = ""
 	cur_lm = ""
@@ -315,8 +317,11 @@ func select_landmark(lm: Dictionary) -> void:
 
 
 func refresh() -> void:
-	_set_scenery(false)
+	_view_only = false
+	scenery_toggle.text = "풍경 보기"
 	var nid := GameState.current_node
+	var ds := CityScenes.districts(nid)
+	district = clampi(district, 0, maxi(0, ds.size() - 1))
 	LandmarkSystem.check_auto_unlocks_here()
 	var t: Texture2D = null
 	var who := ""
@@ -335,18 +340,20 @@ func refresh() -> void:
 			var hs := String({"cls_merchant": "merchant", "cls_eosa": "eosa", "cls_dosa": "dosa"}.get(GameState.class_id, "merchant"))
 			t = Assets.tex(OutpostSystem.building_image(OutpostSystem.building_stage()))
 			who = String({"merchant": "npc_guide", "eosa": "npc_manbok", "dosa": "npc_soli"}[hs])
+	if t == null and not ds.is_empty():
+		t = Assets.tex(String(ds[district].get("bg", "")))
 	if t == null:
 		t = DialogueSystem.background(nid)
 	bg.texture = t
+	# 16:9 그림은 위에서부터 그대로(아래쪽은 띠 뒤로 들어간다), 납작한 옛 그림은 보이는 자리에 맞춰 채운다
+	bg.size = Vector2(1920, 1080 if t == null or t.get_width() < t.get_height() * 2 else 908)
 	npc.texture = Assets.portrait(who) if who != "" else null
 	npc_plate.visible = npc.texture != null
 	npc_name.text = plate_label
-	_refresh_text()
-	for box in [list, side_list]:
+	for box in [list, side_list, people]:
 		for c in box.get_children():
 			box.remove_child(c)
 			c.queue_free()
-	side_panel.visible = cur_fac == "" and cur_lm == ""
 	story_sig = StoryFlow.signature()
 	for a_v in StoryFlow.here():
 		_story_btn(a_v)
@@ -357,38 +364,181 @@ func refresh() -> void:
 		var lid := String(lm.get("id", ""))
 		var visited := GameState.is_landmark_visited(lid)
 		var arch := String(lm.get("archetype", "monument"))
-		var prefix := "★ " if not visited else ("✦ " if arch != "monument" else "🏛 ")
-		var lb := _btn(prefix + String(lm.get("name", lid)), func(): _open_or_close(cur_lm == lid, func(): main._open_landmark(lid)), Assets.fac_icon(String(LM_ICON.get(arch, ""))), side_list)
-		if lid == cur_lm:
-			lb.modulate = Color(1.25, 1.1, 0.7)
-		elif not visited:
-			lb.modulate = Color(1.25, 1.12, 0.72)
-		elif arch != "monument":
-			lb.modulate = Color(1.08, 1.14, 1.25)
-	for lm_all in DataDB.landmarks_at(nid):  # 아직 모르는 명소는 ？ 로 자리만
+		var lb := _btn(String(lm.get("name", lid)), func(): _open_or_close(cur_lm == lid, func(): main._open_landmark(lid)), Assets.fac_icon(String(LM_ICON.get(arch, ""))), side_list, lid)
+		if arch == "monument":
+			_tag(lb, UiKit.seal("유\n산"), Vector2(-14, -16))
+		if not visited:
+			lb.tooltip_text += "\n아직 가 보지 않은 곳"
+		UiKit.glow(lb, lid == cur_lm)
+	var unknown := 0
+	for lm_all in DataDB.landmarks_at(nid):  # 아직 모르는 곳은 이름 없이 "?" 로 자리만
 		if not LandmarkSystem.is_unlocked(lm_all):
-			var q := _btn("아직 모르는 곳", func(): pass, Assets.act_icon("unknown"), side_list)
-			q.disabled = true
-			q.tooltip_text = "소문을 듣거나 답사를 하면 여기에 나타납니다"
-	var cnt: int = Array(HeritageSystem.status_at(GameState.current_node)["open"]).size() + SideSystems.hwacheop_available().size()
-	var nb := _btn("답사록 · 화첩" +(" (%d)" % cnt if cnt > 0 else ""), func(): _open_or_close(_node_list_open(), func(): main._open_node_list()), Assets.ui_icon("codex"), side_list)
+			_unknown_btn(CityScenes.district_of(nid, String(lm_all.get("id", ""))))
+			unknown += 1
+	var her: Dictionary = HeritageSystem.status_at(nid)
+	if unknown == 0 and int(her["hidden"]) > 0:
+		_unknown_btn(0)
+	var cnt: int = Array(her["open"]).size() + SideSystems.hwacheop_available().size()
+	var nb := _medal_btn("답사록 · 화첩", "codex", 1480, func(): _open_or_close(_node_list_open(), func(): main._open_node_list()))
 	nb.set_meta("is_open", _node_list_open)
-	_btn("답사 도록 (그림 모음)", func(): main._open_codex("답사록·화첩"), Assets.ui_icon("codex"), side_list)
-	var others := []
+	if cnt > 0:
+		_tag(nb, UiKit.badge(str(cnt)), Vector2(-50, 0))
+	_medal_btn("도록", "map", 1640, func(): main._open_codex("답사록·화첩")).tooltip_text = "답사 도록 — 모은 그림을 봅니다"
 	for f in FacilitySystem.facilities_here():
-		if String(f) == "luxury" and GameState.current_node == ShopSupply.HANYANG:
-			continue  # 한양의 고급상점은 오른쪽 명소 [운종가 육의전]에서 연다
-		if String(f) in MAIN_FACS:
-			_fac_btn(String(f), list)
-		else:
-			others.append(String(f))
-	if not others.is_empty():
-		side_list.add_child(_header("가끔 가는 곳"))
-		for fid in others:
-			_fac_btn(fid, side_list)
-	_btn("성 밖으로 나가기", _leave, Assets.fac_icon("gate"))
-	_fit_list(list, 430.0)
-	_fit_list(side_list, 520.0)
+		if String(f) == "luxury" and nid == ShopSupply.HANYANG:
+			continue  # 한양의 고급상점은 명소 [운종가 육의전]에서 연다
+		_fac_btn(String(f), list if String(f) in MAIN_FACS or ds.size() > 0 else side_list)
+	_btn("성 밖으로 나가기", _leave, Assets.fac_icon("gate"), list, "gate")
+	_people(nid)
+	_refresh_tabs(ds)
+	_refresh_text()
+	_layout_key = ""
+	_sync_layout()
+
+
+## 창이 떠 있는지에 따라 단추 자리를 바꾼다(바뀔 때만)
+func _sync_layout() -> void:
+	var wide := MainMenuModal.wide_open(main) if main != null else false
+	var open: bool = main != null and (wide or main.menu.visible)
+	var inside := cur_fac != "" or cur_lm != ""
+	var key := "%s|%s|%s|%d|%s" % [open, wide, inside, district, _view_only]
+	if key == _layout_key:
+		return
+	_layout_key = key
+	var ds := CityScenes.districts(GameState.current_node)
+	var overview := not open and not inside
+	var free := not _view_only
+	list.visible = free
+	side_list.visible = free and not inside and not open
+	people.visible = free and overview
+	cloth.visible = free
+	tabs.visible = free and overview and ds.size() > 1
+	for k in 2:
+		var j := district + (k * 2 - 1)
+		arrows[k].visible = tabs.visible and j >= 0 and j < ds.size()
+	scenery_toggle.visible = overview
+	_fit_cloth(not overview)
+	if overview and not ds.is_empty():
+		_place_scene(ds)
+	else:
+		_place_columns(ds)
+
+
+## 건물 자리에 놓는다. 다른 구역 것은 숨기고, 자리표에 없는 것은 오른쪽 줄로
+func _place_scene(ds: Array) -> void:
+	var nid := GameState.current_node
+	var at: Dictionary = ds[district]["at"]
+	var hid: Array = ds[district].get("hid", [])
+	var loose := []
+	for box in [side_list, list]:
+		for b in box.get_children():
+			if b.has_meta("medal"):
+				continue
+			var key := String(b.get_meta("key", ""))
+			if key == "?":
+				b.visible = int(b.get_meta("d")) == district and not hid.is_empty()
+				if b.visible:
+					b.position = Vector2(hid[0][0], hid[0][1])
+				continue
+			b.visible = key == "gate" or key == "story" or CityScenes.district_of(nid, key) == district
+			if not b.visible:
+				continue
+			b.clip_text = false
+			b.custom_minimum_size = Vector2(0, 64)
+			b.add_theme_font_size_override("font_size", 28)
+			b.reset_size()
+			if at.has(key):
+				b.position = Vector2(minf(at[key][0], 1896.0 - b.size.x), at[key][1])
+			elif key == "gate":
+				b.position = Vector2(1896.0 - b.size.x, 770)
+			else:
+				loose.append(b)
+	var y := 172.0
+	for b in loose:
+		b.position = Vector2(1896.0 - b.size.x, y)
+		y += 76.0
+
+
+## 왼쪽 시설 줄 · 오른쪽 명소·이야기 줄
+func _place_columns(ds: Array) -> void:
+	for box in [list, side_list]:
+		var rows: Array = box.get_children().filter(func(b): return not b.has_meta("medal"))
+		var n := 0
+		for b in rows:
+			var key := String(b.get_meta("key", ""))
+			b.visible = ds.size() < 2 or key in ["gate", "story"] or (int(b.get_meta("d")) if key == "?" else CityScenes.district_of(GameState.current_node, key)) == district
+			n += int(b.visible)
+		var step := minf(76.0, 676.0 / maxf(1.0, n))
+		var y := 168.0
+		for b in rows:
+			if not b.visible:
+				continue
+			var w := 380.0
+			if b.get_meta("key", "") == "?":
+				b.position = Vector2(1810 if box == side_list else 24, y)
+			else:
+				b.clip_text = true
+				b.custom_minimum_size = Vector2(0, 0)
+				b.add_theme_font_size_override("font_size", UiKit.fit(Assets.font_bold, b.text, 27 if step > 60.0 else 23, w - 116.0))
+				b.size = Vector2(w, minf(64.0, step - 6.0))
+				b.position = Vector2(20.0 if box == list else 1896.0 - w, y)
+			y += step
+
+
+## 이야기를 가진 사람(붉은 "!")과 오늘 만날 수 있는 사람들("…")을 고을 그림에 세운다. 누르면 바로 말을 건다
+func _people(nid: String) -> void:
+	var ds := CityScenes.districts(nid)
+	if ds.is_empty():
+		return
+	var spots: Array = ds[district].get("npc", []).duplicate()
+	var seen := {}  # 같은 얼굴을 두 번 세우지 않는다
+	for a in EventSystem.actionable_here():
+		var fac := FacilityMenu.story_fac(a)
+		if fac == "" or CityScenes.district_of(nid, fac) != district or spots.is_empty():
+			continue
+		var eid := String(a["eid"])
+		var why := String(a["block"])
+		var who := String(a.get("stage", {}).get("who", "")).get_slice("@", 0).split(":")
+		if who.size() < 3:
+			continue
+		var pid := DialogueSystem.npc_portrait_id(who[1], who[2])
+		if seen.has(pid):
+			continue
+		seen[pid] = true
+		_face(spots.pop_front(), Assets.portrait(pid), who[2], true, why, func():
+			main._close_menu()
+			main._event_stage(eid))
+	for r in TownsfolkSystem.people_here():
+		var role: Dictionary = r
+		if spots.is_empty() or CityScenes.district_of(nid, TownsfolkSystem.fac_of(role)) != district or seen.has(TownsfolkSystem.portrait_id(role)):
+			continue
+		seen[TownsfolkSystem.portrait_id(role)] = true
+		_face(spots.pop_front(), Assets.portrait(TownsfolkSystem.portrait_id(role)), String(role["name"]), false, "", func(): TownsfolkSystem.talk(role))
+
+
+func _face(at: Array, t: Texture2D, who: String, call_you: bool, why: String, cb: Callable) -> void:
+	var b := Button.new()
+	b.flat = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.position = Vector2(at[0], at[1])
+	b.size = Vector2(82, 82)
+	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	b.tooltip_text = "%s — 말을 겁니다" % who if why == "" else "%s\n%s" % [who, why]
+	b.disabled = why != ""
+	b.draw.connect(func():
+		var hot := b.is_hovered() and not b.disabled
+		b.draw_circle(Vector2(41, 45), 41, Color(0, 0, 0, 0.3))
+		b.draw_circle(Vector2(41, 41), 41, Color("ffe08a") if hot else Color("e2bf6d"))
+		UiKit.draw_face(b, Vector2(41, 41), 37.0, t))
+	b.pressed.connect(cb)
+	var m := UiKit.badge("!" if call_you else "…")
+	if not call_you:
+		m.add_theme_stylebox_override("normal", UiKit.box(Color("fff8e4"), Color("7a5a2a"), 2, 16, 7, 0))
+		m.add_theme_color_override("font_color", Color("4a3315"))
+	m.position = Vector2(56, -14)
+	b.add_child(m)
+	people.add_child(b)
 
 
 ## 이어 갈 이야기: 목록을 거치지 않고 누르면 바로 대화가 시작된다
@@ -397,10 +547,12 @@ func _story_btn(a: Dictionary) -> void:
 	var why := StoryFlow.blocked_why(a)
 	var b := _btn(StoryFlow.label(a) if why == "" else why, func():
 		main._close_menu()
-		main._event_stage(eid), StoryFlow.icon(a), side_list)
+		main._event_stage(eid), StoryFlow.icon(a), side_list, "story")
 	b.disabled = why != ""
 	b.tooltip_text = String(EventSystem.definition(eid).get("name", "")) + ("" if why == "" else "\n" + why)
-	b.add_theme_stylebox_override("normal", _row_style(Color("ffdf94"), Color("b8431a")))
+	if why == "":
+		UiKit.glow(b, true)
+		_tag(b, UiKit.badge("!"), Vector2(-16, -14))
 
 
 ## 알고 있지만 아직 살피지 않은 유산은 두 곳까지 이름으로 바로 보인다(나머지는 [답사록 · 화첩]). 같은 이름의 명소가 있으면 그쪽에 맡긴다
@@ -414,26 +566,48 @@ func _heritage_btns(lms: Array) -> void:
 		if n >= 2 or HeritageSystem.lore_lock(hid) != "" or lms.any(func(lm): return hid in lm.get("heritage_ids", []) or String(lm.get("name", "")) in nm or nm in String(lm.get("name", ""))):
 			continue
 		n += 1
-		_btn("%s 살피기" % nm, func():
+		var b := _btn("%s 살피기" % nm, func():
 			main._close_menu()
-			main._heritage_node(hid), Assets.fac_icon("pagoda"), side_list)
+			main._heritage_node(hid), Assets.fac_icon("pagoda"), side_list, hid)
+		_tag(b, UiKit.seal("유\n산"), Vector2(-14, -16))
 
 
-## 스크롤 없이 한 화면에 들어가도록 버튼 수에 맞춰 높이·글자를 줄인다
-func _fit_list(box: VBoxContainer, avail: float) -> void:
-	var btns: Array = box.get_children().filter(func(c): return c is Button)
-	var heads: Array = box.get_children().filter(func(c): return c is Label)
-	var n := btns.size()
-	if n == 0:
-		return
-	var sep := 4.0
-	var h := clampf((avail - heads.size() * 34.0 - n * sep) / float(n), 30.0, 58.0)
-	var fs := 23 if h >= 44.0 else (21 if h >= 38.0 else 18)
-	box.add_theme_constant_override("separation", int(sep))
-	for b in btns:
-		(b as Button).custom_minimum_size = Vector2(326, h)
-		(b as Button).add_theme_font_size_override("font_size", fs)
-		(b as Button).add_theme_constant_override("icon_max_width", int(minf(42.0, h - 8.0)))
+## 이름을 모르는 곳: 빛나는 붉은 "?"
+func _unknown_btn(d: int) -> void:
+	for b in side_list.get_children():
+		if b.get_meta("key", "") == "?" and int(b.get_meta("d")) == d:
+			return  # 한 구역에 하나만
+	var b := Button.new()
+	b.text = "?"
+	b.focus_mode = Control.FOCUS_NONE
+	UiKit.bold(b, 40)
+	UiKit.ink(b, Color("fff7dc"))
+	for st in ["normal", "hover", "pressed"]:
+		var f := UiKit.box(Color("8c2413") if st == "normal" else Color("b5371f"), Color("ffe08a"), 3, 32, 0, 0)
+		f.shadow_color = Color(1.0, 0.88, 0.54, 0.65)
+		f.shadow_size = 16
+		b.add_theme_stylebox_override(st, f)
+	b.size = Vector2(62, 62)
+	b.set_meta("key", "?")
+	b.set_meta("d", d)
+	b.tooltip_text = "아직 모르는 곳"
+	b.pressed.connect(func(): main.toast_overlay.show_toast("아직 드러나지 않은 곳입니다. 주막에서 소문을 듣거나 사람들과 이야기해 보세요.", "info"))
+	side_list.add_child(b)
+
+
+func _medal_btn(text: String, icon: String, x: float, cb: Callable) -> Button:
+	var b := UiKit.medal(text, Assets.ui_icon(icon), 88, 21)
+	b.position = Vector2(x, 18)
+	b.size = Vector2(150, 136)
+	b.set_meta("medal", true)
+	b.pressed.connect(cb)
+	side_list.add_child(b)
+	return b
+
+
+## 단추 오른쪽 위에 붙이는 작은 표시(낙관·동그라미)
+func _tag(b: Control, m: Control, off: Vector2) -> void:
+	UiKit.tag(b, m, off)
 
 
 ## 이 목록 단추의 창이 이미 떠 있는가(안내 화살표가 이미 누른 단추를 다시 가리키지 않게 한다)
@@ -459,54 +633,41 @@ func _fac_btn(fid: String, parent: Control) -> void:
 	var ikey := String(FAC_ICON.get(fid, ""))
 	if fid == "ferry" and String(DataDB.get_row(GameState.current_node).get("type", "")) == "city":
 		ikey = "harbor"  # 대도시 나루는 큰 항구 그림
-	var b := _btn(FacilitySystem.name_of(fid), func(): _open_or_close(cur_fac == fid, func(): main._open_facility(fid)), Assets.fac_icon(ikey), parent)
+	var b := _btn(FacilitySystem.name_of(fid), func(): _open_or_close(cur_fac == fid, func(): main._open_facility(fid)), Assets.fac_icon(ikey), parent, fid)
 	b.set_meta("is_open", func(): return cur_fac == fid)
 	b.tooltip_text = String(FacilitySystem.DESC.get(fid, b.text))
-	if fid == cur_fac:
-		b.modulate = Color(1.25, 1.1, 0.7)
+	UiKit.glow(b, fid == cur_fac)
 
 
 func _refresh_text() -> void:
 	var n := DataDB.get_row(GameState.current_node)
 	title.text = String(n.get("name", ""))
-	sub.text = "%s · %s · %s" % [String(n.get("type_label", "")), GameState.clock_text(), GameState.solar_term()]
+	sub.text = "%s\n%s · %s" % [String(n.get("type_label", "")), GameState.clock_text(), GameState.solar_term()]
+	_fit_cloth(sub.visible == false)
 
 
-func _row_style(bg_c: Color, border: Color) -> StyleBoxFlat:
-	var f := StyleBoxFlat.new()
-	f.bg_color = bg_c
-	f.border_color = border
-	f.set_border_width_all(2)
-	f.border_width_bottom = 4
-	f.set_corner_radius_all(12)
-	f.content_margin_left = 10
-	f.content_margin_right = 8
-	f.content_margin_top = 3
-	f.content_margin_bottom = 5
-	return f
+## 천의 크기를 이름 길이에 맞춘다. 창이 열려 있으면 왼쪽 줄 폭(400) 안으로 줄이고 이름만 남긴다
+func _fit_cloth(small: bool) -> void:
+	var f := UiKit.brush()
+	var fs := UiKit.fit(f, title.text, 104, 250.0 if small else 330.0)
+	title.add_theme_font_size_override("font_size", fs)
+	var tw := f.get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	title.size = Vector2(tw + 8, 136)
+	sub.visible = not small
+	sub.position = Vector2(64 + tw + 26, 0)
+	sub.reset_size()
+	sub.size.y = 136
+	cloth.size = Vector2(64 + tw + 116 if small else sub.position.x + sub.size.x + 116, 136)
+	tabs.reset_size()
+	tabs.position.x = clampf(cloth.position.x + cloth.size.x + 14.0, 600.0, maxf(600.0, 1500.0 - tabs.size.x))
 
 
-func _btn(text: String, cb: Callable, icon: Texture2D = null, parent: Control = null) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.custom_minimum_size = Vector2(326, 58)
-	b.clip_text = true
-	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	if Assets.font_ui:
-		b.add_theme_font_override("font", Assets.font_ui)
-	b.add_theme_stylebox_override("normal", _row_style(Color("fffaee"), Color("e0a355")))
-	b.add_theme_stylebox_override("hover", _row_style(Color("ffe7b0"), Color("c9781f")))
-	b.add_theme_stylebox_override("pressed", _row_style(Color("f6d28a"), Color("a85f14")))
-	if icon:
-		b.icon = icon
-		b.expand_icon = true
-		b.add_theme_constant_override("icon_max_width", 42)
-		b.add_theme_constant_override("h_separation", 6)
-	b.add_theme_font_size_override("font_size", 22)
-	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+func _btn(text: String, cb: Callable, icon: Texture2D, parent: Control, key: String) -> Button:
+	var b := UiKit.label(text, icon)
 	b.tooltip_text = text
+	b.set_meta("key", key)
 	b.pressed.connect(cb)
-	(parent if parent else list).add_child(b)
+	parent.add_child(b)
 	return b
 
 

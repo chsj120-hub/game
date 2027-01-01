@@ -25,7 +25,7 @@ func _ready() -> void:
 	var panel := PanelContainer.new()
 	panel.position = Vector2(416, 20)
 	panel.size = Vector2(1496, 684)
-	panel.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
+	panel.add_theme_stylebox_override("panel", Assets.panel_style("window",Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
 	add_child(panel)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
@@ -44,8 +44,8 @@ func _ready() -> void:
 	tl.text = "동료 — 함께 걷는 사람들" if mode == "info" else "객주 막사 — 동행 편성 · 파견"
 	Assets.title(tl, 32)
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tl.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 	head.add_child(tl)
+	UiKit.window_head(head, tl)
 	if mode == "info":
 		barracks_btn = Button.new()
 		barracks_btn.text = "막사 열기"
@@ -249,7 +249,7 @@ func _open_skill_picker(cid: String) -> void:
 		var sid := String(raw_sid)
 		var sk := DataDB.skill(sid)
 		var b := Button.new()
-		b.text = "%s%s [%dAP] — %s" % ["✔ " if sid == cur else "", String(sk.get("name", sid)), int(sk.get("ap_cost", 1)), String(sk.get("desc", ""))]
+		b.text = "%s%s — %s" % ["✔ " if sid == cur else "", String(sk.get("name", sid)), String(sk.get("desc", ""))]
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.custom_minimum_size = Vector2(760, 44)
 		b.pressed.connect(func():

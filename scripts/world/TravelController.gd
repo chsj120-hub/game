@@ -1,7 +1,7 @@
 class_name TravelController
 extends Node
 ## 실시간 행군: 경로(legs)를 최종 속도(px/s)로 이동, 10리(200px)마다 생존 틱·조우 판정,
-## 거점 노드 5px 이내 도달 시 정지 → [거점 진입]/[외곽 통과] 분기. Space 긴급 정지(Main 에서 호출).
+## 목적지에 닿으면 바로 들어가고, 지나는 거점은 길 위의 [들르기]를 눌러 둔 때만 멈춘다. Space 긴급 정지(Main 에서 호출).
 ## 마스크맵(res://assets/maps/masks/map_nn_mask.png)이 있으면 픽셀 샘플링으로 지형·위험도 판정, 없으면 간선 속성 사용.
 
 signal arrived(node_id: String, is_final: bool)
@@ -63,6 +63,8 @@ func px_per_li() -> float:
 
 
 func start(path: Array) -> void:
+	visit = ""
+	talk_pause = false
 	free_mode = false
 	legs = path
 	leg_i = 0
@@ -100,13 +102,14 @@ func resume() -> void:
 		if free_i < free_pts.size():
 			moving = true
 		return
-	if leg_i < legs.size():
-		moving = true
+	continue_march()
 
 
 ## 가던 길을 버린다(다른 수단으로 옮겨 갔거나 쓰러져 실려 갔을 때)
 func drop_route() -> void:
 	moving = false
+	visit = ""
+	talk_pause = false
 	free_mode = false
 	free_pts = PackedVector2Array()
 	legs = []
@@ -271,16 +274,43 @@ func _reach_node(node_id: String) -> void:
 	var final := leg_i >= legs.size()
 	var t := String(DataDB.get_row(node_id).get("type", ""))
 	TravelSystem.arrive(node_id, false)
-	if final or t in SETTLEMENT_TYPES:
+	if final or node_id == visit:
 		moving = false
+		visit = ""
 		arrived.emit(node_id, final)
 		return
+	if t in SETTLEMENT_TYPES:
+		GameState.note("%s 앞을 지나갑니다." % DataDB.display_name(node_id))
+		if not GameState.dialogue_queue.is_empty():  # 이 고을에서 생긴 대화를 마친 뒤 가던 길을 잇는다(Main 이 부른다)
+			moving = false
+			talk_pause = true
+			stopped.emit("talk")
+			return
 	_begin_leg()
+
+
+var visit := ""          ## 길 위의 [들르기]로 고른, 지나는 길의 거점
+var talk_pause := false  ## 지나는 거점에서 대화 때문에 멈춘 상태
+
+
+## 목적지 전에 지나게 될 다음 거점 {id, li}. 없으면 {}
+func next_stop() -> Dictionary:
+	if free_mode or not moving:
+		return {}
+	var li := -leg_px / px_per_li()
+	for i in range(leg_i, legs.size() - 1):
+		var to := String(legs[i]["to"])
+		li += float(legs[i].get("li", 0.0))
+		if String(legs[i]["kind"]) != "ferry" and String(DataDB.get_row(to).get("type", "")) in SETTLEMENT_TYPES:
+			return {"id": to, "li": maxf(li, 0.0)}
+	return {}
 
 
 # ------------------------------------------------------------ 자유 이동
 ## pts: 지도 좌표 경로(FreePath.find), dest_node: 도착점이 거점이면 그 id("" = 들판)
 func start_free(pts: PackedVector2Array, dest_node: String = "") -> void:
+	visit = ""
+	talk_pause = false
 	_ferried.clear()
 	_last_land = pts[0] if pts.size() > 0 else pos
 	_tick_from = pts[0] if pts.size() > 0 else Vector2(-1, -1)
@@ -478,8 +508,9 @@ func _rumor() -> void:
 			return
 
 
-## 외곽 통과 선택 시 계속
+## 가던 길을 잇는다. 다음이 뱃길이면 배에 오른다
 func continue_march() -> void:
+	talk_pause = false
 	if leg_i < legs.size():
 		moving = true
 		_begin_leg()

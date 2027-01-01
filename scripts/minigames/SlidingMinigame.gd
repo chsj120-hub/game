@@ -89,7 +89,8 @@ func _gui_input(ev: InputEvent) -> void:
 func _draw_game() -> void:
 	var b := _board()
 	var cell := b.size.x / n
-	draw_rect(b.grow(6), Color(0.35, 0.22, 0.12))
+	draw_rect(b.grow(10), UiKit.LINE)
+	draw_rect(b.grow(7), Color("5a3a22"))
 	for i in n * n:
 		var v: int = tiles[i]
 		if v == 0:
@@ -105,4 +106,4 @@ func _draw_game() -> void:
 			var sx := float((v - 1) % n) / n
 			draw_line(r.position + Vector2(0, r.size.y * (0.3 + sx * 0.4)), r.end - Vector2(0, r.size.y * 0.3), Color(0.15, 0.12, 0.1), 5)
 			draw_string(font, r.position + Vector2(8, 30), str(v), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(0.3, 0.2, 0.1))
-	draw_string(font, Vector2(40, size.y - 30), "이동 %d회" % moves, HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color.WHITE)
+	_draw_note("이동 %d회" % moves)

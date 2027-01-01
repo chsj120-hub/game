@@ -149,11 +149,8 @@ func _ready() -> void:
 	var skip := Button.new()
 	skip.text = "건너뛰기 ▶▶"
 	skip.position = Vector2(W - 250, 24)  # 이름표가 오른쪽에도 오므로 위 구석으로
-	var wood := Assets.frame_style("wood_plate", 24, 28, 12)
-	if wood:
-		skip.add_theme_stylebox_override("normal", wood)
-		skip.add_theme_stylebox_override("hover", wood)
-		skip.add_theme_stylebox_override("pressed", wood)
+	UiKit.skin(skip, "plate", [14, 14, 14, 14], [26, 10, 26, 10])
+	UiKit.ink(skip, UiKit.CREAM, true)
 	skip.pressed.connect(_skip)
 	dim = ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.45)
@@ -363,19 +360,10 @@ func _anim(b: Bust, anim: String) -> void:
 func _set_name(nm: String) -> void:
 	name_lbl.text = nm
 	name_plate.visible = nm != ""
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Assets.INDIGO
-	sb.border_color = Assets.BRASS
-	sb.set_border_width_all(3)
-	sb.set_corner_radius_all(4)
-	sb.shadow_size = 5
-	sb.shadow_offset = Vector2(1, 3)
-	sb.content_margin_left = 40
-	sb.content_margin_right = 40
-	sb.content_margin_top = 8
-	sb.content_margin_bottom = 8
-	name_plate.add_theme_stylebox_override("panel", sb)
-	name_lbl.add_theme_color_override("font_color", Assets.PAPER)
+	# 이름표 = 쪽빛 천 조각
+	if not name_plate.has_theme_stylebox_override("panel"):
+		name_plate.add_theme_stylebox_override("panel", UiKit.patch("plate", [14, 14, 14, 14], [40, 8, 40, 8]))
+		UiKit.ink(name_lbl, UiKit.CREAM, true)
 
 
 ## 이름표는 말하는 사람 쪽(오른쪽에 선 사람이면 오른쪽)에 단다

@@ -71,7 +71,7 @@ func _ready() -> void:
 	var panel := PanelContainer.new()
 	panel.position = Vector2(424, 20)
 	panel.size = Vector2(1476, 684)
-	panel.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
+	panel.add_theme_stylebox_override("panel", Assets.panel_style("window",Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
 	add_child(panel)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
@@ -82,8 +82,8 @@ func _ready() -> void:
 	v.add_child(head)
 	title_lbl = Label.new()
 	Assets.title(title_lbl, 30)
-	title_lbl.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 	head.add_child(title_lbl)
+	UiKit.window_head(head, title_lbl)
 	tab_row = HBoxContainer.new()
 	tab_row.add_theme_constant_override("separation", 6)
 	head.add_child(tab_row)
@@ -393,7 +393,6 @@ func refresh() -> void:
 	grid.columns = 4 if mode == "equip" else (5 if keeper.visible else 8)
 	grid.add_theme_constant_override("h_separation", 4 if mode == "equip" else 6)
 	detail_scroll.get_parent().custom_minimum_size.x = 370 if mode == "equip" else 390
-	title_lbl.add_theme_color_override("font_color", theme_d["color"].darkened(0.15) if not theme_d.is_empty() else Assets.INDIGO)
 	_clear(keeper)
 	if keeper.visible:
 		if not theme_d.is_empty():
@@ -755,12 +754,7 @@ func _btn(text: String, w: int, cb: Callable) -> Button:
 
 
 func _mark(b: Button, on: bool) -> void:
-	b.modulate = Color(1.15, 1.0, 0.68) if on else Color.WHITE
-	for key in ["font_color", "font_focus_color", "font_hover_color"]:
-		if on:
-			b.add_theme_color_override(key, Assets.INDIGO)
-		else:
-			b.remove_theme_color_override(key)
+	UiKit.pick(b, on)
 
 
 func _flat(bg: Color, border: Color, w: int) -> StyleBoxFlat:

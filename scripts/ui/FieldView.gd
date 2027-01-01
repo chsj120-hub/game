@@ -1,6 +1,6 @@
 class_name FieldView
 extends Control
-## 상단 월드 뷰어(1920×720, SubViewport 내부):
+## 걷기 화면(SubViewport 내부). 그림은 1920×720 으로 그리고 1.5배로 키워 1920×908 창에 맞춘다(보이는 곳은 LEFT~LEFT+1280, 115~720):
 ## 5층 동적 패럴럭스(동적 하늘·해/달·별·구름 → far_skyfree → mid → 지형 바닥길·발자국·캐릭터/동료 → near)
 ## + 2중 입체 GPUParticles2D 날씨(원경 뒤 / 근경 앞) + 24절기/낮밤 분위기 셰이더.
 
@@ -16,11 +16,18 @@ const LAYERS := [
 ]
 const WEATHER_IDX := {"clear": 0, "rain": 1, "storm": 2, "snow": 3, "fog": 4}
 const GROUND_Y := 604.0
-const SEAM := 240.0  ## 길 조각 사이 겹쳐 섞는 폭(px)
+const ZOOM := 1.5
+const LEFT := 90.0   ## 창 왼쪽 끝에 오는 그림 x(일행 셋과 짐말까지 보이는 자리)
+const VIEW := Vector2(1920, 1080 - Dashboard.H)
+const HERO_SCALE := 0.78  ## 주인공 도트를 일행(키 100~114px)과 같은 키·머리 크기로 맞춘다
+## 길 종류(RoadStrip.kind_for)마다 흙빛만 다르다. 길 그림은 깨끗한 흙길 한 장을 같이 쓴다
+const ROAD_TINT := {"basalt": Color(0.72, 0.70, 0.70), "forest": Color(0.74, 0.70, 0.60), "pass": Color(0.80, 0.78, 0.74), "sea": Color(1.0, 1.0, 0.88),
+	"river": Color(0.88, 0.86, 0.76), "paddy": Color(0.92, 0.88, 0.76), "wall": Color(0.98, 0.95, 0.84), "highway": Color(1.0, 0.97, 0.88)}
 const SCROLL_MUL := 1.0  ## 걸은 거리 → 화면 흐름 배율. 걷는 모션에 맞춰 배경이 빨리 흐른다
-var _road := RoadStrip.new()
+var _road_tint := Color(0, 0, 0, 0)  ## 지금 흙빛(지형이 바뀌면 서서히 옮겨 간다). a = 0 이면 아직 정하지 않음
 const SKY_DIR := "res://assets/parallax/sky/"
-const SHARED_ROAD := "res://assets/parallax/map_02/ground.png"
+const SHARED_ROAD := "res://assets/parallax/map_02/ground.png"  ## 모든 지역이 함께 쓰는 흙길
+const SHARED_NEAR := "res://assets/parallax/map_02/near.png"    ## 모든 지역이 함께 쓰는 발밑 풀
 const RIVER_DIR := "res://assets/parallax/river/"
 const RIVER_LAYERS := [["far", 0.12], ["mid", 0.4], ["ground", 1.0]]  ## [파일, 흐르는 속도]
 const BOAT_BOTTOM := 664.0  ## 뱃바닥 화면 높이
@@ -31,8 +38,14 @@ var covers: Array = []  ## [P4] 이 화면을 덮는 창(거점 화면·지도).
 var _bg_layer: Control
 var _weather_far: GPUParticles2D
 var _weather_near: GPUParticles2D
-var _hud_layer: Control
-var _route_frame: StyleBox
+var _hud_layer: Control  ## 길 이름 천·남은 길(원래 크기 1920×908 로 그림)
+var _sun_layer: Control  ## 맑은 낮의 햇살과 금빛 티끌
+var _sun_glow: GradientTexture2D
+var _cloth: StyleBox
+var _plate: StyleBox
+var _brush: Font
+var _goal := ""          ## 지금 가는 곳(바뀌면 전체 거리를 새로 잰다)
+var _goal_li := 1.0
 var _dust: Array = []  ## 발자국 흙먼지/눈가루 입자 [{x, y, vx, vy, life, max_life, size, col}]
 var _dust_acc := 0.0
 var _act := ""        ## 지금 하는 행동 모션(search·gather·hunt)
@@ -47,7 +60,6 @@ var _last_shader_key := ""
 var _last_weather_key := ""
 var _par_region := ""
 var _par_tex: Dictionary = {}
-const ROADSIDE := [["bush", 164, 78], ["rock", 1120, 98], ["reeds", 1940, 86], ["bush", 2750, 110], ["rock", 4010, 65]]
 var _rails: Dictionary = {}  ## 배 그림 → 난간 줄
 var _palette_shader: Shader
 var _comp_mats: Dictionary = {}  ## cid -> ShaderMaterial
@@ -55,7 +67,9 @@ var _comp_mats: Dictionary = {}  ## cid -> ShaderMaterial
 
 func _ready() -> void:
 	font = (Assets.font_ui if Assets.font_ui else ThemeDB.fallback_font)
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	size = Vector2(1920, 720)
+	scale = Vector2(ZOOM, ZOOM)
+	position = Vector2(-LEFT * ZOOM, VIEW.y - 720.0 * ZOOM)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST  # 도트가 흐려지지 않게(자식 층도 따름)
 	if ResourceLoader.exists("res://shaders/palette_tint.gdshader"):
@@ -90,16 +104,80 @@ func _ready() -> void:
 	weather_rect.material = mat
 	add_child(weather_rect)
 
-	# 5) 상단 정보 띠 (조명 셰이더 위, 항상 선명)
-	_hud_layer = Control.new()
-	_route_frame = Assets.frame_style("scroll_btn", 24, 0, 0)
-	_hud_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_hud_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_hud_layer.draw.connect(_draw_strip)
-	add_child(_hud_layer)
+	# 5) 햇살(더하기로 겹침)과 길 이름 천 (조명 셰이더 위, 항상 선명)
+	_sun_layer = _flat_layer(_draw_sunlight)
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_sun_layer.material = add
+	_sun_glow = GradientTexture2D.new()
+	_sun_glow.fill = GradientTexture2D.FILL_RADIAL
+	_sun_glow.fill_from = Vector2(0.5, 0.5)
+	_sun_glow.fill_to = Vector2(1.0, 0.5)
+	_sun_glow.gradient = Gradient.new()
+	_sun_glow.gradient.set_color(0, Color.WHITE)
+	_sun_glow.gradient.set_color(1, Color(1, 1, 1, 0))
+	_hud_layer = _flat_layer(_draw_strip)
+	_cloth = UiKit.cloth_title()
+	_plate = UiKit.plate(0.86)
+	_brush = UiKit.brush()
 
 	GameState.stats_changed.connect(_queue_refresh)
 	_refresh()
+
+
+# ------------------------------------------------------------ 전투와 이어지는 장면
+const HERO_X := 0.42           ## 걸을 때 주인공 자리(화면 폭 비율)
+const SCREEN_GROUND := VIEW.y + (GROUND_Y - 720.0) * ZOOM  ## 창에서 본 발 높이(전투도 이 줄에 선다)
+const HERO_H := 256.0 * HERO_SCALE * ZOOM                  ## 창에서 본 주인공 그림 높이
+var fight := false             ## 이 풍경 위에서 싸우는 중(주인공은 전투 화면이 그린다)
+var _away := 0.0               ## 0 = 걷는 자리, 1 = 싸우는 자리(일행은 화면 왼쪽 밖)
+var _away_tw: Tween
+
+
+static func hero_screen_x() -> float:
+	return (1920.0 * HERO_X - LEFT) * ZOOM
+
+
+## 걷던 풍경을 전투 배경으로 내준다. 배를 탄 채면 쓰지 않는다
+func enter_battle() -> bool:
+	if _boat_id() != "":
+		return false
+	fight = true
+	_slide(0.0, 1.0)
+	return true
+
+
+## 싸움이 끝나면 주인공이 걷던 자리로 걸어 나오고 일행이 따라붙는다
+func leave_battle() -> void:
+	if fight:
+		fight = false
+		_slide(1.0, 0.0)
+
+
+func _slide(from: float, to: float) -> void:
+	if _away_tw:
+		_away_tw.kill()
+	_away = to
+	_hud_layer.visible = not fight
+	_dirty = true
+	if DisplayServer.get_name() == "headless" or not is_inside_tree():
+		return
+	_away = from
+	_away_tw = create_tween()
+	_away_tw.tween_property(self, "_away", to, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+## 키우지 않은 원래 크기(1920×908)로 그리는 층
+func _flat_layer(draw_cb: Callable) -> Control:
+	var c := Control.new()
+	c.size = VIEW
+	c.scale = Vector2.ONE / ZOOM
+	c.position = -position / ZOOM
+	c.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(draw_cb)
+	add_child(c)
+	return c
 
 
 func _make_weather_particles(is_far: bool) -> GPUParticles2D:
@@ -304,6 +382,7 @@ func _dawn_dusk_factor() -> float:
 func _redraw_all() -> void:
 	_bg_layer.queue_redraw()
 	queue_redraw()
+	_sun_layer.queue_redraw()
 	_hud_layer.queue_redraw()
 
 
@@ -311,7 +390,10 @@ func _process(delta: float) -> void:
 	for c in covers:
 		if is_instance_valid(c) and c.visible:
 			return
-	var moving := traveler != null and traveler.moving
+	var moving := traveler != null and traveler.moving and not fight
+	if not moving and _away_tw and _away_tw.is_running():  # 싸움터로 물러서거나 돌아오는 동안
+		t += delta
+		_dirty = true
 	if _act_left > 0.0:  # 탐색·채집·사냥 동작
 		_act_left -= delta
 		_act_t += delta
@@ -342,7 +424,7 @@ func _process(delta: float) -> void:
 
 
 func _step_dust(delta: float) -> void:
-	var moving := traveler != null and traveler.moving
+	var moving := traveler != null and traveler.moving and not fight
 	if moving:
 		_dust_acc += delta
 		if _dust_acc >= 0.14:
@@ -379,17 +461,16 @@ func _ensure_parallax_cache() -> void:
 	var gs := GameState
 	if _par_region != gs.current_region:
 		_par_region = gs.current_region
-		_road = RoadStrip.new()  # 새 권역의 첫 화면이 이전 권역의 길을 이어받지 않게 한다.
+		_road_tint.a = 0.0  # 새 권역은 제 흙빛으로 바로 시작한다
 		_par_tex.clear()
-		for kind in ["bush", "rock", "reeds"]:
-			_par_tex[kind] = Assets.tex("res://assets/parallax/shared/%s.png" % kind)
 		Assets.preload_region(gs.current_region, false)
 		for L in LAYERS:
 			var lname := String(L["name"])
-			if _par_region == "MAP_17" and lname == "mid" and _par_tex.get("far"):
+			if lname == "near" or (_par_region == "MAP_17" and lname == "mid" and _par_tex.get("far")):
 				continue  # 제주의 원경에 이미 산·중경·민가가 모두 그려져 있다.
 			_par_tex[lname] = Assets.parallax(gs.current_region, lname)
-		_par_tex["ground"] = Assets.parallax(gs.current_region, "ground")  # 도트 길(있는 지역만)
+		_par_tex["ground"] = Assets.tex(SHARED_ROAD)
+		_par_tex["near"] = Assets.tex(SHARED_NEAR)
 
 
 ## 그림 전체에 입히는 색: 노을은 주황, 밤은 푸른빛, 비는 가라앉은 색
@@ -424,12 +505,12 @@ func _draw_sky_and_celestial(canvas: Control) -> void:
 	if not cloudy:  # 해와 달
 		if night < 0.85:
 			var prog := clampf((float(gs.minutes % 1440) / 60.0 - 5.0) / 14.0, 0.0, 1.0)
-			var sun_p := Vector2(240.0 + prog * 1440.0, 260.0 - sin(prog * PI) * 175.0)
+			var sun_p := Vector2(LEFT + 110.0 + prog * 1060.0, 330.0 - sin(prog * PI) * 130.0)
 			var sun_c := Color(1.0, 0.95, 0.78).lerp(Color(1.0, 0.62, 0.30), dd)
 			_pixel_disc(canvas, sun_p, 44.0, Color(sun_c, (1.0 - night) * 0.22))
 			_pixel_disc(canvas, sun_p, 26.0, Color(sun_c, (1.0 - night) * 0.95))
 		else:
-			var moon_p := Vector2(1480.0, 125.0)
+			var moon_p := Vector2(LEFT + 1010.0, 245.0)
 			_pixel_disc(canvas, moon_p, 38.0, Color(0.85, 0.90, 1.0, night * 0.16))
 			_pixel_disc(canvas, moon_p, 24.0, Color(0.96, 0.95, 0.85, night * 0.95))
 
@@ -460,15 +541,14 @@ func _draw_terrain_road(canvas: Control) -> void:
 	var gs := GameState
 	var terr := traveler.terrain_now if traveler and traveler.terrain_now != "" else "road"
 	var is_winter := gs.season() == 3 or gs.weather == "snow"
-	if _draw_road_strip(canvas, terr, is_winter):
-		return
 	var ground_tex: Texture2D = _par_tex.get("ground")
-	if ground_tex == null and not is_winter:
-		ground_tex = Assets.tex(SHARED_ROAD)  # 길 그림이 없는 지역은 도트 흙길을 같이 쓴다
 	if ground_tex:
+		var kind := RoadStrip.kind_for(terr, traveler.near_water if traveler else "", String(DataDB.get_row(gs.current_node).get("type", "")), gs.season(), gs.current_region)
+		var want: Color = ROAD_TINT.get(kind, Color(1.0, 0.96, 0.86))
+		_road_tint = want if _road_tint.a == 0.0 else _road_tint.lerp(want, 0.02)
 		var goff := fmod(_scroll(), size.x)
-		canvas.draw_texture_rect(ground_tex, Rect2(-goff, 0, size.x, size.y), false, _layer_tint())
-		canvas.draw_texture_rect(ground_tex, Rect2(size.x - goff, 0, size.x, size.y), false, _layer_tint())
+		for x in [-goff, size.x - goff]:
+			canvas.draw_texture_rect(ground_tex, Rect2(x, 0, size.x, size.y), false, _road_tint * _layer_tint())
 		if is_winter:  # 겨울에는 맑아도 길에 눈
 			_draw_snow_cover(canvas, goff)
 		_draw_dust(canvas)
@@ -495,41 +575,6 @@ func _draw_terrain_road(canvas: Control) -> void:
 		canvas.draw_rect(Rect2(sx + 10.0, road_top + 28.0, 38.0, 6.0), stripe_col)
 		canvas.draw_rect(Rect2(sx + 66.0, road_top + 64.0, 26.0, 5.0), stripe_col)
 	_draw_dust(canvas)
-
-
-## 지형별 길 조각 잇기. 그림이 아직 없으면 false
-func _draw_road_strip(canvas: Control, terr: String, is_winter: bool) -> bool:
-	var scroll := _scroll()
-	var period := maxf(size.x - SEAM, 1.0)  # 조각끼리 SEAM 만큼 겹쳐 서서히 이어진다
-	var idx := int(floor(scroll / period))
-	var kind := RoadStrip.kind_for(terr, traveler.near_water if traveler else "", String(DataDB.get_row(GameState.current_node).get("type", "")), GameState.season(), GameState.current_region)
-	var first := _road.segment(idx, kind)
-	if first == null:
-		return false
-	var goff := fmod(scroll, period)
-	var tint := _layer_tint()
-	canvas.draw_texture_rect(first, Rect2(-goff, 0, size.x, size.y), false, tint)
-	for k in [1, 2]:  # 다음 조각은 앞머리 SEAM 구간을 투명→불투명으로 깔아 지형이 바뀌어도 이음매가 보이지 않는다
-		var x0: float = period * float(k) - goff
-		if x0 >= size.x:
-			break
-		var seg := _road.segment(idx + k, kind)
-		if seg == null:
-			break
-		var steps := 12
-		var bw := SEAM / steps
-		var tw := float(seg.get_width())
-		var th := float(seg.get_height())
-		for s in steps:  # 앞머리 띠: 한 칸씩 점점 진하게
-			var a := (float(s) + 0.5) / steps
-			var src := Rect2(tw * (bw * s) / size.x, 0, tw * bw / size.x, th)
-			canvas.draw_texture_rect_region(seg, Rect2(x0 + bw * s, 0, bw + 1.0, size.y), src, Color(tint.r, tint.g, tint.b, a))
-		canvas.draw_texture_rect_region(seg, Rect2(x0 + SEAM, 0, size.x - SEAM, size.y), Rect2(tw * SEAM / size.x, 0, tw * (size.x - SEAM) / size.x, th), tint)
-	goff = fmod(scroll, size.x)
-	if is_winter:
-		_draw_snow_cover(canvas, goff)
-	_draw_dust(canvas)
-	return true
 
 
 ## 눈 오는 날: 길에 쌓인 눈과 얼룩
@@ -576,22 +621,6 @@ func _draw_jeju_panorama(tex: Texture2D, distance: float) -> void:
 		index += 1
 
 
-## 길가에 간격이 다른 풀·바위 묶음을 두어 원경과 별개의 주기로 지나가게 한다.
-func _draw_roadside() -> void:
-	var period := 4630.0
-	var shift := _scroll() * 1.12
-	var tint := _layer_tint()
-	for prop in ROADSIDE:
-		var x := fposmod(float(prop[1]) - shift + 130.0, period) - 130.0
-		if x > size.x:
-			continue
-		var tex: Texture2D = _par_tex.get(prop[0])
-		if tex:
-			var width := float(prop[2])
-			var height := roundf(width * tex.get_height() / tex.get_width())
-			_bg_layer.draw_texture_rect(tex, Rect2(roundf(x), 582 - height, width, height), false, tint)
-
-
 func _draw_bg_layer() -> void:
 	_ensure_parallax_cache()
 	_draw_sky_and_celestial(_bg_layer)
@@ -613,13 +642,8 @@ func _draw_bg_layer() -> void:
 			_bg_layer.draw_texture_rect(tex, Rect2(size.x - off, 0, size.x, size.y), false, _layer_tint())
 		elif not has_far:
 			_procedural_ridge(_bg_layer, L, _scroll() * float(L["par"]))
-	if _par_tex.get("ground") == null:  # 예전 그림 지역: near 를 통째로 뒤에 두고 그 위에 길
-		_draw_near(_bg_layer, 0.0, size.y)
-		_draw_terrain_road(_bg_layer)
-	else:
-		_draw_terrain_road(_bg_layer)
-		_draw_near(_bg_layer, 0.0, FRONT_Y)
-	_draw_roadside()
+	_draw_terrain_road(_bg_layer)
+	_draw_near(_bg_layer, 0.0, FRONT_Y)
 
 
 ## 그리는 순서(뒤 → 앞): 하늘 → 먼 산 → 중경 → 길 → near 윗부분 → [일행·주인공] → near 발밑 띠
@@ -627,8 +651,7 @@ func _draw_bg_layer() -> void:
 func _draw() -> void:
 	_ensure_parallax_cache()
 	_draw_walker()
-	if _par_tex.get("ground") != null:
-		_draw_near(self, FRONT_Y, size.y)
+	_draw_near(self, FRONT_Y, size.y)
 	if GameState.weather in ["rain", "storm"]:
 		_draw_splashes()
 
@@ -676,8 +699,12 @@ func _procedural_ridge(canvas: Control, L: Dictionary, shift: float) -> void:
 
 func _draw_walker() -> void:
 	var gs := GameState
-	var moving := traveler != null and traveler.moving
-	var base := Vector2(size.x * 0.42, GROUND_Y)
+	if fight:  # 주인공은 전투 화면이 그린다. 일행은 왼쪽으로 물러난다
+		if _away < 1.0:
+			_draw_party_line(Vector2(size.x * HERO_X - _away * 900.0, GROUND_Y), true)
+		return
+	var moving := (traveler != null and traveler.moving) or _away > 0.0
+	var base := Vector2(lerpf(size.x * HERO_X, LEFT + BattleFx.ALLY_X / ZOOM, _away), GROUND_Y)
 	var bob := sin(t * 10.0) * 3.0 if moving else sin(t * 2.4) * 1.2
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	var boat := _boat_id()
@@ -689,9 +716,9 @@ func _draw_walker() -> void:
 			moving = false  # 배 위에서는 걷지 않는다
 			bob = 0.0
 	else:
-		_draw_party_line(base, moving)
-		draw_colored_polygon(_ellipse(base + Vector2(0, 2), 75.0, 15.0), Color(0.15, 0.08, 0.03, 0.15))
-		draw_colored_polygon(_ellipse(base + Vector2(0, 2), 49.0, 8.0), Color(0.08, 0.04, 0.02, 0.23))
+		_draw_party_line(base - Vector2(_away * 500.0, 0), moving)
+		draw_colored_polygon(_ellipse(base + Vector2(0, 2), 56.0, 12.0), Color(0.15, 0.08, 0.03, 0.15))
+		draw_colored_polygon(_ellipse(base + Vector2(0, 2), 40.0, 7.0), Color(0.08, 0.04, 0.02, 0.23))
 
 	var acting := _act != "" and not moving and boat == ""
 	var sheet := Assets.sprite_sheet("hero_" + gs.class_id, _act if acting else ("walk" if moving else "idle"))
@@ -704,8 +731,8 @@ func _draw_walker() -> void:
 		if acting:
 			fi = int(_act_t * 3.0) % frames
 			bob = 0.0
-		draw_texture_rect_region(sheet, Rect2(base + Vector2(-128, -248 + bob), Vector2(256, 256)), Rect2(fi * 128, 0, 128, 128),
-			Color.WHITE.lerp(_layer_tint(), 0.5))  # 도트 2배, 주인공은 조금 덜 어둡게
+		draw_texture_rect_region(sheet, Rect2(base + Vector2(-128, -254) * HERO_SCALE + Vector2(0, bob), Vector2(256, 256) * HERO_SCALE), Rect2(fi * 128, 0, 128, 128),
+			Color.WHITE.lerp(_layer_tint(), 0.5))  # 주인공은 조금 덜 어둡게
 	else:
 		var p := base + Vector2(0, bob)
 		draw_colored_polygon(PackedVector2Array([p + Vector2(-22, 0), p + Vector2(-14, -60), p + Vector2(14, -60), p + Vector2(22, 0)]), Color(0.92, 0.9, 0.85))
@@ -787,7 +814,7 @@ func _draw_boat_front(deck: Dictionary) -> void:
 ## 동료 개개인은 그리지 않는다.
 func _draw_party_line(base: Vector2, moving: bool) -> void:
 	var gs := GameState
-	var x := base.x - 90.0
+	var x := base.x - 72.0
 	var mount_id := String(gs.equipped.get("mount", ""))
 	if gs.mounted() and String(DataDB.get_row(mount_id).get("terrain", "")) != "water":
 		var tex := Assets.sprite_sheet(mount_id, "walk")
@@ -828,30 +855,82 @@ func _ellipse(center: Vector2, rx: float, ry: float) -> PackedVector2Array:
 func _draw_strip() -> void:
 	var gs := GameState
 	var walking: bool = traveler != null and traveler.moving
-	var where := DataDB.display_name(gs.current_node)
-	if traveler and traveler.moving and traveler.free_mode:
-		where = "%s 쪽으로 (남은 %.0f리 · %s)" % [DataDB.display_name(traveler.free_dest) if traveler.free_dest != "" else "들판", traveler.remaining_li(), {"road": "평지", "mountain": "산길", "water": "강 건너기", "trail": "오솔길"}.get(traveler.terrain_now, "")]
+	var short := func(id: String) -> String: return String(DataDB.get_row(id).get("name", id))
+	var head: String = short.call(gs.current_node)
+	var line1 := DataDB.display_name(gs.current_region)
+	if walking and (traveler.free_mode or traveler.leg_i < traveler.legs.size()):
+		var to: String = traveler.free_dest if traveler.free_mode else String(traveler.legs[-1]["to"])
+		head = "%s 가는 길" % short.call(to) if to != "" else "들판을 걷는 길"
+		var land: Dictionary = {"road": "평지", "mountain": "산길", "water": "강 건너기", "trail": "오솔길"} if traveler.free_mode else {"road": "관로", "mountain": "산길", "water": "수로", "trail": "오솔길"}
+		line1 = "남은 %.0f리 · %s" % [traveler.remaining_li(), land.get(traveler.terrain_now, "")]
 	elif gs.in_field() and traveler:
-		where = "들판 (%s 부근)" % DataDB.display_name(traveler.nearest_node(gs.field_pos))
-	elif traveler and traveler.moving and traveler.leg_i < traveler.legs.size():
-		where = "%s → %s (남은 %.0f리 · %s)" % [DataDB.display_name(String(traveler.legs[traveler.leg_i]["from"])),
-			DataDB.display_name(String(traveler.legs[-1]["to"])), traveler.remaining_li(), {"road": "관로", "mountain": "산길", "water": "수로", "trail": "오솔길"}.get(traveler.terrain_now, "")]
+		head = "%s 부근" % short.call(traveler.nearest_node(gs.field_pos))
+		line1 += " 들판"
 	elif not gs.inside_node:
-		where += " (외곽)"
-	var place := "%s · %s" % [DataDB.display_name(gs.current_region), where]
-	var time := "%s　%s · %s%s" % [gs.clock_text(), gs.solar_term(), GameState.WEATHER_KO.get(gs.weather, gs.weather), " · 밤" if gs.is_night() else ""]
-	var speed := SurvivalSystem.speed_note(traveler.terrain_now, traveler.speed_now) if walking else ""
-	var heading := Assets.font_bold if Assets.font_bold else font
-	var width := maxf(heading.get_string_size(place, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x, font.get_string_size(time, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x)
-	width = minf(size.x - 84, maxf(width, font.get_string_size(speed, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x))
-	var plaque := Rect2(28, 24, width + 40, 118 if walking else 86)
-	_hud_layer.draw_rect(Rect2(plaque.position + Vector2(3, 4), plaque.size), Color(0, 0, 0, 0.18))
-	if _route_frame:
-		_hud_layer.draw_style_box(_route_frame, plaque.grow_individual(17, 11, 17, 11))
-	_hud_layer.draw_rect(plaque, Assets.INDIGO)
-	_hud_layer.draw_string(heading, Vector2(48, 59), place, HORIZONTAL_ALIGNMENT_LEFT, width, 26, Assets.PAPER)
-	_hud_layer.draw_string(font, Vector2(48, 92), time, HORIZONTAL_ALIGNMENT_LEFT, width, 21, Assets.BRASS)
+		head += " 외곽"
+	var line2 := "%s · %s%s" % [gs.clock_text(), GameState.WEATHER_KO.get(gs.weather, gs.weather), " · 밤" if gs.is_night() else ""]
+	# 이름 천: 큰 붓글씨 + 두 줄
+	var fs := UiKit.fit(_brush, head, 88, 520.0)
+	var tw := _brush.get_string_size(head, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var sw := maxf(font.get_string_size(line1, HORIZONTAL_ALIGNMENT_LEFT, -1, 25).x, font.get_string_size(line2, HORIZONTAL_ALIGNMENT_LEFT, -1, 25).x)
+	_hud_layer.draw_style_box(_cloth, Rect2(-24, 16, 64 + tw + 26 + sw + 116, 136))
+	var base := 84.0 + (_brush.get_ascent(fs) - _brush.get_descent(fs)) / 2.0
+	_hud_layer.draw_string(_brush, Vector2(40, base + 3), head, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiKit.SHADE)
+	_hud_layer.draw_string(_brush, Vector2(40, base), head, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiKit.CREAM)
+	_hud_layer.draw_string(font, Vector2(40 + tw + 26, 76), line1, HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color("e9f1ee"))
+	_hud_layer.draw_string(font, Vector2(40 + tw + 26, 112), line2, HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color("e9f1ee"))
 	if walking:
-		var slow := not SurvivalSystem.speed_factors(traveler.terrain_now).is_empty()
-		_hud_layer.draw_string(font, Vector2(48, 123), speed, HORIZONTAL_ALIGNMENT_LEFT, width, 20,
-			Color("ffcea1") if slow else Color("d4f4da"))
+		_draw_route()
+
+
+## 남은 길: 떠난 곳 — 마름모 다섯 — 가는 곳, 그 아래 걸음 빠르기
+func _draw_route() -> void:
+	var free: bool = traveler.free_mode
+	var from := "" if free or traveler.legs.is_empty() else String(DataDB.get_row(String(traveler.legs[0]["from"])).get("name", ""))
+	var to_id: String = traveler.free_dest if free else (String(traveler.legs[-1]["to"]) if not traveler.legs.is_empty() else "")
+	var to := String(DataDB.get_row(to_id).get("name", "들판")) if to_id != "" else "들판"
+	var left := traveler.remaining_li()
+	var key := "%s|%s|%d" % [from, to_id, traveler.free_pts.size() if free else traveler.legs.size()]
+	if key != _goal or left > _goal_li:
+		_goal = key
+		_goal_li = maxf(left, 0.1)
+	var done := clampf(1.0 - left / _goal_li, 0.0, 1.0)
+	var bf := Assets.font_bold if Assets.font_bold else font
+	var speed := SurvivalSystem.speed_note(traveler.terrain_now, traveler.speed_now)
+	var slow := not SurvivalSystem.speed_factors(traveler.terrain_now).is_empty()
+	_hud_layer.draw_style_box(_plate, Rect2(1324, 28, 560, 100))
+	_hud_layer.draw_string(bf, Vector2(1352, 68), from if from != "" else "떠난 곳", HORIZONTAL_ALIGNMENT_LEFT, 240, 26, UiKit.CREAM)
+	_hud_layer.draw_string(bf, Vector2(1612, 68), to, HORIZONTAL_ALIGNMENT_RIGHT, 244, 26, UiKit.CREAM)
+	_hud_layer.draw_rect(Rect2(1354, 97, 500, 6), Color("0a1a24"))
+	_hud_layer.draw_rect(Rect2(1354, 97, 500 * done, 6), Color("ffd98a"))
+	for i in 5:
+		var c := Vector2(1354 + 125 * i, 100)
+		var pts := PackedVector2Array([c + Vector2(0, -11), c + Vector2(11, 0), c + Vector2(0, 11), c + Vector2(-11, 0)])
+		_hud_layer.draw_colored_polygon(pts, Color("ffd98a") if done >= i / 4.0 - 0.001 else Color("10303c"))
+		pts.append(pts[0])
+		_hud_layer.draw_polyline(pts, Color("ffe9b4"), 2.0, true)
+	var w := font.get_string_size(speed, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+	_hud_layer.draw_style_box(_plate, Rect2(1884 - w - 32, 136, w + 32, 40))
+	_hud_layer.draw_string(font, Vector2(1868 - w, 163), speed, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("ffcea1") if slow else Color("d4f4da"))
+
+
+## 맑은 낮: 오른쪽 위에서 내리는 햇살 네 줄기와 떠다니는 금빛 티끌. 흐리거나 밤이면 없다
+func _draw_sunlight() -> void:
+	if GameState.weather != "clear" or _night_factor() > 0.35:
+		return
+	var k := 1.0 - _night_factor() / 0.35
+	var warm := Color(1.0, 0.86, 0.55).lerp(Color(1.0, 0.62, 0.32), _dawn_dusk_factor())
+	_sun_layer.draw_texture_rect(_sun_glow, Rect2(1050, -720, 1400, 1300), false, Color(warm, 0.62 * k))
+	var i := 0
+	for s in [[1610, 90, 0.15], [1730, 46, 0.11], [1830, 120, 0.13], [2010, 70, 0.10]]:  # [위 x, 폭, 세기]
+		var a: float = float(s[2]) * k * (0.82 + 0.18 * sin(t * 0.7 + i * 1.9))
+		var x := float(s[0])
+		var w := float(s[1])
+		_sun_layer.draw_polygon(PackedVector2Array([Vector2(x, 0), Vector2(x + w, 0), Vector2(x + w * 1.9 - 420, 760), Vector2(x - 420, 760)]),
+			PackedColorArray([Color(warm, a), Color(warm, a), Color(warm, 0), Color(warm, 0)]))
+		i += 1
+	for n in 30:
+		var seed := float(n * 7919 % 997) / 997.0
+		var seed2 := float(n * 104729 % 991) / 991.0
+		var p := Vector2(fposmod(seed * 1920.0 - t * (10.0 + 14.0 * seed2) - _scroll() * 0.4, 1920.0), 190.0 + seed2 * 620.0 + sin(t * 0.8 + n) * 14.0)
+		_sun_layer.draw_circle(p, 2.0 + 2.6 * seed, Color(1.0, 0.86, 0.5, k * (0.35 + 0.3 * sin(t * 1.6 + n * 2.1))))

@@ -52,6 +52,7 @@ static func create_from_catalog(mg_id: String, overrides: Dictionary = {}) -> Mi
 			p[k] = overrides[k]
 	if overrides.has("_brief"):  # 현장 안내판(문답형에서 보여 준다)
 		p["_brief"] = overrides["_brief"]
+		p["_her"] = overrides.get("_her", "")  # 족자에 걸 유산 그림
 	if String(overrides.get("_title", "")) != "":
 		mg.title += " — " + String(overrides["_title"])
 	mg.params = p
@@ -98,6 +99,9 @@ func _end(success: bool) -> void:
 	if done:
 		return
 	done = true
+	for c in get_children():  # 글과 단추가 [종료] 위에 겹치지 않게(문답)
+		if c is CanvasItem:
+			c.hide()
 	queue_redraw()
 	await get_tree().create_timer(0.9).timeout
 	finished.emit(success)
@@ -105,21 +109,61 @@ func _end(success: bool) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.04, 0.03, 0.82))
-	draw_string(font, Vector2(40, 60), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(1, 0.9, 0.6))
-	draw_string(font, Vector2(40, 100), instruction, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(0.9, 0.9, 0.85))
-	var bar_w := size.x - 80.0
-	draw_rect(Rect2(40, 118, bar_w, 10), Color(0.2, 0.2, 0.2))
+	_draw_backdrop()
+	var tf: Font = Assets.font_title if Assets.font_title else font
+	draw_string(tf, Vector2(56, 62), title, HORIZONTAL_ALIGNMENT_LEFT, size.x - 300.0, 34, UiKit.CREAM)
+	draw_string(font, Vector2(56, 102), instruction, HORIZONTAL_ALIGNMENT_LEFT, size.x - 112.0, 24, Color("e6eeea"))
+	var bar_w := size.x - 112.0
+	draw_rect(Rect2(56, 118, bar_w, 10), Color(0, 0, 0, 0.35))
 	if time_limit > 0.0:  # [M9] 0 나누기 방지
-		draw_rect(Rect2(40, 118, bar_w * clampf(time_left / time_limit, 0, 1), 10), Color(0.85, 0.3, 0.2))
-	draw_string(font, Vector2(size.x - 160, 60), "%.1f초" % maxf(time_left, 0), HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color.WHITE)
+		draw_rect(Rect2(56, 118, bar_w * clampf(time_left / time_limit, 0, 1), 10), UiKit.LINE if time_left > time_limit * 0.25 else Color("e0553a"))
+	draw_string(tf, Vector2(size.x - 216, 62), "%.1f초" % maxf(time_left, 0), HORIZONTAL_ALIGNMENT_RIGHT, 160, 30, UiKit.GOLD)
 	_draw_game()
 	if done:
-		draw_string(font, Vector2(size.x / 2 - 120, size.y / 2), "종료", HORIZONTAL_ALIGNMENT_LEFT, -1, 48, Color.YELLOW)
+		var c := size / 2.0
+		draw_style_box(_done_box, Rect2(c - Vector2(150, 56), Vector2(300, 112)))
+		draw_string(tf, c + Vector2(-150, 18), "종료", HORIZONTAL_ALIGNMENT_CENTER, 300, 48, UiKit.CREAM)
+
+
+var _done_box: StyleBox = UiKit.plate(0.96)
+var _back_tex: Texture2D = UiKit.tex("back")
+
+
+## 뒤판: 쪽빛 천에 금줄. 놀이마다 그 위에 자기 그림을 그린다
+func _draw_backdrop() -> void:
+	if _back_tex:
+		draw_texture_rect(_back_tex, Rect2(Vector2.ZERO, size), true)
+	else:
+		draw_rect(Rect2(Vector2.ZERO, size), UiKit.DEEP)
+	draw_rect(Rect2(20, 14, size.x - 40, 126), Color(UiKit.SHADE, 0.5))
+	draw_rect(Rect2(12, 8, size.x - 24, size.y - 16), UiKit.LINE, false, 3.0)
+	draw_rect(Rect2(20, 14, size.x - 40, size.y - 28), Color(UiKit.LINE, 0.45), false, 1.5)
 
 
 func _draw_game() -> void:
 	pass
+
+
+var _paper_box: StyleBox = Assets.frame_style("lattice_panel", 34, 0, 0)
+var _groove_box: StyleBoxFlat = UiKit.box(UiKit.SHADE, UiKit.LINE, 2, 6, 0, 0)
+
+
+## 한지 판(천 테두리). r 은 종이 안쪽 크기
+func _draw_paper(r: Rect2) -> void:
+	if _paper_box:
+		draw_style_box(_paper_box, r.grow(14))
+	else:
+		draw_rect(r, Assets.PAPER)
+
+
+## 금줄 두른 홈(막대 놀이의 바탕)
+func _draw_groove(r: Rect2) -> void:
+	draw_style_box(_groove_box, r.grow(4))
+
+
+## 왼쪽 아래 진행 글
+func _draw_note(text: String) -> void:
+	draw_string(font, Vector2(56, size.y - 30), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 25, UiKit.GOLD)
 
 
 ## 맞음은 동그라미, 빗나감은 가위표: 색을 가리기 어려워도 모양으로 안다

@@ -46,7 +46,7 @@ func _ready() -> void:
 	list_panel = panel
 	panel.position = Vector2(424, 24)
 	panel.size = Vector2(1440, 676)
-	panel.add_theme_stylebox_override("panel", Assets.panel_style("modal", Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
+	panel.add_theme_stylebox_override("panel", Assets.panel_style("window",Color(0.97, 0.93, 0.83), Color(0.55, 0.36, 0.18)))
 	add_child(panel)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
@@ -58,8 +58,8 @@ func _ready() -> void:
 	title_lbl = Label.new()
 	Assets.title(title_lbl, 32)
 	title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title_lbl.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 	head.add_child(title_lbl)
+	UiKit.window_head(head, title_lbl)
 	var close_b := Button.new()
 	close_b.text = "닫기 ✕"
 	close_b.custom_minimum_size = Vector2(110, 40)
@@ -192,13 +192,13 @@ func refresh() -> void:
 			b.text = t
 			b.custom_minimum_size = Vector2(0, 38)
 			if t == sub_tab:
-				b.modulate = Color(1.2, 1.05, 0.7)
+				UiKit.pick(b, true)
 			b.pressed.connect(_set_tab.bind(t))
 			tabs_row.add_child(b)
 		search_box.show()
 		show_all_btn.visible = sub_tab in ["역사", "설화", "창작", "인물", "적 도감", "세시풍속", "공예·탁본"]
 		show_all_btn.text = "발견만 보기" if show_all_codex else "전체 보기(힌트)"
-		show_all_btn.modulate = Color(0.9, 1.15, 0.95) if show_all_codex else Color.WHITE
+		UiKit.pick(show_all_btn, show_all_codex)
 		_build_codex()
 	else:
 		title_lbl.text = "여정 퀘스트 장부"
@@ -209,7 +209,7 @@ func refresh() -> void:
 			b.text = pair[1]
 			b.custom_minimum_size = Vector2(0, 38)  # 너비를 고정하면 단추 줄이 창(1440)보다 길어져 [닫기]가 화면 밖으로 밀린다
 			if pair[0] == sub_tab:
-				b.modulate = Color(1.2, 1.05, 0.7)
+				UiKit.pick(b, true)
 			b.pressed.connect(_set_tab.bind(pair[0]))
 			tabs_row.add_child(b)
 		var sep := Control.new()
@@ -628,7 +628,7 @@ func _quest_cards_active() -> int:
 			var p := _add_card_row("%s[%d등급] %s%s\n다음 목적지: %s" % [pin_tag, int(q.get("tier", 1)), q["name"], bias_tag, _target_text(tgt)], Assets.ui_icon("quest"))
 			var pin_b := Button.new()
 			pin_b.text = "★ 추적 중" if is_pinned else "추적 핀"
-			pin_b.modulate = Color(1.15, 1.0, 0.55) if is_pinned else Color(1, 1, 1)
+			UiKit.pick(pin_b, is_pinned)
 			pin_b.pressed.connect(func():
 				RouteQueue.set_tracked_quest("" if is_pinned else qs_id)
 				refresh())

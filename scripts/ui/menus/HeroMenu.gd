@@ -37,7 +37,7 @@ static func _open_skill_loadout(host) -> void:
 		var sk := DataDB.skill(sid)
 		var is_eq := sid in gs.equipped_active_skills
 		e.append({
-			"text": "%s %s [%dAP]" % ["✔ [장착중]" if is_eq else "○ [미장착]", String(sk.get("name", sid)), int(sk.get("ap_cost", 1))],
+			"text": "%s %s · 행동력 %d" % ["✔ [장착중]" if is_eq else "○ [미장착]", String(sk.get("name", sid)), int(sk.get("ap_cost", 1))],
 			"hint": String(sk.get("desc", "")),
 			"cb": func():
 				if is_eq:

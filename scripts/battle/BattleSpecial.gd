@@ -55,52 +55,38 @@ static func plate_tag(host, e: Combatant) -> Dictionary:
 	return host._tag_cache[e.uid]
 
 
-## 통하는 단추: 금빛 바탕에 굵은 테 / 모자란 단추: 붉은 글씨
-static func style(b: Button, state: String) -> void:
-	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	if state == "ready":
-		for k in [["normal", COL_READY], ["hover", Color("ffe9ab")], ["pressed", Color("f2bf45")], ["focus", COL_READY]]:
-			b.add_theme_stylebox_override(k[0], Assets._cream_btn(k[1], Color("b5480a"), 6))
-		for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-			b.add_theme_color_override(k, Color("5a1c05"))
-	elif state == "lack":
-		for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
-			b.add_theme_color_override(k, COL_LACK)
-
-
 ## 명령 창의 [특수 행동] 단추
-static func main_button(host, size: Vector2) -> Button:
+static func main_button(host) -> Button:
 	var t := target(host)
 	var s: Dictionary = state_of(host, t) if t else {"state": ""}
-	var text := "특수 행동"
-	var tip := "고른 적 하나에게 돈·물건·말로 싸움을 그치게 하거나 사로잡습니다"
-	match String(s["state"]):
+	var state := String(s["state"])
+	var sub := "돈·물건·말"
+	match state:
 		"ready":
-			text += " · 통함! %s [%dAP]" % [_short(t, s["g"], s["res"]["cost"]), int(s["res"]["cost"]["ap"])]
+			sub = "통함! %s (행동력 %d)" % [_short(t, s["g"], s["res"]["cost"]), int(s["res"]["cost"]["ap"])]
 		"lack":
 			var held: bool = s["res"]["used"] or SpecialSystem.debuff_turns(t) > 0
-			text += " · %s" % s["res"]["why"] if held else " · 약점 %s · %s" % [_short(t, s["g"], s["res"]["cost"]), s["res"]["why"]]
+			sub = String(s["res"]["why"]) if held else "약점 %s · %s" % [_short(t, s["g"], s["res"]["cost"]), s["res"]["why"]]
 		_:
 			if t and not SpecialSystem.unknown(t.id).is_empty():
-				text += " · 약점 모름"
-	if t:
-		tip = "%s: %s\n%s" % [t.name, text.trim_prefix("특수 행동 · "), tip]
-	var b: Button = host._add_btn(text, host._open_special, size, 21)
-	Assets.make_tile(b, "special", 36, false)
-	b.tooltip_text = tip
-	b.disabled = host.current.ap < 1
-	style(b, String(s["state"]))
+				sub = "약점 모름"
+	var b := BattleCard.tile(host, "특수 행동", sub, "special", host._open_special, host.current.ap < 1, COL_LACK if state in ["ready", "lack"] else UiKit.INK,
+		{"ready": "통함!", "lack": "약점을 앎"}.get(state, sub))
+	b.tooltip_text = "%s고른 적 하나에게 돈·물건·말로 싸움을 그치게 하거나 사로잡습니다" % ("%s: %s\n" % [t.name, sub] if t else "")
+	if state == "ready":
+		UiKit.glow(b, true)
 	return b
 
 
-## 단추 위에 놓는 안내 한 줄(위쪽 안내 칸은 한 줄만 보인다)
+## 단추 위에 놓는 안내 글(길면 두 줄)
 static func _hint(host, text: String) -> void:
 	var l := Label.new()
 	l.text = text
-	l.custom_minimum_size = Vector2(host.bar.custom_minimum_size.x, 30)
-	l.clip_text = true
-	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	l.add_theme_font_size_override("font_size", 20)
+	var w: float = host.LIST.size.x - 14.0
+	l.custom_minimum_size = Vector2(w, 26.0 * clampi(ceili(host.font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x * 1.04 / w), 1, 2))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.max_lines_visible = 2
+	l.add_theme_font_size_override("font_size", 19)
 	l.add_theme_color_override("font_color", COL_READY)
 	host.bar.add_child(l)
 
@@ -125,28 +111,27 @@ static func open(host) -> void:
 	for g in SpecialSystem.known(e.id):
 		var r := _check(host, e, g)
 		var ct := SpecialSystem.cost_text(r["cost"])
-		var txt := "%s%s [%dAP]" % [SpecialSystem.method_name(g, row), " " + ct if ct != "" else "", int(r["cost"]["ap"])]
-		if not r["ok"]:
-			txt = "%s%s · %s" % [SpecialSystem.method_name(g, row), " " + ct if ct != "" else "", r["why"]]
-		var b: Button = host._add_btn(txt, use.bind(host, e, g))
-		b.disabled = not r["ok"]
+		var item := String(r["cost"]["item"])
+		var ic: Texture2D = Assets.any_icon(item) if item != "" else (Assets.tex("res://assets/ui/stat/coin.png") if int(r["cost"]["money"]) > 0 else Assets.act_icon("perform" if g["type"] == "purify" else "party"))
+		var why := "" if r["ok"] else String(r["why"])
+		var b := BattleCard.row(host, SpecialSystem.method_name(g, row), "%s%s" % [ct + " · " if ct != "" else "", SpecialSystem.effect_text(g, row)], ic, int(r["cost"]["ap"]), "아직 안 됨" if why.length() > 9 else why, use.bind(host, e, g))
+		if why.length() > 9:  # 긴 까닭은 아래 두 줄 자리에 온전히 적는다
+			(b.get_child(b.get_child_count() - 1) as Label).text = "%s%s" % [ct + " · " if ct != "" else "", why]
+		b.clip_text = true
+		b.text = " ".join(PackedStringArray([b.text, ct, why]))
 		b.tooltip_text = "%s\n통하면: %s%s" % [String(g.get("note", "")), SpecialSystem.effect_text(g, row), "\n큰 기술이 오기 직전에 쓰면 좋습니다" if e.is_boss() else ""]
-		style(b, "ready" if r["ok"] else "lack")
+		if r["ok"]:
+			UiKit.glow(b, true)
 	var left := SpecialSystem.unknown(e.id)
 	if not left.is_empty():
-		var shut: bool = host.current.ap < 1 or SpecialSystem.debuff_turns(e) > 0
+		var shut := "이미 약해짐" if SpecialSystem.debuff_turns(e) > 0 else ("행동력 1 필요" if host.current.ap < 1 else "")
 		if not SpecialSystem.looked(e.id):
-			var lb: Button = host._add_btn("기색 살피기 [1AP]", look.bind(host, e))
-			lb.tooltip_text = "무엇에 끌리고 무엇을 꺼리는지 살펴 실마리를 얻습니다"
-			lb.disabled = shut
+			BattleCard.row(host, "기색 살피기", "무엇에 끌리고 무엇을 꺼리는지 실마리를 얻는다", Assets.act_icon("search"), 1, shut, look.bind(host, e))
 		if not SpecialSystem.refused(e.id, "money") and not SpecialSystem.known(e.id).any(func(g): return g["type"] == "bribe"):
-			var mb: Button = host._add_btn("돈 건네 보기 [1AP]", open_money.bind(host, e))
-			mb.disabled = shut
-		var ib: Button = host._add_btn("배낭에서 물건 내밀기 [1AP]", open_bag.bind(host, e))
-		ib.disabled = shut
-	var cap_btn: Button = host._add_btn("포획 [2AP]", host._open_capture)
-	cap_btn.disabled = host.current.ap < 2
-	host._add_btn("← 뒤로", host._show_commands)
+			BattleCard.row(host, "돈 건네 보기", "얼마를 바라는지 돈을 내밀어 본다", Assets.tex("res://assets/ui/stat/coin.png"), 1, shut, open_money.bind(host, e))
+		BattleCard.row(host, "배낭에서 물건 내밀기", "좋아하거나 꺼리는 물건을 찾아본다", Assets.act_icon("bag"), 1, shut, open_bag.bind(host, e))
+	BattleCard.row(host, "포획", "체력 30% 이하일 때 도구로 사로잡는다. 우두머리는 안 됨", Assets.act_icon("hunt"), 2, "" if host.current.ap >= 2 else "행동력 2 필요", host._open_capture)
+	host._show_back(host._show_commands)
 	host._refresh_state()
 
 
@@ -166,13 +151,13 @@ static func open_money(host, e: Combatant) -> void:
 	spin.get_line_edit().add_theme_font_size_override("font_size", 24)
 	host.bar.add_child(spin)
 	for n in [10, 50, 100]:
-		host._add_btn("+%d" % n, func(): spin.value += n, Vector2(144, 54))
-	host._add_btn("비우기", func(): spin.value = 0, Vector2(144, 54))
-	var give: Button = host._add_btn("이 돈을 건네기 [1AP]", func():
+		host._add_btn("+%d" % n, func(): spin.value += n, Vector2(150, 54))
+	host._add_btn("비우기", func(): spin.value = 0, Vector2(212, 54))
+	var give: Button = host._add_btn("이 돈을 건네기 · 행동력 1", func():
 		spin.apply()
-		offer_money(host, e, int(spin.value)), Vector2(434, 54))
+		offer_money(host, e, int(spin.value)), Vector2(466, 54))
 	give.disabled = have <= 0
-	host._add_btn("← 뒤로", open.bind(host), Vector2(280, 54))
+	host._show_back(open.bind(host))
 
 
 static func open_bag(host, e: Combatant) -> void:
@@ -182,12 +167,11 @@ static func open_bag(host, e: Combatant) -> void:
 	if clue != "":
 		_hint(host, "실마리: " + clue)
 	var ids := bag_items(host)
-	host._add_btn("← 뒤로", open.bind(host), Vector2(286, 50))  # 물건이 많으면 목록이 길어지므로 맨 앞에 둔다
+	host._show_back(open.bind(host))
 	for id in ids:
 		var no := SpecialSystem.refused(e.id, id)
-		var b: Button = host._add_btn("%s ×%d%s" % [GameState.item_display_name(id), int(host.engine.items[id]), " · 안 통함" if no else ""], offer_item.bind(host, e, id), Vector2(286, 50), 19)
-		b.disabled = no
-		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		var b := BattleCard.row(host, "%s ×%d" % [GameState.item_display_name(id), int(host.engine.items[id])], "건네 본다", Assets.any_icon(id), 1, "안 통함" if no else "", offer_item.bind(host, e, id))
+		b.tooltip_text = String(DataDB.get_row(id).get("desc", ""))
 	if ids.is_empty():
 		host.info_label.text = "내밀 만한 재료·음식·약초·교역품이 배낭에 없습니다"
 
@@ -309,4 +293,4 @@ static func _again(host) -> void:
 
 
 static func _log(host, text: String) -> void:
-	host.log_label.append_text(text + "\n")
+	host.log_text(text)

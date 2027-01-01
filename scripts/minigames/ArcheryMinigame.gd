@@ -12,7 +12,7 @@ var shots: Array = []  ## [{pos, hit, age}]
 
 
 func _setup() -> void:
-	instruction = "움직이는 표적을 클릭해 쏘세요 — 화살 %d발 중 %d발 명중 시 성공 (적 수괴 방어구 파괴 + HP 30%% 선제 삭감)" % [ARROWS, NEED_HITS]
+	instruction = "움직이는 표적을 클릭해 쏘세요 — 화살 %d발 중 %d발 명중 시 성공 (적 수괴 방어구 파괴 + 체력 30%% 선제 삭감)" % [ARROWS, NEED_HITS]
 
 
 func _tick(delta: float) -> void:
@@ -40,6 +40,7 @@ func _gui_input(ev: InputEvent) -> void:
 
 
 func _draw_game() -> void:
+	draw_circle(target_pos, target_r + 4, UiKit.GOLD)
 	draw_circle(target_pos, target_r, Color(0.75, 0.2, 0.15))
 	draw_circle(target_pos, target_r * 0.66, Color(0.95, 0.9, 0.8))
 	draw_circle(target_pos, target_r * 0.33, Color(0.75, 0.2, 0.15))
@@ -48,4 +49,4 @@ func _draw_game() -> void:
 		_draw_ox(s["pos"], s["hit"], 10.0, col)
 	var m := get_local_mouse_position()
 	draw_arc(m, 18, 0, TAU, 24, Color(1, 1, 1, 0.8), 2)
-	draw_string(font, Vector2(40, size.y - 30), "화살 %d  명중 %d/%d" % [arrows_left, hits, NEED_HITS], HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.WHITE)
+	_draw_note("화살 %d  명중 %d/%d" % [arrows_left, hits, NEED_HITS])

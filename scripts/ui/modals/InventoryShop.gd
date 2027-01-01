@@ -35,7 +35,7 @@ static func _fill_keeper(host, t: Dictionary) -> void:
 	bubble.position = Vector2(10, 6)
 	bubble.size = Vector2(280, 76)
 	bubble.add_theme_font_size_override("font_size", 17)
-	var bsb = host._flat(Color(1.0, 0.98, 0.92, 0.96), color, 3)
+	var bsb = host._flat(Color(1.0, 0.98, 0.92, 0.96), UiKit.LINE, 2)
 	bsb.set_content_margin_all(10)
 	for k in ["normal", "hover", "pressed"]:
 		bubble.add_theme_stylebox_override(k, bsb)
@@ -50,13 +50,13 @@ static func _fill_keeper(host, t: Dictionary) -> void:
 	plate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	plate.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	Assets.title(plate, 21)
-	plate.add_theme_color_override("font_color", Color(1, 0.94, 0.78))
-	plate.add_theme_stylebox_override("normal", host._flat(color.darkened(0.2), Color(1.0, 0.86, 0.5), 3))
+	plate.add_theme_color_override("font_color", UiKit.CREAM)
+	plate.add_theme_stylebox_override("normal", UiKit.box(UiKit.SHADE, UiKit.LINE, 2, 4, 6, 4))
 	plate.position = Vector2(140, 150)
 	plate.size = Vector2(154, 40)
 	host.keeper.add_child(plate)
 	var frame = Panel.new()
-	frame.add_theme_stylebox_override("panel", host._flat(Color(0, 0, 0, 0), color, 6))
+	frame.add_theme_stylebox_override("panel", UiKit.box(Color(0, 0, 0, 0), UiKit.LINE, 3, 4, 0, 0))
 	frame.size = size_
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	host.keeper.add_child(frame)

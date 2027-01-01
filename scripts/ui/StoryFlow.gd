@@ -81,7 +81,7 @@ static func _auto(host, a: Dictionary) -> bool:
 			if choice == "go":
 				host._event_stage(eid)
 			else:
-				GameState.note("【%s】 잠시 미뤘습니다 — 거점 화면 오른쪽 [%s]에서 이어 갑니다." % [EventSystem.definition(eid).get("name", eid), label(a)]))
+				GameState.note("【%s】 잠시 미뤘습니다 — 마을 화면의 [%s] 단추에서 이어 갑니다." % [EventSystem.definition(eid).get("name", eid), label(a)]))
 	else:
 		host._event_stage(eid)
 	return true

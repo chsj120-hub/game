@@ -136,6 +136,8 @@ func _run() -> void:
 			await shot("quiz_1.4")
 		if mg.box.get_combined_minimum_size().y > mg.size.y - 210.0:
 			over.append(int(mg.box.get_combined_minimum_size().y))
+		if mg.note.get_combined_minimum_size().y > mg.size.y + mg.note.offset_bottom - mg.note.offset_top + 1.0:  # 오른쪽 족자
+			over.append("족자 %d" % int(mg.note.get_combined_minimum_size().y))
 		mg.queue_free()
 		await frames(2)
 	check(over.is_empty(), "글이 많은 문답도 화면 안에 든다(넘침 %s)" % [over])

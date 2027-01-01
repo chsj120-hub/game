@@ -42,6 +42,7 @@ static func minigame_overrides(her_id: String) -> Dictionary:
 		return {}
 	var o: Dictionary = v.get("params", {}).duplicate()
 	o["_title"] = String(her.get("name", ""))
+	o["_her"] = her_id  # 문답 족자에 걸 그림
 	# 문제를 풀 단서: 현장 안내판(이름·지정·소재·설명) — 문항은 이 안내판과 고을 지식에서 나온다
 	# category 는 보상 종류를 정하는 게임 안의 분류라 내걸지 않는다(왕릉·고인돌도 'metal' 이다)
 	var known: bool = String(her.get("public_data", {}).get("relation", "")) == "same"  # 공식 기록과 같은 유산만 지정을 내건다

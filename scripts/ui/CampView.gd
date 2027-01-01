@@ -140,7 +140,7 @@ func _card(b: Button) -> void:
 		sb.bg_color = looks[k][0]
 		sb.border_color = looks[k][1]
 		sb.set_border_width_all(looks[k][2])
-		sb.set_corner_radius_all(14)
+		sb.set_corner_radius_all(6)
 		sb.set_content_margin_all(8)
 		b.add_theme_stylebox_override(k, sb)
 	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
@@ -161,7 +161,7 @@ func _build_top() -> void:
 	p.add_child(fire)
 	_label(p, "야영", Rect2(86, 20, 270, 40), 30, INK)
 	place_label = _label(p, "", Rect2(36, 62, 320, 28), 19, Color(0.35, 0.24, 0.11))
-	_button("✕ 그만두기", Rect2(420, 32, 190, 76), 23, close).theme_type_variation = "TileButton"  # 오른쪽 위는 길잡이 창 자리
+	_button("✕ 그만두기", Rect2(420, 40, 190, 60), 23, close)  # 오른쪽 위는 길잡이 창 자리
 
 
 func _build_chat() -> void:
@@ -430,5 +430,9 @@ func _draw() -> void:
 		draw_set_transform(Vector2(HERO_AT.position.x * 2.0 + HERO_AT.size.x, 0), 0.0, Vector2(-1, 1))  # 불 쪽(오른쪽)을 보게 뒤집기
 		draw_texture_rect(hero, HERO_AT, false)
 		draw_set_transform(Vector2.ZERO)
-	draw_rect(Rect2(0, 720, 1920, 360), Color(0.29, 0.18, 0.09))
-	draw_rect(Rect2(0, 720, 1920, 6), Color(0.85, 0.65, 0.23))
+	var cloth := UiKit.tex("back")  # 마을·걷기·전투 화면과 같은 쪽빛 천
+	if cloth:
+		draw_texture_rect_region(cloth, Rect2(0, 720, 1920, 360), Rect2(0, 0, 1920, 360))
+	else:
+		draw_rect(Rect2(0, 720, 1920, 360), UiKit.DEEP)
+	draw_rect(Rect2(0, 720, 1920, 4), UiKit.LINE)

@@ -9,14 +9,30 @@ static func _get_fx(host, uid: int) -> Dictionary:
 	return host._fx_state[uid]
 
 
+const ALLY_X := 440.0  ## 주인공이 서는 자리(FieldView 가 걷는 자리와 잇는다)
+
+
+## 등장: 주인공은 걷던 자리에서 물러서고, 적은 오른쪽 밖에서 차례로 걸어 나온다. k = 0→1
+static func enter_offset(host, c: Combatant) -> Vector2:
+	var k: float = host.enter_k
+	if k >= 1.0:
+		return Vector2.ZERO
+	if c.side == "ally":
+		var from: float = FieldView.hero_screen_x() if host.backdrop else ALLY_X + 260.0
+		return Vector2((from - ALLY_X) * (1.0 - smoothstep(0.0, 0.85, k)), -absf(sin(k * PI * 3.0)) * 12.0 * (1.0 - k))
+	var i: int = host.engine.enemies.find(c)
+	var e := clampf(k * 1.5 - 0.15 * mini(i, 3), 0.0, 1.0)
+	return Vector2(1000.0 * pow(1.0 - e, 2.0), -absf(sin(e * PI * 4.0)) * 14.0 * (1.0 - e))
+
+
 static func _fighter_center(host, c: Combatant) -> Vector2:
 	if c == null or host.engine == null:
-		return Vector2(760.0, host.GROUND_Y)
+		return Vector2(760.0, host.ground_y)
 	var list = host.engine.allies if c.side == "ally" else host.engine.enemies
 	var i = maxi(0, list.find(c))
 	var gap = minf(280.0, 700.0 / maxf(1.0, host.engine.enemies.size() - 1.0))
-	var cx = (440.0 - i * 190.0) if c.side == "ally" else (1090.0 + i * gap)
-	return Vector2(cx, host.GROUND_Y)
+	var cx = (ALLY_X - i * 190.0) if c.side == "ally" else (1090.0 + i * gap)
+	return Vector2(cx, host.ground_y)
 
 
 ## 전투 초상 컷인은 흐름을 끊으므로 각성 기술(sk_awk_*)과 3AP 특수 기술에만 쓴다. 2AP 일반 기술은 모션·이펙트만.
@@ -27,6 +43,11 @@ static func _cutin_worthy(host, sid: String) -> bool:
 static func _on_action_performed(host, info: Dictionary) -> void:
 	var actor: Combatant = info.get("actor")
 	if actor == null:
+		return
+	if host.quick():  # 자동 전투 [바로]: 쓰러진 모습만 남기고 연출은 건너뛴다
+		for h in info.get("hits", []):
+			if bool(h.get("died", false)):
+				host._get_fx(h["target"].uid)["dead"] = true
 		return
 	var used = String(info.get("skill_id", ""))
 	if actor.joint_skills.has(used):

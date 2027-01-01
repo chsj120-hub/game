@@ -66,10 +66,15 @@ func _draw_game() -> void:
 	var x0 := (size.x - lane_w * 4) / 2.0
 	var top := 150.0
 	var judge_y := size.y - 90.0
-	for i in 4:
-		draw_rect(Rect2(x0 + i * lane_w, top, lane_w - 6, judge_y - top + 30), Color(0.12, 0.1, 0.08))
-		draw_string(font, Vector2(x0 + i * lane_w + 20, judge_y + 60), LANE_LABEL[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color.WHITE)
-	draw_line(Vector2(x0, judge_y), Vector2(x0 + lane_w * 4, judge_y), Color(1, 0.85, 0.3), 4)
+	_draw_paper(Rect2(x0 - 4, top + 14, lane_w * 4 + 2, judge_y - top + 16))
+	for i in 4:  # 정간보처럼 한지에 칸줄
+		if i > 0:
+			draw_line(Vector2(x0 + i * lane_w - 3, top + 14), Vector2(x0 + i * lane_w - 3, judge_y + 30), Color("8a6a3a"), 2)
+		draw_string(font, Vector2(x0 + i * lane_w, judge_y + 74), LANE_LABEL[i], HORIZONTAL_ALIGNMENT_CENTER, lane_w - 6, 24, UiKit.CREAM)
+	for j in range(1, 8):
+		var ly := lerpf(top + 14, judge_y, j / 8.0)
+		draw_line(Vector2(x0 - 4, ly), Vector2(x0 + lane_w * 4 - 2, ly), Color(0.54, 0.42, 0.23, 0.35), 1)
+	draw_line(Vector2(x0, judge_y), Vector2(x0 + lane_w * 4 - 6, judge_y), UiKit.RED, 5)
 	for n in notes:
 		if n["state"] != 0:
 			continue
@@ -77,5 +82,8 @@ func _draw_game() -> void:
 		if dt > FALL_TIME:
 			continue
 		var y := judge_y - (dt / FALL_TIME) * (judge_y - top)
-		draw_circle(Vector2(x0 + n["lane"] * lane_w + lane_w / 2.0 - 3, y), 22, Color(0.95, 0.8, 0.3))
-	draw_string(font, Vector2(40, size.y - 30), "명중 %d / %d  (%.0f%%)" % [hits, notes.size(), _rate() * 100], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color.WHITE)
+		var at := Vector2(x0 + n["lane"] * lane_w + lane_w / 2.0 - 3, maxf(y, top + 38))
+		draw_circle(at, 24, Color("7a4d12"))
+		draw_circle(at, 21, Color("edb93c"))
+		draw_circle(at - Vector2(6, 7), 6, Color(1, 0.96, 0.78, 0.8))
+	_draw_note("명중 %d / %d  (%.0f%%)" % [hits, notes.size(), _rate() * 100])

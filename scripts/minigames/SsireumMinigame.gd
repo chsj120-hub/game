@@ -62,7 +62,7 @@ func _draw_game() -> void:
 	var w := size.x * 0.6
 	var x := (size.x - w) / 2.0
 	var y := size.y / 2.0
-	draw_rect(Rect2(x, y, w, 40), Color(0.2, 0.2, 0.2))
+	_draw_groove(Rect2(x, y, w, 40))
 	draw_rect(Rect2(x, y, w * gauge / 100.0, 40), Color(0.9, 0.6, 0.2))
 	_draw_center_text("샅바 게이지 %d / 100" % int(gauge), y - 16, 26, Color.WHITE)
 	if prompt_key != 0:

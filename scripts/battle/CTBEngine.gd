@@ -125,7 +125,7 @@ func _apply_minigame() -> void:
 	if fx.has("leader_hp_cut") and leader:
 		var cut: float = leader.max_hp * float(fx["leader_hp_cut"]) * sc
 		leader.hp = maxf(1.0, leader.hp - cut)
-		_emit("선제 저격! %s HP −%d" % [leader.name, int(cut)])
+		_emit("선제 저격! %s 체력 −%d" % [leader.name, int(cut)])
 	if fx.get("dispel_enemy_buffs", false):
 		for e in enemies:
 			e.clear_positive_buffs()
@@ -276,7 +276,7 @@ func end_ally_turn(actor: Combatant) -> void:
 	if actor.spent == 0:
 		defend(actor)
 		return
-	_emit("%s 턴 종료 (AP %d 사용 → 다음 턴 지연 %d)" % [actor.name, actor.spent, int(-Balance.restart_gauge(actor.spent))])
+	_emit("%s 턴 종료 (행동력 %d 사용 → 다음 턴 지연 %d)" % [actor.name, actor.spent, int(-Balance.restart_gauge(actor.spent))])
 	_finish(actor)
 
 
@@ -289,6 +289,11 @@ func skill_row(sid: String) -> Dictionary:
 	if sk.is_empty():
 		return {"id": "basic", "name": "공격", "target": "enemy", "element": "weapon", "affinity": "weapon", "power": 1.0, "ap_cost": 1, "cooldown": 0}
 	return sk
+
+
+## 기술의 위력. solo_power 가 있는 광역 기술은 맞을 적이 하나뿐이면 그 값(한곳에 몰아 던짐)
+static func base_power(sk: Dictionary, foes: int) -> float:
+	return float(sk["solo_power"]) if foes == 1 and sk.has("solo_power") else float(sk.get("power", 0.0))
 
 
 func can_use(actor: Combatant, sid: String) -> bool:
@@ -328,6 +333,34 @@ func _hit(actor: Combatant, t: Combatant, sk: Dictionary, power: float, weak := 
 	return Balance.damage(actor.atk() * power, krank, hit_aff, bonus, crit, t.defense(), di, t.resist(elem), t.flat_red, am)
 
 
+## 카드에 적는 예상 피해(치명 빼고). 난수와 상태는 그대로 둔다. 통하지 않으면 0
+func estimate(actor: Combatant, sid: String, target: Combatant) -> int:
+	var sk := skill_row(sid)
+	var foes := living(enemies)
+	var t: Combatant = target if target != null and target.is_alive() and target.side != actor.side else _auto_target(actor, foes)
+	if t == null:
+		return 0
+	var elem := String(sk.get("element", "weapon"))
+	var we: Dictionary = t.ward_effect(elem, actor.element if elem == "weapon" else elem)
+	if sk.get("effects", {}).get("dispel", false):  # 때리기 전에 보호막부터 푸는 기술
+		we = {"kind": "none", "mult": 1.0}
+	if String(we["kind"]) != "none" or (t.magic_immune_turns > 0 and not (elem in ["weapon", "none"])):
+		return 0
+	var power := base_power(sk, foes.size()) * actor.skill_mult * float(sk.get("effects", {}).get("kind_power", {}).get(t.kind, 1.0))
+	if actor.comp_skills.has(sid):
+		power *= float(actor.comp_skills[sid].get("mult", 1.0))
+	elif actor.joint_skills.has(sid):
+		power *= float(actor.joint_skills[sid].get("mult", 1.0))
+	power *= float(actor.empower.get("mult", 1.0))
+	var seed_state := rng.state
+	var crit := actor.crit
+	actor.crit = -9.0
+	var dmg := _hit(actor, t, sk, power, bool(actor.empower.get("weak", false)))
+	actor.crit = crit
+	rng.state = seed_state
+	return maxi(1, int(dmg * float(we["mult"]) * (Balance.guard_mult() if t.guarding else 1.0)))
+
+
 func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 	var sk := skill_row(sid)
 	var cost := int(sk.get("ap_cost", 1))
@@ -361,7 +394,7 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 	var foes := living(enemies) if actor.side == "ally" else living(allies)
 	var friends := living(allies) if actor.side == "ally" else living(enemies)
 	var targets := _skill_targets(actor, sk, target, foes, friends)
-	var power := float(sk.get("power", 0.0)) * mult * (actor.skill_mult if actor.side == "ally" else 1.0)
+	var power := base_power(sk, foes.size()) * mult * (actor.skill_mult if actor.side == "ally" else 1.0)
 	var magic := not (String(sk.get("element", "weapon")) in ["weapon", "none"])
 	var parts := PackedStringArray()
 	var hits := []
@@ -400,7 +433,7 @@ func use_skill(actor: Combatant, sid: String, target: Combatant) -> void:
 	_apply_self_effects(actor, eff, mult, friends, parts, hits)
 	if int(sk.get("cooldown", 0)) > 0:
 		actor.cooldowns[sid] = int(sk["cooldown"]) + 1  # 사용한 턴 종료 시 1 감소 → 이후 자기 턴 N번 재사용 불가
-	_emit("%s%s 「%s」%s(%dAP · 남은 %d) %s" % [by_name, actor.name, sk.get("name", sid), tale, cost, actor.ap, ", ".join(parts)])
+	_emit("%s%s 「%s」%s(행동력 %d · 남은 %d) %s" % [by_name, actor.name, sk.get("name", sid), tale, cost, actor.ap, ", ".join(parts)])
 	action_performed.emit({
 		"actor": actor,
 		"targets": targets,
@@ -459,7 +492,7 @@ func _strike(actor: Combatant, t: Combatant, sk: Dictionary, power: float, magic
 			t.take_damage(dmg)
 			t.min_ratio = minf(t.min_ratio, t.hp_ratio())
 			hit_info["dmg"] = dmg
-			parts.append("%s −%d%s%s" % [t.name, dmg, " (방어)" if t.guarding else "", " (불사: HP 1 로 버팀)" if warded else ""])
+			parts.append("%s −%d%s%s" % [t.name, dmg, " (방어)" if t.guarding else "", " (불사: 체력 1로 버팀)" if warded else ""])
 			if float(we["reflect"]) > 0.0 and actor.is_alive():
 				var back := minf(float(dmg) * float(we["reflect"]), actor.max_hp * 0.25)
 				actor.take_damage(back)
@@ -585,7 +618,7 @@ func use_item(actor: Combatant, item_id: String, target: Combatant, free: bool =
 	if effect.has("death_ward") and t.is_alive():  # 선단 불사환: 3턴 즉사 방지
 		var dw: Dictionary = effect["death_ward"]
 		t.add_status("death_ward", int(dw.get("turns", 3)))
-		_emit("%s 불사(不死) — %d턴 동안 HP 가 1 아래로 내려가지 않음" % [t.name, int(dw.get("turns", 3))])
+		_emit("%s 불사(不死) — %d턴 동안 체력이 1 아래로 내려가지 않음" % [t.name, int(dw.get("turns", 3))])
 	if effect.has("heal_pct") and t.is_alive() and t.side == actor.side:
 		var hb := float(GameState.buff_totals().get("heal_bonus", 0.0))
 		var iheal := int(t.heal(float(effect["heal_pct"]) * q_mult * (1.0 + float(DataDB.classes_doc.get("life_effects", {}).get("nong", {}).get("herbal_heal", 0.0)) * int(GameState.party_knowledge().get("nong", 0)) + hb)))
@@ -649,9 +682,9 @@ func can_capture(actor: Combatant, tool_row: Dictionary, target: Combatant) -> S
 	if not target.row.get("capturable", false):
 		return "포획할 수 없는 대상"
 	if target.hp_ratio() > Balance.dying_ratio():
-		return "빈사(HP %d%% 이하) 상태가 아님" % int(Balance.dying_ratio() * 100)
+		return "빈사(체력 %d%% 이하) 상태가 아님" % int(Balance.dying_ratio() * 100)
 	if actor.ap < 2:
-		return "AP 부족(2 필요)"
+		return "행동력 부족(2 필요)"
 	if Balance.capture_chance(tool_row, target.row, target.hp_ratio(), 0.0) <= 0.0:
 		return "이 도구로는 잡을 수 없는 대상"
 	return ""
@@ -667,7 +700,7 @@ func try_capture(actor: Combatant, tool_row: Dictionary, target: Combatant, bonu
 		captured.append(target.id)
 		_emit("%s %s 성공! (%.0f%%)" % [target.name, tool_row.get("method", "포획"), chance * 100])
 	elif chance <= 0.0:
-		_emit("포획 불가 — %s" % ("보스는 포획할 수 없음" if target.is_boss() else "빈사(HP 30% 이하) 상태가 아님"))
+		_emit("포획 불가 — %s" % ("보스는 포획할 수 없음" if target.is_boss() else "빈사(체력 30% 이하) 상태가 아님"))
 	else:
 		_emit("%s 포획 실패 (%.0f%%)" % [target.name, chance * 100])
 	_check_end()
@@ -795,7 +828,7 @@ func choose(a: Combatant) -> Dictionary:
 			continue  # 무효·흡수 속성은 피한다
 		var n := foes.size() if String(sk4["target"]) == "enemies" else 1
 		var mult := float(a.comp_skills[s].get("mult", 1.0)) if a.comp_skills.has(s) else 1.0
-		var score := float(sk4["power"]) * mult * n * (1.0 - focus.resist(elem)) * float(wfx["mult"]) / maxf(1.0, float(sk4.get("ap_cost", 1)))
+		var score := base_power(sk4, foes.size()) * mult * n * (1.0 - focus.resist(elem)) * float(wfx["mult"]) / maxf(1.0, float(sk4.get("ap_cost", 1)))
 		if score > bs:
 			bs = score
 			best = s
