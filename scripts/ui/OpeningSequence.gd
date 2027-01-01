@@ -15,13 +15,15 @@ const DISCLAIMER_LINES := [
 	{"who": "narration", "text": "이 이야기는 역사와 설화를 게임에 맞게 고쳐 쓴 것이며, 새로 지어낸 이야기도 섞여 있습니다."},
 	{"who": "narration", "text": "[도감]과 [퀘스트 장부]의 글 끝에 붙은 〔각색〕·〔창작〕 안내에서 어디까지가 전해 오는 이야기인지 볼 수 있습니다."}]
 const CHAR_SEC := 0.045  ## 타자기 한 글자 시간
+const CARD_BOX := Rect2(40, 780, 1840, 290)     ## 삽화 아래 글 상자(대화창과 같은 자리)
+const NOTE_BOX := Rect2(260, 280, 1400, 560)    ## 각색 안내
 
 var _stage: Control
 var _pic: TextureRect
-var _band: ColorRect
+var _band: Panel
 var _text: Label
-var _era: Label
-var _place: Label
+var _head: Control            ## 왼쪽 위 쪽빛 천: 곳·이름과 때
+var _head_text := ["", ""]
 var _hint: Label
 var _typing := false
 var _type_tw: Tween
@@ -33,11 +35,7 @@ var _running := false
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	var black := ColorRect.new()
-	black.set_anchors_preset(Control.PRESET_FULL_RECT)
-	black.color = Color.BLACK
-	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(black)
+	add_child(_paper())  # 장면이 바뀔 때도 까만 화면 대신 한지가 보인다
 	_stage = Control.new()
 	_stage.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -50,55 +48,66 @@ func _ready() -> void:
 	_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage.add_child(_pic)
-	_band = ColorRect.new()
-	_band.position = Vector2(0, 760)
-	_band.size = Vector2(SCENE.x, 320)
-	_band.color = Color(0.04, 0.025, 0.015, 0.72)
+	_band = Panel.new()  # 대화창과 같은 쪽빛 테두리 한지
+	_band.add_theme_stylebox_override("panel", _frame())
 	_band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage.add_child(_band)
 	_text = Label.new()
-	_text.position = Vector2(200, 800)
-	_text.size = Vector2(1520, 220)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_text.add_theme_font_size_override("font_size", 38)
-	_text.add_theme_color_override("font_color", Color(1.0, 0.95, 0.82))
-	_text.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.02))
-	_text.add_theme_constant_override("outline_size", 6)
+	_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	if Assets.font_text:
+		_text.add_theme_font_override("font", Assets.font_text)
+	_text.add_theme_font_size_override("font_size", 36)
+	_text.add_theme_color_override("font_color", UiKit.INK)
 	_text.add_theme_constant_override("line_spacing", 10)
 	_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage.add_child(_text)
-	_era = _center_label(300, 36, Color(1.0, 0.86, 0.5))
-	_place = _center_label(350, 84, Color.WHITE)
+	_place_text(CARD_BOX)
+	_head = Control.new()
+	_head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_head.draw.connect(func(): UiKit.draw_head(_head, _head_text[0], _head_text[1]))
+	_head.modulate.a = 0.0
+	_stage.add_child(_head)
 	_hint = Label.new()
-	_hint.text = "▼"
-	_hint.position = Vector2(1740, 990)
-	_hint.add_theme_font_size_override("font_size", 34)
-	_hint.add_theme_color_override("font_color", Color(1.0, 0.86, 0.5))
+	_hint.text = "▼ 클릭 · Space"
+	_hint.add_theme_font_size_override("font_size", 23)
+	_hint.add_theme_color_override("font_color", Assets.INDIGO)
 	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage.add_child(_hint)
 	var skip := Button.new()
 	skip.text = "건너뛰기 ▶▶"
-	skip.position = Vector2(1660, 40)
-	skip.size = Vector2(220, 60)
+	skip.position = Vector2(SCENE.x - 250, 24)
+	UiKit.skin(skip, "plate", [14, 14, 14, 14], [26, 10, 26, 10])
+	UiKit.ink(skip, UiKit.CREAM, true)
 	skip.focus_mode = Control.FOCUS_NONE
 	skip.pressed.connect(_on_skip)
 	add_child(skip)
 	hide()
 
 
-func _center_label(y: float, fs: int, col: Color) -> Label:
-	var l := Label.new()
-	l.position = Vector2(0, y)
-	l.size = Vector2(SCENE.x, fs + 30)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_font_size_override("font_size", fs)
-	l.add_theme_color_override("font_color", col)
-	l.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.02))
-	l.add_theme_constant_override("outline_size", 10)
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l.modulate.a = 0.0
-	_stage.add_child(l)
-	return l
+func _paper() -> TextureRect:
+	var p := TextureRect.new()
+	p.texture = UiKit.tex("map_paper")
+	p.set_anchors_preset(Control.PRESET_FULL_RECT)
+	p.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	p.stretch_mode = TextureRect.STRETCH_SCALE
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return p
+
+
+func _frame() -> StyleBox:
+	var s: StyleBox = Assets.frame_style("scroll_box", 52, 40, 30)
+	return s if s != null else Assets.panel_style("dialogue", Assets.PAPER, Assets.BRASS)
+
+
+## 글 상자를 놓고 글과 [클릭] 표시를 그 안에 맞춘다
+func _place_text(r: Rect2) -> void:
+	_band.position = r.position
+	_band.size = r.size
+	_text.position = r.position + Vector2(70, 26)
+	_text.size = r.size - Vector2(140, 66)
+	if _hint != null:
+		_hint.position = r.end - Vector2(240, 58)
 
 
 ## 프롤로그 재생. 끝나면(또는 건너뛰면) cb 호출
@@ -122,8 +131,8 @@ func _run(pro: Dictionary) -> void:
 	_pic.modulate.a = 0.0
 	_band.hide()
 	_hint.hide()
-	for l in [_text, _era, _place]:
-		l.modulate.a = 0.0
+	_text.modulate.a = 0.0
+	_head.modulate.a = 0.0
 	await _disclaimer()
 	var flow := String(pro.get("flow", ""))
 	if not _skip and flow != "" and IntroView.cutscene([flow]):
@@ -144,10 +153,11 @@ func _run(pro: Dictionary) -> void:
 
 func _disclaimer() -> void:
 	_pic.modulate.a = 0.0
-	_band.hide()
+	_set_head("길을 나서기 전에", "")
+	_head.modulate.a = 1.0
+	_place_text(NOTE_BOX)
+	_band.show()
 	_text.text = DISCLAIMER
-	_text.position = Vector2(260, 360)
-	_text.size = Vector2(1400, 400)
 	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_text.visible_ratio = 1.0
 	_text.modulate.a = 1.0
@@ -163,9 +173,15 @@ func _disclaimer() -> void:
 	var tw2 := create_tween()
 	tw2.tween_property(_stage, "modulate:a", 0.0, 0.5)
 	await tw2.finished
-	_text.position = Vector2(200, 800)
-	_text.size = Vector2(1520, 220)
+	_head.modulate.a = 0.0
+	_text.text = ""  # 긴 안내 글이 남아 있으면 글 칸이 그 높이 아래로 줄지 않는다
+	_place_text(CARD_BOX)
 	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+
+
+func _set_head(title: String, sub: String) -> void:
+	_head_text = [title, sub]
+	_head.queue_redraw()
 
 
 func _card(c: Dictionary, title: Dictionary) -> void:
@@ -177,8 +193,7 @@ func _card(c: Dictionary, title: Dictionary) -> void:
 	_text.text = String(c.get("text", ""))
 	_text.visible_ratio = 0.0
 	_text.modulate.a = 1.0
-	_era.modulate.a = 0.0
-	_place.modulate.a = 0.0
+	_head.modulate.a = 0.0
 	_hint.hide()
 	_stage.modulate.a = 0.0
 	if _zoom_tw and _zoom_tw.is_valid():
@@ -189,14 +204,8 @@ func _card(c: Dictionary, title: Dictionary) -> void:
 	tw.tween_property(_stage, "modulate:a", 1.0, 0.6)
 	await tw.finished
 	if not title.is_empty():
-		_era.text = String(title.get("era", ""))
-		_place.text = "%s · %s" % [String(title.get("place", "")), String(title.get("name", ""))]
-		var tt := create_tween()
-		tt.tween_property(_era, "modulate:a", 1.0, 0.8)
-		tt.parallel().tween_property(_place, "modulate:a", 1.0, 1.0)
-		tt.tween_interval(3.2)
-		tt.tween_property(_era, "modulate:a", 0.0, 0.8)
-		tt.parallel().tween_property(_place, "modulate:a", 0.0, 0.8)
+		_set_head("%s · %s" % [String(title.get("place", "")), String(title.get("name", ""))], String(title.get("era", "")))
+		create_tween().tween_property(_head, "modulate:a", 1.0, 0.9)  # 첫 장이 끝날 때까지 걸려 있다
 		await get_tree().create_timer(1.6).timeout
 	if _skip:
 		return
@@ -252,16 +261,6 @@ func _input(ev: InputEvent) -> void:
 
 
 ## 첫 목표 카드: 지금 있는 곳에서 첫 목적지까지 길이 그려진다. 누르면 닫힘
-func _pill(c: Color) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = c
-	s.set_corner_radius_all(18)
-	s.set_content_margin_all(12)
-	s.border_color = Color(0.45, 0.25, 0.1)
-	s.set_border_width_all(3)
-	return s
-
-
 func show_goal(from_name: String, to_name: String, note: String, cb: Callable, from_id: String = "", to_id: String = "") -> void:
 	if DisplayServer.get_name() == "headless" or not is_inside_tree() or _running:
 		if cb.is_valid():
@@ -271,101 +270,83 @@ func show_goal(from_name: String, to_name: String, note: String, cb: Callable, f
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0.93, 0.87, 0.72)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(bg)
-	var a := Vector2(520, 520)
-	var b := Vector2(1400, 360)
-	# 같은 권역이면 그 권역 지도를 깔고 실제 위치에 점을 찍는다
-	var on_map := false
+	root.add_child(_paper())
+	var a := Vector2(360, 640)
+	var b := Vector2(960, 420)
+	# 같은 권역이면 그 고장의 한지 지도를 깔고, 두 고을이 왼쪽에 알맞게 들어오도록 키운다
 	if from_id != "" and to_id != "":
 		var rg := String(DataDB.get_row(from_id).get("region", ""))
-		var mt := String(DataDB.region_row(rg).get("map_texture", ""))
-		if rg != "" and rg == String(DataDB.get_row(to_id).get("region", "")) and mt != "" and ResourceLoader.exists(mt):
-			var mp := TextureRect.new()
-			mp.texture = load(mt)
-			mp.set_anchors_preset(Control.PRESET_FULL_RECT)
-			mp.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			mp.stretch_mode = TextureRect.STRETCH_SCALE
-			mp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			root.add_child(mp)
-			var shade := ColorRect.new()
-			shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-			shade.color = Color(0.1, 0.06, 0.02, 0.28)
-			shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			root.add_child(shade)
-			a = DataDB.node_pos(from_id) * 0.5
-			b = DataDB.node_pos(to_id) * 0.5
-			on_map = true
+		var tex := Assets.tex(Assets.hanji_path(rg)) if rg != "" else null
+		if tex != null and rg == String(DataDB.get_row(to_id).get("region", "")):
+			var pa := DataDB.node_pos(from_id) * 0.5
+			var pb := DataDB.node_pos(to_id) * 0.5
+			var k := clampf(minf(620.0 / maxf(1.0, absf(pa.x - pb.x)), 420.0 / maxf(1.0, absf(pa.y - pb.y))), 1.0, 2.6)
+			var at := Vector2(660, 600) - (pa + pb) * 0.5 * k
+			at = at.clamp(SCENE * (1.0 - k), Vector2.ZERO)
+			var sheet := MapSheet.new()
+			sheet.set_anchors_preset(Control.PRESET_FULL_RECT)
+			sheet.show_behind_parent = false
+			sheet.lay(tex, Rect2(at, SCENE * k), null, Vector2.ONE)
+			root.add_child(sheet)
+			a = pa * k + at
+			b = pb * k + at
 	var line := Line2D.new()
-	line.width = 8.0
-	line.default_color = Color(0.7, 0.18, 0.1)
+	line.width = 7.0
+	line.default_color = MapModal.INJU
+	line.joint_mode = Line2D.LINE_JOINT_ROUND
+	line.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	line.end_cap_mode = Line2D.LINE_CAP_ROUND
 	line.points = PackedVector2Array([a, a])
 	root.add_child(line)
-	for p in [[a, from_name, Color(0.25, 0.4, 0.2)], [b, to_name, Color(0.7, 0.18, 0.1)]]:
-		var dot := ColorRect.new()
-		dot.color = p[2]
-		dot.size = Vector2(36, 36)
-		dot.position = (p[0] as Vector2) - Vector2(18, 18)
-		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		root.add_child(dot)
+	for p in [[a, from_name, from_id, a.y <= b.y], [b, to_name, to_id, b.y < a.y]]:  # 위쪽 고을은 이름을 위에, 아래쪽은 아래에(겹치지 않게)
+		var mark := TextureRect.new()
+		mark.texture = Assets.round_marker(String(DataDB.get_row(String(p[2])).get("type", "town")))
+		mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		mark.size = Vector2(76, 76)
+		mark.position = (p[0] as Vector2) - Vector2(38, 38)
+		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		root.add_child(mark)
 		var l := Label.new()
 		l.text = String(p[1])
-		l.position = (p[0] as Vector2) + Vector2(-160, 28)
-		l.size = Vector2(320, 60)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.add_theme_font_size_override("font_size", 40)
-		l.add_theme_color_override("font_color", Color(0.2, 0.1, 0.04))
+		l.add_theme_stylebox_override("normal", UiKit.plate())
+		UiKit.bold(l, 32)
+		l.add_theme_color_override("font_color", UiKit.CREAM)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		if on_map:
-			l.add_theme_stylebox_override("normal", _pill(Color(0.96, 0.9, 0.74, 0.92)))
-			l.size = Vector2(320, 60)
 		root.add_child(l)
-	var head := Label.new()
-	head.text = "【첫 목표】"
-	head.position = Vector2(0, 120)
-	head.size = Vector2(SCENE.x, 90)
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	head.add_theme_font_size_override("font_size", 68)
-	head.add_theme_color_override("font_color", Color(0.45, 0.12, 0.06))
+		var sz := l.get_minimum_size()
+		l.size = sz
+		l.position = (p[0] as Vector2) + Vector2(-sz.x / 2.0, -50.0 - sz.y if p[3] else 50.0)
+		l.position.x = maxf(20.0, l.position.x)
+	var head := Control.new()
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if on_map:
-		head.add_theme_color_override("font_outline_color", Color(1, 0.96, 0.84))
-		head.add_theme_constant_override("outline_size", 14)
-		head.position = Vector2(50, 30)
-		head.size = Vector2(700, 90)
-		head.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		head.add_theme_font_size_override("font_size", 60)
+	head.draw.connect(func(): UiKit.draw_head(head, "첫 목표", "%s → %s" % [from_name, to_name]))
 	root.add_child(head)
+	var pn := PanelContainer.new()
+	pn.add_theme_stylebox_override("panel", _frame())
+	pn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pn.position = Vector2(1240, 380)
+	pn.custom_minimum_size = Vector2(620, 320)
 	var nt := Label.new()
 	nt.text = note
-	nt.position = Vector2(260, 700)
-	nt.size = Vector2(1400, 220)
-	nt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	nt.add_theme_font_size_override("font_size", 36)
-	nt.add_theme_color_override("font_color", Color(0.2, 0.1, 0.04))
+	nt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	nt.custom_minimum_size = Vector2(516, 0)
+	nt.add_theme_font_size_override("font_size", 33)
+	nt.add_theme_constant_override("line_spacing", 8)
+	nt.add_theme_color_override("font_color", UiKit.INK)
 	nt.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if on_map:
-		var pn := Panel.new()
-		pn.add_theme_stylebox_override("panel", _pill(Color(0.96, 0.9, 0.74, 0.93)))
-		pn.position = Vector2(1250, 380)
-		pn.size = Vector2(620, 330)
-		pn.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		nt.set_anchors_preset(Control.PRESET_FULL_RECT)
-		nt.offset_left = 20
-		nt.offset_top = 16
-		nt.offset_right = -20
-		nt.offset_bottom = -16
-		nt.add_theme_font_size_override("font_size", 34)
-		nt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		pn.add_child(nt)
-		root.add_child(pn)
-	else:
-		root.add_child(nt)
+	pn.add_child(nt)
+	root.add_child(pn)
+	var tip := Label.new()
+	tip.text = "▼ 클릭 · Space"
+	tip.position = Vector2(1680, 1010)
+	tip.add_theme_font_size_override("font_size", 24)
+	tip.add_theme_color_override("font_color", Assets.INDIGO)
+	tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(tip)
 	add_child(root)
+	move_child(root, 1)  # [건너뛰기] 아래
 	_stage.hide()
 	show()
 	move_to_front()

@@ -29,17 +29,28 @@ static func total(list: Array) -> int:
 
 
 func setup(width: float) -> void:
-	var ow := Assets.overworld()
+	var ow := Assets.tex(Assets.hanji_path(""))
 	custom_minimum_size = Vector2(width, width * (float(ow.get_height()) / ow.get_width() if ow else 1.43))
 	_marks = marks()
+	# 지도 창과 같은 결: 구겨진 한지 위에 먹선 그림을 곱한다
+	for spec in [[UiKit.tex("map_paper"), false], [ow, true]]:
+		var tr := TextureRect.new()
+		tr.texture = spec[0]
+		tr.set_anchors_preset(Control.PRESET_FULL_RECT)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_SCALE
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tr.show_behind_parent = true
+		if spec[1]:
+			var mul := CanvasItemMaterial.new()
+			mul.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
+			tr.material = mul
+		add_child(tr)
 	queue_redraw()
 
 
 func _draw() -> void:
-	var ow := Assets.overworld()
-	if ow:
-		draw_texture_rect(ow, Rect2(Vector2.ZERO, size), false)
-	var font := get_theme_default_font()
+	var font: Font = Assets.font_bold if Assets.font_bold else get_theme_default_font()
 	for m in _marks:
 		var c := Vector2(float(m["pos"][0]) * size.x, clampf(float(m["pos"][1]) * size.y, 24, size.y - 42))
 		for i in 4:
@@ -49,5 +60,6 @@ func _draw() -> void:
 			draw_rect(q, INK if done else Color(0.45, 0.33, 0.2, 0.7), false, 1.5)
 			draw_string(font, q.position + Vector2(0, 15), String(RegionStamps.NAMES[RegionStamps.KEYS[i]]).left(1), HORIZONTAL_ALIGNMENT_CENTER, SEAL - 2, 14, Color.WHITE if done else Color(0.45, 0.33, 0.2))
 		var at := c + Vector2(-60, SEAL + 14)
-		draw_string_outline(font, at, m["name"], HORIZONTAL_ALIGNMENT_CENTER, 120, 15, 5, Color(0.98, 0.94, 0.84, 0.95))
-		draw_string(font, at, m["name"], HORIZONTAL_ALIGNMENT_CENTER, 120, 15, INK if false not in m["done"] else Color(0.2, 0.12, 0.05))
+		var w := font.get_string_size(m["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 10.0
+		draw_rect(Rect2(c.x - w / 2.0 - 1.0, c.y + SEAL - 1.0, w, 21), Color(0.99, 0.95, 0.85, 0.95))  # 산 그림에 이름이 묻히지 않게
+		draw_string(font, at + Vector2(-1, 1), m["name"], HORIZONTAL_ALIGNMENT_CENTER, 120, 16,INK if false not in m["done"] else Color(0.2, 0.12, 0.05))

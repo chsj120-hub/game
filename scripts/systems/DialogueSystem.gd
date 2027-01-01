@@ -307,7 +307,7 @@ static func check_req(req: Dictionary) -> String:
 	if req.is_empty():
 		return ""
 	if req.has("rank") and gs.rank < int(req["rank"]):
-		return "신분 Rank %d 필요" % int(req["rank"])
+		return "신분 %d단계 필요" % int(req["rank"])
 	if req.has("turf") and RivalSystem.turf(gs.current_region) < int(req["turf"]):  # 이 고장의 내 터(0~100)
 		return "이 고장의 %s %d 필요" % [RivalSystem.turf_name(), int(req["turf"])]
 	if req.has("money") and gs.money < int(req["money"]):

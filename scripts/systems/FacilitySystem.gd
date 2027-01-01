@@ -133,7 +133,7 @@ static func _actions_city_core(fac: String, gs, out: Array) -> void:
 		"gwana":
 			var pa: bool = gs.promotion_available()
 			out.append({"id": "promote", "text": "신분 승급 심사", "disabled": not pa,
-				"hint": "Rank %d 심사 가능" % (gs.rank + 1) if pa else "명성 %d/%d" % [gs.reputation, Balance.rank_threshold(mini(gs.rank + 1, Balance.max_rank()))]})
+				"hint": "신분 %d단계 심사 가능" % (gs.rank + 1) if pa else "명성 %d/%d" % [gs.reputation, Balance.rank_threshold(mini(gs.rank + 1, Balance.max_rank()))]})
 			out.append({"id": "heritage_pending", "text": "유물 봉납", "hint": "가진 유물 %d점" % HeritageSystem.pending().size()})
 			out.append({"id": "gwana_doc", "text": "조정 공문 수령(전령 퀘스트)", "hint": "권역 내 2노드"})
 			out.append({"id": "quest_board", "text": "관아 의뢰 게시판 (추천·청부)", "hint": "%d건" % (RouteQueue.board_quests(gs.current_node, "gwana").size() + SideSystems.board_commissions_for("gwana").size())})
@@ -217,10 +217,10 @@ static func _actions_trade_craft(fac: String, gs, out: Array) -> void:
 			var nxt_g: int = gs.caravan_level + 1
 			if nxt_g < ct_g.size():
 				var ci_g: Dictionary = ct_g[nxt_g]
-				out.append({"id": "caravan_upgrade", "text": "행단 확장 → %s (Lv.%d)" % [String(ci_g["name"]), nxt_g],
+				out.append({"id": "caravan_upgrade", "text": "행단 확장 → %s (%d단계)" % [String(ci_g["name"]), nxt_g],
 					"hint": "%d냥 · 적재+%d · 속도+%d%% · 일유지 %d냥" % [int(ci_g["cost"]), int(ci_g["carry"]), int(round(float(ci_g["speed"]) * 100.0)), int(ci_g["upkeep"])]})
 			else:
-				out.append({"id": "caravan_upgrade", "text": "행단 확장 (최대 Lv.%d)" % gs.caravan_level, "disabled": true, "hint": "최고 단계"})
+				out.append({"id": "caravan_upgrade", "text": "행단 확장 (끝 단계 %d)" % gs.caravan_level, "disabled": true, "hint": "최고 단계"})
 			if String(DataDB.get_row(gs.current_node).get("type", "")) == "city":
 				var owned_b: bool = gs.branches.has(gs.current_node)
 				out.append({"id": "branch_setup", "text": "대도시 객주 지점 (%s)" % ("운영 중" if owned_b else "설립"), "disabled": owned_b,
@@ -249,7 +249,7 @@ static func _actions_trade_craft(fac: String, gs, out: Array) -> void:
 			for k in GameState.KNOWLEDGE_KEYS:
 				var r := int(gs.knowledge.get(k, 0))
 				var used := _used_today("book:" + k)
-				var h := "오늘 정독 완료" if used else ("서점 입문 상한(%d랭크) 도달" % bcap if r >= bcap else "%d냥 · 현재 %d/%d랭크 · 소문 +1" % [read_price(k), r, bcap])
+				var h := "오늘 정독 완료" if used else ("서점 책으로는 %d단계까지" % bcap if r >= bcap else "%d냥 · 지금 %d/%d단계 · 소문 +1" % [read_price(k), r, bcap])
 				out.append({"id": "read:" + k, "text": "%s 강독서 정독" % DataDB.classes_doc.get("knowledge", {}).get("names", {}).get(k, k),
 					"hint": h, "disabled": used or r >= bcap})
 			out.append({"id": "shop", "text": "서책·비전서 구매", "hint": ""})
@@ -281,7 +281,7 @@ static func _actions_study_field(fac: String, gs, out: Array) -> void:
 			var nxt_y: int = gs.caravan_level + 1
 			if nxt_y < ct_y.size():
 				var ci_y: Dictionary = ct_y[nxt_y]
-				out.append({"id": "caravan_upgrade", "text": "행단 확장 → %s (Lv.%d)" % [String(ci_y["name"]), nxt_y],
+				out.append({"id": "caravan_upgrade", "text": "행단 확장 → %s (%d단계)" % [String(ci_y["name"]), nxt_y],
 					"hint": "%d냥 · 적재+%d · 속도+%d%%" % [int(ci_y["cost"]), int(ci_y["carry"]), int(round(float(ci_y["speed"]) * 100.0))]})
 		"temple":
 			var p_used := _used_today("temple_pray")
@@ -301,7 +301,7 @@ static func _actions_study_field(fac: String, gs, out: Array) -> void:
 			out.append({"id": "blessing", "text": "불가 헌납(7일 가호 · 일 1회)", "disabled": p_used,
 				"hint": "오늘 기원 완료" if p_used else "%d냥 · 불+30" % int(DataDB.overview.get("facilities", {}).get("temple_blessing", {}).get("donation", 100))})
 			out.append({"id": "haewon", "text": "원혼 해원(범종 타종 · 일 1회)", "disabled": w_used,
-				"hint": "오늘 해원 완료" if w_used else "불교 지식 상승 (상한 %d랭크)" % cap_rank("facility_max_rank", 7)})
+				"hint": "오늘 해원 완료" if w_used else "불교 지식 상승 (%d단계까지)" % cap_rank("facility_max_rank", 7)})
 			out.append({"id": "shop", "text": "사찰 비록 구매", "hint": ""})
 		"bath", "shrine":
 			if fac == "bath":
@@ -367,7 +367,7 @@ static func read_book(k: String) -> String:
 		return "오늘은 이미 해당 서책을 정독했습니다(내일 다시 가능)."
 	var cap := cap_rank("bookstore_max_rank", 5)
 	if int(gs.knowledge.get(k, 0)) >= cap:
-		return "서점 입문서로는 %d랭크까지만 익힐 수 있습니다(향교·사찰·현장 탐방 필요)." % cap
+		return "서점 입문서로는 %d단계까지만 익힐 수 있습니다(향교·사찰·현장 탐방 필요)." % cap
 	if not gs.spend_money(read_price(k)):
 		return "엽전 부족"
 	gs.add_knowledge_xp(k, int(DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {}).get("bookstore_read", 120)), cap)
@@ -423,7 +423,7 @@ static func _curriculum_action(reg: String, track: String, aid: String, fallback
 	var used := _used_today(aid)
 	var lv_ko := "기초" if next_lv == 1 else "심화"
 	return {"id": aid, "text": "[%s] %s" % [lv_ko, title], "disabled": used,
-		"hint": "오늘 강론 완료" if used else "%d냥 · %d시간 · %s+%d (상한 %d랭크)" % [cost, hrs, stat_lbl, xp, cap_rank("facility_max_rank", 7)]}
+		"hint": "오늘 강론 완료" if used else "%d냥 · %d시간 · %s+%d (%d단계까지)" % [cost, hrs, stat_lbl, xp, cap_rank("facility_max_rank", 7)]}
 
 
 static func _take_curriculum_lesson(track: String, aid: String, fallback_cost: int, fallback_hours: int, fallback_xp: int) -> String:

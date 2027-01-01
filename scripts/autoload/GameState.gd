@@ -300,7 +300,7 @@ func add_reputation(amount: int, region: String = "", repeatable: bool = false) 
 			var pg := int(round(gained * Balance.province_rep_mult(region)))
 			province_rep[pv["id"]] = int(province_rep.get(pv["id"], 0)) + pg
 	if promotion_available():
-		note("명성이 신분 Rank %d 심사 기준에 도달했습니다 — 관아에서 승급 심사를 받으세요." % (rank + 1))
+		note("명성이 신분 %d단계 심사 기준에 도달했습니다 — 관아에서 승급 심사를 받으세요." % (rank + 1))
 	stats_changed.emit()
 	return gained
 
@@ -320,7 +320,7 @@ func promote() -> bool:
 	var gift := Balance.rank_gift_money(rank)
 	money += gift
 	hp = minf(hp + float(DataDB.classes_doc.get("rank_growth", {}).get("hp", 15)), hp_max())
-	note("신분 승급! Rank %d — %s (하사품 %d냥)" % [rank, Balance.rank_title(rank, class_id), gift])
+	note("신분 승급! %d단계 — %s (하사품 %d냥)" % [rank, Balance.rank_title(rank, class_id), gift])
 	AudioManager.play_sfx("rank_up")
 	rank_up.emit(rank)
 	EventSystem.check_triggers()
@@ -351,7 +351,7 @@ func add_knowledge_xp(k: String, xp: int, max_rank_cap: int = 10) -> bool:
 	while int(knowledge.get(k, 0)) < mx and int(knowledge_xp[k]) >= Balance.knowledge_xp_to_next(maxi(1, int(knowledge.get(k, 0)))):
 		knowledge_xp[k] = int(knowledge_xp[k]) - Balance.knowledge_xp_to_next(maxi(1, int(knowledge.get(k, 0))))
 		knowledge[k] = int(knowledge.get(k, 0)) + 1
-		note("지식 상승: %s %d랭크" % [DataDB.classes_doc.get("knowledge", {}).get("names", {}).get(k, k), knowledge[k]])
+		note("지식 상승: %s %d단계" % [DataDB.classes_doc.get("knowledge", {}).get("names", {}).get(k, k), knowledge[k]])
 	if int(knowledge.get(k, 0)) >= mx:
 		knowledge_xp[k] = 0
 	stats_changed.emit()

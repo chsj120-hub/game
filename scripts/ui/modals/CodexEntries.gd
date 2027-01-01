@@ -354,7 +354,7 @@ static func _stamp_map() -> Dictionary:
 	var n := StampMap.total(list)
 	var full := list.filter(func(m): return false not in m["done"]).map(func(m): return String(m["name"]))
 	var e := _entry("팔도 도장 지도", "도장 %d/%d" % [n, list.size() * 4], "팔도 도장 지도\n\n모은 도장 %d개 (모두 %d개)\n네 개를 모두 모은 고장: %s\n\n지 — 걸어서 갈 수 있는 땅을 모두 밝히면\n유 — 그 고장의 유산을 넉넉히 답사하면\n이 — 그 고장의 이야기를 여럿 마치면\n우 — 감영이 두 단계 자라면\n\n지도를 아래로 내리면 남쪽 고장이 보입니다." % [n, list.size() * 4, "아직 없음" if full.is_empty() else ", ".join(PackedStringArray(full))],
-		[A + "maps/overworld.png"], _scroll_icon())
+		[A + "maps/hanji/overworld.webp"], _scroll_icon())
 	e["stamp_map"] = true
 	return e
 

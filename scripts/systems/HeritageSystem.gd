@@ -309,7 +309,7 @@ static func preview(her_id: String) -> Dictionary:
 	if dv == "":
 		donate_err = "이 고을에 관아/향교가 없습니다"
 	elif gs.rank < need:
-		donate_err = "관아가 감정을 거부 — 신분 Rank %d 필요(보관 또는 매각)" % need
+		donate_err = "관아가 감정을 거부 — 신분 %d단계 필요(보관 또는 매각)" % need
 	var pk := gs.party_knowledge()
 	var rep_venue := dv if dv != "" else "gwana"
 	var rep_exp := _donate_bonus(Balance.heritage_reward_expect(her, "donate", rep_venue, gs.rank, pk), rep_venue)

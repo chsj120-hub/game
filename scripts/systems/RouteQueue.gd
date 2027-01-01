@@ -165,7 +165,7 @@ static func condition_reason(q: Dictionary) -> String:
 	if ur_lock != "":
 		return ur_lock
 	if GameState.rank < int(q.get("min_rank", 1)):
-		return "Rank %d 필요" % int(q.get("min_rank", 1))
+		return "신분 %d단계 필요" % int(q.get("min_rank", 1))
 	return ""
 
 

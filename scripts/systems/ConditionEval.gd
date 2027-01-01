@@ -47,7 +47,7 @@ static func check(req: Dictionary, opts: Dictionary = {}) -> String:
 		return "전용 직업 필요"
 	var min_r := int(req.get("rank", req.get("rank_min", 0)))
 	if min_r > 0 and gs.rank < min_r:
-		return "신분 Rank %d 필요" % min_r
+		return "신분 %d단계 필요" % min_r
 	if req.has("req_flag") and not bool(gs.flags.get(String(req["req_flag"]), false)):
 		return "선행 이야기 진행 필요"
 	if req.has("req_flags"):
@@ -68,7 +68,7 @@ static func check(req: Dictionary, opts: Dictionary = {}) -> String:
 		for k in req["min_knowledge"].keys():
 			var need := int(req["min_knowledge"][k])
 			if int(pk.get(k, 0)) < need:
-				return "%s %d랭크 필요" % [String(knames.get(k, k)), need]
+				return "%s %d단계 필요" % [String(knames.get(k, k)), need]
 	var lm_err := check_landmarks(req)
 	if lm_err != "":
 		return lm_err

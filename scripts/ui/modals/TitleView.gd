@@ -271,8 +271,8 @@ func _pick_hero(i: int, btns: Array) -> void:
 		go.disabled = false
 	var t := Assets.mandeok_portrait() if h["portrait"] == "hero_mandeok" else Assets.portrait(String(h["portrait"]))
 	hero_pic.texture = t
-	hero_pic.visible = t != null
 	show_clip(String(SELECT_CLIP.get(String(h["cls"]), _title_clip)))
+	hero_pic.visible = t != null and not video.visible  # 배경 영상에 같은 인물이 나오므로 영상이 없을 때만 초상을 세운다
 
 
 ## 테스트하기: 인물 시나리오 · NG+ (개발·시험용)

@@ -370,7 +370,7 @@ static func check(card: Dictionary) -> String:
 	if card["kind"] != "mojak" and String(card.get("book", "")) != "" and not gs.has_item(String(card["book"])) and not Inventory.book_learned(String(card["book"])):
 		return "비전서 미보유"
 	if gs.rank < int(card.get("min_rank", 1)):
-		return "신분 Rank %d 이상 필요" % int(card["min_rank"])
+		return "신분 %d단계 이상 필요" % int(card["min_rank"])
 	if card["kind"] == "food":
 		var ok := false
 		for place in card.get("cook_at", []):
@@ -687,7 +687,7 @@ static func upgrade_cost(item_id: String) -> Dictionary:
 	if next_lv > max_here:
 		return {"err": "이 고을 시설은 +%d강까지 가능(도시 발전도 필요)" % max_here}
 	if gs.rank < next_lv:
-		return {"err": "신분 Rank %d 이상 필요" % next_lv}
+		return {"err": "신분 %d단계 이상 필요" % next_lv}
 	var tier := maxi(1, int(r.get("tier", 1)))
 	var grp := "metal" if sl == "weapon" else ("stone" if sl == "accessory" else "leather")
 	var lv_mult := float(_craft_cfg().get("upgrade_level_mult", {}).get(str(next_lv), 1.0))  # +4·+5 는 더 비싸다(신분 4·5 의 엽전 쓸 곳)

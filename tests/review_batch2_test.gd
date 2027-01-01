@@ -394,5 +394,5 @@ func _busts() -> void:  # P2-10
 		if absf(b.position.x - b.home_x) > 0.5:
 			off.append(w)
 	check(off.is_empty(), "동작 도중에 넘겨도 인물이 제자리로 돌아온다 %s" % [off])
-	check(d.busts["hero"].modulate.r < 0.5, "말하지 않는 사람은 어둡게 남는다")
+	check(d.busts["hero"].modulate.r < 0.9, "말하지 않는 사람은 조금 가라앉아 남는다")
 	quiet()

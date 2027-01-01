@@ -8,19 +8,29 @@ static func _open_knowledge(host) -> void:
 	var names: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("names", {})
 	var pk := gs.party_knowledge()
 	var e := [
-		{"text": "⚔ 전투 기술·패시브 편성 (액티브 %d/%d · 패시브 %d/%d)" % [gs.equipped_active_skills.size(), gs.active_skill_slots(), gs.equipped_passive_skills.size(), gs.passive_skill_slots()],
-			"hint": "주인공 기술·패시브 교체 장착", "cb": host._open_skill_loadout, "keep": true},
-		{"text": "📜 팔도 강론 수료록 (향교·사찰·명상·병영)",
-			"hint": "권역별 기초·심화 수료 현황 및 해설 열람", "cb": host._open_curriculum_log, "keep": true},
-		{"text": "8대 지식 랭크(본인 / 일행 합산) — 학식(유·불·선)은 상성 +8%/랭크, 생활(사·농·공·상·예)은 무상성·필드 효과"},
+		{"text": "전투 기술 편성 (기술 %d/%d · 패시브 %d/%d)" % [gs.equipped_active_skills.size(), gs.active_skill_slots(), gs.equipped_passive_skills.size(), gs.passive_skill_slots()],
+			"hint": "쓸 기술을 골라 갈아 끼웁니다", "cb": host._open_skill_loadout, "keep": true},
+		{"text": "팔도 강론 수료록", "icon": Assets.fac_icon("books"),
+			"hint": "향교·사찰·명상·병영에서 배운 것", "cb": host._open_curriculum_log, "keep": true},
+		{"text": "여덟 가지 지식", "head": true},
 	]
 	for k in GameState.KNOWLEDGE_KEYS:
 		var r := int(gs.knowledge.get(k, 0))
-		e.append({"text": "%s: %d / %d  (XP %d/%d)" % [names.get(k, k), r, int(pk.get(k, 0)), int(gs.knowledge_xp.get(k, 0)), Balance.knowledge_xp_to_next(maxi(1, r))]})
+		var got := int(gs.knowledge_xp.get(k, 0))
+		var need := Balance.knowledge_xp_to_next(maxi(1, r))
+		var nm := String(names.get(k, k))
+		e.append({"note": true, "glyph": nm.left(1), "text": nm, "tag": "%d단계" % r, "hint": "일행과 합쳐 %d단계 · 다음까지 %d" % [int(pk.get(k, 0)), maxi(0, need - got)], "bar": [got, need]})
+	e.append({"text": "유교·불교·선도는 한 단계마다 상성 피해가 8% 늘고, 나머지는 길과 장터에서의 솜씨가 됩니다."})
+	e.append({"text": "5단계 특기", "head": true})
 	for p in DataDB.classes_doc.get("four_passives", []):
-		e.append({"text": "5랭크 특기 「%s」 %s" % [p["name"], "✔ 활성" if gs.has_life_passive(String(p["id"])) else "(조건 %s)" % JSON.stringify(p["req"])]})
+		var on: bool = gs.has_life_passive(String(p["id"]))
+		var want: PackedStringArray = []
+		for k in p["req"]:
+			want.append("%s %d단계" % [names.get(k, k), int(p["req"][k])])
+		e.append({"note": true, "glyph": String(names.get(p["req"].keys()[0], "특")).left(1), "text": "「%s」" % p["name"], "tag": "열림" if on else "",
+			"hint": "언제나 힘을 냅니다" if on else "%s가 되면 열립니다" % " · ".join(want), "off": not on})
 	var cp: Dictionary = DataDB.class_row(gs.class_id).get("passive", {})
-	e.append({"text": "클래스 패시브 「%s」 (상시 활성)" % cp.get("name", "")})
+	e.append({"note": true, "glyph": "본", "text": "「%s」" % cp.get("name", ""), "tag": "열림", "hint": "주인공이 처음부터 지닌 솜씨"})
 	host.open_menu("지식 · 기예 편성", e)
 
 
@@ -29,8 +39,8 @@ static func _open_skill_loadout(host) -> void:
 	var mx_a := gs.active_skill_slots()
 	var mx_p := gs.passive_skill_slots()
 	var e := [
-		{"text": "⚔ 기본 공격(고정): %s" % String(DataDB.skill(gs.hero_basic_skill()).get("name", gs.hero_basic_skill()))},
-		{"text": "▣ 장착 액티브 (%d/%d슬롯 · Rank 4에 4슬롯)" % [gs.equipped_active_skills.size(), mx_a]},
+		{"note": true, "text": String(DataDB.skill(gs.hero_basic_skill()).get("name", gs.hero_basic_skill())), "tag": "기본기", "hint": "언제나 쓸 수 있어 자리를 차지하지 않습니다"},
+		{"head": true, "text": "기술 %d / %d자리 (신분 4단계에 네 자리)" % [gs.equipped_active_skills.size(), mx_a]},
 	]
 	for raw_sid in gs.available_active_skills():
 		var sid := String(raw_sid)
@@ -49,7 +59,7 @@ static func _open_skill_loadout(host) -> void:
 				host._open_skill_loadout(),
 			"keep": true,
 		})
-	e.append({"text": "▣ 장착 패시브 (%d/%d슬롯 · 지식 5랭크/직업 패시브는 상시)" % [gs.equipped_passive_skills.size(), mx_p]})
+	e.append({"head": true, "text": "패시브 %d / %d자리 (지식 5단계 특기와 직업 솜씨는 언제나 켜짐)" % [gs.equipped_passive_skills.size(), mx_p]})
 	for raw_pid in gs.learned_passives:
 		var pid := String(raw_pid)
 		var ep := gs._equip_passive_row(pid)
@@ -74,20 +84,20 @@ static func _open_curriculum_log(host) -> void:
 	var gs := GameState
 	var FS := preload("res://scripts/systems/FacilitySystem.gd")
 	var e := [
-		{"text": "팔도 강론 수료 현황 — 향교 %d/34 · 사찰 %d/34 · 선도 %d/34 · 병영 %d/34" % [
+		{"text": "마친 강론 — 향교 %d/34 · 사찰 %d/34 · 선도 %d/34 · 병영 %d/34" % [
 			FS.track_completed_count("hyanggyo"), FS.track_completed_count("temple"),
 			FS.track_completed_count("shrine"), FS.track_completed_count("drill")]},
 	]
 	var track_names := {"hyanggyo": "향교", "temple": "사찰", "shrine": "선도", "drill": "병영"}
 	var cur_reg: Dictionary = DataDB.classes_doc.get("curriculum", {}).get(gs.current_region, {})
-	e.append({"text": "▣ 현재 권역(%s) 강론 목록" % String(DataDB.region_row(gs.current_region).get("name", gs.current_region))})
+	e.append({"head": true, "text": "%s의 강론" % String(DataDB.region_row(gs.current_region).get("name", gs.current_region))})
 	for trk in ["hyanggyo", "temple", "shrine", "drill"]:
 		var done_lv := FS.lesson_tier_done(gs.current_region, trk)
 		for l in cur_reg.get(trk, []):
 			var lv := int(l.get("tier", 1))
-			var st := "✔ 수료" if done_lv >= lv else ("○ 수강 가능" if done_lv + 1 == lv else "🔒 기초 선행 필요")
-			e.append({"text": "[%s · %s] %s — %s" % [track_names[trk], "기초" if lv == 1 else "심화", String(l["title"]), st],
-				"hint": String(l.get("summary", ""))})
+			var st := "마침" if done_lv >= lv else ("들을 수 있음" if done_lv + 1 == lv else "기초부터")
+			e.append({"note": true, "glyph": String(track_names[trk]).left(1), "text": String(l["title"]), "tag": st, "off": done_lv + 1 < lv,
+				"hint": "%s %s%s" % [track_names[trk], "기초" if lv == 1 else "심화", " · " + String(l["summary"]) if String(l.get("summary", "")) != "" else ""]})
 	host.open_menu("팔도 강론 수료록", e)
 
 
@@ -100,7 +110,7 @@ static func _open_retire_cycle(host) -> void:
 	var e := [{"text": "현재까지의 위업으로 다음 회차 계승 점수 %d점을 얻습니다." % int(calc["total"])}]
 	for line in calc["breakdown"]:
 		e.append({"text": "   · " + String(line)})
-	e.append({"text": "거점 %s의 단계(파견소 Lv.%d)와 발전도는 그대로 남습니다. 보관함·가방의 장비는 다음 회차 거점에서 택배(택배비·날짜)로 받아올 수 있고, 재료·음식 등은 사라집니다." % [OutpostSystem.home_name(), OutpostSystem.lv()]})
+	e.append({"text": "거점 %s의 단계(파견소 %d단계)와 발전도는 그대로 남습니다. 보관함·가방의 장비는 다음 회차 거점에서 택배(택배비·날짜)로 받아올 수 있고, 재료·음식 등은 사라집니다." % [OutpostSystem.home_name(), OutpostSystem.lv()]})
 	e.append({"text": "── 가보('추억의 ○○') 1점 지정 — 점수 없이 다음 회차를 지니고 시작합니다(강화 수치 승계)"})
 	e.append({"text": "가보 없이 여정 마감", "cb": func(): _retire(host, "")})
 	for hid in NewGamePlusSystem.eligible_heirlooms():

@@ -266,7 +266,7 @@ static func camp(food_id: String = "", activity: String = "rest") -> String:
 		rec += 8.0
 		var mcap := int(DataDB.overview.get("facilities", {}).get("knowledge_caps", {}).get("facility_max_rank", 7))
 		if not gs.add_knowledge_xp("seon", int(xps.get("camp_meditate_seon", 25)), mcap):
-			gs.note("야영 명상 상한(%d랭크)에 도달했습니다." % mcap)
+			gs.note("야영 명상으로는 %d단계까지만 익힐 수 있습니다." % mcap)
 	elif act == "perform":
 		var pcap := int(DataDB.overview.get("facilities", {}).get("knowledge_caps", {}).get("facility_max_rank", 7))
 		gs.add_knowledge_xp("ye", int(xps.get("camp_perform_ye", 28)), pcap)

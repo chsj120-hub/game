@@ -75,7 +75,7 @@ static func menu_hint() -> String:
 	if lv() <= 0:
 		return "거점 %s · 파견소 미건설" % home_name()
 	var here := city_job(GameState.current_node)
-	return "거점 %s · Lv.%d · 파견 %d/%d%s" % [home_name(), lv(), active_count(), slots(), " · ★이 고을 의뢰" if not here.is_empty() and type_open(String(here["id"])) else ""]
+	return "거점 %s · %d단계 · 파견 %d/%d%s" % [home_name(), lv(), active_count(), slots(), " · ★이 고을 의뢰" if not here.is_empty() and type_open(String(here["id"])) else ""]
 
 
 ## 도시별 전용 의뢰 (data/29_outpost_jobs.json)

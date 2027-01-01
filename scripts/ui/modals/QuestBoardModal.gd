@@ -229,7 +229,7 @@ func _detail_commission(cid: String) -> void:
 func _detail_quest(q: Dictionary) -> void:
 	var route: Array = q.get("route", [])
 	_label(String(q.get("name", "")), 28, Color(0.45, 0.2, 0.04))
-	_label("%d등급 · 필요 Rank %d%s" % [int(q.get("tier", 1)), int(q.get("min_rank", 1)), " · ★주인공 성향 추천(+15%)" if RouteQueue.is_hero_recommended(q) else ""], 19, Color(0.4, 0.3, 0.2))
+	_label("%d등급 · 필요 신분 %d단계%s" % [int(q.get("tier", 1)), int(q.get("min_rank", 1)), " · ★주인공 성향 추천(+15%)" if RouteQueue.is_hero_recommended(q) else ""], 19, Color(0.4, 0.3, 0.2))
 	var summ := String(q.get("summary", DataDB.get_row(String(q.get("id", ""))).get("summary", "")))
 	if summ != "":
 		_label(summ, 21)

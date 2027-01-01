@@ -29,9 +29,23 @@ static func _open_quest_board(host, fac: String) -> void:
 	host.board_modal.open_board(fac)
 
 
+## 카드에 들어갈 만큼만: 첫 문장, 그래도 길면 말줄임
+static func _short(t: String) -> String:
+	var s := t.get_slice(" — ", 1) if " — " in t else t
+	s = s.split("\n")[0]
+	var dot := s.find(". ", 14)
+	if dot > 0:
+		s = s.left(dot + 1)
+	return s if s.length() <= 48 else s.left(46) + "…"
+
+
 static func _open_events(host) -> void:
 	var gs := GameState
 	var e := QuickStart.menu_entries(host)  # 빠른 테스트일 때만 채워진다
+	var here := []      # 이 자리에서 바로 할 수 있는 일(누르는 카드)
+	var going := []     # 다른 곳에서 이어지는 일
+	var offers := []    # 다른 고을에서 들을 수 있는 이야기
+	var past := []      # 끝났거나 사양한 일
 	for eid in gs.events_state.keys():
 		var es := String(eid)
 		var st: Dictionary = gs.events_state[es]
@@ -39,20 +53,26 @@ static func _open_events(host) -> void:
 		var status := String(st.get("status", ""))
 		var left := ""
 		if status == "active" and int(d.get("deadline_days", 0)) > 0:
-			left = " · 기한 %d일" % (int(d["deadline_days"]) - (gs.day() - int(st.get("started", gs.day()))))
+			left = "기한 %d일" % (int(d["deadline_days"]) - (gs.day() - int(st.get("started", gs.day()))))
 		var s_txt := EventSystem.stage_text(es) if status == "active" else ""
-		var title_s := "%s [%s]%s" % [d.get("name", DataDB.display_name(es)), {"active": "진행", "done": "완료", "resolved_by_court": "관군 수습", "offered": "새 제안", "declined": "사양함"}.get(status, status), left]
+		var nm := String(d.get("name", DataDB.display_name(es)))
 		if EventSystem.is_offered(es):
 			var onode := EventSystem.offer_node(es)
 			if onode == gs.current_node:
-				e.append({"text": "★ " + title_s, "hint": "%s · 이곳 사람에게 말을 걸어 시작합니다" % EventSystem.brief(es), "cb": func(): _event_stage(host, es)})
+				here.append({"text": nm, "hint": "%s · 말을 걸어 시작" % EventSystem.brief(es), "cb": func(): _event_stage(host, es)})
 			else:
-				e.append({"text": "%s — %s에서 들을 수 있음 · %s" % [title_s, HiddenSystem.place_text(onode), EventSystem.brief(es)]})
+				offers.append({"note": true, "text": nm, "tag": "", "hint": "%s에서 · %s" % [HiddenSystem.place_text(onode), EventSystem.brief(es)]})
 		elif status == "active" and String(EventSystem.current_stage(es).get("node", "")) == gs.current_node:
 			var blk := EventSystem.rank_block(es)
-			e.append({"text": "★ " + title_s, "hint": blk if blk != "" else ("지금 진행: " + s_txt), "disabled": blk != "", "cb": func(): _event_stage(host, es)})
+			here.append({"text": nm + ("" if left == "" else " (%s)" % left), "hint": blk if blk != "" else _short(s_txt), "disabled": blk != "", "cb": func(): _event_stage(host, es)})
+		elif status == "active":
+			going.append({"note": true, "text": nm, "tag": left, "hint": (s_txt.get_slice(" — ", 0) + " · " if " — " in s_txt else "") + _short(s_txt)})
 		else:
-			e.append({"text": title_s + (" — " + s_txt if s_txt != "" else "")})
+			past.append({"note": true, "text": nm, "tag": {"done": "마침", "resolved_by_court": "관군 수습", "declined": "사양함"}.get(status, status), "off": true})
+	for part in [["지금 여기서", here], ["이어지는 일", going], ["다른 고을에서 들을 이야기", offers], ["지난 일", past]]:
+		if not part[1].is_empty():
+			e.append({"head": true, "text": "%s · %d" % [part[0], part[1].size()]})
+			e.append_array(part[1])
 	host.open_menu("이벤트·시나리오", e)
 
 
@@ -115,10 +135,11 @@ static func _open_bounties(host) -> void:
 	var n := SideSystems.claim_bounties()
 	if gs.bounties.is_empty() or SideSystems.bounties_stale():
 		SideSystems.refresh_bounties()
-	var e := [{"text": "현상수배지 (%d일마다 갱신) — 수령 %d건" % [int(DataDB.side_doc.get("bounty", {}).get("refresh_days", 5)), n]}]
+	var e := [{"head": true, "text": "방이 붙은 자 · %d일마다 새로 붙음%s" % [int(DataDB.side_doc.get("bounty", {}).get("refresh_days", 5)), "" if n == 0 else " · 방금 상금 %d건을 받음" % n]}]
 	for b in gs.bounties:
-		e.append({"text": "%s ×%d (%d/%d) — 명성 %d · %d냥 · %d일 남음\n%s: %s" % [DataDB.display_name(String(b["enemy"])), int(b["count"]), int(b["killed"]), int(b["count"]), int(b["rep"]), int(b["money"]), int(b["expire"]) - gs.day(),
-			DataDB.display_name(String(b.get("region", gs.current_region))), SideSystems.enemy_where(String(b["enemy"]))]})
+		e.append({"note": true, "icon": Assets.portrait(String(b["enemy"])), "text": "%s ×%d" % [DataDB.display_name(String(b["enemy"])), int(b["count"])], "tag": "%d일 남음" % (int(b["expire"]) - gs.day()),
+			"bar": [int(b["killed"]), int(b["count"])], "hint": "%d냥 · 명성 %d · 잡은 수 %d/%d\n%s: %s" % [int(b["money"]), int(b["rep"]), int(b["killed"]), int(b["count"]),
+				DataDB.display_name(String(b.get("region", gs.current_region))), SideSystems.enemy_where(String(b["enemy"]))]})
 	host.open_menu("포도청 현상수배", e)
 
 
@@ -221,12 +242,12 @@ static func _open_outpost(host, fac: String) -> void:
 	var gs := GameState
 	var es: Array = []
 	es.append({"text": "거점 %s · 파견소 %s · 정원 %d/%d · 보상 ×%.2f\n파견은 7일/30일 동안 묶이고, 거점 밖에서는 편지 요금이 더 듭니다." % [
-		OutpostSystem.home_name(), ("Lv.%d" % OutpostSystem.lv()) if OutpostSystem.lv() > 0 else "미건설",
+		OutpostSystem.home_name(), ("%d단계" % OutpostSystem.lv()) if OutpostSystem.lv() > 0 else "미건설",
 		OutpostSystem.active_count(), OutpostSystem.slots(), OutpostSystem.XP_MULT[OutpostSystem.lv()]]})
 	if OutpostSystem.at_home() and OutpostSystem.lv() < OutpostSystem.MAX_LV:
 		var nl := OutpostSystem.lv() + 1
 		var blocked := OutpostSystem.upgrade_block()
-		es.append({"text": "파견소 %s → Lv.%d (%d냥)" % ["건설" if nl == 1 else "확장", nl, OutpostSystem.upgrade_cost()],
+		es.append({"text": "파견소 %s → %d단계 (%d냥)" % ["건설" if nl == 1 else "확장", nl, OutpostSystem.upgrade_cost()],
 			"hint": blocked if blocked != "" else "정원 %d명 · 보상 ×%.2f" % [OutpostSystem.SLOTS[nl], OutpostSystem.XP_MULT[nl]], "cb": func():
 				var e2 := OutpostSystem.upgrade()
 				if e2 != "":
@@ -246,7 +267,7 @@ static func _open_outpost(host, fac: String) -> void:
 		var job := OutpostSystem.city_job(String(nid))
 		if job.is_empty():
 			continue
-		var lock := "" if OutpostSystem.type_open(String(job["id"])) else " — 파견소 Lv.%d부터" % int(job["min_lv"])
+		var lock := "" if OutpostSystem.type_open(String(job["id"])) else " — 파견소 %d단계부터" % int(job["min_lv"])
 		es.append({"text": "★ %s 의뢰 【%s】%s\n%s\n%s" % [DataDB.display_name(String(nid)), job["name"], lock, job["desc"], OutpostSystem.situation_text(job)]})
 	es.append({"text": "고을마다 그 고을만의 파견 의뢰가 하나씩 있습니다. 들른 고을의 객주·주막에서 맡기면 편지 요금이 없습니다. 사정과 보상은 장날(5일)마다 바뀝니다."})
 	for cid in gs.dispatch.keys():

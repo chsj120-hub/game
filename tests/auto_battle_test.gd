@@ -80,6 +80,8 @@ func _run() -> void:
 
 	gs.hp = gs.hp_max()  # 앞 싸움에서 체력이 25% 아래로 떨어졌으면 첫 웨이브에서 '체력' 때문에 먼저 멈춘다
 	_open([["en_wolf"], ["en_dokkaebi_king" if not root.get_node("/root/DataDB").get_row("en_dokkaebi_king").is_empty() else _boss()]], 0.05)
+	bt.engine.allies[0].max_hp *= 20.0  # 우두머리가 먼저 움직여 한 번에 쓰러뜨리면 차례를 볼 수 없다
+	bt.engine.allies[0].hp = bt.engine.allies[0].max_hp
 	check(await _until(func(): return bt.engine.wave_index == 1 and _my_turn()), "우두머리 웨이브에서 차례를 돌려준다 (웨이브 %d · 체력 %d%% · %s)" % [bt.engine.wave_index, int(bt.engine.allies[0].hp_ratio() * 100), bt.info_label.text])
 	check(not bt.auto_mode and bt.auto_on and Engine.time_scale == 1.0 and bt.auto_btn.text == "자동 전투", "우두머리 앞에서만 멈추고 켜 둔 것은 남는다")
 	bt.auto_btn.pressed.emit()

@@ -118,7 +118,7 @@ static func required_bond_for_tier(tier: int) -> int:
 static func promotion_lock(cid: String, q: Dictionary) -> String:
 	var gs := GameState
 	if gs.rank < int(q.get("min_rank", q["tier"])):
-		return "Rank %d 필요" % int(q.get("min_rank", q["tier"]))
+		return "신분 %d단계 필요" % int(q.get("min_rank", q["tier"]))
 	var req: Dictionary = q.get("requires", {})
 	if req.get("in_party", false) and not (cid in gs.party):
 		return "%s 동행 필요" % DataDB.display_name(cid)

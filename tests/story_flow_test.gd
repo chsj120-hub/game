@@ -151,7 +151,7 @@ func _run() -> void:
 	gs.rank = 1
 	await go(String(s["node"]))
 	await wait()
-	check(main.dlg == null and button("신분 Rank") != null and button("신분 Rank").disabled, "신분이 모자라면 까닭만 보인다")
+	check(main.dlg == null and button("단계 필요") != null and button("단계 필요").disabled, "신분이 모자라면 까닭만 보인다")
 	gs.rank = 5
 	await wait()
 	check(main.dlg != null, "신분이 오르면 그 자리에서 이어진다")

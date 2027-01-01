@@ -117,17 +117,17 @@ static func advised_rank(eid: String) -> int:
 	return clampi(maxi(int(d.get("advised_rank", d.get("tier", 1))), int(d.get("min_rank", 1))), 1, 5)
 
 
-## 맡기 전에 알려 줄 한 줄: "2등급 · 싸움 있음 · 권장 신분 Rank 2" (싸움이 없으면 권장 신분을 붙이지 않는다)
+## 맡기 전에 알려 줄 한 줄: "2등급 · 싸움 있음 · 권장 신분 2단계" (싸움이 없으면 권장 신분을 붙이지 않는다)
 static func brief(eid: String) -> String:
 	var out := "%d등급" % int(definition(eid).get("tier", 1))
-	return out + " · 싸움 있음 · 권장 신분 Rank %d" % advised_rank(eid) if has_battle(eid) else out + " · 싸움 없음"
+	return out + " · 싸움 있음 · 권장 신분 %d단계" % advised_rank(eid) if has_battle(eid) else out + " · 싸움 없음"
 
 
 ## 지금 신분으로 버거운 싸움이면 경고, 아니면 ""
 static func brief_warning(eid: String) -> String:
 	if not has_battle(eid) or GameState.rank >= advised_rank(eid):
 		return ""
-	return "지금 신분(Rank %d)으로는 버거운 싸움이 있습니다. 동료와 약을 갖추거나 나중에 다시 들어도 됩니다." % GameState.rank
+	return "지금 신분(%d단계)으로는 버거운 싸움이 있습니다. 동료와 약을 갖추거나 나중에 다시 들어도 됩니다." % GameState.rank
 
 
 static func accept(eid: String) -> void:
@@ -203,7 +203,7 @@ static func on_node(node_id: String) -> void:
 ## 메인 시나리오 N장은 신분 Rank N 이상 (00_overview.rank.ending)
 static func rank_block(eid: String) -> String:
 	var need := int(definition(eid).get("min_rank", 0))
-	return "" if GameState.rank >= need else "신분 Rank %d 필요(관아 승급 심사)" % need
+	return "" if GameState.rank >= need else "신분 %d단계 필요(관아 승급 심사)" % need
 
 
 ## 하던 이야기를 앞에, 새로 맡을 이야기를 뒤에 놓는다

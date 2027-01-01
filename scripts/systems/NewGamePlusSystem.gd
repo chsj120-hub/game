@@ -10,7 +10,7 @@ const META_PATH := "user://ngplus_meta.json"
 const FALLBACK_PERKS := [
 	{"id": "ng_carry_money", "name": "노잣돈 계승", "cost": 20, "desc": "이전 회차 보유 엽전의 30%(최대 5,000냥)를 지니고 출발합니다."},
 	{"id": "ng_cross_relics", "name": "전용 유물 해방", "cost": 25, "desc": "다른 주인공 전용 장비·유물 제한을 풀어 자유롭게 장착합니다."},
-	{"id": "ng_knowledge_boost", "name": "선현의 학식", "cost": 20, "desc": "모든 8대 지식 랭크를 +1 올린 채로 여정을 시작합니다."},
+	{"id": "ng_knowledge_boost", "name": "선현의 학식", "cost": 20, "desc": "여덟 가지 지식을 모두 한 단계 올린 채로 여정을 시작합니다."},
 	{"id": "ng_start_caravan", "name": "선대 행단 인수", "cost": 25, "desc": "시작부터 짐꾼 행렬(행단 1단계 · 적재 +20)을 갖추고 출발합니다."},
 	{"id": "ng_bond_charm", "name": "인연의 향낭", "cost": 15, "desc": "동료 친밀도 획득량이 +25% 증가합니다."},
 	{"id": "ng_trade_license", "name": "어용 상권 허가", "cost": 20, "desc": "상점 매입 −5%, 매도 +5% 교역 우대를 받습니다."},
@@ -107,7 +107,7 @@ static func calc_legacy_points() -> Dictionary:
 		bk.append("은닉지 개방 %d곳 +%d점" % [gs.discovered.size(), hid_pts])
 	var rnk_pts := gs.rank * 5
 	total += rnk_pts
-	bk.append("신분 Rank %d +%d점" % [gs.rank, rnk_pts])
+	bk.append("신분 %d단계 +%d점" % [gs.rank, rnk_pts])
 	var dev_sum := 0
 	for v in gs.town_dev.values():
 		dev_sum += int(v)

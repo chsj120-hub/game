@@ -558,7 +558,7 @@ func _build_quests() -> void:
 	shown += _quest_cards_trade()
 	shown += _quest_cards_done()
 	if shown == 0:
-		_add_card("이 분류에 표시할 퀘스트가 없습니다. 다른 탭이나 필터를 확인해 보세요.")
+		_add_card("이 분류에 표시할 퀘스트가 없습니다. 위의 다른 갈래를 눌러 보세요.")
 
 
 ## 듣기만 하고 아직 맡지 않은 소문 의뢰(전국). 여기서 내려놓아 자리를 비운다

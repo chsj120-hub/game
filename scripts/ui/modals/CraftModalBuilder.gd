@@ -66,7 +66,7 @@ static func open_recipes(main, tab: String = "") -> void:
 	var cards := []
 	for t in RECIPE_TABS:  # 탭 줄: 누르면 그 종류만
 		cards.append({"text": "%s%s (%d)" % ["▶ " if tab == String(t[0]) else "", String(t[1]), int(counts.get(String(t[0]), 0))],
-			"hint": "탭", "icon": Assets.fac_icon(String(t[2])), "keep": true, "cb": func(): open_recipes(main, String(t[0]))})
+			"hint": "보는 중" if tab == String(t[0]) else "눌러서 보기", "icon": Assets.fac_icon(String(t[2])), "keep": true, "cb": func(): open_recipes(main, String(t[0]))})
 	if tab == "":
 		FacilityMenu.open_cards(main, "제작법", cards, "배운 제작법 %d종 — 종류를 고르세요. 제작법은 서점·주막·대장간 등에서 서책을 사서 익히거나 새 조합이 성공하면 늘어납니다." % all.size())
 		return
@@ -81,7 +81,7 @@ static func open_recipes(main, tab: String = "") -> void:
 
 static func open_upgrade(main) -> void:
 	var gs := GameState
-	var e := [{"text": "보유·장착 장비 강화 (현재 고을 상한 +%d강 · 내 신분 Rank %d)" % [CraftingSystem.max_upgrade_here(), gs.rank]}]
+	var e := [{"text": "보유·장착 장비 강화 (현재 고을 상한 +%d강 · 내 신분 %d단계)" % [CraftingSystem.max_upgrade_here(), gs.rank]}]
 	var shown := {}
 	for slot in ["weapon", "armor", "shoes", "acc1", "acc2", "acc3"]:
 		var eid := String(gs.equipped.get(slot, ""))

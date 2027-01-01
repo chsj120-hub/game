@@ -179,7 +179,7 @@ static func trace_text(cls: String) -> String:
 	var names: Array = OutpostSystem.STAGE_NAMES.get(cls, [])
 	var st := OutpostSystem.stage_of_lv(int(rec.get("lv", 1)))
 	var nm := String(names[st - 1]) if names.size() >= st else "거점"
-	return "앞서 이 마을에 터를 닦은 이의 거점 '%s'(파견소 Lv.%d · 발전도 %d)가 그대로 남아 있다. 마당은 정갈하고 곳간에는 쓸 만한 물자가 얹혀 있다." % [nm, int(rec.get("lv", 1)), int(rec.get("dev", 0))]
+	return "앞서 이 마을에 터를 닦은 이의 거점 '%s'(파견소 %d단계 ·발전도 %d)가 그대로 남아 있다. 마당은 정갈하고 곳간에는 쓸 만한 물자가 얹혀 있다." % [nm, int(rec.get("lv", 1)), int(rec.get("dev", 0))]
 
 
 static func trace_used_today() -> bool:

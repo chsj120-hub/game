@@ -180,7 +180,7 @@ func _run() -> void:
 	await process_frame
 	_check(Flow.active(), "뱃길 장면이 뜬다")
 	for c in main.overlay.get_children():
-		if c.has_method("_waves"):
+		if c.has_method("_foam"):
 			c._close()
 	_check(not Flow.active(), "뱃길 장면을 닫는다")
 	await _shops(main, gs, db, TR)

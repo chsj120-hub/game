@@ -75,7 +75,7 @@ func _run() -> void:
 			for t in 6:
 				await process_frame
 				for c in main.overlay.get_children():
-					if c.has_method("_waves") or String(c.get_script().resource_path if c.get_script() else "").ends_with("DiscoveryReveal.gd"):
+					if c.has_method("_foam") or String(c.get_script().resource_path if c.get_script() else "").ends_with("DiscoveryReveal.gd"):
 						c._close()
 			_check(not Flow.active(), "%s 뱃길 장면이 닫힌다" % tag)
 			gs.dialogue_queue.clear()

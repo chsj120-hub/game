@@ -31,6 +31,15 @@ static func box(bg: Color, border: Color, bw := 2, radius := 10, pad_h := 14, pa
 	return f
 
 
+## 창 안에 놓는 한지 칸(알림 줄·물건 칸)
+static func slot() -> StyleBoxFlat:
+	var f := box(Color("fff8e6"), Color("d9bd86"), 2, 10, 14, 10)
+	f.shadow_color = Color(0.35, 0.22, 0.08, 0.16)
+	f.shadow_size = 3
+	f.shadow_offset = Vector2(0, 2)
+	return f
+
+
 ## 9-조각 그림 상자. m = [왼, 위, 오른, 아래] 모서리, c = 안쪽 여백
 static func patch(name: String, m: Array, c: Array, tint := Color.WHITE) -> StyleBox:
 	var t := tex(name)
@@ -89,6 +98,21 @@ static func fit(f: Font, text: String, want: int, width: float) -> int:
 ## 고을·길 이름을 얹는 쪽빛 천(높이 136, 오른쪽이 제비꼬리)
 static func cloth_title() -> StyleBox:
 	return patch("title_cloth", [20, 20, 110, 20], [64, 0, 120, 0])
+
+
+## 화면 왼쪽 위에 거는 쪽빛 천 제목(ci 의 _draw 안에서). 걷기 화면의 길 이름과 같은 모양
+static func draw_head(ci: CanvasItem, title: String, sub := "") -> void:
+	var b := brush()
+	var f: Font = Assets.font_ui if Assets.font_ui else ThemeDB.fallback_font
+	var fs := fit(b, title, 84, 760.0)
+	var tw := b.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var sw := f.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x + 28.0 if sub != "" else 0.0
+	ci.draw_style_box(cloth_title(), Rect2(-24, 16, 64 + tw + sw + 116, 136))
+	var base := 84.0 + (b.get_ascent(fs) - b.get_descent(fs)) / 2.0
+	ci.draw_string(b, Vector2(40, base + 3), title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, SHADE)
+	ci.draw_string(b, Vector2(40, base), title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, CREAM)
+	if sub != "":
+		ci.draw_string(f, Vector2(40 + tw + 28, 94), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, Color("e9f1ee"))
 
 
 ## 반투명 쪽빛 판(구역 줄·남은 길·알림)

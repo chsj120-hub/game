@@ -47,8 +47,24 @@ static func open_menu(host, title: String, entries: Array) -> void:
 	if entries.is_empty():
 		entries = [{"text": "(항목 없음)"}]
 	var group: Array = []  # 이어지는 선택 항목은 한 묶음의 카드(갤러리)로 보인다
+	var notes: GridContainer = null  # 이어지는 알림 칸은 두 줄로 나란히
 	for e in entries:
 		var icon: Texture2D = e.get("icon")
+		if e.get("note", false):
+			_flush_tiles(host, group, title)
+			if notes == null:
+				notes = GridContainer.new()
+				notes.columns = 2
+				notes.add_theme_constant_override("h_separation", 12)
+				notes.add_theme_constant_override("v_separation", 10)
+				host.menu_list.add_child(notes)
+			notes.add_child(_note_card(e, _fallback_icon(title)))
+			continue
+		notes = null
+		if e.get("head", false):
+			_flush_tiles(host, group, title)
+			_add_head_row(host, String(e["text"]))
+			continue
 		if not e.has("cb"):
 			_flush_tiles(host, group, title)
 			_add_label_row(host, String(e["text"]), icon)
@@ -122,6 +138,88 @@ static func _flush_tiles(host, group: Array, title: String) -> void:
 		grid.add_child(b)
 	host.menu_list.add_child(grid)
 	group.clear()
+
+
+## 묶음 제목(쪽빛 띠)
+static func _add_head_row(host, text: String) -> void:
+	var l := Label.new()
+	l.text = text
+	l.custom_minimum_size = Vector2(924, 0)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	UiKit.bold(l, 22)
+	l.add_theme_color_override("font_color", UiKit.CREAM)
+	l.add_theme_stylebox_override("normal", UiKit.box(Color("17566a"), UiKit.LINE, 1, 6, 16, 5))
+	host.menu_list.add_child(l)
+
+
+## 누르지 않는 알림 칸: 그림(또는 낙관 글자) + 이름 + 작은 설명. bar = [지금, 끝], tag = 오른쪽 작은 표시, off = 흐리게
+static func _note_card(e: Dictionary, fallback: Texture2D) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.custom_minimum_size = Vector2(456, 92)
+	p.add_theme_stylebox_override("panel", UiKit.slot())
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	p.add_child(row)
+	var glyph := String(e.get("glyph", ""))
+	if glyph != "":
+		var g := Label.new()
+		g.text = glyph
+		g.custom_minimum_size = Vector2(52, 52)
+		g.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		g.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		g.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		UiKit.bold(g, 27)
+		g.add_theme_color_override("font_color", UiKit.GOLD)
+		g.add_theme_stylebox_override("normal", UiKit.box(Color("17566a"), UiKit.LINE, 2, 26, 2, 2))
+		row.add_child(g)
+	else:
+		var tr := TextureRect.new()
+		tr.texture = e.get("icon", fallback)
+		tr.custom_minimum_size = Vector2(60, 60)
+		tr.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(tr)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	v.add_theme_constant_override("separation", 3)
+	row.add_child(v)
+	var top := HBoxContainer.new()
+	v.add_child(top)
+	var nm := Label.new()
+	nm.text = String(e["text"])
+	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UiKit.bold(nm, 22)
+	nm.add_theme_color_override("font_color", UiKit.INK)
+	top.add_child(nm)
+	if String(e.get("tag", "")) != "":
+		var tag := Label.new()
+		tag.text = String(e["tag"])
+		tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		UiKit.bold(tag, 18)
+		tag.add_theme_color_override("font_color", UiKit.RED)
+		top.add_child(tag)
+	if String(e.get("hint", "")) != "":
+		var h := Label.new()
+		h.text = String(e["hint"])
+		h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		h.add_theme_font_size_override("font_size", 19)
+		h.add_theme_color_override("font_color", Color("6b4a24"))
+		v.add_child(h)
+	if e.has("bar"):
+		var b := ProgressBar.new()
+		b.max_value = maxf(1.0, float(e["bar"][1]))
+		b.value = float(e["bar"][0])
+		b.show_percentage = false
+		b.custom_minimum_size = Vector2(0, 12)
+		b.add_theme_stylebox_override("background", UiKit.box(Color("e4cf9f"), Color("c9a866"), 1, 6, 0, 0))
+		b.add_theme_stylebox_override("fill", UiKit.box(Color("2b7f86"), Color.TRANSPARENT, 0, 6, 0, 0))
+		v.add_child(b)
+	if e.get("off", false):
+		p.modulate = Color(1, 1, 1, 0.78)
+	return p
 
 
 static func _add_label_row(host, text: String, icon: Texture2D) -> void:

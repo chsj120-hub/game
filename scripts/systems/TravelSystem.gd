@@ -49,7 +49,7 @@ static func checkpoint_block(node_id: String) -> String:
 		return ""
 	if GameState.rank >= int(cp.get("min_rank", 3)) or GameState.has_item(String(cp.get("pass_item", ""))):
 		return ""
-	return "군사관문 검문: 신분 Rank %d 이상 또는 통행증 필요" % int(cp.get("min_rank", 3))
+	return "군사관문 검문: 신분 %d단계 이상 또는 통행증 필요" % int(cp.get("min_rank", 3))
 
 
 static func _cost(leg: Dictionary) -> float:

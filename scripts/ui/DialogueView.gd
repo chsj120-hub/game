@@ -14,7 +14,8 @@ signal finished(choice_id: String)
 const W := 1920.0
 const H := 1080.0
 const BOX_Y := 780.0
-const CHOICE_W := 1100.0
+const CHOICE_W := 900.0
+const QUIET := Color(0.76, 0.75, 0.78)  ## 듣고 있는 사람(살짝만 가라앉힌다)
 const BOX_H := 290.0
 const CPS := 48.0
 const BUST := Vector2(470, 640)
@@ -29,8 +30,10 @@ var picked := ""
 var showing_result := false
 var cast: Array = []
 var busts: Dictionary = {}   ## who -> Bust
+var talker := ""             ## 마지막으로 말한 사람
 var bg_tex: TextureRect
 var bg_col: ColorRect
+var scape: Control           ## 길·물 위의 풍경(d.scape = "road"·"sea"). 있으면 장소 그림 대신 보인다
 var dim: ColorRect
 var box: PanelContainer
 var name_plate: PanelContainer
@@ -92,6 +95,13 @@ func _ready() -> void:
 	bg_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg_tex)
+	scape = Control.new()
+	scape.size = size
+	scape.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	scape.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	scape.draw.connect(_draw_scape)
+	scape.hide()
+	bg_tex.add_child(scape)
 	cg = TextureRect.new()
 	cg.size = Vector2(W, H)
 	cg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -153,7 +163,7 @@ func _ready() -> void:
 	UiKit.ink(skip, UiKit.CREAM, true)
 	skip.pressed.connect(_skip)
 	dim = ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.45)
+	dim.color = Color(UiKit.DEEP, 0.2)
 	dim.size = Vector2(W, BOX_Y)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dim.hide()
@@ -184,6 +194,7 @@ func start(scene: Dictionary) -> void:
 	var bg := String(d.get("bg", GameState.current_node))
 	bg_col.color = DialogueSystem.background_color(bg)
 	bg_tex.texture = DialogueSystem.background(bg)
+	scape.visible = String(d.get("scape", "")) != ""
 	title_lbl.text = String(d.get("title", ""))
 	cast = []
 	for w in d.get("cast", []):
@@ -205,6 +216,18 @@ func start(scene: Dictionary) -> void:
 		_after_lines()
 	else:
 		_show_line()
+
+
+## 길이나 물 위에서 벌어진 일의 배경: 걷기 화면과 같은 고장 풍경
+func _draw_scape() -> void:
+	var area := Vector2(W, H)
+	var night := GameState.is_night()
+	var walk := fmod(float(GameState.minutes) * 7.0, 4000.0)  # 만날 때마다 다른 자리
+	if String(d.get("scape", "")) == "sea":
+		Landscape.sea(scape, area, 560.0, walk, night)
+		return
+	Landscape.sky(scape, area, 700.0, walk, night)
+	Landscape.land(scape, area, GameState.current_region, 700.0, walk, night)
 
 
 func _bust_portrait(speaker: Dictionary) -> Texture2D:
@@ -273,14 +296,32 @@ func _build_relic(hid: String) -> void:
 	relic.position = Vector2((W - sz.x) / 2.0, 120.0) if big else Vector2(24.0, 24.0)
 
 
+## 고르는 동안 주인공은 왼쪽 끝, 마주한 사람은 오른쪽 끝으로 비켜서 가운데 선택지를 가리지 않는다
+func _part_busts() -> void:
+	var left := "hero" if busts.has("hero") else ""
+	var right := talker if talker != "hero" and busts.has(talker) else ""
+	for w in busts:
+		if right == "" and w != left:
+			right = w
+	for w in busts:
+		var b: Bust = busts[w]
+		if b.move != null:
+			b.move.kill()
+		b.move = create_tween().set_parallel()
+		b.move.tween_property(b, "modulate", Color(1, 1, 1, 1.0 if w in [left, right] else 0.0), 0.25)
+		if w in [left, right]:
+			b.move.tween_property(b, "position:x", (260.0 if w == left else W - 260.0) - BUST.x / 2.0, 0.3).set_trans(Tween.TRANS_SINE)
+
+
 func _focus(who: String) -> void:
+	talker = who if busts.has(who) else talker
 	for w in busts.keys():
 		var on: bool = w == who
 		var b: Bust = busts[w]
 		if b.move != null:  # 앞 대사의 동작이 남아 있으면 끊고 제자리에서 시작한다
 			b.move.kill()
 			b.move = null
-		b.modulate = Color(1, 1, 1) if on else Color(0.42, 0.42, 0.48)
+		b.modulate = Color(1, 1, 1) if on else QUIET
 		b.position = Vector2(b.home_x, BOX_Y + 40 - BUST.y - (12.0 if on else 0.0))
 
 
@@ -387,7 +428,7 @@ func _type(t: String) -> void:
 
 func _process(delta: float) -> void:
 	if not typing:
-		next_mark.modulate.a = 0.85 + 0.15 * sin(Time.get_ticks_msec() / 350.0)
+		next_mark.modulate.a = 0.0 if in_choice else 0.85 + 0.15 * sin(Time.get_ticks_msec() / 350.0)
 		return
 	shown += CPS * delta
 	text_lbl.visible_characters = int(shown)
@@ -461,31 +502,23 @@ func _show_choices() -> void:
 		choices = [{"id": "", "text": "닫기"}]
 	for c in choices:
 		var reason := DialogueSystem.check_req(c.get("req", {}))
-		var b := Button.new()
 		n += 1
-		b.text = "%d. %s%s" % [n, String(c.get("text", "")), "" if reason == "" else "   ✕ " + reason]
+		var b := _choice_btn(n, "%s%s" % [String(c.get("text", "")), "" if reason == "" else "   ✕ " + reason])
 		b.disabled = reason != ""
 		if not b.disabled:
 			enabled_cnt += 1
 		b.tooltip_text = reason
-		b.custom_minimum_size = Vector2(CHOICE_W, 58)
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # 긴 선택지와 ✕ 조건이 화면 밖으로 안 나가게
-		b.add_theme_font_size_override("font_size", Settings.fs(24))
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.pressed.connect(_pick.bind(String(c.get("id", "")), String(c.get("result", ""))))
 		choice_box.add_child(b)
 		choice_buttons.append(b)
 	if enabled_cnt == 0:  # 모든 선택지가 조건 미달일 때 화면 영구 프리징 방지
-		var fb := Button.new()
 		n += 1
-		fb.text = "%d. 지금은 조건이 맞지 않는다 (물러난다)" % n
-		fb.custom_minimum_size = Vector2(CHOICE_W, 58)
-		fb.add_theme_font_size_override("font_size", Settings.fs(24))
-		fb.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		var fb := _choice_btn(n, "지금은 조건이 맞지 않는다 (물러난다)")
 		fb.pressed.connect(_pick.bind("", ""))
 		choice_box.add_child(fb)
 		choice_buttons.append(fb)
-	ReadAloud.say("고르세요.\n" + "\n".join(choice_buttons.map(func(b): return b.text.replace("✕", ". 지금은 고를 수 없음,"))))
+	ReadAloud.say("고르세요.\n" + "\n".join(range(choice_buttons.size()).map(func(i): return "%d. %s" % [i + 1, choice_buttons[i].text.replace("✕", ". 지금은 고를 수 없음,")])))
+	_part_busts()
 	dim.show()
 	choice_box.show()
 	choice_box.size = Vector2(CHOICE_W, 0)
@@ -497,11 +530,38 @@ func _show_choices() -> void:
 			break
 
 
+## 한지 딱지 선택지: 왼쪽 쪽빛 칸에 번호
+func _choice_btn(no: int, text: String) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = Vector2(CHOICE_W, 64)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # 긴 선택지와 ✕ 조건이 화면 밖으로 안 나가게
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	UiKit.skin(b, "label", [78, 10, 10, 10], [98, 12, 24, 12])
+	var ring := UiKit.box(Color(1.0, 0.8, 0.35, 0.16), Color("e3bd68"), 3, 8)  # 키보드로 고르는 중인 줄
+	b.add_theme_stylebox_override("focus", ring)
+	UiKit.bold(b, Settings.fs(25))
+	UiKit.ink(b, UiKit.INK)
+	b.add_theme_color_override("font_disabled_color", Color("5b5146"))
+	var num := Label.new()
+	num.text = str(no)
+	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	num.anchor_bottom = 1.0
+	num.offset_left = 8
+	num.offset_right = 72
+	num.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiKit.bold(num, 30)
+	num.add_theme_color_override("font_color", UiKit.GOLD)
+	b.add_child(num)
+	return b
+
+
 ## 줄바꿈된 버튼의 실제 높이에 맞춰 선택지 상자를 놓는다
 func _layout_choices() -> void:
 	var hgt := minf(choice_box.get_combined_minimum_size().y, BOX_Y - 130.0)
 	choice_scroll.size = Vector2(CHOICE_W + 20.0, hgt)
-	choice_scroll.position = Vector2(60.0, maxf(60.0, BOX_Y - hgt - 70.0))  # v2: 선택지는 왼쪽 정렬, 많으면 스크롤
+	choice_scroll.position = Vector2((W - CHOICE_W) / 2.0, maxf(60.0, BOX_Y - hgt - 90.0))  # 두 사람 사이 가운데, 많으면 스크롤
 
 
 func _pick(cid: String, result: String) -> void:
@@ -525,8 +585,16 @@ func _pick(cid: String, result: String) -> void:
 		if String(busts[w].info.get("name", "")) == nm:
 			who = w
 	_set_name(nm)
-	_place_name(who)
+	var was := {}
+	for w in busts:
+		was[w] = busts[w].position.x
 	_focus(who)
+	_place_name(who)
+	for w in busts:  # 비켜섰던 자리에서 제자리로 돌아온다
+		var b: Bust = busts[w]
+		b.position.x = was[w]
+		b.move = create_tween()
+		b.move.tween_property(b, "position:x", b.home_x, 0.3).set_trans(Tween.TRANS_SINE)
 	_type(body)
 
 

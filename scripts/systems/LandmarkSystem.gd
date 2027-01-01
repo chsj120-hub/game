@@ -153,7 +153,7 @@ static func actions(lm_id: String) -> Array:
 					"id": "palace_audience",
 					"text": "어전 알현 (정궁 배알)",
 					"disabled": not can_aud,
-					"hint": ("최초 하사금 · 국보 기증 1.5배 안내" if can_aud else "신분 Rank 5 이상 필요")
+					"hint": ("최초 하사금 · 국보 기증 1.5배 안내" if can_aud else "신분 5단계 이상 필요")
 				})
 			out.append({
 				"id": "palace_pray",
@@ -168,7 +168,7 @@ static func actions(lm_id: String) -> Array:
 				"id": "gyujanggak_study",
 				"text": "집중 강학 (지식 숙련 +90)",
 				"disabled": not ready_st,
-				"hint": ("40냥 · 2시간 · 대표 학문 XP +90" if ready_st else "오늘 이미 강학함")
+				"hint": ("40냥 · 2시간 · 대표 학문 배움 +90" if ready_st else "오늘 이미 강학함")
 			})
 			if lm_id == "lm_gyeongju_relic_hall":
 				var ready_ap := _cd_ready(lm_id, "gyujanggak_appraise", 7)
@@ -211,7 +211,7 @@ static func actions(lm_id: String) -> Array:
 				"id": "observatory_watch",
 				"text": "천문 관측 (날씨 예보 · 권역 소문 탐지)",
 				"disabled": not ready_ob,
-				"hint": ("3일 주기 · 선/사 XP +40" if ready_ob else "3일 주기 관측 대기")
+				"hint": ("3일 주기 · 선·사 배움 +40" if ready_ob else "3일 주기 관측 대기")
 			})
 		"pavilion":
 			var ready_pv := _cd_ready(lm_id, "pavilion_banquet", 3)
@@ -219,7 +219,7 @@ static func actions(lm_id: String) -> Array:
 				"id": "pavilion_banquet",
 				"text": "풍류 시회 (피로 완치 · 권역 소문 무료)",
 				"disabled": not ready_pv,
-				"hint": ("60냥 · 유/사 XP +30" if ready_pv else "3일 주기 시회 완료")
+				"hint": ("60냥 · 유·사 배움 +30" if ready_pv else "3일 주기 시회 완료")
 			})
 		"master_gongbang":
 			out.append({"id": "craft", "text": "명장 공방 제작 (재료 -15% · 대성공 +10%)", "hint": "이 고을 전용 공방 특혜"})
@@ -271,7 +271,7 @@ static func _exec_palace_study(lm_id: String, aid: String, gs) -> Dictionary:
 	match aid:
 		"palace_audience":
 			if gs.rank < 5:
-				return {"err": "신분 Rank 5 이상이어야 어전 알현이 가능합니다."}
+				return {"err": "신분 5단계 이상이어야 어전 알현이 가능합니다."}
 			var first := not bool(gs.flags.get("palace_audience_rewarded", false))
 			if first:
 				gs.flags["palace_audience_rewarded"] = true

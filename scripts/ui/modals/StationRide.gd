@@ -1,14 +1,12 @@
 class_name StationRide
 extends Control
 ## 역참 쾌속 이동 장면: 좋은 말을 타고 길을 내달린다. 몇 초 뒤 저절로 닫히고, 누르면 바로 닫힌다.
-## 그림은 걷는 화면의 하늘·산·길과 탈것·주인공 도트를 그대로 쓴다(1920×720 그림을 1.5배로 늘려 화면을 채운다).
+## 그림은 걷는 화면의 하늘·산·길과 탈것·주인공 도트를 그대로 쓴다(Landscape).
 
 const SECONDS := 4.0
-const ZOOM := 1.5
+const ROAD_Y := 864.0          ## 길이 시작하는 줄
 const GROUND := 935.0          ## 말발굽이 닿는 줄
 const SPEED := 2300.0          ## 가장 빠를 때 길이 흐르는 속도(px/초)
-const INK := Color("20303f")
-const LAYERS := [["far", 0.12], ["mid", 0.4], ["near", 1.0]]
 ## 말 그림마다 안장이 놓인 자리(도트 좌표). 여기 없는 탈것이면 역참의 준마를 탄다
 const SADDLE := {"mt_junma": Vector2(84, 30), "mt_warhorse": Vector2(84, 32), "mt_cheonma": Vector2(82, 48)}
 
@@ -57,54 +55,20 @@ func _process(d: float) -> void:
 
 
 func _draw() -> void:
-	var tint := Color(0.42, 0.48, 0.74) if _night else Color.WHITE
-	var sky := Assets.tex("res://assets/parallax/sky/%s.png" % ("night" if _night else "day"))
-	draw_rect(Rect2(Vector2.ZERO, size), Color("8ec5e6") * tint)
-	if sky != null:
-		_strip(sky, _scroll * 0.03, 0.0, 840.0, Color.WHITE)
-	_land(String(_regions[0]), tint, 1.0)
+	var tint := Landscape.tint(_night)
+	Landscape.sky(self, size, 840.0, _scroll, _night)
+	Landscape.land(self, size, String(_regions[0]), ROAD_Y, _scroll, _night)
 	if _regions[1] != _regions[0]:  # 가는 동안 풍경이 다음 고장으로 바뀐다
 		var k := clampf((_t / SECONDS - 0.4) * 4.0, 0.0, 1.0)
 		if k > 0.0:
-			_land(String(_regions[1]), tint, k)
+			Landscape.land(self, size, String(_regions[1]), ROAD_Y, _scroll, _night, k)
 	_dust(tint)
 	_rider(tint)
 	for i in 14:  # 옆으로 스치는 바람
 		var y := 150.0 + float((i * 137) % 760)
 		var x := size.x - fposmod(_scroll * (1.2 + 0.09 * (i % 5)) + i * 431.0, size.x + 500.0)
 		draw_rect(Rect2(x, y, 150.0 + 40.0 * (i % 4), 3.0), Color(1, 1, 1, 0.28))
-	var f: Font = Assets.font_bold if Assets.font_bold != null else get_theme_default_font()
-	for row in [[_title, 0.11, 46, 10], [_sub, 0.165, 28, 8]]:
-		draw_string_outline(f, Vector2(0, size.y * row[1]), row[0], HORIZONTAL_ALIGNMENT_CENTER, size.x, row[2], row[3], Color(1, 1, 1, 0.85))
-		draw_string(f, Vector2(0, size.y * row[1]), row[0], HORIZONTAL_ALIGNMENT_CENTER, size.x, row[2], INK)
-
-
-func _land(region: String, tint: Color, a: float) -> void:
-	var c := Color(tint.r, tint.g, tint.b, a)
-	for L in LAYERS:
-		var tex: Texture2D = null
-		if L[0] == "near":  # 길: 권역의 도트 길이 없으면 관도 그림
-			tex = Assets.tex("res://assets/parallax/road/%s_1.png" % ("basalt" if region == RoadStrip.JEJU else "highway"))
-		elif not (region == RoadStrip.JEJU and L[0] == "mid"):  # 제주의 먼 그림에는 가운데 풍경까지 그려져 있다
-			tex = Assets.parallax(region, String(L[0]))
-		if tex != null:
-			_strip(tex, _scroll * float(L[1]), 0.0, size.y * (1.03 if L[0] == "near" else 1.0), c)  # 길 그림은 맨 아래 줄이 비어 있어 조금 늘린다
-
-
-## 그림 한 장을 화면 높이에 맞춰 옆으로 이어 그린다
-func _strip(tex: Texture2D, shift: float, y: float, h: float, c: Color) -> void:
-	var w := 1920.0 * ZOOM
-	var i := int(floor(shift / w))
-	var x := -fposmod(shift, w)
-	while x < size.x:
-		if i % 2 == 0:
-			draw_texture_rect(tex, Rect2(roundf(x), y, w + 1.0, h), false, c)
-		else:  # 한 장씩 뒤집어 이어 붙이면 양 끝이 맞지 않는 그림도 금이 보이지 않는다
-			draw_set_transform(Vector2(roundf(x) + w + 1.0, 0), 0.0, Vector2(-1, 1))
-			draw_texture_rect(tex, Rect2(0, y, w + 1.0, h), false, c)
-			draw_set_transform(Vector2.ZERO)
-		x += w
-		i += 1
+	UiKit.draw_head(self, _title, _sub)
 
 
 func _rider(tint: Color) -> void:
@@ -118,7 +82,7 @@ func _rider(tint: Color) -> void:
 	var hs := horse.get_size() * px
 	var foot := Vector2(size.x * lerpf(0.34, 0.52, _t / SECONDS), GROUND)
 	if not fly:
-		draw_colored_polygon(_ellipse(foot + Vector2(0, 6), hs.x * 0.42 - hop, 13.0), Color(0, 0, 0, 0.26))
+		draw_colored_polygon(_ellipse(foot + Vector2(0, -12), hs.x * 0.36 - hop, 11.0), Color(0, 0, 0, 0.26))
 	draw_set_transform(foot + Vector2(0, -hop), 0.05 * sin(beat * 1.0 + 0.8))
 	draw_texture_rect(horse, Rect2(-hs.x * 0.5, -hs.y, hs.x, hs.y), false, tint)
 	var hero := Assets.sprite_sheet("hero_" + GameState.class_id, "idle")

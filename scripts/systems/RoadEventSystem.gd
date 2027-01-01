@@ -110,6 +110,7 @@ static func try_road_event(terrain: String, near_node: String, force: bool = fal
 	var dlg: Dictionary = picked.get("dialogue", {}).duplicate(true)
 	if String(dlg.get("bg", "")) == "":
 		dlg["bg"] = near_node
+		dlg["scape"] = "sea" if terrain == "water" else "road"  # 마을 그림 대신 걷던 길의 풍경
 	if String(dlg.get("title", "")) == "":
 		dlg["title"] = String(picked.get("title", "길 위의 일"))
 	if not force:
@@ -205,6 +206,7 @@ static func pick_water_scene(kind: String, near_node: String, regs: Array, resum
 	var dlg: Dictionary = picked["dialogue"].duplicate(true)
 	if String(dlg.get("bg", "")) == "":
 		dlg["bg"] = near_node
+		dlg["scape"] = "sea"
 	dlg["title"] = String(picked.get("title", "물 위의 일"))
 	if resume:
 		dlg["resume_travel"] = true

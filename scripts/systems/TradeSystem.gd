@@ -254,12 +254,12 @@ static func shop_list() -> Array:
 			var mtier := int(m["tier"])
 			if mregs.is_empty():  # 산지 없는 재료는 고을마다 나눠 판다(ShopSupply)
 				if ShopSupply.sells(String(m["id"])):
-					_push(out, m["id"], "market", "" if mtier <= 2 or gs.rank >= 2 else "Rank 2 필요")
+					_push(out, m["id"], "market", "" if mtier <= 2 or gs.rank >= 2 else "신분 2단계 필요")
 				continue
 			if mtier <= 2:
 				_push(out, m["id"], "market", "")
 			elif mtier == 3 and not mregs.is_empty():
-				var lock_m := "" if (dev_lv >= 2 or gs.rank >= 3) else "도시 발전 2 또는 Rank 3 필요"
+				var lock_m := "" if (dev_lv >= 2 or gs.rank >= 3) else "도시 발전 2 또는 신분 3단계 필요"
 				_push(out, m["id"], "market", lock_m)
 		for s in DataDB.table("03_specialties.json", "specialties"):
 			if String(s["region"]) != reg or String(s["kind"]) == "crafted":
@@ -271,7 +271,7 @@ static func shop_list() -> Array:
 			var lv := int(gs.town_dev.get(String(s.get("node", "")), 0)) + RegionStamps.dev_bonus(reg)
 			var lock := "" if lv >= int(s["dev_level"]) else "도시 발전도 %d 필요" % int(s["dev_level"])
 			if lock == "" and int(s.get("grade", 0)) > 0 and _t().get("grade_rank_gate", true) and gs.rank < int(s["tier"]):
-				lock = "Rank %d 필요" % int(s["tier"])
+				lock = "신분 %d단계 필요" % int(s["tier"])
 			_push(out, s["id"], "market", lock)
 		var big := "market" in fac
 		var half := absi(hash(gs.current_node)) % 2
@@ -280,11 +280,11 @@ static func shop_list() -> Array:
 			# 4·5등급은 제작으로. 마을은 1·2등급만, 도시도 네 갈래 중 두 갈래씩만
 			if int(t["tier"]) > 3 or (not big and int(t["tier"]) > 2) or (not hub and ["yu", "bul", "seon", "mu"].find(String(t.get("family", ""))) % 2 != half):
 				continue
-			_push(out, t["id"], "market", "" if gs.rank >= int(t["tier"]) else "Rank %d 필요" % int(t["tier"]))
+			_push(out, t["id"], "market", "" if gs.rank >= int(t["tier"]) else "신분 %d단계 필요" % int(t["tier"]))
 		for g in DataDB.table("06_life_gear.json", "life_gear"):
 			if g.has("price") and not g.get("craft_only", false) and (big or int(g.get("tier", 1)) <= 1) and (hub or int(g.get("tier", 1)) <= 1 or absi(hash(gs.current_node + String(g["id"]))) % 2 == 0):
 				var need := int(g.get("min_rank", 1))
-				_push(out, g["id"], "market", "" if gs.rank >= need else "Rank %d 필요" % need)
+				_push(out, g["id"], "market", "" if gs.rank >= need else "신분 %d단계 필요" % need)
 	if "yakbang" in fac or "yakryeongsi" in fac or "hyeminseo" in fac:
 		var has_yrc := "yakryeongsi" in fac
 		for h in DataDB.table("10_herbs.json", "herbs"):
@@ -298,14 +298,14 @@ static func shop_list() -> Array:
 		var town_half := gs.current_node == ShopSupply.HANYANG or not (f == "market" or f == "market5") or absi(hash(gs.current_node + String(e["id"]))) % 2 == 0  # 5일장은 기본 장비를 절반만
 		if a.get("type", "") == "shop" and town_half and (f in fac or (f == "market5" and "market" in fac) or (f == "forge" and "forge_basic" in fac and int(e["tier"]) <= 1)):
 			var need2 := int(a.get("min_rank", e["tier"]))
-			_push(out, e["id"], f, "" if gs.rank >= need2 else "Rank %d 필요" % need2)
+			_push(out, e["id"], f, "" if gs.rank >= need2 else "신분 %d단계 필요" % need2)
 	for m2 in DataDB.table("07_mounts.json", "mounts"):
 		if m2.get("acquire", {}).get("type", "") != "shop":
 			continue
 		var seller := String(m2["acquire"].get("facility", "yeokcham"))
 		if seller in fac and (seller != "ferry" or SeaSystem.is_port(gs.current_node)):  # 말은 역참, 배는 항구의 나루터(강 나루는 제외)
 			var need3 := int(m2.get("min_rank", 1))
-			_push(out, m2["id"], seller, "" if gs.rank >= need3 else "Rank %d 필요" % need3)
+			_push(out, m2["id"], seller, "" if gs.rank >= need3 else "신분 %d단계 필요" % need3)
 	for b in DataDB.table("15_recipe_books.json", "books"):
 		var sa: Dictionary = b.get("sold_at", {})
 		var bf := String(sa.get("facility", ""))
@@ -315,7 +315,7 @@ static func shop_list() -> Array:
 		if not ("*" in regs or reg in regs):
 			continue
 		var need4 := int(b.get("min_rank", 1))
-		var lock4 := "이미 배운 제작법" if Inventory.book_learned(String(b["id"])) else ("" if gs.rank >= need4 else "Rank %d 필요" % need4)
+		var lock4 := "이미 배운 제작법" if Inventory.book_learned(String(b["id"])) else ("" if gs.rank >= need4 else "신분 %d단계 필요" % need4)
 		_push(out, b["id"], bf, lock4)
 	if "checkpoint" in fac or "gwana" in fac:
 		_push(out, "item_tonghaengjeung", "gwana", "")
@@ -343,7 +343,7 @@ static func _luxury(out: Array) -> void:
 		if not hanyang and String(Balance.province_of_node(String(s.get("node", ""))).get("id", "")) != pid:
 			continue
 		var need := int(s.get("tier", 1))
-		_push(out, s["id"], "luxury", "" if gs.rank >= need else "Rank %d 필요" % need)
+		_push(out, s["id"], "luxury", "" if gs.rank >= need else "신분 %d단계 필요" % need)
 	var dev := int(gs.town_dev.get(gs.current_node, 0))
 	for pair in ShopSupply.rare_stock(gs.current_node):
 		_push(out, pair[0], "luxury", "" if dev >= int(pair[1]) else "도시 발전 %d단계 필요" % int(pair[1]))
@@ -651,13 +651,13 @@ static func upgrade_caravan() -> String:
 	var tiers := caravan_tiers()
 	var nxt := gs.caravan_level + 1
 	if nxt >= tiers.size():
-		return "이미 최고 단계 행단(Lv.%d)입니다." % gs.caravan_level
+		return "이미 가장 큰 행단(%d단계)입니다." % gs.caravan_level
 	var info: Dictionary = tiers[nxt]
 	var cost := int(info.get("cost", 0))
 	if not gs.spend_money(cost):
 		return "엽전 부족 (%d냥 필요)" % cost
 	gs.caravan_level = nxt
-	gs.note("【행단 확장】 %s (Lv.%d) — 적재 +%d · 속도 +%d%% · 일 유지비 %d냥" % [
+	gs.note("【행단 확장】 %s (%d단계) — 적재 +%d · 속도 +%d%% · 일 유지비 %d냥" % [
 		String(info.get("name", "")), nxt, int(info.get("carry", 0)),
 		int(round(float(info.get("speed", 0.0)) * 100.0)), int(info.get("upkeep", 0))
 	])

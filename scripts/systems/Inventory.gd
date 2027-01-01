@@ -242,7 +242,7 @@ static func can_equip(id: String, slot: String = "") -> String:
 	if not is_heirloom and DataDB.sheet_of(id) == "02_equipment.json:items" and int(row.get("tier", 1)) >= 4:
 		need = maxi(need, int(row.get("tier", 1)) - 1)
 	if gs.rank < need:
-		return "신분 Rank %d 이상 필요" % need
+		return "신분 %d단계 이상 필요" % need
 	var cr: Array = row.get("class_restriction", [])
 	if not cr.is_empty() and not (gs.class_id in cr) and not ("ng_cross_relics" in gs.ng_perks) and not id.begins_with("legacy_"):
 		return "%s 전용" % "/".join(PackedStringArray(cr.map(func(c): return DataDB.display_name(String(c)))))
