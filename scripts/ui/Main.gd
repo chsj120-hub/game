@@ -97,6 +97,9 @@ func _ready() -> void:
 	overlay.add_child(dash)
 	_build_map_button()
 	_build_visit_button()
+	goal_strip = GoalStrip.new()
+	goal_strip.pressed.connect(func(): GoalStrip.open(self))
+	overlay.add_child(goal_strip)
 	camp_view = CampView.new(self)
 	overlay.add_child(camp_view)  # 지도 버튼·거점 위, 메뉴·대화 아래
 	_build_menu()
@@ -557,6 +560,7 @@ func _process(_d: float) -> void:
 	_sync_visit(lock)
 	StoryFlow.tick(self, _d)
 	TutorialPanel.place(self)
+	goal_strip.sync(self, _d)
 
 
 func _on_command(cmd: String) -> void:
@@ -668,14 +672,15 @@ func _on_arrived(_node_id: String, _is_final: bool) -> void:
 	_pump_dialogue()
 
 
-var visit_btn: Button  ## 걷는 화면 왼쪽 위: 지나는 길의 다음 거점에 들르기
+var goal_strip: GoalStrip  ## 지금 할 일 한 줄(고을·걷는 화면 왼쪽 위)
+var visit_btn: Button  ## 걷는 화면 왼쪽 위(할 일 줄 아래): 지나는 길의 다음 거점에 들르기
 var _visit_id := ""
 var _visit_goal := false
 
 
 func _build_visit_button() -> void:
 	visit_btn = UiKit.label("", Assets.fac_icon("gate"))
-	visit_btn.position = Vector2(28, 166)
+	visit_btn.position = Vector2(28, 232)
 	visit_btn.add_theme_font_size_override("font_size", 24)
 	visit_btn.tooltip_text = "누르면 지나가지 않고 그 거점에 들어갑니다. 다시 누르면 취소합니다"
 	visit_btn.pressed.connect(func():

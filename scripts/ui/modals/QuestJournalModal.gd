@@ -116,8 +116,9 @@ func _entries() -> Array:
 		if d.is_empty():
 			continue
 		if st == "active":
-			out.append({"key": "e:" + String(eid), "kind": "event", "id": String(eid), "section": "진행 중",
-				"title": String(d.get("name", eid)), "sub": "이야기 · " + DataDB.display_name(String(EventSystem.current_stage(String(eid)).get("node", "")))})
+			var main_story := StoryFlow.is_story(String(eid))
+			out.append({"key": "e:" + String(eid), "kind": "event", "id": String(eid), "section": "본편 이야기" if main_story else "진행 중",
+				"title": String(d.get("name", eid)), "sub": ("다음: " if main_story else "이야기 · ") + DataDB.display_name(String(EventSystem.current_stage(String(eid)).get("node", "")))})
 		elif st in ["offered", "declined"]:
 			out.append({"key": "o:" + String(eid), "kind": "offer", "id": String(eid), "section": "새 제안·사양한 이야기",
 				"title": String(d.get("name", eid)), "sub": "%s · %d등급%s · %s" % ["새 제안" if st == "offered" else "사양함", int(d.get("tier", 1)),
@@ -136,7 +137,7 @@ func _entries() -> Array:
 		shown_done += 1
 		out.append({"key": "c:" + String(qid), "kind": "done_quest", "id": String(qid), "section": "끝낸 일",
 			"title": "✔ " + DataDB.display_name(String(qid)), "sub": "완료"})
-	var order := {"진행 중": 0, "들은 소문": 1, "새 제안·사양한 이야기": 2, "끝낸 일": 3}
+	var order := {"본편 이야기": -1, "진행 중": 0, "들은 소문": 1, "새 제안·사양한 이야기": 2, "끝낸 일": 3}
 	var idx := 0
 	for e in out:
 		e["_o"] = int(order.get(String(e["section"]), 9)) * 10000 + idx
@@ -149,8 +150,9 @@ func refresh() -> void:
 	var gs := GameState
 	var cnt := RouteQueue.active_counts(gs.current_region)
 	var pin := DataDB.display_name(gs.tracked_quest_id) if gs.tracked_quest_id != "" else "없음"
-	info_lbl.text = "진행 중 퀘스트 %d건 (이 권역 %d/%d · 전국 %d/%d) · 추적 핀: [%s]" % [
-		gs.active_quests.size(), int(cnt["region"]), int(cnt["max_region"]), int(cnt["global"]), int(cnt["max_global"]), pin]
+	var tales := gs.events_state.keys().filter(func(e): return EventSystem.is_active(String(e))).size()
+	info_lbl.text = "하고 있는 이야기 %d · 맡은 의뢰 %d (이 권역 %d/%d · 전국 %d/%d) · 추적 핀: [%s]" % [
+		tales, gs.active_quests.size(), int(cnt["region"]), int(cnt["max_region"]), int(cnt["global"]), int(cnt["max_global"]), pin]
 	for c in list_box.get_children():
 		c.queue_free()
 	var entries := _entries()
@@ -169,10 +171,13 @@ func refresh() -> void:
 			h.add_theme_color_override("font_color", Color(0.45, 0.2, 0.04))
 			list_box.add_child(h)
 		var b := Button.new()
-		b.text = "%s\n    %s" % [e["title"], e["sub"]]
+		b.text = "%s\n%s" % [e["title"], e["sub"]]
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.custom_minimum_size = Vector2(0, 58)
 		b.clip_text = true
+		b.icon = StoryFlow.mark(String(e["id"])) if String(e["kind"]) in ["event", "offer", "done_event"] else CodexQuestModal._q_icon(DataDB.get_row(String(e["id"])))
+		b.expand_icon = true
+		b.add_theme_constant_override("icon_max_width", 44)
 		if String(e["key"]) == sel_key:
 			UiKit.pick(b, true)
 		var k := String(e["key"])

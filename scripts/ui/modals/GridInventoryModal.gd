@@ -37,6 +37,10 @@ var qty: int = 1
 var cat_filter: String = "all"
 var sel: String = ""        ## 고른 물건 id
 var sel_slot: String = "weapon"
+var skill_slot: String = "a0"  ## [기술] 쪽에서 고른 자리(InventorySkill)
+var stat_sel: String = ""      ## 장착 화면에서 누른 능력치(설명을 보여 준다)
+var equip_tab: Button
+var skill_tab: Button
 var title_lbl: Label
 var info_lbl: Label
 var weight_bar: ProgressBar
@@ -91,6 +95,11 @@ func _ready() -> void:
 	tab_row.add_child(buy_tab)
 	sell_tab = _btn("팔기", 120, _switch.bind("sell"))
 	tab_row.add_child(sell_tab)
+	equip_tab = _btn("장비", 120, _switch.bind("equip"))
+	tab_row.add_child(equip_tab)
+	skill_tab = _btn("기술", 120, _switch.bind("skill"))
+	skill_tab.tooltip_text = "싸움에서 쓸 기술과 몸에 익힌 솜씨를 보고 갈아 끼웁니다"
+	tab_row.add_child(skill_tab)
 	var gap := Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(gap)
@@ -239,6 +248,13 @@ func open_equip() -> void:
 	_open("equip")
 
 
+## 기술 갈아 끼우기(인물과 장비의 [기술] 쪽)
+func open_skills() -> void:
+	shop_fac = ""
+	skill_slot = "a0"
+	_open("skill")
+
+
 func close() -> void:
 	cart_buy = {}
 	cart_sell = {}
@@ -250,6 +266,7 @@ func _open(m: String) -> void:
 	_detail_key = ""
 	cat_filter = ""  # 처음 열 때: 물건이 많으면 첫 종류, 적으면 전체
 	sel = ""
+	stat_sel = ""
 	qty = 1
 	if m == "shop" and DemoMode.buying():  # 체험: 급한 주문에 쓸 미역을 골라 둔 채 연다
 		cat_filter = "specialty"
@@ -276,6 +293,7 @@ func _set_filter(f: String) -> void:
 
 func _select(id: String) -> void:
 	sel = id
+	stat_sel = ""
 	qty = 1
 	refresh()
 
@@ -283,6 +301,18 @@ func _select(id: String) -> void:
 func _select_slot(slot: String) -> void:
 	sel_slot = slot
 	sel = ""
+	stat_sel = ""
+	refresh()
+
+
+func _select_skill_slot(slot: String) -> void:
+	skill_slot = slot
+	sel = ""
+	refresh()
+
+
+func _select_stat(key: String) -> void:
+	stat_sel = key
 	refresh()
 
 
@@ -379,20 +409,26 @@ func refresh() -> void:
 	weight_bar.add_theme_color_override("font_color", Color("fff5da"))
 	weight_bar.tooltip_text = "짐 %.1f / %.0f%s" % [cw, cap, _weight_tag(wr)]
 	var trading := mode in ["shop", "sell"]
-	tab_row.visible = trading
-	buy_tab.visible = shop_fac == "" or shop_fac in ShopShelf.SELLERS
-	sell_tab.visible = TradeSystem.can_sell_here()
+	var person := mode in ["equip", "skill"]
+	tab_row.visible = trading or person
+	buy_tab.visible = trading and (shop_fac == "" or shop_fac in ShopShelf.SELLERS)
+	sell_tab.visible = trading and TradeSystem.can_sell_here()
+	equip_tab.visible = person
+	skill_tab.visible = person
+	_mark(equip_tab, mode == "equip")
+	_mark(skill_tab, mode == "skill")
+	weight_bar.visible = mode != "skill"
 	_mark(buy_tab, mode == "shop")
 	_mark(sell_tab, mode == "sell")
 	auto_btn.visible = mode in ["sell", "bag"]
-	doll.visible = mode == "equip"
+	doll.visible = person
 	doll.custom_minimum_size = Vector2(540, 530)
 	empty_lbl.remove_theme_color_override("font_color")
 	var theme_d: Dictionary = ShopShelf.theme_of(shop_fac) if trading else {}
 	keeper.visible = trading  # 주인이 없는 가게도 거래창은 보인다
-	grid.columns = 4 if mode == "equip" else (5 if keeper.visible else 8)
+	grid.columns = 1 if mode == "skill" else (4 if mode == "equip" else (5 if keeper.visible else 8))
 	grid.add_theme_constant_override("h_separation", 4 if mode == "equip" else 6)
-	detail_scroll.get_parent().custom_minimum_size.x = 370 if mode == "equip" else 390
+	detail_scroll.get_parent().custom_minimum_size.x = 370 if person else 390
 	_clear(keeper)
 	if keeper.visible:
 		if not theme_d.is_empty():
@@ -433,10 +469,17 @@ func refresh() -> void:
 			_fill_craft()
 		"equip":
 			title_lbl.text = "인물과 장비"
-			info_lbl.text = "왼쪽 칸을 누르면 그 자리에 쓸 수 있는 장비가 나옵니다"
+			info_lbl.text = "칸을 누르면 쓸 수 있는 장비가, 능력치를 누르면 설명이 나옵니다"
 			filter_row.hide()
 			sort_row.hide()
 			_fill_equip()
+			if stat_sel != "":
+				InventoryEquip._show_stat(self)
+		"skill":
+			title_lbl.text = "인물과 장비"
+			info_lbl.text = "자리를 고르고, 가운데에서 끼울 기술을 고른 뒤 [갈아 끼우기]를 누르세요"
+			filter_row.hide()
+			InventorySkill._fill(self)
 		"stash", "showcase":
 			auto_btn.visible = false
 			empty_lbl.visible = false
@@ -446,7 +489,7 @@ func refresh() -> void:
 			InventoryStash._fill_depot(self)
 
 	# 수량을 바꿀 때는 읽던 위치를 지키고 다른 물건을 고르면 처음부터 보여 준다.
-	var key := "%s|%s|%s|%s" % [mode, sel_slot, panel_side, sel]
+	var key := "%s|%s|%s|%s|%s|%s" % [mode, sel_slot, panel_side, sel, skill_slot, stat_sel]
 	if key != _detail_key:
 		_detail_key = key
 		detail_scroll.scroll_vertical = 0

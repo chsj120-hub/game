@@ -36,7 +36,7 @@ static func learn_skill(sid: String) -> bool:
 		gs.equipped_active_skills.append(sid)
 		gs.note("새 기예 습득 및 자동 장착: 「%s」" % String(sk.get("name", sid)))
 	else:
-		gs.note("새 기예 습득: 「%s」 ([지식/기예 → 전투 편성]에서 교체 장착)" % String(sk.get("name", sid)))
+		gs.note("새 기예 습득: 「%s」 (초상을 눌러 [인물과 장비 → 기술]에서 갈아 끼웁니다)" % String(sk.get("name", sid)))
 	gs.stats_changed.emit()
 	return true
 
@@ -95,7 +95,7 @@ static func learn_passive(pid: String, notify: bool = true) -> bool:
 		if notify:
 			gs.note("새 패시브 습득 및 장착: 「%s」" % String(row.get("name", pid)))
 	elif notify:
-		gs.note("새 패시브 습득: 「%s」 ([지식/기예 → 전투 편성]에서 장착)" % String(row.get("name", pid)))
+		gs.note("새 패시브 습득: 「%s」 (초상을 눌러 [인물과 장비 → 기술]에서 갈아 끼웁니다)" % String(row.get("name", pid)))
 	gs.stats_changed.emit()
 	return true
 

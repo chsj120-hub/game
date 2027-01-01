@@ -57,11 +57,11 @@ func _find(key: String) -> Control:
 		return null
 	if key.begins_with("m:") and host != null:  # 펼친 지도 위의 거점
 		return host.map_modal.guide_mark(key.substr(2)) if host.map_modal != null else null
-	if key.begins_with("t:") and host != null:
-		return _search(host.get_tree().root, key.substr(2), false)
-	if key.begins_with("e:") and host != null:  # 글자가 정확히 같은 버튼
-		return _search(host.get_tree().root, key.substr(2), true)
-	return null
+	if host == null or not (key.left(2) in ["t:", "e:"]):
+		return null
+	var exact := key.begins_with("e:")  # 글자가 정확히 같은 버튼
+	var hit := _search(host.get_tree().root, key.substr(2), exact)
+	return hit if hit != null or host.city == null else host.city.district_tab_for(key.substr(2), exact)  # 다른 구역에 있으면 그 구역으로 가는 단추
 
 
 ## 맞는 버튼이 여럿이면 트리에서 가장 나중 것(상세 창의 결정 버튼처럼 깊은 쪽)을 고른다

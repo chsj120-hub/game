@@ -54,7 +54,7 @@ static func _build_tutorial_panel(host) -> void:
 	host.overlay.add_child(host.tut_panel)
 	host.tut_panel.hide()
 	host.tut_tab = Button.new()
-	host.tut_tab.text = "지금 할 일 ▼"
+	host.tut_tab.text = "길잡이 안내 ▼"
 	host.tut_tab.custom_minimum_size = Vector2(200, 54)
 	host.tut_tab.tooltip_text = "접어 둔 안내를 다시 폅니다"
 	host.tut_tab.pressed.connect(func(): _fold(host, false))
@@ -218,7 +218,7 @@ static func _refresh_tutorial(host) -> void:
 		host.tut_panel.hide()
 		host.tut_pointer.set_keys([])
 		return
-	host.tut_title.text = "지금 할 일 · %s" % st.get("title", "")
+	host.tut_title.text = "길잡이 안내 · %s" % st.get("title", "")
 	host.tut_body.text = "▶ %s" % st.get("hint", "")
 	host.tut_body.add_theme_font_size_override("font_size", Settings.fs(21))
 	host.tut_next.visible = ack

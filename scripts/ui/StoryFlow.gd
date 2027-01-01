@@ -151,7 +151,12 @@ static func icon(a: Dictionary) -> Texture2D:
 		t = Assets.portrait(DialogueSystem.npc_portrait_id(who.split(":")[1], who.split(":")[2]))
 	elif who != "":
 		t = Assets.portrait(who)
-	return t if t != null else Assets.ui_icon("quest")
+	return t if t != null else mark(String(a["eid"]))
+
+
+## 이야기 표시: 본편은 펼친 두루마리, 곁가지 이야기와 의뢰는 족자
+static func mark(eid: String) -> Texture2D:
+	return Assets.ui_icon("quest" if is_story(eid) else "quest_side")
 
 
 ## 거점 화면 오른쪽 맨 위에 놓을 이야기들(시설 사람이 들려주는 곁가지 이야기는 그 시설에 있다)

@@ -568,7 +568,7 @@ func _rumor_cards() -> void:
 		var route: Array = q.get("route", [])
 		var start := String(route[0]) if not route.is_empty() else ""
 		var lock := RouteQueue.lock_reason(q)
-		var p := _add_card_row("【들은 소문】 [%d등급] %s\n출발: %s · 맡는 곳: %s의 %s 의뢰 게시판%s" % [int(q.get("tier", 1)), String(q["name"]), DataDB.display_name(start), DataDB.display_name(String(q.get("avail", {}).get("region", DataDB.region_of_node(start)))), RouteQueue.board_name(q),"" if lock == "" else "\n✕ " + lock], Assets.ui_icon("quest"))
+		var p := _add_card_row("【들은 소문】 [%d등급] %s\n출발: %s · 맡는 곳: %s의 %s 의뢰 게시판%s" % [int(q.get("tier", 1)), String(q["name"]), DataDB.display_name(start), DataDB.display_name(String(q.get("avail", {}).get("region", DataDB.region_of_node(start)))), RouteQueue.board_name(q),"" if lock == "" else "\n✕ " + lock], _q_icon(q))
 		var mb := Button.new()
 		mb.text = "지도에서 보기"
 		mb.disabled = start == ""
@@ -625,7 +625,7 @@ func _quest_cards_active() -> int:
 			var is_pinned := gs.tracked_quest_id == qs_id
 			var bias_tag := " ★추천(+15%)" if RouteQueue.is_hero_recommended(q) else ""
 			var pin_tag := "【추적 중】 " if is_pinned else ""
-			var p := _add_card_row("%s[%d등급] %s%s\n다음 목적지: %s" % [pin_tag, int(q.get("tier", 1)), q["name"], bias_tag, _target_text(tgt)], Assets.ui_icon("quest"))
+			var p := _add_card_row("%s[%d등급] %s%s\n다음 목적지: %s" % [pin_tag, int(q.get("tier", 1)), q["name"], bias_tag, _target_text(tgt)], _q_icon(q))
 			var pin_b := Button.new()
 			pin_b.text = "★ 추적 중" if is_pinned else "추적 핀"
 			UiKit.pick(pin_b, is_pinned)
@@ -692,7 +692,7 @@ func _quest_cards_available() -> int:
 			shown += 1
 			var start_nm := DataDB.display_name(String(rt0[0])) if not rt0.is_empty() else ""
 			var rec_tag := " ★추천(+15%)" if RouteQueue.is_hero_recommended(q2) else ""
-			var p := _add_card_row("[%d등급] %s%s  [출발: %s]\n동선은 맡은 뒤 이야기로 알게 됩니다%s" % [int(q2["tier"]), q2["name"], rec_tag, start_nm, "" if lock == "" else "\n✕ " + lock], Assets.ui_icon("quest"))
+			var p := _add_card_row("[%d등급] %s%s  [출발: %s]\n동선은 맡은 뒤 이야기로 알게 됩니다%s" % [int(q2["tier"]), q2["name"], rec_tag, start_nm, "" if lock == "" else "\n✕ " + lock], _q_icon(q2))
 			if String(q2.get("summary", "")) != "":
 				p.tooltip_text = String(q2["summary"])
 			# 수락은 게시판·시작 장소에서만 한다. 장부는 어디서 받는지 보여 주기만 한다
@@ -750,8 +750,13 @@ func _quest_cards_trade() -> int:
 			shown += 1
 			_add_card("[포도청 현상수배] %s ×%d (%d/%d) — 명성 %d · %d냥" % [
 				DataDB.display_name(String(b["enemy"])), int(b["count"]), int(b["killed"]), int(b["count"]), int(b["rep"]), int(b["money"])
-			], Assets.ui_icon("quest"))
+			], Assets.ui_icon("quest_side"))
 	return shown
+
+
+## 본편 의뢰는 두루마리, 나머지 의뢰는 족자
+static func _q_icon(q: Dictionary) -> Texture2D:
+	return Assets.ui_icon("quest" if QuestJournalModal.cat_of(q) == "main" else "quest_side")
 
 
 ## 끝낸 퀘스트. 붙인 카드 수를 돌려준다

@@ -59,16 +59,16 @@ static func _open_events(host) -> void:
 		if EventSystem.is_offered(es):
 			var onode := EventSystem.offer_node(es)
 			if onode == gs.current_node:
-				here.append({"text": nm, "hint": "%s · 말을 걸어 시작" % EventSystem.brief(es), "cb": func(): _event_stage(host, es)})
+				here.append({"text": nm, "icon": StoryFlow.mark(es), "hint": "%s · 말을 걸어 시작" % EventSystem.brief(es), "cb": func(): _event_stage(host, es)})
 			else:
-				offers.append({"note": true, "text": nm, "tag": "", "hint": "%s에서 · %s" % [HiddenSystem.place_text(onode), EventSystem.brief(es)]})
+				offers.append({"note": true, "text": nm, "icon": StoryFlow.mark(es), "tag": "", "hint": "%s에서 · %s" % [HiddenSystem.place_text(onode), EventSystem.brief(es)]})
 		elif status == "active" and String(EventSystem.current_stage(es).get("node", "")) == gs.current_node:
 			var blk := EventSystem.rank_block(es)
-			here.append({"text": nm + ("" if left == "" else " (%s)" % left), "hint": blk if blk != "" else _short(s_txt), "disabled": blk != "", "cb": func(): _event_stage(host, es)})
+			here.append({"icon": StoryFlow.mark(es), "text": nm + ("" if left == "" else " (%s)" % left), "hint": blk if blk != "" else _short(s_txt), "disabled": blk != "", "cb": func(): _event_stage(host, es)})
 		elif status == "active":
-			going.append({"note": true, "text": nm, "tag": left, "hint": (s_txt.get_slice(" — ", 0) + " · " if " — " in s_txt else "") + _short(s_txt)})
+			going.append({"note": true, "text": nm, "icon": StoryFlow.mark(es), "tag": left, "hint": (s_txt.get_slice(" — ", 0) + " · " if " — " in s_txt else "") + _short(s_txt)})
 		else:
-			past.append({"note": true, "text": nm, "tag": {"done": "마침", "resolved_by_court": "관군 수습", "declined": "사양함"}.get(status, status), "off": true})
+			past.append({"note": true, "text": nm, "icon": StoryFlow.mark(es), "tag": {"done": "마침", "resolved_by_court": "관군 수습", "declined": "사양함"}.get(status, status), "off": true})
 	for part in [["지금 여기서", here], ["이어지는 일", going], ["다른 고을에서 들을 이야기", offers], ["지난 일", past]]:
 		if not part[1].is_empty():
 			e.append({"head": true, "text": "%s · %d" % [part[0], part[1].size()]})

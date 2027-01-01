@@ -42,6 +42,8 @@ const FAC_ICON := {
 const LM_ICON := {"palace": "palace", "gyujanggak": "books", "podocheong": "police", "merchant_hq": "shop",
 	"master_gongbang": "forge", "waegwan": "shop", "monument": "pagoda"}
 
+const GOAL_W := 560.0  ## 이름 천 아래 [지금 할 일] 줄이 쓰는 폭(GoalStrip)
+
 var main  ## Main.gd (시설 모달 열기)
 var cur_fac := ""
 var cur_lm := ""
@@ -341,7 +343,7 @@ func refresh() -> void:
 			t = Assets.tex(OutpostSystem.building_image(OutpostSystem.building_stage()))
 			who = String({"merchant": "npc_guide", "eosa": "npc_manbok", "dosa": "npc_soli"}[hs])
 	if t == null and not ds.is_empty():
-		t = Assets.tex(String(ds[district].get("bg", "")))
+		t = CityScenes.picture(ds[district])
 	if t == null:
 		t = DialogueSystem.background(nid)
 	bg.texture = t
@@ -429,7 +431,10 @@ func _place_scene(ds: Array) -> void:
 	var nid := GameState.current_node
 	var at: Dictionary = ds[district]["at"]
 	var hid: Array = ds[district].get("hid", [])
+	var spare: Array = ds[district].get("spare", []).duplicate()
+	var taken: Array = _fixed_rects()
 	var loose := []
+	var waiting := []  # 자리표에 없는 것: 정해진 것을 다 놓은 뒤 남는 자리에
 	for box in [side_list, list]:
 		for b in box.get_children():
 			if b.has_meta("medal"):
@@ -438,7 +443,7 @@ func _place_scene(ds: Array) -> void:
 			if key == "?":
 				b.visible = int(b.get_meta("d")) == district and not hid.is_empty()
 				if b.visible:
-					b.position = Vector2(hid[0][0], hid[0][1])
+					waiting.append([b, Vector2(hid[0][0], hid[0][1])])
 				continue
 			b.visible = key == "gate" or key == "story" or CityScenes.district_of(nid, key) == district
 			if not b.visible:
@@ -448,15 +453,47 @@ func _place_scene(ds: Array) -> void:
 			b.add_theme_font_size_override("font_size", 28)
 			b.reset_size()
 			if at.has(key):
-				b.position = Vector2(minf(at[key][0], 1896.0 - b.size.x), at[key][1])
+				_seat(b, Vector2(at[key][0], at[key][1]), taken)
 			elif key == "gate":
-				b.position = Vector2(1896.0 - b.size.x, 770)
-			else:
+				_seat(b, Vector2(1896.0, 770), taken)
+			elif key == "story" or spare.is_empty():
 				loose.append(b)
-	var y := 172.0
-	for b in loose:
-		b.position = Vector2(1896.0 - b.size.x, y)
-		y += 76.0
+			else:
+				var s: Array = spare.pop_front()
+				waiting.append([b, Vector2(s[0], s[1])])
+	for b in loose:  # 이야기 단추는 늘 오른쪽 맨 위
+		_seat(b, Vector2(1896.0, 172), taken)
+	for w in waiting:
+		_seat(w[0], w[1], taken)
+	for f in people.get_children():
+		_seat(f, f.position, taken)
+
+
+## 단추가 앉을 수 없는 자리: 이름 천, 오른쪽 위 둥근 단추, 구역 화살표, 지금 할 일
+func _fixed_rects() -> Array:
+	var out := [Rect2(0, 0, cloth.size.x - 24.0, 156), Rect2(1470, 0, 450, 160), Rect2(620, 0, 860, 96)]
+	for a in arrows:
+		if a.visible:
+			out.append(Rect2(a.position, a.size))
+	out.append(Rect2(0, 156, GOAL_W + 24.0, 62))
+	return out
+
+
+## 바라는 자리에 놓되, 먼저 놓인 것과 겹치면 가장 가까운 빈자리로 비킨다
+func _seat(b: Control, want: Vector2, taken: Array) -> void:
+	var top := Vector2(1896.0, 840.0) - b.size
+	var p := Vector2(clampf(want.x, 16.0, top.x), clampf(want.y, 100.0, top.y))
+	var best := p
+	var far := INF
+	for dy in range(-6, 7):
+		for dx in range(-8, 9):
+			var q := Vector2(clampf(p.x + dx * 60.0, 16.0, top.x), clampf(p.y + dy * 38.0, 100.0, top.y))
+			var d := p.distance_squared_to(q)
+			if d < far and not taken.any(func(r): return r.intersects(Rect2(q, b.size).grow(7.0))):
+				far = d
+				best = q
+	b.position = best
+	taken.append(Rect2(best, b.size))
 
 
 ## 왼쪽 시설 줄 · 오른쪽 명소·이야기 줄
@@ -608,6 +645,18 @@ func _medal_btn(text: String, icon: String, x: float, cb: Callable) -> Button:
 ## 단추 오른쪽 위에 붙이는 작은 표시(낙관·동그라미)
 func _tag(b: Control, m: Control, off: Vector2) -> void:
 	UiKit.tag(b, m, off)
+
+
+## 이 글자의 단추가 다른 구역에 있으면 그 구역으로 가는 단추(안내 화살표가 대신 가리킨다). 없으면 null
+func district_tab_for(text: String, exact: bool) -> Control:
+	if not tabs.visible:
+		return null
+	for b in list.get_children():
+		if (b.text == text) if exact else String(b.text).contains(text):
+			var d := CityScenes.district_of(GameState.current_node, String(b.get_meta("key", "")))
+			var bs: Array = tab_row.get_children().filter(func(c): return c is Button)
+			return bs[d] if d != district and d < bs.size() else null
+	return null
 
 
 ## 이 목록 단추의 창이 이미 떠 있는가(안내 화살표가 이미 누른 단추를 다시 가리키지 않게 한다)

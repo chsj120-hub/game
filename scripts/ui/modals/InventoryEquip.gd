@@ -20,6 +20,31 @@ static func _doll_label(host, text: String, pos: Vector2, size_: Vector2, fs: in
 	host.doll.add_child(l)
 
 
+## 능력치 하나: 마우스를 올리면 풍선 도움말, 누르면 오른쪽에 설명
+static func _stat_btn(host, v: Array, at: Vector2, tip: String) -> void:
+	var b := Button.new()
+	b.text = String(v[1])
+	b.focus_mode = Control.FOCUS_NONE
+	b.tooltip_text = InventorySkill._wrap(tip)
+	var on: bool = host.stat_sel == String(v[0])
+	for st in ["normal", "hover", "pressed"]:
+		b.add_theme_stylebox_override(st, UiKit.box(Color(1.0, 0.86, 0.52, 1.0 if on else (0.5 if st == "hover" else 0.0)), Color.TRANSPARENT, 0, 6, 2, 2))
+	for c in ["font_color", "font_hover_color", "font_pressed_color"]:
+		b.add_theme_color_override(c, Assets.INDIGO if at.y < 360.0 else Assets.JADE)
+	b.add_theme_font_size_override("font_size", 20 if at.y < 360.0 else 18)
+	b.position = at
+	b.size = Vector2(float(v[3]), 32)
+	b.pressed.connect(host._select_stat.bind(String(v[0])))
+	host.doll.add_child(b)
+
+
+## 누른 능력치의 설명(고른 장비 설명 대신)
+static func _show_stat(host) -> void:
+	host._clear(host.detail)
+	host._detail_text(String(HelpText.STAT_NAME.get(host.stat_sel, "")), Assets.INDIGO, 27)
+	host._detail_text(HelpText.stat(host.stat_sel, GameState.hero_combat_stats()), Assets.UI_INK, 20)
+
+
 static func _fill_equip(host) -> void:
 	var gs := GameState
 	var sc: Dictionary = DataDB.class_row(gs.class_id)
@@ -48,10 +73,10 @@ static func _fill_equip(host) -> void:
 	plate.add_theme_stylebox_override("normal", host._flat(Assets.INDIGO, Assets.BRASS, 1))
 	plate.add_theme_color_override("font_color", Color("fff2d0"))
 	host.doll.add_child(plate)
-	host._doll_label("체력 %d　공격 %d　방어 %d" % [int(hs["hp"]), int(hs["atk"]), int(hs["def"])],
-		Vector2(112, 340), Vector2(312, 32), 21, Assets.INDIGO, true)
-	host._doll_label("이동 %d　짐 %.1f / %.0f" % [int(SurvivalSystem.speed_now("road")), gs.carry_weight(), gs.carry_capacity()],
-		Vector2(112, 374), Vector2(312, 32), 19, Assets.JADE, true)
+	var vals := [["hp", "체력 %d" % int(hs["hp"]), 0.0, 104.0], ["atk", "공격 %d" % int(hs["atk"]), 104.0, 104.0], ["def", "방어 %d" % int(hs["def"]), 208.0, 104.0],
+		["move", "이동 %d" % int(SurvivalSystem.speed_now("road")), 0.0, 86.0], ["load", "짐 %.1f/%.0f" % [gs.carry_weight(), gs.carry_capacity()], 86.0, 128.0], ["crit", "급소 %d%%" % int(round(float(hs["crit"]) * 100.0)), 214.0, 98.0]]
+	for i in vals.size():
+		_stat_btn(host, vals[i], Vector2(112.0 + float(vals[i][2]), 338.0 if i < 3 else 374.0), HelpText.stat(String(vals[i][0]), hs))
 	for h in host.SLOT_HEADS:
 		host._doll_label(String(h[0]), h[1], Vector2(220, 22), 17, Color(0.45, 0.2, 0.04))
 	for slot in GameState.EQUIP_SLOTS + GameState.LIFE_SLOTS:

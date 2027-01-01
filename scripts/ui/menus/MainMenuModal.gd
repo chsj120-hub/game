@@ -118,7 +118,10 @@ static func _flush_tiles(host, group: Array, title: String) -> void:
 		b.text = String(e["text"]) + ("" if hint == "" else "\n" + hint)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.clip_text = false
-		b.custom_minimum_size = Vector2(300, 170)
+		var rows := 0  # 글이 길면 카드를 키워 그림과 겹치지 않게 한다(한 줄에 열다섯 자쯤)
+		for ln in b.text.split("\n"):
+			rows += ceili(ln.length() / 15.0)
+		b.custom_minimum_size = Vector2(300, 170 + maxi(0, rows - 2) * 28)
 		b.add_theme_font_size_override("font_size", 20)
 		b.theme_type_variation = "TileButton"
 		var ic: Texture2D = e.get("icon")
@@ -157,6 +160,7 @@ static func _note_card(e: Dictionary, fallback: Texture2D) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.custom_minimum_size = Vector2(456, 92)
 	p.add_theme_stylebox_override("panel", UiKit.slot())
+	p.tooltip_text = InventorySkill._wrap(String(e.get("tip", "")))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	p.add_child(row)
@@ -213,6 +217,7 @@ static func _note_card(e: Dictionary, fallback: Texture2D) -> PanelContainer:
 		b.max_value = maxf(1.0, float(e["bar"][1]))
 		b.value = float(e["bar"][0])
 		b.show_percentage = false
+		b.mouse_filter = Control.MOUSE_FILTER_PASS
 		b.custom_minimum_size = Vector2(0, 12)
 		b.add_theme_stylebox_override("background", UiKit.box(Color("e4cf9f"), Color("c9a866"), 1, 6, 0, 0))
 		b.add_theme_stylebox_override("fill", UiKit.box(Color("2b7f86"), Color.TRANSPARENT, 0, 6, 0, 0))
@@ -286,7 +291,7 @@ static func any_open(host) -> bool:
 
 
 ## 아래 단추·[≡ 메뉴] 명령이 여는 창이 지금 이미 떠 있는가. 떠 있으면 같은 단추가 닫기가 된다
-const CMD_MENU_TITLE := {"event": "이벤트·시나리오", "knowledge": "지식 · 기예 편성", "help": "도움말", "settings": "설정", "recipes": "제작법"}
+const CMD_MENU_TITLE := {"event": "이벤트·시나리오", "knowledge": "지식과 솜씨", "help": "도움말", "settings": "설정", "recipes": "제작법"}
 
 
 static func showing(host, cmd: String) -> bool:

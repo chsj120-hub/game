@@ -481,7 +481,7 @@ func _auto_slot_gear_actives() -> void:
 			equipped_active_skills.append(s)
 			note("장비 기술 편성: 「%s」" % nm)
 		else:
-			note("장비가 새 기술 「%s」을 준다 — [전투 편성]에서 교체 장착" % nm)
+			note("장비가 새 기술 「%s」을 준다 — [인물과 장비 → 기술]에서 갈아 끼웁니다" % nm)
 
 
 func equip(id: String, slot: String = "") -> bool:

@@ -120,9 +120,9 @@ static func _story_card(a: Dictionary, host) -> Dictionary:
 	if a.get("offer", false):
 		var who := String(a.get("stage", {}).get("who", "")).split(":")
 		var nm: String = who[-1] if who.size() >= 3 else "이곳 사람"
-		return {"icon": Assets.act_icon("unknown") if blocked else Assets.ui_icon("quest"), "text": ("？ 이야기가 있는 듯한 %s" % nm) if blocked else "%s에게 말을 걸어 본다" % nm,
+		return {"icon": Assets.act_icon("unknown") if blocked else StoryFlow.mark(String(a["eid"])), "text": ("？ 이야기가 있는 듯한 %s" % nm) if blocked else "%s에게 말을 걸어 본다" % nm,
 			"hint": String(a["block"]) if blocked else "무슨 이야기를 들려줄지는 들어 봐야 안다", "disabled": blocked, "cb": host._event_stage.bind(String(a["eid"]))}
-	return {"icon": Assets.ui_icon("quest"), "text": "【진행 중】 %s" % EventSystem.definition(a["eid"]).get("name", ""),
+	return {"icon": StoryFlow.mark(String(a["eid"])), "text": "【진행 중】 %s" % EventSystem.definition(a["eid"]).get("name", ""),
 		"hint": String(a["block"]) if blocked else "이어서 이야기한다 (들은 내용은 퀘스트 장부에서 다시 본다)", "disabled": blocked, "cb": host._event_stage.bind(String(a["eid"]))}
 
 
@@ -211,10 +211,10 @@ static func _open_facility(host, fac: String) -> void:
 
 ## 행동 아이콘: 행동 id → 그림 (없으면 시설 그림, 그것도 없으면 물음표)
 const ACTION_ICONS := {
-	"shop": "fac:shop", "sell": "fac:market", "trade": "ui:ledger", "quest_board": "ui:quest", "bounty_board": "fac:police",
+	"shop": "fac:shop", "sell": "fac:market", "trade": "ui:ledger", "quest_board": "ui:quest_side", "bounty_board": "fac:police",
 	"inn": "act:sleep", "rumor": "act:search", "climb": "ui:compass", "pass_news": "act:guard", "save": "ui:codex", "load": "ui:codex", "craft": "ui:craft", "upgrade": "fac:forge",
 	"barracks": "act:party", "outpost": "ui:expedition", "give_gift": "act:gift", "city_perform": "act:perform", "promote": "fac:palace",
-	"heritage_pending": "fac:pagoda", "gwana_doc": "ui:quest", "takbon": "fac:books", "seasonal": "act:special", "retire_cycle": "fac:gate",
+	"heritage_pending": "fac:pagoda", "gwana_doc": "ui:quest_side", "takbon": "fac:books", "seasonal": "act:special", "retire_cycle": "fac:gate",
 	"caravan_upgrade": "ui:compass", "caravan_rivals": "ui:ledger","branch_setup": "fac:shop", "invest": "ui:ledger", "temple_rest": "act:rest", "blessing": "fac:pagoda",
 	"haewon": "act:meditate", "swap_horse": "act:rest", "fast_travel": "fac:yeokcham", "stash": "ui:ledger", "depot": "ui:expedition", "home_trace": "act:search", "showcase": "fac:pagoda", "market_buy": "fac:market", "bath": "act:rest", "hwacheop": "ui:map",
 	"ferry": "fac:ferry", "cure_all": "fac:yakbang", "drill": "fac:police", "drill_joint": "fac:police", "enemy_lore": "act:special", "investigate": "act:search",

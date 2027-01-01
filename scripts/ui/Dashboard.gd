@@ -161,6 +161,8 @@ func _build_status() -> void:
 		UiKit.ink(v, Color.WHITE)
 		v.add_theme_color_override("font_outline_color", Color("10141d"))
 		v.add_theme_constant_override("outline_size", 6)
+		v.mouse_filter = Control.MOUSE_FILTER_PASS
+		v.tooltip_text = InventorySkill._wrap(HelpText.gauge(k[0]))
 		add_child(v)
 		bars[k[0]] = [pb, v, k[1]]
 		y += 37

@@ -34,7 +34,7 @@ static func _gear_effect_lines(host, id: String) -> PackedStringArray:
 			out.append("◇ 패시브 「%s」 %s" % [String(sk.get("name", sid)), String(sk.get("desc", "")).trim_prefix("패시브: ")])
 	for sid in act:
 		var sk := DataDB.skill(sid)
-		out.append("◆ 기술 「%s」 %s — 전투 편성에 자동으로 오릅니다(칸이 차면 교체)" % [String(sk.get("name", sid)), host._skill_desc(sk)])
+		out.append("◆ 기술 「%s」 %s — 빈자리가 있으면 저절로 끼우고, 없으면 [기술]에서 갈아 끼웁니다" % [String(sk.get("name", sid)), host._skill_desc(sk)])
 	if String(mods.get("element", "")) != "" and host.ELEMENT_KO.has(String(mods["element"])):
 		out.append("◇ 제작 속성: %s" % host.ELEMENT_KO[String(mods["element"])])
 	if not out.is_empty():

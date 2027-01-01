@@ -7,20 +7,25 @@ static func _open_knowledge(host) -> void:
 	var gs := GameState
 	var names: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("names", {})
 	var pk := gs.party_knowledge()
-	var e := [
-		{"text": "전투 기술 편성 (기술 %d/%d · 패시브 %d/%d)" % [gs.equipped_active_skills.size(), gs.active_skill_slots(), gs.equipped_passive_skills.size(), gs.passive_skill_slots()],
-			"hint": "쓸 기술을 골라 갈아 끼웁니다", "cb": host._open_skill_loadout, "keep": true},
+	var cp: Dictionary = DataDB.class_row(gs.class_id).get("passive", {})
+	var e := []
+	if not host.in_battle:  # 싸우는 중에는 바꿔도 이번 싸움에 쓰이지 않는다
+		e.append({"text": "기술 갈아 끼우기 (기술 %d/%d · 솜씨 %d/%d)" % [gs.equipped_active_skills.size(), gs.active_skill_slots(), gs.equipped_passive_skills.size(), gs.passive_skill_slots()],
+			"hint": "[인물과 장비 → 기술]이 열립니다", "cb": host._open_skill_loadout})
+	e.append_array([
 		{"text": "팔도 강론 수료록", "icon": Assets.fac_icon("books"),
 			"hint": "향교·사찰·명상·병영에서 배운 것", "cb": host._open_curriculum_log, "keep": true},
+		{"text": "타고난 솜씨", "head": true},
+		{"note": true, "glyph": "본", "text": "「%s」" % cp.get("name", ""), "tag": "늘 켜짐", "hint": HelpText.innate(gs.class_id), "tip": "주인공이 처음부터 지닌 솜씨입니다. 자리를 차지하지 않고 늘 힘을 냅니다."},
 		{"text": "여덟 가지 지식", "head": true},
-	]
+	])
 	for k in GameState.KNOWLEDGE_KEYS:
 		var r := int(gs.knowledge.get(k, 0))
 		var got := int(gs.knowledge_xp.get(k, 0))
 		var need := Balance.knowledge_xp_to_next(maxi(1, r))
 		var nm := String(names.get(k, k))
-		e.append({"note": true, "glyph": nm.left(1), "text": nm, "tag": "%d단계" % r, "hint": "일행과 합쳐 %d단계 · 다음까지 %d" % [int(pk.get(k, 0)), maxi(0, need - got)], "bar": [got, need]})
-	e.append({"text": "유교·불교·선도는 한 단계마다 상성 피해가 8% 늘고, 나머지는 길과 장터에서의 솜씨가 됩니다."})
+		e.append({"note": true, "glyph": nm.left(1), "text": nm, "tag": "%d단계" % r, "hint": "%s\n일행과 합쳐 %d단계 · 다음까지 %d" % [HelpText.know(k), int(pk.get(k, 0)), maxi(0, need - got)], "bar": [got, need], "tip": HelpText.know_tip(k)})
+	e.append({"text": "유교·불교·선도 기술은 그 지식만큼, 그 밖의 공격은 나머지 다섯 지식 가운데 가장 높은 것만큼 한 단계마다 피해가 8% 늘어납니다."})
 	e.append({"text": "5단계 특기", "head": true})
 	for p in DataDB.classes_doc.get("four_passives", []):
 		var on: bool = gs.has_life_passive(String(p["id"]))
@@ -28,56 +33,13 @@ static func _open_knowledge(host) -> void:
 		for k in p["req"]:
 			want.append("%s %d단계" % [names.get(k, k), int(p["req"][k])])
 		e.append({"note": true, "glyph": String(names.get(p["req"].keys()[0], "특")).left(1), "text": "「%s」" % p["name"], "tag": "열림" if on else "",
-			"hint": "언제나 힘을 냅니다" if on else "%s가 되면 열립니다" % " · ".join(want), "off": not on})
-	var cp: Dictionary = DataDB.class_row(gs.class_id).get("passive", {})
-	e.append({"note": true, "glyph": "본", "text": "「%s」" % cp.get("name", ""), "tag": "열림", "hint": "주인공이 처음부터 지닌 솜씨"})
-	host.open_menu("지식 · 기예 편성", e)
+			"hint": String(HelpText.FOUR.get(String(p["id"]), "")) + ("" if on else "\n%s가 되면 열립니다" % " · ".join(want)), "off": not on})
+	host.open_menu("지식과 솜씨", e)
 
 
 static func _open_skill_loadout(host) -> void:
-	var gs := GameState
-	var mx_a := gs.active_skill_slots()
-	var mx_p := gs.passive_skill_slots()
-	var e := [
-		{"note": true, "text": String(DataDB.skill(gs.hero_basic_skill()).get("name", gs.hero_basic_skill())), "tag": "기본기", "hint": "언제나 쓸 수 있어 자리를 차지하지 않습니다"},
-		{"head": true, "text": "기술 %d / %d자리 (신분 4단계에 네 자리)" % [gs.equipped_active_skills.size(), mx_a]},
-	]
-	for raw_sid in gs.available_active_skills():
-		var sid := String(raw_sid)
-		var sk := DataDB.skill(sid)
-		var is_eq := sid in gs.equipped_active_skills
-		e.append({
-			"text": "%s %s · 행동력 %d" % ["✔ [장착중]" if is_eq else "○ [미장착]", String(sk.get("name", sid)), int(sk.get("ap_cost", 1))],
-			"hint": String(sk.get("desc", "")),
-			"cb": func():
-				if is_eq:
-					gs.unequip_active_skill(sid)
-				else:
-					var err := gs.equip_active_skill(sid)
-					if err != "":
-						gs.note(err)
-				host._open_skill_loadout(),
-			"keep": true,
-		})
-	e.append({"head": true, "text": "패시브 %d / %d자리 (지식 5단계 특기와 직업 솜씨는 언제나 켜짐)" % [gs.equipped_passive_skills.size(), mx_p]})
-	for raw_pid in gs.learned_passives:
-		var pid := String(raw_pid)
-		var ep := gs._equip_passive_row(pid)
-		var is_peq := pid in gs.equipped_passive_skills
-		e.append({
-			"text": "%s %s (%s)" % ["✔ [장착중]" if is_peq else "○ [미장착]", String(ep.get("name", pid)), String(ep.get("source", ""))],
-			"hint": String(ep.get("desc", "")),
-			"cb": func():
-				if is_peq:
-					gs.unequip_passive_skill(pid)
-				else:
-					var err := gs.equip_passive_skill(pid)
-					if err != "":
-						gs.note(err)
-				host._open_skill_loadout(),
-			"keep": true,
-		})
-	host.open_menu("전투 기술 · 패시브 편성", e)
+	host._close_all_modals()
+	host.grid_modal.open_skills()
 
 
 static func _open_curriculum_log(host) -> void:
