@@ -119,7 +119,7 @@ static func _event_after_dialogue(host, choice: String, eid: String) -> void:
 			if ok:
 				DialogueSystem.play_situational(s, "deliver_dialogue", "on_complete", bg, ttl)
 		"battle":
-			host._begin_battle({"id": "ev_" + eid, "name": EventSystem.definition(eid)["name"], "waves": s["waves"], "event": eid, "enemy_scale": float(s.get("enemy_scale", 1.0)),
+			host._begin_battle({"id": "ev_" + eid, "name": EventSystem.definition(eid)["name"], "waves": EventSystem.stage_waves(s), "event": eid, "enemy_scale": float(s.get("enemy_scale", 1.0)),
 				"battle_dialogue": s.get("battle_dialogue", {}), "dlg_bg": bg}, "")
 		"instance":
 			var inst := DataDB.get_row(String(s["instance"]))

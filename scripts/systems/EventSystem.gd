@@ -184,6 +184,14 @@ static func current_stage(eid: String) -> Dictionary:
 	return stages[i] if i < stages.size() else {}
 
 
+## 싸움 단계의 적 편성. waves_if [{req, waves}] 가운데 조건이 맞는 첫 편성을 쓰고, 없으면 waves
+static func stage_waves(s: Dictionary) -> Array:
+	for w in s.get("waves_if", []):
+		if DialogueSystem.check_req(w.get("req", {})) == "":
+			return w["waves"]
+	return s["waves"]
+
+
 static func stage_text(eid: String) -> String:
 	var s := current_stage(eid)
 	if s.is_empty():
@@ -249,6 +257,9 @@ static func resolve_stage(eid: String, result: Dictionary) -> void:
 		var sgot := DialogueSystem.apply_effects(s.get("effects", {}))
 		if sgot.has("money_mult"):
 			gs.events_state[eid]["money_mult"] = float(sgot["money_mult"])
+	for b in s.get("effects_if", []):  # [{req, effects}] 앞에서 고른 선택이 뒤늦게 돌아오는 보답
+		if DialogueSystem.check_req(b.get("req", {})) == "":
+			DialogueSystem.apply_effects(b.get("effects", {}))
 	gs.events_state[eid]["stage"] = int(gs.events_state[eid]["stage"]) + 1
 	gs.bump("event_stage")
 	if current_stage(eid).is_empty():

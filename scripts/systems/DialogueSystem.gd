@@ -200,7 +200,12 @@ static func situational(src: Dictionary, kind: String, part: String) -> Array:
 	if typeof(k) != TYPE_DICTIONARY:
 		return []
 	var ls = k.get(part, [])
-	return ls.duplicate(true) if typeof(ls) == TYPE_ARRAY else []
+	return shown_lines(ls) if typeof(ls) == TYPE_ARRAY else []
+
+
+## 줄에 req 가 있으면 조건이 맞을 때만 남긴다(앞 이야기에서 고른 선택에 따라 달라지는 줄)
+static func shown_lines(ls: Array) -> Array:
+	return ls.filter(func(ln): return typeof(ln) != TYPE_DICTIONARY or check_req(ln.get("req", {})) == "").duplicate(true)
 
 
 ## 상황별 대사를 대화 대기열에 올린다. 없으면 false
@@ -394,7 +399,7 @@ static func as_list(v) -> Array:
 
 
 # ---------------------------------------------------------------- 효과
-## effects 키: bond{동료id|"party":±} · knowledge_xp{} · money(±) · money_mult · give{} · take{} · flag(이름|!이름|[]) · reputation · recruit · rumor · homestead(true: 거점 건물 개설)
+## effects 키: bond{동료id|"party":±} · knowledge_xp{} · money(±) · money_share(가진 돈의 0~1)+money_keep(남길 여비) · money_mult · give{} · take{} · flag(이름|!이름|[]) · reputation · recruit · rumor · homestead(true: 거점 건물 개설)
 ## 반환: {"money_mult": x} (이벤트 보상 배율처럼 호출한 쪽이 쓰는 값)
 static func apply_effects(fx: Dictionary) -> Dictionary:
 	var gs := GameState
@@ -408,6 +413,11 @@ static func apply_effects(fx: Dictionary) -> Dictionary:
 			gs.note("엽전 %d냥 지출" % -m)
 		elif m > 0:
 			gs.add_money(m)
+	if fx.has("money_share"):  # 가진 돈의 몫을 내놓는다. money_keep 만큼은 여비로 반드시 남긴다
+		var pay := clampi(int(gs.money * float(fx["money_share"])), 0, maxi(0, gs.money - int(fx.get("money_keep", 0))))
+		if pay > 0:
+			gs.money -= pay
+			gs.note("엽전 %d냥 지출 · %d냥 남음" % [pay, gs.money])
 	var tk: Dictionary = fx.get("take", {})
 	for id in tk.keys():
 		Inventory.remove_matching(String(id), int(tk[id]))
@@ -490,11 +500,7 @@ static func from_stage(eid: String, s: Dictionary) -> Dictionary:
 			d["lines"] = Array(d.get("lines", [])) + situational(s, "minigame_dialogue", "before")
 		"battle", "instance":
 			d["lines"] = Array(d.get("lines", [])) + situational(s, "battle_dialogue", "intro_banter")
-	var shown := []  # 줄에 req 가 있으면 조건이 맞을 때만(앞 이야기에서 고른 선택에 따라 달라지는 줄)
-	for ln in Array(d.get("lines", [])):
-		if typeof(ln) != TYPE_DICTIONARY or check_req(ln.get("req", {})) == "":
-			shown.append(ln)
-	d["lines"] = shown
+	d["lines"] = shown_lines(Array(d.get("lines", [])))
 	d["title"] = String(EventSystem.definition(eid).get("name", ""))
 	if eid.begins_with("ev_her_") and int(EventSystem.state(eid).get("stage", 0)) == 0:  # 유산 이야기 첫 장면: 그 유산 그림을 함께 보인다
 		d["relic"] = eid.trim_prefix("ev_")

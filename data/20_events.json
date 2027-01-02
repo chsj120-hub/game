@@ -151191,7 +151191,37 @@
             },
             {
               "node": "ND_10_CITY_DONGRAEHYEON",
-              "action": "talk",
+              "action": "choice",
+              "choices": [
+                {
+                  "id": "named",
+                  "text": "노잣돈을 보내고 이름을 모두 적는다",
+                  "effects": {
+                    "money_share": 0.3,
+                    "money_keep": 300,
+                    "value": {
+                      "wonchik": 1
+                    },
+                    "flag": [
+                      "eosa_4_named"
+                    ]
+                  },
+                  "result": "박문수는 노잣돈을 서른두 몫으로 나누어 보냈다. 장계에는 이름이 한 줄에 하나씩 또박또박 적혔다."
+                },
+                {
+                  "id": "hidden",
+                  "text": "식구들을 위해 이름은 가린다",
+                  "effects": {
+                    "value": {
+                      "jabi": 1
+                    },
+                    "flag": [
+                      "eosa_4_hidden"
+                    ]
+                  },
+                  "result": "장계에는 '화성 일꾼들'이라고만 적었다. 서른두 이름은 박문수의 품속 공책에 그대로 남았다."
+                }
+              ],
               "text": "동래현. 부산 포구 쪽 왜관 길을 바라본다. 이 길 끝에는 훗날 사절단이 오갈 것이다.",
               "who": "npc:official:동래 부사",
               "dialogue": {
@@ -151252,11 +151282,29 @@
                   {
                     "who": "hero@resolve",
                     "role_type": "hero",
-                    "text": "은은 의주로 올라간다 했소. 이제 북쪽이오.",
+                    "text": "은은 의주로 올라간다 했소. 북쪽으로 떠나기 전에 장계(임금께 올리는 보고서)부터 써야겠소.",
                     "emotion": "determined",
                     "reaction": {
                       "anim": "nod"
                     }
+                  },
+                  {
+                    "who": "npc:official:동래 부사@think",
+                    "role_type": "npc",
+                    "text": "그 장계에 일꾼 서른두 사람의 이름도 적으시겠소? 조정에도 그자들 편이 있으니, 이름이 먼저 새어 나갈 것이오.",
+                    "emotion": "serious"
+                  },
+                  {
+                    "who": "hero@think",
+                    "role_type": "hero",
+                    "text": "이름을 적으면 죄가 또렷해지나 식구들이 위험해지고, 가리면 안전하나 또 이름 없는 일꾼으로 남는구려.",
+                    "emotion": "serious"
+                  },
+                  {
+                    "who": "npc:official:동래 부사",
+                    "role_type": "npc",
+                    "text": "적으시려거든 식구들이 몸을 숨길 노잣돈부터 보내야 하오. 서른두 집이니 적은 돈은 아닐 것이오.",
+                    "emotion": "neutral"
                   }
                 ]
               }
@@ -151426,7 +151474,19 @@
                     "who": "npc:daegam:의주 부윤@angry",
                     "role_type": "npc",
                     "text": "일꾼 이름 따위를 누가 기억하느냐. 장부란 숫자만 맞으면 되는 것이다.",
-                    "emotion": "angry"
+                    "emotion": "angry",
+                    "req": {
+                      "flag": "!eosa_4_named"
+                    }
+                  },
+                  {
+                    "who": "npc:daegam:의주 부윤@angry",
+                    "role_type": "npc",
+                    "text": "장계에 적힌 그 이름들 말이냐! 집집이 사람을 보냈더니 모두 비어 있더구나. 장부란 숫자만 맞으면 되는 것을!",
+                    "emotion": "angry",
+                    "req": {
+                      "flag": "eosa_4_named"
+                    }
                   },
                   {
                     "who": "hero@angry",
@@ -151484,6 +151544,26 @@
             {
               "node": "ND_02_CITY_HANYANGGYEONGJO",
               "action": "talk",
+              "effects_if": [
+                {
+                  "req": {
+                    "flag": "eosa_4_named"
+                  },
+                  "effects": {
+                    "reputation": 400
+                  }
+                },
+                {
+                  "req": {
+                    "flag": "eosa_4_hidden"
+                  },
+                  "effects": {
+                    "knowledge_xp": {
+                      "sa": 60
+                    }
+                  }
+                }
+              ],
               "text": "한양 경조. 박문수는 마패를 높이 들고 어사 출두를 선언한다. 팔도의 장부가 한자리에서 맞춰지고 탐관오리의 이름이 불린다.",
               "who": "npc:official:승정원 승지",
               "effects": {
@@ -151574,6 +151654,24 @@
                     "emotion": "sad",
                     "reaction": {
                       "anim": "sigh"
+                    }
+                  },
+                  {
+                    "who": "narration",
+                    "role_type": "narration",
+                    "text": "대문이 열리고 서른두 집 식구들이 줄지어 들어왔다. 노잣돈을 받아 산속 절에 몸을 숨겼던 사람들이었다.",
+                    "emotion": "neutral",
+                    "req": {
+                      "flag": "eosa_4_named"
+                    }
+                  },
+                  {
+                    "who": "narration",
+                    "role_type": "narration",
+                    "text": "담장 밖에서 '나도 여기 있소!' 하는 소리가 잇따랐다. 이름이 새지 않은 덕에 아무도 쫓기지 않은 사람들이었다.",
+                    "emotion": "neutral",
+                    "req": {
+                      "flag": "eosa_4_hidden"
                     }
                   },
                   {
@@ -153342,7 +153440,38 @@
             },
             {
               "node": "ND_17_TEMPLE_GWANEUMSA",
-              "action": "talk",
+              "action": "choice",
+              "choices": [
+                {
+                  "id": "open",
+                  "text": "죽값을 내고 바위의 울음을 먼저 푼다",
+                  "effects": {
+                    "money_share": 0.2,
+                    "money_keep": 300,
+                    "value": {
+                      "jabi": 1
+                    },
+                    "flag": [
+                      "dosa_5_open"
+                    ]
+                  },
+                  "result": "바위가 식자 울음이 섬을 덮었다. 사람들은 죽 그릇을 들고 마당에 나와, 누구의 것인지도 모를 이름들을 밤새 들었다."
+                },
+                {
+                  "id": "alone",
+                  "text": "섬을 재우고 혼자 모두 듣는다",
+                  "effects": {
+                    "money_mult": 1.3,
+                    "value": {
+                      "uiri": 1
+                    },
+                    "flag": [
+                      "dosa_5_alone"
+                    ]
+                  },
+                  "result": "전우치는 바위에 부적을 한 장 덧붙였다. 섬은 오랜만에 고요히 잠들었고, 봉우리의 검은 실은 더 굵어졌다."
+                }
+              ],
               "text": "관음사. 설문대 할망의 솥단지 이야기를 들으며 한라산으로 오른다.",
               "who": "npc:monk:관음사 승려",
               "dialogue": {
@@ -153402,6 +153531,24 @@
                     "reaction": {
                       "anim": "nod"
                     }
+                  },
+                  {
+                    "who": "npc:monk:관음사 승려@think",
+                    "role_type": "npc",
+                    "text": "그렇다면 산허리의 부적 바위는 어찌하시겠습니까? 먼저 풀면 봉우리의 울음은 줄지만, 섬사람들이 밤새 그 소리를 듣습니다.",
+                    "emotion": "serious"
+                  },
+                  {
+                    "who": "hero@think",
+                    "role_type": "hero",
+                    "text": "그대로 두면 섬은 편히 자겠지만, 나 혼자 꼭대기에서 한꺼번에 들어야 한다는 말이군.",
+                    "emotion": "serious"
+                  },
+                  {
+                    "who": "npc:monk:관음사 승려",
+                    "role_type": "npc",
+                    "text": "바위를 푸신다면 집집에 따뜻한 죽이라도 돌려야겠지요. 무서운 밤에는 솥 끓는 소리가 약이 됩니다.",
+                    "emotion": "neutral"
                   }
                 ]
               }
@@ -153409,6 +153556,21 @@
             {
               "node": "ND_17_STUPA_HANRASANBAEKROKDAMMAAEMYEONGMUN",
               "action": "battle",
+              "waves_if": [
+                {
+                  "req": {
+                    "flag": "dosa_5_open"
+                  },
+                  "waves": [
+                    [
+                      "en_yeokcheon_disciple"
+                    ],
+                    [
+                      "en_yeokcheon"
+                    ]
+                  ]
+                }
+              ],
               "text": "한라산 백록담. 지맥의 끝에서 역천지마를 마주해 봉인한다.",
               "waves": [
                 [
@@ -153495,6 +153657,24 @@
                     "role_type": "narration",
                     "text": "전우치는 못가에 털썩 주저앉았다. 검은 실이 한 올 풀릴 때마다 누군가의 이름이 들렸고, 그는 하나도 빠짐없이 따라 불렀다.",
                     "emotion": "neutral"
+                  },
+                  {
+                    "who": "narration",
+                    "role_type": "narration",
+                    "text": "산 아래에서 등불이 줄지어 올라왔다. 지난밤 울음을 함께 들은 섬사람들이 이름을 같이 불러 주러 온 것이었다.",
+                    "emotion": "neutral",
+                    "req": {
+                      "flag": "dosa_5_open"
+                    }
+                  },
+                  {
+                    "who": "narration",
+                    "role_type": "narration",
+                    "text": "산 아래 섬은 고요했다. 아무도 깨지 않은 그 밤, 수천의 이름을 들은 사람은 전우치 하나뿐이었다.",
+                    "emotion": "neutral",
+                    "req": {
+                      "flag": "dosa_5_alone"
+                    }
                   },
                   {
                     "who": "narration",
@@ -160645,27 +160825,32 @@
               "choices": [
                 {
                   "id": "all",
-                  "text": "객주 재산을 모두 털어 쌀을 산다",
+                  "text": "여비만 남기고 모두 쌀로 바꾼다",
                   "effects": {
+                    "money_share": 0.8,
+                    "money_keep": 400,
+                    "give": {
+                      "food_rice": 3
+                    },
                     "knowledge_xp": {
                       "sang": 60
                     },
                     "flag": [
                       "mandeok_3_all"
-                    ],
-                    "note": "돈궤가 바닥을 드러냈다. 대신 배 바닥은 쌀가마니에 가려 보이지 않았다."
-                  }
+                    ]
+                  },
+                  "result": "돈궤가 바닥을 드러냈다. 남은 것은 여비뿐이었다. 대신 배 바닥은 쌀가마니에 가려 보이지 않았다."
                 },
                 {
                   "id": "part",
-                  "text": "객주를 이어 갈 밑천은 남긴다",
+                  "text": "다음 배를 띄울 밑천은 남긴다",
                   "effects": {
                     "money_mult": 1.2,
                     "flag": [
                       "mandeok_3_part"
-                    ],
-                    "note": "돈궤에 엽전 한 줄을 남겨 두었다. 다음 배를 띄울 돈이었다."
-                  }
+                    ]
+                  },
+                  "result": "돈궤에 다음 배를 띄울 돈을 남겨 두었다. 섬에 먼저 나눌 쌀 세 섬은 장터에서 골라 사기로 했다."
                 }
               ],
               "who": "npc:songsang:나주 쌀장수",
@@ -160853,6 +161038,24 @@
                     "emotion": "neutral"
                   },
                   {
+                    "who": "narration",
+                    "role_type": "narration",
+                    "text": "솥은 모두 열두 개였다. 나주에서 산 쌀을 마지막 한 톨까지 실어 온 덕에, 줄 끝에 선 사람까지 한 그릇씩 받았다.",
+                    "emotion": "neutral",
+                    "req": {
+                      "flag": "mandeok_3_all"
+                    }
+                  },
+                  {
+                    "who": "narration",
+                    "role_type": "narration",
+                    "text": "솥은 모두 여섯 개였다. 줄 끝에 선 사람들은 반 그릇씩 받았다. 만덕은 사흘 뒤에 올 다음 배를 손꼽아 세었다.",
+                    "emotion": "neutral",
+                    "req": {
+                      "flag": "mandeok_3_part"
+                    }
+                  },
+                  {
                     "who": "npc:jeju_elder:제주 백성@sad",
                     "role_type": "npc",
                     "text": "만덕 어른, 정말 이걸 그냥 주시는 겁니까? 저희는 갚을 것이 아무것도 없습니다.",
@@ -160949,6 +161152,27 @@
                     }
                   },
                   {
+                    "who": "npc:jeju_elder:제주 백성@sad",
+                    "role_type": "npc",
+                    "text": "만덕 어른 댁 곳간이 텅 비었다 들었습니다. 이제는 저희가 그 곳간을 지켜 드리겠습니다.",
+                    "emotion": "sad",
+                    "reaction": {
+                      "anim": "sigh"
+                    },
+                    "req": {
+                      "flag": "mandeok_3_all"
+                    }
+                  },
+                  {
+                    "who": "narration",
+                    "role_type": "narration",
+                    "text": "사흘 뒤, 남겨 둔 밑천으로 띄운 두 번째 쌀배가 들어왔다. 그날은 모두가 한 그릇을 가득 받았다.",
+                    "emotion": "neutral",
+                    "req": {
+                      "flag": "mandeok_3_part"
+                    }
+                  },
+                  {
                     "who": "narration",
                     "role_type": "narration",
                     "text": "줄 끝에서부터 누군가 만덕의 이름을 불렀다. 이름은 파도처럼 번져 관덕정 마당을 가득 채웠다.",
@@ -160970,6 +161194,19 @@
             {
               "node": "ND_08_TOWN_HAENAM",
               "action": "talk",
+              "effects_if": [
+                {
+                  "req": {
+                    "flag": "mandeok_3_all"
+                  },
+                  "effects": {
+                    "give": {
+                      "sp_jeju_miyeok": 12,
+                      "sp_jeju_jeonbok": 6
+                    }
+                  }
+                }
+              ],
               "text": "목사가 전한다. '임금께서 소원을 물으셨다.' 만덕이 답한다. '한양 대궐을 우러르고 금강산 일만이천 봉을 보는 것입니다.' 제주 여인은 뭍에 나갈 수 없다는 출륙금지령이 있었으나, 임금이 특별히 허락했다.",
               "who": "npc:official:제주 목사",
               "dialogue": {
@@ -161070,6 +161307,27 @@
                     "emotion": "determined",
                     "reaction": {
                       "anim": "nod"
+                    }
+                  },
+                  {
+                    "who": "narration",
+                    "role_type": "narration",
+                    "text": "그때 제주 배 한 척이 포구에 닿았다. 섬사람들이 집집이 모은 미역과 전복을 만덕의 길양식으로 실어 보낸 것이었다.",
+                    "emotion": "neutral",
+                    "req": {
+                      "flag": "mandeok_3_all"
+                    }
+                  },
+                  {
+                    "who": "hero@sad",
+                    "role_type": "hero",
+                    "text": "갚지 않으셔도 된다고 했는데요. 이 미역 한 줄기도 헛되이 쓰지 않을게요.",
+                    "emotion": "sad",
+                    "reaction": {
+                      "anim": "sigh"
+                    },
+                    "req": {
+                      "flag": "mandeok_3_all"
                     }
                   }
                 ]
@@ -161960,6 +162218,27 @@
             {
               "node": "ND_07_CITY_JEONJUJEONRAGAMYEONG",
               "action": "talk",
+              "effects_if": [
+                {
+                  "req": {
+                    "flag": "mandeok_3_all"
+                  },
+                  "effects": {
+                    "give": {
+                      "food_rice": 3
+                    },
+                    "reputation": 400
+                  }
+                },
+                {
+                  "req": {
+                    "flag": "mandeok_3_part"
+                  },
+                  "effects": {
+                    "money": 500
+                  }
+                }
+              ],
               "text": "전주 전라감영. 금강산을 다녀온 만덕이 남도로 돌아온다. 감사가 웃는다. '섬 객주가 팔도를 다 돌았구려.' 제주로 가는 배가 기다린다.",
               "who": "npc:official:전라 감사",
               "dialogue": {
@@ -162048,6 +162327,30 @@
                     "emotion": "warm",
                     "reaction": {
                       "anim": "nod"
+                    }
+                  },
+                  {
+                    "who": "npc:official:전라 감사@joy",
+                    "role_type": "npc",
+                    "text": "섬사람들이 그대 곳간에 쌀을 한 되씩 부어 두었다 하오. 비워 두고 떠난 곳간이 벌써 가득 찼다는구려.",
+                    "emotion": "warm",
+                    "reaction": {
+                      "anim": "nod"
+                    },
+                    "req": {
+                      "flag": "mandeok_3_all"
+                    }
+                  },
+                  {
+                    "who": "npc:official:전라 감사@joy",
+                    "role_type": "npc",
+                    "text": "그대가 밑천으로 띄운 배는 그사이 네 번이나 섬을 오갔다 하오. 객주 일꾼들이 이문을 맡겨 왔소.",
+                    "emotion": "warm",
+                    "reaction": {
+                      "anim": "nod"
+                    },
+                    "req": {
+                      "flag": "mandeok_3_part"
                     }
                   },
                   {

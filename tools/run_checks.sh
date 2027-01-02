@@ -73,7 +73,7 @@ case "$MODE" in
       companion) import_all; run_tests "$(have outpost_test phase_q_test phase_v_systems_test homestead_life_test people_test joint_skill_test)" ;;
       world)     import_all; run_tests "$(have free_move_test baedari_test crossing_check grid_reach phase_d_test fix_stage1_test sea_test mountain_test pass_route_test map_record_test island_story_test road_strip_test)" ;;
       ui)        import_all; echo "스크립트: $(lint)"; run_tests "$(have phase_v_visual_test phase5a_test phase5b2_test shop_cart_test read_access_test story_flow_test demo_test quick_start_test credits_test review_batch1_test)" ;;
-      dialogue)  import_all; run_tests "$(have dialogue_schema_test townsfolk_test choice_scene_test npc_portrait_test saga_quests_test explore_quest_test story_flow_test)" ;;
+      dialogue)  import_all; run_tests "$(have dialogue_schema_test townsfolk_test choice_scene_test npc_portrait_test saga_quests_test explore_quest_test story_flow_test main_choice_test)" ;;
       *) echo "영역: economy battle companion world ui dialogue"; exit 2 ;;
     esac
     ;;

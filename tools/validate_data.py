@@ -597,7 +597,7 @@ def check_stages(stages, tier, w, free=False):
             _sc = s.get("enemy_scale", 1.0)
             if _sc != 1.0 and not (tier <= 2 and 0.4 <= _sc < 1.0 or tier == 3 and 1.0 < _sc <= 1.5 or tier >= 4 and 1.0 < _sc <= 3.0):
                 E(f"{w}: enemy_scale {_sc} (1·2등급은 0.4~1, 3등급은 1~1.5, 4·5등급은 1~3)")
-            for wv in s["waves"]:
+            for wv in s["waves"] + [v for alt in s.get("waves_if", []) for v in alt["waves"]]:
                 for eid in wv:
                     ref(eid, w, {"enemies"})
         if s["action"] == "instance":
@@ -765,7 +765,7 @@ for k, t in load("22_side_systems.json").get("board_commissions", {}).get("types
 REQ_KEYS = {"rank", "money", "items", "knowledge", "party", "class", "flag", "visited",
             "landmark_unlocked", "landmark_visited", "not_landmark_visited", "archetype_here", "has_archetype",
             "value", "job", "bond"}   # value=가치관 횟수, job=직능, bond=동료 친밀도
-FX_KEYS = {"knowledge_xp", "money", "money_mult", "give", "take", "flag", "reputation", "recruit", "rumor", "unlock_landmark",
+FX_KEYS = {"knowledge_xp", "money", "money_share", "money_keep", "money_mult", "give", "take", "flag", "reputation", "recruit", "rumor", "unlock_landmark",
            "value", "note", "bond", "homestead"}   # value=가치관 누적, note=알림 한 줄, bond=동료 친밀도(DialogueSystem.apply_effects)
 NPC_ROLES = {"official", "monk", "elder", "soldier", "merchant", "shaman", "scholar", "fisher", "innkeeper", "traveler", "sejong_spirit"}
 NPC_ROLES |= {r["id"] for r in TOWNSFOLK.get("roles", []) if "id" in r}
@@ -890,6 +890,8 @@ n_scene = n_choice = 0
 def check_fx(fx, wc):
     for k in set(fx) - FX_KEYS:
         E(f"{wc}: 알 수 없는 효과 키 {k}")
+    if "money_share" in fx and not (0 < fx["money_share"] <= 1 and fx.get("money_keep", 0) > 0):
+        E(f"{wc}: money_share 는 0~1, 여비로 남길 money_keep 도 함께 적는다")
     for k in fx.get("knowledge_xp", {}):
         if k not in KNOW:
             E(f"{wc}: 지식 키 {k}")
@@ -1208,6 +1210,10 @@ for m in S["mains"]:
                 check_scene(st["dialogue"], f"20 {m['id']} {ch.get('chapter')}장 {i} dialogue")
             if "effects" in st:
                 check_fx(st["effects"], f"20 {m['id']} {ch.get('chapter')}장 {i} effects")
+            for b in st.get("effects_if", []) + st.get("waves_if", []):   # 앞에서 고른 선택에 따라 달라지는 보답·적 편성
+                check_fx(b.get("effects", {}), f"20 {m['id']} {ch.get('chapter')}장 {i} effects_if")
+                for k in set(b["req"]) - REQ_KEYS:
+                    E(f"20 {m['id']} {ch.get('chapter')}장 {i}: 알 수 없는 조건 키 {k}")
             for c in st.get("choices", []):
                 check_fx(c.get("effects", {}), f"20 {m['id']} {ch.get('chapter')}장 {i} 선택지 {c.get('id')}")
                 for k in set(c.get("req", {})) - REQ_KEYS:

@@ -480,8 +480,12 @@ func _after_lines() -> void:
 func _skip() -> void:
 	if in_choice:
 		return
+	var last := maxi(0, lines.size() - 1)
+	if not showing_result and li < last and Array(d.get("choices", [])).size() > 0 and not Dictionary(lines[last]).has("illust"):
+		li = last  # 고르는 장면이면 무엇을 묻는지 보이게 마지막 말까지는 띄운다
+		_show_line()
 	_finish_typing()
-	li = maxi(0, lines.size() - 1)
+	li = last
 	if showing_result:
 		_finish()
 	else:
