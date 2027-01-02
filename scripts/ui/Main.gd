@@ -715,6 +715,7 @@ func _sync_visit(lock: bool) -> void:
 
 func _enter_node() -> void:
 	GameState.inside_node = true
+	EventSystem.play_later()
 	GameState.stats_changed.emit()
 	_open_facilities()
 

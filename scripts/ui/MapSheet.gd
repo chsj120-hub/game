@@ -11,6 +11,7 @@ uniform sampler2D fog_tex : filter_linear, repeat_disable;
 uniform vec4 map_rect;   // 화면에서 그림이 놓인 자리(px)
 uniform vec2 fog_size;   // 안개 그림이 덮는 크기(px)
 uniform float faint = 0.17;
+uniform bool plain = false;  // 가볍게: 물 번짐 무늬를 셈하지 않고 부드러운 안개만
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -24,10 +25,10 @@ void fragment() {
 	vec2 px = UV * vec2(1920.0, 1080.0);
 	vec2 at = px - map_rect.xy;
 	vec2 m = at / map_rect.zw;
-	float n = fbm(at / map_rect.z * 46.0);
+	float n = plain ? 0.5 : fbm(at / map_rect.z * 46.0);
 	vec2 e = min(at, map_rect.zw - at);
 	float edge = smoothstep(0.0, 46.0, min(e.x, e.y) + (n - 0.5) * 44.0);
-	vec2 warp = vec2(fbm(at / map_rect.z * 14.0 + 3.0), fbm(at / map_rect.z * 14.0 + 57.0)) - 0.5;
+	vec2 warp = plain ? vec2(0.0) : vec2(fbm(at / map_rect.z * 14.0 + 3.0), fbm(at / map_rect.z * 14.0 + 57.0)) - 0.5;
 	float unseen = texture(fog_tex, (at + warp * map_rect.z * 0.045) / fog_size).a;  // 걷힌 자리의 가장자리를 물 번지듯 흩는다
 	float seen = 1.0 - smoothstep(0.30, 0.70, unseen + (n - 0.5) * 0.55 * step(0.004, unseen) * step(unseen, 0.996));
 	vec3 r = texture(map_tex, clamp(m, 0.0, 1.0)).rgb;
@@ -57,6 +58,7 @@ func _init() -> void:
 
 ## 이번에 보일 그림과 자리. fog 가 없으면 다 밝은 지도
 func lay(map: Texture2D, rect: Rect2, fog: Texture2D, fog_size: Vector2) -> void:
+	_mat.set_shader_parameter("plain", Settings.low())
 	_mat.set_shader_parameter("map_tex", map)
 	_mat.set_shader_parameter("map_rect", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y))
 	_mat.set_shader_parameter("fog_tex", fog if fog else _clear)

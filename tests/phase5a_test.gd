@@ -58,13 +58,10 @@ func _run() -> void:
 	var r2: int = HS.rumor_count("ND_17_SHRINE_JEJUCHILMEORIDANG")
 	check(r1 >= 1 and r2 >= 1, "설화 1단계 → 삼성혈(%d)·칠머리당(%d) 소문 획득" % [r1, r2])
 
-	# 3. 튜토리얼 13단계(설화 사이드 퀘스트 포함) 정의 확인
+	# 3. 안내는 짧게, 설화 사이드 퀘스트는 제주목 관아에 들렀을 때 귀띔
 	var tsteps: Array = TS.steps("tut_jeju")
-	var tut_has_side := false
-	for st in tsteps:
-		if String(st.get("cond", {}).get("event", "")) == "ev_jeju_folklore_side":
-			tut_has_side = true
-	check(tsteps.size() == 18 and tut_has_side, "tut_jeju 18단계(서귀포 시작) & 설화 사이드 퀘스트 필수 단계 등록")
+	var folk: Dictionary = root.get_node("/root/DataDB").get_row("tut_jeju_tip_folk")
+	check(tsteps.size() <= 10 and String(folk.get("until", {}).get("event", "")) == "ev_jeju_folklore_side", "tut_jeju %d단계 & 설화 사이드 퀘스트 귀띔 등록" % tsteps.size())
 
 	# 4. 관아 의뢰(삼양 고개 산적 + 유물 보고) → 항해 허가증 획득
 	var m0 := int(gs.money)

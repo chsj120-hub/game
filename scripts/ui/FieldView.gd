@@ -122,7 +122,19 @@ func _ready() -> void:
 	_brush = UiKit.brush()
 
 	GameState.stats_changed.connect(_queue_refresh)
+	Settings.changed.connect(func(k):
+		if k == "quality":
+			_apply_quality())
+	_apply_quality()
 	_refresh()
+
+
+## 화면 품질: [가볍게]에서는 날씨 입자·햇살·흙먼지를 쉬게 한다. 밤낮·안개의 빛깔은 그대로라 날씨는 알아볼 수 있다
+func _apply_quality() -> void:
+	_sun_layer.visible = not Settings.low()
+	_dust.clear()
+	_last_weather_key = ""
+	_queue_refresh()
 
 
 # ------------------------------------------------------------ 전투와 이어지는 장면
@@ -228,7 +240,9 @@ func _update_weather_particles() -> void:
 	if wkey == _last_weather_key:
 		return
 	_last_weather_key = wkey
-	if DisplayServer.get_name() == "headless":
+	_weather_far.visible = not Settings.low()
+	_weather_near.visible = not Settings.low()
+	if DisplayServer.get_name() == "headless" or Settings.low():
 		_weather_far.emitting = false
 		_weather_near.emitting = false
 		return
@@ -425,7 +439,7 @@ func _process(delta: float) -> void:
 
 func _step_dust(delta: float) -> void:
 	var moving := traveler != null and traveler.moving and not fight
-	if moving:
+	if moving and not Settings.low():
 		_dust_acc += delta
 		if _dust_acc >= 0.14:
 			_dust_acc = 0.0

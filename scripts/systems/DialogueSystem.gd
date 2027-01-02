@@ -80,7 +80,7 @@ const PORTRAIT_FIX := {
 		"innkeeper:대관령 주막 막내 순덕", "market_girl:등불 든 아이"],
 	"npc_child_boy": ["farmer:심부름하는 아이 막봉", "farmer:석수 손자 돌이", "farmer:말몰이 아이 돌마", "fisher:여주 나루 아이 돌쇠",
 		"traveler:남사당 삐리 꼭지", "monk:건봉사 어린 사미 동자", "monk:동자 정안", "monk:용문사 동자승"],
-	"npc_elder": ["farmer:심마니 어인마니 방 영감", "farmer:약초 지게꾼 심 노인", "farmer:약초꾼 홍 노인", "farmer:마른 논 임자 천 노인",
+	"npc_elder": ["soldier:능지기 박 노인", "farmer:심마니 어인마니 방 영감", "farmer:약초 지게꾼 심 노인", "farmer:약초꾼 홍 노인", "farmer:마른 논 임자 천 노인",
 		"farmer:청주 노인", "farmer:의주 어귀 노인", "gangwon_hwajeon:숯 굽는 할아버지", "innkeeper:마운령 역참 할아범", "innkeeper:대관령 주막 할배",
 		"peddler:태안 늙은 파발장", "shaman:백두 산신제관", "shaman:지리산 산신제관"],
 	"npc_farmer": ["gangwon_hwajeon:회양 나무꾼", "innkeeper:명천 주막 태 서방", "innkeeper:객사 숙수 덕삼"],
@@ -398,8 +398,37 @@ static func as_list(v) -> Array:
 	return []
 
 
+# ---------------------------------------------------------------- 대가
+## 선택지를 고르면 내야 하는 것을 한 줄로("" = 없음). 고르기 전에 보여 주므로 모르고 잃는 일이 없다
+static func cost_text(c: Dictionary) -> String:
+	var fx: Dictionary = c.get("effects", {})
+	var out := PackedStringArray()
+	if int(fx.get("money", 0)) < 0 and not ("냥" in String(c.get("text", ""))):  # 글에 이미 값을 적은 선택지는 두 번 적지 않는다
+		out.append("엽전 %d냥" % -int(fx["money"]))
+	for id in fx.get("take", {}).keys():
+		out.append("%s %d개" % [DataDB.display_name(String(id)), int(fx["take"][id])])
+	if int(fx.get("hours", 0)) > 0:
+		var h := int(fx["hours"])
+		out.append("%d일" % (h / 24) if h % 24 == 0 else "%d시간" % h)
+	if int(fx.get("tire", 0)) > 0:
+		out.append("피로 +%d" % int(fx["tire"]))
+	return " · ".join(out)
+
+
+## 지금 고를 수 없는 까닭("" = 고를 수 있음): 조건 + 낼 것이 모자람
+static func choice_block(c: Dictionary) -> String:
+	var why := check_req(c.get("req", {}))
+	if why != "":
+		return why
+	var fx: Dictionary = c.get("effects", {})
+	why = check_req({"money": maxi(0, -int(fx.get("money", 0))), "items": fx.get("take", {})})
+	if why == "" and GameState.fatigue + float(fx.get("tire", 0)) > 100.0:
+		why = "너무 지쳐 있음(쉬고 오면 고를 수 있음)"
+	return why
+
+
 # ---------------------------------------------------------------- 효과
-## effects 키: bond{동료id|"party":±} · knowledge_xp{} · money(±) · money_share(가진 돈의 0~1)+money_keep(남길 여비) · money_mult · give{} · take{} · flag(이름|!이름|[]) · reputation · recruit · rumor · homestead(true: 거점 건물 개설)
+## effects 키: tire(피로 +) · hours(시간이 흐름) · bond{동료id|"party":±} · knowledge_xp{} · money(±) · money_share(가진 돈의 0~1)+money_keep(남길 여비) · money_mult · give{} · take{} · flag(이름|!이름|[]) · reputation · recruit · rumor · homestead(true: 거점 건물 개설)
 ## 반환: {"money_mult": x} (이벤트 보상 배율처럼 호출한 쪽이 쓰는 값)
 static func apply_effects(fx: Dictionary) -> Dictionary:
 	var gs := GameState
@@ -421,6 +450,11 @@ static func apply_effects(fx: Dictionary) -> Dictionary:
 	var tk: Dictionary = fx.get("take", {})
 	for id in tk.keys():
 		Inventory.remove_matching(String(id), int(tk[id]))
+		gs.note("내놓음: %s ×%d" % [DataDB.display_name(String(id)), int(tk[id])])
+	if fx.has("tire"):
+		gs.fatigue = clampf(gs.fatigue + float(fx["tire"]), 0.0, 100.0)
+	if fx.has("hours"):  # 날이 바뀌면 기한을 세므로, 지금 단계가 매듭지어진 다음에 시간을 보낸다
+		gs.advance_minutes.call_deferred(int(fx["hours"]) * 60)
 	var gv: Dictionary = fx.get("give", {})
 	for id in gv.keys():
 		gs.add_item(String(id), int(gv[id]))
@@ -467,7 +501,7 @@ static func apply_effects(fx: Dictionary) -> Dictionary:
 static func apply_choice(d: Dictionary, choice_id: String) -> Dictionary:
 	for c in d.get("choices", []):
 		if String(c.get("id", "")) == choice_id:
-			if check_req(c.get("req", {})) != "":
+			if choice_block(c) != "":
 				return {}
 			GameState.flags["choice:%s" % String(d.get("key", ""))] = choice_id
 			return apply_effects(c.get("effects", {}))

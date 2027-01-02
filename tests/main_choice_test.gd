@@ -45,6 +45,14 @@ func lines_at(eid: String, chapter: int, i: int) -> String:
 	return text_of(DS.from_stage(eid, put(eid, chapter, i))["lines"])
 
 
+## "장/단계" 의 대화, 또는 "장/단계/battle_dialogue/victory" 같은 상황 대사
+func spot_text(eid: String, spot: String) -> String:
+	var p := spot.split("/")
+	if p.size() == 2:
+		return lines_at(eid, int(p[0]), int(p[1]))
+	return text_of(DS.situational(put(eid, int(p[0]), int(p[1])), p[2], p[3]))
+
+
 func _run() -> void:
 	gs = root.get_node("/root/GameState")
 	db = root.get_node("/root/DataDB")
@@ -96,6 +104,42 @@ func _run() -> void:
 	check(gs.money == 2000 and ES.stage_waves(s)[0].size() == 2, "섬을 재우면 적은 그대로다")
 	check(is_equal_approx(float(gs.events_state[d]["money_mult"]), 1.3), "섬을 재우면 장을 마칠 때 엽전을 더 받는다")
 	check("하나뿐이었다" in text_of(DS.situational(s, "battle_dialogue", "victory")), "백록담: 혼자 듣는 밤")
+
+	# 나중에 넣은 일곱 장: [이야기, 장, 단계, 고른 답, 드는 시간, {뒤의 자리: 그때만 나오는 말}] — 자리는 "장/단계/상황"
+	var later := [
+		[e, 1, 1, "tell", 0, {"3/2/battle_dialogue/victory": "다시 쓰면 된다 하셨소", "4/3": "두 글자를 손수"}],
+		[e, 1, 1, "wait", 0, {"3/2/battle_dialogue/victory": "차마 못 했소", "4/3": "다 알면서 기다렸다오"}],
+		[e, 2, 4, "seal", 0, {"4/2": "목사 하나를 끌어내리더니"}],
+		[e, 2, 4, "trail", 0, {"4/2": "봉투째 보내 온 편지"}],
+		[e, 4, 1, "copy", 8, {"4/3": "베껴 오신 것과"}],
+		[e, 4, 1, "original", 0, {"4/3": "손가락 자국을 하나하나"}],
+		[d, 1, 0, "stay", 8, {"1/1/minigame_dialogue/on_success": "웃다가 잠들었다"}],
+		[d, 1, 0, "leave", 0, {"1/1/minigame_dialogue/on_success": "강아지가 맨 먼저"}],
+		[d, 2, 4, "carry", 0, {"3/1": "품속의 실이", "3/1/battle_dialogue/victory": "훌쩍이던 실도"}],
+		[d, 2, 4, "release", 0, {"3/1": "한강에서 실을 풀어 준"}],
+		[d, 3, 2, "show", 0, {"4/3/battle_dialogue/victory": "노인들이 적어 준 종이"}],
+		[d, 3, 2, "keep", 0, {"4/3/battle_dialogue/victory": "화엄사부터 들러야겠군"}],
+		[m, 3, 1, "stay", 24, {"4/8": "아낙 둘이 장터에"}],
+		[m, 3, 1, "go", 0, {"4/8": "이야기해 준다고 했잖아요"}],
+	]
+	for a in later:
+		var others: Array = later.filter(func(b): return b != a).map(func(b): return b[5])
+		for spot in a[5]:  # 아무것도 고르지 않은 이야기에는 나오지 않는다
+			gs.flags.clear()
+			check(not (String(a[5][spot]) in spot_text(a[0], spot)), "%s %s: 고르기 전에는 안 나온다" % [a[0], spot])
+		gs.fatigue = 0.0
+		var t0: int = gs.minutes
+		pick(a[0], a[1], a[2], a[3], 2000)
+		var tired: float = gs.fatigue
+		var kept: Dictionary = gs.flags.duplicate()
+		await process_frame  # 시간은 단계가 매듭지어진 다음에 흐른다
+		gs.flags = kept
+		check((gs.minutes - t0) / 60 == a[4] and is_equal_approx(tired, 15.0 if a[4] == 8 else 0.0), "%s: 드는 시간 %d시간, 피로 %.0f" % [a[3], (gs.minutes - t0) / 60, tired])
+		for spot in a[5]:
+			check(String(a[5][spot]) in spot_text(a[0], spot), "%s → %s 에서 돌아온다" % [a[3], spot])
+			for o in others:
+				if o.has(spot):
+					check(not (String(o[spot]) in spot_text(a[0], spot)), "%s: %s 에 다른 답의 말은 없다" % [a[3], spot])
 
 	# 어느 길이든 본편은 끝까지 간다
 	for eid in [m, e, d]:

@@ -206,7 +206,11 @@ static func _open_facility(host, fac: String) -> void:
 	for a in FacilitySystem.actions(fac):
 		cards.append({"text": a["text"], "hint": a.get("hint", ""), "disabled": a.get("disabled", false), "icon": action_icon(fac, String(a["id"])),
 			"cb": host._facility_action.bind(fac, String(a["id"]))})
-	open_cards(host, "%s · %s" % [DataDB.display_name(GameState.current_node), FacilitySystem.name_of(fac)], cards, (OutpostSystem.building_desc() + "\n【그간 소식】 " + HomesteadLife.news_line()) if fac == "homestead" else String(FacilitySystem.DESC.get(fac, "")))
+	var intro: String = (OutpostSystem.building_desc() + "\n【그간 소식】 " + HomesteadLife.news_line()) if fac == "homestead" else String(FacilitySystem.DESC.get(fac, ""))
+	var tip := TutorialSystem.tip(fac)
+	if tip != "":
+		intro = tip + "\n" + intro
+	open_cards(host, "%s · %s" % [DataDB.display_name(GameState.current_node), FacilitySystem.name_of(fac)], cards, intro)
 
 
 ## 행동 아이콘: 행동 id → 그림 (없으면 시설 그림, 그것도 없으면 물음표)

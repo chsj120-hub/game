@@ -594,12 +594,13 @@ func _story_btn(a: Dictionary) -> void:
 
 ## 알고 있지만 아직 살피지 않은 유산은 두 곳까지 이름으로 바로 보인다(나머지는 [답사록 · 화첩]). 같은 이름의 명소가 있으면 그쪽에 맡긴다
 func _heritage_btns(lms: Array) -> void:
-	if DataDB.landmarks_at(GameState.current_node).size() >= 3:
-		return  # 명소가 많은 큰 고을은 목록이 넘치므로 [답사록 · 화첩]에서만 본다
+	var crowded := DataDB.landmarks_at(GameState.current_node).size() >= 3  # 명소가 많은 큰 고을은 목록이 넘치므로 [답사록 · 화첩]에서만 본다
 	var n := 0
 	for h in HeritageSystem.status_at(GameState.current_node)["open"]:
 		var hid := String(h["id"])
 		var nm := String(h["name"])
+		if crowded and not TutorialSystem.points_at(hid):
+			continue
 		if n >= 2 or HeritageSystem.lore_lock(hid) != "" or lms.any(func(lm): return hid in lm.get("heritage_ids", []) or String(lm.get("name", "")) in nm or nm in String(lm.get("name", ""))):
 			continue
 		n += 1
@@ -724,4 +725,7 @@ func _leave() -> void:
 	main._close_menu()
 	GameState.inside_node = false
 	GameState.note("성 밖으로 나왔습니다 — %s 외곽" % DataDB.display_name(GameState.current_node))
+	var tip := TutorialSystem.tip("field")
+	if tip != "":
+		GameState.note(tip)
 	GameState.stats_changed.emit()

@@ -662,7 +662,12 @@ for sc in TUT["scenarios"]:
 for mn in S["mains"]:
     if mn.get("scenario") and mn["scenario"] not in {sc["id"] for sc in TUT["scenarios"]}:
         E(f"20 {mn['id']}: 시나리오 {mn['scenario']} 없음")
-for st in TUT["steps"]:
+for tp in TUT["tips"]:
+    if tp["tutorial"] not in tut_ids or not tp.get("at") or not tp.get("text", "").strip():
+        E(f"23 {tp['id']}: 귀띔에 tutorial·at·text 필요")
+    if "node" in tp:
+        ref(tp["node"], f"23 {tp['id']}", {"nodes"})
+for st in TUT["steps"] + [{**tp, "cond": tp["until"]} for tp in TUT["tips"]]:
     w, c = f"23 {st['id']}", st["cond"]
     t = c["type"]
     if t == "counter" and c["key"] not in COUNTERS:
@@ -766,7 +771,7 @@ REQ_KEYS = {"rank", "money", "items", "knowledge", "party", "class", "flag", "vi
             "landmark_unlocked", "landmark_visited", "not_landmark_visited", "archetype_here", "has_archetype",
             "value", "job", "bond"}   # value=가치관 횟수, job=직능, bond=동료 친밀도
 FX_KEYS = {"knowledge_xp", "money", "money_share", "money_keep", "money_mult", "give", "take", "flag", "reputation", "recruit", "rumor", "unlock_landmark",
-           "value", "note", "bond", "homestead"}   # value=가치관 누적, note=알림 한 줄, bond=동료 친밀도(DialogueSystem.apply_effects)
+           "value", "note", "bond", "homestead", "tire", "hours"}   # value=가치관 누적, note=알림 한 줄, bond=동료 친밀도(DialogueSystem.apply_effects)
 NPC_ROLES = {"official", "monk", "elder", "soldier", "merchant", "shaman", "scholar", "fisher", "innkeeper", "traveler", "sejong_spirit"}
 NPC_ROLES |= {r["id"] for r in TOWNSFOLK.get("roles", []) if "id" in r}
 NPC_ROLES |= {p.stem[4:] for p in (ROOT / "assets" / "portraits").glob("npc_*.png")}
@@ -959,7 +964,9 @@ def check_line(ln, w):
     if not isinstance(ln, dict):
         E(f"{w}: 대사 줄은 객체")
         return
-    extra = set(ln) - LINE_KEYS - {"req"}   # req: 앞서 고른 선택에 따라 보이는 여운 줄(DialogueSystem.play_quest 가 거른다)
+    if "bgm" in ln and ln["bgm"] not in ("sad", "festival", "tense", "ghost"):   # 그 줄부터 바뀌는 장면 음악(DialogueView)
+        E(f"{w}: bgm {ln['bgm']} (가능: sad·festival·tense·ghost)")
+    extra = set(ln) - LINE_KEYS - {"req", "bgm"}   # req: 앞서 고른 선택에 따라 보이는 여운 줄(DialogueSystem.play_quest 가 거른다)
     if extra:
         E(f"{w}: 대사 줄 키 {sorted(extra)} (가능: {', '.join(sorted(LINE_KEYS | {'req'}))})")
     if isinstance(ln.get("req"), dict):
@@ -1200,8 +1207,28 @@ for e in S["events"]:
             check_scene(st["dialogue"], f"20 {e['id']} 단계 {i} dialogue")
         if "effects" in st:
             check_fx(st["effects"], f"20 {e['id']} 단계 {i} effects")
+        _lt = st.get("later")  # 뒷이야기: 단계 later{who, nodes, days} 와 모든 선택지의 later 한 줄이 짝이다
+        if _lt is not None:
+            check_who(_lt.get("who", ""), f"20 {e['id']} 단계 {i} later")
+            if not _lt.get("nodes") or not isinstance(_lt.get("days"), int):
+                E(f"20 {e['id']} 단계 {i} later: nodes·days 필요")
+            for nd in _lt.get("nodes", []):
+                ref(nd, f"20 {e['id']} 단계 {i} later", {"nodes"})
+        if any(bool(str(c.get("later", "")).strip()) != (_lt is not None) for c in st.get("choices", [])):
+            E(f"20 {e['id']} 단계 {i}: 뒷이야기(later)는 단계와 모든 선택지에 함께 적는다")
         for c in st.get("choices", []):
             check_fx(c.get("effects", {}), f"20 {e['id']} 단계 {i} 선택지 {c.get('id')}")
+            _fx = c.get("effects", {})
+            for _r in [c.get("req", {})] + c.get("req", {}).get("any", []):   # '또는 어사' 같은 대안 조건 속 직업 이름까지
+                for cl in ([_r["class"]] if isinstance(_r.get("class"), str) else _r.get("class", [])):
+                    if cl not in class_ids:
+                        E(f"20 {e['id']} 단계 {i} 선택지 {c.get('id')}: 직업 {cl} 없음")
+            if _fx.get("hours") and i < len(e["stages"]) - 1 and e.get("deadline_days"):
+                E(f"20 {e['id']} 단계 {i} 선택지 {c.get('id')}: 기한 있는 이야기 중간에는 hours 를 쓰지 않는다")
+            if (_fx.get("money", 0) < 0 or _fx.get("take") or _fx.get("tire")) and not any(
+                    not o.get("req") and o["effects"].get("money", 0) >= 0 and not o["effects"].get("take") and not o["effects"].get("tire")
+                    for o in st["choices"]):
+                E(f"20 {e['id']} 단계 {i}: 대가 있는 선택 곁에 조건도 대가도 없는 길이 하나는 있어야 한다")
 for m in S["mains"]:
     for ch in m.get("chapters", []):
         for i, st in enumerate(ch.get("stages", [])):

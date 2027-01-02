@@ -61,7 +61,7 @@ static func try_road_event(terrain: String, near_node: String, force: bool = fal
 		return {}
 	var gs := GameState
 	if not force:
-		if gs.tutorial_id != "" and gs.tutorial_step < 11:
+		if TutorialSystem.quiet_roads():
 			return {}
 		if gs.minutes < gs.road_event_cd:
 			return {}
@@ -149,7 +149,7 @@ static func try_arrival_scene(node_id: String, force_id: String = "") -> bool:
 	if d.is_empty():
 		return false
 	if force_id == "":
-		if gs.tutorial_id != "" and gs.tutorial_step < 11:
+		if TutorialSystem.quiet_roads():
 			return false
 		if gs.minutes < gs.road_event_cd or gs.rng.randf() >= float(d.get("arrival_scene_chance", 0.3)):
 			return false

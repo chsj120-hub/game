@@ -395,6 +395,11 @@ func show_clip(name: String) -> void:
 	var path := VIDEO_DIR + name + ".ogv"
 	if not visible or not ResourceLoader.exists(path):
 		return
+	if Settings.low():  # 가볍게: 멈춘 그림만 보인다
+		clip = ""
+		video.stop()
+		video.hide()
+		return
 	if clip == name and video.is_playing():
 		return
 	clip = name

@@ -118,7 +118,30 @@ func _pick_bgm_path(entry: Dictionary, key: String) -> String:
 	return avail[idx]
 
 
+## 대화 장면 음악(sad·festival·tense·ghost). 그사이 마을·길 음악을 틀라는 말이 와도 덮지 않고 기억해 두었다가,
+## 대화가 끝나면 end_scene_bgm 이 그 음악(없으면 전에 흐르던 음악)으로 돌려놓는다
+var _scene_bgm := false
+var _scene_back := ""
+
+
+func scene_bgm(mood: String) -> void:
+	if not _scene_bgm:
+		_scene_back = last_bgm
+	_scene_bgm = false
+	play_situation_bgm(mood)
+	_scene_bgm = true
+
+
+func end_scene_bgm() -> void:
+	if _scene_bgm:
+		_scene_bgm = false
+		play_bgm(_scene_back)
+
+
 func play_bgm(key: String, fade: float = 0.8) -> void:
+	if _scene_bgm:
+		_scene_back = key
+		return
 	last_bgm = key
 	if key == "":
 		return
@@ -199,7 +222,7 @@ func play_city_bgm() -> void:
 	if t == "temple" or t == "shrine" or "_TEMPLE_" in GameState.current_node or "_SHRINE_" in GameState.current_node:
 		play_bgm("temple")
 		return
-	play_bgm("city")
+	play_bgm("city" if MarketEventSystem.active_fairs(GameState.current_node).is_empty() else "festival")  # 절기 장시가 열린 날
 
 
 func play_boss_bgm(enemy_ids: Array) -> void:

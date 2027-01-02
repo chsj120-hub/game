@@ -94,7 +94,8 @@ func _run() -> void:
 	gs.tutorial_step = 3
 	var blocked_rev: Dictionary = RES.try_road_event("road", "ND_17_TOWN_JOCHEON", false)
 	check(blocked_rev.is_empty(), "튜토리얼 중 노상 돌발 이벤트 자동 억제")
-	gs.tutorial_step = 11
+	gs.tutorial_step = 99
+	check(not load("res://scripts/systems/TutorialSystem.gd").quiet_roads(), "안내를 마치면 노상 돌발 이벤트 억제가 풀린다")
 	var forced_rev: Dictionary = RES.try_road_event("road", "ND_17_TOWN_JOCHEON", true)
 	check(not forced_rev.is_empty() and (gs.dialogue_queue.size() == 1 or main.dlg != null), "노상 돌발 이벤트 트리거 → 대화 대기열 등록(%s)" % forced_rev.get("id", ""))
 	gs.dialogue_queue.clear()

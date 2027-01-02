@@ -145,7 +145,7 @@ static func revealed(her: Dictionary) -> bool:
 	var id := String(her["id"])
 	if gs.heritage_state.has(id) or gs.flags.has("her_rev:" + id):
 		return true
-	if int(her.get("tier", 1)) <= 1 and TutorialSystem.active():  # 길잡이 중에는 첫 답사 거리를 바로 알려 준다
+	if TutorialSystem.active() and (int(her.get("tier", 1)) <= 1 or TutorialSystem.points_at(id)):  # 길잡이 중에는 첫 답사 거리를 바로 알려 준다
 		return true
 	var gate := DataDB.lore_gate(id)  # 잠금을 푸는 탐험 이벤트가 시작됐거나 끝났다면 유산도 알려진 것
 	if gate != "" and gs.events_state.has(gate) and String(gs.events_state[gate].get("status", "")) in ["active", "done"]:
@@ -214,7 +214,7 @@ static func visit(her_id: String, ok: bool) -> String:
 		return err
 	var her := DataDB.get_row(her_id)
 	var xs: Dictionary = DataDB.classes_doc.get("knowledge", {}).get("xp_sources", {})
-	if not ok and DemoMode.on():  # 체험에서는 기다리지 않고 바로 다시 한다
+	if not ok and (DemoMode.on() or TutorialSystem.points_at(her_id)):  # 체험과 첫 답사 안내에서는 기다리지 않고 바로 다시 한다
 		gs.note("아쉽습니다. 바로 다시 도전할 수 있습니다.")
 		return ""
 	if not ok:

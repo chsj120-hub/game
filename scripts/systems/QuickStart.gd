@@ -152,7 +152,7 @@ static func skip_stage(eid: String) -> void:
 	var d := DialogueSystem.from_stage(eid, s)
 	var pick := ""
 	for c in d.get("choices", []):
-		if DialogueSystem.check_req(c.get("req", {})) == "":
+		if DialogueSystem.choice_block(c) == "":
 			pick = String(c["id"])
 			break
 	var res := {"ok": true}

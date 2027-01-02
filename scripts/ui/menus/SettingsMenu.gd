@@ -152,6 +152,8 @@ static func _setting_label(host, key: String, v) -> String:
 	match key:
 		"ui_scale": return {0.9: "작게", 1.0: "보통", 1.1: "크게"}.get(v, str(v))
 		"read_size": return {1.0: "보통", 1.2: "크게", 1.4: "아주 크게"}.get(v, str(v))
+		"quality": return {"normal": "보통", "low": "가볍게"}.get(v, str(v))
+		"max_fps": return "제한 없음" if int(v) == 0 else "%d" % int(v)
 		"march_speed": return {0.75: "느리게", 1.0: "보통", 1.25: "빠르게", 1.5: "아주 빠르게"}.get(v, str(v))
 		"fast_forward": return "%d배" % int(v)
 		"battle_speed": return "바로" if int(v) == 0 else "%d배" % int(v)

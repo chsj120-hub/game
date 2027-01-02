@@ -8,7 +8,9 @@ const DEFAULTS := {
 	"bgm_volume": 0.7,        ## 0~1 (BGM 버스가 있을 때)
 	"sfx_volume": 0.8,        ## 0~1 (SFX 버스가 있을 때)
 	"fullscreen": false,
-	"ui_scale": 1.0,          ## 0.9 / 1.0 / 1.1 — 기본 글자 크기 배율만(화면 배치는 1920×1080 고정 — [H2] 배율로 UI가 화면 밖에 잘리던 문제)
+	"quality": "normal",      ## normal | low — 낮음은 날씨 입자·햇살·흙먼지·움직이는 시작 배경을 끄고 지도 바탕을 간단히 그린다
+	"max_fps": 0,             ## 초당 장면 수 한도 0(제한 없음) / 60 / 30
+	"ui_scale": 1.0,         ## 0.9 / 1.0 / 1.1 — 기본 글자 크기 배율만(화면 배치는 1920×1080 고정 — [H2] 배율로 UI가 화면 밖에 잘리던 문제)
 	"read_size": 1.0,         ## 1.0 / 1.2 / 1.4 — 이야기 글(대사·선택지·도감·유산 문답) 글자 배율. fs() 로 쓴다
 	"read_aloud": false,      ## 컴퓨터 목소리로 이야기 글을 읽어 준다(ReadAloud.gd)
 	"march_speed": 1.0,       ## 필드 행군 화면 속도 배율 0.75~1.5 (게임 시간·피로는 거리 기준이라 불변)
@@ -29,6 +31,8 @@ const OPTIONS := [
 	["bgm_volume", "배경 음악", [0.0, 0.25, 0.5, 0.7, 1.0], "마을과 길, 싸움에서 흐르는 음악의 크기"],
 	["sfx_volume", "효과음", [0.0, 0.25, 0.5, 0.8, 1.0], "단추·발걸음·싸움 소리의 크기"],
 	["fullscreen", "전체 화면", [false, true], "창 모드 / 전체 화면"],
+	["quality", "화면 품질", ["normal", "low"], "느린 컴퓨터에서는 [가볍게]로 두세요. 날씨·햇살 꾸밈과 움직이는 시작 배경을 끕니다"],
+	["max_fps", "초당 장면 수", [0, 60, 30], "낮출수록 컴퓨터가 덜 뜨거워지고 배터리를 아낍니다. 30은 조금 덜 부드럽습니다"],
 	["read_size", "이야기 글자 크기", [1.0, 1.2, 1.4], "대사·선택지·도감·유산 문답의 글자를 키웁니다"],
 	["read_aloud", "글 읽어 주기", [false, true], "대사·선택지·도감·유산 문답을 컴퓨터 목소리로 읽어 줍니다"],
 	["ui_scale", "메뉴 글자 크기", [0.9, 1.0, 1.1], "단추와 메뉴의 기본 글자 크기만 바꿉니다(창 배치는 그대로)"],
@@ -58,6 +62,11 @@ func get_value(key: String):
 ## 이야기 글자 크기: 설정 [이야기 글자 크기]를 곱한 값
 func fs(base: int) -> int:
 	return int(round(base * clampf(float(get_value("read_size")), 1.0, 1.4)))
+
+
+## 화면 품질을 [가볍게]로 두었는가
+func low() -> bool:
+	return String(get_value("quality")) == "low"
 
 
 func set_value(key: String, v) -> void:
@@ -150,6 +159,9 @@ func apply(key: String) -> void:
 		"fullscreen":
 			if DisplayServer.get_name() != "headless":
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if get_value(key) else DisplayServer.WINDOW_MODE_WINDOWED)
+		"max_fps":
+			if DisplayServer.get_name() != "headless":
+				Engine.max_fps = int(get_value(key))
 		"ui_scale":  # [H2] content_scale_factor 는 쓰지 않음(절대 좌표 UI가 화면 밖으로 잘려 설정 창에 못 돌아오던 소프트락)
 			var sc := clampf(float(get_value(key)), 0.9, 1.1)
 			if sc != float(get_value(key)):

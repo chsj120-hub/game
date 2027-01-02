@@ -29,8 +29,8 @@ var in_choice := false
 var picked := ""
 var showing_result := false
 var cast: Array = []
+var mood_on := false         ## 이 대화가 장면 음악을 틀었는가
 var busts: Dictionary = {}   ## who -> Bust
-var talker := ""             ## 마지막으로 말한 사람
 var bg_tex: TextureRect
 var bg_col: ColorRect
 var scape: Control           ## 길·물 위의 풍경(d.scape = "road"·"sea"). 있으면 장소 그림 대신 보인다
@@ -299,7 +299,11 @@ func _build_relic(hid: String) -> void:
 ## 고르는 동안 주인공은 왼쪽 끝, 마주한 사람은 오른쪽 끝으로 비켜서 가운데 선택지를 가리지 않는다
 func _part_busts() -> void:
 	var left := "hero" if busts.has("hero") else ""
-	var right := talker if talker != "hero" and busts.has(talker) else ""
+	var right := ""
+	for ln in lines:  # 주인공이 마지막에 말했어도, 물음을 꺼낸 사람이 서 있게 한다
+		var w := String(DialogueSystem.split_who(DialogueSystem.line_who(ln))["base"])
+		if w != left and busts.has(w):
+			right = w
 	for w in busts:
 		if right == "" and w != left:
 			right = w
@@ -314,7 +318,6 @@ func _part_busts() -> void:
 
 
 func _focus(who: String) -> void:
-	talker = who if busts.has(who) else talker
 	for w in busts.keys():
 		var on: bool = w == who
 		var b: Bust = busts[w]
@@ -337,6 +340,9 @@ func _show_line() -> void:
 		show()
 		grab_focus()
 	last_line = ln
+	if String(ln.get("bgm", "")) != "":  # 이 줄부터 장면 음악(슬픔·잔치·긴장·귀신). 대화가 끝나면 되돌린다
+		mood_on = true
+		AudioManager.scene_bgm(String(ln["bgm"]))
 	var who := DialogueSystem.line_who(ln)
 	var sp := DialogueSystem.speaker(who)
 	var base := String(sp.get("base", who))
@@ -505,9 +511,10 @@ func _show_choices() -> void:
 	if choices.is_empty():  # [H10] 선택지가 비어 있으면 닫기 하나
 		choices = [{"id": "", "text": "닫기"}]
 	for c in choices:
-		var reason := DialogueSystem.check_req(c.get("req", {}))
+		var reason := DialogueSystem.choice_block(c)
+		var cost := DialogueSystem.cost_text(c)
 		n += 1
-		var b := _choice_btn(n, "%s%s" % [String(c.get("text", "")), "" if reason == "" else "   ✕ " + reason])
+		var b := _choice_btn(n, "%s%s%s" % [String(c.get("text", "")), "" if cost == "" else "   〔드는 것: %s〕" % cost, "" if reason == "" else "   ✕ " + reason])
 		b.disabled = reason != ""
 		if not b.disabled:
 			enabled_cnt += 1
@@ -606,8 +613,20 @@ func _finish() -> void:
 	set_process(false)
 	if ReadAloud.on():
 		ReadAloud.stop()
+	_end_mood()
 	finished.emit(picked)
 	queue_free()
+
+
+## 불러오기·타이틀로 나가기처럼 대화가 중간에 치워질 때도 장면 음악을 거둔다
+func _exit_tree() -> void:
+	_end_mood()
+
+
+func _end_mood() -> void:
+	if mood_on:  # 이 대화가 튼 것만 거둔다(바로 이어지는 다음 대화의 음악은 건드리지 않는다)
+		mood_on = false
+		AudioManager.end_scene_bgm()
 
 
 # ---------------------------------------------------------------- 입력

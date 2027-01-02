@@ -254,6 +254,7 @@ func _build_quick() -> void:
 	menu_btn.position = Vector2(1692, QUICK_Y)
 	menu_btn.size = Vector2(88, 130)
 	menu_btn.pressed.connect(func():
+		_lay_menu()
 		menu_pop.visible = not menu_pop.visible
 		log_panel.hide())
 	buttons.append(menu_btn)
@@ -272,14 +273,52 @@ func _build_menu_pop() -> void:
 		var cmd := String(MENU[i][0])
 		var b := UiKit.label(MENU[i][1], MENU_ICON(cmd))
 		b.add_theme_font_size_override("font_size", 24)
-		b.position = Vector2(20 + (i % 5) * 200, 22 + (i / 5) * 84)
 		b.size = Vector2(194, 72)
 		b.pressed.connect(func():
 			menu_pop.hide()
 			command.emit(cmd))
 		buttons.append(b)
+		menu_btns[cmd] = b
 		menu_pop.add_child(b)
 	menu_pop.hide()
+
+
+var menu_btns := {}
+## 그 일을 처음 해 본 뒤에 [메뉴]에 나타나는 칸: 명령 → 나타날 때 알림
+const LATER := {"ledger": "장터 일을 시작했으니 [메뉴]에 [무역장부]가 생겼습니다 — 고을마다 시세를 견주어 볼 수 있습니다.",
+	"recipes": "만들 줄 아는 것이 생겨 [메뉴]에 [제작법]이 나타났습니다.",
+	"knowledge": "배운 것이 쌓여 [메뉴]에 [지식]이 나타났습니다."}
+
+
+## 이 칸을 지금 보일까. 처음에는 꼭 쓰는 것만 보이고, 여러 번째 회차와 시험 여정은 처음부터 모두 보인다
+static func menu_ready(cmd: String) -> bool:
+	var gs := GameState
+	if not LATER.has(cmd) or gs.ng_cycle > 1 or QuickStart.on():
+		return true
+	match cmd:
+		"ledger": return ["buy", "sell", "trade_accept", "trade_done"].any(func(k): return int(gs.counters.get(k, 0)) > 0)
+		"recipes": return int(gs.counters.get("craft", 0)) > 0 or not CraftingSystem.known_recipes().is_empty()
+	return gs.knowledge_xp.values().any(func(v): return int(v) > 0)
+
+
+## 보이는 칸만 앞에서부터 채운다
+func _lay_menu() -> void:
+	var i := 0
+	for m in MENU:
+		var b: Button = menu_btns[m[0]]
+		b.visible = menu_ready(String(m[0]))
+		if b.visible:
+			b.position = Vector2(20 + (i % 5) * 200, 22 + (i / 5) * 84)
+			i += 1
+
+
+## 새 칸이 생기면 한 번 알린다
+func _tell_menu() -> void:
+	for cmd in LATER:
+		if not GameState.flags.has("menu:" + cmd) and menu_ready(cmd):
+			GameState.flags["menu:" + cmd] = true
+			if GameState.ng_cycle <= 1 and not QuickStart.on():
+				GameState.note(LATER[cmd])
 
 
 static func MENU_ICON(cmd: String) -> Texture2D:
@@ -371,6 +410,7 @@ func _queue_refresh() -> void:
 func _do_refresh() -> void:
 	_refresh_queued = false
 	refresh()
+	_tell_menu()
 
 
 ## 숫자 대신 호칭으로 — 정확한 수치는 [도감·퀘스트 장부 → 도별 현황] 같은 상세 창에서 본다

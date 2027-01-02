@@ -13,7 +13,7 @@
 - **적 등장 규칙:** 노상 조우 편성은 [`docs/적_등장_규칙.md`](docs/적_등장_규칙.md)를 따른다(정예 6~8전마다 1회, 같은 원종·역속성 연속 억제).
 - **대사 작성 지침:** 퀘스트·시나리오·이벤트 대사는 [`docs/대사_작성_지침.md`](docs/대사_작성_지침.md)의 확장 줄 스키마(`emotion`·`reaction`·`illust`·`scene_desc`, 상황별 `minigame_dialogue`·`battle_dialogue`·`deliver_dialogue`)와 화자별 어조·일러스트 선별 기준을 따른다. 런타임 검사 `tests/dialogue_schema_test.gd`.
 - **대화 표정 규격:** 화자 문자열 뒤에 `@표정` 사용 (`hero@joy`, `npc:guide:복순@cheer`, `cp_c08@serious`). `DialogueSystem.split_who()`가 파싱하며 미존재 시 기본 초상으로 폴백.
-- **오디오 카탈로그:** `data/28_audio.json` + `default_bus_layout.tres` + `AudioManager.gd`. 효과음은 `plinkfx`(총 57종 임포트 완료, V12 `se_illust_*` 8종 전용 `.ogg` 포함), 국악 BGM은 Suno 18곡이 들어 있다. BGM 자리는 30개이고 12개는 음원이 없어 대체 곡이 나온다(정상).
+- **오디오 카탈로그:** `data/28_audio.json` + `default_bus_layout.tres` + `AudioManager.gd`. 효과음은 `plinkfx`(총 57종 임포트 완료, V12 `se_illust_*` 8종 전용 `.ogg` 포함), 국악 BGM은 Suno 22곡이 들어 있다. BGM 자리는 30개이고 8개는 음원이 없어 대체 곡이 나온다(정상).
 - **데이터 단일 진실(Option A):** `data/*.json`(37개)이 유일한 원본이다. `data/` 직접 수정이 허용되며, 수정 후 반드시 `python tools/validate_data.py`와 `bash tools/run_checks.sh` 검증을 통과해야 한다.
 - **`data/`를 덮어쓰는 옛 생성기는 돌리지 않는다:** `build_world.py` · `gen_story.py` · `gen_systematic.py` · `gen_affixes.py` · `gen_bosses.py` · `gen_daily.py`(반영 옵션) · `overrides.py set/unset/apply` · `economy_sim.py --write`. 직접 고친 값이 사라질 수 있다. `data_src/`의 overrides·story·scenarios·world_table 은 옛 기록이며 게임에 자동 반영되지 않는다.
 - **직접 편집 도구(Option A 복구):** `docs/대화_서사.xlsx` 수정 반영은 `python tools/story_tool.py import [--check]`, 신규 시나리오 1편 추가는 `python tools/scenario_tool.py add <파일> [--check]`를 사용한다(단, `data_src/scenarios/` 옛 원본에 `--replace` 실행 시 최신 `data/` 대사가 덮어씌워지므로 주의).

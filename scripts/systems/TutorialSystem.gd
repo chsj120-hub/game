@@ -102,6 +102,31 @@ static func restart() -> void:
 	Settings.set_value("tutorial_seen", {})  # 처음부터 다시 보기 = 읽음 표시도 초기화
 
 
+## 길과 바다의 돌발 사건을 아직 막아 둘 때인가: 길잡이가 이끄는 동안과 체험
+static func quiet_roads() -> bool:
+	return DemoMode.on() or active()
+
+
+## 지금 안내가 살피라고 한 유산인가(숨은 곳이어도 보이고, 틀려도 바로 다시 한다)
+static func points_at(her_id: String) -> bool:
+	var c: Dictionary = current().get("cond", {})
+	return String(c.get("type", "")) == "heritage" and String(c.get("id", "")) == her_id
+
+
+## 그곳에 들렀을 때 안내 인물이 일러 주는 한마디(at = 시설 id 또는 "field"). 해 본 일은 다시 말하지 않는다. 없으면 ""
+static func tip(at: String) -> String:
+	if GameState.tutorial_id == "" or DemoMode.on() or not bool(Settings.get_value("tutorial")):
+		return ""
+	for t in DataDB.table("23_tutorial.json", "tips"):
+		if String(t["tutorial"]) != GameState.tutorial_id or not at in Array(t["at"]):
+			continue
+		if String(t.get("node", GameState.current_node)) != GameState.current_node or (t.get("relic", false) and HeritageSystem.pending().is_empty()):
+			continue
+		if not met(t["until"]):
+			return String(t["text"])
+	return ""
+
+
 static func progress_text() -> String:
 	if not active():
 		return ""

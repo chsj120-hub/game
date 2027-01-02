@@ -26,7 +26,7 @@ const SHEETS := {
 	"19_classes_knowledge.json": ["classes"],
 	"20_events.json": ["events", "main_scenarios"],
 	"21_minigames.json": ["minigames"],
-	"23_tutorial.json": ["scenarios", "steps", "help"],
+	"23_tutorial.json": ["scenarios", "steps", "tips", "help"],
 	"24_story.json": ["quests", "minigames"],
 	"25_townsfolk.json": ["roles"],
 }

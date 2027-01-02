@@ -247,7 +247,7 @@ static func resolve_stage(eid: String, result: Dictionary) -> void:
 	if s.has("choices") and result.has("choice"):
 		for c in s["choices"]:
 			if c["id"] == result["choice"]:
-				if DialogueSystem.check_req(c.get("req", {})) != "":
+				if DialogueSystem.choice_block(c) != "":
 					gs.note("그 선택지는 조건이 맞지 않습니다.")
 					return
 				gs.flags["choice:%s:%d" % [eid, int(gs.events_state[eid].get("stage", 0))]] = String(c["id"])
@@ -268,6 +268,32 @@ static func resolve_stage(eid: String, result: Dictionary) -> void:
 		_sight_stage_node(eid)
 		gs.note("【%s】 다음: %s" % [definition(eid).get("name", eid), stage_text(eid)])
 	gs.stats_changed.emit()
+
+
+## 끝난 이야기에서 고른 답의 뒷이야기 한 줄. 단계 later {who, nodes[], days} + 선택지 later "대사".
+## 이야기를 마치고 days 일이 지난 뒤 그곳(nodes)에 들어서면 한 번만 나온다. 기한이 지나 고르지 못한 이야기는 나오지 않는다.
+## 다른 대화가 기다리거나 이곳에서 할 이야기가 있으면 본 것으로 치지 않고 다음에 들를 때로 미룬다. 띄웠으면 true
+static func play_later() -> bool:
+	var gs := GameState
+	if TutorialSystem.quiet_roads() or not gs.dialogue_queue.is_empty() or actionable_here().any(func(a): return not a.get("offer", false)):
+		return false
+	for eid in gs.events_state.keys():
+		var st: Dictionary = gs.events_state[eid]
+		if String(st.get("status", "")) != "done" or not st.has("done_day") or gs.banter_seen.has("later:" + String(eid)):
+			continue
+		var stages: Array = DataDB.get_row(String(eid)).get("stages", [])
+		for i in stages.size():
+			var lt: Dictionary = stages[i].get("later", {})
+			if lt.is_empty() or not (gs.current_node in lt.get("nodes", [])) or gs.day() - int(st["done_day"]) < int(lt.get("days", 7)):
+				continue
+			var picked := String(gs.flags.get("choice:%s:%d" % [eid, i], ""))
+			for c in stages[i].get("choices", []):
+				if String(c["id"]) == picked and c.has("later"):
+					gs.banter_seen["later:" + String(eid)] = gs.day()
+					gs.request_dialogue({"bg": gs.current_node, "cast": ["hero", lt["who"]], "title": "뒷이야기 · %s" % DataDB.display_name(String(eid)),
+						"key": "later:%s" % eid, "lines": [{"who": lt["who"], "text": String(c["later"]), "emotion": "warm"}]})
+					return true
+	return false
 
 
 ## 기한이 지나 끝난 이야기도 연작의 다음 편은 열려야 한다. 결말이 무엇이든 세워지는 표시(단계 효과, 모든 선택지에 공통인 표시)만 세우고 갈래 표시는 세우지 않는다

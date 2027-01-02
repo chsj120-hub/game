@@ -212,7 +212,7 @@ static func after_voyage(from: String, to: String, days: int, boat_id: String = 
 	gs.reveal_queue.append({"kind": "voyage", "from": from, "to": to, "days": days, "boat": boat_id})
 	if not gs.node_visible(to):  # 소문만 듣고 찾아온 섬
 		gs.discover(to)
-	if gs.tutorial_id != "" and gs.tutorial_step < 11:
+	if TutorialSystem.quiet_roads():
 		return
 	if gs.rng.randf() >= minf(0.7, EVENT_BASE + EVENT_PER_DAY * float(days - 1)):
 		return

@@ -24,6 +24,35 @@ func _stage_nodes(eid: String, ch: int) -> Array:
 	return Array(d["chapters"][ch]["stages"]).map(func(s): return String(s["node"]))
 
 
+## 안내가 시키는 일을 그 자리에서 정말 할 수 있는가(답사할 곳이 보이고 잠겨 있지 않은가), 재미있는 일이 앞에 오는가
+func _check_guide(cls: String, tid: String, TS) -> void:
+	var HS = load("res://scripts/systems/HeritageSystem.gd")
+	var steps: Array = TS.steps(tid)
+	check(steps.size() <= 10, "%s: 길잡이 안내 %d단계(10단계 이하)" % [cls, steps.size()])
+	var start: String = gs.current_node
+	var at := {"heritage": -1, "battle": -1}
+	for i in steps.size():
+		var c: Dictionary = steps[i]["cond"]
+		if c["type"] == "at_node":
+			gs.current_node = String(c["node"])
+		elif c["type"] == "counter" and c["key"] == "battle_win":
+			at["battle"] = i
+		elif c["type"] == "heritage":
+			at["heritage"] = i
+			gs.tutorial_step = i
+			var her: Dictionary = db.get_row(String(c["id"]))
+			check(HS.revealed(her) and HS.can_visit(String(c["id"])) == "", "%s: 안내한 유산 %s 을(를) 그 자리에서 답사할 수 있다 %s" % [cls, her["name"], HS.can_visit(String(c["id"]))])
+			if HS.required_minigame(her) != "":
+				HS.visit(String(c["id"]), false)
+				check(HS.can_visit(String(c["id"])) == "", "%s: 첫 답사는 틀려도 바로 다시 한다" % cls)
+	check(at["heritage"] >= 0 and at["heritage"] <= 4 and at["battle"] >= 0 and at["battle"] <= 5, "%s: 답사 %d번째 · 첫 싸움 %d번째" % [cls, at["heritage"] + 1, at["battle"] + 1])
+	check(TS.quiet_roads(), "%s: 안내 중에는 돌발 사건이 없다" % cls)
+	TS.skip_all()
+	check(not TS.quiet_roads(), "%s: 안내를 끄면 돌발 사건이 나온다" % cls)
+	gs.tutorial_step = 0
+	gs.current_node = start
+
+
 func _run() -> void:
 	for i in 5:
 		await process_frame
@@ -46,8 +75,7 @@ func _run() -> void:
 		NG.new_game(cls, NG.hero_scenario(cls))
 		ES.check_triggers()
 		check(gs.scenario_id == w[0] and gs.tutorial_id == w[1], "%s: 시나리오 %s · 튜토리얼 %s" % [cls, gs.scenario_id, gs.tutorial_id])
-		var want_steps := 18
-		check(TS.steps(w[1]).size() == want_steps, "%s: 튜토리얼 %d단계(%d)" % [cls, want_steps, TS.steps(w[1]).size()])
+		_check_guide(cls, w[1], TS)
 		check(gs.current_node == w[3], "%s: 시작 도시 %s" % [cls, gs.current_node])
 		check(gs.events_state.has(w[2]), "%s: 메인 이야기 %s 시작됨" % [cls, w[2]])
 		var op: Dictionary = db.get_row(w[2]).get("opening_dialogue", {})

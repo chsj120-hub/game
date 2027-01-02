@@ -98,11 +98,8 @@ func _run() -> void:
 	var mandeok_ch1: Dictionary = db.get_row("ev_main_mandeok").get("chapters", [{}])[0]
 	var st0: Dictionary = mandeok_ch1.get("stages", [{}])[0]
 	check(st0.get("dialogue", {}).get("lines", []).size() >= 5, "김만덕 1장 1단계 dialogue 각색 반영")
-	var tut_ok := true
-	for tstep in db.tutorial_steps("tut_jeju"):
-		if String(tstep.get("id", "")) == "tut_jeju_11" and "대도시 주막" in String(tstep.get("text", "")):
-			tut_ok = false
-	check(tut_ok, "tut_jeju_11 모든 주막 저장 문구 동기화 완료")
+	var save_tip := String(db.get_row("tut_jeju_tip_save").get("text", ""))
+	check("여정 기록" in save_tip and not "대도시 주막" in save_tip, "주막에 들르면 저장하는 법을 일러 준다(모든 주막)")
 
 	var bg_ok := 0
 	for i in range(1, 18):

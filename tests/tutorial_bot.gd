@@ -1,5 +1,5 @@
 extends SceneTree
-## 제주 김만덕 튜토리얼 자동 플레이 봇 — 실제 화면의 버튼을 글자로 찾아 눌러 13단계를 진행한다.
+## 제주 김만덕 튜토리얼 자동 플레이 봇 — 실제 화면의 버튼을 글자로 찾아 눌러 안내를 끝까지 따라가고, 처음 들른 곳의 귀띔도 해 본다.
 ## 실행: godot --path . -s tests/tutorial_bot.gd            (창 있음, 화면 확인)
 ##       godot --headless --path . -s tests/tutorial_bot.gd (빠른 검사)
 ## 결과: 단계별 로그를 출력하고, 막힌 단계에서 멈추면 exit 1
@@ -208,19 +208,83 @@ func _run() -> void:
 	# 1. 환영 (오프닝 이야기 + 안내 인물 대화 — 끝까지 넘기면 완료)
 	if not await expect_step(1, "환영 인사"): return _end()
 
-	# 1b. 행장 차리기 (목검·천릭·짚신 착용)
+	# 2. 조천 방사탑 답사(목록을 열지 않고 마을 화면의 단추로)
+	await visit_heritage()
+	if not await expect_step(2, "유산 답사"): return _end()
+
+	# 3. 행장 차리기 (목검·천릭·짚신 착용)
 	for gid in ["eq_w1_mokgeom", "eq_a1_cheollik", "eq_s1_jipsin"]:
 		gs.equip(gid)
 	await frames(2)
-	if not await expect_step(2, "행장 차리기"): return _end()
+	if not await expect_step(3, "행장 차리기"): return _end()
 
-	# 2. 거점 시설 열기
-	here_list()
+	# 4. 제주목으로 가기
+	main._on_command("map")
 	await frames(3)
-	say("  메뉴: " + menu_dump())
-	if not await expect_step(3, "거점 시설 열기"): return _end()
+	main.map_modal.close()
+	await travel_to("ND_17_CITY_JEJUMOKJEJUEUPSEONG")
+	if not await expect_step(4, "제주목 도착"): return _end()
 
-	# 3. 장터에서 콩나물 사기
+	# 5. 관아에서 첫 이야기(김만덕 1장 1단계)
+	await auto_story(1)
+	if not await expect_step(5, "관아 첫 이야기"): return _end()
+
+	# 6. 첫 싸움(가는 길에 이미 이겼으면 저절로 넘어간다)
+	await first_battle()
+	if not await expect_step(6, "첫 싸움"): return _end()
+
+	# 7. 조천으로 돌아가기
+	await travel_to("ND_17_TOWN_JOCHEON")
+	if not await expect_step(7, "조천 도착"): return _end()
+
+	# 8. 이야기 진행(김만덕 1장 2~3단계): 조천에 들어가면 저절로 이어져 1장이 끝난다
+	await auto_story(3)
+	if not await expect_step(8, "이야기 진행"): return _end()
+
+	# 9. 마침 (마지막 안내 대화를 끝까지 넘기면 끝)
+	if not await expect_step(9, "길을 나서며"): return _end()
+
+	# 그 뒤: 처음 들른 곳의 귀띔대로 해 보면 귀띔이 사라진다
+	await try_market()
+	await try_cook()
+	await try_gather()
+	await travel_to("ND_17_CITY_JEJUMOKJEJUEUPSEONG")
+	await try_donate()
+	await try_consign()
+	await try_save()
+	expect_tip("gwana", "심방", true)
+	await talk_story("제주 심방")
+	expect_tip("gwana", "심방", false)
+	_end()
+
+
+## 시설의 귀띔에 이 낱말이 있어야(없어야) 한다
+func expect_tip(at: String, word: String, want: bool) -> void:
+	var t: String = load("res://scripts/systems/TutorialSystem.gd").tip(at)
+	if (word in t) != want:
+		say("✗ [%s] 귀띔이 %s: '%s'" % [at, "없음" if want else "남아 있음", t])
+		failed = true
+	else:
+		say("✓ [%s] 귀띔 %s" % [at, "나옴: " + t.left(40) if want else "사라짐(%s)" % word])
+
+
+## 메뉴 칸이 보이는가
+func expect_menu(cmd: String, want: bool) -> void:
+	main.dash._lay_menu()
+	if main.dash.menu_btns[cmd].visible != want:
+		say("✗ [메뉴] %s 칸이 %s" % [cmd, "안 보임" if want else "벌써 보임"])
+		failed = true
+	else:
+		say("✓ [메뉴] %s 칸 %s" % [cmd, "나타남" if want else "아직 숨음"])
+
+
+## 장터에서 콩나물 사기
+func try_market() -> void:
+	if not main.city.visible:
+		main._enter_node()
+		await frames(3)
+	expect_menu("ledger", false)
+	expect_tip("market5", "거래창", true)
 	await press_any(["상설시장", "장터", "5일장"])
 	say("  메뉴: " + menu_dump())
 	await press("사기") or await press("상점")
@@ -241,10 +305,14 @@ func _run() -> void:
 	if pay != null:
 		pay.pressed.emit()
 	await frames(3)
-	if not await expect_step(4, "콩나물 사기"): return _end()
-
-	# 4. 요리 (콩나물국밥)
 	main._close_menu()
+	expect_tip("market5", "거래창", false)
+	expect_menu("ledger", true)
+
+
+## 요리 (콩나물국밥)
+func try_cook() -> void:
+	expect_menu("recipes", false)
 	var TSB = load("res://scripts/systems/TradeSystem.gd")
 	main._open_facility("jumak")  # 주막에서 조리서를 사서 읽어 익힌다
 	await frames(3)
@@ -269,47 +337,30 @@ func _run() -> void:
 	await frames(3)
 	main._close_menu()
 	await clear_dialogue()
-	if not await expect_step(5, "요리"): return _end()
+	expect_menu("recipes", true)
+	if int(gs.counters.get("craft", 0)) < 1:
+		say("✗ 요리를 만들지 못함")
+		failed = true
 
-	# 4b. 성 밖 채집과 야영
+
+## 성 밖 채집
+func try_gather() -> void:
+	expect_tip("field", "채집", true)
 	if main.city.visible:
 		main.city._leave()
 		await frames(3)
 	main._on_command("gather")
 	await frames(3)
 	await clear_dialogue()
-	if not await expect_step(6, "성 밖 채집"): return _end()
+	expect_tip("field", "채집", false)
 
-	# 5. 지도 열기
-	main._on_command("map")
-	await frames(3)
-	main.map_modal.close()
-	if not await expect_step(7, "지도 열기"): return _end()
 
-	# 6. 제주목으로 올라가기
-	await travel_to("ND_17_CITY_JEJUMOKJEJUEUPSEONG")
-	if not await expect_step(8, "제주목 도착"): return _end()
-
-	# 7. 관아에서 첫 이야기(김만덕 1장 1단계)
-	await auto_story(1)
-	if not await expect_step(9, "관아 첫 이야기"): return _end()
-
-	# 8. 조천 이동
-	await travel_to("ND_17_TOWN_JOCHEON")
-	if not await expect_step(10, "조천 도착"): return _end()
-
-	# 9. 이야기 진행(김만덕 1장 2~3단계): 조천에 들어가면 저절로 이어져 1장이 끝난다
-	await auto_story(3)
-	if not await expect_step(11, "이야기 진행"): return _end()
-
-	# 12. 유산 답사
-	here_list()
-	await frames(3)
-	say("  메뉴: " + menu_dump())
-	for sub in ["답사", "조사"]:
-		if find_button(sub):
-			await press(sub)
-			break
+## 마을 화면의 [… 살피기]로 답사
+func visit_heritage() -> void:
+	if not main.city.visible:
+		main._enter_node()
+		await frames(3)
+	await press("방사탑 살피기")
 	for i in 6:
 		await clear_dialogue()
 		if main.mg_host.get_child_count() > 0:
@@ -321,17 +372,20 @@ func _run() -> void:
 		if main.menu.visible and "선택형 보상" in main.menu_title.text:
 			await press("기증") or await press("나중에")
 		await frames(3)
-	if not await expect_step(12, "유산 답사"): return _end()
 
-	# 13. 유물 봉납 (제주목 관아)
-	await travel_to("ND_17_CITY_JEJUMOKJEJUEUPSEONG")
+
+## 유물 봉납 (제주목 관아)
+func try_donate() -> void:
+	expect_tip("gwana", "봉납", true)
 	var HS = load("res://scripts/systems/HeritageSystem.gd")
 	for h_id in HS.pending():
 		HS.resolve(String(h_id), "donate")
 		break
-	if not await expect_step(13, "유물 봉납"): return _end()
+	expect_tip("gwana", "봉납", false)
 
-	# 14. 첫 전투 (이전 이동 조우로 체력이 깎였을 수 있으므로 주막 회복 후 사냥)
+
+## 첫 전투 (이전 이동 조우로 체력이 깎였을 수 있으므로 회복 후 사냥)
+func first_battle() -> void:
 	main._close_menu()
 	gs.hp = gs.hp_max()
 	gs.fatigue = 0.0
@@ -352,10 +406,11 @@ func _run() -> void:
 			continue
 		say("  · 사냥 실패 %d: %s" % [tries + 1, str(gs.log[-1]) if "log" in gs and gs.log.size() > 0 else ""])
 	await clear_dialogue()
-	if not await expect_step(14, "첫 전투"): return _end()
 
-	# 15. 보부상 위탁 (제주목 무역)
-	await travel_to("ND_17_CITY_JEJUMOKJEJUEUPSEONG")
+
+## 보부상 위탁 (제주목 무역)
+func try_consign() -> void:
+	expect_tip("market", "위탁", true)
 	main._close_menu()
 	if not main.city.visible:
 		main._enter_node()
@@ -365,23 +420,19 @@ func _run() -> void:
 	await press("무역")
 	say("  메뉴: " + menu_dump())
 	await press("수락")
-	if not await expect_step(15, "위탁 수락"): return _end()
+	expect_tip("market", "위탁", false)
 
-	# 16. 저장
+
+## 저장
+func try_save() -> void:
+	expect_tip("jumak", "여정 기록", true)
 	here_list()
 	await frames(3)
 	await press("=주막")
 	say("  메뉴: " + menu_dump())
 	await press("여정 기록") or await press("저장")
-	if not await expect_step(16, "여정 기록"): return _end()
-
-	# 17. 설화 사이드 퀘스트 (탐라의 숨결)
-	await talk_story("제주 심방")  # 안내대로 관아 [대화하기]에서 말을 건다(맡기 전에는 이야기 이름을 드러내지 않는다)
-	if not await expect_step(17, "설화 사이드 퀘스트"): return _end()
-
-	# 18. 완료 (마지막 안내 대화를 끝까지 넘기면 끝)
-	await expect_step(18, "완료")
-	_end()
+	expect_tip("jumak", "여정 기록", false)
+	main._close_menu()
 
 
 ## 본편은 아무것도 누르지 않아도 이어진다: 1장이 n단계까지 나아갈 때까지 대화만 넘긴다
@@ -428,9 +479,9 @@ func here_list() -> void:
 
 
 func _end() -> void:
-	if step_no() <= 17 and int(gs.tutorial_step) < 17:
+	if load("res://scripts/systems/TutorialSystem.gd").active():
 		failed = true
-	say("결과: " + ("실패" if failed else "튜토리얼 18단계 모두 통과"))
+	say("결과: " + ("실패" if failed else "길잡이 안내와 귀띔 모두 통과"))
 	root.get_node("/root/Settings").set_value("tutorial_seen", seen_before)  # 사용자의 읽음 기록 되돌림
 	var f := FileAccess.open("user://tutorial_bot.log", FileAccess.WRITE)
 	if f:
